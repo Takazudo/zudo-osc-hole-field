@@ -198,3 +198,11 @@ adopted change is a separate reviewed generator task and an owner decision.
 - Whether the A8 and A9 misses of the 24 scenes matter electrically.
 - Anything about a gate replay, a ruled conductor order, routing, DRC or ERC for any scene.
 - Whether detachment still holds after the container restart (C13 was not repeated).
+
+## Correction (2026-11-28, after S16b)
+
+"The open domain is smaller than '411 structures' suggests" says that all 155 structures with P-K-E1 alone are in
+the untested part and none was searched. That is wrong. S16 had 170 live structures with that block alone; 15
+were searched and 155 were not. Also, "only 82 replays tested the open question" used a box around the slot
+family. By direct cover of C8443 or R7213, 15 S16 replays lie in the S16b domain, and all 15 failed (S16b control
+K8). No ruling, option or decision row changes.
