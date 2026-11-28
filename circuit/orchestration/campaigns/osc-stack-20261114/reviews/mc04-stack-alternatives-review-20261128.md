@@ -281,3 +281,69 @@ Before and after this file was written: `PASS: component-spec contract; 84 lines
 refreshed=none`, with the scope line "inventory provider=manual; schematic/placement binding not performed (84
 lines, 445 declared placements unverified); pin-asset check performed". The check does not read this paper.
 KiCad, ERC, DRC, regeneration and every stack study: NOT RUN (forbidden for this review).
+
+## Re-check of Revision 2: ONE REQUIRED FIX, then ADMIT TO OWNER without a further re-check
+
+2026-11-28. Revision 2 of `mc04-stack-alternatives-20261128.md`, SHA-256
+`d139e254b8cbd27dba446639c5503d9f1b3a2d892a644071388665d551607c50` (verified, uncommitted), at head `bb5802c1`.
+That commit adds this review file only, so every reading taken at `3eb2c97f` still holds. Same limits as the
+first pass: read-only except this file, and no run of any kind.
+
+### All eight required texts landed and close their findings
+
+| Finding | Where it landed | Closed |
+| --- | --- | --- |
+| 1 | Section 1, "Which ICs it would plausibly free"; side-by-side "Evidence for that"; comparison item 3 body | Yes in section 1 and the table; the heading of item 3 still contradicts it (fix below) |
+| 2 | "The blocking links" bullet; "six" and "56" throughout. No "six or seven", "55 or 56" or "seven" remains | Yes |
+| 3 | Section 3, "Which ICs"; "Not established", second bullet | Yes |
+| 4 | Section 4, "On record" and "Which ICs"; comparison item 2; side-by-side "Physical change"; title | Yes |
+| 5 | Row renamed; section 4 effort and cost; E20 sentence; options 1 to 3 and the reason | Yes |
+| 6 | "The alternatives on record", first paragraph | Yes |
+| 7 | Same section, second paragraph | Yes |
+| 8 | "Set aside", bullet 7; table row 7 | Yes |
+
+All eight advisories were taken as well, and each reads correctly where it was placed.
+
+### "Why these four" is accurate
+
+Owner item 1 of c1 lists the custom flex, the rigid headers and the harnesses, so "DS-60 promised three" is
+right, and options 2 and 3 are two of them. The reason given for folding the flex into option 1 matches section
+2 (a field place must exist; L08's class distances are untouched). The partition change is described as
+uncosted with the owner free to ask, as "Set aside" says. Keeping option 4 is sound: without it the card would
+have no way to stay with the present links.
+
+### The softened rigid-stack sentence and the "Plausibly frees" cell are sound
+
+"No flat link would stand on K, so no link rectangle would lie on any of the five (estimate). The stackers' own
+footprints are another matter" claims only the direct cover, which is all the record supports. The cell for
+alternative 1, "takes the direct cover off all five; room on K's front face untested (estimate)", agrees with
+section 1.
+
+### The options table and the DS-223 text are inside the limits and match the paper
+
+Recomputed in UTF-8: labels 39, 24, 32 and 33; consequences 197, 189, 179 and 177; reason 183. All match the
+paper's own line and the limits of 40, 200 and 200. DS-223 is still free (the last row is DS-222). Its text
+names six links, the flex as a second arm, what DS-60 promised and that nothing is adopted, and its Basis cell
+cites this review. Nothing in it is called validated and it admits no study.
+
+### One new defect: the heading of comparison item 3 undoes finding 1
+
+Item 3 of "What the comparison shows" is still headed "The front-face connector is the one change aimed at the
+cause", and its body now says "untested" twice. Section 1 says the change "removes the direct cover and nothing
+more". An owner who reads only the numbered list gets the stronger claim.
+
+1. **REQUIRED.** Replace item 3 of "What the comparison shows" with:
+
+   > 3. **The front-face connector is the one change aimed at the direct cover.** Six links have a rear
+   >    rectangle on one of the five ICs. It would take those off the ICs and keep the rest. Whether the fields
+   >    find room on the front face is untested, and S12's binding causes may meet it there. Its known
+   >    weakness, a latch closed unseen, is an assembly risk the owner would have to accept.
+
+No other defect was found. Section 1's "3 to 5 cycles to a gate reading" and the table's renamed row say the
+same thing in two wordings; that is tolerable.
+
+### `pnpm circuit:check` passes before and after the re-check
+
+`PASS: component-spec contract; 84 lines; offline=True; refreshed=none`, with the same scope line as before
+(schematic/placement binding not performed; 445 declared placements unverified). KiCad, ERC, DRC, regeneration
+and every stack study: NOT RUN (forbidden for this review).
