@@ -1,0 +1,98 @@
+{
+ "status": "CANDIDATE, unvalidated draft; not adopted; #318 stays HOLD",
+ "brief": {
+  "path": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-k-replace-brief-20261129.md",
+  "sha256": "bccec07a42b70fc103bf9c0d89625df6521ecf1751f873eb76cd642407af1a1b",
+  "decision": "DS-242"
+ },
+ "stop": null,
+ "placed": {
+  "parts": 3669,
+  "of": 3669,
+  "dropped_headers": 196,
+  "dropped_K_SERVICE_holes": 196,
+  "unlocked": 11,
+  "parts_outside_their_area": 186,
+  "kept_round": 1
+ },
+ "checks": {
+  "C1": "met",
+  "C2": "met (0 courtyards_overlap, native DRC KiCad 10.0.6)",
+  "C3": "met (16 load-wire terminals at own POWER posts by design; 3 parts in the ASSUMED 10 mm K-connector strip listed)",
+  "C4": "met (partition parity, 0 differences over 12598 pads; only the 196 headers differ)",
+  "C5": "met (byte-equal before and after)",
+  "C6": {
+   "M1": "513/629 met; 116 unmet, median 5.06 mm, max 7.75 mm (today 628)",
+   "M2": "564/988 met; 424 unmet, median 6.7 mm, p90 14.6 mm, max 121.9 mm (today 19)"
+  },
+  "C7_ratsnest_mm": {
+   "before": {
+    "signals_mm": 73800.1,
+    "AGND_mm": 7191.4,
+    "rails_mm": {
+     "+12V": 3629.3,
+     "-12V": 2722.9,
+     "+5V": 2925.4
+    },
+    "signal_nets": 2954
+   },
+   "after": {
+    "signals_mm": 74719.2,
+    "AGND_mm": 7440.8,
+    "rails_mm": {
+     "+12V": 3738.7,
+     "-12V": 2973.4,
+     "+5V": 3206.7
+    },
+    "signal_nets": 2954
+   }
+  },
+  "C8": "compromises listed in results/metrics.json, results/placement-plan.json, link-resite.json and area-plan.json"
+ },
+ "pose_verify": {
+  "pads_compared": 12598,
+  "worst_mm": 0.0,
+  "mismatches": 0,
+  "pass": true
+ },
+ "compromises": [
+  "12 functions (94 blocks, 1402 parts) moved rear to front under Ruling 7; fill F 0.796, B 0.811 (about 80 %)",
+  "function channel 2 mm instead of 5 mm",
+  "rail-protection reserve kept on record at [180,220,256,290] (no free 76 x 70 site beside the cut-out)",
+  "all four JL links re-sited by fallback (b); L06 (a) rejected because the K end collides with H7-X; members past class distance L05 4, L06 1, L07 2 of 4, L08 0",
+  "SLV-U1 moved 55.11 mm; K-SUP-1 moved 90 mm",
+  "186 parts outside their function area; rounds 2-3 gave no gain",
+  "M1/M2 unmet as listed",
+  "W1 PRE_GAIN_SUM C_est 44.95 pF vs C_paper 11.2 pF; 8 nets over C_lim 2.0 pF (already over on paper, lower now)",
+  "R_W/C_W/R_FAIL/R_ISO mostly over 5 mm from their pins"
+ ],
+ "pd20": {
+  "nearest_ds97_package_mm": 15.17,
+  "ref": "U2201",
+  "nearest_protected_net_pad_mm": 41.29,
+  "goal_mm": 15.0
+ },
+ "area_plan_edits": 1,
+ "pictures": [
+  "pictures/k-candidate-front.png",
+  "pictures/k-candidate-rear.png",
+  "pictures/k-candidate-3d-top.png",
+  "pictures/k-candidate-3d-bottom.png"
+ ],
+ "not_run": [
+  "routing",
+  "ERC",
+  "connected-copper evidence",
+  "link-gate latch-reach verdicts against new K neighbours",
+  "electrical check of re-sited links",
+  "JL rear-face parts under the proposed front link connectors",
+  "front boards displaced parts",
+  "brief check 5 as a whole",
+  "PD20 physical fit, legs, plug, wires, heat and noise",
+  "PD20 requirements P1-P5 (no PD20 change exists)",
+  "K power connector (NOT SELECTED, #57)",
+  "JL carrier on the wall",
+  "native DRC schematic-parity section (parity checked as C4 against the exported netlist)",
+  "adoption"
+ ]
+}

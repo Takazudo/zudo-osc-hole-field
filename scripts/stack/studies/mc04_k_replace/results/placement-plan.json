@@ -1,0 +1,12749 @@
+{
+ "status": "CANDIDATE area plan, drafted by k_rows.py; executor edits recorded in \"edits\"; unvalidated draft",
+ "frame": "panel mm (board = panel + (100, 50))",
+ "b20_to_panel": {
+  "transform": "X = x_B20 + 1, Y = 93 - y_B20 (B20 seen from its back, mirrored in y; USB edge at the left wall)",
+  "B20_outline_panel": [
+   1,
+   8,
+   111,
+   93
+  ],
+  "envelope_with_leg_bases_panel": [
+   -2,
+   5,
+   114,
+   96
+  ],
+  "usb_opening_panel": [
+   0.5,
+   67.49
+  ],
+  "J6_origin_panel": [
+   8.0,
+   45.0
+  ],
+  "J7_origin_panel": [
+   8.0,
+   32.0
+  ],
+  "note": "J6/J7 wire entries face the left wall today (conflict 2, requirement P1)"
+ },
+ "cut_out": [
+  4.0,
+  8.0,
+  116.0,
+  98.0
+ ],
+ "outline": [
+  [
+   116,
+   8
+  ],
+  [
+   314,
+   8
+  ],
+  [
+   314,
+   246
+  ],
+  [
+   258,
+   246
+  ],
+  [
+   258,
+   292
+  ],
+  [
+   4,
+   292
+  ],
+  [
+   4,
+   98
+  ],
+  [
+   116,
+   98
+  ]
+ ],
+ "parameters": {
+  "clearance_mm": 0.35,
+  "edge_margin_mm": 0.3,
+  "routing_allowance": 1.6,
+  "row_channel_mm": 2.0,
+  "function_channel_mm": 2.0,
+  "k_connector_strip_mm": 10.0,
+  "pd20_goal_mm": 15.0
+ },
+ "reservation_area": {
+  "F": {
+   "outline_mm2": 75057.5,
+   "reserved_inside_mm2": 2792.3,
+   "free_mm2": 72104.0
+  },
+  "B": {
+   "outline_mm2": 75057.5,
+   "reserved_inside_mm2": 18642.4,
+   "free_mm2": 52571.2
+  }
+ },
+ "sizing": {
+  "moved_functions": {
+   "from": "B",
+   "to": "F",
+   "functions": [
+    "A01",
+    "A06",
+    "E2",
+    "A05",
+    "O1",
+    "E3",
+    "F1",
+    "E6",
+    "A03",
+    "A04",
+    "M4B",
+    "A02"
+   ]
+  },
+  "F": {
+   "need_mm2": 57426.3,
+   "free_mm2": 72104.0,
+   "fill": 0.796
+  },
+  "B": {
+   "need_mm2": 42614.2,
+   "free_mm2": 52571.2,
+   "fill": 0.811
+  }
+ },
+ "rail_protection_reserve": {
+  "id": "future-rail-and-octave-protection",
+  "rect": [
+   180,
+   220,
+   256,
+   290
+  ],
+  "moved": false,
+  "note": "no free 76 x 70 site beside the cut-out; kept on record"
+ },
+ "functions": [
+  {
+   "function": "A01",
+   "face": "F",
+   "rect": [
+    118.3,
+    143.2,
+    144.6,
+    173.9
+   ],
+   "need_mm2": 674.2,
+   "target": [
+    161.5,
+    116.5
+   ],
+   "free_mm2": 740.0,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "A02",
+   "face": "F",
+   "rect": [
+    146.6,
+    143.2,
+    171.6,
+    173.9
+   ],
+   "need_mm2": 674.2,
+   "target": [
+    209.0,
+    150.0
+   ],
+   "free_mm2": 754.6,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "A03",
+   "face": "F",
+   "rect": [
+    303.8,
+    9.0,
+    313.0,
+    86.6
+   ],
+   "need_mm2": 674.2,
+   "target": [
+    297.8,
+    86.2
+   ],
+   "free_mm2": 704.0,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "A04",
+   "face": "F",
+   "rect": [
+    249.4,
+    241.5,
+    313.0,
+    291.0
+   ],
+   "need_mm2": 589.5,
+   "target": [
+    281.8,
+    235.9
+   ],
+   "free_mm2": 624.0,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "A05",
+   "face": "F",
+   "rect": [
+    303.2,
+    88.6,
+    313.0,
+    161.8
+   ],
+   "need_mm2": 674.2,
+   "target": [
+    292.9,
+    103.6
+   ],
+   "free_mm2": 715.4,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "A06",
+   "face": "F",
+   "rect": [
+    265.5,
+    163.8,
+    313.0,
+    179.1
+   ],
+   "need_mm2": 674.2,
+   "target": [
+    299.3,
+    159.4
+   ],
+   "free_mm2": 726.0,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "E1",
+   "face": "B",
+   "rect": [
+    246.8,
+    11.5,
+    313.0,
+    96.5
+   ],
+   "need_mm2": 4164.9,
+   "target": [
+    199.6,
+    86.1
+   ],
+   "free_mm2": 4897.5,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "E1",
+   "face": "F",
+   "rect": [
+    118.3,
+    22.1,
+    171.6,
+    104.2
+   ],
+   "need_mm2": 3437.5,
+   "target": [
+    199.9,
+    81.9
+   ],
+   "free_mm2": 4066.6,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "E2",
+   "face": "B",
+   "rect": [
+    266.3,
+    245.7,
+    313.0,
+    245.8
+   ],
+   "need_mm2": 39.2,
+   "target": [
+    263.0,
+    243.3
+   ],
+   "free_mm2": 9.3,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "E2",
+   "face": "F",
+   "rect": [
+    173.6,
+    163.8,
+    247.4,
+    291.0
+   ],
+   "need_mm2": 7478.4,
+   "target": [
+    218.8,
+    242.6
+   ],
+   "free_mm2": 9044.0,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "E3",
+   "face": "B",
+   "rect": [
+    246.8,
+    9.0,
+    309.8,
+    9.5
+   ],
+   "need_mm2": 117.6,
+   "target": [
+    263.2,
+    58.5
+   ],
+   "free_mm2": 31.5,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "E3",
+   "face": "F",
+   "rect": [
+    173.6,
+    9.0,
+    301.8,
+    86.6
+   ],
+   "need_mm2": 8085.0,
+   "target": [
+    265.8,
+    54.4
+   ],
+   "free_mm2": 9777.4,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "E4",
+   "face": "B",
+   "rect": [
+    218.0,
+    118.4,
+    313.0,
+    187.5
+   ],
+   "need_mm2": 4390.6,
+   "target": [
+    276.9,
+    197.8
+   ],
+   "free_mm2": 5133.8,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "E4",
+   "face": "F",
+   "rect": [
+    249.4,
+    181.1,
+    313.0,
+    239.5
+   ],
+   "need_mm2": 3084.7,
+   "target": [
+    270.7,
+    198.3
+   ],
+   "free_mm2": 3655.4,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "E5",
+   "face": "B",
+   "rect": [
+    171.3,
+    37.5,
+    244.8,
+    116.4
+   ],
+   "need_mm2": 4300.1,
+   "target": [
+    181.2,
+    153.7
+   ],
+   "free_mm2": 5038.7,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "E5",
+   "face": "F",
+   "rect": [
+    89.2,
+    175.9,
+    171.6,
+    223.2
+   ],
+   "need_mm2": 3175.1,
+   "target": [
+    178.4,
+    155.8
+   ],
+   "free_mm2": 3770.0,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "E6",
+   "face": "B",
+   "rect": [
+    304.9,
+    98.5,
+    313.0,
+    116.4
+   ],
+   "need_mm2": 156.9,
+   "target": [
+    274.9,
+    103.2
+   ],
+   "free_mm2": 146.8,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "E6",
+   "face": "F",
+   "rect": [
+    173.6,
+    88.6,
+    301.2,
+    161.8
+   ],
+   "need_mm2": 7445.5,
+   "target": [
+    277.8,
+    121.7
+   ],
+   "free_mm2": 9001.2,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "F1",
+   "face": "B",
+   "rect": [
+    5.0,
+    143.3,
+    19.8,
+    159.3
+   ],
+   "need_mm2": 235.3,
+   "target": [
+    53.4,
+    118.1
+   ],
+   "free_mm2": 233.8,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "F1",
+   "face": "F",
+   "rect": [
+    5.0,
+    118.7,
+    107.4,
+    173.9
+   ],
+   "need_mm2": 4456.5,
+   "target": [
+    57.0,
+    112.6
+   ],
+   "free_mm2": 5315.9,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "F2",
+   "face": "B",
+   "rect": [
+    5.0,
+    99.0,
+    129.7,
+    141.3
+   ],
+   "need_mm2": 2915.6,
+   "target": [
+    91.6,
+    80.5
+   ],
+   "free_mm2": 2663.1,
+   "source": "area-plan.json",
+   "edited": "hand-set: the draft rectangle ran over the PD20 cut-out (x 4-116, y 8-98), where nothing can be placed; the area now starts at y 99, below the cut-out and clear of its 0.30 mm edge margin, and keeps the draft width",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "F2",
+   "face": "F",
+   "rect": [
+    5.0,
+    98.3,
+    104.3,
+    116.7
+   ],
+   "need_mm2": 1326.0,
+   "target": [
+    86.9,
+    74.1
+   ],
+   "free_mm2": 1524.8,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "F3",
+   "face": "B",
+   "rect": [
+    94.7,
+    173.6,
+    169.3,
+    240.2
+   ],
+   "need_mm2": 3278.1,
+   "target": [
+    120.3,
+    194.3
+   ],
+   "free_mm2": 3816.0,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "F3",
+   "face": "F",
+   "rect": [
+    88.8,
+    225.2,
+    128.7,
+    247.5
+   ],
+   "need_mm2": 811.0,
+   "target": [
+    127.8,
+    192.0
+   ],
+   "free_mm2": 895.8,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "H1",
+   "face": "B",
+   "rect": [
+    171.3,
+    9.0,
+    244.8,
+    35.5
+   ],
+   "need_mm2": 1480.3,
+   "target": [
+    146.1,
+    77.0
+   ],
+   "free_mm2": 1668.5,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "H1",
+   "face": "F",
+   "rect": [
+    118.3,
+    9.0,
+    171.6,
+    20.1
+   ],
+   "need_mm2": 562.6,
+   "target": [
+    140.8,
+    76.1
+   ],
+   "free_mm2": 591.6,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "H2",
+   "face": "B",
+   "rect": [
+    131.7,
+    9.0,
+    169.3,
+    71.9
+   ],
+   "need_mm2": 1351.0,
+   "target": [
+    133.5,
+    114.7
+   ],
+   "free_mm2": 1515.1,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "H2",
+   "face": "F",
+   "rect": [
+    118.3,
+    106.2,
+    139.7,
+    141.2
+   ],
+   "need_mm2": 691.8,
+   "target": [
+    129.5,
+    110.6
+   ],
+   "free_mm2": 749.0,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "M4A",
+   "face": "B",
+   "rect": [
+    171.3,
+    118.4,
+    216.0,
+    187.5
+   ],
+   "need_mm2": 1996.9,
+   "target": [
+    230.2,
+    161.8
+   ],
+   "free_mm2": 2264.8,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "M4A",
+   "face": "F",
+   "rect": [
+    141.7,
+    106.2,
+    171.6,
+    141.2
+   ],
+   "need_mm2": 914.5,
+   "target": [
+    196.5,
+    84.0
+   ],
+   "free_mm2": 1015.4,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "M4B",
+   "face": "B",
+   "rect": [
+    266.3,
+    189.5,
+    313.0,
+    188.5
+   ],
+   "need_mm2": 39.2,
+   "target": [
+    204.6,
+    203.0
+   ],
+   "free_mm2": 0.0,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "M4B",
+   "face": "F",
+   "rect": [
+    130.7,
+    225.2,
+    171.6,
+    291.0
+   ],
+   "need_mm2": 2269.5,
+   "target": [
+    211.4,
+    190.9
+   ],
+   "free_mm2": 2666.6,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "M5A",
+   "face": "B",
+   "rect": [
+    131.7,
+    73.9,
+    169.3,
+    123.7
+   ],
+   "need_mm2": 1414.7,
+   "target": [
+    98.7,
+    128.3
+   ],
+   "free_mm2": 1613.4,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "M5A",
+   "face": "F",
+   "rect": [
+    106.3,
+    98.3,
+    116.3,
+    116.7
+   ],
+   "need_mm2": 218.4,
+   "target": [
+    92.1,
+    108.8
+   ],
+   "free_mm2": 156.0,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "M5B",
+   "face": "B",
+   "rect": [
+    131.7,
+    125.7,
+    169.3,
+    169.6
+   ],
+   "need_mm2": 1269.1,
+   "target": [
+    120.2,
+    146.9
+   ],
+   "free_mm2": 1421.1,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "M5B",
+   "face": "F",
+   "rect": [
+    109.4,
+    118.7,
+    116.3,
+    173.9
+   ],
+   "need_mm2": 364.0,
+   "target": [
+    120.3,
+    142.7
+   ],
+   "free_mm2": 348.8,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "N1",
+   "face": "B",
+   "rect": [
+    246.8,
+    98.5,
+    302.9,
+    116.4
+   ],
+   "need_mm2": 936.3,
+   "target": [
+    219.4,
+    124.3
+   ],
+   "free_mm2": 1004.2,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "N1",
+   "face": "F",
+   "rect": [
+    249.4,
+    163.8,
+    263.5,
+    179.1
+   ],
+   "need_mm2": 217.9,
+   "target": [
+    221.4,
+    129.4
+   ],
+   "free_mm2": 215.0,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O1",
+   "face": "B",
+   "rect": [
+    5.0,
+    161.3,
+    19.8,
+    171.6
+   ],
+   "need_mm2": 156.9,
+   "target": [
+    23.9,
+    164.6
+   ],
+   "free_mm2": 147.4,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O1",
+   "face": "F",
+   "rect": [
+    5.0,
+    175.9,
+    64.5,
+    246.1
+   ],
+   "need_mm2": 3367.9,
+   "target": [
+    31.5,
+    172.0
+   ],
+   "free_mm2": 3973.2,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O2",
+   "face": "B",
+   "rect": [
+    21.8,
+    143.3,
+    129.7,
+    171.6
+   ],
+   "need_mm2": 2296.4,
+   "target": [
+    79.5,
+    161.9
+   ],
+   "free_mm2": 2586.5,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O2",
+   "face": "F",
+   "rect": [
+    66.5,
+    175.9,
+    86.8,
+    246.1
+   ],
+   "need_mm2": 1228.4,
+   "target": [
+    73.7,
+    161.2
+   ],
+   "free_mm2": 1362.3,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O3",
+   "face": "B",
+   "rect": [
+    5.0,
+    236.7,
+    92.7,
+    291.0
+   ],
+   "need_mm2": 2772.7,
+   "target": [
+    32.6,
+    241.2
+   ],
+   "free_mm2": 3236.6,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O3",
+   "face": "F",
+   "rect": [
+    5.0,
+    248.1,
+    24.6,
+    291.0
+   ],
+   "need_mm2": 752.1,
+   "target": [
+    29.7,
+    253.2
+   ],
+   "free_mm2": 830.9,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O4",
+   "face": "B",
+   "rect": [
+    10.5,
+    173.6,
+    92.7,
+    234.7
+   ],
+   "need_mm2": 2693.1,
+   "target": [
+    67.0,
+    210.3
+   ],
+   "free_mm2": 3087.0,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O4",
+   "face": "F",
+   "rect": [
+    26.6,
+    248.1,
+    52.5,
+    291.0
+   ],
+   "need_mm2": 984.2,
+   "target": [
+    59.0,
+    198.6
+   ],
+   "free_mm2": 1102.2,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O5",
+   "face": "B",
+   "rect": [
+    94.7,
+    242.2,
+    169.3,
+    291.0
+   ],
+   "need_mm2": 2323.2,
+   "target": [
+    100.2,
+    240.3
+   ],
+   "free_mm2": 2696.3,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O5",
+   "face": "F",
+   "rect": [
+    54.5,
+    248.1,
+    86.8,
+    291.0
+   ],
+   "need_mm2": 1201.5,
+   "target": [
+    98.8,
+    249.5
+   ],
+   "free_mm2": 1368.2,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "OCTAVE_REF",
+   "face": "B",
+   "rect": [
+    5.0,
+    173.6,
+    8.5,
+    234.7
+   ],
+   "need_mm2": 230.6,
+   "target": [
+    36.2,
+    206.4
+   ],
+   "free_mm2": 185.9,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "POWER",
+   "face": "B",
+   "rect": [
+    131.7,
+    171.6,
+    169.3,
+    171.6
+   ],
+   "need_mm2": 49.6,
+   "target": [
+    134.5,
+    156.8
+   ],
+   "free_mm2": 2.9,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "POWER",
+   "face": "F",
+   "rect": [
+    88.8,
+    175.9,
+    87.2,
+    223.2
+   ],
+   "need_mm2": 22.9,
+   "target": [
+    161.2,
+    178.7
+   ],
+   "free_mm2": 0.0,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "W1",
+   "face": "B",
+   "rect": [
+    266.3,
+    190.5,
+    313.0,
+    243.7
+   ],
+   "need_mm2": 1776.6,
+   "target": [
+    167.2,
+    210.1
+   ],
+   "free_mm2": 2027.6,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "W1",
+   "face": "F",
+   "rect": [
+    88.8,
+    249.5,
+    128.7,
+    275.5
+   ],
+   "need_mm2": 890.4,
+   "target": [
+    172.7,
+    211.5
+   ],
+   "free_mm2": 994.8,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "W2",
+   "face": "B",
+   "rect": [
+    171.3,
+    189.5,
+    264.3,
+    291.0
+   ],
+   "need_mm2": 2229.2,
+   "target": [
+    148.0,
+    257.1
+   ],
+   "free_mm2": 2494.5,
+   "source": "area-plan.json",
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "W2",
+   "face": "F",
+   "rect": [
+    88.8,
+    277.5,
+    128.7,
+    291.0
+   ],
+   "need_mm2": 480.1,
+   "target": [
+    150.5,
+    251.8
+   ],
+   "free_mm2": 516.2,
+   "source": "area-plan.json",
+   "rows": "columns (nearest slot long side along y)"
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "parts_outside_their_area": 186,
+   "functions_with_parts_outside": [
+    {
+     "function": "A01",
+     "face": "F",
+     "parts": 1
+    },
+    {
+     "function": "A02",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "A03",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "A04",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "A05",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "A06",
+     "face": "F",
+     "parts": 1
+    },
+    {
+     "function": "E1",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "E1",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "E2",
+     "face": "B",
+     "parts": 1
+    },
+    {
+     "function": "E2",
+     "face": "F",
+     "parts": 7
+    },
+    {
+     "function": "E3",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "E3",
+     "face": "F",
+     "parts": 5
+    },
+    {
+     "function": "E4",
+     "face": "B",
+     "parts": 14
+    },
+    {
+     "function": "E4",
+     "face": "F",
+     "parts": 4
+    },
+    {
+     "function": "E5",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "E5",
+     "face": "F",
+     "parts": 4
+    },
+    {
+     "function": "E6",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "E6",
+     "face": "F",
+     "parts": 5
+    },
+    {
+     "function": "F1",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "F1",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "F2",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "F2",
+     "face": "F",
+     "parts": 5
+    },
+    {
+     "function": "F3",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "F3",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "H1",
+     "face": "B",
+     "parts": 2
+    },
+    {
+     "function": "H1",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "H2",
+     "face": "B",
+     "parts": 5
+    },
+    {
+     "function": "H2",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "M4A",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "M4A",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "M4B",
+     "face": "B",
+     "parts": 1
+    },
+    {
+     "function": "M4B",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "M5A",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "M5A",
+     "face": "F",
+     "parts": 1
+    },
+    {
+     "function": "M5B",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "M5B",
+     "face": "F",
+     "parts": 1
+    },
+    {
+     "function": "N1",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "N1",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "O1",
+     "face": "F",
+     "parts": 5
+    },
+    {
+     "function": "O2",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "O2",
+     "face": "F",
+     "parts": 4
+    },
+    {
+     "function": "O3",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "O3",
+     "face": "F",
+     "parts": 1
+    },
+    {
+     "function": "O4",
+     "face": "B",
+     "parts": 5
+    },
+    {
+     "function": "O4",
+     "face": "F",
+     "parts": 5
+    },
+    {
+     "function": "O5",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "O5",
+     "face": "F",
+     "parts": 4
+    },
+    {
+     "function": "OCTAVE_REF",
+     "face": "B",
+     "parts": 2
+    },
+    {
+     "function": "POWER",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "POWER",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "W1",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "W1",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "W2",
+     "face": "B",
+     "parts": 11
+    },
+    {
+     "function": "W2",
+     "face": "F",
+     "parts": 1
+    }
+   ],
+   "unplaced": 0
+  },
+  {
+   "round": 2,
+   "parts_outside_their_area": 186,
+   "functions_with_parts_outside": [
+    {
+     "function": "A01",
+     "face": "F",
+     "parts": 1
+    },
+    {
+     "function": "A02",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "A03",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "A04",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "A05",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "A06",
+     "face": "F",
+     "parts": 1
+    },
+    {
+     "function": "E1",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "E1",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "E2",
+     "face": "B",
+     "parts": 1
+    },
+    {
+     "function": "E2",
+     "face": "F",
+     "parts": 7
+    },
+    {
+     "function": "E3",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "E3",
+     "face": "F",
+     "parts": 5
+    },
+    {
+     "function": "E4",
+     "face": "B",
+     "parts": 14
+    },
+    {
+     "function": "E4",
+     "face": "F",
+     "parts": 4
+    },
+    {
+     "function": "E5",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "E5",
+     "face": "F",
+     "parts": 4
+    },
+    {
+     "function": "E6",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "E6",
+     "face": "F",
+     "parts": 5
+    },
+    {
+     "function": "F1",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "F1",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "F2",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "F2",
+     "face": "F",
+     "parts": 5
+    },
+    {
+     "function": "F3",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "F3",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "H1",
+     "face": "B",
+     "parts": 2
+    },
+    {
+     "function": "H1",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "H2",
+     "face": "B",
+     "parts": 5
+    },
+    {
+     "function": "H2",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "M4A",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "M4A",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "M4B",
+     "face": "B",
+     "parts": 1
+    },
+    {
+     "function": "M4B",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "M5A",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "M5A",
+     "face": "F",
+     "parts": 1
+    },
+    {
+     "function": "M5B",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "M5B",
+     "face": "F",
+     "parts": 1
+    },
+    {
+     "function": "N1",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "N1",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "O1",
+     "face": "F",
+     "parts": 5
+    },
+    {
+     "function": "O2",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "O2",
+     "face": "F",
+     "parts": 4
+    },
+    {
+     "function": "O3",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "O3",
+     "face": "F",
+     "parts": 1
+    },
+    {
+     "function": "O4",
+     "face": "B",
+     "parts": 5
+    },
+    {
+     "function": "O4",
+     "face": "F",
+     "parts": 5
+    },
+    {
+     "function": "O5",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "O5",
+     "face": "F",
+     "parts": 4
+    },
+    {
+     "function": "OCTAVE_REF",
+     "face": "B",
+     "parts": 2
+    },
+    {
+     "function": "POWER",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "POWER",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "W1",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "W1",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "W2",
+     "face": "B",
+     "parts": 11
+    },
+    {
+     "function": "W2",
+     "face": "F",
+     "parts": 1
+    }
+   ],
+   "unplaced": 0
+  },
+  {
+   "round": 3,
+   "parts_outside_their_area": 186,
+   "functions_with_parts_outside": [
+    {
+     "function": "A01",
+     "face": "F",
+     "parts": 1
+    },
+    {
+     "function": "A02",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "A03",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "A04",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "A05",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "A06",
+     "face": "F",
+     "parts": 1
+    },
+    {
+     "function": "E1",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "E1",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "E2",
+     "face": "B",
+     "parts": 1
+    },
+    {
+     "function": "E2",
+     "face": "F",
+     "parts": 7
+    },
+    {
+     "function": "E3",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "E3",
+     "face": "F",
+     "parts": 5
+    },
+    {
+     "function": "E4",
+     "face": "B",
+     "parts": 14
+    },
+    {
+     "function": "E4",
+     "face": "F",
+     "parts": 4
+    },
+    {
+     "function": "E5",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "E5",
+     "face": "F",
+     "parts": 4
+    },
+    {
+     "function": "E6",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "E6",
+     "face": "F",
+     "parts": 5
+    },
+    {
+     "function": "F1",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "F1",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "F2",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "F2",
+     "face": "F",
+     "parts": 5
+    },
+    {
+     "function": "F3",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "F3",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "H1",
+     "face": "B",
+     "parts": 2
+    },
+    {
+     "function": "H1",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "H2",
+     "face": "B",
+     "parts": 5
+    },
+    {
+     "function": "H2",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "M4A",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "M4A",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "M4B",
+     "face": "B",
+     "parts": 1
+    },
+    {
+     "function": "M4B",
+     "face": "F",
+     "parts": 3
+    },
+    {
+     "function": "M5A",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "M5A",
+     "face": "F",
+     "parts": 1
+    },
+    {
+     "function": "M5B",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "M5B",
+     "face": "F",
+     "parts": 1
+    },
+    {
+     "function": "N1",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "N1",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "O1",
+     "face": "F",
+     "parts": 5
+    },
+    {
+     "function": "O2",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "O2",
+     "face": "F",
+     "parts": 4
+    },
+    {
+     "function": "O3",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "O3",
+     "face": "F",
+     "parts": 1
+    },
+    {
+     "function": "O4",
+     "face": "B",
+     "parts": 5
+    },
+    {
+     "function": "O4",
+     "face": "F",
+     "parts": 5
+    },
+    {
+     "function": "O5",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "O5",
+     "face": "F",
+     "parts": 4
+    },
+    {
+     "function": "OCTAVE_REF",
+     "face": "B",
+     "parts": 2
+    },
+    {
+     "function": "POWER",
+     "face": "B",
+     "parts": 4
+    },
+    {
+     "function": "POWER",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "W1",
+     "face": "B",
+     "parts": 3
+    },
+    {
+     "function": "W1",
+     "face": "F",
+     "parts": 2
+    },
+    {
+     "function": "W2",
+     "face": "B",
+     "parts": 11
+    },
+    {
+     "function": "W2",
+     "face": "F",
+     "parts": 1
+    }
+   ],
+   "unplaced": 0
+  },
+  {
+   "kept_round": 1,
+   "rule": "the round with the fewest unplaced parts, then the fewest parts outside their area"
+  }
+ ],
+ "outside_their_area": [
+  {
+   "ref": "C113",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "C1452",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "C2316",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "C301",
+   "how": "loose parts row, outside its area"
+  },
+  {
+   "ref": "C305",
+   "how": "loose parts row, outside its area"
+  },
+  {
+   "ref": "C306",
+   "how": "loose parts row, outside its area"
+  },
+  {
+   "ref": "C4114",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "C4251",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "C4414",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "C4614",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "C5111",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "C5112",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "C5113",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "C5114",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "C5115",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "C5116",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "C5117",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "C7203",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "C7507",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "C8214",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "C8415",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "R301",
+   "how": "loose parts row, outside its area"
+  },
+  {
+   "ref": "R7214",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "RV2107",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RV2110",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RV2111",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RV2113",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RV4206",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RV4302",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RV4306",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RV4308",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RV4508",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RV4602",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RV4603",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RV4607",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RV4608",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RV5204",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RV6101",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "RV6102",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RV6103",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "RV8308",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RV8407",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RVO1211",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RVO1311",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RVO1406",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RVO1409",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RVO1506",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RVO1507",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "RVO1509",
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "ref": "TP301",
+   "how": "loose parts row, outside its area"
+  },
+  {
+   "ref": "TP304",
+   "how": "loose parts row, outside its area"
+  },
+  {
+   "ref": "U103",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U107",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1111",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1112",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1113",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1114",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1115",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U114",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U119",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1205",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1206",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1210",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1211",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1212",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1213",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1215",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1313",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1314",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1315",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1409",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1410",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1411",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1412",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1413",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1414",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1415",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1507",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1511",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1512",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1514",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1515",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1601",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U1603",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U211",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U2115",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U2116",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U2119",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U213",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U214",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U216",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U217",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U218",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U219",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U2201",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U2206",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U2207",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U2210",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U2212",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U2215",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U2216",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U2218",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U2309",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U2313",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U2314",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U2315",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U2316",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4139",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4140",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4141",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4143",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4144",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4145",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4239",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4240",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4241",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4243",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4244",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4245",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4343",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4344",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4345",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4347",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4348",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4424",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4425",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4426",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4427",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4428",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4429",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4430",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4433",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4435",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4437",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4438",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4439",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4440",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4441",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4443",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4444",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4445",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4539",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4540",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4541",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4543",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4544",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4545",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4641",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4643",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4644",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U4645",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U5107",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U5108",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U5109",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U5110",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U5111",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U5207",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U5209",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U5210",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U5211",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U6101",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U6104",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U7105",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U7205",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U7304",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U7305",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U7404",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U7405",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U7504",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U7505",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U7605",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U8107",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U8108",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U8110",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U8111",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U8208",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U8209",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U8210",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U8211",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U8308",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U8311",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U8312",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U8313",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U8318",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U8412",
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "ref": "U8413",
+   "how": "outside its area (nearest free spot)"
+  }
+ ],
+ "ownership_rule_counts": {
+  "1": 629,
+  "2": 932,
+  "3": 891,
+  "4": 501,
+  "5": 217,
+  "6": 68
+ },
+ "blocks": 518,
+ "single_part_blocks": 87,
+ "opa_follower_sections": 298,
+ "edits": [
+  {
+   "function": "F2",
+   "face": "B",
+   "rect": [
+    5.0,
+    99.0,
+    129.7,
+    141.3
+   ],
+   "edit": "hand-set: the draft rectangle ran over the PD20 cut-out (x 4-116, y 8-98), where nothing can be placed; the area now starts at y 99, below the cut-out and clear of its 0.30 mm edge margin, and keeps the draft width"
+  }
+ ],
+ "area_plan_file": "scripts/stack/studies/mc04_k_replace/area-plan.json",
+ "reservations": {
+  "F": [
+   [
+    "link slot",
+    "O-K-O1",
+    [
+     11.75,
+     192.25,
+     17.25,
+     193.75
+    ]
+   ],
+   [
+    "link slot",
+    "O-K-O3",
+    [
+     39.75,
+     182.25,
+     41.25,
+     187.75
+    ]
+   ],
+   [
+    "link slot",
+    "O-K-O5",
+    [
+     79.75,
+     190.25,
+     85.25,
+     191.75
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L01",
+    [
+     132.75,
+     31.25,
+     134.25,
+     52.75
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L02",
+    [
+     120.75,
+     69.25,
+     122.25,
+     90.75
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L03",
+    [
+     98.75,
+     101.25,
+     100.25,
+     122.75
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L04",
+    [
+     21.25,
+     109.25,
+     22.75,
+     130.75
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L05",
+    [
+     46.3,
+     109.7,
+     67.8,
+     111.2
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L06",
+    [
+     148.25,
+     27.25,
+     149.75,
+     48.75
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L07",
+    [
+     82.75,
+     102.25,
+     84.25,
+     123.75
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L08",
+    [
+     114.25,
+     99.25,
+     115.75,
+     120.75
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L09",
+    [
+     151.75,
+     115.25,
+     153.25,
+     136.75
+    ]
+   ],
+   [
+    "link slot",
+    "JR-K-JR-L01",
+    [
+     277.85,
+     28.45,
+     279.35,
+     49.95
+    ]
+   ],
+   [
+    "link slot",
+    "JR-K-JR-L02",
+    [
+     205.25,
+     23.65,
+     206.75,
+     45.15
+    ]
+   ],
+   [
+    "link slot",
+    "JR-K-JR-L03",
+    [
+     252.75,
+     69.25,
+     254.25,
+     90.75
+    ]
+   ],
+   [
+    "link slot",
+    "JR-K-JR-L04",
+    [
+     207.25,
+     69.25,
+     208.75,
+     90.75
+    ]
+   ],
+   [
+    "link slot",
+    "JR-K-JR-L05",
+    [
+     285.85,
+     122.45,
+     287.35,
+     143.95
+    ]
+   ],
+   [
+    "link slot",
+    "JR-K-JR-L06",
+    [
+     185.85,
+     128.45,
+     187.35,
+     149.95
+    ]
+   ],
+   [
+    "link slot",
+    "JR-K-JR-L07",
+    [
+     253.583,
+     127.917,
+     255.083,
+     149.417
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L01.01.01",
+    [
+     303.083,
+     202.542,
+     311.583,
+     204.042
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L01.01.02",
+    [
+     282.75,
+     183.25,
+     291.25,
+     184.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L01.02.01",
+    [
+     249.0,
+     212.688,
+     257.5,
+     214.188
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L02.01.01",
+    [
+     282.5,
+     218.938,
+     291.0,
+     220.438
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L03.01",
+    [
+     207.417,
+     191.583,
+     221.917,
+     193.083
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L03.02.01",
+    [
+     231.0,
+     212.125,
+     239.5,
+     213.625
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L04.01.01.01",
+    [
+     215.75,
+     255.25,
+     221.25,
+     256.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L04.01.01.02",
+    [
+     232.75,
+     255.25,
+     238.25,
+     256.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L04.01.02.01",
+    [
+     208.083,
+     239.583,
+     213.583,
+     241.083
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L04.02.01.01",
+    [
+     249.75,
+     255.25,
+     255.25,
+     256.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L04.02.01.02",
+    [
+     241.25,
+     267.75,
+     246.75,
+     269.25
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L05.01.01",
+    [
+     248.25,
+     199.0,
+     256.75,
+     200.5
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L06.01.01",
+    [
+     28.45,
+     239.05,
+     36.95,
+     240.55
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L06.01.02.01",
+    [
+     37.25,
+     274.75,
+     42.75,
+     276.25
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L06.02",
+    [
+     8.25,
+     226.25,
+     22.75,
+     227.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L06.03.01",
+    [
+     61.25,
+     241.25,
+     69.75,
+     242.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L07",
+    [
+     36.625,
+     213.188,
+     58.125,
+     214.688
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L08",
+    [
+     62.639,
+     212.856,
+     84.139,
+     214.356
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L10.01.01.01",
+    [
+     97.083,
+     284.083,
+     98.583,
+     289.583
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L10.01.02",
+    [
+     103.5,
+     255.75,
+     112.0,
+     257.25
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L10.02",
+    [
+     74.25,
+     240.25,
+     88.75,
+     241.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L11.01.01.01",
+    [
+     88.25,
+     197.75,
+     93.75,
+     199.25
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L11.01.01.02",
+    [
+     129.25,
+     188.25,
+     134.75,
+     189.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L11.01.02.01",
+    [
+     147.75,
+     188.25,
+     153.25,
+     189.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L12.01.01.02",
+    [
+     122.417,
+     220.25,
+     127.917,
+     221.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L12.01.02.02",
+    [
+     121.0,
+     254.75,
+     126.5,
+     256.25
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L12.02.01.01",
+    [
+     139.25,
+     235.5,
+     144.75,
+     237.0
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L12.02.01.02",
+    [
+     156.25,
+     236.25,
+     161.75,
+     237.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L13.01.01.01",
+    [
+     198.417,
+     196.667,
+     203.917,
+     198.167
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L13.01.01.02",
+    [
+     173.25,
+     195.5,
+     178.75,
+     197.0
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L13.01.02.01",
+    [
+     156.25,
+     192.25,
+     161.75,
+     193.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L14.01.01.02",
+    [
+     139.25,
+     276.25,
+     144.75,
+     277.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L14.01.02.01",
+    [
+     156.25,
+     278.25,
+     161.75,
+     279.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L14.01.02.02",
+    [
+     173.25,
+     270.25,
+     178.75,
+     271.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L14.02.01.02",
+    [
+     190.25,
+     270.75,
+     195.75,
+     272.25
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L15.01.01.01",
+    [
+     207.25,
+     267.583,
+     212.75,
+     269.083
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L15.01.01.02",
+    [
+     190.25,
+     240.25,
+     195.75,
+     241.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L15.01.02.01",
+    [
+     190.25,
+     226.25,
+     195.75,
+     227.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L15.01.02.02",
+    [
+     173.25,
+     230.75,
+     178.75,
+     232.25
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L15.02.01.01",
+    [
+     190.25,
+     212.25,
+     195.75,
+     213.75
+    ]
+   ],
+   [
+    "link slot",
+    "JL-P-K-JL-L01",
+    [
+     46.75,
+     127.25,
+     48.25,
+     148.75
+    ]
+   ],
+   [
+    "link slot",
+    "JL-P-K-P-L01.01.01.01",
+    [
+     54.25,
+     268.25,
+     59.75,
+     269.75
+    ]
+   ],
+   [
+    "link slot",
+    "JL-P-K-P-L01.01.01.02",
+    [
+     71.25,
+     274.75,
+     76.75,
+     276.25
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JL-+12V",
+    [
+     35.95,
+     155.95,
+     44.05,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JL--12V",
+    [
+     52.95,
+     155.95,
+     61.05,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JL-+5V",
+    [
+     69.95,
+     155.95,
+     78.05,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JL-AGND1",
+    [
+     86.95,
+     155.95,
+     95.05,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JL-AGND2",
+    [
+     103.95,
+     155.95,
+     112.05,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JL-AGND3",
+    [
+     120.95,
+     155.95,
+     129.05,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JR-+12V",
+    [
+     188.95,
+     155.95,
+     197.05,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JR--12V",
+    [
+     205.95,
+     155.95,
+     214.05,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JR-+5V",
+    [
+     223.45,
+     155.95,
+     231.55,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JR-AGND1",
+    [
+     240.45,
+     155.95,
+     248.55,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JR-AGND2",
+    [
+     257.45,
+     155.95,
+     265.55,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JR-AGND3",
+    [
+     274.45,
+     155.95,
+     282.55,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-P-+12V",
+    [
+     137.95,
+     170.95,
+     146.05,
+     179.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-P--12V",
+    [
+     154.95,
+     170.95,
+     163.05,
+     179.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-P-+5V",
+    [
+     171.95,
+     170.95,
+     180.05,
+     179.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-P-AGND1",
+    [
+     188.95,
+     170.95,
+     197.05,
+     179.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-P-AGND2",
+    [
+     94.45,
+     170.95,
+     102.55,
+     179.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-P-AGND3",
+    [
+     105.95,
+     170.45,
+     114.05,
+     178.55
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "SLV-U1",
+    [
+     124.95,
+     20.45,
+     133.05,
+     28.55
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "SLV-U2",
+    [
+     239.95,
+     19.95,
+     248.05,
+     28.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "SLV-L1",
+    [
+     88.95,
+     271.95,
+     97.05,
+     280.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "SLV-L2",
+    [
+     239.95,
+     225.95,
+     248.05,
+     234.05
+    ]
+   ],
+   [
+    "support collar",
+    "COLLAR-K-SUP-1",
+    [
+     4.9,
+     98.9,
+     8.1,
+     102.1
+    ]
+   ],
+   [
+    "support collar",
+    "COLLAR-K-SUP-2",
+    [
+     309.9,
+     8.9,
+     313.1,
+     12.1
+    ]
+   ],
+   [
+    "support collar",
+    "COLLAR-K-SUP-3",
+    [
+     4.9,
+     158.4,
+     8.1,
+     161.6
+    ]
+   ],
+   [
+    "support collar",
+    "COLLAR-K-SUP-4",
+    [
+     309.9,
+     158.4,
+     313.1,
+     161.6
+    ]
+   ],
+   [
+    "support collar",
+    "COLLAR-K-SUP-5",
+    [
+     4.9,
+     241.4,
+     8.1,
+     244.6
+    ]
+   ],
+   [
+    "support collar",
+    "COLLAR-K-SUP-6",
+    [
+     309.9,
+     241.4,
+     313.1,
+     244.6
+    ]
+   ],
+   [
+    "support collar",
+    "COLLAR-K-SUP-7",
+    [
+     4.9,
+     287.9,
+     8.1,
+     291.1
+    ]
+   ],
+   [
+    "support collar",
+    "COLLAR-K-SUP-8",
+    [
+     253.9,
+     287.9,
+     257.1,
+     291.1
+    ]
+   ],
+   [
+    "power entry (H7)",
+    "H7-Y",
+    [
+     47.0,
+     98.3,
+     67.0,
+     108.3
+    ]
+   ],
+   [
+    "power entry (H7)",
+    "H7-X",
+    [
+     116.3,
+     40.5,
+     126.3,
+     60.5
+    ]
+   ]
+  ],
+  "B": [
+   [
+    "link K_connector+latch",
+    "O-K-O1",
+    [
+     8.7,
+     198.4,
+     20.3,
+     206.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "O-K-O1",
+    [
+     12.25,
+     193.75,
+     16.75,
+     199.4
+    ]
+   ],
+   [
+    "link slot",
+    "O-K-O1",
+    [
+     11.75,
+     192.25,
+     17.25,
+     193.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "O-K-O1",
+    [
+     9.7,
+     189.4,
+     19.3,
+     199.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "O-K-O3",
+    [
+     27.0,
+     179.2,
+     35.1,
+     190.8
+    ]
+   ],
+   [
+    "link K_tail",
+    "O-K-O3",
+    [
+     34.1,
+     182.75,
+     39.75,
+     187.25
+    ]
+   ],
+   [
+    "link slot",
+    "O-K-O3",
+    [
+     39.75,
+     182.25,
+     41.25,
+     187.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "O-K-O3",
+    [
+     34.1,
+     180.2,
+     44.1,
+     189.8
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "O-K-O5",
+    [
+     76.7,
+     196.4,
+     88.3,
+     204.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "O-K-O5",
+    [
+     80.25,
+     191.75,
+     84.75,
+     197.4
+    ]
+   ],
+   [
+    "link slot",
+    "O-K-O5",
+    [
+     79.75,
+     190.25,
+     85.25,
+     191.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "O-K-O5",
+    [
+     77.7,
+     187.4,
+     87.3,
+     197.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JL-K-JL-L01",
+    [
+     138.9,
+     28.2,
+     147.0,
+     55.8
+    ]
+   ],
+   [
+    "link K_tail",
+    "JL-K-JL-L01",
+    [
+     134.25,
+     31.75,
+     139.9,
+     52.25
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L01",
+    [
+     132.75,
+     31.25,
+     134.25,
+     52.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JL-K-JL-L01",
+    [
+     129.9,
+     29.2,
+     139.9,
+     54.8
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JL-K-JL-L02",
+    [
+     126.9,
+     66.2,
+     135.0,
+     93.8
+    ]
+   ],
+   [
+    "link K_tail",
+    "JL-K-JL-L02",
+    [
+     122.25,
+     69.75,
+     127.9,
+     90.25
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L02",
+    [
+     120.75,
+     69.25,
+     122.25,
+     90.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JL-K-JL-L02",
+    [
+     117.9,
+     67.2,
+     127.9,
+     92.8
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JL-K-JL-L03",
+    [
+     104.9,
+     98.2,
+     113.0,
+     125.8
+    ]
+   ],
+   [
+    "link K_tail",
+    "JL-K-JL-L03",
+    [
+     100.25,
+     101.75,
+     105.9,
+     122.25
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L03",
+    [
+     98.75,
+     101.25,
+     100.25,
+     122.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JL-K-JL-L03",
+    [
+     95.9,
+     99.2,
+     105.9,
+     124.8
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JL-K-JL-L04",
+    [
+     8.5,
+     106.2,
+     16.6,
+     133.8
+    ]
+   ],
+   [
+    "link K_tail",
+    "JL-K-JL-L04",
+    [
+     15.6,
+     109.75,
+     21.25,
+     130.25
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L04",
+    [
+     21.25,
+     109.25,
+     22.75,
+     130.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JL-K-JL-L04",
+    [
+     15.6,
+     107.2,
+     25.6,
+     132.8
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JL-K-JL-L05",
+    [
+     43.25,
+     115.85,
+     70.85,
+     123.95
+    ]
+   ],
+   [
+    "link K_tail",
+    "JL-K-JL-L05",
+    [
+     46.8,
+     111.2,
+     67.3,
+     116.85
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L05",
+    [
+     46.3,
+     109.7,
+     67.8,
+     111.2
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JL-K-JL-L05",
+    [
+     44.25,
+     106.85,
+     69.85,
+     116.85
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JL-K-JL-L06",
+    [
+     154.4,
+     24.2,
+     162.5,
+     51.8
+    ]
+   ],
+   [
+    "link K_tail",
+    "JL-K-JL-L06",
+    [
+     149.75,
+     27.75,
+     155.4,
+     48.25
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L06",
+    [
+     148.25,
+     27.25,
+     149.75,
+     48.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JL-K-JL-L06",
+    [
+     145.4,
+     25.2,
+     155.4,
+     50.8
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JL-K-JL-L07",
+    [
+     88.9,
+     99.2,
+     97.0,
+     126.8
+    ]
+   ],
+   [
+    "link K_tail",
+    "JL-K-JL-L07",
+    [
+     84.25,
+     102.75,
+     89.9,
+     123.25
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L07",
+    [
+     82.75,
+     102.25,
+     84.25,
+     123.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JL-K-JL-L07",
+    [
+     79.9,
+     100.2,
+     89.9,
+     125.8
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JL-K-JL-L08",
+    [
+     120.4,
+     96.2,
+     128.5,
+     123.8
+    ]
+   ],
+   [
+    "link K_tail",
+    "JL-K-JL-L08",
+    [
+     115.75,
+     99.75,
+     121.4,
+     120.25
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L08",
+    [
+     114.25,
+     99.25,
+     115.75,
+     120.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JL-K-JL-L08",
+    [
+     111.4,
+     97.2,
+     121.4,
+     122.8
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JL-K-JL-L09",
+    [
+     139.0,
+     112.2,
+     147.1,
+     139.8
+    ]
+   ],
+   [
+    "link K_tail",
+    "JL-K-JL-L09",
+    [
+     146.1,
+     115.75,
+     151.75,
+     136.25
+    ]
+   ],
+   [
+    "link slot",
+    "JL-K-JL-L09",
+    [
+     151.75,
+     115.25,
+     153.25,
+     136.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JL-K-JL-L09",
+    [
+     146.1,
+     113.2,
+     156.1,
+     138.8
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JR-K-JR-L01",
+    [
+     265.1,
+     25.4,
+     273.2,
+     53.0
+    ]
+   ],
+   [
+    "link K_tail",
+    "JR-K-JR-L01",
+    [
+     272.2,
+     28.95,
+     277.85,
+     49.45
+    ]
+   ],
+   [
+    "link slot",
+    "JR-K-JR-L01",
+    [
+     277.85,
+     28.45,
+     279.35,
+     49.95
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JR-K-JR-L01",
+    [
+     272.2,
+     26.4,
+     282.2,
+     52.0
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JR-K-JR-L02",
+    [
+     211.4,
+     20.6,
+     219.5,
+     48.2
+    ]
+   ],
+   [
+    "link K_tail",
+    "JR-K-JR-L02",
+    [
+     206.75,
+     24.15,
+     212.4,
+     44.65
+    ]
+   ],
+   [
+    "link slot",
+    "JR-K-JR-L02",
+    [
+     205.25,
+     23.65,
+     206.75,
+     45.15
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JR-K-JR-L02",
+    [
+     202.4,
+     21.6,
+     212.4,
+     47.2
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JR-K-JR-L03",
+    [
+     240.0,
+     66.2,
+     248.1,
+     93.8
+    ]
+   ],
+   [
+    "link K_tail",
+    "JR-K-JR-L03",
+    [
+     247.1,
+     69.75,
+     252.75,
+     90.25
+    ]
+   ],
+   [
+    "link slot",
+    "JR-K-JR-L03",
+    [
+     252.75,
+     69.25,
+     254.25,
+     90.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JR-K-JR-L03",
+    [
+     247.1,
+     67.2,
+     257.1,
+     92.8
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JR-K-JR-L04",
+    [
+     213.4,
+     66.2,
+     221.5,
+     93.8
+    ]
+   ],
+   [
+    "link K_tail",
+    "JR-K-JR-L04",
+    [
+     208.75,
+     69.75,
+     214.4,
+     90.25
+    ]
+   ],
+   [
+    "link slot",
+    "JR-K-JR-L04",
+    [
+     207.25,
+     69.25,
+     208.75,
+     90.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JR-K-JR-L04",
+    [
+     204.4,
+     67.2,
+     214.4,
+     92.8
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JR-K-JR-L05",
+    [
+     292.0,
+     119.4,
+     300.1,
+     147.0
+    ]
+   ],
+   [
+    "link K_tail",
+    "JR-K-JR-L05",
+    [
+     287.35,
+     122.95,
+     293.0,
+     143.45
+    ]
+   ],
+   [
+    "link slot",
+    "JR-K-JR-L05",
+    [
+     285.85,
+     122.45,
+     287.35,
+     143.95
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JR-K-JR-L05",
+    [
+     283.0,
+     120.4,
+     293.0,
+     146.0
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JR-K-JR-L06",
+    [
+     173.1,
+     125.4,
+     181.2,
+     153.0
+    ]
+   ],
+   [
+    "link K_tail",
+    "JR-K-JR-L06",
+    [
+     180.2,
+     128.95,
+     185.85,
+     149.45
+    ]
+   ],
+   [
+    "link slot",
+    "JR-K-JR-L06",
+    [
+     185.85,
+     128.45,
+     187.35,
+     149.95
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JR-K-JR-L06",
+    [
+     180.2,
+     126.4,
+     190.2,
+     152.0
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JR-K-JR-L07",
+    [
+     259.733,
+     124.867,
+     267.833,
+     152.467
+    ]
+   ],
+   [
+    "link K_tail",
+    "JR-K-JR-L07",
+    [
+     255.083,
+     128.417,
+     260.733,
+     148.917
+    ]
+   ],
+   [
+    "link slot",
+    "JR-K-JR-L07",
+    [
+     253.583,
+     127.917,
+     255.083,
+     149.417
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JR-K-JR-L07",
+    [
+     250.733,
+     125.867,
+     260.733,
+     151.467
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L01.01.01",
+    [
+     300.033,
+     208.692,
+     314.633,
+     216.792
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L01.01.01",
+    [
+     303.583,
+     204.042,
+     311.083,
+     209.692
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L01.01.01",
+    [
+     303.083,
+     202.542,
+     311.583,
+     204.042
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L01.01.01",
+    [
+     301.033,
+     199.692,
+     313.633,
+     209.692
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L01.01.02",
+    [
+     279.7,
+     170.5,
+     294.3,
+     178.6
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L01.01.02",
+    [
+     283.25,
+     177.6,
+     290.75,
+     183.25
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L01.01.02",
+    [
+     282.75,
+     183.25,
+     291.25,
+     184.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L01.01.02",
+    [
+     280.7,
+     177.6,
+     293.3,
+     187.6
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L01.02.01",
+    [
+     245.95,
+     218.838,
+     260.55,
+     226.938
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L01.02.01",
+    [
+     249.5,
+     214.188,
+     257.0,
+     219.838
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L01.02.01",
+    [
+     249.0,
+     212.688,
+     257.5,
+     214.188
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L01.02.01",
+    [
+     246.95,
+     209.838,
+     259.55,
+     219.838
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L02.01.01",
+    [
+     279.45,
+     225.088,
+     294.05,
+     233.188
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L02.01.01",
+    [
+     283.0,
+     220.438,
+     290.5,
+     226.088
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L02.01.01",
+    [
+     282.5,
+     218.938,
+     291.0,
+     220.438
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L02.01.01",
+    [
+     280.45,
+     216.088,
+     293.05,
+     226.088
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L03.01",
+    [
+     204.367,
+     178.833,
+     224.967,
+     186.933
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L03.01",
+    [
+     207.917,
+     185.933,
+     221.417,
+     191.583
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L03.01",
+    [
+     207.417,
+     191.583,
+     221.917,
+     193.083
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L03.01",
+    [
+     205.367,
+     185.933,
+     223.967,
+     195.933
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L03.02.01",
+    [
+     227.95,
+     218.275,
+     242.55,
+     226.375
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L03.02.01",
+    [
+     231.5,
+     213.625,
+     239.0,
+     219.275
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L03.02.01",
+    [
+     231.0,
+     212.125,
+     239.5,
+     213.625
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L03.02.01",
+    [
+     228.95,
+     209.275,
+     241.55,
+     219.275
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L04.01.01.01",
+    [
+     212.7,
+     261.4,
+     224.3,
+     269.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L04.01.01.01",
+    [
+     216.25,
+     256.75,
+     220.75,
+     262.4
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L04.01.01.01",
+    [
+     215.75,
+     255.25,
+     221.25,
+     256.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L04.01.01.01",
+    [
+     213.7,
+     252.4,
+     223.3,
+     262.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L04.01.01.02",
+    [
+     229.7,
+     261.4,
+     241.3,
+     269.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L04.01.01.02",
+    [
+     233.25,
+     256.75,
+     237.75,
+     262.4
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L04.01.01.02",
+    [
+     232.75,
+     255.25,
+     238.25,
+     256.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L04.01.01.02",
+    [
+     230.7,
+     252.4,
+     240.3,
+     262.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L04.01.02.01",
+    [
+     205.033,
+     245.733,
+     216.633,
+     253.833
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L04.01.02.01",
+    [
+     208.583,
+     241.083,
+     213.083,
+     246.733
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L04.01.02.01",
+    [
+     208.083,
+     239.583,
+     213.583,
+     241.083
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L04.01.02.01",
+    [
+     206.033,
+     236.733,
+     215.633,
+     246.733
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L04.02.01.01",
+    [
+     246.7,
+     261.4,
+     258.3,
+     269.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L04.02.01.01",
+    [
+     250.25,
+     256.75,
+     254.75,
+     262.4
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L04.02.01.01",
+    [
+     249.75,
+     255.25,
+     255.25,
+     256.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L04.02.01.01",
+    [
+     247.7,
+     252.4,
+     257.3,
+     262.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L04.02.01.02",
+    [
+     238.2,
+     255.0,
+     249.8,
+     263.1
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L04.02.01.02",
+    [
+     241.75,
+     262.1,
+     246.25,
+     267.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L04.02.01.02",
+    [
+     241.25,
+     267.75,
+     246.75,
+     269.25
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L04.02.01.02",
+    [
+     239.2,
+     262.1,
+     248.8,
+     272.1
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L05.01.01",
+    [
+     245.2,
+     205.15,
+     259.8,
+     213.25
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L05.01.01",
+    [
+     248.75,
+     200.5,
+     256.25,
+     206.15
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L05.01.01",
+    [
+     248.25,
+     199.0,
+     256.75,
+     200.5
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L05.01.01",
+    [
+     246.2,
+     196.15,
+     258.8,
+     206.15
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L06.01.01",
+    [
+     25.4,
+     245.2,
+     40.0,
+     253.3
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L06.01.01",
+    [
+     28.95,
+     240.55,
+     36.45,
+     246.2
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L06.01.01",
+    [
+     28.45,
+     239.05,
+     36.95,
+     240.55
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L06.01.01",
+    [
+     26.4,
+     236.2,
+     39.0,
+     246.2
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L06.01.02.01",
+    [
+     34.2,
+     280.9,
+     45.8,
+     289.0
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L06.01.02.01",
+    [
+     37.75,
+     276.25,
+     42.25,
+     281.9
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L06.01.02.01",
+    [
+     37.25,
+     274.75,
+     42.75,
+     276.25
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L06.01.02.01",
+    [
+     35.2,
+     271.9,
+     44.8,
+     281.9
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L06.02",
+    [
+     5.2,
+     232.4,
+     25.8,
+     240.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L06.02",
+    [
+     8.75,
+     227.75,
+     22.25,
+     233.4
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L06.02",
+    [
+     8.25,
+     226.25,
+     22.75,
+     227.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L06.02",
+    [
+     6.2,
+     223.4,
+     24.8,
+     233.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L06.03.01",
+    [
+     58.2,
+     247.4,
+     72.8,
+     255.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L06.03.01",
+    [
+     61.75,
+     242.75,
+     69.25,
+     248.4
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L06.03.01",
+    [
+     61.25,
+     241.25,
+     69.75,
+     242.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L06.03.01",
+    [
+     59.2,
+     238.4,
+     71.8,
+     248.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L07",
+    [
+     33.575,
+     219.338,
+     61.175,
+     227.438
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L07",
+    [
+     37.125,
+     214.688,
+     57.625,
+     220.338
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L07",
+    [
+     36.625,
+     213.188,
+     58.125,
+     214.688
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L07",
+    [
+     34.575,
+     210.338,
+     60.175,
+     220.338
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L08",
+    [
+     59.589,
+     219.006,
+     87.189,
+     227.106
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L08",
+    [
+     63.139,
+     214.356,
+     83.639,
+     220.006
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L08",
+    [
+     62.639,
+     212.856,
+     84.139,
+     214.356
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L08",
+    [
+     60.589,
+     210.006,
+     86.189,
+     220.006
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L10.01.01.01",
+    [
+     84.333,
+     281.033,
+     92.433,
+     292.633
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L10.01.01.01",
+    [
+     91.433,
+     284.583,
+     97.083,
+     289.083
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L10.01.01.01",
+    [
+     97.083,
+     284.083,
+     98.583,
+     289.583
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L10.01.01.01",
+    [
+     91.433,
+     282.033,
+     101.433,
+     291.633
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L10.01.02",
+    [
+     100.45,
+     243.0,
+     115.05,
+     251.1
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L10.01.02",
+    [
+     104.0,
+     250.1,
+     111.5,
+     255.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L10.01.02",
+    [
+     103.5,
+     255.75,
+     112.0,
+     257.25
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L10.01.02",
+    [
+     101.45,
+     250.1,
+     114.05,
+     260.1
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L10.02",
+    [
+     71.2,
+     246.4,
+     91.8,
+     254.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L10.02",
+    [
+     74.75,
+     241.75,
+     88.25,
+     247.4
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L10.02",
+    [
+     74.25,
+     240.25,
+     88.75,
+     241.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L10.02",
+    [
+     72.2,
+     237.4,
+     90.8,
+     247.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L11.01.01.01",
+    [
+     85.2,
+     185.0,
+     96.8,
+     193.1
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L11.01.01.01",
+    [
+     88.75,
+     192.1,
+     93.25,
+     197.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L11.01.01.01",
+    [
+     88.25,
+     197.75,
+     93.75,
+     199.25
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L11.01.01.01",
+    [
+     86.2,
+     192.1,
+     95.8,
+     202.1
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L11.01.01.02",
+    [
+     126.2,
+     194.4,
+     137.8,
+     202.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L11.01.01.02",
+    [
+     129.75,
+     189.75,
+     134.25,
+     195.4
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L11.01.01.02",
+    [
+     129.25,
+     188.25,
+     134.75,
+     189.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L11.01.01.02",
+    [
+     127.2,
+     185.4,
+     136.8,
+     195.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L11.01.02.01",
+    [
+     144.7,
+     194.4,
+     156.3,
+     202.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L11.01.02.01",
+    [
+     148.25,
+     189.75,
+     152.75,
+     195.4
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L11.01.02.01",
+    [
+     147.75,
+     188.25,
+     153.25,
+     189.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L11.01.02.01",
+    [
+     145.7,
+     185.4,
+     155.3,
+     195.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L12.01.01.02",
+    [
+     119.367,
+     226.4,
+     130.967,
+     234.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L12.01.01.02",
+    [
+     122.917,
+     221.75,
+     127.417,
+     227.4
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L12.01.01.02",
+    [
+     122.417,
+     220.25,
+     127.917,
+     221.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L12.01.01.02",
+    [
+     120.367,
+     217.4,
+     129.967,
+     227.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L12.01.02.02",
+    [
+     117.95,
+     242.0,
+     129.55,
+     250.1
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L12.01.02.02",
+    [
+     121.5,
+     249.1,
+     126.0,
+     254.75
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L12.01.02.02",
+    [
+     121.0,
+     254.75,
+     126.5,
+     256.25
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L12.01.02.02",
+    [
+     118.95,
+     249.1,
+     128.55,
+     259.1
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L12.02.01.01",
+    [
+     136.2,
+     222.75,
+     147.8,
+     230.85
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L12.02.01.01",
+    [
+     139.75,
+     229.85,
+     144.25,
+     235.5
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L12.02.01.01",
+    [
+     139.25,
+     235.5,
+     144.75,
+     237.0
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L12.02.01.01",
+    [
+     137.2,
+     229.85,
+     146.8,
+     239.85
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L12.02.01.02",
+    [
+     153.2,
+     242.4,
+     164.8,
+     250.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L12.02.01.02",
+    [
+     156.75,
+     237.75,
+     161.25,
+     243.4
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L12.02.01.02",
+    [
+     156.25,
+     236.25,
+     161.75,
+     237.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L12.02.01.02",
+    [
+     154.2,
+     233.4,
+     163.8,
+     243.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L13.01.01.01",
+    [
+     195.367,
+     202.817,
+     206.967,
+     210.917
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L13.01.01.01",
+    [
+     198.917,
+     198.167,
+     203.417,
+     203.817
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L13.01.01.01",
+    [
+     198.417,
+     196.667,
+     203.917,
+     198.167
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L13.01.01.01",
+    [
+     196.367,
+     193.817,
+     205.967,
+     203.817
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L13.01.01.02",
+    [
+     170.2,
+     182.75,
+     181.8,
+     190.85
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L13.01.01.02",
+    [
+     173.75,
+     189.85,
+     178.25,
+     195.5
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L13.01.01.02",
+    [
+     173.25,
+     195.5,
+     178.75,
+     197.0
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L13.01.01.02",
+    [
+     171.2,
+     189.85,
+     180.8,
+     199.85
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L13.01.02.01",
+    [
+     153.2,
+     179.5,
+     164.8,
+     187.6
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L13.01.02.01",
+    [
+     156.75,
+     186.6,
+     161.25,
+     192.25
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L13.01.02.01",
+    [
+     156.25,
+     192.25,
+     161.75,
+     193.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L13.01.02.01",
+    [
+     154.2,
+     186.6,
+     163.8,
+     196.6
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L14.01.01.02",
+    [
+     136.2,
+     282.4,
+     147.8,
+     290.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L14.01.01.02",
+    [
+     139.75,
+     277.75,
+     144.25,
+     283.4
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L14.01.01.02",
+    [
+     139.25,
+     276.25,
+     144.75,
+     277.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L14.01.01.02",
+    [
+     137.2,
+     273.4,
+     146.8,
+     283.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L14.01.02.01",
+    [
+     153.2,
+     284.4,
+     164.8,
+     292.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L14.01.02.01",
+    [
+     156.75,
+     279.75,
+     161.25,
+     285.4
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L14.01.02.01",
+    [
+     156.25,
+     278.25,
+     161.75,
+     279.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L14.01.02.01",
+    [
+     154.2,
+     275.4,
+     163.8,
+     285.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L14.01.02.02",
+    [
+     170.2,
+     276.4,
+     181.8,
+     284.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L14.01.02.02",
+    [
+     173.75,
+     271.75,
+     178.25,
+     277.4
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L14.01.02.02",
+    [
+     173.25,
+     270.25,
+     178.75,
+     271.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L14.01.02.02",
+    [
+     171.2,
+     267.4,
+     180.8,
+     277.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L14.02.01.02",
+    [
+     187.2,
+     276.9,
+     198.8,
+     285.0
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L14.02.01.02",
+    [
+     190.75,
+     272.25,
+     195.25,
+     277.9
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L14.02.01.02",
+    [
+     190.25,
+     270.75,
+     195.75,
+     272.25
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L14.02.01.02",
+    [
+     188.2,
+     267.9,
+     197.8,
+     277.9
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L15.01.01.01",
+    [
+     204.2,
+     254.833,
+     215.8,
+     262.933
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L15.01.01.01",
+    [
+     207.75,
+     261.933,
+     212.25,
+     267.583
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L15.01.01.01",
+    [
+     207.25,
+     267.583,
+     212.75,
+     269.083
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L15.01.01.01",
+    [
+     205.2,
+     261.933,
+     214.8,
+     271.933
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L15.01.01.02",
+    [
+     187.2,
+     246.4,
+     198.8,
+     254.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L15.01.01.02",
+    [
+     190.75,
+     241.75,
+     195.25,
+     247.4
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L15.01.01.02",
+    [
+     190.25,
+     240.25,
+     195.75,
+     241.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L15.01.01.02",
+    [
+     188.2,
+     237.4,
+     197.8,
+     247.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L15.01.02.01",
+    [
+     187.2,
+     232.4,
+     198.8,
+     240.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L15.01.02.01",
+    [
+     190.75,
+     227.75,
+     195.25,
+     233.4
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L15.01.02.01",
+    [
+     190.25,
+     226.25,
+     195.75,
+     227.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L15.01.02.01",
+    [
+     188.2,
+     223.4,
+     197.8,
+     233.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L15.01.02.02",
+    [
+     170.2,
+     236.9,
+     181.8,
+     245.0
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L15.01.02.02",
+    [
+     173.75,
+     232.25,
+     178.25,
+     237.9
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L15.01.02.02",
+    [
+     173.25,
+     230.75,
+     178.75,
+     232.25
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L15.01.02.02",
+    [
+     171.2,
+     227.9,
+     180.8,
+     237.9
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "P-K-P-L15.02.01.01",
+    [
+     187.2,
+     218.4,
+     198.8,
+     226.5
+    ]
+   ],
+   [
+    "link K_tail",
+    "P-K-P-L15.02.01.01",
+    [
+     190.75,
+     213.75,
+     195.25,
+     219.4
+    ]
+   ],
+   [
+    "link slot",
+    "P-K-P-L15.02.01.01",
+    [
+     190.25,
+     212.25,
+     195.75,
+     213.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "P-K-P-L15.02.01.01",
+    [
+     188.2,
+     209.4,
+     197.8,
+     219.4
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JL-P-K-JL-L01",
+    [
+     34.0,
+     124.2,
+     42.1,
+     151.8
+    ]
+   ],
+   [
+    "link K_tail",
+    "JL-P-K-JL-L01",
+    [
+     41.1,
+     127.75,
+     46.75,
+     148.25
+    ]
+   ],
+   [
+    "link slot",
+    "JL-P-K-JL-L01",
+    [
+     46.75,
+     127.25,
+     48.25,
+     148.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JL-P-K-JL-L01",
+    [
+     41.1,
+     125.2,
+     51.1,
+     150.8
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JL-P-K-P-L01.01.01.01",
+    [
+     51.2,
+     255.5,
+     62.8,
+     263.6
+    ]
+   ],
+   [
+    "link K_tail",
+    "JL-P-K-P-L01.01.01.01",
+    [
+     54.75,
+     262.6,
+     59.25,
+     268.25
+    ]
+   ],
+   [
+    "link slot",
+    "JL-P-K-P-L01.01.01.01",
+    [
+     54.25,
+     268.25,
+     59.75,
+     269.75
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JL-P-K-P-L01.01.01.01",
+    [
+     52.2,
+     262.6,
+     61.8,
+     272.6
+    ]
+   ],
+   [
+    "link K_connector+latch",
+    "JL-P-K-P-L01.01.01.02",
+    [
+     68.2,
+     280.9,
+     79.8,
+     289.0
+    ]
+   ],
+   [
+    "link K_tail",
+    "JL-P-K-P-L01.01.01.02",
+    [
+     71.75,
+     276.25,
+     76.25,
+     281.9
+    ]
+   ],
+   [
+    "link slot",
+    "JL-P-K-P-L01.01.01.02",
+    [
+     71.25,
+     274.75,
+     76.75,
+     276.25
+    ]
+   ],
+   [
+    "K_connector strip (channel)",
+    "JL-P-K-P-L01.01.01.02",
+    [
+     69.2,
+     271.9,
+     78.8,
+     281.9
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JL-+12V",
+    [
+     35.95,
+     155.95,
+     44.05,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JL--12V",
+    [
+     52.95,
+     155.95,
+     61.05,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JL-+5V",
+    [
+     69.95,
+     155.95,
+     78.05,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JL-AGND1",
+    [
+     86.95,
+     155.95,
+     95.05,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JL-AGND2",
+    [
+     103.95,
+     155.95,
+     112.05,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JL-AGND3",
+    [
+     120.95,
+     155.95,
+     129.05,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JR-+12V",
+    [
+     188.95,
+     155.95,
+     197.05,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JR--12V",
+    [
+     205.95,
+     155.95,
+     214.05,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JR-+5V",
+    [
+     223.45,
+     155.95,
+     231.55,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JR-AGND1",
+    [
+     240.45,
+     155.95,
+     248.55,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JR-AGND2",
+    [
+     257.45,
+     155.95,
+     265.55,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-JR-AGND3",
+    [
+     274.45,
+     155.95,
+     282.55,
+     164.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-P-+12V",
+    [
+     137.95,
+     170.95,
+     146.05,
+     179.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-P--12V",
+    [
+     154.95,
+     170.95,
+     163.05,
+     179.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-P-+5V",
+    [
+     171.95,
+     170.95,
+     180.05,
+     179.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-P-AGND1",
+    [
+     188.95,
+     170.95,
+     197.05,
+     179.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-P-AGND2",
+    [
+     94.45,
+     170.95,
+     102.55,
+     179.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "POWER-P-AGND3",
+    [
+     105.95,
+     170.45,
+     114.05,
+     178.55
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "SLV-U1",
+    [
+     124.95,
+     20.45,
+     133.05,
+     28.55
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "SLV-U2",
+    [
+     239.95,
+     19.95,
+     248.05,
+     28.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "SLV-L1",
+    [
+     88.95,
+     271.95,
+     97.05,
+     280.05
+    ]
+   ],
+   [
+    "fixing keep-out",
+    "SLV-L2",
+    [
+     239.95,
+     225.95,
+     248.05,
+     234.05
+    ]
+   ],
+   [
+    "bulk reserve",
+    "UNSELECTED-BULK-1",
+    [
+     140.0,
+     288.0,
+     145.0,
+     291.0
+    ]
+   ],
+   [
+    "bulk reserve",
+    "UNSELECTED-BULK-2",
+    [
+     146.0,
+     288.0,
+     151.0,
+     291.0
+    ]
+   ],
+   [
+    "bulk reserve",
+    "UNSELECTED-BULK-3",
+    [
+     152.0,
+     288.0,
+     157.0,
+     291.0
+    ]
+   ],
+   [
+    "support collar",
+    "COLLAR-K-SUP-1",
+    [
+     4.9,
+     98.9,
+     8.1,
+     102.1
+    ]
+   ],
+   [
+    "support collar",
+    "COLLAR-K-SUP-2",
+    [
+     309.9,
+     8.9,
+     313.1,
+     12.1
+    ]
+   ],
+   [
+    "support collar",
+    "COLLAR-K-SUP-3",
+    [
+     4.9,
+     158.4,
+     8.1,
+     161.6
+    ]
+   ],
+   [
+    "support collar",
+    "COLLAR-K-SUP-4",
+    [
+     309.9,
+     158.4,
+     313.1,
+     161.6
+    ]
+   ],
+   [
+    "support collar",
+    "COLLAR-K-SUP-5",
+    [
+     4.9,
+     241.4,
+     8.1,
+     244.6
+    ]
+   ],
+   [
+    "support collar",
+    "COLLAR-K-SUP-6",
+    [
+     309.9,
+     241.4,
+     313.1,
+     244.6
+    ]
+   ],
+   [
+    "support collar",
+    "COLLAR-K-SUP-7",
+    [
+     4.9,
+     287.9,
+     8.1,
+     291.1
+    ]
+   ],
+   [
+    "support collar",
+    "COLLAR-K-SUP-8",
+    [
+     253.9,
+     287.9,
+     257.1,
+     291.1
+    ]
+   ],
+   [
+    "power entry (H7)",
+    "H7-Y",
+    [
+     47.0,
+     98.3,
+     67.0,
+     108.3
+    ]
+   ],
+   [
+    "power entry (H7)",
+    "H7-X",
+    [
+     116.3,
+     40.5,
+     126.3,
+     60.5
+    ]
+   ],
+   [
+    "rail-protection reserve",
+    "future-rail-and-octave-protection",
+    [
+     180.0,
+     220.0,
+     256.0,
+     290.0
+    ]
+   ]
+  ]
+ },
+ "block_rects": [
+  {
+   "block": "U101",
+   "face": "B",
+   "function": "H1",
+   "rect": [
+    169.49,
+    23.24,
+    179.43,
+    29.15
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U103",
+   "face": "F",
+   "function": "H1",
+   "rect": [
+    138.01,
+    100.42,
+    157.04,
+    117.63
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U107",
+   "face": "F",
+   "function": "H1",
+   "rect": [
+    116.74,
+    91.68,
+    135.11,
+    115.01
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1105",
+   "face": "F",
+   "function": "O1",
+   "rect": [
+    8.95,
+    176.32,
+    34.69,
+    201.86
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1106",
+   "face": "F",
+   "function": "O1",
+   "rect": [
+    42.06,
+    178.46,
+    53.42,
+    188.31
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1107",
+   "face": "F",
+   "function": "O1",
+   "rect": [
+    52.87,
+    176.47,
+    61.43,
+    188.72
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1108",
+   "face": "F",
+   "function": "O1",
+   "rect": [
+    5.42,
+    200.99,
+    17.9,
+    211.95
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1109",
+   "face": "F",
+   "function": "O1",
+   "rect": [
+    16.62,
+    218.85,
+    35.42,
+    238.05
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U111",
+   "face": "B",
+   "function": "H1",
+   "rect": [
+    182.71,
+    10.04,
+    195.7,
+    23.42
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1110",
+   "face": "F",
+   "function": "O1",
+   "rect": [
+    37.25,
+    218.79,
+    51.05,
+    237.24
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1111",
+   "face": "F",
+   "function": "O1",
+   "rect": [
+    25.32,
+    161.34,
+    41.57,
+    178.3
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1112",
+   "face": "F",
+   "function": "O1",
+   "rect": [
+    21.58,
+    173.36,
+    48.12,
+    200.74
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1113",
+   "face": "F",
+   "function": "O1",
+   "rect": [
+    13.38,
+    154.96,
+    34.12,
+    175.68
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1114",
+   "face": "F",
+   "function": "O1",
+   "rect": [
+    34.38,
+    150.79,
+    57.28,
+    177.64
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1115",
+   "face": "F",
+   "function": "O1",
+   "rect": [
+    4.42,
+    153.8,
+    23.18,
+    181.48
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U112",
+   "face": "B",
+   "function": "H1",
+   "rect": [
+    185.56,
+    24.58,
+    199.36,
+    34.26
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U113",
+   "face": "B",
+   "function": "H1",
+   "rect": [
+    199.31,
+    9.83,
+    213.11,
+    19.51
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U114",
+   "face": "B",
+   "function": "H1",
+   "rect": [
+    144.85,
+    70.97,
+    156.48,
+    86.92
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U115",
+   "face": "B",
+   "function": "H1",
+   "rect": [
+    171.49,
+    10.22,
+    187.35,
+    20.24
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U116",
+   "face": "B",
+   "function": "H1",
+   "rect": [
+    212.66,
+    9.67,
+    226.46,
+    19.51
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U117",
+   "face": "B",
+   "function": "H1",
+   "rect": [
+    226.0,
+    9.67,
+    239.8,
+    19.51
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U118",
+   "face": "B",
+   "function": "H1",
+   "rect": [
+    226.0,
+    21.17,
+    238.42,
+    30.85
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U119",
+   "face": "F",
+   "function": "H1",
+   "rect": [
+    162.18,
+    42.66,
+    173.49,
+    54.85
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1205",
+   "face": "F",
+   "function": "O2",
+   "rect": [
+    62.28,
+    156.55,
+    90.67,
+    185.6
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1206",
+   "face": "F",
+   "function": "O2",
+   "rect": [
+    58.51,
+    150.78,
+    69.65,
+    162.69
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1207",
+   "face": "B",
+   "function": "O2",
+   "rect": [
+    77.91,
+    143.87,
+    86.48,
+    156.12
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1208",
+   "face": "B",
+   "function": "O2",
+   "rect": [
+    86.14,
+    144.39,
+    96.03,
+    155.22
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1209",
+   "face": "B",
+   "function": "O2",
+   "rect": [
+    101.82,
+    143.65,
+    125.62,
+    163.31
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1210",
+   "face": "B",
+   "function": "O2",
+   "rect": [
+    91.32,
+    149.12,
+    109.36,
+    171.32
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1211",
+   "face": "B",
+   "function": "O2",
+   "rect": [
+    57.22,
+    131.6,
+    80.82,
+    146.06
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1212",
+   "face": "F",
+   "function": "O2",
+   "rect": [
+    65.52,
+    141.26,
+    94.82,
+    158.54
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1213",
+   "face": "B",
+   "function": "O2",
+   "rect": [
+    46.51,
+    159.41,
+    72.04,
+    174.35
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1214",
+   "face": "B",
+   "function": "O2",
+   "rect": [
+    47.37,
+    144.17,
+    76.9,
+    164.47
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1215",
+   "face": "B",
+   "function": "O2",
+   "rect": [
+    52.26,
+    126.16,
+    67.49,
+    142.84
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1305",
+   "face": "B",
+   "function": "O3",
+   "rect": [
+    5.36,
+    240.68,
+    34.19,
+    266.24
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1306",
+   "face": "B",
+   "function": "O3",
+   "rect": [
+    40.3,
+    239.26,
+    48.86,
+    252.91
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1307",
+   "face": "B",
+   "function": "O3",
+   "rect": [
+    51.22,
+    237.27,
+    58.67,
+    249.52
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1308",
+   "face": "F",
+   "function": "O3",
+   "rect": [
+    6.53,
+    250.4,
+    17.85,
+    262.53
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1309",
+   "face": "B",
+   "function": "O3",
+   "rect": [
+    5.21,
+    266.25,
+    26.31,
+    283.62
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1310",
+   "face": "F",
+   "function": "O3",
+   "rect": [
+    6.73,
+    264.07,
+    20.53,
+    282.77
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1311",
+   "face": "B",
+   "function": "O3",
+   "rect": [
+    22.99,
+    259.09,
+    40.88,
+    279.54
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1312",
+   "face": "B",
+   "function": "O3",
+   "rect": [
+    73.11,
+    260.52,
+    91.91,
+    283.95
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1313",
+   "face": "B",
+   "function": "O3",
+   "rect": [
+    30.48,
+    227.76,
+    58.22,
+    242.34
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1314",
+   "face": "B",
+   "function": "O3",
+   "rect": [
+    36.74,
+    248.18,
+    68.86,
+    271.28
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1315",
+   "face": "F",
+   "function": "O3",
+   "rect": [
+    20.78,
+    255.55,
+    39.76,
+    271.0
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1405",
+   "face": "B",
+   "function": "O4",
+   "rect": [
+    37.48,
+    174.15,
+    66.22,
+    200.42
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1406",
+   "face": "F",
+   "function": "O4",
+   "rect": [
+    36.82,
+    249.18,
+    52.05,
+    260.49
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1407",
+   "face": "B",
+   "function": "O4",
+   "rect": [
+    65.93,
+    174.17,
+    74.49,
+    186.42
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1408",
+   "face": "B",
+   "function": "O4",
+   "rect": [
+    74.16,
+    174.69,
+    84.05,
+    185.52
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1409",
+   "face": "F",
+   "function": "O4",
+   "rect": [
+    51.34,
+    193.68,
+    71.62,
+    212.14
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1410",
+   "face": "B",
+   "function": "O4",
+   "rect": [
+    59.34,
+    196.26,
+    82.12,
+    209.72
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1411",
+   "face": "F",
+   "function": "O4",
+   "rect": [
+    63.14,
+    195.18,
+    82.06,
+    218.14
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1412",
+   "face": "B",
+   "function": "O4",
+   "rect": [
+    34.82,
+    193.82,
+    67.37,
+    209.96
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1413",
+   "face": "B",
+   "function": "O4",
+   "rect": [
+    55.31,
+    227.63,
+    82.54,
+    238.09
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1414",
+   "face": "B",
+   "function": "O4",
+   "rect": [
+    80.76,
+    193.75,
+    113.29,
+    233.52
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1415",
+   "face": "B",
+   "function": "O4",
+   "rect": [
+    79.49,
+    166.27,
+    94.36,
+    185.58
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1417",
+   "face": "F",
+   "function": "O4",
+   "rect": [
+    26.06,
+    248.93,
+    39.86,
+    258.61
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1505",
+   "face": "B",
+   "function": "O5",
+   "rect": [
+    95.06,
+    265.83,
+    122.07,
+    290.47
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1506",
+   "face": "B",
+   "function": "O5",
+   "rect": [
+    119.09,
+    267.35,
+    130.09,
+    280.47
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1507",
+   "face": "B",
+   "function": "O5",
+   "rect": [
+    98.95,
+    232.78,
+    110.26,
+    242.46
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1508",
+   "face": "F",
+   "function": "O5",
+   "rect": [
+    56.03,
+    250.4,
+    67.35,
+    261.05
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1509",
+   "face": "F",
+   "function": "O5",
+   "rect": [
+    63.04,
+    248.43,
+    84.07,
+    266.65
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1510",
+   "face": "F",
+   "function": "O5",
+   "rect": [
+    54.85,
+    264.78,
+    70.03,
+    284.73
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1511",
+   "face": "F",
+   "function": "O5",
+   "rect": [
+    92.38,
+    244.82,
+    110.59,
+    261.77
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1512",
+   "face": "B",
+   "function": "O5",
+   "rect": [
+    101.78,
+    221.76,
+    129.56,
+    249.22
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1513",
+   "face": "B",
+   "function": "O5",
+   "rect": [
+    130.36,
+    243.34,
+    149.34,
+    260.06
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U1514",
+   "face": "B",
+   "function": "O5",
+   "rect": [
+    83.28,
+    233.04,
+    102.34,
+    263.64
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1515",
+   "face": "B",
+   "function": "O5",
+   "rect": [
+    115.85,
+    259.65,
+    136.99,
+    275.86
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1601",
+   "face": "B",
+   "function": "OCTAVE_REF",
+   "rect": [
+    26.95,
+    198.41,
+    34.4,
+    204.32
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1602",
+   "face": "B",
+   "function": "OCTAVE_REF",
+   "rect": [
+    15.46,
+    205.41,
+    31.07,
+    222.6
+   ],
+   "how": "fixed (locked)"
+  },
+  {
+   "block": "U1603",
+   "face": "B",
+   "function": "OCTAVE_REF",
+   "rect": [
+    19.2,
+    179.38,
+    26.65,
+    189.06
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U1604",
+   "face": "B",
+   "function": "OCTAVE_REF",
+   "rect": [
+    21.64,
+    215.91,
+    31.32,
+    227.32
+   ],
+   "how": "fixed (locked)"
+  },
+  {
+   "block": "U201",
+   "face": "B",
+   "function": "H2",
+   "rect": [
+    143.31,
+    15.45,
+    154.62,
+    21.36
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U203",
+   "face": "F",
+   "function": "H2",
+   "rect": [
+    119.27,
+    107.52,
+    133.12,
+    122.12
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U207",
+   "face": "F",
+   "function": "H2",
+   "rect": [
+    119.83,
+    122.87,
+    131.15,
+    132.7
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2101",
+   "face": "F",
+   "function": "F1",
+   "rect": [
+    5.68,
+    120.15,
+    15.61,
+    126.06
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2106",
+   "face": "F",
+   "function": "F1",
+   "rect": [
+    5.67,
+    127.86,
+    28.12,
+    141.29
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2107",
+   "face": "F",
+   "function": "F1",
+   "rect": [
+    6.38,
+    141.98,
+    20.23,
+    157.19
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2108",
+   "face": "F",
+   "function": "F1",
+   "rect": [
+    23.62,
+    119.04,
+    43.92,
+    138.72
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2109",
+   "face": "F",
+   "function": "F1",
+   "rect": [
+    21.38,
+    138.68,
+    39.13,
+    149.77
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U211",
+   "face": "F",
+   "function": "H2",
+   "rect": [
+    133.48,
+    103.83,
+    140.95,
+    119.12
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U2110",
+   "face": "F",
+   "function": "F1",
+   "rect": [
+    44.49,
+    119.78,
+    63.29,
+    136.98
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2111",
+   "face": "F",
+   "function": "F1",
+   "rect": [
+    42.08,
+    135.49,
+    64.86,
+    153.42
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2112",
+   "face": "F",
+   "function": "F1",
+   "rect": [
+    64.76,
+    119.26,
+    84.81,
+    138.71
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2113",
+   "face": "F",
+   "function": "F1",
+   "rect": [
+    63.06,
+    137.31,
+    79.36,
+    150.69
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2114",
+   "face": "F",
+   "function": "F1",
+   "rect": [
+    84.95,
+    120.35,
+    103.96,
+    140.05
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2115",
+   "face": "F",
+   "function": "F1",
+   "rect": [
+    12.88,
+    98.56,
+    76.59,
+    118.36
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U2116",
+   "face": "F",
+   "function": "F1",
+   "rect": [
+    67.3,
+    99.84,
+    77.24,
+    113.4
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U2119",
+   "face": "F",
+   "function": "F1",
+   "rect": [
+    70.89,
+    99.06,
+    105.7,
+    125.05
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U212",
+   "face": "B",
+   "function": "H2",
+   "rect": [
+    144.58,
+    52.63,
+    159.76,
+    62.31
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U213",
+   "face": "B",
+   "function": "H2",
+   "rect": [
+    144.0,
+    92.16,
+    157.81,
+    104.36
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U214",
+   "face": "B",
+   "function": "H2",
+   "rect": [
+    160.76,
+    102.18,
+    175.05,
+    118.71
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U215",
+   "face": "B",
+   "function": "H2",
+   "rect": [
+    131.89,
+    10.22,
+    147.75,
+    20.24
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U216",
+   "face": "F",
+   "function": "H2",
+   "rect": [
+    131.75,
+    119.68,
+    143.06,
+    131.9
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U217",
+   "face": "B",
+   "function": "H2",
+   "rect": [
+    156.68,
+    110.17,
+    167.99,
+    122.36
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U218",
+   "face": "B",
+   "function": "H2",
+   "rect": [
+    156.68,
+    123.17,
+    167.99,
+    135.37
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U219",
+   "face": "B",
+   "function": "H2",
+   "rect": [
+    138.68,
+    140.17,
+    149.99,
+    152.37
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U2201",
+   "face": "F",
+   "function": "F2",
+   "rect": [
+    106.18,
+    113.17,
+    113.62,
+    121.6
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U2206",
+   "face": "F",
+   "function": "F2",
+   "rect": [
+    101.34,
+    95.5,
+    123.29,
+    112.09
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U2207",
+   "face": "F",
+   "function": "F2",
+   "rect": [
+    116.51,
+    65.16,
+    136.54,
+    82.62
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U2208",
+   "face": "B",
+   "function": "F2",
+   "rect": [
+    16.71,
+    99.49,
+    41.36,
+    122.67
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2209",
+   "face": "B",
+   "function": "F2",
+   "rect": [
+    67.69,
+    101.44,
+    79.43,
+    121.81
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2210",
+   "face": "B",
+   "function": "F2",
+   "rect": [
+    77.51,
+    125.87,
+    102.79,
+    141.79
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U2211",
+   "face": "B",
+   "function": "F2",
+   "rect": [
+    13.87,
+    114.83,
+    42.15,
+    140.47
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2212",
+   "face": "F",
+   "function": "F2",
+   "rect": [
+    122.76,
+    75.69,
+    140.54,
+    100.4
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U2213",
+   "face": "B",
+   "function": "F2",
+   "rect": [
+    65.57,
+    122.96,
+    87.1,
+    133.67
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2214",
+   "face": "B",
+   "function": "F2",
+   "rect": [
+    103.74,
+    124.52,
+    129.02,
+    140.45
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2215",
+   "face": "B",
+   "function": "F2",
+   "rect": [
+    122.76,
+    44.91,
+    171.4,
+    103.73
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U2216",
+   "face": "B",
+   "function": "F2",
+   "rect": [
+    123.31,
+    93.89,
+    139.99,
+    107.84
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U2218",
+   "face": "F",
+   "function": "F2",
+   "rect": [
+    132.18,
+    56.67,
+    139.62,
+    71.39
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U2301",
+   "face": "F",
+   "function": "F3",
+   "rect": [
+    86.99,
+    226.65,
+    96.93,
+    232.56
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2306",
+   "face": "B",
+   "function": "F3",
+   "rect": [
+    103.72,
+    174.31,
+    125.99,
+    191.68
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2307",
+   "face": "B",
+   "function": "F3",
+   "rect": [
+    95.08,
+    195.2,
+    112.61,
+    210.09
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2308",
+   "face": "F",
+   "function": "F3",
+   "rect": [
+    94.97,
+    226.46,
+    119.21,
+    244.89
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2309",
+   "face": "F",
+   "function": "F3",
+   "rect": [
+    111.46,
+    178.7,
+    130.36,
+    194.26
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U2310",
+   "face": "B",
+   "function": "F3",
+   "rect": [
+    110.02,
+    192.76,
+    127.34,
+    209.94
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2311",
+   "face": "B",
+   "function": "F3",
+   "rect": [
+    96.05,
+    211.61,
+    113.6,
+    230.02
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2312",
+   "face": "B",
+   "function": "F3",
+   "rect": [
+    141.99,
+    210.48,
+    163.52,
+    232.41
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U2313",
+   "face": "B",
+   "function": "F3",
+   "rect": [
+    121.62,
+    171.79,
+    137.86,
+    185.22
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U2314",
+   "face": "B",
+   "function": "F3",
+   "rect": [
+    125.12,
+    170.74,
+    154.68,
+    205.94
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U2315",
+   "face": "B",
+   "function": "F3",
+   "rect": [
+    121.62,
+    202.74,
+    169.23,
+    252.84
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U2316",
+   "face": "B",
+   "function": "F3",
+   "rect": [
+    97.32,
+    185.04,
+    109.73,
+    194.72
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4101",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    244.99,
+    12.95,
+    254.93,
+    18.86
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4105",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    249.53,
+    21.28,
+    263.15,
+    34.79
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4106",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    247.14,
+    29.1,
+    264.69,
+    52.3
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4107",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    119.19,
+    23.43,
+    142.42,
+    45.1
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4108",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    247.53,
+    54.41,
+    262.78,
+    68.61
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4109",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    118.65,
+    58.54,
+    131.65,
+    70.91
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4110",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    118.65,
+    87.35,
+    128.65,
+    99.7
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4112",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    264.98,
+    12.14,
+    281.88,
+    25.68
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4113",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    141.14,
+    49.67,
+    152.46,
+    59.35
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4114",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    269.16,
+    53.61,
+    277.73,
+    65.86
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4115",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    269.16,
+    66.43,
+    276.61,
+    79.81
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4116",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    269.16,
+    80.25,
+    277.73,
+    92.5
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4117",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    284.7,
+    12.07,
+    293.26,
+    24.32
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4118",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    141.14,
+    60.49,
+    152.46,
+    70.17
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4119",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    141.14,
+    71.32,
+    152.46,
+    81.0
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4120",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    284.7,
+    24.89,
+    293.26,
+    37.14
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4121",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    284.7,
+    37.72,
+    293.26,
+    49.97
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4122",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    284.7,
+    50.54,
+    292.15,
+    63.92
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4123",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    284.7,
+    64.36,
+    293.26,
+    76.61
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4124",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    284.7,
+    77.19,
+    293.26,
+    89.44
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4125",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    141.14,
+    82.14,
+    152.46,
+    91.82
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4126",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    141.14,
+    92.96,
+    152.46,
+    102.64
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4127",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    153.96,
+    22.67,
+    165.28,
+    32.35
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4128",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    297.52,
+    12.07,
+    306.09,
+    24.32
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4129",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    297.52,
+    24.89,
+    306.09,
+    37.14
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4130",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    295.04,
+    37.72,
+    304.97,
+    47.4
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4131",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    151.48,
+    33.49,
+    161.41,
+    43.17
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4132",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    151.48,
+    44.32,
+    161.41,
+    54.0
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4133",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    151.48,
+    55.14,
+    161.41,
+    64.82
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4134",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    151.48,
+    65.96,
+    161.41,
+    75.64
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4135",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    151.48,
+    76.79,
+    161.41,
+    86.47
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4136",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    295.04,
+    48.54,
+    304.97,
+    58.22
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4137",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    151.48,
+    87.61,
+    161.41,
+    97.29
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4138",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    295.04,
+    59.36,
+    304.97,
+    69.04
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4139",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    181.32,
+    69.46,
+    196.91,
+    98.26
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4140",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    182.48,
+    76.96,
+    203.78,
+    96.13
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4141",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    203.86,
+    75.26,
+    227.54,
+    95.19
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4143",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    180.94,
+    94.13,
+    205.04,
+    112.08
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4144",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    162.74,
+    74.95,
+    181.54,
+    90.61
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4145",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    195.01,
+    97.42,
+    216.31,
+    119.34
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4201",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    175.79,
+    165.25,
+    185.73,
+    171.16
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4205",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    194.76,
+    164.78,
+    205.58,
+    179.7
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4206",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    206.43,
+    165.72,
+    229.47,
+    184.7
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4207",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    228.42,
+    165.09,
+    247.09,
+    183.81
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4208",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    174.33,
+    184.03,
+    189.58,
+    197.0
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4209",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    190.2,
+    182.74,
+    202.56,
+    197.59
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4210",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    219.05,
+    184.95,
+    231.03,
+    197.12
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4212",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    230.89,
+    184.59,
+    246.07,
+    197.77
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4213",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    174.17,
+    202.09,
+    182.74,
+    214.34
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4214",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    183.62,
+    202.09,
+    193.56,
+    212.97
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4215",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    196.93,
+    198.39,
+    204.38,
+    211.77
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4216",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    205.27,
+    202.09,
+    215.21,
+    212.97
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4217",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    216.09,
+    202.09,
+    226.03,
+    212.97
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4218",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    226.92,
+    202.09,
+    236.85,
+    212.97
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4219",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    174.17,
+    214.92,
+    182.74,
+    227.17
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4220",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    186.11,
+    214.92,
+    197.42,
+    224.6
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4221",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    194.07,
+    214.92,
+    205.38,
+    224.6
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4222",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    206.27,
+    214.92,
+    216.21,
+    225.8
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4223",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    217.09,
+    214.92,
+    227.03,
+    225.8
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4224",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    230.4,
+    214.92,
+    241.72,
+    224.6
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4225",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    179.29,
+    227.74,
+    186.74,
+    241.12
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4226",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    196.11,
+    225.17,
+    204.67,
+    237.42
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4227",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    204.45,
+    227.74,
+    214.38,
+    238.62
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4228",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    217.76,
+    227.74,
+    225.21,
+    241.12
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4229",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    228.58,
+    225.17,
+    237.14,
+    237.42
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4230",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    182.29,
+    240.56,
+    192.22,
+    250.24
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4231",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    193.62,
+    240.56,
+    203.56,
+    250.24
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4232",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    218.45,
+    240.56,
+    228.38,
+    250.24
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4233",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    229.27,
+    240.56,
+    239.21,
+    250.24
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4234",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    172.8,
+    253.39,
+    182.74,
+    263.07
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4235",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    183.62,
+    253.39,
+    193.56,
+    263.07
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4236",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    194.45,
+    253.39,
+    204.38,
+    263.07
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4237",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    205.27,
+    253.39,
+    215.21,
+    263.07
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4238",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    217.71,
+    253.39,
+    229.03,
+    263.07
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4239",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    192.02,
+    234.18,
+    223.92,
+    269.0
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4240",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    223.39,
+    250.88,
+    245.6,
+    269.42
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4241",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    234.27,
+    234.95,
+    255.08,
+    255.21
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4243",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    209.76,
+    266.17,
+    229.99,
+    279.86
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4244",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    196.74,
+    268.46,
+    212.99,
+    283.36
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4245",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    237.74,
+    211.2,
+    256.04,
+    230.15
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4301",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    174.28,
+    10.45,
+    184.21,
+    16.36
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4305",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    173.84,
+    18.78,
+    183.78,
+    35.96
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4306",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    174.6,
+    30.33,
+    195.42,
+    51.6
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4307",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    174.94,
+    49.08,
+    193.28,
+    68.92
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4308",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    174.33,
+    67.49,
+    192.71,
+    82.27
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4309",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    192.15,
+    9.31,
+    207.43,
+    17.47
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4310",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    192.2,
+    21.37,
+    207.43,
+    33.26
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4312",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    193.4,
+    31.44,
+    209.0,
+    49.24
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4313",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    195.96,
+    50.16,
+    207.28,
+    59.84
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4314",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    195.96,
+    60.98,
+    207.28,
+    70.66
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4315",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    192.1,
+    71.81,
+    203.41,
+    81.49
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4316",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    211.5,
+    9.57,
+    222.81,
+    19.25
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4317",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    211.5,
+    20.39,
+    222.81,
+    30.07
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4318",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    211.5,
+    31.22,
+    222.81,
+    40.9
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4319",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    211.5,
+    42.04,
+    218.95,
+    55.42
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4320",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    211.5,
+    53.29,
+    220.06,
+    65.54
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4321",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    209.01,
+    66.69,
+    218.95,
+    77.57
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4322",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    220.46,
+    9.57,
+    231.77,
+    19.25
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4323",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    224.32,
+    20.39,
+    235.64,
+    30.07
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4324",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    220.46,
+    31.22,
+    231.77,
+    40.9
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4325",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    224.32,
+    42.04,
+    231.77,
+    55.42
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4326",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    220.46,
+    55.86,
+    231.77,
+    65.54
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4327",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    220.46,
+    66.69,
+    231.77,
+    76.37
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4328",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    237.15,
+    9.57,
+    248.46,
+    19.25
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4329",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    233.28,
+    28.39,
+    244.6,
+    38.07
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4330",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    237.15,
+    39.22,
+    247.08,
+    48.9
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4331",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    234.66,
+    50.04,
+    244.6,
+    59.72
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4332",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    237.15,
+    60.86,
+    247.08,
+    70.54
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4333",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    237.15,
+    71.69,
+    247.08,
+    81.37
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4334",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    249.97,
+    9.57,
+    259.9,
+    19.25
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4335",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    249.97,
+    20.39,
+    259.9,
+    30.07
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4336",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    249.97,
+    31.22,
+    259.9,
+    40.9
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4337",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    247.48,
+    42.04,
+    257.42,
+    51.72
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4338",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    249.97,
+    52.86,
+    259.9,
+    62.54
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4339",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    265.58,
+    9.27,
+    285.61,
+    27.7
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4340",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    267.25,
+    44.38,
+    285.03,
+    66.22
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4341",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    267.38,
+    64.83,
+    289.1,
+    81.85
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4343",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    258.38,
+    48.26,
+    270.87,
+    71.21
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4344",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    257.86,
+    32.09,
+    275.47,
+    50.04
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4345",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    248.42,
+    63.11,
+    270.72,
+    79.05
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4347",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    277.44,
+    52.12,
+    297.04,
+    69.1
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4348",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    281.28,
+    32.62,
+    300.08,
+    55.54
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4401",
+   "face": "F",
+   "function": "E4",
+   "rect": [
+    247.59,
+    182.55,
+    257.53,
+    188.46
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4405",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    220.73,
+    119.38,
+    234.35,
+    132.89
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4406",
+   "face": "F",
+   "function": "E4",
+   "rect": [
+    254.56,
+    182.23,
+    277.73,
+    200.15
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4407",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    218.77,
+    132.8,
+    239.72,
+    152.42
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4408",
+   "face": "F",
+   "function": "E4",
+   "rect": [
+    277.61,
+    181.32,
+    295.98,
+    195.64
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4409",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    220.03,
+    162.53,
+    230.92,
+    174.63
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4410",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    236.74,
+    120.96,
+    249.22,
+    130.61
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4412",
+   "face": "F",
+   "function": "E4",
+   "rect": [
+    294.0,
+    183.03,
+    307.9,
+    198.27
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4413",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    240.55,
+    131.0,
+    249.12,
+    143.25
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4414",
+   "face": "F",
+   "function": "E4",
+   "rect": [
+    251.09,
+    202.35,
+    262.4,
+    212.03
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4415",
+   "face": "F",
+   "function": "E4",
+   "rect": [
+    262.91,
+    199.78,
+    271.47,
+    212.03
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4416",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    240.55,
+    143.82,
+    250.49,
+    153.5
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4417",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    240.55,
+    164.64,
+    248.0,
+    178.02
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4418",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    253.58,
+    164.97,
+    262.14,
+    177.22
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4419",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    266.4,
+    152.97,
+    274.96,
+    165.22
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4420",
+   "face": "F",
+   "function": "E4",
+   "rect": [
+    273.73,
+    199.78,
+    282.3,
+    212.03
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4421",
+   "face": "F",
+   "function": "E4",
+   "rect": [
+    284.56,
+    199.78,
+    293.12,
+    212.03
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4422",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    266.4,
+    165.79,
+    274.96,
+    178.04
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4423",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    292.05,
+    147.97,
+    300.61,
+    160.22
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4424",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    275.65,
+    189.28,
+    284.22,
+    201.54
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4425",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    267.65,
+    189.28,
+    276.22,
+    201.54
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4426",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    283.65,
+    189.28,
+    292.22,
+    201.54
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4427",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    270.36,
+    179.04,
+    280.35,
+    188.72
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4428",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    275.65,
+    202.04,
+    283.1,
+    215.42
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4429",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    264.9,
+    199.54,
+    272.35,
+    212.92
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4430",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    283.65,
+    202.04,
+    291.1,
+    214.26
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4431",
+   "face": "F",
+   "function": "E4",
+   "rect": [
+    254.6,
+    215.17,
+    264.54,
+    224.85
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4432",
+   "face": "F",
+   "function": "E4",
+   "rect": [
+    265.42,
+    215.17,
+    275.36,
+    224.85
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4433",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    257.16,
+    189.28,
+    267.1,
+    198.96
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4434",
+   "face": "F",
+   "function": "E4",
+   "rect": [
+    289.25,
+    215.17,
+    299.18,
+    224.85
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4435",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    291.65,
+    186.76,
+    299.1,
+    198.96
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4436",
+   "face": "F",
+   "function": "E4",
+   "rect": [
+    300.07,
+    215.17,
+    310.01,
+    224.85
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4437",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    259.91,
+    179.04,
+    269.85,
+    188.72
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4438",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    291.65,
+    199.5,
+    299.1,
+    211.72
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4439",
+   "face": "F",
+   "function": "E4",
+   "rect": [
+    264.53,
+    204.89,
+    289.86,
+    230.82
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4440",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    259.46,
+    201.39,
+    277.95,
+    225.72
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4441",
+   "face": "F",
+   "function": "E4",
+   "rect": [
+    242.26,
+    187.12,
+    262.36,
+    210.58
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4443",
+   "face": "F",
+   "function": "E4",
+   "rect": [
+    259.74,
+    170.44,
+    280.06,
+    182.6
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4444",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    294.65,
+    170.29,
+    307.04,
+    188.75
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4445",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    247.76,
+    175.91,
+    266.04,
+    193.34
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4501",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    110.01,
+    177.35,
+    121.33,
+    183.26
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4505",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    174.03,
+    38.48,
+    187.65,
+    51.99
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4506",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    171.93,
+    50.03,
+    191.19,
+    69.45
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4507",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    127.05,
+    177.38,
+    154.24,
+    194.73
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4508",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    148.19,
+    176.49,
+    169.7,
+    190.44
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4509",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    173.33,
+    69.44,
+    184.22,
+    81.54
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4510",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    90.07,
+    195.58,
+    102.55,
+    205.23
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4512",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    103.24,
+    194.99,
+    117.58,
+    210.66
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4513",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    118.45,
+    194.77,
+    127.01,
+    207.02
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4514",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    172.99,
+    82.17,
+    181.55,
+    94.42
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4515",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    129.27,
+    197.34,
+    140.59,
+    207.02
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4516",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    172.99,
+    94.99,
+    181.55,
+    107.24
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4517",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    141.09,
+    194.77,
+    149.66,
+    207.02
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4518",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    193.66,
+    38.07,
+    202.23,
+    50.32
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4519",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    193.66,
+    50.89,
+    202.23,
+    63.14
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4520",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    193.66,
+    63.72,
+    202.23,
+    75.97
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4521",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    193.66,
+    76.54,
+    201.11,
+    89.92
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4522",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    151.92,
+    194.77,
+    160.48,
+    207.02
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4523",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    90.89,
+    210.3,
+    99.45,
+    222.55
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4524",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    193.66,
+    90.36,
+    202.23,
+    102.61
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4525",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    101.71,
+    208.92,
+    109.16,
+    222.55
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4526",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    193.66,
+    103.19,
+    202.23,
+    115.44
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4527",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    206.49,
+    49.07,
+    215.05,
+    61.32
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4528",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    206.49,
+    94.89,
+    215.05,
+    107.14
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4529",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    219.31,
+    49.07,
+    227.87,
+    61.32
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4530",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    216.82,
+    94.89,
+    226.76,
+    104.57
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4531",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    110.05,
+    212.87,
+    119.98,
+    222.55
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4532",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    216.82,
+    105.72,
+    226.76,
+    115.4
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4533",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    125.87,
+    212.87,
+    135.81,
+    222.55
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4534",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    229.65,
+    38.07,
+    239.58,
+    47.75
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4535",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    229.65,
+    48.89,
+    239.58,
+    58.57
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4536",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    229.65,
+    59.72,
+    239.58,
+    69.4
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4537",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    229.65,
+    70.54,
+    239.58,
+    80.22
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4538",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    229.65,
+    81.36,
+    239.58,
+    91.04
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4539",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    167.92,
+    149.39,
+    194.34,
+    167.88
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4540",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    170.98,
+    148.34,
+    190.95,
+    168.61
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4541",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    167.21,
+    136.74,
+    191.04,
+    151.84
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4543",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    160.49,
+    158.16,
+    174.35,
+    180.34
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4544",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    190.45,
+    133.18,
+    202.83,
+    152.82
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4545",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    158.98,
+    135.18,
+    172.65,
+    156.32
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4601",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    171.79,
+    90.05,
+    181.73,
+    95.96
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4605",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    173.84,
+    98.38,
+    183.78,
+    115.56
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4606",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    174.6,
+    109.93,
+    195.42,
+    131.2
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4607",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    189.77,
+    90.5,
+    214.87,
+    108.61
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4608",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    193.49,
+    110.28,
+    210.02,
+    124.75
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4609",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    192.87,
+    123.56,
+    209.15,
+    133.21
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4610",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    192.63,
+    133.65,
+    205.11,
+    143.3
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4612",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    192.26,
+    144.09,
+    207.73,
+    159.76
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4613",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    217.59,
+    89.17,
+    228.91,
+    98.85
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4614",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    217.59,
+    99.99,
+    228.91,
+    109.67
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4615",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    213.73,
+    110.82,
+    225.04,
+    120.5
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4616",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    217.59,
+    121.64,
+    225.04,
+    135.02
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4617",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    213.73,
+    135.46,
+    225.04,
+    145.14
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4618",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    213.73,
+    146.29,
+    225.04,
+    155.97
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4619",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    230.42,
+    89.17,
+    241.73,
+    98.85
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4620",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    230.42,
+    99.99,
+    241.73,
+    109.67
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4621",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    230.42,
+    110.82,
+    241.73,
+    120.5
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4622",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    230.42,
+    121.64,
+    237.87,
+    135.02
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4623",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    230.42,
+    132.89,
+    238.98,
+    145.14
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4624",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    226.55,
+    146.29,
+    237.87,
+    155.97
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4625",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    239.38,
+    89.17,
+    250.69,
+    98.85
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4626",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    239.38,
+    99.99,
+    250.69,
+    109.67
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4627",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    243.24,
+    110.82,
+    254.56,
+    120.5
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4628",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    243.24,
+    121.64,
+    250.69,
+    135.02
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4629",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    239.38,
+    135.46,
+    250.69,
+    145.14
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4630",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    256.06,
+    89.17,
+    266.0,
+    98.85
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4631",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    256.06,
+    99.99,
+    266.0,
+    109.67
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4632",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    256.06,
+    110.82,
+    266.0,
+    120.5
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4633",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    253.58,
+    121.64,
+    263.51,
+    131.32
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4634",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    251.33,
+    132.46,
+    263.51,
+    142.14
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4635",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    256.06,
+    143.29,
+    266.0,
+    152.97
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4636",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    268.89,
+    89.17,
+    278.82,
+    98.85
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4637",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    268.89,
+    99.99,
+    278.82,
+    109.67
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4638",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    266.4,
+    110.82,
+    276.34,
+    120.5
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4639",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    265.54,
+    118.84,
+    284.02,
+    141.02
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4640",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    265.46,
+    139.33,
+    283.99,
+    156.07
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U4641",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    277.38,
+    106.28,
+    296.42,
+    128.74
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4643",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    276.86,
+    89.16,
+    293.22,
+    105.86
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4644",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    281.12,
+    124.0,
+    299.22,
+    140.76
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U4645",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    294.69,
+    107.67,
+    311.04,
+    127.34
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U5101",
+   "face": "F",
+   "function": "W2",
+   "rect": [
+    97.79,
+    278.95,
+    107.73,
+    284.86
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U5105",
+   "face": "B",
+   "function": "W2",
+   "rect": [
+    174.12,
+    191.24,
+    193.1,
+    206.91
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U5106",
+   "face": "B",
+   "function": "W2",
+   "rect": [
+    215.16,
+    190.32,
+    236.3,
+    206.39
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U5107",
+   "face": "B",
+   "function": "W2",
+   "rect": [
+    142.32,
+    243.1,
+    163.61,
+    264.25
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U5108",
+   "face": "B",
+   "function": "W2",
+   "rect": [
+    136.84,
+    260.67,
+    155.92,
+    275.02
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U5109",
+   "face": "F",
+   "function": "W2",
+   "rect": [
+    157.34,
+    242.39,
+    175.88,
+    268.48
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U5110",
+   "face": "B",
+   "function": "W2",
+   "rect": [
+    160.22,
+    243.74,
+    178.52,
+    273.83
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U5111",
+   "face": "B",
+   "function": "W2",
+   "rect": [
+    96.68,
+    263.68,
+    177.34,
+    291.0
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U5201",
+   "face": "B",
+   "function": "W1",
+   "rect": [
+    297.36,
+    191.95,
+    307.43,
+    201.4
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U5205",
+   "face": "B",
+   "function": "W1",
+   "rect": [
+    267.3,
+    222.54,
+    279.67,
+    242.25
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U5206",
+   "face": "B",
+   "function": "W1",
+   "rect": [
+    290.34,
+    220.77,
+    306.27,
+    239.35
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U5207",
+   "face": "B",
+   "function": "W1",
+   "rect": [
+    157.28,
+    203.56,
+    181.06,
+    218.26
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U5208",
+   "face": "F",
+   "function": "W1",
+   "rect": [
+    108.71,
+    249.71,
+    123.99,
+    265.64
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U5209",
+   "face": "B",
+   "function": "W1",
+   "rect": [
+    174.15,
+    170.52,
+    196.04,
+    199.6
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U5210",
+   "face": "B",
+   "function": "W1",
+   "rect": [
+    148.17,
+    206.56,
+    186.92,
+    241.34
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U5211",
+   "face": "F",
+   "function": "W1",
+   "rect": [
+    152.27,
+    201.82,
+    185.08,
+    228.68
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U6101",
+   "face": "B",
+   "function": "N1",
+   "rect": [
+    275.76,
+    154.41,
+    292.94,
+    173.34
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U6102",
+   "face": "B",
+   "function": "N1",
+   "rect": [
+    246.98,
+    98.84,
+    266.06,
+    113.57
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U6103",
+   "face": "B",
+   "function": "N1",
+   "rect": [
+    268.34,
+    96.33,
+    282.44,
+    117.81
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U6104",
+   "face": "F",
+   "function": "N1",
+   "rect": [
+    237.04,
+    136.99,
+    249.71,
+    158.45
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U7101",
+   "face": "F",
+   "function": "A01",
+   "rect": [
+    118.98,
+    144.65,
+    128.91,
+    150.56
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U7104",
+   "face": "F",
+   "function": "A01",
+   "rect": [
+    123.09,
+    143.49,
+    143.14,
+    159.17
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U7105",
+   "face": "F",
+   "function": "A01",
+   "rect": [
+    153.56,
+    112.85,
+    171.11,
+    133.74
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U7201",
+   "face": "F",
+   "function": "A02",
+   "rect": [
+    147.28,
+    144.65,
+    157.21,
+    150.56
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U7204",
+   "face": "F",
+   "function": "A02",
+   "rect": [
+    151.39,
+    141.81,
+    168.99,
+    159.17
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U7205",
+   "face": "F",
+   "function": "A02",
+   "rect": [
+    199.19,
+    132.98,
+    217.16,
+    159.62
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U7301",
+   "face": "F",
+   "function": "A03",
+   "rect": [
+    304.48,
+    12.45,
+    311.93,
+    20.9
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U7304",
+   "face": "F",
+   "function": "A03",
+   "rect": [
+    283.66,
+    66.93,
+    303.22,
+    85.36
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U7305",
+   "face": "F",
+   "function": "A03",
+   "rect": [
+    301.86,
+    68.11,
+    313.48,
+    101.99
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U7401",
+   "face": "F",
+   "function": "A04",
+   "rect": [
+    250.08,
+    264.55,
+    257.53,
+    273.0
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U7404",
+   "face": "F",
+   "function": "A04",
+   "rect": [
+    271.16,
+    229.48,
+    287.74,
+    242.82
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U7405",
+   "face": "F",
+   "function": "A04",
+   "rect": [
+    279.38,
+    230.02,
+    299.46,
+    245.44
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U7501",
+   "face": "F",
+   "function": "A05",
+   "rect": [
+    301.39,
+    90.05,
+    311.33,
+    95.96
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U7504",
+   "face": "F",
+   "function": "A05",
+   "rect": [
+    290.21,
+    91.18,
+    305.02,
+    110.86
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U7505",
+   "face": "F",
+   "function": "A05",
+   "rect": [
+    284.48,
+    80.89,
+    303.56,
+    96.76
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U7601",
+   "face": "F",
+   "function": "A06",
+   "rect": [
+    271.18,
+    165.25,
+    281.11,
+    171.16
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U7604",
+   "face": "F",
+   "function": "A06",
+   "rect": [
+    287.04,
+    164.09,
+    307.82,
+    178.29
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U7605",
+   "face": "F",
+   "function": "A06",
+   "rect": [
+    289.38,
+    150.5,
+    311.69,
+    165.16
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U8101",
+   "face": "B",
+   "function": "M5A",
+   "rect": [
+    149.41,
+    103.87,
+    159.35,
+    109.78
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U8107",
+   "face": "F",
+   "function": "M5A",
+   "rect": [
+    102.12,
+    119.6,
+    115.92,
+    134.08
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U8108",
+   "face": "B",
+   "function": "M5A",
+   "rect": [
+    117.76,
+    122.92,
+    138.06,
+    146.35
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U8109",
+   "face": "B",
+   "function": "M5A",
+   "rect": [
+    149.85,
+    81.07,
+    168.65,
+    99.25
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U8110",
+   "face": "B",
+   "function": "M5A",
+   "rect": [
+    128.68,
+    101.17,
+    153.04,
+    126.09
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U8111",
+   "face": "B",
+   "function": "M5A",
+   "rect": [
+    123.69,
+    145.17,
+    137.49,
+    158.81
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U8201",
+   "face": "B",
+   "function": "M5B",
+   "rect": [
+    129.89,
+    160.15,
+    139.83,
+    166.06
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U8207",
+   "face": "B",
+   "function": "M5B",
+   "rect": [
+    146.47,
+    142.65,
+    161.7,
+    158.85
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U8208",
+   "face": "B",
+   "function": "M5B",
+   "rect": [
+    134.76,
+    151.73,
+    157.79,
+    170.29
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U8209",
+   "face": "F",
+   "function": "M5B",
+   "rect": [
+    112.64,
+    129.54,
+    135.42,
+    146.73
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U8210",
+   "face": "B",
+   "function": "M5B",
+   "rect": [
+    148.76,
+    155.23,
+    172.06,
+    177.35
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U8211",
+   "face": "B",
+   "function": "M5B",
+   "rect": [
+    32.76,
+    162.16,
+    47.11,
+    175.34
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U8301",
+   "face": "B",
+   "function": "M4A",
+   "rect": [
+    180.29,
+    119.85,
+    190.23,
+    125.76
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U8307",
+   "face": "B",
+   "function": "M4A",
+   "rect": [
+    195.02,
+    119.95,
+    212.75,
+    133.16
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U8308",
+   "face": "F",
+   "function": "M4A",
+   "rect": [
+    162.76,
+    55.66,
+    174.12,
+    73.77
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U8309",
+   "face": "B",
+   "function": "M4A",
+   "rect": [
+    198.24,
+    135.63,
+    215.56,
+    157.54
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U8310",
+   "face": "B",
+   "function": "M4A",
+   "rect": [
+    196.76,
+    157.37,
+    215.56,
+    178.32
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U8311",
+   "face": "B",
+   "function": "M4A",
+   "rect": [
+    221.78,
+    147.02,
+    252.31,
+    174.72
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U8312",
+   "face": "B",
+   "function": "M4A",
+   "rect": [
+    217.99,
+    172.66,
+    241.79,
+    188.33
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U8313",
+   "face": "B",
+   "function": "M4A",
+   "rect": [
+    234.76,
+    179.13,
+    248.61,
+    199.1
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U8318",
+   "face": "F",
+   "function": "M4A",
+   "rect": [
+    152.14,
+    78.56,
+    186.9,
+    117.5
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U8401",
+   "face": "F",
+   "function": "M4B",
+   "rect": [
+    128.89,
+    226.65,
+    138.83,
+    232.56
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U8407",
+   "face": "F",
+   "function": "M4B",
+   "rect": [
+    139.38,
+    226.75,
+    157.11,
+    237.7
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U8408",
+   "face": "F",
+   "function": "M4B",
+   "rect": [
+    131.88,
+    240.78,
+    145.73,
+    258.33
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U8409",
+   "face": "F",
+   "function": "M4B",
+   "rect": [
+    146.6,
+    241.88,
+    164.38,
+    260.58
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U8410",
+   "face": "F",
+   "function": "M4B",
+   "rect": [
+    131.05,
+    260.43,
+    150.85,
+    279.86
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U8411",
+   "face": "F",
+   "function": "M4B",
+   "rect": [
+    148.48,
+    261.56,
+    167.28,
+    282.22
+   ],
+   "how": "in its area (row)"
+  },
+  {
+   "block": "U8412",
+   "face": "F",
+   "function": "M4B",
+   "rect": [
+    163.26,
+    193.43,
+    182.29,
+    210.6
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "U8413",
+   "face": "F",
+   "function": "M4B",
+   "rect": [
+    243.71,
+    164.52,
+    260.56,
+    184.88
+   ],
+   "how": "outside its area (nearest free spot)"
+  },
+  {
+   "block": "RVO1109",
+   "face": "B",
+   "function": "O1",
+   "rect": [
+    15.51,
+    165.9,
+    19.46,
+    171.25
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RVO1107",
+   "face": "B",
+   "function": "O1",
+   "rect": [
+    11.01,
+    165.9,
+    14.96,
+    171.25
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RVO1108",
+   "face": "B",
+   "function": "O1",
+   "rect": [
+    6.51,
+    165.9,
+    10.46,
+    171.25
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RVO1110",
+   "face": "B",
+   "function": "O1",
+   "rect": [
+    14.2,
+    161.49,
+    19.55,
+    165.44
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RVO1206",
+   "face": "B",
+   "function": "O2",
+   "rect": [
+    21.98,
+    143.48,
+    25.93,
+    148.83
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RVO1207",
+   "face": "B",
+   "function": "O2",
+   "rect": [
+    26.48,
+    143.48,
+    30.43,
+    148.83
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RVO1211",
+   "face": "F",
+   "function": "O2",
+   "rect": [
+    59.82,
+    129.81,
+    65.17,
+    133.75
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RVO1309",
+   "face": "F",
+   "function": "O3",
+   "rect": [
+    18.43,
+    248.49,
+    23.78,
+    252.44
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RVO1307",
+   "face": "F",
+   "function": "O3",
+   "rect": [
+    15.68,
+    252.99,
+    21.03,
+    256.94
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RVO1311",
+   "face": "B",
+   "function": "O3",
+   "rect": [
+    4.42,
+    219.07,
+    9.78,
+    223.02
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RVO1409",
+   "face": "F",
+   "function": "O4",
+   "rect": [
+    49.3,
+    189.26,
+    54.65,
+    193.21
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RVO1406",
+   "face": "F",
+   "function": "O4",
+   "rect": [
+    55.3,
+    189.26,
+    60.65,
+    193.21
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RVO1410",
+   "face": "B",
+   "function": "O4",
+   "rect": [
+    10.92,
+    173.78,
+    14.88,
+    179.12
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RVO1509",
+   "face": "F",
+   "function": "O5",
+   "rect": [
+    87.59,
+    280.29,
+    91.54,
+    285.64
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RVO1507",
+   "face": "F",
+   "function": "O5",
+   "rect": [
+    86.19,
+    267.74,
+    91.54,
+    271.69
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RVO1506",
+   "face": "F",
+   "function": "O5",
+   "rect": [
+    83.19,
+    275.74,
+    88.54,
+    279.69
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RVO1510",
+   "face": "B",
+   "function": "O5",
+   "rect": [
+    105.12,
+    260.38,
+    109.08,
+    265.73
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RV2112",
+   "face": "B",
+   "function": "F1",
+   "rect": [
+    14.26,
+    143.67,
+    19.61,
+    147.62
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RV2110",
+   "face": "B",
+   "function": "F1",
+   "rect": [
+    11.76,
+    138.67,
+    17.11,
+    142.62
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RV2107",
+   "face": "B",
+   "function": "F1",
+   "rect": [
+    38.66,
+    108.97,
+    42.61,
+    114.32
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RV2111",
+   "face": "B",
+   "function": "F1",
+   "rect": [
+    38.17,
+    104.17,
+    43.52,
+    108.12
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RV2108",
+   "face": "B",
+   "function": "F1",
+   "rect": [
+    14.27,
+    148.05,
+    19.62,
+    152.0
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RV2113",
+   "face": "B",
+   "function": "F1",
+   "rect": [
+    10.68,
+    101.67,
+    16.03,
+    105.62
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RV2207",
+   "face": "F",
+   "function": "F2",
+   "rect": [
+    27.49,
+    104.4,
+    31.44,
+    109.75
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RV2209",
+   "face": "F",
+   "function": "F2",
+   "rect": [
+    27.49,
+    98.65,
+    31.44,
+    104.0
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RV2310",
+   "face": "B",
+   "function": "F3",
+   "rect": [
+    94.93,
+    179.53,
+    100.28,
+    183.47
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RV4104",
+   "face": "F",
+   "function": "E1",
+   "rect": [
+    166.05,
+    70.41,
+    171.4,
+    74.36
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RV4103",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    255.48,
+    11.68,
+    259.43,
+    17.03
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RV4107",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    257.48,
+    17.68,
+    261.43,
+    23.03
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RV4206",
+   "face": "B",
+   "function": "E2",
+   "rect": [
+    261.48,
+    240.96,
+    266.83,
+    244.91
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RV4308",
+   "face": "B",
+   "function": "E3",
+   "rect": [
+    272.65,
+    8.99,
+    278.0,
+    12.94
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RV4302",
+   "face": "B",
+   "function": "E3",
+   "rect": [
+    277.07,
+    52.37,
+    282.42,
+    56.32
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RV4306",
+   "face": "B",
+   "function": "E3",
+   "rect": [
+    276.99,
+    69.84,
+    282.34,
+    73.79
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RV4402",
+   "face": "F",
+   "function": "E4",
+   "rect": [
+    264.69,
+    225.28,
+    270.04,
+    229.23
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RV4406",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    228.68,
+    118.78,
+    234.03,
+    122.73
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RV4407",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    218.22,
+    130.83,
+    223.57,
+    134.78
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RV4508",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    188.49,
+    165.42,
+    193.84,
+    169.38
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RV4503",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    181.98,
+    37.88,
+    187.33,
+    41.83
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RV4507",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    187.98,
+    37.67,
+    191.93,
+    43.02
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RV4506",
+   "face": "B",
+   "function": "E5",
+   "rect": [
+    188.23,
+    43.42,
+    192.18,
+    48.77
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RV4608",
+   "face": "B",
+   "function": "E6",
+   "rect": [
+    275.36,
+    127.56,
+    280.71,
+    131.51
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RV4602",
+   "face": "B",
+   "function": "E6",
+   "rect": [
+    274.28,
+    144.95,
+    279.63,
+    148.9
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RV4603",
+   "face": "B",
+   "function": "E6",
+   "rect": [
+    269.73,
+    143.55,
+    273.68,
+    148.9
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RV4607",
+   "face": "B",
+   "function": "E6",
+   "rect": [
+    300.2,
+    114.64,
+    305.55,
+    118.58
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RV5204",
+   "face": "F",
+   "function": "W1",
+   "rect": [
+    297.41,
+    228.91,
+    302.76,
+    232.86
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RV6102",
+   "face": "F",
+   "function": "N1",
+   "rect": [
+    264.42,
+    107.62,
+    268.37,
+    112.97
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RV6104",
+   "face": "B",
+   "function": "N1",
+   "rect": [
+    262.73,
+    105.17,
+    266.68,
+    110.52
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RV8307",
+   "face": "B",
+   "function": "M4A",
+   "rect": [
+    171.48,
+    118.58,
+    175.43,
+    123.92
+   ],
+   "how": "kept face, next to its block"
+  },
+  {
+   "block": "RV8308",
+   "face": "F",
+   "function": "M4A",
+   "rect": [
+    237.78,
+    197.06,
+    241.72,
+    202.41
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "RV8407",
+   "face": "B",
+   "function": "M4B",
+   "rect": [
+    147.02,
+    238.61,
+    152.37,
+    242.56
+   ],
+   "how": "kept face, next to its block, outside its area"
+  },
+  {
+   "block": "C8401",
+   "face": "F",
+   "function": "M4B",
+   "rect": [
+    130.96,
+    232.98,
+    132.94,
+    236.31
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C305",
+   "face": "F",
+   "function": "POWER",
+   "rect": [
+    85.68,
+    175.16,
+    89.02,
+    177.14
+   ],
+   "how": "loose parts row, outside its area"
+  },
+  {
+   "block": "C4301",
+   "face": "F",
+   "function": "E3",
+   "rect": [
+    173.86,
+    16.79,
+    175.84,
+    20.11
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C7101",
+   "face": "F",
+   "function": "A01",
+   "rect": [
+    118.56,
+    150.98,
+    120.53,
+    154.31
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C4501",
+   "face": "F",
+   "function": "E5",
+   "rect": [
+    89.48,
+    176.16,
+    92.82,
+    178.14
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C7501",
+   "face": "F",
+   "function": "A05",
+   "rect": [
+    304.21,
+    96.38,
+    306.19,
+    99.72
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C2201",
+   "face": "F",
+   "function": "F2",
+   "rect": [
+    8.29,
+    98.56,
+    11.61,
+    100.53
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C101",
+   "face": "F",
+   "function": "H1",
+   "rect": [
+    118.58,
+    9.27,
+    121.92,
+    11.23
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C4201",
+   "face": "F",
+   "function": "E2",
+   "rect": [
+    180.36,
+    171.59,
+    182.34,
+    174.91
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C147",
+   "face": "F",
+   "function": "H1",
+   "rect": [
+    118.56,
+    11.82,
+    123.03,
+    14.18
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C4601",
+   "face": "F",
+   "function": "E6",
+   "rect": [
+    173.86,
+    96.38,
+    175.84,
+    99.72
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "TP301",
+   "face": "F",
+   "function": "POWER",
+   "rect": [
+    87.02,
+    177.62,
+    89.08,
+    179.68
+   ],
+   "how": "loose parts row, outside its area"
+  },
+  {
+   "block": "C8301",
+   "face": "F",
+   "function": "M4A",
+   "rect": [
+    141.98,
+    106.47,
+    145.31,
+    108.44
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C5201",
+   "face": "F",
+   "function": "W1",
+   "rect": [
+    89.08,
+    249.76,
+    92.42,
+    251.74
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C4401",
+   "face": "B",
+   "function": "E4",
+   "rect": [
+    218.26,
+    118.69,
+    220.24,
+    122.02
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C2301",
+   "face": "B",
+   "function": "F3",
+   "rect": [
+    102.97,
+    173.88,
+    104.94,
+    177.21
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C301",
+   "face": "B",
+   "function": "POWER",
+   "rect": [
+    130.73,
+    169.36,
+    134.06,
+    171.34
+   ],
+   "how": "loose parts row, outside its area"
+  },
+  {
+   "block": "C1608",
+   "face": "B",
+   "function": "OCTAVE_REF",
+   "rect": [
+    5.26,
+    173.88,
+    7.24,
+    177.21
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C201",
+   "face": "B",
+   "function": "H2",
+   "rect": [
+    132.98,
+    20.77,
+    136.31,
+    22.73
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C7201",
+   "face": "F",
+   "function": "A02",
+   "rect": [
+    146.86,
+    150.98,
+    148.84,
+    154.31
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C7301",
+   "face": "F",
+   "function": "A03",
+   "rect": [
+    304.08,
+    9.27,
+    307.42,
+    11.23
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C247",
+   "face": "B",
+   "function": "H2",
+   "rect": [
+    136.71,
+    20.82,
+    141.19,
+    23.18
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "R301",
+   "face": "B",
+   "function": "POWER",
+   "rect": [
+    128.26,
+    167.94,
+    130.13,
+    171.26
+   ],
+   "how": "loose parts row, outside its area"
+  },
+  {
+   "block": "C4101",
+   "face": "B",
+   "function": "E1",
+   "rect": [
+    259.83,
+    11.77,
+    263.17,
+    13.73
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C306",
+   "face": "B",
+   "function": "POWER",
+   "rect": [
+    130.73,
+    166.86,
+    134.06,
+    168.84
+   ],
+   "how": "loose parts row, outside its area"
+  },
+  {
+   "block": "TP304",
+   "face": "B",
+   "function": "POWER",
+   "rect": [
+    125.67,
+    169.32,
+    127.72,
+    171.38
+   ],
+   "how": "loose parts row, outside its area"
+  },
+  {
+   "block": "C8201",
+   "face": "B",
+   "function": "M5B",
+   "rect": [
+    147.46,
+    138.98,
+    149.44,
+    142.31
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C1604",
+   "face": "B",
+   "function": "OCTAVE_REF",
+   "rect": [
+    5.26,
+    177.63,
+    7.24,
+    180.96
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C148",
+   "face": "B",
+   "function": "H1",
+   "rect": [
+    180.06,
+    21.07,
+    184.54,
+    23.43
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C5101",
+   "face": "B",
+   "function": "W2",
+   "rect": [
+    171.56,
+    200.28,
+    173.54,
+    203.61
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C248",
+   "face": "B",
+   "function": "H2",
+   "rect": [
+    133.52,
+    23.27,
+    135.88,
+    27.73
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C146",
+   "face": "B",
+   "function": "H1",
+   "rect": [
+    180.06,
+    23.82,
+    184.54,
+    26.18
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C246",
+   "face": "B",
+   "function": "H2",
+   "rect": [
+    136.46,
+    23.82,
+    140.94,
+    26.18
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C8101",
+   "face": "B",
+   "function": "M5A",
+   "rect": [
+    135.21,
+    74.19,
+    137.19,
+    77.52
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C7401",
+   "face": "F",
+   "function": "A04",
+   "rect": [
+    253.41,
+    244.28,
+    255.39,
+    247.61
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C7601",
+   "face": "F",
+   "function": "A06",
+   "rect": [
+    265.76,
+    164.09,
+    267.74,
+    167.41
+   ],
+   "how": "loose parts row"
+  },
+  {
+   "block": "C2101",
+   "face": "F",
+   "function": "F1",
+   "rect": [
+    5.26,
+    126.48,
+    7.24,
+    129.81
+   ],
+   "how": "loose parts row"
+  }
+ ],
+ "placement_how": {
+  "fixed (locked)": 50,
+  "in its area": 3082,
+  "in its area (row)": 294,
+  "outside its area (nearest free spot)": 156,
+  "loose parts row": 31,
+  "kept face, next to its block": 26,
+  "kept face, next to its block, outside its area": 24,
+  "loose parts row, outside its area": 6
+ }
+}
