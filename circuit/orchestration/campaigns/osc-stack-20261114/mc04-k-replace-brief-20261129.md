@@ -1,14 +1,15 @@
 # MC04 K re-placement brief: cut the PD20 corner out of K first, reserve the link sites, then lay K out in hand-style rows
 
 2026-11-29. Issue #367. Design authority under DS-03 (Fable design agent at high effort, model
-`claude-fable-5-2`). **Revision 2**, written at head `0a25b275` of `local/cloud-engineering-20261127`. Status:
-**draft, uncommitted, pending an independent review; no generator run before that review (DS-237)**. The
-revision log is at the end.
+`claude-fable-5-2`). **Revision 3**, written at head `c6f1fdf6` of `local/cloud-engineering-20261127`, after
+the independent review `reviews/mc04-k-replace-brief-review-20261129.md` (ADMIT WITH CORRECTIONS). Status:
+**draft, uncommitted; every correction of that review is applied; no generator run before admission
+(DS-237)**. The revision log is at the end.
 
 Basis: DS-237 (re-place K around the links), DS-238 (the PD20 supply goes first, in K's upper corner on the JL
-side; supersedes DS-235), and the owner's messages of 2026-11-29 21:38Z and 21:43Z as passed on by the
-coordinator. The coordinator's working reading of 21:43Z is used here: K gets a corner cut-out, and the existing
-zudo-pd PD20 boards mount in it as their own boards. They are not re-implemented in K's schematic.
+side; supersedes DS-235), DS-239 (no circle placement on any board; K gets a corner cut-out and the existing
+zudo-pd PD20 boards mount in it as their own boards, not redrawn into K's schematic) and DS-240 (PD20 may be
+changed to fit, in zudo-pd, through its own workflow and a pull request).
 
 Nothing is adopted. The result is a candidate K placement in a study directory. Every board and schematic stays
 an unvalidated draft, check 5 stays NEEDS_DESIGN and #318 stays HOLD. No purchase, quote or supplier contact.
@@ -21,7 +22,7 @@ an unvalidated draft, check 5 stays NEEDS_DESIGN and #318 stays HOLD. No purchas
 4. Accept that not every preference can be met. Report what was compromised; do not fail on it.
 5. The displacement steps (12/12/25 mm), zero node growth and nearest-to-target packing are **not** rules of
    this task. **The nearest-to-centre "circle" placement is discarded for every board of this campaign,** not
-   only K (owner, 21:43Z).
+   only K (DS-239).
 6. "No place" is not an outcome for any part. If something does not fit, the area plan is changed.
 
 This brief is short on purpose. It has hard constraints, two must-keeps, goals, a few checks and a few stops.
@@ -30,15 +31,16 @@ This brief is short on purpose. It has hard constraints, two must-keeps, goals, 
 
 | Step | What | Output |
 | --- | --- | --- |
-| A | Fix the PD20 cut-out and its envelope | a candidate K outline |
-| B | Re-site the link and fixing sites that the cut-out removes | an amended list of link reservations |
+| A | Fix the PD20 cut-out and its envelope | a candidate K outline and `pd20-requirements.json` |
+| B | Re-site by hand the link and fixing sites that the cut-out removes | `link-resite.json` |
 | C | Place every K part in the remaining outline | the candidate K board |
 
 - **Fixed:** the front boards (JL, JR, P, O1 to O5, EL), `design/grid/placements.lock.json`, and every link site
   of `link-gate.json` that the cut-out does not touch. K carries no placement-lock hardware (`placement_uids`
   is empty in `design/boards/osc-core.json`), so the lock rule here is that the lock file stays byte-equal.
-- **Read-only:** `/home/user/zudo-pd`, read with `git show` at commit
-  `3a55b4c551e111c0c2e73751cf2c2cce0603164d`. No PD20 file is copied or changed.
+- **Read-only here:** `/home/user/zudo-pd`, read with `git show` at commit
+  `3a55b4c551e111c0c2e73751cf2c2cce0603164d`. No PD20 file is changed by this task; PD20 changes go through
+  zudo-pd under DS-240.
 - **Not in scope:** routing, the front boards' own displaced parts (JL `U1318` still has no position in the gate
   record), the K-side power connector part (#57), the case, adoption into the sources.
 
@@ -75,10 +77,13 @@ screenshot `owner-pd-corner-20261129.png` in the same folder.
 - 329 SOIC-14, 100 TC33X trimmers, 1844 R0603 and 938 C0603.
 - 31 functions (`Block` field; the `K-…` families of `design/boards/osc-core.json`), in 64 named groups
   (`Island` field, about 200 parts each for the largest). Neither field names a single IC's circuit.
-- 62 placed links. Their K reservations take about 1050 mm² (slots, both faces), 3600 mm² (tails) and
+- 62 placed links. Their K reservations take about 1050 mm² per face (slots), 3600 mm² (tails) and
   5800 mm² (connectors) of an outline of 85 464 mm² per face.
 - Area, from the coordinator's courtyard screen (not re-counted here): K parts 65,700 mm² against about
-  176,000 mm² over both faces.
+  176,000 mm² over both faces. The review notes that the 65,700 mm² includes about 11,900 mm² of GH headers
+  that are dropped.
+- 196 `K-SERVICE` holes: one Ø2.2 mm latch-hook hole per K header, on a 17 mm grid (`partition.json`,
+  `K_service_apertures`; review, finding 8a).
 
 **Where today's poses come from.** All 3865 components of the K netlist carry a `FootprintOriginMm` source
 field. `place.py` only checks such anchored parts; its `candidate_centres()` search does not run for them. The
@@ -99,16 +104,20 @@ read at its entry points and docstrings only.
 | Mounting | front face down on printed adhesive legs, 18 mm seating height, 14 × 14 mm bases | `3dp-files/adhesive-leg/README.md` (written for Board B; B20 has the same four holes) |
 | Height under the board | P's substrate reaches 12.7 mm and the terminal drawing maximum 14.2 mm below the board's front | zudo-pd project record for Board B; **for B20 `physical_stack_and_cable_fit` is "NOT MEASURED"** |
 
-### The cut-out: K's corner at the JL side, x 4 to 122, y 8 to 101
+### The cut-out: K's corner at the JL side, x 4 to 116, y 8 to 98, measured from the case wall
 
 - **Owner's box, confirmed.** Read from the screenshot against K's outline (rear view, so mirrored in x):
-  x 6 to 141, y 14 to 93 in the panel frame. The coordinator's reading (x 6 to 143, y 14 to 92) agrees.
-- **Envelope:** B20 with its leg bases is 116 × 91 mm (the "supply tray" figure of
-  `design/stack/geometry/README.md`). With 2 mm to K on the two inner sides (ASSUMED) the cut-out is
-  118 × 93 mm from K's corner (4, 8): **x 4 to 122, y 8 to 101.** It is shorter than the owner's box in x and
-  9 mm taller in y, because B20 is 85 mm across.
-- **Candidate K outline:** (122, 8), (314, 8), (314, 246), (258, 246), (258, 292), (4, 292), (4, 101),
-  (122, 101). It removes 10,974 mm² per face.
+  x 6 to 141, y 14 to 93 in the panel frame. The coordinator and the reviewer read the same box within 2 mm.
+- **Envelope, from the case wall.** The only wall on record is x = −2 (`partition.json`, PROPOSAL). The PD20
+  envelope stands against it. With today's PD20 (116 × 91 mm with leg bases) that is x −2 to 114, y 5 to 96, and
+  with 2 mm to K (ASSUMED) the cut-out is **x 4 to 116, y 8 to 98** (10,080 mm² per face). The final figure
+  follows the PD20 change of DS-240 (see "PD20 changes"), within the limits x ≤ 120.7 and y ≤ 98.2.
+- Those limits keep `L02` (slot from x 120.75) and `L03` (connector with its latch margin from y 98.2)
+  untouched. The cut-out is shorter than the owner's box in x and about 5 mm taller in y.
+- **Candidate K outline:** (116, 8), (314, 8), (314, 246), (258, 246), (258, 292), (4, 292), (4, 98),
+  (116, 98).
+- **JL's supports on this wall.** `JL-SUP-1` (6.5, 22.5) and `JL-SUP-2` (6.5, 80) hang JL from an "enclosure
+  side carrier" on the same wall (`partition.json`, `supports`): carrier geometry NOT ESTABLISHED.
 - **Input side:** B20's long side lies along x, so its left edge with the USB-C receptacle is at the **left
   case wall (the JL side)**. The cable leaves through the left side wall. A top exit would need B20 turned,
   110 mm down the board, which does not match the owner's box.
@@ -122,6 +131,8 @@ read at its entry points and docstrings only.
 | Depth under JL with K cut away | 28.4 mm | difference |
 | PD20 from the rear wall to B20's back surface | 19.6 mm | 18 mm leg plus 1.6 mm board |
 | Left between B20's back surface and JL's rear face | 8.8 mm | difference |
+| On B20's back: M3 screw heads and through-hole tails | heights NOT ON RECORD (PD20 requirement P4) | zudo-pd |
+| On JL's rear here: FH12 connectors and cable tails of the re-sited links | heights NOT ON RECORD | `link-gate.json` |
 
 - **Verdict: fits by these nominal figures; not shown to fit.** Out of the 8.8 mm come B20's back-side parts
   (26 low parts, heights not on record) and JL's rear parts. The tallest retained class on JL's rear is a
@@ -129,33 +140,65 @@ read at its entry points and docstrings only.
   (`design/stack/geometry/README.md`, "Facing heights").
 - Under B20 the 18 mm legs leave 3.8 mm over the 14.2 mm terminal envelope. That is a Board B record.
 - JL does lie over this corner. No other corner was screened, because nothing here fails on record.
+- B20 is seen from its back in the panel frame. The executor writes the B20-to-panel transform (rotation and
+  mirror) in `area-plan.json` before step B and states where the USB opening, J6 and J7 land. JL starts at
+  y = 20; the strip y 8 to 20 has no board over it.
 
 ### Three conflicts to report, with dimensions
 
-1. **Six link sites and one fixing stand in the cut-out.** `JL-K-JL-L05`, `L06`, `L07` and `L08` lie wholly
-   inside it. The slot of `L02` (x 120.75 to 122.25) and the connector of `L03` (y 99.2 to 124.8) cross its
-   edge. All are 40-circuit links. The sleeve
-   fixing `SLV-U1` at (74, 28) and 12 K service holes are inside too, and so is K support `K-SUP-1` at
-   (6.5, 10.5). `L01` is in the owner's box but outside the cut-out. These sites cannot stay fixed (step B).
+1. **Four link sites and one fixing stand in the cut-out.** `JL-K-JL-L05`, `L06`, `L07` and `L08` lie wholly
+   inside it. All are 40-circuit links. The sleeve fixing `SLV-U1` at (74, 28) and K support `K-SUP-1` at
+   (6.5, 10.5) are inside too. `L01`, `L02` and `L03` are outside. These four sites cannot stay fixed
+   (step B).
 2. **The USB opening and the terminal wire entries are on the same edge of B20.** With the receptacle at the
    wall there is no room on record for wires to enter J6 and J7 from that side. The wire entry direction on
-   B20 is taken from the Board B contract ("facing left") and was not read for B20.
-3. **The receptacle is set back from the wall.** The leg bases reach 3 mm beyond B20's edge and P only
-   0.5 mm, so the opening is 2.5 mm inside a flat wall. Whether a plug reaches it is NOT ESTABLISHED.
+   B20 is taken from the Board B contract ("facing left") and was not read for B20. Requirement P1.
+3. **The receptacle is behind the leg bases.** The bases reach 3 mm beyond B20's edge and P only 0.5 mm, so
+   with the bases at the wall the opening is 2.5 mm behind it. (Revision 2 measured from K's corner; from the
+   wall on record its opening was 8.5 mm inside: review, finding 1.) Requirement P2.
+
+### PD20 changes (DS-240): a list handed to zudo-pd; this task writes the list only
+
+Step A writes `pd20-requirements.json` in the study directory.
+
+| # | Requirement on PD20, handed to zudo-pd under DS-240 | Resolves | How PD20 still serves as a general supply |
+| --- | --- | --- | --- |
+| P1 | J6 and J7 move to the edge facing K's inner y edge, wire entries toward K | conflict 2; fixes H7's site | the screw terminals stay, with the same four rails and labels on both faces; a bench user wires them from a long edge, away from the USB cable |
+| P2 | No leg base or board edge stands further out than the receptacle's opening; the two wall-side leg holes move inboard or P's overhang grows by at least 2.5 mm | conflict 3 | a receptacle that is the outermost point also suits any other case wall, and changes nothing on a bench. Preferred: one leg or bracket set with a standalone mount and a wall mount, as an added printed part, so the board need not differ |
+| P3 | Envelope with leg bases no larger than 118 × 93 mm, and inside x ≤ 118.7, y ≤ 96.2 when set at the wall | finding 1; L02, L03 | today's 116 × 91 mm already meets it; it is an upper bound, so the standalone board need not shrink or change shape |
+| P4 | Stated maximum height on B20's back face (screw heads, through-hole tails) | finding 6 | a figure in PD20's mechanical record, useful to any enclosure; no part changes for it |
+| P5 | J10 and J11 (Eurorack headers) are not used by this project; whether they stay is zudo-pd's choice | outline room | they stay for the general product unless zudo-pd decides otherwise; this project asks only that they be left unused |
+
+**PD20 stays a general-purpose supply (DS-241).** These are PD20 product changes,
+not an OSC-only adaptation. A change that suits both uses is preferred; new legs, mounting parts or other
+added parts are acceptable. The standalone column is this brief's reading, for zudo-pd to confirm in its own
+workflow; nothing in it is established. No requirement asks for an OSC-only board variant.
+
+K is placed against the P3 envelope, not against today's B20, so the K run does not wait for the PD20 pull
+request. Each requirement is NOT ESTABLISHED until zudo-pd records it at a new pinned commit.
 
 ## Step B: re-site what the cut-out removes, before any K part is placed
 
-- The six links of conflict 1 get new K sites outside the cut-out, as close to its inner edges as the cable
-  lengths on record allow, with the existing link generator and its present rules. Their front connectors on
-  JL may move only if no K site exists otherwise; a JL change is reported, not made here.
-- `SLV-U1` and `K-SUP-1` get new sites under the fixing reach rule of the stack record, or are listed open.
-- If a link finds no site, that is a STOP with the link named. It is not worked around in step C.
+Why by hand: with JL fixed none of the four reaches K. Their JL connectors lie 31 to 80 mm from the cut-out's
+inner edge and the cables on record leave 10.66 or 20.66 mm spare (review, finding 3, from `link-gate.json`).
+The generator also writes `link-gate.json`, which stays fixed here, and carries the discarded step rules.
+
+- The links are sited by hand in `link-resite.json` in the study directory. `links_gate.py` is not run. Only
+  the physical figures of the link record bind: slot, tail and connector sizes, 4.0 mm insertion, 2.4 mm bend
+  radius, 1.0 mm latch margin and cable length.
+- Per link, first that works: (a) a K site within a 50 or 60 mm cable; (b) a candidate JL connector site beside
+  the cut-out's inner edge with a K site opposite, recorded as a proposed JL change (no JL file written);
+  (c) a longer cable, its length and signal classes listed against `ways_out.limits_mm`.
+- (b) and (c) are reported compromises, not a STOP. Step C proceeds with the K site reserved. A JL connector
+  site change is allowed as a proposal (manager ruling).
+- `SLV-U1` and `K-SUP-1` go to the nearest free K site outside the cut-out; the distance moved is reported.
 - The cables of those links must pass between JL's rear face and PD20 or beside it. Room is NOT ESTABLISHED.
 
 ## Rulings for this task
 
 1. **The work is a candidate, kept in one study directory.** `scripts/stack/studies/mc04_k_replace/` holds the
-   candidate outline, the amended link reservations, the area plan, the pose table, the candidate board, the
+   candidate outline, `pd20-requirements.json`, `link-resite.json`, the area plan, the pose table, the
+   candidate board, the
    report and the pictures. `boards/osc-core/`, the schematic sources, `design/partition/`,
    `design/boards/` and `design/stack/` are not written. Adoption is a later reviewed step, after the owner
    has seen the pictures.
@@ -164,13 +207,15 @@ read at its entry points and docstrings only.
    `partition35_floorplan.py`, `jack_locality.py` and every front-board path stay byte-equal.
 3. **The GH harness headers on K are left out of the candidate** (manager ruling, Q5). Every GH header that
    `partition.json` lists as a harness end is dropped; any other stays and is placed. The `K_connector`
-   reservations stand in for the FH12 parts.
+   reservations stand in for the FH12 parts. The `K-SERVICE` hole of each dropped header is dropped with it
+   and listed. The eight `K-SUP` holes stay.
 4. **All copper is removed from the candidate.** K routing restarts after placement (DS-237).
 5. **The area plan is a hand-written, reviewed data file** (`area-plan.json`). A script may draft it; the
    executor then edits it as a designer would and says what was edited.
 6. **PD20 is not re-implemented.** No PD20 part enters K's schematic, so PD20 triggers no component evidence
-   in this repository. The one new K part is the power connector that takes the harness from J6 and J7. It is
-   NOT SELECTED (#57) and needs an owner bundle under `circuit/WORKFLOW.md` before it enters the source.
+   in this repository. The one new K part is the power connector that takes the harness from J6 and J7, at
+   the K edge those terminals face after requirement P1. It is NOT SELECTED (#57) and needs an owner bundle
+   under `circuit/WORKFLOW.md` before it enters the source.
 7. **A whole block may change face** when the area plan asks for it (manager ruling, Q3).
 8. **The reserve `future-rail-and-octave-protection` may be re-sited but keeps its area** (manager ruling,
    Q4): 76 × 70 mm, 5320 mm², on K's rear face.
@@ -180,12 +225,12 @@ read at its entry points and docstrings only.
 | # | Constraint | Value |
 | --- | --- | --- |
 | H1 | Outline with the PD20 cut-out | the candidate outline of step A, with the 0.30 mm edge margin |
-| H2 | Link reservations, placed first | K rear face: `K_connector` grown by the 1.0 mm latch margin, `K_tail`, `slot`. K front face: `slot`. The 56 untouched links and the re-sited six |
-| H3 | Fixings | the fixing keep-outs of `link-gate.json` (with step B's changes); the mechanical holes, support collars and bulk reserves of `osc-core.json` that remain on the board |
+| H2 | Link reservations, placed first | K rear face: `K_connector` grown by the 1.0 mm latch margin, `K_tail`, `slot`. K front face: `slot`. The 58 untouched links and the four re-sited in `link-resite.json` |
+| H3 | Fixings | the fixing keep-outs of `link-gate.json` (with step B's changes); the support holes and collars, the bulk reserves and the other mechanical holes of `osc-core.json` that remain on the board, the dropped `K-SERVICE` holes left out |
 | H4 | Lock hardware | `placements.lock.json` byte-equal; no front-board file changes |
 | H5 | Courtyard clearance | 0.35 mm between courtyards on one face (the floorplan's figure) |
-| H6 | Sides | a part with a through-hole pad keeps its face; a trimmer keeps its access face (ST-07); a bypass capacitor is on its IC's face. Other surface-mount parts take the face the area plan gives their block |
-| H7 | Power entry | a reserved site for the K power connector at the cut-out's inner edge, nearest J6 and J7; size set when the part is chosen, 20 × 10 mm on both faces until then (ASSUMED) |
+| H6 | Sides | a part with a through-hole pad keeps its face; a trimmer keeps its access face (ST-07); a bypass capacitor is on its IC's face. Other surface-mount parts take the face the area plan gives their block. A through-hole pad grown by 0.30 mm is an obstacle on the opposite face (`parameters.json`, `obstacle_model`) |
+| H7 | Power entry | a reserved site for the K power connector at the cut-out's inner y edge, opposite J6 and J7 as placed by P1; size set when the part is chosen, 20 × 10 mm on both faces until then (ASSUMED) |
 
 Locked non-mechanical parts (39) stay where they are unless they stand on a reservation or in the cut-out;
 then they are unlocked, placed and listed.
@@ -197,8 +242,19 @@ then they are unlocked, placed and listed.
 | M1 | Decoupling next to its supply pins | each bypass capacitor's rail pad within 3.0 mm of its IC supply pad, same face (the project's existing screen, `scripts/partition/README.md`) |
 | M2 | Op-amp feedback and gain parts adjacent | every part with a pad on an amplifier's inverting-input net (roles such as `R_FB`, `C_FB`, `R_IN`, `C_FAST`, `R_INV`, `R_GTOP`, `R_GBOT`) has that pad within 5.0 mm of the amplifier pin, same face. 5.0 mm is ASSUMED, a designer's figure |
 
-A must-keep that is not met is fixed by changing the area plan (a larger or moved rectangle), not by failing
-the part.
+Amplifiers for M2: OPA4196IDR, OPA4197IDR, OPA4197IPWR (inverting pins 2, 6, 9, 13) and the inverting pins of
+LM13700M and LF398M from their component bundles. A section wired as a follower (298 of 680 OPA sections) has
+no M2 part. Comparators and logic are outside M2. Netlist roles are prefixed (`remote_buffer:R_FB`), so M2 is
+read from the nets and pins, not from role names.
+
+| Amplifier | Inverting pins |
+| --- | --- |
+| OPA4196IDR, OPA4197IDR, OPA4197IPWR | 2, 6, 9, 13 |
+| LM13700M, LF398M | from the bundles `component-ti-lm13700m-nopb` and `component-ti-lf398m-nopb` |
+
+A must-keep that is not met is first answered by changing the area plan (a larger or moved rectangle). One
+still unmet after three rounds is a reported compromise with its distance (C8); it does not fail the part or
+the run.
 
 ## Goals: best effort, each reported with what was compromised
 
@@ -211,7 +267,8 @@ the part.
   reserve and the power entry go in the first rows beside the cut-out, then logic and indicator circuits. The
   goal is at least 15 mm (ASSUMED) from the cut-out edge to any DS-97 package and to any of the 64 protected
   nets. The report gives the smallest distance reached. B20's switching parts are on its front, which faces
-  the rear wall; no thermal or noise figure is on record for PD20 in this case.
+  the rear wall; no thermal or noise figure is on record for PD20 in this case. DS-99 predates a supply
+  inside the case; PD20's dissipation is NOT ON RECORD and stays open.
 - **S13 and S14 basis, as a report and not a gate.** For the 64 protected nets of the S13 brief, the report
   gives `C_est` at the new poses (Ruling 4 of that brief) beside `C_paper` and `C_lim` from the two result
   files. A net that grows is listed with its figures; it does not stop the run. Model evidence, ASSUMED terms.
@@ -219,14 +276,20 @@ the part.
 ## Method for step C
 
 1. **Reserve.** Mark H1 to H3 and H7 on both faces. Report the free area per face.
-2. **Size the blocks.** A block is an IC with the parts on its signal nets (DS-237). Start from the owner
-   mapping of `cluster_order()` in `place.py`: each part goes to the IC it shares most signal nets with, rails
-   left out. Rectangle area = sum of courtyards grown by 0.35 mm, times a routing allowance of 1.6 (ASSUMED,
-   from the desk screen). Sum per function; compare with the free area before placing anything, and say so
-   if a face is over about 80 % full.
+2. **Size the blocks.** A block is an IC with the parts on its signal nets (DS-237). Ownership, first rule
+   that applies: (1) a bypass capacitor belongs to the IC named by `decouples_ref` in
+   `design/reports/io-partition.json`; (2) a part on an amplifier's inverting-input net belongs to that
+   amplifier's package; (3) a part on an IC's non-inverting input or output net belongs to that IC; (4) otherwise
+   the IC it shares most signal nets with, ties to the IC in the same `Island`, then the lower reference; (5) a
+   part with no IC on its nets takes the owner of a part it shares a signal net with; (6) the rest go in a named
+   "loose parts" row of their function. The report counts parts per rule. Rectangle area = sum of courtyards
+   grown by 0.35 mm, times a routing allowance of 1.6 (ASSUMED, from the desk screen). Sum per function;
+   compare with the free area before placing anything, and say so if a face is over about 80 % full. The
+   comparison is made without the dropped headers.
 3. **Plan the areas.** One rectangle or L-shape per function (the 31 `Block` values, split by `Island` where
-   that reads better), set around the reservations, in rows or columns with a channel between rows. Write
-   `area-plan.json`.
+   that reads better), set around the reservations, in rows or columns with a channel between rows. Channels
+   (ASSUMED, reported): 2 mm between rows, 5 mm between functions, a 10 mm part-free strip in front of each
+   `K_connector`. Rows run parallel to the nearest slot's long side. Write `area-plan.json`.
 4. **Place.** Inside each area, IC by IC in rows: the IC, then its bypass capacitors (M1), then feedback and
    gain parts (M2), then the rest, each at the nearest free spot in its block rectangle. Blocks pack row by
    row, not around a centre.
@@ -238,14 +301,14 @@ the part.
 
 | # | Check | Passes when |
 | --- | --- | --- |
-| C1 | Every K footprint placed | each netlist component except the headers of Ruling 3 is inside the candidate outline, once |
+| C1 | Every K footprint placed | each netlist component except the headers of Ruling 3 is inside the candidate outline, once; the dropped headers and `K-SERVICE` holes are listed |
 | C2 | Courtyards, native DRC | no courtyard-overlap item |
 | C3 | Reservations | no courtyard meets a link reservation, a fixing keep-out or the power entry site, and none lies in the cut-out |
 | C4 | Schematic parity | the only differences are the dropped headers of Ruling 3, listed by reference |
 | C5 | Fixed inputs | lock file, front boards, `link-gate.json` and the zudo-pd checkout unchanged before and after |
-| C6 | Must-keeps | M1 and M2 met for every part, or the part is named with its distance |
+| C6 | Must-keeps | reported: M1 and M2 met for every part, or the part is named with its distance |
 | C7 | Ratsnest length, before and after | reported, not gated: the sum of minimum-spanning-tree lengths over pad centres per net, rails apart, header pads left out on both sides, with today's board as "before" |
-| C8 | Compromise list | every unmet goal named with a figure; the 64 protected nets tabled; the PD20 distances |
+| C8 | Compromise list | every unmet goal and must-keep named with a figure; the step B fallbacks; the 64 protected nets tabled; the PD20 distances; parts per ownership rule |
 
 Unconnected-item and other routing rows of the DRC are expected on a board with no copper and are counted only.
 The owner judges from the pictures whether the layout is organized.
@@ -255,10 +318,10 @@ The owner judges from the pictures whether the layout is organized.
 - The oracle is missing or is not KiCad 10.0.6. A missing oracle is a failure, not a skip.
 - An input hash differs from the table, or zudo-pd is not at the pinned commit.
 - A fixed input changes, or a file outside the study directory is written.
-- Step B finds no site for a link or a fixing. Report it by name.
 - The courtyard area a face needs exceeds its free area after reservations. Report the shortfall in mm² per
   face and per function.
-- After three plan rounds a part is unplaced or a must-keep is unmet. Report it; do not record "no place".
+- After three plan rounds a part is still unplaced: STOP and report it. A must-keep still unmet is listed with
+  its distance under C8 and the run completes.
 - Bounds: one work session of 4 hours wall time, 30 minutes per oracle call.
 
 ## NOT RUN, and effort
@@ -268,23 +331,20 @@ The owner judges from the pictures whether the layout is organized.
 - **NOT RUN by the task, and still open after it:** routing, ERC, connected-copper evidence, the link gate's
   latch-reach verdicts against the new K neighbours (34 are "NOT SHOWN" today), the electrical check of the
   re-sited links, the front boards' displaced parts, check 5 as a whole, the physical fit of PD20, its legs,
-  its plug and its wires in the case, PD20's heat and noise in the case, and adoption.
+  its plug and its wires in the case, PD20's heat and noise in the case, every PD20 requirement P1 to P5 (no
+  PD20 change exists yet), the JL carrier on the wall, and adoption.
 - **Effort, as estimates:** 1 review cycle for this brief; 1 work cycle for steps A and B; 2 to 3 work cycles
   for the mode, the area plan and the candidate; 1 review cycle for the result; then the owner's look at the
   pictures.
 
-## Open questions for the owner
+## Open question for the owner
 
-1. **Cut-out size.** x 4 to 122, y 8 to 101 is 9 mm taller than the marked box. Is that acceptable, and is the
-   left side wall right for the USB-C cable?
-2. **Wires and plug at the wall.** The terminals and the USB opening share B20's edge, and the opening is
-   2.5 mm behind a flat wall. Set PD20 back from the wall with a recess in the case, or change something on
-   the PD20 side (which is a zudo-pd matter, not this task)?
-3. **Six JL links move.** Four 40-circuit links sit in the cut-out and two more cross its edge. Their re-siting may
-   touch JL. Is a JL change acceptable if K alone cannot take them?
+1. **Cut-out size and wall.** x 4 to 116, y 8 to 98 is about 5 mm taller than the marked box and stands at
+   the left side wall, where the USB-C cable leaves. Is that right?
 
-Questions 3 to 5 of Revision 1 are answered by the manager (Rulings 3, 7 and 8). Questions 1 and 2 of
-Revision 1 fell away with the inlet.
+The wire and plug questions of Revision 2 are now PD20 requirements P1 and P2 (DS-240). A proposed JL
+connector-site change in step B is allowed by the manager and is reported. Questions 3 to 5 of Revision 1 are
+Rulings 3, 7 and 8.
 
 ## Decision rows proposed for the manager
 
@@ -292,17 +352,16 @@ Not appended. The manager appends them.
 
 | ID | Date | Decision | Decided by | Basis | Reverse by |
 | --- | --- | --- | --- | --- | --- |
-| DS-239 | 2026-11-29 | Standing rule for every board of this campaign: nearest-to-centre ("circle") placement of parts around a target point is discarded. Placement is by rectangular areas and rows, with named proximities kept and the rest reported. It replaces no check of courtyard, outline or lock | Owner | Owner messages of 2026-11-29 21:38Z and 21:43Z; DS-237, DS-238 | Owner message |
-| DS-240 | 2026-11-29 | Working reading of DS-238 after the owner's 21:43Z message: K gets a corner cut-out and the existing zudo-pd PD20 boards (Board P r3 on Board B20, read-only at commit `3a55b4c5`) mount in it as their own boards; they are not re-implemented in K's schematic. Proposed cut-out x 4 to 122, y 8 to 101 mm (118 × 93 mm: the 116 × 91 mm board-and-legs envelope plus 2 mm, ASSUMED), USB-C at the left case wall. Depth: 28.4 mm under JL against 19.6 mm to B20's back surface, 8.8 mm left; fits by nominal figures, NOT ESTABLISHED. Reported conflicts: six JL link sites, one sleeve fixing and one K support in the cut-out; terminal wire entries and the USB opening on one edge; the opening 2.5 mm behind a flat wall | Design authority (DS-03: Fable agent at high effort), on the manager's reading of the owner's message | `mc04-k-replace-brief-20261129.md` Revision 2, "Step A" | Owner message |
-| DS-241 | 2026-11-29 | K re-placement brief Revision 2 drafted: step A the cut-out, step B re-siting of the link and fixing sites it removes, step C placement by areas and rows. Hard constraints are physical only; two must-keeps (decoupling within 3.0 mm; feedback and gain parts within 5.0 mm, ASSUMED); everything else, the PD20 separation and the S13/S14 nets included, is a reported goal; no part ends as "no place". The candidate stays in `scripts/stack/studies/mc04_k_replace/`; GH harness headers are left out; a block may change face; the rail-protection reserve keeps 5320 mm². Pending independent review; no generator run before it. Nothing adopted; #318 stays HOLD | Design authority (DS-03: Fable agent at high effort); manager rulings on Q3 to Q5 | `mc04-k-replace-brief-20261129.md` Revision 2 | Owner message, or a review finding |
+| DS-242 | 2026-11-29 | K re-placement brief Revision 3, with every correction of its independent review applied: step A the PD20 cut-out measured from the case wall on record (x 4 to 116, y 8 to 98 mm, 10,080 mm² per face) with five requirements on PD20 (P1 to P5) handed to zudo-pd under DS-240, each worded so that PD20 stays a general-purpose supply, K being placed against the P3 envelope without waiting for that pull request; step B hand-siting of the four JL links, `SLV-U1` and `K-SUP-1` that stand in the cut-out, with reported fallbacks (K site, proposed JL connector site, longer cable); step C placement by areas and rows with a six-step part-ownership rule. Hard constraints are physical only; two must-keeps (decoupling within 3.0 mm; feedback and gain parts within 5.0 mm of the inverting pin, ASSUMED) are reported, as are all goals; only an unplaced part stops the run. The candidate stays in `scripts/stack/studies/mc04_k_replace/`; GH harness headers and their `K-SERVICE` holes are left out; a block may change face; the rail-protection reserve keeps 5320 mm². Depth under JL fits by nominal figures only, NOT ESTABLISHED. Nothing adopted; #318 stays HOLD | Design authority (DS-03: Fable agent at high effort); manager rulings on Q3 to Q5 and on JL connector sites | `mc04-k-replace-brief-20261129.md` Revision 3; `reviews/mc04-k-replace-brief-review-20261129.md`; DS-237 to DS-241 | Owner message, or a STOP in the brief |
 
 ## What the independent reviewer should check
 
 - The counts under "What K holds today", and the statement that K's poses come from the floorplan generator.
-- The screenshot reading, the cut-out arithmetic and the list of sites inside it.
+- The cut-out against the wall on record, and the list of sites inside it (four links, one sleeve, one
+  support).
 - The PD20 figures against zudo-pd at the pinned commit, and which of them are Board B records used for B20.
 - The depth arithmetic, and that "fits by nominal figures" is not read as a fit.
-- That step B is a fair way to handle the six links, given that link sites were to stay fixed.
+- That the review's correction texts are entered as given (findings 1 to 8), and the one addition below.
 - That the hard constraints are physical ones only, and that nothing in the checks brings a gate back in.
 - The two must-keep distances, and whether the block rule (an IC and the parts sharing most signal nets with
   it) gives sensible blocks for shared parts.
@@ -321,3 +380,21 @@ Not appended. The manager appends them.
   - No schematic copy of PD20 is planned; the first relayed reading of DS-238 (integration into K's schematic,
     tall parts on K's front face) was overridden before this revision and is not in it.
   - Proposed rows renumbered from DS-239.
+- **Revision 3** (head `c6f1fdf6`; Revision 2 was SHA-256
+  `22882cd8f8a76166e318c87256db354f09607dd3ca3201560cdadc2ea8992602`). After the independent review, ADMIT WITH
+  CORRECTIONS. All applied, with the reviewer's text where given; none rejected.
+
+| Finding | Applied |
+| --- | --- |
+| 1 HIGH, wall 6 mm further out | "Envelope" bullet replaced with the review's text; cut-out x 4 to 116, y 8 to 98; outline, H2 (58 + 4 links), conflicts 1 and 3 and the open question follow; JL-SUP-1 and JL-SUP-2 listed |
+| 2 HIGH, DS-240 | section "PD20 changes" with P1 to P5 and `pd20-requirements.json` added; scope line and Ruling 6 changed; K placed against the P3 envelope |
+| 3 HIGH, step B would stop | generator call replaced by hand-siting in `link-resite.json` with fallbacks (a) to (c), reported; the STOP line deleted |
+| 4 HIGH, block rule | the six-step ownership rule replaces `cluster_order()` in method step 2 |
+| 5 HIGH, M2 pins | amplifier list and pin table added under M2 |
+| 6 MEDIUM, depth | two rows added to the depth table; B20-to-panel transform and the y 8 to 20 strip stated |
+| 7 MEDIUM, gate | the must-keep STOP is now a reported compromise; C6 marked "reported" |
+| 8a to 8g | `K-SERVICE` holes dropped with their headers (Ruling 3, H3, C1); channel widths; through-hole pad obstacle (H5 of the review is H6 here); the proposed row renumbered (now DS-242, DS-241 being taken); slot area per face; DS-99 note; comparison without dropped headers |
+
+  Two additions beyond the review's text: a pin table under M2 that repeats the review's pin list, and a
+  fourth column in the PD20 table saying how PD20 still serves as a general supply, both as the coordinator
+  asked. The conflict 3 figure is corrected to the wall reference and says so.
