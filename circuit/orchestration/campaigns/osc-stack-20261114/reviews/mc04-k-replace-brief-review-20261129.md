@@ -149,3 +149,60 @@ Planes need no placement rule: In1 AGND, In3 −12 V and In4 +12 V stay as in `d
 
 Oracle queries, DRC, any generator, courtyard areas from native geometry, and any check of the JL carrier, the
 case or PD20's changed geometry (no case is selected; no PD20 change exists yet).
+
+## Re-check of Revision 3 — ADMIT, with three wording edits that need no further review
+
+2026-11-29. Brief SHA-256 `d096ca5e6213c29642df64e963f4ec270444c625ff58af0a99295c41b6c967d4`, committed at
+`363c4156`; DS-241 read at `decisions.md:364`. Read-only; nothing run.
+
+**Verdict: ADMIT.** The run may start. The three edits below are wording; none changes the method.
+
+### The corrections are entered as given
+
+Spot-checked against the brief's text: the wall-referenced envelope and outline (112 × 90 = 10,080 mm², 58 + 4
+links in H2), the PD20 table and `pd20-requirements.json`, hand-siting with fallbacks (a) to (c) and the deleted
+STOP, the six-step ownership rule, the M2 amplifier list, the two depth rows and the transform sentence, the
+must-keep STOP turned into a report, and 8a to 8g. The through-hole obstacle sits in H6 instead of H5, which
+reads better. The proposed row is DS-242, correct after DS-241.
+
+### Conflict 3's rewording is correct
+
+With the bases at x = −2, B20's edge is at x = 1 and the opening at x = 0.5, 2.5 mm behind the wall. The
+parenthesis explaining Revision 2's 8.5 mm is accurate.
+
+### The standalone column satisfies DS-241, except that P1 names an edge in OSC terms and fixes it too early
+
+P2 to P5 read as product changes, and P2's preferred answer (a leg or bracket part, board unchanged) is the kind
+DS-241 names. No row asks for an OSC-only variant.
+
+P1 says "the edge facing K's inner y edge". B20 is seen from its back with its USB edge on the left, so its y
+axis is inverted in the panel frame, and that edge is B20's y = 0 edge (my derivation; the executor's transform
+confirms it). That edge carries the pogo row P1 and TP3 to TP5 at y = 1.8 and has L7, L1 and L3 at y 6 to 7
+(B20 at `3a55b4c5`). A general-purpose requirement should be stated in B20's own frame and leave zudo-pd the
+choice. Correction, replace P1's first two cells and H7's value:
+
+> | P1 | J6 and J7 leave the USB edge (B20 x = 0). They go to one of the two B20 edges that face K in this
+> mounting, zudo-pd's choice: the y = 0 edge (pogo row and L1, L3, L7 are there today) or the x = 110 edge.
+> Wire entries face outward | conflict 2; H7 follows the choice |
+>
+> | H7 | Power entry | a reserved site for the K power connector at the cut-out's inner edge that P1's choice
+> faces. Until zudo-pd chooses, both are reserved: one at the inner y edge and one at the inner x edge, each
+> 20 × 10 mm on both faces (ASSUMED); the unused one is released at adoption |
+
+Ruling 6's "at the K edge those terminals face after requirement P1" then needs no change.
+
+### The step B sentence needs its source and its limit
+
+"A JL connector site change is allowed as a proposal (manager ruling)" cites a ruling with no decision row. It
+is not in conflict with project rule 1 or H4, because FH12 link connectors are not lock hardware, but the brief
+should say so. Correction, replace the sentence:
+
+> A JL link-connector site change is allowed as a proposal (manager ruling relayed 2026-11-29, recorded in
+> proposed row DS-242). It covers FH12 link connectors on JL's rear face only. No jack, control or other lock
+> hardware moves, `placements.lock.json` stays byte-equal and no JL file is written (H4).
+
+### One stale word
+
+The header says "draft, uncommitted"; Revision 3 is committed at `363c4156`. Replace with "draft".
+
+NOT RUN by this re-check: everything except file reads.

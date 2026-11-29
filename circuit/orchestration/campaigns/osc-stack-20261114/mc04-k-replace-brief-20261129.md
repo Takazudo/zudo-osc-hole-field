@@ -3,7 +3,7 @@
 2026-11-29. Issue #367. Design authority under DS-03 (Fable design agent at high effort, model
 `claude-fable-5-2`). **Revision 3**, written at head `c6f1fdf6` of `local/cloud-engineering-20261127`, after
 the independent review `reviews/mc04-k-replace-brief-review-20261129.md` (ADMIT WITH CORRECTIONS). Status:
-**draft, uncommitted; every correction of that review is applied; no generator run before admission
+**draft; every correction of that review is applied; no generator run before admission
 (DS-237)**. The revision log is at the end.
 
 Basis: DS-237 (re-place K around the links), DS-238 (the PD20 supply goes first, in K's upper corner on the JL
@@ -163,7 +163,7 @@ Step A writes `pd20-requirements.json` in the study directory.
 
 | # | Requirement on PD20, handed to zudo-pd under DS-240 | Resolves | How PD20 still serves as a general supply |
 | --- | --- | --- | --- |
-| P1 | J6 and J7 move to the edge facing K's inner y edge, wire entries toward K | conflict 2; fixes H7's site | the screw terminals stay, with the same four rails and labels on both faces; a bench user wires them from a long edge, away from the USB cable |
+| P1 | J6 and J7 leave the USB edge (B20 x = 0). They go to one of the two B20 edges that face K in this mounting, zudo-pd's choice: the y = 0 edge (pogo row and L1, L3, L7 are there today) or the x = 110 edge. Wire entries face outward | conflict 2; H7 follows the choice | the screw terminals stay, with the same four rails and labels on both faces; a bench user wires them from a long edge, away from the USB cable |
 | P2 | No leg base or board edge stands further out than the receptacle's opening; the two wall-side leg holes move inboard or P's overhang grows by at least 2.5 mm | conflict 3 | a receptacle that is the outermost point also suits any other case wall, and changes nothing on a bench. Preferred: one leg or bracket set with a standalone mount and a wall mount, as an added printed part, so the board need not differ |
 | P3 | Envelope with leg bases no larger than 118 × 93 mm, and inside x ≤ 118.7, y ≤ 96.2 when set at the wall | finding 1; L02, L03 | today's 116 × 91 mm already meets it; it is an upper bound, so the standalone board need not shrink or change shape |
 | P4 | Stated maximum height on B20's back face (screw heads, through-hole tails) | finding 6 | a figure in PD20's mechanical record, useful to any enclosure; no part changes for it |
@@ -189,8 +189,10 @@ The generator also writes `link-gate.json`, which stays fixed here, and carries 
 - Per link, first that works: (a) a K site within a 50 or 60 mm cable; (b) a candidate JL connector site beside
   the cut-out's inner edge with a K site opposite, recorded as a proposed JL change (no JL file written);
   (c) a longer cable, its length and signal classes listed against `ways_out.limits_mm`.
-- (b) and (c) are reported compromises, not a STOP. Step C proceeds with the K site reserved. A JL connector
-  site change is allowed as a proposal (manager ruling).
+- (b) and (c) are reported compromises, not a STOP. Step C proceeds with the K site reserved. A JL link-connector
+  site change is allowed as a proposal (manager ruling relayed 2026-11-29, recorded in proposed row DS-242). It
+  covers FH12 link connectors on JL's rear face only. No jack, control or other lock hardware moves,
+  `placements.lock.json` stays byte-equal and no JL file is written (H4).
 - `SLV-U1` and `K-SUP-1` go to the nearest free K site outside the cut-out; the distance moved is reported.
 - The cables of those links must pass between JL's rear face and PD20 or beside it. Room is NOT ESTABLISHED.
 
@@ -230,7 +232,7 @@ The generator also writes `link-gate.json`, which stays fixed here, and carries 
 | H4 | Lock hardware | `placements.lock.json` byte-equal; no front-board file changes |
 | H5 | Courtyard clearance | 0.35 mm between courtyards on one face (the floorplan's figure) |
 | H6 | Sides | a part with a through-hole pad keeps its face; a trimmer keeps its access face (ST-07); a bypass capacitor is on its IC's face. Other surface-mount parts take the face the area plan gives their block. A through-hole pad grown by 0.30 mm is an obstacle on the opposite face (`parameters.json`, `obstacle_model`) |
-| H7 | Power entry | a reserved site for the K power connector at the cut-out's inner y edge, opposite J6 and J7 as placed by P1; size set when the part is chosen, 20 × 10 mm on both faces until then (ASSUMED) |
+| H7 | Power entry | a reserved site for the K power connector at the cut-out's inner edge that P1's choice faces. Until zudo-pd chooses, both are reserved: one at the inner y edge and one at the inner x edge, each 20 × 10 mm on both faces (ASSUMED); the unused one is released at adoption |
 
 Locked non-mechanical parts (39) stay where they are unless they stand on a reservation or in the cut-out;
 then they are unlocked, placed and listed.
