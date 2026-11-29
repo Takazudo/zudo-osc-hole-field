@@ -223,3 +223,38 @@ The five ICs in `boards/osc-core/osc-core.kicad_pcb`, read at both revisions:
 Six required corrections (1 to 6), all wording; no count changes. The largest is the framing of the baseline:
 the record shows that stage 7 and the OPA4197IPWR swap were made for the links and bring a cable design only
 costs, and the paper should say so before the owner reads option 1.
+
+## Re-check of Revision 2: ONE REQUIRED FIX REMAINS, caused by this review's advisory 10; ADMIT TO OWNER once it is applied
+
+2026-11-29. Same reviewer, same read-only limits. Revision 2 re-hashed:
+`5ecdc06df5f96c8783dfb8ab63c7c5ec3175625b10ddc6901df6f05d7a3cc4ea` (equal), read at head `43cd8cb0`.
+`git diff --quiet 88a29d58 43cd8cb0 -- boards design doc/src/content/docs/verification` is clean, so every count
+of the first pass still holds. `pnpm circuit:check` before and after this re-check: PASS, return code 0. Nothing
+else was run.
+
+| Point | Result |
+| --- | --- |
+| (a) Required findings 1 to 6 | All six landed with the review's text. Finding 5: the author's 197-byte consequence is ACCEPTED. It removes "then board routing resumes", names both holds and the 120 mm proposal, and adds that the card does not pick the baseline. "#318 stays HOLD" under the card and in DS-234 is enough: "Routing waits …" already keeps the card from reading as an order, and no other option's consequence carries the hold |
+| (b) Baseline paragraph and task scope | CORRECT. Three candidates, the 22 crossings on a GH harness, the header sites and the `KNOWN_FIXING_CONFLICTS` pin are in scope. The reason for not splitting option 1 is sound: no task has compared the file sets, and the card has four places |
+| (c) Lifting DS-06 as a campaign ruling | RIGHT per the record. DS-06: decided by the manager, basis "these are the copper features the stack replaces", reverse by "Campaign revision; lifted or confirmed at Gate A"; DS-32 (design authority) kept it "as written". No owner decision is in its chain. `plan.md` line 20 keeps the DRC and fill hold as the owner's, as Revision 2 says |
+| (d) Gate table | Eight rows match the eight rows of `osc-release-gates.mdx`; the two readiness-report rows are marked as such and the G07 quotation is exact; "(or 195)" is right for an undecided baseline. One sentence under the table is wrong (fix 1 below) |
+| (e) Card and DS-234 | Labels 34, 31, 36, 32; consequences 197, 191, 192, 186; reason 179 (re-counted, UTF-8). DS-234 is the next free ID and agrees with the card and the text under it |
+| (f) New defects | One, below. Cosmetic only: stage 7 is listed before stages 5 and 6 |
+
+1. **REQUIRED. Gate A-physical does not exist any more; advisory 10 of this review was wrong to name it.**
+   DS-35 withdrew Gate A-physical when the owner declined the coupon, and DS-41 replaced DS-16 with one gate on
+   paper with five checks ("Gate A-physical stays withdrawn"). The mistake is this reviewer's, not the
+   author's. In section 3, replace
+
+   > the stack needs them for the links, and Gate A-physical with its coupon (DS-16) besides.
+
+   with
+
+   > the stack needs them for the links, and its own paper gate of five checks besides (DS-41 as amended;
+   > Gate A-physical was withdrawn by DS-35).
+
+   Advisory 10, third bullet, of this review is corrected by this finding.
+
+No other change is needed. With that one replacement, made verbatim, Revision 2 is admitted to the owner
+without a further re-check; the project manager can confirm the passage. Everything stays an unvalidated
+draft, nothing is adopted, check 5 stays NEEDS_DESIGN and #318 stays HOLD.
