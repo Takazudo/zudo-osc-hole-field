@@ -317,3 +317,136 @@ be reviewed again unless they change.
 | `pnpm circuit:check` after writing | rc 0, `PASS: component-spec contract; 84 lines` |
 | Replays, KiCad, docker, `regen-all.sh`, unit tests | `NOT RUN`: outside a read-only brief review |
 | Probes | read-only `git show` of `6e5716e7` and head files; fold arithmetic; JSON reads of the options, candidate and connector records |
+
+## Re-check of Revision 2: ADMIT AFTER FIXES (2 required, 4 advisory)
+
+2026-11-29. Revision 2 of the brief, SHA-256
+`741544fb35c67559e84243703a89c102b519194d456d43b057aa9d621bae411c`, confirmed (508 lines). Same limits as the
+first review: read-only, `pnpm circuit:check` before and after, arithmetic by hand and from the first review's
+probes, nothing else run.
+
+### All 13 required findings are closed by the text
+
+| Finding | Closed by |
+| --- | --- |
+| 1 | Applied by another route, which is the better one: Ruling F3b studies the S path. The facts row, the two report sentences, the "cannot claim" items and the sentence "A negative verdict is a verdict on these two models and these stock parts" are present. Keeping the label `NO FRONT-FACE PLACE` is right now that both stock paths are tested |
+| 2 | Ruling F3: "cautious value for G1", "not cautious for the rectangles", the 3.14 and 1.14 mm figures, and the V = 13.0 report line |
+| 3 | The gap row cites `candidate.stack.mated_heights_mm["P/K"]` and the planes; the snapshot note; C5; the pins |
+| 4 | `r4` before comparison, the 1e-9 tolerance, t = 0.25 k (59, 139, 434), the note under the mutations, M2's added line |
+| 5 | G2, G3, G6 and G7 carry the review's text |
+| 6 | Ruling F7 names the study-built record, the seven functions never called and `s12.p2.Field`; Ruling F5 has the study's own judge and A5 restated; M10 and M11 test `Field.links` through both callers |
+| 7 | A0 and A1 defined once; the per-IC sentence replaced; G8 names the K term and "Ruling P8 of the S16 brief" |
+| 8 | `ROWS PASS, STAGE 3 INCOMPLETE (CAP)`, the U1415 rule, `(BOUNDED)`, the run verdict with `FREED TOGETHER (JOINT)` and `ONLY IN PER-IC SCENES`, stage 3's two sets |
+| 9 | Stage 4's trigger is rows-level and says stage 5 does not change it; the 36 mm basis, the spot, the U1415 pairing and the arm B label are present |
+| 10 | C1, C8's note, C9 and C10 |
+| 11 | M19 to M25 and M2 |
+| 12 | The S17 stop folder and the DS-218 sentence |
+| 13 | DS-226 and DS-227 corrected |
+
+### Ruling F3b is sound geometry, and the Z-path length rule may be used for it
+
+- **The reading is right.** With an opposite-side cable the contact face looks at P at the front end and at K
+  at the K end with no turn-over, so the cable crosses the gap once and the K connector opens toward −d. The
+  rectangle table follows: `KF_connector` from m + x to m + x + D.
+- **The length rule applies, with V = 17.0 and not 18.6.** The record's rule is two horizontal legs, two
+  quarter bends of R and a vertical leg: (a − R) + πR/2 + (V − 2R) + πR/2 + (b − R) = a + b + V + (π − 4) R.
+  For the Z path V is the gap plus K's thickness, because the cable goes through K. On the S path it ends on
+  K's front face, so V is the gap alone. The brief uses 17.0. The vertical leg is 17.0 − 4.8 = 12.2 mm, so the
+  shape exists.
+- **The window recomputes.** Minimum x = 2 × (4.0 + 2.4) = 12.8. (π − 4) × 2.4 = −2.060177, so
+  X = L − 25.0 + 2.060177: 27.0602 at 50 mm and 37.0602 at 60 mm. X is the taut Z shape, which is the gate's
+  own "loop ≥ 0" test; a taut diagonal would reach farther, so X is the cautious end.
+- **The grid counts are right.** x = 0.25 k in [12.8, X]: 13.0 to 27.0 is 57 values, 13.0 to 37.0 is 97;
+  5 × 57 + 97 = 382; 434 + 382 = 816.
+- **The split at the middle is an assumption, and the brief says so.** Where the cable comes down between the
+  two stiff ends is not fixed by anything. The brief covers this by applying the across-gap tests to both
+  halves in G3, which is the cautious choice. The wording of that sentence needs fixing (finding 14).
+- **G4 applies as written.** `KF_run` inside K at margin 0.0 is a sound addition for both paths.
+- **The shared pool is sound.** Four of lowest cost per path, filled from the other when one is short, keeps
+  the pool at 8 and the replay caps at 96, 200 and 400. M29's three cases follow from the rule.
+
+### M26 to M28 recompute as printed
+
+- **M26** (x = 13.0, m = 220.6): `front_run` to 227.1, `KF_run` 227.1 to 233.6, `KF_connector` 233.6 to 239.7,
+  across d as in M1. Equal.
+- **M27**: 12.75 < 12.8 fails; 27.0 ≤ 27.0602 passes; 27.25 fails; 37.0 ≤ 37.0602 passes; 37.25 fails. Equal.
+- **M28** (−y, m = 204.65, x = 14.0): `front_run` y 197.65 to 204.65, `KF_run` 190.65 to 197.65,
+  `KF_connector` 184.55 to 190.65. Equal.
+
+### The three cable codes and sizes are in `flex-links.json` as the brief states
+
+Read in the first review from `st01e.matching_set.rows[].cables_30_80mm`, 0.5 mm pitch, contacts "opposite":
+C31030 at 40 circuits and 50.0 mm (stock 136, drawing A771 retained), C63129 at 26 circuits and 60.0 mm (stock
+493), C51068 at 8 circuits and 50.0 mm (stock 107). The file has the same hash at head and at `6e5716e7`
+(`68700f71…`) and is one of `s12.PINNED_INPUTS`. The drawings of the 8- and 26-circuit cables are not retained;
+the brief marks the seating as ASSUMED.
+
+### The caps are unchanged and consistent; the arm B census needs a bound that is not a STOP
+
+696 replays, 3 workers and 210 min stand, and 816 stage 1 candidates are no load. The census is the risk. The
+brief calls its time "not known", gives stage 4 a 60 min ceiling, and STOP 5 makes a passed ceiling final for
+the run. A slow census would then end, by a STOP that only a decision row reopens, a run whose arm A result is
+already complete. `s12.census` already has the remedy: a `deadline` and a `complete` flag, and it ran the same
+0.25 mm grid within 35 mm in four directions (finding 15).
+
+### DS-225 to DS-229 are six-column and accurate
+
+All five have ID, Date, Decision, Decided by, Basis and Reverse by. DS-229's figures (12.8 to 27.0602 mm, 12.8
+to 37.0602 mm, V = 17.0, R = 2.4, the three codes, 696 replays and 3.5 hours) agree with Ruling F3b. If finding
+15 is applied, DS-229 needs no change.
+
+### The eight advisory rulings are acceptable
+
+A1 is superseded by Ruling F3b. A2 to A8 are applied as the revision table says.
+
+### Remaining required fixes
+
+14. **REQUIRED. G3's S-path sentence counts "four" tests where the row has five calls, and no mutation tests
+    it.** In the G3 row replace "On the S path the same four `loop` tests are applied to `front_run` and
+    `KF_run` together, since the cable crosses the gap there" with: "On the S path there is no `loop`. Every
+    `loop` clause of this row is applied to `front_run` and again to `KF_run`: inside both K and P at margin
+    0.0; `model.forbidden(front, 'B', …, tail=True)`; `model.forbidden('K', 'F', …, tail=True)`;
+    `placed.hit(front, 'B', …)` with the link itself left out; `placed.hit(front, 'S', …)`. The cable may
+    cross the gap anywhere between the two openings." Add to the mutation table: "M30 | G3 on the S path |
+    the S link of M26 with a synthetic fixing keep-out circle of radius 2.0 mm on (K, F) only, centred
+    (159.0, 223.0), under `front_run` [156.75, 220.6, 161.25, 227.1]: G2 passes and G3 fails naming
+    `front_run`; centred (159.0, 250.0) G3 passes".
+15. **REQUIRED. Give the arm B census a deadline that ends as a bound.** In Stage 4, after "(review, A2).",
+    add: "The six links are censused on the 3 workers. The census of one link has a deadline of 8 minutes of
+    wall time, set when it starts, on the pattern of `s12.census` (`deadline`, `complete`): openings are taken
+    nearest the centre first and the model memo is dropped every 4000 openings. A census that reaches its
+    deadline stops there. The link is recorded `ARM B CENSUS INCOMPLETE (TIME)` with the number of openings
+    done, the spots found so far stay in its pool, every verdict that rests on it carries `(BOUNDED)`, and the
+    report says that an incomplete census is not reproducible. This is a bound, not a STOP. Before pins the
+    census of one link is timed once in the scratchpad and the time is disclosed." In the caps table add the
+    row: "Arm B census per link | 8 minutes | `ARM B CENSUS INCOMPLETE (TIME)`, a bound". In the bounds table
+    replace the stage 4 Expected cell with: "0 to 52 min: at most 16 min of census (six links, three at a
+    time) and at most 36 min of replays". Add to the mutation table: "M31 | census deadline | a census started
+    with a deadline already past returns `complete` false with no opening done; the link is `ARM B CENSUS
+    INCOMPLETE (TIME)`, the run verdict carries `(BOUNDED)`, and no STOP is written".
+
+### Advisory
+
+- **B1. ADVISORY.** The V = 13.0 check of Ruling F3 applies to U-fold candidates only; S-path rectangles do
+  not depend on V. Say "for every U-fold pool candidate".
+- **B2. ADVISORY.** Stage 4's "offsets in steps of 1.0 mm on both paths" is clearer as "t = 1.0 k with
+  |t| ≤ T, and x = 1.0 k with 12.8 ≤ x ≤ X".
+- **B3. ADVISORY.** Ruling F6 says the conductor order is unchanged. That holds along the cable. The K
+  connector now sits on the other face, and on the U-fold it also opens the other way, so its pin numbering
+  against the conductors may be mirrored. Add it to F6 as `NOT RUN`, a matter for the generator task.
+- **B4. ADVISORY.** Item 4 of "What the independent reviewer must check" still says G7 is "unchanged"; G7 is
+  now "extended to `KF_run`".
+
+### No other new defect was found
+
+The fork-pool patch point, the snapshot reading, the verdict vocabulary, the stage order and the stop rules
+are consistent with Revision 2's new text. No ruling is overturned. With findings 14 and 15 applied as written
+the brief is admissible without a further re-check of anything but those two passages.
+
+### Checks run for the re-check
+
+| Check | Result |
+| --- | --- |
+| `pnpm circuit:check` before | rc 0, `PASS: component-spec contract; 84 lines` |
+| `pnpm circuit:check` after | rc 0, `PASS: component-spec contract; 84 lines` |
+| Replays, KiCad, docker, `regen-all.sh`, unit tests | `NOT RUN`: outside a read-only brief review |
