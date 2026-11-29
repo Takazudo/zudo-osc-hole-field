@@ -41,7 +41,9 @@ await page.evaluate(() => window.__preview.ready);
 await page.evaluate(() => window.__preview.idle());
 
 const st0 = await page.evaluate(() => window.__preview.state());
-check(st0.boards === 10, `10 boards loaded (${st0.boards})`);
+const viewData = JSON.parse(fs.readFileSync(path.join(here, 'view-data.json'), 'utf8'));
+const expectBoards = 10 - (viewData.stack ? viewData.stack.retired_boards.length : 0);
+check(st0.boards === expectBoards, `${expectBoards} boards loaded (${st0.boards})`);
 const meta = await page.evaluate(() => document.getElementById('bannerMeta').textContent);
 const conf = await page.evaluate(() => JSON.parse(document.getElementById('data').textContent).configuration);
 check(meta.includes(conf.id) && meta.includes('owner confirmation PENDING'), `banner names configuration ${conf.id} and pending confirmation`);

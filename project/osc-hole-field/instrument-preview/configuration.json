@@ -1,11 +1,11 @@
 {
  "schema": "osc-instrument-preview-configuration-1",
- "id": "engineering-head-db154d7c",
- "label": "Current engineering branch: board drafts at local/cloud-engineering-20261127 db154d7c (cable partition, stage 5-7 changes)",
+ "id": "stack-candidate-52bf80e4",
+ "label": "40 mm stack candidate: current board drafts at local/cloud-engineering-20261127 52bf80e4, placed on the stack planes of design/stack/geometry/stack-candidate.json",
  "role": "candidate",
  "selected_for_order": false,
- "status": "CURRENT ENGINEERING BRANCH SNAPSHOT, NOT ADOPTED AND NOT THE SELECTED E20 PROTOTYPE CONFIGURATION. Boards carry the stack campaign's stage 5-7 changes (K block move, JL/JR copper strip); the 40 mm flat-link stack is not drawn. Owner choice on the prototype design is pending (DS-234). U5110, U8409, U5209, U5210 and U1415 are drawn at their cable-board positions on K.",
- "source_commit": "db154d7c21fae1e03b9b6fe9daf568f7636e4a9c",
+ "status": "40 MM STACK PLANNING CANDIDATE, NOT ADOPTED AND NOT THE SELECTED E20 PROTOTYPE CONFIGURATION. Board planes, the 40 mm inner depth and the 208 board-to-board stacker positions come from the generated stack candidate; O2 and O4 are retired and not drawn, and the cable-era harness headers the stackers replace are hidden. The board files themselves are still the cable-partition drafts: no stacker footprint is placed or routed on any board. U5110, U8409, U5209, U5210 and U1415 are drawn at their cable-board positions on K; the stack studies found no placement for four of them (U5110 only per-IC). Owner choice on the prototype design is pending (DS-234).",
+ "source_commit": "52bf80e418cc12aa9ca111d8aa869901bfc861aa",
  "board_sha256": {
   "boards/osc-stage-optical/osc-stage-optical.kicad_pcb": "7e0d9a25c13a5108439d391815409ddd60cc837db0563d45adb5f5a137fa2d61",
   "boards/osc-jack-left/osc-jack-left.kicad_pcb": "35a4b3430dabbd93d83b00e200757c66e878f47f067142d12fdae2d9c5403a10",
@@ -23,5 +23,6 @@
  "package_status": "No manufacturing package is emitted for this configuration. #318 is HOLD.",
  "package_status_short": "#318 HOLD",
  "owner_confirmation": "PENDING",
- "confirmation_issue": "#369"
+ "confirmation_issue": "#369",
+ "stack_geometry": "design/stack/geometry/stack-candidate.json"
 }

@@ -20,6 +20,8 @@ LOCK = json.loads((ROOT / 'design/grid/placements.lock.json').read_text())['plac
 LOCK_BY_UID = {q['uid']: q for q in LOCK}
 BOARDS = {b['id']: b for b in VIEW['boards']}
 TOL = 0.01  # mm
+STACK = VIEW.get('stack')
+HIDDEN = {b['id']: set(b.get('stack_hidden_refs', [])) for b in VIEW['boards']}
 
 
 def sha256(path):
@@ -36,19 +38,24 @@ class InputsAndCounts(unittest.TestCase):
         self.assertEqual(stale, [], 'view-data.json is stale; run extract.py')
 
     def test_ten_current_boards_and_exclusions(self):
-        self.assertEqual(len(VIEW['boards']), 10)
+        self.assertEqual(len(VIEW['boards']), 10 - len(STACK['retired_boards']) if STACK else 10)
         self.assertEqual(BOARDS['osc-control']['file'], 'boards/osc-control/osc-control-routed-draft.kicad_pcb')
         files = {b['file'] for b in VIEW['boards']}
         for excluded in VIEW['excluded']:
             self.assertNotIn(excluded, files)
         readiness = json.loads((ROOT / 'design/reports/instrument-readiness.json').read_text())
-        self.assertEqual({u['board'] for u in readiness['units']}, files)
+        units = {u['board'] for u in readiness['units']}
+        if STACK:
+            # The stack candidate retires boards; they stay in readiness but are not drawn.
+            self.assertEqual({f for f in units if not any(f'osc-octave-{k[1:]}/' in f for k in STACK['retired_boards'])}, files)
+        else:
+            self.assertEqual(units, files)
         self.assertEqual(set(readiness['excluded_board_files']), set(VIEW['excluded']))
 
     def test_footprint_counts_equal_source_files(self):
         for b in VIEW['boards']:
             with self.subTest(board=b['id']):
-                n = len(re.findall(rb'\n\t\(footprint ', (ROOT / b['file']).read_bytes()))
+                n = len(re.findall(rb'\n\t\(footprint ', (ROOT / b['file']).read_bytes())) - len(HIDDEN[b['id']])
                 self.assertEqual(len(b['parts']), n)
                 self.assertEqual(b['counts']['footprint'], n)
         n = len(re.findall(rb'\n\t\(footprint ', (ROOT / VIEW['panel']['file']).read_bytes()))
@@ -103,7 +110,7 @@ class PanelFrame(unittest.TestCase):
                     self.assertLessEqual(abs(p[COL['x']] - q['x_mm']), TOL)
                     self.assertLessEqual(abs(p[COL['y']] - q['y_mm']), TOL)
                     self.assertEqual((p[COL['rot']] - (q['rot_deg'] or 0)) % 360, 0)
-        self.assertEqual(set(claimed), set(LOCK_BY_UID))
+        self.assertEqual(set(claimed), set(LOCK_BY_UID) - set(STACK['retired_selectors'] if STACK else []))
         by_board = {}
         for uid, key in claimed.items():
             by_board.setdefault(key, []).append(LOCK_BY_UID[uid]['kind'])

@@ -299,6 +299,24 @@ def load_configuration(inputs, path=None):
     return conf
 
 
+def stack_enclosure(enclosure, stack):
+    case = next(c for c in stack['stack']['enclosure_depth_cases'] if c['decided'])
+    return {**enclosure, 'inside_depth_mm': case['inside_depth_mm'],
+            'status': f"{case['inside_depth_mm']} mm inner depth from the stack candidate's decided depth case; no case selected",
+            'rear_clearance_from_K_B_face_mm': case['rear_part_clearance_mm']}
+
+
+def stack_view(stack, path, hidden_refs):
+    pairs = []
+    for pr in stack['pairs']:
+        f, k = pr['sites']['front'], pr['sites']['back']
+        pairs.append({'id': pr['id'], 'family': pr['family'], 'front': f['board'], 'back': k['board'],
+                      'envelope': f['envelope'], 'mated_height_mm': pr['mated_height_mm']})
+    return {'file': path, 'status': stack['status'], 'planes': stack['planes'], 'retired_boards': stack['retired']['boards'],
+            'retired_selectors': stack['retired']['selectors'],
+            'hidden_refs': len(hidden_refs), 'pairs': pairs, 'mated_heights_mm': stack['stack']['mated_heights_mm']}
+
+
 def extract(base_commit: str | None):
     inputs = {}
 
@@ -320,13 +338,29 @@ def extract(base_commit: str | None):
     readiness = json.loads((ROOT / OTHER_INPUTS['readiness']).read_text())
     units = {u['board']: u for u in readiness['units']}
     pboards = {b['id']: b for b in partition['boards']}
+    stack = None
+    if configuration.get('stack_geometry'):
+        use(configuration['stack_geometry'])
+        stack = json.loads((ROOT / configuration['stack_geometry']).read_text())['candidate']
+        retired = set(stack['retired']['boards'])
+        hidden_refs = set(stack['retired']['K_headers']) | set(stack['retired']['front_headers'])
+        hidden_refs |= set(stack['retired']['K_service_aperture_footprints'])
+        hidden_refs |= {s['replaces'] for pr in stack['pairs'] for s in pr['sites'].values() if s.get('replaces')}
 
     pngs = {}
     boards_out = []
     totals = {'footprints': 0, 'segments': 0, 'vias': 0}
     for bid, path, title in BOARDS:
-        b = read_board(ROOT / path)
         pb = pboards[bid]
+        if stack and pb['board_key'] in retired:
+            continue
+        b = read_board(ROOT / path)
+        if stack:
+            board_hidden = sorted(fp.props.get('Reference', '') for fp in b.footprints if fp.props.get('Reference', '') in hidden_refs)
+            b.footprints = [fp for fp in b.footprints if fp.props.get('Reference', '') not in hidden_refs]
+            plane = stack['planes'][pb['board_key']]
+            pb = {**pb, 'face_z_mm': plane['face_z_mm']}
+            b.counts['footprint'] = len(b.footprints)
         # Panel frame = KiCad board coordinates minus the FootprintOriginMm offset.
         offs = set()
         for fp in b.footprints:
@@ -418,6 +452,7 @@ def extract(base_commit: str | None):
             'bbox': [r2(v) for v in bbox], 'ppm': ppm, 'raster_px': list(size), 'copper': copper,
             'counts': {**b.counts, 'panel_uid_footprints': sum(1 for p in parts if p[15])},
             'status': status, 'parts': parts,
+            **({'stack_hidden_refs': board_hidden} if stack else {}),
         })
         print(f'{bid}: {len(b.footprints)} footprints, {b.counts["segment"]} segments, {b.counts["via"]} vias, '
               f'rasters {sum(c["bytes"] for c in copper)/1e6:.2f} MB at {ppm} px/mm', flush=True)
@@ -466,7 +501,8 @@ def extract(base_commit: str | None):
                   'adoption': readiness['panel'].get('adoption', '')},
         'lock': [{k: p.get(k) for k in ('uid', 'ref', 'kind', 'block', 'key', 'label', 'x_mm', 'y_mm', 'rot_deg', 'hole_d_mm', 'led_type', 'component')}
                  for p in lock['placements']],
-        'enclosure': partition['enclosure'],
+        'enclosure': stack_enclosure(partition['enclosure'], stack) if stack else partition['enclosure'],
+        'stack': stack_view(stack, configuration['stack_geometry'], hidden_refs) if stack else None,
         'checkpoint': {'recorded': checkpoint['recorded'], 'status': checkpoint['status']},
         'selector': json.loads((ROOT / OTHER_INPUTS['selector']).read_text()).get('instances', []),
         'indicator_window_mm': json.loads((ROOT / OTHER_INPUTS['panel_params']).read_text())['indicator_window']['diameter_mm'],

@@ -16,7 +16,8 @@ const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const LAYER_TINT = {'F.Cu': '#e8975a', 'In1.Cu': '#46b8a6', 'In2.Cu': '#7d8ff0', 'In3.Cu': '#d276c8', 'In4.Cu': '#93c95b', 'B.Cu': '#f0c75e'};
 const BLOCK_PALETTE = ['#e07a5f', '#81b29a', '#f2cc8f', '#6d9dc5', '#c77dff', '#e9c46a', '#2a9d8f', '#f4a261', '#90be6d', '#f28482', '#84a59d', '#b5838d', '#48cae4', '#ffb703', '#a3b18a', '#cdb4db'];
 // Explode offsets (mm along Z) per board key at slider = 1.
-const EXPLODE = {PANEL: 70, EL: 38, JL: 0, JR: 0, P: -16, O1: -30, O3: -30, O5: -30, O2: -44, O4: -44, K: -80};
+const EXPLODE = D.stack ? {PANEL: 50, EL: 30, JL: 0, JR: 0, P: -14, O1: -26, O3: -26, O5: -26, K: -48}
+  : {PANEL: 70, EL: 38, JL: 0, JR: 0, P: -16, O1: -30, O3: -30, O5: -30, O2: -44, O4: -44, K: -80};
 
 // ---------- renderer, camera, controls ----------
 const stage = $('stage');
@@ -232,7 +233,10 @@ for (const b of D.boards) {
 }
 // panel label + octave group label
 addLabel('<b>PANEL</b><span>front z 0</span>', new THREE.Vector3(-159, 149, 0), 'board', panelGroup);
-byId['osc-octave-1'].label.el.innerHTML = '<b>O1–O5</b><span>z −16 / −29</span>';
+const OCT = D.boards.filter(b => /^O\d$/.test(b.key));
+const octZ = [...new Set(OCT.map(b => b.face_z_mm))].sort((a, b) => b - a);
+const octKeys = OCT.map(b => b.key).join(', ');
+byId['osc-octave-1'].label.el.innerHTML = `<b>${OCT.length === 5 ? 'O1–O5' : esc(OCT.map(b => b.key).join('/'))}</b><span>z ${octZ.map(z => String(z).replace('-', '−')).join(' / ')}</span>`;
 
 // ---------- enclosure ghost and depth ruler ----------
 const ghost = new THREE.Group(); scene.add(ghost);
@@ -247,7 +251,7 @@ const ghost = new THREE.Group(); scene.add(ghost);
   // ruler along the lower-left vertical edge
   const rx = wx(ix0) - 14, ry = wy(iy1);
   const rpts = [new THREE.Vector3(rx, ry, 0), new THREE.Vector3(rx, ry, -depth)];
-  for (let z = 0; z >= -depth; z -= 5) { const L = z % 10 === 0 ? (z % 50 === 0 ? 6 : 3.5) : 2; rpts.push(new THREE.Vector3(rx, ry, z), new THREE.Vector3(rx - L, ry, z)); if (z % 50 === 0 || z === -depth) addLabel(z + ' mm', new THREE.Vector3(rx - 7, ry, z), 'tick' + (z % 50 === 0 ? ' major' : ''), ghost); }
+  for (let z = 0; z >= -depth; z -= 5) { const L = z % 10 === 0 ? (z % 50 === 0 ? 6 : 3.5) : 2; rpts.push(new THREE.Vector3(rx, ry, z), new THREE.Vector3(rx - L, ry, z)); const every = depth <= 60 ? 20 : 50; if (z % every === 0 || z === -depth) addLabel(z + ' mm', new THREE.Vector3(rx - 7, ry, z), 'tick' + (z % every === 0 ? ' major' : ''), ghost); }
   const ruler = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(rpts), new THREE.LineBasicMaterial({color: '#8197a3', transparent: true, opacity: .8, depthTest: false})); ruler.renderOrder = 20; ghost.add(ruler);
   // plane markers from ruler to the instrument edge
   const planes = [...new Set(D.boards.map(b => b.face_z_mm))];
@@ -259,7 +263,7 @@ const ghost = new THREE.Group(); scene.add(ghost);
   const span = (rear - K.face_z_mm).toFixed(1);
   const bpts = [new THREE.Vector3(rx + 4, ry, rear), new THREE.Vector3(rx + 4, ry, K.face_z_mm), new THREE.Vector3(rx + 2, ry, rear), new THREE.Vector3(rx + 4, ry, rear), new THREE.Vector3(rx + 2, ry, K.face_z_mm), new THREE.Vector3(rx + 4, ry, K.face_z_mm)];
   const brace = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(bpts), new THREE.LineBasicMaterial({color: '#d9b970', depthTest: false, transparent: true})); brace.renderOrder = 20; ghost.add(brace);
-  addLabel(`${span} mm with no board plane (O2/O4 rear ${rear} → K ${K.face_z_mm}). Harnesses and the EXT inlet reservation live here; neither is modelled.`, new THREE.Vector3(rx + 4, ry, (rear + K.face_z_mm) / 2), 'note', ghost);
+  addLabel(D.stack ? `${span} mm from the deepest front board's rear (${rear}) to K (${K.face_z_mm}). Board-to-board stackers (gold blocks, positions from the stack candidate) bridge it; no harness.` : `${span} mm with no board plane (O2/O4 rear ${rear} → K ${K.face_z_mm}). Harnesses and the EXT inlet reservation live here; neither is modelled.`, new THREE.Vector3(rx + 4, ry, (rear + K.face_z_mm) / 2), 'note', ghost);
   Object.assign(labels[labels.length - 1].el.style, {transform: 'translate(-50%, 14px)', textAlign: 'center', width: '250px'});
     D.spanMm = Number(span);
 }
@@ -283,6 +287,28 @@ function applyColors() {
   else if (state.colorBy === 'side') lg.innerHTML = '<span><i style="background:#e2b25c"></i>F side (faces panel)</span><span><i style="background:#5e9fd6"></i>B side (faces rear)</span>';
   else { const bl = new Set(); for (const R of boards) for (const p of R.b.parts) if (p[C.block]) bl.add(p[C.block]); lg.innerHTML = `<span style="grid-column:1/-1">${bl.size} blocks from the footprints' Block property, hashed to ${BLOCK_PALETTE.length} hues (neighbours may share a hue)</span>`; }
   invalidate();
+}
+
+// ---------- stack candidate: board-to-board stacker envelopes ----------
+const stackers = [];
+if (D.stack) {
+  const keyOf = {}; for (const R of boards) keyOf[R.b.key] = R;
+  const mat = new THREE.MeshStandardMaterial({color: '#c9a646', roughness: .5, metalness: .3, transparent: true, opacity: .85});
+  const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat, D.stack.pairs.length);
+  im.name = 'stackers'; scene.add(im);
+  D.stack.pairs.forEach(p => stackers.push({p, f: keyOf[p.front], k: keyOf[p.back]}));
+  stackers.mesh = im; stackers.mat = mat;
+}
+function placeStackers() {
+  if (!stackers.mesh) return;
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3();
+  stackers.forEach(({p, f, k}, j) => {
+    const zTop = f.b.face_z_mm - f.b.thickness_mm + f.group.position.z, zBot = k.b.face_z_mm + k.group.position.z;
+    const [x0, y0, x1, y1] = p.envelope;
+    v.set(wx((x0 + x1) / 2), wy((y0 + y1) / 2), (zTop + zBot) / 2); s.set(x1 - x0, y1 - y0, Math.max(zTop - zBot, .1));
+    stackers.mesh.setMatrixAt(j, m4.compose(v, q, s));
+  });
+  stackers.mesh.instanceMatrix.needsUpdate = true;
 }
 
 // ---------- mode application ----------
@@ -318,6 +344,7 @@ function apply() {
     if (R.layerLabels) R.layerLabels.forEach((L, i) => { L.visible = peel > 0.05 && !iso; L.pos.z = layerZ(R, i, peel); });
   }
   ghost.visible = state.show.ghost && !focusId;
+  if (stackers.mesh) { placeStackers(); stackers.mesh.visible = state.show.parts && !focusId; stackers.mat.opacity = xray ? .35 : .85; stackers.mat.depthWrite = !xray; }
   ghostRoot.visible = true;
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode)));
   $('explodeWrap').style.display = state.mode === 'exploded' ? 'block' : 'none';
@@ -334,10 +361,10 @@ function flyTo(pos, target, ms = 1300) {
   return new Promise(r => { anim.done = r; });
 }
 const VIEWS = {
-  hero: () => [new THREE.Vector3(-560, 230, 500), new THREE.Vector3(0, -8, -52)],
-  front: () => [new THREE.Vector3(0, 0, 640), new THREE.Vector3(0, 0, -40)],
-  side: () => [new THREE.Vector3(900, 30, -58), new THREE.Vector3(0, -6, -58)],
-  rear: () => [new THREE.Vector3(330, 210, -640), new THREE.Vector3(0, 0, -60)],
+  hero: () => [new THREE.Vector3(-560, 230, 500), new THREE.Vector3(0, -8, -D.enclosure.inside_depth_mm * .43)],
+  front: () => [new THREE.Vector3(0, 0, 640), new THREE.Vector3(0, 0, -D.enclosure.inside_depth_mm / 3)],
+  side: () => [new THREE.Vector3(D.stack ? 820 : 900, 30, -D.enclosure.inside_depth_mm / 2), new THREE.Vector3(0, -6, -D.enclosure.inside_depth_mm / 2)],
+  rear: () => [new THREE.Vector3(330, 210, -640), new THREE.Vector3(0, 0, -D.enclosure.inside_depth_mm / 2)],
 };
 function view(name, ms) { const [p, t] = VIEWS[name](); return flyTo(p, t, ms); }
 function boardCenter(R) { const [x0, y0, x1, y1] = R.b.bbox; return new THREE.Vector3(wx((x0 + x1) / 2), wy((y0 + y1) / 2), R.b.face_z_mm + R.group.position.z); }
@@ -525,19 +552,20 @@ $('subtitle').textContent = `${D.boards.length} native board drafts behind one p
 
 // ---------- guided tour ----------
 const K = D.boards.find(b => b.key === 'K');
+function byKey(k) { return D.boards.find(b => b.key === k); }
 const TOUR = [
   {cap: 'Panel face', text: `The 318 × 298 mm panel with its 438 fixed feature centres from the placement lock. Artwork is the retained current-panel SVG; pot and jack bodies are third-party meshes.`,
     go: () => { state.mode = 'assembled'; state.explode = 0; state.focus = null; apply(); return flyTo(new THREE.Vector3(-40, -70, 470), new THREE.Vector3(0, 0, -10), 1800); }},
-  {cap: 'Stage optical board · EL', text: `EL sits at −4.2 mm, just 2.2 mm behind the panel's rear face: a 0.4 mm two-layer board carrying the twelve stage indicators and their drivers.`,
+  {cap: 'Stage optical board · EL', text: `EL sits at ${byKey('EL').face_z_mm} mm, just ${+(-byKey('EL').face_z_mm - P.thickness_mm).toFixed(1)} mm behind the panel's rear face: a 0.4 mm two-layer board carrying the twelve stage indicators and their drivers.`,
     go: () => { state.mode = 'exploded'; state.explode = .55; apply(); return flyTo(new THREE.Vector3(330, -10, 150), new THREE.Vector3(105, 30, 0), 1800); }},
-  {cap: 'Jack halves and control board · JL, JR, P', text: `JL and JR at −10 mm (six layers) carry all 180 jacks and their circuits; P at −11.8 mm (four layers) carries every pot, toggle and button.`,
+  {cap: 'Jack halves and control board · JL, JR, P', text: `JL and JR at ${byKey('JL').face_z_mm} mm (six layers) carry all 180 jacks and their circuits; P at ${byKey('P').face_z_mm} mm (four layers) carries every pot, toggle and button.`,
     go: () => { state.explode = .55; apply(); return flyTo(new THREE.Vector3(-260, -230, 230), new THREE.Vector3(-10, 10, -14), 1800); }},
-  {cap: 'Octave adapters · O1–O5', text: `Five small two-layer adapters hold the rotary octave selectors, alternating between −16 mm and −29 mm so neighbouring selectors clear each other.`,
+  {cap: `Octave adapters · ${octKeys}`, text: D.stack ? `${OCT.length} small two-layer adapters (${octKeys}) at ${octZ[0]} mm hold the rotary octave selectors. The stack candidate retires O2 and O4.` : `Five small two-layer adapters hold the rotary octave selectors, alternating between −16 mm and −29 mm so neighbouring selectors clear each other.`,
     go: () => { state.explode = .2; apply(); return flyTo(new THREE.Vector3(-210, -10, 40), new THREE.Vector3(-110, -36, -24), 1800); }},
-  {cap: 'Across the gap', text: `Then about ${Math.round(D.spanMm)} mm with no board plane. Harnesses and the external inlet reservation occupy this space; neither is modelled here.`,
-    go: () => { state.explode = 0; state.mode = 'assembled'; apply(); return flyTo(new THREE.Vector3(560, 60, -40), new THREE.Vector3(0, 0, -58), 2000); }},
-  {cap: 'Core board · K', text: `K at −100 mm: ${fmt(K.counts.footprint)} footprints and ${fmt(K.counts.segment)} track segments over ${K.layers.length} copper layers. ${fmt(K.status.open_edges)} open edges remain, so its routing is visibly incomplete.`,
-    go: () => { state.mode = 'xray'; state.focus = null; apply(); return flyTo(new THREE.Vector3(60, -250, -400), new THREE.Vector3(0, 0, -100), 2200); }},
+  {cap: 'Across the gap', text: D.stack ? `Then ${D.spanMm} mm down to K. ${D.stack.pairs.length} board-to-board stackers (gold) carry every link; their positions come from the stack candidate and are not yet placed on the boards.` : `Then about ${Math.round(D.spanMm)} mm with no board plane. Harnesses and the external inlet reservation occupy this space; neither is modelled here.`,
+    go: () => { state.explode = 0; state.mode = 'assembled'; apply(); return flyTo(new THREE.Vector3(560, 60, K.face_z_mm * .4 + 20), new THREE.Vector3(0, 0, K.face_z_mm * .58), 2000); }},
+  {cap: 'Core board · K', text: `K at ${K.face_z_mm} mm, inside a ${D.enclosure.inside_depth_mm} mm deep enclosure: ${fmt(K.counts.footprint)} footprints and ${fmt(K.counts.segment)} track segments over ${K.layers.length} copper layers. ${fmt(K.status.open_edges)} open edges remain, so its routing is visibly incomplete.`,
+    go: () => { state.mode = 'xray'; state.focus = null; apply(); return flyTo(new THREE.Vector3(60, -250, K.face_z_mm - 300), new THREE.Vector3(0, 0, K.face_z_mm), 2200); }},
 ];
 let tourTimer = null;
 function stopTour() { if (!state.tour) return; clearTimeout(tourTimer); state.tour = null; $('caption').classList.remove('show'); $('tourBtn').textContent = '▶ Tour'; }
