@@ -1,4 +1,4 @@
-"""Draw a first area plan (area_plan.py JSON) over the usable-area masks: rear on the left (seen from the rear, not
+"""Draw a first area plan (area_plan.py or area_plan_274.py JSON) over the usable-area masks: rear on the left (seen from the rear, not
 mirrored: panel frame), front on the right; usable area white, unusable grey, one coloured rectangle per function and
 face with its name, need and start point. System python3 with Pillow (the study venv has no imaging library).
 Usage: python3 draw_plan.py PLAN.json MASK_PREFIX OUT.png"""
@@ -35,6 +35,8 @@ def main(plan_p, mask_prefix, out):
             sx, sy = (r['start_xy'][0] - x0) / step * SCALE, (r['start_xy'][1] - y0) / step * SCALE
             dr.line([(sx - 10, sy), (sx + 10, sy)], fill=c + (255,), width=3)
             dr.line([(sx, sy - 10), (sx, sy + 10)], fill=c + (255,), width=3)
+            if plan.get('decision') == 'DS-274':
+                dr.line([(sx, sy), ((a[0] + a[2]) / 2, (a[1] + a[3]) / 2)], fill=c + (255,), width=2)
             dr.text((a[0] + 6, a[1] + 4), r['function'], fill=(0, 0, 0), font=font)
             dr.text((a[0] + 6, a[1] + 30), f"{r['need_mm2']:.0f} mm2", fill=(0, 0, 0), font=small)
         head = Image.new('RGB', (m.width, 60), (255, 255, 255))
@@ -53,7 +55,10 @@ def main(plan_p, mask_prefix, out):
     for p in panels:
         img.paste(p, (x, 0))
         x += p.width + 40
-    ImageDraw.Draw(img).text((10, H - 40), 'DRAFT first area plan, unvalidated; panel frame, rear not mirrored; + marks each start point',
+    note = ('DRAFT DS-274 re-planned area plan, unvalidated; panel frame, rear not mirrored; + marks each start point, '
+            'a line joins it to its rectangle centre' if plan.get('decision') == 'DS-274' else
+            'DRAFT first area plan, unvalidated; panel frame, rear not mirrored; + marks each start point')
+    ImageDraw.Draw(img).text((10, H - 40), note,
                              fill=(0, 0, 0), font=small)
     img.save(out, optimize=False)
     print('wrote', out)

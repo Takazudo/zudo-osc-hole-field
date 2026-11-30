@@ -76,8 +76,77 @@ with a 2.0 mm channel.
 
 All 21 run files match between `run` and `run-b` (`mc04_k_replace/repro_compare.py`).
 
+## DS-274 re-plan fails the round-1 gate on both boards; placer rounds not started
+
+`run_274.sh` (same `FR_RUN` switch) re-plans the area plan under DS-274 with `area_plan_274.py`. The record is
+`result-ds274.json` (`result274.py`), and the pictures are `pictures/{JL,JR}-area-plan-ds274.png`. In each picture, a
+line joins every start point to its rectangle's centre.
+
+| Gate item | JL | JR |
+| --- | --- | --- |
+| Pairing (centres 15 mm or overlap) | holds for every function | holds for every planned function |
+| Free over need >= 1.05; short side | all | all |
+| Every function planned | yes | no: A05 (rear and front) finds no paired fit |
+| 1.0 mm channels (at most 2) | 0 | 2: E3 rear and E3 front |
+| Median offset <= 15 mm | 35.2 mm, fail | 29.3 mm, fail |
+| No offset over 40 mm | 107.9 mm, fail (13 over) | 123.8 mm, fail (9 over) |
+
+- Over 40 mm on JL:
+  - X1 rear and front: 104.7 and 107.9 mm
+  - X2 rear and front: 61.1 and 42.0 mm
+  - O4 rear and front: 50.3 and 59.0 mm
+  - O5 rear and front: 42.1 and 58.2 mm
+  - F1 rear and front: 41.0 and 48.9 mm
+  - H1 front: 42.3 mm
+  - M5A front: 44.7 mm
+  - M5B front: 41.5 mm
+- Over 40 mm on JR:
+  - W1 rear and front: 116.8 and 123.8 mm
+  - A03 rear and front: 64.3 and 63.8 mm
+  - N1 rear and front: 60.0 and 62.3 mm
+  - E6 rear: 50.0 mm
+  - A06 front: 42.7 mm
+  - A02 front: 41.3 mm
+- The repair pass kept three swaps on JL (X2/H1 front, B2/B1 rear, B2/B1 front) and none on JR.
+- JR E3 was re-planned first and still needs the 1.0 mm channel; it is within the two allowed.
+
+## The rectangles cannot all stand near their start points: alone, they overlap by 2,000 to 4,100 mm² per face
+
+`diag_274.py` sites each rectangle alone, under the same fit rules. Alone, every rectangle lands within 3.4 mm of its
+start. Together they cover much more than the usable area, and they overlap:
+
+| Face | Sum of rectangles mm² | Usable mm² | Area under two or more mm² |
+| --- | --- | --- | --- |
+| JL rear | 16,736.7 | 14,818.2 | 3,912.5 |
+| JL front | 9,772.4 | 7,128.0 | 1,995.1 |
+| JR rear | 15,647.8 | 10,481.8 | 4,146.9 |
+| JR front | 10,277.2 | 5,346.6 | 1,815.8 |
+
+A rectangle has to hold 1.05 x need of usable cells, so it also takes in the unusable cells between them. Separating
+the rectangles with 2.0 mm channels then pushes the later ones far from their start points.
+
+## A growth penalty does not rescue the gate
+
+These exploratory runs are not part of the record. They add a cost in mm per unit of growth (the
+`FR274_LAMBDA` knob, default 0):
+
+| Penalty | JL median / max mm | JR median / max mm |
+| --- | --- | --- |
+| 0 (the rule) | 35.2 / 107.9 | 29.3 / 123.8, A05 unplanned |
+| 5 | 16.1 / 76.2 | 26.5 / 114.9, A05 and W1 unplanned |
+| 15 | 23.0 / 92.4 | 27.2 / 102.3, A03 and A05 unplanned |
+| 30 | 25.4 / 120.9 | 35.6 / 115.5, A05 unplanned |
+
+## DS-274 runs are byte-identical, and the DS-271 run still reproduces
+
+- The two DS-274 runs match on all 17 files (`run274` and `run274-b`).
+- A DS-271 re-run matches `run` on all 21 files.
+
 ## NOT RUN
 
-- Placer rounds: the brief stops before round 1 for the design authority's check of the first area plan.
+- Placer rounds: the DS-274 gate fails on both boards, so round 1 is not started and the plan returns to the design
+  authority. The link check on all 62 links and M3 on a candidate wait for a candidate.
+- Earlier-run reproduction after DS-274 (runs 2e, 2g, 2h, DS-269, DS-270): not repeated. The brief places it at the end of
+  the placer rounds, and no shared code has changed since the DS-271 check, which reproduced all five.
 - DRC and link checks on a candidate: no candidate exists yet.
 - Physical part heights: class D and flagged class C heights are not measured.
