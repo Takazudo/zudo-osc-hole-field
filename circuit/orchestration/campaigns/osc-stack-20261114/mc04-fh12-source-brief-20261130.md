@@ -109,7 +109,7 @@ On copies of K run 2h, JL, JR, P, EL, O1, O3 and O5:
 
 | Item | Term |
 | --- | --- |
-| Switch off | After the edits are committed: `regen-all.sh --check` passes; `git status --porcelain` is empty, untracked files included; `git diff <start commit> -- boards schematic design symbols footprints` is empty; the `link-gate.json` hash is unchanged. The only tracked changes are the generator files, the bundle fact commit and the study folder |
+| Switch off | After the edits are committed: `regen-all.sh --check` passes; `git status --porcelain` is empty, untracked files included; the `link-gate.json` hash is unchanged. `git diff <start commit> -- boards schematic design symbols footprints` shows only the stored source hash of each edited generator file in `design/reports/instrument-readiness.json`; each such line is listed. No board, schematic, netlist, symbol or footprint output differs |
 | Board ERC on the variant | 0 errors; warnings compared per board with `design/reports/board-erc.json`, each new one listed, the two open `OCT_SELECTED` ends among them |
 | Nets | The variant cross-board check passes against the master netlist for links, pass-throughs and the joint. The only differences are the retired list, matched exactly. ERC alone does not satisfy this row |
 | Pin order | The independent test agrees with the generator on all 62 links |
@@ -117,8 +117,8 @@ On copies of K run 2h, JL, JR, P, EL, O1, O3 and O5:
 | Counts | 62 links populated (124 FH12 parts); 6 joint sites (12 placeholders); 0 GH headers and 0 GH harnesses; boards O2 and O4 absent. The variant's counts are stated and checked against the verifier |
 | GH disposition | All 200 harnesses listed, each with one of the four dispositions |
 | Boards with connectors | Schematic parity 0 on every board, EL included, with the joint placeholders excluded from the board; 0 courtyard overlaps; no existing footprint moved; the removed set equals the GH header list exactly; lock byte-equal |
-| Tests | The `scripts/schgen` unit tests and `pnpm circuit:check` pass |
-| Reproducibility | Two byte-identical runs |
+| Tests | No `scripts/schgen` unit test that passes at the start commit fails; `pnpm circuit:check` passes. A test that already fails at the start commit is named as pre-existing and is not counted as a pass |
+| Reproducibility | Two byte-identical runs. In a native ERC or DRC report the single run-date line is left out of the comparison, and nothing else |
 
 ## STOP, return to the design authority
 
@@ -163,3 +163,4 @@ A focused recheck of this revision before any generator is edited. An independen
 - Revision 1 (SHA-256 `1e23e068cb9697de1b9463f9ada89aa61070ca7ffec3a08ed8c402e625a6f8cb`): first brief, DS-283.
 - Revision 2: applies the brief review at 2280fb29, findings 1 to 11. GH STOP reworded and kept harnesses named (1, 10). Add-symbols step deleted (2). Switch point, parameters and candidate tree named (3). Variant verifier with pin order and a pass-through class (4). Contact fact added to the bundle first, pin order marked DERIVED, independent test (5). Board ERC baseline corrected (6). Switch-off term tightened (7). Four STOPs added and the Nets, footprint and Counts terms tightened (8). Reason for the unpopulated P link taken from the EL-to-K record (9). Rule conditions stated (11). EL pass-through through P kept and added to the variant; DS-283 item 3 withdrawn; 62 links; stage 0 report on EL rails, the EL-to-P joint and O2/O4 returns before stage 2 (history record 440d1cde).
 - Revision 3: EL-to-P joint as a logical joint with placeholders and no footprint; EL rails through the joint; O2 and O4 retired in the variant; all 200 GH harnesses leave; EL added to stage 3; STOPs reworded (recheck N1 to N7, stage 0 report 9ab6fbfd).
+- Revision 3, amended at the stage 2 checkpoint (a1d5b00e): provenance hash line allowed in the switch-off diff; tests and reproducibility terms stated against the start commit and the report date line (DS-286).
