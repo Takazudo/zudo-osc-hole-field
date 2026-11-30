@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
- "decision": "DS-282 (c) step 1, DS-248 (d)",
+ "decision": "DS-282 (c) step 1, DS-248 (d); revised under DS-284 (EL pass-through through P kept)",
  "status": "CANDIDATE net allocation; link-gate.json is not rewritten (that happens with the FH12 source task); sizes, counts and sites unchanged; unvalidated drafts; limits ASSUMED; nothing adopted",
- "rule": "DS-282 (c) step 1, DS-248 (d): a candidate net allocation for the flat links from the current netlists, with no\nchange to any connector size, count or site. link-gate.json is read, not rewritten.\n\nNetlists: the schematic netlists of JL, JR, P, K (osc-core), O1, O3 and O5 exported by the pinned oracle (kicad-cli sch\nexport netlist), names read through project_boards' canon. They are cross-checked against the pad nets of the board\nfiles the links meet (JL, JR, P candidates and K run 2h); where a net ends must agree, or the run STOPs.\nA net crosses joint F-K when it is on F and on K (rails and AGND excluded); it crosses JL-P via K when it is on JL and on\nP and not on K. Positions:\n  - a link-gate signal whose net still crosses its joint keeps its position;\n  - a link-gate signal whose net no longer crosses becomes a labelled spare. Its label names where the net now ends: on K\n    only, or on another front board whose own links already hold it (that position is named);\n  - the SUB_SEL_A/B planning placeholders become labelled spares (DS-248 d);\n  - a crossing net with no position takes a free position on its own board's links where the DS-62 order (rule a8)\n    still holds, or the run STOPs.\nJL-P nets are listed as K pass-through pairs: the position on the JL link, the position on the P link, and the distance\nbetween the two K connector centres (re-site record DS-269 where it holds the link, otherwise link-gate.json).\nChecks: each crossing net has exactly one position per joint and no position holds two nets; rule a8 gives no\ndiagnostic that link-gate.json does not already give for that link; the DA-03 c6 coupling ratio of every changed link\nstays at or below 1.0; sizes, counts and sites equal link-gate.json and link-resite-run2e.json.",
+ "rule": "DS-282 (c) step 1, DS-248 (d): a candidate net allocation for the flat links from the current netlists, with no\nchange to any connector size, count or site. link-gate.json is read, not rewritten.\n\nNetlists: the schematic netlists of JL, JR, P, K (osc-core), O1, O3 and O5 exported by the pinned oracle (kicad-cli sch\nexport netlist), names read through project_boards' canon. They are cross-checked against the pad nets of the board\nfiles the links meet (JL, JR, P candidates and K run 2h); where a net ends must agree, or the run STOPs.\nA net crosses joint F-K when it is on F and on K (rails and AGND excluded); it crosses JL-P via K when it is on JL and on\nP and not on K. Positions:\n  - a link-gate signal whose net still crosses its joint keeps its position;\n  - a link-gate signal whose net no longer crosses becomes a labelled spare. Its label names where the net now ends: on K\n    only, or on another front board whose own links already hold it (that position is named);\n  - the SUB_SEL_A/B planning placeholders become labelled spares (DS-248 d);\n  - a crossing net with no position takes a free position on its own board's links where the DS-62 order (rule a8)\n    still holds, or the run STOPs.\nJL-P nets are listed as K pass-through pairs: the position on the JL link, the position on the P link, and the distance\nbetween the two K connector centres (re-site record DS-269 where it holds the link, otherwise link-gate.json).\nChecks: each crossing net has exactly one position per joint and no position holds two nets; rule a8 gives no\ndiagnostic that link-gate.json does not already give for that link; the DA-03 c6 coupling ratio of every changed link\nstays at or below 1.0; sizes, counts and sites equal link-gate.json and link-resite-run2e.json.\nDS-284 revision (mode el-pass-through): the EL pass-through through P (DS-14, DS-17, DS-28, DS-39) is kept. The nets on\nboth EL (osc-stage-optical) and K keep their link-gate positions on the P links, marked \"P pass-through, waiting for\nsource\"; only the SUB_SEL placeholders become spares. Each EL pass-through net must hold exactly one P position.\nTheir class is \"on K and on EL, carried through P\": they are checked against the EL and K netlist ends and the\nstack-candidate.json P-K-E1..E6 and EL-P-E1..E6 pin maps, not against P's own netlist (recheck N4).",
  "provenance": {
   "generator": "scripts/stack/studies/link_net_alloc/alloc_282.py",
   "link_gate_sha256": "793b7f1962a1c14855b11a36cba57f7544f20ac7c889b3d2e3135ab96be54c9d",
@@ -15,8 +15,10 @@
    "O1": "e8e851effb3bc0fbbdfb6fee8855d58265023a02a446225af9c15135b02e536b",
    "O3": "c7c22b6bc792b37de1bc1c5dc9f45138674bcb44c0e3c135ddcd855007563002",
    "O5": "03f1a996a612966e7db99296631b875cbb3d8f61572fbdf567b51fc3d8d1e4af",
-   "K": "007ab1389e60425be1135e710134167daf9237a9901e5f6a31b28a908566f789"
+   "K": "007ab1389e60425be1135e710134167daf9237a9901e5f6a31b28a908566f789",
+   "EL": "b9c85a0b0a5c0e64447dabb7aa7b7a136473c2fb6cf54e475e7af94ca707af48"
   },
+  "stack_candidate_sha256": "22e817eae2af189119ff0a751a8f08099edd735b690954f7c3fbe6e66ff4004d",
   "board_files_sha256": {
    "K": "c12c16161c26b7686b1bbc8baa32d5262c3a9cdd795ce68ebf8bf7b015e3f21f",
    "JL": "b219e11293df9873937517851d8ef90ae6c4da022a1da9cc698d59836c43aa3e",
@@ -36,7 +38,8 @@
  },
  "summary": {
   "changed_positions": 22,
-  "spares": 22,
+  "spares": 4,
+  "el_pass_through_positions": 18,
   "added": 0,
   "crossing_nets": {
    "JL": 108,
@@ -58,127 +61,127 @@
    "link": "P-K-P-L01.01.02",
    "pos": 1,
    "was": "/E5/ENV_BUFFER",
-   "now": "spare: was /E5/ENV_BUFFER",
-   "reason": "not on the current P netlist; the net ends on K and JR; carried on JR (JR-K-JR-L06 position 5)"
+   "now": "/E5/ENV_BUFFER: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and JR, EL; carried on JR (JR-K-JR-L06 position 5)"
   },
   {
    "link": "P-K-P-L01.01.02",
    "pos": 3,
    "was": "/E5/NOT_FALL",
-   "now": "spare: was /E5/NOT_FALL",
-   "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+   "now": "/E5/NOT_FALL: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
   },
   {
    "link": "P-K-P-L01.01.02",
    "pos": 5,
    "was": "/E6/ENV_BUFFER",
-   "now": "spare: was /E6/ENV_BUFFER",
-   "reason": "not on the current P netlist; the net ends on K and JR; carried on JR (JR-K-JR-L06 position 19)"
+   "now": "/E6/ENV_BUFFER: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and JR, EL; carried on JR (JR-K-JR-L06 position 19)"
   },
   {
    "link": "P-K-P-L01.01.02",
    "pos": 7,
    "was": "/E6/NOT_RISE",
-   "now": "spare: was /E6/NOT_RISE",
-   "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+   "now": "/E6/NOT_RISE: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
   },
   {
    "link": "P-K-P-L01.01.02",
    "pos": 9,
    "was": "/E6/NOT_FALL",
-   "now": "spare: was /E6/NOT_FALL",
-   "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+   "now": "/E6/NOT_FALL: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
   },
   {
    "link": "P-K-P-L01.01.02",
    "pos": 11,
    "was": "/E5/NOT_RISE",
-   "now": "spare: was /E5/NOT_RISE",
-   "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+   "now": "/E5/NOT_RISE: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
   },
   {
    "link": "P-K-P-L01.02.01",
    "pos": 1,
    "was": "/E4/ENV_BUFFER",
-   "now": "spare: was /E4/ENV_BUFFER",
-   "reason": "not on the current P netlist; the net ends on K and JR; carried on JR (JR-K-JR-L03 position 23)"
+   "now": "/E4/ENV_BUFFER: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and JR, EL; carried on JR (JR-K-JR-L03 position 23)"
   },
   {
    "link": "P-K-P-L01.02.01",
    "pos": 5,
    "was": "/E4/NOT_FALL",
-   "now": "spare: was /E4/NOT_FALL",
-   "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+   "now": "/E4/NOT_FALL: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
   },
   {
    "link": "P-K-P-L01.02.01",
    "pos": 14,
    "was": "/E4/NOT_RISE",
-   "now": "spare: was /E4/NOT_RISE",
-   "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+   "now": "/E4/NOT_RISE: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
   },
   {
    "link": "P-K-P-L03.01",
    "pos": 1,
    "was": "/E1/ENV_BUFFER",
-   "now": "spare: was /E1/ENV_BUFFER",
-   "reason": "not on the current P netlist; the net ends on K and JR; carried on JR (JR-K-JR-L04 position 13)"
+   "now": "/E1/ENV_BUFFER: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and JR, EL; carried on JR (JR-K-JR-L04 position 13)"
   },
   {
    "link": "P-K-P-L03.01",
    "pos": 5,
    "was": "/E1/NOT_FALL",
-   "now": "spare: was /E1/NOT_FALL",
-   "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+   "now": "/E1/NOT_FALL: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
   },
   {
    "link": "P-K-P-L03.01",
    "pos": 7,
    "was": "/E2/ENV_BUFFER",
-   "now": "spare: was /E2/ENV_BUFFER",
-   "reason": "not on the current P netlist; the net ends on K and JR; carried on JR (JR-K-JR-L04 position 3)"
+   "now": "/E2/ENV_BUFFER: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and JR, EL; carried on JR (JR-K-JR-L04 position 3)"
   },
   {
    "link": "P-K-P-L03.01",
    "pos": 9,
    "was": "/E2/NOT_RISE",
-   "now": "spare: was /E2/NOT_RISE",
-   "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+   "now": "/E2/NOT_RISE: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
   },
   {
    "link": "P-K-P-L03.01",
    "pos": 11,
    "was": "/E2/NOT_FALL",
-   "now": "spare: was /E2/NOT_FALL",
-   "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+   "now": "/E2/NOT_FALL: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
   },
   {
    "link": "P-K-P-L03.01",
    "pos": 13,
    "was": "/E3/ENV_BUFFER",
-   "now": "spare: was /E3/ENV_BUFFER",
-   "reason": "not on the current P netlist; the net ends on K and JR; carried on JR (JR-K-JR-L03 position 9)"
+   "now": "/E3/ENV_BUFFER: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and JR, EL; carried on JR (JR-K-JR-L03 position 9)"
   },
   {
    "link": "P-K-P-L03.01",
    "pos": 15,
    "was": "/E3/NOT_RISE",
-   "now": "spare: was /E3/NOT_RISE",
-   "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+   "now": "/E3/NOT_RISE: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
   },
   {
    "link": "P-K-P-L03.01",
    "pos": 17,
    "was": "/E3/NOT_FALL",
-   "now": "spare: was /E3/NOT_FALL",
-   "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+   "now": "/E3/NOT_FALL: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
   },
   {
    "link": "P-K-P-L03.01",
    "pos": 26,
    "was": "/E1/NOT_RISE",
-   "now": "spare: was /E1/NOT_RISE",
-   "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+   "now": "/E1/NOT_RISE: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
   },
   {
    "link": "P-K-P-L08",
@@ -233,7 +236,7 @@
    "joint": "P",
    "side": "P",
    "crossing_nets": 246,
-   "positions_held": 246,
+   "positions_held": 264,
    "duplicates": [],
    "not_crossing": [],
    "missing": []
@@ -282,6 +285,15 @@
    "duplicates": [],
    "not_crossing": [],
    "missing": []
+  },
+  {
+   "joint": "EL via P",
+   "side": "P",
+   "crossing_nets": 18,
+   "positions_held": 18,
+   "duplicates": [],
+   "not_crossing": [],
+   "missing": []
   }
  ],
  "a8": {
@@ -316,17 +328,17 @@
  "ratios": {
   "P-K-P-L01.01.02": {
    "link_gate": 0.8646735728583544,
-   "candidate": null,
+   "candidate": 0.8646735728583544,
    "pass": true
   },
   "P-K-P-L01.02.01": {
    "link_gate": 0.8657088928631032,
-   "candidate": 0.7968547626667576,
+   "candidate": 0.8657088928631032,
    "pass": true
   },
   "P-K-P-L03.01": {
    "link_gate": 0.9781012674297564,
-   "candidate": 0.9208022173927076,
+   "candidate": 0.9781012674297564,
    "pass": true
   },
   "P-K-P-L08": {
@@ -473,6 +485,230 @@
    "status": "waiting for K pass-through source (FH12 source task)"
   }
  ],
+ "el_pass_through_via_P": [
+  {
+   "net": "/E5/ENV_BUFFER",
+   "link": "P-K-P-L01.01.02",
+   "pos": 1,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E5/NOT_FALL",
+   "link": "P-K-P-L01.01.02",
+   "pos": 3,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E6/ENV_BUFFER",
+   "link": "P-K-P-L01.01.02",
+   "pos": 5,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E6/NOT_RISE",
+   "link": "P-K-P-L01.01.02",
+   "pos": 7,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E6/NOT_FALL",
+   "link": "P-K-P-L01.01.02",
+   "pos": 9,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E5/NOT_RISE",
+   "link": "P-K-P-L01.01.02",
+   "pos": 11,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E4/ENV_BUFFER",
+   "link": "P-K-P-L01.02.01",
+   "pos": 1,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E4/NOT_FALL",
+   "link": "P-K-P-L01.02.01",
+   "pos": 5,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E4/NOT_RISE",
+   "link": "P-K-P-L01.02.01",
+   "pos": 14,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E1/ENV_BUFFER",
+   "link": "P-K-P-L03.01",
+   "pos": 1,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E1/NOT_FALL",
+   "link": "P-K-P-L03.01",
+   "pos": 5,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E2/ENV_BUFFER",
+   "link": "P-K-P-L03.01",
+   "pos": 7,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E2/NOT_RISE",
+   "link": "P-K-P-L03.01",
+   "pos": 9,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E2/NOT_FALL",
+   "link": "P-K-P-L03.01",
+   "pos": 11,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E3/ENV_BUFFER",
+   "link": "P-K-P-L03.01",
+   "pos": 13,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E3/NOT_RISE",
+   "link": "P-K-P-L03.01",
+   "pos": 15,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E3/NOT_FALL",
+   "link": "P-K-P-L03.01",
+   "pos": 17,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E1/NOT_RISE",
+   "link": "P-K-P-L03.01",
+   "pos": 26,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  }
+ ],
+ "through_P_check": {
+  "class": "on K and on EL, carried through P",
+  "reference": [
+   "design/stack/geometry/stack-candidate.json pairs P-K-E1..E6 and EL-P-E1..E6",
+   "schematic netlists EL and K"
+  ],
+  "sites": 12,
+  "nets_on_EL_and_K_netlists": 18,
+  "nets_on_P_netlist": [],
+  "P_K_pin_map_nets": 18,
+  "EL_P_pin_map_nets": 18,
+  "positions_held_nets": 18,
+  "pin_map_P_K_equal_netlist": true,
+  "pin_map_EL_P_equal_netlist": true,
+  "held_equal_netlist": true,
+  "per_site": {
+   "EL-P-E1": {
+    "pin_map_signals": [
+     "/E1/ENV_BUFFER",
+     "/E1/NOT_RISE",
+     "/E1/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "EL-P-E2": {
+    "pin_map_signals": [
+     "/E2/ENV_BUFFER",
+     "/E2/NOT_RISE",
+     "/E2/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "EL-P-E3": {
+    "pin_map_signals": [
+     "/E3/ENV_BUFFER",
+     "/E3/NOT_RISE",
+     "/E3/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "EL-P-E4": {
+    "pin_map_signals": [
+     "/E4/ENV_BUFFER",
+     "/E4/NOT_RISE",
+     "/E4/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "EL-P-E5": {
+    "pin_map_signals": [
+     "/E5/ENV_BUFFER",
+     "/E5/NOT_RISE",
+     "/E5/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "EL-P-E6": {
+    "pin_map_signals": [
+     "/E6/ENV_BUFFER",
+     "/E6/NOT_RISE",
+     "/E6/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "P-K-E1": {
+    "pin_map_signals": [
+     "/E1/ENV_BUFFER",
+     "/E1/NOT_RISE",
+     "/E1/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "P-K-E2": {
+    "pin_map_signals": [
+     "/E2/ENV_BUFFER",
+     "/E2/NOT_RISE",
+     "/E2/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "P-K-E3": {
+    "pin_map_signals": [
+     "/E3/ENV_BUFFER",
+     "/E3/NOT_RISE",
+     "/E3/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "P-K-E4": {
+    "pin_map_signals": [
+     "/E4/ENV_BUFFER",
+     "/E4/NOT_RISE",
+     "/E4/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "P-K-E5": {
+    "pin_map_signals": [
+     "/E5/ENV_BUFFER",
+     "/E5/NOT_RISE",
+     "/E5/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "P-K-E6": {
+    "pin_map_signals": [
+     "/E6/ENV_BUFFER",
+     "/E6/NOT_RISE",
+     "/E6/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   }
+  }
+ },
  "sites": [
   {
    "id": "O-K-O1",
@@ -5306,9 +5542,11 @@
    "positions": [
     {
      "pos": 1,
-     "kind": "spare",
-     "label": "spare: was /E5/ENV_BUFFER",
-     "reason": "not on the current P netlist; the net ends on K and JR; carried on JR (JR-K-JR-L06 position 5)"
+     "kind": "signal",
+     "net": "/E5/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "P-K-E5",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     },
     {
      "pos": 2,
@@ -5316,9 +5554,11 @@
     },
     {
      "pos": 3,
-     "kind": "spare",
-     "label": "spare: was /E5/NOT_FALL",
-     "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+     "kind": "signal",
+     "net": "/E5/NOT_FALL",
+     "class": "ANALOGUE",
+     "site": "P-K-E5",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     },
     {
      "pos": 4,
@@ -5326,9 +5566,11 @@
     },
     {
      "pos": 5,
-     "kind": "spare",
-     "label": "spare: was /E6/ENV_BUFFER",
-     "reason": "not on the current P netlist; the net ends on K and JR; carried on JR (JR-K-JR-L06 position 19)"
+     "kind": "signal",
+     "net": "/E6/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "P-K-E6",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     },
     {
      "pos": 6,
@@ -5336,9 +5578,11 @@
     },
     {
      "pos": 7,
-     "kind": "spare",
-     "label": "spare: was /E6/NOT_RISE",
-     "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+     "kind": "signal",
+     "net": "/E6/NOT_RISE",
+     "class": "ANALOGUE",
+     "site": "P-K-E6",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     },
     {
      "pos": 8,
@@ -5346,9 +5590,11 @@
     },
     {
      "pos": 9,
-     "kind": "spare",
-     "label": "spare: was /E6/NOT_FALL",
-     "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+     "kind": "signal",
+     "net": "/E6/NOT_FALL",
+     "class": "ANALOGUE",
+     "site": "P-K-E6",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     },
     {
      "pos": 10,
@@ -5356,9 +5602,11 @@
     },
     {
      "pos": 11,
-     "kind": "spare",
-     "label": "spare: was /E5/NOT_RISE",
-     "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+     "kind": "signal",
+     "net": "/E5/NOT_RISE",
+     "class": "ANALOGUE",
+     "site": "P-K-E5",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     },
     {
      "pos": 12,
@@ -5385,9 +5633,11 @@
    "positions": [
     {
      "pos": 1,
-     "kind": "spare",
-     "label": "spare: was /E4/ENV_BUFFER",
-     "reason": "not on the current P netlist; the net ends on K and JR; carried on JR (JR-K-JR-L03 position 23)"
+     "kind": "signal",
+     "net": "/E4/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "P-K-E4",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     },
     {
      "pos": 2,
@@ -5406,9 +5656,11 @@
     },
     {
      "pos": 5,
-     "kind": "spare",
-     "label": "spare: was /E4/NOT_FALL",
-     "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+     "kind": "signal",
+     "net": "/E4/NOT_FALL",
+     "class": "ANALOGUE",
+     "site": "P-K-E4",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     },
     {
      "pos": 6,
@@ -5459,9 +5711,11 @@
     },
     {
      "pos": 14,
-     "kind": "spare",
-     "label": "spare: was /E4/NOT_RISE",
-     "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+     "kind": "signal",
+     "net": "/E4/NOT_RISE",
+     "class": "ANALOGUE",
+     "site": "P-K-E4",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     }
    ]
   },
@@ -5567,9 +5821,11 @@
    "positions": [
     {
      "pos": 1,
-     "kind": "spare",
-     "label": "spare: was /E1/ENV_BUFFER",
-     "reason": "not on the current P netlist; the net ends on K and JR; carried on JR (JR-K-JR-L04 position 13)"
+     "kind": "signal",
+     "net": "/E1/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "P-K-E1",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     },
     {
      "pos": 2,
@@ -5588,9 +5844,11 @@
     },
     {
      "pos": 5,
-     "kind": "spare",
-     "label": "spare: was /E1/NOT_FALL",
-     "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+     "kind": "signal",
+     "net": "/E1/NOT_FALL",
+     "class": "ANALOGUE",
+     "site": "P-K-E1",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     },
     {
      "pos": 6,
@@ -5598,9 +5856,11 @@
     },
     {
      "pos": 7,
-     "kind": "spare",
-     "label": "spare: was /E2/ENV_BUFFER",
-     "reason": "not on the current P netlist; the net ends on K and JR; carried on JR (JR-K-JR-L04 position 3)"
+     "kind": "signal",
+     "net": "/E2/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "P-K-E2",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     },
     {
      "pos": 8,
@@ -5608,9 +5868,11 @@
     },
     {
      "pos": 9,
-     "kind": "spare",
-     "label": "spare: was /E2/NOT_RISE",
-     "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+     "kind": "signal",
+     "net": "/E2/NOT_RISE",
+     "class": "ANALOGUE",
+     "site": "P-K-E2",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     },
     {
      "pos": 10,
@@ -5618,9 +5880,11 @@
     },
     {
      "pos": 11,
-     "kind": "spare",
-     "label": "spare: was /E2/NOT_FALL",
-     "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+     "kind": "signal",
+     "net": "/E2/NOT_FALL",
+     "class": "ANALOGUE",
+     "site": "P-K-E2",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     },
     {
      "pos": 12,
@@ -5628,9 +5892,11 @@
     },
     {
      "pos": 13,
-     "kind": "spare",
-     "label": "spare: was /E3/ENV_BUFFER",
-     "reason": "not on the current P netlist; the net ends on K and JR; carried on JR (JR-K-JR-L03 position 9)"
+     "kind": "signal",
+     "net": "/E3/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "P-K-E3",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     },
     {
      "pos": 14,
@@ -5638,9 +5904,11 @@
     },
     {
      "pos": 15,
-     "kind": "spare",
-     "label": "spare: was /E3/NOT_RISE",
-     "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+     "kind": "signal",
+     "net": "/E3/NOT_RISE",
+     "class": "ANALOGUE",
+     "site": "P-K-E3",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     },
     {
      "pos": 16,
@@ -5648,9 +5916,11 @@
     },
     {
      "pos": 17,
-     "kind": "spare",
-     "label": "spare: was /E3/NOT_FALL",
-     "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+     "kind": "signal",
+     "net": "/E3/NOT_FALL",
+     "class": "ANALOGUE",
+     "site": "P-K-E3",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     },
     {
      "pos": 18,
@@ -5701,9 +5971,11 @@
     },
     {
      "pos": 26,
-     "kind": "spare",
-     "label": "spare: was /E1/NOT_RISE",
-     "reason": "not on the current P netlist; the net ends on K only in the current netlists"
+     "kind": "signal",
+     "net": "/E1/NOT_RISE",
+     "class": "ANALOGUE",
+     "site": "P-K-E1",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
     }
    ]
   },

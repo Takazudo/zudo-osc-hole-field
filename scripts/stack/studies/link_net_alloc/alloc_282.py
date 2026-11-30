@@ -17,7 +17,12 @@ between the two K connector centres (re-site record DS-269 where it holds the li
 Checks: each crossing net has exactly one position per joint and no position holds two nets; rule a8 gives no
 diagnostic that link-gate.json does not already give for that link; the DA-03 c6 coupling ratio of every changed link
 stays at or below 1.0; sizes, counts and sites equal link-gate.json and link-resite-run2e.json.
-Host python, repository root. Usage: alloc_282.py NETLIST_DIR K_PCB JL_PCB JR_PCB P_PCB RESITE_DS269.json OUT_DIR"""
+DS-284 revision (mode el-pass-through): the EL pass-through through P (DS-14, DS-17, DS-28, DS-39) is kept. The nets on
+both EL (osc-stage-optical) and K keep their link-gate positions on the P links, marked "P pass-through, waiting for
+source"; only the SUB_SEL placeholders become spares. Each EL pass-through net must hold exactly one P position.
+Their class is "on K and on EL, carried through P": they are checked against the EL and K netlist ends and the
+stack-candidate.json P-K-E1..E6 and EL-P-E1..E6 pin maps, not against P's own netlist (recheck N4).
+Host python, repository root. Usage: alloc_282.py NETLIST_DIR K_PCB JL_PCB JR_PCB P_PCB RESITE_DS269.json OUT_DIR [ds282|el-pass-through]"""
 import copy
 import hashlib
 import json
@@ -41,6 +46,7 @@ RESITE_RUN2E = 'scripts/stack/studies/mc04_k_replace/link-resite-run2e.json'
 RAILS = {'AGND', '+12V', '-12V', '+5V', '+12V_IN', '-12V_IN', '+5V_IN'}
 SPARE = re.compile(r'SUB_SEL_[AB] \(planning\)$')
 FRONTS = ('JL', 'JR', 'P', 'O1', 'O3', 'O5')
+STACK = 'design/stack/geometry/stack-candidate.json'
 NET_RE = re.compile(r'\(net\s+\(code "\d+"\)\s+\(name "([^"]*)"\)')
 
 
@@ -52,7 +58,8 @@ def centre(r):
     return ((r[0] + r[2]) / 2, (r[1] + r[3]) / 2)
 
 
-def main(netdir, k_pcb, jl_pcb, jr_pcb, p_pcb, resite_ds269, out_dir):
+def main(netdir, k_pcb, jl_pcb, jr_pcb, p_pcb, resite_ds269, out_dir, mode='ds282'):
+    assert mode in ('ds282', 'el-pass-through'), mode
     netdir, out_dir = Path(netdir), Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     part, _sf, _si, _s2i, _fam, _inst, canon = project()
@@ -61,7 +68,10 @@ def main(netdir, k_pcb, jl_pcb, jr_pcb, p_pcb, resite_ds269, out_dir):
 
     def name(t):
         return canon.get(t, t)
-    S = {b: {name(n) for n in NET_RE.findall((netdir / f'{b}.net').read_text())} for b in (*FRONTS, 'K')}
+    nl = (*FRONTS, 'K') + (('EL',) if mode == 'el-pass-through' else ())
+    S = {b: {name(n) for n in NET_RE.findall((netdir / f'{b}.net').read_text())} for b in nl}
+    PT = (S['EL'] & S['K']) - RAILS if mode == 'el-pass-through' else set()
+    PT_LABEL = 'P pass-through (EL to K via P, DS-14), waiting for source'
 
     def pad_nets(pcb):
         txt = Path(pcb).read_text()
@@ -95,7 +105,7 @@ def main(netdir, k_pcb, jl_pcb, jr_pcb, p_pcb, resite_ds269, out_dir):
                 held.setdefault((key_of(l), l['front_board'], p['net']), []).append((l['id'], p['pos']))
 
     def where(n):
-        on = [f for f in FRONTS if n in S[f]]
+        on = [f for f in (*FRONTS, *(('EL',) if 'EL' in S else ())) if n in S[f]]
         if not on:
             return 'ends on K only in the current netlists'
         hold = [f'{f} ({held[(f, f, n)][0][0]} position {held[(f, f, n)][0][1]})' for f in on if (f, f, n) in held]
@@ -111,6 +121,10 @@ def main(netdir, k_pcb, jl_pcb, jr_pcb, p_pcb, resite_ds269, out_dir):
                     q = {'pos': p['pos'], 'kind': 'spare', 'label': 'spare: ' + p['net'].replace(' (planning)', ''),
                          'reason': 'planning placeholder (DS-248 d)'}
                     changes.append({'link': l['id'], 'pos': p['pos'], 'was': p['net'], 'now': q['label'], 'reason': q['reason']})
+                elif l['front_board'] == 'P' and l['joint'] == 'P-K' and p['net'] in PT:
+                    q = dict(p, pass_through=PT_LABEL)
+                    changes.append({'link': l['id'], 'pos': p['pos'], 'was': p['net'], 'now': p['net'] + ': ' + PT_LABEL,
+                                    'reason': 'EL pass-through through P kept (DS-284); the net ' + where(p['net'])})
                 elif p['net'] not in target[k]:
                     q = {'pos': p['pos'], 'kind': 'spare', 'label': 'spare: was ' + p['net'],
                          'reason': f"not on the current {l['front_board']} netlist; the net {where(p['net'])}"}
@@ -161,10 +175,33 @@ def main(netdir, k_pcb, jl_pcb, jr_pcb, p_pcb, resite_ds269, out_dir):
         for side in (('JL', 'P') if k == 'JL-P' else (k,)):
             nets = [p['net'] for x in links if key_of(x) == k and x['front_board'] == side for p in x['positions'] if p['kind'] == 'signal']
             dup = sorted({n for n in nets if nets.count(n) > 1})
-            extra = sorted(set(nets) - target[k])
+            extra = sorted(set(nets) - target[k] - (PT if side == 'P' and k == 'P' else set()))
             missing = sorted(target[k] - set(nets))
             one_position.append({'joint': k, 'side': side, 'crossing_nets': len(target[k]), 'positions_held': len(nets),
                                  'duplicates': dup, 'not_crossing': extra, 'missing': missing})
+    if PT:
+        nets = [p['net'] for x in links if x['front_board'] == 'P' and x['joint'] == 'P-K' for p in x['positions']
+                if p['kind'] == 'signal' and p.get('pass_through')]
+        one_position.append({'joint': 'EL via P', 'side': 'P', 'crossing_nets': len(PT), 'positions_held': len(nets),
+                             'duplicates': sorted({n for n in nets if nets.count(n) > 1}), 'not_crossing': sorted(set(nets) - PT),
+                             'missing': sorted(PT - set(nets))})
+    through_p = None
+    if PT:
+        # class "on K and on EL, carried through P": checked against the netlist ends (EL and K) and the stack record's
+        # P-K-E1..E6 and EL-P-E1..E6 pin maps, never against P's own netlist (recheck N4)
+        pairs_sc = json.loads((ROOT / STACK).read_text())['candidate']['pairs']
+        pm = {q['id']: [n for n in q['pin_map'] if n not in RAILS] for q in pairs_sc if re.fullmatch(r'(P-K|EL-P)-E[1-6]', q['id'])}
+        held_pt = {p['net'] for x in links if x['front_board'] == 'P' and x['joint'] == 'P-K' for p in x['positions']
+                   if p['kind'] == 'signal' and p.get('pass_through')}
+        pk = {n for k, v in pm.items() if k.startswith('P-K') for n in v}
+        elp = {n for k, v in pm.items() if k.startswith('EL-P') for n in v}
+        through_p = {'class': 'on K and on EL, carried through P', 'reference': [STACK + ' pairs P-K-E1..E6 and EL-P-E1..E6', 'schematic netlists EL and K'],
+                     'sites': len(pm), 'nets_on_EL_and_K_netlists': len(PT), 'nets_on_P_netlist': sorted(PT & S['P']),
+                     'P_K_pin_map_nets': len(pk), 'EL_P_pin_map_nets': len(elp), 'positions_held_nets': len(held_pt),
+                     'pin_map_P_K_equal_netlist': pk == PT, 'pin_map_EL_P_equal_netlist': elp == PT, 'held_equal_netlist': held_pt == PT,
+                     'per_site': {k: {'pin_map_signals': v, 'all_on_EL_and_K': set(v) <= PT} for k, v in sorted(pm.items())}}
+        if not (pk == PT == elp == held_pt and len(pm) == 12):
+            stop.append('through-P class disagrees with the P-K-E / EL-P pin maps or the EL and K netlists')
     einp = le.load_inputs(ROOT / 'design/stack/link-electrical/inputs.json')
     base = d62.build(einp)['baseline']
     changed_ids = sorted({c['link'] for c in changes} | {a['link'] for a in added})
@@ -195,15 +232,18 @@ def main(netdir, k_pcb, jl_pcb, jr_pcb, p_pcb, resite_ds269, out_dir):
                       'K_site_JL': [round(v, 3) for v in k_site[a[0]]], 'K_site_P': [round(v, 3) for v in k_site[b[0]]],
                       'K_site_distance_mm': round(math.dist(k_site[a[0]], k_site[b[0]]), 3),
                       'status': 'waiting for K pass-through source (FH12 source task)'})
+    el_pt = [{'net': p['net'], 'link': x['id'], 'pos': p['pos'], 'status': PT_LABEL} for x in links for p in x['positions']
+             if p['kind'] == 'signal' and p.get('pass_through')]
     res = {
-        'schema_version': 1, 'decision': 'DS-282 (c) step 1, DS-248 (d)',
+        'schema_version': 1, 'decision': 'DS-282 (c) step 1, DS-248 (d)' + ('; revised under DS-284 (EL pass-through through P kept)' if PT else ''),
         'status': 'CANDIDATE net allocation; link-gate.json is not rewritten (that happens with the FH12 source task); sizes, counts '
                   'and sites unchanged; unvalidated drafts; limits ASSUMED; nothing adopted',
         'rule': __doc__.split('Host python')[0].strip(),
         'provenance': {'generator': 'scripts/stack/studies/link_net_alloc/alloc_282.py',
                        'link_gate_sha256': sha(ROOT / GATE), 'resite_run2e_sha256': sha(ROOT / RESITE_RUN2E),
                        'resite_ds269_sha256': sha(resite_ds269),
-                       'netlists_sha256': {b: sha(netdir / f'{b}.net') for b in (*FRONTS, 'K')},
+                       'netlists_sha256': {b: sha(netdir / f'{b}.net') for b in nl},
+                       **({'stack_candidate_sha256': sha(ROOT / STACK)} if PT else {}),
                        'board_files_sha256': {'K': sha(k_pcb), 'JL': sha(jl_pcb), 'JR': sha(jr_pcb), 'P': sha(p_pcb)}},
         'stop': stop,
         'netlist_check': {'rule': 'crossing sets from the schematic netlists equal those from the pad nets of the board files',
@@ -211,14 +251,15 @@ def main(netdir, k_pcb, jl_pcb, jr_pcb, p_pcb, resite_ds269, out_dir):
                           'board_file_nets_without_pads': {b: len({name(n) for n in re.findall(r'\(net (?:\d+ )?"([^"]+)"\)', Path(p).read_text())
                                                                    if not n.startswith('unconnected-')} - PCB[b])
                                                            for b, p in (('JL', jl_pcb), ('JR', jr_pcb), ('P', p_pcb))}},
-        'summary': {'changed_positions': len(changes), 'spares': len(changes), 'added': len(added),
+        'summary': {'changed_positions': len(changes), 'spares': sum(1 for x in links for p in x['positions'] if p['kind'] == 'spare'),
+                    'el_pass_through_positions': len(el_pt), 'added': len(added),
                     'crossing_nets': {k: len(v) for k, v in sorted(target.items())},
                     'links': len(links), 'sizes_equal_gate': all(s['size_equal_gate'] for s in sites),
                     'a8_new_diagnostics': sorted(i for i, v in a8.items() if v['new']),
                     'ratios_above_1': sorted(i for i, v in ratios.items() if not v['pass']),
                     'one_position_failures': [x for x in one_position if x['duplicates'] or x['not_crossing'] or x['missing']]},
         'changes': changes, 'added': added, 'one_position': one_position, 'a8': a8, 'ratios': ratios,
-        'pass_through_pairs': pairs, 'sites': sites, 'links': links}
+        'pass_through_pairs': pairs, **({'el_pass_through_via_P': el_pt, 'through_P_check': through_p} if PT else {}), 'sites': sites, 'links': links}
     (out_dir / 'link-net-allocation-candidate.json').write_text(json.dumps(res, indent=1) + '\n')
     g2 = copy.deepcopy(gate)
     by = {x['id']: x for x in links}
@@ -231,4 +272,4 @@ def main(netdir, k_pcb, jl_pcb, jr_pcb, p_pcb, resite_ds269, out_dir):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:8])
+    main(*sys.argv[1:9])
