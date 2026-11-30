@@ -197,11 +197,64 @@ on a 0.05 mm grid by `strip_275.py` (`front-strip-{JL,JR}-ds275.json`). These fr
 
 The two DS-275 runs match on all 19 files (`run275` and `run275-b`). `strip_275.py` was run once, after the two runs.
 
+## DS-276 seats first: every IC is seated within 40 mm, but 8 bypass parts and JL F2 rear STOP before round 1
+
+`run_276.sh` (same `FR_RUN` switch) runs steps 1 to 10 of the brief's Revision 5 method with `seats_276.py`. The record
+is `result-ds276.json` (`result276.py`), and the pictures are `pictures/{JL,JR}-seats-ds276.png`. In each picture, IC
+seats are black, bypass poses blue and STOP items red. Round 1 is not started.
+
+**Owner condition not triggered.** Every IC has a legal seat within 40 mm on its own face, so no face change was needed.
+
+| | JL | JR |
+| --- | --- | --- |
+| ICs kept where they stand | 86 of 104 | 73 of 97 |
+| ICs moved: median / max | 18, 15.9 / 25.3 mm | 24, 12.9 / 38.8 mm |
+| Kept ICs moved again for bypass room (step 5) | U110, U3304 | U4603, U5204, U7203, U7302, U7303, U7309, U7407 |
+| Bypass parts posed | 200 of 208 (M1 at most 2.96 mm) | 186 of 194 (M1 at most 2.90 mm) |
+| Functions at 1.00 x need or more | all but F2 rear (0.73) | all |
+| Named at 1.00 x need (below 1.05) | 11 | 15 |
+| Pairing, reported | 16 of 17 (B2 not) | 15 of 16 (N1 not) |
+
+**Bypass parts with no pose after five seats (step 9).** The bracket lists, for each seat tried, how many poses
+within M1 reach are clear of the fixed obstacles and that IC alone.
+
+- JL:
+  - U5112 / C5140 [0, 0, 0, 0, 0]
+  - U5113 / C5142 [0, 0, 113, 0, 0]
+  - U2219 / C2252 [0, 0, 113, 0, 0]
+  - U2217 / C2247 [112, 113]: no further seat
+- JR:
+  - U4647 / C4674 [0, 0, 0, 0, 0]
+  - U5203 / C5222 [0, 267, 261, 188, 266]
+  - U7302 / C7309 [243, 267, 183, 201, 267]: kept today, then moved
+  - U6105 / C6118 [113, 113, 113]: no further seat
+
+A 0 means the seat's supply side faces a fixed obstacle. A non-zero count means other seats and bypass poses took the
+room.
+
+**Fills** are need over usable area, Revision 5 obstacles, rear / front:
+
+| Board | Today's faces | After face changes | Patches |
+| --- | --- | --- | --- |
+| JL | 0.574 / 0.334 | the same | 0.617 / 0.355 |
+| JR | 0.718 / 0.483 | the same | 0.788 / 0.511 |
+
+### Terms are this study's reading of Revision 5, stated for review
+
+- A seat must not overlap a seat already taken.
+- In step 5, a next seat stands at least 2.0 mm from every seat already tried for that IC. An IC kept today may also
+  move.
+- Bypass parts follow their IC's face.
+- Patch areas are counted as in Revision 4: a 0.5 mm band to other functions and pieces of at least 4 mm².
+
+## DS-276 runs are byte-identical
+
+The two DS-276 runs match on all 23 files (`run276` and `run276-b`).
+
 ## NOT RUN
 
-- Placer rounds: the DS-274 gate failed, and under DS-275 the territories STOP on both boards. Round 1 is not
-  started. The link check on all 62 links and M3 on a candidate wait for a candidate.
-- Earlier-run reproduction after DS-274 and DS-275 (runs 2e, 2g, 2h, DS-269, DS-270): not repeated. The brief places it at the end of
+- Placer rounds: DS-274 and DS-275 stopped, and the DS-276 gate fails (step 9 STOP). Round 1 is not started. The link check on all 62 links and M3 on a candidate wait for a candidate.
+- Earlier-run reproduction after DS-274 to DS-276 (runs 2e, 2g, 2h, DS-269, DS-270): not repeated. The brief places it at the end of
   the placer rounds, and no shared code has changed since the DS-271 check, which reproduced all five.
 - DRC and link checks on a candidate: no candidate exists yet.
 - Physical part heights: class D and flagged class C heights are not measured.
