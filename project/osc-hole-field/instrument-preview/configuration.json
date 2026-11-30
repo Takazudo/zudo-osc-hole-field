@@ -1,11 +1,11 @@
 {
  "schema": "osc-instrument-preview-configuration-1",
- "id": "k-run2g-ds265",
- "label": "K run 2g candidate with flat links and PD20: K from the run 2g fixed placement candidate (DS-264, DS-265), the 62 flat links of link-gate.json with the run 2d and run 2e re-sites, PD20 (B20 + P r3) turned in the K cut-out at y 6.5 to 116.5, and the panel trimmed to y 8 to 298, on the 40 mm stack planes",
+ "id": "k-run2h-ds266",
+ "label": "K run 2h candidate with flat links and PD20: K from the run 2h fixed placement candidate (DS-266), the 62 flat links of link-gate.json with the run 2d and run 2e re-sites, PD20 (B20 + P r3) turned in the K cut-out at y 6.5 to 116.5, and the panel trimmed to y 8 to 298, on the 40 mm stack planes",
  "role": "candidate",
  "selected_for_order": false,
- "status": "UNVALIDATED DRAFT. K PLACEMENT CANDIDATE (#318 HOLD). K is the run 2g fixed candidate (DS-245 to DS-265; run 2e is history): parts placed, copper removed, routing NOT RUN; its outline has the DS-256 PD20 cut-out (panel x 4 to 98, y 8 to 118.5). The panel is drawn from y 8 to 298 by a study-local override (DS-256, DS-257); placements.lock.json, panel-params.json and partition.json are unchanged and the title at y 9.2 is an open owner item. The 62 flat links and 124 FH12 connectors come from design/stack/geometry/links/link-gate.json with the run 2d and run 2e re-sites; they are not placed on the front boards. PD20 (B20 and P r3) is drawn from zudo-pd b74a6292 as outlines and part boxes only, turned a quarter turn with its component face to the front (DS-250) at an ASSUMED depth with the DS-251 pad; J7 is drawn at B20 (81, -4), panel (90, 87.5), and J6 at its candidate B20 (94, -4), panel (90, 100.5), which is OPEN (DS-263); PE-J67 stays PROVISIONAL. The PD20 cooler plate is not drawn. Board planes and the 40 mm inner depth come from the stack candidate; O2 and O4 are retired and not drawn. The front boards are the cable-partition drafts.",
- "source_commit": "8109052bccd5ad2405ed85c4e1f136a3c4d933f2",
+ "status": "UNVALIDATED DRAFT. K PLACEMENT CANDIDATE (#318 HOLD). K is the run 2h fixed candidate (DS-245 to DS-266; runs 2g and 2e are history): parts placed, copper removed, routing NOT RUN; its outline has the DS-256 PD20 cut-out (panel x 4 to 98, y 8 to 118.5). The panel is drawn from y 8 to 298 by a study-local override (DS-256, DS-257); placements.lock.json, panel-params.json and partition.json are unchanged and the title at y 9.2 is an open owner item. The 62 flat links and 124 FH12 connectors come from design/stack/geometry/links/link-gate.json with the run 2d and run 2e re-sites; they are not placed on the front boards. PD20 (B20 and P r3) is drawn from zudo-pd b74a6292 as outlines and part boxes only, turned a quarter turn with its component face to the front (DS-250) at an ASSUMED depth with the DS-251 pad; J7 is drawn at B20 (81, -4), panel (90, 87.5), and J6 at its candidate B20 (94, -4), panel (90, 100.5), which is OPEN (DS-263); PE-J67 stays PROVISIONAL. The PD20 cooler plate is not drawn. Board planes and the 40 mm inner depth come from the stack candidate; O2 and O4 are retired and not drawn. The front boards are the cable-partition drafts.",
+ "source_commit": "8a44e899355f6a6c3216c80adf65a846eb2378d5",
  "board_sha256": {
   "boards/osc-stage-optical/osc-stage-optical.kicad_pcb": "7e0d9a25c13a5108439d391815409ddd60cc837db0563d45adb5f5a137fa2d61",
   "boards/osc-jack-left/osc-jack-left.kicad_pcb": "35a4b3430dabbd93d83b00e200757c66e878f47f067142d12fdae2d9c5403a10",
@@ -17,7 +17,7 @@
   "boards/osc-octave-4/osc-octave-4.kicad_pcb": "57236f1cdff89b949d705c4ea57011bc3c885eb08770fd672c83168a88b603db",
   "boards/osc-octave-5/osc-octave-5.kicad_pcb": "5004d00f5fb85dbe47e7fd98ceda07c9a861e728bc08269e8b750e7fc4b860e1",
   "boards/panel/panel.kicad_pcb": "8584308d9b011bd9cf03f3f283d22677ba30a001fec4bb9d08cd429b695c50e5",
-  ".circuit-cache/mc04-k-replace/run2g/fixed/board/k-candidate.kicad_pcb": "0d7837449a0a2720a172df7eccc6a268d9b277b4460d18f1df77bccf1a7cdc2e"
+  ".circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb": "c12c16161c26b7686b1bbc8baa32d5262c3a9cdd795ce68ebf8bf7b015e3f21f"
  },
  "package_manifest": null,
  "package_status": "No manufacturing package is emitted for this configuration. #318 is HOLD.",
@@ -27,14 +27,14 @@
  "stack_geometry": "design/stack/geometry/stack-candidate.json",
  "board_files": {
   "osc-core": {
-   "file": ".circuit-cache/mc04-k-replace/run2g/fixed/board/k-candidate.kicad_pcb",
+   "file": ".circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb",
    "kicad_to_panel_offset_mm": [
     100.0,
     50.0
    ],
    "copper": false,
-   "note": "K run 2g fixed placement candidate (scripts/stack/studies/mc04_k_replace/result-run2g.json). Copper removed for placement; routing NOT RUN. The file lives in the ignored .circuit-cache; its hash is pinned here.",
-   "label": "K run 2g"
+   "note": "K run 2h fixed placement candidate (scripts/stack/studies/mc04_k_replace/result-run2h.json; bulk-manifest-run2h.json records this file). Copper removed for placement; routing NOT RUN. The file lives in the ignored .circuit-cache; its hash is pinned here.",
+   "label": "K run 2h"
   }
  },
  "links": {
