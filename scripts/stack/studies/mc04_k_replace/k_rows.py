@@ -43,6 +43,14 @@ EXTRA_MOVE = ['N1', 'H1'] if RUN2B else ([f for f in os.environ.get('KR_MOVE', '
 # DS-245 (1): U6101 (NOISE2, through-hole DIP-8) placed by hand on the rear beside N1, as fixed hardware; its pins
 # plus TH_GROW become front obstacles before planning (pose in the panel frame, angle 0, rear)
 HAND_FIXED = {'U6101': (278.0, 24.5, 0.0, True)} if RUN2C else {}
+# DS-246: U219 (H2 rear) placed by hand inside H2 after the run 2c round 3 STOP; pose from KR_HAND='U219:x,y,angle'
+HAND_LATE = {}
+if RUN2C and os.environ.get('KR_HAND'):
+    for _it in os.environ['KR_HAND'].split(';'):
+        _r, _v = _it.split(':')
+        _x, _y, _a = (float(t) for t in _v.split(','))
+        HAND_LATE[_r] = (_x, _y, _a, True)
+    HAND_FIXED.update(HAND_LATE)
 OVERLAP = bool(os.environ.get('KR_OVERLAP')) and RUN2C
 OVERLAP_MM = 1.5          # DS-245 (4), ASSUMED designer allowance
 OVERLAP_MAX = 15
@@ -1170,7 +1178,8 @@ def setup(extract, resite_path):
     # those already most on the other face first, until the two faces are about equally full.
     fneed = defaultdict(float)
     for u in ics:
-        if u.ref in fixed:
+        # DS-246 hand placements were counted by the plan they complete, so they stay in the face balance
+        if u.ref in fixed and u.ref not in HAND_LATE:
             continue
         for q in [u] + [q for q in members[u.ref] if q.ref not in fixed]:
             fneed[(m.function_of(u), 'B' if u.back else 'F')] += q.area_grown() * ALLOW
@@ -1345,7 +1354,7 @@ def run2(extract, outdir, plan_path):
     counts = Counter()
     for ref, pose in fixed.items():
         poses[ref] = pose
-        how[ref] = 'fixed (locked)' if ref not in HAND_FIXED else 'fixed by hand (DS-245)'
+        how[ref] = 'fixed (locked)' if ref not in HAND_FIXED else ('fixed by hand (DS-246)' if ref in HAND_LATE else 'fixed by hand (DS-245)')
     bidx = {b['key']: i for i, b in enumerate(blocks)}
 
     def blocked(face, win, owner, sens, th):

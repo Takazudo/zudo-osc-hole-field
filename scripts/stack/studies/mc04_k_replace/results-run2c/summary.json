@@ -1,0 +1,302 @@
+{
+ "kicad_version": "10.0.6",
+ "rounds": [],
+ "placement_how": {
+  "fixed (locked)": 50,
+  "fixed by hand (DS-245)": 1,
+  "fixed by hand (DS-246)": 2,
+  "in its row (shelf)": 383,
+  "in its area (rows full)": 42,
+  "in its area, crossing its edge into the channel (DS-245 (4))": 1,
+  "beside its IC": 1517,
+  "in its IC cell": 1032,
+  "in its area": 552,
+  "loose parts row, in its area": 31,
+  "nearest free spot on the face (spill, counted)": 2,
+  "near its connected part (no area), outside its area": 6,
+  "face-kept, beside its owner block": 42,
+  "face-kept, beside its owner block (spill)": 8
+ },
+ "parts_posed": 3669,
+ "unplaced": [],
+ "flipped": 1425,
+ "unlocked": 11,
+ "drc_violation_types": {
+  "silk_edge_clearance": 34,
+  "text_height": 4,
+  "silk_overlap": 199,
+  "silk_over_copper": 199
+ },
+ "drc_unconnected_items": 499,
+ "drc_schematic_parity_items": 0,
+ "courtyards_overlap": [],
+ "pth_inside_courtyard": 0,
+ "pose_verify": {
+  "pads_compared": 12598,
+  "worst_mm": 0.0,
+  "mismatches": 0,
+  "pass": true
+ },
+ "C1": {
+  "expected_components": 3669,
+  "on_board": 3669,
+  "missing": 0,
+  "duplicates": 0,
+  "outside_outline_or_in_cut_out": 0,
+  "dropped_headers": 196,
+  "dropped_K_SERVICE_holes": 196,
+  "extra_on_board": 0,
+  "pass": true
+ },
+ "C3": {
+  "hits": 0,
+  "load_wire_terminals_at_their_own_power_post": 16,
+  "k_connector_strip_entries": 3,
+  "in_cut_out": 0,
+  "pass": true,
+  "independent": {
+   "source": "link-gate.json and link-resite-run2.json",
+   "reservations": {
+    "B": 209,
+    "F": 85
+   },
+   "hits": [],
+   "pass": true
+  }
+ },
+ "C3_hits": [],
+ "C4": {
+  "netlist_components": 3865,
+  "component_differences": 196,
+  "only_dropped_headers": true,
+  "pads_compared": 12598,
+  "pad_partition_differences": 0,
+  "pad_partition_difference_count": 0,
+  "netlist_pads_absent_on_board": 0,
+  "todays_board": {
+   "pads_compared": 12598,
+   "differences": 0,
+   "absent": 0
+  },
+  "rule": "each board net maps to exactly one netlist net and back, over every pad of every non-header part",
+  "pass": true
+ },
+ "M1": {
+  "pairs": 629,
+  "met": 622
+ },
+ "M2": {
+  "pads": 988,
+  "met": 688
+ },
+ "today": {
+  "M1_met": 628,
+  "M2_met": 19
+ },
+ "C7": {
+  "before": {
+   "signals_mm": 73800.1,
+   "AGND_mm": 7191.4,
+   "rails_mm": {
+    "+12V": 3629.3,
+    "-12V": 2722.9,
+    "+5V": 2925.4
+   },
+   "signal_nets": 2954
+  },
+  "after": {
+   "signals_mm": 71132.4,
+   "AGND_mm": 7558.1,
+   "rails_mm": {
+    "+12V": 3774.3,
+    "-12V": 3020.7,
+    "+5V": 3322.5
+   },
+   "signal_nets": 2954
+  },
+  "rule": "sum over nets of the minimum spanning tree of pad centres; GH header pads left out on both sides; rails and AGND apart"
+ },
+ "PD20": {
+  "goal_mm": 15.0,
+  "nearest_ds97_package": {
+   "ref": "U2201",
+   "distance_mm": 25.66
+  },
+  "nearest_protected_net_pad": {
+   "ref": "U7105",
+   "net": "XC7671BFFF403A73BBBED",
+   "distance_mm": 45.26
+  }
+ },
+ "protected": {
+  "grow": 3,
+  "over_C_lim": 8
+ },
+ "goals_roles": {
+  "R_W": {
+   "count": 99,
+   "max": 25.62,
+   "mean": 8.19,
+   "over_5mm": 93
+  },
+  "C_W": {
+   "count": 48,
+   "max": 10.57,
+   "mean": 4.85,
+   "over_5mm": 25
+  },
+  "R_FAIL": {
+   "count": 99,
+   "max": 26.33,
+   "mean": 8.89,
+   "over_5mm": 93
+  },
+  "R_ISO": {
+   "count": 51,
+   "max": 26.24,
+   "mean": 8.13,
+   "over_5mm": 41
+  }
+ },
+ "run2": {
+  "ics_outside_their_area_placer": [],
+  "spilled_passives_counted": [
+   "D8335",
+   "D8337",
+   "RV4506",
+   "RVO1410",
+   "RVO1206",
+   "RVO1207",
+   "RVO1110",
+   "RV2111",
+   "RV4206",
+   "RV4603"
+  ],
+  "outside_area_geometric": {
+   "ics": 1,
+   "parts_other_than_ics": 29,
+   "total": 30,
+   "more_than_5mm_away": 21,
+   "ic_depth_outside_mm": {
+    "U7105": 0.66
+   },
+   "face_kept_parts_without_area": 19,
+   "parts_of_functions_without_area": 6,
+   "rule": "courtyard (no clearance) wholly inside the plan rectangle of its own function on its own face; locked parts left out"
+  },
+  "C3_independent": {
+   "pass": true,
+   "hits": 0
+  },
+  "nets_on_both_faces": {
+   "before": 1522,
+   "after": 367,
+   "nets_before": 2958,
+   "nets_after": 2958,
+   "note": "pad faces of SMD parts; through-hole pads reach both faces anyway and are counted on their part face"
+  },
+  "M2_unmet_by_class": {
+   "0603 passives": {
+    "count": 191,
+    "other_face": 1
+   },
+   "trimmers": {
+    "count": 80,
+    "other_face": 46
+   },
+   "diodes and transistors": {
+    "count": 19,
+    "other_face": 0
+   },
+   "IC-to-IC pads": {
+    "count": 10,
+    "other_face": 3
+   }
+  },
+  "M1_unmet": [
+   {
+    "cap": "C4223",
+    "ic": "U4206",
+    "distance_mm": 3.038,
+    "blocked_by": [
+     "R4291 (own block)"
+    ]
+   },
+   {
+    "cap": "C4227",
+    "ic": "U4208",
+    "distance_mm": 3.118,
+    "blocked_by": [
+     "RB4235 (own block)"
+    ]
+   },
+   {
+    "cap": "C4327",
+    "ic": "U4308",
+    "distance_mm": 3.038,
+    "blocked_by": [
+     "RB4335 (own block)"
+    ]
+   },
+   {
+    "cap": "C4423",
+    "ic": "U4406",
+    "distance_mm": 3.038,
+    "blocked_by": [
+     "R4493 (own block)"
+    ]
+   },
+   {
+    "cap": "C4427",
+    "ic": "U4408",
+    "distance_mm": 3.038,
+    "blocked_by": [
+     "RB4435 (own block)"
+    ]
+   },
+   {
+    "cap": "C4523",
+    "ic": "U4506",
+    "distance_mm": 3.038,
+    "blocked_by": [
+     "D4526 (own block)",
+     "D4527 (own block)"
+    ]
+   },
+   {
+    "cap": "C4527",
+    "ic": "U4508",
+    "distance_mm": 3.038,
+    "blocked_by": [
+     "no part within 3 mm of the pin"
+    ]
+   }
+  ],
+  "ics_not_at_angle_0": [
+   "U116",
+   "U117",
+   "U118",
+   "U1603",
+   "U2116",
+   "U217",
+   "U2201",
+   "U2316",
+   "U4108",
+   "U4143",
+   "U4144",
+   "U4244",
+   "U4301",
+   "U4344",
+   "U4409",
+   "U4444",
+   "U4501",
+   "U4505",
+   "U4530",
+   "U4538",
+   "U4644",
+   "U5109",
+   "U7105",
+   "U8301"
+  ]
+ }
+}

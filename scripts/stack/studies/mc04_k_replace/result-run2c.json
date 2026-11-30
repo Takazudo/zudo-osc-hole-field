@@ -1,0 +1,2986 @@
+{
+ "status": "CANDIDATE run 2c, unvalidated draft; not adopted; #318 stays HOLD",
+ "decisions": [
+  "DS-245",
+  "DS-246"
+ ],
+ "stop": null,
+ "history": {
+  "first_attempt": "STOP on U219 (H2 rear) after three plan rounds and the overlap pass; record kept in stop-run2c.json (commit 61715c46)",
+  "ds246": "U219 placed by hand inside H2; the round 3 overlap pass then stopped on U218 (H2 rear); under DS-246 (H2 own parts shifted inside H2) U218 was also placed by hand inside H2; the pass then completed"
+ },
+ "hand_placements": [
+  {
+   "ref": "U6101",
+   "function": "N1",
+   "face": "B",
+   "pose": [
+    278.0,
+    24.5,
+    0.0
+   ],
+   "decision": "DS-245 (1)",
+   "note": "NOISE2 DIP-8 beside N1; pins + 0.30 mm are front obstacles"
+  },
+  {
+   "ref": "U219",
+   "function": "H2",
+   "face": "B",
+   "pose": [
+    142.0,
+    66.9,
+    0.0
+   ],
+   "decision": "DS-246",
+   "note": "first-fit slot inside H2 (scan by row) with the whole IC cell free"
+  },
+  {
+   "ref": "U218",
+   "function": "H2",
+   "face": "B",
+   "pose": [
+    156.5,
+    66.9,
+    0.0
+   ],
+   "decision": "DS-246",
+   "note": "H2 own IC, shifted by hand inside H2 when the pass stopped on it after U219; first-fit slot clear of U219 cell by 0.6/0.5 mm"
+  }
+ ],
+ "hand_placement_search": {
+  "U219_slots_with_whole_cell_inside_H2": 14644,
+  "U219_alone_tries": 10,
+  "U219_alone_result": "every one of 10 corner/edge slots left U218 (or U217 and U218) without room",
+  "alternative": "column scan gave U219 (140.0, 68.9, 90) and U218 (140.0, 83.4, 90): also completes, with 2 edge overlaps (U217, U7105 0.66 mm); the row scan arrangement (1 overlap) was kept",
+  "code_fix": "hand-placed DS-246 ICs stay in the setup face balance (they belong to the plan that counted them); without this, A02 stopped moving to the front and U7201/U7205 lost their area"
+ },
+ "placed": {
+  "parts": 3669,
+  "of": 3669,
+  "unplaced": 0,
+  "locked": 50,
+  "hand_fixed": 3,
+  "ics_in_rows": 383,
+  "ics_in_area_after_rows_full": 42,
+  "ics_over_their_edge_DS245_4": 1,
+  "ics_outside_their_area": 0,
+  "spilled_passives_counted": [
+   "D8335",
+   "D8337",
+   "RV4506",
+   "RVO1410",
+   "RVO1206",
+   "RVO1207",
+   "RVO1110",
+   "RV2111",
+   "RV4206",
+   "RV4603"
+  ],
+  "placement_how": {
+   "fixed (locked)": 50,
+   "fixed by hand (DS-245)": 1,
+   "fixed by hand (DS-246)": 2,
+   "in its row (shelf)": 383,
+   "in its area (rows full)": 42,
+   "in its area, crossing its edge into the channel (DS-245 (4))": 1,
+   "beside its IC": 1517,
+   "in its IC cell": 1032,
+   "in its area": 552,
+   "loose parts row, in its area": 31,
+   "nearest free spot on the face (spill, counted)": 2,
+   "near its connected part (no area), outside its area": 6,
+   "face-kept, beside its owner block": 42,
+   "face-kept, beside its owner block (spill)": 8
+  }
+ },
+ "checks": {
+  "C1_count": {
+   "expected_components": 3669,
+   "on_board": 3669,
+   "missing": 0,
+   "duplicates": 0,
+   "outside_outline_or_in_cut_out": 0,
+   "dropped_headers": 196,
+   "dropped_K_SERVICE_holes": 196,
+   "extra_on_board": 0,
+   "pass": true
+  },
+  "C2_courtyards": {
+   "overlaps": [],
+   "pth_inside_courtyard": 0,
+   "pass": true
+  },
+  "C3_reservations": {
+   "hits": 0,
+   "load_wire_terminals_at_their_own_power_post": 16,
+   "k_connector_strip_entries": 3,
+   "in_cut_out": 0,
+   "pass": true,
+   "independent": {
+    "source": "link-gate.json and link-resite-run2.json",
+    "reservations": {
+     "B": 209,
+     "F": 85
+    },
+    "hits": [],
+    "pass": true
+   }
+  },
+  "C4_parity": {
+   "netlist_components": 3865,
+   "component_differences": 196,
+   "only_dropped_headers": true,
+   "pads_compared": 12598,
+   "pad_partition_differences": 0,
+   "pad_partition_difference_count": 0,
+   "netlist_pads_absent_on_board": 0,
+   "todays_board": {
+    "pads_compared": 12598,
+    "differences": 0,
+    "absent": 0
+   },
+   "rule": "each board net maps to exactly one netlist net and back, over every pad of every non-header part",
+   "pass": true
+  },
+  "C5_fixed_inputs": {
+   "all_equal": true,
+   "file": "results-run2c/c5.json"
+  },
+  "pose_verify": {
+   "pads_compared": 12598,
+   "worst_mm": 0.0,
+   "mismatches": 0,
+   "pass": true
+  },
+  "native_drc": {
+   "violations_by_type": {
+    "silk_edge_clearance": 34,
+    "text_height": 4,
+    "silk_overlap": 199,
+    "silk_over_copper": 199
+   },
+   "unconnected_items": 499,
+   "schematic_parity_items": 0
+  }
+ },
+ "ds245_stop_rules": {
+  "part_unplaced_after_three_rounds": "no (after DS-246 hand placement of U219 and U218)",
+  "face_above_1.00": false,
+  "courtyard_overlap_or_reservation_hit": false,
+  "fixed_inputs_or_parity_changed": false,
+  "edge_overlaps": 1,
+  "edge_overlaps_max": 15,
+  "deepest_overlap_mm": 0.66,
+  "overlap_limit_mm": 1.5
+ },
+ "edge_overlaps": [
+  {
+   "ic": "U7105",
+   "function": "A01",
+   "face": "F",
+   "depth_mm": 0.66
+  }
+ ],
+ "ics_over_or_outside_their_edge_geometric": {
+  "U7105": 0.66
+ },
+ "targets": {
+  "M1": {
+   "met": 622,
+   "pairs": 629,
+   "today_met": 628,
+   "run2_met": 619
+  },
+  "M2": {
+   "met": 688,
+   "pads": 988,
+   "today_met": 19,
+   "unmet_by_class": {
+    "0603 passives": {
+     "count": 191,
+     "other_face": 1
+    },
+    "trimmers": {
+     "count": 80,
+     "other_face": 46
+    },
+    "diodes and transistors": {
+     "count": 19,
+     "other_face": 0
+    },
+    "IC-to-IC pads": {
+     "count": 10,
+     "other_face": 3
+    }
+   }
+  },
+  "parts_outside_their_area_geometric": {
+   "ics": 1,
+   "parts_other_than_ics": 29,
+   "total": 30,
+   "more_than_5mm_away": 21,
+   "ic_depth_outside_mm": {
+    "U7105": 0.66
+   },
+   "face_kept_parts_without_area": 19,
+   "parts_of_functions_without_area": 6,
+   "rule": "courtyard (no clearance) wholly inside the plan rectangle of its own function on its own face; locked parts left out"
+  }
+ },
+ "bypass_beyond_3mm": [
+  {
+   "cap": "C4223",
+   "ic": "U4206",
+   "distance_mm": 3.038,
+   "same_face": true,
+   "reason": null
+  },
+  {
+   "cap": "C4227",
+   "ic": "U4208",
+   "distance_mm": 3.118,
+   "same_face": true,
+   "reason": null
+  },
+  {
+   "cap": "C4327",
+   "ic": "U4308",
+   "distance_mm": 3.038,
+   "same_face": true,
+   "reason": null
+  },
+  {
+   "cap": "C4423",
+   "ic": "U4406",
+   "distance_mm": 3.038,
+   "same_face": true,
+   "reason": null
+  },
+  {
+   "cap": "C4427",
+   "ic": "U4408",
+   "distance_mm": 3.038,
+   "same_face": true,
+   "reason": null
+  },
+  {
+   "cap": "C4523",
+   "ic": "U4506",
+   "distance_mm": 3.038,
+   "same_face": true,
+   "reason": null
+  },
+  {
+   "cap": "C4527",
+   "ic": "U4508",
+   "distance_mm": 3.038,
+   "same_face": true,
+   "reason": null
+  }
+ ],
+ "feedback_beyond_5mm": {
+  "count": 300,
+  "rule": "pad on an amplifier inverting-input net more than 5.0 mm from the pin, or on the other face",
+  "parts": [
+   {
+    "part": "U2207",
+    "pad": "12",
+    "amp": "U2216",
+    "pin": "2",
+    "distance_mm": 112.889,
+    "same_face": false
+   },
+   {
+    "part": "U2207",
+    "pad": "5",
+    "amp": "U2215",
+    "pin": "13",
+    "distance_mm": 65.65,
+    "same_face": false
+   },
+   {
+    "part": "U2307",
+    "pad": "5",
+    "amp": "U2315",
+    "pin": "13",
+    "distance_mm": 48.736,
+    "same_face": true
+   },
+   {
+    "part": "U5105",
+    "pad": "5",
+    "amp": "U5109",
+    "pin": "6",
+    "distance_mm": 47.954,
+    "same_face": false
+   },
+   {
+    "part": "R1614",
+    "pad": "2",
+    "amp": "U1604",
+    "pin": "13",
+    "distance_mm": 40.99,
+    "same_face": true
+   },
+   {
+    "part": "U2307",
+    "pad": "12",
+    "amp": "U2316",
+    "pin": "2",
+    "distance_mm": 35.235,
+    "same_face": true
+   },
+   {
+    "part": "U2107",
+    "pad": "12",
+    "amp": "U2116",
+    "pin": "2",
+    "distance_mm": 28.576,
+    "same_face": true
+   },
+   {
+    "part": "RV4206",
+    "pad": "3",
+    "amp": "U4241",
+    "pin": "2",
+    "distance_mm": 28.126,
+    "same_face": false
+   },
+   {
+    "part": "RV4206",
+    "pad": "2",
+    "amp": "U4241",
+    "pin": "2",
+    "distance_mm": 27.664,
+    "same_face": false
+   },
+   {
+    "part": "R2395",
+    "pad": "2",
+    "amp": "U2314",
+    "pin": "13",
+    "distance_mm": 21.967,
+    "same_face": true
+   },
+   {
+    "part": "R2394",
+    "pad": "2",
+    "amp": "U2314",
+    "pin": "13",
+    "distance_mm": 21.458,
+    "same_face": true
+   },
+   {
+    "part": "RV4507",
+    "pad": "2",
+    "amp": "U4541",
+    "pin": "6",
+    "distance_mm": 20.802,
+    "same_face": false
+   },
+   {
+    "part": "RVO1411",
+    "pad": "3",
+    "amp": "U1415",
+    "pin": "6",
+    "distance_mm": 20.032,
+    "same_face": true
+   },
+   {
+    "part": "U5205",
+    "pad": "5",
+    "amp": "U5209",
+    "pin": "6",
+    "distance_mm": 19.352,
+    "same_face": true
+   },
+   {
+    "part": "RV4507",
+    "pad": "3",
+    "amp": "U4541",
+    "pin": "6",
+    "distance_mm": 19.311,
+    "same_face": false
+   },
+   {
+    "part": "RV4603",
+    "pad": "3",
+    "amp": "U4640",
+    "pin": "13",
+    "distance_mm": 18.112,
+    "same_face": false
+   },
+   {
+    "part": "RV4603",
+    "pad": "2",
+    "amp": "U4640",
+    "pin": "13",
+    "distance_mm": 17.676,
+    "same_face": false
+   },
+   {
+    "part": "RVO1411",
+    "pad": "2",
+    "amp": "U1415",
+    "pin": "6",
+    "distance_mm": 16.838,
+    "same_face": true
+   },
+   {
+    "part": "RV2313",
+    "pad": "3",
+    "amp": "U2315",
+    "pin": "13",
+    "distance_mm": 16.254,
+    "same_face": true
+   },
+   {
+    "part": "U8307",
+    "pad": "5",
+    "amp": "U8313",
+    "pin": "6",
+    "distance_mm": 15.935,
+    "same_face": true
+   },
+   {
+    "part": "U8407",
+    "pad": "5",
+    "amp": "U8413",
+    "pin": "6",
+    "distance_mm": 15.905,
+    "same_face": true
+   },
+   {
+    "part": "R2393",
+    "pad": "2",
+    "amp": "U2314",
+    "pin": "9",
+    "distance_mm": 14.593,
+    "same_face": true
+   },
+   {
+    "part": "RV5205",
+    "pad": "3",
+    "amp": "U5209",
+    "pin": "6",
+    "distance_mm": 14.575,
+    "same_face": true
+   },
+   {
+    "part": "RV4106",
+    "pad": "3",
+    "amp": "U4141",
+    "pin": "2",
+    "distance_mm": 14.557,
+    "same_face": true
+   },
+   {
+    "part": "R8159",
+    "pad": "2",
+    "amp": "U8110",
+    "pin": "9",
+    "distance_mm": 14.389,
+    "same_face": true
+   },
+   {
+    "part": "RV4506",
+    "pad": "2",
+    "amp": "U4541",
+    "pin": "2",
+    "distance_mm": 14.12,
+    "same_face": false
+   },
+   {
+    "part": "RVO1311",
+    "pad": "2",
+    "amp": "U1315",
+    "pin": "6",
+    "distance_mm": 14.114,
+    "same_face": false
+   },
+   {
+    "part": "RV4506",
+    "pad": "3",
+    "amp": "U4541",
+    "pin": "2",
+    "distance_mm": 13.997,
+    "same_face": false
+   },
+   {
+    "part": "RV6101",
+    "pad": "3",
+    "amp": "U6103",
+    "pin": "6",
+    "distance_mm": 13.853,
+    "same_face": true
+   },
+   {
+    "part": "R2392",
+    "pad": "2",
+    "amp": "U2314",
+    "pin": "9",
+    "distance_mm": 13.465,
+    "same_face": true
+   },
+   {
+    "part": "RV2313",
+    "pad": "2",
+    "amp": "U2315",
+    "pin": "13",
+    "distance_mm": 12.975,
+    "same_face": true
+   },
+   {
+    "part": "R1610",
+    "pad": "2",
+    "amp": "U1604",
+    "pin": "6",
+    "distance_mm": 12.609,
+    "same_face": true
+   },
+   {
+    "part": "RV4602",
+    "pad": "3",
+    "amp": "U4640",
+    "pin": "9",
+    "distance_mm": 12.434,
+    "same_face": false
+   },
+   {
+    "part": "RV4403",
+    "pad": "3",
+    "amp": "U4440",
+    "pin": "13",
+    "distance_mm": 12.32,
+    "same_face": true
+   },
+   {
+    "part": "R8160",
+    "pad": "2",
+    "amp": "U8110",
+    "pin": "9",
+    "distance_mm": 12.318,
+    "same_face": true
+   },
+   {
+    "part": "R8158",
+    "pad": "2",
+    "amp": "U8110",
+    "pin": "9",
+    "distance_mm": 12.244,
+    "same_face": true
+   },
+   {
+    "part": "RVO1311",
+    "pad": "3",
+    "amp": "U1315",
+    "pin": "6",
+    "distance_mm": 12.08,
+    "same_face": false
+   },
+   {
+    "part": "R8157",
+    "pad": "2",
+    "amp": "U8110",
+    "pin": "9",
+    "distance_mm": 11.539,
+    "same_face": true
+   },
+   {
+    "part": "RB2117",
+    "pad": "1",
+    "amp": "U2119",
+    "pin": "13",
+    "distance_mm": 11.483,
+    "same_face": true
+   },
+   {
+    "part": "RV5205",
+    "pad": "2",
+    "amp": "U5209",
+    "pin": "6",
+    "distance_mm": 11.277,
+    "same_face": true
+   },
+   {
+    "part": "RV4106",
+    "pad": "2",
+    "amp": "U4141",
+    "pin": "2",
+    "distance_mm": 11.275,
+    "same_face": true
+   },
+   {
+    "part": "RV4303",
+    "pad": "3",
+    "amp": "U4340",
+    "pin": "13",
+    "distance_mm": 11.177,
+    "same_face": true
+   },
+   {
+    "part": "R8162",
+    "pad": "2",
+    "amp": "U8110",
+    "pin": "13",
+    "distance_mm": 11.072,
+    "same_face": true
+   },
+   {
+    "part": "RV8308",
+    "pad": "2",
+    "amp": "U8313",
+    "pin": "6",
+    "distance_mm": 10.775,
+    "same_face": false
+   },
+   {
+    "part": "RV4502",
+    "pad": "3",
+    "amp": "U4540",
+    "pin": "9",
+    "distance_mm": 10.712,
+    "same_face": true
+   },
+   {
+    "part": "U2107",
+    "pad": "5",
+    "amp": "U2115",
+    "pin": "13",
+    "distance_mm": 10.637,
+    "same_face": true
+   },
+   {
+    "part": "R8388",
+    "pad": "1",
+    "amp": "U8318",
+    "pin": "13",
+    "distance_mm": 10.581,
+    "same_face": true
+   },
+   {
+    "part": "RV2107",
+    "pad": "2",
+    "amp": "U2108",
+    "pin": "13",
+    "distance_mm": 10.552,
+    "same_face": false
+   },
+   {
+    "part": "R7124",
+    "pad": "2",
+    "amp": "U7105",
+    "pin": "9",
+    "distance_mm": 10.48,
+    "same_face": true
+   },
+   {
+    "part": "RV6101",
+    "pad": "2",
+    "amp": "U6103",
+    "pin": "6",
+    "distance_mm": 10.454,
+    "same_face": true
+   },
+   {
+    "part": "RV2213",
+    "pad": "3",
+    "amp": "U2215",
+    "pin": "13",
+    "distance_mm": 10.423,
+    "same_face": true
+   },
+   {
+    "part": "R5151",
+    "pad": "2",
+    "amp": "U5109",
+    "pin": "13",
+    "distance_mm": 10.383,
+    "same_face": true
+   },
+   {
+    "part": "R2299",
+    "pad": "2",
+    "amp": "U2215",
+    "pin": "9",
+    "distance_mm": 10.335,
+    "same_face": true
+   },
+   {
+    "part": "RV4602",
+    "pad": "2",
+    "amp": "U4640",
+    "pin": "9",
+    "distance_mm": 10.124,
+    "same_face": false
+   },
+   {
+    "part": "R8260",
+    "pad": "2",
+    "amp": "U8210",
+    "pin": "9",
+    "distance_mm": 9.967,
+    "same_face": true
+   },
+   {
+    "part": "R8154",
+    "pad": "2",
+    "amp": "U8110",
+    "pin": "6",
+    "distance_mm": 9.941,
+    "same_face": true
+   },
+   {
+    "part": "R8156",
+    "pad": "2",
+    "amp": "U8110",
+    "pin": "9",
+    "distance_mm": 9.935,
+    "same_face": true
+   },
+   {
+    "part": "RV2307",
+    "pad": "3",
+    "amp": "U2308",
+    "pin": "13",
+    "distance_mm": 9.623,
+    "same_face": true
+   },
+   {
+    "part": "RV4607",
+    "pad": "2",
+    "amp": "U4641",
+    "pin": "6",
+    "distance_mm": 9.462,
+    "same_face": false
+   },
+   {
+    "part": "D8338",
+    "pad": "1",
+    "amp": "U8318",
+    "pin": "13",
+    "distance_mm": 9.46,
+    "same_face": true
+   },
+   {
+    "part": "RV4403",
+    "pad": "2",
+    "amp": "U4440",
+    "pin": "13",
+    "distance_mm": 9.442,
+    "same_face": true
+   },
+   {
+    "part": "RB1531",
+    "pad": "2",
+    "amp": "U1513",
+    "pin": "9",
+    "distance_mm": 9.344,
+    "same_face": true
+   },
+   {
+    "part": "R8234",
+    "pad": "2",
+    "amp": "U8209",
+    "pin": "6",
+    "distance_mm": 9.189,
+    "same_face": true
+   },
+   {
+    "part": "D2324",
+    "pad": "2",
+    "amp": "U2315",
+    "pin": "13",
+    "distance_mm": 9.159,
+    "same_face": true
+   },
+   {
+    "part": "R8259",
+    "pad": "2",
+    "amp": "U8210",
+    "pin": "9",
+    "distance_mm": 9.14,
+    "same_face": true
+   },
+   {
+    "part": "RV4302",
+    "pad": "2",
+    "amp": "U4340",
+    "pin": "9",
+    "distance_mm": 9.027,
+    "same_face": false
+   },
+   {
+    "part": "RB1221",
+    "pad": "2",
+    "amp": "U1211",
+    "pin": "6",
+    "distance_mm": 8.916,
+    "same_face": true
+   },
+   {
+    "part": "R8233",
+    "pad": "2",
+    "amp": "U8209",
+    "pin": "6",
+    "distance_mm": 8.9,
+    "same_face": true
+   },
+   {
+    "part": "R2161",
+    "pad": "2",
+    "amp": "U2112",
+    "pin": "9",
+    "distance_mm": 8.881,
+    "same_face": true
+   },
+   {
+    "part": "R8258",
+    "pad": "2",
+    "amp": "U8210",
+    "pin": "9",
+    "distance_mm": 8.85,
+    "same_face": true
+   },
+   {
+    "part": "Q2305",
+    "pad": "2",
+    "amp": "U2314",
+    "pin": "6",
+    "distance_mm": 8.82,
+    "same_face": true
+   },
+   {
+    "part": "RV2213",
+    "pad": "2",
+    "amp": "U2215",
+    "pin": "13",
+    "distance_mm": 8.538,
+    "same_face": true
+   },
+   {
+    "part": "R1318",
+    "pad": "2",
+    "amp": "U1312",
+    "pin": "2",
+    "distance_mm": 8.53,
+    "same_face": true
+   },
+   {
+    "part": "RV8308",
+    "pad": "3",
+    "amp": "U8313",
+    "pin": "6",
+    "distance_mm": 8.49,
+    "same_face": false
+   },
+   {
+    "part": "RVO1211",
+    "pad": "2",
+    "amp": "U1215",
+    "pin": "6",
+    "distance_mm": 8.475,
+    "same_face": false
+   },
+   {
+    "part": "RV4302",
+    "pad": "3",
+    "amp": "U4340",
+    "pin": "9",
+    "distance_mm": 8.322,
+    "same_face": false
+   },
+   {
+    "part": "R4470",
+    "pad": "2",
+    "amp": "U4444",
+    "pin": "6",
+    "distance_mm": 8.201,
+    "same_face": true
+   },
+   {
+    "part": "R2284",
+    "pad": "2",
+    "amp": "U2213",
+    "pin": "9",
+    "distance_mm": 7.981,
+    "same_face": true
+   },
+   {
+    "part": "R2391",
+    "pad": "2",
+    "amp": "U2314",
+    "pin": "9",
+    "distance_mm": 7.914,
+    "same_face": true
+   },
+   {
+    "part": "R1602",
+    "pad": "2",
+    "amp": "U1602",
+    "pin": "6",
+    "distance_mm": 7.907,
+    "same_face": true
+   },
+   {
+    "part": "RB1231",
+    "pad": "2",
+    "amp": "U1213",
+    "pin": "9",
+    "distance_mm": 7.902,
+    "same_face": true
+   },
+   {
+    "part": "R8257",
+    "pad": "2",
+    "amp": "U8210",
+    "pin": "9",
+    "distance_mm": 7.888,
+    "same_face": true
+   },
+   {
+    "part": "C1220",
+    "pad": "2",
+    "amp": "U1211",
+    "pin": "6",
+    "distance_mm": 7.86,
+    "same_face": true
+   },
+   {
+    "part": "RV5105",
+    "pad": "2",
+    "amp": "U5109",
+    "pin": "6",
+    "distance_mm": 7.785,
+    "same_face": true
+   },
+   {
+    "part": "R7324",
+    "pad": "2",
+    "amp": "U7305",
+    "pin": "9",
+    "distance_mm": 7.779,
+    "same_face": true
+   },
+   {
+    "part": "RV4303",
+    "pad": "2",
+    "amp": "U4340",
+    "pin": "13",
+    "distance_mm": 7.778,
+    "same_face": true
+   },
+   {
+    "part": "RV6104",
+    "pad": "2",
+    "amp": "U6104",
+    "pin": "2",
+    "distance_mm": 7.732,
+    "same_face": false
+   },
+   {
+    "part": "RB1331",
+    "pad": "2",
+    "amp": "U1313",
+    "pin": "9",
+    "distance_mm": 7.646,
+    "same_face": true
+   },
+   {
+    "part": "R2182",
+    "pad": "2",
+    "amp": "U2113",
+    "pin": "6",
+    "distance_mm": 7.585,
+    "same_face": true
+   },
+   {
+    "part": "RV2207",
+    "pad": "3",
+    "amp": "U2208",
+    "pin": "13",
+    "distance_mm": 7.582,
+    "same_face": false
+   },
+   {
+    "part": "D2316",
+    "pad": "1",
+    "amp": "U2315",
+    "pin": "13",
+    "distance_mm": 7.576,
+    "same_face": true
+   },
+   {
+    "part": "R8153",
+    "pad": "2",
+    "amp": "U8110",
+    "pin": "6",
+    "distance_mm": 7.566,
+    "same_face": true
+   },
+   {
+    "part": "R2326",
+    "pad": "2",
+    "amp": "U2310",
+    "pin": "6",
+    "distance_mm": 7.565,
+    "same_face": true
+   },
+   {
+    "part": "RV2207",
+    "pad": "2",
+    "amp": "U2208",
+    "pin": "13",
+    "distance_mm": 7.528,
+    "same_face": false
+   },
+   {
+    "part": "RVO1511",
+    "pad": "3",
+    "amp": "U1515",
+    "pin": "6",
+    "distance_mm": 7.525,
+    "same_face": true
+   },
+   {
+    "part": "RV4306",
+    "pad": "3",
+    "amp": "U4341",
+    "pin": "2",
+    "distance_mm": 7.489,
+    "same_face": false
+   },
+   {
+    "part": "R4469",
+    "pad": "2",
+    "amp": "U4444",
+    "pin": "6",
+    "distance_mm": 7.489,
+    "same_face": true
+   },
+   {
+    "part": "R2126",
+    "pad": "2",
+    "amp": "U2110",
+    "pin": "6",
+    "distance_mm": 7.485,
+    "same_face": true
+   },
+   {
+    "part": "R2325",
+    "pad": "2",
+    "amp": "U2310",
+    "pin": "6",
+    "distance_mm": 7.481,
+    "same_face": true
+   },
+   {
+    "part": "R2387",
+    "pad": "2",
+    "amp": "U2314",
+    "pin": "2",
+    "distance_mm": 7.465,
+    "same_face": true
+   },
+   {
+    "part": "R2388",
+    "pad": "2",
+    "amp": "U2314",
+    "pin": "6",
+    "distance_mm": 7.465,
+    "same_face": true
+   },
+   {
+    "part": "RV4502",
+    "pad": "2",
+    "amp": "U4540",
+    "pin": "9",
+    "distance_mm": 7.4,
+    "same_face": true
+   },
+   {
+    "part": "D2143",
+    "pad": "1",
+    "amp": "U2119",
+    "pin": "13",
+    "distance_mm": 7.392,
+    "same_face": true
+   },
+   {
+    "part": "Q2306",
+    "pad": "2",
+    "amp": "U2315",
+    "pin": "9",
+    "distance_mm": 7.373,
+    "same_face": true
+   },
+   {
+    "part": "RV5105",
+    "pad": "3",
+    "amp": "U5109",
+    "pin": "6",
+    "distance_mm": 7.354,
+    "same_face": true
+   },
+   {
+    "part": "R2125",
+    "pad": "2",
+    "amp": "U2110",
+    "pin": "6",
+    "distance_mm": 7.345,
+    "same_face": true
+   },
+   {
+    "part": "RV6103",
+    "pad": "3",
+    "amp": "U6103",
+    "pin": "13",
+    "distance_mm": 7.299,
+    "same_face": true
+   },
+   {
+    "part": "RV2107",
+    "pad": "3",
+    "amp": "U2108",
+    "pin": "13",
+    "distance_mm": 7.289,
+    "same_face": false
+   },
+   {
+    "part": "R8314",
+    "pad": "2",
+    "amp": "U8309",
+    "pin": "6",
+    "distance_mm": 7.264,
+    "same_face": true
+   },
+   {
+    "part": "RV4606",
+    "pad": "3",
+    "amp": "U4641",
+    "pin": "2",
+    "distance_mm": 7.202,
+    "same_face": true
+   },
+   {
+    "part": "R2181",
+    "pad": "2",
+    "amp": "U2113",
+    "pin": "6",
+    "distance_mm": 7.195,
+    "same_face": true
+   },
+   {
+    "part": "RV4102",
+    "pad": "3",
+    "amp": "U4140",
+    "pin": "9",
+    "distance_mm": 7.182,
+    "same_face": true
+   },
+   {
+    "part": "RV4607",
+    "pad": "3",
+    "amp": "U4641",
+    "pin": "6",
+    "distance_mm": 7.151,
+    "same_face": false
+   },
+   {
+    "part": "RV2208",
+    "pad": "3",
+    "amp": "U2209",
+    "pin": "2",
+    "distance_mm": 7.14,
+    "same_face": true
+   },
+   {
+    "part": "RV8408",
+    "pad": "3",
+    "amp": "U8413",
+    "pin": "6",
+    "distance_mm": 7.016,
+    "same_face": true
+   },
+   {
+    "part": "RB1229",
+    "pad": "2",
+    "amp": "U1213",
+    "pin": "9",
+    "distance_mm": 6.99,
+    "same_face": true
+   },
+   {
+    "part": "RVO1111",
+    "pad": "3",
+    "amp": "U1115",
+    "pin": "6",
+    "distance_mm": 6.966,
+    "same_face": true
+   },
+   {
+    "part": "R2338",
+    "pad": "2",
+    "amp": "U2311",
+    "pin": "9",
+    "distance_mm": 6.88,
+    "same_face": true
+   },
+   {
+    "part": "RB1329",
+    "pad": "2",
+    "amp": "U1313",
+    "pin": "9",
+    "distance_mm": 6.85,
+    "same_face": true
+   },
+   {
+    "part": "R5149",
+    "pad": "2",
+    "amp": "U5109",
+    "pin": "9",
+    "distance_mm": 6.84,
+    "same_face": true
+   },
+   {
+    "part": "R8134",
+    "pad": "2",
+    "amp": "U8109",
+    "pin": "6",
+    "distance_mm": 6.836,
+    "same_face": true
+   },
+   {
+    "part": "RV4203",
+    "pad": "3",
+    "amp": "U4240",
+    "pin": "13",
+    "distance_mm": 6.8,
+    "same_face": true
+   },
+   {
+    "part": "RVO1211",
+    "pad": "3",
+    "amp": "U1215",
+    "pin": "6",
+    "distance_mm": 6.765,
+    "same_face": false
+   },
+   {
+    "part": "R1498",
+    "pad": "2",
+    "amp": "U1415",
+    "pin": "2",
+    "distance_mm": 6.757,
+    "same_face": true
+   },
+   {
+    "part": "RB4315",
+    "pad": "1",
+    "amp": "U4348",
+    "pin": "6",
+    "distance_mm": 6.71,
+    "same_face": true
+   },
+   {
+    "part": "R2102",
+    "pad": "2",
+    "amp": "U2108",
+    "pin": "6",
+    "distance_mm": 6.691,
+    "same_face": true
+   },
+   {
+    "part": "R4468",
+    "pad": "2",
+    "amp": "U4444",
+    "pin": "6",
+    "distance_mm": 6.691,
+    "same_face": true
+   },
+   {
+    "part": "RV2308",
+    "pad": "3",
+    "amp": "U2309",
+    "pin": "2",
+    "distance_mm": 6.689,
+    "same_face": true
+   },
+   {
+    "part": "R2180",
+    "pad": "2",
+    "amp": "U2113",
+    "pin": "6",
+    "distance_mm": 6.652,
+    "same_face": true
+   },
+   {
+    "part": "R1522",
+    "pad": "2",
+    "amp": "U1512",
+    "pin": "6",
+    "distance_mm": 6.635,
+    "same_face": true
+   },
+   {
+    "part": "RV6104",
+    "pad": "3",
+    "amp": "U6104",
+    "pin": "2",
+    "distance_mm": 6.631,
+    "same_face": false
+   },
+   {
+    "part": "R1328",
+    "pad": "2",
+    "amp": "U1312",
+    "pin": "13",
+    "distance_mm": 6.622,
+    "same_face": true
+   },
+   {
+    "part": "R7624",
+    "pad": "2",
+    "amp": "U7605",
+    "pin": "9",
+    "distance_mm": 6.62,
+    "same_face": true
+   },
+   {
+    "part": "RV4307",
+    "pad": "3",
+    "amp": "U4341",
+    "pin": "6",
+    "distance_mm": 6.585,
+    "same_face": true
+   },
+   {
+    "part": "RV4202",
+    "pad": "3",
+    "amp": "U4240",
+    "pin": "9",
+    "distance_mm": 6.585,
+    "same_face": true
+   },
+   {
+    "part": "D2141",
+    "pad": "2",
+    "amp": "U2119",
+    "pin": "13",
+    "distance_mm": 6.55,
+    "same_face": true
+   },
+   {
+    "part": "R2199",
+    "pad": "2",
+    "amp": "U2115",
+    "pin": "9",
+    "distance_mm": 6.534,
+    "same_face": true
+   },
+   {
+    "part": "R8313",
+    "pad": "2",
+    "amp": "U8309",
+    "pin": "6",
+    "distance_mm": 6.523,
+    "same_face": true
+   },
+   {
+    "part": "R1601",
+    "pad": "2",
+    "amp": "U1602",
+    "pin": "6",
+    "distance_mm": 6.477,
+    "same_face": true
+   },
+   {
+    "part": "R5150",
+    "pad": "2",
+    "amp": "U5109",
+    "pin": "13",
+    "distance_mm": 6.46,
+    "same_face": true
+   },
+   {
+    "part": "R5148",
+    "pad": "2",
+    "amp": "U5109",
+    "pin": "9",
+    "distance_mm": 6.435,
+    "same_face": true
+   },
+   {
+    "part": "R7524",
+    "pad": "2",
+    "amp": "U7505",
+    "pin": "9",
+    "distance_mm": 6.435,
+    "same_face": true
+   },
+   {
+    "part": "R1538",
+    "pad": "1",
+    "amp": "U1513",
+    "pin": "6",
+    "distance_mm": 6.43,
+    "same_face": true
+   },
+   {
+    "part": "Q2106",
+    "pad": "2",
+    "amp": "U2115",
+    "pin": "9",
+    "distance_mm": 6.388,
+    "same_face": true
+   },
+   {
+    "part": "R1399",
+    "pad": "2",
+    "amp": "U1315",
+    "pin": "6",
+    "distance_mm": 6.383,
+    "same_face": true
+   },
+   {
+    "part": "R8254",
+    "pad": "2",
+    "amp": "U8210",
+    "pin": "6",
+    "distance_mm": 6.377,
+    "same_face": true
+   },
+   {
+    "part": "R8133",
+    "pad": "2",
+    "amp": "U8109",
+    "pin": "6",
+    "distance_mm": 6.341,
+    "same_face": true
+   },
+   {
+    "part": "R8155",
+    "pad": "2",
+    "amp": "U8110",
+    "pin": "9",
+    "distance_mm": 6.336,
+    "same_face": true
+   },
+   {
+    "part": "R4453",
+    "pad": "2",
+    "amp": "U4443",
+    "pin": "6",
+    "distance_mm": 6.335,
+    "same_face": true
+   },
+   {
+    "part": "R2184",
+    "pad": "2",
+    "amp": "U2113",
+    "pin": "9",
+    "distance_mm": 6.335,
+    "same_face": true
+   },
+   {
+    "part": "R2348",
+    "pad": "2",
+    "amp": "U2312",
+    "pin": "6",
+    "distance_mm": 6.335,
+    "same_face": true
+   },
+   {
+    "part": "RV2307",
+    "pad": "2",
+    "amp": "U2308",
+    "pin": "13",
+    "distance_mm": 6.325,
+    "same_face": true
+   },
+   {
+    "part": "R4136",
+    "pad": "1",
+    "amp": "U4139",
+    "pin": "13",
+    "distance_mm": 6.316,
+    "same_face": true
+   },
+   {
+    "part": "R4175",
+    "pad": "2",
+    "amp": "U4141",
+    "pin": "2",
+    "distance_mm": 6.315,
+    "same_face": true
+   },
+   {
+    "part": "R2361",
+    "pad": "2",
+    "amp": "U2312",
+    "pin": "9",
+    "distance_mm": 6.315,
+    "same_face": true
+   },
+   {
+    "part": "R4472",
+    "pad": "2",
+    "amp": "U4444",
+    "pin": "9",
+    "distance_mm": 6.315,
+    "same_face": true
+   },
+   {
+    "part": "R8385",
+    "pad": "1",
+    "amp": "U8318",
+    "pin": "2",
+    "distance_mm": 6.241,
+    "same_face": true
+   },
+   {
+    "part": "D2124",
+    "pad": "2",
+    "amp": "U2115",
+    "pin": "13",
+    "distance_mm": 6.238,
+    "same_face": true
+   },
+   {
+    "part": "R4253",
+    "pad": "2",
+    "amp": "U4243",
+    "pin": "6",
+    "distance_mm": 6.235,
+    "same_face": true
+   },
+   {
+    "part": "R7123",
+    "pad": "2",
+    "amp": "U7105",
+    "pin": "9",
+    "distance_mm": 6.235,
+    "same_face": true
+   },
+   {
+    "part": "R8140",
+    "pad": "2",
+    "amp": "U8109",
+    "pin": "9",
+    "distance_mm": 6.235,
+    "same_face": true
+   },
+   {
+    "part": "R1428",
+    "pad": "2",
+    "amp": "U1412",
+    "pin": "13",
+    "distance_mm": 6.235,
+    "same_face": true
+   },
+   {
+    "part": "R2288",
+    "pad": "2",
+    "amp": "U2214",
+    "pin": "6",
+    "distance_mm": 6.235,
+    "same_face": true
+   },
+   {
+    "part": "R1521",
+    "pad": "2",
+    "amp": "U1512",
+    "pin": "6",
+    "distance_mm": 6.235,
+    "same_face": true
+   },
+   {
+    "part": "RB1529",
+    "pad": "2",
+    "amp": "U1513",
+    "pin": "9",
+    "distance_mm": 6.235,
+    "same_face": true
+   },
+   {
+    "part": "R8120",
+    "pad": "2",
+    "amp": "U8108",
+    "pin": "9",
+    "distance_mm": 6.235,
+    "same_face": true
+   },
+   {
+    "part": "R2222",
+    "pad": "2",
+    "amp": "U2210",
+    "pin": "2",
+    "distance_mm": 6.235,
+    "same_face": true
+   },
+   {
+    "part": "Q2206",
+    "pad": "2",
+    "amp": "U2215",
+    "pin": "9",
+    "distance_mm": 6.228,
+    "same_face": true
+   },
+   {
+    "part": "R8240",
+    "pad": "2",
+    "amp": "U8209",
+    "pin": "9",
+    "distance_mm": 6.215,
+    "same_face": true
+   },
+   {
+    "part": "R7623",
+    "pad": "2",
+    "amp": "U7605",
+    "pin": "9",
+    "distance_mm": 6.215,
+    "same_face": true
+   },
+   {
+    "part": "R5137",
+    "pad": "2",
+    "amp": "U5109",
+    "pin": "2",
+    "distance_mm": 6.215,
+    "same_face": true
+   },
+   {
+    "part": "R1524",
+    "pad": "2",
+    "amp": "U1512",
+    "pin": "9",
+    "distance_mm": 6.215,
+    "same_face": true
+   },
+   {
+    "part": "R1327",
+    "pad": "2",
+    "amp": "U1312",
+    "pin": "13",
+    "distance_mm": 6.215,
+    "same_face": true
+   },
+   {
+    "part": "RB1234",
+    "pad": "2",
+    "amp": "U1214",
+    "pin": "9",
+    "distance_mm": 6.215,
+    "same_face": true
+   },
+   {
+    "part": "R7218",
+    "pad": "2",
+    "amp": "U7205",
+    "pin": "2",
+    "distance_mm": 6.215,
+    "same_face": true
+   },
+   {
+    "part": "R1388",
+    "pad": "2",
+    "amp": "U1314",
+    "pin": "13",
+    "distance_mm": 6.215,
+    "same_face": true
+   },
+   {
+    "part": "RB1431",
+    "pad": "2",
+    "amp": "U1413",
+    "pin": "9",
+    "distance_mm": 6.215,
+    "same_face": true
+   },
+   {
+    "part": "RB2116",
+    "pad": "1",
+    "amp": "U2119",
+    "pin": "9",
+    "distance_mm": 6.147,
+    "same_face": true
+   },
+   {
+    "part": "R5126",
+    "pad": "2",
+    "amp": "U5107",
+    "pin": "13",
+    "distance_mm": 6.104,
+    "same_face": true
+   },
+   {
+    "part": "R7424",
+    "pad": "2",
+    "amp": "U7405",
+    "pin": "9",
+    "distance_mm": 6.1,
+    "same_face": true
+   },
+   {
+    "part": "D2224",
+    "pad": "2",
+    "amp": "U2215",
+    "pin": "13",
+    "distance_mm": 6.04,
+    "same_face": true
+   },
+   {
+    "part": "R4575",
+    "pad": "2",
+    "amp": "U4541",
+    "pin": "2",
+    "distance_mm": 5.998,
+    "same_face": true
+   },
+   {
+    "part": "RV4503",
+    "pad": "2",
+    "amp": "U4540",
+    "pin": "13",
+    "distance_mm": 5.996,
+    "same_face": false
+   },
+   {
+    "part": "RV2113",
+    "pad": "2",
+    "amp": "U2115",
+    "pin": "13",
+    "distance_mm": 5.961,
+    "same_face": false
+   },
+   {
+    "part": "RV4306",
+    "pad": "2",
+    "amp": "U4341",
+    "pin": "2",
+    "distance_mm": 5.933,
+    "same_face": false
+   },
+   {
+    "part": "RV2108",
+    "pad": "3",
+    "amp": "U2109",
+    "pin": "2",
+    "distance_mm": 5.914,
+    "same_face": false
+   },
+   {
+    "part": "R7423",
+    "pad": "2",
+    "amp": "U7405",
+    "pin": "9",
+    "distance_mm": 5.882,
+    "same_face": true
+   },
+   {
+    "part": "R4490",
+    "pad": "1",
+    "amp": "U4445",
+    "pin": "6",
+    "distance_mm": 5.878,
+    "same_face": true
+   },
+   {
+    "part": "R2160",
+    "pad": "2",
+    "amp": "U2112",
+    "pin": "9",
+    "distance_mm": 5.854,
+    "same_face": true
+   },
+   {
+    "part": "D2108",
+    "pad": "1",
+    "amp": "U2115",
+    "pin": "9",
+    "distance_mm": 5.834,
+    "same_face": true
+   },
+   {
+    "part": "RV4107",
+    "pad": "2",
+    "amp": "U4141",
+    "pin": "6",
+    "distance_mm": 5.79,
+    "same_face": false
+   },
+   {
+    "part": "RV2113",
+    "pad": "3",
+    "amp": "U2115",
+    "pin": "13",
+    "distance_mm": 5.779,
+    "same_face": false
+   },
+   {
+    "part": "R7422",
+    "pad": "2",
+    "amp": "U7405",
+    "pin": "9",
+    "distance_mm": 5.74,
+    "same_face": true
+   },
+   {
+    "part": "D2208",
+    "pad": "1",
+    "amp": "U2215",
+    "pin": "9",
+    "distance_mm": 5.698,
+    "same_face": true
+   },
+   {
+    "part": "D2306",
+    "pad": "1",
+    "amp": "U2314",
+    "pin": "6",
+    "distance_mm": 5.698,
+    "same_face": true
+   },
+   {
+    "part": "RB1321",
+    "pad": "2",
+    "amp": "U1311",
+    "pin": "6",
+    "distance_mm": 5.642,
+    "same_face": true
+   },
+   {
+    "part": "R2386",
+    "pad": "2",
+    "amp": "U2314",
+    "pin": "2",
+    "distance_mm": 5.631,
+    "same_face": true
+   },
+   {
+    "part": "R4452",
+    "pad": "2",
+    "amp": "U4443",
+    "pin": "6",
+    "distance_mm": 5.602,
+    "same_face": true
+   },
+   {
+    "part": "R1322",
+    "pad": "2",
+    "amp": "U1312",
+    "pin": "6",
+    "distance_mm": 5.596,
+    "same_face": true
+   },
+   {
+    "part": "Q8301",
+    "pad": "2",
+    "amp": "U8313",
+    "pin": "2",
+    "distance_mm": 5.588,
+    "same_face": true
+   },
+   {
+    "part": "R5237",
+    "pad": "2",
+    "amp": "U5209",
+    "pin": "2",
+    "distance_mm": 5.581,
+    "same_face": true
+   },
+   {
+    "part": "Q2205",
+    "pad": "2",
+    "amp": "U2214",
+    "pin": "6",
+    "distance_mm": 5.577,
+    "same_face": true
+   },
+   {
+    "part": "C2304",
+    "pad": "2",
+    "amp": "U2310",
+    "pin": "6",
+    "distance_mm": 5.558,
+    "same_face": true
+   },
+   {
+    "part": "R1267",
+    "pad": "2",
+    "amp": "U1213",
+    "pin": "9",
+    "distance_mm": 5.555,
+    "same_face": true
+   },
+   {
+    "part": "R4553",
+    "pad": "2",
+    "amp": "U4543",
+    "pin": "6",
+    "distance_mm": 5.554,
+    "same_face": true
+   },
+   {
+    "part": "R7122",
+    "pad": "2",
+    "amp": "U7105",
+    "pin": "9",
+    "distance_mm": 5.554,
+    "same_face": true
+   },
+   {
+    "part": "RB1411",
+    "pad": "2",
+    "amp": "U1410",
+    "pin": "2",
+    "distance_mm": 5.547,
+    "same_face": true
+   },
+   {
+    "part": "R7518",
+    "pad": "2",
+    "amp": "U7505",
+    "pin": "2",
+    "distance_mm": 5.544,
+    "same_face": true
+   },
+   {
+    "part": "R7217",
+    "pad": "2",
+    "amp": "U7205",
+    "pin": "2",
+    "distance_mm": 5.544,
+    "same_face": true
+   },
+   {
+    "part": "R8472",
+    "pad": "2",
+    "amp": "U8413",
+    "pin": "2",
+    "distance_mm": 5.544,
+    "same_face": true
+   },
+   {
+    "part": "R2230",
+    "pad": "2",
+    "amp": "U2210",
+    "pin": "13",
+    "distance_mm": 5.544,
+    "same_face": true
+   },
+   {
+    "part": "R2183",
+    "pad": "2",
+    "amp": "U2113",
+    "pin": "9",
+    "distance_mm": 5.537,
+    "same_face": true
+   },
+   {
+    "part": "R7523",
+    "pad": "2",
+    "amp": "U7505",
+    "pin": "9",
+    "distance_mm": 5.537,
+    "same_face": true
+   },
+   {
+    "part": "R2398",
+    "pad": "2",
+    "amp": "U2315",
+    "pin": "6",
+    "distance_mm": 5.535,
+    "same_face": true
+   },
+   {
+    "part": "R6114",
+    "pad": "2",
+    "amp": "U6103",
+    "pin": "9",
+    "distance_mm": 5.52,
+    "same_face": true
+   },
+   {
+    "part": "R2360",
+    "pad": "2",
+    "amp": "U2312",
+    "pin": "9",
+    "distance_mm": 5.52,
+    "same_face": true
+   },
+   {
+    "part": "R5168",
+    "pad": "2",
+    "amp": "U5111",
+    "pin": "9",
+    "distance_mm": 5.52,
+    "same_face": true
+   },
+   {
+    "part": "R7318",
+    "pad": "2",
+    "amp": "U7305",
+    "pin": "2",
+    "distance_mm": 5.517,
+    "same_face": true
+   },
+   {
+    "part": "R1398",
+    "pad": "2",
+    "amp": "U1315",
+    "pin": "2",
+    "distance_mm": 5.517,
+    "same_face": true
+   },
+   {
+    "part": "R4555",
+    "pad": "2",
+    "amp": "U4543",
+    "pin": "9",
+    "distance_mm": 5.517,
+    "same_face": true
+   },
+   {
+    "part": "R7622",
+    "pad": "2",
+    "amp": "U7605",
+    "pin": "9",
+    "distance_mm": 5.517,
+    "same_face": true
+   },
+   {
+    "part": "R4455",
+    "pad": "2",
+    "amp": "U4443",
+    "pin": "9",
+    "distance_mm": 5.517,
+    "same_face": true
+   },
+   {
+    "part": "R4138",
+    "pad": "1",
+    "amp": "U4140",
+    "pin": "2",
+    "distance_mm": 5.517,
+    "same_face": true
+   },
+   {
+    "part": "R5147",
+    "pad": "2",
+    "amp": "U5109",
+    "pin": "9",
+    "distance_mm": 5.515,
+    "same_face": true
+   },
+   {
+    "part": "RB4504",
+    "pad": "1",
+    "amp": "U4545",
+    "pin": "9",
+    "distance_mm": 5.515,
+    "same_face": true
+   },
+   {
+    "part": "Q5101",
+    "pad": "2",
+    "amp": "U5109",
+    "pin": "2",
+    "distance_mm": 5.511,
+    "same_face": true
+   },
+   {
+    "part": "R7118",
+    "pad": "2",
+    "amp": "U7105",
+    "pin": "2",
+    "distance_mm": 5.508,
+    "same_face": true
+   },
+   {
+    "part": "R7614",
+    "pad": "2",
+    "amp": "U7604",
+    "pin": "13",
+    "distance_mm": 5.499,
+    "same_face": true
+   },
+   {
+    "part": "R7514",
+    "pad": "2",
+    "amp": "U7504",
+    "pin": "13",
+    "distance_mm": 5.499,
+    "same_face": true
+   },
+   {
+    "part": "RV6102",
+    "pad": "2",
+    "amp": "U6103",
+    "pin": "9",
+    "distance_mm": 5.493,
+    "same_face": false
+   },
+   {
+    "part": "R2347",
+    "pad": "2",
+    "amp": "U2312",
+    "pin": "6",
+    "distance_mm": 5.49,
+    "same_face": true
+   },
+   {
+    "part": "R4370",
+    "pad": "2",
+    "amp": "U4344",
+    "pin": "6",
+    "distance_mm": 5.49,
+    "same_face": true
+   },
+   {
+    "part": "R2382",
+    "pad": "2",
+    "amp": "U2313",
+    "pin": "6",
+    "distance_mm": 5.49,
+    "same_face": true
+   },
+   {
+    "part": "R2298",
+    "pad": "2",
+    "amp": "U2215",
+    "pin": "6",
+    "distance_mm": 5.49,
+    "same_face": true
+   },
+   {
+    "part": "R2282",
+    "pad": "2",
+    "amp": "U2213",
+    "pin": "6",
+    "distance_mm": 5.49,
+    "same_face": true
+   },
+   {
+    "part": "D2216",
+    "pad": "1",
+    "amp": "U2215",
+    "pin": "13",
+    "distance_mm": 5.487,
+    "same_face": true
+   },
+   {
+    "part": "RV4402",
+    "pad": "2",
+    "amp": "U4440",
+    "pin": "9",
+    "distance_mm": 5.486,
+    "same_face": false
+   },
+   {
+    "part": "R8387",
+    "pad": "1",
+    "amp": "U8318",
+    "pin": "9",
+    "distance_mm": 5.476,
+    "same_face": true
+   },
+   {
+    "part": "R8359",
+    "pad": "2",
+    "amp": "U8311",
+    "pin": "9",
+    "distance_mm": 5.473,
+    "same_face": true
+   },
+   {
+    "part": "R4153",
+    "pad": "2",
+    "amp": "U4143",
+    "pin": "6",
+    "distance_mm": 5.473,
+    "same_face": true
+   },
+   {
+    "part": "R5249",
+    "pad": "2",
+    "amp": "U5209",
+    "pin": "9",
+    "distance_mm": 5.473,
+    "same_face": true
+   },
+   {
+    "part": "R2198",
+    "pad": "2",
+    "amp": "U2115",
+    "pin": "6",
+    "distance_mm": 5.473,
+    "same_face": true
+   },
+   {
+    "part": "R2283",
+    "pad": "2",
+    "amp": "U2213",
+    "pin": "9",
+    "distance_mm": 5.473,
+    "same_face": true
+   },
+   {
+    "part": "R8266",
+    "pad": "2",
+    "amp": "U8211",
+    "pin": "6",
+    "distance_mm": 5.473,
+    "same_face": true
+   },
+   {
+    "part": "R2202",
+    "pad": "2",
+    "amp": "U2208",
+    "pin": "6",
+    "distance_mm": 5.471,
+    "same_face": true
+   },
+   {
+    "part": "R4252",
+    "pad": "2",
+    "amp": "U4243",
+    "pin": "6",
+    "distance_mm": 5.466,
+    "same_face": true
+   },
+   {
+    "part": "R4353",
+    "pad": "2",
+    "amp": "U4343",
+    "pin": "6",
+    "distance_mm": 5.466,
+    "same_face": true
+   },
+   {
+    "part": "R2248",
+    "pad": "2",
+    "amp": "U2212",
+    "pin": "6",
+    "distance_mm": 5.466,
+    "same_face": true
+   },
+   {
+    "part": "R4672",
+    "pad": "2",
+    "amp": "U4644",
+    "pin": "9",
+    "distance_mm": 5.466,
+    "same_face": true
+   },
+   {
+    "part": "RB2115",
+    "pad": "1",
+    "amp": "U2119",
+    "pin": "6",
+    "distance_mm": 5.435,
+    "same_face": true
+   },
+   {
+    "part": "R1367",
+    "pad": "2",
+    "amp": "U1313",
+    "pin": "9",
+    "distance_mm": 5.432,
+    "same_face": true
+   },
+   {
+    "part": "R7323",
+    "pad": "2",
+    "amp": "U7305",
+    "pin": "9",
+    "distance_mm": 5.428,
+    "same_face": true
+   },
+   {
+    "part": "R4255",
+    "pad": "2",
+    "amp": "U4243",
+    "pin": "9",
+    "distance_mm": 5.428,
+    "same_face": true
+   },
+   {
+    "part": "R2261",
+    "pad": "2",
+    "amp": "U2212",
+    "pin": "9",
+    "distance_mm": 5.428,
+    "same_face": true
+   },
+   {
+    "part": "R1266",
+    "pad": "2",
+    "amp": "U1213",
+    "pin": "9",
+    "distance_mm": 5.384,
+    "same_face": true
+   },
+   {
+    "part": "R2399",
+    "pad": "2",
+    "amp": "U2315",
+    "pin": "9",
+    "distance_mm": 5.384,
+    "same_face": true
+   },
+   {
+    "part": "RB4404",
+    "pad": "1",
+    "amp": "U4445",
+    "pin": "9",
+    "distance_mm": 5.384,
+    "same_face": true
+   },
+   {
+    "part": "R1281",
+    "pad": "2",
+    "amp": "U1214",
+    "pin": "9",
+    "distance_mm": 5.384,
+    "same_face": true
+   },
+   {
+    "part": "R6107",
+    "pad": "2",
+    "amp": "U6102",
+    "pin": "13",
+    "distance_mm": 5.37,
+    "same_face": true
+   },
+   {
+    "part": "R4552",
+    "pad": "2",
+    "amp": "U4543",
+    "pin": "6",
+    "distance_mm": 5.363,
+    "same_face": true
+   },
+   {
+    "part": "R1615",
+    "pad": "2",
+    "amp": "U1604",
+    "pin": "13",
+    "distance_mm": 5.34,
+    "same_face": true
+   },
+   {
+    "part": "RB4104",
+    "pad": "1",
+    "amp": "U4145",
+    "pin": "9",
+    "distance_mm": 5.333,
+    "same_face": true
+   },
+   {
+    "part": "R2293",
+    "pad": "2",
+    "amp": "U2214",
+    "pin": "9",
+    "distance_mm": 5.333,
+    "same_face": true
+   },
+   {
+    "part": "RB1429",
+    "pad": "2",
+    "amp": "U1413",
+    "pin": "9",
+    "distance_mm": 5.333,
+    "same_face": true
+   },
+   {
+    "part": "R1570",
+    "pad": "2",
+    "amp": "U1513",
+    "pin": "13",
+    "distance_mm": 5.332,
+    "same_face": true
+   },
+   {
+    "part": "R7117",
+    "pad": "2",
+    "amp": "U7105",
+    "pin": "2",
+    "distance_mm": 5.32,
+    "same_face": true
+   },
+   {
+    "part": "R8253",
+    "pad": "2",
+    "amp": "U8210",
+    "pin": "6",
+    "distance_mm": 5.317,
+    "same_face": true
+   },
+   {
+    "part": "R1438",
+    "pad": "1",
+    "amp": "U1413",
+    "pin": "6",
+    "distance_mm": 5.312,
+    "same_face": true
+   },
+   {
+    "part": "R2397",
+    "pad": "2",
+    "amp": "U2315",
+    "pin": "6",
+    "distance_mm": 5.275,
+    "same_face": true
+   },
+   {
+    "part": "R8349",
+    "pad": "2",
+    "amp": "U8311",
+    "pin": "2",
+    "distance_mm": 5.272,
+    "same_face": true
+   },
+   {
+    "part": "R2247",
+    "pad": "2",
+    "amp": "U2212",
+    "pin": "6",
+    "distance_mm": 5.27,
+    "same_face": true
+   },
+   {
+    "part": "RB4403",
+    "pad": "2",
+    "amp": "U4445",
+    "pin": "9",
+    "distance_mm": 5.26,
+    "same_face": true
+   },
+   {
+    "part": "D2128",
+    "pad": "1",
+    "amp": "U2119",
+    "pin": "2",
+    "distance_mm": 5.254,
+    "same_face": true
+   },
+   {
+    "part": "R2260",
+    "pad": "2",
+    "amp": "U2212",
+    "pin": "9",
+    "distance_mm": 5.252,
+    "same_face": true
+   },
+   {
+    "part": "R1577",
+    "pad": "2",
+    "amp": "U1514",
+    "pin": "6",
+    "distance_mm": 5.198,
+    "same_face": true
+   },
+   {
+    "part": "R8262",
+    "pad": "2",
+    "amp": "U8210",
+    "pin": "13",
+    "distance_mm": 5.195,
+    "same_face": true
+   },
+   {
+    "part": "R4272",
+    "pad": "2",
+    "amp": "U4244",
+    "pin": "9",
+    "distance_mm": 5.183,
+    "same_face": true
+   },
+   {
+    "part": "R4471",
+    "pad": "2",
+    "amp": "U4444",
+    "pin": "9",
+    "distance_mm": 5.161,
+    "same_face": true
+   },
+   {
+    "part": "RB4313",
+    "pad": "1",
+    "amp": "U4347",
+    "pin": "13",
+    "distance_mm": 5.152,
+    "same_face": true
+   },
+   {
+    "part": "R8348",
+    "pad": "2",
+    "amp": "U8311",
+    "pin": "2",
+    "distance_mm": 5.15,
+    "same_face": true
+   },
+   {
+    "part": "R8449",
+    "pad": "2",
+    "amp": "U8411",
+    "pin": "2",
+    "distance_mm": 5.132,
+    "same_face": true
+   },
+   {
+    "part": "RB1131",
+    "pad": "2",
+    "amp": "U1113",
+    "pin": "9",
+    "distance_mm": 5.105,
+    "same_face": true
+   },
+   {
+    "part": "R4670",
+    "pad": "2",
+    "amp": "U4644",
+    "pin": "6",
+    "distance_mm": 5.096,
+    "same_face": true
+   },
+   {
+    "part": "R4671",
+    "pad": "2",
+    "amp": "U4644",
+    "pin": "9",
+    "distance_mm": 5.084,
+    "same_face": true
+   },
+   {
+    "part": "R2148",
+    "pad": "2",
+    "amp": "U2112",
+    "pin": "6",
+    "distance_mm": 5.082,
+    "same_face": true
+   },
+   {
+    "part": "RV6103",
+    "pad": "2",
+    "amp": "U6103",
+    "pin": "13",
+    "distance_mm": 5.059,
+    "same_face": true
+   },
+   {
+    "part": "R4572",
+    "pad": "2",
+    "amp": "U4544",
+    "pin": "9",
+    "distance_mm": 5.058,
+    "same_face": true
+   },
+   {
+    "part": "RB1121",
+    "pad": "2",
+    "amp": "U1111",
+    "pin": "6",
+    "distance_mm": 5.01,
+    "same_face": true
+   },
+   {
+    "part": "RV6102",
+    "pad": "3",
+    "amp": "U6103",
+    "pin": "9",
+    "distance_mm": 4.614,
+    "same_face": false
+   },
+   {
+    "part": "RV4407",
+    "pad": "3",
+    "amp": "U4441",
+    "pin": "6",
+    "distance_mm": 4.384,
+    "same_face": false
+   },
+   {
+    "part": "RV2108",
+    "pad": "2",
+    "amp": "U2109",
+    "pin": "2",
+    "distance_mm": 4.153,
+    "same_face": false
+   },
+   {
+    "part": "RV4503",
+    "pad": "3",
+    "amp": "U4540",
+    "pin": "13",
+    "distance_mm": 2.821,
+    "same_face": false
+   },
+   {
+    "part": "RV4107",
+    "pad": "3",
+    "amp": "U4141",
+    "pin": "6",
+    "distance_mm": 2.758,
+    "same_face": false
+   },
+   {
+    "part": "RV4406",
+    "pad": "2",
+    "amp": "U4441",
+    "pin": "2",
+    "distance_mm": 2.682,
+    "same_face": false
+   },
+   {
+    "part": "R1611",
+    "pad": "1",
+    "amp": "U1604",
+    "pin": "6",
+    "distance_mm": 2.496,
+    "same_face": false
+   },
+   {
+    "part": "RV4103",
+    "pad": "3",
+    "amp": "U4140",
+    "pin": "13",
+    "distance_mm": 2.484,
+    "same_face": false
+   },
+   {
+    "part": "RV4407",
+    "pad": "2",
+    "amp": "U4441",
+    "pin": "6",
+    "distance_mm": 2.352,
+    "same_face": false
+   },
+   {
+    "part": "RV4402",
+    "pad": "3",
+    "amp": "U4440",
+    "pin": "9",
+    "distance_mm": 2.096,
+    "same_face": false
+   },
+   {
+    "part": "RV4103",
+    "pad": "2",
+    "amp": "U4140",
+    "pin": "13",
+    "distance_mm": 1.747,
+    "same_face": false
+   },
+   {
+    "part": "RV4406",
+    "pad": "3",
+    "amp": "U4441",
+    "pin": "2",
+    "distance_mm": 1.577,
+    "same_face": false
+   }
+  ]
+ },
+ "ratsnest_per_rail": {
+  "before": {
+   "signals_mm": 73800.1,
+   "AGND_mm": 7191.4,
+   "rails_mm": {
+    "+12V": 3629.3,
+    "-12V": 2722.9,
+    "+5V": 2925.4
+   },
+   "signal_nets": 2954
+  },
+  "after": {
+   "signals_mm": 71132.4,
+   "AGND_mm": 7558.1,
+   "rails_mm": {
+    "+12V": 3774.3,
+    "-12V": 3020.7,
+    "+5V": 3322.5
+   },
+   "signal_nets": 2954
+  },
+  "rule": "sum over nets of the minimum spanning tree of pad centres; GH header pads left out on both sides; rails and AGND apart"
+ },
+ "nets_on_both_faces": {
+  "before": 1522,
+  "after": 367,
+  "nets_before": 2958,
+  "nets_after": 2958,
+  "note": "pad faces of SMD parts; through-hole pads reach both faces anyway and are counted on their part face"
+ },
+ "pd20": {
+  "goal_mm": 15.0,
+  "nearest_ds97_package": {
+   "ref": "U2201",
+   "distance_mm": 25.66
+  },
+  "nearest_protected_net_pad": {
+   "ref": "U7105",
+   "net": "XC7671BFFF403A73BBBED",
+   "distance_mm": 45.26
+  }
+ },
+ "protected_nets": {
+  "grow": 3,
+  "over_C_lim": 8
+ },
+ "faces_moved": {
+  "by_setup_balance": "as run 2 (A01, A06, E2, A05, O1, E3, F1, E6, A03, A04, M4B, A02 from rear to front)",
+  "by_run2c_fill_step": [
+   "M5B"
+  ],
+  "fill_before": {
+   "F": 0.9398,
+   "B": 0.9933
+  },
+  "fill_after": {
+   "F": 0.9615,
+   "B": 0.9598
+  },
+  "trials": [
+   {
+    "function": "E1",
+    "refused": "front would exceed 1.00",
+    "fill_would_be": {
+     "F": 1.0067,
+     "B": 0.8946
+    }
+   },
+   {
+    "function": "E4",
+    "refused": "front would exceed 1.00",
+    "fill_would_be": {
+     "F": 1.0105,
+     "B": 1.0112
+    }
+   },
+   {
+    "function": "E5",
+    "refused": "front would exceed 1.00",
+    "fill_would_be": {
+     "F": 1.0085,
+     "B": 0.8889
+    }
+   },
+   {
+    "function": "M5B",
+    "fill_after": {
+     "F": 0.9615,
+     "B": 0.9598
+    }
+   },
+   {
+    "function": "E1",
+    "refused": "front would exceed 1.00",
+    "fill_would_be": {
+     "F": 1.0284,
+     "B": 0.8599
+    }
+   },
+   {
+    "function": "E4",
+    "refused": "front would exceed 1.00",
+    "fill_would_be": {
+     "F": 1.0322,
+     "B": 0.973
+    }
+   },
+   {
+    "function": "E5",
+    "refused": "front would exceed 1.00",
+    "fill_would_be": {
+     "F": 1.0302,
+     "B": 0.8558
+    }
+   },
+   {
+    "function": "F2",
+    "refused": "front would exceed 1.00",
+    "fill_would_be": {
+     "F": 1.0095,
+     "B": 0.9504
+    }
+   },
+   {
+    "function": "F3",
+    "refused": "front would exceed 1.00",
+    "fill_would_be": {
+     "F": 1.0158,
+     "B": 0.878
+    }
+   },
+   {
+    "function": "O3",
+    "refused": "front would exceed 1.00",
+    "fill_would_be": {
+     "F": 1.0075,
+     "B": 0.8935
+    }
+   },
+   {
+    "function": "O4",
+    "refused": "front would exceed 1.00",
+    "fill_would_be": {
+     "F": 1.0062,
+     "B": 0.892
+    }
+   },
+   {
+    "note": "no further whole-function move lowers the higher face fill",
+    "fill": {
+     "F": 0.9615,
+     "B": 0.9598
+    }
+   }
+  ],
+  "note": "0.95 on both faces was not reachable with 3 mm channels (both faces together 0.9608); every further move put the front above 1.00"
+ },
+ "channels_narrowed": [
+  {
+   "band": "F-row1",
+   "face": "F",
+   "from_mm": 3.0,
+   "to_mm": 2.0,
+   "why": "E6 short of room in round 2"
+  },
+  {
+   "band": "B-upper",
+   "face": "B",
+   "from_mm": 3.0,
+   "to_mm": 2.0,
+   "why": "H1 short of room in round 2"
+  },
+  {
+   "band": "F-row3",
+   "face": "F",
+   "from_mm": 3.0,
+   "to_mm": 2.0,
+   "why": "O4 short of room in round 2"
+  }
+ ],
+ "plan": {
+  "file": "area-plan-run2c-r3.json",
+  "layout": "area-plan-run2c-layout.json",
+  "per_face_round3": {
+   "F": {
+    "need_mm2": 60981.9,
+    "usable_free_mm2": 64475.4,
+    "fill": 0.9458
+   },
+   "B": {
+    "need_mm2": 41807.6,
+    "usable_free_mm2": 43968.3,
+    "fill": 0.9509
+   }
+  },
+  "edits": [
+   {
+    "edit": "M5B removed from the B layout",
+    "why": "no part of it left on that face"
+   },
+   {
+    "edit": "O5 F weight x1.2",
+    "why": "O5 F short side 13.7 mm under its largest IC cell 14.3 mm"
+   },
+   {
+    "edit": "OCTAVE_REF B weight x1.2",
+    "why": "OCTAVE_REF B short side 9.8 mm"
+   },
+   {
+    "edit": "OCTAVE_REF B weight x1.2",
+    "why": "OCTAVE_REF B short side 11.8 mm"
+   },
+   {
+    "edit": "E5 B weight x1.16 (round 2)",
+    "why": "2 IC(s) without room in round 1"
+   },
+   {
+    "edit": "E6 F weight x1.08 (round 2)",
+    "why": "1 IC(s) without room in round 1"
+   },
+   {
+    "edit": "H1 B weight x1.08 (round 2)",
+    "why": "1 IC(s) without room in round 1"
+   },
+   {
+    "edit": "H2 B weight x1.16 (round 2)",
+    "why": "2 IC(s) without room in round 1"
+   },
+   {
+    "edit": "O2 B weight x1.08 (round 2)",
+    "why": "1 IC(s) without room in round 1"
+   },
+   {
+    "edit": "O4 F weight x1.08 (round 2)",
+    "why": "1 IC(s) without room in round 1"
+   },
+   {
+    "edit": "W2 F weight x1.08 (round 2)",
+    "why": "1 IC(s) without room in round 1"
+   },
+   {
+    "edit": "E6 F weight x1.16 (round 3)",
+    "why": "2 IC(s) without room in round 2"
+   },
+   {
+    "edit": "H1 B weight x1.16 (round 3)",
+    "why": "2 IC(s) without room in round 2"
+   },
+   {
+    "edit": "O4 F weight x1.08 (round 3)",
+    "why": "1 IC(s) without room in round 2"
+   }
+  ]
+ },
+ "ics_not_at_angle_0": [
+  "U116",
+  "U117",
+  "U118",
+  "U1603",
+  "U2116",
+  "U217",
+  "U2201",
+  "U2316",
+  "U4108",
+  "U4143",
+  "U4144",
+  "U4244",
+  "U4301",
+  "U4344",
+  "U4409",
+  "U4444",
+  "U4501",
+  "U4505",
+  "U4530",
+  "U4538",
+  "U4644",
+  "U5109",
+  "U7105",
+  "U8301"
+ ],
+ "reproducibility": {
+  "run2": "byte-identical poses.json with the run 2c code",
+  "run2b": "same stop.json except the message text"
+ },
+ "pictures": [
+  "pictures/run2c/plan-r3.png",
+  "pictures/run2c/k-candidate-front.png",
+  "pictures/run2c/k-candidate-rear.png",
+  "pictures/run2c/k-candidate-3d-top.png",
+  "pictures/run2c/k-candidate-3d-bottom.png"
+ ],
+ "not_run": [
+  "routing",
+  "ERC",
+  "connected-copper evidence",
+  "link-gate latch-reach verdicts against new K neighbours",
+  "physical fit"
+ ],
+ "assumed": "5 %, 0.95, 1.5 mm and 15 are ASSUMED designer allowances (DS-245)"
+}
