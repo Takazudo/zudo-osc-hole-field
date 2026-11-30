@@ -774,7 +774,8 @@
  "ds97_within_20mm_of_cut_out": [],
  "pd20_standoff_sites": {
   "jl_screws_found": [],
-  "verdict": "four JL screw positions do NOT exist: 0 found (none); H4, H5, H6, H7 need panel standoffs",
+  "verdict": "not used (DS-251, DS-262 (4))",
+  "jl_screw_search": "four JL screw positions do NOT exist: 0 found (none); H4, H5, H6, H7 need panel standoffs",
   "panel_standoff_fallback": {
    "H4": {
     "standoff_axis_panel": [
@@ -782,8 +783,8 @@
      112.5
     ],
     "from_panel_rear_z": -2.0,
-    "to_b20_front_z": -33.4,
-    "length_mm": 31.4,
+    "to_b20_front_z": -31.0,
+    "length_mm": 29.0,
     "nearest_panel_hardware": "J607 jack at (99.5, 113.0)",
     "to_hardware_hole_edge_mm": 4.417,
     "to_case_wall_mm": 106.5,
@@ -799,8 +800,8 @@
      10.5
     ],
     "from_panel_rear_z": -2.0,
-    "to_b20_front_z": -33.4,
-    "length_mm": 31.4,
+    "to_b20_front_z": -31.0,
+    "length_mm": 29.0,
     "nearest_panel_hardware": "J101 jack at (14.5, 29.0)",
     "to_hardware_hole_edge_mm": 17.697,
     "to_case_wall_mm": 4.5,
@@ -816,8 +817,8 @@
      112.5
     ],
     "from_panel_rear_z": -2.0,
-    "to_b20_front_z": -33.4,
-    "length_mm": 31.4,
+    "to_b20_front_z": -31.0,
+    "length_mm": 29.0,
     "nearest_panel_hardware": "J107 jack at (14.5, 113.0)",
     "to_hardware_hole_edge_mm": 6.413,
     "to_case_wall_mm": 106.5,
@@ -833,8 +834,8 @@
      10.5
     ],
     "from_panel_rear_z": -2.0,
-    "to_b20_front_z": -33.4,
-    "length_mm": 31.4,
+    "to_b20_front_z": -31.0,
+    "length_mm": 29.0,
     "nearest_panel_hardware": "J601 jack at (99.5, 29.0)",
     "to_hardware_hole_edge_mm": 16.862,
     "to_case_wall_mm": 4.5,
@@ -882,29 +883,29 @@
   "depth_stack": {
    "planes_z_mm": {
     "case_inner_rear": -40.0,
-    "pad_compressed_mm": 0.8,
-    "cooler_plate_face": -39.2,
-    "b20_rear": -35.0,
-    "b20_front": -33.4,
+    "pad_compressed_mm": 3.2,
+    "cooler_plate_face": -36.8,
+    "b20_rear": -32.6,
+    "b20_front": -31.0,
     "K_rear": -32.2,
     "K_face": -30.6,
-    "p_component_face": -22.3,
-    "p_back_face": -20.7,
+    "p_component_face": -19.9,
+    "p_back_face": -18.3,
     "JL_rear": -11.6,
     "JL_face": -10
    },
    "corner_screw_heads": {
-    "top_z_nominal": -41.35,
-    "top_z_with_tolerances": -41.52,
+    "top_z_nominal": -38.95,
+    "top_z_with_tolerances": -39.12,
     "past_case_rear_mm": [
-     1.35,
-     1.52
+     -1.05,
+     -0.88
     ],
     "pad_needed_compressed_mm": 2.32,
     "pad_needed_uncompressed_at_20pct_mm": 2.9,
-    "verdict": "CONFLICT: the H4-H7 button heads stand past the plate face by more than the compressed pad; they need case pockets at least 1.52 mm deep, a pad of at least 2.90 mm before compression, or low heads"
+    "verdict": "no conflict (DS-251): the 3.20 mm compressed pad exceeds the 2.32 mm the H4-H7 heads need; margin 0.88 mm"
    },
-   "verdict": "no overlap in depth: the tightest nominal gap between a PD20 part and a JL rear part above it is 8.10 mm (P substrate under U1401)"
+   "verdict": "no overlap in depth: the tightest nominal gap between a PD20 part and a JL rear part above it is 5.70 mm (P substrate under U1401)"
   }
  },
  "fixings": [
@@ -977,11 +978,51 @@
    ],
    "edge": "inner x edge of the cut-out (x = 98)",
    "moved_from_target_mm": 0.0,
-   "status": "PROVISIONAL: faces the J6/J7 wire entries of the zudo-pd P1 proposal at panel (89.5, 81.5) and (89.5, 94.5) (pd20-rotate-study.json); zudo-pd is finalising the positions; 10 x 20 mm ASSUMED as H7-Y; DS-256: at y 86 to 106 with B20",
+   "status": "PROVISIONAL (DS-256, DS-264): 10 x 20 mm ASSUMED, faces the J7 wire entry at panel (90, 87.5) and the candidate J6 at panel (90, 100.5), which is OPEN (DS-263); the 2.05 mm margin of the JL-K-JL-L03 K connector depends on this position",
    "clear_of_other_reservations": true
   }
  ],
- "pd20_fixing_on_K": "none reserved on K (owner choice pending; case floor recommended)",
+ "screw_terminals": {
+  "J7": {
+   "position_b20": [
+    81.0,
+    -4.0
+   ],
+   "centre_panel": [
+    90.0,
+    87.5
+   ],
+   "courtyard_panel": [
+    85.15,
+    81.47,
+    95.85,
+    92.93
+   ],
+   "wire_entry": "toward B20 y -10, so toward +x in the panel frame: toward PE-J67 across the cut-out edge",
+   "height_mm": 14.0,
+   "status": "B20 (81, -4), DS-252, kept by DS-258 and DS-261"
+  },
+  "J6": {
+   "position_b20": [
+    94.0,
+    -4.0
+   ],
+   "centre_panel": [
+    90.0,
+    100.5
+   ],
+   "courtyard_panel": [
+    85.15,
+    94.47,
+    95.85,
+    105.93
+   ],
+   "wire_entry": "toward B20 y -10, so toward +x in the panel frame: toward PE-J67 across the cut-out edge",
+   "height_mm": 14.0,
+   "status": "OPEN (DS-263): candidate at B20 (94, -4) for the owner hand route (DS-261); not settled"
+  }
+ },
+ "pd20_fixing_on_K": "none: PD20 is fixed to the case floor (DS-251)",
  "rail_protection_reserve": {
   "id": "future-rail-and-octave-protection",
   "rect": [
@@ -1121,8 +1162,8 @@
    "link": "JL-K-JL-L03",
    "cable_plane_z_mm": -13.6,
    "highest_pd20_item_under_it": "B20 front face",
-   "item_top_z_mm": -33.4,
-   "clearance_mm": 19.8,
+   "item_top_z_mm": -31.0,
+   "clearance_mm": 17.4,
    "b20_parts_under": [],
    "over_board_p": false,
    "resited_run2e": true
@@ -1131,8 +1172,8 @@
    "link": "JL-K-JL-L05",
    "cable_plane_z_mm": -13.6,
    "highest_pd20_item_under_it": "B20 C44 (1.80 mm)",
-   "item_top_z_mm": -31.6,
-   "clearance_mm": 18.0,
+   "item_top_z_mm": -29.2,
+   "clearance_mm": 15.6,
    "b20_parts_under": [
     "B20 C44 (1.80 mm)",
     "B20 C45 (1.30 mm)",
@@ -1160,8 +1201,8 @@
    "link": "JL-K-JL-L07",
    "cable_plane_z_mm": -13.6,
    "highest_pd20_item_under_it": "B20 CI5 (0.80 mm)",
-   "item_top_z_mm": -32.6,
-   "clearance_mm": 19.0,
+   "item_top_z_mm": -30.2,
+   "clearance_mm": 16.6,
    "b20_parts_under": [
     "B20 C17 (0.80 mm)",
     "B20 CI5 (0.80 mm)",
@@ -3039,8 +3080,8 @@
      "link": "JL-K-JL-L03",
      "cable_plane_z_mm": -13.6,
      "highest_pd20_item_under_it": "B20 front face",
-     "item_top_z_mm": -33.4,
-     "clearance_mm": 19.8,
+     "item_top_z_mm": -31.0,
+     "clearance_mm": 17.4,
      "b20_parts_under": [],
      "over_board_p": false,
      "resited_run2e": true
@@ -3049,8 +3090,8 @@
      "link": "JL-K-JL-L05",
      "cable_plane_z_mm": -13.6,
      "highest_pd20_item_under_it": "B20 C44 (1.80 mm)",
-     "item_top_z_mm": -31.6,
-     "clearance_mm": 18.0,
+     "item_top_z_mm": -29.2,
+     "clearance_mm": 15.6,
      "b20_parts_under": [
       "B20 C44 (1.80 mm)",
       "B20 C45 (1.30 mm)",
@@ -3078,8 +3119,8 @@
      "link": "JL-K-JL-L07",
      "cable_plane_z_mm": -13.6,
      "highest_pd20_item_under_it": "B20 CI5 (0.80 mm)",
-     "item_top_z_mm": -32.6,
-     "clearance_mm": 19.0,
+     "item_top_z_mm": -30.2,
+     "clearance_mm": 16.6,
      "b20_parts_under": [
       "B20 C17 (0.80 mm)",
       "B20 CI5 (0.80 mm)",

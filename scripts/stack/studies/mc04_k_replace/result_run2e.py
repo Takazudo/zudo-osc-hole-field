@@ -235,14 +235,22 @@ def main():
         'pd20_goal': {'goal_mm': pd['goal_mm'], 'every_ds97_package_meets_goal': pd['nearest_ds97_package']['distance_mm'] >= pd['goal_mm'],
                       'every_protected_net_pad_meets_goal': pd['nearest_protected_net_pad']['distance_mm'] >= pd['goal_mm']},
         'ds97_within_20mm_of_cut_out': ds97_near(),
-        'pd20_standoff_sites': {'jl_screws_found': c['found'], 'verdict': c['verdict'], 'panel_standoff_fallback': c['panel_standoff_fallback'],
+        'pd20_standoff_sites': {'jl_screws_found': c['found'], 'verdict': 'not used (DS-251, DS-262 (4))',
+                                'jl_screw_search': c['verdict'], 'panel_standoff_fallback': c['panel_standoff_fallback'],
                                 'panel_standoff_fallback_status': c.get('panel_standoff_fallback_status'),
                                 'h4_h6_inside_jl_outline': c.get('h4_h6_inside_jl_outline'), 'b20_front_fasteners': c.get('b20_front_fasteners'),
                                 'erratum_run2d': c.get('erratum_run2d'),
                                 'corner_holes_panel': study['a_envelope_and_cut_out']['corner_holes_panel'],
                                 'usb_opening': study['a_envelope_and_cut_out']['receptacle'],
                                 'depth_stack': {k: b[k] for k in ('planes_z_mm', 'corner_screw_heads', 'verdict')}},
-        'fixings': rs['fixings'], 'power_entry': rs['power_entry'], 'pd20_fixing_on_K': rs['pd20_fixing'],
+        'fixings': rs['fixings'],
+        # DS-264 (5): PE-J67 stays PROVISIONAL; the J6/J7 positions come only from the B20 positions through the turn
+        'power_entry': [dict(e, status=('PROVISIONAL (DS-256, DS-264): 10 x 20 mm ASSUMED, faces the J7 wire entry at panel (90, 87.5) '
+                                        'and the candidate J6 at panel (90, 100.5), which is OPEN (DS-263); the 2.05 mm margin of the '
+                                        'JL-K-JL-L03 K connector depends on this position'))
+                        for e in rs['power_entry']],
+        'screw_terminals': study['a_envelope_and_cut_out'].get('screw_terminals'),
+        'pd20_fixing_on_K': 'none: PD20 is fixed to the case floor (DS-251)',
         'rail_protection_reserve': pf['rail_protection_reserve'],
         'link_resites_run2e': [{k: e.get(k) for k in ('id', 'direction', 'record_direction', 'front_connector_moved_mm', 'front_connector_moved_from_run2d_mm',
                                                      'cable', 'cable_needed_mm', 'loop_mm', 'members_beyond_class_distance', 'over_pd20', 'candidates_considered')}

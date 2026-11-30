@@ -43,10 +43,13 @@ if RUN2E:
     lc.RESITE = f'{HERE}/link-resite-run2e.json'
     lc.K_FILE = os.environ.get('PD20_STUDY_K_FILE', '.circuit-cache/mc04-k-replace/run2e/fixed/board/k-candidate.kicad_pcb')
     OLD_CUT = [4.0, 8.0, 98.0, 110.5]   # run 2d cut-out (DS-250)
+# DS-252/DS-261 B20 terminal positions (wire entries toward B20 y -10, i.e. toward K); J6 is a candidate, OPEN (DS-263)
+TERMS_2E = {'J7': ((81.0, -4.0), 'B20 (81, -4), DS-252, kept by DS-258 and DS-261'),
+            'J6': ((94.0, -4.0), 'OPEN (DS-263): candidate at B20 (94, -4) for the owner hand route (DS-261); not settled')}
 CASE_REAR_Z = -40.0
 MARGIN = 2.0                 # cut-out margin to K parts (run 2 rule)
 X0 = 1.0                     # B20 left edge kept at panel x 1, as in run 2 (3 mm from the case wall)
-PAD_T, PAD_COMP = 1.0, 0.20  # DS-250 ASSUMED thermal pad thickness and compression
+PAD_T, PAD_COMP = (4.0, 0.20) if RUN2E else (1.0, 0.20)  # DS-250 ASSUMED pad; run 2e record: DS-251 4.0 mm free, 3.2 mm compressed (DS-264 (5))
 PANEL_REAR_Z = -2.0          # design/partition/stage-optical-input.json panel_rear_z_mm
 HEAD_D = 6.0                 # ASSUMED M3 button/pan head diameter on JL's front face (5.5 to 5.7 nominal, rounded up)
 POLE_D = 7.0                 # flush support pole diameter (pd20-corner-support-flush spec, unchanged pole)
@@ -180,6 +183,18 @@ def main():
                           'entry_edge_to_case_wall_mm': r2(cr[1] - CASE_INNER[1]), 'height_mm': r2(hb.get(ref, 0))}
     p1 = {'J6': (96.0, -3.5), 'J7': (83.0, -3.5)}   # zudo-pd case-mount proposal P1 (proposed, not adopted)
     p1_rot = {k: [r2(v) for v in turn(*xy, y0)] for k, xy in p1.items()}
+    if RUN2E:
+        # DS-264 (5): the only J6/J7 reading is the B20 position through the turn; the courtyard is the pinned footprint's at angle 0
+        p1_rot, terms = {}, {}
+        for fp in b20.footprints:
+            ref = fp.props.get('Reference')
+            if ref in TERMS_2E:
+                (bx, by), st_ = TERMS_2E[ref]
+                c0 = fp.court
+                cr = turn_rect([bx + c0[0], by + c0[1], bx + c0[2], by + c0[3]], y0)
+                terms[ref] = {'position_b20': [bx, by], 'centre_panel': [r2(v) for v in turn(bx, by, y0)], 'courtyard_panel': R(cr),
+                              'wire_entry': 'toward B20 y -10, so toward +x in the panel frame: toward PE-J67 across the cut-out edge',
+                              'height_mm': r2(hb.get(ref, 0)), 'status': st_}
     gained = inter([new_cut[2], old_cut[1], old_cut[2], old_cut[3]], old_cut)
     lost = [old_cut[0], old_cut[3], new_cut[2], new_cut[3]]
     a = {'rotation': 'proper quarter turn (no mirror): panel x = %g + 85 - B20 y, panel y = %g + B20 x. The flipped PD20 shows its component face to the front, so its front view is the panel view; the run 2 placement (panel x = B20 x + 1, panel y = 93 - B20 y) was mirrored because B20 faced the rear then' % (X0, y0),
@@ -194,11 +209,17 @@ def main():
          'cut_out_panel': R(new_cut), 'cut_out_size_mm': [r2(new_cut[2] - new_cut[0]), r2(new_cut[3] - new_cut[1])],
          'cut_out_rule': f'envelope plus {MARGIN:g} mm, clipped at the K outline minimum (x {k_min[0]:g}, y {k_min[1]:g}); the receptacle sits at the wall, so the y-min side is the K edge',
          'old_cut_out_panel': old_cut, 'cut_out_area_mm2': {'old': r2(area(old_cut)), 'new': r2(area(new_cut))},
-         'screw_terminals_now': terms,
-         'screw_terminals_P1_proposal': {'centres_panel': p1_rot, 'wire_entry': 'toward -y in B20, so toward +x in the panel frame: across the 2 mm margin at the cut-out edge x %g, above K\'s front face' % new_cut[2],
-                                         'state': 'zudo-pd proposal, not adopted'},
-         'conflicts': [f'J6/J7 at their current B20 positions face the y-min case wall with their wire entries {min(t["entry_edge_to_case_wall_mm"] for t in terms.values()):g} mm from it: no wiring room (P1 open)',
-                       f'with P1 the wire entries face K across the cut-out edge at x {new_cut[2]:g}; the run 2 reserve H7-Y [80.2, 105.3, 100.2, 115.3] no longer matches either terminal position']}
+         **({'screw_terminals': terms,
+             'screw_terminal_source': 'B20 positions (DS-252, DS-261) through the turn only (DS-264 (5)); no other J6/J7 reading is kept',
+             'conflicts': ['PE-J67 [98.3, 86, 108.3, 106] is PROVISIONAL: it faces the J7 (panel y 87.5) and candidate J6 (panel y 100.5) '
+                           'wire entries; J6 is OPEN (DS-263), so PE-J67 may move once J6 settles',
+                           'the JL-K-JL-L03 K connector stands 2.05 mm from PE-J67 (1.05 mm with the latch); that margin depends on the '
+                           'provisional PE-J67 position']} if RUN2E else
+            {'screw_terminals_now': terms,
+             'screw_terminals_P1_proposal': {'centres_panel': p1_rot, 'wire_entry': 'toward -y in B20, so toward +x in the panel frame: across the 2 mm margin at the cut-out edge x %g, above K\'s front face' % new_cut[2],
+                                             'state': 'zudo-pd proposal, not adopted'},
+             'conflicts': [f'J6/J7 at their current B20 positions face the y-min case wall with their wire entries {min(t["entry_edge_to_case_wall_mm"] for t in terms.values()):g} mm from it: no wiring room (P1 open)',
+                           f'with P1 the wire entries face K across the cut-out edge at x {new_cut[2]:g}; the run 2 reserve H7-Y [80.2, 105.3, 100.2, 115.3] no longer matches either terminal position']})}
 
     # ---------- (b) flipped depth stack ----------
     pad = PAD_T * (1 - PAD_COMP)
@@ -255,14 +276,15 @@ def main():
     b = {'planes_z_mm': {'case_inner_rear': CASE_REAR_Z, 'pad_compressed_mm': r2(pad), 'cooler_plate_face': r2(plate_face),
                          'b20_rear': r2(b_rear), 'b20_front': r2(b_front), 'K_rear': k_rear, 'K_face': k_face,
                          'p_component_face': r2(p_comp), 'p_back_face': r2(p_back), 'JL_rear': jl_rear, 'JL_face': jl_face},
-         'basis': {'pad': f'{PAD_T:g} mm at {PAD_COMP:.0%} compression (DS-250 ASSUMED)', 'plate_top_above_b20_rear_mm': plate_top,
+         'basis': {'pad': f'{PAD_T:g} mm at {PAD_COMP:.0%} compression ({"DS-251" if RUN2E else "DS-250"} ASSUMED)', 'plate_top_above_b20_rear_mm': plate_top,
                    'board_p_separation_mm': p_sep, 'thicknesses_mm': [b20.thickness, pb.thickness]},
          'b20_front_behind_K_rear_mm': r2(k_rear - b_front),
          'leg_length_b20_front_to_JL_rear_mm': r2(jl_rear - b_front),
          'corner_screw_heads': {'top_z_nominal': r2(b_rear - head), 'top_z_with_tolerances': r2(b_rear - head_tol),
                                 'past_case_rear_mm': [r2(CASE_REAR_Z - (b_rear - head)), r2(CASE_REAR_Z - (b_rear - head_tol))],
                                 'pad_needed_compressed_mm': r2(head_tol - plate_top), 'pad_needed_uncompressed_at_20pct_mm': r2((head_tol - plate_top) / (1 - PAD_COMP)),
-                                'verdict': 'CONFLICT: the H4-H7 button heads stand past the plate face by more than the compressed pad; they need case pockets at least %.2f mm deep, a pad of at least %.2f mm before compression, or low heads' % (CASE_REAR_Z - (b_rear - head_tol), (head_tol - plate_top) / (1 - PAD_COMP))},
+                                'verdict': ('no conflict (DS-251): the %.2f mm compressed pad exceeds the %.2f mm the H4-H7 heads need; margin %.2f mm' % (pad, head_tol - plate_top, pad - (head_tol - plate_top)))
+                                if RUN2E and pad >= head_tol - plate_top else 'CONFLICT: the H4-H7 button heads stand past the plate face by more than the compressed pad; they need case pockets at least %.2f mm deep, a pad of at least %.2f mm before compression, or low heads' % (CASE_REAR_Z - (b_rear - head_tol), (head_tol - plate_top) / (1 - PAD_COMP))},
          'p_tallest_back_part': {'ref': p_tall['ref'], 'package': p_tall['package'], 'height_mm': r2(p_tall['h']), 'top_z': r2(p_back + p_tall['h']),
                                  'to_JL_rear_mm': r2(jl_rear - p_back - p_tall['h'])},
          'p_back_face_to_JL_rear_mm': r2(jl_rear - p_back),

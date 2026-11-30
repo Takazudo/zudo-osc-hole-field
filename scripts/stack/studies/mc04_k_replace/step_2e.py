@@ -97,7 +97,10 @@ def main(work):
     # PE-J67 fixed by DS-256 (run 2d site moved 8 mm down with B20)
     pe = json.loads(json.dumps(rd['power_entry'][0]))
     pe['rect'] = [pe['rect'][0], pe['rect'][1] + 8.0, pe['rect'][2], pe['rect'][3] + 8.0]
-    pe['status'] = pe['status'] + '; DS-256: at y 86 to 106 with B20'
+    # DS-264 (5): the only J6/J7 reading is their B20 position through the turn (J7 (81, -4) -> panel (90, 87.5); J6 candidate
+    # (94, -4) -> panel (90, 100.5), OPEN under DS-263)
+    pe['status'] = ('PROVISIONAL (DS-256, DS-264): at y 86 to 106 with B20; 10 x 20 mm ASSUMED; faces the J7 wire entry at panel '
+                    '(90, 87.5) and the candidate J6 at panel (90, 100.5), which is OPEN (DS-263)')
     per = box(*pe['rect'])
     pe_ok = s2.K_IN.contains(per) and not per.intersects(s2.CUT_POLY)
     kbu = {f: unary_union(v) for f, v in kb.items()}

@@ -376,3 +376,38 @@ are unchanged.
     follows from it.
 - **Preview.** The J6 note now cites DS-261: the owner hand-routes the -12 V feed to J6 at (94, -4), and J6 stays
   pending until that route is reviewed.
+
+## Run 2g (DS-264): not adopted, M1 is 620 against 621 by one 0.018 mm near-miss; run 2e stands with the U6101 defect recorded
+
+- **U6101 site** (`u6101_site.py`, `u6101-run2g.json`): rear, angle 0, pose (124.0, 20.0). It is the nearest pose to panel
+  (124, 26) on a 0.5 mm grid whose courtyard, grown by 0.175 mm, lies inside N1 rear [100, 10, 135.3, 96] and clears
+  every reservation on both faces (324 candidates inside the rectangle tested, 6.0 mm from the target).
+- **Hand rule** (`k_rows.py`, `KR_RUN2G=1`): a hand-placed through-hole part reserves its courtyard on both faces before
+  the area plan. Every hand-placed IC is tested against its function rectangle (`HAND_FUNCTION`), and outside it is a
+  STOP; the plan records `hand_placed_check`. Hand parts count in `ics_outside_their_area` and in M1. U219 is
+  tool-placed; the DS-246 hand pose is retired.
+- **Block**: the tool places C6110, C6101, C6102, R6101, R6102 and C6103 on the rear within 9.6 mm of the U6101 centre.
+  C6110's rail pad is 2.46 mm from the U6101 supply pad (run 2e: 143.86 mm).
+- **Placement** (`run2g.sh`, from the run 2f layout): all 3669 parts placed with no overlap; C1, C3, C4 pass; the C5
+  fixed inputs equal the run 2c record; the lock is byte-equal. M2 702, C7 signals 74501.3 mm, C8 28.28 mm, zero K-side
+  link failures, fill F 0.965 and B 0.932, E1 front 1.016, and no function that was at least 1.00 in run 2f falls below.
+- **Acceptance** (`result_run2g.py`, `result-run2g.json`): every item but one holds. M1 is 620 of 629 pairs against 621:
+  C6110 is now met, but C4123/U4106 misses at 3.018 mm. The second identical run was not done, because a failed item
+  already keeps run 2e. Pictures, the 3D preview and the durable candidate copies are not rebuilt.
+- **Spills, two classes (DS-264 (3))**: 9 same-face spills (gate 10): C2101, D2140, D2142, Q2102, R2127, R2128, R2129,
+  R2153, R301. 13 face-kept trimmers, reported with owner distances of 14.3 to 36.6 mm and not gated.
+- **U6101 defect in run 2e** (`result-run2g.json`, `u6101_defect_record`): U6101 keeps the DS-245 (1) pose (278.0, 24.5)
+  inside M4A rear, 141.6 mm from N1 rear, with C6110 143.86 mm from its supply pad. Under DS-264 (2) it counts as an
+  IC outside its area.
+- **Corrections (DS-264 (5))** (`pd20_rotate_study.py`, `pd20-rotate-study-run2e.json`, `result-run2e.json`):
+  - Depth stack with the DS-251 pad, 4.0 mm free and 3.2 mm compressed: B20 rear -32.6, B20 front -31.0, P component
+    face -19.9, P back -18.3. The screw-head CONFLICT is removed (0.88 mm margin). The tightest gap is 5.70 mm (P
+    substrate under U1401); J7 and C36 tops are 5.4 mm from JL rear; cable clearances L03 17.4, L05 15.6, L07 16.6 mm.
+    The B20 front plane now lies 1.2 mm ahead of K rear (-32.2), inside the cut-out.
+  - J6/J7 come only from the B20 positions through the rotate transform: J7 (81, -4) to panel (90, 87.5); J6 candidate
+    (94, -4) to panel (90, 100.5), OPEN (DS-263). The other readings are deleted from both records.
+  - PE-J67 stays PROVISIONAL, and the 2.05 mm L03 margin depends on it.
+  - `pd20_fixing_on_K`: "none: PD20 is fixed to the case floor (DS-251)"; `pd20_standoff_sites.verdict`: "not used
+    (DS-251, DS-262 (4))".
+  - `link-resite-run2e.json` is not regenerated and still carries the earlier PE-J67 status text; the `step_2e.py`
+    string is corrected for its next run.

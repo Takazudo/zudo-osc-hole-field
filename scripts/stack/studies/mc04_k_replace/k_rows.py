@@ -46,6 +46,17 @@ EXTRA_MOVE = ['N1', 'H1'] if RUN2B else ([f for f in os.environ.get('KR_MOVE', '
 # DS-245 (1): U6101 (NOISE2, through-hole DIP-8) placed by hand on the rear beside N1, as fixed hardware; its pins
 # plus TH_GROW become front obstacles before planning (pose in the panel frame, angle 0, rear)
 HAND_FIXED = {'U6101': (278.0, 24.5, 0.0, True)} if RUN2C else {}
+# DS-264 (1): run 2g re-sites U6101 inside N1's rear rectangle; the pose is the recorded result of u6101_site.py
+# (u6101-run2g.json). KR_U6101_SEARCH leaves U6101 out so that the site search sees the board without it.
+RUN2G = bool(os.environ.get('KR_RUN2G'))
+if RUN2G:
+    if os.environ.get('KR_U6101_SEARCH'):
+        HAND_FIXED.pop('U6101', None)
+    else:
+        _u = json.loads((Path(__file__).resolve().parent / 'u6101-run2g.json').read_text())
+        HAND_FIXED['U6101'] = tuple(_u['pose'][:3]) + (True,)
+# DS-264 (2): a hand pose belongs to its function rectangle (checked in run(); outside is a STOP)
+HAND_FUNCTION = {'U6101': ('N1', 'B')}
 # DS-246: U219 (H2 rear) placed by hand inside H2 after the run 2c round 3 STOP; pose from KR_HAND='U219:x,y,angle'
 HAND_LATE = {}
 if RUN2C and os.environ.get('KR_HAND'):
@@ -69,6 +80,10 @@ B20_2E = dict(B20_2D, transform='X = 86 - y_B20, Y = x_B20 + 6.5 (quarter turn, 
               source=B20_2D['source'] + '; DS-256 shift of 8 mm', B20_outline_panel=[1, 6.5, 96, 116.5],
               envelope_with_leg_bases_panel=[1, 6, 96, 116.5], usb_opening_panel=[60.494, 6.0],
               J6_origin_panel=[89.5, 102.5], J7_origin_panel=[89.5, 89.5], label_at=[51.0, 63.0])
+# DS-264 (5): J6/J7 panel positions only from their B20 positions through the turn (panel x = 86 - y, panel y = x + 6.5):
+# J7 B20 (81, -4) -> panel (90, 87.5); J6 B20 (94, -4) -> panel (90, 100.5), a candidate, OPEN (DS-263)
+B20_2G = dict(B20_2E, J6_origin_panel=[90.0, 100.5], J7_origin_panel=[90.0, 87.5],
+              J6_status='OPEN (DS-263): candidate at B20 (94, -4)', J7_status='B20 (81, -4), DS-252/DS-261')
 BAND_SPEC = {}            # run 2c: ref -> [(side, lo, hi)] supply-pin sides only, sized to the IC's bypass parts
 CUT = (4.0, 8.0, 98.0, 118.5) if RUN2E else (4.0, 8.0, 98.0, 110.5) if RUN2D else (4.0, 8.0, 116.0, 105.0 if RUN2 else 98.0)
 _CX = 98 if RUN2D else 116
@@ -728,6 +743,9 @@ def run(extract, outdir, resite_path, rounds_max=3, edits_path=None):
         mark(base['B' if pose[3] else 'F'], p.world_rect(pose, GROW))
         for t in p.th_rects(pose):
             mark(base['F' if pose[3] else 'B'], t)
+        if RUN2G and ref in HAND_FIXED and p.th:
+            # DS-264 (2): a hand-placed through-hole part reserves its courtyard on both faces
+            mark(base['F' if pose[3] else 'B'], p.world_rect(pose, GROW))
     reserve = m.site_reserve(res, base)
     rr = reserve['rect']
     mark(base['B'], rr)
@@ -1176,6 +1194,9 @@ def setup(extract, resite_path):
         mark(base['B' if pose[3] else 'F'], p.world_rect(pose, GROW))
         for t in p.th_rects(pose):
             mark(base['F' if pose[3] else 'B'], t)
+        if RUN2G and ref in HAND_FIXED and p.th:
+            # DS-264 (2): a hand-placed through-hole part reserves its courtyard on both faces
+            mark(base['F' if pose[3] else 'B'], p.world_rect(pose, GROW))
     reserve = m.site_reserve(res, base)
     rr = reserve['rect']
     mark(base['B'], rr)
@@ -1362,6 +1383,19 @@ def run2(extract, outdir, plan_path):
     prot = c['prot']
     plan_in = json.loads(Path(plan_path).read_text())
     rects = {(a['function'], a['face']): a['rect'] for a in plan_in['functions']}
+    hand_check = []
+    if RUN2G:
+        # DS-264 (2): every hand-placed IC is tested against its function rectangle; outside it is a STOP
+        for ref, pose in HAND_FIXED.items():
+            if not ref.startswith('U'):
+                continue
+            fk = HAND_FUNCTION.get(ref)
+            R_ = rects.get(fk) if fk else None
+            r_ = m.parts[ref].world_rect(pose, 0.0)
+            inside = bool(R_) and r_[0] >= R_[0] and r_[1] >= R_[1] and r_[2] <= R_[2] and r_[3] <= R_[3]
+            hand_check.append({'ref': ref, 'function': fk and f'{fk[0]} {fk[1]}', 'rect': R_, 'courtyard': [round(v, 3) for v in r_], 'inside': inside})
+        if not all(h['inside'] for h in hand_check):
+            return {'stop': 'hand-placed IC outside its function rectangle (DS-264 (2))', 'hand_placed_check': hand_check}
     zone = np.zeros((H, W), dtype=bool)
     mark(zone, [CUT[0] - PD_GOAL, CUT[1] - PD_GOAL, CUT[2] + PD_GOAL, CUT[3] + PD_GOAL])
     occ = {f: base[f].copy() for f in 'FB'}
@@ -1863,7 +1897,7 @@ def run2(extract, outdir, plan_path):
         'status': 'CANDIDATE run 2 (DS-243): hand area plan, reserved IC cells with 3.0 mm decoupling bands, phases per '
                   'function, ICs by shared nets, no nearest-free fallback for ICs; unvalidated draft',
         'frame': 'panel mm (board = panel + (100, 50))',
-        'b20_to_panel': B20_2E if RUN2E else B20_2D if RUN2D else {'transform': 'X = x_B20 + 1, Y = 93 - y_B20 (B20 seen from its back, mirrored in y; USB edge at the left wall)',
+        'b20_to_panel': B20_2G if RUN2G else B20_2E if RUN2E else B20_2D if RUN2D else {'transform': 'X = x_B20 + 1, Y = 93 - y_B20 (B20 seen from its back, mirrored in y; USB edge at the left wall)',
                          'source': 'zudo-pd b74a6292 (B20 110 x 95 mm, y -10 to 85) and proposal 3c08a805 (flush bases, J6/J7 on the upper edge)',
                          'B20_outline_panel': [1, 8, 111, 103], 'envelope_with_leg_bases_panel': [0.5, 8, 111, 103],
                          'usb_opening_panel': [0.5, 67.49], 'J6_origin_panel': [97.0, 96.5], 'J7_origin_panel': [84.0, 96.5]},
@@ -1875,6 +1909,7 @@ def run2(extract, outdir, plan_path):
                        'free_mm2': a.get('free_mm2'), **rows_info.get(f"{a['function']} {a['face']}", {})} for a in plan_in['functions']],
         'area_plan_file': str(plan_path),
         'ics_outside_their_area': ic_outside,
+        **({'hand_placed_check': hand_check} if RUN2G else {}),
         'edge_overlaps': edge_overlaps, 'hand_fixed': {r: list(v) for r, v in HAND_FIXED.items()},
         'band_spec': {r: v for r, v in BAND_SPEC.items()} if RUN2C else None,
         'spilled_passives': spilled,

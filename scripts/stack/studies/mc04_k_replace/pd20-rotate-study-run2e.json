@@ -137,81 +137,68 @@
    "old": 9635.0,
    "new": 10387.0
   },
-  "screw_terminals_now": {
+  "screw_terminals": {
    "J7": {
-    "centre_b20": [
-     7.0,
-     61.0
+    "position_b20": [
+     81.0,
+     -4.0
     ],
     "centre_panel": [
-     25.0,
-     13.5
+     90.0,
+     87.5
     ],
     "courtyard_panel": [
-     18.97,
-     7.65,
-     30.43,
-     18.35
+     85.15,
+     81.47,
+     95.85,
+     92.93
     ],
-    "wire_entry": "toward -x in B20 (USB edge), so toward -y in the panel frame: the y-min case wall",
-    "entry_edge_to_case_wall_mm": 1.65,
-    "height_mm": 14.0
+    "wire_entry": "toward B20 y -10, so toward +x in the panel frame: toward PE-J67 across the cut-out edge",
+    "height_mm": 14.0,
+    "status": "B20 (81, -4), DS-252, kept by DS-258 and DS-261"
    },
    "J6": {
-    "centre_b20": [
-     7.0,
-     48.0
+    "position_b20": [
+     94.0,
+     -4.0
     ],
     "centre_panel": [
-     38.0,
-     13.5
+     90.0,
+     100.5
     ],
     "courtyard_panel": [
-     31.97,
-     7.65,
-     43.43,
-     18.35
+     85.15,
+     94.47,
+     95.85,
+     105.93
     ],
-    "wire_entry": "toward -x in B20 (USB edge), so toward -y in the panel frame: the y-min case wall",
-    "entry_edge_to_case_wall_mm": 1.65,
-    "height_mm": 14.0
+    "wire_entry": "toward B20 y -10, so toward +x in the panel frame: toward PE-J67 across the cut-out edge",
+    "height_mm": 14.0,
+    "status": "OPEN (DS-263): candidate at B20 (94, -4) for the owner hand route (DS-261); not settled"
    }
   },
-  "screw_terminals_P1_proposal": {
-   "centres_panel": {
-    "J6": [
-     89.5,
-     102.5
-    ],
-    "J7": [
-     89.5,
-     89.5
-    ]
-   },
-   "wire_entry": "toward -y in B20, so toward +x in the panel frame: across the 2 mm margin at the cut-out edge x 98, above K's front face",
-   "state": "zudo-pd proposal, not adopted"
-  },
+  "screw_terminal_source": "B20 positions (DS-252, DS-261) through the turn only (DS-264 (5)); no other J6/J7 reading is kept",
   "conflicts": [
-   "J6/J7 at their current B20 positions face the y-min case wall with their wire entries 1.65 mm from it: no wiring room (P1 open)",
-   "with P1 the wire entries face K across the cut-out edge at x 98; the run 2 reserve H7-Y [80.2, 105.3, 100.2, 115.3] no longer matches either terminal position"
+   "PE-J67 [98.3, 86, 108.3, 106] is PROVISIONAL: it faces the J7 (panel y 87.5) and candidate J6 (panel y 100.5) wire entries; J6 is OPEN (DS-263), so PE-J67 may move once J6 settles",
+   "the JL-K-JL-L03 K connector stands 2.05 mm from PE-J67 (1.05 mm with the latch); that margin depends on the provisional PE-J67 position"
   ]
  },
  "b_depth_stack": {
   "planes_z_mm": {
    "case_inner_rear": -40.0,
-   "pad_compressed_mm": 0.8,
-   "cooler_plate_face": -39.2,
-   "b20_rear": -35.0,
-   "b20_front": -33.4,
+   "pad_compressed_mm": 3.2,
+   "cooler_plate_face": -36.8,
+   "b20_rear": -32.6,
+   "b20_front": -31.0,
    "K_rear": -32.2,
    "K_face": -30.6,
-   "p_component_face": -22.3,
-   "p_back_face": -20.7,
+   "p_component_face": -19.9,
+   "p_back_face": -18.3,
    "JL_rear": -11.6,
    "JL_face": -10
   },
   "basis": {
-   "pad": "1 mm at 20% compression (DS-250 ASSUMED)",
+   "pad": "4 mm at 20% compression (DS-251 ASSUMED)",
    "plate_top_above_b20_rear_mm": 4.2,
    "board_p_separation_mm": 11.1,
    "thicknesses_mm": [
@@ -219,34 +206,34 @@
     1.6
    ]
   },
-  "b20_front_behind_K_rear_mm": 1.2,
-  "leg_length_b20_front_to_JL_rear_mm": 21.8,
+  "b20_front_behind_K_rear_mm": -1.2,
+  "leg_length_b20_front_to_JL_rear_mm": 19.4,
   "corner_screw_heads": {
-   "top_z_nominal": -41.35,
-   "top_z_with_tolerances": -41.52,
+   "top_z_nominal": -38.95,
+   "top_z_with_tolerances": -39.12,
    "past_case_rear_mm": [
-    1.35,
-    1.52
+    -1.05,
+    -0.88
    ],
    "pad_needed_compressed_mm": 2.32,
    "pad_needed_uncompressed_at_20pct_mm": 2.9,
-   "verdict": "CONFLICT: the H4-H7 button heads stand past the plate face by more than the compressed pad; they need case pockets at least 1.52 mm deep, a pad of at least 2.90 mm before compression, or low heads"
+   "verdict": "no conflict (DS-251): the 3.20 mm compressed pad exceeds the 2.32 mm the H4-H7 heads need; margin 0.88 mm"
   },
   "p_tallest_back_part": {
    "ref": "C36",
    "package": "C1206",
    "height_mm": 1.3,
-   "top_z": -19.4,
-   "to_JL_rear_mm": 7.8
+   "top_z": -17.0,
+   "to_JL_rear_mm": 5.4
   },
-  "p_back_face_to_JL_rear_mm": 9.1,
-  "p_through_hole_tails": "JOUT1 (PZ254V) and J1 shell tabs end on P's back face toward JL; tail lengths NOT ON RECORD (subtract from 9.10 mm)",
+  "p_back_face_to_JL_rear_mm": 6.7,
+  "p_through_hole_tails": "JOUT1 (PZ254V) and J1 shell tabs end on P's back face toward JL; tail lengths NOT ON RECORD (subtract from 6.70 mm)",
   "b20_tallest_front_part": {
    "ref": "J7",
    "height_mm": 14.0,
-   "top_z": -19.4,
-   "to_JL_rear_mm": 7.8,
-   "drawing_maximum_14_2_to_JL_rear_mm": 7.6
+   "top_z": -17.0,
+   "to_JL_rear_mm": 5.4,
+   "drawing_maximum_14_2_to_JL_rear_mm": 5.2
   },
   "jl_rear_parts_over_board_p": [
    "C1421",
@@ -271,8 +258,8 @@
      37.485
     ],
     "pd20": "P:C36",
-    "pd20_top_z": -19.4,
-    "tail_budget_mm": 7.8
+    "pd20_top_z": -17.0,
+    "tail_budget_mm": 5.4
    },
    {
     "jack": "J402",
@@ -283,8 +270,8 @@
      40.685
     ],
     "pd20": "P:C36",
-    "pd20_top_z": -19.4,
-    "tail_budget_mm": 7.8
+    "pd20_top_z": -17.0,
+    "tail_budget_mm": 5.4
    },
    {
     "jack": "J401",
@@ -295,8 +282,8 @@
      26.685
     ],
     "pd20": "P:D13",
-    "pd20_top_z": -19.48,
-    "tail_budget_mm": 7.88
+    "pd20_top_z": -17.08,
+    "tail_budget_mm": 5.48
    },
    {
     "jack": "J401",
@@ -307,8 +294,8 @@
      23.485
     ],
     "pd20": "P:R22",
-    "pd20_top_z": -20.25,
-    "tail_budget_mm": 8.65
+    "pd20_top_z": -17.85,
+    "tail_budget_mm": 6.25
    },
    {
     "jack": "J401",
@@ -319,8 +306,8 @@
      34.985
     ],
     "pd20": "P:R13",
-    "pd20_top_z": -20.25,
-    "tail_budget_mm": 8.65
+    "pd20_top_z": -17.85,
+    "tail_budget_mm": 6.25
    },
    {
     "jack": "J301",
@@ -331,8 +318,8 @@
      23.485
     ],
     "pd20": "P substrate",
-    "pd20_top_z": -20.7,
-    "tail_budget_mm": 9.1
+    "pd20_top_z": -18.3,
+    "tail_budget_mm": 6.7
    },
    {
     "jack": "J301",
@@ -343,8 +330,8 @@
      34.985
     ],
     "pd20": "P substrate",
-    "pd20_top_z": -20.7,
-    "tail_budget_mm": 9.1
+    "pd20_top_z": -18.3,
+    "tail_budget_mm": 6.7
    },
    {
     "jack": "J301",
@@ -355,8 +342,8 @@
      26.685
     ],
     "pd20": "P substrate",
-    "pd20_top_z": -20.7,
-    "tail_budget_mm": 9.1
+    "pd20_top_z": -18.3,
+    "tail_budget_mm": 6.7
    }
   ],
   "jl_rear_heights": "ASSUMED package nominals {\"R0603\": 0.55, \"C0603\": 0.9, \"R_1210_3225Metric\": 0.65, \"SOT-23\": 1.12, \"SOIC-14_3.9x8.7mm_P1.27mm\": 1.75, \"TSSOP-14_4.4x5mm_P0.65mm\": 1.2, \"TI_RRP0016A\": 1.0}; 2.0 mm for any other package",
@@ -367,8 +354,8 @@
     "jl_height_mm": 1.0,
     "pd20": "P substrate",
     "pd20_package": "board-p",
-    "pd20_top_z": -20.7,
-    "gap_mm": 8.1
+    "pd20_top_z": -18.3,
+    "gap_mm": 5.7
    },
    {
     "jl": "C1421",
@@ -376,8 +363,8 @@
     "jl_height_mm": 0.9,
     "pd20": "P substrate",
     "pd20_package": "board-p",
-    "pd20_top_z": -20.7,
-    "gap_mm": 8.2
+    "pd20_top_z": -18.3,
+    "gap_mm": 5.8
    },
    {
     "jl": "C1422",
@@ -385,8 +372,8 @@
     "jl_height_mm": 0.9,
     "pd20": "P substrate",
     "pd20_package": "board-p",
-    "pd20_top_z": -20.7,
-    "gap_mm": 8.2
+    "pd20_top_z": -18.3,
+    "gap_mm": 5.8
    },
    {
     "jl": "R1514",
@@ -394,8 +381,8 @@
     "jl_height_mm": 0.55,
     "pd20": "P substrate",
     "pd20_package": "board-p",
-    "pd20_top_z": -20.7,
-    "gap_mm": 8.55
+    "pd20_top_z": -18.3,
+    "gap_mm": 6.15
    },
    {
     "jl": "DO1103",
@@ -403,8 +390,8 @@
     "jl_height_mm": 1.12,
     "pd20": "B20:J10",
     "pd20_package": "IDC-TH_16P-P2.54_321016RG0ABK00A01",
-    "pd20_top_z": -24.7,
-    "gap_mm": 11.98
+    "pd20_top_z": -22.3,
+    "gap_mm": 9.58
    },
    {
     "jl": "U1101",
@@ -412,8 +399,8 @@
     "jl_height_mm": 1.0,
     "pd20": "B20:J11",
     "pd20_package": "IDC-TH_16P-P2.54_321016RG0ABK00A01",
-    "pd20_top_z": -24.7,
-    "gap_mm": 12.1
+    "pd20_top_z": -22.3,
+    "gap_mm": 9.7
    },
    {
     "jl": "C1122",
@@ -421,8 +408,8 @@
     "jl_height_mm": 0.9,
     "pd20": "B20:J11",
     "pd20_package": "IDC-TH_16P-P2.54_321016RG0ABK00A01",
-    "pd20_top_z": -24.7,
-    "gap_mm": 12.2
+    "pd20_top_z": -22.3,
+    "gap_mm": 9.8
    },
    {
     "jl": "C1121",
@@ -430,8 +417,8 @@
     "jl_height_mm": 0.9,
     "pd20": "B20:J11",
     "pd20_package": "IDC-TH_16P-P2.54_321016RG0ABK00A01",
-    "pd20_top_z": -24.7,
-    "gap_mm": 12.2
+    "pd20_top_z": -22.3,
+    "gap_mm": 9.8
    },
    {
     "jl": "U1401",
@@ -439,8 +426,8 @@
     "jl_height_mm": 1.0,
     "pd20": "B20:J5",
     "pd20_package": "HDR-TH_6P-P2.54-V-F",
-    "pd20_top_z": -24.9,
-    "gap_mm": 12.3
+    "pd20_top_z": -22.5,
+    "gap_mm": 9.9
    },
    {
     "jl": "U1218",
@@ -448,8 +435,8 @@
     "jl_height_mm": 1.75,
     "pd20": "B20:CAF1",
     "pd20_package": "CAP-SMD_BD6.3-L6.6-W6.6-FD",
-    "pd20_top_z": -25.65,
-    "gap_mm": 12.3
+    "pd20_top_z": -23.25,
+    "gap_mm": 9.9
    },
    {
     "jl": "C1421",
@@ -457,8 +444,8 @@
     "jl_height_mm": 0.9,
     "pd20": "B20:J5",
     "pd20_package": "HDR-TH_6P-P2.54-V-F",
-    "pd20_top_z": -24.9,
-    "gap_mm": 12.4
+    "pd20_top_z": -22.5,
+    "gap_mm": 10.0
    },
    {
     "jl": "C1422",
@@ -466,12 +453,12 @@
     "jl_height_mm": 0.9,
     "pd20": "B20:J5",
     "pd20_package": "HDR-TH_6P-P2.54-V-F",
-    "pd20_top_z": -24.9,
-    "gap_mm": 12.4
+    "pd20_top_z": -22.5,
+    "gap_mm": 10.0
    }
   ],
   "pairs_checked": 312,
-  "verdict": "no overlap in depth: the tightest nominal gap between a PD20 part and a JL rear part above it is 8.10 mm (P substrate under U1401)"
+  "verdict": "no overlap in depth: the tightest nominal gap between a PD20 part and a JL rear part above it is 5.70 mm (P substrate under U1401)"
  },
  "c_jl_screws": {
   "rules": {
@@ -659,8 +646,8 @@
      112.5
     ],
     "from_panel_rear_z": -2.0,
-    "to_b20_front_z": -33.4,
-    "length_mm": 31.4,
+    "to_b20_front_z": -31.0,
+    "length_mm": 29.0,
     "nearest_panel_hardware": "J607 jack at (99.5, 113.0)",
     "to_hardware_hole_edge_mm": 4.417,
     "to_case_wall_mm": 106.5,
@@ -676,8 +663,8 @@
      10.5
     ],
     "from_panel_rear_z": -2.0,
-    "to_b20_front_z": -33.4,
-    "length_mm": 31.4,
+    "to_b20_front_z": -31.0,
+    "length_mm": 29.0,
     "nearest_panel_hardware": "J101 jack at (14.5, 29.0)",
     "to_hardware_hole_edge_mm": 17.697,
     "to_case_wall_mm": 4.5,
@@ -693,8 +680,8 @@
      112.5
     ],
     "from_panel_rear_z": -2.0,
-    "to_b20_front_z": -33.4,
-    "length_mm": 31.4,
+    "to_b20_front_z": -31.0,
+    "length_mm": 29.0,
     "nearest_panel_hardware": "J107 jack at (14.5, 113.0)",
     "to_hardware_hole_edge_mm": 6.413,
     "to_case_wall_mm": 106.5,
@@ -710,8 +697,8 @@
      10.5
     ],
     "from_panel_rear_z": -2.0,
-    "to_b20_front_z": -33.4,
-    "length_mm": 31.4,
+    "to_b20_front_z": -31.0,
+    "length_mm": 29.0,
     "nearest_panel_hardware": "J601 jack at (99.5, 29.0)",
     "to_hardware_hole_edge_mm": 16.862,
     "to_case_wall_mm": 4.5,
