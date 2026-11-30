@@ -52,6 +52,12 @@ The two runs match on 73 of 73 files, compared with `repro_compare.py`. Raw DRC 
 KiCad names a different one of the touching items in some copper violations from run to run. The compared summaries are
 equal.
 
+### Runs 2e, 2g and 2h still reproduce
+
+After this study, runs 2h, 2g and 2e were re-run and compared with `repro_compare.py` against copies of the earlier
+outputs. They match on 97 of 97, 97 of 97 and 90 of 90 files, and their driver logs are identical. K is still
+`c12c1616…`.
+
 ## Pipeline
 
 - `run_all.sh` records the inputs (`inputs.py`, SHA-256 of each) and extracts the three boards and their rule areas
