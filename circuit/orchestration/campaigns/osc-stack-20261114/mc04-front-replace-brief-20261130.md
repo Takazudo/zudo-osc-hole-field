@@ -1,6 +1,6 @@
-# Front-board re-placement around the FH12 sites (DS-271), Revision 2
+# Front-board re-placement around the FH12 sites (DS-271), Revision 3
 
-Status: brief, Revision 2 after the independent brief review (ACCEPT WITH CHANGES, 30940610). Unvalidated draft; nothing adopted; #318 stays HOLD. All limits are ASSUMED.
+Status: brief, Revision 3 after the independent brief review (ACCEPT WITH CHANGES, 30940610) and its focused re-check (c3ee8b5d). Unvalidated draft; nothing adopted; #318 stays HOLD. All limits are ASSUMED.
 
 Author: DS-03 design authority. Recorded by the manager.
 
@@ -43,10 +43,10 @@ Fixed on each board:
 **Usable free area, per face.** One definition, used for the screen and for the acceptance fill:
 
 1. Start from the outline inset by 0.30 mm.
-2. Remove every fixed obstacle on that face: fixed part courtyards, through-hole pad boxes grown by 0.20 mm, link bodies with their latch margins and hard tail zones (rear face), reserves and holes.
-3. Remove every remaining strip narrower than 2.0 mm, on a 0.25 mm grid.
+2. Remove every fixed obstacle on that face: fixed part courtyards (on the front face, locked front-face courtyards grown by 1.0 mm, matching the face rule), through-hole pad boxes grown by 0.20 mm, link bodies with their latch margins and hard tail zones (rear face), reserves and holes.
+3. Rasterise the result on a 0.25 mm grid (a cell counts when wholly free) and apply a morphological opening with a 2.0 mm square; what the opening removes is not usable.
 
-**Split.** Assign each movable part to a face under the face rule below, so that the higher of the two face fills is as low as possible.
+**Split.** Assign each movable part to a face under the face rule below, so that the higher of the two face fills is as low as possible. Bypass parts follow their IC's face, so a part-by-part split is a lower bound; the report says so.
 
 **Report, per board:**
 
@@ -72,12 +72,12 @@ Fixed on each board:
 | A | Owner bundle, maximum height recorded | SOURCED |
 | B | Owner bundle, nominal and tolerance | nominal plus tolerance |
 | C | `scripts/stack/studies/mc04_c3_latch_heights/evidence.json`, `max_mm` | study evidence; an entry with `registered: false` is flagged |
-| D | No exact record, package is a 0603 or 1210 chip, SOD-123, SOT-23, SOT-363, SOIC-8, SOIC-14 or TSSOP-14 | ASSUMED under 3.0 mm as a package class; no figure is recorded as a component fact |
+| D | No exact record, package is a 0603 chip or 1210 chip resistor (a 1210 capacitor is not class D), SOD-123, SOT-23, SOT-363, SOIC-8, SOIC-14 or TSSOP-14 | ASSUMED under 3.0 mm as a package class; no figure is recorded as a component fact |
 | E | Anything else | rear only, unless on the front today |
 
 - The record lists every front-face part with its class.
 - A footprint without a part number is class D by its package and is flagged "identity unbound".
-- **Adoption gate, not a study gate:** every part number of class C (unregistered), D or E on the front face needs a recorded maximum height in its owner bundle under `circuit/WORKFLOW.md` before any adoption.
+- **Adoption gate, not a study gate:** every part number of class C (unregistered), D or E on the front face needs a bound identity (part number) and a recorded maximum height in its owner bundle under `circuit/WORKFLOW.md` before any adoption.
 
 ## Method
 
@@ -98,8 +98,8 @@ The K method applies (K brief Revision 3 step C, DS-245, the DS-264 hand-placeme
 
 ## M3, a reported goal
 
-- **What counts:** resistors, capacitors, diodes and transistors with a pad on a signal net that also reaches a jack pin. Ground and supply nets are left out. ICs are not counted.
-- **Distance:** pad centre to the nearest jack pin centre on that net, in plan, either face.
+- **What counts:** resistors, capacitors, diodes and transistors with a pad on a signal net that also reaches a jack pin. Ground and supply nets are left out; the record lists every excluded net by name. ICs are not counted.
+- **Distance:** pad centre to the nearest jack pin centre on that net, in plan, either face. A part with several qualifying pads takes its smallest distance.
 - **Met:** 10 mm or less.
 - **Goal:** 50 %. Today's figure is reported beside the result, measured with the same tool. The review's rough count is 17 % on JL and 8 % on JR.
 - The executor adds this measure to the metrics tool. It is not a gate.
@@ -175,3 +175,4 @@ One independent result review covers JL, JR and P together.
 
 - Revision 1 (SHA-256 `896a75ab75a03d77e715d123466c686ff74e5d7cd133afbcb5a0a294cab5bc8a`): first brief, DS-271.
 - Revision 2: applies the brief review at 30940610, findings 1 to 10. Height bases A to E and the front-today rule (1). Per-face screen with one usable-area definition (2, 10). M3 defined and made a reported goal (3). Link zones given a face (4). Reserves, LEDs, terminals and GH headers named as fixed (5). STOP list completed, miss outcome, JL/JR independence, M1 rounding (6). Re-run triggers (7). New placer, block source and the first area plan (8). `regen-all.sh`, `circuit:check` and the radial-search ban (9). Hashes quoted, M2 gate explained, earlier runs reproduced once (10).
+- Revision 3: applies the focused re-check at c3ee8b5d. N1: locked front-face courtyards grown by 1.0 mm in the usable-area definition. L1: class D 1210 limited to resistors. L2: the adoption gate names identity binding. L3: the strip rule stated as a 2.0 mm square opening on a 0.25 mm grid; split noted as a lower bound. L4: M3 smallest distance and excluded nets named. Applied by the manager as the re-check's wording; no ruling changed.
