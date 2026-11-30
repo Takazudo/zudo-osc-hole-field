@@ -1,4 +1,4 @@
-# DS-269 front-board eviction around the FH12 sites (DS-248 step 5)
+# Front-board eviction around the FH12 sites (DS-269 and DS-270, DS-248 step 5)
 
 This study works on copies under `.circuit-cache/front-evict/`. Its status:
 
@@ -6,7 +6,82 @@ This study works on copies under `.circuit-cache/front-evict/`. Its status:
 - All limits are ASSUMED.
 - No file under `design/`, `boards/` or `footprints/` is written.
 
-## Not accepted: JL and JR stop in the screen, and P clears every link failure but loses one M1 pair
+## DS-270 not accepted: 23 JL and 14 JR parts are still stuck, and no re-site within 5 mm clears their links
+
+The record is `result-ds270.json`, made by `result270.py` from `.circuit-cache/front-evict/run270`. The stuck parts and
+their links go back to the design authority. K run 2h stays fixed.
+
+### P is the P candidate, with C122/U102 as a recorded compromise
+
+- P is byte-equal to the DS-269 candidate.
+- The C122 neighbour-shove try finds no pose within 3.0 mm of the U102 supply pad that is clear except for shoveable
+  neighbours. C122/U102 therefore stays at 5.31 mm, and M1 is 15 of 16, as DS-270 (2) records.
+- Every other acceptance item passes. L10 and L12 are not re-sited.
+
+### The second pass places most JL and JR parts, but not all
+
+| Board | Moved (cap) | DS-269 placement | (a) rotation | (b) shove | (c) travel | (d) front face | Stuck |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| JL | 103 (200) | 64 | 0 | 4 | 0 | 11 | 23 |
+| JR | 87 (140) | 37 | 0 | 8 | 0 | 5 | 14 |
+
+The DS-269 placement column counts 57 + 5 + 2 on JL (part placement, IC alone, block translation) and 33 + 4 on JR (part
+placement, IC alone).
+
+- **IC blocks moved to the front face**, each with its bypass capacitors and each keeping M1:
+  - JL: U8206 (RRP0016A).
+  - JR: U4302 (RRP0016A) and U8314 (TSSOP-14).
+- **Single parts moved to the front face** (the DS-269 cap of 10):
+  - JL uses all 10: R125, R8167, RB2108, D2204, D8211, D2240, DH110, D3411, DH113 and DH114.
+  - JR uses 3: D4515, D4517 and RB4413.
+  - On JL, D8117, R8148 and R8228 have a clear front pose but no cap left.
+- **Shoved neighbours:**
+  - JL has 5, from 0.63 mm to 3.11 mm.
+  - JR has 11, from 0.08 mm to 3.12 mm.
+  - Each is listed in the record with its distance and the M1/M2 items it keeps.
+- **Stuck ICs:**
+  - SOIC-14 cannot change face, because neither front face carries it. That covers U2219, U3203, U3404, U5112 and U5113
+    on JL, and U4548, U4647, U6105, U7209 and U7409 on JR.
+  - U3305, U8106 and U8203 (JL) and U7207 and U7307 (JR) find no clear front pose with their capacitors.
+- **Re-site candidates:** for each stuck link, the link was shifted from -5 to +5 mm along its long axis, with the slot
+  and the K end moved alike. No shift clears the front end of any of the 13 links. The record gives, for each link, the
+  shift with the fewest front failures. Nothing is applied.
+
+### Checks pass except the links and M1
+
+- **Links:** 13 links keep body or tail-zone failures (JL 8, JR 5). There are 6 net-only failures against a limit of 7,
+  and every loop is at least 2.0 mm.
+- **M1 is below baseline:** JL goes from 208 to 191 and JR from 194 to 177.
+  - Capacitors whose IC is stuck or moved alone find no room within 3.0 mm.
+  - A shove try aimed at 3.0 mm runs first, but it finds no pose.
+- **Checks that pass:**
+  - K is byte-equal, and the lock is byte-equal.
+  - There are 0 courtyard overlaps, by the box test and by DRC.
+  - Footprint counts are unchanged.
+  - Schematic parity and pad-net parity both show 0 differences.
+  - M2 rises (JL 1 to 3, JR 4 to 5).
+  - The ratsnest rises by 1.05 % on JL and 1.24 % on JR.
+  - The pose check finds 0 mismatches.
+  - Each board uses one pass.
+- **Copper:** removed and counted. KiCad lists at most 199 items of one type.
+  - JL: 204 tracks and 2 vias.
+  - JR: 177 tracks and 1 via.
+
+### Both runs are byte-identical, and the earlier runs still reproduce
+
+- The two DS-270 runs match on 165 of 165 files.
+- DS-269 matches on 73 of 73.
+- Runs 2h, 2g and 2e match on 97 of 97, 97 of 97 and 90 of 90 files, with identical driver logs.
+- K is still `c12c1616…`.
+
+### DS-270 pipeline
+
+- `run_all_270.sh` records the inputs, then runs `run_board_270.sh` for JL, JR and P side by side.
+  - Each run works on its own copy: extract and flipped geometry (`extract_flipped.py`), `evict270.py run`, `apply270.py`
+    with the face changes, DRC, `metrics270.py`, the link check, and `evict270.py resite-candidates`.
+- It then runs `link_check_all.py` on K run 2h with all three candidates.
+
+## DS-269 not accepted: JL and JR stop in the screen, and P clears every link failure but loses one M1 pair
 
 The record is `result-ds269.json`, made by `result.py` from the run folder.
 
@@ -58,7 +133,7 @@ After this study, runs 2h, 2g and 2e were re-run and compared with `repro_compar
 outputs. They match on 97 of 97, 97 of 97 and 90 of 90 files, and their driver logs are identical. K is still
 `c12c1616…`.
 
-## Pipeline
+### DS-269 pipeline
 
 - `run_all.sh` records the inputs (`inputs.py`, SHA-256 of each) and extracts the three boards and their rule areas
   through the oracle.
@@ -81,4 +156,6 @@ outputs. They match on 97 of 97, 97 of 97 and 90 of 90 files, and their driver l
 - Zone refill.
 - ERC.
 - Physical fit.
-- The independent review that DS-269 calls for.
+- The front-face height of the parts moved to the front face, against the panel. It is NOT ESTABLISHED.
+- The independent review that DS-270 (3) calls for, covering JL, JR and P.
+- Applying the re-site candidates. They are reported only.
