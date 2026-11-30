@@ -1,6 +1,6 @@
 # FH12 source task brief (DS-248 step 6, DS-283), Revision 2
 
-Status: Revision 2 after the independent brief review (ACCEPT WITH CHANGES, 2280fb29). Includes the DS-284 ruling on the EL pass-through. Awaiting a focused recheck before any generator is edited. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an unvalidated draft.
+Status: Revision 3 after the stage 0 report (9ab6fbfd) and the Revision 2 recheck (e856817b). Stage 2 may start. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an unvalidated draft.
 
 ## Principle
 
@@ -68,14 +68,27 @@ All four FH12 symbols and footprints (8, 14, 26 and 40 circuits) already exist. 
 3. **Pin-order test.** A script derives the order for all 62 links independently of the generator's mapping and compares the two.
 4. **Pass-throughs.** Two classes, both as nets that join two connectors on the board they cross:
    - on K, the 8 JL-to-P nets, joining the two K connectors of each pair;
-   - on P, the EL pass-through (DS-14, DS-17, DS-28, DS-39): the 12 `NOT_FALL` / `NOT_RISE` nets and the 6
-     `ENV_BUFFER` nets, joining their positions on P-K-P-L01.01.02, L01.02.01 and L03.01 to the rigid EL-to-P joint.
-5. **Verifier.** The variant run of `verify_cross_board` takes the per-link pin order and a pass-through class. Today's pin-n-to-pin-n rule stays for GH harnesses.
-6. **GH parts.** Every GH header and harness entry gets a disposition: replaced by a named link or pass-through, or
-   kept with the reason. The six EL-to-K harnesses are replaced by the P pass-through for their 18 signal nets;
-   their rail contacts, and the K-to-O2 and K-to-O4 harnesses, follow the ruling on the stage 0 report.
-7. **Gate.** The allocation becomes the variant's gate file. The tracked `link-gate.json` is untouched.
-8. **Regenerate** the variant into the candidate tree and run board ERC on it.
+   - on P, the EL pass-through: the 12 `NOT_FALL` / `NOT_RISE` nets and the 6 `ENV_BUFFER` nets, joining their
+     positions on P-K-P-L01.01.02, L01.02.01 and L03.01 to the EL-to-P joint.
+5. **EL-to-P joint.** A logical rigid joint of six 2x4 sites, with the pin maps of `EL-P-E1` to `EL-P-E6` in
+   `design/stack/geometry/stack-candidate.json`: 48 contacts, of which 18 signal, 12 AGND and 18 rail. On EL and on
+   P each site is drawn with a placeholder symbol that has no footprint and is excluded from the board. The symbol
+   lives only in the candidate tree. It is labelled "joint placeholder; parts per DS-14 and DS-28; no footprint".
+   EL takes +12V, −12V and +5V through the joint's rail contacts.
+6. **Verifier.** The variant run of `verify_cross_board` takes three classes: FH12 links with the per-link pin
+   order; pass-throughs; and the rigid joint, checked pin n to pin n from the stack record. It also takes a
+   "retired" list (item 7), checked as exactly that list.
+7. **GH parts and retired boards.** All 200 GH harnesses leave the variant; none is kept. Each gets one disposition:
+   - replaced by a named link (JL, JR, P, O1, O3, O5 harnesses);
+   - replaced by the K pass-through links (JL-P-1 to JL-P-4);
+   - replaced by the P pass-through and the joint (EL-E1 to EL-E6: signals by the pass-through, rails and AGND by
+     the joint);
+   - retired (K-O2-1, K-O2-2, K-O4-1, K-O4-2), with boards O2 and O4 left out of the variant under DS-02 and DS-40.
+   The retired list names the 14 harness nets. `OSC_OCT0` to `OSC_OCT5` keep their O1, O3 and O5 branches.
+   `/O2/OCT_SELECTED` and `/O4/OCT_SELECTED` stay on K with an open end, listed as "waiting for the SUB toggle
+   source task". The four `SUB_SEL` positions on P-K-P-L08 stay labelled spares.
+8. **Gate.** The allocation becomes the variant's gate file. The tracked `link-gate.json` is untouched.
+9. **Regenerate** the variant into the candidate tree and run board ERC on it.
 
 **Link P-K-P-L01.01.02.** It stays populated. All 62 links are populated; no site pair is reserved empty. The
 allocation candidate is revised first: the 18 P positions return from spares to their nets, and the 4 `SUB_SEL`
@@ -85,10 +98,11 @@ positions stay spares.
 
 ## Stage 3, connectors on copies of the candidates
 
-On copies of K run 2h, JL, JR, P, O1, O3 and O5:
+On copies of K run 2h, JL, JR, P, EL, O1, O3 and O5:
 
 - place each FH12 footprint at its site (`link-gate.json`, `link-resite-run2e.json`, and the seven 1.4 mm P shifts of DS-269);
-- remove the GH headers marked "replaced", and only those;
+- remove every GH header, on every one of these boards;
+- place nothing for the joint: its placeholders are excluded from the board;
 - assign nets from the variant netlist.
 
 ## Acceptance
@@ -96,13 +110,13 @@ On copies of K run 2h, JL, JR, P, O1, O3 and O5:
 | Item | Term |
 | --- | --- |
 | Switch off | After the edits are committed: `regen-all.sh --check` passes; `git status --porcelain` is empty, untracked files included; `git diff <start commit> -- boards schematic design symbols footprints` is empty; the `link-gate.json` hash is unchanged. The only tracked changes are the generator files, the bundle fact commit and the study folder |
-| Board ERC on the variant | 0 errors; warnings compared per board with `design/reports/board-erc.json`, each new one listed; the record says how the projection treats an FH12 pin |
-| Nets | The variant cross-board check passes against the master netlist: both ends of every crossing net on mated pins, by the per-link pin order. ERC alone does not satisfy this row |
+| Board ERC on the variant | 0 errors; warnings compared per board with `design/reports/board-erc.json`, each new one listed, the two open `OCT_SELECTED` ends among them |
+| Nets | The variant cross-board check passes against the master netlist for links, pass-throughs and the joint. The only differences are the retired list, matched exactly. ERC alone does not satisfy this row |
 | Pin order | The independent test agrees with the generator on all 62 links |
 | Allocation | No net in the allocation disagrees with the regenerated variant netlist; no position carries two nets |
-| Counts | 62 links populated. The variant's header, harness and contact counts are stated and checked against the verifier (today: 400, 200, 1910) |
-| GH disposition | Complete, and consistent with the ruling on the stage 0 report. No kept harness ends on a board that has no header for it |
-| Boards with connectors | Schematic parity 0; 0 courtyard overlaps; no existing footprint moved; the removed set equals the "replaced" list exactly; lock byte-equal |
+| Counts | 62 links populated (124 FH12 parts); 6 joint sites (12 placeholders); 0 GH headers and 0 GH harnesses; boards O2 and O4 absent. The variant's counts are stated and checked against the verifier |
+| GH disposition | All 200 harnesses listed, each with one of the four dispositions |
+| Boards with connectors | Schematic parity 0 on every board, EL included, with the joint placeholders excluded from the board; 0 courtyard overlaps; no existing footprint moved; the removed set equals the GH header list exactly; lock byte-equal |
 | Tests | The `scripts/schgen` unit tests and `pnpm circuit:check` pass |
 | Reproducibility | Two byte-identical runs |
 
@@ -110,16 +124,16 @@ On copies of K run 2h, JL, JR, P, O1, O3 and O5:
 
 - The switch cannot be isolated at the board projection.
 - A symbol or footprint pin count or pad numbering disagrees with the owner bundle.
-- A GH part marked "replaced" carries a net that no link carries.
-- One net between the same two boards rides both a kept GH part and a link.
 - The pin-order test fails on any link.
 - The variant cross-board check against the master netlist fails.
 - A link's two connector orientations cannot take a same-side cable on the ruled path.
 - A net in the allocation disagrees with the regenerated variant netlist.
 - An FH12 courtyard overlaps a fixed part or a placed part.
 - An ERC error that the variant cannot clear.
-- The rigid EL-to-P joint is not in the sources, or has too few contacts for the 18 pass-through nets.
-- A kept GH harness ends on a board whose candidate carries no header for it.
+- A GH harness carries a signal net that no link or pass-through carries and that is not on the retired list.
+- A GH rail or AGND contact has no path through the joint.
+- One net between the same two boards rides two different links or pass-throughs.
+- The `EL-P-E1` to `EL-P-E6` pin maps in `stack-candidate.json` are missing, or disagree with the allocation candidate.
 
 ## Effect on the candidates
 
@@ -135,6 +149,10 @@ The K pass-through pairs span 123.0 and 151.3 mm between K sites. Eight buffered
 - The step 7 link re-check.
 - A physical check of contact numbering and cable orientation on a first article. The pin order is DERIVED on paper only.
 - Lead trimming and physical fit.
+- Real parts for the EL-to-P joint: owner bundles, symbols, footprints and the physical pin numbering between
+  socket and stacker. EL and the P tab cannot be placed or routed until that task is done.
+- The SUB toggle circuit in the schematic source. The two `OCT_SELECTED` ends stay open until then.
+- Rail current and voltage drop on the EL-to-P path. Only the record's planning figure exists.
 
 ## Reviews
 
@@ -144,3 +162,4 @@ A focused recheck of this revision before any generator is edited. An independen
 
 - Revision 1 (SHA-256 `1e23e068cb9697de1b9463f9ada89aa61070ca7ffec3a08ed8c402e625a6f8cb`): first brief, DS-283.
 - Revision 2: applies the brief review at 2280fb29, findings 1 to 11. GH STOP reworded and kept harnesses named (1, 10). Add-symbols step deleted (2). Switch point, parameters and candidate tree named (3). Variant verifier with pin order and a pass-through class (4). Contact fact added to the bundle first, pin order marked DERIVED, independent test (5). Board ERC baseline corrected (6). Switch-off term tightened (7). Four STOPs added and the Nets, footprint and Counts terms tightened (8). Reason for the unpopulated P link taken from the EL-to-K record (9). Rule conditions stated (11). EL pass-through through P kept and added to the variant; DS-283 item 3 withdrawn; 62 links; stage 0 report on EL rails, the EL-to-P joint and O2/O4 returns before stage 2 (history record 440d1cde).
+- Revision 3: EL-to-P joint as a logical joint with placeholders and no footprint; EL rails through the joint; O2 and O4 retired in the variant; all 200 GH harnesses leave; EL added to stage 3; STOPs reworded (recheck N1 to N7, stage 0 report 9ab6fbfd).
