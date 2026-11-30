@@ -177,3 +177,35 @@ One independent result review covers JL, JR and P together.
 - Revision 2: applies the brief review at 30940610, findings 1 to 10. Height bases A to E and the front-today rule (1). Per-face screen with one usable-area definition (2, 10). M3 defined and made a reported goal (3). Link zones given a face (4). Reserves, LEDs, terminals and GH headers named as fixed (5). STOP list completed, miss outcome, JL/JR independence, M1 rounding (6). Re-run triggers (7). New placer, block source and the first area plan (8). `regen-all.sh`, `circuit:check` and the radial-search ban (9). Hashes quoted, M2 gate explained, earlier runs reproduced once (10).
 - Revision 3: applies the focused re-check at c3ee8b5d. N1: locked front-face courtyards grown by 1.0 mm in the usable-area definition. L1: class D 1210 limited to resistors. L2: the adoption gate names identity binding. L3: the strip rule stated as a 2.0 mm square opening on a 0.25 mm grid; split noted as a lower bound. L4: M3 smallest distance and excluded nets named. Applied by the manager as the re-check's wording; no ruling changed.
 - Revision 4 (DS-275): the Method's function rectangles, the DS-274 rectangle siting, short-side, channel and offset-gate terms are replaced for JL and JR by territories grown on the usable-area grid, with IC seats, a 1.05 × need quota (1.00 named fallback), rear first and front from the rear centroid, and in-territory placement order ICs, bypass, inverting-node, net-sharing, jack-side, rest. The DS-275 row in decisions.md is the normative text of this revision.
+- Revision 5 (DS-276): the 1.0 mm front grow is withdrawn for every SMD part; seat tests use exact courtyards; seats come before areas. Normative text follows.
+
+## Revision 5 method (DS-276)
+
+### Executable instruction: seats first, then patches (limits ASSUMED)
+
+Everything in brief Revision 4 stays unless changed here.
+
+1. **Obstacles.** Per face: fixed courtyards, through-hole pad boxes grown by 0.20 mm, link bodies with latch margins and hard tail zones (rear), reserves, keep-outs, outline inset 0.30 mm. No other grow.
+2. **Keep legal ICs.** An IC whose exact courtyard is clear of every obstacle today keeps its pose and face.
+3. **Seat the rest.** Each remaining IC takes the legal pose nearest its present position, on its present face, in four rotations. Process the ICs with the fewest legal poses within 40 mm first; ties by reference. Seats do not depend on any territory.
+4. **Face change.** An IC with no seat on its face within 40 mm may take the nearest seat on the other face, if its height class allows the front. Each one is named.
+5. **Bypass check.** For each seated IC, in the same order, give each bypass part a clear pose within M1 reach. If one has none, move that IC to its next nearest seat and try again, at most five seats.
+6. **Patches.** Each seated IC is a seed. Grow all seeds together over the usable cells, nearest cell first, until each function holds 1.05 × its need. A function's area is the union of its ICs' patches and need not be connected. A function without an IC seeds at its start point.
+7. **Fallbacks.** A function may stop at 1.00 × need, named. Below 1.00 it may take unclaimed usable cells anywhere within 25 mm of one of its seats.
+8. **Gate before round 1:** every IC seated, every bypass part with a pose, every function at 1.00 × need or more. Pairing and offsets are reported, not gated.
+9. **STOP:** an IC without a seat within 40 mm on either face (the owner condition above); a bypass part without a pose after five seats; a function under 1.00 × need after step 7.
+10. **Record:** ICs kept, ICs moved with distance, face changes, patch areas, and the three fill figures per face.
+
+If the gate holds, round 1 starts without another check from me.
+
+### Owner condition
+
+The honest reading is that the boards have room: fills are 0.55 and 0.72, and every IC fits alone. All four failures came from planning rules of mine, not from the link sites. One more change is justified because it removes rules instead of adding them. It is the last one.
+
+**The condition.** If, with the instruction below, any IC on JL or JR has no legal seat within 40 mm of where it stands today, planning ends and the owner is asked:
+
+"The jack boards cannot hold their parts around the flat-link connector sites. What should change?"
+
+1. **Move the blocked link sites and re-run K** (recommended). Only the sites that block parts move; K is placed again around them. It costs one more K run and review.
+2. **Fewer, wider links.** Merge links to cut the number of sites on the jack boards. The net allocation and K are redone.
+3. **Cable harness for the jack boards only.** The 40 mm flat links stay for the control and octave boards; JL and JR return to the cable fallback and its depth.
