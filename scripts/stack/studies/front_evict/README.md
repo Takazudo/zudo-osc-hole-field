@@ -17,6 +17,11 @@ their links go back to the design authority. K run 2h stays fixed.
 - The C122 neighbour-shove try finds no pose within 3.0 mm of the U102 supply pad that is clear except for shoveable
   neighbours. C122/U102 therefore stays at 5.31 mm, and M1 is 15 of 16, as DS-270 (2) records.
 - Every other acceptance item passes. L10 and L12 are not re-sited.
+- **P's copper DRC items are voided copper, not results** (DS-282, review finding 6). The apply step voided 157 tracks
+  and 1 via that ended on moved pads, and the rest of the routed copper was left for re-routing. The DRC of the copy
+  therefore reports 184 clearance, 28 shorting-item, 8 hole-clearance, 45 dangling-track and 25 dangling-via items,
+  and 136 unconnected items. These come from the void routed draft. They are not findings on the placement, and
+  routing is NOT RUN.
 
 ### The second pass places most JL and JR parts, but not all
 

@@ -581,7 +581,13 @@ the census without a placement run.
 Each is named with its owner in the record (`remaining_named`). Distances re-measured on the oracle extract agree
 with the model within 0.0005 mm.
 
-### The census finds today's boards looser than the candidates in ICs and other parts
+### By the owner measure the candidates are not looser than today; by an owner-free measure they are about as loose
+
+DS-282 correction (review finding 3): this heading formerly said that today's boards are looser. That holds for the
+owner measure below only. The review's owner-free measure takes, for each movable non-IC part, the distance to the
+nearest other pad on a shared signal net of four pads or fewer. By that measure the candidates are about as loose as
+today's boards: about 25 % (JL) and 24 % (JR) of parts lie over 10 mm, against 19 % on K run 2h.
+
 
 The census lists parts over 10 mm from their owner pad and not within 10 mm of a jack pin on their net. Today's boards
 are the DS-270 baseline extracts; their pads are identical to the DS-277 `extract.json`. The owners are the DS-280
@@ -642,8 +648,119 @@ therefore does not show the candidates looser than today.
   | DS-280 | 90 |
 - The current stray-picture script still draws the committed DS-279 and DS-280 stray pictures byte for byte.
 
+## DS-282 record corrections: front-face classes recorded (163 and 167 gated), census heading and reproduction note corrected
+
+These corrections follow the independent result review (`mc04-front-replace-result-review-20261130.md`, findings 1, 3
+and 7). No placement is run.
+
+**Finding 1: front-face height classes of the DS-281 candidates.** `front-classes-ds282.json` (`front_classes_282.py`)
+lists every movable part on the candidate front faces with its class, part number, height and adoption gate. The
+source is the DS-277 `heights.json` of each board, read against the oracle extract of `run281`.
+
+| Class | JL front | JR front | Gate |
+| --- | --- | --- | --- |
+| A | 33 | 24 | none |
+| B | 29 | 23 | none |
+| C | 120 | 125 | none |
+| C, unregistered | 83 | 76 | adoption gate |
+| D | 49 | 49 | adoption gate |
+| D, identity unbound (R0603) | 31 | 42 | adoption gate |
+| Total (today) | 345 (302) | 339 (323) | **163** and **167** gated |
+
+- The gated part numbers are GRM188R71H104KA93D, RC1210FR-07499RL, LM393BIDR, OPA4197IPWR, BAV199,215 (JL only) and
+  unbound R0603.
+- Parts moved to the front are 46 on JL and 19 on JR. Each is listed in the record (`moved_to_front`).
+
+**Finding 3: census heading.** The DS-281 census heading now names its measure and gives the review's owner-free
+figures.
+
+**Finding 7: reproduction outside the recorded path.** The byte-identical claims in this README hold for runs at the
+same path. A run in another directory differs only in two ways:
+
+- Run-path strings: nine to eleven files per step carry the run path, and `fixed-inputs.sha256` hashes two
+  DS-277 `after.json` files that hold it.
+- One relative `fp-lib-table` path: one directory level deeper, it no longer resolves, so DRC adds 199 library
+  issues.
+
+The boards themselves are byte-identical.
+
+## DS-282 tidy pass: JL, JR and P stay candidates; M2 rises to 37.4 % and 45.5 % (goal 50 % not met), and movable pairs under 0.20 mm fall by 60 %
+
+`run_282.sh` (same `FR_RUN` switch) runs the pre-routing tidy pass once. It works on copies of the DS-281 JL and JR
+candidates and the DS-270 P candidate, under the terms of `mc04-tidy-and-net-allocation-brief-20261130.md`:
+
+- `tidy_282.py` runs on JL and JR: the M2 steps first, then the gap step.
+- `tidy_p_282.py` runs the gap step only, on P.
+- `gaps_282.py` is the shared gap step.
+- No IC moves. The copies are then applied, checked and measured as before. The P copy is applied with
+  `apply270.py`, which voids copper that ends on a moved pad.
+
+The record is `result-ds282.json` (`result282.py`). The pictures are `pictures/{JL,JR,P}-{rear,front}-ds282.png`
+(KiCad renders).
+
+| Item | JL | JR | P |
+| --- | --- | --- | --- |
+| M2 met (DS-281) | 49 / 131 = 37.4 % (39) | 71 / 156 = 45.5 % (59) | not applicable |
+| Step 1 pads, 5 to 10 mm: moved / tried | 9 / 49 (4 with shoves) | 9 / 41 (6 with shoves) | not run |
+| Step 2 pads, within 5 mm on the other face: moved / named | 1 / 8 | 3 / 11 | not run |
+| Parts moved; gap nudges | 535; 667 | 531; 657 | 20; 20 |
+| Movable pairs under 0.20 mm (smallest) | 1,035 to 412 (0.01 mm) | 987 to 399 (0.01 mm) | 25 to 4 (0.14 mm) |
+| Locked front gaps under 0.35 mm (smallest) | 216 to 121 (0.015 mm) | 234 to 124 (0.015 mm) | 0 to 0 |
+| Locked rear gaps under 0.20 mm (smallest) | 44 to 29 (0.0 mm) | 44 to 26 (0.0 mm) | 1 to 0 |
+| Placement: overlaps (box / DRC), parity, count | 0 / 0, 0, unchanged | 0 / 0, 0, unchanged | 0 / 0, 0, unchanged |
+| Fixed inputs and fixed parts; links on the board | unchanged; 10 of 10 clear | unchanged; 7 of 7 clear | unchanged; 42 of 42 clear |
+| M1 missed (limit 4) | 1 (U2219/C2251) | 1 (U5203/C5223) | 1 (C122/U102) |
+| Ratsnest, signals (DS-277; DS-281) | 23,086.6 mm (24,596.5; 23,053.3) | 23,393.9 mm (24,166.1; 23,367.2) | not gated |
+| Verdict | tidied candidate | tidied candidate | tidied candidate |
+
+**All 62 links: 7 fail, all net-only**, the same links as before.
+
+- **Row counts match the review.** Step 1 starts from 49 pads on JL and 41 on JR at 5 to 10 mm. Step 2 starts from
+  9 and 14 pads within 5 mm on the other face. These are the review's figures. Each move meets one pad, so M2 rises by
+  10 on JL and 12 on JR.
+- **Gaps are measured on the oracle extracts.** A gap is the bare courtyard box distance. The smallest movable gap
+  stays at 0.01 mm. The 0.015 mm gap to a locked front courtyard is one that no nudge of 0.5 mm or less could open
+  without closing another gap or losing M1 or M2. Every remaining pair is listed in the record (`remaining_gaps`).
+- **Pads named in step 2** (they stay, not counted as met):
+  - JL: R3113, R5175, D5120, R228, D5122, D2226, RB2317 and R3419.
+  - JR: D7104, D7506, D7209, D4508, D7111, D7511, D7316, RB4513, D4420, R7232 and C7106.
+- **Front faces.** Step 2 moved some parts to their amplifier's face, so the gated front parts are now 162 on JL and
+  162 on JR. The earlier counts were 163 and 167.
+- **P copper.** The 20 P nudges void 5 more routed tracks. P's copper DRC items (187 clearance, 27 shorting, 140
+  unconnected) are voided copper, not results.
+
+### Terms are this study's reading of DS-282, stated for review
+
+- **Nearest pose (step 1).** "Nearest free pose" means the smallest move of the courtyard centre. A pose clear by
+  0.20 mm (0.35 mm to locked front courtyards) comes first, then one clear by 0.02 mm as in DS-277. Shoves are tried
+  only when both fail.
+- **Order.** Step 1 takes the nearest misses first.
+- **Step 2.** Step 2 uses the same two clearance tiers and no shove.
+- **Which part a nudge moves.** The smaller part by courtyard area moves. When that part is an IC or finds no pose,
+  the other part is tried.
+- **Gap floor.** A nudge may not lower any other gap of the part below the smaller of its target and its gap before.
+
+## DS-282 tidy runs are byte-identical
+
+- The two DS-282 tidy runs match on all 145 files (`run282` and `run282-b`, both run at the same path).
+- Once at the end, these runs were re-run and match their earlier folders:
+
+  | Run | Files matched |
+  | --- | --- |
+  | 2e | 90 |
+  | 2g | 97 |
+  | 2h | 97 |
+  | DS-269 | 73 |
+  | DS-270 | 165 |
+  | DS-277 | 160 |
+  | DS-279 | 88 |
+  | DS-280 | 90 |
+  | DS-281 | 98 |
+- `front-classes-ds282.json` and `result-ds282.json` are rebuilt byte for byte from the runs.
+
 ## NOT RUN
 
 - Routing of the DS-277 candidate copies: all tracks and vias were removed. Unconnected items and copper checks are not results.
 - Hand placement: not needed, because no IC is unplaced.
+- Via sites for the "M1 by via" pairs: the 2.0 mm rule stays ASSUMED until routing (DS-282).
 - Physical part heights: class D and flagged class C heights are not measured.
