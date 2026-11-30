@@ -447,6 +447,92 @@ Every remaining stray is named with its distance and owner in the record (`stray
   | DS-270 | 165 |
   | DS-277 | 160 |
 
+## DS-280 widened repair: JR is a candidate with one hand pose (R7328); JL misses with 29 unanchored strays, 4 over 40 mm
+
+`run_280.sh` (same `FR_RUN` switch) runs `repair_280.py` on copies of the DS-279 repaired placements. No IC moves.
+Owners come from `result-ds278.json`. The copies are then applied, checked and measured as in DS-279.
+
+- Record: `result-ds280.json` (`result280.py`).
+- Pictures:
+  - `pictures/{JL,JR}-strays-ds280.png`: moved parts in green, jack-side parts in blue, and unanchored strays in red,
+    each with a line to its owner pad.
+  - `pictures/{JL,JR}-{rear,front}-ds280.png`: KiCad renders.
+
+| Item | JL | JR |
+| --- | --- | --- |
+| Jack-side strays (step 1, left in place) | none | 2 (named below) |
+| Strays entering step 2 | 41 | 13 |
+| Rules used, both sweeps: 1 / 2 / 3 / 4 / 5 | 6 / 0 / 12 / 8 / 54 | 6 / 0 / 4 / 5 / 12 |
+| Parts moved | 49 | 24 |
+| Unanchored (limit 10, none over 40 mm) | **29**, max 74.0 mm; **4 over 40 mm**: miss | 6, max 46.1 mm; **1 over 40 mm** |
+| Placement: unplaced, overlaps (box / DRC), parity, count | 0, 0 / 0, 0, unchanged | 0, 0 / 0, 0, unchanged |
+| Fixed inputs; links on the board | unchanged, 0 hits; 10 of 10 clear | unchanged, 0 hits; 7 of 7 clear |
+| M1 missed (limit 4) / by via | 1 (U2219/C2251) / 3 | 1 (U5203/C5223) / 4 |
+| M2 (floor) | 39 / 131 = 29.8 % (29 %) | 59 / 156 = 37.8 % (37 %) |
+| Ratsnest, signals (DS-277) | 23,252.1 mm (24,596.5) | 23,394.4 mm (24,166.1) |
+| Verdict | not a candidate: unanchored count and over 40 mm | candidate; R7328 named for a hand pose |
+
+**All 62 links: 7 fail, all net-only**, the same links as in DS-277 and DS-279.
+
+**Rule 2 (owner moves toward the stray) never succeeded** on either board.
+
+**Jack-side parts (JR only):**
+
+- RB4408 (E4, front): 5.663 mm to a jack pin; 28.055 mm to RB4407.
+- R7528 (A05, front): 7.261 mm to a jack pin; 15.142 mm to R7529.
+
+**Unanchored strays:**
+
+- JL, over 40 mm: RB2313 74.0 mm (to RB2312), D3401 49.7 mm (U3405), D3415 45.7 mm (U3404), D8131 42.3 mm (U8116).
+- JL, 10 to 40 mm: RB2113 32.6, D2327 32.1, D8117 30.4, RB2308 28.9, D2332 26.4, D8127 25.5, RB2310 23.9, D3408 23.1,
+  D8133 21.3, D2340 21.2, D2304 21.0, D8129 20.8, D2233 20.7, D2303 20.1, D2325 19.9, D3302 18.5, D8226 17.1,
+  D8225 16.6, D3410 16.4, D3402 16.0, D2342 15.3, D2335 15.1, D8123 13.5, D8236 11.2, DO1503 10.2 mm.
+- JR: R7328 46.1 mm (to R7329), D7401 34.1, D5201 30.6, RB4412 24.0, R7428 21.4, R7527 13.9 mm.
+
+JL misses on count as well as on the 40 mm item, so the 3-over-40 mm candidate exception does not apply to it.
+
+**Census (step 3, recorded, not gated):** movable parts over 10 mm from their owner pad and not jack-side, inside
+their patch or not.
+
+| Board | Total | ICs | Rear | Front |
+| --- | --- | --- | --- | --- |
+| JL | 283 | 35 | 169 | 114 |
+| JR | 293 | 45 | 182 | 111 |
+
+Each part is listed with its owner and distance in the record (`census_over_10mm_not_jack_side`).
+
+**Checks on the result:** unanchored distances re-measured on the oracle extract agree with the model within
+0.0005 mm. Every move is in the record's `log`, with its rule, face and distances before and after.
+
+### Terms are this study's reading of DS-280, stated for review
+
+- **Unanchored.** A DS-279 stray that is still over 10 mm from its owner and is not jack-side. A part moved by rules
+  2 to 4 also counts if it ends unanchored and either started anchored or ended farther than it started.
+- **Owner move (rule 2).** The owner's own anchor is its owner pad, or a jack pin on its net. Where the owner's owner
+  is the stray itself, that counts only when the owner has no jack pin.
+- **Shoves and chains.** A shoved or chain part that started over 10 mm from its anchor may end over 10 mm, but no
+  farther than it started.
+- **Shove faces.** A shove is tried on the stray's own face first, then on the other face where the height class
+  allows it.
+- **Chain swaps.** A chain covers pair swaps and both directions of a 3-cycle.
+- **Passive.** Rule 2 judges a passive owner by its package (0603/0402/0201 or a named R/C/L package), not by its
+  reference prefix.
+
+## DS-280 runs are byte-identical
+
+- The two DS-280 runs match on all 90 files (`run280` and `run280-b`, both run at the same path).
+- Once at the end, these runs were re-run and match their earlier folders:
+
+  | Run | Files matched |
+  | --- | --- |
+  | 2e | 90 |
+  | 2g | 97 |
+  | 2h | 97 |
+  | DS-269 | 73 |
+  | DS-270 | 165 |
+  | DS-277 | 160 |
+  | DS-279 | 88 |
+
 ## NOT RUN
 
 - Routing of the DS-277 candidate copies: all tracks and vias were removed. Unconnected items and copper checks are not results.
