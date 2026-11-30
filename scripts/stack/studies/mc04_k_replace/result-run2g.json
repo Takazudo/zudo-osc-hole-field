@@ -137,6 +137,7 @@
    "why": "no pose within 0.5 mm on its face inside E5 B clear of every courtyard, reservation and K connector keep-out brings the rail pad within 2.98 mm"
   }
  ],
+ "m1_unmet_reason_correction_ds266": "the recorded reason for these six pairs is a tool limit, not geometry (run 2g re-check, finding A): bypass_nudge.py tested the K connector keep-outs without regard to face and used outward-rounded 0.1 mm cells; an exact, face-aware test (exact_fit.py, run 2h) finds a legal pose for each at 0.06 to 0.14 mm",
  "u6101": {
   "site": {
    "decision": "DS-264 (1), (2)",
@@ -149,12 +150,13 @@
     true
    ],
    "face": "B",
-   "function_rect": [
+   "search_rect": [
     100.0,
     10.0,
     135.3,
     96.0
    ],
+   "search_rect_note": "N1 rear of the run 2f area plan, which the search used; the run 2g area plan gives N1 rear [100, 10, 137.8, 96] (DS-266 record correction) and U6101 lies inside both",
    "target": [
     124.0,
     26.0

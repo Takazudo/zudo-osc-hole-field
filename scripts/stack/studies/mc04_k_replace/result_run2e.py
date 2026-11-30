@@ -310,6 +310,15 @@ def main():
                                    'record': f'{S}/result-run2f.json'}
     res['run2d'] = jl(HERE / 'result-run2d.json')
     res['against_run2d'] = compare({'run2d': res.pop('run2d')}, res)
+    # DS-266 record corrections (run 2g re-check, finding D): run 2e is history (DS-265)
+    res['status_ds265'] = 'history (DS-265): replaced by run 2g (result-run2g.json); not the K candidate'
+    res['ics_outside_their_area'] = ['U6101']
+    res['ics_outside_their_area_note'] = ('DS-264 (2): hand parts count. U6101 keeps the DS-245 (1) hand pose (278.0, 24.5) inside M4A rear, '
+                                          '141.6 mm from N1 rear; the run 2e plan check left hand parts out and gave none')
+    fm = res['hand_decisions_carried']['face_move']
+    fm['decision'] = fm['decision'].replace('as the hand placements U6101 (DS-245) and U219 (DS-246)',
+                                            'beside the hand placement of U6101 (DS-245; re-sited inside N1 rear by DS-264 in run 2g) '
+                                            'and the DS-246 hand pose of U219 (retired by DS-264 (4); U219 is tool-placed from run 2g)')
     (HERE / OUT).write_text(json.dumps(res, indent=1) + '\n')
     print(json.dumps(res['against_run2d'], indent=1, default=str)[:8000])
     print(json.dumps({k: res[k] for k in ('fill', 'pd20_goal', 'cables_over_pd20', 'm4a_front_area')}, indent=1, default=str)[:5000])

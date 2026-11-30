@@ -18,12 +18,29 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import k_rows as K  # noqa: E402
 import link_check_2c as lc  # noqa: E402
 import link_check_ds249 as l9  # noqa: E402
+import exact_fit as X  # noqa: E402
 
 LIMIT_MM = 3.0      # M1
 BAND_MM = 3.2       # DS-265 (1): pairs between 3.0 and 3.2 mm may be nudged
 TARGET_MM = 2.98
 MAX_MOVE_MM = 0.5
 STEP_MM = 0.02
+
+
+def _gap(m, poses, ref, face, g):
+    """Smallest distance from courtyard g to any other courtyard on the face (rectangle to rectangle)."""
+    best = None
+    for r, v in poses.items():
+        if r == ref or r not in m.parts or ('B' if v[3] else 'F') != face:
+            continue
+        o = m.parts[r].world_rect(v, 0.0)
+        dx = max(o[0] - g[2], g[0] - o[2], 0.0)
+        dy = max(o[1] - g[3], g[1] - o[3], 0.0)
+        if dx > 5 or dy > 5:
+            continue
+        d = math.hypot(dx, dy)
+        best = d if best is None else min(best, d)
+    return None if best is None else round(best, 3)
 
 
 def main(run, plan_path, out):
@@ -113,7 +130,11 @@ def main(run, plan_path, out):
             rows.append(row)
             continue
         put(cap, pose0, -1)
+        if K.RUN2H:
+            fit = X.Fit(c, {r: v for r, v in poses.items() if r != cap},
+                        [pose0[0] - 6, pose0[1] - 6, pose0[0] + 6, pose0[1] + 6])
         found = None
+        why = {}
         for dd, i, j in offs:
             pose = (round(pose0[0] + i * STEP_MM, 4), round(pose0[1] + j * STEP_MM, 4), pose0[2], pose0[3])
             b = rail(cap, ic, pose)
@@ -121,7 +142,15 @@ def main(run, plan_path, out):
                 continue
             cr = q.world_rect(pose, 0.0)
             if cr[0] < R[0] or cr[1] < R[1] or cr[2] > R[2] or cr[3] > R[3]:
+                why['outside its function rectangle'] = why.get('outside its function rectangle', 0) + 1
                 continue
+            if K.RUN2H:
+                w = fit.why(cap, pose)
+                if w:
+                    why[w] = why.get(w, 0) + 1
+                    continue
+                found = (dd, pose, b)
+                break
             if any(lc.hit(z, cr) for z in stops):
                 continue
             if not free(face, q.world_rect(pose, K.GROW)):
@@ -132,6 +161,12 @@ def main(run, plan_path, out):
             break
         if found is None:
             put(cap, pose0, 1)
+            if K.RUN2H:
+                row.update(moved=False, reason=(f'no pose within {MAX_MOVE_MM} mm on its face and angle inside {fn} {face} with the rail '
+                                                f'pad within {TARGET_MM} mm passes the exact test (exact_fit.py)'),
+                           refused_poses_by_reason=dict(sorted(why.items())))
+                rows.append(row)
+                continue
             row.update(moved=False, reason=(f'no pose within {MAX_MOVE_MM} mm on its face inside {fn} {face} clear of every '
                                             f'courtyard, reservation and K connector keep-out brings the rail pad within {TARGET_MM} mm'))
             rows.append(row)
@@ -141,6 +176,8 @@ def main(run, plan_path, out):
         poses[cap] = pose
         P['poses'][cap] = board(pose)
         moved.append(cap)
+        if K.RUN2H:
+            row['smallest_courtyard_gap_after_mm'] = _gap(m, poses, cap, face, q.world_rect(pose, 0.0))
         row.update(moved=True, moved_mm=dd, after_mm=round(b[0], 3), pose_after_board=board(pose))
         rows.append(row)
     P['bypass_nudges_ds265'] = moved
@@ -148,7 +185,8 @@ def main(run, plan_path, out):
     for f in ('plan-draft.json', 'meta.json', 'hand-moves.json', 'tail-zone-move.json'):
         if (run / f).exists():
             shutil.copy(run / f, out / f)
-    rec = {'decision': 'DS-265 (1)', 'rule': __doc__.split('Usage')[0].strip(), 'limit_mm': LIMIT_MM, 'band_mm': BAND_MM,
+    rec = {'decision': 'DS-265 (1)' + (', DS-266' if K.RUN2H else ''), 'rule': __doc__.split('Usage')[0].strip() + (
+        ' Under DS-266 (run 2h) the clearance test is exact_fit.py: ' + X.__doc__.split(':', 1)[1].strip() if K.RUN2H else ''), 'limit_mm': LIMIT_MM, 'band_mm': BAND_MM,
            'target_mm': TARGET_MM, 'max_move_mm': MAX_MOVE_MM, 'step_mm': STEP_MM, 'nudges': rows,
            'note': 'distances here are from the placer geometry; the extracted board figures are in result-run2g.json'}
     (out / 'bypass-nudge.json').write_text(json.dumps(rec, indent=1) + '\n')

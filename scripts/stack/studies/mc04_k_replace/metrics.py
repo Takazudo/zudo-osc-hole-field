@@ -325,7 +325,8 @@ def main(before_p, after_p, plan_p, meta_p, out_p):
                                 'hits': ih, 'pass': not ih}
     # R5: geometric outside-area count (courtyard wholly inside the rectangle of its own function and face)
     rects = {(a['function'], a['face']): a.get('rect') for a in plan['functions']}
-    fixed = {r for r, h in plan.get('how', {}).items() if h.startswith('fixed')}
+    # DS-266 (run 2h): hand-placed parts count (DS-264 (2)); only locked parts are left out
+    fixed = {r for r, h in plan.get('how', {}).items() if (h.startswith('fixed (locked)') if K.RUN2H else h.startswith('fixed'))}
     geo = {'ics_outside': [], 'parts_outside': [], 'over_5mm': 0, 'face_kept_no_area': [], 'no_area_function': []}
     for r, (bb, pads, back) in W.items():
         bk = meta['block_of'].get(r)
@@ -350,7 +351,8 @@ def main(before_p, after_p, plan_p, meta_p, out_p):
                                      'ic_depth_outside_mm': geo.get('ic_depth', {}),
                                      'face_kept_parts_without_area': len(geo['face_kept_no_area']),
                                      'parts_of_functions_without_area': len(geo['no_area_function']),
-                                     'rule': 'courtyard (no clearance) wholly inside the plan rectangle of its own function on its own face; locked parts left out'}
+                                     'rule': 'courtyard (no clearance) wholly inside the plan rectangle of its own function on its own face; locked parts left out'
+                                             + ('; hand-placed parts counted (DS-264 (2))' if K.RUN2H else '')}
     # R5 / finding 6: nets with pads on both faces, before and after
     def two_face(fps):
         faces = defaultdict(set)

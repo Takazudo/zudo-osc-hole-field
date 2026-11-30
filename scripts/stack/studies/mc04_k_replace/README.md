@@ -453,3 +453,55 @@ are unchanged.
   - `link-resite-run2e.json` is regenerated with the corrected PE-J67 text; only that status string changes.
   - Run 2e is recorded as history in `result-run2g.json` (`run2e_history`), and its U6101 defect is named there.
 - **Not run:** routing, ERC, physical fit and JL re-placement. This is an unvalidated draft, and #318 stays HOLD.
+
+## Run 2h (DS-266): every acceptance item holds with M1 at 629 of 629, and run 2h replaces run 2g as the K candidate
+
+- **Exact, face-aware clearance test** (`exact_fit.py`, used by `tail_zone_fix.py` and `bypass_nudge.py` under
+  `KR_RUN2H` only; earlier runs keep their code path):
+  - A rear part is tested against the K connector bodies, tail zones and latch margins. A front part is tested
+    against the slots.
+  - Courtyards are tested as exact rectangles, needing a gap of at least 0.35 mm, in place of the outward-rounded
+    0.1 mm cells.
+  - Reservations, the outline, the cut-out, through-hole pads on the other face and the hand-placed through-hole
+    courtyard (DS-264 (2)) are tested as before, on exact rectangles.
+- **C1607 (DS-254) stays clear.** It is now at board (121.55, 264.55, 180), 0.2 mm from its run 2g pose, and the
+  exact test after the move reads "clear". The -12 V pins of U1602 and U1604 are 4.93 mm and 4.86 mm away.
+- **All nine bypass pairs are nudged** (`bypass-nudge-run2h.json`). Each now reaches 2.978 mm, keeps its face and
+  angle, stays inside its function rectangle and has no overlap:
+
+  | Pair | Before | Moved by | Smallest courtyard gap after |
+  | --- | --- | --- | --- |
+  | C4123/U4106 | 3.018 mm | 0.04 mm | 0.39 mm |
+  | C4127/U4108 | 3.018 mm | 0.04 mm | 0.39 mm |
+  | C4223/U4206 | 3.038 mm | 0.06 mm | 0.41 mm |
+  | C4227/U4208 | 3.118 mm | 0.14 mm | 0.39 mm |
+  | C4327/U4308 | 3.038 mm | 0.06 mm | 0.41 mm |
+  | C4423/U4406 | 3.038 mm | 0.06 mm | 0.41 mm |
+  | C4427/U4408 | 3.038 mm | 0.06 mm | 0.41 mm |
+  | C4523/U4506 | 3.118 mm | 0.14 mm | 0.39 mm |
+  | C4527/U4508 | 3.038 mm | 0.06 mm | 0.41 mm |
+
+- **Acceptance** (`result_run2h.py`, `result-run2h.json`):
+  - C1 to C5 pass, and the lock is byte-equal.
+  - U6101 is inside N1 rear, and C6110 is 2.46 mm from the U6101 supply pad.
+  - No IC is outside its area. The one edge overlap is U7305, at 0 mm.
+  - M1 is 629 of 629 and M2 is 702.
+  - There are 9 same-face spills, and the ratsnest is 74,501.3 mm.
+  - C8 is 28.28 mm, and there are no K-side link failures.
+  - Fill is F 0.965 and B 0.932. E1 front is 1.016, and no function falls below 1.00.
+  - The two runs are byte-identical, 97 of 97 files (`reproducibility-run2h.json`).
+  - The board is `bulk-manifest-run2h.json`, sha256 c12c1616.
+  - The earlier runs still reproduce with the DS-266 code: run 2g gives 97 of 97 files and run 2e 90 of 90, each
+    byte-identical to its earlier output.
+- **Metrics:** `metrics.py` under `KR_RUN2H` leaves only locked parts out of the outside-area count, so hand-placed
+  parts now count. The count is 37 parts, none of them ICs, the same as the reviewer's count.
+- **Record corrections (DS-266, finding D):**
+  - The run 2h plan labels U6101 "fixed by hand (DS-264)".
+  - `u6101-run2g.json` gives the search rectangle (the run 2f N1 rear) and notes the run 2g N1 rear,
+    [100, 10, 137.8, 96].
+  - `result-run2e.json` names U6101 in `ics_outside_their_area`, and words U219 as the retired DS-246 hand pose.
+  - `result-run2g.json` states the true reason for its six un-nudged pairs, a tool limit rather than geometry.
+  - `bulk-manifest-run2g.json` is added.
+- **Outputs:** the pictures are in `pictures/run2h/`, and the area plan is `area-plan-run2h-r3.json`. The link check
+  is `link-check-run2h-ds249.json`: 38 of 62 links fail, none on the K side.
+- **Not run:** routing, ERC, physical fit and JL re-placement. This is an unvalidated draft, and #318 stays HOLD.

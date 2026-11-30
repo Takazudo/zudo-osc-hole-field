@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import k_rows as K  # noqa: E402
 import link_check_2c as lc  # noqa: E402
 import link_check_ds249 as l9  # noqa: E402
+import exact_fit as X  # noqa: E402
 
 REF = 'C1607'
 LINK = 'P-K-P-L07'
@@ -84,6 +85,9 @@ def main(run, out):
     put(REF, pose0, -1)
     best = None
     cx, cy = tgt[2]
+    if K.RUN2H:
+        fit = X.Fit(c, {r: v for r, v in poses.items() if r != REF},
+                    [cx - WINDOW_MM - 5, cy - WINDOW_MM - 5, cx + WINDOW_MM + 5, cy + WINDOW_MM + 5])
     for ang in (0.0, 90.0, 180.0, 270.0):
         for x in np.arange(cx - WINDOW_MM, cx + WINDOW_MM, STEP_MM):
             for y in np.arange(cy - WINDOW_MM, cy + WINDOW_MM, STEP_MM):
@@ -93,6 +97,10 @@ def main(run, out):
                     continue
                 dd = math.dist(pads(REF, pose)[pn][1], tgt[2])
                 if best is not None and dd >= best[0]:
+                    continue
+                if K.RUN2H:
+                    if fit.why(REF, pose) is None:
+                        best = (dd, pose)
                     continue
                 if not free(face, q.world_rect(pose, K.GROW)):
                     continue
@@ -116,6 +124,10 @@ def main(run, out):
            'pose_after_board': P['poses'][REF], 'moved_mm': round(math.dist(pose0[:2], pose[:2]), 3),
            'target_pin': f'{tgt[0]} pin {tgt[1]}', 'decoupled_ic_recorded': None,
            'pin_distance_mm_before': before, 'pin_distance_mm_after': dists(pose),
+           **({'clearance_test': 'DS-266: exact_fit.py (exact rectangles; face-aware link keep-outs) and, as before, the courtyard '
+                                 'clear of every K connector body, tail zone and latch margin',
+               'check_after': X.Fit(c, {r: v for r, v in poses.items() if r != REF}, [pose[0] - 5, pose[1] - 5, pose[0] + 5, pose[1] + 5]).why(REF, pose) or 'clear'}
+              if K.RUN2H else {}),
            'decoupling_reading': 'C1607 pad on -12V to the -12V pin of each same-face OCTAVE_REF OPA4197; no decoupled IC is recorded for C1607, so M1 (3 mm) does not count it'}
     (out / 'tail-zone-move.json').write_text(json.dumps(rec, indent=1) + '\n')
     print(json.dumps(rec, indent=1))

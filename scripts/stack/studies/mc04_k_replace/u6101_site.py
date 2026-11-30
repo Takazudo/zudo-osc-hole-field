@@ -53,7 +53,9 @@ def main():
         raise SystemExit('STOP: no clear U6101 pose inside N1 rear')
     d, x, y, r = found
     rec = {'decision': 'DS-264 (1), (2)', 'ref': 'U6101', 'value': 'NOISE2 (DIP-8, through-hole)', 'pose': [x, y, 0.0, True],
-           'face': 'B', 'function_rect': N1_RECT, 'target': list(TARGET), 'distance_from_target_mm': d, 'grid_mm': STEP,
+           'face': 'B', 'search_rect': N1_RECT,
+           'search_rect_note': ('N1 rear of the run 2f area plan, which the search used; the run 2g area plan gives N1 rear '
+                                '[100, 10, 137.8, 96] (DS-266 record correction) and U6101 lies inside both'), 'target': list(TARGET), 'distance_from_target_mm': d, 'grid_mm': STEP,
            'courtyard_grown': [round(v, 3) for v in r], 'candidates_inside_rect_tested': tried,
            'rule': ('nearest pose to the target on a 0.5 mm grid, angle 0, rear; courtyard grown by 0.175 mm inside N1 rear and clear '
                     'of every reservation, locked part and fixing on both faces (run 2f setup without U6101); the courtyard is '

@@ -49,6 +49,8 @@ HAND_FIXED = {'U6101': (278.0, 24.5, 0.0, True)} if RUN2C else {}
 # DS-264 (1): run 2g re-sites U6101 inside N1's rear rectangle; the pose is the recorded result of u6101_site.py
 # (u6101-run2g.json). KR_U6101_SEARCH leaves U6101 out so that the site search sees the board without it.
 RUN2G = bool(os.environ.get('KR_RUN2G'))
+# DS-266: run 2h = run 2g with the record corrections (hand label) and the face-aware, exact-gap hand steps
+RUN2H = bool(os.environ.get('KR_RUN2H'))
 if RUN2G:
     if os.environ.get('KR_U6101_SEARCH'):
         HAND_FIXED.pop('U6101', None)
@@ -1404,7 +1406,8 @@ def run2(extract, outdir, plan_path):
     counts = Counter()
     for ref, pose in fixed.items():
         poses[ref] = pose
-        how[ref] = 'fixed (locked)' if ref not in HAND_FIXED else ('fixed by hand (DS-246)' if ref in HAND_LATE else 'fixed by hand (DS-245)')
+        how[ref] = 'fixed (locked)' if ref not in HAND_FIXED else ('fixed by hand (DS-246)' if ref in HAND_LATE else
+                                                                  'fixed by hand (DS-264)' if RUN2H and ref == 'U6101' else 'fixed by hand (DS-245)')
     bidx = {b['key']: i for i, b in enumerate(blocks)}
 
     def blocked(face, win, owner, sens, th):

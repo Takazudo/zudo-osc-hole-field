@@ -137,6 +137,10 @@ def main():
         'switch': 'KR_RUN2G=1 with KR_RUN2F and KR_RUN2E (k_rows.py reads u6101-run2g.json); the pipeline is run2g.sh, with bypass_nudge.py after tail_zone_fix.py',
         'bypass_nudge_ds265': {'rule': nudge['rule'], 'target_mm': nudge['target_mm'], 'max_move_mm': nudge['max_move_mm'], 'pairs': nudges},
         'm1_unmet_after_nudge': compromise,
+        'm1_unmet_reason_correction_ds266': ('the recorded reason for these six pairs is a tool limit, not geometry (run 2g re-check, '
+                                             'finding A): bypass_nudge.py tested the K connector keep-outs without regard to face and '
+                                             'used outward-rounded 0.1 mm cells; an exact, face-aware test (exact_fit.py, run 2h) finds '
+                                             'a legal pose for each at 0.06 to 0.14 mm'),
         'u6101': {'site': jl(HERE / 'u6101-run2g.json'), 'block': block, 'c6110_rail_to_supply': c6110},
         'hand_placements': {'U6101': 'DS-264 (1), inside N1 rear', 'U219': 'tool-placed; the DS-246 hand pose is retired (DS-264 (4))'},
         'acceptance': acc, 'failed': failed,
