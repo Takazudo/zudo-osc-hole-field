@@ -35,7 +35,9 @@ NEAR_EDGE = 5.0          # second search pass: just past the area edge, before a
 TH_GROW = 0.30           # a through-hole pad grown by 0.30 mm is an obstacle on the opposite face (H6)
 # run 2 input change: the cut-out grows to y 105 (step_ab.py, KR_RUN2); run 1 is unchanged without it
 RUN2B = bool(os.environ.get('KR_RUN2B'))
-RUN2C = bool(os.environ.get('KR_RUN2C'))
+# run 2d (DS-250): the run 2c method unchanged on the rotated PD20 cut-out (x 4 to 98, y 8 to 110.5) with link-resite-run2d.json
+RUN2D = bool(os.environ.get('KR_RUN2D'))
+RUN2C = bool(os.environ.get('KR_RUN2C')) or RUN2D
 RUN2 = bool(os.environ.get('KR_RUN2')) or RUN2B or RUN2C
 # run 2b (DS-244 adoption fixes): N1 and H1 move from the rear to the front as whole functions;
 # run 2c (DS-245): the whole functions to move come from the plan driver (run2c.py) in KR_MOVE
@@ -54,10 +56,16 @@ if RUN2C and os.environ.get('KR_HAND'):
 OVERLAP = bool(os.environ.get('KR_OVERLAP')) and RUN2C
 OVERLAP_MM = 1.5          # DS-245 (4), ASSUMED designer allowance
 OVERLAP_MAX = 15
+# DS-250 turned and flipped PD20 (pd20-rotate-study.json); J6/J7 at the zudo-pd P1 proposal, PROVISIONAL
+B20_2D = {'transform': 'X = 86 - y_B20, Y = x_B20 - 1.5 (quarter turn, B20 seen from its front; USB edge at the y-min wall)',
+          'source': 'zudo-pd b74a6292 and 2920bb1f (flush-base support, mount-envelope.json); pd20-rotate-study.json',
+          'B20_outline_panel': [1, -1.5, 96, 108.5], 'envelope_with_leg_bases_panel': [1, -2, 96, 108.5],
+          'usb_opening_panel': [60.494, -2.0], 'J6_origin_panel': [89.5, 94.5], 'J7_origin_panel': [89.5, 81.5]}
 BAND_SPEC = {}            # run 2c: ref -> [(side, lo, hi)] supply-pin sides only, sized to the IC's bypass parts
-CUT = (4.0, 8.0, 116.0, 105.0 if RUN2 else 98.0)
-OUTLINE = [(116, 8), (314, 8), (314, 246), (258, 246), (258, 292), (4, 292), (4, CUT[3]), (116, CUT[3])]
-RESITE = 'link-resite-run2.json' if RUN2 else 'link-resite.json'
+CUT = (4.0, 8.0, 98.0, 110.5) if RUN2D else (4.0, 8.0, 116.0, 105.0 if RUN2 else 98.0)
+_CX = 98 if RUN2D else 116
+OUTLINE = [(_CX, 8), (314, 8), (314, 246), (258, 246), (258, 292), (4, 292), (4, CUT[3]), (_CX, CUT[3])]
+RESITE = 'link-resite-run2d.json' if RUN2D else ('link-resite-run2.json' if RUN2 else 'link-resite.json')
 RAILS = ('+12V', '-12V', '+5V')
 GROUND = ('AGND',)
 OPA = ('OPA4196IDR', 'OPA4197IDR', 'OPA4197IPWR')
@@ -1847,7 +1855,7 @@ def run2(extract, outdir, plan_path):
         'status': 'CANDIDATE run 2 (DS-243): hand area plan, reserved IC cells with 3.0 mm decoupling bands, phases per '
                   'function, ICs by shared nets, no nearest-free fallback for ICs; unvalidated draft',
         'frame': 'panel mm (board = panel + (100, 50))',
-        'b20_to_panel': {'transform': 'X = x_B20 + 1, Y = 93 - y_B20 (B20 seen from its back, mirrored in y; USB edge at the left wall)',
+        'b20_to_panel': B20_2D if RUN2D else {'transform': 'X = x_B20 + 1, Y = 93 - y_B20 (B20 seen from its back, mirrored in y; USB edge at the left wall)',
                          'source': 'zudo-pd b74a6292 (B20 110 x 95 mm, y -10 to 85) and proposal 3c08a805 (flush bases, J6/J7 on the upper edge)',
                          'B20_outline_panel': [1, 8, 111, 103], 'envelope_with_leg_bases_panel': [0.5, 8, 111, 103],
                          'usb_opening_panel': [0.5, 67.49], 'J6_origin_panel': [97.0, 96.5], 'J7_origin_panel': [84.0, 96.5]},

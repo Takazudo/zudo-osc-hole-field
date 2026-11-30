@@ -161,7 +161,8 @@ def main(outdir):
     od.mkdir(parents=True, exist_ok=True)
     log = {'rounds': [], 'face_moves': [], 'edits': [], 'channels_narrowed': []}
     moves = []
-    base_layout = json.loads((HERE / 'area-plan-run2-layout.json').read_text())
+    # run 2d (KR_RUN2D, DS-250): the same hand layout with the four bands that border the cut-out re-cut to it
+    base_layout = json.loads((HERE / ('area-plan-run2d-layout.json' if os.environ.get('KR_RUN2D') else 'area-plan-run2-layout.json')).read_text())
 
     def fill_of(mv, tag):
         """Usable fill per face as in the run 2b STOP: need with bands plus 5 % over the usable free area of the

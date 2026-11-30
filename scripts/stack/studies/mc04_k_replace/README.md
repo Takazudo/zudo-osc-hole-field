@@ -143,3 +143,45 @@ were artefacts. The earlier `link_check_2c.py` has the same error.
 
 Still 40 of 62 links fail. L07's K tail zone now shows reaching the cut-out, so three links fail that check:
 L03, L05 and L07. The front tail zone fails on 26 links and the front latch margin on 8.
+
+## Run 2d: K re-placed around the rotated PD20 cut-out with no STOP, but a VCO core sits 2.3 mm from the cut-out
+
+The setting `KR_RUN2D=1` (in `k_rows.py` and `run2c.py`) applies the run 2c method unchanged to the DS-250 cut-out
+(x 4–98, y 8–110.5). Without the setting, run 2c reproduces byte for byte: `poses.json`, `plan-draft.json` and
+`meta.json` all match. The results are in [`result-run2d.json`](result-run2d.json). The bulk files are in
+`.circuit-cache/mc04-k-replace/run2d/`, listed in `bulk-manifest-run2d.json`. These are unvalidated drafts. Physical
+fit is NOT RUN.
+
+- **Inputs** (`step_2d.py`, which writes `link-resite-run2d.json`):
+  - **Link re-sites (DS-248 step 4).** Six JL links are hand re-sited, each with an FH12-N40 connector, a 50 mm C26618
+    cable, tails offset 0 and a loop of at least 2.0 mm. L03 gets the cable that matches its connector. L04 shifts
+    5.0 mm along its long axis. The JL connectors of L05 to L08 move between 17.5 and 49.5 mm. Those moves are proposals
+    only; no JL file is written.
+  - **Power entry.** H7-Y is released. PE-J67 is reserved PROVISIONALLY at [98.3, 78, 108.3, 98], facing the P1
+    terminals.
+  - **K-SUP-1.** It moves from (25.5, 107.5) to (15.5, 113.0). No K fixing is reserved for PD20.
+- **Re-plan.** Only the four bands that border the cut-out change (`area-plan-run2d-layout.json`):
+  - F-upper and B-upper now start at x 98.5.
+  - F-row1-left and B-row1-left now start at y 111.
+  - The strip x 98.5–116.5, y 98.5–111 belongs to no band.
+- **Placement result.**
+  - **Placement and edges:**
+    - 3669 of 3669 parts are placed, with no courtyard overlap.
+    - No IC lies outside its area. Two ICs cross their edge: U216 by 1.26 mm and U7105 by 0.56 mm.
+  - **Driver and targets:**
+    - The face move this time is H1, not M5B. The round 3 overlap pass completed without the U219 and U218 hand placements.
+    - M1 is met on 618 of 629 pairs. M2 is met on 697 of 988 pads.
+    - 7 passives spilled. 3 far-feedback parts were hand-moved under DS-247.
+  - **Native checks:**
+    - Native DRC shows silk and text findings only.
+    - Parity passes: 12598 pads, no differences.
+- **Link check** (DS-249 rules, `link-check-run2d-ds249.json`). No K-side failures remain:
+  - no K tail zone reaches the cut-out;
+  - no cable mismatch.
+
+  40 of 62 links still fail, all on the front boards (JL 10, JR 7, P 14), on the nets (7) and on the P loop (7). The
+  JL failures on the re-sited links are SMD parts under the proposed sites, which the JL re-placement moves (DS-248 (b)).
+- **Cables over PD20.** L03, L05 and L07 pass over B20's front face but not over P r3. The cable plane is at −13.6, at
+  least 18.0 mm above the highest B20 part.
+- **PD20 goal missed.** U101 (AS3340D, in H1 on the front) stands 2.28 mm from the cut-out, against the 15 mm DS-97
+  goal; run 2c reached 25.66 mm. The extended F-upper band puts H1 against the cut-out.
