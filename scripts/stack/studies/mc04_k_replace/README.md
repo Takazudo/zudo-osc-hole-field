@@ -207,3 +207,43 @@ fit is NOT RUN.
 - **Cables over PD20.** L03, L05 and L07 pass over B20's front face but not over P r3. The cable plane is at −13.6, at
   least 18.0 mm above the highest B20 part.
 - **First pass PD20 figure, corrected.** The first-pass report called U101 an AS3340D. It is a REF5050AIDR in H1.
+### Run 2d third pass: M4A gets its room; the N1 reorder STOPs under the unchanged method and is not kept
+
+Two changes were authorised after the second pass: N1 against the cut-out in B-upper, and enough room for M4A on the
+front.
+
+- **M4A front room (kept).** The F-upper column weights change from H1 1.3 / M4A 0.85 to H1 1.13 / M4A 1.25. H2 and
+  the column weight are unchanged. M4A F is now 54.3 × 19.7 mm at 1.172 of its measured need, against the DS-245
+  need plus 5 %. H1 F has 1.174. E1 stays against the cut-out and the column keeps its x position.
+- **N1 against the cut-out (STOP, not kept).** With every other rule unchanged, the reorder lowers the rear fill
+  before moves from 0.9803 to 0.9786. The face-move rule takes the move that lowers the higher face fill most, so it
+  prefers M5A (higher face 0.9419) to H1 (0.9433). With H1 left on the rear, the driver STOPs after round 3 and the
+  edge-overlap pass. U118 (H1 B), U219 (H2 B) and U2207 (F2 F, short 397.8 mm²) have no room. The F-upper re-weight
+  alone keeps the H1 move. `stop-run2d-third.json` records the STOP and the selection test. B-upper stays as in the
+  second pass.
+- **Probe (not adopted).** The N1 reorder plus the re-weight, with the face move fixed to H1 through
+  `KR_PROBE_MOVES`, completes without STOP. Fixing the move is outside the run 2c method. Its layout is
+  `area-plan-run2d-probe-n1-layout.json`, its result is `result-run2d-probe-n1.json` and its pictures are in
+  `pictures/run2d/probe-n1/`. The probe settings are off by default and leave the driver path unchanged when unset (by
+  inspection; run 2c was not re-run for this).
+
+| Figure | First pass | Second pass | Third pass | Probe (not adopted) |
+|---|---|---|---|---|
+| PD20 nearest DS-97 package | U101 2.28 mm | U8201 12.28 mm | U8201 12.28 mm | U2101 21.78 mm |
+| PD20 nearest protected-net pad | R8221 43.91 mm | R8221 43.91 mm | R8221 43.91 mm | U8208 51.57 mm |
+| M4A F free over need | — | 0.74 | 1.172 | 1.172 |
+| Placed / overlaps / outside area | 3669 / 0 / 0 | 3669 / 0 / 0 | 3669 / 0 / 0 | 3669 / 0 / 0 |
+| ICs over edge | U216 1.26, U7105 0.56 | U7105 0.56 | U7105 0.56 | U7105 0.56 |
+| M1 met (of 629) | 618 | 618 | 618 | 619 |
+| M2 met (of 988) | 697 | 681 | 686 | 681 |
+| Spilled passives | 7 | 14 | 8 | 7 |
+| Ratsnest signals, mm | 70608.5 | 73538.6 | 73444.5 | 74850.7 |
+| AGND / +12V / −12V / +5V, mm | 7638.1 / 3785.4 / 3033.4 / 3356.4 | 7621.9 / 3762.5 / 3047.1 / 3311.2 | 7611.1 / 3767.1 / 3031.8 / 3315.7 | 7590.1 / 3746.0 / 3035.6 / 3342.7 |
+| Channels narrowed / pairs under 3 mm | 5 / 54 | 4 / 48 | 4 / 48 | 4 / 48 |
+| DRC silk edge clearance (other findings unchanged) | 26 | 28 | 29 | 28 |
+| Parity | pass, 12598 pads | pass | pass | pass |
+| Link check failing | 40 / 62 | 40 / 62 | 40 / 62 | 40 / 62 |
+
+In every column, the hand moves are R2395, R2393 and RB2117. The only K-side link failure is C1607 in
+P-K-P-L07's K tail zone. Cables L03, L05 and L07 cross B20 with at least 18.0 mm clearance and none crosses P r3.
+In the third pass, U8201 is still the only DS-97 package within 20 mm of the cut-out.

@@ -33,8 +33,8 @@
       ],
       "weight": 1.08,
       "weights": {
-       "H1": 1.3,
-       "M4A": 0.85
+       "H1": 1.13,
+       "M4A": 1.25
       }
      },
      "E3"
@@ -400,12 +400,73 @@
     ],
     "weight": 1.08,
     "weights": {
+     "H1": 1.13,
+     "M4A": 1.25
+    }
+   },
+   "E3"
+  ],
+  "why": "E1 has no DS-97 package on the front face (its REF5050, U4101, is on the rear), and its front rectangle is wider than the 15 mm PD20 goal, so it takes the cut-out edge; H1 (U101 REF5050, U115 LF398) and the M4A/H2 column move inboard past it. M4A F and H2 F also carry no DS-97 package but share the column with H1, which does. E3 F carries U4301 (REF5050). Coordinator instruction after run 2d first pass (U101 at 2.28 mm).",
+  "second_pass": [
+   "E1",
+   {
+    "split": "y",
+    "functions": [
+     "H1",
+     "M4A",
+     "H2"
+    ],
+    "weight": 1.08,
+    "weights": {
      "H1": 1.3,
      "M4A": 0.85
     }
    },
    "E3"
   ],
-  "why": "E1 has no DS-97 package on the front face (its REF5050, U4101, is on the rear), and its front rectangle is wider than the 15 mm PD20 goal, so it takes the cut-out edge; H1 (U101 REF5050, U115 LF398) and the M4A/H2 column move inboard past it. M4A F and H2 F also carry no DS-97 package but share the column with H1, which does. E3 F carries U4301 (REF5050). Coordinator instruction after run 2d first pass (U101 at 2.28 mm)."
+  "third_pass_why": "Coordinator instruction after the second pass: M4A F had 0.74 of its measured need (six diodes spilled). The column weights are re-set from H1 1.3 / M4A 0.85 to H1 1.13 / M4A 1.25 (H2 and the column weight unchanged) so M4A F gets at least its measured need plus 5 % (DS-245); a trial area plan on the second-pass round-3 layout gave M4A 1.17 and H1 1.17. E1 stays against the cut-out and the column keeps its x position, so the front 15 mm result is not touched."
+ },
+ "run2d_b_upper_order": {
+  "second_pass": [
+   {
+    "split": "y",
+    "functions": [
+     "H1",
+     "H2",
+     "M5B"
+    ]
+   },
+   "E1",
+   "N1",
+   "M4A"
+  ],
+  "why": "N1 has no DS-97 package on the rear face, so it takes the cut-out edge; the H2/M5B column (U201 REF5050 in H2, U8201 REF5050 in M5B, 12.28 mm in the second pass) moves inboard past it. Only N1 moves; the rest keep their order and weights. Coordinator instruction after the second pass.",
+  "tried_third_pass": [
+   "N1",
+   {
+    "split": "y",
+    "functions": [
+     "H1",
+     "H2",
+     "M5B"
+    ]
+   },
+   "E1",
+   "M4A"
+  ],
+  "now": [
+   {
+    "split": "y",
+    "functions": [
+     "H1",
+     "H2",
+     "M5B"
+    ]
+   },
+   "E1",
+   "N1",
+   "M4A"
+  ],
+  "why_not_kept": "Under the unchanged run 2c method the N1 reorder lowers the rear fill before moves from 0.9803 to 0.9786; the face-move rule then prefers M5A (higher face fill 0.9419) over H1 (0.9433), and with H1 left on the rear the driver STOPs after round 3 and the edge-overlap pass: U118 (H1 B), U219 (H2 B) and U2207 (F2 F, shortfall 397.8 mm2) without room. The F-upper re-weight alone does not change the move (H1 0.9434 against M5A 0.9436). So the B-upper order stays as in the second pass. A probe with the N1 reorder and the face move fixed to H1 (KR_PROBE_MOVES, not the method) completes: see area-plan-run2d-probe-n1-layout.json and result-run2d.json probe_n1_h1."
  }
 }

@@ -9,7 +9,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 sys.path.insert(0, str(HERE))
-C = ROOT / '.circuit-cache/mc04-k-replace/run2d'
+import os
+PROBE = bool(os.environ.get('R2D_PROBE'))   # the not-adopted probe: N1 against the cut-out, H1 face move fixed (KR_PROBE_MOVES)
+C = ROOT / ('.circuit-cache/mc04-k-replace/probe-b' if PROBE else '.circuit-cache/mc04-k-replace/run2d')
+PIC = 'pictures/run2d/probe-n1' if PROBE else 'pictures/run2d'
+LINK = C / 'link-check-ds249.json' if PROBE else HERE / 'link-check-run2d-ds249.json'
+OUT = 'result-run2d-probe-n1.json' if PROBE else 'result-run2d.json'
 S = 'scripts/stack/studies/mc04_k_replace'
 FIRST_PASS_COMMIT = '01652575'   # the first run 2d (F-upper column H1/M4A/H2 against the cut-out)
 FIRST_PASS_KEYS = ('placed', 'courtyard_overlaps', 'ics_outside_their_area', 'ics_over_their_edge_ds245_4', 'M1', 'M2', 'spilled_passives',
@@ -34,15 +39,38 @@ def pairs_under(rects, lim=3.0):
     return out
 
 
-def first_pass():
+PASSES = (('first_pass', '01652575', 'H1/M4A/H2 column at x 98.5 against the cut-out, then E1, then E3; B-upper H1/H2/M5B column against the cut-out',
+           f'{S}/pictures/run2d/first-pass/'),
+          ('second_pass', 'd868e147', 'F-upper E1 against the cut-out, then the H1/M4A/H2 column (weights H1 1.3, M4A 0.85), then E3; '
+           'B-upper unchanged', f'{S}/pictures/run2d/second-pass/'))
+
+
+def earlier_pass(key, commit, order, pictures):
     import subprocess
-    txt = subprocess.run(['git', 'show', f'{FIRST_PASS_COMMIT}:{S}/result-run2d.json'], cwd=ROOT, check=True, capture_output=True, text=True).stdout
+    txt = subprocess.run(['git', 'show', f'{commit}:{S}/result-run2d.json'], cwd=ROOT, check=True, capture_output=True, text=True).stdout
     old = json.loads(txt)
-    return {'commit': FIRST_PASS_COMMIT, 'f_upper_order': 'H1/M4A/H2 column at x 98.5 against the cut-out, then E1, then E3',
-            'pictures': f'{S}/pictures/run2d/first-pass/'} | {k: old[k] for k in FIRST_PASS_KEYS}
+    return {'commit': commit, 'order': order, 'pictures': pictures} | {k: old[k] for k in FIRST_PASS_KEYS}
 
 
-def compare(fp, res):
+def ds97_near(lim=20.0):
+    import os
+    os.environ.setdefault('KR_RUN2D', '1')
+    import k_rows as K
+    import metrics as M
+    from shapely.geometry import box
+    cut = box(*K.CUT)
+    a = jl(C / 'fixed/board/k-after.json')
+    rows = []
+    for f in a['footprints']:
+        if f['value'] in K.DS97:
+            bb, _ = M.world(f)
+            d = box(*bb).distance(cut)
+            if d < lim:
+                rows.append({'ref': f['ref'], 'value': f['value'], 'face': 'B' if f['back'] else 'F', 'distance_mm': round(d, 2)})
+    return sorted(rows, key=lambda r: r['distance_mm'])
+
+
+def compare(fp, res):  # fp: {pass key: earlier result}
     def pd(r):
         return {'nearest_ds97_package': r['pd20'].get('nearest_ds97_package'), 'nearest_protected_net_pad': r['pd20'].get('nearest_protected_net_pad')}
     def row(r):
@@ -54,14 +82,14 @@ def compare(fp, res):
                 'unconnected_items': r['drc_native']['unconnected_items'], 'schematic_parity_items': r['drc_native']['schematic_parity_items'],
                 'link_check': r['link_check_ds249'], 'cables_over_pd20': r['cables_over_pd20'].get('summary', r['cables_over_pd20']) if isinstance(r['cables_over_pd20'], dict) else r['cables_over_pd20'],
                 'pd20': pd(r)}
-    return {'first_pass': row(fp), 'now': row(res)}
+    return {k: row(v) for k, v in fp.items()} | {'third_pass': row(res)}
 
 
 def main():
     log = jl(C / 'run2c-log.json')
     rs = jl(HERE / 'link-resite-run2d.json')
     study = jl(HERE / 'pd20-rotate-study.json')
-    lk = jl(HERE / 'link-check-run2d-ds249.json')
+    lk = jl(LINK)
     out = {}
     for tag in ('final', 'fixed'):
         s = jl(C / tag / 'summary.json')
@@ -116,13 +144,13 @@ def main():
                      'clearance_mm': round(zc - hi[1], 2), 'b20_parts_under': sorted({t[0] for t in tops if t[0].startswith('B20 ') and 'front face' not in t[0]}), 'against_7_8_mm_gap': '7.8 mm is JL rear to P\'s tallest back part; the cable plane takes 2.0 mm of it',
                      'over_board_p': path.intersects(p_rect), 'slot_outside_cut_out': True})
     for tag in ('final', 'fixed'):
-        for src, dst in ((C / tag / 'board/k-candidate-front.png', f'pictures/run2d/{tag}-k-candidate-front.png'),
-                         (C / tag / 'board/k-candidate-rear.png', f'pictures/run2d/{tag}-k-candidate-rear.png')):
+        for src, dst in ((C / tag / 'board/k-candidate-front.png', f'{PIC}/{tag}-k-candidate-front.png'),
+                         (C / tag / 'board/k-candidate-rear.png', f'{PIC}/{tag}-k-candidate-rear.png')):
             (HERE / dst).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(src, HERE / dst)
     for fc in ('F', 'B'):
-        shutil.copy(C / f'plan-r3.{fc}.png', HERE / f'pictures/run2d/plan-r3.{fc}.png')
-    shutil.copy(C / 'area-plan-r3.json', HERE / 'area-plan-run2d-r3.json')
+        shutil.copy(C / f'plan-r3.{fc}.png', HERE / f'{PIC}/plan-r3.{fc}.png')
+    shutil.copy(C / 'area-plan-r3.json', HERE / ('area-plan-run2d-probe-n1-r3.json' if PROBE else 'area-plan-run2d-r3.json'))
     hm = jl(C / 'fixed/hand-moves.json')
     sf, mf, pf = f['s'], f['m'], f['p']
     res = {
@@ -169,22 +197,41 @@ def main():
         'cables_over_pd20': over,
         'link_check_ds249': lk['summary'],
         'final_before_hand_moves': {'M1': out['final']['m']['C6']['M1'].get('met'), 'M2_met': out['final']['m']['C6']['M2']['met']},
-        'pictures': [f'{S}/pictures/run2d/fixed-k-candidate-front.png', f'{S}/pictures/run2d/fixed-k-candidate-rear.png',
-                     f'{S}/pictures/run2d/plan-r3.F.png', f'{S}/pictures/run2d/plan-r3.B.png'],
+        'pictures': [f'{S}/{PIC}/fixed-k-candidate-front.png', f'{S}/{PIC}/fixed-k-candidate-rear.png',
+                     f'{S}/{PIC}/plan-r3.F.png', f'{S}/{PIC}/plan-r3.B.png'],
         'durable_copies': '/mnt/project-files/osc-k-replace/run2d/',
         'not_run': ['routing', 'ERC', 'connected-copper evidence', 'physical fit', 'JL re-placement for the proposed JL connector sites'],
         'assumed': '5 %, 0.95, 1.5 mm, 15, 10 mm tail zone, 2.0 mm loop, 1.0 mm spacing, the 10 x 20 mm power-entry reserve and the cable plane 2.0 mm under JL are ASSUMED',
     }
     res['f_upper_order'] = jl(HERE / 'area-plan-run2d-layout.json')['run2d_f_upper_order']
-    res['pd20_goal'] = ('front met: no front DS-97 package within 20 mm of the cut-out after the F-upper reorder; rear missed: U8201 '
-                        '(REF5050AIDR, M5B rear) at 12.28 mm, also 12.28 mm in the first pass where U101 hid it; B-upper still has H2/M5B against '
-                        'the cut-out, N1 (no rear DS-97, 17.6 mm wide) could take that place but that reorder was not authorised; nearest '
-                        'protected-net pad R8221 at 43.91 mm meets the goal')
-    res['first_pass'] = first_pass()
-    res['against_first_pass'] = compare(res['first_pass'], res)
-    (HERE / 'result-run2d.json').write_text(json.dumps(res, indent=1) + '\n')
+    lay = jl(HERE / 'area-plan-run2d-layout.json')
+    res['b_upper_order'] = lay['run2d_b_upper_order']
+    res['ds97_within_20mm_of_cut_out'] = ds97_near()
+    pd = mf['PD20']
+    res['pd20_goal'] = {'goal_mm': pd['goal_mm'], 'every_ds97_package_meets_goal': pd['nearest_ds97_package']['distance_mm'] >= pd['goal_mm'],
+                        'every_protected_net_pad_meets_goal': pd['nearest_protected_net_pad']['distance_mm'] >= pd['goal_mm']}
+    m4a = [f for f in jl(C / 'area-plan-r3.json')['functions'] if f['function'] == 'M4A' and f['face'] == 'F'][0]
+    res['m4a_front_area'] = {k: m4a[k] for k in ('rect', 'need_mm2', 'free_mm2', 'free_over_need', 'short_side_mm')} | {
+        'ds245_need_plus_5pct_met': m4a['free_over_need'] >= 1.05}
+    if PROBE:
+        res['status'] = ('PROBE, not adopted: run 2d with N1 against the cut-out in B-upper and the face move fixed to H1 (KR_PROBE_MOVES, '
+                         'outside the run 2c method); unvalidated draft; #318 stays HOLD; physical fit NOT RUN')
+        res['inputs']['layout'] = f'{S}/area-plan-run2d-probe-n1-layout.json'
+        res['durable_copies'] = '/mnt/project-files/osc-k-replace/run2d/probe-n1/'
+        (HERE / OUT).write_text(json.dumps(res, indent=1) + '\n')
+        print(json.dumps(compare({}, res), indent=1, default=str)[:3000])
+        return
+    for key, *rest in PASSES:
+        res[key] = earlier_pass(key, *rest)
+    res['third_pass_stop'] = jl(HERE / 'stop-run2d-third.json')
+    probe = jl(HERE / 'result-run2d-probe-n1.json')
+    res['probe_n1_h1'] = {'status': probe['status'], 'file': f'{S}/result-run2d-probe-n1.json', 'figures': compare({}, probe)['third_pass'],
+                          'ds97_within_20mm_of_cut_out': probe['ds97_within_20mm_of_cut_out'], 'pd20_goal': probe['pd20_goal'],
+                          'm4a_front_area': probe['m4a_front_area']}
+    res['against_earlier_passes'] = compare({k: res[k] for k, *_ in PASSES}, res)
+    (HERE / OUT).write_text(json.dumps(res, indent=1) + '\n')
     print(json.dumps({k: res[k] for k in ('placed', 'courtyard_overlaps', 'ics_outside_their_area', 'ics_over_their_edge_ds245_4', 'M1', 'M2', 'spilled_passives', 'drc_native', 'cables_over_pd20')}, indent=1, default=str)[:6000])
-    print(json.dumps(res['against_first_pass'], indent=1, default=str)[:8000])
+    print(json.dumps(res['against_earlier_passes'], indent=1, default=str)[:8000])
     print(json.dumps(res['channels'])[:1500]); print(json.dumps(res['ratsnest_per_rail'])); print(json.dumps(res['checks']['C4_parity']))
 
 
