@@ -1,8 +1,9 @@
 {
- "status": "CANDIDATE run 2c, unvalidated draft; not adopted; #318 stays HOLD",
+ "status": "CANDIDATE run 2c (replaces run 2 as the K candidate under DS-247), unvalidated draft; not adopted; #318 stays HOLD",
  "decisions": [
   "DS-245",
-  "DS-246"
+  "DS-246",
+  "DS-247"
  ],
  "stop": null,
  "history": {
@@ -32,7 +33,8 @@
     0.0
    ],
    "decision": "DS-246",
-   "note": "first-fit slot inside H2 (scan by row) with the whole IC cell free"
+   "note": "first-fit slot inside H2 (scan by row) with the whole IC cell free",
+   "method": "scripted first-fit inside H2 (h2_hand.py: scan H2 by row, first slot with the whole IC cell free and clear of earlier hand cells by 0.6/0.5 mm), pose then fixed as KR_HAND"
   },
   {
    "ref": "U218",
@@ -44,7 +46,8 @@
     0.0
    ],
    "decision": "DS-246",
-   "note": "H2 own IC, shifted by hand inside H2 when the pass stopped on it after U219; first-fit slot clear of U219 cell by 0.6/0.5 mm"
+   "note": "H2 own IC, shifted by hand inside H2 when the pass stopped on it after U219; first-fit slot clear of U219 cell by 0.6/0.5 mm",
+   "method": "scripted first-fit inside H2 (h2_hand.py: scan H2 by row, first slot with the whole IC cell free and clear of earlier hand cells by 0.6/0.5 mm), pose then fixed as KR_HAND"
   }
  ],
  "hand_placement_search": {
@@ -63,7 +66,7 @@
   "ics_in_rows": 383,
   "ics_in_area_after_rows_full": 42,
   "ics_over_their_edge_DS245_4": 1,
-  "ics_outside_their_area": 0,
+  "ics_outside_their_area": 1,
   "spilled_passives_counted": [
    "D8335",
    "D8337",
@@ -91,6 +94,463 @@
    "near its connected part (no area), outside its area": 6,
    "face-kept, beside its owner block": 42,
    "face-kept, beside its owner block (spill)": 8
+  },
+  "ics_outside_their_area_list": [
+   {
+    "ic": "U6101",
+    "function": "N1",
+    "face": "B",
+    "why": "fixed hardware placed by hand beside N1 (DS-245 (1)); allowed",
+    "past_N1_edge_mm": 4.09,
+    "into_M4A_mm": 2.09,
+    "courtyard_panel": [
+     276.93,
+     15.28,
+     286.69,
+     26.11
+    ],
+    "N1_B": [
+     264.1,
+     9.5,
+     282.6,
+     96.5
+    ],
+    "M4A_B": [
+     284.6,
+     9.5,
+     312.5,
+     96.5
+    ]
+   }
+  ],
+  "spilled_passives": [
+   {
+    "ref": "D8335",
+    "function": "M4A",
+    "face": "F",
+    "how": "nearest free spot on the face (spill, counted)",
+    "owner": "U8318",
+    "owner_face": "F",
+    "distance_to_owner_mm": 9.5,
+    "stands_in": "straddles M4A (0.36)",
+    "share_in_that_area": 0.36,
+    "own_function_has_area_on_this_face": true
+   },
+   {
+    "ref": "D8337",
+    "function": "M4A",
+    "face": "F",
+    "how": "nearest free spot on the face (spill, counted)",
+    "owner": "U8318",
+    "owner_face": "F",
+    "distance_to_owner_mm": 12.0,
+    "stands_in": "straddles E1 (0.24)",
+    "share_in_that_area": 0.24,
+    "own_function_has_area_on_this_face": true
+   },
+   {
+    "ref": "RV4506",
+    "function": "E5",
+    "face": "B",
+    "how": "face-kept, beside its owner block (spill)",
+    "owner": "U4541",
+    "owner_face": "F",
+    "distance_to_owner_mm": 14.1,
+    "stands_in": "straddles E5 (0.34)",
+    "share_in_that_area": 0.34,
+    "own_function_has_area_on_this_face": true
+   },
+   {
+    "ref": "RVO1410",
+    "function": "O4",
+    "face": "B",
+    "how": "face-kept, beside its owner block (spill)",
+    "owner": "U1411",
+    "owner_face": "F",
+    "distance_to_owner_mm": 17.9,
+    "stands_in": "O3",
+    "share_in_that_area": 1.0,
+    "own_function_has_area_on_this_face": true
+   },
+   {
+    "ref": "RVO1206",
+    "function": "O2",
+    "face": "B",
+    "how": "face-kept, beside its owner block (spill)",
+    "owner": "U1205",
+    "owner_face": "F",
+    "distance_to_owner_mm": 18.2,
+    "stands_in": "O2",
+    "share_in_that_area": 1.0,
+    "own_function_has_area_on_this_face": true
+   },
+   {
+    "ref": "RVO1207",
+    "function": "O2",
+    "face": "B",
+    "how": "face-kept, beside its owner block (spill)",
+    "owner": "U1205",
+    "owner_face": "F",
+    "distance_to_owner_mm": 18.5,
+    "stands_in": "O2",
+    "share_in_that_area": 1.0,
+    "own_function_has_area_on_this_face": true
+   },
+   {
+    "ref": "RVO1110",
+    "function": "O1",
+    "face": "B",
+    "how": "face-kept, beside its owner block (spill)",
+    "owner": "U1111",
+    "owner_face": "F",
+    "distance_to_owner_mm": 22.4,
+    "stands_in": "O3",
+    "share_in_that_area": 1.0,
+    "own_function_has_area_on_this_face": false
+   },
+   {
+    "ref": "RV2111",
+    "function": "F1",
+    "face": "B",
+    "how": "face-kept, beside its owner block (spill)",
+    "owner": "U2108",
+    "owner_face": "F",
+    "distance_to_owner_mm": 34.2,
+    "stands_in": "F2",
+    "share_in_that_area": 0.79,
+    "own_function_has_area_on_this_face": false
+   },
+   {
+    "ref": "RV4206",
+    "function": "E2",
+    "face": "B",
+    "how": "face-kept, beside its owner block (spill)",
+    "owner": "U4241",
+    "owner_face": "F",
+    "distance_to_owner_mm": 28.3,
+    "stands_in": "channel",
+    "share_in_that_area": 0.0,
+    "own_function_has_area_on_this_face": false
+   },
+   {
+    "ref": "RV4603",
+    "function": "E6",
+    "face": "B",
+    "how": "face-kept, beside its owner block (spill)",
+    "owner": "U4640",
+    "owner_face": "F",
+    "distance_to_owner_mm": 20.4,
+    "stands_in": "E5",
+    "share_in_that_area": 1.0,
+    "own_function_has_area_on_this_face": false
+   }
+  ],
+  "ics_centre_aimed_after_rows_full": {
+   "count": 43,
+   "rule": "k_rows.py carry loop: an IC that does not fit its row is searched over its own rectangle with the area centre as the target, at 0 or 90 degrees (bounded to the rectangle; U7105 then crossed its edge by 0.66 mm under DS-245 (4))",
+   "ics": [
+    {
+     "ic": "U1107",
+     "function": "O1",
+     "face": "F",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U116",
+     "function": "H1",
+     "face": "B",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U117",
+     "function": "H1",
+     "face": "B",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U118",
+     "function": "H1",
+     "face": "B",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U1207",
+     "function": "O2",
+     "face": "B",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U1212",
+     "function": "O2",
+     "face": "F",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U1311",
+     "function": "O3",
+     "face": "B",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U1407",
+     "function": "O4",
+     "face": "B",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U1417",
+     "function": "O4",
+     "face": "F",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U1508",
+     "function": "O5",
+     "face": "F",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U1515",
+     "function": "O5",
+     "face": "B",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U1603",
+     "function": "OCTAVE_REF",
+     "face": "B",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U2116",
+     "function": "F1",
+     "face": "F",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U217",
+     "function": "H2",
+     "face": "B",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U2201",
+     "function": "F2",
+     "face": "F",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U2307",
+     "function": "F3",
+     "face": "B",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U2316",
+     "function": "F3",
+     "face": "B",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U4108",
+     "function": "E1",
+     "face": "B",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U4143",
+     "function": "E1",
+     "face": "B",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U4144",
+     "function": "E1",
+     "face": "F",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U4201",
+     "function": "E2",
+     "face": "F",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U4244",
+     "function": "E2",
+     "face": "F",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U4301",
+     "function": "E3",
+     "face": "F",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U4344",
+     "function": "E3",
+     "face": "F",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U4409",
+     "function": "E4",
+     "face": "B",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U4410",
+     "function": "E4",
+     "face": "B",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U4444",
+     "function": "E4",
+     "face": "B",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U4501",
+     "function": "E5",
+     "face": "F",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U4505",
+     "function": "E5",
+     "face": "B",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U4530",
+     "function": "E5",
+     "face": "B",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U4538",
+     "function": "E5",
+     "face": "B",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U4543",
+     "function": "E5",
+     "face": "F",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U4601",
+     "function": "E6",
+     "face": "F",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U4644",
+     "function": "E6",
+     "face": "F",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U5109",
+     "function": "W2",
+     "face": "F",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U5111",
+     "function": "W2",
+     "face": "B",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U5210",
+     "function": "W1",
+     "face": "B",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U6103",
+     "function": "N1",
+     "face": "B",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U7105",
+     "function": "A01",
+     "face": "F",
+     "angle": 90,
+     "how": "in its area, crossing its edge into the channel (DS-245 (4))"
+    },
+    {
+     "ic": "U7305",
+     "function": "A03",
+     "face": "F",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U8111",
+     "function": "M5A",
+     "face": "B",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U8301",
+     "function": "M4A",
+     "face": "B",
+     "angle": 90,
+     "how": "in its area (rows full)"
+    },
+    {
+     "ic": "U8401",
+     "function": "M4B",
+     "face": "F",
+     "angle": 0,
+     "how": "in its area (rows full)"
+    }
+   ]
   }
  },
  "checks": {
@@ -182,7 +642,15 @@
   }
  ],
  "ics_over_or_outside_their_edge_geometric": {
-  "U7105": 0.66
+  "U7105": {
+   "depth_mm": 0.66,
+   "kind": "DS-245 (4) edge overlap into the channel"
+  },
+  "U6101": {
+   "past_N1_edge_mm": 4.09,
+   "into_M4A_mm": 2.09,
+   "kind": "DS-245 (1) fixed hardware by hand"
+  }
  },
  "targets": {
   "M1": {
@@ -215,16 +683,18 @@
    }
   },
   "parts_outside_their_area_geometric": {
-   "ics": 1,
+   "ics": 2,
    "parts_other_than_ics": 29,
-   "total": 30,
+   "total": 31,
    "more_than_5mm_away": 21,
    "ic_depth_outside_mm": {
-    "U7105": 0.66
+    "U7105": 0.66,
+    "U6101": 4.09
    },
    "face_kept_parts_without_area": 19,
    "parts_of_functions_without_area": 6,
-   "rule": "courtyard (no clearance) wholly inside the plan rectangle of its own function on its own face; locked parts left out"
+   "rule": "courtyard (no clearance) wholly inside the plan rectangle of its own function on its own face; locked parts left out",
+   "correction": "DS-247 (1): U6101 counted; the metric left out hand-fixed parts with the locked ones"
   }
  },
  "bypass_beyond_3mm": [
@@ -2982,5 +3452,682 @@
   "link-gate latch-reach verdicts against new K neighbours",
   "physical fit"
  ],
- "assumed": "5 %, 0.95, 1.5 mm and 15 are ASSUMED designer allowances (DS-245)"
+ "assumed": "5 %, 0.95, 1.5 mm and 15 are ASSUMED designer allowances (DS-245)",
+ "compromises": [
+  "43 ICs placed nearest their area centre after their rows were full (centre-targeted search bounded to their own rectangle); named in placed.ics_centre_aimed_after_rows_full",
+  "U6101 fixed by hand 4.09 mm past N1 and 2.09 mm into M4A (DS-245 (1))",
+  "ten passives placed by the counted spill search; four trimmers stand in another function (RVO1410 and RVO1110 in O3, RV2111 in F2, RV4603 in E5), RV4206 in a channel",
+  "H2 placements are scripted first-fit, not a manual edit"
+ ],
+ "record_corrections_ds247": {
+  "applied": [
+   "(1) U6101 counted outside its area",
+   "(2) spilled passives with owner, distance and area",
+   "(3) centre-aimed ICs named",
+   "(4) H2 placements described as scripted first-fit"
+  ],
+  "placement_rerun": false
+ },
+ "channels_under_3mm": {
+  "pairs": 41,
+  "inside_reported_narrowed_bands": 24,
+  "not_a_reported_narrowing": [
+   {
+    "a": "A03 F",
+    "b": "F2 F",
+    "gap_mm": 2.5,
+    "band_a": "F-row1-left",
+    "band_b": "F-row1",
+    "reported_narrowing": false,
+    "axis": "x"
+   },
+   {
+    "a": "A03 F",
+    "b": "M5A F",
+    "gap_mm": 2.5,
+    "band_a": "F-row1-left",
+    "band_b": "F-row1",
+    "reported_narrowing": false,
+    "axis": "x"
+   },
+   {
+    "a": "M5A F",
+    "b": "O2 F",
+    "gap_mm": 2.5,
+    "band_a": "F-row1",
+    "band_b": "F-row2",
+    "reported_narrowing": false,
+    "axis": "y"
+   },
+   {
+    "a": "M5A F",
+    "b": "E5 F",
+    "gap_mm": 2.5,
+    "band_a": "F-row1",
+    "band_b": "F-row2",
+    "reported_narrowing": false,
+    "axis": "y"
+   },
+   {
+    "a": "N1 F",
+    "b": "E5 F",
+    "gap_mm": 2.5,
+    "band_a": "F-row1",
+    "band_b": "F-row2",
+    "reported_narrowing": false,
+    "axis": "y"
+   },
+   {
+    "a": "E6 F",
+    "b": "E5 F",
+    "gap_mm": 2.5,
+    "band_a": "F-row1",
+    "band_b": "F-row2",
+    "reported_narrowing": false,
+    "axis": "y"
+   },
+   {
+    "a": "E6 F",
+    "b": "E4 F",
+    "gap_mm": 2.5,
+    "band_a": "F-row1",
+    "band_b": "F-row2",
+    "reported_narrowing": false,
+    "axis": "y"
+   },
+   {
+    "a": "E6 F",
+    "b": "A02 F",
+    "gap_mm": 2.5,
+    "band_a": "F-row1",
+    "band_b": "F-row2",
+    "reported_narrowing": false,
+    "axis": "y"
+   },
+   {
+    "a": "O1 F",
+    "b": "O4 F",
+    "gap_mm": 2.5,
+    "band_a": "F-row2",
+    "band_b": "F-row3",
+    "reported_narrowing": false,
+    "axis": "y"
+   },
+   {
+    "a": "O1 F",
+    "b": "O5 F",
+    "gap_mm": 2.5,
+    "band_a": "F-row2",
+    "band_b": "F-row3",
+    "reported_narrowing": false,
+    "axis": "y"
+   },
+   {
+    "a": "O1 F",
+    "b": "F3 F",
+    "gap_mm": 2.5,
+    "band_a": "F-row2",
+    "band_b": "F-row3",
+    "reported_narrowing": false,
+    "axis": "y"
+   },
+   {
+    "a": "O2 F",
+    "b": "W1 F",
+    "gap_mm": 2.5,
+    "band_a": "F-row2",
+    "band_b": "F-row3",
+    "reported_narrowing": false,
+    "axis": "y"
+   },
+   {
+    "a": "O2 F",
+    "b": "M4B F",
+    "gap_mm": 2.5,
+    "band_a": "F-row2",
+    "band_b": "F-row3",
+    "reported_narrowing": false,
+    "axis": "y"
+   },
+   {
+    "a": "E5 F",
+    "b": "M4B F",
+    "gap_mm": 2.5,
+    "band_a": "F-row2",
+    "band_b": "F-row3",
+    "reported_narrowing": false,
+    "axis": "y"
+   },
+   {
+    "a": "E5 F",
+    "b": "E2 F",
+    "gap_mm": 2.5,
+    "band_a": "F-row2",
+    "band_b": "F-row3",
+    "reported_narrowing": false,
+    "axis": "y"
+   },
+   {
+    "a": "E4 F",
+    "b": "E2 F",
+    "gap_mm": 2.5,
+    "band_a": "F-row2",
+    "band_b": "F-row3",
+    "reported_narrowing": false,
+    "axis": "y"
+   },
+   {
+    "a": "E2 F",
+    "b": "A04 F",
+    "gap_mm": 2.5,
+    "band_a": "F-row3",
+    "band_b": "F-corner",
+    "reported_narrowing": false,
+    "axis": "x"
+   }
+  ],
+  "least_gap_mm": 2.0,
+  "rule": "neighbouring rectangles on one face, facing edges closer than 3.0 mm",
+  "finding": "17 front pairs at 2.5 mm are not reported narrowings: they lie on the edge of a narrowed band (F-row1, F-row3), where its 1.0 mm half-channel meets a 3 mm band's 1.5 mm half-channel. A side effect of the reported narrowings, not reported on their own until now. None is under 2.0 mm."
+ },
+ "adoption_ds247_far_feedback": {
+  "rule": "DS-247 adoption step: hand-fix the far feedback passives of run 2c without re-running the placer.\nEach R/C part with an inverting-input pad more than 10 mm from its amplifier pin moves to the free spot nearest that\npin, on its own face, with its courtyard inside its own function rectangle (area-plan-run2c-r3), using the placer's\noccupancy rule (courtyards grown by GROW on both sides, through-hole pads plus TH_GROW on the opposite face, reservations\nand fixed parts from setup). Locked parts and decoupling capacitors (M1) are not moved.",
+  "limit_mm": 10.0,
+  "gain_needed_mm": 1.0,
+  "moved": [
+   {
+    "ref": "R2395",
+    "function": "F3",
+    "face": "B",
+    "serves": [
+     "U2314 pin 13"
+    ],
+    "how": "free spot",
+    "before_mm": 21.967,
+    "after_mm": 6.728,
+    "met_5mm": false,
+    "pose_before_board": [
+     294.44,
+     247.61,
+     180,
+     true
+    ],
+    "pose_after_board": [
+     320.17,
+     259.42,
+     0.0,
+     true
+    ],
+    "swapped_with": null
+   },
+   {
+    "ref": "R2393",
+    "function": "F3",
+    "face": "B",
+    "serves": [
+     "U2314 pin 9"
+    ],
+    "how": "free spot",
+    "before_mm": 14.593,
+    "after_mm": 11.225,
+    "met_5mm": false,
+    "pose_before_board": [
+     303.44,
+     240.31,
+     0,
+     true
+    ],
+    "pose_after_board": [
+     316.37,
+     259.54,
+     0.0,
+     true
+    ],
+    "swapped_with": null
+   }
+  ],
+  "not_brought_near": [
+   {
+    "ref": "R1614",
+    "function": "OCTAVE_REF",
+    "face": "B",
+    "serves": [
+     "U1604 pin 13"
+    ],
+    "before_mm": 40.99,
+    "reason": "no free spot or swap partner in its own area nearer the pin than today; the amplifier pin stands outside OCTAVE_REF B, 38.3 mm from its edge",
+    "nearest_free_in_area_mm": null,
+    "summing_node": [
+     {
+      "amp_pin": "U1604 pin 13",
+      "parts_on_net": 2,
+      "on_net_within_5mm": [],
+      "occupying_5mm_circle_same_face": [
+       {
+        "ref": "R1615",
+        "why_kept": "locked"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ref": "R2394",
+    "function": "F3",
+    "face": "B",
+    "serves": [
+     "U2314 pin 13"
+    ],
+    "before_mm": 21.458,
+    "reason": "no free spot or swap partner in its own area nearer the pin than today",
+    "nearest_free_in_area_mm": null,
+    "summing_node": [
+     {
+      "amp_pin": "U2314 pin 13",
+      "parts_on_net": 2,
+      "on_net_within_5mm": [],
+      "occupying_5mm_circle_same_face": [
+       {
+        "ref": "C2342",
+        "why_kept": "M1 decoupling"
+       },
+       {
+        "ref": "R2386",
+        "why_kept": "inverting-input net"
+       },
+       {
+        "ref": "R2387",
+        "why_kept": "inverting-input net"
+       },
+       {
+        "ref": "R2391",
+        "why_kept": "inverting-input net"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ref": "R8159",
+    "function": "M5A",
+    "face": "B",
+    "serves": [
+     "U8110 pin 9"
+    ],
+    "before_mm": 14.389,
+    "reason": "no free spot or swap partner in its own area nearer the pin than today",
+    "nearest_free_in_area_mm": 14.506,
+    "summing_node": [
+     {
+      "amp_pin": "U8110 pin 9",
+      "parts_on_net": 6,
+      "on_net_within_5mm": [],
+      "occupying_5mm_circle_same_face": [
+       {
+        "ref": "C8136",
+        "why_kept": "M1 decoupling"
+       },
+       {
+        "ref": "R8153",
+        "why_kept": "inverting-input net"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ref": "R2392",
+    "function": "F3",
+    "face": "B",
+    "serves": [
+     "U2314 pin 9"
+    ],
+    "before_mm": 13.465,
+    "reason": "no free spot or swap partner in its own area nearer the pin than today",
+    "nearest_free_in_area_mm": 13.449,
+    "summing_node": [
+     {
+      "amp_pin": "U2314 pin 9",
+      "parts_on_net": 3,
+      "on_net_within_5mm": [],
+      "occupying_5mm_circle_same_face": [
+       {
+        "ref": "C2342",
+        "why_kept": "M1 decoupling"
+       },
+       {
+        "ref": "R2388",
+        "why_kept": "inverting-input net"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ref": "R1610",
+    "function": "OCTAVE_REF",
+    "face": "B",
+    "serves": [
+     "U1604 pin 6"
+    ],
+    "before_mm": 12.609,
+    "reason": "locked with its amplifier as fixed hardware (lock file); not moved",
+    "nearest_free_in_area_mm": null,
+    "summing_node": null
+   },
+   {
+    "ref": "R8160",
+    "function": "M5A",
+    "face": "B",
+    "serves": [
+     "U8110 pin 9"
+    ],
+    "before_mm": 12.318,
+    "reason": "no free spot or swap partner in its own area nearer the pin than today",
+    "nearest_free_in_area_mm": 12.257,
+    "summing_node": [
+     {
+      "amp_pin": "U8110 pin 9",
+      "parts_on_net": 6,
+      "on_net_within_5mm": [],
+      "occupying_5mm_circle_same_face": [
+       {
+        "ref": "C8136",
+        "why_kept": "M1 decoupling"
+       },
+       {
+        "ref": "R8153",
+        "why_kept": "inverting-input net"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ref": "R8158",
+    "function": "M5A",
+    "face": "B",
+    "serves": [
+     "U8110 pin 9"
+    ],
+    "before_mm": 12.244,
+    "reason": "no free spot or swap partner in its own area nearer the pin than today",
+    "nearest_free_in_area_mm": 12.922,
+    "summing_node": [
+     {
+      "amp_pin": "U8110 pin 9",
+      "parts_on_net": 6,
+      "on_net_within_5mm": [],
+      "occupying_5mm_circle_same_face": [
+       {
+        "ref": "C8136",
+        "why_kept": "M1 decoupling"
+       },
+       {
+        "ref": "R8153",
+        "why_kept": "inverting-input net"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ref": "R8157",
+    "function": "M5A",
+    "face": "B",
+    "serves": [
+     "U8110 pin 9"
+    ],
+    "before_mm": 11.539,
+    "reason": "no free spot or swap partner in its own area nearer the pin than today",
+    "nearest_free_in_area_mm": null,
+    "summing_node": [
+     {
+      "amp_pin": "U8110 pin 9",
+      "parts_on_net": 6,
+      "on_net_within_5mm": [],
+      "occupying_5mm_circle_same_face": [
+       {
+        "ref": "C8136",
+        "why_kept": "M1 decoupling"
+       },
+       {
+        "ref": "R8153",
+        "why_kept": "inverting-input net"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ref": "RB2117",
+    "function": "F1",
+    "face": "F",
+    "serves": [
+     "U2119 pin 13"
+    ],
+    "before_mm": 11.483,
+    "reason": "no free spot or swap partner in its own area nearer the pin than today",
+    "nearest_free_in_area_mm": null,
+    "summing_node": [
+     {
+      "amp_pin": "U2119 pin 13",
+      "parts_on_net": 3,
+      "on_net_within_5mm": [],
+      "occupying_5mm_circle_same_face": [
+       {
+        "ref": "C2152",
+        "why_kept": "M1 decoupling"
+       },
+       {
+        "ref": "D2128",
+        "why_kept": "inverting-input net"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ref": "R8162",
+    "function": "M5A",
+    "face": "B",
+    "serves": [
+     "U8110 pin 13"
+    ],
+    "before_mm": 11.072,
+    "reason": "no free spot or swap partner in its own area nearer the pin than today",
+    "nearest_free_in_area_mm": null,
+    "summing_node": [
+     {
+      "amp_pin": "U8110 pin 13",
+      "parts_on_net": 2,
+      "on_net_within_5mm": [
+       "C8113"
+      ],
+      "occupying_5mm_circle_same_face": [
+       {
+        "ref": "C8136",
+        "why_kept": "M1 decoupling"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ref": "R8388",
+    "function": "M4A",
+    "face": "F",
+    "serves": [
+     "U8318 pin 13"
+    ],
+    "before_mm": 10.581,
+    "reason": "no free spot or swap partner in its own area nearer the pin than today",
+    "nearest_free_in_area_mm": 10.868,
+    "summing_node": [
+     {
+      "amp_pin": "U8318 pin 13",
+      "parts_on_net": 3,
+      "on_net_within_5mm": [
+       "D8336"
+      ],
+      "occupying_5mm_circle_same_face": [
+       {
+        "ref": "C8349",
+        "why_kept": "M1 decoupling"
+       },
+       {
+        "ref": "R8387",
+        "why_kept": "inverting-input net"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ref": "R7124",
+    "function": "A01",
+    "face": "F",
+    "serves": [
+     "U7105 pin 9"
+    ],
+    "before_mm": 10.48,
+    "reason": "no free spot or swap partner in its own area nearer the pin than today",
+    "nearest_free_in_area_mm": 10.403,
+    "summing_node": [
+     {
+      "amp_pin": "U7105 pin 9",
+      "parts_on_net": 4,
+      "on_net_within_5mm": [
+       "R7121"
+      ],
+      "occupying_5mm_circle_same_face": [
+       {
+        "ref": "C7119",
+        "why_kept": "M1 decoupling"
+       },
+       {
+        "ref": "R7121",
+        "why_kept": "inverting-input net"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ref": "R5151",
+    "function": "W2",
+    "face": "F",
+    "serves": [
+     "U5109 pin 13"
+    ],
+    "before_mm": 10.383,
+    "reason": "no free spot or swap partner in its own area nearer the pin than today",
+    "nearest_free_in_area_mm": 12.118,
+    "summing_node": [
+     {
+      "amp_pin": "U5109 pin 13",
+      "parts_on_net": 2,
+      "on_net_within_5mm": [],
+      "occupying_5mm_circle_same_face": [
+       {
+        "ref": "C5135",
+        "why_kept": "M1 decoupling"
+       },
+       {
+        "ref": "R5147",
+        "why_kept": "inverting-input net"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ref": "R2299",
+    "function": "F2",
+    "face": "B",
+    "serves": [
+     "U2215 pin 9"
+    ],
+    "before_mm": 10.335,
+    "reason": "no free spot or swap partner in its own area nearer the pin than today",
+    "nearest_free_in_area_mm": 10.411,
+    "summing_node": [
+     {
+      "amp_pin": "U2215 pin 9",
+      "parts_on_net": 4,
+      "on_net_within_5mm": [
+       "C2215"
+      ],
+      "occupying_5mm_circle_same_face": [
+       {
+        "ref": "C2215",
+        "why_kept": "inverting-input net"
+       },
+       {
+        "ref": "C2244",
+        "why_kept": "M1 decoupling"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "summary": "2 of 16 parts over 10 mm moved; the rest are named with the reason (the 5 mm circle on their face holds only the amplifier, its M1 capacitor, other inverting-input parts and neighbouring IC courtyards, so there is no non-critical part a designer could shift without breaking M1 or another M2 pair; R1610 is locked; R1614's amplifier U1604 is locked 38.3 mm outside OCTAVE_REF B)",
+  "board_after": {
+   "native_drc": {
+    "violations_by_type": {
+     "silk_edge_clearance": 34,
+     "text_height": 4,
+     "silk_overlap": 199,
+     "silk_over_copper": 199
+    },
+    "unconnected_items": 499,
+    "schematic_parity_items": 0
+   },
+   "courtyards_overlap": [],
+   "pth_inside_courtyard": 0,
+   "C1_pass": true,
+   "C3_hits": 0,
+   "C3_independent_hits": 0,
+   "C4_pass": true,
+   "C4_pad_partition_differences": 0,
+   "pose_verify": {
+    "pads_compared": 12598,
+    "worst_mm": 0.0,
+    "mismatches": 0,
+    "pass": true
+   },
+   "M1": {
+    "pairs": 629,
+    "met": 622
+   },
+   "M2": {
+    "pads": 988,
+    "met": 688
+   },
+   "ratsnest": {
+    "signals_mm": 71128.6,
+    "AGND_mm": 7558.1,
+    "rails_mm": {
+     "+12V": 3774.3,
+     "-12V": 3020.7,
+     "+5V": 3322.5
+    },
+    "signal_nets": 2954
+   },
+   "edge_overlaps": 1,
+   "ics_outside_geometric": {
+    "U7105": 0.66
+   }
+  },
+  "pictures": [
+   "pictures/run2c-fixed/k-candidate-front.png",
+   "pictures/run2c-fixed/k-candidate-rear.png",
+   "pictures/run2c-fixed/k-candidate-3d-top.png",
+   "pictures/run2c-fixed/k-candidate-3d-bottom.png"
+  ],
+  "files": [
+   "results-run2c-fixed/"
+  ]
+ }
 }
