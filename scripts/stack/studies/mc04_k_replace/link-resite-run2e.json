@@ -1,6 +1,6 @@
 {
- "status": "RUN 2E STEP 1 INPUT (DS-256): run 2d re-site record with the cut-out x 4 to 98, y 8 to 118.5 and PE-J67 moved 8 mm down; K-SUP-1 and the links that meet y 110.5 to 118.5 are NOT yet re-sited (step 2)",
- "order": "power-entry reserve, then L03 to L08 in order, then SLV-U1 (kept if free) and K-SUP-1",
+ "status": "CANDIDATE run 2e inputs (DS-256, DS-248 step 4): run 2d re-site record with L04, L07, L03 and K-SUP-1 hand-sited again for the DS-256 cut-out and power entry; links_gate.py not run; nothing adopted; unvalidated draft",
+ "order": "PE-J67 fixed (DS-256), then L04, L07, L03 in order, then SLV-U1 (kept) and K-SUP-1; every other link at its run 2d site",
  "cut_out": [
   4.0,
   8.0,
@@ -44,9 +44,96 @@
  "links": [
   {
    "id": "JL-K-JL-L03",
-   "fallback": "DS-248 step 4 hand re-site for the DS-250 cut-out",
+   "fallback": "DS-248 step 4 hand re-site for the DS-256 cut-out",
    "direction": "+x",
    "geometry": {
+    "front_connector": [
+     88.62,
+     108.05,
+     94.72,
+     133.65
+    ],
+    "front_tail": [
+     94.72,
+     110.6,
+     100.37,
+     131.1
+    ],
+    "front_tail_first": [
+     94.72,
+     110.6,
+     98.72,
+     131.1
+    ],
+    "slot": [
+     100.37,
+     110.1,
+     101.87,
+     131.6
+    ],
+    "K_tail": [
+     101.87,
+     110.6,
+     108.02,
+     131.1
+    ],
+    "K_connector": [
+     108.02,
+     108.05,
+     114.12,
+     133.65
+    ]
+   },
+   "K_tail_zone": [
+    98.02,
+    108.05,
+    108.02,
+    133.65
+   ],
+   "a_mm": 6.4,
+   "b_mm": 6.9,
+   "front_connector_moved_mm": 9.0,
+   "front_connector_moved_from_run2d_mm": 8.0,
+   "front_connector_shift_along_long_axis_only": false,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "cable_needed_mm": 39.8398,
+   "loop_mm": 10.1602,
+   "tail_offset_mm": 0.0,
+   "record_direction": "+x",
+   "record": {
+    "front_connector": [
+     87.0,
+     99.2,
+     93.1,
+     124.8
+    ],
+    "front_tail": [
+     93.1,
+     101.75,
+     98.75,
+     122.25
+    ],
+    "slot": [
+     98.75,
+     101.25,
+     100.25,
+     122.75
+    ],
+    "K_tail": [
+     100.25,
+     101.75,
+     105.9,
+     122.25
+    ],
+    "K_connector": [
+     105.9,
+     99.2,
+     112.0,
+     124.8
+    ]
+   },
+   "run2d": {
     "front_connector": [
      87.12,
      100.19,
@@ -84,54 +171,6 @@
      125.79
     ]
    },
-   "K_tail_zone": [
-    98.02,
-    100.19,
-    108.02,
-    125.79
-   ],
-   "a_mm": 7.4,
-   "b_mm": 7.4,
-   "front_connector_moved_mm": 1.0,
-   "front_connector_shift_along_long_axis_only": false,
-   "cable": "C26618",
-   "cable_length_mm": 50.0,
-   "cable_needed_mm": 41.3398,
-   "loop_mm": 8.6602,
-   "tail_offset_mm": 0.0,
-   "record_direction": "+x",
-   "record": {
-    "front_connector": [
-     87.0,
-     99.2,
-     93.1,
-     124.8
-    ],
-    "front_tail": [
-     93.1,
-     101.75,
-     98.75,
-     122.25
-    ],
-    "slot": [
-     98.75,
-     101.25,
-     100.25,
-     122.75
-    ],
-    "K_tail": [
-     100.25,
-     101.75,
-     105.9,
-     122.25
-    ],
-    "K_connector": [
-     105.9,
-     99.2,
-     112.0,
-     124.8
-    ]
-   },
    "record_cable": "C26618",
    "size": "FH12-N40",
    "member_distances": [
@@ -141,7 +180,7 @@
       74,
       122
      ],
-     "distance_to_front_connector_mm": 18.51,
+     "distance_to_front_connector_mm": 17.71,
      "tightest_class_limit_mm": 45.0,
      "classes": [
       "ANALOGUE"
@@ -154,7 +193,7 @@
       91,
       122
      ],
-     "distance_to_front_connector_mm": 9.05,
+     "distance_to_front_connector_mm": 1.33,
      "tightest_class_limit_mm": 40.0,
      "classes": [
       "ANALOGUE",
@@ -168,7 +207,7 @@
       108,
       122
      ],
-     "distance_to_front_connector_mm": 19.98,
+     "distance_to_front_connector_mm": 16.37,
      "tightest_class_limit_mm": 45.0,
      "classes": [
       "ANALOGUE"
@@ -181,7 +220,7 @@
       125,
       122
      ],
-     "distance_to_front_connector_mm": 35.98,
+     "distance_to_front_connector_mm": 33.35,
      "tightest_class_limit_mm": 45.0,
      "classes": [
       "ANALOGUE"
@@ -192,60 +231,60 @@
    "members_beyond_class_distance": 0,
    "over_pd20": true,
    "jl_change": "PROPOSAL only: FH12 link connector on JL rear face; no JL file written; jacks, pots and toggles unmoved",
-   "candidates_considered": 50,
-   "ds248_c": "31 circuits needed (16 signals) do not fit a 26-circuit connector, so L03 keeps FH12-N40 with the 50 mm C26618 (the run 2 site paired it with the 26-circuit C32128, a cable mismatch)"
+   "candidates_considered": 98
   },
   {
    "id": "JL-K-JL-L04",
-   "fallback": "DS-248 step 4 hand re-site for the DS-250 cut-out",
+   "fallback": "DS-248 step 4 hand re-site for the DS-256 cut-out",
    "direction": "-x",
    "geometry": {
     "front_connector": [
-     38.28,
-     112.2,
-     44.38,
-     137.8
+     38.27,
+     120.2,
+     44.37,
+     145.8
     ],
     "front_tail": [
-     32.63,
-     114.75,
-     38.28,
-     135.25
+     32.62,
+     122.75,
+     38.27,
+     143.25
     ],
     "front_tail_first": [
-     34.28,
-     114.75,
-     38.28,
-     135.25
+     34.27,
+     122.75,
+     38.27,
+     143.25
     ],
     "slot": [
-     31.13,
-     114.25,
-     32.63,
-     135.75
+     31.12,
+     122.25,
+     32.62,
+     143.75
     ],
     "K_tail": [
-     25.48,
-     114.75,
-     31.13,
-     135.25
+     25.47,
+     122.75,
+     31.12,
+     143.25
     ],
     "K_connector": [
-     19.38,
-     112.2,
-     25.48,
-     137.8
+     19.37,
+     120.2,
+     25.47,
+     145.8
     ]
    },
    "K_tail_zone": [
-    25.48,
-    112.2,
-    35.48,
-    137.8
+    25.47,
+    120.2,
+    35.47,
+    145.8
    ],
    "a_mm": 6.4,
    "b_mm": 6.4,
-   "front_connector_moved_mm": 5.0,
+   "front_connector_moved_mm": 13.0,
+   "front_connector_moved_from_run2d_mm": 8.0,
    "front_connector_shift_along_long_axis_only": false,
    "cable": "C26618",
    "cable_length_mm": 50.0,
@@ -285,6 +324,44 @@
      132.8
     ]
    },
+   "run2d": {
+    "front_connector": [
+     38.28,
+     112.2,
+     44.38,
+     137.8
+    ],
+    "front_tail": [
+     32.63,
+     114.75,
+     38.28,
+     135.25
+    ],
+    "front_tail_first": [
+     34.28,
+     114.75,
+     38.28,
+     135.25
+    ],
+    "slot": [
+     31.13,
+     114.25,
+     32.63,
+     135.75
+    ],
+    "K_tail": [
+     25.48,
+     114.75,
+     31.13,
+     135.25
+    ],
+    "K_connector": [
+     19.38,
+     112.2,
+     25.48,
+     137.8
+    ]
+   },
    "record_cable": "C26618",
    "size": "FH12-N40",
    "member_distances": [
@@ -294,7 +371,7 @@
       23,
       122
      ],
-     "distance_to_front_connector_mm": 18.57,
+     "distance_to_front_connector_mm": 21.37,
      "tightest_class_limit_mm": 40.0,
      "classes": [
       "ANALOGUE",
@@ -308,7 +385,7 @@
       40,
       122
      ],
-     "distance_to_front_connector_mm": 3.28,
+     "distance_to_front_connector_mm": 11.08,
      "tightest_class_limit_mm": 45.0,
      "classes": [
       "ANALOGUE"
@@ -321,7 +398,7 @@
       57,
       122
      ],
-     "distance_to_front_connector_mm": 15.95,
+     "distance_to_front_connector_mm": 19.15,
      "tightest_class_limit_mm": 40.0,
      "classes": [
       "ANALOGUE",
@@ -333,7 +410,7 @@
    "members_beyond_class_distance": 0,
    "over_pd20": false,
    "jl_change": "PROPOSAL only: FH12 link connector on JL rear face; no JL file written; jacks, pots and toggles unmoved",
-   "candidates_considered": 105
+   "candidates_considered": 116
   },
   {
    "id": "JL-K-JL-L05",
@@ -603,9 +680,96 @@
   },
   {
    "id": "JL-K-JL-L07",
-   "fallback": "DS-248 step 4 hand re-site for the DS-250 cut-out",
+   "fallback": "DS-248 step 4 hand re-site for the DS-256 cut-out",
    "direction": "+y",
    "geometry": {
+    "front_connector": [
+     51.02,
+     110.71,
+     76.62,
+     116.81
+    ],
+    "front_tail": [
+     53.57,
+     116.81,
+     74.07,
+     122.46
+    ],
+    "front_tail_first": [
+     53.57,
+     116.81,
+     74.07,
+     120.81
+    ],
+    "slot": [
+     53.07,
+     122.46,
+     74.57,
+     123.96
+    ],
+    "K_tail": [
+     53.57,
+     123.96,
+     74.07,
+     129.61
+    ],
+    "K_connector": [
+     51.02,
+     129.61,
+     76.62,
+     135.71
+    ]
+   },
+   "K_tail_zone": [
+    51.02,
+    119.61,
+    76.62,
+    129.61
+   ],
+   "a_mm": 6.4,
+   "b_mm": 6.4,
+   "front_connector_moved_mm": 43.5,
+   "front_connector_moved_from_run2d_mm": 14.24,
+   "front_connector_shift_along_long_axis_only": false,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "cable_needed_mm": 39.3398,
+   "loop_mm": 10.6602,
+   "tail_offset_mm": 0.0,
+   "record_direction": "+x",
+   "record": {
+    "front_connector": [
+     36.0,
+     65.2,
+     42.1,
+     90.8
+    ],
+    "front_tail": [
+     42.1,
+     67.75,
+     47.75,
+     88.25
+    ],
+    "slot": [
+     47.75,
+     67.25,
+     49.25,
+     88.75
+    ],
+    "K_tail": [
+     49.25,
+     67.75,
+     54.9,
+     88.25
+    ],
+    "K_connector": [
+     54.9,
+     65.2,
+     61.0,
+     90.8
+    ]
+   },
+   "run2d": {
     "front_connector": [
      53.66,
      96.72,
@@ -643,54 +807,6 @@
      126.72
     ]
    },
-   "K_tail_zone": [
-    53.66,
-    110.62,
-    79.26,
-    120.62
-   ],
-   "a_mm": 8.9,
-   "b_mm": 8.9,
-   "front_connector_moved_mm": 35.0,
-   "front_connector_shift_along_long_axis_only": false,
-   "cable": "C26618",
-   "cable_length_mm": 50.0,
-   "cable_needed_mm": 44.3398,
-   "loop_mm": 5.6602,
-   "tail_offset_mm": 0.0,
-   "record_direction": "+x",
-   "record": {
-    "front_connector": [
-     36.0,
-     65.2,
-     42.1,
-     90.8
-    ],
-    "front_tail": [
-     42.1,
-     67.75,
-     47.75,
-     88.25
-    ],
-    "slot": [
-     47.75,
-     67.25,
-     49.25,
-     88.75
-    ],
-    "K_tail": [
-     49.25,
-     67.75,
-     54.9,
-     88.25
-    ],
-    "K_connector": [
-     54.9,
-     65.2,
-     61.0,
-     90.8
-    ]
-   },
    "record_cable": "C26618",
    "size": "FH12-N40",
    "member_distances": [
@@ -700,7 +816,7 @@
       23,
       80
      ],
-     "distance_to_front_connector_mm": 47.75,
+     "distance_to_front_connector_mm": 52.97,
      "tightest_class_limit_mm": 40.0,
      "classes": [
       "ANALOGUE",
@@ -714,7 +830,7 @@
       40,
       80
      ],
-     "distance_to_front_connector_mm": 33.03,
+     "distance_to_front_connector_mm": 41.32,
      "tightest_class_limit_mm": 45.0,
      "classes": [
       "ANALOGUE"
@@ -727,7 +843,7 @@
       57,
       80
      ],
-     "distance_to_front_connector_mm": 21.92,
+     "distance_to_front_connector_mm": 34.44,
      "tightest_class_limit_mm": 45.0,
      "classes": [
       "ANALOGUE"
@@ -740,7 +856,7 @@
       74,
       80
      ],
-     "distance_to_front_connector_mm": 21.16,
+     "distance_to_front_connector_mm": 35.26,
      "tightest_class_limit_mm": 45.0,
      "classes": [
       "ANALOGUE"
@@ -751,8 +867,7 @@
    "members_beyond_class_distance": 1,
    "over_pd20": true,
    "jl_change": "PROPOSAL only: FH12 link connector on JL rear face; no JL file written; jacks, pots and toggles unmoved",
-   "candidates_considered": 1,
-   "ds248_c": "tails on one line (offset 0) and cable need under 48 mm, no fold"
+   "candidates_considered": 3
   },
   {
    "id": "JL-K-JL-L08",
@@ -900,20 +1015,24 @@
     25.5,
     107.5
    ],
-   "new": [
+   "run2d": [
     15.5,
     113.0
    ],
-   "moved_from_run2_mm": 11.4127,
-   "moved_from_record_mm": 102.8944,
+   "new": [
+    15.5,
+    121.0
+   ],
+   "moved_from_run2d_mm": 8.0,
+   "moved_from_record_mm": 110.8659,
    "hole_mm": 2.2,
    "collar_mm": [
     13.9,
-    111.4,
+    119.4,
     17.1,
-    114.6
+    122.6
    ],
-   "note": "run 2 site (25.5, 107.5) lies in the strip K loses (y 105 to 110.5); nearest spot with the 3.2 mm collar 0.9 mm inside the edge, off the cut-out and clear of every reservation"
+   "note": "run 2d site (15.5, 113.0) lies in the strip the DS-256 cut-out takes (y 110.5 to 118.5); nearest spot with the 3.2 mm collar 0.9 mm inside the edge, off the cut-out and clear of every reservation"
   }
  ],
  "power_entry": [
@@ -935,7 +1054,8 @@
    ],
    "edge": "inner x edge of the cut-out (x = 98)",
    "moved_from_target_mm": 0.0,
-   "status": "PROVISIONAL: faces the J6/J7 wire entries of the zudo-pd P1 proposal at panel (89.5, 81.5) and (89.5, 94.5) (pd20-rotate-study.json); zudo-pd is finalising the positions; 10 x 20 mm ASSUMED as H7-Y; DS-256: moved with B20 to y 86 to 106"
+   "status": "PROVISIONAL: faces the J6/J7 wire entries of the zudo-pd P1 proposal at panel (89.5, 81.5) and (89.5, 94.5) (pd20-rotate-study.json); zudo-pd is finalising the positions; 10 x 20 mm ASSUMED as H7-Y; DS-256: at y 86 to 106 with B20",
+   "clear_of_other_reservations": true
   }
  ],
  "zudo_pd_pin": {
@@ -965,10 +1085,33 @@
  "pd20_fixing": "none reserved on K (owner choice pending; case floor recommended)",
  "run2e": {
   "decision": "DS-256",
-  "affected_links_pending": [
+  "resited": [
+   "JL-K-JL-L04",
+   "JL-K-JL-L07",
+   "JL-K-JL-L03",
+   "K-SUP-1"
+  ],
+  "strip_links": [
    "JL-K-JL-L04",
    "JL-K-JL-L07"
   ],
-  "k_sup_1_pending": true
+  "power_entry_conflicts": [
+   {
+    "id": "JL-K-JL-L03",
+    "faces": [
+     "B",
+     "F"
+    ],
+    "reason": "its run 2d K site meets PE-J67 at y 86 to 106 (DS-256) within the 1.0 mm spacing"
+   }
+  ],
+  "pd20_outline_panel": [
+   1.0,
+   6.5,
+   96.0,
+   116.5
+  ],
+  "locked_K_parts_kept_clear": 52,
+  "power_entry_inside_K_off_cut_out": true
  }
 }

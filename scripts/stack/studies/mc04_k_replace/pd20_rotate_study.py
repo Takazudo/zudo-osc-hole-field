@@ -32,6 +32,17 @@ ZFILES = {'b20': 'boards/board-b20-draft/board-b20-draft.kicad_pcb', 'p': 'board
           'flush_spec': '3dp-files/pd20-corner-support-flush/spec.json'}
 
 CASE_INNER = [-2.0, -2.0, 320.0, 300.0]   # case inner walls, panel frame (as used in runs 2 to 2c)
+# Run 2e re-check (DS-256): PD20_STUDY_RUN2E=1 takes the case inner top wall at y 6, the run 2e re-site record, K
+# candidate and DS-249 link check, and writes pd20-rotate-study-run2e.json; without it the DS-250 record is unchanged.
+RUN2E = bool(os.environ.get('PD20_STUDY_RUN2E'))
+if RUN2E:
+    CASE_INNER = [-2.0, 6.0, 320.0, 300.0]
+    OUT = f'{HERE}/pd20-rotate-study-run2e.json'
+    PIC = f'{HERE}/pictures/run2e/pd20-rotate-study.png'
+    DS249 = f'{HERE}/link-check-run2e-ds249.json'
+    lc.RESITE = f'{HERE}/link-resite-run2e.json'
+    lc.K_FILE = os.environ.get('PD20_STUDY_K_FILE', '.circuit-cache/mc04-k-replace/run2e/fixed/board/k-candidate.kicad_pcb')
+    OLD_CUT = [4.0, 8.0, 98.0, 110.5]   # run 2d cut-out (DS-250)
 CASE_REAR_Z = -40.0
 MARGIN = 2.0                 # cut-out margin to K parts (run 2 rule)
 X0 = 1.0                     # B20 left edge kept at panel x 1, as in run 2 (3 mm from the case wall)
@@ -150,7 +161,7 @@ def main():
     env_rot = [board[0], CASE_INNER[1], board[2], board[3]]
     k_out = planes['K']['outline']
     k_min = (min(p[0] for p in k_out), min(p[1] for p in k_out))
-    old_cut = resite['cut_out']
+    old_cut = OLD_CUT if RUN2E else resite['cut_out']
     new_cut = [max(k_min[0], env_rot[0] - MARGIN), max(k_min[1], env_rot[1] - MARGIN), env_rot[2] + MARGIN, env_rot[3] + MARGIN]
     hole_xy = {r: (fp.x, fp.y) for fp in b20.footprints for r in [fp.props.get('Reference')] if r in ('H4', 'H5', 'H6', 'H7')}
     hole_rot = {r: [r2(v) for v in turn(*xy, y0)] for r, xy in sorted(hole_xy.items())}
@@ -389,7 +400,10 @@ def main():
         fallback[ref] = {'standoff_axis_panel': hx, 'from_panel_rear_z': PANEL_REAR_Z, 'to_b20_front_z': r2(b_front),
                          'length_mm': r2(PANEL_REAR_Z - b_front), 'nearest_panel_hardware': f"{hw['ref']} {hw['kind']} at ({hw['x_mm']}, {hw['y_mm']})",
                          'to_hardware_hole_edge_mm': r2(dh), 'to_case_wall_mm': r2(hx[1] - CASE_INNER[1]),
-                         'jl_clear': f'JL starts at panel y {jl_box[1]:g}; the standoff passes above JL\'s top edge',
+                         'jl_clear': (f'JL starts at panel y {jl_box[1]:g}; the standoff passes above JL\'s top edge' if not RUN2E or inside_by(hx, jl_box) <= 0
+                                      else f'the axis lies {r2(inside_by(hx, jl_box))} mm inside JL\'s outline (x {jl_box[0]:g} to {jl_box[2]:g}, y {jl_box[1]:g} to {jl_box[3]:g}): '
+                                           'the standoff must pass through JL; at the hole axis: ' + json.dumps(v['at_hole_axis'])),
+                         **({'to_panel_top_edge_mm': r2(hx[1] - 8.0), 'panel_top_edge': 'y 8 (DS-256 study-local trim)'} if RUN2E else {}),
                          'K': 'inside the cut-out', 'note': 'screw through the panel shows on the front face; panel standoff hardware NOT SOURCED'}
     c = {'rules': {'head_d_mm': HEAD_D, 'pole_d_mm': POLE_D, 'base_mm': BASE, 'clearance_mm': CLR, 'drill_keepout_radius_mm': DRILL_KEEPOUT,
                    'short_offset_mm': SHORT_OFFSET, 'link_sites': 'JL front connectors, front tails and DS-249 10 mm tail zones (gate plus run 2 re-sites; step 4 re-sites HELD and will move some)',
@@ -453,7 +467,9 @@ def main():
          'note': 'K is the run 2c fixed candidate; nothing is moved. Tail zones are the DS-249 10 mm zones from link-check-run2c-ds249.json'}
 
     res = {'schema_version': 1,
-           'status': 'DS-250 GEOMETRY STUDY, report only: no K re-placement, no link re-site (DS-248 step 4 held), nothing adopted; courtyard level on unvalidated drafts; physical fit NOT RUN',
+           'status': ('RUN 2E RE-CHECK (DS-256) of the DS-250 geometry with B20 at y 6.5 to 116.5, the case inner top wall at y 6, the run 2e re-sites '
+                      'and the run 2e K candidate; report only; nothing adopted; courtyard level on unvalidated drafts; physical fit NOT RUN' if RUN2E else
+                      'DS-250 GEOMETRY STUDY, report only: no K re-placement, no link re-site (DS-248 step 4 held), nothing adopted; courtyard level on unvalidated drafts; physical fit NOT RUN'),
            'inputs': {'zudo_pd': {'read': 'git show only', 'main': PIN_MAIN, 'branch_claude/project-thread-gmj204': PIN_BRANCH,
                                   'files_sha256': {f'{(PIN_BRANCH if k in ("envelope", "flush_spec") else PIN_MAIN)[:8]}:{p}': sha(raw[k]) for k, p in ZFILES.items()},
                                   'b20_and_p_identical_at_both_pins': True},

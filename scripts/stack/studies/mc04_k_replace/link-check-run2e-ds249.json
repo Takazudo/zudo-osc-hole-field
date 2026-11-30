@@ -1,0 +1,5928 @@
+{
+ "status": "DS-248 step 2: LINK CHECK under DS-249 on the K run 2e candidate (DS-256); courtyard level on unvalidated drafts; no routing; physical fit NOT RUN; open-actuator height NOT ESTABLISHED; nothing adopted",
+ "inputs": {
+  "gate": "design/stack/geometry/links/link-gate.json",
+  "resite": "scripts/stack/studies/mc04_k_replace/link-resite-run2e.json",
+  "stack_planes": "design/stack/geometry/stack-candidate.json",
+  "K": ".circuit-cache/mc04-k-replace/run2e/fixed/board/k-candidate.kicad_pcb",
+  "front_boards": {
+   "JL": "boards/osc-jack-left/osc-jack-left.kicad_pcb",
+   "JR": "boards/osc-jack-right/osc-jack-right.kicad_pcb",
+   "P": "boards/osc-control/osc-control-routed-draft.kicad_pcb",
+   "O1": "boards/osc-octave-1/osc-octave-1.kicad_pcb",
+   "O3": "boards/osc-octave-3/osc-octave-3.kicad_pcb",
+   "O5": "boards/osc-octave-5/osc-octave-5.kicad_pcb"
+  }
+ },
+ "rules": {
+  "source": "Hirose FH12 catalogue (circuit-dev-resources hirose/fh12/fh12-catalog-pdf-2016-11-19-lcsc-mirror.pdf, sha256 9f056f58...) pp. 4 and 17: actuator and latch lip on the cable-entry side, thumb or index finger, no thin tool; owner bundle component-hirose-fh12-0-5sh",
+  "body": "the connector courtyard may not overlap any courtyard or through-hole pad (no exemption)",
+  "latch_margin_mm": {
+   "cable_side_and_short_ends": 1.0,
+   "lead_side_front_boards": 0.35,
+   "lead_side_K": 1.0,
+   "status": "ASSUMED (DS-88, DS-249); exempt: chip 0603 and smaller, SOD-123, SOT-23 (ASSUMED lower than the 2.0 mm body, SOURCED p. 4 Note 5); through-hole leads only if trimmed to 1.0 mm or less (listed as leads_to_trim)"
+  },
+  "tail_zone_mm": {
+   "value": 10.0,
+   "status": "ASSUMED (DS-249)",
+   "reading": "from the cable-side edge over the full connector length; hard from the edge to the far edge of the slot (nothing on K; only trimmed through-hole leads on front boards); the rest up to 10 mm is the reported goal of no part over 2.0 mm (non-exempt packages listed, heights NOT ESTABLISHED)"
+  },
+  "short_end_goal_mm": {
+   "value": 3.0,
+   "status": "ASSUMED goal (DS-249): non-exempt parts within 3 mm of the short ends on the cable-side half are listed"
+  },
+  "finger_band_on_lead_side": "withdrawn (DS-249); the run 2c finger-band results are void",
+  "tool_access": "none recorded (DS-249)",
+  "gh_headers": "JST GH harness headers dropped on every board (DS-248 a)",
+  "cable": {
+   "min_loop_mm": 2.0,
+   "max_tail_offset_mm": 0.5,
+   "status": "ASSUMED (DS-248)",
+   "length_tolerance": "LX same-side FFC drawing A1: 15-50 mm +/-1.5, 51-100 mm +/-2.0 (loop_at_minimum_length_mm, reported)",
+   "bend_radius_mm": 2.4,
+   "bend_status": "planning figure; no bend guidance in the LX drawing or the FH12 catalogue (NOT ESTABLISHED)"
+  },
+  "assembly_order": "front ends latched before K goes on; K ends from the open rear (DS-249, ASSUMED)"
+ },
+ "summary": {
+  "links": 62,
+  "links_failing": 38,
+  "links_passing": [
+   "O-K-O1",
+   "O-K-O3",
+   "O-K-O5",
+   "JL-K-JL-L07",
+   "P-K-P-L01.01.01",
+   "P-K-P-L04.02.01.02",
+   "P-K-P-L06.01.02.01",
+   "P-K-P-L06.02",
+   "P-K-P-L07",
+   "P-K-P-L10.02",
+   "P-K-P-L11.01.01.01",
+   "P-K-P-L11.01.02.01",
+   "P-K-P-L12.01.01.02",
+   "P-K-P-L12.02.01.01",
+   "P-K-P-L12.02.01.02",
+   "P-K-P-L13.01.01.01",
+   "P-K-P-L14.01.02.01",
+   "P-K-P-L14.01.02.02",
+   "P-K-P-L14.02.01.02",
+   "P-K-P-L15.01.01.01",
+   "P-K-P-L15.01.01.02",
+   "P-K-P-L15.01.02.01",
+   "P-K-P-L15.01.02.02",
+   "P-K-P-L15.02.01.01"
+  ],
+  "cable_mismatch": [],
+  "loop_under_2mm": [
+   "P-K-P-L04.01.01.01",
+   "P-K-P-L04.01.01.02",
+   "P-K-P-L04.01.02.01",
+   "P-K-P-L04.02.01.01",
+   "P-K-P-L06.01.01",
+   "P-K-P-L06.03.01",
+   "P-K-P-L12.01.02.02"
+  ],
+  "tail_offset": [],
+  "front_body": [
+   "JL-K-JL-L01",
+   "JL-K-JL-L02",
+   "JL-K-JL-L03",
+   "JL-K-JL-L04",
+   "JL-K-JL-L05",
+   "JL-K-JL-L06",
+   "JL-K-JL-L08",
+   "JL-K-JL-L09",
+   "JR-K-JR-L01",
+   "JR-K-JR-L02",
+   "JR-K-JR-L03",
+   "JR-K-JR-L04",
+   "JR-K-JR-L05",
+   "JR-K-JR-L06",
+   "JR-K-JR-L07",
+   "P-K-P-L03.02.01",
+   "P-K-P-L04.01.01.01",
+   "P-K-P-L04.01.01.02",
+   "P-K-P-L04.02.01.01",
+   "P-K-P-L05.01.01",
+   "P-K-P-L10.01.01.01",
+   "P-K-P-L10.01.02",
+   "P-K-P-L11.01.01.02",
+   "P-K-P-L12.01.02.02",
+   "P-K-P-L14.01.01.02",
+   "JL-P-K-JL-L01"
+  ],
+  "front_latch_margin": [
+   "JL-K-JL-L01",
+   "JL-K-JL-L06",
+   "JR-K-JR-L01",
+   "JR-K-JR-L04",
+   "P-K-P-L04.01.01.02",
+   "P-K-P-L04.02.01.01",
+   "P-K-P-L10.01.01.01"
+  ],
+  "front_tail_zone": [
+   "JL-K-JL-L01",
+   "JL-K-JL-L02",
+   "JL-K-JL-L03",
+   "JL-K-JL-L04",
+   "JL-K-JL-L05",
+   "JL-K-JL-L06",
+   "JL-K-JL-L08",
+   "JL-K-JL-L09",
+   "JR-K-JR-L01",
+   "JR-K-JR-L02",
+   "JR-K-JR-L03",
+   "JR-K-JR-L04",
+   "JR-K-JR-L05",
+   "JR-K-JR-L06",
+   "JR-K-JR-L07",
+   "P-K-P-L01.02.01",
+   "P-K-P-L02.01.01",
+   "P-K-P-L04.02.01.01",
+   "P-K-P-L05.01.01",
+   "P-K-P-L10.01.01.01",
+   "P-K-P-L10.01.02",
+   "P-K-P-L12.01.02.02",
+   "P-K-P-L13.01.01.02",
+   "P-K-P-L13.01.02.01",
+   "P-K-P-L14.01.01.02",
+   "JL-P-K-JL-L01"
+  ],
+  "K_body": [],
+  "K_latch_margin": [],
+  "K_tail_zone": [],
+  "K_tail_zone_in_cut_out": [],
+  "K_front_over_slot": [],
+  "nets": [
+   "P-K-P-L01.01.02",
+   "P-K-P-L01.02.01",
+   "P-K-P-L03.01",
+   "P-K-P-L08",
+   "JL-P-K-JL-L01",
+   "JL-P-K-P-L01.01.01.01",
+   "JL-P-K-P-L01.01.01.02"
+  ],
+  "front_board_failures_by_board": {
+   "JL": 9,
+   "JR": 7,
+   "P": 14
+  },
+  "goal_misses": {
+   "front_beyond_slot": 25,
+   "front_short_ends": 43,
+   "K_beyond_slot": 0,
+   "K_short_ends": 14
+  },
+  "physical_fit": "NOT RUN"
+ },
+ "links": [
+  {
+   "id": "O-K-O1",
+   "joint": "O-K",
+   "front": "O1",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C81339",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 40.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 14.6,
+    "needed_mm": 33.34,
+    "loop_mm": 6.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 5.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 186.6,
+    "tail_zone": [
+     9.7,
+     186.6,
+     19.3,
+     196.6
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "SW101"
+    ],
+    "goal_beyond_slot": [
+     "SW101 (SRBV160803, through-hole pad)"
+    ],
+    "goal_short_ends": [
+     "SW101 (SRBV160803, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 199.4,
+    "tail_zone": [
+     9.7,
+     189.4,
+     19.3,
+     199.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_O1": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [
+     "SW101 (SRBV160803, through-hole pad)"
+    ],
+    "front_short_ends": [
+     "SW101 (SRBV160803, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "O-K-O3",
+   "joint": "O-K",
+   "front": "O3",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "-x",
+   "cable": {
+    "cable": "C81339",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 40.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 14.6,
+    "needed_mm": 33.34,
+    "loop_mm": 6.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 5.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 46.9,
+    "tail_zone": [
+     36.9,
+     180.2,
+     46.9,
+     189.8
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "SW301"
+    ],
+    "goal_beyond_slot": [
+     "SW301 (SRBV160803, through-hole pad)"
+    ],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 34.1,
+    "tail_zone": [
+     34.1,
+     180.2,
+     44.1,
+     189.8
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_O3": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [
+     "SW301 (SRBV160803, through-hole pad)"
+    ],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "O-K-O5",
+   "joint": "O-K",
+   "front": "O5",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C81339",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 40.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 14.6,
+    "needed_mm": 33.34,
+    "loop_mm": 6.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 5.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 184.6,
+    "tail_zone": [
+     77.7,
+     184.6,
+     87.3,
+     194.6
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [
+     "SW501 (SRBV160803, through-hole pad)"
+    ],
+    "goal_short_ends": [
+     "SW501 (SRBV160803, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 197.4,
+    "tail_zone": [
+     77.7,
+     187.4,
+     87.3,
+     197.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_O5": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [
+     "SW501 (SRBV160803, through-hole pad)"
+    ],
+    "front_short_ends": [
+     "SW501 (SRBV160803, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "JL-K-JL-L01",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": false,
+   "direction": "+x",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 9.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 127.1,
+    "tail_zone": [
+     127.1,
+     29.2,
+     137.1,
+     54.8
+    ],
+    "body_hits": [
+     "C8218 (C0603)",
+     "D2238 (SOD-123)",
+     "RB2216 (R0603)",
+     "U8203 (TI_RRP0016A)"
+    ],
+    "latch_margin_fails": [
+     "U2217 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [
+     "C8217 (C0603)",
+     "D2236 (SOD-123)",
+     "D8117 (SOD-123)",
+     "R8169 (R0603)",
+     "R8228 (R0603)",
+     "RB2216 (R0603)",
+     "RB2315 (R0603)",
+     "U8203 (TI_RRP0016A)"
+    ],
+    "leads_to_trim": [
+     "J801",
+     "J802",
+     "J803"
+    ],
+    "goal_beyond_slot": [
+     "J801 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J802 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J803 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "U2317 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "goal_short_ends": [
+     "U2217 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U8203 (TI_RRP0016A)",
+     "U8205 (TI_RRP0016A)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 139.9,
+    "tail_zone": [
+     129.9,
+     29.2,
+     139.9,
+     54.8
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "JL connector body on: C8218 (C0603), D2238 (SOD-123), RB2216 (R0603), U8203 (TI_RRP0016A)",
+    "JL latch margin: U2217 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "JL tail zone: C8217 (C0603), D2236 (SOD-123), D8117 (SOD-123), R8169 (R0603), R8228 (R0603), RB2216 (R0603), RB2315 (R0603), U8203 (TI_RRP0016A)"
+   ],
+   "goals": {
+    "front_beyond_slot": [
+     "J801 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J802 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J803 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "U2317 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "front_short_ends": [
+     "U2217 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U8203 (TI_RRP0016A)",
+     "U8205 (TI_RRP0016A)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "JL-K-JL-L02",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": false,
+   "direction": "+x",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 10.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 43.34,
+    "loop_mm": 6.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 5.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 111.1,
+    "tail_zone": [
+     111.1,
+     67.2,
+     121.1,
+     92.8
+    ],
+    "body_hits": [
+     "C2124 (C0603)",
+     "D2237 (SOD-123)",
+     "D2242 (SOD-123)",
+     "D2243 (SOD-123)",
+     "RB2210 (R_1210_3225Metric)",
+     "RB2212 (R_1210_3225Metric)",
+     "U2105 (TI_RRP0016A)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [
+     "D2231 (SOD-123)",
+     "D2232 (SOD-123)",
+     "R8148 (R0603)"
+    ],
+    "tail_zone_fails": [
+     "C2221 (C0603)",
+     "C2251 (C0603)",
+     "D2231 (SOD-123)",
+     "D2237 (SOD-123)",
+     "D2240 (SOD-123)",
+     "D2242 (SOD-123)",
+     "R2211 (R0603)",
+     "R8148 (R0603)",
+     "RB2210 (R_1210_3225Metric)",
+     "U2204 (TI_RRP0016A)",
+     "U2219 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "leads_to_trim": [
+     "J704",
+     "J705",
+     "J706"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "U2117 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 127.9,
+    "tail_zone": [
+     117.9,
+     67.2,
+     127.9,
+     92.8
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "JL connector body on: C2124 (C0603), D2237 (SOD-123), D2242 (SOD-123), D2243 (SOD-123), RB2210 (R_1210_3225Metric), RB2212 (R_1210_3225Metric), U2105 (TI_RRP0016A)",
+    "JL tail zone: C2221 (C0603), C2251 (C0603), D2231 (SOD-123), D2237 (SOD-123), D2240 (SOD-123), D2242 (SOD-123), R2211 (R0603), R8148 (R0603), RB2210 (R_1210_3225Metric), U2204 (TI_RRP0016A), U2219 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "U2117 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "JL-K-JL-L03",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": true,
+   "direction": "+x",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.9,
+    "vertical_mm": 20.6,
+    "needed_mm": 39.84,
+    "loop_mm": 10.16,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 8.66,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 94.72,
+    "tail_zone": [
+     94.72,
+     108.05,
+     104.72,
+     133.65
+    ],
+    "body_hits": [
+     "C5143 (C0603)",
+     "DH113 (SOD-123)",
+     "DH114 (SOD-123)",
+     "DH116 (SOD-123)",
+     "R125 (R_1210_3225Metric)",
+     "R1501 (R0603)",
+     "U5113 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [
+     "D2203 (SOT-23)",
+     "DH110 (SOD-123)"
+    ],
+    "tail_zone_fails": [
+     "C139 (C0603)",
+     "C5142 (C0603)",
+     "D8109 (SOT-23)",
+     "DH110 (SOD-123)",
+     "DH114 (SOD-123)",
+     "DH116 (SOD-123)",
+     "R108 (R0603)",
+     "R121 (R0603)",
+     "R128 (R0603)",
+     "U5113 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "leads_to_trim": [
+     "J607",
+     "J608",
+     "J609"
+    ],
+    "goal_beyond_slot": [
+     "U110 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "goal_short_ends": [
+     "U104 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 108.02,
+    "tail_zone": [
+     98.02,
+     108.05,
+     108.02,
+     133.65
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "JL connector body on: C5143 (C0603), DH113 (SOD-123), DH114 (SOD-123), DH116 (SOD-123), R125 (R_1210_3225Metric), R1501 (R0603), U5113 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "JL tail zone: C139 (C0603), C5142 (C0603), D8109 (SOT-23), DH110 (SOD-123), DH114 (SOD-123), DH116 (SOD-123), R108 (R0603), R121 (R0603), R128 (R0603), U5113 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ],
+   "goals": {
+    "front_beyond_slot": [
+     "U110 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "front_short_ends": [
+     "U104 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "JL-K-JL-L04",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": true,
+   "direction": "-x",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 9.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 38.27,
+    "tail_zone": [
+     28.27,
+     120.2,
+     38.27,
+     145.8
+    ],
+    "body_hits": [
+     "C3106 (C0603)",
+     "R3206 (R_1210_3225Metric)",
+     "U3102 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [
+     "C3107 (C0603)",
+     "R3101 (R0603)",
+     "R3106 (R_1210_3225Metric)",
+     "U3102 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "leads_to_trim": [
+     "J208",
+     "J209"
+    ],
+    "goal_beyond_slot": [
+     "J208 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J209 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "R3106 (R_1210_3225Metric)"
+    ],
+    "goal_short_ends": [],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 25.47,
+    "tail_zone": [
+     25.47,
+     120.2,
+     35.47,
+     145.8
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV2212 (Potentiometer_Bourns_TC33X_Vertical)"
+    ],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "JL connector body on: C3106 (C0603), R3206 (R_1210_3225Metric), U3102 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "JL tail zone: C3107 (C0603), R3101 (R0603), R3106 (R_1210_3225Metric), U3102 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ],
+   "goals": {
+    "front_beyond_slot": [
+     "J208 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J209 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "R3106 (R_1210_3225Metric)"
+    ],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": [
+     "RV2212 (Potentiometer_Bourns_TC33X_Vertical)"
+    ]
+   }
+  },
+  {
+   "id": "JL-K-JL-L05",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": true,
+   "direction": "+x",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 8.9,
+    "b_mm": 8.9,
+    "vertical_mm": 20.6,
+    "needed_mm": 44.34,
+    "loop_mm": 5.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 4.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 90.23,
+    "tail_zone": [
+     90.23,
+     31.19,
+     100.23,
+     56.79
+    ],
+    "body_hits": [
+     "D2102 (SOT-23)",
+     "R2110 (R0603)",
+     "R8216 (R0603)",
+     "RB2106 (R_1210_3225Metric)",
+     "RB2107 (R_1210_3225Metric)",
+     "RB2108 (R_1210_3225Metric)",
+     "RB2112 (R_1210_3225Metric)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [
+     "R8215 (R0603)"
+    ],
+    "tail_zone_fails": [
+     "C2149 (C0603)",
+     "D2103 (SOT-23)",
+     "D2301 (SOT-23)",
+     "R2115 (R0603)",
+     "R8167 (R_1210_3225Metric)",
+     "R8216 (R0603)",
+     "RB2108 (R_1210_3225Metric)",
+     "RB2109 (R_1210_3225Metric)",
+     "RB2112 (R_1210_3225Metric)"
+    ],
+    "leads_to_trim": [
+     "J601",
+     "J602",
+     "J603"
+    ],
+    "goal_beyond_slot": [
+     "J601 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J602 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J603 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "R8167 (R_1210_3225Metric)"
+    ],
+    "goal_short_ends": [
+     "U2118 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 108.03,
+    "tail_zone": [
+     98.03,
+     31.19,
+     108.03,
+     56.79
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "JL connector body on: D2102 (SOT-23), R2110 (R0603), R8216 (R0603), RB2106 (R_1210_3225Metric), RB2107 (R_1210_3225Metric), RB2108 (R_1210_3225Metric), RB2112 (R_1210_3225Metric)",
+    "JL tail zone: C2149 (C0603), D2103 (SOT-23), D2301 (SOT-23), R2115 (R0603), R8167 (R_1210_3225Metric), R8216 (R0603), RB2108 (R_1210_3225Metric), RB2109 (R_1210_3225Metric), RB2112 (R_1210_3225Metric)"
+   ],
+   "goals": {
+    "front_beyond_slot": [
+     "J601 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J602 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J603 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "R8167 (R_1210_3225Metric)"
+    ],
+    "front_short_ends": [
+     "U2118 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "JL-K-JL-L06",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": true,
+   "direction": "+x",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 8.9,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 41.84,
+    "loop_mm": 8.16,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 6.66,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 108.1,
+    "tail_zone": [
+     108.1,
+     23.2,
+     118.1,
+     48.8
+    ],
+    "body_hits": [
+     "C8223 (C0603)",
+     "D2201 (SOT-23)",
+     "D2204 (SOT-23)",
+     "D2301 (SOT-23)",
+     "D8211 (SOT-23)",
+     "R2118 (R0603)",
+     "R8167 (R_1210_3225Metric)",
+     "RB2206 (R_1210_3225Metric)",
+     "RB2207 (R_1210_3225Metric)"
+    ],
+    "latch_margin_fails": [
+     "U2104 (TI_RRP0016A)",
+     "U8206 (TI_RRP0016A)"
+    ],
+    "latch_margin_exempt": [
+     "C2121 (C0603)",
+     "R8217 (R0603)",
+     "R8218 (R0603)"
+    ],
+    "tail_zone_fails": [
+     "C8224 (C0603)",
+     "D2201 (SOT-23)",
+     "D2227 (SOD-123)",
+     "D2228 (SOD-123)",
+     "D8208 (SOT-23)",
+     "D8210 (SOT-23)",
+     "RB2207 (R_1210_3225Metric)",
+     "RB2214 (R0603)",
+     "U8206 (TI_RRP0016A)"
+    ],
+    "leads_to_trim": [
+     "J701",
+     "J702"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "U2104 (TI_RRP0016A)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 123.4,
+    "tail_zone": [
+     113.4,
+     23.2,
+     123.4,
+     48.8
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "JL connector body on: C8223 (C0603), D2201 (SOT-23), D2204 (SOT-23), D2301 (SOT-23), D8211 (SOT-23), R2118 (R0603), R8167 (R_1210_3225Metric), RB2206 (R_1210_3225Metric), RB2207 (R_1210_3225Metric)",
+    "JL latch margin: U2104 (TI_RRP0016A), U8206 (TI_RRP0016A)",
+    "JL tail zone: C8224 (C0603), D2201 (SOT-23), D2227 (SOD-123), D2228 (SOD-123), D8208 (SOT-23), D8210 (SOT-23), RB2207 (R_1210_3225Metric), RB2214 (R0603), U8206 (TI_RRP0016A)"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "U2104 (TI_RRP0016A)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "JL-K-JL-L07",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": true,
+   "direction": "+y",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 9.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 116.81,
+    "tail_zone": [
+     51.02,
+     116.81,
+     76.62,
+     126.81
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "J407",
+     "J408"
+    ],
+    "goal_beyond_slot": [
+     "J408 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "U109 (TI_RRP0016A)"
+    ],
+    "goal_short_ends": [
+     "RB2313 (R_1210_3225Metric)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 129.61,
+    "tail_zone": [
+     51.02,
+     119.61,
+     76.62,
+     129.61
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [
+     "J408 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "U109 (TI_RRP0016A)"
+    ],
+    "front_short_ends": [
+     "RB2313 (R_1210_3225Metric)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "JL-K-JL-L08",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": true,
+   "direction": "+x",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 8.9,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 41.84,
+    "loop_mm": 8.16,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 6.66,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 115.19,
+    "tail_zone": [
+     115.19,
+     96.2,
+     125.19,
+     121.8
+    ],
+    "body_hits": [
+     "C5140 (C0603)",
+     "D5101 (SOT-23)",
+     "D5102 (SOT-23)",
+     "D8110 (SOT-23)",
+     "R8147 (R0603)",
+     "RB2311 (R_1210_3225Metric)",
+     "U5112 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [
+     "C3410 (C0603)",
+     "D2232 (SOD-123)",
+     "R2205 (R0603)"
+    ],
+    "tail_zone_fails": [
+     "C3410 (C0603)",
+     "C5140 (C0603)",
+     "C8124 (C0603)",
+     "D2342 (SOD-123)",
+     "D2343 (SOD-123)",
+     "R8147 (R0603)",
+     "U3404 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U8106 (TI_RRP0016A)"
+    ],
+    "leads_to_trim": [
+     "J706",
+     "J707",
+     "J708"
+    ],
+    "goal_beyond_slot": [
+     "U3404 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "goal_short_ends": [],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 130.49,
+    "tail_zone": [
+     120.49,
+     96.2,
+     130.49,
+     121.8
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "U8110 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "JL connector body on: C5140 (C0603), D5101 (SOT-23), D5102 (SOT-23), D8110 (SOT-23), R8147 (R0603), RB2311 (R_1210_3225Metric), U5112 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "JL tail zone: C3410 (C0603), C5140 (C0603), C8124 (C0603), D2342 (SOD-123), D2343 (SOD-123), R8147 (R0603), U3404 (SOIC-14_3.9x8.7mm_P1.27mm), U8106 (TI_RRP0016A)"
+   ],
+   "goals": {
+    "front_beyond_slot": [
+     "U3404 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": [
+     "U8110 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ]
+   }
+  },
+  {
+   "id": "JL-K-JL-L09",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": false,
+   "direction": "-x",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 9.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 158.9,
+    "tail_zone": [
+     148.9,
+     113.2,
+     158.9,
+     138.8
+    ],
+    "body_hits": [
+     "C3308 (C0603)",
+     "C5124 (C0603)",
+     "D3315 (SOD-123)",
+     "D3316 (SOD-123)",
+     "D5114 (SOD-123)",
+     "R5108 (R0603)",
+     "R5112 (R0603)",
+     "U3305 (TSSOP-14_4.4x5mm_P0.65mm)",
+     "U5104 (TI_RRP0016A)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [
+     "C5122 (C0603)",
+     "D3416 (SOD-123)",
+     "R5173 (R0603)"
+    ],
+    "tail_zone_fails": [
+     "C3301 (C0603)",
+     "C3309 (C0603)",
+     "C5125 (C0603)",
+     "D3409 (SOD-123)",
+     "D3411 (SOD-123)",
+     "D5114 (SOD-123)",
+     "D5116 (SOD-123)",
+     "R3418 (R0603)",
+     "R5112 (R0603)",
+     "U3305 (TSSOP-14_4.4x5mm_P0.65mm)",
+     "U5104 (TI_RRP0016A)"
+    ],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [
+     "J907 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J908 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J909 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)"
+    ],
+    "goal_short_ends": [
+     "U3305 (TSSOP-14_4.4x5mm_P0.65mm)",
+     "U5103 (TI_RRP0016A)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 146.1,
+    "tail_zone": [
+     146.1,
+     113.2,
+     156.1,
+     138.8
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "U8109 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "JL connector body on: C3308 (C0603), C5124 (C0603), D3315 (SOD-123), D3316 (SOD-123), D5114 (SOD-123), R5108 (R0603), R5112 (R0603), U3305 (TSSOP-14_4.4x5mm_P0.65mm), U5104 (TI_RRP0016A)",
+    "JL tail zone: C3301 (C0603), C3309 (C0603), C5125 (C0603), D3409 (SOD-123), D3411 (SOD-123), D5114 (SOD-123), D5116 (SOD-123), R3418 (R0603), R5112 (R0603), U3305 (TSSOP-14_4.4x5mm_P0.65mm), U5104 (TI_RRP0016A)"
+   ],
+   "goals": {
+    "front_beyond_slot": [
+     "J907 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J908 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J909 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)"
+    ],
+    "front_short_ends": [
+     "U3305 (TSSOP-14_4.4x5mm_P0.65mm)",
+     "U5103 (TI_RRP0016A)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": [
+     "U8109 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ]
+   }
+  },
+  {
+   "id": "JR-K-JR-L01",
+   "joint": "JR-K",
+   "front": "JR",
+   "size": "FH12-N40",
+   "resited": false,
+   "direction": "-x",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 14.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 47.34,
+    "loop_mm": 2.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 1.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 293.0,
+    "tail_zone": [
+     283.0,
+     26.4,
+     293.0,
+     52.0
+    ],
+    "body_hits": [
+     "C4675 (C0603)",
+     "D4402 (SOT-23)",
+     "D4514 (SOD-123)",
+     "D4515 (SOD-123)",
+     "D4517 (SOD-123)",
+     "D4601 (SOT-23)",
+     "R4612 (R0603)",
+     "U4647 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_fails": [
+     "RB4508 (R_1210_3225Metric)"
+    ],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [
+     "C4576 (C0603)",
+     "D4402 (SOT-23)",
+     "D4407 (SOD-123)",
+     "D4408 (SOD-123)",
+     "D4515 (SOD-123)",
+     "D4517 (SOD-123)",
+     "D4519 (SOD-123)",
+     "R4412 (R0603)",
+     "RB4413 (R0603)",
+     "RB4508 (R_1210_3225Metric)",
+     "U4548 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U4647 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "leads_to_trim": [
+     "J1701",
+     "J1702",
+     "J1703"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "U4647 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 272.2,
+    "tail_zone": [
+     272.2,
+     26.4,
+     282.2,
+     52.0
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_JR": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "JR connector body on: C4675 (C0603), D4402 (SOT-23), D4514 (SOD-123), D4515 (SOD-123), D4517 (SOD-123), D4601 (SOT-23), R4612 (R0603), U4647 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "JR latch margin: RB4508 (R_1210_3225Metric)",
+    "JR tail zone: C4576 (C0603), D4402 (SOT-23), D4407 (SOD-123), D4408 (SOD-123), D4515 (SOD-123), D4517 (SOD-123), D4519 (SOD-123), R4412 (R0603), RB4413 (R0603), RB4508 (R_1210_3225Metric), U4548 (SOIC-14_3.9x8.7mm_P1.27mm), U4647 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "U4647 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "JR-K-JR-L02",
+   "joint": "JR-K",
+   "front": "JR",
+   "size": "FH12-N40",
+   "resited": false,
+   "direction": "+x",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 10.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 43.34,
+    "loop_mm": 6.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 5.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 195.6,
+    "tail_zone": [
+     195.6,
+     21.6,
+     205.6,
+     47.2
+    ],
+    "body_hits": [
+     "C8317 (C0603)",
+     "C8325 (C0603)",
+     "D8319 (SOD-123)",
+     "D8321 (SOD-123)",
+     "U8302 (TI_RRP0016A)",
+     "U8306 (TI_RRP0016A)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [
+     "C8316 (C0603)",
+     "R8305 (R0603)"
+    ],
+    "tail_zone_fails": [
+     "C8317 (C0603)",
+     "C8422 (C0603)",
+     "D8310 (SOT-23)",
+     "D8316 (SOD-123)",
+     "D8319 (SOD-123)",
+     "D8320 (SOD-123)",
+     "D8322 (SOD-123)",
+     "D8416 (SOD-123)",
+     "R8305 (R0603)",
+     "R8306 (R0603)",
+     "U8405 (TI_RRP0016A)"
+    ],
+    "leads_to_trim": [
+     "J1201",
+     "J1202"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "U8302 (TI_RRP0016A)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 212.4,
+    "tail_zone": [
+     202.4,
+     21.6,
+     212.4,
+     47.2
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV4306 (Potentiometer_Bourns_TC33X_Vertical)",
+     "U4117 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_JR": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "JR connector body on: C8317 (C0603), C8325 (C0603), D8319 (SOD-123), D8321 (SOD-123), U8302 (TI_RRP0016A), U8306 (TI_RRP0016A)",
+    "JR tail zone: C8317 (C0603), C8422 (C0603), D8310 (SOT-23), D8316 (SOD-123), D8319 (SOD-123), D8320 (SOD-123), D8322 (SOD-123), D8416 (SOD-123), R8305 (R0603), R8306 (R0603), U8405 (TI_RRP0016A)"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "U8302 (TI_RRP0016A)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": [
+     "RV4306 (Potentiometer_Bourns_TC33X_Vertical)",
+     "U4117 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ]
+   }
+  },
+  {
+   "id": "JR-K-JR-L03",
+   "joint": "JR-K",
+   "front": "JR",
+   "size": "FH12-N40",
+   "resited": false,
+   "direction": "-x",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 9.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 259.9,
+    "tail_zone": [
+     249.9,
+     67.2,
+     259.9,
+     92.8
+    ],
+    "body_hits": [
+     "C4316 (C0603)",
+     "RB4311 (R_1210_3225Metric)",
+     "RB4312 (R_1210_3225Metric)",
+     "U4302 (TI_RRP0016A)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [
+     "C4673 (C0603)",
+     "D4501 (SOT-23)"
+    ],
+    "tail_zone_fails": [
+     "C4315 (C0603)",
+     "R4307 (R0603)",
+     "U4302 (TI_RRP0016A)"
+    ],
+    "leads_to_trim": [
+     "J1504",
+     "J1505",
+     "J1506"
+    ],
+    "goal_beyond_slot": [
+     "J1504 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J1505 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J1506 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "RB4108 (R_1210_3225Metric)",
+     "RB4211 (R_1210_3225Metric)",
+     "RB4212 (R_1210_3225Metric)"
+    ],
+    "goal_short_ends": [
+     "U4646 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 247.1,
+    "tail_zone": [
+     247.1,
+     67.2,
+     257.1,
+     92.8
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_JR": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "JR connector body on: C4316 (C0603), RB4311 (R_1210_3225Metric), RB4312 (R_1210_3225Metric), U4302 (TI_RRP0016A)",
+    "JR tail zone: C4315 (C0603), R4307 (R0603), U4302 (TI_RRP0016A)"
+   ],
+   "goals": {
+    "front_beyond_slot": [
+     "J1504 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J1505 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J1506 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "RB4108 (R_1210_3225Metric)",
+     "RB4211 (R_1210_3225Metric)",
+     "RB4212 (R_1210_3225Metric)"
+    ],
+    "front_short_ends": [
+     "U4646 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "JR-K-JR-L04",
+   "joint": "JR-K",
+   "front": "JR",
+   "size": "FH12-N40",
+   "resited": false,
+   "direction": "+x",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 12.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 45.34,
+    "loop_mm": 4.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 3.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 195.6,
+    "tail_zone": [
+     195.6,
+     67.2,
+     205.6,
+     92.8
+    ],
+    "body_hits": [
+     "U8314 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "latch_margin_fails": [
+     "U8319 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_exempt": [
+     "R8389 (R0603)"
+    ],
+    "tail_zone_fails": [
+     "C8345 (C0603)",
+     "C8444 (C0603)",
+     "D8427 (SOD-123)",
+     "D8429 (SOD-123)",
+     "R8390 (R0603)",
+     "U8314 (TSSOP-14_4.4x5mm_P0.65mm)",
+     "U8414 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U8418 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "leads_to_trim": [
+     "J1204",
+     "J1205",
+     "J1206"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "U8319 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 214.4,
+    "tail_zone": [
+     204.4,
+     67.2,
+     214.4,
+     92.8
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "U4145 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_JR": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "JR connector body on: U8314 (TSSOP-14_4.4x5mm_P0.65mm)",
+    "JR latch margin: U8319 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "JR tail zone: C8345 (C0603), C8444 (C0603), D8427 (SOD-123), D8429 (SOD-123), R8390 (R0603), U8314 (TSSOP-14_4.4x5mm_P0.65mm), U8414 (SOIC-14_3.9x8.7mm_P1.27mm), U8418 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "U8319 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": [
+     "U4145 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ]
+   }
+  },
+  {
+   "id": "JR-K-JR-L05",
+   "joint": "JR-K",
+   "front": "JR",
+   "size": "FH12-N40",
+   "resited": false,
+   "direction": "+x",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 9.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 280.2,
+    "tail_zone": [
+     280.2,
+     120.4,
+     290.2,
+     146.0
+    ],
+    "body_hits": [
+     "C7313 (C0603)",
+     "D7404 (SOD-123)",
+     "U7307 (SOIC-8_3.9x4.9mm_P1.27mm)",
+     "U7409 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [
+     "C7422 (C0603)",
+     "D7309 (SOD-123)"
+    ],
+    "tail_zone_fails": [
+     "C7313 (C0603)",
+     "C7412 (C0603)",
+     "C7422 (C0603)",
+     "D7309 (SOD-123)",
+     "D7404 (SOD-123)",
+     "R7331 (R0603)",
+     "R7433 (R0603)",
+     "U7409 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "leads_to_trim": [
+     "J1708",
+     "J1709"
+    ],
+    "goal_beyond_slot": [
+     "J1708 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J1709 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "U7407 (SOIC-8_3.9x4.9mm_P1.27mm)"
+    ],
+    "goal_short_ends": [
+     "U7508 (SOIC-8_3.9x4.9mm_P1.27mm)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 293.0,
+    "tail_zone": [
+     283.0,
+     120.4,
+     293.0,
+     146.0
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "U4416 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_JR": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "JR connector body on: C7313 (C0603), D7404 (SOD-123), U7307 (SOIC-8_3.9x4.9mm_P1.27mm), U7409 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "JR tail zone: C7313 (C0603), C7412 (C0603), C7422 (C0603), D7309 (SOD-123), D7404 (SOD-123), R7331 (R0603), R7433 (R0603), U7409 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ],
+   "goals": {
+    "front_beyond_slot": [
+     "J1708 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J1709 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "U7407 (SOIC-8_3.9x4.9mm_P1.27mm)"
+    ],
+    "front_short_ends": [
+     "U7508 (SOIC-8_3.9x4.9mm_P1.27mm)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": [
+     "U4416 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ]
+   }
+  },
+  {
+   "id": "JR-K-JR-L06",
+   "joint": "JR-K",
+   "front": "JR",
+   "size": "FH12-N40",
+   "resited": false,
+   "direction": "-x",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 9.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 193.0,
+    "tail_zone": [
+     183.0,
+     126.4,
+     193.0,
+     152.0
+    ],
+    "body_hits": [
+     "C5223 (C0603)",
+     "C6117 (C0603)",
+     "D7114 (SOD-123)",
+     "U5203 (TI_RRP0016A)",
+     "U6105 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [
+     "C5222 (C0603)",
+     "C6118 (C0603)",
+     "D5226 (SOD-123)",
+     "D5227 (SOD-123)",
+     "R5211 (R0603)",
+     "R5212 (R0603)",
+     "U5203 (TI_RRP0016A)",
+     "U6105 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [
+     "J1108 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J1109 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J1110 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)"
+    ],
+    "goal_short_ends": [
+     "U5203 (TI_RRP0016A)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 180.2,
+    "tail_zone": [
+     180.2,
+     126.4,
+     190.2,
+     152.0
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV4507 (Potentiometer_Bourns_TC33X_Vertical)"
+    ],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_JR": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "JR connector body on: C5223 (C0603), C6117 (C0603), D7114 (SOD-123), U5203 (TI_RRP0016A), U6105 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "JR tail zone: C5222 (C0603), C6118 (C0603), D5226 (SOD-123), D5227 (SOD-123), R5211 (R0603), R5212 (R0603), U5203 (TI_RRP0016A), U6105 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ],
+   "goals": {
+    "front_beyond_slot": [
+     "J1108 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J1109 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J1110 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)"
+    ],
+    "front_short_ends": [
+     "U5203 (TI_RRP0016A)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": [
+     "RV4507 (Potentiometer_Bourns_TC33X_Vertical)"
+    ]
+   }
+  },
+  {
+   "id": "JR-K-JR-L07",
+   "joint": "JR-K",
+   "front": "JR",
+   "size": "FH12-N40",
+   "resited": false,
+   "direction": "+x",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 8.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 41.34,
+    "loop_mm": 8.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 7.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 245.933,
+    "tail_zone": [
+     245.93,
+     125.87,
+     255.93,
+     151.47
+    ],
+    "body_hits": [
+     "C7213 (C0603)",
+     "D7216 (SOD-123)",
+     "U7207 (SOIC-8_3.9x4.9mm_P1.27mm)",
+     "U7209 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [
+     "C7213 (C0603)",
+     "C7214 (C0603)",
+     "C7222 (C0603)",
+     "C7323 (C0603)",
+     "D7211 (SOD-123)",
+     "D7216 (SOD-123)",
+     "R7231 (R0603)",
+     "R7233 (R0603)",
+     "U7208 (SOIC-8_3.9x4.9mm_P1.27mm)",
+     "U7209 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "leads_to_trim": [
+     "J1508",
+     "J1509",
+     "J1510"
+    ],
+    "goal_beyond_slot": [
+     "U7208 (SOIC-8_3.9x4.9mm_P1.27mm)"
+    ],
+    "goal_short_ends": [],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 260.733,
+    "tail_zone": [
+     250.73,
+     125.87,
+     260.73,
+     151.47
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "U4534 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_JR": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "JR connector body on: C7213 (C0603), D7216 (SOD-123), U7207 (SOIC-8_3.9x4.9mm_P1.27mm), U7209 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "JR tail zone: C7213 (C0603), C7214 (C0603), C7222 (C0603), C7323 (C0603), D7211 (SOD-123), D7216 (SOD-123), R7231 (R0603), R7233 (R0603), U7208 (SOIC-8_3.9x4.9mm_P1.27mm), U7209 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ],
+   "goals": {
+    "front_beyond_slot": [
+     "U7208 (SOIC-8_3.9x4.9mm_P1.27mm)"
+    ],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": [
+     "U4534 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ]
+   }
+  },
+  {
+   "id": "P-K-P-L01.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 10.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 41.34,
+    "loop_mm": 8.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 7.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 192.892,
+    "tail_zone": [
+     301.03,
+     192.89,
+     313.63,
+     202.89
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "SW1802"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 209.692,
+    "tail_zone": [
+     301.03,
+     199.69,
+     313.63,
+     209.69
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L01.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "direction": "-y",
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 11.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 190.4,
+    "tail_zone": [
+     280.7,
+     180.4,
+     293.3,
+     190.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "SW1701"
+    ],
+    "goal_beyond_slot": [
+     "R3312 (R_1210_3225Metric)"
+    ],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 177.6,
+    "tail_zone": [
+     280.7,
+     177.6,
+     293.3,
+     187.6
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [
+     "/E5/ENV_BUFFER",
+     "/E5/NOT_FALL",
+     "/E5/NOT_RISE",
+     "/E6/ENV_BUFFER",
+     "/E6/NOT_FALL",
+     "/E6/NOT_RISE"
+    ],
+    "causes": {
+     "/E5/ENV_BUFFER": "on K but not on P: the link-gate site does not match the current P board",
+     "/E5/NOT_FALL": "on K but not on P: the link-gate site does not match the current P board",
+     "/E5/NOT_RISE": "on K but not on P: the link-gate site does not match the current P board",
+     "/E6/ENV_BUFFER": "on K but not on P: the link-gate site does not match the current P board",
+     "/E6/NOT_FALL": "on K but not on P: the link-gate site does not match the current P board",
+     "/E6/NOT_RISE": "on K but not on P: the link-gate site does not match the current P board"
+    },
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "nets: on K but not on P: the link-gate site does not match the current P board"
+   ],
+   "goals": {
+    "front_beyond_slot": [
+     "R3312 (R_1210_3225Metric)"
+    ],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L01.02.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 11.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 207.037,
+    "tail_zone": [
+     246.95,
+     207.04,
+     259.55,
+     217.04
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [
+     "R4528 (R0603)"
+    ],
+    "tail_zone_fails": [
+     "R4228 (R0603)"
+    ],
+    "leads_to_trim": [
+     "SW1503"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 219.838,
+    "tail_zone": [
+     246.95,
+     209.84,
+     259.55,
+     219.84
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [
+     "/E4/ENV_BUFFER",
+     "/E4/NOT_FALL",
+     "/E4/NOT_RISE"
+    ],
+    "causes": {
+     "/E4/ENV_BUFFER": "on K but not on P: the link-gate site does not match the current P board",
+     "/E4/NOT_FALL": "on K but not on P: the link-gate site does not match the current P board",
+     "/E4/NOT_RISE": "on K but not on P: the link-gate site does not match the current P board"
+    },
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "P tail zone: R4228 (R0603)",
+    "nets: on K but not on P: the link-gate site does not match the current P board"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L02.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 12.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 43.34,
+    "loop_mm": 6.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 5.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 207.287,
+    "tail_zone": [
+     280.45,
+     207.29,
+     293.05,
+     217.29
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [
+     "R4328 (R0603)",
+     "R4329 (R0603)",
+     "R4427 (R0603)"
+    ],
+    "leads_to_trim": [
+     "SW1703"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 226.088,
+    "tail_zone": [
+     280.45,
+     216.09,
+     293.05,
+     226.09
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "U4427 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U4433 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "P tail zone: R4328 (R0603), R4329 (R0603), R4427 (R0603)"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": [
+     "U4427 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U4433 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ]
+   }
+  },
+  {
+   "id": "P-K-P-L03.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N26",
+   "resited": false,
+   "direction": "-y",
+   "cable": {
+    "cable": "C32128",
+    "cable_circuits": 26,
+    "connector_circuits": 26,
+    "cable_matches_connector": true,
+    "length_mm": 60.0,
+    "a_mm": 12.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 43.34,
+    "loop_mm": 16.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 14.66,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 204.733,
+    "tail_zone": [
+     205.37,
+     194.73,
+     223.97,
+     204.73
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV1202",
+     "SW1302"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV1202 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 185.933,
+    "tail_zone": [
+     205.37,
+     185.93,
+     223.97,
+     195.93
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [
+     "/E1/ENV_BUFFER",
+     "/E1/NOT_FALL",
+     "/E1/NOT_RISE",
+     "/E2/ENV_BUFFER",
+     "/E2/NOT_FALL",
+     "/E2/NOT_RISE",
+     "/E3/ENV_BUFFER",
+     "/E3/NOT_FALL",
+     "/E3/NOT_RISE"
+    ],
+    "causes": {
+     "/E1/ENV_BUFFER": "on K but not on P: the link-gate site does not match the current P board",
+     "/E1/NOT_FALL": "on K but not on P: the link-gate site does not match the current P board",
+     "/E1/NOT_RISE": "on K but not on P: the link-gate site does not match the current P board",
+     "/E2/ENV_BUFFER": "on K but not on P: the link-gate site does not match the current P board",
+     "/E2/NOT_FALL": "on K but not on P: the link-gate site does not match the current P board",
+     "/E2/NOT_RISE": "on K but not on P: the link-gate site does not match the current P board",
+     "/E3/ENV_BUFFER": "on K but not on P: the link-gate site does not match the current P board",
+     "/E3/NOT_FALL": "on K but not on P: the link-gate site does not match the current P board",
+     "/E3/NOT_RISE": "on K but not on P: the link-gate site does not match the current P board"
+    },
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "nets: on K but not on P: the link-gate site does not match the current P board"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "RV1202 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L03.02.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 11.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 206.475,
+    "tail_zone": [
+     228.95,
+     206.47,
+     241.55,
+     216.47
+    ],
+    "body_hits": [
+     "R4128 (R0603)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "SW1403"
+    ],
+    "goal_beyond_slot": [
+     "SW1403 (Toggle_Dailywell_2MS_T1B1M2, through-hole pad)"
+    ],
+    "goal_short_ends": [],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 219.275,
+    "tail_zone": [
+     228.95,
+     209.28,
+     241.55,
+     219.28
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "P connector body on: R4128 (R0603)"
+   ],
+   "goals": {
+    "front_beyond_slot": [
+     "SW1403 (Toggle_Dailywell_2MS_T1B1M2, through-hole pad)"
+    ],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L04.01.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 18.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 49.34,
+    "loop_mm": 0.66,
+    "loop_ok": false,
+    "loop_at_minimum_length_mm": -0.84,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 237.6,
+    "tail_zone": [
+     213.7,
+     237.6,
+     223.3,
+     247.6
+    ],
+    "body_hits": [
+     "U108 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV1305"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 262.4,
+    "tail_zone": [
+     213.7,
+     252.4,
+     223.3,
+     262.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "loop 0.66 mm under the 2.0 mm minimum",
+    "P connector body on: U108 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L04.01.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 18.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 49.34,
+    "loop_mm": 0.66,
+    "loop_ok": false,
+    "loop_at_minimum_length_mm": -0.84,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 237.6,
+    "tail_zone": [
+     230.7,
+     237.6,
+     240.3,
+     247.6
+    ],
+    "body_hits": [
+     "C130 (C0603)",
+     "U208 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_fails": [
+     "U108 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV1405"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 262.4,
+    "tail_zone": [
+     230.7,
+     252.4,
+     240.3,
+     262.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "loop 0.66 mm under the 2.0 mm minimum",
+    "P connector body on: C130 (C0603), U208 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "P latch margin: U108 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L04.01.02.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 18.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 49.34,
+    "loop_mm": 0.66,
+    "loop_ok": false,
+    "loop_at_minimum_length_mm": -0.84,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 221.933,
+    "tail_zone": [
+     206.03,
+     221.93,
+     215.63,
+     231.93
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV1204",
+     "SW1304"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV1203 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 246.733,
+    "tail_zone": [
+     206.03,
+     236.73,
+     215.63,
+     246.73
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "loop 0.66 mm under the 2.0 mm minimum"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "RV1203 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L04.02.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 18.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 49.34,
+    "loop_mm": 0.66,
+    "loop_ok": false,
+    "loop_at_minimum_length_mm": -0.84,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 237.6,
+    "tail_zone": [
+     247.7,
+     237.6,
+     257.3,
+     247.6
+    ],
+    "body_hits": [
+     "C230 (C0603)",
+     "C4203 (C0603)",
+     "C4204 (C0603)",
+     "R4222 (R0603)",
+     "R4223 (R0603)",
+     "R4224 (R0603)",
+     "R4225 (R0603)",
+     "R4226 (R0603)",
+     "U4211 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_fails": [
+     "U208 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [
+     "R4222 (R0603)",
+     "R4224 (R0603)"
+    ],
+    "leads_to_trim": [
+     "RV1505"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 262.4,
+    "tail_zone": [
+     247.7,
+     252.4,
+     257.3,
+     262.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "loop 0.66 mm under the 2.0 mm minimum",
+    "P connector body on: C230 (C0603), C4203 (C0603), C4204 (C0603), R4222 (R0603), R4223 (R0603), R4224 (R0603), R4225 (R0603), R4226 (R0603), U4211 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "P latch margin: U208 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "P tail zone: R4222 (R0603), R4224 (R0603)"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L04.02.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "-y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 11.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 274.9,
+    "tail_zone": [
+     239.2,
+     264.9,
+     248.8,
+     274.9
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV1407",
+     "RV1507"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV1407 (PTV09A-4020F, through-hole pad)",
+     "RV1507 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 262.1,
+    "tail_zone": [
+     239.2,
+     262.1,
+     248.8,
+     272.1
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "RV1407 (PTV09A-4020F, through-hole pad)",
+     "RV1507 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L05.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 11.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 193.35,
+    "tail_zone": [
+     246.2,
+     193.35,
+     258.8,
+     203.35
+    ],
+    "body_hits": [
+     "C4105 (C0603)",
+     "C4506 (C0603)",
+     "U4111 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U4511 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [
+     "C4105 (C0603)",
+     "C4506 (C0603)",
+     "R4127 (R0603)",
+     "R4528 (R0603)",
+     "R4529 (R0603)"
+    ],
+    "leads_to_trim": [
+     "SW1502"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "U4111 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U4511 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 206.15,
+    "tail_zone": [
+     246.2,
+     196.15,
+     258.8,
+     206.15
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "P connector body on: C4105 (C0603), C4506 (C0603), U4111 (SOIC-14_3.9x8.7mm_P1.27mm), U4511 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "P tail zone: C4105 (C0603), C4506 (C0603), R4127 (R0603), R4528 (R0603), R4529 (R0603)"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "U4111 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U4511 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L06.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 18.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 49.34,
+    "loop_mm": 0.66,
+    "loop_ok": false,
+    "loop_at_minimum_length_mm": -0.84,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 221.4,
+    "tail_zone": [
+     26.4,
+     221.4,
+     39.0,
+     231.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV204"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 246.2,
+    "tail_zone": [
+     26.4,
+     236.2,
+     39.0,
+     246.2
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "loop 0.66 mm under the 2.0 mm minimum"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L06.01.02.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 12.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 43.34,
+    "loop_mm": 6.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 5.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 263.1,
+    "tail_zone": [
+     35.2,
+     263.1,
+     44.8,
+     273.1
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV206",
+     "RV207",
+     "RV306",
+     "RV307"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV206 (PTV09A-4020F, through-hole pad)",
+     "RV306 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 281.9,
+    "tail_zone": [
+     35.2,
+     271.9,
+     44.8,
+     281.9
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "RV206 (PTV09A-4020F, through-hole pad)",
+     "RV306 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L06.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N26",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C32128",
+    "cable_circuits": 26,
+    "connector_circuits": 26,
+    "cable_matches_connector": true,
+    "length_mm": 60.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 22.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 20.66,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 220.6,
+    "tail_zone": [
+     6.2,
+     220.6,
+     24.8,
+     230.6
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV104"
+    ],
+    "goal_beyond_slot": [
+     "RV104 (PTV09A-4020F, through-hole pad)"
+    ],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 233.4,
+    "tail_zone": [
+     6.2,
+     223.4,
+     24.8,
+     233.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [
+     "RV104 (PTV09A-4020F, through-hole pad)"
+    ],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L06.03.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 18.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 49.34,
+    "loop_mm": 0.66,
+    "loop_ok": false,
+    "loop_at_minimum_length_mm": -0.84,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 223.6,
+    "tail_zone": [
+     59.2,
+     223.6,
+     71.8,
+     233.6
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV404"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 248.4,
+    "tail_zone": [
+     59.2,
+     238.4,
+     71.8,
+     248.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "loop 0.66 mm under the 2.0 mm minimum"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L07",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N40",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 11.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 207.537,
+    "tail_zone": [
+     34.58,
+     207.54,
+     60.17,
+     217.54
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "SW203",
+     "SW303"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 220.338,
+    "tail_zone": [
+     34.58,
+     210.34,
+     60.17,
+     220.34
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L08",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N40",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 11.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 207.206,
+    "tail_zone": [
+     60.59,
+     207.21,
+     86.19,
+     217.21
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "SW403",
+     "SW503"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 220.006,
+    "tail_zone": [
+     60.59,
+     210.01,
+     86.19,
+     220.01
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [
+     "O2:SUB_SEL_A (planning)",
+     "O2:SUB_SEL_B (planning)",
+     "O4:SUB_SEL_A (planning)",
+     "O4:SUB_SEL_B (planning)"
+    ],
+    "missing_on_P": [
+     "O2:SUB_SEL_A (planning)",
+     "O2:SUB_SEL_B (planning)",
+     "O4:SUB_SEL_A (planning)",
+     "O4:SUB_SEL_B (planning)"
+    ],
+    "causes": {
+     "O2:SUB_SEL_A (planning)": "planning placeholder in link-gate, not a net of any board",
+     "O2:SUB_SEL_B (planning)": "planning placeholder in link-gate, not a net of any board",
+     "O4:SUB_SEL_A (planning)": "planning placeholder in link-gate, not a net of any board",
+     "O4:SUB_SEL_B (planning)": "planning placeholder in link-gate, not a net of any board"
+    },
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "nets: planning placeholder in link-gate, not a net of any board"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L10.01.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "-x",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 11.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 104.233,
+    "tail_zone": [
+     94.23,
+     282.03,
+     104.23,
+     291.63
+    ],
+    "body_hits": [
+     "C3307 (C0603)",
+     "C3406 (C0603)",
+     "U3403 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "latch_margin_fails": [
+     "U3303 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [
+     "C3307 (C0603)",
+     "U3303 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "leads_to_trim": [
+     "SW608"
+    ],
+    "goal_beyond_slot": [
+     "SW608 (Toggle_Dailywell_2MS_T1B1M2, through-hole pad)",
+     "U3303 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "goal_short_ends": [
+     "U3403 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 91.433,
+    "tail_zone": [
+     91.43,
+     282.03,
+     101.43,
+     291.63
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "P connector body on: C3307 (C0603), C3406 (C0603), U3403 (TSSOP-14_4.4x5mm_P0.65mm)",
+    "P latch margin: U3303 (TSSOP-14_4.4x5mm_P0.65mm)",
+    "P tail zone: C3307 (C0603), U3303 (TSSOP-14_4.4x5mm_P0.65mm)"
+   ],
+   "goals": {
+    "front_beyond_slot": [
+     "SW608 (Toggle_Dailywell_2MS_T1B1M2, through-hole pad)",
+     "U3303 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "front_short_ends": [
+     "U3403 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L10.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "direction": "-y",
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 16.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 47.34,
+    "loop_mm": 2.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 1.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 272.9,
+    "tail_zone": [
+     101.45,
+     262.9,
+     114.05,
+     272.9
+    ],
+    "body_hits": [
+     "C121 (C0603)",
+     "C3407 (C0603)",
+     "U102 (TSSOP-14_4.4x5mm_P0.65mm)",
+     "U3403 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [
+     "U102 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "leads_to_trim": [
+     "SW607",
+     "SW707"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "U102 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 250.1,
+    "tail_zone": [
+     101.45,
+     250.1,
+     114.05,
+     260.1
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "P connector body on: C121 (C0603), C3407 (C0603), U102 (TSSOP-14_4.4x5mm_P0.65mm), U3403 (TSSOP-14_4.4x5mm_P0.65mm)",
+    "P tail zone: U102 (TSSOP-14_4.4x5mm_P0.65mm)"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "U102 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L10.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N26",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C32128",
+    "cable_circuits": 26,
+    "connector_circuits": 26,
+    "cable_matches_connector": true,
+    "length_mm": 60.0,
+    "a_mm": 20.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 51.34,
+    "loop_mm": 8.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 6.66,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 220.6,
+    "tail_zone": [
+     72.2,
+     220.6,
+     90.8,
+     230.6
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV504"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 247.4,
+    "tail_zone": [
+     72.2,
+     237.4,
+     90.8,
+     247.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RVO1511 (Potentiometer_Bourns_TC33X_Vertical)"
+    ],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": [
+     "RVO1511 (Potentiometer_Bourns_TC33X_Vertical)"
+    ]
+   }
+  },
+  {
+   "id": "P-K-P-L11.01.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "-y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 11.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 204.9,
+    "tail_zone": [
+     86.2,
+     194.9,
+     95.8,
+     204.9
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV602"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV602 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 192.1,
+    "tail_zone": [
+     86.2,
+     192.1,
+     95.8,
+     202.1
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "U1207 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "RV602 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": [
+     "U1207 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ]
+   }
+  },
+  {
+   "id": "P-K-P-L11.01.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 11.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 182.6,
+    "tail_zone": [
+     127.2,
+     182.6,
+     136.8,
+     192.6
+    ],
+    "body_hits": [
+     "C103 (C0603)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV801"
+    ],
+    "goal_beyond_slot": [
+     "RV801 (PTV09A-4020F, through-hole pad)"
+    ],
+    "goal_short_ends": [
+     "TP990025 (LoadWireTerminal_4x4mm)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 195.4,
+    "tail_zone": [
+     127.2,
+     185.4,
+     136.8,
+     195.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RVO1210 (Potentiometer_Bourns_TC33X_Vertical)"
+    ],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "P connector body on: C103 (C0603)"
+   ],
+   "goals": {
+    "front_beyond_slot": [
+     "RV801 (PTV09A-4020F, through-hole pad)"
+    ],
+    "front_short_ends": [
+     "TP990025 (LoadWireTerminal_4x4mm)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": [
+     "RVO1210 (Potentiometer_Bourns_TC33X_Vertical)"
+    ]
+   }
+  },
+  {
+   "id": "P-K-P-L11.01.02.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 11.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 182.6,
+    "tail_zone": [
+     145.7,
+     182.6,
+     155.3,
+     192.6
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV901"
+    ],
+    "goal_beyond_slot": [
+     "RV901 (PTV09A-4020F, through-hole pad)"
+    ],
+    "goal_short_ends": [
+     "TP990025 (LoadWireTerminal_4x4mm)",
+     "TP990027 (LoadWireTerminal_4x4mm)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 195.4,
+    "tail_zone": [
+     145.7,
+     185.4,
+     155.3,
+     195.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [
+     "RV901 (PTV09A-4020F, through-hole pad)"
+    ],
+    "front_short_ends": [
+     "TP990025 (LoadWireTerminal_4x4mm)",
+     "TP990027 (LoadWireTerminal_4x4mm)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L12.01.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 14.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 45.34,
+    "loop_mm": 4.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 3.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 206.6,
+    "tail_zone": [
+     120.37,
+     206.6,
+     129.97,
+     216.6
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV702",
+     "RV703",
+     "RV802",
+     "RV803"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV702 (PTV09A-4020F, through-hole pad)",
+     "RV802 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 227.4,
+    "tail_zone": [
+     120.37,
+     217.4,
+     129.97,
+     227.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "RV702 (PTV09A-4020F, through-hole pad)",
+     "RV802 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L12.01.02.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "-y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 18.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 49.34,
+    "loop_mm": 0.66,
+    "loop_ok": false,
+    "loop_at_minimum_length_mm": -0.84,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 273.9,
+    "tail_zone": [
+     118.95,
+     263.9,
+     128.55,
+     273.9
+    ],
+    "body_hits": [
+     "C107 (C1206)",
+     "C122 (C0603)",
+     "C210 (C1206)",
+     "R224 (R0603)",
+     "U102 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [
+     "C107 (C1206)",
+     "C110 (C1206)",
+     "C122 (C0603)",
+     "R124 (R0603)",
+     "U102 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "leads_to_trim": [
+     "RV807",
+     "SW707"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "C107 (C1206)",
+     "RV807 (PTV09A-4020F, through-hole pad)",
+     "U102 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 249.1,
+    "tail_zone": [
+     118.95,
+     249.1,
+     128.55,
+     259.1
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "loop 0.66 mm under the 2.0 mm minimum",
+    "P connector body on: C107 (C1206), C122 (C0603), C210 (C1206), R224 (R0603), U102 (TSSOP-14_4.4x5mm_P0.65mm)",
+    "P tail zone: C107 (C1206), C110 (C1206), C122 (C0603), R124 (R0603), U102 (TSSOP-14_4.4x5mm_P0.65mm)"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "C107 (C1206)",
+     "RV807 (PTV09A-4020F, through-hole pad)",
+     "U102 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L12.02.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "-y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 10.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 41.34,
+    "loop_mm": 8.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 7.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 246.65,
+    "tail_zone": [
+     137.2,
+     236.65,
+     146.8,
+     246.65
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV805",
+     "RV905"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV805 (PTV09A-4020F, through-hole pad)",
+     "RV905 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 229.85,
+    "tail_zone": [
+     137.2,
+     229.85,
+     146.8,
+     239.85
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "RV805 (PTV09A-4020F, through-hole pad)",
+     "RV905 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L12.02.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 16.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 47.34,
+    "loop_mm": 2.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 1.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 220.6,
+    "tail_zone": [
+     154.2,
+     220.6,
+     163.8,
+     230.6
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV1003",
+     "RV1004",
+     "RV903",
+     "RV904"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV1003 (PTV09A-4020F, through-hole pad)",
+     "RV903 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 243.4,
+    "tail_zone": [
+     154.2,
+     233.4,
+     163.8,
+     243.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "C5116 (C1206)"
+    ],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "RV1003 (PTV09A-4020F, through-hole pad)",
+     "RV903 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": [
+     "C5116 (C1206)"
+    ]
+   }
+  },
+  {
+   "id": "P-K-P-L13.01.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 14.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 45.34,
+    "loop_mm": 4.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 3.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 183.017,
+    "tail_zone": [
+     196.37,
+     183.02,
+     205.97,
+     193.02
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV1201"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "R3412 (R_1210_3225Metric)",
+     "TP990031 (LoadWireTerminal_4x4mm)",
+     "TP990033 (LoadWireTerminal_4x4mm)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 203.817,
+    "tail_zone": [
+     196.37,
+     193.82,
+     205.97,
+     203.82
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "R3412 (R_1210_3225Metric)",
+     "TP990031 (LoadWireTerminal_4x4mm)",
+     "TP990033 (LoadWireTerminal_4x4mm)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L13.01.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "-y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 8.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 9.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 204.65,
+    "tail_zone": [
+     171.2,
+     194.65,
+     180.8,
+     204.65
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [
+     "R218 (R0603)",
+     "R219 (R0603)"
+    ],
+    "leads_to_trim": [
+     "RV1002",
+     "RV1102"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV1002 (PTV09A-4020F, through-hole pad)",
+     "RV1102 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 189.85,
+    "tail_zone": [
+     171.2,
+     189.85,
+     180.8,
+     199.85
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "P tail zone: R218 (R0603), R219 (R0603)"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "RV1002 (PTV09A-4020F, through-hole pad)",
+     "RV1102 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L13.01.02.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "-y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 12.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 43.34,
+    "loop_mm": 6.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 5.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 205.4,
+    "tail_zone": [
+     154.2,
+     195.4,
+     163.8,
+     205.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [
+     "R119 (R0603)"
+    ],
+    "leads_to_trim": [
+     "RV1002",
+     "RV1003",
+     "RV902",
+     "RV903"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV1002 (PTV09A-4020F, through-hole pad)",
+     "RV902 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 186.6,
+    "tail_zone": [
+     154.2,
+     186.6,
+     163.8,
+     196.6
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "TP303 (TestPad_D1.5mm)"
+    ],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "P tail zone: R119 (R0603)"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "RV1002 (PTV09A-4020F, through-hole pad)",
+     "RV902 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": [
+     "TP303 (TestPad_D1.5mm)"
+    ]
+   }
+  },
+  {
+   "id": "P-K-P-L14.01.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 14.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 45.34,
+    "loop_mm": 4.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 3.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 262.6,
+    "tail_zone": [
+     137.2,
+     262.6,
+     146.8,
+     272.6
+    ],
+    "body_hits": [
+     "C108 (C1206)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [
+     "C108 (C1206)",
+     "C109 (C1206)"
+    ],
+    "leads_to_trim": [
+     "RV806",
+     "RV807",
+     "RV906",
+     "RV907"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV806 (PTV09A-4020F, through-hole pad)",
+     "RV906 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 283.4,
+    "tail_zone": [
+     137.2,
+     273.4,
+     146.8,
+     283.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "P connector body on: C108 (C1206)",
+    "P tail zone: C108 (C1206), C109 (C1206)"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "RV806 (PTV09A-4020F, through-hole pad)",
+     "RV906 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L14.01.02.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 16.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 47.34,
+    "loop_mm": 2.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 1.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 262.6,
+    "tail_zone": [
+     154.2,
+     262.6,
+     163.8,
+     272.6
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV1006",
+     "RV1007",
+     "RV906",
+     "RV907"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV1006 (PTV09A-4020F, through-hole pad)",
+     "RV906 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 285.4,
+    "tail_zone": [
+     154.2,
+     275.4,
+     163.8,
+     285.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "RV1006 (PTV09A-4020F, through-hole pad)",
+     "RV906 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L14.01.02.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 8.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 9.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 262.6,
+    "tail_zone": [
+     171.2,
+     262.6,
+     180.8,
+     272.6
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV1006",
+     "RV1007",
+     "RV1106",
+     "RV1107"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV1006 (PTV09A-4020F, through-hole pad)",
+     "RV1106 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 277.4,
+    "tail_zone": [
+     171.2,
+     267.4,
+     180.8,
+     277.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "RV1006 (PTV09A-4020F, through-hole pad)",
+     "RV1106 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L14.02.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 8.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 9.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 263.1,
+    "tail_zone": [
+     188.2,
+     263.1,
+     197.8,
+     273.1
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV1106",
+     "RV1107",
+     "RV1206",
+     "RV1207"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV1106 (PTV09A-4020F, through-hole pad)",
+     "RV1206 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 277.9,
+    "tail_zone": [
+     188.2,
+     267.9,
+     197.8,
+     277.9
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "RV1106 (PTV09A-4020F, through-hole pad)",
+     "RV1206 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L15.01.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "-y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 11.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 274.733,
+    "tail_zone": [
+     205.2,
+     264.73,
+     214.8,
+     274.73
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV1207",
+     "RV1307"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV1207 (PTV09A-4020F, through-hole pad)",
+     "RV1307 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 261.933,
+    "tail_zone": [
+     205.2,
+     261.93,
+     214.8,
+     271.93
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "RV1207 (PTV09A-4020F, through-hole pad)",
+     "RV1307 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L15.01.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 11.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 234.6,
+    "tail_zone": [
+     188.2,
+     234.6,
+     197.8,
+     244.6
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV1104",
+     "RV1105",
+     "RV1204",
+     "RV1205"
+    ],
+    "goal_beyond_slot": [
+     "RV1105 (PTV09A-4020F, through-hole pad)",
+     "RV1205 (PTV09A-4020F, through-hole pad)"
+    ],
+    "goal_short_ends": [
+     "RV1104 (PTV09A-4020F, through-hole pad)",
+     "RV1204 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 247.4,
+    "tail_zone": [
+     188.2,
+     237.4,
+     197.8,
+     247.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [
+     "RV1105 (PTV09A-4020F, through-hole pad)",
+     "RV1205 (PTV09A-4020F, through-hole pad)"
+    ],
+    "front_short_ends": [
+     "RV1104 (PTV09A-4020F, through-hole pad)",
+     "RV1204 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L15.01.02.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 11.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 220.6,
+    "tail_zone": [
+     188.2,
+     220.6,
+     197.8,
+     230.6
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV1103",
+     "RV1104",
+     "RV1203",
+     "RV1204"
+    ],
+    "goal_beyond_slot": [
+     "RV1104 (PTV09A-4020F, through-hole pad)",
+     "RV1204 (PTV09A-4020F, through-hole pad)"
+    ],
+    "goal_short_ends": [
+     "RV1103 (PTV09A-4020F, through-hole pad)",
+     "RV1203 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 233.4,
+    "tail_zone": [
+     188.2,
+     223.4,
+     197.8,
+     233.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [
+     "RV1104 (PTV09A-4020F, through-hole pad)",
+     "RV1204 (PTV09A-4020F, through-hole pad)"
+    ],
+    "front_short_ends": [
+     "RV1103 (PTV09A-4020F, through-hole pad)",
+     "RV1203 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L15.01.02.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 10.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 41.34,
+    "loop_mm": 8.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 7.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 221.1,
+    "tail_zone": [
+     171.2,
+     221.1,
+     180.8,
+     231.1
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV1003",
+     "RV1004",
+     "RV1103",
+     "RV1104"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV1003 (PTV09A-4020F, through-hole pad)",
+     "RV1103 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 237.9,
+    "tail_zone": [
+     171.2,
+     227.9,
+     180.8,
+     237.9
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "RV1003 (PTV09A-4020F, through-hole pad)",
+     "RV1103 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "P-K-P-L15.02.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 11.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 206.6,
+    "tail_zone": [
+     188.2,
+     206.6,
+     197.8,
+     216.6
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV1102",
+     "RV1103",
+     "RV1202",
+     "RV1203"
+    ],
+    "goal_beyond_slot": [
+     "RV1103 (PTV09A-4020F, through-hole pad)",
+     "RV1203 (PTV09A-4020F, through-hole pad)"
+    ],
+    "goal_short_ends": [
+     "RV1102 (PTV09A-4020F, through-hole pad)",
+     "RV1202 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 219.4,
+    "tail_zone": [
+     188.2,
+     209.4,
+     197.8,
+     219.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "causes": {},
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [],
+   "goals": {
+    "front_beyond_slot": [
+     "RV1103 (PTV09A-4020F, through-hole pad)",
+     "RV1203 (PTV09A-4020F, through-hole pad)"
+    ],
+    "front_short_ends": [
+     "RV1102 (PTV09A-4020F, through-hole pad)",
+     "RV1202 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "JL-P-K-JL-L01",
+   "joint": "JL-P via K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": false,
+   "direction": "-x",
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 9.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 53.9,
+    "tail_zone": [
+     43.9,
+     125.2,
+     53.9,
+     150.8
+    ],
+    "body_hits": [
+     "C3205 (C0603)",
+     "U3201 (TI_RRP0016A)",
+     "U3203 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [
+     "C3204 (C0603)"
+    ],
+    "tail_zone_fails": [
+     "C3202 (C0603)",
+     "C3204 (C0603)",
+     "C3209 (C0603)",
+     "D3203 (SOD-123)",
+     "R3203 (R0603)",
+     "R3210 (R0603)",
+     "U3203 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "leads_to_trim": [
+     "J308",
+     "J309",
+     "J310"
+    ],
+    "goal_beyond_slot": [
+     "R3206 (R_1210_3225Metric)"
+    ],
+    "goal_short_ends": [],
+    "ok": false
+   },
+   "K_end": {
+    "cable_side_edge": 41.1,
+    "tail_zone": [
+     41.1,
+     125.2,
+     51.1,
+     150.8
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [
+     "/H1/SLEW_BUFFERED",
+     "/H2/SLEW_BUFFERED",
+     "/X1/A_BUFFER",
+     "/X1/B_BUFFER",
+     "/X1/SELECTOR_REMOTE",
+     "/X2/A_BUFFER",
+     "/X2/B_BUFFER",
+     "/X2/SELECTOR_REMOTE"
+    ],
+    "missing_on_JL": [],
+    "causes": {
+     "/H1/SLEW_BUFFERED": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/H2/SLEW_BUFFERED": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X1/A_BUFFER": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X1/B_BUFFER": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X1/SELECTOR_REMOTE": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X2/A_BUFFER": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X2/B_BUFFER": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X2/SELECTOR_REMOTE": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track"
+    },
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "JL connector body on: C3205 (C0603), U3201 (TI_RRP0016A), U3203 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "JL tail zone: C3202 (C0603), C3204 (C0603), C3209 (C0603), D3203 (SOD-123), R3203 (R0603), R3210 (R0603), U3203 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "nets: JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track"
+   ],
+   "goals": {
+    "front_beyond_slot": [
+     "R3206 (R_1210_3225Metric)"
+    ],
+    "front_short_ends": [],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "JL-P-K-P-L01.01.01.01",
+   "joint": "JL-P via K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "-y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 11.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 275.4,
+    "tail_zone": [
+     52.2,
+     265.4,
+     61.8,
+     275.4
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV307",
+     "RV308",
+     "RV407",
+     "RV408"
+    ],
+    "goal_beyond_slot": [
+     "RV307 (PTV09A-4020F, through-hole pad)",
+     "RV407 (PTV09A-4020F, through-hole pad)"
+    ],
+    "goal_short_ends": [
+     "RV307 (PTV09A-4020F, through-hole pad)",
+     "RV407 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 262.6,
+    "tail_zone": [
+     52.2,
+     262.6,
+     61.8,
+     272.6
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [
+     "/H1/SLEW_BUFFERED",
+     "/H2/SLEW_BUFFERED",
+     "/X1/A_BUFFER",
+     "/X1/B_BUFFER"
+    ],
+    "missing_on_P": [],
+    "causes": {
+     "/H1/SLEW_BUFFERED": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/H2/SLEW_BUFFERED": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X1/A_BUFFER": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X1/B_BUFFER": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track"
+    },
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "nets: JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track"
+   ],
+   "goals": {
+    "front_beyond_slot": [
+     "RV307 (PTV09A-4020F, through-hole pad)",
+     "RV407 (PTV09A-4020F, through-hole pad)"
+    ],
+    "front_short_ends": [
+     "RV307 (PTV09A-4020F, through-hole pad)",
+     "RV407 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  },
+  {
+   "id": "JL-P-K-P-L01.01.01.02",
+   "joint": "JL-P via K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "direction": "+y",
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 12.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 43.34,
+    "loop_mm": 6.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 5.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
+    "tails_ok": true
+   },
+   "front_end": {
+    "cable_side_edge": 263.1,
+    "tail_zone": [
+     69.2,
+     263.1,
+     78.8,
+     273.1
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [
+     "RV406",
+     "RV407",
+     "RV506",
+     "RV507"
+    ],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [
+     "RV406 (PTV09A-4020F, through-hole pad)",
+     "RV506 (PTV09A-4020F, through-hole pad)"
+    ],
+    "ok": true
+   },
+   "K_end": {
+    "cable_side_edge": 281.9,
+    "tail_zone": [
+     69.2,
+     271.9,
+     78.8,
+     281.9
+    ],
+    "body_hits": [],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
+    "tail_zone_fails": [],
+    "leads_to_trim": [],
+    "goal_beyond_slot": [],
+    "goal_short_ends": [],
+    "ok": true
+   },
+   "K_front_over_slot": [],
+   "nets": {
+    "missing_on_K": [
+     "/X1/SELECTOR_REMOTE",
+     "/X2/A_BUFFER",
+     "/X2/B_BUFFER",
+     "/X2/SELECTOR_REMOTE"
+    ],
+    "missing_on_P": [],
+    "causes": {
+     "/X1/SELECTOR_REMOTE": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X2/A_BUFFER": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X2/B_BUFFER": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X2/SELECTOR_REMOTE": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track"
+    },
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
+   },
+   "fails": [
+    "nets: JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track"
+   ],
+   "goals": {
+    "front_beyond_slot": [],
+    "front_short_ends": [
+     "RV406 (PTV09A-4020F, through-hole pad)",
+     "RV506 (PTV09A-4020F, through-hole pad)"
+    ],
+    "K_beyond_slot": [],
+    "K_short_ends": []
+   }
+  }
+ ]
+}

@@ -27,6 +27,42 @@ def hit(a, b):
     return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
+def fills(work, lay):
+    import run2c as R
+    rows = {}
+    for mv in ([], list(lay['hand_face_moves']['moves'])):
+        tag = '-'.join(mv) or 'none'
+        inp = R.inputs(mv, work / f'map-{tag}')
+        L = json.loads(json.dumps(lay))
+        R.prune_and_add(L, inp, [])
+        plan = R.draft(L, work / f'map-{tag}' / 'plan-inputs.json', work, f'fill-{tag}')
+        nb = {'F': 0.0, 'B': 0.0}
+        uf = {'F': 0.0, 'B': 0.0}
+        for a in plan['functions']:
+            nb[a['face']] += a['need_mm2']
+            uf[a['face']] += a['free_mm2']
+        rows[tag] = {f: {'need_mm2': round(nb[f], 1), 'usable_free_mm2': round(uf[f], 1), 'fill': round(nb[f] / uf[f], 4)} for f in 'FB'}
+        rows[tag]['problems'] = plan.get('problems', [])
+    return rows
+
+
+def measure(work, tag):
+    """Fill per face on the current link-resite-run2e.json and area-plan-run2e-layout.json (after the step 2 re-sites)."""
+    work = Path(work) / tag
+    work.mkdir(parents=True, exist_ok=True)
+    lay = json.loads((HERE / 'area-plan-run2e-layout.json').read_text())
+    rows = fills(work, lay)
+    after = rows['-'.join(lay['hand_face_moves']['moves'])]
+    stop = [f for f in 'FB' if after[f]['fill'] > FILL_STOP]
+    res = {'status': 'RUN 2E FILL AFTER THE RE-SITES (DS-256), before placement', 'fill': rows, 'fill_target': FILL_TARGET,
+           'stop_above': FILL_STOP, 'stop': ({'faces': stop, 'reason': 'a face above 0.97 after the re-sites (DS-256)'} if stop else None)}
+    (HERE / 'run2e-fill-after-resites.json').write_text(json.dumps(res, indent=1) + '\n')
+    print(json.dumps(res, indent=1))
+    if stop:
+        raise SystemExit('STOP: a face above 0.97')
+    return res
+
+
 def main(work):
     work = Path(work)
     work.mkdir(parents=True, exist_ok=True)
@@ -66,21 +102,7 @@ def main(work):
     lay['note_run2e'] = ('DS-256: run 2d candidate hand layout (N1 and H1 hand decisions, H1 1.13 / M4A 1.25) with only the bands at '
                          "the cut-out's lower edge moved from y 111 to y 119")
     (HERE / 'area-plan-run2e-layout.json').write_text(json.dumps(lay, indent=1) + '\n')
-    import run2c as R
-    rows = {}
-    for mv in ([], list(lay['hand_face_moves']['moves'])):
-        tag = '-'.join(mv) or 'none'
-        inp = R.inputs(mv, work / f'map-{tag}')
-        L = json.loads(json.dumps(lay))
-        R.prune_and_add(L, inp, [])
-        plan = R.draft(L, work / f'map-{tag}' / 'plan-inputs.json', work, f'fill-{tag}')
-        nb = {'F': 0.0, 'B': 0.0}
-        uf = {'F': 0.0, 'B': 0.0}
-        for a in plan['functions']:
-            nb[a['face']] += a['need_mm2']
-            uf[a['face']] += a['free_mm2']
-        rows[tag] = {f: {'need_mm2': round(nb[f], 1), 'usable_free_mm2': round(uf[f], 1), 'fill': round(nb[f] / uf[f], 4)} for f in 'FB'}
-        rows[tag]['problems'] = plan.get('problems', [])
+    rows = fills(work, lay)
     after = rows['-'.join(lay['hand_face_moves']['moves'])]
     stop = [f for f in 'FB' if after[f]['fill'] > FILL_STOP]
     res = {'status': 'RUN 2E STEP 1 (DS-256), before placement; unvalidated; nothing adopted; #318 stays HOLD',

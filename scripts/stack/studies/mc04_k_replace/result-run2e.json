@@ -1,0 +1,3097 @@
+{
+ "status": "K CANDIDATE run 2e (DS-256: panel top at y 8 by a study-local override, B20 at y 6.5 to 116.5, cut-out x 4 to 98, y 8 to 118.5), unvalidated draft; not adopted; #318 stays HOLD; physical fit NOT RUN",
+ "decisions": [
+  "DS-239",
+  "DS-245",
+  "DS-246",
+  "DS-247",
+  "DS-248",
+  "DS-249",
+  "DS-250",
+  "DS-251",
+  "DS-252",
+  "DS-253",
+  "DS-254",
+  "DS-255",
+  "DS-256",
+  "DS-257"
+ ],
+ "stop": null,
+ "switch": "KR_RUN2E=1 (k_rows.py, run2c.py; implies KR_RUN2D); off by default, and runs 2 to 2d are unchanged without it. The pipeline is run2e.sh",
+ "inputs": {
+  "cut_out": [
+   4.0,
+   8.0,
+   98.0,
+   118.5
+  ],
+  "outline": [
+   [
+    98,
+    8
+   ],
+   [
+    314,
+    8
+   ],
+   [
+    314,
+    246
+   ],
+   [
+    258,
+    246
+   ],
+   [
+    258,
+    292
+   ],
+   [
+    4,
+    292
+   ],
+   [
+    4,
+    118.5
+   ],
+   [
+    98,
+    118.5
+   ]
+  ],
+  "resite": "scripts/stack/studies/mc04_k_replace/link-resite-run2e.json",
+  "layout": "scripts/stack/studies/mc04_k_replace/area-plan-run2e-layout.json",
+  "pd20_recheck": "scripts/stack/studies/mc04_k_replace/pd20-rotate-study-run2e.json",
+  "step1": "scripts/stack/studies/mc04_k_replace/run2e-step1.json",
+  "fill_after_resites": "scripts/stack/studies/mc04_k_replace/run2e-fill-after-resites.json"
+ },
+ "panel_override": {
+  "y_range_mm": [
+   8,
+   298
+  ],
+  "height_mm": 290,
+  "how": "study-local (DS-256); placements.lock.json, panel-params.json and partition.json unchanged",
+  "owner_item": "the title at y 9.2 must move or go (DS-256, art choice)"
+ },
+ "replan": {
+  "scope": "only the bands at the cut-out's lower edge: F-row1-left and B-row1-left now start at y 119 (run 2d: 111); every other band as run 2d",
+  "bands": [
+   {
+    "band": "F-row1-left",
+    "from": [
+     4.5,
+     111.0,
+     116.5,
+     161.0
+    ],
+    "to": [
+     4.5,
+     119.0,
+     116.5,
+     161.0
+    ]
+   },
+   {
+    "band": "B-row1-left",
+    "from": [
+     4.5,
+     111.0,
+     116.5,
+     155.0
+    ],
+    "to": [
+     4.5,
+     119.0,
+     116.5,
+     155.0
+    ]
+   }
+  ],
+  "unassigned_strip": [
+   98.5,
+   98.5,
+   116.5,
+   119.0
+  ]
+ },
+ "hand_decisions_carried": {
+  "n1_against_cut_out": {
+   "first_and_second_pass": [
+    {
+     "split": "y",
+     "functions": [
+      "H1",
+      "H2",
+      "M5B"
+     ]
+    },
+    "E1",
+    "N1",
+    "M4A"
+   ],
+   "now": [
+    "N1",
+    {
+     "split": "y",
+     "functions": [
+      "H1",
+      "H2",
+      "M5B"
+     ]
+    },
+    "E1",
+    "M4A"
+   ],
+   "decision": "DS-254 (hand decision 1 of 2)",
+   "why": "N1 has no DS-97 package on the rear face, so it takes the PD20 cut-out edge in B-upper; the H2/M5B column (U201 and U8201, REF5050AIDR) moves inboard past it. U8201 stood 12.28 mm from the cut-out in the second and third passes; the 15 mm DS-97 goal needs it moved. Only N1 moves; every other function keeps its order and weight."
+  },
+  "face_move": {
+   "moves": [
+    "H1"
+   ],
+   "decision": "DS-254 (hand decision 2 of 2), as the hand placements U6101 (DS-245) and U219 (DS-246); near-tie decided by hand under DS-239",
+   "why": "With N1 against the cut-out the automatic rule (take the whole-function move that lowers the higher face fill most) picks M5A on a near-tie, higher face fill 0.9419 against 0.9433 for H1, and the run then STOPs after round 3 and the edge-overlap pass on U118 (H1 B), U219 (H2 B) and U2207 (F2 F, short 397.8 mm2). With H1 moved to the front the run completes. H1 was also the automatic choice in the first and second passes.",
+   "selection_test": {
+    "second_pass_layout": {
+     "H1": {
+      "F": 0.9433,
+      "B": 0.9419
+     },
+     "M5A": {
+      "F": 0.9421,
+      "B": 0.9436
+     }
+    },
+    "N1_reorder_only": {
+     "H1": {
+      "F": 0.9433,
+      "B": 0.9416
+     },
+     "M5A": {
+      "F": 0.9421,
+      "B": 0.9419
+     }
+    },
+    "F_reweight_only": {
+     "H1": {
+      "F": 0.9434,
+      "B": 0.9419
+     },
+     "M5A": {
+      "F": 0.9422,
+      "B": 0.9436
+     }
+    },
+    "both": {
+     "H1": {
+      "F": 0.9434,
+      "B": 0.9416
+     },
+     "M5A": {
+      "F": 0.9422,
+      "B": 0.9419
+     }
+    }
+   },
+   "third_pass_stop": "stop-run2d-third.json"
+  },
+  "f_upper_order": {
+   "first_pass": [
+    {
+     "split": "y",
+     "functions": [
+      "H1",
+      "M4A",
+      "H2"
+     ],
+     "weight": 1.08,
+     "weights": {
+      "H1": 1.3,
+      "M4A": 0.85
+     }
+    },
+    "E1",
+    "E3"
+   ],
+   "now": [
+    "E1",
+    {
+     "split": "y",
+     "functions": [
+      "H1",
+      "M4A",
+      "H2"
+     ],
+     "weight": 1.08,
+     "weights": {
+      "H1": 1.13,
+      "M4A": 1.25
+     }
+    },
+    "E3"
+   ],
+   "why": "E1 has no DS-97 package on the front face (its REF5050, U4101, is on the rear), and its front rectangle is wider than the 15 mm PD20 goal, so it takes the cut-out edge; H1 (U101 REF5050, U115 LF398) and the M4A/H2 column move inboard past it. M4A F and H2 F also carry no DS-97 package but share the column with H1, which does. E3 F carries U4301 (REF5050). Coordinator instruction after run 2d first pass (U101 at 2.28 mm).",
+   "second_pass": [
+    "E1",
+    {
+     "split": "y",
+     "functions": [
+      "H1",
+      "M4A",
+      "H2"
+     ],
+     "weight": 1.08,
+     "weights": {
+      "H1": 1.3,
+      "M4A": 0.85
+     }
+    },
+    "E3"
+   ],
+   "third_pass_why": "Coordinator instruction after the second pass: M4A F had 0.74 of its measured need (six diodes spilled). The column weights are re-set from H1 1.3 / M4A 0.85 to H1 1.13 / M4A 1.25 (H2 and the column weight unchanged) so M4A F gets at least its measured need plus 5 % (DS-245); a trial area plan on the second-pass round-3 layout gave M4A 1.17 and H1 1.17. E1 stays against the cut-out and the column keeps its x position, so the front 15 mm result is not touched."
+  }
+ },
+ "fill": {
+  "step1_before_resites": {
+   "none": {
+    "F": {
+     "need_mm2": 59212.6,
+     "usable_free_mm2": 63779.8,
+     "fill": 0.9284
+    },
+    "B": {
+     "need_mm2": 43577.0,
+     "usable_free_mm2": 44163.2,
+     "fill": 0.9867
+    },
+    "problems": [
+     "A02 F short side 11.8 mm",
+     "A02 B short side 4.5 mm",
+     "A02 B short side 4.5 mm under its largest IC cell 14.3 mm",
+     "OCTAVE_REF B short side 9.8 mm"
+    ]
+   },
+   "H1": {
+    "F": {
+     "need_mm2": 60766.9,
+     "usable_free_mm2": 63673.8,
+     "fill": 0.9543
+    },
+    "B": {
+     "need_mm2": 42022.7,
+     "usable_free_mm2": 44245.6,
+     "fill": 0.9498
+    },
+    "problems": [
+     "A02 F short side 11.8 mm",
+     "A02 B short side 5.4 mm",
+     "A02 B short side 5.4 mm under its largest IC cell 14.3 mm",
+     "OCTAVE_REF B short side 9.8 mm"
+    ]
+   }
+  },
+  "after_resites": {
+   "none": {
+    "F": {
+     "need_mm2": 59649.3,
+     "usable_free_mm2": 63612.8,
+     "fill": 0.9377
+    },
+    "B": {
+     "need_mm2": 43140.2,
+     "usable_free_mm2": 43965.1,
+     "fill": 0.9812
+    },
+    "problems": [
+     "OCTAVE_REF B short side 9.8 mm"
+    ]
+   },
+   "H1": {
+    "F": {
+     "need_mm2": 61203.6,
+     "usable_free_mm2": 63506.8,
+     "fill": 0.9637
+    },
+    "B": {
+     "need_mm2": 41585.9,
+     "usable_free_mm2": 44039.8,
+     "fill": 0.9443
+    },
+    "problems": [
+     "OCTAVE_REF B short side 9.8 mm"
+    ]
+   }
+  },
+  "target": 0.96,
+  "stop_above": 0.97
+ },
+ "driver": {
+  "face_moves": [
+   "H1"
+  ],
+  "fill_before_moves": {
+   "F": 0.9377,
+   "B": 0.9812
+  },
+  "fill_after_moves": {
+   "F": 0.9637,
+   "B": 0.9443
+  },
+  "rounds": [
+   {
+    "round": 1,
+    "returncode": 3,
+    "ics_without_room": [
+     "U4644 E6 F",
+     "U4505 E5 B",
+     "U2210 F2 B",
+     "U2216 F2 B",
+     "U1207 O2 B",
+     "U1417 O4 F",
+     "U216 H2 F",
+     "U7305 A03 F"
+    ]
+   },
+   {
+    "round": 2,
+    "returncode": 3,
+    "ics_without_room": [
+     "U4643 E6 F",
+     "U4644 E6 F",
+     "U4538 E5 B",
+     "U4505 E5 B",
+     "U2210 F2 B",
+     "U2216 F2 B",
+     "U1417 O4 F",
+     "U7305 A03 F"
+    ]
+   },
+   {
+    "round": 3,
+    "returncode": 3,
+    "ics_without_room": [
+     "U7105 A01 F",
+     "U7305 A03 F"
+    ]
+   },
+   {
+    "round": "3 with edge overlap",
+    "returncode": 0,
+    "ics_without_room": []
+   }
+  ],
+  "channels_narrowed": [
+   {
+    "band": "F-row1-left",
+    "face": "F",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "A03 short of room in round 2"
+   },
+   {
+    "band": "B-row1",
+    "face": "B",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "E5 short of room in round 2"
+   },
+   {
+    "band": "F-row1",
+    "face": "F",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "E6 short of room in round 2"
+   },
+   {
+    "band": "B-row1-left",
+    "face": "B",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "F2 short of room in round 2"
+   },
+   {
+    "band": "F-row3",
+    "face": "F",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "O4 short of room in round 2"
+   }
+  ],
+  "result_dir": ".circuit-cache/mc04-k-replace/run2e/round3-overlap"
+ },
+ "hand_placements": {
+  "U6101": [
+   278.0,
+   24.5,
+   0.0
+  ]
+ },
+ "placed": {
+  "parts": 3669,
+  "unplaced": 0,
+  "unlocked": 11,
+  "placement_how": {
+   "fixed (locked)": 50,
+   "fixed by hand (DS-245)": 1,
+   "in its row (shelf)": 384,
+   "in its area (rows full)": 42,
+   "in its area, crossing its edge into the channel (DS-245 (4))": 2,
+   "beside its IC": 1512,
+   "in its IC cell": 974,
+   "in its area": 590,
+   "loose parts row, in its area": 30,
+   "nearest free spot on the face (spill, counted)": 29,
+   "near its connected part (no area), outside its area": 5,
+   "face-kept, beside its owner block": 36,
+   "face-kept, beside its owner block (spill)": 14
+  }
+ },
+ "courtyard_overlaps": [],
+ "pth_inside_courtyard": 0,
+ "ics_outside_their_area": [],
+ "ics_over_their_edge_ds245_4": [
+  {
+   "ic": "U7105",
+   "function": "A01",
+   "face": "F",
+   "depth_mm": 0.56
+  },
+  {
+   "ic": "U7305",
+   "function": "A03",
+   "face": "F",
+   "depth_mm": 0.0
+  }
+ ],
+ "M1": {
+  "pairs": 629,
+  "met": 620
+ },
+ "M2": {
+  "pads": 988,
+  "met": 666,
+  "unmet_by_class": {
+   "0603 passives": {
+    "count": 207,
+    "other_face": 1,
+    "examples": [
+     "RB1121.2 to U1111.6 5.01 mm",
+     "R4170.2 to U4144.6 5.517 mm",
+     "R7317.2 to U7305.2 5.449 mm",
+     "R7318.2 to U7305.2 7.215 mm",
+     "R7323.2 to U7305.9 10.074 mm",
+     "R7322.2 to U7305.9 6.698 mm",
+     "R7324.2 to U7305.9 10.809 mm",
+     "R4552.2 to U4543.6 5.363 mm"
+    ]
+   },
+   "trimmers": {
+    "count": 80,
+    "other_face": 46,
+    "examples": [
+     "RV6104.2 to U6104.2 6.998 mm",
+     "RV6104.3 to U6104.2 5.916 mm",
+     "RV2308.2 to U2309.2 6.081 mm",
+     "RV2308.3 to U2309.2 8.604 mm",
+     "RV4602.2 to U4640.9 11.663 mm",
+     "RV4602.3 to U4640.9 9.268 mm",
+     "RV4603.2 to U4640.13 11.427 mm",
+     "RV4603.3 to U4640.13 8.894 mm"
+    ]
+   },
+   "diodes and transistors": {
+    "count": 25,
+    "other_face": 0,
+    "examples": [
+     "Q2105.2 to U2114.6 7.365 mm",
+     "D2131.2 to U2119.6 7.835 mm",
+     "D2133.1 to U2119.6 9.178 mm",
+     "D2138.1 to U2119.9 8.636 mm",
+     "D2136.2 to U2119.9 6.195 mm",
+     "D2143.1 to U2119.13 7.985 mm",
+     "D2141.2 to U2119.13 6.633 mm",
+     "Q4101.6 to U4140.13 5.111 mm"
+    ]
+   },
+   "IC-to-IC pads": {
+    "count": 10,
+    "other_face": 3,
+    "examples": [
+     "U5105.5 to U5109.6 72.934 mm",
+     "U2307.5 to U2315.13 48.736 mm",
+     "U2307.12 to U2316.2 35.235 mm",
+     "U2207.12 to U2216.2 31.798 mm",
+     "U2107.12 to U2116.2 47.562 mm",
+     "U5205.5 to U5209.6 19.352 mm",
+     "U8307.5 to U8313.6 19.265 mm",
+     "U2107.5 to U2115.13 22.87 mm"
+    ]
+   }
+  }
+ },
+ "spilled_passives": [
+  "D2132",
+  "D2135",
+  "D2137",
+  "D2140",
+  "D2142",
+  "R2124",
+  "R2127",
+  "R2128",
+  "R2129",
+  "Q2102",
+  "R2153",
+  "C2101",
+  "Q2202",
+  "C2208",
+  "R2231",
+  "R2232",
+  "R2235",
+  "R2236",
+  "R2237",
+  "R2239",
+  "R2240",
+  "C2205",
+  "R2221",
+  "R2223",
+  "R2224",
+  "R2227",
+  "R2228",
+  "R2229",
+  "R301",
+  "RV4506",
+  "RVO1206",
+  "RVO1207",
+  "RV2207",
+  "RV2209",
+  "RVO1406",
+  "RVO1110",
+  "RV2112",
+  "RV2110",
+  "RV2107",
+  "RV2111",
+  "RV2108",
+  "RV2113",
+  "RV4206"
+ ],
+ "ratsnest_per_rail": {
+  "before": {
+   "signals_mm": 73800.1,
+   "AGND_mm": 7191.4,
+   "rails_mm": {
+    "+12V": 3629.3,
+    "-12V": 2722.9,
+    "+5V": 2925.4
+   },
+   "signal_nets": 2954
+  },
+  "after": {
+   "signals_mm": 75716.6,
+   "AGND_mm": 7574.9,
+   "rails_mm": {
+    "+12V": 3758.1,
+    "-12V": 3027.5,
+    "+5V": 3329.3
+   },
+   "signal_nets": 2954
+  },
+  "rule": "sum over nets of the minimum spanning tree of pad centres; GH header pads left out on both sides; rails and AGND apart"
+ },
+ "channels": {
+  "narrowed": [
+   {
+    "band": "F-row1-left",
+    "face": "F",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "A03 short of room in round 2"
+   },
+   {
+    "band": "B-row1",
+    "face": "B",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "E5 short of room in round 2"
+   },
+   {
+    "band": "F-row1",
+    "face": "F",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "E6 short of room in round 2"
+   },
+   {
+    "band": "B-row1-left",
+    "face": "B",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "F2 short of room in round 2"
+   },
+   {
+    "band": "F-row3",
+    "face": "F",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "O4 short of room in round 2"
+   }
+  ],
+  "pairs_under_3mm": 50,
+  "pairs_under_3mm_outside_reported_narrowed_bands": []
+ },
+ "hand_moves_ds247": {
+  "rule": "DS-247 adoption step: hand-fix the far feedback passives of run 2c without re-running the placer.\nEach R/C part with an inverting-input pad more than 10 mm from its amplifier pin moves to the free spot nearest that\npin, on its own face, with its courtyard inside its own function rectangle (area-plan-run2c-r3), using the placer's\noccupancy rule (courtyards grown by GROW on both sides, through-hole pads plus TH_GROW on the opposite face, reservations\nand fixed parts from setup). Locked parts and decoupling capacitors (M1) are not moved.",
+  "moved": [
+   {
+    "ref": "R2395",
+    "function": "F3",
+    "face": "B",
+    "serves": [
+     "U2314 pin 13"
+    ],
+    "before_mm": 21.967,
+    "pose_before_board": [
+     294.44,
+     247.61,
+     180,
+     true
+    ],
+    "moved": true,
+    "how": "free spot",
+    "after_mm": 6.728,
+    "pose_after_board": [
+     320.17,
+     259.42,
+     0.0,
+     true
+    ],
+    "met_5mm": false
+   },
+   {
+    "ref": "R2393",
+    "function": "F3",
+    "face": "B",
+    "serves": [
+     "U2314 pin 9"
+    ],
+    "before_mm": 14.593,
+    "pose_before_board": [
+     303.44,
+     240.31,
+     0,
+     true
+    ],
+    "moved": true,
+    "how": "free spot",
+    "after_mm": 11.225,
+    "pose_after_board": [
+     316.37,
+     259.54,
+     0.0,
+     true
+    ],
+    "met_5mm": false
+   }
+  ],
+  "not_moved": 18
+ },
+ "tail_zone_move_ds254": {
+  "rule": "DS-254 pre-review step: hand-move C1607 out of the K tail zone of P-K-P-L07 (DS-249 link check, K end).\nC1607 (100 nF, -12V/AGND, OCTAVE_REF, rear) carries the role C_DEC_PACK_OPA4197IPWR_1_1 but no recorded decoupled IC\n(no Decouples field, no decouples_ref), so it is outside M1; its target is the nearest -12V pin of a same-face\nOCTAVE_REF OPA4197 today. C1607 is locked on today's K board with the OCTAVE_REF cluster (U1602, U1604), which stands\noutside the OCTAVE_REF rectangle, so no function rectangle bounds the search; DS-254 orders this one move. It moves to\nthe free spot nearest that pin, on its own face, with its courtyard clear of every K connector body and of the whole\n10 mm tail zone and the latch margin of every placed link, using the placer's occupancy rule (as hand_fix.py). Every\nother part keeps its pose.",
+  "ref": "C1607",
+  "link": "P-K-P-L07",
+  "face": "B",
+  "function": "OCTAVE_REF",
+  "k_tail_zone_panel": [
+   34.575,
+   210.338,
+   60.175,
+   220.338
+  ],
+  "latch_margin_panel": [
+   33.575,
+   219.338,
+   61.175,
+   227.438
+  ],
+  "locked_on_todays_board": true,
+  "function_rectangle": null,
+  "pose_before_board": [
+   135.46,
+   264.39,
+   90.0,
+   true
+  ],
+  "pose_after_board": [
+   121.55,
+   264.35,
+   180.0,
+   true
+  ],
+  "moved_mm": 13.91,
+  "target_pin": "U1604 pin 11",
+  "decoupled_ic_recorded": null,
+  "pin_distance_mm_before": {
+   "U1602 pin 11": 11.586,
+   "U1603 pin 11": 57.004,
+   "U1604 pin 11": 9.341
+  },
+  "pin_distance_mm_after": {
+   "U1602 pin 11": 4.759,
+   "U1603 pin 11": 67.152,
+   "U1604 pin 11": 4.968
+  },
+  "decoupling_reading": "C1607 pad on -12V to the -12V pin of each same-face OCTAVE_REF OPA4197; no decoupled IC is recorded for C1607, so M1 (3 mm) does not count it"
+ },
+ "drc_native": {
+  "kicad": "10.0.6",
+  "violation_types": {
+   "silk_edge_clearance": 31,
+   "text_height": 4,
+   "silk_overlap": 199,
+   "silk_over_copper": 199
+  },
+  "unconnected_items": 499,
+  "schematic_parity_items": 0,
+  "note": "no copper (Ruling 4), so unconnected items are expected"
+ },
+ "pd20": {
+  "goal_mm": 15.0,
+  "nearest_ds97_package": {
+   "ref": "U2201",
+   "distance_mm": 20.53
+  },
+  "nearest_protected_net_pad": {
+   "ref": "U8208",
+   "net": "XEAF45AF487390AECB855",
+   "distance_mm": 53.78
+  }
+ },
+ "pd20_goal": {
+  "goal_mm": 15.0,
+  "every_ds97_package_meets_goal": true,
+  "every_protected_net_pad_meets_goal": true
+ },
+ "ds97_within_20mm_of_cut_out": [],
+ "pd20_standoff_sites": {
+  "jl_screws_found": [],
+  "verdict": "four JL screw positions do NOT exist: 0 found (none); H4, H5, H6, H7 need panel standoffs",
+  "panel_standoff_fallback": {
+   "H4": {
+    "standoff_axis_panel": [
+     92.0,
+     112.5
+    ],
+    "from_panel_rear_z": -2.0,
+    "to_b20_front_z": -33.4,
+    "length_mm": 31.4,
+    "nearest_panel_hardware": "J607 jack at (99.5, 113.0)",
+    "to_hardware_hole_edge_mm": 4.417,
+    "to_case_wall_mm": 106.5,
+    "jl_clear": "the axis lies 51.5 mm inside JL's outline (x 4 to 176.5, y 20 to 164): the standoff must pass through JL; at the hole axis: {\"rear_clear_mm\": -3.5, \"rear_nearest\": \"U5113 (SOIC-14_3.9x8.7mm_P1.27mm, courtyard)\", \"front_head_clear_mm\": -3.0, \"front_nearest\": \"RB2213 (R_1210_3225Metric, courtyard)\", \"link_site_clear_mm\": -3.5, \"link_nearest\": \"JL-K-JL-L03\", \"jl_edge_clear_mm\": 48.5, \"drill_to_track_mm\": -1.238, \"track_layer\": \"In2.Cu\", \"drill_to_via_mm\": -0.547, \"ok\": false}",
+    "to_panel_top_edge_mm": 104.5,
+    "panel_top_edge": "y 8 (DS-256 study-local trim)",
+    "K": "inside the cut-out",
+    "note": "screw through the panel shows on the front face; panel standoff hardware NOT SOURCED"
+   },
+   "H5": {
+    "standoff_axis_panel": [
+     5.0,
+     10.5
+    ],
+    "from_panel_rear_z": -2.0,
+    "to_b20_front_z": -33.4,
+    "length_mm": 31.4,
+    "nearest_panel_hardware": "J101 jack at (14.5, 29.0)",
+    "to_hardware_hole_edge_mm": 17.697,
+    "to_case_wall_mm": 4.5,
+    "jl_clear": "JL starts at panel y 20; the standoff passes above JL's top edge",
+    "to_panel_top_edge_mm": 2.5,
+    "panel_top_edge": "y 8 (DS-256 study-local trim)",
+    "K": "inside the cut-out",
+    "note": "screw through the panel shows on the front face; panel standoff hardware NOT SOURCED"
+   },
+   "H6": {
+    "standoff_axis_panel": [
+     5.0,
+     112.5
+    ],
+    "from_panel_rear_z": -2.0,
+    "to_b20_front_z": -33.4,
+    "length_mm": 31.4,
+    "nearest_panel_hardware": "J107 jack at (14.5, 113.0)",
+    "to_hardware_hole_edge_mm": 6.413,
+    "to_case_wall_mm": 106.5,
+    "jl_clear": "the axis lies 1.0 mm inside JL's outline (x 4 to 176.5, y 20 to 164): the standoff must pass through JL; at the hole axis: {\"rear_clear_mm\": 5.128, \"rear_nearest\": \"J107 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)\", \"front_head_clear_mm\": 1.75, \"front_nearest\": \"J107 (Jack_3.5mm_QingPu_WQP518MA, courtyard)\", \"link_site_clear_mm\": 21.011, \"link_nearest\": \"JL-K-JL-L04\", \"jl_edge_clear_mm\": -2.0, \"drill_to_track_mm\": 6.1, \"track_layer\": \"In2.Cu\", \"drill_to_via_mm\": 12.896, \"ok\": false}",
+    "to_panel_top_edge_mm": 104.5,
+    "panel_top_edge": "y 8 (DS-256 study-local trim)",
+    "K": "inside the cut-out",
+    "note": "screw through the panel shows on the front face; panel standoff hardware NOT SOURCED"
+   },
+   "H7": {
+    "standoff_axis_panel": [
+     92.0,
+     10.5
+    ],
+    "from_panel_rear_z": -2.0,
+    "to_b20_front_z": -33.4,
+    "length_mm": 31.4,
+    "nearest_panel_hardware": "J601 jack at (99.5, 29.0)",
+    "to_hardware_hole_edge_mm": 16.862,
+    "to_case_wall_mm": 4.5,
+    "jl_clear": "JL starts at panel y 20; the standoff passes above JL's top edge",
+    "to_panel_top_edge_mm": 2.5,
+    "panel_top_edge": "y 8 (DS-256 study-local trim)",
+    "K": "inside the cut-out",
+    "note": "screw through the panel shows on the front face; panel standoff hardware NOT SOURCED"
+   }
+  },
+  "corner_holes_panel": {
+   "H4": [
+    92.0,
+    112.5
+   ],
+   "H5": [
+    5.0,
+    10.5
+   ],
+   "H6": [
+    5.0,
+    112.5
+   ],
+   "H7": [
+    92.0,
+    10.5
+   ]
+  },
+  "usb_opening": {
+   "opening_panel_y": 6.0,
+   "span_panel_x": [
+    56.024,
+    64.964
+   ],
+   "centre_panel_x": 60.494,
+   "flush_with_case_wall": true,
+   "outermost_point": "yes: 0.5 mm proud of the board edge and of the flush bases (P2, mount-envelope.json flush variant)",
+   "case_opening_needed": "USB-C opening in the y-min wall at panel x 56.024 to 64.964 (shell only; plug overmould clearance not sized)",
+   "limit": "The opening is taken at Board P's edge. Whether the receptacle shell stands beyond that edge is not in boards/board-p/mechanical.json, so the true margin may be larger; it is unmeasured."
+  },
+  "depth_stack": {
+   "planes_z_mm": {
+    "case_inner_rear": -40.0,
+    "pad_compressed_mm": 0.8,
+    "cooler_plate_face": -39.2,
+    "b20_rear": -35.0,
+    "b20_front": -33.4,
+    "K_rear": -32.2,
+    "K_face": -30.6,
+    "p_component_face": -22.3,
+    "p_back_face": -20.7,
+    "JL_rear": -11.6,
+    "JL_face": -10
+   },
+   "corner_screw_heads": {
+    "top_z_nominal": -41.35,
+    "top_z_with_tolerances": -41.52,
+    "past_case_rear_mm": [
+     1.35,
+     1.52
+    ],
+    "pad_needed_compressed_mm": 2.32,
+    "pad_needed_uncompressed_at_20pct_mm": 2.9,
+    "verdict": "CONFLICT: the H4-H7 button heads stand past the plate face by more than the compressed pad; they need case pockets at least 1.52 mm deep, a pad of at least 2.90 mm before compression, or low heads"
+   },
+   "verdict": "no overlap in depth: the tightest nominal gap between a PD20 part and a JL rear part above it is 8.10 mm (P substrate under U1401)"
+  }
+ },
+ "fixings": [
+  {
+   "id": "SLV-U1",
+   "record_K": [
+    74.0,
+    28.0
+   ],
+   "new_K": [
+    120.5,
+    60.0
+   ],
+   "moved_mm": 56.4469,
+   "r_K": 4.05,
+   "r_front": 3.75,
+   "boards": [
+    "K",
+    "JL"
+   ],
+   "note": "sleeve between K and JL: the site must lie under JL as well",
+   "run2_site_kept": false
+  },
+  {
+   "id": "K-SUP-1",
+   "record": [
+    6.5,
+    10.5
+   ],
+   "run2": [
+    25.5,
+    107.5
+   ],
+   "run2d": [
+    15.5,
+    113.0
+   ],
+   "new": [
+    15.5,
+    121.0
+   ],
+   "moved_from_run2d_mm": 8.0,
+   "moved_from_record_mm": 110.8659,
+   "hole_mm": 2.2,
+   "collar_mm": [
+    13.9,
+    119.4,
+    17.1,
+    122.6
+   ],
+   "note": "run 2d site (15.5, 113.0) lies in the strip the DS-256 cut-out takes (y 110.5 to 118.5); nearest spot with the 3.2 mm collar 0.9 mm inside the edge, off the cut-out and clear of every reservation"
+  }
+ ],
+ "power_entry": [
+  {
+   "id": "PE-J67",
+   "rect": [
+    98.3,
+    86.0,
+    108.3,
+    106.0
+   ],
+   "faces": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "size_mm": [
+    10.0,
+    20.0
+   ],
+   "edge": "inner x edge of the cut-out (x = 98)",
+   "moved_from_target_mm": 0.0,
+   "status": "PROVISIONAL: faces the J6/J7 wire entries of the zudo-pd P1 proposal at panel (89.5, 81.5) and (89.5, 94.5) (pd20-rotate-study.json); zudo-pd is finalising the positions; 10 x 20 mm ASSUMED as H7-Y; DS-256: at y 86 to 106 with B20",
+   "clear_of_other_reservations": true
+  }
+ ],
+ "pd20_fixing_on_K": "none reserved on K (owner choice pending; case floor recommended)",
+ "rail_protection_reserve": {
+  "id": "future-rail-and-octave-protection",
+  "rect": [
+   180,
+   220,
+   256,
+   290
+  ],
+  "moved": false,
+  "note": "no free 76 x 70 site beside the cut-out; kept on record"
+ },
+ "link_resites_run2e": [
+  {
+   "id": "JL-K-JL-L03",
+   "direction": "+x",
+   "record_direction": "+x",
+   "front_connector_moved_mm": 9.0,
+   "front_connector_moved_from_run2d_mm": 8.0,
+   "cable": "C26618",
+   "cable_needed_mm": 39.8398,
+   "loop_mm": 10.1602,
+   "members_beyond_class_distance": 0,
+   "over_pd20": true,
+   "candidates_considered": 98,
+   "K_connector": [
+    108.02,
+    108.05,
+    114.12,
+    133.65
+   ],
+   "slot": [
+    100.37,
+    110.1,
+    101.87,
+    131.6
+   ],
+   "front_connector": [
+    88.62,
+    108.05,
+    94.72,
+    133.65
+   ],
+   "run2d_front_connector": [
+    87.12,
+    100.19,
+    93.22,
+    125.79
+   ]
+  },
+  {
+   "id": "JL-K-JL-L04",
+   "direction": "-x",
+   "record_direction": "-x",
+   "front_connector_moved_mm": 13.0,
+   "front_connector_moved_from_run2d_mm": 8.0,
+   "cable": "C26618",
+   "cable_needed_mm": 39.3398,
+   "loop_mm": 10.6602,
+   "members_beyond_class_distance": 0,
+   "over_pd20": false,
+   "candidates_considered": 116,
+   "K_connector": [
+    19.37,
+    120.2,
+    25.47,
+    145.8
+   ],
+   "slot": [
+    31.12,
+    122.25,
+    32.62,
+    143.75
+   ],
+   "front_connector": [
+    38.27,
+    120.2,
+    44.37,
+    145.8
+   ],
+   "run2d_front_connector": [
+    38.28,
+    112.2,
+    44.38,
+    137.8
+   ]
+  },
+  {
+   "id": "JL-K-JL-L07",
+   "direction": "+y",
+   "record_direction": "+x",
+   "front_connector_moved_mm": 43.5,
+   "front_connector_moved_from_run2d_mm": 14.24,
+   "cable": "C26618",
+   "cable_needed_mm": 39.3398,
+   "loop_mm": 10.6602,
+   "members_beyond_class_distance": 1,
+   "over_pd20": true,
+   "candidates_considered": 3,
+   "K_connector": [
+    51.02,
+    129.61,
+    76.62,
+    135.71
+   ],
+   "slot": [
+    53.07,
+    122.46,
+    74.57,
+    123.96
+   ],
+   "front_connector": [
+    51.02,
+    110.71,
+    76.62,
+    116.81
+   ],
+   "run2d_front_connector": [
+    53.66,
+    96.72,
+    79.26,
+    102.82
+   ]
+  }
+ ],
+ "power_entry_conflicts": [
+  {
+   "id": "JL-K-JL-L03",
+   "faces": [
+    "B",
+    "F"
+   ],
+   "reason": "its run 2d K site meets PE-J67 at y 86 to 106 (DS-256) within the 1.0 mm spacing"
+  }
+ ],
+ "cables_over_pd20": [
+  {
+   "link": "JL-K-JL-L03",
+   "cable_plane_z_mm": -13.6,
+   "highest_pd20_item_under_it": "B20 front face",
+   "item_top_z_mm": -33.4,
+   "clearance_mm": 19.8,
+   "b20_parts_under": [],
+   "over_board_p": false,
+   "resited_run2e": true
+  },
+  {
+   "link": "JL-K-JL-L05",
+   "cable_plane_z_mm": -13.6,
+   "highest_pd20_item_under_it": "B20 C44 (1.80 mm)",
+   "item_top_z_mm": -31.6,
+   "clearance_mm": 18.0,
+   "b20_parts_under": [
+    "B20 C44 (1.80 mm)",
+    "B20 C45 (1.30 mm)",
+    "B20 D5 (1.22 mm)",
+    "B20 Q13 (1.15 mm)",
+    "B20 Q55 (0.90 mm)",
+    "B20 Q7 (1.15 mm)",
+    "B20 Q8 (0.85 mm)",
+    "B20 Q9 (1.15 mm)",
+    "B20 R76 (0.89 mm)",
+    "B20 R81 (0.45 mm)",
+    "B20 R82 (0.45 mm)",
+    "B20 RAEN2 (0.45 mm)",
+    "B20 RSQ1 (0.45 mm)",
+    "B20 RSQ2 (0.45 mm)",
+    "B20 RSQ3 (0.45 mm)",
+    "B20 RSQ4 (0.45 mm)",
+    "B20 RXN2 (0.89 mm)",
+    "B20 RXN3 (0.89 mm)"
+   ],
+   "over_board_p": false,
+   "resited_run2e": false
+  },
+  {
+   "link": "JL-K-JL-L07",
+   "cable_plane_z_mm": -13.6,
+   "highest_pd20_item_under_it": "B20 CI5 (0.80 mm)",
+   "item_top_z_mm": -32.6,
+   "clearance_mm": 19.0,
+   "b20_parts_under": [
+    "B20 C17 (0.80 mm)",
+    "B20 CI5 (0.80 mm)",
+    "B20 R26 (0.45 mm)",
+    "B20 RI5 (0.45 mm)",
+    "B20 RVU2 (0.45 mm)",
+    "B20 RVX1 (0.45 mm)",
+    "B20 RVX2 (0.45 mm)"
+   ],
+   "over_board_p": false,
+   "resited_run2e": true
+  }
+ ],
+ "link_check_ds249": {
+  "links": 62,
+  "links_failing": 38,
+  "links_passing": [
+   "O-K-O1",
+   "O-K-O3",
+   "O-K-O5",
+   "JL-K-JL-L07",
+   "P-K-P-L01.01.01",
+   "P-K-P-L04.02.01.02",
+   "P-K-P-L06.01.02.01",
+   "P-K-P-L06.02",
+   "P-K-P-L07",
+   "P-K-P-L10.02",
+   "P-K-P-L11.01.01.01",
+   "P-K-P-L11.01.02.01",
+   "P-K-P-L12.01.01.02",
+   "P-K-P-L12.02.01.01",
+   "P-K-P-L12.02.01.02",
+   "P-K-P-L13.01.01.01",
+   "P-K-P-L14.01.02.01",
+   "P-K-P-L14.01.02.02",
+   "P-K-P-L14.02.01.02",
+   "P-K-P-L15.01.01.01",
+   "P-K-P-L15.01.01.02",
+   "P-K-P-L15.01.02.01",
+   "P-K-P-L15.01.02.02",
+   "P-K-P-L15.02.01.01"
+  ],
+  "cable_mismatch": [],
+  "loop_under_2mm": [
+   "P-K-P-L04.01.01.01",
+   "P-K-P-L04.01.01.02",
+   "P-K-P-L04.01.02.01",
+   "P-K-P-L04.02.01.01",
+   "P-K-P-L06.01.01",
+   "P-K-P-L06.03.01",
+   "P-K-P-L12.01.02.02"
+  ],
+  "tail_offset": [],
+  "front_body": [
+   "JL-K-JL-L01",
+   "JL-K-JL-L02",
+   "JL-K-JL-L03",
+   "JL-K-JL-L04",
+   "JL-K-JL-L05",
+   "JL-K-JL-L06",
+   "JL-K-JL-L08",
+   "JL-K-JL-L09",
+   "JR-K-JR-L01",
+   "JR-K-JR-L02",
+   "JR-K-JR-L03",
+   "JR-K-JR-L04",
+   "JR-K-JR-L05",
+   "JR-K-JR-L06",
+   "JR-K-JR-L07",
+   "P-K-P-L03.02.01",
+   "P-K-P-L04.01.01.01",
+   "P-K-P-L04.01.01.02",
+   "P-K-P-L04.02.01.01",
+   "P-K-P-L05.01.01",
+   "P-K-P-L10.01.01.01",
+   "P-K-P-L10.01.02",
+   "P-K-P-L11.01.01.02",
+   "P-K-P-L12.01.02.02",
+   "P-K-P-L14.01.01.02",
+   "JL-P-K-JL-L01"
+  ],
+  "front_latch_margin": [
+   "JL-K-JL-L01",
+   "JL-K-JL-L06",
+   "JR-K-JR-L01",
+   "JR-K-JR-L04",
+   "P-K-P-L04.01.01.02",
+   "P-K-P-L04.02.01.01",
+   "P-K-P-L10.01.01.01"
+  ],
+  "front_tail_zone": [
+   "JL-K-JL-L01",
+   "JL-K-JL-L02",
+   "JL-K-JL-L03",
+   "JL-K-JL-L04",
+   "JL-K-JL-L05",
+   "JL-K-JL-L06",
+   "JL-K-JL-L08",
+   "JL-K-JL-L09",
+   "JR-K-JR-L01",
+   "JR-K-JR-L02",
+   "JR-K-JR-L03",
+   "JR-K-JR-L04",
+   "JR-K-JR-L05",
+   "JR-K-JR-L06",
+   "JR-K-JR-L07",
+   "P-K-P-L01.02.01",
+   "P-K-P-L02.01.01",
+   "P-K-P-L04.02.01.01",
+   "P-K-P-L05.01.01",
+   "P-K-P-L10.01.01.01",
+   "P-K-P-L10.01.02",
+   "P-K-P-L12.01.02.02",
+   "P-K-P-L13.01.01.02",
+   "P-K-P-L13.01.02.01",
+   "P-K-P-L14.01.01.02",
+   "JL-P-K-JL-L01"
+  ],
+  "K_body": [],
+  "K_latch_margin": [],
+  "K_tail_zone": [],
+  "K_tail_zone_in_cut_out": [],
+  "K_front_over_slot": [],
+  "nets": [
+   "P-K-P-L01.01.02",
+   "P-K-P-L01.02.01",
+   "P-K-P-L03.01",
+   "P-K-P-L08",
+   "JL-P-K-JL-L01",
+   "JL-P-K-P-L01.01.01.01",
+   "JL-P-K-P-L01.01.01.02"
+  ],
+  "front_board_failures_by_board": {
+   "JL": 9,
+   "JR": 7,
+   "P": 14
+  },
+  "goal_misses": {
+   "front_beyond_slot": 25,
+   "front_short_ends": 43,
+   "K_beyond_slot": 0,
+   "K_short_ends": 14
+  },
+  "physical_fit": "NOT RUN"
+ },
+ "final_before_hand_moves": {
+  "M1": 620,
+  "M2_met": 666
+ },
+ "pictures": [
+  "scripts/stack/studies/mc04_k_replace/pictures/run2e/fixed-k-candidate-front.png",
+  "scripts/stack/studies/mc04_k_replace/pictures/run2e/fixed-k-candidate-rear.png",
+  "scripts/stack/studies/mc04_k_replace/pictures/run2e/plan-r3.F.png",
+  "scripts/stack/studies/mc04_k_replace/pictures/run2e/plan-r3.B.png",
+  "scripts/stack/studies/mc04_k_replace/pictures/run2e/pd20-rotate-study.png"
+ ],
+ "durable_copies": "/mnt/project-files/osc-k-replace/run2e/",
+ "not_run": [
+  "routing",
+  "ERC",
+  "connected-copper evidence",
+  "physical fit",
+  "JL re-placement for the proposed JL connector sites",
+  "the DS-258 J6 search (zudo-pd)"
+ ],
+ "assumed": "5 %, 0.95, 1.5 mm, 15, 10 mm tail zone, 2.0 mm loop, 1.0 mm spacing, the 10 x 20 mm power-entry reserve, the 0.96 fill target, the 2.0 mm K edge to the case wall and the cable plane 2.0 mm under JL are ASSUMED",
+ "m4a_front_area": {
+  "rect": [
+   148.0,
+   59.3,
+   202.5,
+   79.0
+  ],
+  "need_mm2": 919.0,
+  "free_mm2": 1079.1,
+  "free_over_need": 1.174,
+  "short_side_mm": 19.7,
+  "ds245_need_plus_5pct_met": true
+ },
+ "open_items": [
+  {
+   "item": "C1607 decoupled IC not named by the source",
+   "finding": "C1607 (100 nF, -12V/AGND, sheet /OCTAVE_REF/) has no Decouples field in schematic/boards/osc-core.net and decouples_ref null in design/reports/io-partition.json; the sheet holds three OPA4197IDR packages on the same -12V pin 11: U1602, U1603 and U1604. No link is assumed, so M1 does not count C1607.",
+   "c1607_minus12v_pad_to_pin11_mm": {
+    "U1602 pin 11": 4.759,
+    "U1603 pin 11": 67.152,
+    "U1604 pin 11": 4.968
+   },
+   "needs": "the decoupled package recorded in the schematic source (Decouples / decouples_ref), then M1 re-run"
+  },
+  {
+   "item": "J6 position pending",
+   "finding": "PE-J67 and K are drawn for J6 at its DS-252 position (B20 (94, -4)); the PD20 agent is moving J6 along the y = -4 edge under DS-258/DS-259, which does not change PE-J67",
+   "needs": "the J6 position fixed in zudo-pd, then the wire length to PE-J67 recorded"
+  }
+ ],
+ "m2_against_run2d": {
+  "candidate_met": 666,
+  "run2d_met": 681,
+  "pads": 988,
+  "lost": [
+   {
+    "amp": "U1113",
+    "pin": "9",
+    "part": "RB1131",
+    "pad": "2",
+    "distance_mm": 5.105,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 4.222
+   },
+   {
+    "amp": "U1114",
+    "pin": "9",
+    "part": "R1181",
+    "pad": "2",
+    "distance_mm": 5.161,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 2.535
+   },
+   {
+    "amp": "U1114",
+    "pin": "9",
+    "part": "RB1134",
+    "pad": "2",
+    "distance_mm": 6.326,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.443
+   },
+   {
+    "amp": "U1210",
+    "pin": "6",
+    "part": "RB1213",
+    "pad": "2",
+    "distance_mm": 6.235,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.55
+   },
+   {
+    "amp": "U1210",
+    "pin": "9",
+    "part": "RB1215",
+    "pad": "2",
+    "distance_mm": 6.215,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.55
+   },
+   {
+    "amp": "U2111",
+    "pin": "13",
+    "part": "C2110",
+    "pad": "2",
+    "distance_mm": 7.901,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 2.585
+   },
+   {
+    "amp": "U2111",
+    "pin": "13",
+    "part": "R2141",
+    "pad": "2",
+    "distance_mm": 8.927,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.484
+   },
+   {
+    "amp": "U2111",
+    "pin": "13",
+    "part": "R2142",
+    "pad": "2",
+    "distance_mm": 9.154,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.77
+   },
+   {
+    "amp": "U2111",
+    "pin": "2",
+    "part": "R2133",
+    "pad": "2",
+    "distance_mm": 5.544,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.469
+   },
+   {
+    "amp": "U2111",
+    "pin": "2",
+    "part": "R2134",
+    "pad": "2",
+    "distance_mm": 6.215,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.77
+   },
+   {
+    "amp": "U2114",
+    "pin": "6",
+    "part": "R2188",
+    "pad": "2",
+    "distance_mm": 6.87,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.52
+   },
+   {
+    "amp": "U2115",
+    "pin": "13",
+    "part": "D2124",
+    "pad": "2",
+    "distance_mm": 5.024,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 4.752
+   },
+   {
+    "amp": "U2115",
+    "pin": "9",
+    "part": "R2199",
+    "pad": "2",
+    "distance_mm": 5.13,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.443
+   },
+   {
+    "amp": "U2116",
+    "pin": "2",
+    "part": "RB2105",
+    "pad": "2",
+    "distance_mm": 5.37,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.77
+   },
+   {
+    "amp": "U2119",
+    "pin": "13",
+    "part": "D2141",
+    "pad": "2",
+    "distance_mm": 6.633,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.028
+   },
+   {
+    "amp": "U2119",
+    "pin": "6",
+    "part": "D2131",
+    "pad": "2",
+    "distance_mm": 7.835,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 2.875
+   },
+   {
+    "amp": "U2119",
+    "pin": "6",
+    "part": "D2133",
+    "pad": "1",
+    "distance_mm": 9.178,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.643
+   },
+   {
+    "amp": "U2119",
+    "pin": "9",
+    "part": "D2136",
+    "pad": "2",
+    "distance_mm": 6.195,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 2.875
+   },
+   {
+    "amp": "U2119",
+    "pin": "9",
+    "part": "D2138",
+    "pad": "1",
+    "distance_mm": 8.636,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.57
+   },
+   {
+    "amp": "U2208",
+    "pin": "6",
+    "part": "R2201",
+    "pad": "2",
+    "distance_mm": 5.422,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 2.857
+   },
+   {
+    "amp": "U2209",
+    "pin": "2",
+    "part": "RV2208",
+    "pad": "2",
+    "distance_mm": 5.97,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 4.982
+   },
+   {
+    "amp": "U2210",
+    "pin": "13",
+    "part": "R2230",
+    "pad": "2",
+    "distance_mm": 5.541,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.469
+   },
+   {
+    "amp": "U2210",
+    "pin": "2",
+    "part": "R2222",
+    "pad": "2",
+    "distance_mm": 6.215,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.484
+   },
+   {
+    "amp": "U2211",
+    "pin": "2",
+    "part": "C2207",
+    "pad": "2",
+    "distance_mm": 5.57,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 2.585
+   },
+   {
+    "amp": "U2211",
+    "pin": "2",
+    "part": "R2233",
+    "pad": "2",
+    "distance_mm": 6.541,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.484
+   },
+   {
+    "amp": "U2211",
+    "pin": "9",
+    "part": "R2238",
+    "pad": "2",
+    "distance_mm": 6.37,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.55
+   },
+   {
+    "amp": "U2213",
+    "pin": "6",
+    "part": "R2282",
+    "pad": "2",
+    "distance_mm": 5.49,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 4.222
+   },
+   {
+    "amp": "U2213",
+    "pin": "9",
+    "part": "R2283",
+    "pad": "2",
+    "distance_mm": 11.572,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 2.515
+   },
+   {
+    "amp": "U2213",
+    "pin": "9",
+    "part": "R2284",
+    "pad": "2",
+    "distance_mm": 12.872,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.55
+   },
+   {
+    "amp": "U2214",
+    "pin": "13",
+    "part": "R2294",
+    "pad": "2",
+    "distance_mm": 9.79,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.77
+   },
+   {
+    "amp": "U2214",
+    "pin": "13",
+    "part": "R2295",
+    "pad": "2",
+    "distance_mm": 9.935,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 4.297
+   },
+   {
+    "amp": "U2214",
+    "pin": "2",
+    "part": "R2286",
+    "pad": "2",
+    "distance_mm": 6.759,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.77
+   },
+   {
+    "amp": "U2214",
+    "pin": "2",
+    "part": "R2287",
+    "pad": "2",
+    "distance_mm": 7.465,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 4.408
+   },
+   {
+    "amp": "U2214",
+    "pin": "6",
+    "part": "D2206",
+    "pad": "1",
+    "distance_mm": 5.834,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.688
+   },
+   {
+    "amp": "U2214",
+    "pin": "9",
+    "part": "R2291",
+    "pad": "2",
+    "distance_mm": 6.215,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.428
+   },
+   {
+    "amp": "U2215",
+    "pin": "13",
+    "part": "D2216",
+    "pad": "1",
+    "distance_mm": 5.859,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 2.588
+   },
+   {
+    "amp": "U2215",
+    "pin": "13",
+    "part": "D2224",
+    "pad": "2",
+    "distance_mm": 7.316,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.58
+   },
+   {
+    "amp": "U2215",
+    "pin": "13",
+    "part": "RV2213",
+    "pad": "2",
+    "distance_mm": 18.752,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 4.591
+   },
+   {
+    "amp": "U2216",
+    "pin": "2",
+    "part": "RB2205",
+    "pad": "2",
+    "distance_mm": 7.465,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.77
+   },
+   {
+    "amp": "U4443",
+    "pin": "6",
+    "part": "R4452",
+    "pad": "2",
+    "distance_mm": 5.602,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.511
+   },
+   {
+    "amp": "U4443",
+    "pin": "9",
+    "part": "R4455",
+    "pad": "2",
+    "distance_mm": 5.517,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.422
+   },
+   {
+    "amp": "U7304",
+    "pin": "6",
+    "part": "R7302",
+    "pad": "2",
+    "distance_mm": 5.473,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.53
+   },
+   {
+    "amp": "U7305",
+    "pin": "2",
+    "part": "R7317",
+    "pad": "2",
+    "distance_mm": 5.449,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.491
+   },
+   {
+    "amp": "U7305",
+    "pin": "9",
+    "part": "R7322",
+    "pad": "2",
+    "distance_mm": 6.698,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.422
+   },
+   {
+    "amp": "U7305",
+    "pin": "9",
+    "part": "R7323",
+    "pad": "2",
+    "distance_mm": 10.074,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.5
+   },
+   {
+    "amp": "U7305",
+    "pin": "9",
+    "part": "R7324",
+    "pad": "2",
+    "distance_mm": 10.809,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 4.143
+   },
+   {
+    "amp": "U7605",
+    "pin": "9",
+    "part": "R7622",
+    "pad": "2",
+    "distance_mm": 5.517,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.422
+   },
+   {
+    "amp": "U8311",
+    "pin": "6",
+    "part": "C8311",
+    "pad": "2",
+    "distance_mm": 5.539,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 2.685
+   },
+   {
+    "amp": "U8311",
+    "pin": "6",
+    "part": "R8355",
+    "pad": "2",
+    "distance_mm": 5.579,
+    "same_face": true,
+    "met": false,
+    "run2d_distance_mm": 3.45
+   }
+  ],
+  "gained": [
+   {
+    "amp": "U2112",
+    "pin": "6",
+    "part": "R2147",
+    "pad": "2",
+    "distance_mm": 3.5,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 6.625
+   },
+   {
+    "amp": "U2112",
+    "pin": "6",
+    "part": "R2148",
+    "pad": "2",
+    "distance_mm": 4.18,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 6.768
+   },
+   {
+    "amp": "U2112",
+    "pin": "9",
+    "part": "R2160",
+    "pad": "2",
+    "distance_mm": 3.5,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 6.698
+   },
+   {
+    "amp": "U2113",
+    "pin": "6",
+    "part": "R2180",
+    "pad": "2",
+    "distance_mm": 2.635,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 6.652
+   },
+   {
+    "amp": "U2113",
+    "pin": "6",
+    "part": "R2181",
+    "pad": "2",
+    "distance_mm": 3.55,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 7.286
+   },
+   {
+    "amp": "U2113",
+    "pin": "6",
+    "part": "R2182",
+    "pad": "2",
+    "distance_mm": 4.211,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 8.099
+   },
+   {
+    "amp": "U2113",
+    "pin": "9",
+    "part": "R2184",
+    "pad": "2",
+    "distance_mm": 3.443,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 5.537
+   },
+   {
+    "amp": "U2114",
+    "pin": "2",
+    "part": "R2186",
+    "pad": "2",
+    "distance_mm": 2.937,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 6.635
+   },
+   {
+    "amp": "U2119",
+    "pin": "6",
+    "part": "RB2115",
+    "pad": "1",
+    "distance_mm": 3.305,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 5.435
+   },
+   {
+    "amp": "U2215",
+    "pin": "9",
+    "part": "Q2206",
+    "pad": "2",
+    "distance_mm": 4.67,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 6.318
+   },
+   {
+    "amp": "U4139",
+    "pin": "13",
+    "part": "R4136",
+    "pad": "1",
+    "distance_mm": 3.77,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 5.455
+   },
+   {
+    "amp": "U4143",
+    "pin": "6",
+    "part": "R4152",
+    "pad": "2",
+    "distance_mm": 3.45,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 5.173
+   },
+   {
+    "amp": "U4143",
+    "pin": "6",
+    "part": "R4153",
+    "pad": "2",
+    "distance_mm": 4.138,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 6.652
+   },
+   {
+    "amp": "U4144",
+    "pin": "6",
+    "part": "R4168",
+    "pad": "2",
+    "distance_mm": 2.515,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 5.428
+   },
+   {
+    "amp": "U4144",
+    "pin": "6",
+    "part": "R4169",
+    "pad": "2",
+    "distance_mm": 3.422,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 7.485
+   },
+   {
+    "amp": "U4144",
+    "pin": "9",
+    "part": "R4171",
+    "pad": "2",
+    "distance_mm": 2.535,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 5.554
+   },
+   {
+    "amp": "U4144",
+    "pin": "9",
+    "part": "R4172",
+    "pad": "2",
+    "distance_mm": 3.436,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 6.318
+   },
+   {
+    "amp": "U4145",
+    "pin": "6",
+    "part": "R4190",
+    "pad": "1",
+    "distance_mm": 3.443,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 6.235
+   },
+   {
+    "amp": "U4145",
+    "pin": "9",
+    "part": "RB4103",
+    "pad": "2",
+    "distance_mm": 3.39,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 5.384
+   },
+   {
+    "amp": "U4145",
+    "pin": "9",
+    "part": "RB4104",
+    "pad": "1",
+    "distance_mm": 3.45,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 5.427
+   },
+   {
+    "amp": "U4339",
+    "pin": "13",
+    "part": "R4336",
+    "pad": "1",
+    "distance_mm": 3.37,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 5.499
+   },
+   {
+    "amp": "U4544",
+    "pin": "9",
+    "part": "R4572",
+    "pad": "2",
+    "distance_mm": 3.39,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 5.315
+   },
+   {
+    "amp": "U6103",
+    "pin": "2",
+    "part": "R6108",
+    "pad": "2",
+    "distance_mm": 3.484,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 5.067
+   },
+   {
+    "amp": "U6103",
+    "pin": "2",
+    "part": "R6109",
+    "pad": "2",
+    "distance_mm": 3.77,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 5.492
+   },
+   {
+    "amp": "U7205",
+    "pin": "9",
+    "part": "R7224",
+    "pad": "2",
+    "distance_mm": 4.222,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 5.383
+   },
+   {
+    "amp": "U8110",
+    "pin": "2",
+    "part": "R8150",
+    "pad": "2",
+    "distance_mm": 4.95,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 5.038
+   },
+   {
+    "amp": "U8309",
+    "pin": "13",
+    "part": "R8324",
+    "pad": "2",
+    "distance_mm": 3.77,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 6.505
+   },
+   {
+    "amp": "U8309",
+    "pin": "6",
+    "part": "R8314",
+    "pad": "2",
+    "distance_mm": 3.517,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 5.151
+   },
+   {
+    "amp": "U8309",
+    "pin": "9",
+    "part": "R8320",
+    "pad": "2",
+    "distance_mm": 3.39,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 6.315
+   },
+   {
+    "amp": "U8310",
+    "pin": "13",
+    "part": "R8343",
+    "pad": "2",
+    "distance_mm": 3.469,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 6.315
+   },
+   {
+    "amp": "U8310",
+    "pin": "13",
+    "part": "R8344",
+    "pad": "2",
+    "distance_mm": 3.79,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 6.716
+   },
+   {
+    "amp": "U8310",
+    "pin": "2",
+    "part": "R8330",
+    "pad": "2",
+    "distance_mm": 3.557,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 7.817
+   },
+   {
+    "amp": "U8311",
+    "pin": "2",
+    "part": "R8347",
+    "pad": "2",
+    "distance_mm": 4.408,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 5.15
+   },
+   {
+    "amp": "U8313",
+    "pin": "2",
+    "part": "R8372",
+    "pad": "2",
+    "distance_mm": 4.424,
+    "same_face": true,
+    "met": true,
+    "run2d_distance_mm": 7.465
+   }
+  ],
+  "rule": "M2: a part pad on an inverting-input net within 5 mm of the amplifier pin, same face"
+ },
+ "m2_worst_ten": [
+  {
+   "amp": "U5109",
+   "pin": "6",
+   "part": "U5105",
+   "pad": "5",
+   "distance_mm": 72.934,
+   "same_face": false,
+   "met": false
+  },
+  {
+   "amp": "U2108",
+   "pin": "13",
+   "part": "RV2107",
+   "pad": "2",
+   "distance_mm": 59.751,
+   "same_face": false,
+   "met": false
+  },
+  {
+   "amp": "U2108",
+   "pin": "13",
+   "part": "RV2107",
+   "pad": "3",
+   "distance_mm": 58.882,
+   "same_face": false,
+   "met": false
+  },
+  {
+   "amp": "U2115",
+   "pin": "13",
+   "part": "RV2113",
+   "pad": "2",
+   "distance_mm": 50.395,
+   "same_face": false,
+   "met": false
+  },
+  {
+   "amp": "U2315",
+   "pin": "13",
+   "part": "U2307",
+   "pad": "5",
+   "distance_mm": 48.736,
+   "same_face": true,
+   "met": false
+  },
+  {
+   "amp": "U2116",
+   "pin": "2",
+   "part": "U2107",
+   "pad": "12",
+   "distance_mm": 47.562,
+   "same_face": true,
+   "met": false
+  },
+  {
+   "amp": "U2115",
+   "pin": "13",
+   "part": "RV2113",
+   "pad": "3",
+   "distance_mm": 47.309,
+   "same_face": false,
+   "met": false
+  },
+  {
+   "amp": "U1604",
+   "pin": "13",
+   "part": "R1614",
+   "pad": "2",
+   "distance_mm": 40.99,
+   "same_face": true,
+   "met": false
+  },
+  {
+   "amp": "U2215",
+   "pin": "13",
+   "part": "U2207",
+   "pad": "5",
+   "distance_mm": 37.505,
+   "same_face": false,
+   "met": false
+  },
+  {
+   "amp": "U2316",
+   "pin": "2",
+   "part": "U2307",
+   "pad": "12",
+   "distance_mm": 35.235,
+   "same_face": true,
+   "met": false
+  }
+ ],
+ "unassigned_strip": {
+  "rect": [
+   98.5,
+   98.5,
+   116.5,
+   119.0
+  ],
+  "area_mm2": 369.0,
+  "reservations": [
+   {
+    "face": "F",
+    "kind": "link slot",
+    "id": "JL-K-JL-L03",
+    "rect": [
+     100.37,
+     110.1,
+     101.87,
+     131.6
+    ],
+    "area_in_strip_mm2": 13.4
+   },
+   {
+    "face": "F",
+    "kind": "power entry (H7)",
+    "id": "PE-J67",
+    "rect": [
+     98.3,
+     86.0,
+     108.3,
+     106.0
+    ],
+    "area_in_strip_mm2": 73.5
+   },
+   {
+    "face": "B",
+    "kind": "link K_connector+latch",
+    "id": "JL-K-JL-L03",
+    "rect": [
+     107.02,
+     107.05,
+     115.12,
+     134.65
+    ],
+    "area_in_strip_mm2": 96.8
+   },
+   {
+    "face": "B",
+    "kind": "link K_tail",
+    "id": "JL-K-JL-L03",
+    "rect": [
+     101.87,
+     110.6,
+     108.02,
+     131.1
+    ],
+    "area_in_strip_mm2": 51.7
+   },
+   {
+    "face": "B",
+    "kind": "link slot",
+    "id": "JL-K-JL-L03",
+    "rect": [
+     100.37,
+     110.1,
+     101.87,
+     131.6
+    ],
+    "area_in_strip_mm2": 13.4
+   },
+   {
+    "face": "B",
+    "kind": "K_connector strip (channel)",
+    "id": "JL-K-JL-L03",
+    "rect": [
+     98.02,
+     108.05,
+     108.02,
+     133.65
+    ],
+    "area_in_strip_mm2": 104.2
+   },
+   {
+    "face": "B",
+    "kind": "power entry (H7)",
+    "id": "PE-J67",
+    "rect": [
+     98.3,
+     86.0,
+     108.3,
+     106.0
+    ],
+    "area_in_strip_mm2": 73.5
+   }
+  ],
+  "reserved_mm2_by_face": {
+   "F": 86.8,
+   "B": 263.6
+  },
+  "parts": [],
+  "reading": "No band is assigned here: F-upper and B-upper end at y 97.5 and the row-1 bands begin at x 116.5 (F-row1/B-row1) or y 119 (F-row1-left/B-row1-left, DS-256). The reservations listed are what the strip carries; no band places parts there."
+ },
+ "reproducibility": {
+  "verdict": "PASS: the run 2e candidate, run twice, is byte-identical (90 of 90 files)",
+  "comparison_rule": "Byte-for-byte comparison of two run folders (DS-254). Every file is compared as bytes, with one exception: in a\nKiCad DRC report (drc.json) the single line that holds the report's run date (\"date\": \"...\") is removed from both\nfiles before the bytes are compared; the line must occur exactly once in each. Nothing else is removed or masked.",
+  "comparison_tool": "scripts/stack/studies/mc04_k_replace/repro_compare.py",
+  "drc_date": "KiCad report metadata: drc.json carries the DRC run time in one top-level line (\"date\": \"...\"); repro_compare.py removes exactly that one line (regex ^[ \\t]*\"date\": \"[^\"]*\",?[ \\t]*$, which must match once per file) from both files before comparing bytes; nothing else is removed or masked",
+  "fixes": "the run 2d fixes (reproducibility-run2d.json fixes) carry over unchanged",
+  "candidate": {
+   "how": "run2e.sh into .circuit-cache/mc04-k-replace/run2e, moved to run2e-A, then run2e.sh again into run2e; repro_compare.py run2e-A run2e",
+   "twice": {
+    "files": 90,
+    "identical": 90,
+    "differing": [],
+    "only_in_one": [],
+    "byte_identical": true
+   },
+   "driver_log_identical": true
+  },
+  "c5_fixed_inputs": {
+   "files": [
+    {
+     "path": "design/grid/placements.lock.json",
+     "sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
+    },
+    {
+     "path": "design/stack/geometry/links/link-gate.json",
+     "sha256": "793b7f1962a1c14855b11a36cba57f7544f20ac7c889b3d2e3135ab96be54c9d"
+    },
+    {
+     "path": "boards/osc-control/osc-control-layout.kicad_pcb",
+     "sha256": "24face0c33510e2920e3549bd3e287b900500a35630f9ce60942fde46d826087"
+    },
+    {
+     "path": "boards/osc-control/osc-control-routed-draft.kicad_pcb",
+     "sha256": "111c5af77fa5fff3ebe96de988197fac36f37eb54d332c66b36477fa3b6e7f44"
+    },
+    {
+     "path": "boards/osc-jack-left/osc-jack-left.kicad_pcb",
+     "sha256": "35a4b3430dabbd93d83b00e200757c66e878f47f067142d12fdae2d9c5403a10"
+    },
+    {
+     "path": "boards/osc-jack-right/osc-jack-right.kicad_pcb",
+     "sha256": "c235cf4f6aa7c13bf1a12e839e0b3cd049b63f1453a6a06981a2a14e4f3cfad7"
+    },
+    {
+     "path": "boards/osc-jack/osc-jack.kicad_pcb",
+     "sha256": "332d6843476cba277cbd3b0cec9c5e04024cc8a457bbdceae5ef3c977144eeb4"
+    },
+    {
+     "path": "boards/osc-octave-1/osc-octave-1.kicad_pcb",
+     "sha256": "be549b6f8ec4a64e35b22391705284b2da6929d4efe269c58291c3ed8c4c52e5"
+    },
+    {
+     "path": "boards/osc-octave-2/osc-octave-2.kicad_pcb",
+     "sha256": "c9155415b5ef6d9bd443e787aacd51aac70732fc6a5259f18107def5c4c09a0e"
+    },
+    {
+     "path": "boards/osc-octave-3/osc-octave-3.kicad_pcb",
+     "sha256": "f9e8be0e5f6d352667dd4b66f529cadb84660baec6dddd47903e2cb91eb90eb2"
+    },
+    {
+     "path": "boards/osc-octave-4/osc-octave-4.kicad_pcb",
+     "sha256": "57236f1cdff89b949d705c4ea57011bc3c885eb08770fd672c83168a88b603db"
+    },
+    {
+     "path": "boards/osc-octave-5/osc-octave-5.kicad_pcb",
+     "sha256": "5004d00f5fb85dbe47e7fd98ceda07c9a861e728bc08269e8b750e7fc4b860e1"
+    },
+    {
+     "path": "boards/osc-stage-optical/osc-stage-optical.kicad_pcb",
+     "sha256": "7e0d9a25c13a5108439d391815409ddd60cc837db0563d45adb5f5a137fa2d61"
+    }
+   ],
+   "equal_to_run2c_record": true,
+   "git_status_design_boards_footprints": "clean",
+   "zudo_pd": "read only with git show at the pins; its working checkout carries another session's edits and was not touched here"
+  }
+ },
+ "checks_c1_to_c8": {
+  "C1": true,
+  "C2_courtyards_overlap": 0,
+  "C3": {
+   "pass": true,
+   "hits": 0,
+   "independent_hits": 0
+  },
+  "C4_parity": true,
+  "C5_fixed_inputs": {
+   "files": [
+    {
+     "path": "design/grid/placements.lock.json",
+     "sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
+    },
+    {
+     "path": "design/stack/geometry/links/link-gate.json",
+     "sha256": "793b7f1962a1c14855b11a36cba57f7544f20ac7c889b3d2e3135ab96be54c9d"
+    },
+    {
+     "path": "boards/osc-control/osc-control-layout.kicad_pcb",
+     "sha256": "24face0c33510e2920e3549bd3e287b900500a35630f9ce60942fde46d826087"
+    },
+    {
+     "path": "boards/osc-control/osc-control-routed-draft.kicad_pcb",
+     "sha256": "111c5af77fa5fff3ebe96de988197fac36f37eb54d332c66b36477fa3b6e7f44"
+    },
+    {
+     "path": "boards/osc-jack-left/osc-jack-left.kicad_pcb",
+     "sha256": "35a4b3430dabbd93d83b00e200757c66e878f47f067142d12fdae2d9c5403a10"
+    },
+    {
+     "path": "boards/osc-jack-right/osc-jack-right.kicad_pcb",
+     "sha256": "c235cf4f6aa7c13bf1a12e839e0b3cd049b63f1453a6a06981a2a14e4f3cfad7"
+    },
+    {
+     "path": "boards/osc-jack/osc-jack.kicad_pcb",
+     "sha256": "332d6843476cba277cbd3b0cec9c5e04024cc8a457bbdceae5ef3c977144eeb4"
+    },
+    {
+     "path": "boards/osc-octave-1/osc-octave-1.kicad_pcb",
+     "sha256": "be549b6f8ec4a64e35b22391705284b2da6929d4efe269c58291c3ed8c4c52e5"
+    },
+    {
+     "path": "boards/osc-octave-2/osc-octave-2.kicad_pcb",
+     "sha256": "c9155415b5ef6d9bd443e787aacd51aac70732fc6a5259f18107def5c4c09a0e"
+    },
+    {
+     "path": "boards/osc-octave-3/osc-octave-3.kicad_pcb",
+     "sha256": "f9e8be0e5f6d352667dd4b66f529cadb84660baec6dddd47903e2cb91eb90eb2"
+    },
+    {
+     "path": "boards/osc-octave-4/osc-octave-4.kicad_pcb",
+     "sha256": "57236f1cdff89b949d705c4ea57011bc3c885eb08770fd672c83168a88b603db"
+    },
+    {
+     "path": "boards/osc-octave-5/osc-octave-5.kicad_pcb",
+     "sha256": "5004d00f5fb85dbe47e7fd98ceda07c9a861e728bc08269e8b750e7fc4b860e1"
+    },
+    {
+     "path": "boards/osc-stage-optical/osc-stage-optical.kicad_pcb",
+     "sha256": "7e0d9a25c13a5108439d391815409ddd60cc837db0563d45adb5f5a137fa2d61"
+    }
+   ],
+   "equal_to_run2c_record": true,
+   "git_status_design_boards_footprints": "clean",
+   "zudo_pd": "read only with git show at the pins; its working checkout carries another session's edits and was not touched here"
+  },
+  "C6": {
+   "M1": [
+    620,
+    629
+   ],
+   "M2": [
+    666,
+    988
+   ]
+  },
+  "C7_ratsnest_signals_mm": 75716.6,
+  "C8_pd20": {
+   "goal_mm": 15.0,
+   "nearest_ds97_package": {
+    "ref": "U2201",
+    "distance_mm": 20.53
+   },
+   "nearest_protected_net_pad": {
+    "ref": "U8208",
+    "net": "XEAF45AF487390AECB855",
+    "distance_mm": 53.78
+   }
+  },
+  "oracle": "10.0.6",
+  "pose_verify": {
+   "pads_compared": 12598,
+   "worst_mm": 0.0,
+   "mismatches": 0,
+   "pass": true
+  }
+ },
+ "against_run2d": {
+  "run2d": {
+   "placed": 3669,
+   "courtyard_overlaps": [],
+   "ics_outside_their_area": [],
+   "ics_over_their_edge": [
+    {
+     "ic": "U7105",
+     "function": "A01",
+     "face": "F",
+     "depth_mm": 0.56
+    }
+   ],
+   "M1_met": 619,
+   "M2_met": 681,
+   "spilled_passives": 7,
+   "ratsnest_per_rail": {
+    "before": {
+     "signals_mm": 73800.1,
+     "AGND_mm": 7191.4,
+     "rails_mm": {
+      "+12V": 3629.3,
+      "-12V": 2722.9,
+      "+5V": 2925.4
+     },
+     "signal_nets": 2954
+    },
+    "after": {
+     "signals_mm": 74850.7,
+     "AGND_mm": 7587.9,
+     "rails_mm": {
+      "+12V": 3746.0,
+      "-12V": 3027.4,
+      "+5V": 3342.7
+     },
+     "signal_nets": 2954
+    },
+    "rule": "sum over nets of the minimum spanning tree of pad centres; GH header pads left out on both sides; rails and AGND apart"
+   },
+   "channels_narrowed": 4,
+   "pairs_under_3mm": 48,
+   "hand_moves": [
+    "R2395",
+    "R2393",
+    "RB2117"
+   ],
+   "drc_violation_types": {
+    "silk_edge_clearance": 28,
+    "text_height": 4,
+    "silk_overlap": 199,
+    "silk_over_copper": 199
+   },
+   "unconnected_items": 499,
+   "schematic_parity_items": 0,
+   "link_check": {
+    "links": 62,
+    "links_failing": 39,
+    "links_passing": [
+     "O-K-O1",
+     "O-K-O3",
+     "O-K-O5",
+     "P-K-P-L01.01.01",
+     "P-K-P-L04.02.01.02",
+     "P-K-P-L06.01.02.01",
+     "P-K-P-L06.02",
+     "P-K-P-L07",
+     "P-K-P-L10.02",
+     "P-K-P-L11.01.01.01",
+     "P-K-P-L11.01.02.01",
+     "P-K-P-L12.01.01.02",
+     "P-K-P-L12.02.01.01",
+     "P-K-P-L12.02.01.02",
+     "P-K-P-L13.01.01.01",
+     "P-K-P-L14.01.02.01",
+     "P-K-P-L14.01.02.02",
+     "P-K-P-L14.02.01.02",
+     "P-K-P-L15.01.01.01",
+     "P-K-P-L15.01.01.02",
+     "P-K-P-L15.01.02.01",
+     "P-K-P-L15.01.02.02",
+     "P-K-P-L15.02.01.01"
+    ],
+    "cable_mismatch": [],
+    "loop_under_2mm": [
+     "P-K-P-L04.01.01.01",
+     "P-K-P-L04.01.01.02",
+     "P-K-P-L04.01.02.01",
+     "P-K-P-L04.02.01.01",
+     "P-K-P-L06.01.01",
+     "P-K-P-L06.03.01",
+     "P-K-P-L12.01.02.02"
+    ],
+    "tail_offset": [],
+    "front_body": [
+     "JL-K-JL-L01",
+     "JL-K-JL-L02",
+     "JL-K-JL-L03",
+     "JL-K-JL-L04",
+     "JL-K-JL-L05",
+     "JL-K-JL-L06",
+     "JL-K-JL-L07",
+     "JL-K-JL-L08",
+     "JL-K-JL-L09",
+     "JR-K-JR-L01",
+     "JR-K-JR-L02",
+     "JR-K-JR-L03",
+     "JR-K-JR-L04",
+     "JR-K-JR-L05",
+     "JR-K-JR-L06",
+     "JR-K-JR-L07",
+     "P-K-P-L03.02.01",
+     "P-K-P-L04.01.01.01",
+     "P-K-P-L04.01.01.02",
+     "P-K-P-L04.02.01.01",
+     "P-K-P-L05.01.01",
+     "P-K-P-L10.01.01.01",
+     "P-K-P-L10.01.02",
+     "P-K-P-L11.01.01.02",
+     "P-K-P-L12.01.02.02",
+     "P-K-P-L14.01.01.02",
+     "JL-P-K-JL-L01"
+    ],
+    "front_latch_margin": [
+     "JL-K-JL-L01",
+     "JL-K-JL-L03",
+     "JL-K-JL-L06",
+     "JL-K-JL-L07",
+     "JR-K-JR-L01",
+     "JR-K-JR-L04",
+     "P-K-P-L04.01.01.02",
+     "P-K-P-L04.02.01.01",
+     "P-K-P-L10.01.01.01"
+    ],
+    "front_tail_zone": [
+     "JL-K-JL-L01",
+     "JL-K-JL-L02",
+     "JL-K-JL-L03",
+     "JL-K-JL-L04",
+     "JL-K-JL-L05",
+     "JL-K-JL-L06",
+     "JL-K-JL-L07",
+     "JL-K-JL-L08",
+     "JL-K-JL-L09",
+     "JR-K-JR-L01",
+     "JR-K-JR-L02",
+     "JR-K-JR-L03",
+     "JR-K-JR-L04",
+     "JR-K-JR-L05",
+     "JR-K-JR-L06",
+     "JR-K-JR-L07",
+     "P-K-P-L01.02.01",
+     "P-K-P-L02.01.01",
+     "P-K-P-L04.02.01.01",
+     "P-K-P-L05.01.01",
+     "P-K-P-L10.01.01.01",
+     "P-K-P-L10.01.02",
+     "P-K-P-L12.01.02.02",
+     "P-K-P-L13.01.01.02",
+     "P-K-P-L13.01.02.01",
+     "P-K-P-L14.01.01.02",
+     "JL-P-K-JL-L01"
+    ],
+    "K_body": [],
+    "K_latch_margin": [],
+    "K_tail_zone": [],
+    "K_tail_zone_in_cut_out": [],
+    "K_front_over_slot": [],
+    "nets": [
+     "P-K-P-L01.01.02",
+     "P-K-P-L01.02.01",
+     "P-K-P-L03.01",
+     "P-K-P-L08",
+     "JL-P-K-JL-L01",
+     "JL-P-K-P-L01.01.01.01",
+     "JL-P-K-P-L01.01.01.02"
+    ],
+    "front_board_failures_by_board": {
+     "JL": 10,
+     "JR": 7,
+     "P": 14
+    },
+    "goal_misses": {
+     "front_beyond_slot": 24,
+     "front_short_ends": 44,
+     "K_beyond_slot": 0,
+     "K_short_ends": 16
+    },
+    "physical_fit": "NOT RUN"
+   },
+   "cables_over_pd20": [
+    {
+     "link": "JL-K-JL-L03",
+     "cable_plane_z_mm": -13.6,
+     "highest_pd20_item_under_it": "B20 front face",
+     "item_top_z_mm": -33.4,
+     "clearance_mm": 19.8,
+     "b20_parts_under": [],
+     "against_7_8_mm_gap": "7.8 mm is JL rear to P's tallest back part; the cable plane takes 2.0 mm of it",
+     "over_board_p": false,
+     "slot_outside_cut_out": true
+    },
+    {
+     "link": "JL-K-JL-L05",
+     "cable_plane_z_mm": -13.6,
+     "highest_pd20_item_under_it": "B20 C44 (1.80 mm)",
+     "item_top_z_mm": -31.6,
+     "clearance_mm": 18.0,
+     "b20_parts_under": [
+      "B20 C44 (1.80 mm)",
+      "B20 C45 (1.30 mm)",
+      "B20 D4 (1.22 mm)",
+      "B20 D5 (1.22 mm)",
+      "B20 Q13 (1.15 mm)",
+      "B20 Q55 (0.90 mm)",
+      "B20 Q8 (0.85 mm)",
+      "B20 Q9 (1.15 mm)",
+      "B20 RAEN2 (0.45 mm)",
+      "B20 RJ12 (0.45 mm)",
+      "B20 RSQ1 (0.45 mm)",
+      "B20 RSQ2 (0.45 mm)",
+      "B20 RSQ3 (0.45 mm)",
+      "B20 RSQ4 (0.45 mm)",
+      "B20 RXN2 (0.89 mm)",
+      "B20 RXN3 (0.89 mm)"
+     ],
+     "against_7_8_mm_gap": "7.8 mm is JL rear to P's tallest back part; the cable plane takes 2.0 mm of it",
+     "over_board_p": false,
+     "slot_outside_cut_out": true
+    },
+    {
+     "link": "JL-K-JL-L07",
+     "cable_plane_z_mm": -13.6,
+     "highest_pd20_item_under_it": "B20 U10 (1.75 mm)",
+     "item_top_z_mm": -31.65,
+     "clearance_mm": 18.05,
+     "b20_parts_under": [
+      "B20 C17 (0.80 mm)",
+      "B20 C18 (1.30 mm)",
+      "B20 R22 (0.45 mm)",
+      "B20 R23 (0.45 mm)",
+      "B20 R24 (0.45 mm)",
+      "B20 R25 (0.45 mm)",
+      "B20 R26 (0.45 mm)",
+      "B20 RLM1 (0.45 mm)",
+      "B20 RLV2 (0.45 mm)",
+      "B20 RMA1 (0.45 mm)",
+      "B20 RVU2 (0.45 mm)",
+      "B20 RVX1 (0.45 mm)",
+      "B20 RVX2 (0.45 mm)",
+      "B20 U10 (1.75 mm)",
+      "B20 U4 (1.10 mm)"
+     ],
+     "against_7_8_mm_gap": "7.8 mm is JL rear to P's tallest back part; the cable plane takes 2.0 mm of it",
+     "over_board_p": false,
+     "slot_outside_cut_out": true
+    }
+   ],
+   "pd20": {
+    "nearest_ds97_package": {
+     "ref": "U2101",
+     "distance_mm": 21.78
+    },
+    "nearest_protected_net_pad": {
+     "ref": "U8208",
+     "net": "XEAF45AF487390AECB855",
+     "distance_mm": 51.57
+    }
+   }
+  },
+  "candidate": {
+   "placed": 3669,
+   "courtyard_overlaps": [],
+   "ics_outside_their_area": [],
+   "ics_over_their_edge": [
+    {
+     "ic": "U7105",
+     "function": "A01",
+     "face": "F",
+     "depth_mm": 0.56
+    },
+    {
+     "ic": "U7305",
+     "function": "A03",
+     "face": "F",
+     "depth_mm": 0.0
+    }
+   ],
+   "M1_met": 620,
+   "M2_met": 666,
+   "spilled_passives": 43,
+   "ratsnest_per_rail": {
+    "before": {
+     "signals_mm": 73800.1,
+     "AGND_mm": 7191.4,
+     "rails_mm": {
+      "+12V": 3629.3,
+      "-12V": 2722.9,
+      "+5V": 2925.4
+     },
+     "signal_nets": 2954
+    },
+    "after": {
+     "signals_mm": 75716.6,
+     "AGND_mm": 7574.9,
+     "rails_mm": {
+      "+12V": 3758.1,
+      "-12V": 3027.5,
+      "+5V": 3329.3
+     },
+     "signal_nets": 2954
+    },
+    "rule": "sum over nets of the minimum spanning tree of pad centres; GH header pads left out on both sides; rails and AGND apart"
+   },
+   "channels_narrowed": 5,
+   "pairs_under_3mm": 50,
+   "hand_moves": [
+    "R2395",
+    "R2393"
+   ],
+   "drc_violation_types": {
+    "silk_edge_clearance": 31,
+    "text_height": 4,
+    "silk_overlap": 199,
+    "silk_over_copper": 199
+   },
+   "unconnected_items": 499,
+   "schematic_parity_items": 0,
+   "link_check": {
+    "links": 62,
+    "links_failing": 38,
+    "links_passing": [
+     "O-K-O1",
+     "O-K-O3",
+     "O-K-O5",
+     "JL-K-JL-L07",
+     "P-K-P-L01.01.01",
+     "P-K-P-L04.02.01.02",
+     "P-K-P-L06.01.02.01",
+     "P-K-P-L06.02",
+     "P-K-P-L07",
+     "P-K-P-L10.02",
+     "P-K-P-L11.01.01.01",
+     "P-K-P-L11.01.02.01",
+     "P-K-P-L12.01.01.02",
+     "P-K-P-L12.02.01.01",
+     "P-K-P-L12.02.01.02",
+     "P-K-P-L13.01.01.01",
+     "P-K-P-L14.01.02.01",
+     "P-K-P-L14.01.02.02",
+     "P-K-P-L14.02.01.02",
+     "P-K-P-L15.01.01.01",
+     "P-K-P-L15.01.01.02",
+     "P-K-P-L15.01.02.01",
+     "P-K-P-L15.01.02.02",
+     "P-K-P-L15.02.01.01"
+    ],
+    "cable_mismatch": [],
+    "loop_under_2mm": [
+     "P-K-P-L04.01.01.01",
+     "P-K-P-L04.01.01.02",
+     "P-K-P-L04.01.02.01",
+     "P-K-P-L04.02.01.01",
+     "P-K-P-L06.01.01",
+     "P-K-P-L06.03.01",
+     "P-K-P-L12.01.02.02"
+    ],
+    "tail_offset": [],
+    "front_body": [
+     "JL-K-JL-L01",
+     "JL-K-JL-L02",
+     "JL-K-JL-L03",
+     "JL-K-JL-L04",
+     "JL-K-JL-L05",
+     "JL-K-JL-L06",
+     "JL-K-JL-L08",
+     "JL-K-JL-L09",
+     "JR-K-JR-L01",
+     "JR-K-JR-L02",
+     "JR-K-JR-L03",
+     "JR-K-JR-L04",
+     "JR-K-JR-L05",
+     "JR-K-JR-L06",
+     "JR-K-JR-L07",
+     "P-K-P-L03.02.01",
+     "P-K-P-L04.01.01.01",
+     "P-K-P-L04.01.01.02",
+     "P-K-P-L04.02.01.01",
+     "P-K-P-L05.01.01",
+     "P-K-P-L10.01.01.01",
+     "P-K-P-L10.01.02",
+     "P-K-P-L11.01.01.02",
+     "P-K-P-L12.01.02.02",
+     "P-K-P-L14.01.01.02",
+     "JL-P-K-JL-L01"
+    ],
+    "front_latch_margin": [
+     "JL-K-JL-L01",
+     "JL-K-JL-L06",
+     "JR-K-JR-L01",
+     "JR-K-JR-L04",
+     "P-K-P-L04.01.01.02",
+     "P-K-P-L04.02.01.01",
+     "P-K-P-L10.01.01.01"
+    ],
+    "front_tail_zone": [
+     "JL-K-JL-L01",
+     "JL-K-JL-L02",
+     "JL-K-JL-L03",
+     "JL-K-JL-L04",
+     "JL-K-JL-L05",
+     "JL-K-JL-L06",
+     "JL-K-JL-L08",
+     "JL-K-JL-L09",
+     "JR-K-JR-L01",
+     "JR-K-JR-L02",
+     "JR-K-JR-L03",
+     "JR-K-JR-L04",
+     "JR-K-JR-L05",
+     "JR-K-JR-L06",
+     "JR-K-JR-L07",
+     "P-K-P-L01.02.01",
+     "P-K-P-L02.01.01",
+     "P-K-P-L04.02.01.01",
+     "P-K-P-L05.01.01",
+     "P-K-P-L10.01.01.01",
+     "P-K-P-L10.01.02",
+     "P-K-P-L12.01.02.02",
+     "P-K-P-L13.01.01.02",
+     "P-K-P-L13.01.02.01",
+     "P-K-P-L14.01.01.02",
+     "JL-P-K-JL-L01"
+    ],
+    "K_body": [],
+    "K_latch_margin": [],
+    "K_tail_zone": [],
+    "K_tail_zone_in_cut_out": [],
+    "K_front_over_slot": [],
+    "nets": [
+     "P-K-P-L01.01.02",
+     "P-K-P-L01.02.01",
+     "P-K-P-L03.01",
+     "P-K-P-L08",
+     "JL-P-K-JL-L01",
+     "JL-P-K-P-L01.01.01.01",
+     "JL-P-K-P-L01.01.01.02"
+    ],
+    "front_board_failures_by_board": {
+     "JL": 9,
+     "JR": 7,
+     "P": 14
+    },
+    "goal_misses": {
+     "front_beyond_slot": 25,
+     "front_short_ends": 43,
+     "K_beyond_slot": 0,
+     "K_short_ends": 14
+    },
+    "physical_fit": "NOT RUN"
+   },
+   "cables_over_pd20": [
+    {
+     "link": "JL-K-JL-L03",
+     "cable_plane_z_mm": -13.6,
+     "highest_pd20_item_under_it": "B20 front face",
+     "item_top_z_mm": -33.4,
+     "clearance_mm": 19.8,
+     "b20_parts_under": [],
+     "over_board_p": false,
+     "resited_run2e": true
+    },
+    {
+     "link": "JL-K-JL-L05",
+     "cable_plane_z_mm": -13.6,
+     "highest_pd20_item_under_it": "B20 C44 (1.80 mm)",
+     "item_top_z_mm": -31.6,
+     "clearance_mm": 18.0,
+     "b20_parts_under": [
+      "B20 C44 (1.80 mm)",
+      "B20 C45 (1.30 mm)",
+      "B20 D5 (1.22 mm)",
+      "B20 Q13 (1.15 mm)",
+      "B20 Q55 (0.90 mm)",
+      "B20 Q7 (1.15 mm)",
+      "B20 Q8 (0.85 mm)",
+      "B20 Q9 (1.15 mm)",
+      "B20 R76 (0.89 mm)",
+      "B20 R81 (0.45 mm)",
+      "B20 R82 (0.45 mm)",
+      "B20 RAEN2 (0.45 mm)",
+      "B20 RSQ1 (0.45 mm)",
+      "B20 RSQ2 (0.45 mm)",
+      "B20 RSQ3 (0.45 mm)",
+      "B20 RSQ4 (0.45 mm)",
+      "B20 RXN2 (0.89 mm)",
+      "B20 RXN3 (0.89 mm)"
+     ],
+     "over_board_p": false,
+     "resited_run2e": false
+    },
+    {
+     "link": "JL-K-JL-L07",
+     "cable_plane_z_mm": -13.6,
+     "highest_pd20_item_under_it": "B20 CI5 (0.80 mm)",
+     "item_top_z_mm": -32.6,
+     "clearance_mm": 19.0,
+     "b20_parts_under": [
+      "B20 C17 (0.80 mm)",
+      "B20 CI5 (0.80 mm)",
+      "B20 R26 (0.45 mm)",
+      "B20 RI5 (0.45 mm)",
+      "B20 RVU2 (0.45 mm)",
+      "B20 RVX1 (0.45 mm)",
+      "B20 RVX2 (0.45 mm)"
+     ],
+     "over_board_p": false,
+     "resited_run2e": true
+    }
+   ],
+   "pd20": {
+    "nearest_ds97_package": {
+     "ref": "U2201",
+     "distance_mm": 20.53
+    },
+    "nearest_protected_net_pad": {
+     "ref": "U8208",
+     "net": "XEAF45AF487390AECB855",
+     "distance_mm": 53.78
+    }
+   }
+  }
+ }
+}

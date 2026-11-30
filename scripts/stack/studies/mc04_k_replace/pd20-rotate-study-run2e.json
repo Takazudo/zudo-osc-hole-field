@@ -1,0 +1,901 @@
+{
+ "schema_version": 1,
+ "status": "RUN 2E RE-CHECK (DS-256) of the DS-250 geometry with B20 at y 6.5 to 116.5, the case inner top wall at y 6, the run 2e re-sites and the run 2e K candidate; report only; nothing adopted; courtyard level on unvalidated drafts; physical fit NOT RUN",
+ "inputs": {
+  "zudo_pd": {
+   "read": "git show only",
+   "main": "b74a62922326c434ec29b13ada5c5dcde293e55a",
+   "branch_claude/project-thread-gmj204": "2920bb1f3a74dc8bb184c5e460e368699b2299d7",
+   "files_sha256": {
+    "b74a6292:boards/board-b20-draft/board-b20-draft.kicad_pcb": "03ca5a249de03a7e755951bcb5a45742dab201d00ddd0205a1d9d620ed2e7da5",
+    "b74a6292:boards/board-p/board-p.kicad_pcb": "3cc1affe9901063b3f6a02d5628bd18698304ada89d8e5bfffde3ff600e5782f",
+    "b74a6292:boards/board-b20-draft/assembly-preview/board-b20-draft-model-bodies.json": "71d47de32078999959cc9f23702fd0d574df7491af9f1cdb185ecc1e3b322a88",
+    "b74a6292:boards/board-b20-draft/assembly-preview/board-p-model-bodies.json": "dc2fc28717cc6f5139c9994a98062782db97bc5dd4117a98cf38a64286746562",
+    "b74a6292:boards/board-b20-draft/mechanical.json": "d0dacd19403dba2331aa597453abc83715584d2c205ae99d8beb5df14e4742e2",
+    "b74a6292:boards/board-p/mechanical.json": "fc629fef7fd540e0d8d2aa53486538d140b95269bf8a801ba9a3f3e31d5926e7",
+    "2920bb1f:boards/board-b20-draft/mount-envelope.json": "46ae3542df87fd7d270407eba0a82663a401e0d07599a94064a7802c58967468",
+    "b74a6292:boards/board-b20-draft/cooling/mechanical.json": "ed7cce777e321f345576228281c30c965b9839efe3fe70d344e964cc2934d481",
+    "2920bb1f:3dp-files/pd20-corner-support-flush/spec.json": "83c7bef0623b5ffd56b94fc260e8c66ec0aeda4aa81893294f91e3331bcf21be"
+   },
+   "b20_and_p_identical_at_both_pins": true
+  },
+  "osc": {
+   "design/stack/geometry/stack-candidate.json": "22e817eae2af189119ff0a751a8f08099edd735b690954f7c3fbe6e66ff4004d",
+   "scripts/stack/studies/mc04_k_replace/link-resite-run2e.json": "531ccd2ec30e8ee64a203570af8065d5688983f17a7c021a3ae43054d7e6dbcb",
+   "design/stack/geometry/links/link-gate.json": "793b7f1962a1c14855b11a36cba57f7544f20ac7c889b3d2e3135ab96be54c9d",
+   "scripts/stack/studies/mc04_k_replace/link-check-run2e-ds249.json": "660409ed8f4feb662685eebb0226044574ca554ec80ed0d439975765eb80b477",
+   "boards/osc-jack-left/osc-jack-left.kicad_pcb": "35a4b3430dabbd93d83b00e200757c66e878f47f067142d12fdae2d9c5403a10",
+   "design/grid/placements.lock.json": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
+  },
+  "K_candidate": ".circuit-cache/mc04-k-replace/run2e/fixed/board/k-candidate.kicad_pcb",
+  "K_candidate_sha256": "355a866cab6012ddf9d28ac6faab50d50539824decfc1d013efcce34b927f5f9"
+ },
+ "frame": "panel frame of the placement lock (mm, x right, y down); z toward the panel is positive, case rear at -40",
+ "a_envelope_and_cut_out": {
+  "rotation": "proper quarter turn (no mirror): panel x = 1 + 85 - B20 y, panel y = 6.5 + B20 x. The flipped PD20 shows its component face to the front, so its front view is the panel view; the run 2 placement (panel x = B20 x + 1, panel y = 93 - B20 y) was mirrored because B20 faced the rear then",
+  "x_placement": "B20 left edge kept at panel x 1 as in run 2 (3 mm from the x-min case wall); free choice",
+  "b20_outline_panel": [
+   1.0,
+   6.5,
+   96.0,
+   116.5
+  ],
+  "b20_size_mm": [
+   95.0,
+   110.0
+  ],
+  "receptacle": {
+   "opening_panel_y": 6.0,
+   "span_panel_x": [
+    56.024,
+    64.964
+   ],
+   "centre_panel_x": 60.494,
+   "flush_with_case_wall": true,
+   "outermost_point": "yes: 0.5 mm proud of the board edge and of the flush bases (P2, mount-envelope.json flush variant)",
+   "case_opening_needed": "USB-C opening in the y-min wall at panel x 56.024 to 64.964 (shell only; plug overmould clearance not sized)",
+   "limit": "The opening is taken at Board P's edge. Whether the receptacle shell stands beyond that edge is not in boards/board-p/mechanical.json, so the true margin may be larger; it is unmeasured."
+  },
+  "envelope_panel": [
+   1.0,
+   6.0,
+   96.0,
+   116.5
+  ],
+  "envelope_size_mm": [
+   95.0,
+   110.5
+  ],
+  "corner_holes_panel": {
+   "H4": [
+    92.0,
+    112.5
+   ],
+   "H5": [
+    5.0,
+    10.5
+   ],
+   "H6": [
+    5.0,
+    112.5
+   ],
+   "H7": [
+    92.0,
+    10.5
+   ]
+  },
+  "flush_bases_panel": {
+   "H4": [
+    82.0,
+    102.5,
+    96.0,
+    116.5
+   ],
+   "H5": [
+    1.0,
+    6.5,
+    15.0,
+    20.5
+   ],
+   "H6": [
+    1.0,
+    102.5,
+    15.0,
+    116.5
+   ],
+   "H7": [
+    82.0,
+    6.5,
+    96.0,
+    20.5
+   ]
+  },
+  "board_p_panel": [
+   47.0,
+   6.0,
+   74.0,
+   46.0
+  ],
+  "cut_out_panel": [
+   4.0,
+   8.0,
+   98.0,
+   118.5
+  ],
+  "cut_out_size_mm": [
+   94.0,
+   110.5
+  ],
+  "cut_out_rule": "envelope plus 2 mm, clipped at the K outline minimum (x 4, y 8); the receptacle sits at the wall, so the y-min side is the K edge",
+  "old_cut_out_panel": [
+   4.0,
+   8.0,
+   98.0,
+   110.5
+  ],
+  "cut_out_area_mm2": {
+   "old": 9635.0,
+   "new": 10387.0
+  },
+  "screw_terminals_now": {
+   "J7": {
+    "centre_b20": [
+     7.0,
+     61.0
+    ],
+    "centre_panel": [
+     25.0,
+     13.5
+    ],
+    "courtyard_panel": [
+     18.97,
+     7.65,
+     30.43,
+     18.35
+    ],
+    "wire_entry": "toward -x in B20 (USB edge), so toward -y in the panel frame: the y-min case wall",
+    "entry_edge_to_case_wall_mm": 1.65,
+    "height_mm": 14.0
+   },
+   "J6": {
+    "centre_b20": [
+     7.0,
+     48.0
+    ],
+    "centre_panel": [
+     38.0,
+     13.5
+    ],
+    "courtyard_panel": [
+     31.97,
+     7.65,
+     43.43,
+     18.35
+    ],
+    "wire_entry": "toward -x in B20 (USB edge), so toward -y in the panel frame: the y-min case wall",
+    "entry_edge_to_case_wall_mm": 1.65,
+    "height_mm": 14.0
+   }
+  },
+  "screw_terminals_P1_proposal": {
+   "centres_panel": {
+    "J6": [
+     89.5,
+     102.5
+    ],
+    "J7": [
+     89.5,
+     89.5
+    ]
+   },
+   "wire_entry": "toward -y in B20, so toward +x in the panel frame: across the 2 mm margin at the cut-out edge x 98, above K's front face",
+   "state": "zudo-pd proposal, not adopted"
+  },
+  "conflicts": [
+   "J6/J7 at their current B20 positions face the y-min case wall with their wire entries 1.65 mm from it: no wiring room (P1 open)",
+   "with P1 the wire entries face K across the cut-out edge at x 98; the run 2 reserve H7-Y [80.2, 105.3, 100.2, 115.3] no longer matches either terminal position"
+  ]
+ },
+ "b_depth_stack": {
+  "planes_z_mm": {
+   "case_inner_rear": -40.0,
+   "pad_compressed_mm": 0.8,
+   "cooler_plate_face": -39.2,
+   "b20_rear": -35.0,
+   "b20_front": -33.4,
+   "K_rear": -32.2,
+   "K_face": -30.6,
+   "p_component_face": -22.3,
+   "p_back_face": -20.7,
+   "JL_rear": -11.6,
+   "JL_face": -10
+  },
+  "basis": {
+   "pad": "1 mm at 20% compression (DS-250 ASSUMED)",
+   "plate_top_above_b20_rear_mm": 4.2,
+   "board_p_separation_mm": 11.1,
+   "thicknesses_mm": [
+    1.6,
+    1.6
+   ]
+  },
+  "b20_front_behind_K_rear_mm": 1.2,
+  "leg_length_b20_front_to_JL_rear_mm": 21.8,
+  "corner_screw_heads": {
+   "top_z_nominal": -41.35,
+   "top_z_with_tolerances": -41.52,
+   "past_case_rear_mm": [
+    1.35,
+    1.52
+   ],
+   "pad_needed_compressed_mm": 2.32,
+   "pad_needed_uncompressed_at_20pct_mm": 2.9,
+   "verdict": "CONFLICT: the H4-H7 button heads stand past the plate face by more than the compressed pad; they need case pockets at least 1.52 mm deep, a pad of at least 2.90 mm before compression, or low heads"
+  },
+  "p_tallest_back_part": {
+   "ref": "C36",
+   "package": "C1206",
+   "height_mm": 1.3,
+   "top_z": -19.4,
+   "to_JL_rear_mm": 7.8
+  },
+  "p_back_face_to_JL_rear_mm": 9.1,
+  "p_through_hole_tails": "JOUT1 (PZ254V) and J1 shell tabs end on P's back face toward JL; tail lengths NOT ON RECORD (subtract from 9.10 mm)",
+  "b20_tallest_front_part": {
+   "ref": "J7",
+   "height_mm": 14.0,
+   "top_z": -19.4,
+   "to_JL_rear_mm": 7.8,
+   "drawing_maximum_14_2_to_JL_rear_mm": 7.6
+  },
+  "jl_rear_parts_over_board_p": [
+   "C1421",
+   "C1422",
+   "R1514",
+   "U1401"
+  ],
+  "jl_jack_pins_over_board_p": [
+   "J301",
+   "J302",
+   "J401",
+   "J402"
+  ],
+  "jl_jack_tail_length": "NOT ON RECORD (WQP518MA drawing has no tail length); subtract from the gaps below where a jack pin lies over P",
+  "jack_pins_over_pd20": [
+   {
+    "jack": "J402",
+    "pin_rect": [
+     64.535,
+     35.555,
+     66.465,
+     37.485
+    ],
+    "pd20": "P:C36",
+    "pd20_top_z": -19.4,
+    "tail_budget_mm": 7.8
+   },
+   {
+    "jack": "J402",
+    "pin_rect": [
+     64.435,
+     38.555,
+     66.565,
+     40.685
+    ],
+    "pd20": "P:C36",
+    "pd20_top_z": -19.4,
+    "tail_budget_mm": 7.8
+   },
+   {
+    "jack": "J401",
+    "pin_rect": [
+     64.435,
+     24.555,
+     66.565,
+     26.685
+    ],
+    "pd20": "P:D13",
+    "pd20_top_z": -19.48,
+    "tail_budget_mm": 7.88
+   },
+   {
+    "jack": "J401",
+    "pin_rect": [
+     64.535,
+     21.555,
+     66.465,
+     23.485
+    ],
+    "pd20": "P:R22",
+    "pd20_top_z": -20.25,
+    "tail_budget_mm": 8.65
+   },
+   {
+    "jack": "J401",
+    "pin_rect": [
+     64.435,
+     32.855,
+     66.565,
+     34.985
+    ],
+    "pd20": "P:R13",
+    "pd20_top_z": -20.25,
+    "tail_budget_mm": 8.65
+   },
+   {
+    "jack": "J301",
+    "pin_rect": [
+     47.535,
+     21.555,
+     49.465,
+     23.485
+    ],
+    "pd20": "P substrate",
+    "pd20_top_z": -20.7,
+    "tail_budget_mm": 9.1
+   },
+   {
+    "jack": "J301",
+    "pin_rect": [
+     47.435,
+     32.855,
+     49.565,
+     34.985
+    ],
+    "pd20": "P substrate",
+    "pd20_top_z": -20.7,
+    "tail_budget_mm": 9.1
+   },
+   {
+    "jack": "J301",
+    "pin_rect": [
+     47.435,
+     24.555,
+     49.565,
+     26.685
+    ],
+    "pd20": "P substrate",
+    "pd20_top_z": -20.7,
+    "tail_budget_mm": 9.1
+   }
+  ],
+  "jl_rear_heights": "ASSUMED package nominals {\"R0603\": 0.55, \"C0603\": 0.9, \"R_1210_3225Metric\": 0.65, \"SOT-23\": 1.12, \"SOIC-14_3.9x8.7mm_P1.27mm\": 1.75, \"TSSOP-14_4.4x5mm_P0.65mm\": 1.2, \"TI_RRP0016A\": 1.0}; 2.0 mm for any other package",
+  "tightest_pairs": [
+   {
+    "jl": "U1401",
+    "jl_package": "TI_RRP0016A",
+    "jl_height_mm": 1.0,
+    "pd20": "P substrate",
+    "pd20_package": "board-p",
+    "pd20_top_z": -20.7,
+    "gap_mm": 8.1
+   },
+   {
+    "jl": "C1421",
+    "jl_package": "C0603",
+    "jl_height_mm": 0.9,
+    "pd20": "P substrate",
+    "pd20_package": "board-p",
+    "pd20_top_z": -20.7,
+    "gap_mm": 8.2
+   },
+   {
+    "jl": "C1422",
+    "jl_package": "C0603",
+    "jl_height_mm": 0.9,
+    "pd20": "P substrate",
+    "pd20_package": "board-p",
+    "pd20_top_z": -20.7,
+    "gap_mm": 8.2
+   },
+   {
+    "jl": "R1514",
+    "jl_package": "R0603",
+    "jl_height_mm": 0.55,
+    "pd20": "P substrate",
+    "pd20_package": "board-p",
+    "pd20_top_z": -20.7,
+    "gap_mm": 8.55
+   },
+   {
+    "jl": "DO1103",
+    "jl_package": "SOT-23",
+    "jl_height_mm": 1.12,
+    "pd20": "B20:J10",
+    "pd20_package": "IDC-TH_16P-P2.54_321016RG0ABK00A01",
+    "pd20_top_z": -24.7,
+    "gap_mm": 11.98
+   },
+   {
+    "jl": "U1101",
+    "jl_package": "TI_RRP0016A",
+    "jl_height_mm": 1.0,
+    "pd20": "B20:J11",
+    "pd20_package": "IDC-TH_16P-P2.54_321016RG0ABK00A01",
+    "pd20_top_z": -24.7,
+    "gap_mm": 12.1
+   },
+   {
+    "jl": "C1122",
+    "jl_package": "C0603",
+    "jl_height_mm": 0.9,
+    "pd20": "B20:J11",
+    "pd20_package": "IDC-TH_16P-P2.54_321016RG0ABK00A01",
+    "pd20_top_z": -24.7,
+    "gap_mm": 12.2
+   },
+   {
+    "jl": "C1121",
+    "jl_package": "C0603",
+    "jl_height_mm": 0.9,
+    "pd20": "B20:J11",
+    "pd20_package": "IDC-TH_16P-P2.54_321016RG0ABK00A01",
+    "pd20_top_z": -24.7,
+    "gap_mm": 12.2
+   },
+   {
+    "jl": "U1401",
+    "jl_package": "TI_RRP0016A",
+    "jl_height_mm": 1.0,
+    "pd20": "B20:J5",
+    "pd20_package": "HDR-TH_6P-P2.54-V-F",
+    "pd20_top_z": -24.9,
+    "gap_mm": 12.3
+   },
+   {
+    "jl": "U1218",
+    "jl_package": "SOIC-14_3.9x8.7mm_P1.27mm",
+    "jl_height_mm": 1.75,
+    "pd20": "B20:CAF1",
+    "pd20_package": "CAP-SMD_BD6.3-L6.6-W6.6-FD",
+    "pd20_top_z": -25.65,
+    "gap_mm": 12.3
+   },
+   {
+    "jl": "C1421",
+    "jl_package": "C0603",
+    "jl_height_mm": 0.9,
+    "pd20": "B20:J5",
+    "pd20_package": "HDR-TH_6P-P2.54-V-F",
+    "pd20_top_z": -24.9,
+    "gap_mm": 12.4
+   },
+   {
+    "jl": "C1422",
+    "jl_package": "C0603",
+    "jl_height_mm": 0.9,
+    "pd20": "B20:J5",
+    "pd20_package": "HDR-TH_6P-P2.54-V-F",
+    "pd20_top_z": -24.9,
+    "gap_mm": 12.4
+   }
+  ],
+  "pairs_checked": 312,
+  "verdict": "no overlap in depth: the tightest nominal gap between a PD20 part and a JL rear part above it is 8.10 mm (P substrate under U1401)"
+ },
+ "c_jl_screws": {
+  "rules": {
+   "head_d_mm": 6.0,
+   "pole_d_mm": 7.0,
+   "base_mm": 14.0,
+   "clearance_mm": 0.5,
+   "drill_keepout_radius_mm": 1.9000000000000001,
+   "short_offset_mm": 7.0,
+   "link_sites": "JL front connectors, front tails and DS-249 10 mm tail zones (gate plus run 2 re-sites; step 4 re-sites HELD and will move some)",
+   "obstacles": "JL courtyards on the face concerned plus every through-hole pad (jack pins included); JST GH headers dropped (DS-249)",
+   "models": "flush_base: the 14 x 14 base of the flush support sits on JL's rear, screw from JL's front into it; cranked_foot: a \u00d87 foot within the short offset of the hole axis, inside the PD20 outline"
+  },
+  "screws": {
+   "H4": {
+    "hole_panel": [
+     92.0,
+     112.5
+    ],
+    "over_JL": true,
+    "offset_to_JL_needed_mm": 0.0,
+    "at_hole_axis": {
+     "rear_clear_mm": -3.5,
+     "rear_nearest": "U5113 (SOIC-14_3.9x8.7mm_P1.27mm, courtyard)",
+     "front_head_clear_mm": -3.0,
+     "front_nearest": "RB2213 (R_1210_3225Metric, courtyard)",
+     "link_site_clear_mm": -3.5,
+     "link_nearest": "JL-K-JL-L03",
+     "jl_edge_clear_mm": 48.5,
+     "drill_to_track_mm": -1.238,
+     "track_layer": "In2.Cu",
+     "drill_to_via_mm": -0.547,
+     "ok": false
+    },
+    "flush_base_on_JL_rear": {
+     "rear_clear_mm": -7.65,
+     "rear_nearest": "R1501 (R0603, courtyard)",
+     "link_site_clear_mm": -7.38,
+     "link_nearest": "JL-K-JL-L03",
+     "base_panel": [
+      82.0,
+      102.5,
+      96.0,
+      116.5
+     ],
+     "base_inside_JL_by_mm": 47.5
+    },
+    "flush_base": null,
+    "cranked_foot": null,
+    "nearest_clear_point_any_offset": null,
+    "found": false
+   },
+   "H5": {
+    "hole_panel": [
+     5.0,
+     10.5
+    ],
+    "over_JL": false,
+    "offset_to_JL_needed_mm": 13.0,
+    "at_hole_axis": null,
+    "flush_base_on_JL_rear": {
+     "rear_clear_mm": 1.055,
+     "rear_nearest": "J101 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "link_site_clear_mm": 99.0,
+     "link_nearest": "-",
+     "base_panel": [
+      1.0,
+      6.5,
+      15.0,
+      20.5
+     ],
+     "base_inside_JL_by_mm": -13.5
+    },
+    "flush_base": null,
+    "cranked_foot": null,
+    "nearest_clear_point_any_offset": {
+     "screw_panel": [
+      23.0,
+      23.5
+     ],
+     "offset_mm": 22.204,
+     "rear_clear_mm": 4.009,
+     "rear_nearest": "J201 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "front_head_clear_mm": 0.75,
+     "front_nearest": "J101 (Jack_3.5mm_QingPu_WQP518MA, courtyard)",
+     "link_site_clear_mm": 99.0,
+     "link_nearest": "-",
+     "jl_edge_clear_mm": 0.5,
+     "drill_to_track_mm": 9.18,
+     "track_layer": "B.Cu",
+     "drill_to_via_mm": 8.98,
+     "ok": true
+    },
+    "found": false
+   },
+   "H6": {
+    "hole_panel": [
+     5.0,
+     112.5
+    ],
+    "over_JL": true,
+    "offset_to_JL_needed_mm": 2.5,
+    "at_hole_axis": {
+     "rear_clear_mm": 5.128,
+     "rear_nearest": "J107 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "front_head_clear_mm": 1.75,
+     "front_nearest": "J107 (Jack_3.5mm_QingPu_WQP518MA, courtyard)",
+     "link_site_clear_mm": 21.011,
+     "link_nearest": "JL-K-JL-L04",
+     "jl_edge_clear_mm": -2.0,
+     "drill_to_track_mm": 6.1,
+     "track_layer": "In2.Cu",
+     "drill_to_via_mm": 12.896,
+     "ok": false
+    },
+    "flush_base_on_JL_rear": {
+     "rear_clear_mm": -1.565,
+     "rear_nearest": "J107 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "link_site_clear_mm": 13.776,
+     "link_nearest": "JL-K-JL-L04",
+     "base_panel": [
+      1.0,
+      102.5,
+      15.0,
+      116.5
+     ],
+     "base_inside_JL_by_mm": -3.0
+    },
+    "flush_base": null,
+    "cranked_foot": null,
+    "nearest_clear_point_any_offset": null,
+    "found": false
+   },
+   "H7": {
+    "hole_panel": [
+     92.0,
+     10.5
+    ],
+    "over_JL": false,
+    "offset_to_JL_needed_mm": 13.0,
+    "at_hole_axis": null,
+    "flush_base_on_JL_rear": {
+     "rear_clear_mm": 1.055,
+     "rear_nearest": "J501 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "link_site_clear_mm": 6.58,
+     "link_nearest": "JL-K-JL-L06",
+     "base_panel": [
+      82.0,
+      6.5,
+      96.0,
+      20.5
+     ],
+     "base_inside_JL_by_mm": -13.5
+    },
+    "flush_base": null,
+    "cranked_foot": null,
+    "nearest_clear_point_any_offset": {
+     "screw_panel": [
+      74.0,
+      23.5
+     ],
+     "offset_mm": 22.204,
+     "rear_clear_mm": 4.009,
+     "rear_nearest": "J401 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "front_head_clear_mm": 0.75,
+     "front_nearest": "J401 (Jack_3.5mm_QingPu_WQP518MA, courtyard)",
+     "link_site_clear_mm": 9.218,
+     "link_nearest": "JL-K-JL-L05",
+     "jl_edge_clear_mm": 0.5,
+     "drill_to_track_mm": 5.0,
+     "track_layer": "In2.Cu",
+     "drill_to_via_mm": 6.755,
+     "ok": true
+    },
+    "found": false
+   }
+  },
+  "found": [],
+  "four_exist": false,
+  "verdict": "four JL screw positions do NOT exist: 0 found (none); H4, H5, H6, H7 need panel standoffs",
+  "panel_standoff_fallback": {
+   "H4": {
+    "standoff_axis_panel": [
+     92.0,
+     112.5
+    ],
+    "from_panel_rear_z": -2.0,
+    "to_b20_front_z": -33.4,
+    "length_mm": 31.4,
+    "nearest_panel_hardware": "J607 jack at (99.5, 113.0)",
+    "to_hardware_hole_edge_mm": 4.417,
+    "to_case_wall_mm": 106.5,
+    "jl_clear": "the axis lies 51.5 mm inside JL's outline (x 4 to 176.5, y 20 to 164): the standoff must pass through JL; at the hole axis: {\"rear_clear_mm\": -3.5, \"rear_nearest\": \"U5113 (SOIC-14_3.9x8.7mm_P1.27mm, courtyard)\", \"front_head_clear_mm\": -3.0, \"front_nearest\": \"RB2213 (R_1210_3225Metric, courtyard)\", \"link_site_clear_mm\": -3.5, \"link_nearest\": \"JL-K-JL-L03\", \"jl_edge_clear_mm\": 48.5, \"drill_to_track_mm\": -1.238, \"track_layer\": \"In2.Cu\", \"drill_to_via_mm\": -0.547, \"ok\": false}",
+    "to_panel_top_edge_mm": 104.5,
+    "panel_top_edge": "y 8 (DS-256 study-local trim)",
+    "K": "inside the cut-out",
+    "note": "screw through the panel shows on the front face; panel standoff hardware NOT SOURCED"
+   },
+   "H5": {
+    "standoff_axis_panel": [
+     5.0,
+     10.5
+    ],
+    "from_panel_rear_z": -2.0,
+    "to_b20_front_z": -33.4,
+    "length_mm": 31.4,
+    "nearest_panel_hardware": "J101 jack at (14.5, 29.0)",
+    "to_hardware_hole_edge_mm": 17.697,
+    "to_case_wall_mm": 4.5,
+    "jl_clear": "JL starts at panel y 20; the standoff passes above JL's top edge",
+    "to_panel_top_edge_mm": 2.5,
+    "panel_top_edge": "y 8 (DS-256 study-local trim)",
+    "K": "inside the cut-out",
+    "note": "screw through the panel shows on the front face; panel standoff hardware NOT SOURCED"
+   },
+   "H6": {
+    "standoff_axis_panel": [
+     5.0,
+     112.5
+    ],
+    "from_panel_rear_z": -2.0,
+    "to_b20_front_z": -33.4,
+    "length_mm": 31.4,
+    "nearest_panel_hardware": "J107 jack at (14.5, 113.0)",
+    "to_hardware_hole_edge_mm": 6.413,
+    "to_case_wall_mm": 106.5,
+    "jl_clear": "the axis lies 1.0 mm inside JL's outline (x 4 to 176.5, y 20 to 164): the standoff must pass through JL; at the hole axis: {\"rear_clear_mm\": 5.128, \"rear_nearest\": \"J107 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)\", \"front_head_clear_mm\": 1.75, \"front_nearest\": \"J107 (Jack_3.5mm_QingPu_WQP518MA, courtyard)\", \"link_site_clear_mm\": 21.011, \"link_nearest\": \"JL-K-JL-L04\", \"jl_edge_clear_mm\": -2.0, \"drill_to_track_mm\": 6.1, \"track_layer\": \"In2.Cu\", \"drill_to_via_mm\": 12.896, \"ok\": false}",
+    "to_panel_top_edge_mm": 104.5,
+    "panel_top_edge": "y 8 (DS-256 study-local trim)",
+    "K": "inside the cut-out",
+    "note": "screw through the panel shows on the front face; panel standoff hardware NOT SOURCED"
+   },
+   "H7": {
+    "standoff_axis_panel": [
+     92.0,
+     10.5
+    ],
+    "from_panel_rear_z": -2.0,
+    "to_b20_front_z": -33.4,
+    "length_mm": 31.4,
+    "nearest_panel_hardware": "J601 jack at (99.5, 29.0)",
+    "to_hardware_hole_edge_mm": 16.862,
+    "to_case_wall_mm": 4.5,
+    "jl_clear": "JL starts at panel y 20; the standoff passes above JL's top edge",
+    "to_panel_top_edge_mm": 2.5,
+    "panel_top_edge": "y 8 (DS-256 study-local trim)",
+    "K": "inside the cut-out",
+    "note": "screw through the panel shows on the front face; panel standoff hardware NOT SOURCED"
+   }
+  },
+  "existing_jl_holes_in_pd20_outline": [
+   {
+    "ref": "MH_JL-SUP-1",
+    "xy": [
+     6.5,
+     22.5
+    ],
+    "drill_mm": 2.2,
+    "nearest_corner": "H5",
+    "offset_mm": 12.093,
+    "record": "dropped sleeve site (DS-75, DS-76); the hole stays on JL"
+   },
+   {
+    "ref": "MH_JL-SUP-2",
+    "xy": [
+     6.5,
+     80.0
+    ],
+    "drill_mm": 2.2,
+    "nearest_corner": "H6",
+    "offset_mm": 32.535,
+    "record": "dropped sleeve site (DS-75, DS-76); the hole stays on JL"
+   }
+  ],
+  "panel_plane": "panel rear z -2 (design/partition/stage-optical-input.json panel_rear_z_mm); the stack candidate lists no panel plane"
+ },
+ "d_displacement": {
+  "gained_by_K": {
+   "rect": [
+    98.0,
+    8.0,
+    98.0,
+    110.5
+   ],
+   "area_mm2": 0.0
+  },
+  "lost_by_K": {
+   "rect": [
+    4.0,
+    110.5,
+    98.0,
+    118.5
+   ],
+   "area_mm2": 752.0
+  },
+  "net_gain_mm2": -752.0,
+  "links": [
+   {
+    "id": "JL-K-JL-L03",
+    "front": "JL",
+    "resited_run2": true,
+    "old": [],
+    "new": [],
+    "front_connector_over_pd20": true,
+    "record_site_in_new_cut": [],
+    "record_front_connector_over_pd20": true
+   },
+   {
+    "id": "JL-K-JL-L04",
+    "front": "JL",
+    "resited_run2": true,
+    "old": [],
+    "new": [],
+    "front_connector_over_pd20": false,
+    "record_site_in_new_cut": [
+     "K_connector",
+     "K_tail",
+     "slot"
+    ],
+    "record_front_connector_over_pd20": true
+   },
+   {
+    "id": "JL-K-JL-L05",
+    "front": "JL",
+    "resited_run2": true,
+    "old": [],
+    "new": [],
+    "front_connector_over_pd20": true,
+    "record_site_in_new_cut": [
+     "K_connector",
+     "K_tail",
+     "slot"
+    ],
+    "record_front_connector_over_pd20": true
+   },
+   {
+    "id": "JL-K-JL-L06",
+    "front": "JL",
+    "resited_run2": true,
+    "old": [],
+    "new": [],
+    "front_connector_over_pd20": false,
+    "record_site_in_new_cut": [
+     "K_tail",
+     "slot"
+    ],
+    "record_front_connector_over_pd20": true
+   },
+   {
+    "id": "JL-K-JL-L07",
+    "front": "JL",
+    "resited_run2": true,
+    "old": [],
+    "new": [],
+    "front_connector_over_pd20": true,
+    "record_site_in_new_cut": [
+     "K_connector",
+     "K_tail",
+     "slot"
+    ],
+    "record_front_connector_over_pd20": true
+   },
+   {
+    "id": "JL-K-JL-L08",
+    "front": "JL",
+    "resited_run2": true,
+    "old": [],
+    "new": [],
+    "front_connector_over_pd20": false,
+    "record_site_in_new_cut": [
+     "K_connector",
+     "K_tail",
+     "slot"
+    ],
+    "record_front_connector_over_pd20": true
+   }
+  ],
+  "links_in_new_cut_out": [],
+  "links_in_old_cut_out": [],
+  "run2_resites_whose_record_K_site_clears_new_cut_out": [
+   "JL-K-JL-L03"
+  ],
+  "jl_front_connectors_over_pd20": [
+   "JL-K-JL-L03",
+   "JL-K-JL-L05",
+   "JL-K-JL-L07"
+  ],
+  "k_parts_in_lost_strip": [],
+  "k_parts_in_new_cut_out": [],
+  "k_tracks_in_lost_strip_by_layer": "none (K candidate holds 0 track segments in all)",
+  "k_vias_in_lost_strip": 0,
+  "fixings": [
+   {
+    "id": "SLV-U1",
+    "site": [
+     120.5,
+     60.0
+    ],
+    "in_new_cut_out": false,
+    "to_new_cut_out_mm": 22.5
+   },
+   {
+    "id": "K-SUP-1",
+    "site": [
+     15.5,
+     121.0
+    ],
+    "in_new_cut_out": false,
+    "to_new_cut_out_mm": 2.5
+   }
+  ],
+  "power_entry_reserve": [
+   {
+    "id": "PE-J67",
+    "rect": [
+     98.3,
+     86.0,
+     108.3,
+     106.0
+    ],
+    "overlap_new_cut_out_mm2": 0.0
+   }
+  ],
+  "note": "K is the run 2c fixed candidate; nothing is moved. Tail zones are the DS-249 10 mm zones from link-check-run2c-ds249.json"
+ },
+ "picture": "scripts/stack/studies/mc04_k_replace/pictures/run2e/pd20-rotate-study.png"
+}

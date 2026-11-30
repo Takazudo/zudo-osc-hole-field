@@ -285,3 +285,61 @@ under `first_pass`, `second_pass`, `third_pass` and `third_pass_stop`.
 - **Unassigned strip x 98.5–116.5, y 98.5–111.0.** No band is assigned there. It carries the re-sited JL-K-JL-L03
   link: its slot on both faces, and on the rear its K connector with latch margin, its tail and its connector channel
   (187.8 of 225 mm² reserved on the rear, 13.1 mm² on the front). No part is placed in it.
+
+## Run 2e: K re-placed for the DS-256 panel trim; every part placed, but F1 and F2 lose room and M2 falls by 15
+
+`result-run2e.json` records the run 2e K candidate under DS-256 and DS-257. It is an unvalidated draft, not adopted,
+and #318 stays HOLD. `run2e.sh` runs the whole pipeline; `KR_RUN2E=1` selects it and is off by default, so runs 2 to 2d
+are unchanged.
+
+- **Geometry (study-local).** The panel is drawn from y 8 to 298. `placements.lock.json` stays byte-equal (sha256
+  297300b0...), and `panel-params.json` and `partition.json` are unchanged. B20 sits at y 6.5 to 116.5, with the case
+  inner top wall at y 6. The cut-out is x 4 to 98, y 8 to 118.5, and PE-J67 is at y 86 to 106. The title at y 9.2
+  is an owner item.
+- **Step 1** (`run2e-step1.json`). The fill with H1 is 0.954 front and 0.950 rear. L04 and L07 meet the strip that
+  K loses, and K-SUP-1 lies in it.
+- **Step 2 re-sites** (`step_2e.py`, `link-resite-run2e.json`):
+  - L04 stays at -x and moves 8.0 mm from its run 2d site.
+  - L07 is at +y, 14.24 mm from its run 2d site. One member is beyond its class distance (JL-K-10, 52.97 against 40
+    mm), as in run 2d.
+  - L03 is also re-sited (+x, 8.0 mm). DS-256 moves PE-J67 onto its run 2d K site, which then lies inside the 1.0 mm
+    spacing. `step_2e.py` adds every link whose run 2d site meets PE-J67, and L03 is the only one.
+  - K-SUP-1 moves to (15.5, 121.0).
+  - Every re-site uses the 50 mm C26618 cable with a loop of at least 10.16 mm. The JL connector sites are proposals
+    only.
+- **Fill after the re-sites** (`run2e-fill-after-resites.json`): 0.9637 front and 0.9443 rear with H1. That is below
+  the 0.97 STOP but above the 0.96 target on the front.
+- **Placement.** All 3669 parts are placed, with no courtyard overlap. The round pattern is the same as run 2d: rounds
+  1 to 3 stop, and the round 3 edge-overlap pass places everything (U7105 by 0.56 mm, U7305 by 0 mm). The DS-247 hand
+  moves are R2395 and R2393. C1607 moves as in run 2d.
+- **Checks C1 to C8** (pinned KiCad 10.0.6):
+  - C1, C3 and C4 (parity on 12598 pads) pass. C2: 0 overlaps. C5: the fixed inputs are equal to the run 2c record.
+  - C6: M1 620 of 629, M2 666 of 988.
+  - C7: signals 75716.6 mm.
+  - C8: nearest DS-97 package U2201 at 20.53 mm, nearest protected-net pad U8208 at 53.78 mm. Both meet the 15 mm goal.
+  - DRC: silk edge 31, unconnected 499 (no copper), parity 0.
+  - Link check: 38 of 62 links fail, with no K-side failure.
+- **Cost of the trim.** F-row1-left and B-row1-left start at y 119 instead of 111:
+  - F1 on the front drops from 0.87 to 0.70 of its need, and F2 on the rear from 0.95 to 0.67.
+  - Spilled passives rise from 7 to 43, and 36 of them are U21xx and U22xx.
+  - M2 against run 2d: 49 pads lost and 34 gained, a net loss of 15, mostly at U2111 to U2216 and U1113/U1114/U1210.
+  - DS-256 limits the re-plan to the band edges, so no other band was re-balanced.
+- **Reproducibility** (`reproducibility-run2e.json`). Run twice, the candidate is byte-identical on 90 of 90 files.
+  The driver log is also identical. Only the DRC run-date line is removed.
+- **PD20 re-check** (`pd20-rotate-study-run2e.json`):
+  - Standoffs. No JL screw position exists for any of the four corners, as in run 2d.
+  - H5 and H7 standoff axes, at (5, 10.5) and (92, 10.5), sit 2.5 mm below the trimmed panel edge and 4.5 mm from the
+    wall. They pass above JL.
+  - H4 (92, 112.5) and H6 (5, 112.5) lie inside JL's outline, so a panel standoff must pass through JL. At H4 it meets
+    U5113, RB2213, an In2.Cu track and the new L03 JL connector. At H6 it is 1.0 mm inside JL's edge, beside J107.
+  - The run 2d record said that every standoff passes above JL's top edge. That holds only for H5 and H7, so the
+    statement was wrong for H4 and H6.
+  - Depth: the tightest nominal gap is 8.10 mm (P substrate under JL U1401).
+- **Cables over PD20.** L03, L05 and L07 cross B20 with 18.0 to 19.8 mm under the ASSUMED cable plane (JL rear less
+  2.0 mm). None crosses P r3.
+- **Open items:**
+  - C1607's decoupled IC is still not named by the source.
+  - J6 is drawn at its DS-252 position (B20 (94, -4)) and is pending under DS-258/DS-259. PE-J67 does not change.
+- **Not run:** routing, ERC, physical fit and JL re-placement.
+- **Record drift:** `pd20-rotate-study.json` (DS-250) no longer passes `--check`. `link-check-run2c-ds249.json` was
+  regenerated after it, so its hash and the L05/L07 tail-zone rows differ. The record was left as committed.
