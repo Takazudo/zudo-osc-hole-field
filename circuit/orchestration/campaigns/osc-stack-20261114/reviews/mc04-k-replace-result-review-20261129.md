@@ -163,3 +163,139 @@ is a finding for the owner (channel width, or parts moved to the other face), no
 - C4 parity was read, not re-derived. The 3D bottom picture was not opened.
 - No estimate was made with ICs moved; the R2 to R4 figures are targets, not results.
 - Routing, ERC, link latch reach, PD20 fit and every item of the result's own NOT RUN list remain open.
+
+---
+
+# Run 2 (2026-11-30): accepted as the candidate, with five record corrections and no run 3
+
+Independent review of step C run 2, commits `757e794b` and `aa907904`, read at `aa907904`. Candidate board
+`.circuit-cache/mc04-k-replace/run2/final/board/k-candidate.kicad_pcb`, SHA-256 `b7ebfad4…bb96` (matches
+`bulk-manifest-run2.json`). Input change taken as given by the coordinator: B20 110 × 95 mm at zudo-pd
+`b74a6292`, proposal `3c08a805`, cut-out x 4 to 116, y 8 to 105, `H7-Y` only, `L03` re-sited.
+
+**Verdict: ACCEPT AS CANDIDATE.** The layout now follows the owner's principle closely enough to be shown.
+The remaining misses are compromises a designer would also report, except two ICs that stand far from their
+area; those are named below and are fixed by a plan edit at adoption, not by another full run. Everything
+stays an unvalidated draft; nothing is adopted; #318 stays HOLD.
+
+Run for this section: native DRC on the run 2 board under the pinned oracle (KiCad 10.0.6, output in the
+ignored `.circuit-cache/mc04-k-replace/review2/`) and my own scripts on the run 2 extract, `meta.json` and
+`plan-draft.json`. No tracked file other than this review was written.
+
+## Run 2: every reported figure reproduces
+
+| Claim | Reported | My result |
+| --- | --- | --- |
+| Count | 3669 of 3669 | 3677 footprints = 3669 parts + 8 `K-SUP` holes; only the 196 headers and 196 service holes are gone; none outside the outline less 0.30 mm or in the new cut-out |
+| Courtyards | 0 | DRC re-run: no `courtyards_overlap` (severity `error`); 199, 199, 34, 4 warnings, 499 unconnected. Own box test: 0 overlaps, 0 gaps under 0.35 mm on either face |
+| Reservations | 0 hits | re-derived from `link-gate.json` and `link-resite-run2.json`: 62 links (5 re-sited), 22 fixings, `H7-Y`, the bulk reserves and collars of `osc-core.json`: 0 hits; no reservation reaches into the cut-out |
+| Faces | — | no through-hole part or trimmer changed face; 1402 parts flipped, as in run 1 |
+| M1 | 619 of 629 | 619; the same ten misses, nine at 3.02 to 3.12 mm and `C8441` at 6.09 mm |
+| M2 | 652 of 988 | 652; unmet 222 passives (153 at 5 to 7 mm, 56 at 7 to 10 mm, 13 over 10 mm), 83 trimmer pads, 21 diode and transistor pads, 10 IC pads |
+| ICs outside | 13 | the same 13 references |
+| Parts outside, geometric | 95 | 99 by my rule, plus 26 parts whose function has no area on their face (reported as 19 + 6); the difference of a few parts is tolerance at rectangle edges |
+| Ratsnest | signals +4.5 %, −12 V +11.2 %, +5 V +13.6 % | signals 77,117.2 mm, rails 3739.9, 3028.1 and 3324.5 mm: equal |
+| Nets on both faces | 1522 to 369 | equal |
+| Area plan | 47 areas | none overlaps, none under 12 mm, none outside the outline or in the cut-out; least gap 3.0 mm |
+| Parity (C4) | 0 of 12,598 | read, not re-derived |
+
+## Run 2 findings
+
+### R2-1. A whole-face nearest-free search for ICs remains, used 13 times; two ICs are far away
+
+- `k_rows.py`, `run2()`, the `deferred` loop: an IC with no place in its area is put by `search()` over the
+  whole face at the free spot nearest its area centre. It is flagged "plan change needed" and counted, so it
+  is not hidden as in run 1, but it is the fallback R4 excluded.
+- Where the 13 stand: eight straddle their own area's edge or sit in the channel beside it; `U4644` (E6) is
+  in E3, `U219` (H2) in M5B, `U4444` (E4) in W1, each at the shared border. Two are away from their area:
+  **`U6101` (NOISE2, N1 rear) is 228 mm away, inside O5**, and **`U118` (H1 rear) is 22.6 mm away, inside H2**.
+- Cause, as the result says: with the 3.0 mm bands the rear needs 1.01 of its usable area at a 3 mm channel.
+- Acceptable for a candidate: 13 of 429 blocks (3 %), all named. Not acceptable to adopt: `U6101` and `U118`.
+- **Correction (record):** add each IC's distance to its area to `result-run2.json`; the count alone hides
+  the 228 mm case. **At adoption:** move N1 (one IC, 945 mm²) and one of H1 or H2 from the rear to the
+  front, where the fill is 0.93 and E2 and O1 show spare room, then place again; make the deferred loop a
+  STOP so the plan is changed instead.
+
+### R2-2. M1 is met in substance
+
+- Nine misses are TSSOP-16 supply pins 1.60 mm inside the courtyard; the capacitor is 0.02 to 0.12 mm over
+  the 3.0 mm figure. I treat them as met by a designer's reading; they stay listed.
+- `C8441` at 6.09 mm from `U8412` with nothing within 3 mm is unexplained (the result says NOT ESTABLISHED).
+  One part; fix by hand at adoption and find the cause before the placer is reused.
+
+### R2-3. M2 at 652 is below the 740 target, and that is an acceptable trade
+
+- The 740 target came from my run 1 simulation without the 3.0 mm decoupling bands. The bands took M1 from
+  513 to 619 and take room beside the same pins.
+- 153 of the 222 passive misses are within 7 mm of the pin, against an ASSUMED 5.0 mm. Today's K meets 19.
+- The 83 trimmer pads (46 on the other face by H6), 21 diode and transistor pads and 10 IC pads are not
+  movable by this method.
+- **Correction (record):** name the 13 passives over 10 mm. Worst: `R1614` to `U1604` 43.4 mm (a block
+  unlocked from a reservation); `R2392` to `R2395` at `U2314` 13.5 to 22.8 mm; `R2298`, `R2299` at `U2215`
+  13.1 and 15.6 mm. These seven want a hand fix at adoption.
+
+### R2-4. The rail-protection reserve and the rail ratsnest are acceptable as reported
+
+- Reserve at its recorded site, 76 × 70 mm kept (Ruling 8). The brief's "first rows beside the cut-out" is a
+  goal. With the cut-out now 97 mm tall and the rear full, no site beside it exists without moving a
+  function; report it to the owner as it is.
+- Rails: −12 V and +5 V grow about 0.3 and 0.4 m as a pad-centre tree. No routing or plane exists; the figure
+  says little about rail copper. Signals grow 4.5 % while nets crossing faces fall from 1522 to 369, which is
+  the better trade for routing. Neither needs a run.
+
+### R2-5. The input change is not on record as a decision, and P3 now contradicts it
+
+- `decisions.md` has no row for B20 110 × 95 mm, the pin `b74a6292`, the proposal `3c08a805` or the cut-out to
+  y 105. DS-243 covers only the re-run spec. The brief (hash unchanged) still limits the cut-out to y ≤ 98.2
+  and pins `3a55b4c5`.
+- `pd20-requirements-run2.json` keeps P3 "no larger than 118 × 93 mm, y ≤ 96.2", which a 95 mm board at panel
+  y 8 to 103 cannot meet.
+- The placement rests on a zudo-pd proposal that is not adopted there. The result says so.
+- The zudo-pd checkout stands at `3c08a805` on a proposal branch, not at a pinned commit; `c5.json` records
+  that it was moved outside this task and was read with `git show` only. I confirm clean status there.
+- **Correction (record):** a decision row for the input change (cut-out, pins, `H7-X` released, `L03`
+  re-sited, depth under JL about 2.45 mm against 8.8 mm); P3 reworded to the new envelope.
+
+### R2-6. Smaller points
+
+- 21 ICs stand at 90° to their rows and 40 were fitted into their area after the rows were full: reported.
+- 103 ICs are under 1 mm from another IC, end to end in a column; pin sides keep their bands, as M1 shows.
+- Function channel 3 mm, with the arithmetic that 5 mm leaves the rear 3588 mm² short: a stated compromise.
+- Depth under JL about 2.45 mm with the cooler plate is the coordinator's figure; NOT ESTABLISHED here. The
+  `L03` and proposed `L08` JL connectors stand over `H7-Y`; heights not on record. Both are in the result's
+  NOT RUN list.
+
+## Run 2 against the owner's principle, from the pictures and the plan
+
+| Principle | Run 1 | Run 2 |
+| --- | --- | --- |
+| Functional rectangles | partly; six unusable areas | yes: 47 areas in three bands per face, each readable in both pictures, 3 mm channels |
+| Rows | rear upper-left only | yes: 376 of 429 ICs in rows, visible on both faces and in the 3D view |
+| Decoupling at its IC | 513 of 629 | 619, and nine more within 0.12 mm |
+| Feedback at its op-amp | 564 of 988 | 652; most misses within 7 mm |
+| No radial nearest-to-centre | 135 IC blocks spilled | 13 ICs by the remaining fallback, two of them far (R2-1) |
+| Compromises reported, never "no place" | understated | reported with figures; two record gaps (R2-1, R2-3) |
+
+The front is denser and less regular than the rear (E3, E6 and F1 have ragged part groups between the IC
+rows). It still reads as rows inside rectangles. The owner judges from the pictures.
+
+## Run 2: what is asked now, and what waits for adoption
+
+Now, as edits to the record only (no generator run):
+
+1. IC distances in `result-run2.json` (R2-1).
+2. The 13 passives over 10 mm named (R2-3).
+3. A decision row for the input change, and P3 reworded (R2-5).
+
+At adoption, if the owner accepts the pictures:
+
+4. Plan edit moving N1 and one of H1 or H2 to the front; deferred ICs become a STOP (R2-1). Target 0 ICs
+   outside their area.
+5. Hand fixes for `C8441` and the seven far feedback parts (R2-2, R2-3).
+
+## Run 2: NOT RUN in this review
+
+- C4 parity was read, not re-derived. The 3D bottom picture was not opened.
+- No trial of the item 4 plan edit; that it reaches 0 is an expectation from the fill figures, not a result.
+- Routing, ERC, link latch reach for the five re-sited links, PD20 fit and depth, and every item of the
+  result's own NOT RUN list remain open.
