@@ -282,11 +282,138 @@ def main(before_p, after_p, plan_p, meta_p, out_p):
                     roles[key].append(d)
     res['goals']['role_pad_to_owner_pin_mm'] = {k: {'count': len(v), 'max': round(max(v), 2), 'mean': round(sum(v) / len(v), 2),
                                                     'over_5mm': sum(1 for x in v if x > 5.0)} for k, v in roles.items()}
+    # R5 / review item: C3 again, from link-gate.json and the re-site file directly (not from the placer's plan)
+    from shapely.geometry import Point
+    gate = json.loads((ROOT / 'design/stack/geometry/links/link-gate.json').read_text())
+    resite = json.loads((HERE / K.RESITE).read_text())
+    rs_links = {e['id']: e['geometry'] for e in resite['links']}
+    ind = {'B': [], 'F': []}
+    for l in gate['links']:
+        if not l.get('placed'):
+            continue
+        g = rs_links.get(l['id'], l['geometry'])
+        kc = g['K_connector']
+        lat = gate['parameters']['latch_margin_mm']
+        ind['B'] += [('link slot', l['id'], box(*g['slot'])), ('link tail', l['id'], box(*g['K_tail'])),
+                     ('link connector with latch margin', l['id'], box(kc[0] - lat, kc[1] - lat, kc[2] + lat, kc[3] + lat))]
+        ind['F'] += [('link slot', l['id'], box(*g['slot']))]
+    for e in resite['power_entry']:
+        for face in 'FB':
+            ind[face].append(('power entry (H7)', e['id'], box(*e['rect'])))
+    moved_fix = {e['id']: e for e in resite['fixings']}
+    for f in gate['fixings']['keepouts']:
+        if f['id'] in moved_fix:
+            e = moved_fix[f['id']]
+            xy = e.get('new_K') or e.get('new')
+        else:
+            xy = f['K']
+        if f['id'] == 'K-SUP-1':
+            continue
+        for face in 'FB':
+            ind[face].append(('fixing keep-out', f['id'], Point(*xy).buffer(f['r_K'])))
+    ih = []
+    for face in 'FB':
+        for kind, rid, g in ind[face]:
+            for r, (bb, pads, back) in W.items():
+                if (face == 'B') != back:
+                    continue
+                if box(*bb).intersection(g).area > 1e-6:
+                    if kind == 'fixing keep-out' and rid.startswith('POWER-') and A[r]['fpid'].split(':')[-1].startswith('LoadWireTerminal'):
+                        continue
+                    ih.append({'ref': r, 'face': face, 'kind': kind, 'id': rid})
+    res['C3']['independent'] = {'source': f'link-gate.json and {K.RESITE}', 'reservations': {f: len(v) for f, v in ind.items()},
+                                'hits': ih, 'pass': not ih}
+    # R5: geometric outside-area count (courtyard wholly inside the rectangle of its own function and face)
+    rects = {(a['function'], a['face']): a.get('rect') for a in plan['functions']}
+    fixed = {r for r, h in plan.get('how', {}).items() if h == 'fixed (locked)'}
+    geo = {'ics_outside': [], 'parts_outside': [], 'over_5mm': 0, 'face_kept_no_area': [], 'no_area_function': []}
+    for r, (bb, pads, back) in W.items():
+        bk = meta['block_of'].get(r)
+        if bk is None or r in fixed:
+            continue
+        fn = meta['block_function'][bk][0]
+        face = 'B' if back else 'F'
+        R = rects.get((fn, face))
+        if R is None:
+            (geo['face_kept_no_area'] if (fn, 'B' if face == 'F' else 'F') in rects else geo['no_area_function']).append(r)
+            continue
+        inside = bb[0] >= R[0] - 1e-6 and bb[1] >= R[1] - 1e-6 and bb[2] <= R[2] + 1e-6 and bb[3] <= R[3] + 1e-6
+        if not inside:
+            (geo['ics_outside'] if r.startswith('U') else geo['parts_outside']).append(r)
+            if box(*bb).distance(box(*R)) > 5.0:
+                geo['over_5mm'] += 1
+    res['outside_area_geometric'] = {'ics': len(geo['ics_outside']), 'parts_other_than_ics': len(geo['parts_outside']),
+                                     'total': len(geo['ics_outside']) + len(geo['parts_outside']), 'more_than_5mm_away': geo['over_5mm'],
+                                     'ic_refs': sorted(geo['ics_outside']), 'part_refs': sorted(geo['parts_outside']),
+                                     'face_kept_parts_without_area': len(geo['face_kept_no_area']),
+                                     'parts_of_functions_without_area': len(geo['no_area_function']),
+                                     'rule': 'courtyard (no clearance) wholly inside the plan rectangle of its own function on its own face; locked parts left out'}
+    # R5 / finding 6: nets with pads on both faces, before and after
+    def two_face(fps):
+        faces = defaultdict(set)
+        for f in fps:
+            if f['ref'] in headers or f['ref'].startswith('MH_'):
+                continue
+            for p in f['pads']:
+                if p['net'] and not p['net'].startswith('unconnected-'):
+                    faces[p['net']].add(f['back'])
+        return sum(1 for v in faces.values() if len(v) == 2), len(faces)
+    tb, nb = two_face(before['footprints'])
+    ta, na = two_face(after['footprints'])
+    res['nets_on_both_faces'] = {'before': tb, 'after': ta, 'nets_before': nb, 'nets_after': na,
+                                 'note': 'pad faces of SMD parts; through-hole pads reach both faces anyway and are counted on their part face'}
+    # R6: M2 misses by class
+    def cls(r):
+        fp = A[r]['fpid'].split(':')[-1]
+        if r.startswith('RV') or 'TC33' in fp or 'Trimmer' in fp or 'Potentiometer' in fp:
+            return 'trimmers'
+        if r.startswith('U'):
+            return 'IC-to-IC pads'
+        if r[0] in 'DQ':
+            return 'diodes and transistors'
+        if r[0] in 'RC' and '0603' in fp:
+            return '0603 passives'
+        return 'other'
+    m2c = defaultdict(lambda: {'count': 0, 'other_face': 0, 'examples': []})
+    for x in res['C6']['M2']['unmet']:
+        c = cls(x['part'])
+        m2c[c]['count'] += 1
+        m2c[c]['other_face'] += 0 if x['same_face'] else 1
+        if len(m2c[c]['examples']) < 8:
+            m2c[c]['examples'].append(f"{x['part']}.{x['pad']} to {x['amp']}.{x['pin']} {x['distance_mm']} mm")
+    res['C6']['M2']['unmet_by_class'] = dict(m2c)
+    # M1 misses with what stands near each: parts other than the pair whose courtyard now comes within 3 mm of the IC pin
+    # (the capacitors were placed first, so these came later; the limit at placement time is the geometry in 'limit')
+    for x in res['C6']['M1']['unmet']:
+        if 'ic_pad' not in x:
+            continue
+        ic = x['ic']
+        ixy = pads_of[ic][x['ic_pad']][1]
+        disc = Point(*ixy).buffer(3.0)
+        near = []
+        for r, (bb, pads, back) in W.items():
+            if r in (ic, x['cap']) or back != W[ic][2]:
+                continue
+            if box(*bb).intersects(disc):
+                own = meta['block_of'].get(r) == meta['block_of'].get(ic)
+                near.append(f"{r} ({'own block' if own else 'block ' + str(meta['block_of'].get(r))})")
+        x['blocked_by'] = near or ['no part within 3 mm of the pin']
+        c = A[ic]['courtyard']
+        if c:
+            bbw = W[ic][0]
+            x['pin_to_ic_courtyard_mm'] = round(min(ixy[0] - bbw[0], bbw[2] - ixy[0], ixy[1] - bbw[1], bbw[3] - ixy[1]), 3)
+            # least reachable: pin to courtyard edge + 0.35 clearance + 0603 pad centre to its courtyard side (0.985)
+            x['least_reachable_beside_pin_mm'] = round(x['pin_to_ic_courtyard_mm'] + 0.35 + 0.985, 3)
+        x['face'] = 'same' if x['same_face'] else 'other face'
     Path(out_p).write_text(json.dumps(res, indent=1) + '\n')
     print(json.dumps({'C1': res['C1']['pass'], 'C3': res['C3']['pass'], 'C3_hits': len(res['C3']['hits']), 'C4': res['C4']['pass'],
                       'M1': [res['C6']['M1']['met'], res['C6']['M1']['pairs']], 'M2': [res['C6']['M2']['met'], res['C6']['M2']['pads']],
                       'today': res['C6']['today'], 'C7': res['C7'], 'PD20': res['PD20'],
-                      'prot_grow': res['protected_nets']['grow'], 'prot_over': res['protected_nets']['over_C_lim']}, indent=1))
+                      'prot_grow': res['protected_nets']['grow'], 'prot_over': res['protected_nets']['over_C_lim'],
+                      'C3_independent': [res['C3']['independent']['pass'], len(res['C3']['independent']['hits'])],
+                      'outside_area': {k: res['outside_area_geometric'][k] for k in ('ics', 'parts_other_than_ics', 'total', 'more_than_5mm_away')},
+                      'nets_on_both_faces': res['nets_on_both_faces'],
+                      'M2_by_class': {k: v['count'] for k, v in res['C6']['M2']['unmet_by_class'].items()}}, indent=1))
 
 
 if __name__ == '__main__':

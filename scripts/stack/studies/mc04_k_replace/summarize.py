@@ -16,7 +16,7 @@ def main(run, board, out=None):
     vt = Counter(v['type'] for v in drc['violations'])
     s = {
         'kicad_version': drc.get('kicad_version'),
-        'rounds': [(r['round'], r['parts_outside_their_area'], r['unplaced']) if 'round' in r else r for r in plan['rounds']],
+        'rounds': [(r['round'], r['parts_outside_their_area'], r['unplaced']) if 'round' in r else r for r in plan.get('rounds', [])],
         'placement_how': plan['placement_how'],
         'parts_posed': len(poses['poses']), 'unplaced': poses['unplaced'], 'flipped': len(poses['flipped']),
         'unlocked': len(poses['unlocked']),
@@ -37,6 +37,16 @@ def main(run, board, out=None):
         'protected': {'grow': m['protected_nets']['grow'], 'over_C_lim': m['protected_nets']['over_C_lim']},
         'goals_roles': m['goals'].get('role_pad_to_owner_pin_mm'),
     }
+    if 'outside_area_geometric' in m:
+        s['run2'] = {'ics_outside_their_area_placer': plan.get('ics_outside_their_area'),
+                     'spilled_passives_counted': plan.get('spilled_passives'),
+                     'outside_area_geometric': {k: v for k, v in m['outside_area_geometric'].items() if not k.endswith('refs')},
+                     'C3_independent': {'pass': m['C3']['independent']['pass'], 'hits': len(m['C3']['independent']['hits'])},
+                     'nets_on_both_faces': m['nets_on_both_faces'],
+                     'M2_unmet_by_class': {k: {'count': v['count'], 'other_face': v['other_face']} for k, v in m['C6']['M2']['unmet_by_class'].items()},
+                     'M1_unmet': [{k: x.get(k) for k in ('cap', 'ic', 'distance_mm', 'blocked_by')} for x in m['C6']['M1']['unmet']],
+                     'ics_not_at_angle_0': sorted(r for r, v in poses['poses'].items() if r.startswith('U') and v[2] % 360 not in (0, 180)
+                                                  and plan['how'].get(r) != 'fixed (locked)')}
     txt = json.dumps(s, indent=1)
     if out:
         Path(out).write_text(txt + '\n')

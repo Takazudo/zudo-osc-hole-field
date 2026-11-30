@@ -7,6 +7,7 @@ their function, top-left first. Run outside the oracle; the poses are applied by
 Usage: k_rows.py EXTRACT.json OUTDIR
 """
 import json
+import os
 import math
 import sys
 from collections import Counter, defaultdict
@@ -32,8 +33,11 @@ PD_GOAL = 15.0          # goal distance from the cut-out to DS-97 packages and p
 EDGE = 0.30
 NEAR_EDGE = 5.0          # second search pass: just past the area edge, before anywhere on the face (ASSUMED)
 TH_GROW = 0.30           # a through-hole pad grown by 0.30 mm is an obstacle on the opposite face (H6)
-CUT = (4.0, 8.0, 116.0, 98.0)
-OUTLINE = [(116, 8), (314, 8), (314, 246), (258, 246), (258, 292), (4, 292), (4, 98), (116, 98)]
+# run 2 input change: the cut-out grows to y 105 (step_ab.py, KR_RUN2); run 1 is unchanged without it
+RUN2 = bool(os.environ.get('KR_RUN2'))
+CUT = (4.0, 8.0, 116.0, 105.0 if RUN2 else 98.0)
+OUTLINE = [(116, 8), (314, 8), (314, 246), (258, 246), (258, 292), (4, 292), (4, CUT[3]), (116, CUT[3])]
+RESITE = 'link-resite-run2.json' if RUN2 else 'link-resite.json'
 RAILS = ('+12V', '-12V', '+5V')
 GROUND = ('AGND',)
 OPA = ('OPA4196IDR', 'OPA4197IDR', 'OPA4197IPWR')
@@ -1083,7 +1087,701 @@ def run(extract, outdir, resite_path, rounds_max=3, edits_path=None):
     return {'out': out, 'plan': plan, 'meta': meta}
 
 
-if __name__ == '__main__':
+
+# ====================================================================== run 2 (DS-243)
+def setup(extract, resite_path):
+    """Run 1's reservation, face-balance, block and sizing stage, unchanged, returned as a context."""
+    resite = json.loads(Path(resite_path).read_text())
+    m = Model(extract, resite)
+    rule_counts = m.ownership()
+    prot = set(protected_nets(m.extract['footprints']).values())
+    res = m.reservations()
+
+    base = {}
+    allowed = np.zeros((H, W), dtype=bool)
+    k_in = m.kpoly.buffer(-EDGE, join_style=2)
+    mark_poly(allowed, k_in)
+    cutm = np.zeros((H, W), dtype=bool)
+    mark(cutm, [CUT[0] - EDGE, CUT[1] - EDGE, CUT[2] + EDGE, CUT[3] + EDGE])
+    allowed &= ~cutm
+    res_area = {}
+    for face in 'FB':
+        a = ~allowed.copy()
+        rm = np.zeros((H, W), dtype=bool)
+        for kind, rid, g in res[face]:
+            if g.geom_type == 'Polygon' and g.equals(box(*g.bounds)):
+                mark(rm, g.bounds)
+            else:
+                mark_poly(rm, g)
+        base[face] = a | rm
+        res_area[face] = {'outline_mm2': round(float(allowed.sum()) * RES * RES, 1),
+                          'reserved_inside_mm2': round(float((rm & allowed).sum()) * RES * RES, 1)}
+    # rail-protection reserve, re-sited beside the cut-out (Ruling 8)
+    fixed, unlocked = {}, []
+    for p in m.parts.values():
+        if not p.locked:
+            continue
+        pose = (p.xy0[0], p.xy0[1], p.a0, p.back)
+        r = p.world_rect(pose, 0.0)
+        face = 'B' if p.back else 'F'
+        inside_cut = box(*r).intersects(m.cut)
+        on_res = any(box(*r).intersects(g) for kind, rid, g in res[face] if kind != 'K_connector strip (channel)'
+                     and not (kind == 'fixing keep-out' and rid.startswith('POWER-') and p.fp.startswith('LoadWireTerminal')))
+        if inside_cut or on_res or not k_in.contains(box(*r)):
+            unlocked.append({'ref': p.ref, 'reason': 'in the cut-out' if inside_cut else ('on a reservation' if on_res else 'outside the outline')})
+            continue
+        p.pose = pose
+        fixed[p.ref] = pose
+    for ref, pose in fixed.items():
+        p = m.parts[ref]
+        mark(base['B' if pose[3] else 'F'], p.world_rect(pose, GROW))
+        for t in p.th_rects(pose):
+            mark(base['F' if pose[3] else 'B'], t)
+    reserve = m.site_reserve(res, base)
+    rr = reserve['rect']
+    mark(base['B'], rr)
+    res['B'].append(('rail-protection reserve', reserve['id'], box(*rr)))
+    for face in 'FB':
+        res_area[face]['free_mm2'] = round(float((~base[face]).sum()) * RES * RES, 1)
+
+    # blocks
+    ics = sorted([p for p in m.parts.values() if is_ic(p)], key=lambda p: p.ref)
+    members = defaultdict(list)
+    for r, u in m.owner.items():
+        members[u].append(m.parts[r])
+    blocks = []      # dict(key, ic, parts, face, function, sensitive)
+    singles = []
+    # Ruling 7: whole blocks change face when a face is over-full. Functions move B -> F (or F -> B) as a whole,
+    # those already most on the other face first, until the two faces are about equally full.
+    fneed = defaultdict(float)
+    for u in ics:
+        if u.ref in fixed:
+            continue
+        for q in [u] + [q for q in members[u.ref] if q.ref not in fixed]:
+            fneed[(m.function_of(u), 'B' if u.back else 'F')] += q.area_grown() * ALLOW
+    for q in m.parts.values():
+        if not is_ic(q) and q.ref not in m.owner and q.ref not in fixed:
+            fneed[(m.function_of(q), 'B' if q.back else 'F')] += q.area_grown() * ALLOW
+    tot = {f: sum(v for (fn, fc), v in fneed.items() if fc == f) for f in 'FB'}
+    fill = {f: tot[f] / res_area[f]['free_mm2'] for f in 'FB'}
+    src = 'B' if fill['B'] > fill['F'] else 'F'
+    dst = 'F' if src == 'B' else 'B'
+    moved_functions = []
+    cands = sorted({fn for (fn, fc) in fneed if fc == src},
+                   key=lambda fn: (-fneed.get((fn, dst), 0.0) / (fneed.get((fn, dst), 0.0) + fneed[(fn, src)]), fn))
+    for fn in cands:
+        if tot[src] / res_area[src]['free_mm2'] <= tot[dst] / res_area[dst]['free_mm2']:
+            break
+        v = fneed[(fn, src)]
+        if (tot[dst] + v) / res_area[dst]['free_mm2'] > (tot[src] - v) / res_area[src]['free_mm2'] + 0.05 and moved_functions:
+            continue
+        moved_functions.append(fn)
+        tot[src] -= v
+        tot[dst] += v
+    for u in ics:
+        orig = 'B' if u.back else 'F'
+        face = dst if (orig == src and m.function_of(u) in moved_functions and u.ref not in fixed and not u.th) else orig
+        bback = face == 'B'
+        u.flip = u.back != bback
+        keep = []
+        for q in members[u.ref]:
+            if q.ref in fixed:
+                continue
+            if q.back != bback and (q.th or q.fp.startswith('Potentiometer')):
+                singles.append(q)
+                continue
+            q.flip = q.back != bback
+            keep.append(q)
+        blocks.append({'key': u.ref, 'ic': u, 'parts': keep, 'face': face, 'function': m.function_of(u),
+                       'fixed_ic': u.ref in fixed, 'changed_face': u.flip})
+    for q in m.parts.values():
+        if not is_ic(q) and q.ref not in m.owner and q.ref not in fixed:
+            orig = 'B' if q.back else 'F'
+            if orig == src and m.function_of(q) in moved_functions and not q.th and not q.fp.startswith('Potentiometer'):
+                q.flip = True
+    for q in singles:
+        q.flip = False
+    for p in m.parts.values():
+        if not is_ic(p) and p.ref not in m.owner and p.ref not in fixed:
+            singles.append(p)
+    for q in singles:
+        blocks.append({'key': q.ref, 'ic': q, 'parts': [], 'face': 'B' if (q.back ^ q.flip) else 'F', 'function': m.function_of(q),
+                       'fixed_ic': False, 'single': True, 'changed_face': q.flip})
+    for b in blocks:
+        allp = [b['ic']] + b['parts']
+        b['sensitive'] = any(p.symbol in DS97 or any(net in prot for _, net, _ in p.pads) for p in allp)
+        b['island'] = b['ic'].fields.get('Island', '')
+    # sizing
+    need = defaultdict(float)
+    tgt = defaultdict(list)
+    for b in blocks:
+        if b['fixed_ic']:
+            continue
+        for p in [b['ic']] + b['parts']:
+            need[(b['function'], b['face'])] += p.area_grown() * ALLOW
+            tgt[(b['function'], b['face'])].append(p.xy0)
+    sizing = {'moved_functions': {'from': src, 'to': dst, 'functions': moved_functions}}
+    for face in 'FB':
+        tot = sum(v for (f, fc), v in need.items() if fc == face)
+        sizing[face] = {'need_mm2': round(tot, 1), 'free_mm2': res_area[face]['free_mm2'],
+                        'fill': round(tot / res_area[face]['free_mm2'], 3)}
+    if any(sizing[f]['need_mm2'] > sizing[f]['free_mm2'] for f in 'FB'):
+        return {'stop': 'courtyard area needed exceeds free area', 'sizing': sizing, 'm': m}
+    return dict(locals())
+
+
+BAND = 3.0              # R2: keep-clear band on each IC pin side (0.35 + 1.97 + 0.35 mm, rounded up)
+
+
+def pin_sides(p):
+    """Sides of the IC (local frame, angle 0) that carry pads: a pad wider than tall sits on a left/right side."""
+    sides = set()
+    for q in p.f['pads']:
+        b = q['bbox']
+        w, h = b[2] - b[0], b[3] - b[1]
+        x, y = q['xy']
+        if w >= h:
+            sides.add('L' if x < 0 else 'R')
+        else:
+            sides.add('T' if y < 0 else 'B')
+    return sides
+
+
+def band_rects(p, pose):
+    """World rectangles of the R2 bands for an IC at pose: built on the grown courtyard in the IC's own frame, then
+    turned with it (row ICs stand at angle 0; an IC placed after its rows are full may stand at 90)."""
+    x, y, a, _ = pose
+    c = p.local_cy()
+    g = [c[0] - GROW, c[1] - GROW, c[2] + GROW, c[3] + GROW]
+    out = []
+    sides = pin_sides(p)
+    if p.flip:
+        sides = {{'L': 'R', 'R': 'L'}.get(t, t) for t in sides}
+    for s_ in sorted(sides):
+        r = {'L': [g[0] - BAND, g[1], g[0], g[3]], 'R': [g[2], g[1], g[2] + BAND, g[3]],
+             'T': [g[0], g[1] - BAND, g[2], g[1]], 'B': [g[0], g[3], g[2], g[3] + BAND]}[s_]
+        b = rbbox(r, a)
+        out.append([x + b[0], y + b[1], x + b[2], y + b[3]])
+    return out
+
+
+def ext_rect(p, pose):
+    rs = [p.world_rect(pose, GROW)] + band_rects(p, pose)
+    return [min(r[0] for r in rs), min(r[1] for r in rs), max(r[2] for r in rs), max(r[3] for r in rs)]
+
+
+def run2(extract, outdir, plan_path):
+    """Run 2 (DS-243, R1 to R6): hand area plan, reserved IC cells with decoupling bands, phases per function
+    (ICs, decoupling, feedback, the rest), ICs ordered by shared nets, no nearest-free fallback for ICs."""
+    c = setup(extract, HERE / RESITE)
+    if 'stop' in c:
+        return c
+    m, blocks, base, res, fixed, unlocked = c['m'], c['blocks'], c['base'], c['res'], c['fixed'], c['unlocked']
+    prot = c['prot']
+    plan_in = json.loads(Path(plan_path).read_text())
+    rects = {(a['function'], a['face']): a['rect'] for a in plan_in['functions']}
+    zone = np.zeros((H, W), dtype=bool)
+    mark(zone, [CUT[0] - PD_GOAL, CUT[1] - PD_GOAL, CUT[2] + PD_GOAL, CUT[3] + PD_GOAL])
+    occ = {f: base[f].copy() for f in 'FB'}
+    band = {f: np.full((H, W), -1, dtype=np.int32) for f in 'FB'}
+    poses, how, cell_of = {}, {}, {}
+    counts = Counter()
+    for ref, pose in fixed.items():
+        poses[ref] = pose
+        how[ref] = 'fixed (locked)'
+    bidx = {b['key']: i for i, b in enumerate(blocks)}
+
+    def blocked(face, win, owner, sens, th):
+        x0, y0, x1, y1 = win
+        sub = occ[face][y0:y1, x0:x1].copy()
+        bd = band[face][y0:y1, x0:x1]
+        sub |= (bd >= 0) & (bd != owner)
+        if sens:
+            sub |= zone[y0:y1, x0:x1]
+        if th:
+            sub |= occ['F' if face == 'B' else 'B'][y0:y1, x0:x1]
+        return sub
+
+    def search(p, face, win_mm, anchor_xy, target, owner, sens, step=1, angles=(0, 90, 180, 270), ext=None, center=False):
+        """Best pose with the part's grown courtyard (or ext_fn rectangle) wholly free inside win_mm; score is
+        the anchor-to-target distance. Vectorized over a 0.1 mm grid (step cells)."""
+        x0, y0, x1, y1 = cells(win_mm)
+        x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+        if x1 - x0 < 2 or y1 - y0 < 2:
+            return None, None
+        sub = blocked(face, (x0, y0, x1, y1), owner, sens, bool(p.th_pads))
+        ii = integral(sub)
+        best = None
+        back = face == 'B'
+        for a in angles:
+            rr = ext((0.0, 0.0, a, back)) if ext else p.world_rect((0.0, 0.0, a, back), GROW)
+            w = int(math.ceil((rr[2] - rr[0]) / RES - 1e-9))
+            h = int(math.ceil((rr[3] - rr[1]) / RES - 1e-9))
+            if w > x1 - x0 or h > y1 - y0:
+                continue
+            ys = np.arange(0, y1 - y0 - h + 1, step)
+            xs = np.arange(0, x1 - x0 - w + 1, step)
+            Y, X = np.meshgrid(ys, xs, indexing='ij')
+            s = ii[Y + h, X + w] - ii[Y, X + w] - ii[Y + h, X] + ii[Y, X]
+            ox = (x0 + X) * RES - rr[0]
+            oy = (y0 + Y) * RES - rr[1]
+            ax, ay = rot(anchor_xy[0], anchor_xy[1], a) if anchor_xy is not None else (0.0, 0.0)
+            d = np.hypot(ox + ax - target[0], oy + ay - target[1])
+            d = np.where(s == 0, d, np.inf)
+            i = np.unravel_index(np.argmin(d), d.shape)
+            if np.isfinite(d[i]) and (best is None or d[i] < best[0] - 1e-9):
+                best = (float(d[i]), (float(ox[i]), float(oy[i]), a, back))
+        if best is None:
+            return None, None
+        return best[1], best[0]
+
+    def put(p, pose, face, owner):
+        poses[p.ref] = pose
+        mark(occ[face], p.world_rect(pose, GROW))
+        for t in p.th_rects(pose):
+            mark(occ['F' if face == 'B' else 'B'], t)
+
+    def put_band(p, pose, face, owner):
+        for r in band_rects(p, pose):
+            x0, y0, x1, y1 = cells(r)
+            x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+            sl = band[face][y0:y1, x0:x1]
+            free = ~occ[face][y0:y1, x0:x1] & (sl < 0)
+            sl[free] = owner
+
+    def in_rect(r, R):
+        return R is not None and r[0] >= R[0] - 1e-6 and r[1] >= R[1] - 1e-6 and r[2] <= R[2] + 1e-6 and r[3] <= R[3] + 1e-6
+
+    sig = lambda net: net and net not in RAILS and net not in GROUND
+
+    def ic_chain(fb):
+        """R4: order ICs so connected ICs are neighbours: start from the IC with most nets to the others,
+        then repeatedly take the unplaced IC sharing most signal nets with the last one (ties: with all placed)."""
+        nets = {b['key']: {n for p in [b['ic']] + b['parts'] for _, n, _ in p.pads if sig(n)} for b in fb}
+        left = sorted(fb, key=lambda b: b['key'])
+        if not left:
+            return []
+        start = max(left, key=lambda b: (sum(len(nets[b['key']] & nets[o['key']]) for o in left if o is not b), -int(''.join(ch for ch in b['key'] if ch.isdigit()) or 0)))
+        order = [start]
+        left.remove(start)
+        allnets = set(nets[start['key']])
+        while left:
+            last = nets[order[-1]['key']]
+            nxt = max(left, key=lambda b: (len(nets[b['key']] & last), len(nets[b['key']] & allnets), -left.index(b)))
+            order.append(nxt)
+            left.remove(nxt)
+            allnets |= nets[nxt['key']]
+        return order
+
+    def cells_for(R, fb, need_b):
+        """Tile the area into rows of cells along its long side. Every cell is at least its IC plus bands (+1 mm)
+        along the row; the row count starts from the mean cell size and grows while rows are over-full; blocks
+        fill the rows in chain order, snaking, and share the spare length in proportion to need."""
+        x0, y0, x1, y1 = R
+        horiz = (x1 - x0) >= (y1 - y0)
+        L, S = (x1 - x0, y1 - y0) if horiz else (y1 - y0, x1 - x0)
+        k = len(fb)
+
+        def dims(b):
+            e = ext_rect(b['ic'], (0, 0, 0, b['face'] == 'B'))
+            w, h = e[2] - e[0], e[3] - e[1]
+            return (w + 0.6, h + 0.5) if horiz else (h + 0.6, w + 0.5)
+        along = {b['key']: dims(b)[0] for b in fb}
+        acr = {b['key']: dims(b)[1] for b in fb}
+        across = max(acr.values())
+        nmax = max(1, int(S // across))
+        bounds = None
+        if sum(along.values()) > 0.85 * nmax * L:
+            # R2 row pitch from the tallest cell of each row: fill rows by length in chain order, then check that the
+            # rows' own pitches fit across the area; the spare goes evenly between rows
+            vr = [[]]
+            for b in fb:
+                if vr[-1] and sum(along[o['key']] for o in vr[-1]) + along[b['key']] > L:
+                    vr.append([])
+                vr[-1].append(b)
+            pitches = [max(acr[o['key']] for o in r) for r in vr]
+            if len(vr) > nmax and sum(pitches) <= S:
+                extra = (S - sum(pitches)) / len(vr)
+                lo = y0 if horiz else x0
+                bounds = []
+                for pt in pitches:
+                    bounds.append((lo, lo + pt + extra))
+                    lo += pt + extra
+        # as many rows as the IC height allows (capped at the IC count): ICs pack across, spare runs along the rows
+        nrows = max(1, min(nmax, k))
+        N = sum(need_b[b['key']] for b in fb)
+        while True:
+            rows = [[]]
+            acc = 0.0
+            for b in fb:
+                cur = rows[-1]
+                full_len = sum(along[o['key']] for o in cur) + along[b['key']] > L
+                full_need = acc >= len(rows) * N / nrows - 1e-9 and len(rows) < nrows
+                if cur and (full_len or full_need):
+                    rows.append([])
+                rows[-1].append(b)
+                acc += need_b[b['key']]
+            if len(rows) <= nrows:
+                break
+            if nrows >= nmax:
+                # need-balanced rows do not fit: fill by length only, row after row
+                rows = [[]]
+                for b in fb:
+                    if rows[-1] and sum(along[o['key']] for o in rows[-1]) + along[b['key']] > L:
+                        rows.append([])
+                    rows[-1].append(b)
+                nrows = max(nrows, min(len(rows), nmax))
+                break
+            nrows += 1
+        while len(rows) > nrows:
+            extra = rows.pop()
+            for b in extra:
+                min(rows, key=lambda r: sum(along[o['key']] for o in r)).append(b)
+        if bounds is not None:
+            rows, nrows = vr, len(vr)
+        out = {}
+        for ri, row in enumerate(rows):
+            if not row:
+                continue
+            if ri % 2:
+                row = row[::-1]
+            tot = sum(need_b[b['key']] for b in row)
+            mins = sum(along[b['key']] for b in row)
+            spare = L - mins
+            u = 0.0
+            for b in row:
+                du = along[b['key']] + spare * need_b[b['key']] / tot if spare > 0 else L * along[b['key']] / mins
+                if horiz:
+                    cr = [x0 + u, y0 + ri * S / nrows, x0 + u + du, y0 + (ri + 1) * S / nrows]
+                else:
+                    cr = [x0 + ri * S / nrows, y0 + u, x0 + (ri + 1) * S / nrows, y0 + u + du]
+                out[b['key']] = [round(v, 3) for v in cr]
+                u += du
+        row_bounds[(R[0], R[1])] = bounds
+        diag[(R[0], R[1])] = dict(variable_pitch=bounds is not None, nmax=nmax, across=round(across, 2), L=round(L, 1), S=round(S, 1), k=k,
+                                  sum_along=round(sum(along.values()), 1), rows_used=len(rows))
+        return out, nrows, horiz, rows, along
+
+    diag = {}
+    row_bounds = {}
+    need_b = {b['key']: sum(p.area_grown() * ALLOW for p in [b['ic']] + b['parts']) for b in blocks}
+    groups = defaultdict(list)
+    for b in blocks:
+        groups[(b['function'], b['face'])].append(b)
+    order_fn = sorted(groups, key=lambda k: -sum(need_b[b['key']] for b in groups[k] if not b.get('single')))
+    rows_info = {}
+    deferred = []
+    ic_outside, part_how = [], {}
+    spilled = []
+
+    def place_part(q, b, face, R, cell, anchor_n, target, kind):
+        """Phases 2 to 4 for one satellite: cell (or must-keep window), then area, then the face (counted)."""
+        owner = bidx[b['key']]
+        sens = b['sensitive']
+        lp = {n: xy for n, _, xy in q.local_pads()}
+        axy = lp.get(anchor_n) if anchor_n is not None else None
+        tries = []
+        if kind in ('M1', 'M2'):
+            lim = 8.0 if kind == 'M1' else 12.0
+            tries.append(([target[0] - lim, target[1] - lim, target[0] + lim, target[1] + lim], 1, 'beside its IC'))
+        if cell is not None:
+            tries.append((cell, 1 if kind in ('M1', 'M2') else 2, 'in its IC cell'))
+        if R is not None:
+            tries.append((R, 2, 'in its area'))
+        else:
+            tries.append(([target[0] - 15, target[1] - 15, target[0] + 15, target[1] + 15], 2, 'near its connected part (no area)'))
+        for win, step, label in tries:
+            if R is not None:
+                win = [max(win[0], R[0]), max(win[1], R[1]), min(win[2], R[2]), min(win[3], R[3])]
+            pose, d = search(q, face, win, axy, target, owner, sens, step)
+            if pose is None and sens:
+                pose, d = search(q, face, win, axy, target, owner, False, step)
+            if pose is not None:
+                put(q, pose, face, owner)
+                r = q.world_rect(pose, 0.0)
+                how[q.ref] = label if in_rect(r, R) else label + ', outside its area'
+                return
+        pose, d = search(q, face, [0, 0, W * RES, H * RES], axy, target, owner, False, 5)
+        if pose is not None:
+            put(q, pose, face, owner)
+            how[q.ref] = 'nearest free spot on the face (spill, counted)'
+            spilled.append(q.ref)
+        else:
+            how[q.ref] = 'UNPLACED'
+
+    for key in order_fn:
+        f, face = key
+        R = rects.get(key)
+        fb = [b for b in groups[key] if not b.get('single') and not b['fixed_ic']]
+        fixed_b = [b for b in groups[key] if b['fixed_ic']]
+        singles = [b for b in groups[key] if b.get('single')]
+        back = face == 'B'
+        # phase 1: ICs in reserved cells
+        chain = ic_chain(fb)
+        cellmap = {}
+        if chain and R is not None:
+            cellmap, nrows, horiz, rows_list, along = cells_for(R, chain, need_b)
+            rows_info[f'{f} {face}'] = {'rows': nrows, 'along': 'x' if horiz else 'y', 'ic_order': [b['key'] for b in chain],
+                                        **diag.get((R[0], R[1]), {})}
+        # shelf packing along each row: a cursor runs along the row (snaking), each IC takes the first spot past
+        # the cursor where it and its bands are free, then the cursor moves past it by the row's spare share
+        def place_ic(b, win, target, step, angles=(0,)):
+            ic = b['ic']
+            ext = (lambda pose, ic=ic: ext_rect(ic, pose))
+            for sens_on in ((True, False) if b['sensitive'] else (False,)):
+                pose, _ = search(ic, face, win, None, target, bidx[b['key']], sens_on, step, angles=angles, ext=ext)
+                if pose is not None:
+                    return pose
+            return None
+        carry = []
+        if chain and R is not None:
+            x0, y0, x1, y1 = R
+            L = (x1 - x0) if horiz else (y1 - y0)
+            S = (y1 - y0) if horiz else (x1 - x0)
+            for ri in range(nrows):
+                row = carry + (rows_list[ri] if ri < len(rows_list) else [])
+                carry = []
+                if not row:
+                    continue
+                rb = row_bounds.get((R[0], R[1]))
+                if rb is not None:
+                    v0, v1 = rb[ri]
+                else:
+                    v0, v1 = (y0 + ri * S / nrows, y0 + (ri + 1) * S / nrows) if horiz else (x0 + ri * S / nrows, x0 + (ri + 1) * S / nrows)
+                fwd = ri % 2 == 0
+                u0, u1 = (x0, x1) if horiz else (y0, y1)
+                gap = max(0.0, (L - sum(along[o['key']] for o in row)) / len(row))
+                cur = u0 if fwd else u1
+                for j, b in enumerate(row):
+                    ln = along[b['key']] - 0.6
+                    want = (cur + gap / 2 + ln / 2) if fwd else (cur - gap / 2 - ln / 2)
+                    # the IC aims at its row line past the cursor; fixing holes and through-hole pads in the row may
+                    # push it across, but never out of its own area
+                    a0_, a1_ = (y0, y1) if horiz else (x0, x1)
+                    win = ([cur, a0_, u1, a1_] if fwd else [u0, a0_, cur, a1_]) if horiz else \
+                          ([a0_, cur, a1_, u1] if fwd else [a0_, u0, a1_, cur])
+                    tgt = (want, (v0 + v1) / 2) if horiz else ((v0 + v1) / 2, want)
+                    pose = place_ic(b, win, tgt, 1)
+                    if pose is None:
+                        carry = row[j:]
+                        break
+                    e = ext_rect(b['ic'], pose)
+                    lo, hi = (e[0], e[2]) if horiz else (e[1], e[3])
+                    cur = hi + gap if fwd else lo - gap
+                    a0, a1 = (lo - gap / 2, hi + gap / 2)
+                    c0, c1 = ((min(v0, e[1]), max(v1, e[3])) if horiz else (min(v0, e[0]), max(v1, e[2])))
+                    cr = [max(u0, a0), c0, min(u1, a1), c1] if horiz else [c0, max(u0, a0), c1, min(u1, a1)]
+                    put(b['ic'], pose, face, bidx[b['key']])
+                    put_band(b['ic'], pose, face, bidx[b['key']])
+                    cell_of[b['key']] = [round(t, 3) for t in cr]
+                    how[b['ic'].ref] = 'in its row (shelf)'
+        for b in carry:
+            ic = b['ic']
+            pose = place_ic(b, R, ((R[0] + R[2]) / 2, (R[1] + R[3]) / 2), 1, angles=(0, 90))
+            if pose is None:
+                deferred.append((b, face, R))
+                continue
+            how[ic.ref] = 'in its area (rows full)'
+            put(ic, pose, face, bidx[b['key']])
+            put_band(ic, pose, face, bidx[b['key']])
+            e = ext_rect(ic, pose)
+            cell_of[b['key']] = [e[0] - 2, e[1] - 2, e[2] + 2, e[3] + 2]
+        deferred.extend((b, face, None) for b in chain if R is None)
+        for b in fixed_b:
+            put_band(b['ic'], poses[b['ic'].ref], face, bidx[b['key']]) if poses[b['ic'].ref][2] % 360 == 0 else None
+    # R4: an IC that found no shelf is reported as a plan change; it is placed only after every area's ICs
+    for b, face, R in deferred:
+        ic = b['ic']
+        ic_outside.append(ic.ref)
+        ext = (lambda pose, ic=ic: ext_rect(ic, pose))
+        pose, _ = search(ic, face, [0, 0, W * RES, H * RES], None, ((R[0] + R[2]) / 2, (R[1] + R[3]) / 2) if R else ic.xy0,
+                         bidx[b['key']], False, 5, angles=(0,), ext=ext)
+        how[ic.ref] = 'IC outside its area: plan change needed'
+        if pose is None:
+            how[ic.ref] = 'UNPLACED'
+            continue
+        put(ic, pose, face, bidx[b['key']])
+        put_band(ic, pose, face, bidx[b['key']])
+        e = ext_rect(ic, pose)
+        cell_of[b['key']] = [e[0] - 2, e[1] - 2, e[2] + 2, e[3] + 2]
+    kept = []
+    for key in order_fn:
+        f, face = key
+        R = rects.get(key)
+        fb = [b for b in groups[key] if not b.get('single') and not b['fixed_ic']]
+        fixed_b = [b for b in groups[key] if b['fixed_ic']]
+        singles = [b for b in groups[key] if b.get('single')]
+        chain = ic_chain(fb)
+        allb = [b for b in chain + fixed_b if b['ic'].ref in poses]
+        # phase 2: decoupling (rule 1); phase 3: feedback and gain (rule 2); phase 4: the rest
+        for phase in (1, 2, 3):
+            for b in allb:
+                ic = b['ic']
+                icp = {n: (net, xy) for n, net, xy in ic.world_pads(poses[ic.ref])}
+                cr = cell_of.get(b['key'])
+                if cr is None and b['fixed_ic']:
+                    x, y = poses[ic.ref][:2]
+                    cr = [x - 12, y - 12, x + 12, y + 12]
+                for q in sorted(b['parts'], key=lambda q: q.ref):
+                    rl = m.rule.get(q.ref, 6)
+                    if q.ref in poses:
+                        continue
+                    if phase == 1 and rl != 1 or phase == 2 and rl != 2 or phase == 3 and rl in (1, 2):
+                        continue
+                    mp = {n: net for n, net, _ in q.pads}
+                    anchor = target = None
+                    kind = 'rest'
+                    if rl == 1:
+                        best = None
+                        for n, net in mp.items():
+                            for pn, (inet, ixy) in icp.items():
+                                if inet == net and net not in GROUND:
+                                    best = (n, ixy)
+                                    break
+                            if best:
+                                break
+                        if best:
+                            anchor, target, kind = best[0], best[1], 'M1'
+                    elif rl == 2:
+                        for n, net in mp.items():
+                            if ic.ref in m.inv_net.get(net, ()):
+                                t = [xy for pn, (inet, xy) in icp.items() if inet == net]
+                                if t:
+                                    anchor, target, kind = n, t[0], 'M2'
+                                    break
+                    if anchor is None:
+                        for n, net in mp.items():
+                            if not sig(net):
+                                continue
+                            t = [xy for pn, (inet, xy) in icp.items() if inet == net]
+                            if t:
+                                anchor, target = n, t[0]
+                                break
+                        if anchor is None:
+                            for n, net in mp.items():
+                                if not sig(net):
+                                    continue
+                                for r2, pn in m.net_pads.get(net, []):
+                                    if r2 in poses and r2 != q.ref:
+                                        pp = {nn: xy for nn, _, xy in m.parts[r2].world_pads(poses[r2])} if r2 in m.parts else {}
+                                        if pn in pp:
+                                            anchor, target = n, pp[pn]
+                                            break
+                                if anchor is not None:
+                                    break
+                        if anchor is None:
+                            anchor = q.pads[0][0] if q.pads else None
+                            target = ((cr[0] + cr[2]) / 2, (cr[1] + cr[3]) / 2) if cr else poses[ic.ref][:2]
+                    # an IC that is outside its area keeps its satellites beside it (they are counted outside too)
+                    place_part(q, b, face, None if ic.ref in ic_outside else R, cr, anchor, target, kind)
+        # loose parts (rule 6 and unowned) of this function on this face: a row inside the area
+        for b in singles:
+            q = b['ic']
+            if q.ref in poses:
+                continue
+            o = m.owner.get(q.ref)
+            if o and o in poses and poses[o][3] != (face == 'B'):
+                kept.append((q, b, face, o))
+                continue
+            if o and o in poses:
+                ox, oy = poses[o][:2]
+                place_part(q, b, face, R, [ox - 15, oy - 15, ox + 15, oy + 15], q.pads[0][0] if q.pads else None, (ox, oy), 'rest')
+                continue
+            tgt = None
+            for n, net, _ in q.pads:
+                if sig(net):
+                    for r2, pn in m.net_pads.get(net, []):
+                        if r2 in poses and r2 != q.ref:
+                            tgt = poses[r2][:2]
+                            break
+                if tgt:
+                    break
+            if tgt is None:
+                tgt = (R[0], R[3]) if R else q.xy0
+            place_part(q, b, face, R, None, None, tgt, 'rest')
+            if how[q.ref].startswith('in its area'):
+                how[q.ref] = 'loose parts row, in its area'
+    # face-kept remainders (trimmers and through-hole parts on the other face): beside their owner, last
+    for q, b, face, o in kept:
+        ox, oy = poses[o][:2]
+        place_part(q, b, face, None, [ox - 15, oy - 15, ox + 15, oy + 15], q.pads[0][0] if q.pads else None, (ox, oy), 'rest')
+        how[q.ref] = 'face-kept, beside its owner block' + ('' if 'spill' not in how[q.ref] else ' (spill)')
+    # owned singles whose owner was placed later (other function order): retry
+    for b in blocks:
+        q = b['ic']
+        if q.ref not in poses and b.get('single'):
+            o = m.owner.get(q.ref)
+            ox, oy = poses[o][:2] if o in poses else q.xy0
+            place_part(q, b, b['face'], None, [ox - 15, oy - 15, ox + 15, oy + 15], q.pads[0][0] if q.pads else None, (ox, oy), 'rest')
+    allrefs = {p.ref for b in blocks for p in [b['ic']] + b['parts']}
+    missing = sorted(allrefs - set(poses))
+    flipped = sorted(p.ref for b in blocks for p in [b['ic']] + b['parts'] if p.flip and p.ref in poses)
+    blocks_world = []
+    for b in blocks:
+        if b.get('single'):
+            continue
+        rs = [m.parts[p.ref].world_rect(poses[p.ref], 0.0) for p in [b['ic']] + b['parts'] if p.ref in poses]
+        if rs:
+            blocks_world.append({'block': b['key'], 'face': b['face'], 'function': b['function'],
+                                 'rect': [round(min(r[0] for r in rs), 2), round(min(r[1] for r in rs), 2),
+                                          round(max(r[2] for r in rs), 2), round(max(r[3] for r in rs), 2)],
+                                 'cell': cell_of.get(b['key'])})
+    out = {
+        'poses': {r: [round(v[0] + TX, 4), round(v[1] + TY, 4), round(v[2] % 360, 4), bool(v[3])] for r, v in sorted(poses.items())},
+        'flipped': flipped,
+        'changed_face_blocks': sorted(b['key'] for b in blocks if b.get('changed_face')),
+        'unplaced': missing,
+        'dropped_headers': m.dropped_headers, 'dropped_service_holes': m.dropped_service,
+        'holes_kept': sorted(m.holes), 'k_sup_1': [e for e in m.resite['fixings'] if e['id'] == 'K-SUP-1'][0],
+        'fixed_locked': sorted(fixed), 'unlocked': unlocked, 'fixed_block_satellites_moved': [],
+    }
+    plan = {
+        'status': 'CANDIDATE run 2 (DS-243): hand area plan, reserved IC cells with 3.0 mm decoupling bands, phases per '
+                  'function, ICs by shared nets, no nearest-free fallback for ICs; unvalidated draft',
+        'frame': 'panel mm (board = panel + (100, 50))',
+        'b20_to_panel': {'transform': 'X = x_B20 + 1, Y = 93 - y_B20 (B20 seen from its back, mirrored in y; USB edge at the left wall)',
+                         'source': 'zudo-pd b74a6292 (B20 110 x 95 mm, y -10 to 85) and proposal 3c08a805 (flush bases, J6/J7 on the upper edge)',
+                         'B20_outline_panel': [1, 8, 111, 103], 'envelope_with_leg_bases_panel': [0.5, 8, 111, 103],
+                         'usb_opening_panel': [0.5, 67.49], 'J6_origin_panel': [97.0, 96.5], 'J7_origin_panel': [84.0, 96.5]},
+        'cut_out': list(CUT), 'outline': OUTLINE,
+        'parameters': {'clearance_mm': 0.35, 'edge_margin_mm': EDGE, 'routing_allowance': ALLOW, 'function_channel_mm': plan_in.get('channel_mm'),
+                       'decoupling_band_mm': BAND, 'k_connector_strip_mm': KC_STRIP, 'pd20_goal_mm': PD_GOAL},
+        'sizing': c['sizing'], 'reservation_area': c['res_area'], 'rail_protection_reserve': c['reserve'],
+        'functions': [{'function': a['function'], 'face': a['face'], 'rect': a['rect'], 'need_mm2': a.get('need_mm2'),
+                       'free_mm2': a.get('free_mm2'), **rows_info.get(f"{a['function']} {a['face']}", {})} for a in plan_in['functions']],
+        'area_plan_file': str(plan_path),
+        'ics_outside_their_area': ic_outside,
+        'spilled_passives': spilled,
+        'placement_how': dict(Counter(how.values())),
+        'how': how,
+        'ownership_rule_counts': {str(k): v for k, v in sorted(c['rule_counts'].items())},
+        'blocks': len(blocks), 'single_part_blocks': sum(1 for b in blocks if b.get('single')),
+        'opa_follower_sections': m.followers,
+        'reservations': {f: [[k, i, [round(v, 3) for v in g.bounds]] for k, i, g in res[f]] for f in 'FB'},
+        'block_rects': blocks_world,
+    }
+    meta = {'owner': {r: m.owner.get(r) for r in m.parts}, 'rule': {r: m.rule.get(r) for r in m.parts}, 'dec': m.dec,
+            'inv_pins': m.inv_pins, 'reservations': plan['reservations'],
+            'block_of': {p.ref: b['key'] for b in blocks for p in [b['ic']] + b['parts']},
+            'block_function': {b['key']: [b['function'], b['face']] for b in blocks}}
+    if os.environ.get('KR_DUMP'):
+        np.savez_compressed(Path(outdir) / 'debug-raster.npz', baseF=base['F'], baseB=base['B'], occF=occ['F'], occB=occ['B'],
+                            bandF=band['F'], bandB=band['B'])
+    return {'out': out, 'plan': plan, 'meta': meta}
+
+if __name__ == '__main__' and sys.argv[1] == '--run2':
+    r = run2(sys.argv[2], sys.argv[3], sys.argv[4])
+    od = Path(sys.argv[3])
+    od.mkdir(parents=True, exist_ok=True)
+    if 'stop' in r:
+        print(json.dumps({k: v for k, v in r.items() if k != 'm'}, indent=1, default=str))
+        sys.exit(3)
+    (od / 'poses.json').write_text(json.dumps(r['out'], indent=1) + '\n')
+    (od / 'plan-draft.json').write_text(json.dumps(r['plan'], indent=1) + '\n')
+    (od / 'meta.json').write_text(json.dumps(r['meta']) + '\n')
+    print('unplaced', len(r['out']['unplaced']), 'ics outside', len(r['plan']['ics_outside_their_area']),
+          'spilled passives', len(r['plan']['spilled_passives']), r['plan']['placement_how'])
+elif __name__ == '__main__':
     r = run(sys.argv[1], sys.argv[2], HERE / 'link-resite.json', edits_path=(sys.argv[3] if len(sys.argv) > 3 else None))
     od = Path(sys.argv[2])
     od.mkdir(parents=True, exist_ok=True)

@@ -16,11 +16,20 @@ GATE = json.loads((ROOT / 'design/stack/geometry/links/link-gate.json').read_tex
 PART = json.loads((ROOT / 'design/partition/partition.json').read_text())
 CORE = json.loads((ROOT / 'design/boards/osc-core.json').read_text())
 
-CUT = (4.0, 8.0, 116.0, 98.0)
-OUTLINE = [(116, 8), (314, 8), (314, 246), (258, 246), (258, 292), (4, 292), (4, 98), (116, 98)]
+import os
+# Run 2 input change (coordinator, 2026-11-30): B20 is 110 x 95 mm (y -10 to 85) at zudo-pd b74a6292 and the
+# flush-base support of zudo-pd 3c08a805 keeps the envelope at the board in y, so the upper edge (panel y = 93 - (-10)
+# = 103) plus the 2 mm margin puts the cut-out's far edge at y = 105. KR_RUN2 selects it; run 1 is unchanged.
+RUN2 = bool(os.environ.get('KR_RUN2'))
+CUT = (4.0, 8.0, 116.0, 105.0 if RUN2 else 98.0)
+SUFFIX = '-run2' if RUN2 else ''
+OUTLINE = [(116, 8), (314, 8), (314, 246), (258, 246), (258, 292), (4, 292), (4, CUT[3]), (116, CUT[3])]
 EDGE = 0.30
 LATCH = GATE['parameters']['latch_margin_mm']
 MOVED = ['JL-K-JL-L05', 'JL-K-JL-L06', 'JL-K-JL-L07', 'JL-K-JL-L08']
+if RUN2:
+    # the grown cut-out also takes the K end of L03 (slot and connector at y 98.2 to 125.8)
+    MOVED = ['JL-K-JL-L03'] + MOVED
 JL_OUTLINE = box(4, 20, 176.5, 164)
 K_POLY = Polygon(OUTLINE)
 K_INNER = K_POLY.buffer(-EDGE, join_style=2)
@@ -118,7 +127,10 @@ def main():
                 and not any(p.intersects(kb[f]) for f in 'BF' for p in rects_by_face[f]))
 
     # H7 first: 20 x 10 mm on both faces, touching the 0.3 mm band of each inner edge, long side along the edge
-    for name, (w, h), target in (('H7-Y', (20.0, 10.0), 57.0), ('H7-X', (10.0, 20.0), 50.5)):
+    # run 2: J6/J7 are proposed on B20's upper edge (zudo-pd 3c08a805, J7 and J6 courtyards B20 x 76.97 to 101.43, so
+    # panel x 77.97 to 102.43): one H7 site on the inner y edge, centred on them; the x-edge site is released
+    sites = ((('H7-Y', (20.0, 10.0), 90.2),) if RUN2 else (('H7-Y', (20.0, 10.0), 57.0), ('H7-X', (10.0, 20.0), 50.5)))
+    for name, (w, h), target in sites:
         best = None
         for i in range(0, 400):
             for t in (target + i * 0.5, target - i * 0.5):
@@ -137,7 +149,7 @@ def main():
         _, x, y = best
         rect = [x - w / 2, y - h / 2, x + w / 2, y + h / 2]
         resite['power_entry'].append({'id': name, 'rect': rect, 'faces': ['F.Cu', 'B.Cu'], 'size_mm': [w, h],
-                                      'edge': 'inner y edge (y = 98)' if name == 'H7-Y' else 'inner x edge (x = 116)',
+                                      'edge': f'inner y edge (y = {CUT[3]:g})' if name == 'H7-Y' else 'inner x edge (x = 116)',
                                       'status': 'ASSUMED 20 x 10 mm; reserved until zudo-pd chooses P1; the unused one is released at adoption'})
         for face in 'BF':
             kb[face] = unary_union([kb[face], box(*rect).buffer(SPACING)])
@@ -251,7 +263,11 @@ def main():
     resite['step_a_check'] = a_check
     resite['spacing_mm'] = SPACING
     resite['status'] = 'CANDIDATE, hand-sited in the study; links_gate.py not run; nothing adopted; unvalidated draft'
-    (HERE / 'link-resite.json').write_text(json.dumps(resite, indent=1) + '\n')
+    if RUN2:
+        resite['power_entry_released'] = [{'id': 'H7-X', 'reason': 'J6/J7 proposed on the B20 upper edge (zudo-pd 3c08a805); coordinator input 2026-11-30'}]
+        resite['cut_out'] = list(CUT)
+        resite['zudo_pd_pin'] = {'main': 'b74a62922326c434ec29b13ada5c5dcde293e55a', 'proposal': '3c08a805bee2990d8d0c7c4df8843e093a17e521'}
+    (HERE / f'link-resite{SUFFIX}.json').write_text(json.dumps(resite, indent=1) + '\n')
 
     req = {
         'status': 'REQUIREMENTS handed to zudo-pd under DS-240 and DS-241; NOT ESTABLISHED until zudo-pd records them at a new pinned commit; no PD20 file is changed by this task',
@@ -274,7 +290,24 @@ def main():
         ],
         'k_is_placed_against': 'the P3 envelope (cut-out x 4 to 116, y 8 to 98 in the panel frame)',
     }
-    (HERE / 'pd20-requirements.json').write_text(json.dumps(req, indent=1) + '\n')
+    if RUN2:
+        req['zudo_pd_commit'] = 'b74a62922326c434ec29b13ada5c5dcde293e55a'
+        req['zudo_pd_proposal_commit'] = '3c08a805bee2990d8d0c7c4df8843e093a17e521 (branch claude/project-thread-gmj204; proposal, not adopted)'
+        req['status'] = ('REQUIREMENTS as in run 1; zudo-pd answered with a proposal at 3c08a805 that is not adopted there, so all '
+                         'items stay NOT ESTABLISHED; K is placed against that proposal')
+        req['zudo_pd_state'] = {
+            'B20_outline': '110 x 95 mm, B20 y -10 to 85 (Edge.Cuts of boards/board-b20-draft/board-b20-draft.kicad_pcb at b74a6292)',
+            'panel_frame': 'panel x = B20 x + 1, panel y = 93 - B20 y; the upper edge (y = -10) is at panel y 103',
+            'P1': 'proposed: J6/J7 on the upper edge (y = -10), centres (96.0, -3.5) and (83.0, -3.5), wire entries toward -y, i.e. toward K',
+            'P2': 'proposed: flush-base corner support; envelope 110.5 x 95 mm, receptacle 0.5 mm proud',
+            'P3': 'NOT MET by the 110 x 95 mm board (2 mm over in y); owner decision between the projects',
+            'P4': '6.35 mm nominal rear height with the PD20 cooler, proposed recorded maximum 6.6 mm',
+            'P5': 'J10/J11 stay'}
+        req['k_is_placed_against'] = ('the flush-base envelope of 3c08a805: cut-out x 4 to 116, y 8 to 105 in the panel frame '
+                                      '(upper edge 103 plus the 2 mm margin); x kept at 116 although 111 + 2 = 113 would do')
+        req['compromise_depth_under_JL'] = ('about 2.45 mm under JL with the PD20 cooler plate fitted (coordinator figure from '
+                                            '3c08a805), against the 8.8 mm of the brief; K placement unchanged by it')
+    (HERE / f'pd20-requirements{SUFFIX}.json').write_text(json.dumps(req, indent=1) + '\n')
     print(json.dumps({'links': [(r['id'], r['fallback'][:3], r['direction'], r['geometry']['slot'], r['front_connector_moved_mm'], r['cable'], r['loop_mm'],
                                  [m['within'] for m in r['member_distances']]) for r in resite['links']],
                       'fixings': resite['fixings'], 'power': resite['power_entry'], 'a': a_check}, indent=0))
