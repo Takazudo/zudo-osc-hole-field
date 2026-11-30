@@ -1,4 +1,4 @@
-"""Draw the DS-279 or DS-280 stray repair on one board: rear on the left (panel frame, not mirrored), front on the right. Pads of
+"""Draw the DS-279 or DS-280 stray repair, or the DS-281 hand rule, on one board: rear on the left (panel frame, not mirrored), front on the right. Pads of
 every footprint grey; parts the repair moved green; each remaining stray red with a red line from its pad on the owner
 net to the owner's nearest pad on that net, labelled with its distance. System python3 with Pillow.
 Usage: python3 draw_strays_279.py AFTER.json REPAIR.json OUT.png"""
@@ -18,6 +18,8 @@ def main(after_p, repair_p, out):
     moved = set(rp['moved_parts'])
     if 'unanchored' in rp:   # DS-280 record: unanchored strays in red, jack-side strays in blue
         rp['strays'] = rp['unanchored']
+    if 'remaining' in rp:   # DS-281 record: hand-rule parts still over 10 mm in red
+        rp['strays'] = rp['remaining']
     jack = {x['ref']: x for x in rp.get('jack_side', [])}
     allx = [p['wxy'][0] for f in fps.values() for p in f['pads']]
     ally = [p['wxy'][1] for f in fps.values() for p in f['pads']]
@@ -55,6 +57,16 @@ def main(after_p, repair_p, out):
             a, b = px(*f['pads'][0]['wxy'])
             dr.ellipse([a - 7, b - 7, a + 7, b + 7], outline=(0, 70, 220), width=3)
             dr.text((a + 9, b - 9), f"{r} jack {x['jack_distance_mm']:.1f}", fill=(0, 70, 220), font=font)
+        if 'remaining' in rp:
+            dr.text((10, 8), f"{rp['board']} {name}: DS-281 hand rule; green moved, red remaining strays over 10 mm to owner pad "
+                             f"({sum(1 for s in rp['strays'] if (s['face'] == 'rear') == back)} on this face)", fill=(0, 0, 0), font=font)
+            panels.append(im)
+            continue
+        if 'jack_side' not in rp:   # DS-279 record: its original title
+            dr.text((10, 8), f"{rp['board']} {name}: DS-279 stray repair; green moved, red remaining strays to owner pad "
+                             f"({sum(1 for s in rp['strays'] if (s['face'] == 'rear') == back)} on this face)", fill=(0, 0, 0), font=font)
+            panels.append(im)
+            continue
         dr.text((10, 8), f"{rp['board']} {name}: {rp.get('decision', 'DS-279')} stray repair; green moved, red {'unanchored' if jack or 'jack_side' in rp else 'remaining'} strays to owner pad, blue jack-side "
                          f"({sum(1 for s in rp['strays'] if (s['face'] == 'rear') == back)} on this face)", fill=(0, 0, 0), font=font)
         panels.append(im)

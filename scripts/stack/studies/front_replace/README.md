@@ -533,6 +533,115 @@ Each part is listed with its owner and distance in the record (`census_over_10mm
   | DS-277 | 160 |
   | DS-279 | 88 |
 
+## DS-281 hand rule: JL and JR are both candidates; 35 strays remain over 10 mm, none over 40 mm
+
+`run_281.sh` (same `FR_RUN` switch) runs `hand_281.py` on copies of the DS-280 placements. The hand rule is applied
+once to each of the 35 DS-280 unanchored parts, farthest first. Each part takes the free pose nearest its owner pad, at
+any distance, on either face its height class allows, and moves only when that pose is at least 2.0 mm nearer. Nothing
+else moves, and no IC moves. The copies are then applied, checked and measured as in DS-280. `census_281.py` measures
+the census without a placement run.
+
+- Record: `result-ds281.json` (`result281.py`).
+- Pictures:
+  - `pictures/{JL,JR}-strays-ds281.png`: moved parts in green; remaining strays in red, each with a line to its owner pad.
+  - `pictures/{JL,JR}-{rear,front}-ds281.png`: KiCad renders.
+
+| Item | JL | JR |
+| --- | --- | --- |
+| Hand-rule parts / moved | 29 / 8 | 6 / 5 |
+| Remaining strays over 10 mm (no limit) / over 40 mm | 29 / 0 (max 32.1 mm) | 6 / 0 (max 31.8 mm) |
+| Placement: unplaced, overlaps (box / DRC), parity, count | 0, 0 / 0, 0, unchanged | 0, 0 / 0, 0, unchanged |
+| Fixed inputs; links on the board | unchanged, 0 hits; 10 of 10 clear | unchanged, 0 hits; 7 of 7 clear |
+| M1 missed (limit 4) / by via | 1 (U2219/C2251) / 3 | 1 (U5203/C5223) / 4 |
+| M2 (DS-280) | 39 / 131 = 29.8 % (39) | 59 / 156 = 37.8 % (59) |
+| Ratsnest, signals (DS-280) | 23,053.3 mm (23,252.1) | 23,367.2 mm (23,394.4) |
+| Verdict | candidate | candidate |
+
+**All 62 links: 7 fail, all net-only**, the same links as in DS-277 to DS-280.
+
+**Moves (distance before to after, face):**
+
+- JL: RB2313 74.0 to 11.0 (rear to front), D3401 49.7 to 15.2 (rear to front), D3415 45.7 to 15.3 (front to rear),
+  D8131 42.3 to 24.5 (rear to front), RB2113 32.6 to 16.1 (rear to front), D3408 23.1 to 20.2 (rear to front),
+  D3302 18.5 to 13.3 (rear), D8225 16.6 to 13.0 mm (front).
+- JR: R7328 46.1 to 27.0 (rear), D7401 34.1 to 31.8 (rear to front), D5201 30.6 to 10.8 (rear to front),
+  RB4412 24.0 to 14.7 (front), R7527 13.9 to 10.6 mm (rear).
+- RB2313 and RB2113 are class D (RC1210, height ASSUMED) and now sit on the front, so each carries the front adoption
+  gate recorded in `heights.json`.
+- No part reached 10 mm. The other 21 JL parts and R7428 on JR had no free pose at least 2.0 mm nearer.
+
+**Remaining strays, farthest first.** None is over 40 mm.
+
+- JL: D2327 32.1, D8117 30.4, RB2308 28.9, D2332 26.4, D8127 25.5, D8131 24.5, RB2310 23.9, D8133 21.3, D2340 21.2,
+  D2304 21.0, D8129 20.8, D2233 20.7, D3408 20.2, D2303 20.1, D2325 19.9, D8226 17.1, D3410 16.4, RB2113 16.1, D3402 16.0,
+  D3415 15.3, D2342 15.3, D3401 15.2, D2335 15.1, D8123 13.5, D3302 13.3, D8225 13.0, D8236 11.2, RB2313 11.0,
+  DO1503 10.2 mm.
+- JR: D7401 31.8, R7328 27.0, R7428 21.4, RB4412 14.7, D5201 10.8, R7527 10.6 mm.
+
+Each is named with its owner in the record (`remaining_named`). Distances re-measured on the oracle extract agree
+with the model within 0.0005 mm.
+
+### The census finds today's boards looser than the candidates in ICs and other parts
+
+The census lists parts over 10 mm from their owner pad and not within 10 mm of a jack pin on their net. Today's boards
+are the DS-270 baseline extracts; their pads are identical to the DS-277 `extract.json`. The owners are the DS-280
+owners on both boards. Counts are given as total (rear / front), with the median and maximum distance in mm.
+
+| Board, class | Today | Candidate |
+| --- | --- | --- |
+| JL, all | 551 (365 / 186) | 283 (165 / 118) |
+| JL, ICs | 81 (49 / 32), median 20.6, max 62.0 | 35 (27 / 8), median 17.0, max 40.3 |
+| JL, owner net over 4 pads | 18 (8 / 10), median 21.9, max 50.5 | 18 (7 / 11), median 20.5, max 54.5 |
+| JL, other parts | 452 (308 / 144), median 24.2, max 74.2 | 230 (131 / 99), median 19.2, max 74.2 |
+| JR, all | 501 (308 / 193) | 293 (180 / 113) |
+| JR, ICs | 71 (43 / 28), median 18.8, max 63.1 | 45 (34 / 11), median 14.4, max 57.7 |
+| JR, owner net over 4 pads | 7 (3 / 4), median 50.4, max 65.3 | 0 |
+| JR, other parts | 423 (262 / 161), median 23.5, max 66.4 | 248 (146 / 102), median 19.4, max 68.4 |
+
+Medians and maxima by face for each class are in the record (`census`).
+
+The DS-280 owners were picked as the nearest part on the DS-277 placement, which favours the candidates. The census was
+therefore run again with owners chosen by the same rules on each placement. The pattern does not change:
+
+| Board | Today: total (ICs / net over 4 pads / other) | Candidate: total (ICs / net over 4 pads / other) |
+| --- | --- | --- |
+| JL | 513 (56 / 14 / 443), other median 23.8 | 278 (30 / 18 / 230), other median 19.2 |
+| JR | 472 (58 / 7 / 407), other median 23.1 | 292 (44 / 0 / 248), other median 19.4 |
+
+In the third class, today's boards have 1.6 to 2.0 times as many parts over 10 mm as the candidates, with medians
+3.7 to 5.0 mm larger. The fan-out class is small and mixed: with owners picked on each placement, JL has 18
+candidate parts against 14 today. On the same placements, M2 today is 1 of 131 on JL and 4 of 156 on JR. This measure
+therefore does not show the candidates looser than today.
+
+### Terms are this study's reading of DS-281, stated for review
+
+- **Nearest.** "Nearest" is the distance from a pad on the owner net to the nearest owner pad on that net. The
+  search widens in 5 mm rings. On a tie between faces, the part's own face wins.
+- **Keeping M1 and M2.** A move must keep every M1 pair and M2 pad the part already met. A run without this check
+  gives the same moves on both boards, so the check does not bind.
+- **Order.** Parts are taken farthest first, by their DS-280 distance.
+- **Remaining strays.** These are the hand-rule parts still over 10 mm from the owner pad and not jack-side. No other
+  part moved.
+- **Net size.** "Owner net over four pads" counts every pad on that net on the board, including fixed parts and
+  jacks. ICs form their own class whatever their net.
+
+## DS-281 runs are byte-identical
+
+- The two DS-281 runs match on all 98 files (`run281` and `run281-b`, both run at the same path).
+- Once at the end, these runs were re-run and match their earlier folders:
+
+  | Run | Files matched |
+  | --- | --- |
+  | 2e | 90 |
+  | 2g | 97 |
+  | 2h | 97 |
+  | DS-269 | 73 |
+  | DS-270 | 165 |
+  | DS-277 | 160 |
+  | DS-279 | 88 |
+  | DS-280 | 90 |
+- The current stray-picture script still draws the committed DS-279 and DS-280 stray pictures byte for byte.
+
 ## NOT RUN
 
 - Routing of the DS-277 candidate copies: all tracks and vias were removed. Unconnected items and copper checks are not results.
