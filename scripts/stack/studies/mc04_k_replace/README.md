@@ -104,3 +104,31 @@ Each front board's links must carry the nets that appear on both that board and 
 - **Spares:** the P-K-P-L08 positions 26, 27, 29 and 30 become labelled spares for O2/O4 `SUB_SEL_A/B`.
 - **No STOP:** every crossing net found a free position on its own board's links.
 - **Remaining:** P-K-P-L07, L08 and L13.01.01.01 keep the DS-78 outer-position preference miss they already had in `link-gate.json`. The JL-P pass-through still needs nets on K, which belongs to the FH12 source task.
+
+## DS-250 study: the turned PD20 frees 1229 mm² of K, but none of the four legs can screw to JL
+
+`pd20_rotate_study.py` (system python3, from the repository root; `--check` compares) writes
+[`pd20-rotate-study.json`](pd20-rotate-study.json) and [`pictures/pd20-rotate-study.png`](pictures/pd20-rotate-study.png).
+It reads zudo-pd only through `git show` at main `b74a6292` and branch `claude/project-thread-gmj204` at `2920bb1f`
+(B20 and Board P r3 are identical at both). It is a report: K is not re-placed, and the DS-248 step 4 re-sites stay held.
+The figures are courtyard level on unvalidated drafts. Physical fit is NOT RUN.
+
+- **Envelope and cut-out.** The turn is a proper quarter turn: panel x = 1 + 85 − B20 y, panel y = −1.5 + B20 x.
+  - B20 covers x 1–96, y −1.5–108.5. With the receptacle at the y-min wall (−2), the envelope is 95 × 110.5.
+  - The receptacle spans panel x 56.0–65.0.
+  - The K cut-out becomes x 4–98, y 8–110.5. Against run 2, K gains x 98–116, y 8–105 (1746 mm²) and loses x 4–98, y 105–110.5 (517 mm²).
+- **Depth.** With a 1.0 mm pad compressed 20 %:
+  - The planes are: plate face −39.2, B20 rear −35.0, B20 front −33.4 (1.2 mm behind K's rear), and P r3 −22.3 to −20.7.
+  - P's tallest back part reaches −19.4, which is 7.8 mm from JL's rear. The same holds for J6/J7 at 14.0 mm, or 7.6 mm at the drawing maximum.
+  - The H4–H7 button heads reach −41.35 (−41.52 with tolerances), which is past the case rear. That is a conflict.
+  - Legs from the B20 front to the JL rear are 21.8 mm.
+- **Screws on JL.** No corner has a clear spot within the 7 mm short offset:
+  - H5 and H7 lie 21 mm above JL's top edge.
+  - H4 lies under the JL-K-JL-L03 site.
+  - H6's head would overhang JL's x = 4 edge, and its surroundings are full.
+  - The panel-standoff fallbacks are 31.4 mm long, from the panel rear at −2 to the B20 front, at the four hole axes.
+- **Displacement.** The new cut-out takes:
+  - the K connector of JL-K-JL-L04 and the slots of L04 and L07;
+  - K-SUP-1;
+  - 19 K parts in the lost strip.
+  The JL-K-JL-L03 re-site is no longer needed for K: its record K site clears the new cut-out.
