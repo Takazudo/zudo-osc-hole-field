@@ -251,10 +251,88 @@ room.
 
 The two DS-276 runs match on all 23 files (`run276` and `run276-b`).
 
+## DS-277 rounds: JL and JR place every part with no overlap, but both miss the spill limit (JL 77, JR 47; limit 10)
+
+`run_277.sh` (same `FR_RUN` switch) runs `plan_277.py` (seats, bypass, JL F2 remedies, patches), `place_277.py`
+(Revision 4 order inside the patches), `boost_277.py` (quota factors for the next plan round), `select_277.py`,
+`apply_277.py` (oracle; routing removed), native DRC with parity, `measure_277.py` (acceptance table) and the link
+checks. The record is `result-ds277.json` (`result277.py`). Pictures: `pictures/{JL,JR}-plan-ds277.png` (best round's
+patches) and `pictures/{JL,JR}-{rear,front}-ds277.png` (the candidate copies). Unvalidated drafts; routing NOT RUN.
+
+**Neither board is a candidate.** Each board's best round is recorded with the miss, for the design authority.
+
+| Item | JL (best: round 3) | JR (best: round 2) |
+| --- | --- | --- |
+| Placement: unplaced, overlaps (box / DRC), parity, count | 0, 0 / 0, 0, 1,081 unchanged | 0, 0 / 0, 0, 1,027 unchanged |
+| Fixed inputs: hashes, fixed parts moved, reserve or zone hits | unchanged, 0, 0 | unchanged, 0, 0 |
+| Links on the board | 10 of 10 clear | 7 of 7 clear |
+| M1 same face / by via / missed (limit 4) | 204 / 3 / 1 | 189 / 4 / 1 |
+| M2 (today) | 38 / 131 = 29.0 % (1): compromise, under 40 % | 58 / 156 = 37.2 % (4): compromise, under 40 % |
+| M3, movable (today) | 13 / 55 = 23.6 % (23.6 %) | 8 / 43 = 18.6 % (9.3 %) |
+| Fill rear / front (limit 0.95) | 0.556 / 0.361 | 0.715 / 0.486 |
+| Same-face spills (limit 10) | **77** (rear 51, front 26): miss | **47** (rear 31, front 16): miss |
+| Ratsnest, signals | 24,596.5 mm (-0.7 %) | 24,166.1 mm (+0.4 %) |
+| STOP list | none | none |
+
+**All 62 links: 7 fail, all net-only**, within the limit of 7. They are P-K-P-L01.01.02, P-K-P-L01.02.01,
+P-K-P-L03.01, P-K-P-L08, JL-P-K-JL-L01, JL-P-K-P-L01.01.01.01 and JL-P-K-P-L01.01.01.02. Inputs are K run 2h, P from DS-270 and the DS-270 re-site record.
+
+**M1 by via.** These are opposite-face poses under the IC, with the rail pad centre within 2.0 mm in plan:
+
+- JL: U2217 / C2247 (0.92 mm), U2217 / C2248 (0.73 mm), U5113 / C5142 (0.03 mm).
+- JR: U4647 / C4675 (0.78 mm), U6105 / C6117 and C6118 (0.03 mm), U7302 / C7309 (0.09 mm).
+- All of them go to the front, and each has a front-allowed height class.
+
+**M1 carried misses.** Each has no clear pose on either face:
+
+- JL: U2219 / C2251.
+- JR: U5203 / C5223.
+
+**Kept ICs moved for their own bypass check.**
+
+- JL: U110, U3304.
+- JR: U4603, U5204, U7203, U7308, U7309, U7407.
+
+**JL F2 rear.**
+
+- Round 1: F2 rear was 0.723 after step 7.
+  - (i): H1, M5A, O5 and X1 released 15 mm² in total, down to 1.05.
+  - (ii): unclaimed cells within 40 mm added 216 mm², bringing F2 to 1.052.
+  - (iii) was not needed.
+- Round 3 (best round): the boosted quota is 1.54. (ii) reached 0.860, so (iii) moved 23 loose parts to the F2 front area: RB2206, RB2207, RB2210, RB2212, D2201 to D2204, D2227, D2230, D2232, D2235, D2237, D2240, D2242, R2205 to R2208, R2211, R2212, R2215 and R2216.
+  - Their height classes are B, C or D. All are front-allowed, and the D and unregistered-C parts carry the adoption gate.
+  - F2 rear then reached 1.628, and F2 front 1.775.
+
+**Named compromises below 1.00 × need.**
+
+- JR round 1: A06 front at 0.997. DS-277 (2) names only JL F2.
+- JL round 3: F3 rear at 0.894, O5 rear at 0.886, X2 rear at 0.808 and F3 front at 0.989.
+- JR round 2: none below 1.00.
+
+**Why spills remain.** Round 1 patches stop at 1.05 × need, and need is already courtyard × 1.05, so a patch has about
+10 % slack. The greedy placer fills only about 60 % of the parts inside their patches, which leaves JL with 211 spills and JR with 186.
+
+Rounds 2 and 3 raise the quota of each function that spilled. Patch fill grows from 0.63 to 0.79 (JL rear) and from 0.78 to 0.97 (JR rear). Spills fall to 77 and 47, but round 3 gains almost nothing, because the patches meet their neighbours and the link-zone bars.
+
+### Terms are this study's reading of DS-277 and the brief, stated for review
+
+- A **plan round** is a full re-plan and placement. Rounds 2 and 3 raise a function's stop quota by 2.0 × (spilled or unplaced courtyard area × 1.05) / need. The best round has the fewest unplaced parts, then the fewest spills, then is the earlier round.
+- Within a round, the placer makes three passes:
+  1. inside the patch;
+  2. own, unclaimed or unusable cells within 10 mm of the patch;
+  3. anywhere on the face.
+- A part placed in pass 2 or 3 outside its patch is a spill.
+- Revision 4 order ties go to the larger courtyard, then to the reference.
+- The remedies apply to JL F2 rear only. (iii) moves loose parts until the rear reaches its quota.
+- Placed courtyards keep 0.02 mm from each other, and 0.005 mm from plan obstacles, because the link check reads the board file's rounding.
+
+## DS-277 runs are byte-identical
+
+- The two DS-277 runs match on all 160 files (`run277` and `run277-b`, both run at the same path).
+- Once at the end, runs 2e, 2g and 2h, DS-269 and DS-270 were re-run. They match their earlier folders on 90, 97, 97, 73 and 165 files.
+
 ## NOT RUN
 
-- Placer rounds: DS-274 and DS-275 stopped, and the DS-276 gate fails (step 9 STOP). Round 1 is not started. The link check on all 62 links and M3 on a candidate wait for a candidate.
-- Earlier-run reproduction after DS-274 to DS-276 (runs 2e, 2g, 2h, DS-269, DS-270): not repeated. The brief places it at the end of
-  the placer rounds, and no shared code has changed since the DS-271 check, which reproduced all five.
-- DRC and link checks on a candidate: no candidate exists yet.
+- Routing of the DS-277 candidate copies: all tracks and vias were removed. Unconnected items and copper checks are not results.
+- Hand placement: not needed, because no IC is unplaced.
 - Physical part heights: class D and flagged class C heights are not measured.

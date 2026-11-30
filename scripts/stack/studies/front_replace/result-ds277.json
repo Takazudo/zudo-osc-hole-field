@@ -1,0 +1,2415 @@
+{
+ "brief": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-front-replace-brief-20261130.md",
+ "revision": 3,
+ "decision": "DS-277",
+ "status": "unvalidated draft placement on board copies; routing NOT RUN; physical fit NOT RUN; nothing adopted",
+ "inputs": [
+  {
+   "path": "design/grid/placements.lock.json",
+   "sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
+  },
+  {
+   "path": "design/stack/geometry/links/link-gate.json",
+   "sha256": "793b7f1962a1c14855b11a36cba57f7544f20ac7c889b3d2e3135ab96be54c9d"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_k_replace/link-resite-run2e.json",
+   "sha256": "1bdd7248387c2bc2a4a424bb2ddad0e0b17fbe54b44e3b7b187a16d052269519"
+  },
+  {
+   "path": ".circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb",
+   "sha256": "c12c16161c26b7686b1bbc8baa32d5262c3a9cdd795ce68ebf8bf7b015e3f21f"
+  },
+  {
+   "path": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-front-replace-brief-20261130.md",
+   "sha256": "df32b94daa57fa08f854e3ceafe31a486c56f1a8b8db178ad41012a4ef805e13"
+  },
+  {
+   "path": "design/partition/partition.json",
+   "sha256": "09a5ae28137297458a9c36a306673b457abd4e80e4952f32914323513dc732d4"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_c3_latch_heights/evidence.json",
+   "sha256": "bb07885dc08e3693d7f3853a90bb9967b27fded93dc446fca63da15d8487e285"
+  },
+  {
+   "path": "design/reports/io-partition.json",
+   "sha256": "235277959121d8599cbe1b6c6ae65ed4cd3fd3813cf2a8db05d2951ce5b633ce"
+  },
+  {
+   "path": "boards/osc-jack-left/osc-jack-left.kicad_pcb",
+   "sha256": "35a4b3430dabbd93d83b00e200757c66e878f47f067142d12fdae2d9c5403a10"
+  },
+  {
+   "path": "boards/osc-jack-left/osc-jack-left.kicad_sch",
+   "sha256": "2f6607daf2167115f00d97a6fbe353d3290ec2c367f12dab754fdc81b51a4218"
+  },
+  {
+   "path": "boards/osc-jack-right/osc-jack-right.kicad_pcb",
+   "sha256": "c235cf4f6aa7c13bf1a12e839e0b3cd049b63f1453a6a06981a2a14e4f3cfad7"
+  },
+  {
+   "path": "boards/osc-jack-right/osc-jack-right.kicad_sch",
+   "sha256": "eb5d78b8783d9479d47596a4c5534df4f5c2a20ee388590e14b31a2134f83c73"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_k_replace/extract_k.py",
+   "sha256": "32a2d79021c2916a2247ca4713a885ccaaed5eeafc0a8e287848a4a9a9ca3d70"
+  },
+  {
+   "path": "scripts/stack/studies/front_evict/extract_rule_areas.py",
+   "sha256": "b53d79926e90ea49aac2a4cc2a55e116b1353b7763775eafc48bb640926d3bd8"
+  },
+  {
+   "path": "scripts/stack/studies/front_evict/fe_common.py",
+   "sha256": "47e447e4fd1454391e3dc00849452af648f292537b23b3f9aa0acfa99692678d"
+  },
+  {
+   "path": "scripts/stack/studies/front_evict/metrics_front.py",
+   "sha256": "14e43fdd78649cd580199114e3b94eccf0837776a96d6dc902d46f5d4e49df04"
+  },
+  {
+   "path": ".claude/skills/component-adi-adg5412fbruz/manifest.json",
+   "sha256": "0ccedc5d9c83785d3749feaa945413b0942d71fe08bb0a5ddebf3a2fcde61fae"
+  },
+  {
+   "path": ".claude/skills/component-adi-adg5412fbruz/facts.json",
+   "sha256": "35a75426a2b8d1ae7c56529b436af236be71dc35dec511c1332222f0eb14ae17"
+  },
+  {
+   "path": ".claude/skills/component-alfa-rpar-as3340d/manifest.json",
+   "sha256": "8d6a74f196deb71ed4ce6530ac573773466cc9086971b27650c329e299b6f85b"
+  },
+  {
+   "path": ".claude/skills/component-alfa-rpar-as3340d/facts.json",
+   "sha256": "654460d51a45c06fe514e75b28f521992c96d831f9c76c8c0cbc4eb1e767f74d"
+  },
+  {
+   "path": ".claude/skills/component-alps-alpine-srbv160803/manifest.json",
+   "sha256": "75e5b4b035540b940a88ca968fc35dbf22a524da6dda205fd4a387a48693ea52"
+  },
+  {
+   "path": ".claude/skills/component-alps-alpine-srbv160803/facts.json",
+   "sha256": "08a750da99ebc2d006da3589b69432165f29d123035eebea0245ec70d777fc2e"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b103/manifest.json",
+   "sha256": "4b63ccd8db02ade8b9ece6801e6816dd6a9e6789567d864263095bacaf366f0a"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b103/facts.json",
+   "sha256": "a1f22ca8fbb945fbe577b5eca0cfc841c22148418d5add86c87adcca675a0ee2"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b104/manifest.json",
+   "sha256": "aab6945d968b3c4eb587c1761cd5d8051d5e3efe36765f465c99415bb6130d45"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b104/facts.json",
+   "sha256": "71dc9b31a57a4a66db49aa1465b842616e763063ffb652e2f45b4ce5dd8f0e0d"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b504/manifest.json",
+   "sha256": "ee7547ca5ea4ddfc759250fe2f677cb81413f9ac75912128073b2b994063418e"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b504/facts.json",
+   "sha256": "bb2f52ccbfefd38a219107a07ef21b897adf9f99c2882dd0ecbc7ae511340229"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-203e/manifest.json",
+   "sha256": "871f718e04026e48341baf501dfe57820f13800ccf6348a876f432dee615c57b"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-203e/facts.json",
+   "sha256": "fa476b906610419e2c68779c13d5bf0cb4c20d762ae50efcb8db6d27a278f835"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-503e/manifest.json",
+   "sha256": "3b4a051f967daf7d83e2376b2170f1f2c8df4cf22fe107a7ee314222d3a48226"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-503e/facts.json",
+   "sha256": "4055d756e448e93c63976782ac13a976e48636efb1fb46819d10d5816c45418b"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-504e/manifest.json",
+   "sha256": "a2b68984cf2cbbb0779ced16404fa6ae89fcfb82123432311454ef0a6a98b846"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-504e/facts.json",
+   "sha256": "fdd49be4dc537b395500fb0eb2a64b0d6c44485fcdcbd184dd8acd5eae694a77"
+  },
+  {
+   "path": ".claude/skills/component-dailywell-2ms1t1b1m2qes-5/manifest.json",
+   "sha256": "151b5f56934f83040ddd3cab3c61537190c7ae6a428a3bc6551ed74dd0180e56"
+  },
+  {
+   "path": ".claude/skills/component-dailywell-2ms1t1b1m2qes-5/facts.json",
+   "sha256": "171dbba80cb943004ec16e55d5f4788f0e50cc6097216dd17031ba077674307f"
+  },
+  {
+   "path": ".claude/skills/component-dailywell-2ms3t1b1m2qes/manifest.json",
+   "sha256": "4611cae5fd59485bfd470792b1e78b2938efc220b5fd5be02732f162956be488"
+  },
+  {
+   "path": ".claude/skills/component-dailywell-2ms3t1b1m2qes/facts.json",
+   "sha256": "234ee9c8bb8266d86372e071b4287659fa5326a99ec853b985651e5ec61c7328"
+  },
+  {
+   "path": ".claude/skills/component-dealon-dw254p-2x8-l0/manifest.json",
+   "sha256": "673fb19a552a6cd117eb25e496c086754d3a01de18b66d8cbe7800b68fc14bbc"
+  },
+  {
+   "path": ".claude/skills/component-dealon-dw254p-2x8-l0/facts.json",
+   "sha256": "747feb6e514b633829e919dd4c39eff440f5fa0efac8558257db9cc87c374397"
+  },
+  {
+   "path": ".claude/skills/component-electric-druid-noise2/manifest.json",
+   "sha256": "f3b36fb0c8716299599eeeccc654b7d783d61f2fffec635880785df7f986659c"
+  },
+  {
+   "path": ".claude/skills/component-electric-druid-noise2/facts.json",
+   "sha256": "105f5fab4bc24afc04bcbfab1ea34f008f5e76a6a0bb22433836898ef0381c76"
+  },
+  {
+   "path": ".claude/skills/component-hirose-fh12-0-5sh/manifest.json",
+   "sha256": "bbb1bf1f66b9541d8ebd820107964bd6a43a0ebcecf384b577880d64b666c231"
+  },
+  {
+   "path": ".claude/skills/component-hirose-fh12-0-5sh/facts.json",
+   "sha256": "a847fdd4ee08bcb0ba4f908b27dc902d674bc45ac8e34a0ab2f6d53199f762aa"
+  },
+  {
+   "path": ".claude/skills/component-jst-gh/manifest.json",
+   "sha256": "154cdbf3eeadccf6353bec6bcb175426143b15a35f7e9fdd51fbe8975b7c7cf8"
+  },
+  {
+   "path": ".claude/skills/component-jst-gh/facts.json",
+   "sha256": "263d2362d430a327b8d7b088bef2f9d9c673e8dd729bbab8b262229081be2341"
+  },
+  {
+   "path": ".claude/skills/component-kemet-c0603c100j5gactu/manifest.json",
+   "sha256": "cc1775f4e3596d3f9feacd4fde410f63b10d0bec854b1718761d1d0afa5d4bee"
+  },
+  {
+   "path": ".claude/skills/component-kemet-c0603c100j5gactu/facts.json",
+   "sha256": "19acf1c85ab795675a507f8a4269e870629a91fd1b166a60f22ed61462d56c5e"
+  },
+  {
+   "path": ".claude/skills/component-kingbright-apg1005sec-e-t/manifest.json",
+   "sha256": "30becbe15c4a2b001c68e58189cce060f2c9c0a902e7fb85a37b4d5a8d5c1c4a"
+  },
+  {
+   "path": ".claude/skills/component-kingbright-apg1005sec-e-t/facts.json",
+   "sha256": "26364c895b3c5662dc059c5f22f66437b0ec518834e372edd6cb2b238b450f9e"
+  },
+  {
+   "path": ".claude/skills/component-kingbright-aphhs1005qwf-d/manifest.json",
+   "sha256": "a51deb5769c14f326ddf0f3d94e23ebff3d34f1215cfea6593d66cdf7e13b151"
+  },
+  {
+   "path": ".claude/skills/component-kingbright-aphhs1005qwf-d/facts.json",
+   "sha256": "02d9e23c47dd99cfdf1c680b0162f8e49fe590d70af464cf019d72f935c779b7"
+  },
+  {
+   "path": ".claude/skills/component-monitor-permit-candidates/manifest.json",
+   "sha256": "54d3975f122a32336ebd1c962422d64191207d470667f6092725799c267ab5ae"
+  },
+  {
+   "path": ".claude/skills/component-monitor-permit-candidates/facts.json",
+   "sha256": "af30bd0c71d2f5b1572657fe4b3e842e8f27f70e953c51796ca7c1eede16dca5"
+  },
+  {
+   "path": ".claude/skills/component-murata-grm1885c1h103ja01d/manifest.json",
+   "sha256": "932178a6b8a287288bfd12f7ede56c557aa3eff48f62e876fcab314521ebf67f"
+  },
+  {
+   "path": ".claude/skills/component-murata-grm1885c1h103ja01d/facts.json",
+   "sha256": "0da2c2b9ac8070f67c0add27d6ea0f3723dc57ae19faf2d9f02b02d0487adc5c"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-2n7002-215/manifest.json",
+   "sha256": "1cb5e364a1383c51c2535521014c19582f5b0d7b54bcecbef282e8077fcbeee8"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-2n7002-215/facts.json",
+   "sha256": "f28faffb4093166644c9514fb601971797466541c9c7253b6c8514ff207ba809"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bas16gw-qx/manifest.json",
+   "sha256": "d52182e3cb91bb8864680e0fdb1c92ebe4ad7706880a8f57b60d49eaf9a70dbb"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bas16gw-qx/facts.json",
+   "sha256": "cae2be4a0392e1ce4311fce90492df24afe39c13dfd017b1df844b56ea567727"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bat54s-215/manifest.json",
+   "sha256": "52d6680c49a2bc2c594e0d6bab37a18eee0d10c2092ce98d7e10617b001d6c4a"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bat54s-215/facts.json",
+   "sha256": "6f7cdedd179a22c633d3fa7594b0353b0f8001ca8f2e18891202a6fbcb6ce258"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bav199-215/manifest.json",
+   "sha256": "3fa3d84df2bad78cff3ec8564ced80919a25b16916bd63b9077651e0a6ee73e7"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bav199-215/facts.json",
+   "sha256": "97f0ebf63c9ba7f151b7827f6599eb11baccd8b2156601358ed90c866ff9750d"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bcm847bs-115/manifest.json",
+   "sha256": "3a74bfecc563a59fd890bdd22fc9d1021741e0b4fc4705ac68eba57ee27b4a18"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bcm847bs-115/facts.json",
+   "sha256": "68473c134f8e37d3f5171f2acce97b1e16479ded0801551e2ccb53843465431c"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-mmbt3904-215/manifest.json",
+   "sha256": "079f8e3dc0482039938a1bc56680a8b1252b1ead1c45f626684af7ac1cd62a41"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-mmbt3904-215/facts.json",
+   "sha256": "d5e43dbdf5cb4367fa2ab1385b8e44d092590fbbd2ba764e3b71d1e16c8efbbd"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-mmbt3906-215/manifest.json",
+   "sha256": "91c0e8f49ea3ef8a6602f38b30dd096f6582eafeb8e49ce8264151258882121b"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-mmbt3906-215/facts.json",
+   "sha256": "1df1d101a0031b8820c9d022c46124e96e47f9d26f662c030c4da1048f9fc880"
+  },
+  {
+   "path": ".claude/skills/component-omron-b3f-1020/manifest.json",
+   "sha256": "7bce41c014414d5d742f8dec933f4006d9c65e8d3638ac26c09c69dbffc9327c"
+  },
+  {
+   "path": ".claude/skills/component-omron-b3f-1020/facts.json",
+   "sha256": "d438e19feb920ceeb275dfdb89ab0bdc5830746f770e24867acfe9bb2226707e"
+  },
+  {
+   "path": ".claude/skills/component-passives-family/manifest.json",
+   "sha256": "2e585a61339efae18f5d6da3629a851f3e0c36ee8ed50e0f397df579f51dda36"
+  },
+  {
+   "path": ".claude/skills/component-passives-family/facts.json",
+   "sha256": "9357be5ca35fbbcbaa3453ba5680ce54fd1de32b1611f3cf0fc4e3c6d8d9042b"
+  },
+  {
+   "path": ".claude/skills/component-precision-feedback-passives/manifest.json",
+   "sha256": "da0c302601f47076187fa6fbf49fb616b3b04e810f13a262ce37d2e1c2a173a2"
+  },
+  {
+   "path": ".claude/skills/component-precision-feedback-passives/facts.json",
+   "sha256": "47441da79d25abea5edc8d19c05d38538f0be20c70937dfc549e4e73ed7581c8"
+  },
+  {
+   "path": ".claude/skills/component-qingpu-wqp518ma/manifest.json",
+   "sha256": "91bcd02b10e88a2e16ca45310eeb66ba8f2f72ad0f1460c95eb37bb8ce47ed14"
+  },
+  {
+   "path": ".claude/skills/component-qingpu-wqp518ma/facts.json",
+   "sha256": "81d574c8814f6ffa06a5a343884949125250ec355714e78a11dd63da11d9a258"
+  },
+  {
+   "path": ".claude/skills/component-samsung-cl10a105kb8nnnc/manifest.json",
+   "sha256": "dde784ec44abfc8695d7c209661af44402d016e66617f6f656b75b7c500a3f6f"
+  },
+  {
+   "path": ".claude/skills/component-samsung-cl10a105kb8nnnc/facts.json",
+   "sha256": "60907b112dc92b5f870ca1f4032c61b0a41793afcd0dbeddefa9cc0ebb5953c5"
+  },
+  {
+   "path": ".claude/skills/component-ti-cd74hc221m96/manifest.json",
+   "sha256": "adbc40b6e1e5b45e28405e98b6a5c1fad166de20615267b3bece33338f38f5d8"
+  },
+  {
+   "path": ".claude/skills/component-ti-cd74hc221m96/facts.json",
+   "sha256": "48d4d22efc470ea09b07768b845e0d947ead96225839d1e1344f20fa1689db84"
+  },
+  {
+   "path": ".claude/skills/component-ti-lf398m-nopb/manifest.json",
+   "sha256": "bc07b2872cc877568a454401c95029106bbe2c2a3edffdfa327024ebffcd9761"
+  },
+  {
+   "path": ".claude/skills/component-ti-lf398m-nopb/facts.json",
+   "sha256": "323a172c2fd8d13c907d4e5c94c11d1210a19743bb434e2687a4bd208c734fd8"
+  },
+  {
+   "path": ".claude/skills/component-ti-lm13700m-nopb/manifest.json",
+   "sha256": "5ffba7f745d2e2a3fa993c039ad819c03ff315eba8f1d2615af34325ba3be870"
+  },
+  {
+   "path": ".claude/skills/component-ti-lm13700m-nopb/facts.json",
+   "sha256": "b0cfa139ade3af622746599af20269c8af9c4a8c0b0673a1298c1e9750b9da89"
+  },
+  {
+   "path": ".claude/skills/component-ti-lm393bidr/manifest.json",
+   "sha256": "4b562987d1dc3cb35b9aa783179199591cec16805f45cddecc576d87f44779b4"
+  },
+  {
+   "path": ".claude/skills/component-ti-lm393bidr/facts.json",
+   "sha256": "423cf813be582053cc471bb8d78e67878e2d77dfb7a3af21aacbbfbcea433441"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4196idr/manifest.json",
+   "sha256": "6f0c42228eb614b8c6873a26fc9f242db58405c6e24fe661c73f4b3abd65bb80"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4196idr/facts.json",
+   "sha256": "7f297989aafdfec304c75583c41ecf33d2ad1e213add11d86ea7e5ab19a77ba5"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4197idr/manifest.json",
+   "sha256": "b4314a6f096e78240bf3e5e41518bcd4c9636a542620c9db87bda691a2ad9eba"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4197idr/facts.json",
+   "sha256": "68109955d3cb8a64b0b594e1606498004eba1e92cc29d0fe00325e1dbcde6898"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4197ipwr/manifest.json",
+   "sha256": "1305408e36d2a17d844a3b5e91ddf209e6fa156cfc8726184f580948f4e40879"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4197ipwr/facts.json",
+   "sha256": "9d845f8f6fea78f93dd4b4b95b22f9e5405b218d8186017d650a64329649daf2"
+  },
+  {
+   "path": ".claude/skills/component-ti-ref5050aidr/manifest.json",
+   "sha256": "5811f100018fec5dce9225836cecd59f6c9c3ed2bbd2ff0e7b013af5ccec3231"
+  },
+  {
+   "path": ".claude/skills/component-ti-ref5050aidr/facts.json",
+   "sha256": "e4177af46e9fb78f8df140ddcb063da8e092684e4a6325700a4e0116d0b07a71"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc00dr/manifest.json",
+   "sha256": "ebc5fb3fb0724ef225c7bd019ba6f84ef8ae32483ed4ea251950bfea9d2b4ee2"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc00dr/facts.json",
+   "sha256": "f6d0efa68b3a292885e83377332f38f0e3186454be7179ad0ae853176ee33416"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc14dr/manifest.json",
+   "sha256": "b55946a6c63c0cfdbccdf6d4dda0bc54397206314737dda6edcbd62e7a35cf53"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc14dr/facts.json",
+   "sha256": "3da792fb724c4c6d9028710e57a072e0932013d748259fe47b6d92cfcfa34077"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc74dr/manifest.json",
+   "sha256": "46b83d4af4cca88641303d9e8d5464782e31daf961e946fe30efa824595c3058"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc74dr/facts.json",
+   "sha256": "8c2eacaf583fb3a2a5895ec71fdde729131ee7c30fffd5ad9add63b20de9979a"
+  },
+  {
+   "path": ".claude/skills/component-ti-tlv75533pdbvr/manifest.json",
+   "sha256": "ee03977824914ba7f92bb5faee204b41bdd1690578ddf310782a4a25537a7e76"
+  },
+  {
+   "path": ".claude/skills/component-ti-tlv75533pdbvr/facts.json",
+   "sha256": "26df60ad3ccaae9689a695d3adb490b244e725b42513f1d922e352e4a6992c0e"
+  },
+  {
+   "path": ".claude/skills/component-ti-tmux6112pwr/manifest.json",
+   "sha256": "743ae46beb2e7f5f01f4343684e932cebcb41d8b572a950fcdb325b9322b145e"
+  },
+  {
+   "path": ".claude/skills/component-ti-tmux6112pwr/facts.json",
+   "sha256": "b6fc8453c5035a73a4f1861de44e354bb4f13bab0fcd9b9bd165dba2bb8964bf"
+  },
+  {
+   "path": ".claude/skills/component-ti-tmux7412frrpr/manifest.json",
+   "sha256": "3003d0c21b4991bd3941c217eacef71e67cc4afc888d57aa5d1c465a141d1f19"
+  },
+  {
+   "path": ".claude/skills/component-ti-tmux7412frrpr/facts.json",
+   "sha256": "1d0a31f6db18ff25c97c6b9d822fb30a0c96baee703cd11b2bc37a48ad161c10"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-0710kl/manifest.json",
+   "sha256": "cb23883524347b55115297977f2e64b91bf5862c5011ddca2c7f5ee36e049561"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-0710kl/facts.json",
+   "sha256": "6aebf6b0a7126b153bfa678424ed67d0f61605e2c347fe535d592dc70095d58d"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-0710ml/manifest.json",
+   "sha256": "a060ce8ac863d253e892b56893265bb036795aab53e4241d86584703ec78792a"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-0710ml/facts.json",
+   "sha256": "5c861be006bcff92240699a698ae4f6efe4674067c8e841557fea69ab7b81ffc"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-07150kl/manifest.json",
+   "sha256": "28189699d6bf39c9913071c3529a2b867c25828bcceba933cbca251158871340"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-07150kl/facts.json",
+   "sha256": "fae74691e4a766370db9845367096a417d665939ab9c3cab6faa62983817248e"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-071kl/manifest.json",
+   "sha256": "35232db08d9f96ae485f6052ad7b989140bbbe331107a8412ec41460362d8fac"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-071kl/facts.json",
+   "sha256": "f758192a38d76f8cdfea2264ef059323edaff9e74141cbc3d0c2f48d41c26b07"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-072k2l/manifest.json",
+   "sha256": "eacdd7d187aa87e1b007f31b681f428813e579ca718d679c2bb22ba0ae347881"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-072k2l/facts.json",
+   "sha256": "e9cf687370ca5a56a5a606afc38df965d8690fe84caf7c582995eb5782307760"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rt0603brd0710kl/manifest.json",
+   "sha256": "7f7799e8e6d27d594794c8495235c7fafaaa6a39c4af2bdeba58755a1cde9f29"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rt0603brd0710kl/facts.json",
+   "sha256": "c254200d8921a22c324ef2efd1318fa2d121a29e32b69128e4a9438dbc64c255"
+  }
+ ],
+ "boards": {
+  "JL": {
+   "plan": {
+    "ics_kept": 86,
+    "ics_moved": 18,
+    "face_changes": [],
+    "kept_ics_moved_for_bypass": [
+     "U110",
+     "U3304"
+    ],
+    "bypass_by_via": {
+     "C2247": {
+      "ic": "U2217",
+      "face": "front",
+      "m1_mm": 0.915,
+      "moved_mm": 6.26,
+      "face_changed": true,
+      "kind": "via"
+     },
+     "C2248": {
+      "ic": "U2217",
+      "face": "front",
+      "m1_mm": 0.727,
+      "moved_mm": 4.2,
+      "face_changed": true,
+      "kind": "via"
+     },
+     "C5142": {
+      "ic": "U5113",
+      "face": "front",
+      "m1_mm": 0.025,
+      "moved_mm": 10.662,
+      "face_changed": true,
+      "kind": "via"
+     }
+    },
+    "bypass_carried_misses": [
+     {
+      "ic": "U2219",
+      "bypass": "C2251",
+      "same_face": "no legal pose within M1 reach",
+      "opposite_face": "no clear opposite-face pose within 2.0 mm"
+     }
+    ],
+    "remedies": [
+     {
+      "function": "F2",
+      "face": "rear",
+      "after_step_7": 0.7229,
+      "i_released_by_neighbours": [
+       {
+        "function": "H1",
+        "before": 1.0541,
+        "after": 1.0502,
+        "cells_released": 32,
+        "released_mm2": 2.0
+       },
+       {
+        "function": "M5A",
+        "before": 1.0554,
+        "after": 1.05,
+        "cells_released": 112,
+        "released_mm2": 7.0
+       },
+       {
+        "function": "O5",
+        "before": 1.0544,
+        "after": 1.0508,
+        "cells_released": 32,
+        "released_mm2": 2.0
+       },
+       {
+        "function": "X1",
+        "before": 1.0595,
+        "after": 1.0501,
+        "cells_released": 64,
+        "released_mm2": 4.0
+       }
+      ],
+      "after_i": 0.7246,
+      "ii_cells_taken_within_40mm": 3456,
+      "ii_taken_mm2": 216.0,
+      "after_ii": 1.0519,
+      "iii_moved_to_front": [],
+      "after_iii": 1.0519,
+      "result": "1.05"
+     }
+    ],
+    "named_compromises": [],
+    "named_fallbacks": [
+     "F1 (rear)",
+     "F3 (rear)",
+     "H1 (rear)",
+     "H2 (rear)",
+     "M5A (rear)",
+     "M5B (rear)",
+     "O2 (rear)",
+     "O3 (rear)",
+     "O4 (rear)",
+     "O5 (rear)",
+     "W2 (rear)",
+     "X2 (rear)",
+     "H2 (front)",
+     "M5A (front)",
+     "X1 (front)"
+    ],
+    "fills_round1": {
+     "rear": {
+      "usable_mm2": 15029.4,
+      "need_today_faces_fill": 0.5741,
+      "need_after_face_changes_fill": 0.5728,
+      "patch_fill": 0.6283
+     },
+     "front": {
+      "usable_mm2": 10511.2,
+      "need_today_faces_fill": 0.3343,
+      "need_after_face_changes_fill": 0.3362,
+      "patch_fill": 0.3572
+     }
+    }
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "dir": "round1",
+     "unplaced": 0,
+     "spills": 211,
+     "spills_per_face": {
+      "rear": 118,
+      "front": 93
+     },
+     "passes": {
+      "1": {
+       "placed": 341,
+       "unplaced_after": 245
+      },
+      "2": {
+       "placed": 177,
+       "unplaced_after": 68
+      },
+      "3": {
+       "placed": 68,
+       "unplaced_after": 0
+      }
+     },
+     "quota_boost": {
+      "rear": {},
+      "front": {}
+     },
+     "patch_fill": {
+      "rear": 0.6283,
+      "front": 0.3572
+     }
+    },
+    {
+     "round": 2,
+     "dir": "round2",
+     "unplaced": 0,
+     "spills": 80,
+     "spills_per_face": {
+      "rear": 49,
+      "front": 31
+     },
+     "passes": {
+      "1": {
+       "placed": 486,
+       "unplaced_after": 100
+      },
+      "2": {
+       "placed": 28,
+       "unplaced_after": 72
+      },
+      "3": {
+       "placed": 72,
+       "unplaced_after": 0
+      }
+     },
+     "quota_boost": {
+      "rear": {
+       "B1": 1.3642,
+       "B2": 1.3705,
+       "F1": 1.2836,
+       "F2": 1.427,
+       "F3": 1.286,
+       "H1": 1.4385,
+       "H2": 1.2605,
+       "M5A": 1.2728,
+       "M5B": 1.3672,
+       "O1": 1.3907,
+       "O2": 1.5773,
+       "O3": 1.3352,
+       "O4": 1.4153,
+       "O5": 1.3703,
+       "W2": 1.3551,
+       "X1": 1.3918,
+       "X2": 1.4201
+      },
+      "front": {
+       "B1": 2.1537,
+       "B2": 1.4181,
+       "F1": 1.7322,
+       "F2": 1.5977,
+       "F3": 1.5106,
+       "H1": 1.4677,
+       "H2": 1.4707,
+       "M5A": 1.6638,
+       "M5B": 1.584,
+       "O1": 1.862,
+       "O2": 1.617,
+       "O3": 1.3186,
+       "O4": 1.4886,
+       "O5": 1.5524,
+       "W2": 1.8209,
+       "X1": 1.7651,
+       "X2": 1.5164
+      }
+     },
+     "patch_fill": {
+      "rear": 0.7696,
+      "front": 0.5633
+     }
+    },
+    {
+     "round": 3,
+     "dir": "round3",
+     "unplaced": 0,
+     "spills": 77,
+     "spills_per_face": {
+      "rear": 51,
+      "front": 26
+     },
+     "passes": {
+      "1": {
+       "placed": 497,
+       "unplaced_after": 89
+      },
+      "2": {
+       "placed": 10,
+       "unplaced_after": 79
+      },
+      "3": {
+       "placed": 79,
+       "unplaced_after": 0
+      }
+     },
+     "quota_boost": {
+      "rear": {
+       "B1": 1.4666,
+       "B2": 1.4792,
+       "F1": 1.5567,
+       "F2": 1.5442,
+       "F3": 1.8537,
+       "H1": 1.4385,
+       "H2": 1.4264,
+       "M5A": 1.4928,
+       "M5B": 1.3672,
+       "O1": 1.5477,
+       "O2": 1.5773,
+       "O3": 1.4108,
+       "O4": 1.6522,
+       "O5": 1.8609,
+       "W2": 1.4436,
+       "X1": 1.6157,
+       "X2": 2.3287
+      },
+      "front": {
+       "B1": 2.1537,
+       "B2": 1.4181,
+       "F1": 1.7322,
+       "F2": 1.6902,
+       "F3": 2.4432,
+       "H1": 1.4677,
+       "H2": 1.6891,
+       "M5A": 1.6638,
+       "M5B": 2.5788,
+       "O1": 1.862,
+       "O2": 2.1974,
+       "O3": 1.5492,
+       "O4": 1.6984,
+       "O5": 1.7387,
+       "W2": 3.3156,
+       "X1": 1.7651,
+       "X2": 2.0521
+      }
+     },
+     "patch_fill": {
+      "rear": 0.7896,
+      "front": 0.6002
+     }
+    }
+   ],
+   "best_round": 3,
+   "best_round_plan": {
+    "quota_boost": {
+     "rear": {
+      "B1": 1.4666,
+      "B2": 1.4792,
+      "F1": 1.5567,
+      "F2": 1.5442,
+      "F3": 1.8537,
+      "H1": 1.4385,
+      "H2": 1.4264,
+      "M5A": 1.4928,
+      "M5B": 1.3672,
+      "O1": 1.5477,
+      "O2": 1.5773,
+      "O3": 1.4108,
+      "O4": 1.6522,
+      "O5": 1.8609,
+      "W2": 1.4436,
+      "X1": 1.6157,
+      "X2": 2.3287
+     },
+     "front": {
+      "B1": 2.1537,
+      "B2": 1.4181,
+      "F1": 1.7322,
+      "F2": 1.6902,
+      "F3": 2.4432,
+      "H1": 1.4677,
+      "H2": 1.6891,
+      "M5A": 1.6638,
+      "M5B": 2.5788,
+      "O1": 1.862,
+      "O2": 2.1974,
+      "O3": 1.5492,
+      "O4": 1.6984,
+      "O5": 1.7387,
+      "W2": 3.3156,
+      "X1": 1.7651,
+      "X2": 2.0521
+     }
+    },
+    "fills": {
+     "rear": {
+      "usable_mm2": 15029.4,
+      "need_today_faces_fill": 0.5741,
+      "need_after_face_changes_fill": 0.5555,
+      "patch_fill": 0.7896
+     },
+     "front": {
+      "usable_mm2": 10511.2,
+      "need_today_faces_fill": 0.3343,
+      "need_after_face_changes_fill": 0.361,
+      "patch_fill": 0.6002
+     }
+    },
+    "remedies": [
+     {
+      "function": "F2",
+      "face": "rear",
+      "after_step_7": 0.6795,
+      "i_released_by_neighbours": [
+       {
+        "function": "H1",
+        "before": 1.5195,
+        "after": 1.5109,
+        "cells_released": 80,
+        "released_mm2": 5.0
+       },
+       {
+        "function": "O3",
+        "before": 1.4834,
+        "after": 1.482,
+        "cells_released": 56,
+        "released_mm2": 3.5
+       },
+       {
+        "function": "W2",
+        "before": 1.5204,
+        "after": 1.5159,
+        "cells_released": 88,
+        "released_mm2": 5.5
+       }
+      ],
+      "after_i": 0.6795,
+      "ii_cells_taken_within_40mm": 1842,
+      "ii_taken_mm2": 115.12,
+      "after_ii": 0.8597,
+      "iii_front_area": {
+       "need_mm2": 552.28,
+       "before_growth": 0.8634,
+       "cells_taken_within_40mm": 8512,
+       "after": 1.7748
+      },
+      "iii_moved_to_front": [
+       {
+        "ref": "RB2206",
+        "height_class": "D",
+        "height_mm": null,
+        "courtyard_mm2": 14.528
+       },
+       {
+        "ref": "RB2207",
+        "height_class": "D",
+        "height_mm": null,
+        "courtyard_mm2": 14.528
+       },
+       {
+        "ref": "RB2210",
+        "height_class": "D",
+        "height_mm": null,
+        "courtyard_mm2": 14.528
+       },
+       {
+        "ref": "RB2212",
+        "height_class": "D",
+        "height_mm": null,
+        "courtyard_mm2": 14.528
+       },
+       {
+        "ref": "D2203",
+        "height_class": "C",
+        "height_mm": 1.1,
+        "courtyard_mm2": 13.973
+       },
+       {
+        "ref": "D2201",
+        "height_class": "C",
+        "height_mm": 1.1,
+        "courtyard_mm2": 13.973
+       },
+       {
+        "ref": "D2204",
+        "height_class": "C",
+        "height_mm": 1.1,
+        "courtyard_mm2": 13.973
+       },
+       {
+        "ref": "D2202",
+        "height_class": "C",
+        "height_mm": 1.1,
+        "courtyard_mm2": 13.973
+       },
+       {
+        "ref": "D2230",
+        "height_class": "C",
+        "height_mm": 1.3,
+        "courtyard_mm2": 12.4
+       },
+       {
+        "ref": "D2227",
+        "height_class": "C",
+        "height_mm": 1.3,
+        "courtyard_mm2": 12.4
+       },
+       {
+        "ref": "D2235",
+        "height_class": "C",
+        "height_mm": 1.3,
+        "courtyard_mm2": 12.4
+       },
+       {
+        "ref": "D2232",
+        "height_class": "C",
+        "height_mm": 1.3,
+        "courtyard_mm2": 12.4
+       },
+       {
+        "ref": "D2237",
+        "height_class": "C",
+        "height_mm": 1.3,
+        "courtyard_mm2": 12.4
+       },
+       {
+        "ref": "D2240",
+        "height_class": "C",
+        "height_mm": 1.3,
+        "courtyard_mm2": 12.4
+       },
+       {
+        "ref": "D2242",
+        "height_class": "C",
+        "height_mm": 1.3,
+        "courtyard_mm2": 12.4
+       },
+       {
+        "ref": "R2207",
+        "height_class": "C",
+        "height_mm": 0.55,
+        "courtyard_mm2": 5.97
+       },
+       {
+        "ref": "R2205",
+        "height_class": "C",
+        "height_mm": 0.55,
+        "courtyard_mm2": 5.97
+       },
+       {
+        "ref": "R2206",
+        "height_class": "D",
+        "height_mm": null,
+        "courtyard_mm2": 5.97
+       },
+       {
+        "ref": "R2208",
+        "height_class": "B",
+        "height_mm": 0.55,
+        "courtyard_mm2": 5.97
+       },
+       {
+        "ref": "R2211",
+        "height_class": "C",
+        "height_mm": 0.55,
+        "courtyard_mm2": 5.97
+       },
+       {
+        "ref": "R2212",
+        "height_class": "B",
+        "height_mm": 0.55,
+        "courtyard_mm2": 5.97
+       },
+       {
+        "ref": "R2215",
+        "height_class": "C",
+        "height_mm": 0.55,
+        "courtyard_mm2": 5.97
+       },
+       {
+        "ref": "R2216",
+        "height_class": "B",
+        "height_mm": 0.55,
+        "courtyard_mm2": 5.97
+       }
+      ],
+      "after_iii": 1.6282,
+      "result": "1.05"
+     }
+    ],
+    "named_compromises": [
+     "F3 (rear): 0.8942",
+     "O5 (rear): 0.8863",
+     "X2 (rear): 0.8081",
+     "F3 (front): 0.9893"
+    ]
+   },
+   "acceptance": {
+    "placement": {
+     "unplaced": [],
+     "courtyard_overlaps_box_test": [],
+     "courtyard_violations_drc": [],
+     "pad_net_parity_differences": 0,
+     "parity_first": [],
+     "schematic_parity_items_drc": {
+      "today": 0,
+      "candidate": 0
+     },
+     "footprints": {
+      "today": 1081,
+      "candidate": 1081
+     },
+     "pass": true
+    },
+    "fixed_inputs": {
+     "input_hashes_unchanged": true,
+     "fixed_parts_moved": [],
+     "obstacle_hits": [],
+     "pass": true
+    },
+    "links": {
+     "board_links": 10,
+     "failing": [],
+     "pass": true
+    },
+    "M1": {
+     "pairs": 208,
+     "same_face": 204,
+     "M1_by_via": [
+      "U2217/C2247 (0.915 mm)",
+      "U2217/C2248 (0.727 mm)",
+      "U5113/C5142 (0.025 mm)"
+     ],
+     "missed": [
+      "U2219/C2251"
+     ],
+     "limit": 4,
+     "pass": true,
+     "today": {
+      "same_face": 208,
+      "missed": []
+     }
+    },
+    "M2": {
+     "pads": 131,
+     "met": 38,
+     "fraction": 0.2901,
+     "today": {
+      "pads": 131,
+      "met": 1
+     },
+     "goal": 0.6,
+     "named_compromise": true,
+     "pass": true
+    },
+    "M3": {
+     "met_movable": 13,
+     "counted_movable": 55,
+     "fraction_movable": 0.2364,
+     "today": {
+      "met_movable": 13,
+      "counted_movable": 55,
+      "fraction_movable": 0.2364
+     },
+     "goal": 0.5,
+     "reported": true
+    },
+    "fill": {
+     "per_face": {
+      "rear": 0.5555,
+      "front": 0.361
+     },
+     "limit": 0.95,
+     "pass": true
+    },
+    "spills": {
+     "count": 77,
+     "per_face": {
+      "rear": 51,
+      "front": 26
+     },
+     "limit": 10,
+     "pass": false
+    },
+    "ratsnest": {
+     "signals_today_mm": 24762.9,
+     "signals_mm": 24596.5,
+     "change_pct": -0.67,
+     "rails_and_ground_mm": 5936.7,
+     "named_over_10pct": false
+    }
+   },
+   "misses": [
+    "spills"
+   ],
+   "stop_list": {
+    "unplaced_after_three_rounds": [],
+    "courtyard_overlap_or_reservation_hit": false,
+    "face_above_1_00": [],
+    "parity_or_count_changed": false,
+    "fixed_part_moved": [],
+    "any": false
+   },
+   "drc_violations_by_type": {
+    "today": {
+     "hole_to_hole": 1,
+     "silk_edge_clearance": 8,
+     "silk_over_copper": 199,
+     "silk_overlap": 199,
+     "text_height": 43,
+     "track_dangling": 199,
+     "via_dangling": 34
+    },
+    "candidate": {
+     "silk_edge_clearance": 4,
+     "silk_over_copper": 199,
+     "silk_overlap": 199,
+     "text_height": 43
+    }
+   },
+   "unconnected_items": {
+    "today": 484,
+    "candidate": 499
+   },
+   "applied": {
+    "rule": "DS-277: apply a placer result to a copy of JL or JR under the pinned oracle (pcbnew). A part named in the faces map\ngoes to that face first (flipped top/bottom, as extract_flip_276.py reads it), then takes its pose. All tracks, arcs\nand vias are removed and every zone's fill is cleared, since a re-placement of every movable part leaves no routing\nthat holds; routing is NOT RUN. Nothing else changes (no fixed part, net or footprint is touched).",
+    "posed": 897,
+    "moved_or_turned": 839,
+    "flipped": [
+     "C2247",
+     "C2248",
+     "C5142",
+     "D2201",
+     "D2202",
+     "D2203",
+     "D2204",
+     "D2227",
+     "D2230",
+     "D2232",
+     "D2235",
+     "D2237",
+     "D2240",
+     "D2242",
+     "R2205",
+     "R2206",
+     "R2207",
+     "R2208",
+     "R2211",
+     "R2212",
+     "R2215",
+     "R2216",
+     "RB2206",
+     "RB2207",
+     "RB2210",
+     "RB2212"
+    ],
+    "copper_removed": {
+     "tracks": 26302,
+     "arcs": 0,
+     "vias": 2476
+    },
+    "zones_unfilled": 5,
+    "routing": "NOT RUN"
+   }
+  },
+  "JR": {
+   "plan": {
+    "ics_kept": 74,
+    "ics_moved": 23,
+    "face_changes": [],
+    "kept_ics_moved_for_bypass": [
+     "U4603",
+     "U5204",
+     "U7203",
+     "U7308",
+     "U7309",
+     "U7407"
+    ],
+    "bypass_by_via": {
+     "C4675": {
+      "ic": "U4647",
+      "face": "front",
+      "m1_mm": 0.777,
+      "moved_mm": 14.974,
+      "face_changed": true,
+      "kind": "via"
+     },
+     "C6117": {
+      "ic": "U6105",
+      "face": "front",
+      "m1_mm": 0.025,
+      "moved_mm": 30.797,
+      "face_changed": true,
+      "kind": "via"
+     },
+     "C6118": {
+      "ic": "U6105",
+      "face": "front",
+      "m1_mm": 0.025,
+      "moved_mm": 34.187,
+      "face_changed": true,
+      "kind": "via"
+     },
+     "C7309": {
+      "ic": "U7302",
+      "face": "front",
+      "m1_mm": 0.089,
+      "moved_mm": 2.352,
+      "face_changed": true,
+      "kind": "via"
+     }
+    },
+    "bypass_carried_misses": [
+     {
+      "ic": "U5203",
+      "bypass": "C5223",
+      "same_face": "no legal pose within M1 reach",
+      "opposite_face": "no clear opposite-face pose within 2.0 mm"
+     }
+    ],
+    "remedies": [],
+    "named_compromises": [
+     "A06 (front): 0.9971"
+    ],
+    "named_fallbacks": [
+     "A01 (rear)",
+     "A02 (rear)",
+     "A03 (rear)",
+     "A05 (rear)",
+     "A06 (rear)",
+     "E1 (rear)",
+     "E2 (rear)",
+     "E6 (rear)",
+     "M4A (rear)",
+     "N1 (rear)",
+     "A04 (front)",
+     "E1 (front)",
+     "E2 (front)",
+     "E4 (front)",
+     "E6 (front)",
+     "M4A (front)",
+     "M4B (front)"
+    ],
+    "fills_round1": {
+     "rear": {
+      "usable_mm2": 10591.4,
+      "need_today_faces_fill": 0.7178,
+      "need_after_face_changes_fill": 0.7153,
+      "patch_fill": 0.784
+     },
+     "front": {
+      "usable_mm2": 7887.8,
+      "need_today_faces_fill": 0.4827,
+      "need_after_face_changes_fill": 0.486,
+      "patch_fill": 0.5144
+     }
+    }
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "dir": "round1",
+     "unplaced": 0,
+     "spills": 186,
+     "spills_per_face": {
+      "rear": 86,
+      "front": 100
+     },
+     "passes": {
+      "1": {
+       "placed": 336,
+       "unplaced_after": 222
+      },
+      "2": {
+       "placed": 182,
+       "unplaced_after": 40
+      },
+      "3": {
+       "placed": 40,
+       "unplaced_after": 0
+      }
+     },
+     "quota_boost": {
+      "rear": {},
+      "front": {}
+     },
+     "patch_fill": {
+      "rear": 0.784,
+      "front": 0.5144
+     }
+    },
+    {
+     "round": 2,
+     "dir": "round2",
+     "unplaced": 0,
+     "spills": 47,
+     "spills_per_face": {
+      "rear": 31,
+      "front": 16
+     },
+     "passes": {
+      "1": {
+       "placed": 503,
+       "unplaced_after": 55
+      },
+      "2": {
+       "placed": 18,
+       "unplaced_after": 37
+      },
+      "3": {
+       "placed": 37,
+       "unplaced_after": 0
+      }
+     },
+     "quota_boost": {
+      "rear": {
+       "A01": 1.3861,
+       "A02": 1.1851,
+       "A03": 1.34,
+       "A04": 1.2489,
+       "A05": 1.3118,
+       "A06": 1.344,
+       "E1": 1.266,
+       "E2": 1.2963,
+       "E3": 1.425,
+       "E4": 1.2983,
+       "E5": 1.3265,
+       "E6": 1.3908,
+       "M4A": 1.3054,
+       "M4B": 1.1857,
+       "N1": 1.3387,
+       "W1": 1.2479
+      },
+      "front": {
+       "A01": 1.5587,
+       "A02": 1.677,
+       "A03": 1.3317,
+       "A04": 1.4701,
+       "A05": 1.5119,
+       "A06": 1.6054,
+       "E1": 1.7761,
+       "E2": 1.6784,
+       "E3": 1.7788,
+       "E4": 1.7164,
+       "E5": 1.6097,
+       "E6": 1.5983,
+       "M4A": 1.6039,
+       "M4B": 1.5359,
+       "N1": 1.2542,
+       "W1": 1.6581
+      }
+     },
+     "patch_fill": {
+      "rear": 0.9462,
+      "front": 0.7521
+     }
+    },
+    {
+     "round": 3,
+     "dir": "round3",
+     "unplaced": 0,
+     "spills": 47,
+     "spills_per_face": {
+      "rear": 29,
+      "front": 18
+     },
+     "passes": {
+      "1": {
+       "placed": 501,
+       "unplaced_after": 57
+      },
+      "2": {
+       "placed": 14,
+       "unplaced_after": 43
+      },
+      "3": {
+       "placed": 43,
+       "unplaced_after": 0
+      }
+     },
+     "quota_boost": {
+      "rear": {
+       "A01": 1.3861,
+       "A02": 1.367,
+       "A03": 1.4415,
+       "A04": 1.6051,
+       "A05": 1.3118,
+       "A06": 1.344,
+       "E1": 1.3258,
+       "E2": 1.3624,
+       "E3": 2.1905,
+       "E4": 1.2983,
+       "E5": 1.3265,
+       "E6": 1.4649,
+       "M4A": 1.3054,
+       "M4B": 1.4202,
+       "N1": 1.3387,
+       "W1": 1.747
+      },
+      "front": {
+       "A01": 1.5587,
+       "A02": 1.677,
+       "A03": 1.3317,
+       "A04": 1.4701,
+       "A05": 1.7122,
+       "A06": 2.3725,
+       "E1": 2.8462,
+       "E2": 1.6784,
+       "E3": 1.7788,
+       "E4": 2.3671,
+       "E5": 1.8598,
+       "E6": 2.2544,
+       "M4A": 1.6039,
+       "M4B": 1.5359,
+       "N1": 1.2542,
+       "W1": 1.6581
+      }
+     },
+     "patch_fill": {
+      "rear": 0.9655,
+      "front": 0.7632
+     }
+    }
+   ],
+   "best_round": 2,
+   "best_round_plan": {
+    "quota_boost": {
+     "rear": {
+      "A01": 1.3861,
+      "A02": 1.1851,
+      "A03": 1.34,
+      "A04": 1.2489,
+      "A05": 1.3118,
+      "A06": 1.344,
+      "E1": 1.266,
+      "E2": 1.2963,
+      "E3": 1.425,
+      "E4": 1.2983,
+      "E5": 1.3265,
+      "E6": 1.3908,
+      "M4A": 1.3054,
+      "M4B": 1.1857,
+      "N1": 1.3387,
+      "W1": 1.2479
+     },
+     "front": {
+      "A01": 1.5587,
+      "A02": 1.677,
+      "A03": 1.3317,
+      "A04": 1.4701,
+      "A05": 1.5119,
+      "A06": 1.6054,
+      "E1": 1.7761,
+      "E2": 1.6784,
+      "E3": 1.7788,
+      "E4": 1.7164,
+      "E5": 1.6097,
+      "E6": 1.5983,
+      "M4A": 1.6039,
+      "M4B": 1.5359,
+      "N1": 1.2542,
+      "W1": 1.6581
+     }
+    },
+    "fills": {
+     "rear": {
+      "usable_mm2": 10591.4,
+      "need_today_faces_fill": 0.7178,
+      "need_after_face_changes_fill": 0.7153,
+      "patch_fill": 0.9462
+     },
+     "front": {
+      "usable_mm2": 7887.8,
+      "need_today_faces_fill": 0.4827,
+      "need_after_face_changes_fill": 0.486,
+      "patch_fill": 0.7521
+     }
+    },
+    "remedies": [],
+    "named_compromises": [
+     "A06 (front): 0.9774"
+    ]
+   },
+   "acceptance": {
+    "placement": {
+     "unplaced": [],
+     "courtyard_overlaps_box_test": [],
+     "courtyard_violations_drc": [],
+     "pad_net_parity_differences": 0,
+     "parity_first": [],
+     "schematic_parity_items_drc": {
+      "today": 0,
+      "candidate": 0
+     },
+     "footprints": {
+      "today": 1027,
+      "candidate": 1027
+     },
+     "pass": true
+    },
+    "fixed_inputs": {
+     "input_hashes_unchanged": true,
+     "fixed_parts_moved": [],
+     "obstacle_hits": [],
+     "pass": true
+    },
+    "links": {
+     "board_links": 7,
+     "failing": [],
+     "pass": true
+    },
+    "M1": {
+     "pairs": 194,
+     "same_face": 189,
+     "M1_by_via": [
+      "U4647/C4675 (0.777 mm)",
+      "U6105/C6117 (0.025 mm)",
+      "U6105/C6118 (0.025 mm)",
+      "U7302/C7309 (0.089 mm)"
+     ],
+     "missed": [
+      "U5203/C5223"
+     ],
+     "limit": 4,
+     "pass": true,
+     "today": {
+      "same_face": 194,
+      "missed": []
+     }
+    },
+    "M2": {
+     "pads": 156,
+     "met": 58,
+     "fraction": 0.3718,
+     "today": {
+      "pads": 156,
+      "met": 4
+     },
+     "goal": 0.6,
+     "named_compromise": true,
+     "pass": true
+    },
+    "M3": {
+     "met_movable": 8,
+     "counted_movable": 43,
+     "fraction_movable": 0.186,
+     "today": {
+      "met_movable": 4,
+      "counted_movable": 43,
+      "fraction_movable": 0.093
+     },
+     "goal": 0.5,
+     "reported": true
+    },
+    "fill": {
+     "per_face": {
+      "rear": 0.7153,
+      "front": 0.486
+     },
+     "limit": 0.95,
+     "pass": true
+    },
+    "spills": {
+     "count": 47,
+     "per_face": {
+      "rear": 31,
+      "front": 16
+     },
+     "limit": 10,
+     "pass": false
+    },
+    "ratsnest": {
+     "signals_today_mm": 24068.2,
+     "signals_mm": 24166.1,
+     "change_pct": 0.41,
+     "rails_and_ground_mm": 5403.7,
+     "named_over_10pct": false
+    }
+   },
+   "misses": [
+    "spills"
+   ],
+   "stop_list": {
+    "unplaced_after_three_rounds": [],
+    "courtyard_overlap_or_reservation_hit": false,
+    "face_above_1_00": [],
+    "parity_or_count_changed": false,
+    "fixed_part_moved": [],
+    "any": false
+   },
+   "drc_violations_by_type": {
+    "today": {
+     "clearance": 9,
+     "hole_to_hole": 5,
+     "silk_edge_clearance": 13,
+     "silk_over_copper": 199,
+     "silk_overlap": 199,
+     "solder_mask_bridge": 9,
+     "text_height": 59,
+     "track_dangling": 196,
+     "via_dangling": 16
+    },
+    "candidate": {
+     "silk_edge_clearance": 9,
+     "silk_over_copper": 199,
+     "silk_overlap": 199,
+     "text_height": 59
+    }
+   },
+   "unconnected_items": {
+    "today": 358,
+    "candidate": 499
+   },
+   "applied": {
+    "rule": "DS-277: apply a placer result to a copy of JL or JR under the pinned oracle (pcbnew). A part named in the faces map\ngoes to that face first (flipped top/bottom, as extract_flip_276.py reads it), then takes its pose. All tracks, arcs\nand vias are removed and every zone's fill is cleared, since a re-placement of every movable part leaves no routing\nthat holds; routing is NOT RUN. Nothing else changes (no fixed part, net or footprint is touched).",
+    "posed": 848,
+    "moved_or_turned": 782,
+    "flipped": [
+     "C4675",
+     "C6117",
+     "C6118",
+     "C7309"
+    ],
+    "copper_removed": {
+     "tracks": 35371,
+     "arcs": 0,
+     "vias": 2578
+    },
+    "zones_unfilled": 5,
+    "routing": "NOT RUN"
+   }
+  }
+ },
+ "links_all_62": {
+  "links": 62,
+  "failing": 7,
+  "failing_ids": [
+   "P-K-P-L01.01.02",
+   "P-K-P-L01.02.01",
+   "P-K-P-L03.01",
+   "P-K-P-L08",
+   "JL-P-K-JL-L01",
+   "JL-P-K-P-L01.01.01.01",
+   "JL-P-K-P-L01.01.01.02"
+  ],
+  "non_net_failures": [],
+  "net_only_failures": [
+   "JL-P-K-JL-L01",
+   "JL-P-K-P-L01.01.01.01",
+   "JL-P-K-P-L01.01.01.02",
+   "P-K-P-L01.01.02",
+   "P-K-P-L01.02.01",
+   "P-K-P-L03.01",
+   "P-K-P-L08"
+  ],
+  "pass": true,
+  "summary": {
+   "links": 62,
+   "links_failing": 7,
+   "links_passing": [
+    "O-K-O1",
+    "O-K-O3",
+    "O-K-O5",
+    "JL-K-JL-L01",
+    "JL-K-JL-L02",
+    "JL-K-JL-L03",
+    "JL-K-JL-L04",
+    "JL-K-JL-L05",
+    "JL-K-JL-L06",
+    "JL-K-JL-L07",
+    "JL-K-JL-L08",
+    "JL-K-JL-L09",
+    "JR-K-JR-L01",
+    "JR-K-JR-L02",
+    "JR-K-JR-L03",
+    "JR-K-JR-L04",
+    "JR-K-JR-L05",
+    "JR-K-JR-L06",
+    "JR-K-JR-L07",
+    "P-K-P-L01.01.01",
+    "P-K-P-L02.01.01",
+    "P-K-P-L03.02.01",
+    "P-K-P-L04.01.01.01",
+    "P-K-P-L04.01.01.02",
+    "P-K-P-L04.01.02.01",
+    "P-K-P-L04.02.01.01",
+    "P-K-P-L04.02.01.02",
+    "P-K-P-L05.01.01",
+    "P-K-P-L06.01.01",
+    "P-K-P-L06.01.02.01",
+    "P-K-P-L06.02",
+    "P-K-P-L06.03.01",
+    "P-K-P-L07",
+    "P-K-P-L10.01.01.01",
+    "P-K-P-L10.01.02",
+    "P-K-P-L10.02",
+    "P-K-P-L11.01.01.01",
+    "P-K-P-L11.01.01.02",
+    "P-K-P-L11.01.02.01",
+    "P-K-P-L12.01.01.02",
+    "P-K-P-L12.01.02.02",
+    "P-K-P-L12.02.01.01",
+    "P-K-P-L12.02.01.02",
+    "P-K-P-L13.01.01.01",
+    "P-K-P-L13.01.01.02",
+    "P-K-P-L13.01.02.01",
+    "P-K-P-L14.01.01.02",
+    "P-K-P-L14.01.02.01",
+    "P-K-P-L14.01.02.02",
+    "P-K-P-L14.02.01.02",
+    "P-K-P-L15.01.01.01",
+    "P-K-P-L15.01.01.02",
+    "P-K-P-L15.01.02.01",
+    "P-K-P-L15.01.02.02",
+    "P-K-P-L15.02.01.01"
+   ],
+   "cable_mismatch": [],
+   "loop_under_2mm": [],
+   "tail_offset": [],
+   "front_body": [],
+   "front_latch_margin": [],
+   "front_tail_zone": [],
+   "K_body": [],
+   "K_latch_margin": [],
+   "K_tail_zone": [],
+   "K_tail_zone_in_cut_out": [],
+   "K_front_over_slot": [],
+   "nets": [
+    "P-K-P-L01.01.02",
+    "P-K-P-L01.02.01",
+    "P-K-P-L03.01",
+    "P-K-P-L08",
+    "JL-P-K-JL-L01",
+    "JL-P-K-P-L01.01.01.01",
+    "JL-P-K-P-L01.01.01.02"
+   ],
+   "front_board_failures_by_board": {},
+   "goal_misses": {
+    "front_beyond_slot": 22,
+    "front_short_ends": 37,
+    "K_beyond_slot": 0,
+    "K_short_ends": 17
+   },
+   "physical_fit": "NOT RUN"
+  }
+ },
+ "run_files": [
+  {
+   "path": "JL/acceptance.json",
+   "sha256": "e03f8a2855c47d265086ecd0c8e61c6b0a40a134bfba602eb62ed93901d6c003"
+  },
+  {
+   "path": "JL/after.json",
+   "sha256": "f52e5f008fa1c4b0a963ee17643332e130d8fff0cf16bd9144efae1db42b5cad"
+  },
+  {
+   "path": "JL/applied.json",
+   "sha256": "ff8a8c68076cb8eb6f3380973ddeb4690713e75a1bbc13f0dfb179a3d784eab5"
+  },
+  {
+   "path": "JL/best.json",
+   "sha256": "2e50724f418029654affadfb545a2b28796b5578e9c3fc67b7c795fef9b3ade2"
+  },
+  {
+   "path": "JL/best.log",
+   "sha256": "8c21172861a2f1779d93e43124a4acc42b12c86d212ec2fb116efbf7f721307c"
+  },
+  {
+   "path": "JL/board/fp-lib-table",
+   "sha256": "c955630d99f031c78365c7c74a94a1d6421d0809ebad419c2b9df12bc814f2b6"
+  },
+  {
+   "path": "JL/board/osc-jack-left.kicad_dru",
+   "sha256": "4f8f95210209c4024c0bde764a6758293e2d294565d9a2d2b6e62ec09910073d"
+  },
+  {
+   "path": "JL/board/osc-jack-left.kicad_pcb",
+   "sha256": "63618106b4d185b9049b1f4c435e9b770c3c27f37474a91e332244a0c94e5618"
+  },
+  {
+   "path": "JL/board/osc-jack-left.kicad_prl",
+   "sha256": "2b764fbab388d14b9540b59f9b4e08a288a0232c673df5835f0362ab232c5526"
+  },
+  {
+   "path": "JL/board/osc-jack-left.kicad_pro",
+   "sha256": "dc632022614d7d985ca97b60ad2546cbc6ddc908c303834ab60abe675191b20b"
+  },
+  {
+   "path": "JL/board/osc-jack-left.kicad_sch",
+   "sha256": "2f6607daf2167115f00d97a6fbe353d3290ec2c367f12dab754fdc81b51a4218"
+  },
+  {
+   "path": "JL/board/sheets/board_interfaces_JL-p2.kicad_sch",
+   "sha256": "57f7f5d66141cd04da4bf2ac44aef912c50e43845775d0342b58d7b3afb6e570"
+  },
+  {
+   "path": "JL/board/sheets/board_interfaces_JL-p3.kicad_sch",
+   "sha256": "00219bdd224132dc88543912eecfa335b6dc7924e6c78d9bf914ae6693a649da"
+  },
+  {
+   "path": "JL/board/sheets/board_interfaces_JL.kicad_sch",
+   "sha256": "d2740dc605785474a7da79c72730e514ca1771110725da569297a5dd4d5c9170"
+  },
+  {
+   "path": "JL/board/sheets/board_power_flags_JL.kicad_sch",
+   "sha256": "757b96c7f0503e4af7d99519bb53652c7a9565ce6fcc7ba77961f301d6012959"
+  },
+  {
+   "path": "JL/board/sheets/filter_F1_JL.kicad_sch",
+   "sha256": "4dde62da2be9ada8b0b9256466ad333258219fa73114b8fc2b284ddc77561ddb"
+  },
+  {
+   "path": "JL/board/sheets/filter_F2_JL.kicad_sch",
+   "sha256": "d4c766f7cd722ef43ece55258308b806341e3de2b566d98da7b93d89c7a8c31c"
+  },
+  {
+   "path": "JL/board/sheets/filter_F3_JL.kicad_sch",
+   "sha256": "ec9b62648e15727d43add95e1878b565ec8a7e8a48df6d189dbfaf1304e7d30d"
+  },
+  {
+   "path": "JL/board/sheets/manual_ab_X1_JL.kicad_sch",
+   "sha256": "4a15b06f1049a4e155c087f9ab7b57511cc37d4269ad2e4d80f2fbb4eb49c11a"
+  },
+  {
+   "path": "JL/board/sheets/manual_ab_X2_JL.kicad_sch",
+   "sha256": "a7747db7983eda14ae9b8fdadf12281d55ddb205c7d3b2c269d50827b484996d"
+  },
+  {
+   "path": "JL/board/sheets/mix5_M5A_JL.kicad_sch",
+   "sha256": "c08bf655270bec0bbd3096dbc6054e39bc09c5301b3f3b07e74c1546356708b9"
+  },
+  {
+   "path": "JL/board/sheets/mix5_M5B_JL.kicad_sch",
+   "sha256": "8a86b389cd5bd6d438c6658deaf5d39eda85518468dcc69bb10ca4b996984e62"
+  },
+  {
+   "path": "JL/board/sheets/mult_B1_JL.kicad_sch",
+   "sha256": "ba8b666007bcbc6252c005b06d39f426030aac17d2224b3a8ef39decec60bf08"
+  },
+  {
+   "path": "JL/board/sheets/mult_B2_JL.kicad_sch",
+   "sha256": "f5d8f182eb07f6608f498a1e94aea46d0dc78f75e512133d720d1fbca48b22b3"
+  },
+  {
+   "path": "JL/board/sheets/oscillator_O1_JL.kicad_sch",
+   "sha256": "064cf257bd95926b8c6d13ae08a5cb036d4f6aee54987659edee57bc8302fd28"
+  },
+  {
+   "path": "JL/board/sheets/oscillator_O2_JL.kicad_sch",
+   "sha256": "18069a05d535ab5fd4bd08be933b7bce5fb4e1334ba0487b2a46395aebcf72a9"
+  },
+  {
+   "path": "JL/board/sheets/oscillator_O3_JL.kicad_sch",
+   "sha256": "3b9eca36d65ed4fad78f69e77c7c1c39b4f595ba8fe996aac12281c22f9861c3"
+  },
+  {
+   "path": "JL/board/sheets/oscillator_O4_JL.kicad_sch",
+   "sha256": "94e3f34230ffc7c4eee54ed303947873747d6b98a6d0e0c9c790c941eef725a6"
+  },
+  {
+   "path": "JL/board/sheets/oscillator_O5_JL.kicad_sch",
+   "sha256": "d21af351e75bdd1a6d5067b6e823991340df656e57fc313a6a42a856539ba014"
+  },
+  {
+   "path": "JL/board/sheets/sample_hold_H1_JL.kicad_sch",
+   "sha256": "e290d9c6ea668087d1b64a811b760560fc1ae56019f681c45c0c08587b5f752c"
+  },
+  {
+   "path": "JL/board/sheets/sample_hold_H2_JL.kicad_sch",
+   "sha256": "e80e6111c420ff37687face25bc7a6df111f106556a1b9a198d46a3238774381"
+  },
+  {
+   "path": "JL/board/sheets/wavefolder_W2_JL.kicad_sch",
+   "sha256": "8ba50fad7f12ccacd87cbcaecebce3be492ba48314aa3441588c93859a1a4a12"
+  },
+  {
+   "path": "JL/board/sym-lib-table",
+   "sha256": "4d9629821ec9ba98113422333cf0734f57985eafd0c48d851d16d58696838324"
+  },
+  {
+   "path": "JL/drc-after-summary.json",
+   "sha256": "d07dc9fae87a881cf287e45456cf290c314f1de16037cb8d0b22b5ca7446f366"
+  },
+  {
+   "path": "JL/drc-before-summary.json",
+   "sha256": "0e2b7802dbed54c6d06f891976fdc7a40103a2e0156323e6cec6164e498c4689"
+  },
+  {
+   "path": "JL/extract.json",
+   "sha256": "10b490be65d242c2f7d52afd5d81408330bc2e701bbcf54a7e89f9ff2ad0f3de"
+  },
+  {
+   "path": "JL/flip.json",
+   "sha256": "3ad289d4e6145a2135cc479ec93a76b7180b62e6164be320f76d63b78593d4ad"
+  },
+  {
+   "path": "JL/front.pdf",
+   "sha256": "8f402731d792d2f85ed743b5be5eb25bec409088fd50a52f5d44a5768ab13b6f"
+  },
+  {
+   "path": "JL/front.png",
+   "sha256": "ef63a2941aae7d84be6df61266657239571c564c7ec590ef5c05e45e43aff4c1"
+  },
+  {
+   "path": "JL/heights.json",
+   "sha256": "20f28e7ab26ed3a8d608518e68865d4337095a7988a042b4b07cf1f1804adc20"
+  },
+  {
+   "path": "JL/link-check.json",
+   "sha256": "1424fbdd1e310a830bbbd999bb4ce998c4f92f2c8d77971e8bc97f92b61fea2f"
+  },
+  {
+   "path": "JL/link-check.log",
+   "sha256": "fbdd26b0d16ea4f86d747bee83e70aa991245d52b3d6960b93a6a5128d5f6603"
+  },
+  {
+   "path": "JL/rear.pdf",
+   "sha256": "007a30f53f25c3a4788124233cb6a24c73aadc53d73a0f8043e271a86915b0bb"
+  },
+  {
+   "path": "JL/rear.png",
+   "sha256": "1d77b526dc137e7ae838b63249af3e300cf148efdcc55460dc0c88cd438ef38b"
+  },
+  {
+   "path": "JL/round1/boost-next.json",
+   "sha256": "7e7a1783828fffe49d30b90abfc2602a96c0d39b9023cdb428f580b592be8ad8"
+  },
+  {
+   "path": "JL/round1/labels-front-usable.npy",
+   "sha256": "99fc304987823033aa207dd5758054c2201377799e530eaeaabff1420885e258"
+  },
+  {
+   "path": "JL/round1/labels-front.npy",
+   "sha256": "33585b2fbe4ddec3a81a8d180b7729e4b2acca370315893363abd303aaafe096"
+  },
+  {
+   "path": "JL/round1/labels-rear-usable.npy",
+   "sha256": "0d71a9def3ab9bf70abdb11d2d9c52602e8d0b2412a45e4e94047f314c77e82c"
+  },
+  {
+   "path": "JL/round1/labels-rear.npy",
+   "sha256": "508621e2a231d0bf9a7120b20b6c985ca610f3ad476d6e0576a63f8c2191632f"
+  },
+  {
+   "path": "JL/round1/place/placement.json",
+   "sha256": "103600b6c75ea284813273382558780b2aa65ca0c910ee085b4648608e99e399"
+  },
+  {
+   "path": "JL/round1/place/poses.json",
+   "sha256": "bffc22f6c9655fee8bb14d03746c4047fd3bfefb6bbb856afc68df4740150c5d"
+  },
+  {
+   "path": "JL/round1/place.log",
+   "sha256": "1aa569b9ea657b55c34bac01e3a9c83cd0587d022bd65328e6e7264ba4481c0b"
+  },
+  {
+   "path": "JL/round1/plan.json",
+   "sha256": "0c95f4e10e06e681edc8bf7739aea9ab4aa7bae1959b7210990ee452637d1b41"
+  },
+  {
+   "path": "JL/round1/plan.log",
+   "sha256": "20c9fb994a1ad3b9e654678a6ac8fdf03f7a45c9133e7ead80fbb3b2484e7b79"
+  },
+  {
+   "path": "JL/round1/plan.png",
+   "sha256": "b2e8175ae9851c376bfd5355333e6738ce9d4234440cd4cd05b02170defaed33"
+  },
+  {
+   "path": "JL/round2/boost-next.json",
+   "sha256": "84886021bd5fec2d1be93f8d4d81771bd8ac89f677219c5e2d5426cf6c1e23f9"
+  },
+  {
+   "path": "JL/round2/labels-front-usable.npy",
+   "sha256": "99fc304987823033aa207dd5758054c2201377799e530eaeaabff1420885e258"
+  },
+  {
+   "path": "JL/round2/labels-front.npy",
+   "sha256": "1a5034e75c6bcc213bbd6a4db8afa2572ad49282667c7eeac515afc4cebe828e"
+  },
+  {
+   "path": "JL/round2/labels-rear-usable.npy",
+   "sha256": "0d71a9def3ab9bf70abdb11d2d9c52602e8d0b2412a45e4e94047f314c77e82c"
+  },
+  {
+   "path": "JL/round2/labels-rear.npy",
+   "sha256": "119210d3435c2981bb715fcb384eb67b7e7c2097fa66da14cf1d4bf8f28ac0ff"
+  },
+  {
+   "path": "JL/round2/place/placement.json",
+   "sha256": "e8039a9d6a4a265c9b98343bbd5c07cbc17a5ef59109e9036d0114357fac92c6"
+  },
+  {
+   "path": "JL/round2/place/poses.json",
+   "sha256": "c36d941c87db045c509448740d64bca4ad9cba2191d1cb19d798ec904e9a9469"
+  },
+  {
+   "path": "JL/round2/place.log",
+   "sha256": "6876618f656e4ae8da2b5b10afe9425a04de5fed5e657e6d14fea627f8ec47d1"
+  },
+  {
+   "path": "JL/round2/plan.json",
+   "sha256": "7271ff2c3a2a561a02af38d43755d27afa984d83f95ecd6b63d0f41aeb51243f"
+  },
+  {
+   "path": "JL/round2/plan.log",
+   "sha256": "4d7c0fed9e32d02c9cee36d31be038f011af334708d1b9c80e89946ca91f3c95"
+  },
+  {
+   "path": "JL/round2/plan.png",
+   "sha256": "8f1cd6b8422869ef7fc14b7e741ce55f160fc88a3043258f07cee4e8ebc2ae30"
+  },
+  {
+   "path": "JL/round3/boost-next.json",
+   "sha256": "e53dc41384895c6eefb5d9816f657a677729301cb69b6bc150c4f9194cdae459"
+  },
+  {
+   "path": "JL/round3/labels-front-usable.npy",
+   "sha256": "99fc304987823033aa207dd5758054c2201377799e530eaeaabff1420885e258"
+  },
+  {
+   "path": "JL/round3/labels-front.npy",
+   "sha256": "85a3de2f148cdf96b71f6fa822d84889cfd82fb69eb75401ccdd75089083d74d"
+  },
+  {
+   "path": "JL/round3/labels-rear-usable.npy",
+   "sha256": "0d71a9def3ab9bf70abdb11d2d9c52602e8d0b2412a45e4e94047f314c77e82c"
+  },
+  {
+   "path": "JL/round3/labels-rear.npy",
+   "sha256": "5738f1dc16cf575697e81b035e8948d38274fb22c487139f8cdcfe17bc2fe71f"
+  },
+  {
+   "path": "JL/round3/place/placement.json",
+   "sha256": "25d579fd303783213cd62b2238f892a05f2a7904e0f3773c568fbbe3700af475"
+  },
+  {
+   "path": "JL/round3/place/poses.json",
+   "sha256": "d4f947a6c81b0a3dd9bfcd50b37a07547364b823b8277af2bc4796f23bfb3440"
+  },
+  {
+   "path": "JL/round3/place.log",
+   "sha256": "9caa310a556d2a701762e80652c636c728b0da8349da569cfab86d42bfd62074"
+  },
+  {
+   "path": "JL/round3/plan.json",
+   "sha256": "09225df6c5ca156acb9086f236bead57e9fea38c4241be52fad01df55df9cedc"
+  },
+  {
+   "path": "JL/round3/plan.log",
+   "sha256": "79d690bf4c7b20cb7f90814e62b2f45547249f11ea01f0e1887aa543d5417bd7"
+  },
+  {
+   "path": "JL/round3/plan.png",
+   "sha256": "d1ab8abd3406dc533f392b5dd060c40c1e2a8e76e144215f7824988257e56c41"
+  },
+  {
+   "path": "JL/rule-areas.json",
+   "sha256": "3024dff38151a77222c69cbd9781ff176b280a58277e59bb62d8fe58413b5841"
+  },
+  {
+   "path": "JR/acceptance.json",
+   "sha256": "afabb6ab19429569087fc4b8bfce10a3a0cebed7bef6c6cf73d3a3017ca09e25"
+  },
+  {
+   "path": "JR/after.json",
+   "sha256": "eca2f91817f3a7c9c9d9a0627d057e34aa954d405cdf73f9e40bfa12715f37b0"
+  },
+  {
+   "path": "JR/applied.json",
+   "sha256": "550a1e851d84bfffbd8f6b8be8723b52460aa725b0ea1f28b92cd9c640e6605d"
+  },
+  {
+   "path": "JR/best.json",
+   "sha256": "d94765196b34c0089476537ced4d9aead30705b287816d8609ad0bccfa14a54c"
+  },
+  {
+   "path": "JR/best.log",
+   "sha256": "4d37f6f288a009990859ec49df67229d53836ad9e5d8b3825f8dee1120e412ec"
+  },
+  {
+   "path": "JR/board/fp-lib-table",
+   "sha256": "c955630d99f031c78365c7c74a94a1d6421d0809ebad419c2b9df12bc814f2b6"
+  },
+  {
+   "path": "JR/board/osc-jack-right.kicad_dru",
+   "sha256": "f1ae5a9b8f9f11006ae1a7c7f69921a992f104010e181018ae6d9368c0f1836b"
+  },
+  {
+   "path": "JR/board/osc-jack-right.kicad_pcb",
+   "sha256": "2dde6a0ccfbc4a9cc14e92c3a19bd49298c40570940359925b191696ac0e9d8d"
+  },
+  {
+   "path": "JR/board/osc-jack-right.kicad_prl",
+   "sha256": "9f518de0c0275824c6ab8869174969f36d1c4a38ca5deeb9f58244634dd875c7"
+  },
+  {
+   "path": "JR/board/osc-jack-right.kicad_pro",
+   "sha256": "791c33499a051c67c0a8f64f02bcf24af19ac5e1678f96d7619cd2f59fc86b87"
+  },
+  {
+   "path": "JR/board/osc-jack-right.kicad_sch",
+   "sha256": "eb5d78b8783d9479d47596a4c5534df4f5c2a20ee388590e14b31a2134f83c73"
+  },
+  {
+   "path": "JR/board/sheets/board_interfaces_JR-p2.kicad_sch",
+   "sha256": "4df80c4d3eca61035902d52a7d5b947c23f60af6d00009691c272d775dc10926"
+  },
+  {
+   "path": "JR/board/sheets/board_interfaces_JR-p3.kicad_sch",
+   "sha256": "0c0abde0555aee501d179a876bd0bfe1100bb0f0f433c9ec6fb0a0b8c7109b52"
+  },
+  {
+   "path": "JR/board/sheets/board_interfaces_JR.kicad_sch",
+   "sha256": "415580b4a8f2e78e2e67ccd5cd84862b9e42e92ead35c6fe62cc068949c042d5"
+  },
+  {
+   "path": "JR/board/sheets/board_power_flags_JR.kicad_sch",
+   "sha256": "59f940d8736ccc9942b9691ef410aa20b47ae49d516967ddfe2876a5dc7be0f3"
+  },
+  {
+   "path": "JR/board/sheets/envelope_E1_JR.kicad_sch",
+   "sha256": "2c9ed03b6386d7e5d27a123ff06d1d2f5fe9a7586175ebeebf5ae1729a1fd78e"
+  },
+  {
+   "path": "JR/board/sheets/envelope_E2_JR.kicad_sch",
+   "sha256": "0273739e42551bbcd71219e051bf9f5b604699dea020522f47a66c2e6add6db5"
+  },
+  {
+   "path": "JR/board/sheets/envelope_E3_JR.kicad_sch",
+   "sha256": "497b1eacc0ce90cee4ec8f0fa2872ddfa32631b0076d21262a23b6e9792cf270"
+  },
+  {
+   "path": "JR/board/sheets/envelope_E4_JR.kicad_sch",
+   "sha256": "0dafae249986759a6211b172b745c08a792a47a4a42250a5979544ab6b256591"
+  },
+  {
+   "path": "JR/board/sheets/envelope_E5_JR.kicad_sch",
+   "sha256": "7e2d3532b64648ddd70cf1f41eb78a751a87793c5eb46879d8935af1611a7d24"
+  },
+  {
+   "path": "JR/board/sheets/envelope_E6_JR.kicad_sch",
+   "sha256": "2dd34b95237e45fb076e84e2fd44329a09d56e07666c6b96b423cf73d67e786d"
+  },
+  {
+   "path": "JR/board/sheets/mix4_vca_M4A_JR.kicad_sch",
+   "sha256": "f78515eacb8cf81eb8abd3fe06bdb4e8ffe0fb8dcb2c65b333f22a9eaa0eb403"
+  },
+  {
+   "path": "JR/board/sheets/mix4_vca_M4B_JR.kicad_sch",
+   "sha256": "5c87ecc79125b48e776d70c530f4e2857496b16271b38f20f81abe9e6d4cdaff"
+  },
+  {
+   "path": "JR/board/sheets/noise_N1_JR.kicad_sch",
+   "sha256": "569a2021920f8a210923934ac2db7616042818630aec8fb549ff7e5ebf8e63ca"
+  },
+  {
+   "path": "JR/board/sheets/offset_A01_JR.kicad_sch",
+   "sha256": "f8c8b8d7f6867546716e48c580e1a65ae17d7c7306168685f36f1ea83e908f1b"
+  },
+  {
+   "path": "JR/board/sheets/offset_A02_JR.kicad_sch",
+   "sha256": "82b7048a7465e69558127353813d8b6018762a58585db5d9a2faa5af5e2384fc"
+  },
+  {
+   "path": "JR/board/sheets/offset_A03_JR.kicad_sch",
+   "sha256": "359693c41adedf814eab2f853a1fc82d28cdbade221ff517c5476df70d9b034f"
+  },
+  {
+   "path": "JR/board/sheets/offset_A04_JR.kicad_sch",
+   "sha256": "220315e8d53cff864ddf413d0a11550d9de474c7b94bd8d7a00a4b3c493ff7fc"
+  },
+  {
+   "path": "JR/board/sheets/offset_A05_JR.kicad_sch",
+   "sha256": "7981b1861b364021fa85859b7150dcbcdfe1c75b99db3ef3ab9c9210e6d51448"
+  },
+  {
+   "path": "JR/board/sheets/offset_A06_JR.kicad_sch",
+   "sha256": "85cb985c71a1a457f93b25c0005df0dc16265c2bd3603ca154ea86e544b5ef0d"
+  },
+  {
+   "path": "JR/board/sheets/wavefolder_W1_JR.kicad_sch",
+   "sha256": "c57192ff9b9570de8c81dfe49aae8268c4c207bb63fa1f83ad697a438fae604a"
+  },
+  {
+   "path": "JR/board/sym-lib-table",
+   "sha256": "4d9629821ec9ba98113422333cf0734f57985eafd0c48d851d16d58696838324"
+  },
+  {
+   "path": "JR/drc-after-summary.json",
+   "sha256": "1d5faddd149fbd2845ea323c5975ccf0c464bd338c441d3da97308a9e0058f36"
+  },
+  {
+   "path": "JR/drc-before-summary.json",
+   "sha256": "9633cec3e1413c8333983d58d10e55232efa8d2365eb26752bfb9ea0d17fa60d"
+  },
+  {
+   "path": "JR/extract.json",
+   "sha256": "892bcd425401c2f8652ad54af8232bbdafbf339197389e34d0613f2d1f538923"
+  },
+  {
+   "path": "JR/flip.json",
+   "sha256": "0bee7882e127dfff1cd25906062b0c24af0bd55c288faed332a68ab3effde428"
+  },
+  {
+   "path": "JR/front.pdf",
+   "sha256": "7d83574bcb49027e26799b4f8615f7c83f82efac486a40c2fe463197adaea830"
+  },
+  {
+   "path": "JR/front.png",
+   "sha256": "73f9c1ef6b8abe0250ffa6f21010656610159281710ad4270a9701d132714144"
+  },
+  {
+   "path": "JR/heights.json",
+   "sha256": "f87ded3e7f526125b3f44c5595084acc9a2686551ad1f4db383cd75e50e49052"
+  },
+  {
+   "path": "JR/link-check.json",
+   "sha256": "4cd3bc42a78bcd659c3162ca61c6e843c71c78d9610a09626d6686f97769ed89"
+  },
+  {
+   "path": "JR/link-check.log",
+   "sha256": "87117e1c3a15a01759419366bf6c7b63828e8dde76b3de401c6edd5688f3115b"
+  },
+  {
+   "path": "JR/rear.pdf",
+   "sha256": "96d1b13d137462726f2776dcde6a37fa5a01d358fe729c15a757e59c5de868a7"
+  },
+  {
+   "path": "JR/rear.png",
+   "sha256": "a9e79834b0887e84abf75010be353b85359984dd969f68318b900b056d93d3c3"
+  },
+  {
+   "path": "JR/round1/boost-next.json",
+   "sha256": "f184b30e46e1d9d9407648a8d7aded4b012ef06b99849f1544d9437e92bbca17"
+  },
+  {
+   "path": "JR/round1/labels-front-usable.npy",
+   "sha256": "a357d5b0f42f709e79492a23986e284e3a71f91b814d84427001c47101a34590"
+  },
+  {
+   "path": "JR/round1/labels-front.npy",
+   "sha256": "a26ceac659b9da0f8b46c176d334e441e4eb8f7673f5eb48e728cca97b6f8d84"
+  },
+  {
+   "path": "JR/round1/labels-rear-usable.npy",
+   "sha256": "a4c8e395c93c1ea61db2db544c78723d111cc8e8208a9e67cf4bd99edf751add"
+  },
+  {
+   "path": "JR/round1/labels-rear.npy",
+   "sha256": "b331677b801836377ac53eba0aef8c44e0ba5f7748f18c544a1ecd88f232f60b"
+  },
+  {
+   "path": "JR/round1/place/placement.json",
+   "sha256": "74ae8d59ea0d1528f1e183c1ed61c29de417e5c9598cad8bf17dfde33bf5f945"
+  },
+  {
+   "path": "JR/round1/place/poses.json",
+   "sha256": "3a02b3c4efc83ec6c370919c3a281ca74c2a8e55f3b9197cae575e60e429f20e"
+  },
+  {
+   "path": "JR/round1/place.log",
+   "sha256": "8197ca67ae9540e9721711def5d03cba75688b9baad5b19f4fb0f6d6c39c324c"
+  },
+  {
+   "path": "JR/round1/plan.json",
+   "sha256": "98799b28fb65bc491a9bbb30bfa6bcc5f31f4a0821c2658489e81b3f5a14b5c2"
+  },
+  {
+   "path": "JR/round1/plan.log",
+   "sha256": "b28ba5d2ec36ea7cae37e9badb6e7d16fc6f9158f524008fcb27ca1d730b10e3"
+  },
+  {
+   "path": "JR/round1/plan.png",
+   "sha256": "4b79dae983ee0468a5999beca07cac19b304115ced2f7e55046130a3361bde94"
+  },
+  {
+   "path": "JR/round2/boost-next.json",
+   "sha256": "4476ff54814c5f5db1b6c5a376b9cdf1512174bfe0bb3114d2c982f49f7f1be3"
+  },
+  {
+   "path": "JR/round2/labels-front-usable.npy",
+   "sha256": "a357d5b0f42f709e79492a23986e284e3a71f91b814d84427001c47101a34590"
+  },
+  {
+   "path": "JR/round2/labels-front.npy",
+   "sha256": "4ffbcd33177644cb29bf73d7de498bab4023046ad5adda83af98d696f59c7eb1"
+  },
+  {
+   "path": "JR/round2/labels-rear-usable.npy",
+   "sha256": "a4c8e395c93c1ea61db2db544c78723d111cc8e8208a9e67cf4bd99edf751add"
+  },
+  {
+   "path": "JR/round2/labels-rear.npy",
+   "sha256": "61fc9adbc3d196938329d3bf6c6d9e0aec7ffcb655ba684d86fe040b00c03358"
+  },
+  {
+   "path": "JR/round2/place/placement.json",
+   "sha256": "913cebed872a37c7b4efa30495eee6204bd9c9be76fb433b40d913010b845bd2"
+  },
+  {
+   "path": "JR/round2/place/poses.json",
+   "sha256": "d4bce3c2f65e73fe41912fe211e4c94a588718922806fcbec842a7fde496b3cf"
+  },
+  {
+   "path": "JR/round2/place.log",
+   "sha256": "315a54d1bb75bf2e646583283147e9fd4780a25ab417c72262ab22d3c485f853"
+  },
+  {
+   "path": "JR/round2/plan.json",
+   "sha256": "7624546af90e70fbf6b4117e0f17bbc217734aad067c86a0b8ee635aa65c8865"
+  },
+  {
+   "path": "JR/round2/plan.log",
+   "sha256": "b8936c7cf15836e1ef4107587816563e4e5daf64f8d82fba425ba629c0bded95"
+  },
+  {
+   "path": "JR/round2/plan.png",
+   "sha256": "c7e74a830db549f6091b5763e3ee1f268729b77de9313e1b90c04900357c34a9"
+  },
+  {
+   "path": "JR/round3/boost-next.json",
+   "sha256": "365ba44e4113aebf6295cc77c78b76896e17148fe7a68e95d0777d0c039463a7"
+  },
+  {
+   "path": "JR/round3/labels-front-usable.npy",
+   "sha256": "a357d5b0f42f709e79492a23986e284e3a71f91b814d84427001c47101a34590"
+  },
+  {
+   "path": "JR/round3/labels-front.npy",
+   "sha256": "2f4635872a8764c8af9abf87966605b174c573e5c81bbb5f7f35cb636df73c99"
+  },
+  {
+   "path": "JR/round3/labels-rear-usable.npy",
+   "sha256": "a4c8e395c93c1ea61db2db544c78723d111cc8e8208a9e67cf4bd99edf751add"
+  },
+  {
+   "path": "JR/round3/labels-rear.npy",
+   "sha256": "bf5ac9b1b0a31b793a1ffcc9af18becc72c181e93d166973999ad67ff410912d"
+  },
+  {
+   "path": "JR/round3/place/placement.json",
+   "sha256": "bd45d1aae43c25f11233a58f03bce54624c231108558065676ed869686043438"
+  },
+  {
+   "path": "JR/round3/place/poses.json",
+   "sha256": "85676d909524eea871b788425d571542f31c14ab51b6df1f09c94e2dee02a7c1"
+  },
+  {
+   "path": "JR/round3/place.log",
+   "sha256": "272051e4406315feeb15d9c5eddc35fc9112aa37af4e2002e9b6f70a66e4ee41"
+  },
+  {
+   "path": "JR/round3/plan.json",
+   "sha256": "10221a326ca63a56514b16e6a8a7d82c461f8d2633d92be33217e29da8ef8cd7"
+  },
+  {
+   "path": "JR/round3/plan.log",
+   "sha256": "68340a65397af71739c1ed95cdde0eb1ce7185869d57a07752166a4e62d42ac4"
+  },
+  {
+   "path": "JR/round3/plan.png",
+   "sha256": "8a1412b6aa46a1e9a1f31dbd42e634587c8c45e23cf19282e206fddc5e1b1306"
+  },
+  {
+   "path": "JR/rule-areas.json",
+   "sha256": "33e7ae97560729f451dcc7f1c4acb3fdd5ae38babb9aff04c69efd93aeb621d9"
+  },
+  {
+   "path": "ds270-inputs.sha256",
+   "sha256": "ad176a57f603a9ca2b70a936928306356999cf01d074678203d31bc9bad81498"
+  },
+  {
+   "path": "inputs-after.json",
+   "sha256": "b96b5c861a2460c78cb80c63131214885a9a8079b6cf046ffbe36db4abf01815"
+  },
+  {
+   "path": "inputs.json",
+   "sha256": "b96b5c861a2460c78cb80c63131214885a9a8079b6cf046ffbe36db4abf01815"
+  },
+  {
+   "path": "link-check-all.json",
+   "sha256": "1c753c3f1d0dd7846941e3c1aab39339b7f7305750af5a68a47ae4747c3b27d0"
+  },
+  {
+   "path": "link-check-all.log",
+   "sha256": "095d654a5313770a0820cc1d9ae6f565c3fd816fa8afe1a03c124461ef34f2ab"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-"""Draw a DS-276 seats-and-patches record (seats_276.py JSON and label maps): rear on the left (seen from the rear, not
+"""Draw a DS-276 or DS-277 seats-and-patches record (seats_276.py or plan_277.py JSON and label maps): rear on the left (seen from the rear, not
 mirrored: panel frame), front on the right. Usable cells white, unusable grey; each function's patch tinted in its
 colour and labelled at its centroid; seated ICs outlined black, posed bypass parts outlined blue; ICs named in a STOP
 item outlined red and labelled. System python3 with Pillow.
@@ -23,7 +23,7 @@ def main(sp, prefix, out):
     col = {f: PALETTE[i % len(PALETTE)] for i, f in enumerate(allf)}
     font = ImageFont.load_default(size=22)
     small = ImageFont.load_default(size=16)
-    bad = {s['ic'] for s in t['stop']['bypass_without_pose']} | {s['ref'] for s in t['stop']['owner_condition']}
+    bad = {s['ic'] for s in t['stop'].get('bypass_without_pose', t.get('bypass_carried_misses', []))} | {s['ref'] for s in t['stop']['owner_condition']}
 
     def px(x, y):
         return ((x - x0) / st * SCALE, (y - y0) / st * SCALE)
@@ -51,7 +51,7 @@ def main(sp, prefix, out):
                 dr.text((c[0], c[1]), p['function'] + ('' if p['quota'] == '1.05' else f" {p['counted_over_need']}"), fill=(0, 0, 0), font=font)
         head = Image.new('RGB', (im.width, 60), (255, 255, 255))
         fl = t['fills'][face]
-        ImageDraw.Draw(head).text((10, 14), f"{t['board']} {face}: seats and patches (DS-276); fills today {fl['need_today_faces_fill']}, "
+        ImageDraw.Draw(head).text((10, 14), f"{t['board']} {face}: seats and patches ({t.get('decision', 'DS-276')}); fills today {fl['need_today_faces_fill']}, "
                                   f"after face changes {fl['need_after_face_changes_fill']}, patches {fl['patch_fill']}", fill=(0, 0, 0), font=font)
         p_ = Image.new('RGB', (im.width, im.height + 60), (255, 255, 255))
         p_.paste(head, (0, 0))
@@ -66,7 +66,8 @@ def main(sp, prefix, out):
         x += p.width + 40
     g = t['gate']
     ImageDraw.Draw(img).text((10, H - 40), "DRAFT, unvalidated; panel frame, rear not mirrored; black: IC seats, blue: bypass poses, red: STOP. "
-                             f"Round-1 gate: {'PASS' if g['pass'] else 'FAIL'}", fill=(0, 0, 0), font=small)
+                             + (f"Round-1 gate: {'PASS' if g['pass'] else 'FAIL'}" if 'pass' in g else f"{g.get('round_1', '')}; red: IC with a carried M1 miss"),
+                             fill=(0, 0, 0), font=small)
     img.save(out, optimize=False)
 
 
