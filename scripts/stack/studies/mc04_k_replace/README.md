@@ -54,3 +54,33 @@ The figures below are the parts that would need to be moved on JL's rear face. E
 - **L08 (moved 29.6 mm):** move 12 parts. The connector must also come off the J406 and J407 pins.
 
 JL was not edited.
+
+## DS-249 re-run of the link check: 40 of 62 links still fail, mostly on unrevised front boards
+
+`link_check_ds249.py` re-runs the check on the same inputs with the DS-248 (a) rules as corrected by DS-249. The output is `link-check-run2c-ds249.json`. It supersedes the finger-band results in `link-check-run2c.json`, which are void. Physical fit is NOT RUN, and the open-actuator height is NOT ESTABLISHED.
+
+The rules, with their sources:
+
+- **Actuator side.** The actuator and latch lip are on the cable-entry side and are operated by finger only (Hirose FH12 catalogue pp. 4 and 17; owner bundle `component-hirose-fh12-0-5sh`). No latch is recorded as reachable with a tool.
+- **Connector body.** The body may not overlap any courtyard or through-hole pad.
+- **Latch margin.** 1.0 mm on the cable side and short ends, and 0.35 mm on the front boards' lead side. Chip parts 0603 and smaller, SOD-123 and SOT-23 are exempt. JST GH headers are dropped.
+- **Tail zone (10 mm from the cable-side edge).** From that edge to the far edge of the slot, nothing may stand on K. On the front boards, only through-hole leads trimmed to 1.0 mm may stand there; those parts are listed as `leads_to_trim`.
+- **Goals.** The rest of the 10 mm zone, and 3 mm beyond the short ends on the cable side, are goals: no part over 2.0 mm.
+- **Cable.** Loop at least 2.0 mm, and tail offset at most 0.5 mm. The LX length tolerance is reported.
+
+Residuals, each link named in the JSON:
+
+| Check | Links |
+|---|---|
+| Front connector body on parts | 26 |
+| Front tail zone | 25 |
+| Front latch margin | 10 (JL-K-JL-L01, L03, L04, L07, L08; JR-K-JR-L01, L04; P-K-P-L04.01.01.02, L04.02.01.01, L10.01.01.01) |
+| K body / K latch margin | 0 / 0 |
+| K tail zone | 1 (P-K-P-L07: C1607) |
+| K tail zone in the PD20 cut-out | 2 (JL-K-JL-L03, L05) |
+| Loop under 2.0 mm | 10 (JL-K-JL-L04, L07, L08; P-K-P-L04.01.01.01, L04.01.01.02, L04.01.02.01, L04.02.01.01, L06.01.01, L06.03.01, L12.01.02.02) |
+| Tail offset over 0.5 mm | 2 (JL-K-JL-L07, L08: 7.15 mm) |
+| Cable vs connector circuits | 1 (JL-K-JL-L03: C32128 is 26 circuits on FH12-N40) |
+| Nets | 7 (three causes; see the run 2c section) |
+
+Front-board failures by board: JL 10, JR 7, P 14. These boards have not been re-placed around the link sites yet, which is DS-248 (e) step 5. 22 links pass every hard rule.
