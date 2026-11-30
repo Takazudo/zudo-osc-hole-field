@@ -19,6 +19,8 @@ the FH12 source brief, Revision 3
 | Counts | 62 links, 124 FH12 parts, 6 joint sites, 12 placeholders, 0 GH headers, 0 GH harnesses; O2 and O4 absent. The verifier counts the same |
 | GH disposition | 200 of 200 harnesses listed: 186 named link, 4 K pass-through, 6 P pass-through and joint, 4 retired |
 | Reproducibility | Two runs identical, except the native ERC receipts, which carry the run date |
+| Switch off | Not met as written: one line differs under `design/`. `regen-all.sh --check` passes, `git status --porcelain` is empty and the `link-gate.json` hash is unchanged. `git diff 66905a32 -- boards schematic design symbols footprints` shows the source hash of `project_boards.py` in `design/reports/instrument-readiness.json`, which the tracked regeneration writes whenever that generator changes. Returned to the design authority |
+| Tests | `pnpm circuit:check` passes. `scripts/schgen` unit tests: 75 of 76 pass. `test_rail_options` already fails at the start commit 66905a32 (captured package count changed) |
 
 `result-ds285.json` is the compact record; `gh-disposition.json` and `pin-order-test.json` are the full lists.
 
