@@ -262,7 +262,8 @@
      ]
     }
    ],
-   "note": "nine TSSOP-16 misses at 3.02 to 3.12 mm: the pin is 1.60 mm inside the IC courtyard, so a 0603 beside it reaches 2.94 mm only when its pad is level with the pin; the second supply pin of each IC did not get that spot. blocked_by lists parts now within 3 mm (placed after the capacitor). C8441 / U8412 at 6.1 mm: nothing within 3 mm; NOT ESTABLISHED why"
+   "note": "nine TSSOP-16 misses at 3.02 to 3.12 mm: the pin is 1.60 mm inside the IC courtyard, so a 0603 beside it reaches 2.94 mm only when its pad is level with the pin; the second supply pin of each IC did not get that spot. blocked_by lists parts now within 3 mm (placed after the capacitor). C8441 / U8412 at 6.1 mm: see C8441",
+   "C8441": "C8441 (-12 V, U8412 pin 11, M4B front) at 6.09 mm: the spot beside pin 11 is taken by the through-hole pads of U6101 (NOISE2, DIP-8, rear), which the deferred loop put next to U8412 after the row ICs and before the capacitors. Bands close only their own face, so the rear part's through-hole pads were allowed into the front band. Placer defect, not fixed in run 2"
   },
   "M2": {
    "met": 652,
@@ -648,5 +649,399 @@
   "native DRC schematic-parity section (parity checked as C4 against the exported netlist)",
   "3D bottom picture not inspected by eye",
   "adoption"
- ]
+ ],
+ "record_correction_1_deferred_ics": {
+  "source": ".circuit-cache/mc04-k-replace/run2/final/board/k-after.json (run 2 candidate, KiCad extract) and plan-draft.json; no re-run",
+  "rule": "distance = courtyard (no clearance) to own area rectangle, 0 when it touches or straddles the edge; landed_in = areas on the same face it overlaps, with the share of its courtyard",
+  "ics": [
+   {
+    "ref": "U4644",
+    "face": "F",
+    "own_area": "E6",
+    "landed_in": [
+     {
+      "area": "E3",
+      "share": 0.55
+     },
+     {
+      "area": "E6",
+      "share": 0.04
+     }
+    ],
+    "distance_from_own_area_mm": 0.0,
+    "courtyard_panel": [
+     241.67,
+     90.68,
+     249.12,
+     100.36
+    ]
+   },
+   {
+    "ref": "U4444",
+    "face": "B",
+    "own_area": "E4",
+    "landed_in": [
+     {
+      "area": "W1",
+      "share": 0.71
+     }
+    ],
+    "distance_from_own_area_mm": 0.88,
+    "courtyard_panel": [
+     258.67,
+     177.67,
+     266.12,
+     187.35
+    ]
+   },
+   {
+    "ref": "U4505",
+    "face": "B",
+    "own_area": "E5",
+    "landed_in": [
+     {
+      "area": "M5B",
+      "share": 0.49
+     },
+     {
+      "area": "E5",
+      "share": 0.15
+     }
+    ],
+    "distance_from_own_area_mm": 0.0,
+    "courtyard_panel": [
+     170.17,
+     90.67,
+     177.62,
+     101.62
+    ]
+   },
+   {
+    "ref": "U4130",
+    "face": "B",
+    "own_area": "E1",
+    "landed_in": [
+     {
+      "area": "E1",
+      "share": 0.84
+     }
+    ],
+    "distance_from_own_area_mm": 0.0,
+    "courtyard_panel": [
+     260.67,
+     65.17,
+     268.12,
+     74.85
+    ]
+   },
+   {
+    "ref": "U4112",
+    "face": "B",
+    "own_area": "E1",
+    "landed_in": [
+     {
+      "area": "E1",
+      "share": 0.97
+     }
+    ],
+    "distance_from_own_area_mm": 0.0,
+    "courtyard_panel": [
+     234.17,
+     9.67,
+     241.62,
+     19.35
+    ]
+   },
+   {
+    "ref": "U4143",
+    "face": "B",
+    "own_area": "E1",
+    "landed_in": [
+     {
+      "area": "E1",
+      "share": 0.84
+     }
+    ],
+    "distance_from_own_area_mm": 0.0,
+    "courtyard_panel": [
+     260.67,
+     75.67,
+     268.12,
+     85.35
+    ]
+   },
+   {
+    "ref": "U4543",
+    "face": "F",
+    "own_area": "E5",
+    "landed_in": [
+     {
+      "area": "E5",
+      "share": 0.81
+     }
+    ],
+    "distance_from_own_area_mm": 0.0,
+    "courtyard_panel": [
+     149.68,
+     160.68,
+     157.12,
+     170.36
+    ]
+   },
+   {
+    "ref": "U117",
+    "face": "B",
+    "own_area": "H1",
+    "landed_in": [
+     {
+      "area": "H1",
+      "share": 0.66
+     },
+     {
+      "area": "H2",
+      "share": 0.03
+     }
+    ],
+    "distance_from_own_area_mm": 0.0,
+    "courtyard_panel": [
+     165.67,
+     37.67,
+     173.12,
+     47.35
+    ]
+   },
+   {
+    "ref": "U118",
+    "face": "B",
+    "own_area": "H1",
+    "landed_in": [
+     {
+      "area": "H2",
+      "share": 0.67
+     },
+     {
+      "area": "M5B",
+      "share": 0.02
+     }
+    ],
+    "distance_from_own_area_mm": 22.57,
+    "courtyard_panel": [
+     139.68,
+     66.67,
+     147.12,
+     76.35
+    ]
+   },
+   {
+    "ref": "U219",
+    "face": "B",
+    "own_area": "H2",
+    "landed_in": [
+     {
+      "area": "H2",
+      "share": 0.11
+     },
+     {
+      "area": "M5B",
+      "share": 0.58
+     }
+    ],
+    "distance_from_own_area_mm": 0.0,
+    "courtyard_panel": [
+     167.67,
+     72.17,
+     175.12,
+     81.85
+    ]
+   },
+   {
+    "ref": "U8211",
+    "face": "B",
+    "own_area": "M5B",
+    "landed_in": [
+     {
+      "area": "M5B",
+      "share": 0.45
+     },
+     {
+      "area": "M5A",
+      "share": 0.14
+     }
+    ],
+    "distance_from_own_area_mm": 0.0,
+    "courtyard_panel": [
+     141.18,
+     91.67,
+     148.62,
+     101.35
+    ]
+   },
+   {
+    "ref": "U1417",
+    "face": "F",
+    "own_area": "O4",
+    "landed_in": [
+     {
+      "area": "O4",
+      "share": 0.8
+     }
+    ],
+    "distance_from_own_area_mm": 0.0,
+    "courtyard_panel": [
+     14.68,
+     249.67,
+     22.13,
+     259.35
+    ]
+   },
+   {
+    "ref": "U6101",
+    "face": "B",
+    "own_area": "N1",
+    "landed_in": [
+     {
+      "area": "O5",
+      "share": 0.6
+     },
+     {
+      "area": "W2",
+      "share": 0.1
+     }
+    ],
+    "distance_from_own_area_mm": 228.42,
+    "courtyard_panel": [
+     121.67,
+     277.67,
+     131.44,
+     288.5
+    ]
+   }
+  ],
+  "reviewer_figures": "confirmed: U6101 (N1 rear) 228.42 mm from N1, 60 % of it inside O5 (10 % in W2); U118 (H1 rear) 22.57 mm from H1, 67 % inside H2",
+  "summary": "11 of 13 touch or straddle their own area (0 mm; U4444 0.88 mm); U118 and U6101 are the two far placements"
+ },
+ "record_correction_2_m2_passives_over_10mm": {
+  "rule": "R/C passives (trimmers, diodes, transistors and IC pads left out) with an inverting-net pad more than 10 mm from the amplifier pin; worst pad per part",
+  "count": 13,
+  "parts": [
+   {
+    "ref": "R1614",
+    "pad": "2",
+    "serves": "U1604 pin 13",
+    "distance_mm": 43.413,
+    "same_face": true,
+    "placed": "in its area",
+    "amp_placed": "fixed (locked)"
+   },
+   {
+    "ref": "R2395",
+    "pad": "2",
+    "serves": "U2314 pin 13",
+    "distance_mm": 22.813,
+    "same_face": true,
+    "placed": "in its area",
+    "amp_placed": "in its row (shelf)"
+   },
+   {
+    "ref": "R2394",
+    "pad": "2",
+    "serves": "U2314 pin 13",
+    "distance_mm": 22.064,
+    "same_face": true,
+    "placed": "in its area",
+    "amp_placed": "in its row (shelf)"
+   },
+   {
+    "ref": "R2299",
+    "pad": "2",
+    "serves": "U2215 pin 9",
+    "distance_mm": 15.615,
+    "same_face": true,
+    "placed": "in its IC cell",
+    "amp_placed": "in its row (shelf)"
+   },
+   {
+    "ref": "R2393",
+    "pad": "2",
+    "serves": "U2314 pin 9",
+    "distance_mm": 14.593,
+    "same_face": true,
+    "placed": "in its IC cell",
+    "amp_placed": "in its row (shelf)"
+   },
+   {
+    "ref": "R2392",
+    "pad": "2",
+    "serves": "U2314 pin 9",
+    "distance_mm": 13.465,
+    "same_face": true,
+    "placed": "in its IC cell",
+    "amp_placed": "in its row (shelf)"
+   },
+   {
+    "ref": "R2298",
+    "pad": "2",
+    "serves": "U2215 pin 6",
+    "distance_mm": 13.053,
+    "same_face": true,
+    "placed": "beside its IC",
+    "amp_placed": "in its row (shelf)"
+   },
+   {
+    "ref": "R1610",
+    "pad": "2",
+    "serves": "U1604 pin 6",
+    "distance_mm": 12.609,
+    "same_face": true,
+    "placed": "fixed (locked)",
+    "amp_placed": "fixed (locked)"
+   },
+   {
+    "ref": "RB2117",
+    "pad": "1",
+    "serves": "U2119 pin 13",
+    "distance_mm": 12.544,
+    "same_face": true,
+    "placed": "in its area",
+    "amp_placed": "in its row (shelf)"
+   },
+   {
+    "ref": "R8388",
+    "pad": "1",
+    "serves": "U8318 pin 13",
+    "distance_mm": 10.581,
+    "same_face": true,
+    "placed": "beside its IC",
+    "amp_placed": "in its row (shelf)"
+   },
+   {
+    "ref": "R4490",
+    "pad": "1",
+    "serves": "U4445 pin 6",
+    "distance_mm": 10.504,
+    "same_face": true,
+    "placed": "beside its IC",
+    "amp_placed": "in its area (rows full)"
+   },
+   {
+    "ref": "R8160",
+    "pad": "2",
+    "serves": "U8110 pin 9",
+    "distance_mm": 10.405,
+    "same_face": true,
+    "placed": "beside its IC",
+    "amp_placed": "in its row (shelf)"
+   },
+   {
+    "ref": "R1318",
+    "pad": "2",
+    "serves": "U1312 pin 2",
+    "distance_mm": 10.31,
+    "same_face": true,
+    "placed": "beside its IC",
+    "amp_placed": "in its row (shelf)"
+   }
+  ],
+  "note": "R1614 and R1610 belong to locked U1604 (fixed); the other 11 sit in their IC cell or area but beyond the 3.0 mm bands, which the decoupling capacitors fill first"
+ }
 }
