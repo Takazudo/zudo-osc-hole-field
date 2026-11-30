@@ -35,9 +35,18 @@ NEAR_EDGE = 5.0          # second search pass: just past the area edge, before a
 TH_GROW = 0.30           # a through-hole pad grown by 0.30 mm is an obstacle on the opposite face (H6)
 # run 2 input change: the cut-out grows to y 105 (step_ab.py, KR_RUN2); run 1 is unchanged without it
 RUN2B = bool(os.environ.get('KR_RUN2B'))
-RUN2 = bool(os.environ.get('KR_RUN2')) or RUN2B
-# run 2b (DS-244 adoption fixes): N1 and H1 move from the rear to the front as whole functions
-EXTRA_MOVE = ['N1', 'H1'] if RUN2B else []
+RUN2C = bool(os.environ.get('KR_RUN2C'))
+RUN2 = bool(os.environ.get('KR_RUN2')) or RUN2B or RUN2C
+# run 2b (DS-244 adoption fixes): N1 and H1 move from the rear to the front as whole functions;
+# run 2c (DS-245): the whole functions to move come from the plan driver (run2c.py) in KR_MOVE
+EXTRA_MOVE = ['N1', 'H1'] if RUN2B else ([f for f in os.environ.get('KR_MOVE', '').split(',') if f] if RUN2C else [])
+# DS-245 (1): U6101 (NOISE2, through-hole DIP-8) placed by hand on the rear beside N1, as fixed hardware; its pins
+# plus TH_GROW become front obstacles before planning (pose in the panel frame, angle 0, rear)
+HAND_FIXED = {'U6101': (278.0, 24.5, 0.0, True)} if RUN2C else {}
+OVERLAP = bool(os.environ.get('KR_OVERLAP')) and RUN2C
+OVERLAP_MM = 1.5          # DS-245 (4), ASSUMED designer allowance
+OVERLAP_MAX = 15
+BAND_SPEC = {}            # run 2c: ref -> [(side, lo, hi)] supply-pin sides only, sized to the IC's bypass parts
 CUT = (4.0, 8.0, 116.0, 105.0 if RUN2 else 98.0)
 OUTLINE = [(116, 8), (314, 8), (314, 246), (258, 246), (258, 292), (4, 292), (4, CUT[3]), (116, CUT[3])]
 RESITE = 'link-resite-run2.json' if RUN2 else 'link-resite.json'
@@ -1135,6 +1144,9 @@ def setup(extract, resite_path):
             continue
         p.pose = pose
         fixed[p.ref] = pose
+    for ref, pose in HAND_FIXED.items():
+        m.parts[ref].pose = pose
+        fixed[ref] = pose
     for ref, pose in fixed.items():
         p = m.parts[ref]
         mark(base['B' if pose[3] else 'F'], p.world_rect(pose, GROW))
@@ -1235,6 +1247,32 @@ def setup(extract, resite_path):
                         'fill': round(tot / res_area[face]['free_mm2'], 3)}
     if any(sizing[f]['need_mm2'] > sizing[f]['free_mm2'] for f in 'FB'):
         return {'stop': 'courtyard area needed exceeds free area', 'sizing': sizing, 'm': m}
+    if RUN2C:
+        BAND_SPEC.clear()
+        for b in blocks:
+            if b.get('single'):
+                continue
+            ic = b['ic']
+            caps = [q for q in b['parts'] if m.rule.get(q.ref) == 1]
+            spec = defaultdict(list)
+            for q in caps:
+                nets = {net for _, net, _ in q.pads if net and net not in GROUND}
+                for pd in ic.f['pads']:
+                    if pd.get('net') in nets:
+                        bb = pd['bbox']
+                        w, h = bb[2] - bb[0], bb[3] - bb[1]
+                        x, y = pd['xy']
+                        side = ('L' if x < 0 else 'R') if w >= h else ('T' if y < 0 else 'B')
+                        # one 0603 standing in the band takes its grown courtyard length along the side
+                        ln = max(q.cy[2] - q.cy[0], q.cy[3] - q.cy[1]) + 2 * GROW
+                        spec[side].append((y if side in 'LR' else x, ln))
+                        break
+            out = []
+            for side, items in spec.items():
+                c = sum(v for v, _ in items) / len(items)
+                half = sum(l for _, l in items) / 2
+                out.append((side, c - half, c + half))
+            BAND_SPEC[ic.ref] = out
     return dict(locals())
 
 
@@ -1262,6 +1300,17 @@ def band_rects(p, pose):
     c = p.local_cy()
     g = [c[0] - GROW, c[1] - GROW, c[2] + GROW, c[3] + GROW]
     out = []
+    if RUN2C:
+        for s_, lo, hi in BAND_SPEC.get(p.ref, []):
+            if p.flip and s_ in 'LR':
+                s_ = {'L': 'R', 'R': 'L'}[s_]
+            if p.flip and s_ in 'TB':
+                lo, hi = -hi, -lo
+            r = {'L': [g[0] - BAND, lo, g[0], hi], 'R': [g[2], lo, g[2] + BAND, hi],
+                 'T': [lo, g[1] - BAND, hi, g[1]], 'B': [lo, g[3], hi, g[3] + BAND]}[s_]
+            b = rbbox(r, a)
+            out.append([x + b[0], y + b[1], x + b[2], y + b[3]])
+        return out
     sides = pin_sides(p)
     if p.flip:
         sides = {{'L': 'R', 'R': 'L'}.get(t, t) for t in sides}
@@ -1296,7 +1345,7 @@ def run2(extract, outdir, plan_path):
     counts = Counter()
     for ref, pose in fixed.items():
         poses[ref] = pose
-        how[ref] = 'fixed (locked)'
+        how[ref] = 'fixed (locked)' if ref not in HAND_FIXED else 'fixed by hand (DS-245)'
     bidx = {b['key']: i for i, b in enumerate(blocks)}
 
     def blocked(face, win, owner, sens, th):
@@ -1317,7 +1366,7 @@ def run2(extract, outdir, plan_path):
                     sub |= zone[y0:y1, x0:x1]
         return sub
 
-    def search(p, face, win_mm, anchor_xy, target, owner, sens, step=1, angles=(0, 90, 180, 270), ext=None, center=False):
+    def search(p, face, win_mm, anchor_xy, target, owner, sens, step=1, angles=(0, 90, 180, 270), ext=None, center=False, extra=None):
         """Best pose with the part's grown courtyard (or ext_fn rectangle) wholly free inside win_mm; score is
         the anchor-to-target distance. Vectorized over a 0.1 mm grid (step cells)."""
         x0, y0, x1, y1 = cells(win_mm)
@@ -1325,6 +1374,8 @@ def run2(extract, outdir, plan_path):
         if x1 - x0 < 2 or y1 - y0 < 2:
             return None, None
         sub = blocked(face, (x0, y0, x1, y1), owner, sens, bool(p.th_pads))
+        if extra is not None:
+            sub = sub | extra[y0:y1, x0:x1]
         ii = integral(sub)
         best = None
         back = face == 'B'
@@ -1486,6 +1537,7 @@ def run2(extract, outdir, plan_path):
     order_fn = sorted(groups, key=lambda k: -sum(need_b[b['key']] for b in groups[k] if not b.get('single')))
     rows_info = {}
     deferred = []
+    edge_overlaps = []
     ic_outside, part_how = [], {}
     spilled = []
 
@@ -1593,10 +1645,30 @@ def run2(extract, outdir, plan_path):
         for b in carry:
             ic = b['ic']
             pose = place_ic(b, R, ((R[0] + R[2]) / 2, (R[1] + R[3]) / 2), 1, angles=(0, 90))
+            lab = 'in its area (rows full)'
+            if pose is None and OVERLAP:
+                # DS-245 (4): the IC may cross its own rectangle edge into the channel by at most OVERLAP_MM, never into
+                # another function's rectangle (reservations, the cut-out and H7-Y are already obstacles)
+                others = np.zeros((H, W), dtype=bool)
+                for k2, R2 in rects.items():
+                    if R2 and k2[1] == face and k2 != key:
+                        mark(others, R2)
+                Rx = [R[0] - OVERLAP_MM, R[1] - OVERLAP_MM, R[2] + OVERLAP_MM, R[3] + OVERLAP_MM]
+                ext = (lambda pose, ic=ic: ext_rect(ic, pose))
+                for sens_on in ((True, False) if b['sensitive'] else (False,)):
+                    pose, _ = search(ic, face, Rx, None, ((R[0] + R[2]) / 2, (R[1] + R[3]) / 2), bidx[b['key']], sens_on, 1,
+                                     angles=(0, 90), ext=ext, extra=others)
+                    if pose is not None:
+                        break
+                if pose is not None:
+                    cyr = ic.world_rect(pose, 0.0)
+                    depth = max(R[0] - cyr[0], R[1] - cyr[1], cyr[2] - R[2], cyr[3] - R[3], 0.0)
+                    edge_overlaps.append({'ic': ic.ref, 'function': f, 'face': face, 'depth_mm': round(depth, 2)})
+                    lab = 'in its area, crossing its edge into the channel (DS-245 (4))'
             if pose is None:
                 deferred.append((b, face, R))
                 continue
-            how[ic.ref] = 'in its area (rows full)'
+            how[ic.ref] = lab
             put(ic, pose, face, bidx[b['key']])
             put_band(ic, pose, face, bidx[b['key']])
             e = ext_rect(ic, pose)
@@ -1605,8 +1677,10 @@ def run2(extract, outdir, plan_path):
         for b in fixed_b:
             put_band(b['ic'], poses[b['ic'].ref], face, bidx[b['key']]) if poses[b['ic'].ref][2] % 360 == 0 else None
     # run 2b: an IC with no room in its area stops the run; it is never spilled
-    if RUN2B and deferred:
-        return {'stop': 'IC with no room in its area (R4: plan change needed; run 2b never spills an IC)',
+    if RUN2C and len(edge_overlaps) > OVERLAP_MAX:
+        return {'stop': f'more than {OVERLAP_MAX} edge overlaps (DS-245)', 'edge_overlaps': edge_overlaps}
+    if (RUN2B or RUN2C) and deferred:
+        return {'stop': 'IC with no room in its area (R4: plan change needed; run 2b/2c never spill an IC)',
                 'ics': [{'ic': b['ic'].ref, 'function': b['function'], 'face': face, 'area': R} for b, face, R in deferred],
                 'placed_ics_so_far': sum(1 for b in blocks if not b.get('single') and b['ic'].ref in poses)}
     # R4: an IC that found no shelf is reported as a plan change; it is placed only after every area's ICs
@@ -1635,6 +1709,11 @@ def run2(extract, outdir, plan_path):
         allb = [b for b in chain + fixed_b if b['ic'].ref in poses]
         # phase 2: decoupling (rule 1); phase 3: feedback and gain (rule 2); phase 4: the rest
         for phase in (1, 2, 3):
+            if RUN2C and phase == 2:
+                # DS-245 (2): the bands are a planning device; once the bypass parts stand, they are released
+                for b in allb:
+                    bf = band[face]
+                    bf[bf == bidx[b['key']]] = -1
             for b in allb:
                 ic = b['ic']
                 icp = {n: (net, xy) for n, net, xy in ic.world_pads(poses[ic.ref])}
@@ -1771,6 +1850,8 @@ def run2(extract, outdir, plan_path):
                        'free_mm2': a.get('free_mm2'), **rows_info.get(f"{a['function']} {a['face']}", {})} for a in plan_in['functions']],
         'area_plan_file': str(plan_path),
         'ics_outside_their_area': ic_outside,
+        'edge_overlaps': edge_overlaps, 'hand_fixed': {r: list(v) for r, v in HAND_FIXED.items()},
+        'band_spec': {r: v for r, v in BAND_SPEC.items()} if RUN2C else None,
         'spilled_passives': spilled,
         'placement_how': dict(Counter(how.values())),
         'how': how,

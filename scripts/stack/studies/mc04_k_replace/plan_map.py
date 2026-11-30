@@ -20,6 +20,7 @@ K_OWNED = set()
 
 
 CELL_FILL = 0.72
+NEED_MARGIN = 1.05   # DS-245 (3): measured need plus 5 % (ASSUMED designer allowance)
 
 
 def main(extract, outdir):
@@ -32,6 +33,13 @@ def main(extract, outdir):
                                 'band_extra_mm2': 0.0, 'cells_mm2': 0.0, 'cell_h': 0.0, 'cell_w': 0.0})
     for b in blocks:
         if b['fixed_ic']:
+            if K.RUN2C and b['ic'].ref in K.HAND_FIXED:
+                # DS-245: the hand-placed U6101 needs no area; its own parts do
+                key = (b['function'], b['face'])
+                for p in b['parts']:
+                    rows[key]['need_mm2'] += p.area_grown() * K.ALLOW
+                    rows[key]['parts'] += 1
+                    rows[key]['xy'].append(p.xy0)
             continue
         key = (b['function'], b['face'])
         if b.get('single') and b['ic'].ref in m.owner:
@@ -59,7 +67,8 @@ def main(extract, outdir):
                     'cells_mm2': round(v['cells_mm2'], 1), 'cell_max_mm': [round(v['cell_w'], 2), round(v['cell_h'], 2)],
                     # rows of cells cannot be packed past about CELL_FILL of an area with fixing holes and through-hole
                     # pads in it (run 2 trial: IC-dense areas over this overflowed), so the cells set a floor on the area
-                    'need_with_bands_mm2': round(max(v['need_mm2'] + v['band_extra_mm2'], v['cells_mm2'] / CELL_FILL), 1), 'ics': v['ics'], 'parts': v['parts'],
+                    'need_with_bands_mm2': round((v['need_mm2'] + v['band_extra_mm2']) * NEED_MARGIN if K.RUN2C else
+                                                 max(v['need_mm2'] + v['band_extra_mm2'], v['cells_mm2'] / CELL_FILL), 1), 'ics': v['ics'], 'parts': v['parts'],
                     'kept_face_parts': v['kept_face_parts'],
                     'today_centroid': [round(float(xy[:, 0].mean()), 1), round(float(xy[:, 1].mean()), 1)],
                     'today_bbox': [round(float(np.percentile(xy[:, 0], 10)), 1), round(float(np.percentile(xy[:, 1], 10)), 1),

@@ -46,7 +46,8 @@ def main(layout_path, inputs_path, out_path, pic=None):
                 return need[(node, face)]
             return sum(gneed(ch_) * node.get('weights', {}).get(ch_ if isinstance(ch_, str) else '', 1.0) for ch_ in node['functions'])
 
-        def split(node, R, band_name, outer):
+        def split(node, R, band_name, outer, chb=None):
+            chb = ch if chb is None else chb
             ax = 0 if node['split'] == 'x' else 1
             items = node['functions']
             w = [gneed(it) * (node.get('weights', {}).get(it, 1.0) if isinstance(it, str) else it.get('weight', 1.0)) for it in items]
@@ -69,11 +70,11 @@ def main(layout_path, inputs_path, out_path, pic=None):
             cuts.append(R[ax + 2])
             for i, it in enumerate(items):
                 r = list(R)
-                r[ax] = cuts[i] + (ch / 2 if i > 0 else 0.0)
-                r[ax + 2] = cuts[i + 1] - (ch / 2 if i < len(items) - 1 else 0.0)
+                r[ax] = cuts[i] + (chb / 2 if i > 0 else 0.0)
+                r[ax + 2] = cuts[i + 1] - (chb / 2 if i < len(items) - 1 else 0.0)
                 r = [round(v, 1) for v in r]
                 if not isinstance(it, str):
-                    split(it, r, band_name, False)
+                    split(it, r, band_name, False, chb)
                     continue
                 f = it
                 fa = free_area(ii, r)
@@ -97,7 +98,9 @@ def main(layout_path, inputs_path, out_path, pic=None):
 
         for band in lay['faces'][face]:
             B = band['band']
-            split(band, [B[0] + ch / 2, B[1] + ch / 2, B[2] - ch / 2, B[3] - ch / 2], band['name'], True)
+            # DS-245: a band may narrow its channels (3 mm aim, 2 mm minimum); each narrowing is in the layout and reported
+            chb = band.get('channel_mm', ch)
+            split(band, [B[0] + chb / 2, B[1] + chb / 2, B[2] - chb / 2, B[3] - chb / 2], band['name'], True, chb)
         band_rows = []
     missing = [k for k, v in need.items() if v > 0 and k not in seen and k not in {tuple(x) for x in lay.get('no_area', [])}]
     plan = {'status': 'CANDIDATE area plan, run 2 (DS-243): hand-chosen bands and function order '

@@ -325,7 +325,7 @@ def main(before_p, after_p, plan_p, meta_p, out_p):
                                 'hits': ih, 'pass': not ih}
     # R5: geometric outside-area count (courtyard wholly inside the rectangle of its own function and face)
     rects = {(a['function'], a['face']): a.get('rect') for a in plan['functions']}
-    fixed = {r for r, h in plan.get('how', {}).items() if h == 'fixed (locked)'}
+    fixed = {r for r, h in plan.get('how', {}).items() if h.startswith('fixed')}
     geo = {'ics_outside': [], 'parts_outside': [], 'over_5mm': 0, 'face_kept_no_area': [], 'no_area_function': []}
     for r, (bb, pads, back) in W.items():
         bk = meta['block_of'].get(r)
@@ -340,11 +340,14 @@ def main(before_p, after_p, plan_p, meta_p, out_p):
         inside = bb[0] >= R[0] - 1e-6 and bb[1] >= R[1] - 1e-6 and bb[2] <= R[2] + 1e-6 and bb[3] <= R[3] + 1e-6
         if not inside:
             (geo['ics_outside'] if r.startswith('U') else geo['parts_outside']).append(r)
+            if r.startswith('U'):
+                geo.setdefault('ic_depth', {})[r] = round(max(R[0] - bb[0], R[1] - bb[1], bb[2] - R[2], bb[3] - R[3]), 2)
             if box(*bb).distance(box(*R)) > 5.0:
                 geo['over_5mm'] += 1
     res['outside_area_geometric'] = {'ics': len(geo['ics_outside']), 'parts_other_than_ics': len(geo['parts_outside']),
                                      'total': len(geo['ics_outside']) + len(geo['parts_outside']), 'more_than_5mm_away': geo['over_5mm'],
                                      'ic_refs': sorted(geo['ics_outside']), 'part_refs': sorted(geo['parts_outside']),
+                                     'ic_depth_outside_mm': geo.get('ic_depth', {}),
                                      'face_kept_parts_without_area': len(geo['face_kept_no_area']),
                                      'parts_of_functions_without_area': len(geo['no_area_function']),
                                      'rule': 'courtyard (no clearance) wholly inside the plan rectangle of its own function on its own face; locked parts left out'}
