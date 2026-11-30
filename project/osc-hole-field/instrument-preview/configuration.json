@@ -4,7 +4,7 @@
  "label": "K run 2e candidate with flat links and PD20: K from the run 2e fixed placement candidate (DS-256), the 62 flat links of link-gate.json with the run 2d and run 2e re-sites, PD20 (B20 + P r3) turned in the K cut-out at y 6.5 to 116.5, and the panel trimmed to y 8 to 298, on the 40 mm stack planes",
  "role": "candidate",
  "selected_for_order": false,
- "status": "UNVALIDATED DRAFT. K PLACEMENT CANDIDATE, NOT ADOPTED (#318 HOLD). K is the run 2e fixed candidate (DS-245 to DS-256): parts placed, copper removed, routing NOT RUN; its outline has the DS-256 PD20 cut-out (panel x 4 to 98, y 8 to 118.5). The panel is drawn from y 8 to 298 by a study-local override (DS-256, DS-257); placements.lock.json, panel-params.json and partition.json are unchanged and the title at y 9.2 is an open owner item. The 62 flat links and 124 FH12 connectors come from design/stack/geometry/links/link-gate.json with the run 2d and run 2e re-sites; they are not placed on the front boards. PD20 (B20 and P r3) is drawn from zudo-pd b74a6292 as outlines and part boxes only, turned a quarter turn with its component face to the front (DS-250) at an ASSUMED depth; J6 and J7 are drawn at their DS-252 positions, and J6 is pending (DS-258/DS-259 move it along the y = -4 edge; PE-J67 does not change). The PD20 cooler plate is not drawn. Board planes and the 40 mm inner depth come from the stack candidate; O2 and O4 are retired and not drawn. The front boards are the cable-partition drafts.",
+ "status": "UNVALIDATED DRAFT. K PLACEMENT CANDIDATE, NOT ADOPTED (#318 HOLD). K is the run 2e fixed candidate (DS-245 to DS-256): parts placed, copper removed, routing NOT RUN; its outline has the DS-256 PD20 cut-out (panel x 4 to 98, y 8 to 118.5). The panel is drawn from y 8 to 298 by a study-local override (DS-256, DS-257); placements.lock.json, panel-params.json and partition.json are unchanged and the title at y 9.2 is an open owner item. The 62 flat links and 124 FH12 connectors come from design/stack/geometry/links/link-gate.json with the run 2d and run 2e re-sites; they are not placed on the front boards. PD20 (B20 and P r3) is drawn from zudo-pd b74a6292 as outlines and part boxes only, turned a quarter turn with its component face to the front (DS-250) at an ASSUMED depth; J6 and J7 are drawn at their DS-252 positions, which DS-261 keeps for the owner's hand route of the -12 V feed; J6 stays pending until that route is reviewed (PE-J67 does not change). The PD20 cooler plate is not drawn. Board planes and the 40 mm inner depth come from the stack candidate; O2 and O4 are retired and not drawn. The front boards are the cable-partition drafts.",
  "source_commit": "a20a2b23240b0554637bb254d4b7ffef68495182",
  "board_sha256": {
   "boards/osc-stage-optical/osc-stage-optical.kicad_pcb": "7e0d9a25c13a5108439d391815409ddd60cc837db0563d45adb5f5a137fa2d61",
@@ -86,13 +86,13 @@
     "x": 94.0,
     "y": -4.0,
     "rot": 0,
-    "note": "DS-252 position (B20 (94, -4), wire entry toward y -10); PENDING: the PD20 agent moves J6 along the y = -4 edge under DS-258/DS-259 (zudo-pd), which does not change PE-J67"
+    "note": "DS-252 position (B20 (94, -4), wire entry toward y -10), the position the owner hand-routes the -12 V feed to (DS-261); PENDING until that route passes DRC, parity, the re-derived reports and the layout review in zudo-pd; PE-J67 does not change"
    },
    "J7": {
     "x": 81.0,
     "y": -4.0,
     "rot": 0,
-    "note": "DS-252 position (B20 (81, -4), wire entry toward y -10), kept by DS-258"
+    "note": "DS-252 position (B20 (81, -4), wire entry toward y -10), kept by DS-258 and DS-261"
    }
   }
  },

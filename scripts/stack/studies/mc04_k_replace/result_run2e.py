@@ -236,6 +236,9 @@ def main():
                       'every_protected_net_pad_meets_goal': pd['nearest_protected_net_pad']['distance_mm'] >= pd['goal_mm']},
         'ds97_within_20mm_of_cut_out': ds97_near(),
         'pd20_standoff_sites': {'jl_screws_found': c['found'], 'verdict': c['verdict'], 'panel_standoff_fallback': c['panel_standoff_fallback'],
+                                'panel_standoff_fallback_status': c.get('panel_standoff_fallback_status'),
+                                'h4_h6_inside_jl_outline': c.get('h4_h6_inside_jl_outline'), 'b20_front_fasteners': c.get('b20_front_fasteners'),
+                                'erratum_run2d': c.get('erratum_run2d'),
                                 'corner_holes_panel': study['a_envelope_and_cut_out']['corner_holes_panel'],
                                 'usb_opening': study['a_envelope_and_cut_out']['receptacle'],
                                 'depth_stack': {k: b[k] for k in ('planes_z_mm', 'corner_screw_heads', 'verdict')}},
@@ -293,6 +296,10 @@ def main():
         'C8_pd20': mf['PD20'],
         'oracle': sf['kicad_version'], 'pose_verify': sf['pose_verify'],
     }
+    if (HERE / 'result-run2f.json').exists():   # DS-262: the re-balance pass that did not replace run 2e
+        r2f = jl(HERE / 'result-run2f.json')
+        res['compromise_ds262'] = {'run2f_status': r2f['status'], 'failed': r2f['failed'], 'compromise': r2f['compromise'],
+                                   'record': f'{S}/result-run2f.json'}
     res['run2d'] = jl(HERE / 'result-run2d.json')
     res['against_run2d'] = compare({'run2d': res.pop('run2d')}, res)
     (HERE / OUT).write_text(json.dumps(res, indent=1) + '\n')

@@ -845,6 +845,10 @@
     "note": "screw through the panel shows on the front face; panel standoff hardware NOT SOURCED"
    }
   },
+  "panel_standoff_fallback_status": "not used (DS-251): PD20 is fixed to the case floor through the cooler side at the four B20 corner holes; no OSC board or panel carries a PD20 fixing (DS-262 (4))",
+  "h4_h6_inside_jl_outline": "no conflict under DS-251: nothing passes through JL at H4 or H6 (DS-262 (4))",
+  "b20_front_fasteners": "B20 front-face fasteners at H4 to H7 stay at most 6.0 mm tall (ASSUMED limit) and are captive or fitted before K and JL go in (DS-262 (4))",
+  "erratum_run2d": "pd20-rotate-study.json (run 2d, DS-250) says each panel-standoff fallback \"passes above JL's top edge\". That holds for H5 and H7 only; H4 and H6 lie inside JL's outline (y 20 to 164). The fallback is not used (DS-251), so no design consequence follows (DS-262 (4))",
   "corner_holes_panel": {
    "H4": [
     92.0,
@@ -2562,6 +2566,14 @@
    "mismatches": 0,
    "pass": true
   }
+ },
+ "compromise_ds262": {
+  "run2f_status": "RUN 2F (DS-262 re-balance pass): NOT ADOPTED, fails spilled passives at most 15; run 2e stands as the K candidate; unvalidated draft; #318 stays HOLD; physical fit NOT RUN",
+  "failed": [
+   "spilled passives at most 15"
+  ],
+  "compromise": "Run 2e stands (DS-262): it carries 43 spilled passives (limit for a replacement 15), mostly F1 front and F2 rear, and M2 666 of 988 against run 2d's 681. The one allowed re-balance pass lifts M2 to 704 and C8 to 28.28 mm but leaves 22 spilled passives, 12 of them in F1 (U21xx), because F1 front gains only 2 mm before the front corner band takes A04/A05 below 1.00. Recorded as the run 2e shortage for review.",
+  "record": "scripts/stack/studies/mc04_k_replace/result-run2f.json"
  },
  "against_run2d": {
   "run2d": {

@@ -352,3 +352,27 @@ are unchanged.
     unchanged without them.
   - Two `test_extract.py` checks fail on JL/JR hash records, as they did before this change. The records name the
     metadata-only successor boards from 096a57fe, which are not checked out here.
+
+## Run 2f (DS-262 re-balance pass): not adopted, 22 spilled passives against the limit of 15; run 2e stands
+
+- **Area step** (`step_2f_area.py`, `run2f-area-step.json`, `area-plan-run2f-layout.json`):
+  - Front: row 1, row 2 and the corner each move down 2.0 mm. Any larger drop takes A04 and A05 in the F-corner,
+    which hangs from the row 2 edge, below 1.00 of need, and DS-262 forbids that. F1 rises only from 0.70 to 0.72.
+  - Rear: the row 1 and row 2 lower edges each move down 8.0 mm. F2 rises from 0.64 to 0.85, and the rear row 2 and
+    row 3 functions settle at 0.85 to 0.92.
+  - No function falls below 1.00. But "every function at least 1.00" cannot be met under DS-262. The rear rows below
+    row 1 need more than their usable area, and no allowed edge reaches the surplus in B-upper or B-right.
+- **Placement** (`run2f.sh`, `KR_RUN2F=1`): all 3669 parts are placed with no overlap, C1, C3 and C4 pass, and the
+  lock is byte-equal. M1 is 620, M2 704 (run 2e 666), C7 74356.0 mm, C8 28.28 mm (U2101), and the link check shows
+  38 of 62 failing with none on the K side.
+- **Acceptance** (`result-run2f.json`): it fails on 22 spilled passives against the limit of 15, 12 of them in F1
+  (U21xx). The second identical run was not done, because one failed item already keeps run 2e. Run 2e stays the
+  K candidate, and the shortage is recorded in `result-run2e.json` (`compromise_ds262`).
+- **DS-262 (4) records** (`pd20-rotate-study-run2e.json`, `result-run2e.json`):
+  - The panel-standoff fallback is marked "not used (DS-251)". H4 and H6 inside JL's outline are not a conflict.
+  - The B20 front-face fasteners at H4 to H7 stay at most 6.0 mm tall and are captive or fitted before K and JL go in.
+  - **Erratum, run 2d.** `pd20-rotate-study.json` says each panel-standoff fallback passes above JL's top edge. That
+    is true for H5 and H7 only; H4 and H6 lie inside JL's outline (y 20 to 164). The fallback is not used, so nothing
+    follows from it.
+- **Preview.** The J6 note now cites DS-261: the owner hand-routes the -12 V feed to J6 at (94, -4), and J6 stays
+  pending until that route is reviewed.
