@@ -33,6 +33,10 @@ needs SciPy, which is in the study virtual environment.
 
 ### The 18 envelope nets leave P: 6 are already carried to JR, and 12 now end on K only
 
+**DS-283 correction:** the netlist reading below is incomplete. All 18 nets also end on EL (`osc-stage-optical`). The
+links carried them as an EL pass-through through P (DS-14, `66cb1539`), which P's source does not hold yet. The
+positions return to the design authority. See `p-not-fall-rise-history.md`.
+
 | Link | Position: was | Where the net ends now |
 | --- | --- | --- |
 | P-K-P-L01.01.02 | 1: /E5/ENV_BUFFER, 5: /E6/ENV_BUFFER | K and JR; carried on JR-K-JR-L06 positions 5 and 19 |
