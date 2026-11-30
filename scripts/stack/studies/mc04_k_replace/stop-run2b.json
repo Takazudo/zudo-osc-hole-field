@@ -1,0 +1,232 @@
+{
+ "run": "2b (DS-244 adoption fixes)",
+ "status": "STOP; no candidate board, no DRC, no metrics",
+ "stop": "IC with no room in its area (R4: plan change needed; run 2b never spills an IC)",
+ "ics_with_no_room": [
+  {
+   "ic": "U4644",
+   "function": "E6",
+   "face": "F",
+   "area": [
+    169.1,
+    100.0,
+    312.0,
+    159.5
+   ],
+   "area_need_with_bands_mm2": 8118.8,
+   "area_usable_free_mm2": 8265.8,
+   "also_stopped_in_run2": true,
+   "area_affected_by_the_move": true
+  },
+  {
+   "ic": "U4444",
+   "function": "E4",
+   "face": "B",
+   "area": [
+    267.0,
+    100.0,
+    312.0,
+    244.0
+   ],
+   "area_need_with_bands_mm2": 5095.1,
+   "area_usable_free_mm2": 5246.2,
+   "also_stopped_in_run2": true,
+   "area_affected_by_the_move": false
+  },
+  {
+   "ic": "U4505",
+   "function": "E5",
+   "face": "B",
+   "area": [
+    160.4,
+    100.0,
+    264.0,
+    153.5
+   ],
+   "area_need_with_bands_mm2": 4869.6,
+   "area_usable_free_mm2": 4709.1,
+   "also_stopped_in_run2": true,
+   "area_affected_by_the_move": false
+  },
+  {
+   "ic": "U4543",
+   "function": "E5",
+   "face": "F",
+   "area": [
+    112.6,
+    162.5,
+    185.5,
+    211.5
+   ],
+   "area_need_with_bands_mm2": 3263.8,
+   "area_usable_free_mm2": 3321.1,
+   "also_stopped_in_run2": true,
+   "area_affected_by_the_move": true
+  },
+  {
+   "ic": "U4443",
+   "function": "E4",
+   "face": "F",
+   "area": [
+    188.5,
+    162.5,
+    258.2,
+    211.5
+   ],
+   "area_need_with_bands_mm2": 3166.2,
+   "area_usable_free_mm2": 3203.5,
+   "also_stopped_in_run2": false,
+   "area_affected_by_the_move": true
+  },
+  {
+   "ic": "U118",
+   "function": "H1",
+   "face": "F",
+   "area": [
+    118.0,
+    10.0,
+    158.4,
+    73.4
+   ],
+   "area_need_with_bands_mm2": 2401.8,
+   "area_usable_free_mm2": 2391.8,
+   "also_stopped_in_run2": true,
+   "area_affected_by_the_move": true
+  },
+  {
+   "ic": "U119",
+   "function": "H1",
+   "face": "F",
+   "area": [
+    118.0,
+    10.0,
+    158.4,
+    73.4
+   ],
+   "area_need_with_bands_mm2": 2401.8,
+   "area_usable_free_mm2": 2391.8,
+   "also_stopped_in_run2": false,
+   "area_affected_by_the_move": true
+  },
+  {
+   "ic": "U219",
+   "function": "H2",
+   "face": "B",
+   "area": [
+    118.0,
+    10.0,
+    180.8,
+    61.3
+   ],
+   "area_need_with_bands_mm2": 1634.8,
+   "area_usable_free_mm2": 1916.0,
+   "also_stopped_in_run2": true,
+   "area_affected_by_the_move": true
+  },
+  {
+   "ic": "U1417",
+   "function": "O4",
+   "face": "F",
+   "area": [
+    6.0,
+    214.5,
+    29.1,
+    257.5
+   ],
+   "area_need_with_bands_mm2": 911.3,
+   "area_usable_free_mm2": 918.5,
+   "also_stopped_in_run2": true,
+   "area_affected_by_the_move": true
+  },
+  {
+   "ic": "U6104",
+   "function": "N1",
+   "face": "F",
+   "area": [
+    261.2,
+    195.7,
+    312.0,
+    211.5
+   ],
+   "area_need_with_bands_mm2": 774.7,
+   "area_usable_free_mm2": 795.1,
+   "also_stopped_in_run2": false,
+   "area_affected_by_the_move": true
+  },
+  {
+   "ic": "U211",
+   "function": "H2",
+   "face": "F",
+   "area": [
+    118.0,
+    76.4,
+    158.4,
+    96.0
+   ],
+   "area_need_with_bands_mm2": 767.0,
+   "area_usable_free_mm2": 728.0,
+   "also_stopped_in_run2": false,
+   "area_affected_by_the_move": true
+  },
+  {
+   "ic": "U216",
+   "function": "H2",
+   "face": "F",
+   "area": [
+    118.0,
+    76.4,
+    158.4,
+    96.0
+   ],
+   "area_need_with_bands_mm2": 767.0,
+   "area_usable_free_mm2": 728.0,
+   "also_stopped_in_run2": false,
+   "area_affected_by_the_move": true
+  },
+  {
+   "ic": "U6101",
+   "function": "N1",
+   "face": "B",
+   "area": [
+    266.1,
+    10.0,
+    281.4,
+    96.0
+   ],
+   "area_need_with_bands_mm2": 336.9,
+   "area_usable_free_mm2": 908.2,
+   "also_stopped_in_run2": true,
+   "area_affected_by_the_move": true
+  }
+ ],
+ "ics_placed_before_stop": 418,
+ "inputs": {
+  "extract": ".circuit-cache/mc04-k-replace/k-before.json",
+  "area_plan": "scripts/stack/studies/mc04_k_replace/area-plan-run2b.json",
+  "layout": "scripts/stack/studies/mc04_k_replace/area-plan-run2b-layout.json",
+  "re_site": "scripts/stack/studies/mc04_k_replace/link-resite-run2.json",
+  "cut_out": [
+   4,
+   8,
+   116,
+   105
+  ],
+  "env": "KR_RUN2B=1"
+ },
+ "changes": [
+  "N1 and H1 move rear to front as whole functions (through-hole U6101 NOISE2 keeps the rear, H6)",
+  "deferred nearest-free IC loop replaced by this STOP",
+  "a through-hole part also respects the other face's decoupling bands (and the PD20 zone when sensitive)"
+ ],
+ "choice_H1_over_H2": "H1 (rear 1845 mm2 with bands, 9 ICs, 2 of them outside in run 2) frees more of the rear B-upper band, the fuller face (usable fill 1.01 against front 0.93); H2 (1635 mm2, 8 ICs, 1 outside) would have freed less. The merged front H1 needs 2402 mm2 against 2398 mm2 for a merged H2, so the front cost is the same",
+ "reading": [
+  "U4444 (E4 rear, band B-right) and U4505 (E5 rear, band B-row1 right) stand in rectangles the move does not touch, and both had no room in run 2 too; so no re-plan of the affected rectangles alone clears the STOP. 8 of the 13 had no room in run 2 (U4644, U4444, U4505, U4543, U118, U219, U1417, U6101); 5 are new (U4443 E4 F, U119 H1 F, U211 and U216 H2 F, U6104 N1 F)",
+  "the moved functions do not fit as planned: H1 F (U118, U119), H2 F (U211, U216) and N1 F (U6104) at 0.95 to 1.03 usable fill",
+  "U6101 (N1 rear, DIP-8 through-hole): with the through-hole rule its pins must also avoid the front bands, and its 15.3 mm rear area has no such spot",
+  "U219 (H2 B) and U4443 (E4 F) also have no room"
+ ],
+ "not_done": [
+  "no work-around: no spill, no further re-plan after the STOP, no hand moves",
+  "DRC, parity, M1/M2, ratsnest and pictures of a candidate: NOT RUN (no candidate)"
+ ]
+}

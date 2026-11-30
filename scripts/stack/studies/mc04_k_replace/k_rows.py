@@ -34,7 +34,10 @@ EDGE = 0.30
 NEAR_EDGE = 5.0          # second search pass: just past the area edge, before anywhere on the face (ASSUMED)
 TH_GROW = 0.30           # a through-hole pad grown by 0.30 mm is an obstacle on the opposite face (H6)
 # run 2 input change: the cut-out grows to y 105 (step_ab.py, KR_RUN2); run 1 is unchanged without it
-RUN2 = bool(os.environ.get('KR_RUN2'))
+RUN2B = bool(os.environ.get('KR_RUN2B'))
+RUN2 = bool(os.environ.get('KR_RUN2')) or RUN2B
+# run 2b (DS-244 adoption fixes): N1 and H1 move from the rear to the front as whole functions
+EXTRA_MOVE = ['N1', 'H1'] if RUN2B else []
 CUT = (4.0, 8.0, 116.0, 105.0 if RUN2 else 98.0)
 OUTLINE = [(116, 8), (314, 8), (314, 246), (258, 246), (258, 292), (4, 292), (4, CUT[3]), (116, CUT[3])]
 RESITE = 'link-resite-run2.json' if RUN2 else 'link-resite.json'
@@ -1178,6 +1181,11 @@ def setup(extract, resite_path):
         moved_functions.append(fn)
         tot[src] -= v
         tot[dst] += v
+    for fn in EXTRA_MOVE:
+        if src == 'B' and fn not in moved_functions and (fn, src) in fneed:
+            moved_functions.append(fn)
+            tot[src] -= fneed[(fn, src)]
+            tot[dst] += fneed[(fn, src)]
     for u in ics:
         orig = 'B' if u.back else 'F'
         face = dst if (orig == src and m.function_of(u) in moved_functions and u.ref not in fixed and not u.th) else orig
@@ -1299,7 +1307,14 @@ def run2(extract, outdir, plan_path):
         if sens:
             sub |= zone[y0:y1, x0:x1]
         if th:
-            sub |= occ['F' if face == 'B' else 'B'][y0:y1, x0:x1]
+            other = 'F' if face == 'B' else 'B'
+            sub |= occ[other][y0:y1, x0:x1]
+            if RUN2B:
+                # run 2b: a through-hole part's pins also respect the other face's decoupling bands and keep-outs
+                ob = band[other][y0:y1, x0:x1]
+                sub |= (ob >= 0) & (ob != owner)
+                if sens:
+                    sub |= zone[y0:y1, x0:x1]
         return sub
 
     def search(p, face, win_mm, anchor_xy, target, owner, sens, step=1, angles=(0, 90, 180, 270), ext=None, center=False):
@@ -1589,6 +1604,11 @@ def run2(extract, outdir, plan_path):
         deferred.extend((b, face, None) for b in chain if R is None)
         for b in fixed_b:
             put_band(b['ic'], poses[b['ic'].ref], face, bidx[b['key']]) if poses[b['ic'].ref][2] % 360 == 0 else None
+    # run 2b: an IC with no room in its area stops the run; it is never spilled
+    if RUN2B and deferred:
+        return {'stop': 'IC with no room in its area (R4: plan change needed; run 2b never spills an IC)',
+                'ics': [{'ic': b['ic'].ref, 'function': b['function'], 'face': face, 'area': R} for b, face, R in deferred],
+                'placed_ics_so_far': sum(1 for b in blocks if not b.get('single') and b['ic'].ref in poses)}
     # R4: an IC that found no shelf is reported as a plan change; it is placed only after every area's ICs
     for b, face, R in deferred:
         ic = b['ic']
@@ -1774,7 +1794,9 @@ if __name__ == '__main__' and sys.argv[1] == '--run2':
     od = Path(sys.argv[3])
     od.mkdir(parents=True, exist_ok=True)
     if 'stop' in r:
-        print(json.dumps({k: v for k, v in r.items() if k != 'm'}, indent=1, default=str))
+        txt = json.dumps({k: v for k, v in r.items() if k != 'm'}, indent=1, default=str)
+        (od / 'stop.json').write_text(txt + '\n')
+        print(txt)
         sys.exit(3)
     (od / 'poses.json').write_text(json.dumps(r['out'], indent=1) + '\n')
     (od / 'plan-draft.json').write_text(json.dumps(r['plan'], indent=1) + '\n')

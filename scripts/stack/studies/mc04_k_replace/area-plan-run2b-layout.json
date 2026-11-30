@@ -1,0 +1,334 @@
+{
+ "note": "Hand layout for run 2 (DS-243, R1). The executor draws the bands inside the outline and orders the functions in each band by where they stand today; small functions are stacked in columns so every area keeps a short side of at least 12 mm. draft_plan2.py only places the cuts so that each area's free area is in proportion to its need. Run 2 input change (2026-11-30): the cut-out grows to y 105, so the first row splits at x 116.5 into a left part below the cut-out and a right part. Run 2b (DS-244 adoption fixes): N1 and H1 move from the rear to the front.",
+ "channel_mm": 3.0,
+ "no_area": [
+  [
+   "POWER",
+   "F"
+  ],
+  [
+   "POWER",
+   "B"
+  ]
+ ],
+ "faces": {
+  "F": [
+   {
+    "name": "F-upper",
+    "band": [
+     116.5,
+     8.5,
+     313.5,
+     97.5
+    ],
+    "split": "x",
+    "functions": [
+     {
+      "split": "y",
+      "functions": [
+       "H1",
+       "H2"
+      ],
+      "weights": {}
+     },
+     "E1",
+     "E3"
+    ]
+   },
+   {
+    "name": "F-row1-left",
+    "band": [
+     4.5,
+     105.5,
+     116.5,
+     161.0
+    ],
+    "split": "x",
+    "functions": [
+     "F1",
+     "A03"
+    ],
+    "weights": {
+     "A03": 1.25
+    }
+   },
+   {
+    "name": "F-row1",
+    "band": [
+     116.5,
+     98.5,
+     313.5,
+     161.0
+    ],
+    "split": "x",
+    "functions": [
+     {
+      "split": "y",
+      "functions": [
+       "F2",
+       "M5A"
+      ],
+      "weights": {
+       "M5A": 2.0
+      },
+      "weight": 1.08
+     },
+     "A01",
+     "E6"
+    ],
+    "weights": {
+     "A01": 1.45
+    }
+   },
+   {
+    "name": "F-row2",
+    "band": [
+     4.5,
+     161.0,
+     313.5,
+     213.0
+    ],
+    "split": "x",
+    "functions": [
+     "O1",
+     "O2",
+     "E5",
+     "E4",
+     {
+      "split": "y",
+      "functions": [
+       "A02",
+       "A06",
+       "N1"
+      ],
+      "weight": 1.08,
+      "weights": {
+       "A06": 1.1
+      }
+     }
+    ]
+   },
+   {
+    "name": "F-row3",
+    "band": [
+     4.5,
+     213.0,
+     257.5,
+     291.5
+    ],
+    "split": "x",
+    "functions": [
+     {
+      "split": "y",
+      "functions": [
+       "O4",
+       "O3"
+      ]
+     },
+     "O5",
+     {
+      "split": "y",
+      "functions": [
+       "F3",
+       "M5B"
+      ]
+     },
+     {
+      "split": "y",
+      "functions": [
+       "W1",
+       "W2"
+      ]
+     },
+     {
+      "split": "y",
+      "functions": [
+       "M4A",
+       "M4B"
+      ]
+     },
+     "E2"
+    ],
+    "weights": {
+     "O5": 1.12
+    }
+   },
+   {
+    "name": "F-corner",
+    "band": [
+     257.5,
+     213.0,
+     313.5,
+     245.5
+    ],
+    "split": "x",
+    "functions": [
+     "A04",
+     "A05"
+    ]
+   }
+  ],
+  "B": [
+   {
+    "name": "B-upper",
+    "band": [
+     116.5,
+     8.5,
+     313.5,
+     97.5
+    ],
+    "split": "x",
+    "functions": [
+     {
+      "split": "y",
+      "functions": [
+       "H2",
+       "M5B"
+      ]
+     },
+     "E1",
+     "N1",
+     "M4A"
+    ],
+    "weights": {
+     "N1": 2.6
+    }
+   },
+   {
+    "name": "B-right",
+    "band": [
+     265.5,
+     98.5,
+     313.5,
+     245.5
+    ],
+    "split": "y",
+    "functions": [
+     "E4"
+    ]
+   },
+   {
+    "name": "B-row1-left",
+    "band": [
+     4.5,
+     105.5,
+     116.5,
+     155.0
+    ],
+    "split": "x",
+    "functions": [
+     "F2"
+    ]
+   },
+   {
+    "name": "B-row1",
+    "band": [
+     116.5,
+     98.5,
+     265.5,
+     155.0
+    ],
+    "split": "x",
+    "functions": [
+     "M5A",
+     "E5"
+    ]
+   },
+   {
+    "name": "B-row2",
+    "band": [
+     4.5,
+     155.0,
+     265.5,
+     212.0
+    ],
+    "split": "x",
+    "functions": [
+     "O4",
+     "O2",
+     "F3",
+     "W1"
+    ]
+   },
+   {
+    "name": "B-row3",
+    "band": [
+     4.5,
+     212.0,
+     179.5,
+     291.5
+    ],
+    "split": "x",
+    "functions": [
+     "O3",
+     "OCTAVE_REF",
+     "O5",
+     "W2"
+    ],
+    "weights": {
+     "OCTAVE_REF": 1.6
+    }
+   }
+  ]
+ },
+ "edits": [
+  {
+   "edit": "first row split at x 116.5; left part starts below the grown cut-out (y 105.5)",
+   "why": "run 2 input change: cut-out to y 105"
+  },
+  {
+   "edit": "front rows: row 1 to y 161, row 2 161 to 213, row 3 from 213",
+   "why": "E6 (40 ICs) needs a fifth row of 11.8 mm cells; row 3 (E2 1.18) had the spare"
+  },
+  {
+   "edit": "A03 moved from the F-upper column to the left of row 1 beside F1; A05 to the corner beside A04",
+   "why": "F-upper (H1, M4A, H2, E1, E3) was below need with bands; F1 and A04 had spare"
+  },
+  {
+   "edit": "rear row 2 to y 212, row 3 from 212",
+   "why": "row 2 (O4, O2, F3, W1) was just below need; row 3 had spare"
+  },
+  {
+   "edit": "OCTAVE_REF weight 2.2 to 1.6",
+   "why": "still at least one 14.3 mm IC cell wide; the rest goes to O3, O5, W2"
+  },
+  {
+   "edit": "areas sized to need with bands: max(need + band area, cells / 0.72)",
+   "why": "R2 cells; run 2 trial showed IC rows overflow beyond about 72 % cell fill"
+  },
+  {
+   "edit": "A03 weight 1.25 in the left of row 1; N1 rear weight 1.15 to 1.35",
+   "why": "short side under the largest IC cell (14.3 mm)"
+  },
+  {
+   "edit": "areas sized to usable free area (free raster opened by an 8 mm square)",
+   "why": "fixing holes and through-hole pads leave slivers no IC cell can use"
+  },
+  {
+   "edit": "front H column weights H1 1.3, M4A 0.85",
+   "why": "H1 needs two rows of 10.5 mm cells (21.1 mm); M4A has two ICs and room to spare"
+  }
+ ],
+ "edits_run2b": [
+  {
+   "edit": "front F-upper column now H1 and H2: H1 holds the rear H1 blocks too (2402 mm2 with bands); M4A moves to front row 3, stacked above M4B; column weights of run 2 dropped",
+   "why": "H1 moved to the front; F-upper went below need with M4A in it, row 3 had about 1700 mm2 spare"
+  },
+  {
+   "edit": "N1 (front part grows to 775 mm2) leaves the row 1 column with A01 for the row 2 column with A02 and A06 (A06 weight 1.1); A01 alone in row 1 (weight 1.45)",
+   "why": "row 2 had about 1300 mm2 spare; A01 keeps a 14.3 mm cell width"
+  },
+  {
+   "edit": "rear B-upper: H1 removed, the column keeps H2 and M5B; N1 stays as a narrow area (weight 2.6) for the through-hole NOISE2 U6101 and the face-kept parts",
+   "why": "a through-hole IC keeps its face (H6)"
+  },
+  {
+   "edit": "front row 3: O5 weight 1.12",
+   "why": "O5 keeps a 14.3 mm cell width after M4A joined the row"
+  },
+  {
+   "edit": "unchanged: front row 1 left and corner, rear right and rear rows 1 to 3; channels 3 mm",
+   "why": "not affected by the move"
+  }
+ ]
+}
