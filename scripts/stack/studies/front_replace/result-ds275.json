@@ -1,0 +1,8332 @@
+{
+ "brief": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-front-replace-brief-20261130.md",
+ "revision": 4,
+ "decision": "DS-275",
+ "status": "unvalidated draft territories; no part placed",
+ "inputs": [
+  {
+   "path": "design/grid/placements.lock.json",
+   "sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
+  },
+  {
+   "path": "design/stack/geometry/links/link-gate.json",
+   "sha256": "793b7f1962a1c14855b11a36cba57f7544f20ac7c889b3d2e3135ab96be54c9d"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_k_replace/link-resite-run2e.json",
+   "sha256": "1bdd7248387c2bc2a4a424bb2ddad0e0b17fbe54b44e3b7b187a16d052269519"
+  },
+  {
+   "path": ".circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb",
+   "sha256": "c12c16161c26b7686b1bbc8baa32d5262c3a9cdd795ce68ebf8bf7b015e3f21f"
+  },
+  {
+   "path": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-front-replace-brief-20261130.md",
+   "sha256": "c2185e898085f206a2d9a141ac61229cdbe752201215a9d8e0db35a85da18aeb"
+  },
+  {
+   "path": "design/partition/partition.json",
+   "sha256": "09a5ae28137297458a9c36a306673b457abd4e80e4952f32914323513dc732d4"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_c3_latch_heights/evidence.json",
+   "sha256": "bb07885dc08e3693d7f3853a90bb9967b27fded93dc446fca63da15d8487e285"
+  },
+  {
+   "path": "design/reports/io-partition.json",
+   "sha256": "235277959121d8599cbe1b6c6ae65ed4cd3fd3813cf2a8db05d2951ce5b633ce"
+  },
+  {
+   "path": "boards/osc-jack-left/osc-jack-left.kicad_pcb",
+   "sha256": "35a4b3430dabbd93d83b00e200757c66e878f47f067142d12fdae2d9c5403a10"
+  },
+  {
+   "path": "boards/osc-jack-left/osc-jack-left.kicad_sch",
+   "sha256": "2f6607daf2167115f00d97a6fbe353d3290ec2c367f12dab754fdc81b51a4218"
+  },
+  {
+   "path": "boards/osc-jack-right/osc-jack-right.kicad_pcb",
+   "sha256": "c235cf4f6aa7c13bf1a12e839e0b3cd049b63f1453a6a06981a2a14e4f3cfad7"
+  },
+  {
+   "path": "boards/osc-jack-right/osc-jack-right.kicad_sch",
+   "sha256": "eb5d78b8783d9479d47596a4c5534df4f5c2a20ee388590e14b31a2134f83c73"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_k_replace/extract_k.py",
+   "sha256": "32a2d79021c2916a2247ca4713a885ccaaed5eeafc0a8e287848a4a9a9ca3d70"
+  },
+  {
+   "path": "scripts/stack/studies/front_evict/extract_rule_areas.py",
+   "sha256": "b53d79926e90ea49aac2a4cc2a55e116b1353b7763775eafc48bb640926d3bd8"
+  },
+  {
+   "path": "scripts/stack/studies/front_evict/fe_common.py",
+   "sha256": "47e447e4fd1454391e3dc00849452af648f292537b23b3f9aa0acfa99692678d"
+  },
+  {
+   "path": "scripts/stack/studies/front_evict/metrics_front.py",
+   "sha256": "14e43fdd78649cd580199114e3b94eccf0837776a96d6dc902d46f5d4e49df04"
+  },
+  {
+   "path": ".claude/skills/component-adi-adg5412fbruz/manifest.json",
+   "sha256": "0ccedc5d9c83785d3749feaa945413b0942d71fe08bb0a5ddebf3a2fcde61fae"
+  },
+  {
+   "path": ".claude/skills/component-adi-adg5412fbruz/facts.json",
+   "sha256": "35a75426a2b8d1ae7c56529b436af236be71dc35dec511c1332222f0eb14ae17"
+  },
+  {
+   "path": ".claude/skills/component-alfa-rpar-as3340d/manifest.json",
+   "sha256": "8d6a74f196deb71ed4ce6530ac573773466cc9086971b27650c329e299b6f85b"
+  },
+  {
+   "path": ".claude/skills/component-alfa-rpar-as3340d/facts.json",
+   "sha256": "654460d51a45c06fe514e75b28f521992c96d831f9c76c8c0cbc4eb1e767f74d"
+  },
+  {
+   "path": ".claude/skills/component-alps-alpine-srbv160803/manifest.json",
+   "sha256": "75e5b4b035540b940a88ca968fc35dbf22a524da6dda205fd4a387a48693ea52"
+  },
+  {
+   "path": ".claude/skills/component-alps-alpine-srbv160803/facts.json",
+   "sha256": "08a750da99ebc2d006da3589b69432165f29d123035eebea0245ec70d777fc2e"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b103/manifest.json",
+   "sha256": "4b63ccd8db02ade8b9ece6801e6816dd6a9e6789567d864263095bacaf366f0a"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b103/facts.json",
+   "sha256": "a1f22ca8fbb945fbe577b5eca0cfc841c22148418d5add86c87adcca675a0ee2"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b104/manifest.json",
+   "sha256": "aab6945d968b3c4eb587c1761cd5d8051d5e3efe36765f465c99415bb6130d45"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b104/facts.json",
+   "sha256": "71dc9b31a57a4a66db49aa1465b842616e763063ffb652e2f45b4ce5dd8f0e0d"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b504/manifest.json",
+   "sha256": "ee7547ca5ea4ddfc759250fe2f677cb81413f9ac75912128073b2b994063418e"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b504/facts.json",
+   "sha256": "bb2f52ccbfefd38a219107a07ef21b897adf9f99c2882dd0ecbc7ae511340229"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-203e/manifest.json",
+   "sha256": "871f718e04026e48341baf501dfe57820f13800ccf6348a876f432dee615c57b"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-203e/facts.json",
+   "sha256": "fa476b906610419e2c68779c13d5bf0cb4c20d762ae50efcb8db6d27a278f835"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-503e/manifest.json",
+   "sha256": "3b4a051f967daf7d83e2376b2170f1f2c8df4cf22fe107a7ee314222d3a48226"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-503e/facts.json",
+   "sha256": "4055d756e448e93c63976782ac13a976e48636efb1fb46819d10d5816c45418b"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-504e/manifest.json",
+   "sha256": "a2b68984cf2cbbb0779ced16404fa6ae89fcfb82123432311454ef0a6a98b846"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-504e/facts.json",
+   "sha256": "fdd49be4dc537b395500fb0eb2a64b0d6c44485fcdcbd184dd8acd5eae694a77"
+  },
+  {
+   "path": ".claude/skills/component-dailywell-2ms1t1b1m2qes-5/manifest.json",
+   "sha256": "151b5f56934f83040ddd3cab3c61537190c7ae6a428a3bc6551ed74dd0180e56"
+  },
+  {
+   "path": ".claude/skills/component-dailywell-2ms1t1b1m2qes-5/facts.json",
+   "sha256": "171dbba80cb943004ec16e55d5f4788f0e50cc6097216dd17031ba077674307f"
+  },
+  {
+   "path": ".claude/skills/component-dailywell-2ms3t1b1m2qes/manifest.json",
+   "sha256": "4611cae5fd59485bfd470792b1e78b2938efc220b5fd5be02732f162956be488"
+  },
+  {
+   "path": ".claude/skills/component-dailywell-2ms3t1b1m2qes/facts.json",
+   "sha256": "234ee9c8bb8266d86372e071b4287659fa5326a99ec853b985651e5ec61c7328"
+  },
+  {
+   "path": ".claude/skills/component-dealon-dw254p-2x8-l0/manifest.json",
+   "sha256": "673fb19a552a6cd117eb25e496c086754d3a01de18b66d8cbe7800b68fc14bbc"
+  },
+  {
+   "path": ".claude/skills/component-dealon-dw254p-2x8-l0/facts.json",
+   "sha256": "747feb6e514b633829e919dd4c39eff440f5fa0efac8558257db9cc87c374397"
+  },
+  {
+   "path": ".claude/skills/component-electric-druid-noise2/manifest.json",
+   "sha256": "f3b36fb0c8716299599eeeccc654b7d783d61f2fffec635880785df7f986659c"
+  },
+  {
+   "path": ".claude/skills/component-electric-druid-noise2/facts.json",
+   "sha256": "105f5fab4bc24afc04bcbfab1ea34f008f5e76a6a0bb22433836898ef0381c76"
+  },
+  {
+   "path": ".claude/skills/component-hirose-fh12-0-5sh/manifest.json",
+   "sha256": "bbb1bf1f66b9541d8ebd820107964bd6a43a0ebcecf384b577880d64b666c231"
+  },
+  {
+   "path": ".claude/skills/component-hirose-fh12-0-5sh/facts.json",
+   "sha256": "a847fdd4ee08bcb0ba4f908b27dc902d674bc45ac8e34a0ab2f6d53199f762aa"
+  },
+  {
+   "path": ".claude/skills/component-jst-gh/manifest.json",
+   "sha256": "154cdbf3eeadccf6353bec6bcb175426143b15a35f7e9fdd51fbe8975b7c7cf8"
+  },
+  {
+   "path": ".claude/skills/component-jst-gh/facts.json",
+   "sha256": "263d2362d430a327b8d7b088bef2f9d9c673e8dd729bbab8b262229081be2341"
+  },
+  {
+   "path": ".claude/skills/component-kemet-c0603c100j5gactu/manifest.json",
+   "sha256": "cc1775f4e3596d3f9feacd4fde410f63b10d0bec854b1718761d1d0afa5d4bee"
+  },
+  {
+   "path": ".claude/skills/component-kemet-c0603c100j5gactu/facts.json",
+   "sha256": "19acf1c85ab795675a507f8a4269e870629a91fd1b166a60f22ed61462d56c5e"
+  },
+  {
+   "path": ".claude/skills/component-kingbright-apg1005sec-e-t/manifest.json",
+   "sha256": "30becbe15c4a2b001c68e58189cce060f2c9c0a902e7fb85a37b4d5a8d5c1c4a"
+  },
+  {
+   "path": ".claude/skills/component-kingbright-apg1005sec-e-t/facts.json",
+   "sha256": "26364c895b3c5662dc059c5f22f66437b0ec518834e372edd6cb2b238b450f9e"
+  },
+  {
+   "path": ".claude/skills/component-kingbright-aphhs1005qwf-d/manifest.json",
+   "sha256": "a51deb5769c14f326ddf0f3d94e23ebff3d34f1215cfea6593d66cdf7e13b151"
+  },
+  {
+   "path": ".claude/skills/component-kingbright-aphhs1005qwf-d/facts.json",
+   "sha256": "02d9e23c47dd99cfdf1c680b0162f8e49fe590d70af464cf019d72f935c779b7"
+  },
+  {
+   "path": ".claude/skills/component-monitor-permit-candidates/manifest.json",
+   "sha256": "54d3975f122a32336ebd1c962422d64191207d470667f6092725799c267ab5ae"
+  },
+  {
+   "path": ".claude/skills/component-monitor-permit-candidates/facts.json",
+   "sha256": "af30bd0c71d2f5b1572657fe4b3e842e8f27f70e953c51796ca7c1eede16dca5"
+  },
+  {
+   "path": ".claude/skills/component-murata-grm1885c1h103ja01d/manifest.json",
+   "sha256": "932178a6b8a287288bfd12f7ede56c557aa3eff48f62e876fcab314521ebf67f"
+  },
+  {
+   "path": ".claude/skills/component-murata-grm1885c1h103ja01d/facts.json",
+   "sha256": "0da2c2b9ac8070f67c0add27d6ea0f3723dc57ae19faf2d9f02b02d0487adc5c"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-2n7002-215/manifest.json",
+   "sha256": "1cb5e364a1383c51c2535521014c19582f5b0d7b54bcecbef282e8077fcbeee8"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-2n7002-215/facts.json",
+   "sha256": "f28faffb4093166644c9514fb601971797466541c9c7253b6c8514ff207ba809"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bas16gw-qx/manifest.json",
+   "sha256": "d52182e3cb91bb8864680e0fdb1c92ebe4ad7706880a8f57b60d49eaf9a70dbb"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bas16gw-qx/facts.json",
+   "sha256": "cae2be4a0392e1ce4311fce90492df24afe39c13dfd017b1df844b56ea567727"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bat54s-215/manifest.json",
+   "sha256": "52d6680c49a2bc2c594e0d6bab37a18eee0d10c2092ce98d7e10617b001d6c4a"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bat54s-215/facts.json",
+   "sha256": "6f7cdedd179a22c633d3fa7594b0353b0f8001ca8f2e18891202a6fbcb6ce258"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bav199-215/manifest.json",
+   "sha256": "3fa3d84df2bad78cff3ec8564ced80919a25b16916bd63b9077651e0a6ee73e7"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bav199-215/facts.json",
+   "sha256": "97f0ebf63c9ba7f151b7827f6599eb11baccd8b2156601358ed90c866ff9750d"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bcm847bs-115/manifest.json",
+   "sha256": "3a74bfecc563a59fd890bdd22fc9d1021741e0b4fc4705ac68eba57ee27b4a18"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bcm847bs-115/facts.json",
+   "sha256": "68473c134f8e37d3f5171f2acce97b1e16479ded0801551e2ccb53843465431c"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-mmbt3904-215/manifest.json",
+   "sha256": "079f8e3dc0482039938a1bc56680a8b1252b1ead1c45f626684af7ac1cd62a41"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-mmbt3904-215/facts.json",
+   "sha256": "d5e43dbdf5cb4367fa2ab1385b8e44d092590fbbd2ba764e3b71d1e16c8efbbd"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-mmbt3906-215/manifest.json",
+   "sha256": "91c0e8f49ea3ef8a6602f38b30dd096f6582eafeb8e49ce8264151258882121b"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-mmbt3906-215/facts.json",
+   "sha256": "1df1d101a0031b8820c9d022c46124e96e47f9d26f662c030c4da1048f9fc880"
+  },
+  {
+   "path": ".claude/skills/component-omron-b3f-1020/manifest.json",
+   "sha256": "7bce41c014414d5d742f8dec933f4006d9c65e8d3638ac26c09c69dbffc9327c"
+  },
+  {
+   "path": ".claude/skills/component-omron-b3f-1020/facts.json",
+   "sha256": "d438e19feb920ceeb275dfdb89ab0bdc5830746f770e24867acfe9bb2226707e"
+  },
+  {
+   "path": ".claude/skills/component-passives-family/manifest.json",
+   "sha256": "2e585a61339efae18f5d6da3629a851f3e0c36ee8ed50e0f397df579f51dda36"
+  },
+  {
+   "path": ".claude/skills/component-passives-family/facts.json",
+   "sha256": "9357be5ca35fbbcbaa3453ba5680ce54fd1de32b1611f3cf0fc4e3c6d8d9042b"
+  },
+  {
+   "path": ".claude/skills/component-precision-feedback-passives/manifest.json",
+   "sha256": "da0c302601f47076187fa6fbf49fb616b3b04e810f13a262ce37d2e1c2a173a2"
+  },
+  {
+   "path": ".claude/skills/component-precision-feedback-passives/facts.json",
+   "sha256": "47441da79d25abea5edc8d19c05d38538f0be20c70937dfc549e4e73ed7581c8"
+  },
+  {
+   "path": ".claude/skills/component-qingpu-wqp518ma/manifest.json",
+   "sha256": "91bcd02b10e88a2e16ca45310eeb66ba8f2f72ad0f1460c95eb37bb8ce47ed14"
+  },
+  {
+   "path": ".claude/skills/component-qingpu-wqp518ma/facts.json",
+   "sha256": "81d574c8814f6ffa06a5a343884949125250ec355714e78a11dd63da11d9a258"
+  },
+  {
+   "path": ".claude/skills/component-samsung-cl10a105kb8nnnc/manifest.json",
+   "sha256": "dde784ec44abfc8695d7c209661af44402d016e66617f6f656b75b7c500a3f6f"
+  },
+  {
+   "path": ".claude/skills/component-samsung-cl10a105kb8nnnc/facts.json",
+   "sha256": "60907b112dc92b5f870ca1f4032c61b0a41793afcd0dbeddefa9cc0ebb5953c5"
+  },
+  {
+   "path": ".claude/skills/component-ti-cd74hc221m96/manifest.json",
+   "sha256": "adbc40b6e1e5b45e28405e98b6a5c1fad166de20615267b3bece33338f38f5d8"
+  },
+  {
+   "path": ".claude/skills/component-ti-cd74hc221m96/facts.json",
+   "sha256": "48d4d22efc470ea09b07768b845e0d947ead96225839d1e1344f20fa1689db84"
+  },
+  {
+   "path": ".claude/skills/component-ti-lf398m-nopb/manifest.json",
+   "sha256": "bc07b2872cc877568a454401c95029106bbe2c2a3edffdfa327024ebffcd9761"
+  },
+  {
+   "path": ".claude/skills/component-ti-lf398m-nopb/facts.json",
+   "sha256": "323a172c2fd8d13c907d4e5c94c11d1210a19743bb434e2687a4bd208c734fd8"
+  },
+  {
+   "path": ".claude/skills/component-ti-lm13700m-nopb/manifest.json",
+   "sha256": "5ffba7f745d2e2a3fa993c039ad819c03ff315eba8f1d2615af34325ba3be870"
+  },
+  {
+   "path": ".claude/skills/component-ti-lm13700m-nopb/facts.json",
+   "sha256": "b0cfa139ade3af622746599af20269c8af9c4a8c0b0673a1298c1e9750b9da89"
+  },
+  {
+   "path": ".claude/skills/component-ti-lm393bidr/manifest.json",
+   "sha256": "4b562987d1dc3cb35b9aa783179199591cec16805f45cddecc576d87f44779b4"
+  },
+  {
+   "path": ".claude/skills/component-ti-lm393bidr/facts.json",
+   "sha256": "423cf813be582053cc471bb8d78e67878e2d77dfb7a3af21aacbbfbcea433441"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4196idr/manifest.json",
+   "sha256": "6f0c42228eb614b8c6873a26fc9f242db58405c6e24fe661c73f4b3abd65bb80"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4196idr/facts.json",
+   "sha256": "7f297989aafdfec304c75583c41ecf33d2ad1e213add11d86ea7e5ab19a77ba5"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4197idr/manifest.json",
+   "sha256": "b4314a6f096e78240bf3e5e41518bcd4c9636a542620c9db87bda691a2ad9eba"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4197idr/facts.json",
+   "sha256": "68109955d3cb8a64b0b594e1606498004eba1e92cc29d0fe00325e1dbcde6898"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4197ipwr/manifest.json",
+   "sha256": "1305408e36d2a17d844a3b5e91ddf209e6fa156cfc8726184f580948f4e40879"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4197ipwr/facts.json",
+   "sha256": "9d845f8f6fea78f93dd4b4b95b22f9e5405b218d8186017d650a64329649daf2"
+  },
+  {
+   "path": ".claude/skills/component-ti-ref5050aidr/manifest.json",
+   "sha256": "5811f100018fec5dce9225836cecd59f6c9c3ed2bbd2ff0e7b013af5ccec3231"
+  },
+  {
+   "path": ".claude/skills/component-ti-ref5050aidr/facts.json",
+   "sha256": "e4177af46e9fb78f8df140ddcb063da8e092684e4a6325700a4e0116d0b07a71"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc00dr/manifest.json",
+   "sha256": "ebc5fb3fb0724ef225c7bd019ba6f84ef8ae32483ed4ea251950bfea9d2b4ee2"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc00dr/facts.json",
+   "sha256": "f6d0efa68b3a292885e83377332f38f0e3186454be7179ad0ae853176ee33416"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc14dr/manifest.json",
+   "sha256": "b55946a6c63c0cfdbccdf6d4dda0bc54397206314737dda6edcbd62e7a35cf53"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc14dr/facts.json",
+   "sha256": "3da792fb724c4c6d9028710e57a072e0932013d748259fe47b6d92cfcfa34077"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc74dr/manifest.json",
+   "sha256": "46b83d4af4cca88641303d9e8d5464782e31daf961e946fe30efa824595c3058"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc74dr/facts.json",
+   "sha256": "8c2eacaf583fb3a2a5895ec71fdde729131ee7c30fffd5ad9add63b20de9979a"
+  },
+  {
+   "path": ".claude/skills/component-ti-tlv75533pdbvr/manifest.json",
+   "sha256": "ee03977824914ba7f92bb5faee204b41bdd1690578ddf310782a4a25537a7e76"
+  },
+  {
+   "path": ".claude/skills/component-ti-tlv75533pdbvr/facts.json",
+   "sha256": "26df60ad3ccaae9689a695d3adb490b244e725b42513f1d922e352e4a6992c0e"
+  },
+  {
+   "path": ".claude/skills/component-ti-tmux6112pwr/manifest.json",
+   "sha256": "743ae46beb2e7f5f01f4343684e932cebcb41d8b572a950fcdb325b9322b145e"
+  },
+  {
+   "path": ".claude/skills/component-ti-tmux6112pwr/facts.json",
+   "sha256": "b6fc8453c5035a73a4f1861de44e354bb4f13bab0fcd9b9bd165dba2bb8964bf"
+  },
+  {
+   "path": ".claude/skills/component-ti-tmux7412frrpr/manifest.json",
+   "sha256": "3003d0c21b4991bd3941c217eacef71e67cc4afc888d57aa5d1c465a141d1f19"
+  },
+  {
+   "path": ".claude/skills/component-ti-tmux7412frrpr/facts.json",
+   "sha256": "1d0a31f6db18ff25c97c6b9d822fb30a0c96baee703cd11b2bc37a48ad161c10"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-0710kl/manifest.json",
+   "sha256": "cb23883524347b55115297977f2e64b91bf5862c5011ddca2c7f5ee36e049561"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-0710kl/facts.json",
+   "sha256": "6aebf6b0a7126b153bfa678424ed67d0f61605e2c347fe535d592dc70095d58d"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-0710ml/manifest.json",
+   "sha256": "a060ce8ac863d253e892b56893265bb036795aab53e4241d86584703ec78792a"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-0710ml/facts.json",
+   "sha256": "5c861be006bcff92240699a698ae4f6efe4674067c8e841557fea69ab7b81ffc"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-07150kl/manifest.json",
+   "sha256": "28189699d6bf39c9913071c3529a2b867c25828bcceba933cbca251158871340"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-07150kl/facts.json",
+   "sha256": "fae74691e4a766370db9845367096a417d665939ab9c3cab6faa62983817248e"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-071kl/manifest.json",
+   "sha256": "35232db08d9f96ae485f6052ad7b989140bbbe331107a8412ec41460362d8fac"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-071kl/facts.json",
+   "sha256": "f758192a38d76f8cdfea2264ef059323edaff9e74141cbc3d0c2f48d41c26b07"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-072k2l/manifest.json",
+   "sha256": "eacdd7d187aa87e1b007f31b681f428813e579ca718d679c2bb22ba0ae347881"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-072k2l/facts.json",
+   "sha256": "e9cf687370ca5a56a5a606afc38df965d8690fe84caf7c582995eb5782307760"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rt0603brd0710kl/manifest.json",
+   "sha256": "7f7799e8e6d27d594794c8495235c7fafaaa6a39c4af2bdeba58755a1cde9f29"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rt0603brd0710kl/facts.json",
+   "sha256": "c254200d8921a22c324ef2efd1318fa2d121a29e32b69128e4a9438dbc64c255"
+  }
+ ],
+ "boards": {
+  "JL": {
+   "gate": {
+    "quota_all": false,
+    "named_fallbacks": [
+     "F1 (rear): quota met at 1.00 x need only",
+     "O4 (rear): quota met at 1.00 x need only"
+    ],
+    "seats_all": false,
+    "pairing_all": true,
+    "stops": [
+     "F3 (rear): an IC has no seat in its territory",
+     "H1 (rear): an IC has no seat in its territory",
+     "M5A (rear): below 1.00 x need",
+     "M5A (rear): an IC has no seat in its territory",
+     "X1 (rear): an IC has no seat in its territory",
+     "X2 (rear): an IC has no seat in its territory",
+     "H2 (front): no seat anywhere on the face for U204",
+     "M5A (front): no seat anywhere on the face for U8114, U8113",
+     "M5B (front): no seat anywhere on the face for U8213",
+     "O4 (front): no seat anywhere on the face for U1418",
+     "O5 (front): no seat anywhere on the face for U1518",
+     "X2 (front): no seat anywhere on the face for U3405"
+    ],
+    "pass": false
+   },
+   "reported": {
+    "median_offset_from_own_start_mm": 13.659,
+    "max_offset_from_own_start_mm": 73.531,
+    "over_40_mm": 4
+   },
+   "pairs": [
+    {
+     "function": "B1",
+     "centroid_distance_mm": 0.043,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "B2",
+     "centroid_distance_mm": 0.128,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "F1",
+     "centroid_distance_mm": 4.299,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "F2",
+     "centroid_distance_mm": 5.314,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "F3",
+     "centroid_distance_mm": 0.863,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "H1",
+     "centroid_distance_mm": 0.407,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "H2",
+     "centroid_distance_mm": 0.202,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "M5A",
+     "centroid_distance_mm": 6.543,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "M5B",
+     "centroid_distance_mm": 0.812,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "O1",
+     "centroid_distance_mm": 0.185,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "O2",
+     "centroid_distance_mm": 0.491,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "O3",
+     "centroid_distance_mm": 1.76,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "O4",
+     "centroid_distance_mm": 1.691,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "O5",
+     "centroid_distance_mm": 2.342,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "W2",
+     "centroid_distance_mm": 1.089,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "X1",
+     "centroid_distance_mm": 1.589,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "X2",
+     "centroid_distance_mm": 2.575,
+     "overlap_in_plan": true,
+     "ok": true
+    }
+   ],
+   "parts_without_block": [],
+   "faces": {
+    "rear": {
+     "growth_rounds": 2,
+     "functions": [
+      "B1",
+      "B2",
+      "F1",
+      "F2",
+      "F3",
+      "H1",
+      "H2",
+      "M5A",
+      "M5B",
+      "O1",
+      "O2",
+      "O3",
+      "O4",
+      "O5",
+      "W2",
+      "X1",
+      "X2"
+     ],
+     "territories": [
+      {
+       "function": "B1",
+       "face": "rear",
+       "parts": 28,
+       "ics": [
+        "U3101",
+        "U3102",
+        "U3103"
+       ],
+       "need_mm2": 406.6,
+       "start_xy": [
+        28.073,
+        141.16
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 426.93,
+       "counted_usable_mm2": 592.31,
+       "counted_over_need": 1.4567,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 1053.69,
+       "usable_mm2": 626.75,
+       "pieces": 1,
+       "centroid_xy": [
+        27.838,
+        141.147
+       ],
+       "offset_from_start_mm": 0.236,
+       "offset_from_own_start_mm": 0.236,
+       "bbox": [
+        8.75,
+        121.75,
+        45.5,
+        160.5
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U3101",
+         "cells": [
+          495,
+          63,
+          516,
+          83
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           494,
+           54,
+           508,
+           62
+          ],
+          [
+           494,
+           84,
+           508,
+           92
+          ]
+         ],
+         "bypass": [
+          "C3104",
+          "C3105"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          20.0,
+          144.0,
+          25.0,
+          149.25
+         ]
+        },
+        {
+         "ref": "U3102",
+         "cells": [
+          422,
+          63,
+          453,
+          103
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           422,
+           55,
+           453,
+           63
+          ]
+         ],
+         "bypass": [
+          "C3106",
+          "C3107"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 16.682,
+         "pose_panel_box": [
+          20.0,
+          125.75,
+          30.0,
+          133.5
+         ]
+        },
+        {
+         "ref": "U3103",
+         "cells": [
+          453,
+          58,
+          492,
+          89
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           463,
+           89,
+           477,
+           98
+          ],
+          [
+           463,
+           49,
+           477,
+           58
+          ]
+         ],
+         "bypass": [
+          "C3108",
+          "C3109"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          18.75,
+          133.5,
+          26.5,
+          143.25
+         ]
+        }
+       ]
+      },
+      {
+       "function": "B2",
+       "face": "rear",
+       "parts": 26,
+       "ics": [
+        "U3201",
+        "U3202",
+        "U3203"
+       ],
+       "need_mm2": 384.5,
+       "start_xy": [
+        61.635,
+        138.055
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 403.72,
+       "counted_usable_mm2": 1353.62,
+       "counted_over_need": 3.5205,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 2538.88,
+       "usable_mm2": 1435.75,
+       "pieces": 2,
+       "centroid_xy": [
+        43.016,
+        135.555
+       ],
+       "offset_from_start_mm": 18.786,
+       "offset_from_own_start_mm": 18.786,
+       "bbox": [
+        4.5,
+        92.25,
+        78.5,
+        163.5
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U3201",
+         "cells": [
+          532,
+          178,
+          552,
+          199
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           532,
+           167,
+           552,
+           178
+          ]
+         ],
+         "bypass": [
+          "C3204",
+          "C3205"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 13.626,
+         "pose_panel_box": [
+          48.75,
+          153.25,
+          54.0,
+          158.25
+         ]
+        },
+        {
+         "ref": "U3202",
+         "cells": [
+          448,
+          251,
+          478,
+          290
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           439,
+           261,
+           447,
+           275
+          ],
+          [
+           479,
+           261,
+           487,
+           275
+          ]
+         ],
+         "bypass": [
+          "C3206",
+          "C3207"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          67.0,
+          132.25,
+          76.75,
+          139.75
+         ]
+        },
+        {
+         "ref": "U3203",
+         "cells": [
+          403,
+          4,
+          443,
+          35
+         ],
+         "turn_deg": 180,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           395,
+           4,
+           403,
+           35
+          ]
+         ],
+         "bypass": [
+          "C3208",
+          "C3209"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 48.345,
+         "pose_panel_box": [
+          5.25,
+          121.0,
+          13.0,
+          131.0
+         ]
+        }
+       ]
+      },
+      {
+       "function": "F1",
+       "face": "rear",
+       "parts": 29,
+       "ics": [
+        "U2104",
+        "U2105",
+        "U2117",
+        "U2118"
+       ],
+       "need_mm2": 430.25,
+       "start_xy": [
+        102.946,
+        65.276
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 451.77,
+       "counted_usable_mm2": 444.94,
+       "counted_over_need": 1.0341,
+       "quota": "1.00 (named fallback)",
+       "ran_out_of_cells": true,
+       "territory_mm2": 693.06,
+       "usable_mm2": 465.38,
+       "pieces": 1,
+       "centroid_xy": [
+        101.046,
+        63.014
+       ],
+       "offset_from_start_mm": 2.954,
+       "offset_from_own_start_mm": 2.954,
+       "bbox": [
+        84.75,
+        47.25,
+        115.75,
+        82.25
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U2104",
+         "cells": [
+          119,
+          401,
+          140,
+          421
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           119,
+           390,
+           140,
+           401
+          ]
+         ],
+         "bypass": [
+          "C2121",
+          "C2122"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 0.638,
+         "pose_panel_box": [
+          104.5,
+          50.0,
+          109.5,
+          55.25
+         ]
+        },
+        {
+         "ref": "U2105",
+         "cells": [
+          196,
+          380,
+          217,
+          401
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           196,
+           369,
+           217,
+           380
+          ]
+         ],
+         "bypass": [
+          "C2123",
+          "C2124"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 14.807,
+         "pose_panel_box": [
+          99.25,
+          69.25,
+          104.5,
+          74.5
+         ]
+        },
+        {
+         "ref": "U2117",
+         "cells": [
+          140,
+          396,
+          180,
+          426
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           151,
+           427,
+           165,
+           435
+          ],
+          [
+           151,
+           387,
+           165,
+           395
+          ]
+         ],
+         "bypass": [
+          "C2147",
+          "C2148"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          103.25,
+          55.25,
+          110.75,
+          65.25
+         ]
+        },
+        {
+         "ref": "U2118",
+         "cells": [
+          151,
+          339,
+          190,
+          369
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           190,
+           339,
+           198,
+           369
+          ]
+         ],
+         "bypass": [
+          "C2149",
+          "C2150"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 0.395,
+         "pose_panel_box": [
+          89.0,
+          58.0,
+          96.5,
+          67.75
+         ]
+        }
+       ]
+      },
+      {
+       "function": "F2",
+       "face": "rear",
+       "parts": 40,
+       "ics": [
+        "U2204",
+        "U2217",
+        "U2219"
+       ],
+       "need_mm2": 566.18,
+       "start_xy": [
+        122.54,
+        72.27
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 594.49,
+       "counted_usable_mm2": 598.56,
+       "counted_over_need": 1.0572,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 2014.31,
+       "usable_mm2": 642.0,
+       "pieces": 8,
+       "centroid_xy": [
+        104.361,
+        53.944
+       ],
+       "offset_from_start_mm": 25.813,
+       "offset_from_own_start_mm": 25.813,
+       "bbox": [
+        66.75,
+        23.25,
+        131.25,
+        98.25
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U2204",
+         "cells": [
+          205,
+          468,
+          226,
+          489
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           194,
+           468,
+           205,
+           489
+          ]
+         ],
+         "bypass": [
+          "C2221",
+          "C2222"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 12.412,
+         "pose_panel_box": [
+          121.25,
+          71.5,
+          126.5,
+          76.75
+         ]
+        },
+        {
+         "ref": "U2217",
+         "cells": [
+          143,
+          468,
+          183,
+          498
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           183,
+           468,
+           191,
+           498
+          ]
+         ],
+         "bypass": [
+          "C2247",
+          "C2248"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 1.25,
+         "pose_panel_box": [
+          121.25,
+          56.0,
+          128.75,
+          66.0
+         ]
+        },
+        {
+         "ref": "U2219",
+         "cells": [
+          102,
+          277,
+          142,
+          307
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           94,
+           277,
+           102,
+           307
+          ]
+         ],
+         "bypass": [
+          "C2251",
+          "C2252"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 48.585,
+         "pose_panel_box": [
+          73.5,
+          45.75,
+          81.0,
+          55.75
+         ]
+        }
+       ]
+      },
+      {
+       "function": "F3",
+       "face": "rear",
+       "parts": 41,
+       "ics": [
+        "U2304",
+        "U2317",
+        "U2318",
+        "U2319"
+       ],
+       "need_mm2": 604.63,
+       "start_xy": [
+        137.034,
+        75.505
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 634.86,
+       "counted_usable_mm2": 970.5,
+       "counted_over_need": 1.6051,
+       "quota": "1.05",
+       "ran_out_of_cells": true,
+       "territory_mm2": 1546.38,
+       "usable_mm2": 1042.75,
+       "pieces": 2,
+       "centroid_xy": [
+        155.808,
+        60.15
+       ],
+       "offset_from_start_mm": 24.254,
+       "offset_from_own_start_mm": 24.254,
+       "bbox": [
+        115.25,
+        20.5,
+        176.0,
+        95.25
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": []
+      },
+      {
+       "function": "H1",
+       "face": "rear",
+       "parts": 31,
+       "ics": [
+        "U104",
+        "U106",
+        "U109",
+        "U110"
+       ],
+       "need_mm2": 510.47,
+       "start_xy": [
+        95.537,
+        135.524
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 536.0,
+       "counted_usable_mm2": 745.88,
+       "counted_over_need": 1.4611,
+       "quota": "1.05",
+       "ran_out_of_cells": true,
+       "territory_mm2": 1417.75,
+       "usable_mm2": 786.75,
+       "pieces": 3,
+       "centroid_xy": [
+        90.937,
+        140.567
+       ],
+       "offset_from_start_mm": 6.827,
+       "offset_from_own_start_mm": 6.827,
+       "bbox": [
+        62.0,
+        114.75,
+        112.0,
+        163.5
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": []
+      },
+      {
+       "function": "H2",
+       "face": "rear",
+       "parts": 29,
+       "ics": [
+        "U206",
+        "U210"
+       ],
+       "need_mm2": 429.66,
+       "start_xy": [
+        114.892,
+        143.843
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 451.14,
+       "counted_usable_mm2": 460.56,
+       "counted_over_need": 1.0719,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 662.5,
+       "usable_mm2": 491.69,
+       "pieces": 1,
+       "centroid_xy": [
+        116.154,
+        144.516
+       ],
+       "offset_from_start_mm": 1.43,
+       "offset_from_own_start_mm": 1.43,
+       "bbox": [
+        101.0,
+        127.75,
+        131.0,
+        160.0
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U206",
+         "cells": [
+          509,
+          396,
+          539,
+          435
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           509,
+           435,
+           539,
+           443
+          ]
+         ],
+         "bypass": [
+          "C236",
+          "C237"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 1.132,
+         "pose_panel_box": [
+          103.25,
+          147.5,
+          113.0,
+          155.0
+         ]
+        },
+        {
+         "ref": "U210",
+         "cells": [
+          456,
+          413,
+          495,
+          443
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           495,
+           413,
+           503,
+           443
+          ]
+         ],
+         "bypass": [
+          "C238",
+          "C239"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 11.976,
+         "pose_panel_box": [
+          107.5,
+          134.25,
+          115.0,
+          144.0
+         ]
+        }
+       ]
+      },
+      {
+       "function": "M5A",
+       "face": "rear",
+       "parts": 56,
+       "ics": [
+        "U8106",
+        "U8112",
+        "U8115",
+        "U8116",
+        "U8117"
+       ],
+       "need_mm2": 825.85,
+       "start_xy": [
+        144.122,
+        84.11
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 867.14,
+       "counted_usable_mm2": 695.56,
+       "counted_over_need": 0.8422,
+       "quota": "below 1.00",
+       "ran_out_of_cells": true,
+       "territory_mm2": 1329.31,
+       "usable_mm2": 732.94,
+       "pieces": 2,
+       "centroid_xy": [
+        159.419,
+        99.306
+       ],
+       "offset_from_start_mm": 21.561,
+       "offset_from_own_start_mm": 21.561,
+       "bbox": [
+        131.25,
+        73.0,
+        176.0,
+        163.5
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": []
+      },
+      {
+       "function": "M5B",
+       "face": "rear",
+       "parts": 68,
+       "ics": [
+        "U8203",
+        "U8204",
+        "U8205",
+        "U8206",
+        "U8212",
+        "U8214",
+        "U8215",
+        "U8216",
+        "U8217"
+       ],
+       "need_mm2": 975.19,
+       "start_xy": [
+        142.169,
+        50.9
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 1023.95,
+       "counted_usable_mm2": 1072.25,
+       "counted_over_need": 1.0995,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 1800.31,
+       "usable_mm2": 1115.75,
+       "pieces": 5,
+       "centroid_xy": [
+        135.442,
+        37.244
+       ],
+       "offset_from_start_mm": 15.223,
+       "offset_from_own_start_mm": 15.223,
+       "bbox": [
+        84.0,
+        20.5,
+        164.75,
+        62.5
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U8203",
+         "cells": [
+          23,
+          355,
+          43,
+          375
+         ],
+         "turn_deg": 180,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           12,
+           355,
+           23,
+           375
+          ]
+         ],
+         "bypass": [
+          "C8217",
+          "C8218"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 32.329,
+         "pose_panel_box": [
+          93.0,
+          26.0,
+          98.0,
+          31.0
+         ]
+        },
+        {
+         "ref": "U8204",
+         "cells": [
+          139,
+          523,
+          160,
+          544
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           128,
+           523,
+           139,
+           544
+          ]
+         ],
+         "bypass": [
+          "C8219",
+          "C8220"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 50.066,
+         "pose_panel_box": [
+          135.0,
+          55.0,
+          140.25,
+          60.25
+         ]
+        },
+        {
+         "ref": "U8205",
+         "cells": [
+          6,
+          475,
+          27,
+          495
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           14,
+           496,
+           28,
+           504
+          ],
+          [
+           14,
+           466,
+           28,
+           474
+          ]
+         ],
+         "bypass": [
+          "C8221",
+          "C8222"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          123.0,
+          21.75,
+          128.0,
+          27.0
+         ]
+        },
+        {
+         "ref": "U8206",
+         "cells": [
+          19,
+          335,
+          39,
+          355
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           8,
+           335,
+           19,
+           355
+          ]
+         ],
+         "bypass": [
+          "C8223",
+          "C8224"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 26.601,
+         "pose_panel_box": [
+          88.0,
+          25.0,
+          93.0,
+          30.0
+         ]
+        },
+        {
+         "ref": "U8212",
+         "cells": [
+          84,
+          597,
+          123,
+          628
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           123,
+           597,
+           131,
+           628
+          ]
+         ],
+         "bypass": [
+          "C8239",
+          "C8240"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 17.344,
+         "pose_panel_box": [
+          153.5,
+          41.25,
+          161.25,
+          51.0
+         ]
+        },
+        {
+         "ref": "U8214",
+         "cells": [
+          33,
+          602,
+          58,
+          633
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           33,
+           593,
+           58,
+           602
+          ]
+         ],
+         "bypass": [
+          "C8227",
+          "C8228"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 15.782,
+         "pose_panel_box": [
+          154.75,
+          28.5,
+          162.5,
+          34.75
+         ]
+        },
+        {
+         "ref": "U8215",
+         "cells": [
+          125,
+          548,
+          165,
+          579
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           117,
+           548,
+           125,
+           579
+          ]
+         ],
+         "bypass": [
+          "C8241",
+          "C8242"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 34.904,
+         "pose_panel_box": [
+          141.25,
+          51.5,
+          149.0,
+          61.5
+         ]
+        },
+        {
+         "ref": "U8216",
+         "cells": [
+          87,
+          540,
+          117,
+          579
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           87,
+           532,
+           117,
+           540
+          ]
+         ],
+         "bypass": [
+          "C8243",
+          "C8244"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 20.039,
+         "pose_panel_box": [
+          139.25,
+          42.0,
+          149.0,
+          49.5
+         ]
+        },
+        {
+         "ref": "U8217",
+         "cells": [
+          17,
+          547,
+          56,
+          578
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           27,
+           578,
+           41,
+           587
+          ],
+          [
+           27,
+           538,
+           41,
+           547
+          ]
+         ],
+         "bypass": [
+          "C8245",
+          "C8246"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          141.0,
+          24.5,
+          148.75,
+          34.25
+         ]
+        }
+       ]
+      },
+      {
+       "function": "O1",
+       "face": "rear",
+       "parts": 37,
+       "ics": [
+        "U1101",
+        "U1103",
+        "U1116",
+        "U1117",
+        "U1118"
+       ],
+       "need_mm2": 540.66,
+       "start_xy": [
+        18.879,
+        72.05
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 567.69,
+       "counted_usable_mm2": 782.44,
+       "counted_over_need": 1.4472,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 982.75,
+       "usable_mm2": 804.0,
+       "pieces": 1,
+       "centroid_xy": [
+        17.24,
+        72.32
+       ],
+       "offset_from_start_mm": 1.661,
+       "offset_from_own_start_mm": 1.661,
+       "bbox": [
+        4.5,
+        49.75,
+        30.75,
+        94.5
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U1101",
+         "cells": [
+          252,
+          11,
+          273,
+          32
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           252,
+           32,
+           273,
+           43
+          ]
+         ],
+         "bypass": [
+          "C1121",
+          "C1122"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          7.0,
+          83.25,
+          12.25,
+          88.5
+         ]
+        },
+        {
+         "ref": "U1103",
+         "cells": [
+          161,
+          61,
+          182,
+          82
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           161,
+           52,
+           175,
+           61
+          ],
+          [
+           161,
+           82,
+           175,
+           91
+          ]
+         ],
+         "bypass": [
+          "C1125",
+          "C1126"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          19.5,
+          60.5,
+          24.75,
+          65.75
+         ]
+        },
+        {
+         "ref": "U1116",
+         "cells": [
+          185,
+          47,
+          224,
+          77
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           201,
+           78,
+           210,
+           92
+          ],
+          [
+           201,
+           32,
+           210,
+           46
+          ]
+         ],
+         "bypass": [
+          "C1150",
+          "C1151"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          16.0,
+          66.5,
+          23.5,
+          76.25
+         ]
+        },
+        {
+         "ref": "U1117",
+         "cells": [
+          252,
+          48,
+          282,
+          88
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           252,
+           88,
+           282,
+           96
+          ]
+         ],
+         "bypass": [
+          "C1152",
+          "C1153"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 1.458,
+         "pose_panel_box": [
+          16.25,
+          83.25,
+          26.25,
+          90.75
+         ]
+        },
+        {
+         "ref": "U1118",
+         "cells": [
+          140,
+          5,
+          180,
+          35
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           180,
+           5,
+           188,
+           35
+          ]
+         ],
+         "bypass": [
+          "C1140",
+          "C1141"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 14.65,
+         "pose_panel_box": [
+          5.5,
+          55.25,
+          13.0,
+          65.25
+         ]
+        }
+       ]
+      },
+      {
+       "function": "O2",
+       "face": "rear",
+       "parts": 37,
+       "ics": [
+        "U1201",
+        "U1216",
+        "U1217",
+        "U1218"
+       ],
+       "need_mm2": 520.42,
+       "start_xy": [
+        42.945,
+        71.049
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 546.45,
+       "counted_usable_mm2": 846.94,
+       "counted_over_need": 1.6274,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 1125.75,
+       "usable_mm2": 889.06,
+       "pieces": 2,
+       "centroid_xy": [
+        40.82,
+        66.011
+       ],
+       "offset_from_start_mm": 5.468,
+       "offset_from_own_start_mm": 5.468,
+       "bbox": [
+        22.5,
+        42.5,
+        63.25,
+        97.25
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U1201",
+         "cells": [
+          161,
+          129,
+          182,
+          150
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           161,
+           120,
+           175,
+           129
+          ],
+          [
+           161,
+           150,
+           175,
+           159
+          ]
+         ],
+         "bypass": [
+          "C1221",
+          "C1222"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          36.5,
+          60.5,
+          41.75,
+          65.75
+         ]
+        },
+        {
+         "ref": "U1216",
+         "cells": [
+          192,
+          116,
+          217,
+          148
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           195,
+           148,
+           209,
+           157
+          ],
+          [
+           195,
+           107,
+           209,
+           116
+          ]
+         ],
+         "bypass": [
+          "C1250",
+          "C1251"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          33.25,
+          68.25,
+          41.25,
+          74.5
+         ]
+        },
+        {
+         "ref": "U1217",
+         "cells": [
+          131,
+          119,
+          161,
+          159
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           131,
+           159,
+           161,
+           167
+          ]
+         ],
+         "bypass": [
+          "C1252",
+          "C1253"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 31.5,
+         "pose_panel_box": [
+          34.0,
+          53.0,
+          44.0,
+          60.5
+         ]
+        },
+        {
+         "ref": "U1218",
+         "cells": [
+          101,
+          132,
+          131,
+          171
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           101,
+           124,
+           131,
+           132
+          ]
+         ],
+         "bypass": [
+          "C1240",
+          "C1241"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 18.806,
+         "pose_panel_box": [
+          37.25,
+          45.5,
+          47.0,
+          53.0
+         ]
+        }
+       ]
+      },
+      {
+       "function": "O3",
+       "face": "rear",
+       "parts": 33,
+       "ics": [
+        "U1304",
+        "U1316",
+        "U1317",
+        "U1318"
+       ],
+       "need_mm2": 539.14,
+       "start_xy": [
+        59.479,
+        79.632
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 566.1,
+       "counted_usable_mm2": 807.06,
+       "counted_over_need": 1.4969,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 1098.19,
+       "usable_mm2": 886.81,
+       "pieces": 3,
+       "centroid_xy": [
+        58.481,
+        87.615
+       ],
+       "offset_from_start_mm": 8.044,
+       "offset_from_own_start_mm": 8.044,
+       "bbox": [
+        36.75,
+        50.25,
+        82.75,
+        109.25
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U1304",
+         "cells": [
+          294,
+          197,
+          315,
+          218
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           293,
+           188,
+           307,
+           197
+          ],
+          [
+           293,
+           218,
+           307,
+           227
+          ]
+         ],
+         "bypass": [
+          "C1327",
+          "C1328"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          53.5,
+          93.75,
+          58.75,
+          99.0
+         ]
+        },
+        {
+         "ref": "U1316",
+         "cells": [
+          255,
+          251,
+          294,
+          281
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           294,
+           251,
+           302,
+           281
+          ]
+         ],
+         "bypass": [
+          "C1350",
+          "C1351"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 24.398,
+         "pose_panel_box": [
+          67.0,
+          84.0,
+          74.5,
+          93.75
+         ]
+        },
+        {
+         "ref": "U1317",
+         "cells": [
+          252,
+          192,
+          292,
+          222
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           267,
+           183,
+           281,
+           191
+          ],
+          [
+           267,
+           223,
+           281,
+           231
+          ]
+         ],
+         "bypass": [
+          "C1352",
+          "C1353"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          52.25,
+          83.25,
+          59.75,
+          93.25
+         ]
+        },
+        {
+         "ref": "U1318",
+         "cells": [
+          315,
+          200,
+          345,
+          239
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           315,
+           192,
+           345,
+           200
+          ]
+         ],
+         "bypass": [
+          "C1340",
+          "C1341"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 42.297,
+         "pose_panel_box": [
+          54.25,
+          99.0,
+          64.0,
+          106.5
+         ]
+        }
+       ]
+      },
+      {
+       "function": "O4",
+       "face": "rear",
+       "parts": 31,
+       "ics": [
+        "U1401",
+        "U1404",
+        "U1416"
+       ],
+       "need_mm2": 364.54,
+       "start_xy": [
+        68.49,
+        71.158
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 382.77,
+       "counted_usable_mm2": 365.0,
+       "counted_over_need": 1.0013,
+       "quota": "1.00 (named fallback)",
+       "ran_out_of_cells": true,
+       "territory_mm2": 494.0,
+       "usable_mm2": 390.44,
+       "pieces": 1,
+       "centroid_xy": [
+        70.562,
+        68.82
+       ],
+       "offset_from_start_mm": 3.124,
+       "offset_from_own_start_mm": 3.124,
+       "bbox": [
+        55.75,
+        55.75,
+        83.75,
+        84.0
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U1401",
+         "cells": [
+          148,
+          251,
+          169,
+          272
+         ],
+         "turn_deg": 180,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           169,
+           251,
+           180,
+           272
+          ]
+         ],
+         "bypass": [
+          "C1421",
+          "C1422"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 17.024,
+         "pose_panel_box": [
+          67.0,
+          57.25,
+          72.25,
+          62.5
+         ]
+        },
+        {
+         "ref": "U1404",
+         "cells": [
+          173,
+          272,
+          194,
+          293
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           162,
+           272,
+           173,
+           293
+          ]
+         ],
+         "bypass": [
+          "C1427",
+          "C1428"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 30.301,
+         "pose_panel_box": [
+          72.25,
+          63.5,
+          77.5,
+          68.75
+         ]
+        },
+        {
+         "ref": "U1416",
+         "cells": [
+          194,
+          252,
+          219,
+          284
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           197,
+           284,
+           211,
+           293
+          ],
+          [
+           197,
+           243,
+           211,
+           252
+          ]
+         ],
+         "bypass": [
+          "C1450",
+          "C1451"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          67.25,
+          68.75,
+          75.25,
+          75.0
+         ]
+        }
+       ]
+      },
+      {
+       "function": "O5",
+       "face": "rear",
+       "parts": 30,
+       "ics": [
+        "U1503",
+        "U1516",
+        "U1517"
+       ],
+       "need_mm2": 442.68,
+       "start_xy": [
+        89.273,
+        85.337
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 464.82,
+       "counted_usable_mm2": 655.19,
+       "counted_over_need": 1.48,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 939.88,
+       "usable_mm2": 691.5,
+       "pieces": 2,
+       "centroid_xy": [
+        89.909,
+        90.276
+       ],
+       "offset_from_start_mm": 4.98,
+       "offset_from_own_start_mm": 4.98,
+       "bbox": [
+        72.5,
+        63.5,
+        106.5,
+        109.0
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U1503",
+         "cells": [
+          294,
+          333,
+          315,
+          354
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           293,
+           324,
+           307,
+           333
+          ],
+          [
+           293,
+           354,
+           307,
+           363
+          ]
+         ],
+         "bypass": [
+          "C1525",
+          "C1526"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          87.5,
+          93.75,
+          92.75,
+          99.0
+         ]
+        },
+        {
+         "ref": "U1516",
+         "cells": [
+          315,
+          319,
+          345,
+          358
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           315,
+           358,
+           345,
+           366
+          ]
+         ],
+         "bypass": [
+          "C1550",
+          "C1551"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 31.395,
+         "pose_panel_box": [
+          84.0,
+          99.0,
+          93.75,
+          106.5
+         ]
+        },
+        {
+         "ref": "U1517",
+         "cells": [
+          252,
+          328,
+          292,
+          358
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           267,
+           319,
+           281,
+           327
+          ],
+          [
+           267,
+           359,
+           281,
+           367
+          ]
+         ],
+         "bypass": [
+          "C1552",
+          "C1553"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          86.25,
+          83.25,
+          93.75,
+          93.25
+         ]
+        }
+       ]
+      },
+      {
+       "function": "W2",
+       "face": "rear",
+       "parts": 32,
+       "ics": [
+        "U5103",
+        "U5104",
+        "U5112",
+        "U5113"
+       ],
+       "need_mm2": 455.91,
+       "start_xy": [
+        130.595,
+        112.998
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 478.7,
+       "counted_usable_mm2": 954.62,
+       "counted_over_need": 2.0939,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 1937.0,
+       "usable_mm2": 1044.0,
+       "pieces": 7,
+       "centroid_xy": [
+        86.005,
+        109.222
+       ],
+       "offset_from_start_mm": 44.75,
+       "offset_from_own_start_mm": 44.75,
+       "bbox": [
+        17.5,
+        92.75,
+        143.75,
+        129.0
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U5103",
+         "cells": [
+          309,
+          512,
+          329,
+          533
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           309,
+           501,
+           329,
+           512
+          ]
+         ],
+         "bypass": [
+          "C5122",
+          "C5123"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 26.439,
+         "pose_panel_box": [
+          132.25,
+          97.5,
+          137.5,
+          102.5
+         ]
+        },
+        {
+         "ref": "U5104",
+         "cells": [
+          355,
+          490,
+          375,
+          510
+         ],
+         "turn_deg": 180,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           344,
+           490,
+           355,
+           510
+          ]
+         ],
+         "bypass": [
+          "C5124",
+          "C5125"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 33.149,
+         "pose_panel_box": [
+          126.75,
+          109.0,
+          131.75,
+          114.0
+         ]
+        },
+        {
+         "ref": "U5112",
+         "cells": [
+          335,
+          139,
+          375,
+          170
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           375,
+           139,
+           383,
+           170
+          ]
+         ],
+         "bypass": [
+          "C5140",
+          "C5141"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 68.469,
+         "pose_panel_box": [
+          39.0,
+          104.0,
+          46.75,
+          114.0
+         ]
+        },
+        {
+         "ref": "U5113",
+         "cells": [
+          332,
+          72,
+          371,
+          103
+         ],
+         "turn_deg": 180,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           324,
+           72,
+           332,
+           103
+          ]
+         ],
+         "bypass": [
+          "C5142",
+          "C5143"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 67.953,
+         "pose_panel_box": [
+          22.25,
+          103.25,
+          30.0,
+          113.0
+         ]
+        }
+       ]
+      },
+      {
+       "function": "X1",
+       "face": "rear",
+       "parts": 25,
+       "ics": [
+        "U3304",
+        "U3305"
+       ],
+       "need_mm2": 338.31,
+       "start_xy": [
+        150.968,
+        137.733
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 355.23,
+       "counted_usable_mm2": 397.44,
+       "counted_over_need": 1.1748,
+       "quota": "1.05",
+       "ran_out_of_cells": true,
+       "territory_mm2": 1329.25,
+       "usable_mm2": 415.19,
+       "pieces": 2,
+       "centroid_xy": [
+        154.578,
+        143.365
+       ],
+       "offset_from_start_mm": 6.69,
+       "offset_from_own_start_mm": 6.69,
+       "bbox": [
+        134.5,
+        122.25,
+        175.5,
+        163.5
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": []
+      },
+      {
+       "function": "X2",
+       "face": "rear",
+       "parts": 22,
+       "ics": [
+        "U3401",
+        "U3404"
+       ],
+       "need_mm2": 294.01,
+       "start_xy": [
+        132.99,
+        114.397
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 308.71,
+       "counted_usable_mm2": 659.31,
+       "counted_over_need": 2.2425,
+       "quota": "1.05",
+       "ran_out_of_cells": true,
+       "territory_mm2": 1350.25,
+       "usable_mm2": 708.19,
+       "pieces": 4,
+       "centroid_xy": [
+        142.457,
+        126.981
+       ],
+       "offset_from_start_mm": 15.747,
+       "offset_from_own_start_mm": 15.747,
+       "bbox": [
+        105.25,
+        100.5,
+        174.75,
+        163.5
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": []
+      }
+     ]
+    },
+    "front": {
+     "growth_rounds": 3,
+     "functions": [
+      "B1",
+      "B2",
+      "F1",
+      "F2",
+      "F3",
+      "H1",
+      "H2",
+      "M5A",
+      "M5B",
+      "O1",
+      "O2",
+      "O3",
+      "O4",
+      "O5",
+      "W2",
+      "X1",
+      "X2"
+     ],
+     "territories": [
+      {
+       "function": "B1",
+       "face": "front",
+       "parts": 4,
+       "ics": [],
+       "need_mm2": 50.87,
+       "start_xy": [
+        27.838,
+        141.147
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 53.41,
+       "counted_usable_mm2": 53.44,
+       "counted_over_need": 1.0506,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 190.25,
+       "usable_mm2": 53.44,
+       "pieces": 1,
+       "centroid_xy": [
+        27.874,
+        141.123
+       ],
+       "offset_from_start_mm": 0.044,
+       "offset_from_own_start_mm": 5.015,
+       "bbox": [
+        19.75,
+        133.0,
+        36.0,
+        149.25
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": []
+      },
+      {
+       "function": "B2",
+       "face": "front",
+       "parts": 6,
+       "ics": [],
+       "need_mm2": 72.97,
+       "start_xy": [
+        43.016,
+        135.555
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 76.62,
+       "counted_usable_mm2": 76.69,
+       "counted_over_need": 1.0509,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 193.12,
+       "usable_mm2": 76.69,
+       "pieces": 1,
+       "centroid_xy": [
+        43.125,
+        135.622
+       ],
+       "offset_from_start_mm": 0.128,
+       "offset_from_own_start_mm": 18.748,
+       "bbox": [
+        34.75,
+        127.25,
+        51.5,
+        144.0
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": []
+      },
+      {
+       "function": "F1",
+       "face": "front",
+       "parts": 17,
+       "ics": [
+        "U2102",
+        "U2103"
+       ],
+       "need_mm2": 180.6,
+       "start_xy": [
+        101.046,
+        63.014
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 189.63,
+       "counted_usable_mm2": 190.5,
+       "counted_over_need": 1.0548,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 545.56,
+       "usable_mm2": 200.94,
+       "pieces": 2,
+       "centroid_xy": [
+        100.04,
+        67.194
+       ],
+       "offset_from_start_mm": 4.299,
+       "offset_from_own_start_mm": 9.385,
+       "bbox": [
+        84.75,
+        54.5,
+        117.5,
+        79.5
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U2102",
+         "cells": [
+          171,
+          337,
+          191,
+          358
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           191,
+           337,
+           202,
+           358
+          ]
+         ],
+         "bypass": [
+          "C2117",
+          "C2118"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 16.626,
+         "pose_panel_box": [
+          88.5,
+          63.0,
+          93.75,
+          68.0
+         ]
+        },
+        {
+         "ref": "U2103",
+         "cells": [
+          175,
+          404,
+          196,
+          425
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           164,
+           404,
+           175,
+           425
+          ]
+         ],
+         "bypass": [
+          "C2119",
+          "C2120"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 13.003,
+         "pose_panel_box": [
+          105.25,
+          64.0,
+          110.5,
+          69.25
+         ]
+        }
+       ]
+      },
+      {
+       "function": "F2",
+       "face": "front",
+       "parts": 26,
+       "ics": [
+        "U2202",
+        "U2203",
+        "U2205"
+       ],
+       "need_mm2": 278.06,
+       "start_xy": [
+        104.361,
+        53.944
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 291.97,
+       "counted_usable_mm2": 294.06,
+       "counted_over_need": 1.0575,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 1082.12,
+       "usable_mm2": 303.56,
+       "pieces": 3,
+       "centroid_xy": [
+        105.518,
+        48.757
+       ],
+       "offset_from_start_mm": 5.314,
+       "offset_from_own_start_mm": 25.158,
+       "bbox": [
+        80.25,
+        29.75,
+        127.75,
+        74.5
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U2202",
+         "cells": [
+          64,
+          405,
+          84,
+          426
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           53,
+           405,
+           64,
+           426
+          ]
+         ],
+         "bypass": [
+          "C2217",
+          "C2218"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 31.602,
+         "pose_panel_box": [
+          105.5,
+          36.25,
+          110.75,
+          41.25
+         ]
+        },
+        {
+         "ref": "U2203",
+         "cells": [
+          119,
+          405,
+          140,
+          426
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           108,
+           405,
+           119,
+           426
+          ]
+         ],
+         "bypass": [
+          "C2219",
+          "C2220"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 31.643,
+         "pose_panel_box": [
+          105.5,
+          50.0,
+          110.75,
+          55.25
+         ]
+        },
+        {
+         "ref": "U2205",
+         "cells": [
+          108,
+          338,
+          128,
+          358
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           97,
+           338,
+           108,
+           358
+          ]
+         ],
+         "bypass": [
+          "C2223",
+          "C2224"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 33.5,
+         "pose_panel_box": [
+          88.75,
+          47.25,
+          93.75,
+          52.25
+         ]
+        }
+       ]
+      },
+      {
+       "function": "F3",
+       "face": "front",
+       "parts": 28,
+       "ics": [
+        "U2302",
+        "U2303",
+        "U2305"
+       ],
+       "need_mm2": 327.66,
+       "start_xy": [
+        155.808,
+        60.15
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 344.05,
+       "counted_usable_mm2": 347.5,
+       "counted_over_need": 1.0605,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 1509.0,
+       "usable_mm2": 357.88,
+       "pieces": 2,
+       "centroid_xy": [
+        156.48,
+        60.691
+       ],
+       "offset_from_start_mm": 0.863,
+       "offset_from_own_start_mm": 20.373,
+       "bbox": [
+        129.25,
+        33.5,
+        176.0,
+        80.25
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U2302",
+         "cells": [
+          175,
+          540,
+          196,
+          561
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           164,
+           540,
+           175,
+           561
+          ]
+         ],
+         "bypass": [
+          "C2317",
+          "C2318"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 12.753,
+         "pose_panel_box": [
+          139.25,
+          64.0,
+          144.5,
+          69.25
+         ]
+        },
+        {
+         "ref": "U2303",
+         "cells": [
+          111,
+          608,
+          131,
+          629
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           100,
+           608,
+           111,
+           629
+          ]
+         ],
+         "bypass": [
+          "C2319",
+          "C2320"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 17.126,
+         "pose_panel_box": [
+          156.25,
+          48.0,
+          161.5,
+          53.0
+         ]
+        },
+        {
+         "ref": "U2305",
+         "cells": [
+          175,
+          608,
+          196,
+          629
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           164,
+           608,
+           175,
+           629
+          ]
+         ],
+         "bypass": [
+          "C2323",
+          "C2324"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 32.251,
+         "pose_panel_box": [
+          156.25,
+          64.0,
+          161.5,
+          69.25
+         ]
+        }
+       ]
+      },
+      {
+       "function": "H1",
+       "face": "front",
+       "parts": 14,
+       "ics": [
+        "U105"
+       ],
+       "need_mm2": 143.14,
+       "start_xy": [
+        90.937,
+        140.567
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 150.3,
+       "counted_usable_mm2": 154.88,
+       "counted_over_need": 1.082,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 662.75,
+       "usable_mm2": 154.88,
+       "pieces": 2,
+       "centroid_xy": [
+        90.53,
+        140.575
+       ],
+       "offset_from_start_mm": 0.406,
+       "offset_from_own_start_mm": 17.933,
+       "bbox": [
+        75.5,
+        125.0,
+        104.75,
+        156.0
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U105",
+         "cells": [
+          451,
+          337,
+          471,
+          358
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           440,
+           337,
+           451,
+           358
+          ]
+         ],
+         "bypass": [
+          "C114",
+          "C115"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 16.626,
+         "pose_panel_box": [
+          88.5,
+          133.0,
+          93.75,
+          138.0
+         ]
+        }
+       ]
+      },
+      {
+       "function": "H2",
+       "face": "front",
+       "parts": 16,
+       "ics": [
+        "U204",
+        "U205",
+        "U209"
+       ],
+       "need_mm2": 197.56,
+       "start_xy": [
+        116.154,
+        144.516
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 207.44,
+       "counted_usable_mm2": 209.31,
+       "counted_over_need": 1.0595,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 595.81,
+       "usable_mm2": 211.62,
+       "pieces": 2,
+       "centroid_xy": [
+        116.294,
+        144.662
+       ],
+       "offset_from_start_mm": 0.202,
+       "offset_from_own_start_mm": 9.457,
+       "bbox": [
+        102.75,
+        130.0,
+        130.75,
+        159.25
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [
+        "U204"
+       ],
+       "seats": [
+        {
+         "ref": "U205",
+         "cells": [
+          504,
+          404,
+          524,
+          424
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           493,
+           404,
+           504,
+           424
+          ]
+         ],
+         "bypass": [
+          "C214",
+          "C215"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 16.75,
+         "pose_panel_box": [
+          105.25,
+          146.25,
+          110.25,
+          151.25
+         ]
+        },
+        {
+         "ref": "U209",
+         "cells": [
+          504,
+          472,
+          524,
+          492
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           493,
+           472,
+           504,
+           492
+          ]
+         ],
+         "bypass": [
+          "C217",
+          "C218"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          122.25,
+          146.25,
+          127.25,
+          151.25
+         ]
+        }
+       ]
+      },
+      {
+       "function": "M5A",
+       "face": "front",
+       "parts": 37,
+       "ics": [
+        "U8102",
+        "U8103",
+        "U8104",
+        "U8105",
+        "U8113",
+        "U8114"
+       ],
+       "need_mm2": 434.16,
+       "start_xy": [
+        159.419,
+        99.306
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 455.87,
+       "counted_usable_mm2": 456.62,
+       "counted_over_need": 1.0517,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 2060.31,
+       "usable_mm2": 473.94,
+       "pieces": 3,
+       "centroid_xy": [
+        152.886,
+        99.668
+       ],
+       "offset_from_start_mm": 6.542,
+       "offset_from_own_start_mm": 42.228,
+       "bbox": [
+        120.75,
+        71.25,
+        176.0,
+        134.75
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [
+        "U8114",
+        "U8113"
+       ],
+       "seats": [
+        {
+         "ref": "U8102",
+         "cells": [
+          239,
+          541,
+          259,
+          562
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           259,
+           541,
+           270,
+           562
+          ]
+         ],
+         "bypass": [
+          "C8115",
+          "C8116"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 35.067,
+         "pose_panel_box": [
+          139.5,
+          80.0,
+          144.75,
+          85.0
+         ]
+        },
+        {
+         "ref": "U8103",
+         "cells": [
+          265,
+          608,
+          285,
+          628
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           285,
+           608,
+           296,
+           628
+          ]
+         ],
+         "bypass": [
+          "C8117",
+          "C8118"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 53.25,
+         "pose_panel_box": [
+          156.25,
+          86.5,
+          161.25,
+          91.5
+         ]
+        },
+        {
+         "ref": "U8104",
+         "cells": [
+          270,
+          541,
+          290,
+          561
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           290,
+           541,
+           301,
+           561
+          ]
+         ],
+         "bypass": [
+          "C8119",
+          "C8120"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 55.5,
+         "pose_panel_box": [
+          139.5,
+          87.75,
+          144.5,
+          92.75
+         ]
+        },
+        {
+         "ref": "U8105",
+         "cells": [
+          299,
+          473,
+          319,
+          494
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           319,
+           473,
+           330,
+           494
+          ]
+         ],
+         "bypass": [
+          "C8121",
+          "C8122"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 4.627,
+         "pose_panel_box": [
+          122.5,
+          95.0,
+          127.75,
+          100.0
+         ]
+        }
+       ]
+      },
+      {
+       "function": "M5B",
+       "face": "front",
+       "parts": 25,
+       "ics": [
+        "U8202",
+        "U8213"
+       ],
+       "need_mm2": 284.83,
+       "start_xy": [
+        135.442,
+        37.244
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 299.07,
+       "counted_usable_mm2": 300.5,
+       "counted_over_need": 1.055,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 1080.94,
+       "usable_mm2": 307.94,
+       "pieces": 2,
+       "centroid_xy": [
+        135.616,
+        36.451
+       ],
+       "offset_from_start_mm": 0.812,
+       "offset_from_own_start_mm": 58.645,
+       "bbox": [
+        115.25,
+        20.5,
+        156.75,
+        58.5
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [
+        "U8213"
+       ],
+       "seats": [
+        {
+         "ref": "U8202",
+         "cells": [
+          64,
+          540,
+          84,
+          561
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           53,
+           540,
+           64,
+           561
+          ]
+         ],
+         "bypass": [
+          "C8215",
+          "C8216"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 68.375,
+         "pose_panel_box": [
+          139.25,
+          36.25,
+          144.5,
+          41.25
+         ]
+        }
+       ]
+      },
+      {
+       "function": "O1",
+       "face": "front",
+       "parts": 13,
+       "ics": [
+        "U1102",
+        "U1104"
+       ],
+       "need_mm2": 172.92,
+       "start_xy": [
+        17.24,
+        72.32
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 181.56,
+       "counted_usable_mm2": 182.94,
+       "counted_over_need": 1.0579,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 543.44,
+       "usable_mm2": 183.44,
+       "pieces": 2,
+       "centroid_xy": [
+        17.078,
+        72.41
+       ],
+       "offset_from_start_mm": 0.185,
+       "offset_from_own_start_mm": 13.114,
+       "bbox": [
+        4.5,
+        58.25,
+        30.25,
+        86.5
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U1102",
+         "cells": [
+          198,
+          64,
+          219,
+          84
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           187,
+           64,
+           198,
+           84
+          ]
+         ],
+         "bypass": [
+          "C1123",
+          "C1124"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 5.627,
+         "pose_panel_box": [
+          20.25,
+          69.75,
+          25.25,
+          75.0
+         ]
+        },
+        {
+         "ref": "U1104",
+         "cells": [
+          230,
+          64,
+          251,
+          85
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           219,
+           64,
+           230,
+           85
+          ]
+         ],
+         "bypass": [
+          "C1127",
+          "C1128"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 10.253,
+         "pose_panel_box": [
+          20.25,
+          77.75,
+          25.5,
+          83.0
+         ]
+        }
+       ]
+      },
+      {
+       "function": "O2",
+       "face": "front",
+       "parts": 13,
+       "ics": [
+        "U1202",
+        "U1203",
+        "U1204"
+       ],
+       "need_mm2": 166.76,
+       "start_xy": [
+        40.82,
+        66.011
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 175.09,
+       "counted_usable_mm2": 176.31,
+       "counted_over_need": 1.0573,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 669.25,
+       "usable_mm2": 180.44,
+       "pieces": 2,
+       "centroid_xy": [
+        41.256,
+        65.785
+       ],
+       "offset_from_start_mm": 0.491,
+       "offset_from_own_start_mm": 10.642,
+       "bbox": [
+        26.75,
+        50.25,
+        56.25,
+        82.0
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U1202",
+         "cells": [
+          170,
+          132,
+          191,
+          153
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           191,
+           132,
+           202,
+           153
+          ]
+         ],
+         "bypass": [
+          "C1223",
+          "C1224"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 0.25,
+         "pose_panel_box": [
+          37.25,
+          62.75,
+          42.5,
+          68.0
+         ]
+        },
+        {
+         "ref": "U1203",
+         "cells": [
+          221,
+          133,
+          242,
+          154
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           210,
+           133,
+           221,
+           154
+          ]
+         ],
+         "bypass": [
+          "C1225",
+          "C1226"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 12.51,
+         "pose_panel_box": [
+          37.5,
+          75.5,
+          42.75,
+          80.75
+         ]
+        },
+        {
+         "ref": "U1204",
+         "cells": [
+          150,
+          132,
+          170,
+          153
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           139,
+           132,
+           150,
+           153
+          ]
+         ],
+         "bypass": [
+          "C1227",
+          "C1228"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 17.498,
+         "pose_panel_box": [
+          37.25,
+          57.75,
+          42.5,
+          62.75
+         ]
+        }
+       ]
+      },
+      {
+       "function": "O3",
+       "face": "front",
+       "parts": 17,
+       "ics": [
+        "U1301",
+        "U1302",
+        "U1303"
+       ],
+       "need_mm2": 174.44,
+       "start_xy": [
+        58.481,
+        87.615
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 183.16,
+       "counted_usable_mm2": 188.44,
+       "counted_over_need": 1.0803,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 706.94,
+       "usable_mm2": 197.69,
+       "pieces": 3,
+       "centroid_xy": [
+        57.633,
+        89.157
+       ],
+       "offset_from_start_mm": 1.76,
+       "offset_from_own_start_mm": 20.955,
+       "bbox": [
+        41.5,
+        72.25,
+        74.25,
+        104.5
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U1301",
+         "cells": [
+          217,
+          200,
+          238,
+          221
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           238,
+           200,
+           249,
+           221
+          ]
+         ],
+         "bypass": [
+          "C1321",
+          "C1322"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 13.521,
+         "pose_panel_box": [
+          54.25,
+          74.5,
+          59.5,
+          79.75
+         ]
+        },
+        {
+         "ref": "U1302",
+         "cells": [
+          249,
+          200,
+          270,
+          221
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           270,
+           200,
+           281,
+           221
+          ]
+         ],
+         "bypass": [
+          "C1323",
+          "C1324"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 34.751,
+         "pose_panel_box": [
+          54.25,
+          82.5,
+          59.5,
+          87.75
+         ]
+        },
+        {
+         "ref": "U1303",
+         "cells": [
+          281,
+          200,
+          302,
+          221
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           302,
+           200,
+           313,
+           221
+          ]
+         ],
+         "bypass": [
+          "C1325",
+          "C1326"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 2.513,
+         "pose_panel_box": [
+          54.25,
+          90.5,
+          59.5,
+          95.75
+         ]
+        }
+       ]
+      },
+      {
+       "function": "O4",
+       "face": "front",
+       "parts": 16,
+       "ics": [
+        "U1402",
+        "U1403",
+        "U1418"
+       ],
+       "need_mm2": 208.2,
+       "start_xy": [
+        70.562,
+        68.82
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 218.61,
+       "counted_usable_mm2": 219.75,
+       "counted_over_need": 1.0555,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 714.81,
+       "usable_mm2": 229.31,
+       "pieces": 2,
+       "centroid_xy": [
+        71.232,
+        67.267
+       ],
+       "offset_from_start_mm": 1.692,
+       "offset_from_own_start_mm": 11.004,
+       "bbox": [
+        54.5,
+        51.75,
+        87.5,
+        84.75
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [
+        "U1418"
+       ],
+       "seats": [
+        {
+         "ref": "U1402",
+         "cells": [
+          170,
+          268,
+          191,
+          289
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           191,
+           268,
+           202,
+           289
+          ]
+         ],
+         "bypass": [
+          "C1423",
+          "C1424"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 0.25,
+         "pose_panel_box": [
+          71.25,
+          62.75,
+          76.5,
+          68.0
+         ]
+        },
+        {
+         "ref": "U1403",
+         "cells": [
+          228,
+          268,
+          249,
+          289
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           217,
+           268,
+           228,
+           289
+          ]
+         ],
+         "bypass": [
+          "C1425",
+          "C1426"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 10.753,
+         "pose_panel_box": [
+          71.25,
+          77.25,
+          76.5,
+          82.5
+         ]
+        }
+       ]
+      },
+      {
+       "function": "O5",
+       "face": "front",
+       "parts": 20,
+       "ics": [
+        "U1501",
+        "U1502",
+        "U1504",
+        "U1518"
+       ],
+       "need_mm2": 244.5,
+       "start_xy": [
+        89.909,
+        90.276
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 256.72,
+       "counted_usable_mm2": 290.38,
+       "counted_over_need": 1.1877,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 865.88,
+       "usable_mm2": 308.0,
+       "pieces": 3,
+       "centroid_xy": [
+        92.217,
+        89.88
+       ],
+       "offset_from_start_mm": 2.343,
+       "offset_from_own_start_mm": 21.24,
+       "bbox": [
+        70.75,
+        70.0,
+        111.75,
+        108.0
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [
+        "U1518"
+       ],
+       "seats": [
+        {
+         "ref": "U1501",
+         "cells": [
+          225,
+          336,
+          246,
+          357
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           246,
+           336,
+           257,
+           357
+          ]
+         ],
+         "bypass": [
+          "C1521",
+          "C1522"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 13.752,
+         "pose_panel_box": [
+          88.25,
+          76.5,
+          93.5,
+          81.75
+         ]
+        },
+        {
+         "ref": "U1502",
+         "cells": [
+          271,
+          336,
+          292,
+          357
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           260,
+           336,
+           271,
+           357
+          ]
+         ],
+         "bypass": [
+          "C1523",
+          "C1524"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 0.25,
+         "pose_panel_box": [
+          88.25,
+          88.0,
+          93.5,
+          93.25
+         ]
+        },
+        {
+         "ref": "U1504",
+         "cells": [
+          265,
+          404,
+          285,
+          424
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           285,
+           404,
+           296,
+           424
+          ]
+         ],
+         "bypass": [
+          "C1527",
+          "C1528"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 56.6,
+         "pose_panel_box": [
+          105.25,
+          86.5,
+          110.25,
+          91.5
+         ]
+        }
+       ]
+      },
+      {
+       "function": "W2",
+       "face": "front",
+       "parts": 15,
+       "ics": [
+        "U5102"
+       ],
+       "need_mm2": 160.28,
+       "start_xy": [
+        86.005,
+        109.222
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 168.3,
+       "counted_usable_mm2": 169.19,
+       "counted_over_need": 1.0555,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 529.25,
+       "usable_mm2": 174.88,
+       "pieces": 2,
+       "centroid_xy": [
+        85.904,
+        110.306
+       ],
+       "offset_from_start_mm": 1.089,
+       "offset_from_own_start_mm": 73.531,
+       "bbox": [
+        71.75,
+        98.0,
+        100.5,
+        123.5
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U5102",
+         "cells": [
+          381,
+          338,
+          401,
+          358
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           370,
+           338,
+           381,
+           358
+          ]
+         ],
+         "bypass": [
+          "C5120",
+          "C5121"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 67.752,
+         "pose_panel_box": [
+          88.75,
+          115.5,
+          93.75,
+          120.5
+         ]
+        }
+       ]
+      },
+      {
+       "function": "X1",
+       "face": "front",
+       "parts": 16,
+       "ics": [
+        "U3301",
+        "U3302"
+       ],
+       "need_mm2": 186.18,
+       "start_xy": [
+        154.578,
+        143.365
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 195.49,
+       "counted_usable_mm2": 197.0,
+       "counted_over_need": 1.0581,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 665.5,
+       "usable_mm2": 201.31,
+       "pieces": 2,
+       "centroid_xy": [
+        155.526,
+        144.64
+       ],
+       "offset_from_start_mm": 1.589,
+       "offset_from_own_start_mm": 10.91,
+       "bbox": [
+        138.5,
+        128.5,
+        171.0,
+        159.75
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U3301",
+         "cells": [
+          446,
+          608,
+          467,
+          628
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           467,
+           610,
+           476,
+           624
+          ],
+          [
+           437,
+           610,
+           446,
+           624
+          ]
+         ],
+         "bypass": [
+          "C3302",
+          "C3303"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          156.25,
+          131.75,
+          161.25,
+          137.0
+         ]
+        },
+        {
+         "ref": "U3302",
+         "cells": [
+          489,
+          608,
+          509,
+          629
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           509,
+           608,
+           520,
+           629
+          ]
+         ],
+         "bypass": [
+          "C3304",
+          "C3305"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 19.304,
+         "pose_panel_box": [
+          156.25,
+          142.5,
+          161.5,
+          147.5
+         ]
+        }
+       ]
+      },
+      {
+       "function": "X2",
+       "face": "front",
+       "parts": 19,
+       "ics": [
+        "U3402",
+        "U3405"
+       ],
+       "need_mm2": 230.49,
+       "start_xy": [
+        142.457,
+        126.981
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 242.01,
+       "counted_usable_mm2": 244.06,
+       "counted_over_need": 1.0589,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 870.5,
+       "usable_mm2": 258.69,
+       "pieces": 3,
+       "centroid_xy": [
+        140.595,
+        125.202
+       ],
+       "offset_from_start_mm": 2.575,
+       "offset_from_own_start_mm": 14.204,
+       "bbox": [
+        122.75,
+        108.0,
+        161.25,
+        145.0
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [
+        "U3405"
+       ],
+       "seats": [
+        {
+         "ref": "U3402",
+         "cells": [
+          393,
+          541,
+          414,
+          561
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           414,
+           542,
+           423,
+           556
+          ],
+          [
+           384,
+           542,
+           393,
+           556
+          ]
+         ],
+         "bypass": [
+          "C3404",
+          "C3405"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          139.5,
+          118.5,
+          144.5,
+          123.75
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "JR": {
+   "gate": {
+    "quota_all": false,
+    "named_fallbacks": [
+     "A01 (rear): quota met at 1.00 x need only",
+     "A05 (rear): quota met at 1.00 x need only",
+     "E3 (rear): quota met at 1.00 x need only",
+     "M4B (rear): quota met at 1.00 x need only"
+    ],
+    "seats_all": false,
+    "pairing_all": true,
+    "stops": [
+     "E4 (rear): an IC has no seat in its territory",
+     "E5 (rear): an IC has no seat in its territory",
+     "E6 (rear): an IC has no seat in its territory",
+     "M4A (rear): below 1.00 x need",
+     "M4A (rear): an IC has no seat in its territory",
+     "N1 (rear): an IC has no seat in its territory",
+     "A01 (front): no seat anywhere on the face for U7106",
+     "A02 (front): no seat anywhere on the face for U7206",
+     "A03 (front): no seat anywhere on the face for U7306, U7308",
+     "A04 (front): no seat anywhere on the face for U7406, U7408",
+     "A05 (front): no seat anywhere on the face for U7506, U7507",
+     "M4A (front): no seat anywhere on the face for U8315, U8316",
+     "M4B (front): no seat anywhere on the face for U8415, U8416"
+    ],
+    "pass": false
+   },
+   "reported": {
+    "median_offset_from_own_start_mm": 8.734,
+    "max_offset_from_own_start_mm": 26.746,
+    "over_40_mm": 0
+   },
+   "pairs": [
+    {
+     "function": "A01",
+     "centroid_distance_mm": 1.554,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "A02",
+     "centroid_distance_mm": 0.575,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "A03",
+     "centroid_distance_mm": 1.997,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "A04",
+     "centroid_distance_mm": 4.739,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "A05",
+     "centroid_distance_mm": 10.341,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "A06",
+     "centroid_distance_mm": 0.724,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "E1",
+     "centroid_distance_mm": 1.893,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "E2",
+     "centroid_distance_mm": 4.046,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "E3",
+     "centroid_distance_mm": 4.381,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "E4",
+     "centroid_distance_mm": 5.521,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "E5",
+     "centroid_distance_mm": 3.459,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "E6",
+     "centroid_distance_mm": 3.668,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "M4A",
+     "centroid_distance_mm": 9.528,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "M4B",
+     "centroid_distance_mm": 7.686,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "N1",
+     "centroid_distance_mm": 0.878,
+     "overlap_in_plan": true,
+     "ok": true
+    },
+    {
+     "function": "W1",
+     "centroid_distance_mm": 0.15,
+     "overlap_in_plan": true,
+     "ok": true
+    }
+   ],
+   "parts_without_block": [],
+   "faces": {
+    "rear": {
+     "growth_rounds": 2,
+     "functions": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "M4A",
+      "M4B",
+      "N1",
+      "W1"
+     ],
+     "territories": [
+      {
+       "function": "A01",
+       "face": "rear",
+       "parts": 25,
+       "ics": [
+        "U7107",
+        "U7108",
+        "U7109"
+       ],
+       "need_mm2": 357.35,
+       "start_xy": [
+        220.877,
+        135.292
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 375.22,
+       "counted_usable_mm2": 364.31,
+       "counted_over_need": 1.0195,
+       "quota": "1.00 (named fallback)",
+       "ran_out_of_cells": true,
+       "territory_mm2": 507.62,
+       "usable_mm2": 382.75,
+       "pieces": 1,
+       "centroid_xy": [
+        220.96,
+        135.434
+       ],
+       "offset_from_start_mm": 0.165,
+       "offset_from_own_start_mm": 0.165,
+       "bbox": [
+        207.5,
+        122.0,
+        234.25,
+        148.75
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U7107",
+         "cells": [
+          460,
+          131,
+          491,
+          155
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           451,
+           131,
+           460,
+           155
+          ]
+         ],
+         "bypass": [
+          "C7112",
+          "C7113"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 0.637,
+         "pose_panel_box": [
+          210.5,
+          135.25,
+          216.5,
+          143.0
+         ]
+        },
+        {
+         "ref": "U7108",
+         "cells": [
+          424,
+          169,
+          448,
+          199
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           424,
+           154,
+           433,
+           168
+          ],
+          [
+           440,
+           200,
+           448,
+           214
+          ]
+         ],
+         "bypass": [
+          "C7114",
+          "C7115"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          220.0,
+          126.25,
+          227.5,
+          132.25
+         ]
+        },
+        {
+         "ref": "U7109",
+         "cells": [
+          449,
+          178,
+          488,
+          208
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           459,
+           209,
+           473,
+           217
+          ],
+          [
+           459,
+           169,
+           473,
+           177
+          ]
+         ],
+         "bypass": [
+          "C7122",
+          "C7123"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          222.25,
+          132.5,
+          229.75,
+          142.25
+         ]
+        }
+       ]
+      },
+      {
+       "function": "A02",
+       "face": "rear",
+       "parts": 34,
+       "ics": [
+        "U7203",
+        "U7207",
+        "U7208",
+        "U7209"
+       ],
+       "need_mm2": 463.94,
+       "start_xy": [
+        245.588,
+        127.764
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 487.14,
+       "counted_usable_mm2": 493.81,
+       "counted_over_need": 1.0644,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 1445.56,
+       "usable_mm2": 540.19,
+       "pieces": 3,
+       "centroid_xy": [
+        241.228,
+        128.495
+       ],
+       "offset_from_start_mm": 4.42,
+       "offset_from_own_start_mm": 4.42,
+       "bbox": [
+        220.25,
+        98.25,
+        261.0,
+        157.75
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U7203",
+         "cells": [
+          369,
+          242,
+          390,
+          263
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           369,
+           233,
+           383,
+           242
+          ],
+          [
+           369,
+           263,
+           383,
+           272
+          ]
+         ],
+         "bypass": [
+          "C7210",
+          "C7211"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          238.25,
+          112.5,
+          243.5,
+          117.75
+         ]
+        },
+        {
+         "ref": "U7207",
+         "cells": [
+          370,
+          195,
+          394,
+          225
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           370,
+           186,
+           394,
+           195
+          ]
+         ],
+         "bypass": [
+          "C7212",
+          "C7213"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 17.103,
+         "pose_panel_box": [
+          226.5,
+          112.75,
+          234.0,
+          118.75
+         ]
+        },
+        {
+         "ref": "U7208",
+         "cells": [
+          346,
+          195,
+          370,
+          225
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           346,
+           186,
+           370,
+           195
+          ]
+         ],
+         "bypass": [
+          "C7214",
+          "C7215"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 33.712,
+         "pose_panel_box": [
+          226.5,
+          106.75,
+          234.0,
+          112.75
+         ]
+        },
+        {
+         "ref": "U7209",
+         "cells": [
+          330,
+          245,
+          369,
+          275
+         ],
+         "turn_deg": 180,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           322,
+           245,
+           330,
+           275
+          ]
+         ],
+         "bypass": [
+          "C7222",
+          "C7223"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 29.751,
+         "pose_panel_box": [
+          239.0,
+          102.75,
+          246.5,
+          112.5
+         ]
+        }
+       ]
+      },
+      {
+       "function": "A03",
+       "face": "rear",
+       "parts": 30,
+       "ics": [
+        "U7302",
+        "U7303",
+        "U7307",
+        "U7309"
+       ],
+       "need_mm2": 409.56,
+       "start_xy": [
+        263.185,
+        122.651
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 430.04,
+       "counted_usable_mm2": 495.38,
+       "counted_over_need": 1.2095,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 709.25,
+       "usable_mm2": 527.81,
+       "pieces": 2,
+       "centroid_xy": [
+        261.49,
+        120.451
+       ],
+       "offset_from_start_mm": 2.777,
+       "offset_from_own_start_mm": 2.777,
+       "bbox": [
+        246.5,
+        100.5,
+        272.25,
+        144.75
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U7302",
+         "cells": [
+          369,
+          310,
+          390,
+          331
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           369,
+           301,
+           383,
+           310
+          ],
+          [
+           369,
+           331,
+           383,
+           340
+          ]
+         ],
+         "bypass": [
+          "C7308",
+          "C7309"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          255.25,
+          112.5,
+          260.5,
+          117.75
+         ]
+        },
+        {
+         "ref": "U7303",
+         "cells": [
+          344,
+          319,
+          364,
+          340
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           343,
+           310,
+           357,
+           319
+          ],
+          [
+           343,
+           340,
+           357,
+           349
+          ]
+         ],
+         "bypass": [
+          "C7310",
+          "C7311"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          257.5,
+          106.25,
+          262.75,
+          111.25
+         ]
+        },
+        {
+         "ref": "U7307",
+         "cells": [
+          420,
+          331,
+          444,
+          361
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           420,
+           322,
+           444,
+           331
+          ]
+         ],
+         "bypass": [
+          "C7312",
+          "C7313"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 10.548,
+         "pose_panel_box": [
+          260.5,
+          125.25,
+          268.0,
+          131.25
+         ]
+        },
+        {
+         "ref": "U7309",
+         "cells": [
+          452,
+          325,
+          491,
+          355
+         ],
+         "turn_deg": 180,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           444,
+           325,
+           452,
+           355
+          ]
+         ],
+         "bypass": [
+          "C7322",
+          "C7323"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 2.851,
+         "pose_panel_box": [
+          259.0,
+          133.25,
+          266.5,
+          143.0
+         ]
+        }
+       ]
+      },
+      {
+       "function": "A04",
+       "face": "rear",
+       "parts": 25,
+       "ics": [
+        "U7402",
+        "U7407",
+        "U7409"
+       ],
+       "need_mm2": 345.09,
+       "start_xy": [
+        281.94,
+        124.775
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 362.34,
+       "counted_usable_mm2": 364.88,
+       "counted_over_need": 1.0573,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 1528.81,
+       "usable_mm2": 380.25,
+       "pieces": 3,
+       "centroid_xy": [
+        285.451,
+        142.755
+       ],
+       "offset_from_start_mm": 18.32,
+       "offset_from_own_start_mm": 18.32,
+       "bbox": [
+        256.5,
+        118.0,
+        313.5,
+        163.5
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U7402",
+         "cells": [
+          420,
+          439,
+          441,
+          460
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           420,
+           460,
+           441,
+           471
+          ]
+         ],
+         "bypass": [
+          "C7408",
+          "C7409"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 24.064,
+         "pose_panel_box": [
+          287.5,
+          125.25,
+          292.75,
+          130.5
+         ]
+        },
+        {
+         "ref": "U7407",
+         "cells": [
+          448,
+          471,
+          478,
+          495
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           478,
+           471,
+           487,
+           495
+          ]
+         ],
+         "bypass": [
+          "C7412",
+          "C7413"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 9.546,
+         "pose_panel_box": [
+          295.5,
+          132.25,
+          301.5,
+          139.75
+         ]
+        },
+        {
+         "ref": "U7409",
+         "cells": [
+          449,
+          441,
+          488,
+          471
+         ],
+         "turn_deg": 180,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           441,
+           441,
+           449,
+           471
+          ]
+         ],
+         "bypass": [
+          "C7422",
+          "C7423"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 14.75,
+         "pose_panel_box": [
+          288.0,
+          132.5,
+          295.5,
+          142.25
+         ]
+        }
+       ]
+      },
+      {
+       "function": "A05",
+       "face": "rear",
+       "parts": 26,
+       "ics": [
+        "U7503",
+        "U7508",
+        "U7509"
+       ],
+       "need_mm2": 348.39,
+       "start_xy": [
+        284.273,
+        117.973
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 365.81,
+       "counted_usable_mm2": 358.5,
+       "counted_over_need": 1.029,
+       "quota": "1.00 (named fallback)",
+       "ran_out_of_cells": true,
+       "territory_mm2": 496.06,
+       "usable_mm2": 384.0,
+       "pieces": 1,
+       "centroid_xy": [
+        284.33,
+        111.756
+       ],
+       "offset_from_start_mm": 6.218,
+       "offset_from_own_start_mm": 6.218,
+       "bbox": [
+        269.25,
+        99.0,
+        298.25,
+        124.5
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U7503",
+         "cells": [
+          330,
+          441,
+          350,
+          462
+         ],
+         "turn_deg": 180,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           350,
+           441,
+           361,
+           462
+          ]
+         ],
+         "bypass": [
+          "C7510",
+          "C7511"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 11.236,
+         "pose_panel_box": [
+          288.0,
+          102.75,
+          293.25,
+          107.75
+         ]
+        },
+        {
+         "ref": "U7508",
+         "cells": [
+          368,
+          388,
+          392,
+          419
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           363,
+           379,
+           377,
+           388
+          ],
+          [
+           378,
+           419,
+           392,
+           428
+          ]
+         ],
+         "bypass": [
+          "C7514",
+          "C7515"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          274.75,
+          112.25,
+          282.5,
+          118.25
+         ]
+        },
+        {
+         "ref": "U7509",
+         "cells": [
+          333,
+          390,
+          363,
+          429
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           333,
+           382,
+           363,
+           390
+          ]
+         ],
+         "bypass": [
+          "C7522",
+          "C7523"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 33.167,
+         "pose_panel_box": [
+          275.25,
+          103.5,
+          285.0,
+          111.0
+         ]
+        }
+       ]
+      },
+      {
+       "function": "A06",
+       "face": "rear",
+       "parts": 33,
+       "ics": [
+        "U7602",
+        "U7606",
+        "U7607",
+        "U7608",
+        "U7609"
+       ],
+       "need_mm2": 476.73,
+       "start_xy": [
+        306.095,
+        113.289
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 500.56,
+       "counted_usable_mm2": 678.06,
+       "counted_over_need": 1.4223,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 828.56,
+       "usable_mm2": 710.62,
+       "pieces": 1,
+       "centroid_xy": [
+        304.21,
+        110.916
+       ],
+       "offset_from_start_mm": 3.03,
+       "offset_from_own_start_mm": 3.03,
+       "bbox": [
+        286.75,
+        88.25,
+        313.5,
+        138.5
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U7602",
+         "cells": [
+          290,
+          513,
+          311,
+          534
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           311,
+           513,
+           320,
+           527
+          ],
+          [
+           281,
+           513,
+           290,
+           527
+          ]
+         ],
+         "bypass": [
+          "C7608",
+          "C7609"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          306.0,
+          92.75,
+          311.25,
+          98.0
+         ]
+        },
+        {
+         "ref": "U7606",
+         "cells": [
+          307,
+          465,
+          331,
+          497
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           299,
+           465,
+           307,
+           497
+          ]
+         ],
+         "bypass": [
+          "C7620",
+          "C7621"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 33.288,
+         "pose_panel_box": [
+          294.0,
+          97.0,
+          302.0,
+          103.0
+         ]
+        },
+        {
+         "ref": "U7607",
+         "cells": [
+          376,
+          509,
+          406,
+          533
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           367,
+           524,
+           375,
+           538
+          ],
+          [
+           407,
+           509,
+           415,
+           523
+          ]
+         ],
+         "bypass": [
+          "C7612",
+          "C7613"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          305.0,
+          114.25,
+          311.0,
+          121.75
+         ]
+        },
+        {
+         "ref": "U7608",
+         "cells": [
+          335,
+          509,
+          366,
+          533
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           326,
+           524,
+           335,
+           538
+          ],
+          [
+           366,
+           509,
+           375,
+           523
+          ]
+         ],
+         "bypass": [
+          "C7614",
+          "C7615"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          305.0,
+          104.0,
+          311.0,
+          111.75
+         ]
+        },
+        {
+         "ref": "U7609",
+         "cells": [
+          415,
+          509,
+          454,
+          540
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           454,
+           509,
+           462,
+           540
+          ]
+         ],
+         "bypass": [
+          "C7622",
+          "C7623"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 19.007,
+         "pose_panel_box": [
+          305.0,
+          124.0,
+          312.75,
+          133.75
+         ]
+        }
+       ]
+      },
+      {
+       "function": "E1",
+       "face": "rear",
+       "parts": 43,
+       "ics": [
+        "U4102",
+        "U4104",
+        "U4146",
+        "U4147",
+        "U4148"
+       ],
+       "need_mm2": 645.79,
+       "start_xy": [
+        222.229,
+        64.312
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 678.07,
+       "counted_usable_mm2": 803.25,
+       "counted_over_need": 1.2438,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 1188.31,
+       "usable_mm2": 867.12,
+       "pieces": 3,
+       "centroid_xy": [
+        224.845,
+        58.124
+       ],
+       "offset_from_start_mm": 6.718,
+       "offset_from_own_start_mm": 6.718,
+       "bbox": [
+        211.0,
+        31.0,
+        247.0,
+        97.75
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U4102",
+         "cells": [
+          196,
+          174,
+          217,
+          195
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           201,
+           160,
+           210,
+           174
+          ],
+          [
+           201,
+           195,
+           210,
+           209
+          ]
+         ],
+         "bypass": [
+          "C4115",
+          "C4116"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          221.25,
+          69.25,
+          226.5,
+          74.5
+         ]
+        },
+        {
+         "ref": "U4104",
+         "cells": [
+          99,
+          133,
+          119,
+          153
+         ],
+         "turn_deg": 180,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           88,
+           133,
+           99,
+           153
+          ]
+         ],
+         "bypass": [
+          "C4119",
+          "C4120"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 3.0,
+         "pose_panel_box": [
+          211.0,
+          45.0,
+          216.0,
+          50.0
+         ]
+        },
+        {
+         "ref": "U4146",
+         "cells": [
+          105,
+          178,
+          144,
+          208
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           115,
+           209,
+           129,
+           217
+          ],
+          [
+           115,
+           169,
+           129,
+           177
+          ]
+         ],
+         "bypass": [
+          "C4172",
+          "C4173"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          222.25,
+          46.5,
+          229.75,
+          56.25
+         ]
+        },
+        {
+         "ref": "U4147",
+         "cells": [
+          154,
+          169,
+          185,
+          208
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           185,
+           183,
+           194,
+           198
+          ],
+          [
+           145,
+           183,
+           154,
+           198
+          ]
+         ],
+         "bypass": [
+          "C4174",
+          "C4175"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          220.0,
+          58.75,
+          229.75,
+          66.5
+         ]
+        },
+        {
+         "ref": "U4148",
+         "cells": [
+          252,
+          172,
+          292,
+          202
+         ],
+         "turn_deg": 180,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           292,
+           172,
+           300,
+           202
+          ]
+         ],
+         "bypass": [
+          "C4176",
+          "C4177"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 1.5,
+         "pose_panel_box": [
+          220.75,
+          83.25,
+          228.25,
+          93.25
+         ]
+        }
+       ]
+      },
+      {
+       "function": "E2",
+       "face": "rear",
+       "parts": 38,
+       "ics": [
+        "U4202",
+        "U4246",
+        "U4247",
+        "U4248"
+       ],
+       "need_mm2": 598.7,
+       "start_xy": [
+        242.159,
+        68.52
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 628.64,
+       "counted_usable_mm2": 638.25,
+       "counted_over_need": 1.0661,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 969.94,
+       "usable_mm2": 684.94,
+       "pieces": 2,
+       "centroid_xy": [
+        243.067,
+        71.857
+       ],
+       "offset_from_start_mm": 3.458,
+       "offset_from_own_start_mm": 3.458,
+       "bbox": [
+        229.0,
+        42.5,
+        257.75,
+        94.75
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U4202",
+         "cells": [
+          196,
+          242,
+          217,
+          263
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           201,
+           228,
+           210,
+           242
+          ],
+          [
+           201,
+           263,
+           210,
+           277
+          ]
+         ],
+         "bypass": [
+          "C4215",
+          "C4216"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          238.25,
+          69.25,
+          243.5,
+          74.5
+         ]
+        },
+        {
+         "ref": "U4246",
+         "cells": [
+          106,
+          249,
+          145,
+          279
+         ],
+         "turn_deg": 180,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           98,
+           249,
+           106,
+           279
+          ]
+         ],
+         "bypass": [
+          "C4272",
+          "C4273"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 0.791,
+         "pose_panel_box": [
+          240.0,
+          46.75,
+          247.5,
+          56.5
+         ]
+        },
+        {
+         "ref": "U4247",
+         "cells": [
+          154,
+          237,
+          185,
+          276
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           185,
+           251,
+           194,
+           266
+          ],
+          [
+           145,
+           251,
+           154,
+           266
+          ]
+         ],
+         "bypass": [
+          "C4274",
+          "C4275"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          237.0,
+          58.75,
+          246.75,
+          66.5
+         ]
+        },
+        {
+         "ref": "U4248",
+         "cells": [
+          255,
+          241,
+          285,
+          281
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           255,
+           281,
+           285,
+           289
+          ]
+         ],
+         "bypass": [
+          "C4276",
+          "C4277"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 0.5,
+         "pose_panel_box": [
+          238.0,
+          84.0,
+          248.0,
+          91.5
+         ]
+        }
+       ]
+      },
+      {
+       "function": "E3",
+       "face": "rear",
+       "parts": 22,
+       "ics": [
+        "U4302",
+        "U4346"
+       ],
+       "need_mm2": 261.54,
+       "start_xy": [
+        259.175,
+        61.647
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 274.61,
+       "counted_usable_mm2": 265.94,
+       "counted_over_need": 1.0168,
+       "quota": "1.00 (named fallback)",
+       "ran_out_of_cells": true,
+       "territory_mm2": 410.0,
+       "usable_mm2": 285.44,
+       "pieces": 1,
+       "centroid_xy": [
+        258.919,
+        60.771
+       ],
+       "offset_from_start_mm": 0.913,
+       "offset_from_own_start_mm": 0.913,
+       "bbox": [
+        247.5,
+        48.25,
+        270.25,
+        75.0
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U4302",
+         "cells": [
+          162,
+          310,
+          183,
+          331
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           162,
+           331,
+           183,
+           342
+          ]
+         ],
+         "bypass": [
+          "C4315",
+          "C4316"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 8.5,
+         "pose_panel_box": [
+          255.25,
+          60.75,
+          260.5,
+          66.0
+         ]
+        },
+        {
+         "ref": "U4346",
+         "cells": [
+          119,
+          311,
+          144,
+          343
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           144,
+           311,
+           152,
+           343
+          ]
+         ],
+         "bypass": [
+          "C4372",
+          "C4373"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 2.016,
+         "pose_panel_box": [
+          255.5,
+          50.0,
+          263.5,
+          56.25
+         ]
+        }
+       ]
+      },
+      {
+       "function": "E4",
+       "face": "rear",
+       "parts": 38,
+       "ics": [
+        "U4402",
+        "U4446",
+        "U4447",
+        "U4448"
+       ],
+       "need_mm2": 554.35,
+       "start_xy": [
+        276.159,
+        68.52
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 582.07,
+       "counted_usable_mm2": 963.12,
+       "counted_over_need": 1.7374,
+       "quota": "1.05",
+       "ran_out_of_cells": true,
+       "territory_mm2": 1660.31,
+       "usable_mm2": 1076.0,
+       "pieces": 5,
+       "centroid_xy": [
+        263.527,
+        75.332
+       ],
+       "offset_from_start_mm": 14.351,
+       "offset_from_own_start_mm": 14.351,
+       "bbox": [
+        216.75,
+        28.25,
+        287.5,
+        116.5
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": []
+      },
+      {
+       "function": "E5",
+       "face": "rear",
+       "parts": 39,
+       "ics": [
+        "U4502",
+        "U4546",
+        "U4547",
+        "U4548"
+       ],
+       "need_mm2": 599.43,
+       "start_xy": [
+        289.899,
+        63.02
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 629.4,
+       "counted_usable_mm2": 847.38,
+       "counted_over_need": 1.4136,
+       "quota": "1.05",
+       "ran_out_of_cells": true,
+       "territory_mm2": 1675.62,
+       "usable_mm2": 947.5,
+       "pieces": 4,
+       "centroid_xy": [
+        275.522,
+        43.001
+       ],
+       "offset_from_start_mm": 24.646,
+       "offset_from_own_start_mm": 24.646,
+       "bbox": [
+        207.0,
+        20.75,
+        309.25,
+        93.5
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": []
+      },
+      {
+       "function": "E6",
+       "face": "rear",
+       "parts": 36,
+       "ics": [
+        "U4602",
+        "U4603",
+        "U4646",
+        "U4647",
+        "U4648"
+       ],
+       "need_mm2": 579.42,
+       "start_xy": [
+        294.704,
+        64.817
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 608.39,
+       "counted_usable_mm2": 1126.06,
+       "counted_over_need": 1.9434,
+       "quota": "1.05",
+       "ran_out_of_cells": true,
+       "territory_mm2": 1675.88,
+       "usable_mm2": 1199.81,
+       "pieces": 6,
+       "centroid_xy": [
+        291.898,
+        50.986
+       ],
+       "offset_from_start_mm": 14.113,
+       "offset_from_own_start_mm": 14.113,
+       "bbox": [
+        206.25,
+        20.5,
+        313.5,
+        100.0
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": []
+      },
+      {
+       "function": "M4A",
+       "face": "rear",
+       "parts": 40,
+       "ics": [
+        "U8302",
+        "U8306",
+        "U8314",
+        "U8317",
+        "U8319"
+       ],
+       "need_mm2": 551.72,
+       "start_xy": [
+        191.242,
+        64.461
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 579.3,
+       "counted_usable_mm2": 545.19,
+       "counted_over_need": 0.9882,
+       "quota": "below 1.00",
+       "ran_out_of_cells": true,
+       "territory_mm2": 1675.81,
+       "usable_mm2": 570.75,
+       "pieces": 4,
+       "centroid_xy": [
+        188.896,
+        56.079
+       ],
+       "offset_from_start_mm": 8.704,
+       "offset_from_own_start_mm": 8.704,
+       "bbox": [
+        178.0,
+        20.5,
+        217.25,
+        102.25
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": []
+      },
+      {
+       "function": "M4B",
+       "face": "rear",
+       "parts": 61,
+       "ics": [
+        "U8405",
+        "U8414",
+        "U8417",
+        "U8418",
+        "U8419"
+       ],
+       "need_mm2": 845.95,
+       "start_xy": [
+        207.981,
+        68.039
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 888.25,
+       "counted_usable_mm2": 884.69,
+       "counted_over_need": 1.0458,
+       "quota": "1.00 (named fallback)",
+       "ran_out_of_cells": true,
+       "territory_mm2": 1582.81,
+       "usable_mm2": 968.19,
+       "pieces": 3,
+       "centroid_xy": [
+        209.395,
+        74.154
+       ],
+       "offset_from_start_mm": 6.276,
+       "offset_from_own_start_mm": 6.276,
+       "bbox": [
+        191.75,
+        24.25,
+        239.0,
+        108.25
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U8405",
+         "cells": [
+          300,
+          106,
+          321,
+          127
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           300,
+           127,
+           321,
+           138
+          ]
+         ],
+         "bypass": [
+          "C8422",
+          "C8423"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 66.75,
+         "pose_panel_box": [
+          204.25,
+          95.25,
+          209.5,
+          100.5
+         ]
+        },
+        {
+         "ref": "U8414",
+         "cells": [
+          252,
+          112,
+          292,
+          142
+         ],
+         "turn_deg": 180,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           292,
+           112,
+           300,
+           142
+          ]
+         ],
+         "bypass": [
+          "C8444",
+          "C8445"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 0.5,
+         "pose_panel_box": [
+          205.75,
+          83.25,
+          213.25,
+          93.25
+         ]
+        },
+        {
+         "ref": "U8417",
+         "cells": [
+          33,
+          112,
+          58,
+          144
+         ],
+         "turn_deg": 180,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           25,
+           112,
+           33,
+           144
+          ]
+         ],
+         "bypass": [
+          "C8446",
+          "C8447"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 24.002,
+         "pose_panel_box": [
+          205.75,
+          28.5,
+          213.75,
+          34.75
+         ]
+        },
+        {
+         "ref": "U8418",
+         "cells": [
+          167,
+          112,
+          206,
+          143
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           159,
+           112,
+           167,
+           143
+          ]
+         ],
+         "bypass": [
+          "C8448",
+          "C8449"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 1.75,
+         "pose_panel_box": [
+          205.75,
+          62.0,
+          213.5,
+          71.75
+         ]
+        },
+        {
+         "ref": "U8419",
+         "cells": [
+          119,
+          101,
+          159,
+          131
+         ],
+         "turn_deg": 0,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           111,
+           101,
+           119,
+           131
+          ]
+         ],
+         "bypass": [
+          "C8450",
+          "C8451"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 43.25,
+         "pose_panel_box": [
+          203.0,
+          50.0,
+          210.5,
+          60.0
+         ]
+        }
+       ]
+      },
+      {
+       "function": "N1",
+       "face": "rear",
+       "parts": 4,
+       "ics": [
+        "U6105"
+       ],
+       "need_mm2": 103.3,
+       "start_xy": [
+        192.97,
+        137.415
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 108.47,
+       "counted_usable_mm2": 260.88,
+       "counted_over_need": 2.5253,
+       "quota": "1.05",
+       "ran_out_of_cells": true,
+       "territory_mm2": 1918.19,
+       "usable_mm2": 282.5,
+       "pieces": 10,
+       "centroid_xy": [
+        206.875,
+        147.272
+       ],
+       "offset_from_start_mm": 17.044,
+       "offset_from_own_start_mm": 17.044,
+       "bbox": [
+        178.0,
+        101.25,
+        280.5,
+        163.5
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": []
+      },
+      {
+       "function": "W1",
+       "face": "rear",
+       "parts": 31,
+       "ics": [
+        "U5203",
+        "U5204",
+        "U5212",
+        "U5213"
+       ],
+       "need_mm2": 460.86,
+       "start_xy": [
+        200.82,
+        120.898
+       ],
+       "start_from": "IC courtyard centroid",
+       "quota_mm2": 483.9,
+       "counted_usable_mm2": 539.69,
+       "counted_over_need": 1.171,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 893.69,
+       "usable_mm2": 570.56,
+       "pieces": 2,
+       "centroid_xy": [
+        201.158,
+        116.078
+       ],
+       "offset_from_start_mm": 4.831,
+       "offset_from_own_start_mm": 4.831,
+       "bbox": [
+        179.75,
+        99.75,
+        222.0,
+        134.5
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U5203",
+         "cells": [
+          420,
+          89,
+          441,
+          110
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           420,
+           110,
+           441,
+           121
+          ]
+         ],
+         "bypass": [
+          "C5222",
+          "C5223"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 8.265,
+         "pose_panel_box": [
+          200.0,
+          125.25,
+          205.25,
+          130.5
+         ]
+        },
+        {
+         "ref": "U5204",
+         "cells": [
+          332,
+          68,
+          353,
+          89
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           332,
+           57,
+           353,
+           68
+          ]
+         ],
+         "bypass": [
+          "C5224",
+          "C5225"
+         ],
+         "supply_side_today": "N",
+         "distance_mm": 24.725,
+         "pose_panel_box": [
+          194.75,
+          103.25,
+          200.0,
+          108.5
+         ]
+        },
+        {
+         "ref": "U5212",
+         "cells": [
+          353,
+          52,
+          392,
+          82
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           363,
+           83,
+           377,
+           91
+          ],
+          [
+           363,
+           43,
+           377,
+           51
+          ]
+         ],
+         "bypass": [
+          "C5240",
+          "C5241"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          190.75,
+          108.5,
+          198.25,
+          118.25
+         ]
+        },
+        {
+         "ref": "U5213",
+         "cells": [
+          353,
+          101,
+          392,
+          131
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           363,
+           132,
+           377,
+           140
+          ],
+          [
+           363,
+           92,
+           377,
+           100
+          ]
+         ],
+         "bypass": [
+          "C5242",
+          "C5243"
+         ],
+         "supply_side_today": "S",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          203.0,
+          108.5,
+          210.5,
+          118.25
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "front": {
+     "growth_rounds": 3,
+     "functions": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "M4A",
+      "M4B",
+      "N1",
+      "W1"
+     ],
+     "territories": [
+      {
+       "function": "A01",
+       "face": "front",
+       "parts": 27,
+       "ics": [
+        "U7102",
+        "U7103",
+        "U7106"
+       ],
+       "need_mm2": 316.0,
+       "start_xy": [
+        220.96,
+        135.434
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 331.8,
+       "counted_usable_mm2": 333.56,
+       "counted_over_need": 1.0556,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 1333.0,
+       "usable_mm2": 361.69,
+       "pieces": 4,
+       "centroid_xy": [
+        220.272,
+        136.827
+       ],
+       "offset_from_start_mm": 1.553,
+       "offset_from_own_start_mm": 5.466,
+       "bbox": [
+        190.75,
+        105.25,
+        246.0,
+        163.5
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [
+        "U7106"
+       ],
+       "seats": [
+        {
+         "ref": "U7102",
+         "cells": [
+          439,
+          119,
+          459,
+          140
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           428,
+           119,
+           439,
+           140
+          ]
+         ],
+         "bypass": [
+          "C7108",
+          "C7109"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 10.876,
+         "pose_panel_box": [
+          207.5,
+          130.0,
+          212.75,
+          135.0
+         ]
+        },
+        {
+         "ref": "U7103",
+         "cells": [
+          433,
+          186,
+          453,
+          207
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           453,
+           186,
+           464,
+           207
+          ]
+         ],
+         "bypass": [
+          "C7110",
+          "C7111"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 16.898,
+         "pose_panel_box": [
+          224.25,
+          128.5,
+          229.5,
+          133.5
+         ]
+        }
+       ]
+      },
+      {
+       "function": "A02",
+       "face": "front",
+       "parts": 18,
+       "ics": [
+        "U7202",
+        "U7206"
+       ],
+       "need_mm2": 209.41,
+       "start_xy": [
+        241.228,
+        128.495
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 219.88,
+       "counted_usable_mm2": 220.31,
+       "counted_over_need": 1.0521,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 916.12,
+       "usable_mm2": 241.81,
+       "pieces": 2,
+       "centroid_xy": [
+        241.8,
+        128.441
+       ],
+       "offset_from_start_mm": 0.575,
+       "offset_from_own_start_mm": 5.7,
+       "bbox": [
+        225.75,
+        103.0,
+        259.0,
+        152.75
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [
+        "U7206"
+       ],
+       "seats": [
+        {
+         "ref": "U7202",
+         "cells": [
+          395,
+          254,
+          415,
+          275
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           384,
+           254,
+           395,
+           275
+          ]
+         ],
+         "bypass": [
+          "C7208",
+          "C7209"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 0.177,
+         "pose_panel_box": [
+          241.25,
+          119.0,
+          246.5,
+          124.0
+         ]
+        }
+       ]
+      },
+      {
+       "function": "A03",
+       "face": "front",
+       "parts": 22,
+       "ics": [
+        "U7306",
+        "U7308"
+       ],
+       "need_mm2": 263.79,
+       "start_xy": [
+        261.49,
+        120.451
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 276.98,
+       "counted_usable_mm2": 279.19,
+       "counted_over_need": 1.0584,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 988.94,
+       "usable_mm2": 293.56,
+       "pieces": 2,
+       "centroid_xy": [
+        260.439,
+        118.753
+       ],
+       "offset_from_start_mm": 1.997,
+       "offset_from_own_start_mm": 15.076,
+       "bbox": [
+        241.25,
+        95.5,
+        277.0,
+        145.25
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [
+        "U7306",
+        "U7308"
+       ],
+       "seats": []
+      },
+      {
+       "function": "A04",
+       "face": "front",
+       "parts": 27,
+       "ics": [
+        "U7403",
+        "U7406",
+        "U7408"
+       ],
+       "need_mm2": 328.27,
+       "start_xy": [
+        285.451,
+        142.755
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 344.68,
+       "counted_usable_mm2": 347.56,
+       "counted_over_need": 1.0588,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 1476.06,
+       "usable_mm2": 358.5,
+       "pieces": 4,
+       "centroid_xy": [
+        287.221,
+        147.151
+       ],
+       "offset_from_start_mm": 4.738,
+       "offset_from_own_start_mm": 23.211,
+       "bbox": [
+        258.0,
+        128.0,
+        313.25,
+        163.5
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [
+        "U7406",
+        "U7408"
+       ],
+       "seats": [
+        {
+         "ref": "U7403",
+         "cells": [
+          441,
+          392,
+          462,
+          412
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           462,
+           392,
+           473,
+           412
+          ]
+         ],
+         "bypass": [
+          "C7410",
+          "C7411"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 22.884,
+         "pose_panel_box": [
+          275.75,
+          130.5,
+          280.75,
+          135.75
+         ]
+        }
+       ]
+      },
+      {
+       "function": "A05",
+       "face": "front",
+       "parts": 26,
+       "ics": [
+        "U7502",
+        "U7506",
+        "U7507"
+       ],
+       "need_mm2": 324.96,
+       "start_xy": [
+        284.33,
+        111.756
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 341.21,
+       "counted_usable_mm2": 341.88,
+       "counted_over_need": 1.0521,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 1281.31,
+       "usable_mm2": 375.0,
+       "pieces": 5,
+       "centroid_xy": [
+        284.122,
+        101.417
+       ],
+       "offset_from_start_mm": 10.341,
+       "offset_from_own_start_mm": 26.746,
+       "bbox": [
+        252.5,
+        74.5,
+        313.5,
+        129.5
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [
+        "U7506",
+        "U7507"
+       ],
+       "seats": [
+        {
+         "ref": "U7502",
+         "cells": [
+          349,
+          392,
+          370,
+          412
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           370,
+           392,
+           381,
+           412
+          ]
+         ],
+         "bypass": [
+          "C7508",
+          "C7509"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 16.376,
+         "pose_panel_box": [
+          275.75,
+          107.5,
+          280.75,
+          112.75
+         ]
+        }
+       ]
+      },
+      {
+       "function": "A06",
+       "face": "front",
+       "parts": 19,
+       "ics": [
+        "U7603"
+       ],
+       "need_mm2": 196.63,
+       "start_xy": [
+        304.21,
+        110.916
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 206.46,
+       "counted_usable_mm2": 279.44,
+       "counted_over_need": 1.4212,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 800.62,
+       "usable_mm2": 299.38,
+       "pieces": 3,
+       "centroid_xy": [
+        303.593,
+        110.537
+       ],
+       "offset_from_start_mm": 0.724,
+       "offset_from_own_start_mm": 17.147,
+       "bbox": [
+        291.5,
+        88.75,
+        313.5,
+        133.0
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U7603",
+         "cells": [
+          292,
+          460,
+          312,
+          480
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           312,
+           460,
+           323,
+           480
+          ]
+         ],
+         "bypass": [
+          "C7610",
+          "C7611"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 0.25,
+         "pose_panel_box": [
+          292.75,
+          93.25,
+          297.75,
+          98.25
+         ]
+        }
+       ]
+      },
+      {
+       "function": "E1",
+       "face": "front",
+       "parts": 13,
+       "ics": [
+        "U4103"
+       ],
+       "need_mm2": 149.98,
+       "start_xy": [
+        224.845,
+        58.124
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 157.48,
+       "counted_usable_mm2": 158.56,
+       "counted_over_need": 1.0572,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 608.62,
+       "usable_mm2": 166.88,
+       "pieces": 2,
+       "centroid_xy": [
+        225.229,
+        56.27
+       ],
+       "offset_from_start_mm": 1.894,
+       "offset_from_own_start_mm": 7.867,
+       "bbox": [
+        209.75,
+        41.0,
+        240.0,
+        73.25
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U4103",
+         "cells": [
+          164,
+          186,
+          185,
+          206
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           153,
+           186,
+           164,
+           206
+          ]
+         ],
+         "bypass": [
+          "C4117",
+          "C4118"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 0.177,
+         "pose_panel_box": [
+          224.25,
+          61.25,
+          229.25,
+          66.5
+         ]
+        }
+       ]
+      },
+      {
+       "function": "E2",
+       "face": "front",
+       "parts": 18,
+       "ics": [
+        "U4203",
+        "U4204"
+       ],
+       "need_mm2": 197.07,
+       "start_xy": [
+        243.067,
+        71.857
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 206.92,
+       "counted_usable_mm2": 207.19,
+       "counted_over_need": 1.0513,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 679.38,
+       "usable_mm2": 223.5,
+       "pieces": 2,
+       "centroid_xy": [
+        240.554,
+        75.028
+       ],
+       "offset_from_start_mm": 4.047,
+       "offset_from_own_start_mm": 18.253,
+       "bbox": [
+        225.0,
+        51.5,
+        254.0,
+        92.5
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U4203",
+         "cells": [
+          195,
+          254,
+          216,
+          274
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           216,
+           254,
+           227,
+           274
+          ]
+         ],
+         "bypass": [
+          "C4217",
+          "C4218"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 7.626,
+         "pose_panel_box": [
+          241.25,
+          69.0,
+          246.25,
+          74.25
+         ]
+        },
+        {
+         "ref": "U4204",
+         "cells": [
+          164,
+          254,
+          184,
+          275
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           184,
+           254,
+           195,
+           275
+          ]
+         ],
+         "bypass": [
+          "C4219",
+          "C4220"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 13.626,
+         "pose_panel_box": [
+          241.25,
+          61.25,
+          246.5,
+          66.25
+         ]
+        }
+       ]
+      },
+      {
+       "function": "E3",
+       "face": "front",
+       "parts": 13,
+       "ics": [
+        "U4303",
+        "U4304"
+       ],
+       "need_mm2": 156.69,
+       "start_xy": [
+        258.919,
+        60.771
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 164.53,
+       "counted_usable_mm2": 165.44,
+       "counted_over_need": 1.0558,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 610.69,
+       "usable_mm2": 179.25,
+       "pieces": 3,
+       "centroid_xy": [
+        258.273,
+        56.438
+       ],
+       "offset_from_start_mm": 4.381,
+       "offset_from_own_start_mm": 2.483,
+       "bbox": [
+        241.75,
+        41.25,
+        278.5,
+        70.75
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U4303",
+         "cells": [
+          164,
+          322,
+          185,
+          342
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           153,
+           322,
+           164,
+           342
+          ]
+         ],
+         "bypass": [
+          "C4317",
+          "C4318"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 0.177,
+         "pose_panel_box": [
+          258.25,
+          61.25,
+          263.25,
+          66.5
+         ]
+        },
+        {
+         "ref": "U4304",
+         "cells": [
+          109,
+          322,
+          129,
+          343
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           129,
+           322,
+           140,
+           343
+          ]
+         ],
+         "bypass": [
+          "C4319",
+          "C4320"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 0.177,
+         "pose_panel_box": [
+          258.25,
+          47.5,
+          263.5,
+          52.5
+         ]
+        }
+       ]
+      },
+      {
+       "function": "E4",
+       "face": "front",
+       "parts": 18,
+       "ics": [
+        "U4403",
+        "U4404"
+       ],
+       "need_mm2": 241.42,
+       "start_xy": [
+        263.527,
+        75.332
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 253.49,
+       "counted_usable_mm2": 254.5,
+       "counted_over_need": 1.0542,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 831.12,
+       "usable_mm2": 271.06,
+       "pieces": 3,
+       "centroid_xy": [
+        266.768,
+        79.802
+       ],
+       "offset_from_start_mm": 5.521,
+       "offset_from_own_start_mm": 25.237,
+       "bbox": [
+        243.5,
+        62.75,
+        290.5,
+        97.75
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U4403",
+         "cells": [
+          216,
+          390,
+          237,
+          410
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           237,
+           390,
+           248,
+           410
+          ]
+         ],
+         "bypass": [
+          "C4417",
+          "C4418"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 12.876,
+         "pose_panel_box": [
+          275.25,
+          74.25,
+          280.25,
+          79.5
+         ]
+        },
+        {
+         "ref": "U4404",
+         "cells": [
+          185,
+          390,
+          205,
+          411
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           205,
+           390,
+           216,
+           411
+          ]
+         ],
+         "bypass": [
+          "C4419",
+          "C4420"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 18.876,
+         "pose_panel_box": [
+          275.25,
+          66.5,
+          280.5,
+          71.5
+         ]
+        }
+       ]
+      },
+      {
+       "function": "E5",
+       "face": "front",
+       "parts": 17,
+       "ics": [
+        "U4503",
+        "U4504"
+       ],
+       "need_mm2": 196.34,
+       "start_xy": [
+        275.522,
+        43.001
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 206.16,
+       "counted_usable_mm2": 207.0,
+       "counted_over_need": 1.0543,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 690.56,
+       "usable_mm2": 214.5,
+       "pieces": 2,
+       "centroid_xy": [
+        274.33,
+        39.754
+       ],
+       "offset_from_start_mm": 3.459,
+       "offset_from_own_start_mm": 26.704,
+       "bbox": [
+        257.5,
+        24.25,
+        290.75,
+        60.75
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U4503",
+         "cells": [
+          63,
+          392,
+          84,
+          412
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           52,
+           392,
+           63,
+           412
+          ]
+         ],
+         "bypass": [
+          "C4517",
+          "C4518"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 30.2,
+         "pose_panel_box": [
+          275.75,
+          36.0,
+          280.75,
+          41.25
+         ]
+        },
+        {
+         "ref": "U4504",
+         "cells": [
+          109,
+          391,
+          129,
+          412
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           98,
+           391,
+           109,
+           412
+          ]
+         ],
+         "bypass": [
+          "C4519",
+          "C4520"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 16.626,
+         "pose_panel_box": [
+          275.5,
+          47.5,
+          280.75,
+          52.5
+         ]
+        }
+       ]
+      },
+      {
+       "function": "E6",
+       "face": "front",
+       "parts": 20,
+       "ics": [
+        "U4604"
+       ],
+       "need_mm2": 216.35,
+       "start_xy": [
+        291.898,
+        50.986
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 227.17,
+       "counted_usable_mm2": 227.25,
+       "counted_over_need": 1.0504,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 907.44,
+       "usable_mm2": 234.0,
+       "pieces": 3,
+       "centroid_xy": [
+        295.309,
+        52.334
+       ],
+       "offset_from_start_mm": 3.668,
+       "offset_from_own_start_mm": 24.888,
+       "bbox": [
+        277.75,
+        30.5,
+        312.25,
+        71.25
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U4604",
+         "cells": [
+          175,
+          459,
+          195,
+          479
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           164,
+           459,
+           175,
+           479
+          ]
+         ],
+         "bypass": [
+          "C4619",
+          "C4620"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 10.75,
+         "pose_panel_box": [
+          292.5,
+          64.0,
+          297.5,
+          69.0
+         ]
+        }
+       ]
+      },
+      {
+       "function": "M4A",
+       "face": "front",
+       "parts": 30,
+       "ics": [
+        "U8303",
+        "U8304",
+        "U8305",
+        "U8315",
+        "U8316"
+       ],
+       "need_mm2": 360.46,
+       "start_xy": [
+        188.896,
+        56.079
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 378.48,
+       "counted_usable_mm2": 380.69,
+       "counted_over_need": 1.0561,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 1939.38,
+       "usable_mm2": 389.81,
+       "pieces": 2,
+       "centroid_xy": [
+        194.327,
+        48.251
+       ],
+       "offset_from_start_mm": 9.528,
+       "offset_from_own_start_mm": 8.764,
+       "bbox": [
+        178.0,
+        20.5,
+        224.25,
+        96.75
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [
+        "U8315",
+        "U8316"
+       ],
+       "seats": [
+        {
+         "ref": "U8303",
+         "cells": [
+          115,
+          50,
+          135,
+          71
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           104,
+           50,
+           115,
+           71
+          ]
+         ],
+         "bypass": [
+          "C8318",
+          "C8319"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 0.177,
+         "pose_panel_box": [
+          190.25,
+          49.0,
+          195.5,
+          54.0
+         ]
+        },
+        {
+         "ref": "U8304",
+         "cells": [
+          64,
+          118,
+          84,
+          139
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           53,
+           118,
+           64,
+           139
+          ]
+         ],
+         "bypass": [
+          "C8320",
+          "C8321"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 12.876,
+         "pose_panel_box": [
+          207.25,
+          36.25,
+          212.5,
+          41.25
+         ]
+        },
+        {
+         "ref": "U8305",
+         "cells": [
+          52,
+          50,
+          72,
+          70
+         ],
+         "turn_deg": 0,
+         "kept_today": true,
+         "bypass_box_cells": [
+          [
+           73,
+           52,
+           81,
+           66
+          ],
+          [
+           43,
+           52,
+           51,
+           66
+          ]
+         ],
+         "bypass": [
+          "C8322",
+          "C8323"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 0.0,
+         "pose_panel_box": [
+          190.25,
+          33.25,
+          195.25,
+          38.25
+         ]
+        }
+       ]
+      },
+      {
+       "function": "M4B",
+       "face": "front",
+       "parts": 32,
+       "ics": [
+        "U8402",
+        "U8403",
+        "U8404",
+        "U8406",
+        "U8415",
+        "U8416"
+       ],
+       "need_mm2": 387.67,
+       "start_xy": [
+        209.395,
+        74.154
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 407.05,
+       "counted_usable_mm2": 408.06,
+       "counted_over_need": 1.0526,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 1306.94,
+       "usable_mm2": 427.44,
+       "pieces": 4,
+       "centroid_xy": [
+        208.363,
+        81.77
+       ],
+       "offset_from_start_mm": 7.685,
+       "offset_from_own_start_mm": 18.201,
+       "bbox": [
+        185.0,
+        49.0,
+        232.5,
+        102.25
+       ],
+       "all_seated": false,
+       "ics_with_no_seat_anywhere_on_face": [
+        "U8415",
+        "U8416"
+       ],
+       "seats": [
+        {
+         "ref": "U8402",
+         "cells": [
+          265,
+          120,
+          286,
+          140
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           286,
+           120,
+           297,
+           140
+          ]
+         ],
+         "bypass": [
+          "C8416",
+          "C8417"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 20.228,
+         "pose_panel_box": [
+          207.75,
+          86.5,
+          212.75,
+          91.75
+         ]
+        },
+        {
+         "ref": "U8403",
+         "cells": [
+          209,
+          119,
+          229,
+          140
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           229,
+           119,
+           240,
+           140
+          ]
+         ],
+         "bypass": [
+          "C8418",
+          "C8419"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 29.919,
+         "pose_panel_box": [
+          207.5,
+          72.5,
+          212.75,
+          77.5
+         ]
+        },
+        {
+         "ref": "U8404",
+         "cells": [
+          165,
+          118,
+          185,
+          138
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           185,
+           118,
+           196,
+           138
+          ]
+         ],
+         "bypass": [
+          "C8420",
+          "C8421"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 28.25,
+         "pose_panel_box": [
+          207.25,
+          61.5,
+          212.25,
+          66.5
+         ]
+        },
+        {
+         "ref": "U8406",
+         "cells": [
+          270,
+          186,
+          291,
+          207
+         ],
+         "turn_deg": 90,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           259,
+           186,
+           270,
+           207
+          ]
+         ],
+         "bypass": [
+          "C8424",
+          "C8425"
+         ],
+         "supply_side_today": "W",
+         "distance_mm": 0.25,
+         "pose_panel_box": [
+          224.25,
+          87.75,
+          229.5,
+          93.0
+         ]
+        }
+       ]
+      },
+      {
+       "function": "N1",
+       "face": "front",
+       "parts": 7,
+       "ics": [],
+       "need_mm2": 106.78,
+       "start_xy": [
+        206.875,
+        147.272
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 112.12,
+       "counted_usable_mm2": 113.0,
+       "counted_over_need": 1.0582,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 431.56,
+       "usable_mm2": 116.44,
+       "pieces": 2,
+       "centroid_xy": [
+        206.267,
+        147.906
+       ],
+       "offset_from_start_mm": 0.878,
+       "offset_from_own_start_mm": 14.33,
+       "bbox": [
+        194.0,
+        134.75,
+        219.5,
+        160.25
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": []
+      },
+      {
+       "function": "W1",
+       "face": "front",
+       "parts": 16,
+       "ics": [
+        "U5202"
+       ],
+       "need_mm2": 155.33,
+       "start_xy": [
+        201.158,
+        116.078
+       ],
+       "start_from": "rear territory centroid",
+       "quota_mm2": 163.1,
+       "counted_usable_mm2": 163.5,
+       "counted_over_need": 1.0526,
+       "quota": "1.05",
+       "ran_out_of_cells": false,
+       "territory_mm2": 470.5,
+       "usable_mm2": 171.31,
+       "pieces": 2,
+       "centroid_xy": [
+        201.02,
+        116.018
+       ],
+       "offset_from_start_mm": 0.151,
+       "offset_from_own_start_mm": 8.565,
+       "bbox": [
+        188.0,
+        103.0,
+        214.0,
+        129.0
+       ],
+       "all_seated": true,
+       "ics_with_no_seat_anywhere_on_face": [],
+       "seats": [
+        {
+         "ref": "U5202",
+         "cells": [
+          388,
+          51,
+          408,
+          71
+         ],
+         "turn_deg": 270,
+         "kept_today": false,
+         "bypass_box_cells": [
+          [
+           377,
+           51,
+           388,
+           71
+          ]
+         ],
+         "bypass": [
+          "C5220",
+          "C5221"
+         ],
+         "supply_side_today": "E",
+         "distance_mm": 0.75,
+         "pose_panel_box": [
+          190.5,
+          117.25,
+          195.5,
+          122.25
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "round_1": "not started: STOP under DS-275; the territories return to the design authority",
+ "run_files": [
+  {
+   "path": "JL/extract.json",
+   "sha256": "2022bcdedaeef0d672cf5d82f22107378ed5b8130af6e84d60d06758a2c26f23"
+  },
+  {
+   "path": "JL/front-strip.json",
+   "sha256": "ad6dbe541ef307a6aef1551b323d7560e554fa37dcfa9cb10a1bc2939bdfdec6"
+  },
+  {
+   "path": "JL/labels-front-usable.npy",
+   "sha256": "01daaa37a7ffc6fd03f657dc808ff1985ade0334e924194e138cce08cf0c49e1"
+  },
+  {
+   "path": "JL/labels-front.npy",
+   "sha256": "3bd0665b33ae7fa6e2bbd44785cd75f343e2f700136005ed2ed97fe5c6bf6c80"
+  },
+  {
+   "path": "JL/labels-rear-usable.npy",
+   "sha256": "699c13e024a84d354a26c4ce536dbf06faccfb3a91040b4cf4212f742a514612"
+  },
+  {
+   "path": "JL/labels-rear.npy",
+   "sha256": "34c77e31a7962f9cc2e43c306741c43c676cebd697c33e33dc20afa01d54ddf9"
+  },
+  {
+   "path": "JL/rule-areas.json",
+   "sha256": "a280ac2f2c31ec9133221d609af95c9d8f2ffde755b0a0b5cab910cbae771359"
+  },
+  {
+   "path": "JL/terr.log",
+   "sha256": "1c9e9d37b74e293a34832958af6914c362032614835f7137ba32fcf6b8db8a26"
+  },
+  {
+   "path": "JL/territories.json",
+   "sha256": "0f4fb53d8fff64412bc1d32be8a70e9ab3c9bf52403db4631e1b52e3945b8f2c"
+  },
+  {
+   "path": "JL/territories.png",
+   "sha256": "de02bffc04af51eae200c6606b4fad886966324ae5aa8b0bd7e93fcfddcba00f"
+  },
+  {
+   "path": "JR/extract.json",
+   "sha256": "f274368b4de7ee92c45223801305d5f9a27b4c81b2930a9a465a71de3867bbd4"
+  },
+  {
+   "path": "JR/front-strip.json",
+   "sha256": "3021a28a2057c8d3e01733ea5a9129f7d82446a49a31f007090aa3b15a0b3d54"
+  },
+  {
+   "path": "JR/labels-front-usable.npy",
+   "sha256": "4c97048398c7e3c0e1985a12c40da13378cd64b3e4786e623615d4ae99b33988"
+  },
+  {
+   "path": "JR/labels-front.npy",
+   "sha256": "4d1e35a9ffb730bf1b86ad16cb884fe5ae6c2cca8270832e52a58b0c68b4d497"
+  },
+  {
+   "path": "JR/labels-rear-usable.npy",
+   "sha256": "1226f2eea4804afe58540eeeee12819af54a22175f5b614d617c39a9dde9eb8c"
+  },
+  {
+   "path": "JR/labels-rear.npy",
+   "sha256": "4bef461ab52b49413ceb8a1cfae242f5d2484423cc0c2b181eb1d355e021ba55"
+  },
+  {
+   "path": "JR/rule-areas.json",
+   "sha256": "1ab08bff4b986da9013c3e4ec142f0552a3325acee3021053ca7b5a03aeb190e"
+  },
+  {
+   "path": "JR/terr.log",
+   "sha256": "dfb2a6fb7ab4fcf78e60219cafbd9591d5609f969c3fc542b801c92b134d2d7a"
+  },
+  {
+   "path": "JR/territories.json",
+   "sha256": "b48bd688d83526c14946b40667960189ea56a2af0d326dea73f23ed95acc166a"
+  },
+  {
+   "path": "JR/territories.png",
+   "sha256": "fba4ce157ea10f9c2ceca941acbd0839a3cc01030bdad1b507a74198c322aceb"
+  },
+  {
+   "path": "inputs.json",
+   "sha256": "ed1a2dbd9fbc29883f92385f4aad13106247f47ccba2228c075435f012fbab83"
+  }
+ ]
+}

@@ -142,11 +142,66 @@ These exploratory runs are not part of the record. They add a cost in mm per uni
 - The two DS-274 runs match on all 17 files (`run274` and `run274-b`).
 - A DS-271 re-run matches `run` on all 21 files.
 
+## DS-275 territories STOP on both boards: front SOIC-14 ICs have no seat anywhere, and rear ICs cannot all be seated
+
+`run_275.sh` (same `FR_RUN` switch) grows territories with `terr_275.py` under the DS-275 row (brief Revision 4
+Method). The record is `result-ds275.json` (`result275.py`), and the pictures are
+`pictures/{JL,JR}-territories-ds275.png`. Round 1 is not started.
+
+| Gate item | JL | JR |
+| --- | --- | --- |
+| Quota (1.05 x need; 1.00 named) | fails: M5A rear 0.84 | fails: M4A rear 0.99 |
+| Named at 1.00 x need | F1 rear, O4 rear | A01, A05, E3, M4B rear |
+| Every IC seated | fails, see below | fails, see below |
+| Pairing (centroids within 15 mm, or overlap) | holds for every function | holds for every function |
+| Offsets, reported: median / max | 13.7 / 73.5 mm (4 over 40 mm) | 8.7 / 26.7 mm |
+
+### Front face: no seat anywhere for the SOIC-14 ICs
+
+The front clear area (locked front courtyards grown by 1.0 mm) holds no free 5.75 x 7.5 mm box on either board, checked
+on a 0.05 mm grid by `strip_275.py` (`front-strip-{JL,JR}-ds275.json`). These front ICs have 5.86 x 7.4 mm or
+5.99 x 7.7 mm courtyards.
+
+- JL, 7 ICs:
+  - H2: U204
+  - M5A: U8113, U8114
+  - M5B: U8213
+  - O4: U1418
+  - O5: U1518
+  - X2: U3405
+- JR, 12 ICs:
+  - A01: U7106
+  - A02: U7206
+  - A03: U7306, U7308
+  - A04: U7406, U7408
+  - A05: U7506, U7507
+  - M4A: U8315, U8316
+  - M4B: U8415, U8416
+
+### Rear face: ICs not seated in their territories
+
+- JL: F3, H1, M5A, X1, X2. JR: E4, E5, E6, M4A, N1.
+- Each of these ICs has seats alone in its territory, but the function's ICs cannot all be seated together. A search
+  with 40 candidates per IC and 5,000 nodes fails the same way.
+- Each of these territories ran out of unclaimed cells. Under the rule a territory that cannot seat its ICs keeps
+  growing, so these functions took cells until none were left. That is why M5A (JL) and M4A (JR) end below 1.00 x need.
+
+### Seat terms are this study's reading of DS-275, stated for review
+
+- A seat is the IC's courtyard box plus a bypass box on its supply-pin side, both inside the territory and on cells
+  wholly free of fixed obstacles. Courtyards are rounded outward to whole 0.25 mm cells.
+- An IC is legal today when its courtyard and its bypass parts' courtyards of today are inside the territory and
+  clear; it then keeps its seat.
+
+## DS-275 runs are byte-identical
+
+The two DS-275 runs match on all 19 files (`run275` and `run275-b`). `strip_275.py` was run once, after the two runs.
+
 ## NOT RUN
 
-- Placer rounds: the DS-274 gate fails on both boards, so round 1 is not started and the plan returns to the design
-  authority. The link check on all 62 links and M3 on a candidate wait for a candidate.
-- Earlier-run reproduction after DS-274 (runs 2e, 2g, 2h, DS-269, DS-270): not repeated. The brief places it at the end of
+- Placer rounds: the DS-274 gate failed, and under DS-275 the territories STOP on both boards. Round 1 is not
+  started. The link check on all 62 links and M3 on a candidate wait for a candidate.
+- Earlier-run reproduction after DS-274 and DS-275 (runs 2e, 2g, 2h, DS-269, DS-270): not repeated. The brief places it at the end of
   the placer rounds, and no shared code has changed since the DS-271 check, which reproduced all five.
 - DRC and link checks on a candidate: no candidate exists yet.
 - Physical part heights: class D and flagged class C heights are not measured.
