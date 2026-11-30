@@ -132,3 +132,14 @@ The figures are courtyard level on unvalidated drafts. Physical fit is NOT RUN.
   - K-SUP-1;
   - 19 K parts in the lost strip.
   The JL-K-JL-L03 re-site is no longer needed for K: its record K site clears the new cut-out.
+
+### Correction: the L07/L08 tail offset and short cable were a checker error
+
+The DS-249 check read each re-sited link's direction from the gate record rather than from its re-site. The run 2
+re-sites of JL-K-JL-L07 and L08 turn those links to +y, so the check measured their tails across the wrong axis.
+
+With the re-site direction, both links have offset 0 and need 39.34 mm. Their reported fold and 2.14 mm shortfall
+were artefacts. The earlier `link_check_2c.py` has the same error.
+
+Still 40 of 62 links fail. L07's K tail zone now shows reaching the cut-out, so three links fail that check:
+L03, L05 and L07. The front tail zone fails on 26 links and the front latch margin on 8.

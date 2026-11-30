@@ -4,6 +4,7 @@ Courtyard level on unvalidated drafts; physical fit NOT RUN. Run from the reposi
 Usage: link_check_ds249.py OUT.json"""
 import json
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -98,6 +99,12 @@ def end_check(rect, u, obs, slot, front, lead_gap, cut=None):
     return r
 
 
+# run 2d: LC_K_FILE and LC_RESITE point the check at another K candidate and re-site record (defaults: run 2c fixed)
+lc.K_FILE = os.environ.get('LC_K_FILE', lc.K_FILE)
+lc.RESITE = os.environ.get('LC_RESITE', lc.RESITE)
+CANDIDATE = os.environ.get('LC_CANDIDATE', 'the K run 2c fixed candidate')
+
+
 def main(out):
     gate = json.loads((ROOT / lc.GATE).read_text())
     resite = json.loads((ROOT / lc.RESITE).read_text())
@@ -119,7 +126,9 @@ def main(out):
         cable = rs['cable'] if rs else l['cable']
         length = rs['cable_length_mm'] if rs else l['cable_length_mm']
         fb = l['front_board']
-        uf, uk = lc.toward(l['direction'], True), lc.toward(l['direction'], False)
+        # a re-sited link may change direction (run 2 L07/L08 turned to +y); the record direction gave them a false 7.15 mm offset
+        d = rs.get('direction', l['direction']) if rs else l['direction']
+        uf, uk = lc.toward(d, True), lc.toward(d, False)
         sc = ((g['slot'][0] + g['slot'][2]) / 2, (g['slot'][1] + g['slot'][3]) / 2)
         ax = 0 if uf[0] else 1
         a = abs(sc[ax] - lc.opening_edge(g['front_connector'], uf))
@@ -166,7 +175,7 @@ def main(out):
             fails.append('K front-face parts over the slot: ' + ', '.join(slot_front))
         if miss_k or miss_f:
             fails.append('nets: ' + '; '.join(sorted({v for v in causes.values()})))
-        rows.append({'id': l['id'], 'joint': l['joint'], 'front': fb, 'size': l['size'], 'resited': bool(rs),
+        rows.append({'id': l['id'], 'joint': l['joint'], 'front': fb, 'size': l['size'], 'resited': bool(rs), 'direction': d,
                      'cable': cab, 'front_end': fr, 'K_end': kr, 'K_front_over_slot': slot_front,
                      'nets': {'missing_on_K': miss_k, f'missing_on_{fb}': miss_f, 'causes': causes,
                               'pad_level_pin_check': 'NOT RUN: no FH12 footprint is placed on any board'},
@@ -179,7 +188,7 @@ def main(out):
                for f in r['fails'] if f.startswith(r['front'])):
             by_board.setdefault(r['front'], []).append(r['id'])
     res = {
-        'status': 'DS-248 step 2: LINK CHECK under DS-249 on the K run 2c fixed candidate; courtyard level on unvalidated drafts; no routing; physical fit NOT RUN; open-actuator height NOT ESTABLISHED; nothing adopted',
+        'status': f'DS-248 step 2: LINK CHECK under DS-249 on {CANDIDATE}; courtyard level on unvalidated drafts; no routing; physical fit NOT RUN; open-actuator height NOT ESTABLISHED; nothing adopted',
         'inputs': {'gate': lc.GATE, 'resite': lc.RESITE, 'stack_planes': lc.STACK, 'K': lc.K_FILE, 'front_boards': lc.FRONT},
         'rules': {
             'source': 'Hirose FH12 catalogue (circuit-dev-resources hirose/fh12/fh12-catalog-pdf-2016-11-19-lcsc-mirror.pdf, sha256 9f056f58...) pp. 4 and 17: actuator and latch lip on the cable-entry side, thumb or index finger, no thin tool; owner bundle component-hirose-fh12-0-5sh',

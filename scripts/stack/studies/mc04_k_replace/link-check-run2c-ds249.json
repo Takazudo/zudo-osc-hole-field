@@ -77,8 +77,6 @@
   ],
   "loop_under_2mm": [
    "JL-K-JL-L04",
-   "JL-K-JL-L07",
-   "JL-K-JL-L08",
    "P-K-P-L04.01.01.01",
    "P-K-P-L04.01.01.02",
    "P-K-P-L04.01.02.01",
@@ -87,10 +85,7 @@
    "P-K-P-L06.03.01",
    "P-K-P-L12.01.02.02"
   ],
-  "tail_offset": [
-   "JL-K-JL-L07",
-   "JL-K-JL-L08"
-  ],
+  "tail_offset": [],
   "front_body": [
    "JL-K-JL-L01",
    "JL-K-JL-L02",
@@ -123,8 +118,6 @@
    "JL-K-JL-L01",
    "JL-K-JL-L03",
    "JL-K-JL-L04",
-   "JL-K-JL-L07",
-   "JL-K-JL-L08",
    "JR-K-JR-L01",
    "JR-K-JR-L04",
    "P-K-P-L04.01.01.02",
@@ -137,6 +130,7 @@
    "JL-K-JL-L03",
    "JL-K-JL-L05",
    "JL-K-JL-L06",
+   "JL-K-JL-L07",
    "JL-K-JL-L08",
    "JL-K-JL-L09",
    "JR-K-JR-L01",
@@ -165,7 +159,8 @@
   ],
   "K_tail_zone_in_cut_out": [
    "JL-K-JL-L03",
-   "JL-K-JL-L05"
+   "JL-K-JL-L05",
+   "JL-K-JL-L07"
   ],
   "K_front_over_slot": [],
   "nets": [
@@ -185,7 +180,7 @@
   "goal_misses": {
    "front_beyond_slot": 23,
    "front_short_ends": 45,
-   "K_beyond_slot": 1,
+   "K_beyond_slot": 0,
    "K_short_ends": 17
   },
   "physical_fit": "NOT RUN"
@@ -197,6 +192,7 @@
    "front": "O1",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C81339",
     "cable_circuits": 8,
@@ -279,6 +275,7 @@
    "front": "O3",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "-x",
    "cable": {
     "cable": "C81339",
     "cable_circuits": 8,
@@ -357,6 +354,7 @@
    "front": "O5",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C81339",
     "cable_circuits": 8,
@@ -437,6 +435,7 @@
    "front": "JL",
    "size": "FH12-N40",
    "resited": false,
+   "direction": "+x",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
@@ -551,6 +550,7 @@
    "front": "JL",
    "size": "FH12-N40",
    "resited": false,
+   "direction": "+x",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
@@ -658,6 +658,7 @@
    "front": "JL",
    "size": "FH12-N40",
    "resited": true,
+   "direction": "+x",
    "cable": {
     "cable": "C32128",
     "cable_circuits": 26,
@@ -777,6 +778,7 @@
    "front": "JL",
    "size": "FH12-N40",
    "resited": false,
+   "direction": "-x",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
@@ -865,6 +867,7 @@
    "front": "JL",
    "size": "FH12-N40",
    "resited": true,
+   "direction": "+x",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
@@ -972,6 +975,7 @@
    "front": "JL",
    "size": "FH12-N40",
    "resited": true,
+   "direction": "+x",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
@@ -1090,30 +1094,31 @@
    "front": "JL",
    "size": "FH12-N40",
    "resited": true,
+   "direction": "+y",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
     "connector_circuits": 40,
     "cable_matches_connector": true,
     "length_mm": 50.0,
-    "a_mm": 12.8,
-    "b_mm": 12.8,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
     "vertical_mm": 20.6,
-    "needed_mm": 52.14,
-    "loop_mm": -2.14,
-    "loop_ok": false,
-    "loop_at_minimum_length_mm": -3.64,
-    "tail_offset_mm": 7.15,
-    "offset_ok": false,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 9.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
     "tails_ok": true
    },
    "front_end": {
-    "cable_side_edge": 51.85,
+    "cable_side_edge": 100.05,
     "tail_zone": [
+     26.25,
+     100.05,
      51.85,
-     93.95,
-     61.85,
-     100.05
+     110.05
     ],
     "body_hits": [
      "C1327 (C0603)",
@@ -1134,37 +1139,45 @@
      "RB1308 (R_1210_3225Metric)",
      "RB1309 (R_1210_3225Metric)"
     ],
-    "latch_margin_fails": [
-     "U1217 (SOIC-14_3.9x8.7mm_P1.27mm)",
-     "U1317 (SOIC-14_3.9x8.7mm_P1.27mm)"
-    ],
+    "latch_margin_fails": [],
     "latch_margin_exempt": [
      "R1207 (R0603)"
     ],
-    "tail_zone_fails": [],
+    "tail_zone_fails": [
+     "DO1201 (SOT-23)",
+     "DO1202 (SOT-23)",
+     "DO1203 (SOT-23)",
+     "DO1304 (SOT-23)",
+     "R1207 (R0603)",
+     "R1208 (R0603)",
+     "R1211 (R0603)",
+     "R1313 (R0603)",
+     "R1314 (R0603)",
+     "R1413 (R0603)",
+     "R1414 (R0603)"
+    ],
     "leads_to_trim": [
      "J206",
-     "J306"
+     "J207",
+     "J306",
+     "J307"
     ],
     "goal_beyond_slot": [
-     "RB1407 (R_1210_3225Metric)",
-     "U1304 (TI_RRP0016A)"
+     "J207 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J307 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)"
     ],
     "goal_short_ends": [
-     "J305 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
-     "J306 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
-     "RB1308 (R_1210_3225Metric)",
-     "U1217 (SOIC-14_3.9x8.7mm_P1.27mm)"
+     "U1304 (TI_RRP0016A)"
     ],
     "ok": false
    },
    "K_end": {
-    "cable_side_edge": 26.25,
+    "cable_side_edge": 112.85,
     "tail_zone": [
-     16.25,
-     112.85,
      26.25,
-     118.95
+     102.85,
+     51.85,
+     112.85
     ],
     "body_hits": [],
     "latch_margin_fails": [],
@@ -1173,7 +1186,8 @@
     "leads_to_trim": [],
     "goal_beyond_slot": [],
     "goal_short_ends": [],
-    "ok": true
+    "tail_zone_in_pd20_cut_out": true,
+    "ok": false
    },
    "K_front_over_slot": [],
    "nets": {
@@ -1183,21 +1197,17 @@
     "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
    },
    "fails": [
-    "loop -2.14 mm under the 2.0 mm minimum",
-    "tails offset 7.15 mm (fold needed)",
     "JL connector body on: C1327 (C0603), DO1201 (SOT-23), DO1202 (SOT-23), DO1203 (SOT-23), DO1304 (SOT-23), J206 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad), J306 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad), R1208 (R0603), R1210 (R0603), R1211 (R0603), R1212 (R0603), R1310 (R0603), R1413 (R0603), RB1106 (R_1210_3225Metric), RB1205 (R_1210_3225Metric), RB1308 (R_1210_3225Metric), RB1309 (R_1210_3225Metric)",
-    "JL latch margin: U1217 (SOIC-14_3.9x8.7mm_P1.27mm), U1317 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    "JL tail zone: DO1201 (SOT-23), DO1202 (SOT-23), DO1203 (SOT-23), DO1304 (SOT-23), R1207 (R0603), R1208 (R0603), R1211 (R0603), R1313 (R0603), R1314 (R0603), R1413 (R0603), R1414 (R0603)",
+    "K tail zone reaches the PD20 cut-out"
    ],
    "goals": {
     "front_beyond_slot": [
-     "RB1407 (R_1210_3225Metric)",
-     "U1304 (TI_RRP0016A)"
+     "J207 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J307 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)"
     ],
     "front_short_ends": [
-     "J305 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
-     "J306 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
-     "RB1308 (R_1210_3225Metric)",
-     "U1217 (SOIC-14_3.9x8.7mm_P1.27mm)"
+     "U1304 (TI_RRP0016A)"
     ],
     "K_beyond_slot": [],
     "K_short_ends": []
@@ -1209,30 +1219,31 @@
    "front": "JL",
    "size": "FH12-N40",
    "resited": true,
+   "direction": "+y",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
     "connector_circuits": 40,
     "cable_matches_connector": true,
     "length_mm": 50.0,
-    "a_mm": 12.8,
-    "b_mm": 12.8,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
     "vertical_mm": 20.6,
-    "needed_mm": 52.14,
-    "loop_mm": -2.14,
-    "loop_ok": false,
-    "loop_at_minimum_length_mm": -3.64,
-    "tail_offset_mm": 7.15,
-    "offset_ok": false,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "loop_ok": true,
+    "loop_at_minimum_length_mm": 9.16,
+    "tail_offset_mm": 0.0,
+    "offset_ok": true,
     "tails_ok": true
    },
    "front_end": {
-    "cable_side_edge": 80.35,
+    "cable_side_edge": 110.05,
     "tail_zone": [
+     54.75,
+     110.05,
      80.35,
-     103.95,
-     90.35,
-     110.05
+     120.05
     ],
     "body_hits": [
      "DO1404 (SOT-23)",
@@ -1246,51 +1257,39 @@
      "R1415 (R0603)",
      "R1505 (R0603)"
     ],
-    "latch_margin_fails": [
-     "RB1406 (R_1210_3225Metric)",
-     "RB1407 (R_1210_3225Metric)",
-     "RB1507 (R_1210_3225Metric)"
-    ],
-    "latch_margin_exempt": [
-     "DO1303 (SOT-23)"
-    ],
+    "latch_margin_fails": [],
+    "latch_margin_exempt": [],
     "tail_zone_fails": [
-     "DO1502 (SOT-23)",
-     "R1505 (R0603)"
+     "RB2313 (R_1210_3225Metric)"
     ],
-    "leads_to_trim": [],
+    "leads_to_trim": [
+     "J407"
+    ],
     "goal_beyond_slot": [
-     "J506 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
-     "J507 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
-     "RB1509 (R_1210_3225Metric)",
-     "U5113 (SOIC-14_3.9x8.7mm_P1.27mm)"
+     "J407 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J408 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)"
     ],
     "goal_short_ends": [
-     "RB1406 (R_1210_3225Metric)",
-     "RB1507 (R_1210_3225Metric)",
-     "RB2313 (R_1210_3225Metric)"
+     "J507 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)"
     ],
     "ok": false
    },
    "K_end": {
-    "cable_side_edge": 54.75,
+    "cable_side_edge": 122.85,
     "tail_zone": [
-     44.75,
-     122.85,
      54.75,
-     128.95
+     112.85,
+     80.35,
+     122.85
     ],
     "body_hits": [],
     "latch_margin_fails": [],
     "latch_margin_exempt": [],
     "tail_zone_fails": [],
     "leads_to_trim": [],
-    "goal_beyond_slot": [
-     "RV2210 (Potentiometer_Bourns_TC33X_Vertical)",
-     "RV2211 (Potentiometer_Bourns_TC33X_Vertical)"
-    ],
+    "goal_beyond_slot": [],
     "goal_short_ends": [
-     "U2215 (SOIC-14_3.9x8.7mm_P1.27mm)"
+     "RV2211 (Potentiometer_Bourns_TC33X_Vertical)"
     ],
     "ok": true
    },
@@ -1302,30 +1301,20 @@
     "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
    },
    "fails": [
-    "loop -2.14 mm under the 2.0 mm minimum",
-    "tails offset 7.15 mm (fold needed)",
     "JL connector body on: DO1404 (SOT-23), DO1502 (SOT-23), J406 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad), J407 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad), R1405 (R0603), R1406 (R0603), R1409 (R0603), R1410 (R0603), R1415 (R0603), R1505 (R0603)",
-    "JL latch margin: RB1406 (R_1210_3225Metric), RB1407 (R_1210_3225Metric), RB1507 (R_1210_3225Metric)",
-    "JL tail zone: DO1502 (SOT-23), R1505 (R0603)"
+    "JL tail zone: RB2313 (R_1210_3225Metric)"
    ],
    "goals": {
     "front_beyond_slot": [
-     "J506 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
-     "J507 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
-     "RB1509 (R_1210_3225Metric)",
-     "U5113 (SOIC-14_3.9x8.7mm_P1.27mm)"
+     "J407 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J408 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)"
     ],
     "front_short_ends": [
-     "RB1406 (R_1210_3225Metric)",
-     "RB1507 (R_1210_3225Metric)",
-     "RB2313 (R_1210_3225Metric)"
+     "J507 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)"
     ],
-    "K_beyond_slot": [
-     "RV2210 (Potentiometer_Bourns_TC33X_Vertical)",
-     "RV2211 (Potentiometer_Bourns_TC33X_Vertical)"
-    ],
+    "K_beyond_slot": [],
     "K_short_ends": [
-     "U2215 (SOIC-14_3.9x8.7mm_P1.27mm)"
+     "RV2211 (Potentiometer_Bourns_TC33X_Vertical)"
     ]
    }
   },
@@ -1335,6 +1324,7 @@
    "front": "JL",
    "size": "FH12-N40",
    "resited": false,
+   "direction": "-x",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
@@ -1454,6 +1444,7 @@
    "front": "JR",
    "size": "FH12-N40",
    "resited": false,
+   "direction": "-x",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
@@ -1566,6 +1557,7 @@
    "front": "JR",
    "size": "FH12-N40",
    "resited": false,
+   "direction": "+x",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
@@ -1676,6 +1668,7 @@
    "front": "JR",
    "size": "FH12-N40",
    "resited": false,
+   "direction": "-x",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
@@ -1785,6 +1778,7 @@
    "front": "JR",
    "size": "FH12-N40",
    "resited": false,
+   "direction": "+x",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
@@ -1884,6 +1878,7 @@
    "front": "JR",
    "size": "FH12-N40",
    "resited": false,
+   "direction": "+x",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
@@ -1995,6 +1990,7 @@
    "front": "JR",
    "size": "FH12-N40",
    "resited": false,
+   "direction": "-x",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
@@ -2101,6 +2097,7 @@
    "front": "JR",
    "size": "FH12-N40",
    "resited": false,
+   "direction": "+x",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
@@ -2204,6 +2201,7 @@
    "front": "P",
    "size": "FH12-N14",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C68390",
     "cable_circuits": 14,
@@ -2278,6 +2276,7 @@
    "front": "P",
    "size": "FH12-N14",
    "resited": false,
+   "direction": "-y",
    "cable": {
     "cable": "C68390",
     "cable_circuits": 14,
@@ -2372,6 +2371,7 @@
    "front": "P",
    "size": "FH12-N14",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C68390",
     "cable_circuits": 14,
@@ -2461,6 +2461,7 @@
    "front": "P",
    "size": "FH12-N14",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C68390",
     "cable_circuits": 14,
@@ -2547,6 +2548,7 @@
    "front": "P",
    "size": "FH12-N26",
    "resited": false,
+   "direction": "-y",
    "cable": {
     "cable": "C32128",
     "cable_circuits": 26,
@@ -2648,6 +2650,7 @@
    "front": "P",
    "size": "FH12-N14",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C68390",
     "cable_circuits": 14,
@@ -2730,6 +2733,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -2809,6 +2813,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -2892,6 +2897,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -2973,6 +2979,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -3067,6 +3074,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "-y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -3148,6 +3156,7 @@
    "front": "P",
    "size": "FH12-N14",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C68390",
     "cable_circuits": 14,
@@ -3242,6 +3251,7 @@
    "front": "P",
    "size": "FH12-N14",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C68390",
     "cable_circuits": 14,
@@ -3318,6 +3328,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -3401,6 +3412,7 @@
    "front": "P",
    "size": "FH12-N26",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C32128",
     "cable_circuits": 26,
@@ -3479,6 +3491,7 @@
    "front": "P",
    "size": "FH12-N14",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C68390",
     "cable_circuits": 14,
@@ -3555,6 +3568,7 @@
    "front": "P",
    "size": "FH12-N40",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
@@ -3634,6 +3648,7 @@
    "front": "P",
    "size": "FH12-N40",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
@@ -3726,6 +3741,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "-x",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -3823,6 +3839,7 @@
    "front": "P",
    "size": "FH12-N14",
    "resited": false,
+   "direction": "-y",
    "cable": {
     "cable": "C68390",
     "cable_circuits": 14,
@@ -3912,6 +3929,7 @@
    "front": "P",
    "size": "FH12-N26",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C32128",
     "cable_circuits": 26,
@@ -3990,6 +4008,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "-y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -4072,6 +4091,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -4162,6 +4182,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -4246,6 +4267,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -4329,6 +4351,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "-y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -4428,6 +4451,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "-y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -4509,6 +4533,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -4596,6 +4621,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -4678,6 +4704,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "-y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -4764,6 +4791,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "-y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -4855,6 +4883,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -4946,6 +4975,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -5029,6 +5059,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -5112,6 +5143,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -5195,6 +5227,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "-y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -5276,6 +5309,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -5365,6 +5399,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -5454,6 +5489,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -5537,6 +5573,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -5630,6 +5667,7 @@
    "front": "JL",
    "size": "FH12-N40",
    "resited": false,
+   "direction": "-x",
    "cable": {
     "cable": "C26618",
     "cable_circuits": 40,
@@ -5746,6 +5784,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "-y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
@@ -5847,6 +5886,7 @@
    "front": "P",
    "size": "FH12-N8",
    "resited": false,
+   "direction": "+y",
    "cable": {
     "cable": "C29534",
     "cable_circuits": 8,
