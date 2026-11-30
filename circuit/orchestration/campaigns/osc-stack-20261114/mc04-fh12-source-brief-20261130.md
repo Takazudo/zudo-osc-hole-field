@@ -1,6 +1,6 @@
-# FH12 source task brief (DS-248 step 6, DS-283)
+# FH12 source task brief (DS-248 step 6, DS-283), Revision 2
 
-Status: unreviewed brief, issued by DS-283 for independent brief review before it runs. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an unvalidated draft.
+Status: Revision 2 after the independent brief review (ACCEPT WITH CHANGES, 2280fb29). Includes the DS-284 ruling on the EL pass-through. Awaiting a focused recheck before any generator is edited. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an unvalidated draft.
 
 ## Principle
 
@@ -8,53 +8,118 @@ The links enter the sources as a variant behind a switch that is off by default.
 
 ## Start
 
-`bash scripts/checks/regen-all.sh`; `pnpm circuit:check` before and after; KiCad 10.0.6 through `scripts/kicad/run.sh` only.
+- `bash scripts/checks/regen-all.sh`, with any tracked regeneration committed before task edits.
+- `pnpm circuit:check` before and after.
+- KiCad 10.0.6 through `scripts/kicad/run.sh` only.
+- Record the commit at which the task starts. It is the diff base for the switch-off term.
+
+## Conditions that keep the project rules
+
+- The candidate tree stays in an ignored directory.
+- The FH12 records stay unpublished while the switch is off.
+- Generator edits are committed after a tracked regeneration.
 
 ## Stage 0, inventory, no edits
 
-Name the producers that write the connector and harness records in `design/partition/partition.json`, the board schematics, the board netlists and `link-gate.json`. If the chain cannot carry a switch without changing default outputs, STOP.
+Confirm the producer chain the review read:
 
-## Stage 1, sources under the switch
+| Output | Producer |
+| --- | --- |
+| `partition.json` connectors and harnesses | `scripts/checks/connector_packing35.py`, then `scripts/checks/partition35.py` |
+| Board schematics `boards/<id>/` | `scripts/schgen/project_boards.py` |
+| Board netlists and `design/reports/board-projection.json` | `scripts/schgen/verify_cross_board.py --export` |
+| `design/reports/board-erc.json` | `scripts/schgen/check_board_erc.py` |
+| `design/stack/geometry/links/link-gate.json` | `scripts/stack/geometry/links_gate.py` (not in `regen-all.sh`) |
 
-1. **Parts.** Use the owner bundle `component-hirose-fh12-0-5sh`. Footprints exist for 8, 14, 26 and 40 circuits. Symbols exist for 14 and 26 only; the 8 and 40 circuit symbols are added under `circuit/WORKFLOW.md` from the same source.
-2. **Links.** For each of the 61 populated links, one FH12 part on each of its two boards, with the pin map from `scripts/stack/studies/link_net_alloc/link-net-allocation-candidate.json`. Spares go to AGND at both ends (DS-77).
-3. **Pin order across the cable.** For each link, state how pin n at one end meets its pin at the other, derived from the retained cable drawing and the connector orientation at both sites. A script tests it for all 61. Where it is derived and not sourced, it is marked ASSUMED.
-4. **K pass-throughs.** The 8 JL-to-P nets become nets on K that join the two K connectors of each pair.
-5. **GH parts.** Every GH header and harness entry gets a disposition: replaced by a named link, or kept with the reason. A GH part carrying a net that no link carries is a STOP.
-6. **Gate.** The allocation becomes the variant's gate file. The tracked `link-gate.json` is untouched while the switch is off.
-7. **Regenerate** the variant into a candidate tree, and run ERC on it.
+If the chain differs in a way that prevents the switch below, STOP.
 
-Before link P-K-P-L01.01.02 is dropped, record why P no longer takes the 12 `NOT_FALL` / `NOT_RISE` nets: the P source change or decision that removed them. If that cannot be shown, the link stays populated with spares and returns to the design authority.
+Also report, and return to the design authority before stage 2:
 
-**Checkpoint.** Stage 1 results are recorded before stage 2 starts. No ruling is needed unless a STOP fires.
+- every GH harness with an end on K, its nets, and whether K run 2h has a header for it (it has none);
+- what the rail contacts on the six EL-to-K harnesses feed, and any other rail path to EL;
+- whether the rigid EL-to-P joint exists in the sources as connector parts, with its contact count;
+- where the O2 and O4 `OCT_SELECTED` nets are meant to cross.
 
-## Stage 2, connectors on copies of the candidates
+Stage 0 and stage 1 may run. Stage 2 waits for the ruling on this report.
+
+## Stage 1, evidence first
+
+Add the No. 1 contact fact for the FH12 to the owner bundle `component-hirose-fh12-0-5sh`, and cite the generic LX same-side cable drawing on the 8 and 14 circuit records, under `circuit/WORKFLOW.md`. This is its own commit, before the generator work. Facts from LCSC-hosted copies stay UNSOURCED under the bundle's contract.
+
+All four FH12 symbols and footprints (8, 14, 26 and 40 circuits) already exist. Nothing is added to the libraries.
+
+## Stage 2, sources under the switch
+
+**Switch point.** `project_boards.project(partition=...)` is fed a variant partition built in memory from `partition.json`, the allocation candidate and the GH disposition list. The partition producers get no switch. The switch is an explicit argument, never an environment variable.
+
+**Parameters that default to today's value.** Each hard-coded item takes a parameter:
+
+- `interface_family` and `main` in `project_boards.py`: connector symbol and footprint family, and the symbols loaded;
+- `main`: the output root;
+- `verify_cross_board.export_netlist`: the output directory and the header record it reads;
+- `check_board_erc.py`: the report path and the header reference pattern.
+
+**Candidate tree.** An ignored directory at the same depth as `boards/<id>/`, so the `${KIPRJMOD}/../../` library paths resolve.
+
+**Content of the variant:**
+
+1. **Links.** For each of the 62 populated links, one FH12 part on each of its two boards, with the pin map from `scripts/stack/studies/link_net_alloc/link-net-allocation-candidate.json`. Spares go to AGND at both ends (DS-77).
+2. **Pin order across the cable.** For each link, state how each pin at one end meets its pin at the other. It is derived from the No. 1 contact fact, the footprint's pad 1 position, the connector rotations in `link-gate.json`, and the same-side cable on the ruled path (DS-61). Every link's order is marked DERIVED on UNSOURCED figures with an ASSUMED cable path. None is SOURCED.
+3. **Pin-order test.** A script derives the order for all 62 links independently of the generator's mapping and compares the two.
+4. **Pass-throughs.** Two classes, both as nets that join two connectors on the board they cross:
+   - on K, the 8 JL-to-P nets, joining the two K connectors of each pair;
+   - on P, the EL pass-through (DS-14, DS-17, DS-28, DS-39): the 12 `NOT_FALL` / `NOT_RISE` nets and the 6
+     `ENV_BUFFER` nets, joining their positions on P-K-P-L01.01.02, L01.02.01 and L03.01 to the rigid EL-to-P joint.
+5. **Verifier.** The variant run of `verify_cross_board` takes the per-link pin order and a pass-through class. Today's pin-n-to-pin-n rule stays for GH harnesses.
+6. **GH parts.** Every GH header and harness entry gets a disposition: replaced by a named link or pass-through, or
+   kept with the reason. The six EL-to-K harnesses are replaced by the P pass-through for their 18 signal nets;
+   their rail contacts, and the K-to-O2 and K-to-O4 harnesses, follow the ruling on the stage 0 report.
+7. **Gate.** The allocation becomes the variant's gate file. The tracked `link-gate.json` is untouched.
+8. **Regenerate** the variant into the candidate tree and run board ERC on it.
+
+**Link P-K-P-L01.01.02.** It stays populated. All 62 links are populated; no site pair is reserved empty. The
+allocation candidate is revised first: the 18 P positions return from spares to their nets, and the 4 `SUB_SEL`
+positions stay spares.
+
+**Checkpoint.** Stage 2 results are recorded before stage 3 starts. No ruling is needed unless a STOP fires.
+
+## Stage 3, connectors on copies of the candidates
 
 On copies of K run 2h, JL, JR, P, O1, O3 and O5:
 
 - place each FH12 footprint at its site (`link-gate.json`, `link-resite-run2e.json`, and the seven 1.4 mm P shifts of DS-269);
-- remove the GH headers marked "replaced"; no other part moves;
+- remove the GH headers marked "replaced", and only those;
 - assign nets from the variant netlist.
 
 ## Acceptance
 
 | Item | Term |
 | --- | --- |
-| Switch off | `regen-all.sh` leaves no difference; fixed hashes unchanged |
-| ERC on the variant | 0 errors; warnings compared with `master-erc-warning-baseline.json`, each new one listed |
-| Nets | Every crossing net has both ends on mated pins; no position carries two nets; the pin-order test passes for 61 links |
-| Counts | 61 links populated, 1 site pair reserved; GH disposition list complete |
-| Boards with connectors | Schematic parity 0; 0 courtyard overlaps; no existing footprint moved; lock byte-equal |
-| Tests | `scripts/schgen` unit tests and `pnpm circuit:check` pass |
+| Switch off | After the edits are committed: `regen-all.sh --check` passes; `git status --porcelain` is empty, untracked files included; `git diff <start commit> -- boards schematic design symbols footprints` is empty; the `link-gate.json` hash is unchanged. The only tracked changes are the generator files, the bundle fact commit and the study folder |
+| Board ERC on the variant | 0 errors; warnings compared per board with `design/reports/board-erc.json`, each new one listed; the record says how the projection treats an FH12 pin |
+| Nets | The variant cross-board check passes against the master netlist: both ends of every crossing net on mated pins, by the per-link pin order. ERC alone does not satisfy this row |
+| Pin order | The independent test agrees with the generator on all 62 links |
+| Allocation | No net in the allocation disagrees with the regenerated variant netlist; no position carries two nets |
+| Counts | 62 links populated. The variant's header, harness and contact counts are stated and checked against the verifier (today: 400, 200, 1910) |
+| GH disposition | Complete, and consistent with the ruling on the stage 0 report. No kept harness ends on a board that has no header for it |
+| Boards with connectors | Schematic parity 0; 0 courtyard overlaps; no existing footprint moved; the removed set equals the "replaced" list exactly; lock byte-equal |
+| Tests | The `scripts/schgen` unit tests and `pnpm circuit:check` pass |
 | Reproducibility | Two byte-identical runs |
 
 ## STOP, return to the design authority
 
-- The switch cannot be isolated.
+- The switch cannot be isolated at the board projection.
 - A symbol or footprint pin count or pad numbering disagrees with the owner bundle.
+- A GH part marked "replaced" carries a net that no link carries.
+- One net between the same two boards rides both a kept GH part and a link.
+- The pin-order test fails on any link.
+- The variant cross-board check against the master netlist fails.
+- A link's two connector orientations cannot take a same-side cable on the ruled path.
+- A net in the allocation disagrees with the regenerated variant netlist.
 - An FH12 courtyard overlaps a fixed part or a placed part.
-- A GH part has no clear disposition.
 - An ERC error that the variant cannot clear.
+- The rigid EL-to-P joint is not in the sources, or has too few contacts for the 18 pass-through nets.
+- A kept GH harness ends on a board whose candidate carries no header for it.
 
 ## Effect on the candidates
 
@@ -62,12 +127,20 @@ K run 2h, JL, JR and P stay the placement candidates. The copies with connectors
 
 ## Open design item, reported, not changed here
 
-The K pass-through pairs span 123.0 and 151.3 mm between K sites. Eight buffered signals crossing K that far is a routing question for the K routing brief.
+The K pass-through pairs span 123.0 and 151.3 mm between K sites. Eight buffered signals crossing K that far is a question for the K routing brief.
 
 ## NOT RUN after this task
 
-Routing, including the pass-through tracks; zone refill; the step 7 link re-check; lead trimming; physical fit.
+- Routing, including the pass-through tracks, and zone refill.
+- The step 7 link re-check.
+- A physical check of contact numbering and cable orientation on a first article. The pin order is DERIVED on paper only.
+- Lead trimming and physical fit.
 
 ## Reviews
 
-Independent brief review before the run, because the task edits generators. Independent result review after.
+A focused recheck of this revision before any generator is edited. An independent result review after the run.
+
+## Revision log
+
+- Revision 1 (SHA-256 `1e23e068cb9697de1b9463f9ada89aa61070ca7ffec3a08ed8c402e625a6f8cb`): first brief, DS-283.
+- Revision 2: applies the brief review at 2280fb29, findings 1 to 11. GH STOP reworded and kept harnesses named (1, 10). Add-symbols step deleted (2). Switch point, parameters and candidate tree named (3). Variant verifier with pin order and a pass-through class (4). Contact fact added to the bundle first, pin order marked DERIVED, independent test (5). Board ERC baseline corrected (6). Switch-off term tightened (7). Four STOPs added and the Nets, footprint and Counts terms tightened (8). Reason for the unpopulated P link taken from the EL-to-K record (9). Rule conditions stated (11). EL pass-through through P kept and added to the variant; DS-283 item 3 withdrawn; 62 links; stage 0 report on EL rails, the EL-to-P joint and O2/O4 returns before stage 2 (history record 440d1cde).
