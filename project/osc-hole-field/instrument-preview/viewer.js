@@ -314,13 +314,14 @@ function placeLinks() {
   const K = keyOf.K;
   links.list.forEach((l, j) => {
     const f = keyOf[l.front];
-    const zF = f.b.face_z_mm - f.b.thickness_mm + f.group.position.z, zK = K.b.face_z_mm + K.group.position.z;
+    // both FH12s hang from a rear face (link-gate: K connectors on K B.Cu); the ribbon drops through the K slot
+    const zF = f.b.face_z_mm - f.b.thickness_mm + f.group.position.z, zK = K.b.face_z_mm - K.b.thickness_mm + K.group.position.z;
     box(links.con, 2 * j, l.front_connector, zF, zF - FH12_H);
-    box(links.con, 2 * j + 1, l.K_connector, zK, zK + FH12_H);
+    box(links.con, 2 * j + 1, l.K_connector, zK, zK - FH12_H);
     box(links.rib, 3 * j, l.front_tail, zF - RIB_Z - RIB_T / 2, zF - RIB_Z + RIB_T / 2);
-    box(links.rib, 3 * j + 2, l.K_tail, zK + RIB_Z - RIB_T / 2, zK + RIB_Z + RIB_T / 2);
+    box(links.rib, 3 * j + 2, l.K_tail, zK - RIB_Z - RIB_T / 2, zK - RIB_Z + RIB_T / 2);
     const sl = l.slot, wide = sl[2] - sl[0] >= sl[3] - sl[1], cx = (sl[0] + sl[2]) / 2, cy = (sl[1] + sl[3]) / 2;
-    box(links.rib, 3 * j + 1, wide ? [sl[0] + .25, cy - RIB_T / 2, sl[2] - .25, cy + RIB_T / 2] : [cx - RIB_T / 2, sl[1] + .25, cx + RIB_T / 2, sl[3] - .25], zF - RIB_Z, zK + RIB_Z);
+    box(links.rib, 3 * j + 1, wide ? [sl[0] + .25, cy - RIB_T / 2, sl[2] - .25, cy + RIB_T / 2] : [cx - RIB_T / 2, sl[1] + .25, cx + RIB_T / 2, sl[3] - .25], zF - RIB_Z, zK - RIB_Z);
   });
   links.con.instanceMatrix.needsUpdate = true; links.rib.instanceMatrix.needsUpdate = true;
 }
@@ -610,7 +611,7 @@ const TOUR = [
     go: () => { state.explode = .55; apply(); return flyTo(new THREE.Vector3(-260, -230, 230), new THREE.Vector3(-10, 10, -14), 1800); }},
   {cap: `Octave adapters · ${octKeys}`, text: D.stack ? `${OCT.length} small two-layer adapters (${octKeys}) at ${octZ[0]} mm hold the rotary octave selectors. The stack candidate retires O2 and O4.` : `Five small two-layer adapters hold the rotary octave selectors, alternating between −16 mm and −29 mm so neighbouring selectors clear each other.`,
     go: () => { state.explode = .2; apply(); return flyTo(new THREE.Vector3(-210, -10, 40), new THREE.Vector3(-110, -36, -24), 1800); }},
-  {cap: links.list.length ? 'Flat links' : 'Across the gap', text: links.list.length ? `Then ${D.spanMm} mm down to K. ${links.list.length} flat cables join the front boards to K: ${links.list.length * 2} small FH12 connectors (white) and thin ribbons (orange). Five were re-sited around the PD20 cut-out. Positions are a study record; no connector is placed on the front boards yet.` : D.stack ? `Then ${D.spanMm} mm down to K. ${D.stack.pairs.length} board-to-board stackers (gold) carry every link; their positions come from the stack candidate and are not yet placed on the boards.` : `Then about ${Math.round(D.spanMm)} mm with no board plane. Harnesses and the external inlet reservation occupy this space; neither is modelled here.`,
+  {cap: links.list.length ? 'Flat links' : 'Across the gap', text: links.list.length ? `Then ${D.spanMm} mm down to K. ${links.list.length} flat cables join the front boards to K: ${links.list.length * 2} small FH12 connectors (white) and thin ribbons (orange); each ribbon passes through a slot in K to a connector on K's rear face. Five were re-sited around the PD20 cut-out. Positions are a study record; no connector is placed on the front boards yet.` : D.stack ? `Then ${D.spanMm} mm down to K. ${D.stack.pairs.length} board-to-board stackers (gold) carry every link; their positions come from the stack candidate and are not yet placed on the boards.` : `Then about ${Math.round(D.spanMm)} mm with no board plane. Harnesses and the external inlet reservation occupy this space; neither is modelled here.`,
     go: () => { state.explode = 0; state.mode = 'assembled'; apply(); return flyTo(new THREE.Vector3(560, 60, K.face_z_mm * .4 + 20), new THREE.Vector3(0, 0, K.face_z_mm * .58), 2000); }},
   {cap: 'Core board · K', text: K.candidate ? `K at ${K.face_z_mm} mm in a ${D.enclosure.inside_depth_mm} mm deep case: the run 2c placement candidate. ${fmt(K.counts.footprint)} parts sit in rows inside their function areas. It has no copper yet: routing is not run. The notch at the top left is the PD20 cut-out.` : `K at ${K.face_z_mm} mm, inside a ${D.enclosure.inside_depth_mm} mm deep enclosure: ${fmt(K.counts.footprint)} footprints and ${fmt(K.counts.segment)} track segments over ${K.layers.length} copper layers. ${fmt(K.status.open_edges)} open edges remain, so its routing is visibly incomplete.`,
     go: () => { state.mode = 'xray'; state.focus = null; apply(); return flyTo(new THREE.Vector3(60, -250, K.face_z_mm - 300), new THREE.Vector3(0, 0, K.face_z_mm), 2200); }},
@@ -707,5 +708,9 @@ window.__preview = Object.freeze({
   idle: () => new Promise(r => { const chk = () => (anim ? setTimeout(chk, 50) : requestAnimationFrame(() => requestAnimationFrame(r))); chk(); }),
   state: () => ({mode: state.mode, focus: state.focus, explode: state.explode, frames, boards: boards.length, instances: boards.reduce((a, R) => a + R.insts.reduce((s, m) => s + m.count, 0) + R.hw.reduce((s, m) => s + m.count, 0), 0), textures: boards.reduce((a, R) => a + R.planes.filter(m => m.material.uniforms.map.value).length, 0), triangles: renderer.info.render.triangles, tour: state.tour ? state.tour.step : null, links: links.list.length, connectors: links.con ? links.con.count : 0, ribbons: links.rib ? links.rib.count : 0, pd20: pd20.map(P => P.b.key), selected: state.selected, info: info.classList.contains('show') ? info.querySelector('h3')?.textContent : null}),
   screenOf: (board, ref) => { const R = byId[board]; const i = R.b.parts.findIndex(p => p[C.ref] === ref); const w = partWorld(R, i).pos.project(camera); const r = renderer.domElement.getBoundingClientRect(); return {x: r.left + (w.x + 1) / 2 * r.width, y: r.top + (1 - w.y) / 2 * r.height}; },
+  linkZ: () => { const K = keyOf.K, m = new THREE.Matrix4(), v = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
+    const span = (im, i) => { im.getMatrixAt(i, m); m.decompose(v, q, sc); return [v.z - sc.z / 2, v.z + sc.z / 2]; };
+    return {K_face: K.b.face_z_mm + K.group.position.z, K_rear: K.b.face_z_mm - K.b.thickness_mm + K.group.position.z,
+      links: links.list.map((l, j) => ({id: l.id, K_connector: span(links.con, 2 * j + 1), K_tail: span(links.rib, 3 * j + 2), slot: span(links.rib, 3 * j + 1), front_tail: span(links.rib, 3 * j)}))}; },
   partWorld: (board, ref) => { const R = byId[board]; const i = R.b.parts.findIndex(p => p[C.ref] === ref); const w = partWorld(R, i); return {x: w.pos.x, y: w.pos.y, z: w.pos.z}; },
 });

@@ -55,6 +55,11 @@ if (viewData.links) {
   const nl = viewData.links.links.length;
   check(st0.links === nl && st0.connectors === viewData.links.connectors && st0.ribbons === 3 * nl,
     `${nl} flat links drawn with ${viewData.links.connectors} FH12 connectors and ${3 * nl} ribbon pieces (${st0.links}, ${st0.connectors}, ${st0.ribbons})`);
+  const lz = await page.evaluate(() => window.__preview.linkZ());
+  const e = 1e-3, onRear = lz.links.filter(r => Math.abs(r.K_connector[1] - lz.K_rear) < e && r.K_connector[0] < lz.K_rear);
+  check(onRear.length === nl, `each K-end FH12 hangs from K's rear face at z ${lz.K_rear} (${onRear.length}/${nl})`);
+  const through = lz.links.filter(r => r.slot[0] <= r.K_tail[1] + e && r.slot[0] < lz.K_rear && r.slot[1] >= r.front_tail[0] - e && r.slot[1] > lz.K_face && r.K_tail[1] < lz.K_rear);
+  check(through.length === nl, `each ribbon runs from the front tail through the K slot to the rear-face tail (${through.length}/${nl})`);
 }
 if (viewData.pd20) {
   const keys = viewData.pd20.boards.map(b => b.key).join(',');
