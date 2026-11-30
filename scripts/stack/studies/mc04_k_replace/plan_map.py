@@ -2,6 +2,8 @@
 PNG via ImageMagick) for drawing the area plan by hand. Usage: plan_map.py EXTRACT OUTDIR"""
 import json
 import subprocess
+# ImageMagick writes the creation time (tIME chunk, date:* text); left out so a re-run is byte-identical (DS-254)
+PNG_NO_TIME = ['+set', 'date:create', '+set', 'date:modify', '+set', 'date:timestamp', '-define', 'png:exclude-chunk=time']
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -86,7 +88,7 @@ def main(extract, outdir):
         with open(pgm, 'wb') as fh:
             fh.write(f'P5 {img.shape[1]} {img.shape[0]} 255\n'.encode())
             fh.write(img.tobytes())
-        subprocess.run(['convert', str(pgm), str(out / f'free-{face}.png')], check=True)
+        subprocess.run(['convert', str(pgm)] + PNG_NO_TIME + [str(out / f'free-{face}.png')], check=True)
     for t in tab:
         print(t['function'], t['face'], t['need_mm2'], t['ics'], t['parts'], t['kept_face_parts'], t['today_centroid'], t['today_bbox'])
     print(c['sizing'])

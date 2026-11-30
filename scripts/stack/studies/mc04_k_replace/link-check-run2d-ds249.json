@@ -1,5 +1,5 @@
 {
- "status": "DS-248 step 2: LINK CHECK under DS-249 on the K run 2d fixed candidate (DS-250 cut-out); courtyard level on unvalidated drafts; no routing; physical fit NOT RUN; open-actuator height NOT ESTABLISHED; nothing adopted",
+ "status": "DS-248 step 2: LINK CHECK under DS-249 on the K run 2d candidate (DS-254); courtyard level on unvalidated drafts; no routing; physical fit NOT RUN; open-actuator height NOT ESTABLISHED; nothing adopted",
  "inputs": {
   "gate": "design/stack/geometry/links/link-gate.json",
   "resite": "scripts/stack/studies/mc04_k_replace/link-resite-run2d.json",
@@ -47,7 +47,7 @@
  },
  "summary": {
   "links": 62,
-  "links_failing": 40,
+  "links_failing": 39,
   "links_passing": [
    "O-K-O1",
    "O-K-O3",
@@ -56,6 +56,7 @@
    "P-K-P-L04.02.01.02",
    "P-K-P-L06.01.02.01",
    "P-K-P-L06.02",
+   "P-K-P-L07",
    "P-K-P-L10.02",
    "P-K-P-L11.01.01.01",
    "P-K-P-L11.01.02.01",
@@ -154,9 +155,7 @@
   ],
   "K_body": [],
   "K_latch_margin": [],
-  "K_tail_zone": [
-   "P-K-P-L07"
-  ],
+  "K_tail_zone": [],
   "K_tail_zone_in_cut_out": [],
   "K_front_over_slot": [],
   "nets": [
@@ -177,7 +176,7 @@
    "front_beyond_slot": 24,
    "front_short_ends": 44,
    "K_beyond_slot": 0,
-   "K_short_ends": 15
+   "K_short_ends": 16
   },
   "physical_fit": "NOT RUN"
  },
@@ -509,7 +508,9 @@
     "tail_zone_fails": [],
     "leads_to_trim": [],
     "goal_beyond_slot": [],
-    "goal_short_ends": [],
+    "goal_short_ends": [
+     "C206 (C0805)"
+    ],
     "ok": true
    },
    "K_front_over_slot": [],
@@ -537,7 +538,9 @@
      "U8205 (TI_RRP0016A)"
     ],
     "K_beyond_slot": [],
-    "K_short_ends": []
+    "K_short_ends": [
+     "C206 (C0805)"
+    ]
    }
   },
   {
@@ -1063,9 +1066,7 @@
     "tail_zone_fails": [],
     "leads_to_trim": [],
     "goal_beyond_slot": [],
-    "goal_short_ends": [
-     "U212 (SOIC-14_3.9x8.7mm_P1.27mm)"
-    ],
+    "goal_short_ends": [],
     "ok": true
    },
    "K_front_over_slot": [],
@@ -1086,9 +1087,7 @@
      "U2104 (TI_RRP0016A)"
     ],
     "K_beyond_slot": [],
-    "K_short_ends": [
-     "U212 (SOIC-14_3.9x8.7mm_P1.27mm)"
-    ]
+    "K_short_ends": []
    }
   },
   {
@@ -1644,8 +1643,7 @@
     "leads_to_trim": [],
     "goal_beyond_slot": [],
     "goal_short_ends": [
-     "U4106 (TSSOP-16_4.4x5mm_P0.65mm)",
-     "U4145 (SOIC-14_3.9x8.7mm_P1.27mm)"
+     "U4124 (SOIC-14_3.9x8.7mm_P1.27mm)"
     ],
     "ok": true
    },
@@ -1667,8 +1665,7 @@
     ],
     "K_beyond_slot": [],
     "K_short_ends": [
-     "U4106 (TSSOP-16_4.4x5mm_P0.65mm)",
-     "U4145 (SOIC-14_3.9x8.7mm_P1.27mm)"
+     "U4124 (SOIC-14_3.9x8.7mm_P1.27mm)"
     ]
    }
   },
@@ -1858,7 +1855,9 @@
     "tail_zone_fails": [],
     "leads_to_trim": [],
     "goal_beyond_slot": [],
-    "goal_short_ends": [],
+    "goal_short_ends": [
+     "U4128 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
     "ok": true
    },
    "K_front_over_slot": [],
@@ -1879,7 +1878,9 @@
      "U8319 (SOIC-14_3.9x8.7mm_P1.27mm)"
     ],
     "K_beyond_slot": [],
-    "K_short_ends": []
+    "K_short_ends": [
+     "U4128 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ]
    }
   },
   {
@@ -3627,13 +3628,11 @@
     "body_hits": [],
     "latch_margin_fails": [],
     "latch_margin_exempt": [],
-    "tail_zone_fails": [
-     "C1607 (C0603)"
-    ],
+    "tail_zone_fails": [],
     "leads_to_trim": [],
     "goal_beyond_slot": [],
     "goal_short_ends": [],
-    "ok": false
+    "ok": true
    },
    "K_front_over_slot": [],
    "nets": {
@@ -3642,9 +3641,7 @@
     "causes": {},
     "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on any board"
    },
-   "fails": [
-    "K tail zone: C1607 (C0603)"
-   ],
+   "fails": [],
    "goals": {
     "front_beyond_slot": [],
     "front_short_ends": [],

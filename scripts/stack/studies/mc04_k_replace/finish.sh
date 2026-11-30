@@ -23,6 +23,12 @@ bash scripts/kicad/run.sh kicad-cli pcb export pdf --mode-single --scale 0 --erd
   -l F.Fab,F.CrtYd,F.Cu,Edge.Cuts,User.1,User.3,User.4 -o "$OUT/k-candidate-front.pdf" "$OUT/k-candidate.kicad_pcb" | tail -1
 bash scripts/kicad/run.sh kicad-cli pcb export pdf --mode-single --scale 0 --mirror --erd --ev --sp \
   -l B.Fab,B.CrtYd,B.Cu,Edge.Cuts,User.2,User.3,User.4 -o "$OUT/k-candidate-rear.pdf" "$OUT/k-candidate.kicad_pcb" | tail -1
+# kicad-cli stamps the export time in /CreationDate; every digit is set to 0 (same length, so the xref offsets hold) so
+# that a re-run writes the same file (DS-254)
+$PY -c "import re,sys
+for f in sys.argv[1:]:
+    b=open(f,'rb').read(); n=re.subn(rb'/CreationDate \\((D:[^)]*)\\)', lambda m: b'/CreationDate (' + re.sub(rb'[0-9]', b'0', m.group(1)) + b')', b)
+    assert n[1] == 1, f; open(f,'wb').write(n[0])" "$OUT/k-candidate-front.pdf" "$OUT/k-candidate-rear.pdf"
 pdftoppm -r 150 -png -singlefile "$OUT/k-candidate-front.pdf" "$OUT/k-candidate-front"
 pdftoppm -r 150 -png -singlefile "$OUT/k-candidate-rear.pdf" "$OUT/k-candidate-rear"
 echo done "$OUT"

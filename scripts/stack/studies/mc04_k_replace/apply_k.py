@@ -98,6 +98,34 @@ def strip_copper(path):
     return removed
 
 
+UUID_NS = __import__('uuid').UUID('5b1f6a3e-6d2c-5e0a-9d61-2f0c8a4b7e11')   # fixed namespace for the items added here (DS-254)
+
+
+def stable_uuids(board_path, out_path):
+    """pcbnew gives every added item a random UUID; replace each UUID that the input board does not hold with uuid5 of a
+    fixed namespace and the item's identity (its order among the added items and the lines that open it), so that a
+    re-run writes the same file. UUIDs of the input board stay as they are; a collision stops the run."""
+    import re
+    import uuid
+    pat = re.compile(r'\(uuid "([0-9a-fA-F-]{36})"\)')
+    old = set(pat.findall(open(board_path).read()))
+    lines = open(out_path).read().split('\n')
+    seen, n = set(), 0
+    for i, ln in enumerate(lines):
+        m = pat.search(ln)
+        if not m or m.group(1) in old:
+            continue
+        ctx = '\n'.join(x.strip() for x in lines[max(0, i - 3):i] if not pat.search(x))
+        new = str(uuid.uuid5(UUID_NS, f'{n}|{ctx}'))
+        if new in old or new in seen:
+            raise SystemExit(f'STOP: derived UUID {new} collides')
+        seen.add(new)
+        lines[i] = ln[:m.start(1)] + new + ln[m.end(1):]
+        n += 1
+    open(out_path, 'w').write('\n'.join(lines))
+    return n
+
+
 def main(board_path, poses_path, plan_path, resite_path, out_path):
     board = pcbnew.LoadBoard(board_path)
     P = json.load(open(poses_path))
@@ -174,6 +202,7 @@ def main(board_path, poses_path, plan_path, resite_path, out_path):
     board.Save(out_path)
     removed = strip_copper(out_path)
     print('copper removed', removed, flush=True)
+    print('stable uuids', stable_uuids(board_path, out_path), flush=True)
     print(json.dumps({'removed': len(removed), 'posed': moved, 'tracks': len(board.GetTracks()), 'zones': board.GetAreaCount()}))
 
 

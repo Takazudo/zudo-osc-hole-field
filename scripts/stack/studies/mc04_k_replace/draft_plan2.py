@@ -5,6 +5,8 @@ with a channel between areas, and reports each area's free/need ratio and short 
 Usage: draft_plan2.py LAYOUT PLAN_INPUTS OUT_PLAN [PICTURE.png]"""
 import json
 import subprocess
+# ImageMagick writes the creation time (tIME chunk, date:* text); left out so a re-run is byte-identical (DS-254)
+PNG_NO_TIME = ['+set', 'date:create', '+set', 'date:modify', '+set', 'date:timestamp', '-define', 'png:exclude-chunk=time']
 import sys
 from pathlib import Path
 
@@ -142,10 +144,10 @@ def draw(plan, base, pic):
             fh.write(np.ascontiguousarray(rgb).tobytes())
         tile = Path(pic).with_suffix(f'.{face}.png')
         title = 'K front (F), panel frame' if face == 'F' else 'K rear (B), seen from the rear (mirrored)'
-        subprocess.run(['convert', str(ppm)] + cmds + ['-pointsize', '34', '-fill', 'black', '-draw', f"text 20,40 '{title}'", str(tile)], check=True)
+        subprocess.run(['convert', str(ppm)] + cmds + ['-pointsize', '34', '-fill', 'black', '-draw', f"text 20,40 '{title}'"] + PNG_NO_TIME + [str(tile)], check=True)
         tiles.append(str(tile))
         ppm.unlink()
-    subprocess.run(['convert'] + tiles + ['+append', pic], check=True)
+    subprocess.run(['convert'] + tiles + ['+append'] + PNG_NO_TIME + [pic], check=True)
 
 
 if __name__ == '__main__':

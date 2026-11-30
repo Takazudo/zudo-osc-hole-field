@@ -279,6 +279,17 @@ def main():
     res['hand_placements_not_needed'] = ['U219', 'U218 (DS-246): the round 3 overlap pass completed without them']
     res['tail_zone_move_ds254'] = jl(C / 'fixed/tail-zone-move.json')
     res['reproducibility'] = jl(HERE / 'reproducibility-run2d.json')
+    tz = res['tail_zone_move_ds254']
+    res['open_items'] = [{
+        'item': 'C1607 decoupled IC not named by the source',
+        'finding': ('C1607 (100 nF, -12V/AGND, sheet /OCTAVE_REF/, role oscillator:C_DEC_PACK_OPA4197IPWR_1_1) has no Decouples field in '
+                    'schematic/boards/osc-core.net and decouples_ref null in design/reports/io-partition.json and in the architecture-278 '
+                    'inventories; the role names an OPA4197 pack index (1) but no source maps that index to a reference. The sheet holds three '
+                    'OPA4197IDR packages on the same -12V rail pin 11: U1602 (reference_generator:A1), U1603 (octave_reference:A1) and '
+                    'U1604 (octave_reference:A5). No link is assumed, so M1 does not count C1607.'),
+        'c1607_minus12v_pad_to_pin11_mm': tz['pin_distance_mm_after'],
+        'within_m1_3mm': {k: v <= 3.0 for k, v in tz['pin_distance_mm_after'].items()},
+        'needs': 'the decoupled package recorded in the schematic source (Decouples / decouples_ref), then M1 re-run'}]
     m2c = m2_all(C / 'fixed/board', C / 'fixed/meta.json')
     m2t = m2_all(THIRD / 'fixed/board', THIRD / 'fixed/meta.json')
     lost = [m2c[k] | {'third_pass_distance_mm': m2t[k]['distance_mm']} for k in sorted(m2c) if m2c[k]['met'] is False and k in m2t and m2t[k]['met']]

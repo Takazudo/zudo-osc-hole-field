@@ -144,7 +144,7 @@ were artefacts. The earlier `link_check_2c.py` has the same error.
 Still 40 of 62 links fail. L07's K tail zone now shows reaching the cut-out, so three links fail that check:
 L03, L05 and L07. The front tail zone fails on 26 links and the front latch margin on 8.
 
-## Run 2d: K re-placed around the rotated PD20 cut-out with no STOP; the front meets the PD20 goal, the rear misses it by 2.7 mm
+## Run 2d: K re-placed around the rotated PD20 cut-out; the DS-254 candidate meets the 15 mm PD20 goal on both faces
 
 The setting `KR_RUN2D=1` (in `k_rows.py` and `run2c.py`) applies the run 2c method unchanged to the DS-250 cut-out
 (x 4–98, y 8–110.5). Without the setting, run 2c reproduces byte for byte: `poses.json`, `plan-draft.json` and
@@ -248,32 +248,40 @@ In every column, the hand moves are R2395, R2393 and RB2117. The only K-side lin
 P-K-P-L07's K tail zone. Cables L03, L05 and L07 cross B20 with at least 18.0 mm clearance and none crosses P r3.
 In the third pass, U8201 is still the only DS-97 package within 20 mm of the cut-out.
 
-### DS-254 pre-review: the candidate is built, but the reproducibility check STOPs on file metadata
+### DS-254 candidate: re-issued after every reproducibility run came out byte-identical
 
-DS-254 makes the N1 probe the run 2d K candidate. Items 1 and 2 of its pre-review list are done. Item 3 STOPs, so
-the result is not re-issued (`result-run2d.json` still holds the third pass) and items 4 and 5 wait for a ruling.
+`result-run2d.json` now records the run 2d K candidate. It is the N1 probe with its two hand decisions written into
+the area plan. It is an unvalidated draft, not adopted, and #318 stays HOLD. The earlier passes stay in the file
+under `first_pass`, `second_pass`, `third_pass` and `third_pass_stop`.
 
-- **C1607 moved by hand** (`tail_zone_fix.py`). It moves 13.91 mm, from (135.46, 264.39) to (121.55, 264.35, 180°),
-  on the rear. It leaves the K tail zone of P-K-P-L07, and the link check of the candidate fails on 39 of 62 links,
-  with no K-side failure. C1607 records no decoupled IC: there is no Decouples field and no `decouples_ref`, so M1
-  does not count it. Its -12V pad now stands 4.97 mm from U1604 pin 11 (9.34 mm before) and 4.76 mm from U1602
-  pin 11 (11.59 mm before). C1607 was locked on today's K board with the OCTAVE_REF cluster, which stands outside the
-  OCTAVE_REF rectangle, so no function rectangle bounds the move. Instead it keeps clear of every K connector body,
-  tail zone and latch margin.
-- **Face move recorded as a plan input.** `KR_PROBE_MOVES` and `KR_PROBE_LAYOUT` are gone. The area plan
-  (`area-plan-run2d-layout.json`) now records both hand decisions with their reasons: `run2d_b_upper_order` puts N1
-  against the cut-out, and `hand_face_moves` moves H1 to the front and keeps the selection test. `run2c.py` reads
-  them only under `KR_RUN2D`. `KR_RUN2D_LAYOUT=area-plan-run2d-third-layout.json` re-runs the third pass. `run2d.sh`
-  runs the whole candidate pipeline.
-- **Reproducibility** (`reproducibility-run2d.json`):
+- **Hand decisions** (`area-plan-run2d-layout.json`). `run2d_b_upper_order` puts N1 against the cut-out.
+  `hand_face_moves` moves H1 to the front, decided by hand on the near-tie, and keeps the selection test. `run2c.py`
+  reads both only under `KR_RUN2D`, which stays off by default. `KR_RUN2D_LAYOUT=area-plan-run2d-third-layout.json`
+  re-runs the third pass. `run2d.sh` runs the whole candidate pipeline.
+- **C1607** (`tail_zone_fix.py`). It moves 13.91 mm on the rear, from (135.46, 264.39) to (121.55, 264.35, 180°), out
+  of the P-K-P-L07 K tail zone. The link check now fails on 39 of 62 links, with no K-side failure. No source names
+  the IC that C1607 decouples. The schematic netlist has no Decouples field, and io-partition and the
+  architecture-278 inventories hold `decouples_ref` null. Its role names OPA4197 pack 1, but nothing maps that index
+  to a reference. It is listed under `open_items`. Its -12V pad stands 4.76 mm from U1602 pin 11 and 4.97 mm from
+  U1604 pin 11, both on the same sheet and rail. Neither is within the 3 mm of M1, and M1 does not count C1607.
+- **Reproducibility** (`reproducibility-run2d.json`, compared by `repro_compare.py`):
   - Run 2c is byte-identical.
-  - The third-pass STOP reproduces. Its run log and every JSON output are byte-identical, but its 24 PNGs differ in
-    the PNG time chunk.
-  - Two runs of the candidate agree on 63 files: every pose, plan, meta, metrics, extract, summary, hand-move and
-    link-check file. 27 files differ:
-    - the PNGs, in the time chunk;
-    - the two boards, in the UUIDs of the 2824 items that `apply_k.py` adds;
-    - `drc.json`, in the run date and those UUIDs;
-    - the PDFs, in the CreationDate.
-  - By DS-254 these differences are a STOP. A fix (deterministic UUIDs, PNG and PDF without timestamps) or a ruling
-    on the comparison set is proposed and not made.
+  - The third pass, run twice, is byte-identical (51 of 51 files) and reproduces the STOP. Against the 65d3a1c3 run,
+    only the PNGs differ, because the old files carry the time chunk.
+  - The candidate, run twice, is byte-identical (90 of 90 files). The only exception is the one DRC run-date line,
+    which the comparison removes, exactly once per `drc.json`.
+  - Three fixes made this possible: `apply_k.py` derives the UUIDs of the 2824 items it adds with uuid5; the
+    ImageMagick PNGs carry no time chunk; the PDF CreationDate digits are set to 0.
+- **Checks C1 to C8** (pinned KiCad 10.0.6):
+  - C1 pass. C2: 0 courtyard overlaps. C3 pass. C4 parity pass on 12598 pads. C5: the fixed inputs are equal to the
+    run 2c record.
+  - C6: M1 619 of 629, M2 681 of 988.
+  - C7: signals 74850.7 mm.
+  - C8: nearest DS-97 package U2101 at 21.78 mm, nearest protected-net pad U8208 at 51.57 mm.
+- **M2 against the third pass.** 11 pads are lost and 6 gained, a net loss of 5 (686 to 681). The losses are on
+  U4143, U4145, U6103, U8207, U8210 and U8313, at 5.07 to 7.47 mm. `m2_against_third_pass` lists each with both
+  distances. `m2_worst_ten` holds the ten worst M2 distances, from U5109/U5105 at 72.9 mm, which is on the other
+  face, to U4541/RV4507 at 20.95 mm.
+- **Unassigned strip x 98.5–116.5, y 98.5–111.0.** No band is assigned there. It carries the re-sited JL-K-JL-L03
+  link: its slot on both faces, and on the rear its K connector with latch margin, its tail and its connector channel
+  (187.8 of 225 mm² reserved on the rear, 13.1 mm² on the front). No part is placed in it.
