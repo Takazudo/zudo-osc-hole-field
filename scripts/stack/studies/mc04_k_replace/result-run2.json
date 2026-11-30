@@ -1,0 +1,652 @@
+{
+ "status": "CANDIDATE run 2, unvalidated draft; not adopted; #318 stays HOLD",
+ "brief": {
+  "path": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-k-replace-brief-20261129.md",
+  "sha256": "bccec07a42b70fc103bf9c0d89625df6521ecf1751f873eb76cd642407af1a1b",
+  "decisions": [
+   "DS-242",
+   "DS-243"
+  ],
+  "review": "circuit/orchestration/campaigns/osc-stack-20261114/reviews/mc04-k-replace-result-review-20261129.md"
+ },
+ "stop": null,
+ "input_change_2026_11_30": {
+  "zudo_pd_pin": {
+   "main": "b74a62922326c434ec29b13ada5c5dcde293e55a",
+   "proposal": "3c08a805bee2990d8d0c7c4df8843e093a17e521 (branch claude/project-thread-gmj204; proposal, not adopted)"
+  },
+  "B20": "110 x 95 mm, B20 y -10 to 85 (Edge.Cuts at b74a6292); flush-base envelope 110.5 x 95 mm, receptacle 0.5 mm proud",
+  "cut_out_panel": [
+   4.0,
+   8.0,
+   116.0,
+   105.0
+  ],
+  "cut_out_derivation": "panel y = 93 - B20 y, so the upper edge y = -10 is at panel y 103; flush bases add nothing in y; plus the 2 mm margin = 105 (the coordinator estimate of about 108 assumed the centred bases, base edge at 106). x kept at 116 although 111 + 2 = 113 would do.",
+  "power_entry": "H7-Y only, on the inner y edge, centred on the proposed J6/J7 (panel x 80.2 to 100.2, y 105.3 to 115.3); H7-X released",
+  "links_resited": "step A/B re-run with the new cut-out (step_ab.py, KR_RUN2=1): the grown cut-out also takes the K end of L03, so five links are re-sited",
+  "links": [
+   {
+    "id": "JL-K-JL-L03",
+    "fallback": "(a)",
+    "direction": "+x",
+    "cable": "C32128",
+    "loop_mm": 2.66,
+    "JL_connector_moved_mm": 0.0,
+    "members_beyond_class_distance": 0,
+    "members": 4
+   },
+   {
+    "id": "JL-K-JL-L05",
+    "fallback": "(b)",
+    "direction": "+x",
+    "cable": "C26618",
+    "loop_mm": 10.66,
+    "JL_connector_moved_mm": 69.0,
+    "members_beyond_class_distance": 3,
+    "members": 4
+   },
+   {
+    "id": "JL-K-JL-L06",
+    "fallback": "(b)",
+    "direction": "+x",
+    "cable": "C26618",
+    "loop_mm": 10.66,
+    "JL_connector_moved_mm": 52.04,
+    "members_beyond_class_distance": 1,
+    "members": 1
+   },
+   {
+    "id": "JL-K-JL-L07",
+    "fallback": "(b)",
+    "direction": "+y",
+    "cable": "C26618",
+    "loop_mm": 10.66,
+    "JL_connector_moved_mm": 19.0,
+    "members_beyond_class_distance": 0,
+    "members": 4
+   },
+   {
+    "id": "JL-K-JL-L08",
+    "fallback": "(b)",
+    "direction": "+y",
+    "cable": "C26618",
+    "loop_mm": 10.66,
+    "JL_connector_moved_mm": 29.61,
+    "members_beyond_class_distance": 0,
+    "members": 1
+   }
+  ],
+  "fixings": [
+   {
+    "id": "SLV-U1",
+    "new": [
+     120.5,
+     60.0
+    ],
+    "moved_mm": 56.4469
+   },
+   {
+    "id": "K-SUP-1",
+    "new": [
+     25.5,
+     107.5
+    ],
+    "moved_mm": 98.8433
+   }
+  ],
+  "depth_under_JL": "about 2.45 mm with the PD20 cooler plate fitted (coordinator figure from 3c08a805), against 8.8 mm in the brief: a compromise; K placement unchanged by it"
+ },
+ "placed": {
+  "parts": 3669,
+  "of": 3669,
+  "dropped_headers": 196,
+  "dropped_K_SERVICE_holes": 196,
+  "locked": 50,
+  "ics_in_rows": 376,
+  "ics_in_area_after_rows_full": 40,
+  "ics_outside_their_area": 13,
+  "spilled_single_passives_counted": 18
+ },
+ "checks": {
+  "C1_count": {
+   "expected_components": 3669,
+   "on_board": 3669,
+   "missing": 0,
+   "duplicates": 0,
+   "outside_outline_or_in_cut_out": 0,
+   "dropped_headers": 196,
+   "dropped_K_SERVICE_holes": 196,
+   "extra_on_board": 0,
+   "pass": true
+  },
+  "C2_courtyards": {
+   "native_drc_courtyards_overlap": 0,
+   "drc": {
+    "silk_edge_clearance": 34,
+    "text_height": 4,
+    "silk_overlap": 199,
+    "silk_over_copper": 199
+   },
+   "unconnected": 499
+  },
+  "C3_reservations": {
+   "plan_based_hits": 0,
+   "independent_from_link_gate_and_resite_hits": 0,
+   "connector_strip_entries": 3
+  },
+  "C4_parity": {
+   "pads": 12598,
+   "differences": 0,
+   "pass": true
+  },
+  "C5_fixed_inputs": "byte-equal (results-run2/c5.json)",
+  "pose_verify": {
+   "pads_compared": 12598,
+   "worst_mm": 0.0,
+   "mismatches": 0,
+   "pass": true
+  }
+ },
+ "targets": {
+  "M1": {
+   "met": 619,
+   "of": 629,
+   "target": 620,
+   "today": 628,
+   "run1": 513,
+   "misses": [
+    {
+     "cap": "C4123",
+     "ic": "U4106",
+     "distance_mm": 3.038,
+     "pin_to_ic_courtyard_mm": 1.602,
+     "least_reachable_beside_pin_mm": 2.937,
+     "blocked_by": [
+      "R4191 (own block)"
+     ]
+    },
+    {
+     "cap": "C4127",
+     "ic": "U4108",
+     "distance_mm": 3.038,
+     "pin_to_ic_courtyard_mm": 1.602,
+     "least_reachable_beside_pin_mm": 2.937,
+     "blocked_by": [
+      "D4134 (own block)",
+      "RB4135 (own block)"
+     ]
+    },
+    {
+     "cap": "C4223",
+     "ic": "U4206",
+     "distance_mm": 3.038,
+     "pin_to_ic_courtyard_mm": 1.602,
+     "least_reachable_beside_pin_mm": 2.937,
+     "blocked_by": [
+      "D4232 (own block)",
+      "R4291 (own block)"
+     ]
+    },
+    {
+     "cap": "C4227",
+     "ic": "U4208",
+     "distance_mm": 3.118,
+     "pin_to_ic_courtyard_mm": 1.602,
+     "least_reachable_beside_pin_mm": 2.937,
+     "blocked_by": [
+      "RB4236 (own block)"
+     ]
+    },
+    {
+     "cap": "C4327",
+     "ic": "U4308",
+     "distance_mm": 3.038,
+     "pin_to_ic_courtyard_mm": 1.602,
+     "least_reachable_beside_pin_mm": 2.937,
+     "blocked_by": [
+      "D4335 (own block)",
+      "D4334 (own block)"
+     ]
+    },
+    {
+     "cap": "C4423",
+     "ic": "U4406",
+     "distance_mm": 3.038,
+     "pin_to_ic_courtyard_mm": 1.602,
+     "least_reachable_beside_pin_mm": 2.937,
+     "blocked_by": [
+      "R4493 (own block)",
+      "R4491 (own block)"
+     ]
+    },
+    {
+     "cap": "C4427",
+     "ic": "U4408",
+     "distance_mm": 3.018,
+     "pin_to_ic_courtyard_mm": 1.602,
+     "least_reachable_beside_pin_mm": 2.937,
+     "blocked_by": [
+      "no part within 3 mm of the pin"
+     ]
+    },
+    {
+     "cap": "C4523",
+     "ic": "U4506",
+     "distance_mm": 3.038,
+     "pin_to_ic_courtyard_mm": 1.602,
+     "least_reachable_beside_pin_mm": 2.937,
+     "blocked_by": [
+      "D4526 (own block)",
+      "D4527 (own block)"
+     ]
+    },
+    {
+     "cap": "C4527",
+     "ic": "U4508",
+     "distance_mm": 3.038,
+     "pin_to_ic_courtyard_mm": 1.602,
+     "least_reachable_beside_pin_mm": 2.937,
+     "blocked_by": [
+      "RB4535 (own block)"
+     ]
+    },
+    {
+     "cap": "C8441",
+     "ic": "U8412",
+     "distance_mm": 6.086,
+     "pin_to_ic_courtyard_mm": 1.25,
+     "least_reachable_beside_pin_mm": 2.585,
+     "blocked_by": [
+      "no part within 3 mm of the pin"
+     ]
+    }
+   ],
+   "note": "nine TSSOP-16 misses at 3.02 to 3.12 mm: the pin is 1.60 mm inside the IC courtyard, so a 0603 beside it reaches 2.94 mm only when its pad is level with the pin; the second supply pin of each IC did not get that spot. blocked_by lists parts now within 3 mm (placed after the capacitor). C8441 / U8412 at 6.1 mm: nothing within 3 mm; NOT ESTABLISHED why"
+  },
+  "M2": {
+   "met": 652,
+   "of": 988,
+   "target": 740,
+   "today": 19,
+   "run1": 564,
+   "unmet_by_class": {
+    "trimmers": {
+     "count": 83,
+     "on_other_face": 46,
+     "examples": [
+      "RV6104.2 to U6104.2 5.977 mm",
+      "RV6104.3 to U6104.2 2.582 mm",
+      "RV2308.2 to U2309.2 9.54 mm",
+      "RV2308.3 to U2309.2 9.129 mm",
+      "RV4602.2 to U4640.9 20.856 mm",
+      "RV4602.3 to U4640.9 21.974 mm",
+      "RV4603.2 to U4640.13 19.118 mm",
+      "RV4603.3 to U4640.13 16.48 mm"
+     ]
+    },
+    "0603 passives": {
+     "count": 222,
+     "on_other_face": 1,
+     "examples": [
+      "R4169.2 to U4144.6 6.064 mm",
+      "R4170.2 to U4144.6 6.729 mm",
+      "R4172.2 to U4144.9 5.428 mm",
+      "R7318.2 to U7305.2 5.517 mm",
+      "R7323.2 to U7305.9 8.941 mm",
+      "R7322.2 to U7305.9 5.428 mm",
+      "R7324.2 to U7305.9 9.92 mm",
+      "R1398.2 to U1315.2 5.564 mm"
+     ]
+    },
+    "diodes and transistors": {
+     "count": 21,
+     "on_other_face": 0,
+     "examples": [
+      "D4315.1 to U4348.2 7.535 mm",
+      "D4318.2 to U4348.6 7.277 mm",
+      "D4320.1 to U4348.6 11.019 mm",
+      "D2128.1 to U2119.2 5.254 mm",
+      "D2143.1 to U2119.13 7.431 mm",
+      "D2141.2 to U2119.13 6.55 mm",
+      "D8338.1 to U8318.13 9.46 mm",
+      "D2324.2 to U2315.13 9.159 mm"
+     ]
+    },
+    "IC-to-IC pads": {
+     "count": 10,
+     "on_other_face": 3,
+     "examples": [
+      "U5105.5 to U5109.6 76.801 mm",
+      "U2307.5 to U2315.13 55.232 mm",
+      "U2307.12 to U2316.2 12.263 mm",
+      "U2207.12 to U2216.2 71.111 mm",
+      "U2107.12 to U2116.2 28.476 mm",
+      "U5205.5 to U5209.6 19.393 mm",
+      "U8307.5 to U8313.6 15.735 mm",
+      "U2107.5 to U2115.13 10.637 mm"
+     ]
+    }
+   }
+  },
+  "ics_outside_their_area": {
+   "count": 13,
+   "target": 0,
+   "run1": 135,
+   "refs": [
+    "U4644",
+    "U4444",
+    "U4505",
+    "U4130",
+    "U4112",
+    "U4143",
+    "U4543",
+    "U117",
+    "U118",
+    "U219",
+    "U8211",
+    "U1417",
+    "U6101"
+   ],
+   "shortfall_by_function": [
+    {
+     "function": "E1",
+     "face": "B",
+     "ics_outside": [
+      "U4130",
+      "U4112",
+      "U4143"
+     ],
+     "need_with_bands_mm2": 4453.4,
+     "usable_free_mm2": 4428.2,
+     "shortfall_by_need_mm2": 25.2,
+     "cells_that_did_not_fit_mm2": 415.2
+    },
+    {
+     "function": "E4",
+     "face": "B",
+     "ics_outside": [
+      "U4444"
+     ],
+     "need_with_bands_mm2": 5095.1,
+     "usable_free_mm2": 5246.2,
+     "shortfall_by_need_mm2": 0,
+     "cells_that_did_not_fit_mm2": 138.4
+    },
+    {
+     "function": "E5",
+     "face": "B",
+     "ics_outside": [
+      "U4505"
+     ],
+     "need_with_bands_mm2": 4869.6,
+     "usable_free_mm2": 4709.1,
+     "shortfall_by_need_mm2": 160.5,
+     "cells_that_did_not_fit_mm2": 155.9
+    },
+    {
+     "function": "E5",
+     "face": "F",
+     "ics_outside": [
+      "U4543"
+     ],
+     "need_with_bands_mm2": 3263.8,
+     "usable_free_mm2": 3558.6,
+     "shortfall_by_need_mm2": 0,
+     "cells_that_did_not_fit_mm2": 138.4
+    },
+    {
+     "function": "E6",
+     "face": "F",
+     "ics_outside": [
+      "U4644"
+     ],
+     "need_with_bands_mm2": 8118.8,
+     "usable_free_mm2": 8152.8,
+     "shortfall_by_need_mm2": 0,
+     "cells_that_did_not_fit_mm2": 138.4
+    },
+    {
+     "function": "H1",
+     "face": "B",
+     "ics_outside": [
+      "U117",
+      "U118"
+     ],
+     "need_with_bands_mm2": 1845.4,
+     "usable_free_mm2": 1819.8,
+     "shortfall_by_need_mm2": 25.6,
+     "cells_that_did_not_fit_mm2": 276.8
+    },
+    {
+     "function": "H2",
+     "face": "B",
+     "ics_outside": [
+      "U219"
+     ],
+     "need_with_bands_mm2": 1634.8,
+     "usable_free_mm2": 1516.3,
+     "shortfall_by_need_mm2": 118.5,
+     "cells_that_did_not_fit_mm2": 138.4
+    },
+    {
+     "function": "M5B",
+     "face": "B",
+     "ics_outside": [
+      "U8211"
+     ],
+     "need_with_bands_mm2": 1274.7,
+     "usable_free_mm2": 1202.3,
+     "shortfall_by_need_mm2": 72.4,
+     "cells_that_did_not_fit_mm2": 138.4
+    },
+    {
+     "function": "N1",
+     "face": "B",
+     "ics_outside": [
+      "U6101"
+     ],
+     "need_with_bands_mm2": 945.0,
+     "usable_free_mm2": 1116.5,
+     "shortfall_by_need_mm2": 0,
+     "cells_that_did_not_fit_mm2": 225.4
+    },
+    {
+     "function": "O4",
+     "face": "F",
+     "ics_outside": [
+      "U1417"
+     ],
+     "need_with_bands_mm2": 911.3,
+     "usable_free_mm2": 982.2,
+     "shortfall_by_need_mm2": 0,
+     "cells_that_did_not_fit_mm2": 138.4
+    }
+   ],
+   "note": "every one of them is a plan change not made: the R2 cells do not fit at the face fill; rear B-upper (H1, H2, M5B, E1, N1) holds 8 of 13"
+  },
+  "parts_outside_their_area_geometric": {
+   "ics": 13,
+   "parts_other_than_ics": 82,
+   "total": 95,
+   "more_than_5mm_away": 38,
+   "face_kept_parts_without_area": 19,
+   "parts_of_functions_without_area": 6,
+   "rule": "courtyard (no clearance) wholly inside the plan rectangle of its own function on its own face; locked parts left out",
+   "target": "under 100",
+   "run1": 1235
+  },
+  "function_channel": {
+   "chosen_mm": 3.0,
+   "note": "a chosen value, not a default; 4 and 5 mm do not fit at the usable fill",
+   "usable_fill_need_with_bands_over_usable_free": {
+    "3mm": {
+     "F": 0.929,
+     "B": 1.01
+    },
+    "4mm": {
+     "F": 0.964,
+     "B": 1.049
+    },
+    "5mm": {
+     "F": 1.001,
+     "B": 1.089
+    }
+   },
+   "cost_per_mm_of_channel_mm2": {
+    "F": 2331,
+    "B": 1589
+   },
+   "rear_short_at_5mm_mm2": 3588
+  }
+ },
+ "ratsnest_per_rail": {
+  "signals": {
+   "today_mm": 73800.1,
+   "run1_mm": 74719.2,
+   "run2_mm": 77117.2,
+   "run1_pct": 1.2,
+   "run2_pct": 4.5
+  },
+  "AGND": {
+   "today_mm": 7191.4,
+   "run1_mm": 7440.8,
+   "run2_mm": 7529.8,
+   "run1_pct": 3.5,
+   "run2_pct": 4.7
+  },
+  "+12V": {
+   "today_mm": 3629.3,
+   "run1_mm": 3738.7,
+   "run2_mm": 3739.9,
+   "run1_pct": 3.0,
+   "run2_pct": 3.0
+  },
+  "-12V": {
+   "today_mm": 2722.9,
+   "run1_mm": 2973.4,
+   "run2_mm": 3028.1,
+   "run1_pct": 9.2,
+   "run2_pct": 11.2
+  },
+  "+5V": {
+   "today_mm": 2925.4,
+   "run1_mm": 3206.7,
+   "run2_mm": 3324.5,
+   "run1_pct": 9.6,
+   "run2_pct": 13.6
+  }
+ },
+ "nets_on_both_faces": {
+  "before": 1522,
+  "after": 369,
+  "nets_before": 2958,
+  "nets_after": 2958,
+  "note": "pad faces of SMD parts; through-hole pads reach both faces anyway and are counted on their part face"
+ },
+ "pd20": {
+  "nearest_DS97_package": {
+   "ref": "U2201",
+   "distance_mm": 20.88
+  },
+  "nearest_protected_net_pad": {
+   "ref": "U8208",
+   "net": "XEAF45AF487390AECB855",
+   "distance_mm": 28.38
+  },
+  "goal_mm": 15.0
+ },
+ "protected_nets": {
+  "grow": 2,
+  "over_C_lim": 8,
+  "growing": [
+   [
+    "/M4B/C154038_W_SENSE",
+    6.83,
+    5.53
+   ],
+   [
+    "/W1/C629978_W_SENSE",
+    11.59,
+    10.95
+   ]
+  ]
+ },
+ "compromises": [
+  "13 ICs outside their area (plan change needed, not made): shortfall per function in targets.ics_outside_their_area",
+  "20 ICs stand at 90 degrees in their area after their rows were full (not in a row); rows keep one orientation",
+  "M1 619 of 629 (target 620, today 628)",
+  "M2 652 of 988 (target 740): 222 0603 passives 5 to 16 mm out, 83 trimmer pads (46 on the other face by H6), 21 diode/transistor pads, 10 IC-to-IC pads",
+  "function channel 3 mm, not the brief 5 mm: 5 mm leaves the rear 3588 mm2 short",
+  "18 single passives spilled (counted), 16 of them face-kept trimmers beside their owner",
+  "rail-protection reserve stays at its recorded site (180, 220, 256, 290); the goal of first rows beside the cut-out is unmet",
+  "three parts in the 10 mm K connector strips (ASSUMED strip)",
+  "L03 now re-sited by (a): K end slid 17.55 mm, 60 mm cable with a 2.66 mm loop",
+  "L05 JL connector moved 69.0 mm (proposal); 3 of 4 member sites beyond their class distance",
+  "depth under JL about 2.45 mm with the PD20 cooler plate, against 8.8 mm in the brief",
+  "silk_edge_clearance 34 (run 1 20, today 4)"
+ ],
+ "area_plan_edits": [
+  {
+   "edit": "first row split at x 116.5; left part starts below the grown cut-out (y 105.5)",
+   "why": "run 2 input change: cut-out to y 105"
+  },
+  {
+   "edit": "front rows: row 1 to y 161, row 2 161 to 213, row 3 from 213",
+   "why": "E6 (40 ICs) needs a fifth row of 11.8 mm cells; row 3 (E2 1.18) had the spare"
+  },
+  {
+   "edit": "A03 moved from the F-upper column to the left of row 1 beside F1; A05 to the corner beside A04",
+   "why": "F-upper (H1, M4A, H2, E1, E3) was below need with bands; F1 and A04 had spare"
+  },
+  {
+   "edit": "rear row 2 to y 212, row 3 from 212",
+   "why": "row 2 (O4, O2, F3, W1) was just below need; row 3 had spare"
+  },
+  {
+   "edit": "OCTAVE_REF weight 2.2 to 1.6",
+   "why": "still at least one 14.3 mm IC cell wide; the rest goes to O3, O5, W2"
+  },
+  {
+   "edit": "areas sized to need with bands: max(need + band area, cells / 0.72)",
+   "why": "R2 cells; run 2 trial showed IC rows overflow beyond about 72 % cell fill"
+  },
+  {
+   "edit": "A03 weight 1.25 in the left of row 1; N1 rear weight 1.15 to 1.35",
+   "why": "short side under the largest IC cell (14.3 mm)"
+  },
+  {
+   "edit": "areas sized to usable free area (free raster opened by an 8 mm square)",
+   "why": "fixing holes and through-hole pads leave slivers no IC cell can use"
+  },
+  {
+   "edit": "front H column weights H1 1.3, M4A 0.85",
+   "why": "H1 needs two rows of 10.5 mm cells (21.1 mm); M4A has two ICs and room to spare"
+  }
+ ],
+ "pictures": [
+  "pictures/run2/area-plan-run2.png",
+  "pictures/run2/k-candidate-front.png",
+  "pictures/run2/k-candidate-rear.png",
+  "pictures/run2/k-candidate-3d-top.png",
+  "pictures/run2/k-candidate-3d-bottom.png"
+ ],
+ "not_run": [
+  "routing",
+  "ERC",
+  "connected-copper evidence",
+  "link-gate latch-reach verdicts against new K neighbours (links_gate.py not run on link-resite-run2.json)",
+  "electrical check of re-sited links (now five, with L03)",
+  "JL rear-face parts under the proposed front link connectors",
+  "heights: the L03 JL connector (on record) and the proposed L08 connector stand over the H7-Y site on K front; heights not on record, NOT ESTABLISHED",
+  "front boards displaced parts",
+  "brief check 5 as a whole",
+  "PD20 physical fit, legs, plug, wires, heat and noise (depth under JL 2.45 mm unchecked)",
+  "PD20 requirements P1-P5 (zudo-pd proposal 3c08a805 not adopted)",
+  "K power connector (NOT SELECTED, #57)",
+  "JL carrier on the wall",
+  "native DRC schematic-parity section (parity checked as C4 against the exported netlist)",
+  "3D bottom picture not inspected by eye",
+  "adoption"
+ ]
+}
