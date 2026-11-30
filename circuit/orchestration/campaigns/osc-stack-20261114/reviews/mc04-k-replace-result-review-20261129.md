@@ -299,3 +299,139 @@ At adoption, if the owner accepts the pictures:
 - No trial of the item 4 plan edit; that it reaches 0 is an expectation from the fill figures, not a result.
 - Routing, ERC, link latch reach for the five re-sited links, PD20 fit and depth, and every item of the
   result's own NOT RUN list remain open.
+
+---
+
+# Run 2c (2026-11-30): accepted with four record corrections; it replaces run 2 as the K candidate
+
+Independent review of run 2c (DS-245, DS-246), commits `61715c46` and `d30bc048`, read at `d30bc048`.
+Candidate board `.circuit-cache/mc04-k-replace/run2c/final/board/k-candidate.kicad_pcb`, SHA-256
+`9ca6cd36…469d` (matches `bulk-manifest-run2c.json`).
+
+**Verdict: ACCEPT WITH CORRECTIONS.** Every reported figure reproduces, the three runs replay, and no IC is
+placed by a face-wide nearest-free search any more. Run 2c is better than run 2 on every measure and replaces
+it as the K candidate once the four record corrections below are made. No placement re-run is asked.
+Everything stays an unvalidated draft; nothing is adopted; #318 stays HOLD.
+
+Run for this section: native DRC on the run 2c board under the pinned oracle (KiCad 10.0.6); `k_rows.py`
+replayed for runs 2, 2b and 2c; my own scripts on the run 2c extract, `meta.json` and `plan-draft.json`.
+Outputs are in the ignored `.circuit-cache/mc04-k-replace/review3/`. No tracked file other than this review
+was written.
+
+## Run 2c: the reported figures and the replays hold
+
+| Claim | Reported | My result |
+| --- | --- | --- |
+| Count | 3669 of 3669 | 3669 parts + 8 `K-SUP` holes; none outside the outline less 0.30 mm or in the cut-out |
+| Courtyards | 0 | DRC re-run: no `courtyards_overlap`; 199, 199, 34, 4 warnings, 499 unconnected. Own box test: 0 overlaps, 0 gaps under 0.35 mm |
+| Reservations | 0 hits | from `link-gate.json` and `link-resite-run2.json`: 62 links, 22 fixings, `H7-Y`, bulk reserves and collars: 0 hits |
+| Through-hole pads | — | no opposite-face courtyard over any through-hole pad grown by 0.30 mm, `U6101` included; no through-hole part or trimmer changed face |
+| M1 | 622 of 629 | 622; the seven misses are the TSSOP-16 pins at 3.04 to 3.12 mm; `C8441` is now met |
+| M2 | 688 of 988 | 688; unmet 191 passives (144 at 5 to 7 mm, 31 at 7 to 10 mm, 16 over 10 mm), 80 trimmer, 19 diode and transistor, 10 IC pads |
+| ICs outside their area | 0, one edge overlap `U7105` 0.66 mm | `U7105` 0.66 mm confirmed, in the channel only. **`U6101` also stands outside N1** (finding 2c-1) |
+| Ratsnest | per rail | signals 71,132.4 mm (−3.6 % against today), rails 3774.3, 3020.7, 3322.5 mm: equal. Nets on both faces 367 |
+| Area plan | 46 areas | none overlaps, none under 12 mm, none outside the outline or in the cut-out; least gap 2.0 mm |
+| Run 2 replay | byte-identical | `poses.json` SHA-256 `8d0b6647…b7bb` from today's code with `KR_RUN2`: identical |
+| Run 2b replay | same STOP | same stop, same 13 ICs |
+| Run 2c replay | — | `poses.json` SHA-256 `7b387ee4…0bd8` with the recorded `KR_HAND`: identical |
+| Parity (C4), fixed inputs (C5) | 0; equal | read, not re-derived |
+
+## Run 2c: DS-245 and DS-246 rules
+
+| Rule | Result |
+| --- | --- |
+| Spill loop for ICs is a STOP | yes: `run2()` returns the stop before the `deferred` loop under `KR_RUN2B` or `KR_RUN2C`; the log shows it stopping in rounds 1, 2, 3 and the overlap pass |
+| Three plan rounds, then STOP | honoured: the first attempt stopped on `U219` and was recorded (`stop-run2c.json`) before DS-246 |
+| Face at or below 1.00 | yes: 0.946 front, 0.951 rear in round 3. The 0.95 aim was missed by 0.001 on the rear; reported |
+| Edge overlap at most 1.5 mm, 15 ICs, never into another function | 1 IC, 0.66 mm, channel only |
+| Bands on supply-pin sides, released after bypass placement | read in the code; M1 rose from 619 to 622 with it |
+| Reported, not stopped | bypass beyond 3.0 mm (7), feedback beyond 5.0 mm (300 pads listed), channels narrowed (three bands to 2 mm), the overlap, the face move (M5B): all present |
+| DS-246 hand placement inside H2 | `U219` and `U218` courtyards lie wholly inside H2 rear (0.3 mm from its upper edge). `U218` is an H2 IC shifted to open the slot, which DS-246 allows |
+
+## Run 2c findings
+
+### 2c-1. `U6101` stands 4.1 mm past N1's edge and 2.1 mm inside M4A's rectangle; the result says 0 ICs outside
+
+- N1 rear is x 264.1 to 282.6; `U6101`'s courtyard is x 276.9 to 286.7, y 15.3 to 26.1. M4A rear starts at
+  x 284.6. The part crosses the 2 mm channel and enters M4A.
+- DS-245 (1) says "beside N1 as fixed hardware", so the pose is allowed, and the plan was made around it:
+  nothing overlaps and no front part stands on its pins.
+- The result's `ics_outside_their_area: 0` and `ics_over_or_outside_their_edge_geometric` leave it out.
+- **Correction 1:** list `U6101` in the result as fixed hardware outside its rectangle, with the two figures.
+  A cleaner pose is one line at adoption: x 273.0 instead of 278.0 would put it inside N1 if that slot is free
+  (not tried here).
+
+### 2c-2. Ten passives were placed by a face-wide nearest-free search; four trimmers stand in another function
+
+This is the fallback R4 kept for single passives, and it is counted. The result names the ten but gives no
+distance or place.
+
+| Part | How | From its owner | Where it stands |
+| --- | --- | --- | --- |
+| `D8335`, `D8337` (M4A front) | nearest free spot on the face | 9.5 and 12.0 mm | at M4A's own edge; 3.3 mm from the nearest connected pad |
+| `RV4506` (E5) | face-kept, spill | 14.1 mm | at E5 rear's edge |
+| `RVO1206`, `RVO1207` (O2) | face-kept, spill | 18.2 and 18.5 mm | inside O2 rear |
+| `RVO1410` (O4) | face-kept, spill | 17.9 mm | in O3 rear, 21.2 mm from O4 |
+| `RVO1110` (O1) | face-kept, spill | 22.4 mm | in O3 rear; O1 has no rear area |
+| `RV2111` (F1) | face-kept, spill | 34.2 mm | in F2 rear; F1 has no rear area |
+| `RV4206` (E2) | face-kept, spill | 28.3 mm | in a channel; E2 has no rear area |
+| `RV4603` (E6) | face-kept, spill | 20.4 mm | in E5 rear; E6 has no rear area |
+
+- The eight trimmers are held on the rear by H6 while their function moved to the front, so they have no
+  rectangle of their own there. Distances are in plan view to an owner on the other face.
+- Acceptable as reported compromises. **Correction 2:** add this table's figures to `result-run2c.json`.
+- A further 42 face-kept parts and 6 POWER parts with no area stand in other functions' rectangles "beside
+  their owner"; that is by design of R1 and is counted in the geometric figure (30 reported, 35 by my rule).
+
+### 2c-3. 43 ICs placed "after the rows were full" aim at their area's centre
+
+- `k_rows.py`, the `carry` loop: an IC that does not fit its row is searched over its whole area with the
+  area centre as the target, at 0° or 90°. This is nearest-to-centre placement, bounded to the function's
+  own rectangle. It was in run 2 as well (40 ICs); I did not name it there.
+- On the candidate: 43 ICs (10 %), in 31 areas, at most 3 per area. 28 of them sit in the inner half of their
+  area, 24 stand at 90°, and 17 line up with a row IC of their function.
+- It is small and stays inside the rectangle, so it does not change the verdict. It is the one place where
+  the discarded rule survives for ICs. **Correction 3:** say so in the result's compromise list ("43 ICs
+  placed nearest their area centre after their rows were full"). At adoption, aim such an IC at the end of
+  its last row instead of the centre.
+
+### 2c-4. The hand placements are scripted first-fit, and the far feedback parts were not hand-fixed
+
+- `h2_hand.py` scans H2 by row and takes the first slot with the whole IC cell free. That is a fair reading
+  of "by hand" and is recorded with its ten earlier tries. **Correction 4:** call it "scripted first-fit
+  inside H2, pose then fixed" in the result, so a reader does not look for a manual edit.
+- DS-244 planned hand fixes for the far feedback parts. They remain: `R1614` to `U1604` 41.0 mm; `R2392` to
+  `R2395` at `U2314` 13.5 to 22.0 mm; and five new ones at `U8110` (`R8157` to `R8162`, 11.1 to 14.4 mm).
+  DS-245 does not ask for them; they stay open for adoption.
+
+### 2c-5. Smaller points
+
+- Channels: 42 pairs of neighbouring areas are under 3 mm apart (37 front, 5 rear), none under 2.0 mm. The result
+  reports three narrowed bands; whether all 37 front pairs lie in those two front bands was not checked.
+- 25 ICs at 90°; 95 ICs under 1 mm from another IC end to end; pin sides keep M1.
+- The zudo-pd checkout still stands at `3c08a805`, clean; unchanged since run 2.
+- The rail-protection reserve is at its recorded site, as in run 2.
+
+## Run 2c against the owner's principle
+
+- Rectangles: 46 areas in three bands per face, each readable in both pictures; fuller and more even than
+  run 2, with no part cloud crossing a border.
+- Rows: 383 of 431 ICs in rows, 43 fitted in afterwards (2c-3). The rear reads as rows throughout. The front
+  reads as rows in E6, E4, E2, F1 and the left columns; E3 and E1 are dense, with part groups between rows.
+- Decoupling: 622 of 629, the rest within 0.12 mm. Feedback: 688 of 988, 144 of the passive misses within 7 mm.
+- No radial placement: none for ICs across areas; the remnants are 2c-2 (ten passives) and 2c-3 (43 ICs
+  inside their own area).
+- It reads as a hand-style layout: rows inside rectangles. The owner judges from the pictures.
+
+## Run 2c: record corrections, in order
+
+1. `U6101` listed as outside N1 by 4.1 mm and inside M4A by 2.1 mm (2c-1).
+2. Distances and places of the ten spilled passives (2c-2).
+3. The 43 centre-aimed ICs named as a compromise (2c-3).
+4. The H2 placements described as scripted first-fit (2c-4).
+
+## Run 2c: NOT RUN in this review
+
+- C4 parity and C5 fixed inputs were read, not re-derived. The 3D pictures were not opened.
+- The x 273.0 pose for `U6101` and the row-end aim for carried ICs were not tried.
+- Routing, ERC, link latch reach, PD20 fit and depth, and the result's own NOT RUN list remain open.
