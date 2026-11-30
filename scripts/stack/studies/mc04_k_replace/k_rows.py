@@ -60,7 +60,9 @@ OVERLAP_MAX = 15
 B20_2D = {'transform': 'X = 86 - y_B20, Y = x_B20 - 1.5 (quarter turn, B20 seen from its front; USB edge at the y-min wall)',
           'source': 'zudo-pd b74a6292 and 2920bb1f (flush-base support, mount-envelope.json); pd20-rotate-study.json',
           'B20_outline_panel': [1, -1.5, 96, 108.5], 'envelope_with_leg_bases_panel': [1, -2, 96, 108.5],
-          'usb_opening_panel': [60.494, -2.0], 'J6_origin_panel': [89.5, 94.5], 'J7_origin_panel': [89.5, 81.5]}
+          'usb_opening_panel': [60.494, -2.0], 'J6_origin_panel': [89.5, 94.5], 'J7_origin_panel': [89.5, 81.5],
+          'label': 'PD20 cut-out\nB20 turned a quarter turn\ncomponent face to the front\ncooler to the case rear\nUSB-C at the y-min wall',
+          'label_at': [51.0, 59.0]}
 BAND_SPEC = {}            # run 2c: ref -> [(side, lo, hi)] supply-pin sides only, sized to the IC's bypass parts
 CUT = (4.0, 8.0, 98.0, 110.5) if RUN2D else (4.0, 8.0, 116.0, 105.0 if RUN2 else 98.0)
 _CX = 98 if RUN2D else 116

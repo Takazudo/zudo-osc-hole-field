@@ -23,6 +23,7 @@
     ],
     "split": "x",
     "functions": [
+     "E1",
      {
       "split": "y",
       "functions": [
@@ -36,7 +37,6 @@
        "M4A": 0.85
       }
      },
-     "E1",
      "E3"
     ]
    },
@@ -370,5 +370,42 @@
     155.0
    ]
   }
- ]
+ ],
+ "run2d_f_upper_order": {
+  "first_pass": [
+   {
+    "split": "y",
+    "functions": [
+     "H1",
+     "M4A",
+     "H2"
+    ],
+    "weight": 1.08,
+    "weights": {
+     "H1": 1.3,
+     "M4A": 0.85
+    }
+   },
+   "E1",
+   "E3"
+  ],
+  "now": [
+   "E1",
+   {
+    "split": "y",
+    "functions": [
+     "H1",
+     "M4A",
+     "H2"
+    ],
+    "weight": 1.08,
+    "weights": {
+     "H1": 1.3,
+     "M4A": 0.85
+    }
+   },
+   "E3"
+  ],
+  "why": "E1 has no DS-97 package on the front face (its REF5050, U4101, is on the rear), and its front rectangle is wider than the 15 mm PD20 goal, so it takes the cut-out edge; H1 (U101 REF5050, U115 LF398) and the M4A/H2 column move inboard past it. M4A F and H2 F also carry no DS-97 package but share the column with H1, which does. E3 F carries U4301 (REF5050). Coordinator instruction after run 2d first pass (U101 at 2.28 mm)."
+ }
 }

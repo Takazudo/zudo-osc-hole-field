@@ -148,7 +148,7 @@ def main(board_path, poses_path, plan_path, resite_path, out_path):
     b20 = plan['b20_to_panel']
     rect(board, U4, b20['B20_outline_panel'], 0.25)
     rect(board, U4, b20['envelope_with_leg_bases_panel'], 0.25)
-    text(board, U4, (30, 50), 'PD20 cut-out (B20 seen from its back)', 3.0)
+    text(board, U4, tuple(b20.get('label_at', (30, 50))), b20.get('label', 'PD20 cut-out (B20 seen from its back)'), 3.0)
     text(board, U4, (b20['usb_opening_panel'][0] + 4, b20['usb_opening_panel'][1]), 'USB-C', 2.0)
     for n, key in (('J6', 'J6_origin_panel'), ('J7', 'J7_origin_panel')):
         text(board, U4, (b20[key][0] + 4, b20[key][1]), n, 2.0)

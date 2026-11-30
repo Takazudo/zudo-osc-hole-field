@@ -144,7 +144,7 @@ were artefacts. The earlier `link_check_2c.py` has the same error.
 Still 40 of 62 links fail. L07's K tail zone now shows reaching the cut-out, so three links fail that check:
 L03, L05 and L07. The front tail zone fails on 26 links and the front latch margin on 8.
 
-## Run 2d: K re-placed around the rotated PD20 cut-out with no STOP, but a VCO core sits 2.3 mm from the cut-out
+## Run 2d: K re-placed around the rotated PD20 cut-out with no STOP; the front meets the PD20 goal, the rear misses it by 2.7 mm
 
 The setting `KR_RUN2D=1` (in `k_rows.py` and `run2c.py`) applies the run 2c method unchanged to the DS-250 cut-out
 (x 4–98, y 8–110.5). Without the setting, run 2c reproduces byte for byte: `poses.json`, `plan-draft.json` and
@@ -164,18 +164,41 @@ fit is NOT RUN.
   - F-upper and B-upper now start at x 98.5.
   - F-row1-left and B-row1-left now start at y 111.
   - The strip x 98.5–116.5, y 98.5–111 belongs to no band.
-- **Placement result.**
+  - **F-upper order (second pass).** E1 now stands against the cut-out, then the H1/M4A/H2 column, then E3
+    (`run2d_f_upper_order`). E1 has no DS-97 package on the front face: its REF5050AIDR, U4101, is on the rear. E1 is
+    also wider than 15 mm. M4A and H2 have no front DS-97 package either, but they share the column with H1. The
+    first pass put that column against the cut-out, and H1's REF5050AIDR U101 stood 2.28 mm from it. Every other
+    run 2d input and rule is unchanged.
+- **Placement result** (second pass; the first pass is kept under `first_pass` in `result-run2d.json`, with its
+  pictures in `pictures/run2d/first-pass/`).
   - **Placement and edges:**
     - 3669 of 3669 parts are placed, with no courtyard overlap.
-    - No IC lies outside its area. Two ICs cross their edge: U216 by 1.26 mm and U7105 by 0.56 mm.
+    - No IC lies outside its area. One IC crosses its edge: U7105 by 0.56 mm. U216 no longer does (first pass 1.26 mm).
   - **Driver and targets:**
-    - The face move this time is H1, not M5B. The round 3 overlap pass completed without the U219 and U218 hand placements.
-    - M1 is met on 618 of 629 pairs. M2 is met on 697 of 988 pads.
-    - 7 passives spilled. 3 far-feedback parts were hand-moved under DS-247.
+    - The face move is H1, as in the first pass. The round 3 overlap pass completed without the U219 and U218 hand
+      placements.
+    - M1 is met on 618 of 629 pairs, as before. M2 is met on 681 of 988 pads (first pass 697).
+    - 14 passives spilled (first pass 7). The new ones are six M4A diodes D8327–D8337 and RV6102. M4A's front area
+      is now a 12.5 mm strip at 0.74 of its need. 3 far-feedback parts were hand-moved under DS-247, as before.
+    - Four channels are narrowed (first pass five; F-upper is no longer narrowed). 48 pairs stand under 3 mm (first
+      pass 54).
+    - Ratsnest: signals 73538.6 mm (first pass 70608.5), AGND 7621.9 (7638.1), +12V 3762.5 (3785.4), −12V 3047.1
+      (3033.4), +5V 3311.2 (3356.4).
   - **Native checks:**
-    - Native DRC shows silk and text findings only.
+    - Native DRC shows silk and text findings only (silk edge clearance 28, first pass 26).
     - Parity passes: 12598 pads, no differences.
-- **Link check** (DS-249 rules, `link-check-run2d-ds249.json`). No K-side failures remain:
+  - **PD20 goal (15 mm, DS-97).**
+    - Nearest DS-97 package: U8201 at 12.28 mm, a REF5050AIDR in M5B on the rear. The goal is missed by 2.72 mm.
+      In the first pass U101 (REF5050AIDR, H1 front) stood at 2.28 mm and hid U8201, which was at 12.28 mm then too.
+      No front DS-97 package now stands within 20 mm.
+    - Nearest protected-net pad: R8221 at 43.91 mm, as in the first pass. That meets the goal.
+    - The B-upper column H2/M5B still stands against the cut-out. N1 has no DS-97 package on the rear and is
+      17.6 mm wide, so it could take that place. That reorder is not made here: only the F-upper reorder was
+      authorised.
+  - **Label.** The PD20 label now says what is drawn: B20 turned a quarter turn, component face to the front,
+    cooler to the case rear, USB-C at the y-min wall. It sits inside the cut-out.
+- **Link check** (DS-249 rules, `link-check-run2d-ds249.json`). One K-side failure remains, in both passes: P-K-P-L07's K tail zone holds
+  C1607. Otherwise:
   - no K tail zone reaches the cut-out;
   - no cable mismatch.
 
@@ -183,5 +206,4 @@ fit is NOT RUN.
   JL failures on the re-sited links are SMD parts under the proposed sites, which the JL re-placement moves (DS-248 (b)).
 - **Cables over PD20.** L03, L05 and L07 pass over B20's front face but not over P r3. The cable plane is at −13.6, at
   least 18.0 mm above the highest B20 part.
-- **PD20 goal missed.** U101 (AS3340D, in H1 on the front) stands 2.28 mm from the cut-out, against the 15 mm DS-97
-  goal; run 2c reached 25.66 mm. The extended F-upper band puts H1 against the cut-out.
+- **First pass PD20 figure, corrected.** The first-pass report called U101 an AS3340D. It is a REF5050AIDR in H1.

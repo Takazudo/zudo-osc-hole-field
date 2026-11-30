@@ -11,6 +11,9 @@ ROOT = HERE.parents[3]
 sys.path.insert(0, str(HERE))
 C = ROOT / '.circuit-cache/mc04-k-replace/run2d'
 S = 'scripts/stack/studies/mc04_k_replace'
+FIRST_PASS_COMMIT = '01652575'   # the first run 2d (F-upper column H1/M4A/H2 against the cut-out)
+FIRST_PASS_KEYS = ('placed', 'courtyard_overlaps', 'ics_outside_their_area', 'ics_over_their_edge_ds245_4', 'M1', 'M2', 'spilled_passives',
+                   'ratsnest_per_rail', 'channels', 'hand_moves_ds247', 'drc_native', 'pd20', 'cables_over_pd20', 'link_check_ds249', 'driver')
 FH12_H = 2.0          # FH12 body height, SOURCED (catalogue p. 4 Note 5)
 
 
@@ -29,6 +32,29 @@ def pairs_under(rects, lim=3.0):
             elif ox > 0 and 0 <= max(rb[1] - ra[3], ra[1] - rb[3]) < lim - 1e-6:
                 out.append({'a': fa, 'b': fb, 'gap_mm': round(max(rb[1] - ra[3], ra[1] - rb[3]), 2), 'axis': 'y'})
     return out
+
+
+def first_pass():
+    import subprocess
+    txt = subprocess.run(['git', 'show', f'{FIRST_PASS_COMMIT}:{S}/result-run2d.json'], cwd=ROOT, check=True, capture_output=True, text=True).stdout
+    old = json.loads(txt)
+    return {'commit': FIRST_PASS_COMMIT, 'f_upper_order': 'H1/M4A/H2 column at x 98.5 against the cut-out, then E1, then E3',
+            'pictures': f'{S}/pictures/run2d/first-pass/'} | {k: old[k] for k in FIRST_PASS_KEYS}
+
+
+def compare(fp, res):
+    def pd(r):
+        return {'nearest_ds97_package': r['pd20'].get('nearest_ds97_package'), 'nearest_protected_net_pad': r['pd20'].get('nearest_protected_net_pad')}
+    def row(r):
+        return {'placed': r['placed']['parts'], 'courtyard_overlaps': r['courtyard_overlaps'], 'ics_outside_their_area': r['ics_outside_their_area'],
+                'ics_over_their_edge': r['ics_over_their_edge_ds245_4'], 'M1_met': r['M1'].get('met'), 'M2_met': r['M2']['met'],
+                'spilled_passives': len(r['spilled_passives']), 'ratsnest_per_rail': r['ratsnest_per_rail'],
+                'channels_narrowed': len(r['channels']['narrowed']), 'pairs_under_3mm': r['channels']['pairs_under_3mm'],
+                'hand_moves': [x.get('ref') for x in r['hand_moves_ds247']['moved']], 'drc_violation_types': r['drc_native']['violation_types'],
+                'unconnected_items': r['drc_native']['unconnected_items'], 'schematic_parity_items': r['drc_native']['schematic_parity_items'],
+                'link_check': r['link_check_ds249'], 'cables_over_pd20': r['cables_over_pd20'].get('summary', r['cables_over_pd20']) if isinstance(r['cables_over_pd20'], dict) else r['cables_over_pd20'],
+                'pd20': pd(r)}
+    return {'first_pass': row(fp), 'now': row(res)}
 
 
 def main():
@@ -149,8 +175,16 @@ def main():
         'not_run': ['routing', 'ERC', 'connected-copper evidence', 'physical fit', 'JL re-placement for the proposed JL connector sites'],
         'assumed': '5 %, 0.95, 1.5 mm, 15, 10 mm tail zone, 2.0 mm loop, 1.0 mm spacing, the 10 x 20 mm power-entry reserve and the cable plane 2.0 mm under JL are ASSUMED',
     }
+    res['f_upper_order'] = jl(HERE / 'area-plan-run2d-layout.json')['run2d_f_upper_order']
+    res['pd20_goal'] = ('front met: no front DS-97 package within 20 mm of the cut-out after the F-upper reorder; rear missed: U8201 '
+                        '(REF5050AIDR, M5B rear) at 12.28 mm, also 12.28 mm in the first pass where U101 hid it; B-upper still has H2/M5B against '
+                        'the cut-out, N1 (no rear DS-97, 17.6 mm wide) could take that place but that reorder was not authorised; nearest '
+                        'protected-net pad R8221 at 43.91 mm meets the goal')
+    res['first_pass'] = first_pass()
+    res['against_first_pass'] = compare(res['first_pass'], res)
     (HERE / 'result-run2d.json').write_text(json.dumps(res, indent=1) + '\n')
     print(json.dumps({k: res[k] for k in ('placed', 'courtyard_overlaps', 'ics_outside_their_area', 'ics_over_their_edge_ds245_4', 'M1', 'M2', 'spilled_passives', 'drc_native', 'cables_over_pd20')}, indent=1, default=str)[:6000])
+    print(json.dumps(res['against_first_pass'], indent=1, default=str)[:8000])
     print(json.dumps(res['channels'])[:1500]); print(json.dumps(res['ratsnest_per_rail'])); print(json.dumps(res['checks']['C4_parity']))
 
 
