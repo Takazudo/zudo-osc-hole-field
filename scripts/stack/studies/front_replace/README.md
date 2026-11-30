@@ -384,6 +384,69 @@ HOLD; unvalidated draft.
 - **23 F2 parts moved to the front** by DS-277 (2)(iii); they are named in the DS-277 section above.
 - **M1 by via:** JL 3, JR 4.
 
+## DS-279 stray repair misses on strays: JL 41 (5 over 40 mm), JR 15 (2 over 40 mm); every other item passes
+
+`run_279.sh` (same `FR_RUN` switch) runs `repair_279.py` on copies of the DS-277 best rounds. There is no re-plan and
+no IC moves, and owners come from `result-ds278.json`. The repaired copies are then applied, checked and measured.
+
+- Record: `result-ds279.json` (`result279.py`).
+- Pictures:
+  - `pictures/{JL,JR}-strays-ds279.png`: moved parts in green; remaining strays in red, each with a line to its owner pad.
+  - `pictures/{JL,JR}-{rear,front}-ds279.png`: KiCad renders.
+
+**Neither board passes.** The placement goes on record, and the remaining strays return for hand placement under
+DS-279.
+
+| Item | JL | JR |
+| --- | --- | --- |
+| Strays (limit 15, none over 40 mm) | **41**, max 80.1 mm; **5 over 40 mm**: miss | 15, max 46.1 mm; **2 over 40 mm**: miss |
+| Steps used: 1 / 2 / 3 / 4 / left in place | 15 / 10 / 10 / 26 / 50 | 19 / 12 / 2 / 8 / 20 |
+| Parts moved | 86 | 48 |
+| Placement: unplaced, overlaps (box / DRC), parity, count | 0, 0 / 0, 0, unchanged | 0, 0 / 0, 0, unchanged |
+| Fixed inputs; links on the board | unchanged, 0 hits; 10 of 10 clear | unchanged, 0 hits; 7 of 7 clear |
+| M1 missed / by via | 1 / 3 | 1 / 4 |
+| M2 (DS-277) | 39 / 131 = 29.8 % (38) | 58 / 156 = 37.2 % (58) |
+| Ratsnest, signals (DS-277) | 23,492.0 mm (24,596.5) | 23,549.1 mm (24,166.1) |
+
+**All 62 links: 7 fail, all net-only**, the same links as in DS-277.
+
+**Strays over 40 mm:**
+
+- JL: RB2313 at 80.1 mm, RB1509 at 50.5 mm, D3401 at 49.7 mm, D3415 at 45.7 mm and D8131 at 42.3 mm.
+- JR: R7328 at 46.1 mm and D5203 at 40.7 mm.
+
+Every remaining stray is named with its distance and owner in the record (`strays_named`).
+
+**Checks on the result:**
+
+- Stray distances re-measured on the oracle extract of each repaired copy agree with the model within 0.0005 mm.
+- Parts moved to the opposite face (step 2) have a front-allowed class B, C or D, and each is listed in the record's `log`.
+
+### Terms are this study's reading of DS-279, stated for review
+
+- **Swaps.** A swap must also shorten the stray's own distance, not only the sum of the two distances. Among partners
+  that qualify, one that would not end as a stray comes first.
+- **Shoves.** A shove is tried on the stray's own face first, then on the opposite face where step 2 allows it.
+- **Sweeps.** Sweep 2 covers every part, other than an IC, that is a stray at that point, so swap partners that
+  became strays are included.
+- **What counts as a stray.** A part is a stray when it lies outside its own patch and more than 10 mm from its
+  owner, as in DS-278.
+
+## DS-279 runs are byte-identical
+
+- The two DS-279 runs match on all 88 files (`run279` and `run279-b`, both run at the same path). A second drawing
+  of each stray picture is byte-identical.
+- Once at the end, these runs were re-run and match their earlier folders:
+
+  | Run | Files matched |
+  | --- | --- |
+  | 2e | 90 |
+  | 2g | 97 |
+  | 2h | 97 |
+  | DS-269 | 73 |
+  | DS-270 | 165 |
+  | DS-277 | 160 |
+
 ## NOT RUN
 
 - Routing of the DS-277 candidate copies: all tracks and vias were removed. Unconnected items and copper checks are not results.

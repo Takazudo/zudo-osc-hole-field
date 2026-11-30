@@ -1,0 +1,3330 @@
+{
+ "brief": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-front-replace-brief-20261130.md",
+ "decision": "DS-279",
+ "rule": "Collect one DS-279 run into the record kept with the study (result-ds279.json): per board the repair (steps, moved\nparts, remaining strays named with distances), the stray distances re-measured on the oracle extract of the repaired\ncopy, and the acceptance read against the DS-279 terms:\n  strays at most 15 per board and none over 40 mm;\n  every DS-277 item still passing (0 unplaced, 0 overlaps by box test and DRC, parity 0, fixed hashes, fixed parts,\n  reserve and zone hits, every link of the board clear) and at most 7 failures across all 62 links, all net-only;\n  M1 at most 4 misses, \"M1 by via\" reported; M2 met not below DS-277 (JL 38 of 131, JR 58 of 156);\n  ratsnest (signals) not above DS-277.",
+ "status": "unvalidated draft repair on copies of the DS-277 candidates; routing NOT RUN; physical fit NOT RUN; nothing adopted",
+ "inputs": [
+  {
+   "path": "design/grid/placements.lock.json",
+   "sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
+  },
+  {
+   "path": "design/stack/geometry/links/link-gate.json",
+   "sha256": "793b7f1962a1c14855b11a36cba57f7544f20ac7c889b3d2e3135ab96be54c9d"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_k_replace/link-resite-run2e.json",
+   "sha256": "1bdd7248387c2bc2a4a424bb2ddad0e0b17fbe54b44e3b7b187a16d052269519"
+  },
+  {
+   "path": ".circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb",
+   "sha256": "c12c16161c26b7686b1bbc8baa32d5262c3a9cdd795ce68ebf8bf7b015e3f21f"
+  },
+  {
+   "path": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-front-replace-brief-20261130.md",
+   "sha256": "df32b94daa57fa08f854e3ceafe31a486c56f1a8b8db178ad41012a4ef805e13"
+  },
+  {
+   "path": "design/partition/partition.json",
+   "sha256": "09a5ae28137297458a9c36a306673b457abd4e80e4952f32914323513dc732d4"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_c3_latch_heights/evidence.json",
+   "sha256": "bb07885dc08e3693d7f3853a90bb9967b27fded93dc446fca63da15d8487e285"
+  },
+  {
+   "path": "design/reports/io-partition.json",
+   "sha256": "235277959121d8599cbe1b6c6ae65ed4cd3fd3813cf2a8db05d2951ce5b633ce"
+  },
+  {
+   "path": "boards/osc-jack-left/osc-jack-left.kicad_pcb",
+   "sha256": "35a4b3430dabbd93d83b00e200757c66e878f47f067142d12fdae2d9c5403a10"
+  },
+  {
+   "path": "boards/osc-jack-left/osc-jack-left.kicad_sch",
+   "sha256": "2f6607daf2167115f00d97a6fbe353d3290ec2c367f12dab754fdc81b51a4218"
+  },
+  {
+   "path": "boards/osc-jack-right/osc-jack-right.kicad_pcb",
+   "sha256": "c235cf4f6aa7c13bf1a12e839e0b3cd049b63f1453a6a06981a2a14e4f3cfad7"
+  },
+  {
+   "path": "boards/osc-jack-right/osc-jack-right.kicad_sch",
+   "sha256": "eb5d78b8783d9479d47596a4c5534df4f5c2a20ee388590e14b31a2134f83c73"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_k_replace/extract_k.py",
+   "sha256": "32a2d79021c2916a2247ca4713a885ccaaed5eeafc0a8e287848a4a9a9ca3d70"
+  },
+  {
+   "path": "scripts/stack/studies/front_evict/extract_rule_areas.py",
+   "sha256": "b53d79926e90ea49aac2a4cc2a55e116b1353b7763775eafc48bb640926d3bd8"
+  },
+  {
+   "path": "scripts/stack/studies/front_evict/fe_common.py",
+   "sha256": "47e447e4fd1454391e3dc00849452af648f292537b23b3f9aa0acfa99692678d"
+  },
+  {
+   "path": "scripts/stack/studies/front_evict/metrics_front.py",
+   "sha256": "14e43fdd78649cd580199114e3b94eccf0837776a96d6dc902d46f5d4e49df04"
+  },
+  {
+   "path": ".claude/skills/component-adi-adg5412fbruz/manifest.json",
+   "sha256": "0ccedc5d9c83785d3749feaa945413b0942d71fe08bb0a5ddebf3a2fcde61fae"
+  },
+  {
+   "path": ".claude/skills/component-adi-adg5412fbruz/facts.json",
+   "sha256": "35a75426a2b8d1ae7c56529b436af236be71dc35dec511c1332222f0eb14ae17"
+  },
+  {
+   "path": ".claude/skills/component-alfa-rpar-as3340d/manifest.json",
+   "sha256": "8d6a74f196deb71ed4ce6530ac573773466cc9086971b27650c329e299b6f85b"
+  },
+  {
+   "path": ".claude/skills/component-alfa-rpar-as3340d/facts.json",
+   "sha256": "654460d51a45c06fe514e75b28f521992c96d831f9c76c8c0cbc4eb1e767f74d"
+  },
+  {
+   "path": ".claude/skills/component-alps-alpine-srbv160803/manifest.json",
+   "sha256": "75e5b4b035540b940a88ca968fc35dbf22a524da6dda205fd4a387a48693ea52"
+  },
+  {
+   "path": ".claude/skills/component-alps-alpine-srbv160803/facts.json",
+   "sha256": "08a750da99ebc2d006da3589b69432165f29d123035eebea0245ec70d777fc2e"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b103/manifest.json",
+   "sha256": "4b63ccd8db02ade8b9ece6801e6816dd6a9e6789567d864263095bacaf366f0a"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b103/facts.json",
+   "sha256": "a1f22ca8fbb945fbe577b5eca0cfc841c22148418d5add86c87adcca675a0ee2"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b104/manifest.json",
+   "sha256": "aab6945d968b3c4eb587c1761cd5d8051d5e3efe36765f465c99415bb6130d45"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b104/facts.json",
+   "sha256": "71dc9b31a57a4a66db49aa1465b842616e763063ffb652e2f45b4ce5dd8f0e0d"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b504/manifest.json",
+   "sha256": "ee7547ca5ea4ddfc759250fe2f677cb81413f9ac75912128073b2b994063418e"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b504/facts.json",
+   "sha256": "bb2f52ccbfefd38a219107a07ef21b897adf9f99c2882dd0ecbc7ae511340229"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-203e/manifest.json",
+   "sha256": "871f718e04026e48341baf501dfe57820f13800ccf6348a876f432dee615c57b"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-203e/facts.json",
+   "sha256": "fa476b906610419e2c68779c13d5bf0cb4c20d762ae50efcb8db6d27a278f835"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-503e/manifest.json",
+   "sha256": "3b4a051f967daf7d83e2376b2170f1f2c8df4cf22fe107a7ee314222d3a48226"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-503e/facts.json",
+   "sha256": "4055d756e448e93c63976782ac13a976e48636efb1fb46819d10d5816c45418b"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-504e/manifest.json",
+   "sha256": "a2b68984cf2cbbb0779ced16404fa6ae89fcfb82123432311454ef0a6a98b846"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-504e/facts.json",
+   "sha256": "fdd49be4dc537b395500fb0eb2a64b0d6c44485fcdcbd184dd8acd5eae694a77"
+  },
+  {
+   "path": ".claude/skills/component-dailywell-2ms1t1b1m2qes-5/manifest.json",
+   "sha256": "151b5f56934f83040ddd3cab3c61537190c7ae6a428a3bc6551ed74dd0180e56"
+  },
+  {
+   "path": ".claude/skills/component-dailywell-2ms1t1b1m2qes-5/facts.json",
+   "sha256": "171dbba80cb943004ec16e55d5f4788f0e50cc6097216dd17031ba077674307f"
+  },
+  {
+   "path": ".claude/skills/component-dailywell-2ms3t1b1m2qes/manifest.json",
+   "sha256": "4611cae5fd59485bfd470792b1e78b2938efc220b5fd5be02732f162956be488"
+  },
+  {
+   "path": ".claude/skills/component-dailywell-2ms3t1b1m2qes/facts.json",
+   "sha256": "234ee9c8bb8266d86372e071b4287659fa5326a99ec853b985651e5ec61c7328"
+  },
+  {
+   "path": ".claude/skills/component-dealon-dw254p-2x8-l0/manifest.json",
+   "sha256": "673fb19a552a6cd117eb25e496c086754d3a01de18b66d8cbe7800b68fc14bbc"
+  },
+  {
+   "path": ".claude/skills/component-dealon-dw254p-2x8-l0/facts.json",
+   "sha256": "747feb6e514b633829e919dd4c39eff440f5fa0efac8558257db9cc87c374397"
+  },
+  {
+   "path": ".claude/skills/component-electric-druid-noise2/manifest.json",
+   "sha256": "f3b36fb0c8716299599eeeccc654b7d783d61f2fffec635880785df7f986659c"
+  },
+  {
+   "path": ".claude/skills/component-electric-druid-noise2/facts.json",
+   "sha256": "105f5fab4bc24afc04bcbfab1ea34f008f5e76a6a0bb22433836898ef0381c76"
+  },
+  {
+   "path": ".claude/skills/component-hirose-fh12-0-5sh/manifest.json",
+   "sha256": "bbb1bf1f66b9541d8ebd820107964bd6a43a0ebcecf384b577880d64b666c231"
+  },
+  {
+   "path": ".claude/skills/component-hirose-fh12-0-5sh/facts.json",
+   "sha256": "a847fdd4ee08bcb0ba4f908b27dc902d674bc45ac8e34a0ab2f6d53199f762aa"
+  },
+  {
+   "path": ".claude/skills/component-jst-gh/manifest.json",
+   "sha256": "154cdbf3eeadccf6353bec6bcb175426143b15a35f7e9fdd51fbe8975b7c7cf8"
+  },
+  {
+   "path": ".claude/skills/component-jst-gh/facts.json",
+   "sha256": "263d2362d430a327b8d7b088bef2f9d9c673e8dd729bbab8b262229081be2341"
+  },
+  {
+   "path": ".claude/skills/component-kemet-c0603c100j5gactu/manifest.json",
+   "sha256": "cc1775f4e3596d3f9feacd4fde410f63b10d0bec854b1718761d1d0afa5d4bee"
+  },
+  {
+   "path": ".claude/skills/component-kemet-c0603c100j5gactu/facts.json",
+   "sha256": "19acf1c85ab795675a507f8a4269e870629a91fd1b166a60f22ed61462d56c5e"
+  },
+  {
+   "path": ".claude/skills/component-kingbright-apg1005sec-e-t/manifest.json",
+   "sha256": "30becbe15c4a2b001c68e58189cce060f2c9c0a902e7fb85a37b4d5a8d5c1c4a"
+  },
+  {
+   "path": ".claude/skills/component-kingbright-apg1005sec-e-t/facts.json",
+   "sha256": "26364c895b3c5662dc059c5f22f66437b0ec518834e372edd6cb2b238b450f9e"
+  },
+  {
+   "path": ".claude/skills/component-kingbright-aphhs1005qwf-d/manifest.json",
+   "sha256": "a51deb5769c14f326ddf0f3d94e23ebff3d34f1215cfea6593d66cdf7e13b151"
+  },
+  {
+   "path": ".claude/skills/component-kingbright-aphhs1005qwf-d/facts.json",
+   "sha256": "02d9e23c47dd99cfdf1c680b0162f8e49fe590d70af464cf019d72f935c779b7"
+  },
+  {
+   "path": ".claude/skills/component-monitor-permit-candidates/manifest.json",
+   "sha256": "54d3975f122a32336ebd1c962422d64191207d470667f6092725799c267ab5ae"
+  },
+  {
+   "path": ".claude/skills/component-monitor-permit-candidates/facts.json",
+   "sha256": "af30bd0c71d2f5b1572657fe4b3e842e8f27f70e953c51796ca7c1eede16dca5"
+  },
+  {
+   "path": ".claude/skills/component-murata-grm1885c1h103ja01d/manifest.json",
+   "sha256": "932178a6b8a287288bfd12f7ede56c557aa3eff48f62e876fcab314521ebf67f"
+  },
+  {
+   "path": ".claude/skills/component-murata-grm1885c1h103ja01d/facts.json",
+   "sha256": "0da2c2b9ac8070f67c0add27d6ea0f3723dc57ae19faf2d9f02b02d0487adc5c"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-2n7002-215/manifest.json",
+   "sha256": "1cb5e364a1383c51c2535521014c19582f5b0d7b54bcecbef282e8077fcbeee8"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-2n7002-215/facts.json",
+   "sha256": "f28faffb4093166644c9514fb601971797466541c9c7253b6c8514ff207ba809"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bas16gw-qx/manifest.json",
+   "sha256": "d52182e3cb91bb8864680e0fdb1c92ebe4ad7706880a8f57b60d49eaf9a70dbb"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bas16gw-qx/facts.json",
+   "sha256": "cae2be4a0392e1ce4311fce90492df24afe39c13dfd017b1df844b56ea567727"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bat54s-215/manifest.json",
+   "sha256": "52d6680c49a2bc2c594e0d6bab37a18eee0d10c2092ce98d7e10617b001d6c4a"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bat54s-215/facts.json",
+   "sha256": "6f7cdedd179a22c633d3fa7594b0353b0f8001ca8f2e18891202a6fbcb6ce258"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bav199-215/manifest.json",
+   "sha256": "3fa3d84df2bad78cff3ec8564ced80919a25b16916bd63b9077651e0a6ee73e7"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bav199-215/facts.json",
+   "sha256": "97f0ebf63c9ba7f151b7827f6599eb11baccd8b2156601358ed90c866ff9750d"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bcm847bs-115/manifest.json",
+   "sha256": "3a74bfecc563a59fd890bdd22fc9d1021741e0b4fc4705ac68eba57ee27b4a18"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bcm847bs-115/facts.json",
+   "sha256": "68473c134f8e37d3f5171f2acce97b1e16479ded0801551e2ccb53843465431c"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-mmbt3904-215/manifest.json",
+   "sha256": "079f8e3dc0482039938a1bc56680a8b1252b1ead1c45f626684af7ac1cd62a41"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-mmbt3904-215/facts.json",
+   "sha256": "d5e43dbdf5cb4367fa2ab1385b8e44d092590fbbd2ba764e3b71d1e16c8efbbd"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-mmbt3906-215/manifest.json",
+   "sha256": "91c0e8f49ea3ef8a6602f38b30dd096f6582eafeb8e49ce8264151258882121b"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-mmbt3906-215/facts.json",
+   "sha256": "1df1d101a0031b8820c9d022c46124e96e47f9d26f662c030c4da1048f9fc880"
+  },
+  {
+   "path": ".claude/skills/component-omron-b3f-1020/manifest.json",
+   "sha256": "7bce41c014414d5d742f8dec933f4006d9c65e8d3638ac26c09c69dbffc9327c"
+  },
+  {
+   "path": ".claude/skills/component-omron-b3f-1020/facts.json",
+   "sha256": "d438e19feb920ceeb275dfdb89ab0bdc5830746f770e24867acfe9bb2226707e"
+  },
+  {
+   "path": ".claude/skills/component-passives-family/manifest.json",
+   "sha256": "2e585a61339efae18f5d6da3629a851f3e0c36ee8ed50e0f397df579f51dda36"
+  },
+  {
+   "path": ".claude/skills/component-passives-family/facts.json",
+   "sha256": "9357be5ca35fbbcbaa3453ba5680ce54fd1de32b1611f3cf0fc4e3c6d8d9042b"
+  },
+  {
+   "path": ".claude/skills/component-precision-feedback-passives/manifest.json",
+   "sha256": "da0c302601f47076187fa6fbf49fb616b3b04e810f13a262ce37d2e1c2a173a2"
+  },
+  {
+   "path": ".claude/skills/component-precision-feedback-passives/facts.json",
+   "sha256": "47441da79d25abea5edc8d19c05d38538f0be20c70937dfc549e4e73ed7581c8"
+  },
+  {
+   "path": ".claude/skills/component-qingpu-wqp518ma/manifest.json",
+   "sha256": "91bcd02b10e88a2e16ca45310eeb66ba8f2f72ad0f1460c95eb37bb8ce47ed14"
+  },
+  {
+   "path": ".claude/skills/component-qingpu-wqp518ma/facts.json",
+   "sha256": "81d574c8814f6ffa06a5a343884949125250ec355714e78a11dd63da11d9a258"
+  },
+  {
+   "path": ".claude/skills/component-samsung-cl10a105kb8nnnc/manifest.json",
+   "sha256": "dde784ec44abfc8695d7c209661af44402d016e66617f6f656b75b7c500a3f6f"
+  },
+  {
+   "path": ".claude/skills/component-samsung-cl10a105kb8nnnc/facts.json",
+   "sha256": "60907b112dc92b5f870ca1f4032c61b0a41793afcd0dbeddefa9cc0ebb5953c5"
+  },
+  {
+   "path": ".claude/skills/component-ti-cd74hc221m96/manifest.json",
+   "sha256": "adbc40b6e1e5b45e28405e98b6a5c1fad166de20615267b3bece33338f38f5d8"
+  },
+  {
+   "path": ".claude/skills/component-ti-cd74hc221m96/facts.json",
+   "sha256": "48d4d22efc470ea09b07768b845e0d947ead96225839d1e1344f20fa1689db84"
+  },
+  {
+   "path": ".claude/skills/component-ti-lf398m-nopb/manifest.json",
+   "sha256": "bc07b2872cc877568a454401c95029106bbe2c2a3edffdfa327024ebffcd9761"
+  },
+  {
+   "path": ".claude/skills/component-ti-lf398m-nopb/facts.json",
+   "sha256": "323a172c2fd8d13c907d4e5c94c11d1210a19743bb434e2687a4bd208c734fd8"
+  },
+  {
+   "path": ".claude/skills/component-ti-lm13700m-nopb/manifest.json",
+   "sha256": "5ffba7f745d2e2a3fa993c039ad819c03ff315eba8f1d2615af34325ba3be870"
+  },
+  {
+   "path": ".claude/skills/component-ti-lm13700m-nopb/facts.json",
+   "sha256": "b0cfa139ade3af622746599af20269c8af9c4a8c0b0673a1298c1e9750b9da89"
+  },
+  {
+   "path": ".claude/skills/component-ti-lm393bidr/manifest.json",
+   "sha256": "4b562987d1dc3cb35b9aa783179199591cec16805f45cddecc576d87f44779b4"
+  },
+  {
+   "path": ".claude/skills/component-ti-lm393bidr/facts.json",
+   "sha256": "423cf813be582053cc471bb8d78e67878e2d77dfb7a3af21aacbbfbcea433441"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4196idr/manifest.json",
+   "sha256": "6f0c42228eb614b8c6873a26fc9f242db58405c6e24fe661c73f4b3abd65bb80"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4196idr/facts.json",
+   "sha256": "7f297989aafdfec304c75583c41ecf33d2ad1e213add11d86ea7e5ab19a77ba5"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4197idr/manifest.json",
+   "sha256": "b4314a6f096e78240bf3e5e41518bcd4c9636a542620c9db87bda691a2ad9eba"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4197idr/facts.json",
+   "sha256": "68109955d3cb8a64b0b594e1606498004eba1e92cc29d0fe00325e1dbcde6898"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4197ipwr/manifest.json",
+   "sha256": "1305408e36d2a17d844a3b5e91ddf209e6fa156cfc8726184f580948f4e40879"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4197ipwr/facts.json",
+   "sha256": "9d845f8f6fea78f93dd4b4b95b22f9e5405b218d8186017d650a64329649daf2"
+  },
+  {
+   "path": ".claude/skills/component-ti-ref5050aidr/manifest.json",
+   "sha256": "5811f100018fec5dce9225836cecd59f6c9c3ed2bbd2ff0e7b013af5ccec3231"
+  },
+  {
+   "path": ".claude/skills/component-ti-ref5050aidr/facts.json",
+   "sha256": "e4177af46e9fb78f8df140ddcb063da8e092684e4a6325700a4e0116d0b07a71"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc00dr/manifest.json",
+   "sha256": "ebc5fb3fb0724ef225c7bd019ba6f84ef8ae32483ed4ea251950bfea9d2b4ee2"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc00dr/facts.json",
+   "sha256": "f6d0efa68b3a292885e83377332f38f0e3186454be7179ad0ae853176ee33416"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc14dr/manifest.json",
+   "sha256": "b55946a6c63c0cfdbccdf6d4dda0bc54397206314737dda6edcbd62e7a35cf53"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc14dr/facts.json",
+   "sha256": "3da792fb724c4c6d9028710e57a072e0932013d748259fe47b6d92cfcfa34077"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc74dr/manifest.json",
+   "sha256": "46b83d4af4cca88641303d9e8d5464782e31daf961e946fe30efa824595c3058"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc74dr/facts.json",
+   "sha256": "8c2eacaf583fb3a2a5895ec71fdde729131ee7c30fffd5ad9add63b20de9979a"
+  },
+  {
+   "path": ".claude/skills/component-ti-tlv75533pdbvr/manifest.json",
+   "sha256": "ee03977824914ba7f92bb5faee204b41bdd1690578ddf310782a4a25537a7e76"
+  },
+  {
+   "path": ".claude/skills/component-ti-tlv75533pdbvr/facts.json",
+   "sha256": "26df60ad3ccaae9689a695d3adb490b244e725b42513f1d922e352e4a6992c0e"
+  },
+  {
+   "path": ".claude/skills/component-ti-tmux6112pwr/manifest.json",
+   "sha256": "743ae46beb2e7f5f01f4343684e932cebcb41d8b572a950fcdb325b9322b145e"
+  },
+  {
+   "path": ".claude/skills/component-ti-tmux6112pwr/facts.json",
+   "sha256": "b6fc8453c5035a73a4f1861de44e354bb4f13bab0fcd9b9bd165dba2bb8964bf"
+  },
+  {
+   "path": ".claude/skills/component-ti-tmux7412frrpr/manifest.json",
+   "sha256": "3003d0c21b4991bd3941c217eacef71e67cc4afc888d57aa5d1c465a141d1f19"
+  },
+  {
+   "path": ".claude/skills/component-ti-tmux7412frrpr/facts.json",
+   "sha256": "1d0a31f6db18ff25c97c6b9d822fb30a0c96baee703cd11b2bc37a48ad161c10"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-0710kl/manifest.json",
+   "sha256": "cb23883524347b55115297977f2e64b91bf5862c5011ddca2c7f5ee36e049561"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-0710kl/facts.json",
+   "sha256": "6aebf6b0a7126b153bfa678424ed67d0f61605e2c347fe535d592dc70095d58d"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-0710ml/manifest.json",
+   "sha256": "a060ce8ac863d253e892b56893265bb036795aab53e4241d86584703ec78792a"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-0710ml/facts.json",
+   "sha256": "5c861be006bcff92240699a698ae4f6efe4674067c8e841557fea69ab7b81ffc"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-07150kl/manifest.json",
+   "sha256": "28189699d6bf39c9913071c3529a2b867c25828bcceba933cbca251158871340"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-07150kl/facts.json",
+   "sha256": "fae74691e4a766370db9845367096a417d665939ab9c3cab6faa62983817248e"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-071kl/manifest.json",
+   "sha256": "35232db08d9f96ae485f6052ad7b989140bbbe331107a8412ec41460362d8fac"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-071kl/facts.json",
+   "sha256": "f758192a38d76f8cdfea2264ef059323edaff9e74141cbc3d0c2f48d41c26b07"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-072k2l/manifest.json",
+   "sha256": "eacdd7d187aa87e1b007f31b681f428813e579ca718d679c2bb22ba0ae347881"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-072k2l/facts.json",
+   "sha256": "e9cf687370ca5a56a5a606afc38df965d8690fe84caf7c582995eb5782307760"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rt0603brd0710kl/manifest.json",
+   "sha256": "7f7799e8e6d27d594794c8495235c7fafaaa6a39c4af2bdeba58755a1cde9f29"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rt0603brd0710kl/facts.json",
+   "sha256": "c254200d8921a22c324ef2efd1318fa2d121a29e32b69128e4a9438dbc64c255"
+  }
+ ],
+ "boards": {
+  "JL": {
+   "source": "DS-277 round3",
+   "steps": {
+    "1": 15,
+    "2": 10,
+    "3": 10,
+    "4": 26,
+    "5": 50
+   },
+   "moved_parts": [
+    "C3305",
+    "C3401",
+    "C3402",
+    "C3403",
+    "C8225",
+    "D2233",
+    "D2301",
+    "D2302",
+    "D2325",
+    "D2327",
+    "D2332",
+    "D2335",
+    "D2336",
+    "D2337",
+    "D2340",
+    "D2342",
+    "D3304",
+    "D3313",
+    "D3315",
+    "D3411",
+    "D3416",
+    "D5102",
+    "D8117",
+    "D8118",
+    "D8123",
+    "D8126",
+    "D8127",
+    "D8129",
+    "D8133",
+    "D8135",
+    "D8212",
+    "D8215",
+    "D8217",
+    "D8219",
+    "D8220",
+    "D8225",
+    "D8226",
+    "D8235",
+    "D8236",
+    "DO1501",
+    "DO1502",
+    "R1506",
+    "R1509",
+    "R1510",
+    "R1513",
+    "R3209",
+    "R3301",
+    "R3307",
+    "R3308",
+    "R3317",
+    "R3404",
+    "R3406",
+    "R3407",
+    "R3415",
+    "R5115",
+    "R5171",
+    "R5172",
+    "R8117",
+    "R8237",
+    "R8238",
+    "R8268",
+    "R8275",
+    "RB1107",
+    "RB1305",
+    "RB1307",
+    "RB1309",
+    "RB1402",
+    "RB1406",
+    "RB1407",
+    "RB1408",
+    "RB1502",
+    "RB1503",
+    "RB1504",
+    "RB1505",
+    "RB1507",
+    "RB1508",
+    "RB1509",
+    "RB2109",
+    "RB2113",
+    "RB2213",
+    "RB2307",
+    "RB2308",
+    "RB2309",
+    "RB2310",
+    "RB2311",
+    "RB2313"
+   ],
+   "log": [
+    {
+     "sweep": 1,
+     "ref": "RB1509",
+     "owner": "RB1508",
+     "net": "X98A11B1FD32AA9531D43",
+     "face_before": "rear",
+     "distance_before_mm": 112.248,
+     "step": 1,
+     "face_after": "rear",
+     "distance_after_mm": 2.538
+    },
+    {
+     "sweep": 1,
+     "ref": "RB2213",
+     "owner": "RB2212",
+     "net": "X72ED32F10AF0E702381C",
+     "face_before": "front",
+     "distance_before_mm": 94.883,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 1.7
+    },
+    {
+     "sweep": 1,
+     "ref": "RB2113",
+     "owner": "RB2112",
+     "net": "XB2B63458790BE2A9077C",
+     "face_before": "rear",
+     "distance_before_mm": 92.301,
+     "step": 4,
+     "partner": "RB1408",
+     "partner_before_mm": 61.243,
+     "partner_after_mm": 18.129,
+     "face_after": "rear",
+     "distance_after_mm": 33.245
+    },
+    {
+     "sweep": 1,
+     "ref": "RB2313",
+     "owner": "RB2312",
+     "net": "X597C0EBA2FAEAF7AD95D",
+     "face_before": "rear",
+     "distance_before_mm": 86.503,
+     "step": 4,
+     "partner": "RB1408",
+     "partner_before_mm": 18.129,
+     "partner_after_mm": 8.851,
+     "face_after": "rear",
+     "distance_after_mm": 80.068
+    },
+    {
+     "sweep": 1,
+     "ref": "RB2309",
+     "owner": "RB2308",
+     "net": "XE006FBED834EB4E62AE4",
+     "face_before": "rear",
+     "distance_before_mm": 81.772,
+     "step": 2,
+     "height_class": "D",
+     "face_after": "front",
+     "distance_after_mm": 6.5
+    },
+    {
+     "sweep": 1,
+     "ref": "RB2311",
+     "owner": "RB2310",
+     "net": "X1E2D787C71050211A69F",
+     "face_before": "rear",
+     "distance_before_mm": 68.96,
+     "step": 2,
+     "height_class": "D",
+     "face_after": "front",
+     "distance_after_mm": 9.315
+    },
+    {
+     "sweep": 1,
+     "ref": "RB1507",
+     "owner": "RB1506",
+     "net": "X9B03D494C88CE8ACAE64",
+     "face_before": "rear",
+     "distance_before_mm": 67.905,
+     "step": 4,
+     "partner": "R3209",
+     "partner_before_mm": 18.353,
+     "partner_after_mm": 5.83,
+     "face_after": "rear",
+     "distance_after_mm": 53.166
+    },
+    {
+     "sweep": 1,
+     "ref": "R3415",
+     "owner": "R3414",
+     "net": "X0F7C99D2BDE4560E0201",
+     "face_before": "rear",
+     "distance_before_mm": 55.354,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 55.354
+    },
+    {
+     "sweep": 1,
+     "ref": "D3401",
+     "owner": "U3405",
+     "net": "X9B5C0E0EFE939909F1CD",
+     "face_before": "rear",
+     "distance_before_mm": 49.668,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 49.668
+    },
+    {
+     "sweep": 1,
+     "ref": "D8135",
+     "owner": "U8116",
+     "net": "X6EDEAD6EC55E02F44CBF",
+     "face_before": "rear",
+     "distance_before_mm": 48.056,
+     "step": 3,
+     "shoved": {
+      "C8225": 1.458
+     },
+     "face_after": "front",
+     "distance_after_mm": 8.453
+    },
+    {
+     "sweep": 1,
+     "ref": "D2301",
+     "owner": "U2317",
+     "net": "X9C1F7D2FDE5CAD7F4187",
+     "face_before": "rear",
+     "distance_before_mm": 47.65,
+     "step": 3,
+     "shoved": {
+      "D8118": 2.0
+     },
+     "face_after": "rear",
+     "distance_after_mm": 5.865
+    },
+    {
+     "sweep": 1,
+     "ref": "R8268",
+     "owner": "R8267",
+     "net": "XBA850981181F0712AB1E",
+     "face_before": "front",
+     "distance_before_mm": 46.644,
+     "step": 3,
+     "shoved": {
+      "D8212": 2.298
+     },
+     "face_after": "front",
+     "distance_after_mm": 2.636
+    },
+    {
+     "sweep": 1,
+     "ref": "D8133",
+     "owner": "U8116",
+     "net": "X6EDEAD6EC55E02F44CBF",
+     "face_before": "rear",
+     "distance_before_mm": 46.392,
+     "step": 4,
+     "partner": "D8217",
+     "partner_before_mm": 48.86,
+     "partner_after_mm": 19.585,
+     "face_after": "rear",
+     "distance_after_mm": 21.315
+    },
+    {
+     "sweep": 1,
+     "ref": "D3415",
+     "owner": "U3404",
+     "net": "X23FAFC5C7E5E63CBA272",
+     "face_before": "front",
+     "distance_before_mm": 45.655,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 45.655
+    },
+    {
+     "sweep": 1,
+     "ref": "D8131",
+     "owner": "U8116",
+     "net": "XA7CFFFC91B147033CE8B",
+     "face_before": "rear",
+     "distance_before_mm": 42.31,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 42.31
+    },
+    {
+     "sweep": 1,
+     "ref": "RB2109",
+     "owner": "RB2108",
+     "net": "X96FDC250335867519551",
+     "face_before": "rear",
+     "distance_before_mm": 42.258,
+     "step": 4,
+     "partner": "RB1402",
+     "partner_before_mm": 8.482,
+     "partner_after_mm": 8.501,
+     "face_after": "rear",
+     "distance_after_mm": 27.86
+    },
+    {
+     "sweep": 1,
+     "ref": "RB1505",
+     "owner": "RB1504",
+     "net": "X09D9E9CB1AE5BD13BB95",
+     "face_before": "rear",
+     "distance_before_mm": 40.422,
+     "step": 4,
+     "partner": "RB1305",
+     "partner_before_mm": 11.501,
+     "partner_after_mm": 5.47,
+     "face_after": "rear",
+     "distance_after_mm": 31.021
+    },
+    {
+     "sweep": 1,
+     "ref": "RB2310",
+     "owner": "U2318",
+     "net": "X9231A7A2CB5A5CD78220",
+     "face_before": "front",
+     "distance_before_mm": 39.9,
+     "step": 4,
+     "partner": "R5172",
+     "partner_before_mm": 55.282,
+     "partner_after_mm": 22.823,
+     "face_after": "front",
+     "distance_after_mm": 27.354
+    },
+    {
+     "sweep": 1,
+     "ref": "D2340",
+     "owner": "U2319",
+     "net": "X2D6FB10A3914DA3A2157",
+     "face_before": "front",
+     "distance_before_mm": 39.099,
+     "step": 4,
+     "partner": "D8226",
+     "partner_before_mm": 28.993,
+     "partner_after_mm": 17.107,
+     "face_after": "front",
+     "distance_after_mm": 22.82
+    },
+    {
+     "sweep": 1,
+     "ref": "D8117",
+     "owner": "U8115",
+     "net": "XC1F174E2D66153CF2166",
+     "face_before": "rear",
+     "distance_before_mm": 38.931,
+     "step": 4,
+     "partner": "D8235",
+     "partner_before_mm": 31.932,
+     "partner_after_mm": 13.275,
+     "face_after": "rear",
+     "distance_after_mm": 30.359
+    },
+    {
+     "sweep": 1,
+     "ref": "RB1407",
+     "owner": "RB1406",
+     "net": "X8C46A802AA07D49D8099",
+     "face_before": "rear",
+     "distance_before_mm": 37.688,
+     "step": 4,
+     "partner": "RB1406",
+     "partner_before_mm": 37.688,
+     "partner_after_mm": 31.841,
+     "face_after": "rear",
+     "distance_after_mm": 31.841
+    },
+    {
+     "sweep": 1,
+     "ref": "D2332",
+     "owner": "U2319",
+     "net": "XF532CADFDA5912A2B694",
+     "face_before": "front",
+     "distance_before_mm": 37.562,
+     "step": 4,
+     "partner": "D8129",
+     "partner_before_mm": 25.798,
+     "partner_after_mm": 20.779,
+     "face_after": "front",
+     "distance_after_mm": 26.418
+    },
+    {
+     "sweep": 1,
+     "ref": "D8127",
+     "owner": "U8116",
+     "net": "XFED44C6BF1304710FDF2",
+     "face_before": "rear",
+     "distance_before_mm": 36.47,
+     "step": 4,
+     "partner": "D8219",
+     "partner_before_mm": 48.739,
+     "partner_after_mm": 12.472,
+     "face_after": "rear",
+     "distance_after_mm": 25.486
+    },
+    {
+     "sweep": 1,
+     "ref": "RB1309",
+     "owner": "RB1308",
+     "net": "XD2BE17DC4BC763277004",
+     "face_before": "rear",
+     "distance_before_mm": 36.089,
+     "step": 2,
+     "height_class": "D",
+     "face_after": "front",
+     "distance_after_mm": 2.5
+    },
+    {
+     "sweep": 1,
+     "ref": "D8215",
+     "owner": "U8215",
+     "net": "X59649576A3C36EEF37F3",
+     "face_before": "front",
+     "distance_before_mm": 35.881,
+     "step": 4,
+     "partner": "D8236",
+     "partner_before_mm": 39.407,
+     "partner_after_mm": 11.155,
+     "face_after": "front",
+     "distance_after_mm": 9.727
+    },
+    {
+     "sweep": 1,
+     "ref": "RB2308",
+     "owner": "U2318",
+     "net": "XE83380BC4D84F072BC95",
+     "face_before": "front",
+     "distance_before_mm": 34.842,
+     "step": 4,
+     "partner": "RB2307",
+     "partner_before_mm": 28.055,
+     "partner_after_mm": 9.94,
+     "face_after": "front",
+     "distance_after_mm": 30.714
+    },
+    {
+     "sweep": 1,
+     "ref": "D2327",
+     "owner": "U2319",
+     "net": "XD9CB3E1E167A043EF4F0",
+     "face_before": "rear",
+     "distance_before_mm": 34.544,
+     "step": 4,
+     "partner": "D2233",
+     "partner_before_mm": 20.963,
+     "partner_after_mm": 20.693,
+     "face_after": "rear",
+     "distance_after_mm": 32.094
+    },
+    {
+     "sweep": 1,
+     "ref": "R1509",
+     "owner": "U1503",
+     "net": "X36B0036809AB622DEB90",
+     "face_before": "rear",
+     "distance_before_mm": 34.172,
+     "step": 1,
+     "face_after": "rear",
+     "distance_after_mm": 6.065
+    },
+    {
+     "sweep": 1,
+     "ref": "D2342",
+     "owner": "U2319",
+     "net": "X2D6FB10A3914DA3A2157",
+     "face_before": "rear",
+     "distance_before_mm": 34.005,
+     "step": 4,
+     "partner": "D8220",
+     "partner_before_mm": 8.443,
+     "partner_after_mm": 7.919,
+     "face_after": "rear",
+     "distance_after_mm": 31.824
+    },
+    {
+     "sweep": 1,
+     "ref": "R226",
+     "owner": "R227",
+     "net": "X4F38A0687A0E176074AC",
+     "face_before": "rear",
+     "distance_before_mm": 32.042,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 32.042
+    },
+    {
+     "sweep": 1,
+     "ref": "D2337",
+     "owner": "U2319",
+     "net": "XD78B2CC55BE19119679F",
+     "face_before": "rear",
+     "distance_before_mm": 30.881,
+     "step": 4,
+     "partner": "D2325",
+     "partner_before_mm": 32.048,
+     "partner_after_mm": 19.864,
+     "face_after": "rear",
+     "distance_after_mm": 21.542
+    },
+    {
+     "sweep": 1,
+     "ref": "R1506",
+     "owner": "U1502",
+     "net": "XEFD6D3A5A1E103B68F6A",
+     "face_before": "rear",
+     "distance_before_mm": 30.76,
+     "step": 1,
+     "face_after": "rear",
+     "distance_after_mm": 8.727
+    },
+    {
+     "sweep": 1,
+     "ref": "D3315",
+     "owner": "U3304",
+     "net": "X3AB5849A083DDC3FAF20",
+     "face_before": "rear",
+     "distance_before_mm": 29.74,
+     "step": 2,
+     "height_class": "C",
+     "face_after": "front",
+     "distance_after_mm": 9.071
+    },
+    {
+     "sweep": 1,
+     "ref": "D5102",
+     "owner": "U5112",
+     "net": "XE07EE06F68C46D97F8C2",
+     "face_before": "rear",
+     "distance_before_mm": 29.571,
+     "step": 2,
+     "height_class": "C",
+     "face_after": "front",
+     "distance_after_mm": 0.663
+    },
+    {
+     "sweep": 1,
+     "ref": "D2302",
+     "owner": "U2317",
+     "net": "X983B326A7A8AB4D2124C",
+     "face_before": "rear",
+     "distance_before_mm": 29.479,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 29.479
+    },
+    {
+     "sweep": 1,
+     "ref": "D3410",
+     "owner": "U3404",
+     "net": "XB5C1785056B7954CA1C1",
+     "face_before": "rear",
+     "distance_before_mm": 29.19,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 29.19
+    },
+    {
+     "sweep": 1,
+     "ref": "R3301",
+     "owner": "U3301",
+     "net": "X7634005EB9F9EBCE2D05",
+     "face_before": "rear",
+     "distance_before_mm": 27.961,
+     "step": 2,
+     "height_class": "C",
+     "face_after": "front",
+     "distance_after_mm": 8.17
+    },
+    {
+     "sweep": 1,
+     "ref": "R5171",
+     "owner": "U5112",
+     "net": "X91F9E5A174B2CB1ECEAA",
+     "face_before": "front",
+     "distance_before_mm": 27.008,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 5.942
+    },
+    {
+     "sweep": 1,
+     "ref": "D3313",
+     "owner": "U3304",
+     "net": "X3AB5849A083DDC3FAF20",
+     "face_before": "rear",
+     "distance_before_mm": 26.287,
+     "step": 3,
+     "shoved": {
+      "C3305": 1.152,
+      "D3304": 0.88
+     },
+     "face_after": "front",
+     "distance_after_mm": 6.974
+    },
+    {
+     "sweep": 1,
+     "ref": "R5115",
+     "owner": "U5104",
+     "net": "XE50015ED864C17112927",
+     "face_before": "front",
+     "distance_before_mm": 25.073,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 6.945
+    },
+    {
+     "sweep": 1,
+     "ref": "R3404",
+     "owner": "U3401",
+     "net": "XCBAC92E37D4760A17159",
+     "face_before": "rear",
+     "distance_before_mm": 23.97,
+     "step": 2,
+     "height_class": "B",
+     "face_after": "front",
+     "distance_after_mm": 2.147
+    },
+    {
+     "sweep": 1,
+     "ref": "D8225",
+     "owner": "U8216",
+     "net": "X821733059CD017AD30D2",
+     "face_before": "front",
+     "distance_before_mm": 23.537,
+     "step": 4,
+     "partner": "D8123",
+     "partner_before_mm": 23.071,
+     "partner_after_mm": 13.503,
+     "face_after": "front",
+     "distance_after_mm": 16.617
+    },
+    {
+     "sweep": 1,
+     "ref": "D3408",
+     "owner": "U3404",
+     "net": "XB5C1785056B7954CA1C1",
+     "face_before": "rear",
+     "distance_before_mm": 23.063,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 23.063
+    },
+    {
+     "sweep": 1,
+     "ref": "RB1503",
+     "owner": "RB1502",
+     "net": "XAC4ED56F38867108C8E0",
+     "face_before": "rear",
+     "distance_before_mm": 21.92,
+     "step": 4,
+     "partner": "RB1504",
+     "partner_before_mm": 7.304,
+     "partner_after_mm": 8.323,
+     "face_after": "rear",
+     "distance_after_mm": 18.156
+    },
+    {
+     "sweep": 1,
+     "ref": "D2335",
+     "owner": "U2319",
+     "net": "XD78B2CC55BE19119679F",
+     "face_before": "rear",
+     "distance_before_mm": 21.806,
+     "step": 4,
+     "partner": "D8126",
+     "partner_before_mm": 5.958,
+     "partner_after_mm": 9.969,
+     "face_after": "rear",
+     "distance_after_mm": 15.072
+    },
+    {
+     "sweep": 1,
+     "ref": "D2304",
+     "owner": "U2317",
+     "net": "X094ADC29D9B861B328BB",
+     "face_before": "front",
+     "distance_before_mm": 21.021,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 21.021
+    },
+    {
+     "sweep": 1,
+     "ref": "D2303",
+     "owner": "U2317",
+     "net": "XED7C19D453619667580D",
+     "face_before": "front",
+     "distance_before_mm": 20.116,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 20.116
+    },
+    {
+     "sweep": 1,
+     "ref": "RB1307",
+     "owner": "RB1306",
+     "net": "XC4FB6442FB9D2138F8F6",
+     "face_before": "front",
+     "distance_before_mm": 20.09,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 3.973
+    },
+    {
+     "sweep": 1,
+     "ref": "R3407",
+     "owner": "U3402",
+     "net": "X79F55E21907C05F801C0",
+     "face_before": "rear",
+     "distance_before_mm": 19.766,
+     "step": 3,
+     "shoved": {
+      "C3401": 1.375,
+      "C3402": 0.375
+     },
+     "face_after": "rear",
+     "distance_after_mm": 3.893
+    },
+    {
+     "sweep": 1,
+     "ref": "RB1107",
+     "owner": "RB1106",
+     "net": "X3718D116BF1B59079748",
+     "face_before": "rear",
+     "distance_before_mm": 19.413,
+     "step": 1,
+     "face_after": "rear",
+     "distance_after_mm": 8.312
+    },
+    {
+     "sweep": 1,
+     "ref": "R8117",
+     "owner": "U8103",
+     "net": "X8DFD2547BD3DB14A2F51",
+     "face_before": "rear",
+     "distance_before_mm": 18.688,
+     "step": 2,
+     "height_class": "C",
+     "face_after": "front",
+     "distance_after_mm": 8.45
+    },
+    {
+     "sweep": 1,
+     "ref": "D3302",
+     "owner": "U3305",
+     "net": "X8F3571C6711C7F94A59B",
+     "face_before": "rear",
+     "distance_before_mm": 18.452,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 18.452
+    },
+    {
+     "sweep": 1,
+     "ref": "DO1501",
+     "owner": "U1518",
+     "net": "X9E01F09638F79A0A2C94",
+     "face_before": "rear",
+     "distance_before_mm": 17.865,
+     "step": 4,
+     "partner": "DO1502",
+     "partner_before_mm": 18.592,
+     "partner_after_mm": 13.825,
+     "face_after": "rear",
+     "distance_after_mm": 15.772
+    },
+    {
+     "sweep": 1,
+     "ref": "R1510",
+     "owner": "U1503",
+     "net": "X36B0036809AB622DEB90",
+     "face_before": "rear",
+     "distance_before_mm": 17.342,
+     "step": 1,
+     "face_after": "rear",
+     "distance_after_mm": 6.607
+    },
+    {
+     "sweep": 1,
+     "ref": "DO1504",
+     "owner": "U1516",
+     "net": "XD74C57AD1B2B09008C4A",
+     "face_before": "rear",
+     "distance_before_mm": 16.422,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 16.422
+    },
+    {
+     "sweep": 1,
+     "ref": "D3402",
+     "owner": "U3405",
+     "net": "X2D4F503F0D111943920C",
+     "face_before": "front",
+     "distance_before_mm": 15.977,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 15.977
+    },
+    {
+     "sweep": 1,
+     "ref": "R3406",
+     "owner": "U3402",
+     "net": "XC6CC1E84D81B0CEF8155",
+     "face_before": "rear",
+     "distance_before_mm": 15.76,
+     "step": 3,
+     "shoved": {
+      "C3403": 1.287
+     },
+     "face_after": "rear",
+     "distance_after_mm": 4.567
+    },
+    {
+     "sweep": 1,
+     "ref": "R8237",
+     "owner": "U8205",
+     "net": "X4DD5F530A33A0AB15652",
+     "face_before": "front",
+     "distance_before_mm": 14.953,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 0.046
+    },
+    {
+     "sweep": 1,
+     "ref": "R8238",
+     "owner": "U8212",
+     "net": "XA235B325706072B90AC1",
+     "face_before": "front",
+     "distance_before_mm": 14.93,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 3.53
+    },
+    {
+     "sweep": 1,
+     "ref": "D8212",
+     "owner": "U8215",
+     "net": "X1B64D2A971AB89E1AF19",
+     "face_before": "front",
+     "distance_before_mm": 13.219,
+     "step": 2,
+     "height_class": "C",
+     "face_after": "rear",
+     "distance_after_mm": 6.299
+    },
+    {
+     "sweep": 1,
+     "ref": "R3307",
+     "owner": "U3302",
+     "net": "X6972D9122738826E3CBD",
+     "face_before": "rear",
+     "distance_before_mm": 12.777,
+     "step": 3,
+     "shoved": {
+      "R3308": 0.5,
+      "R3317": 2.875
+     },
+     "face_after": "rear",
+     "distance_after_mm": 7.88
+    },
+    {
+     "sweep": 1,
+     "ref": "R3401",
+     "owner": "U3401",
+     "net": "X8C2FFD649F3569ADA8ED",
+     "face_before": "rear",
+     "distance_before_mm": 11.614,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 11.614
+    },
+    {
+     "sweep": 1,
+     "ref": "DO1503",
+     "owner": "U1516",
+     "net": "X9077FAF9F9336166C62A",
+     "face_before": "rear",
+     "distance_before_mm": 11.523,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 11.523
+    },
+    {
+     "sweep": 1,
+     "ref": "D3416",
+     "owner": "U3404",
+     "net": "X8F80C3D1D581E226E470",
+     "face_before": "rear",
+     "distance_before_mm": 11.115,
+     "step": 4,
+     "partner": "D3411",
+     "partner_before_mm": 7.242,
+     "partner_after_mm": 9.814,
+     "face_after": "rear",
+     "distance_after_mm": 4.502
+    },
+    {
+     "sweep": 1,
+     "ref": "R1513",
+     "owner": "U1504",
+     "net": "XC99C497BBD6371FAA8D1",
+     "face_before": "rear",
+     "distance_before_mm": 11.013,
+     "step": 1,
+     "face_after": "rear",
+     "distance_after_mm": 0.021
+    },
+    {
+     "sweep": 1,
+     "ref": "D3404",
+     "owner": "U3404",
+     "net": "X8931370C409ABA765680",
+     "face_before": "front",
+     "distance_before_mm": 10.016,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 10.016
+    },
+    {
+     "sweep": 2,
+     "ref": "RB2313",
+     "owner": "RB2312",
+     "net": "X597C0EBA2FAEAF7AD95D",
+     "face_before": "rear",
+     "distance_before_mm": 80.068,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 80.068
+    },
+    {
+     "sweep": 2,
+     "ref": "R5172",
+     "owner": "R5171",
+     "net": "X61936EA5722552C3025B",
+     "face_before": "front",
+     "distance_before_mm": 55.735,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 8.515
+    },
+    {
+     "sweep": 2,
+     "ref": "R3415",
+     "owner": "R3414",
+     "net": "X0F7C99D2BDE4560E0201",
+     "face_before": "rear",
+     "distance_before_mm": 55.354,
+     "step": 2,
+     "height_class": "D",
+     "face_after": "front",
+     "distance_after_mm": 6.356
+    },
+    {
+     "sweep": 2,
+     "ref": "RB1507",
+     "owner": "RB1506",
+     "net": "X9B03D494C88CE8ACAE64",
+     "face_before": "rear",
+     "distance_before_mm": 53.166,
+     "step": 4,
+     "partner": "RB1407",
+     "partner_before_mm": 31.841,
+     "partner_after_mm": 3.996,
+     "face_after": "rear",
+     "distance_after_mm": 27.208
+    },
+    {
+     "sweep": 2,
+     "ref": "D3401",
+     "owner": "U3405",
+     "net": "X9B5C0E0EFE939909F1CD",
+     "face_before": "rear",
+     "distance_before_mm": 49.668,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 49.668
+    },
+    {
+     "sweep": 2,
+     "ref": "D3415",
+     "owner": "U3404",
+     "net": "X23FAFC5C7E5E63CBA272",
+     "face_before": "front",
+     "distance_before_mm": 45.655,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 45.655
+    },
+    {
+     "sweep": 2,
+     "ref": "D8131",
+     "owner": "U8116",
+     "net": "XA7CFFFC91B147033CE8B",
+     "face_before": "rear",
+     "distance_before_mm": 42.31,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 42.31
+    },
+    {
+     "sweep": 2,
+     "ref": "RB2311",
+     "owner": "RB2310",
+     "net": "X1E2D787C71050211A69F",
+     "face_before": "front",
+     "distance_before_mm": 39.871,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 4.423
+    },
+    {
+     "sweep": 2,
+     "ref": "RB2309",
+     "owner": "RB2308",
+     "net": "XE006FBED834EB4E62AE4",
+     "face_before": "front",
+     "distance_before_mm": 39.586,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 2.636
+    },
+    {
+     "sweep": 2,
+     "ref": "RB2113",
+     "owner": "RB2112",
+     "net": "XB2B63458790BE2A9077C",
+     "face_before": "rear",
+     "distance_before_mm": 33.245,
+     "step": 4,
+     "partner": "RB1508",
+     "partner_before_mm": 39.794,
+     "partner_after_mm": 16.952,
+     "face_after": "rear",
+     "distance_after_mm": 32.569
+    },
+    {
+     "sweep": 2,
+     "ref": "D2327",
+     "owner": "U2319",
+     "net": "XD9CB3E1E167A043EF4F0",
+     "face_before": "rear",
+     "distance_before_mm": 32.094,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 32.094
+    },
+    {
+     "sweep": 2,
+     "ref": "R226",
+     "owner": "R227",
+     "net": "X4F38A0687A0E176074AC",
+     "face_before": "rear",
+     "distance_before_mm": 32.042,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 32.042
+    },
+    {
+     "sweep": 2,
+     "ref": "D2342",
+     "owner": "U2319",
+     "net": "X2D6FB10A3914DA3A2157",
+     "face_before": "rear",
+     "distance_before_mm": 31.824,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 31.824
+    },
+    {
+     "sweep": 2,
+     "ref": "RB2308",
+     "owner": "U2318",
+     "net": "XE83380BC4D84F072BC95",
+     "face_before": "front",
+     "distance_before_mm": 30.714,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 30.714
+    },
+    {
+     "sweep": 2,
+     "ref": "D8117",
+     "owner": "U8115",
+     "net": "XC1F174E2D66153CF2166",
+     "face_before": "rear",
+     "distance_before_mm": 30.359,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 30.359
+    },
+    {
+     "sweep": 2,
+     "ref": "D2302",
+     "owner": "U2317",
+     "net": "X983B326A7A8AB4D2124C",
+     "face_before": "rear",
+     "distance_before_mm": 29.479,
+     "step": 3,
+     "shoved": {
+      "D2336": 0.125
+     },
+     "face_after": "rear",
+     "distance_after_mm": 8.476
+    },
+    {
+     "sweep": 2,
+     "ref": "D3410",
+     "owner": "U3404",
+     "net": "XB5C1785056B7954CA1C1",
+     "face_before": "rear",
+     "distance_before_mm": 29.19,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 29.19
+    },
+    {
+     "sweep": 2,
+     "ref": "RB2109",
+     "owner": "RB2108",
+     "net": "X96FDC250335867519551",
+     "face_before": "rear",
+     "distance_before_mm": 27.86,
+     "step": 4,
+     "partner": "RB1502",
+     "partner_before_mm": 11.724,
+     "partner_after_mm": 10.9,
+     "face_after": "rear",
+     "distance_after_mm": 11.891
+    },
+    {
+     "sweep": 2,
+     "ref": "RB2310",
+     "owner": "U2318",
+     "net": "X9231A7A2CB5A5CD78220",
+     "face_before": "front",
+     "distance_before_mm": 27.354,
+     "step": 4,
+     "partner": "RB2311",
+     "partner_before_mm": 4.423,
+     "partner_after_mm": 4.423,
+     "face_after": "front",
+     "distance_after_mm": 25.313
+    },
+    {
+     "sweep": 2,
+     "ref": "D2332",
+     "owner": "U2319",
+     "net": "XF532CADFDA5912A2B694",
+     "face_before": "front",
+     "distance_before_mm": 26.418,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 26.418
+    },
+    {
+     "sweep": 2,
+     "ref": "D8127",
+     "owner": "U8116",
+     "net": "XFED44C6BF1304710FDF2",
+     "face_before": "rear",
+     "distance_before_mm": 25.486,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 25.486
+    },
+    {
+     "sweep": 2,
+     "ref": "RB1505",
+     "owner": "RB1504",
+     "net": "X09D9E9CB1AE5BD13BB95",
+     "face_before": "rear",
+     "distance_before_mm": 23.131,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 23.131
+    },
+    {
+     "sweep": 2,
+     "ref": "D3408",
+     "owner": "U3404",
+     "net": "XB5C1785056B7954CA1C1",
+     "face_before": "rear",
+     "distance_before_mm": 23.063,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 23.063
+    },
+    {
+     "sweep": 2,
+     "ref": "D2340",
+     "owner": "U2319",
+     "net": "X2D6FB10A3914DA3A2157",
+     "face_before": "front",
+     "distance_before_mm": 22.82,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 22.82
+    },
+    {
+     "sweep": 2,
+     "ref": "D8133",
+     "owner": "U8116",
+     "net": "X6EDEAD6EC55E02F44CBF",
+     "face_before": "rear",
+     "distance_before_mm": 21.315,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 21.315
+    },
+    {
+     "sweep": 2,
+     "ref": "D2304",
+     "owner": "U2317",
+     "net": "X094ADC29D9B861B328BB",
+     "face_before": "front",
+     "distance_before_mm": 21.021,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 21.021
+    },
+    {
+     "sweep": 2,
+     "ref": "D8129",
+     "owner": "U8116",
+     "net": "XA7CFFFC91B147033CE8B",
+     "face_before": "front",
+     "distance_before_mm": 20.779,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 20.779
+    },
+    {
+     "sweep": 2,
+     "ref": "D2233",
+     "owner": "U2219",
+     "net": "X68F94337449FBEA7DC14",
+     "face_before": "rear",
+     "distance_before_mm": 20.693,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 20.693
+    },
+    {
+     "sweep": 2,
+     "ref": "D2303",
+     "owner": "U2317",
+     "net": "XED7C19D453619667580D",
+     "face_before": "front",
+     "distance_before_mm": 20.116,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 20.116
+    },
+    {
+     "sweep": 2,
+     "ref": "D2325",
+     "owner": "U2319",
+     "net": "XD9CB3E1E167A043EF4F0",
+     "face_before": "rear",
+     "distance_before_mm": 19.864,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 19.864
+    },
+    {
+     "sweep": 2,
+     "ref": "D8217",
+     "owner": "U8215",
+     "net": "X6620194517CA566F11D6",
+     "face_before": "rear",
+     "distance_before_mm": 19.585,
+     "step": 3,
+     "shoved": {
+      "D8215": 0.25
+     },
+     "face_after": "front",
+     "distance_after_mm": 1.541
+    },
+    {
+     "sweep": 2,
+     "ref": "D3302",
+     "owner": "U3305",
+     "net": "X8F3571C6711C7F94A59B",
+     "face_before": "rear",
+     "distance_before_mm": 18.452,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 18.452
+    },
+    {
+     "sweep": 2,
+     "ref": "D8226",
+     "owner": "U8216",
+     "net": "X33F44349EA8F20BA807C",
+     "face_before": "front",
+     "distance_before_mm": 17.107,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 17.107
+    },
+    {
+     "sweep": 2,
+     "ref": "D8225",
+     "owner": "U8216",
+     "net": "X821733059CD017AD30D2",
+     "face_before": "front",
+     "distance_before_mm": 16.617,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 16.617
+    },
+    {
+     "sweep": 2,
+     "ref": "DO1504",
+     "owner": "U1516",
+     "net": "XD74C57AD1B2B09008C4A",
+     "face_before": "rear",
+     "distance_before_mm": 16.422,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 16.422
+    },
+    {
+     "sweep": 2,
+     "ref": "D3402",
+     "owner": "U3405",
+     "net": "X2D4F503F0D111943920C",
+     "face_before": "front",
+     "distance_before_mm": 15.977,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 15.977
+    },
+    {
+     "sweep": 2,
+     "ref": "D2335",
+     "owner": "U2319",
+     "net": "XD78B2CC55BE19119679F",
+     "face_before": "rear",
+     "distance_before_mm": 15.072,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 15.072
+    },
+    {
+     "sweep": 2,
+     "ref": "DO1502",
+     "owner": "U1516",
+     "net": "XF4F6A53C3FBB040721DD",
+     "face_before": "rear",
+     "distance_before_mm": 13.825,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 13.825
+    },
+    {
+     "sweep": 2,
+     "ref": "D8123",
+     "owner": "U8116",
+     "net": "XBA767A152BA4B54298E0",
+     "face_before": "front",
+     "distance_before_mm": 13.503,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 13.503
+    },
+    {
+     "sweep": 2,
+     "ref": "D8235",
+     "owner": "U8216",
+     "net": "X44447A9E8D6B1C50B937",
+     "face_before": "rear",
+     "distance_before_mm": 13.275,
+     "step": 3,
+     "shoved": {
+      "R8275": 0.25
+     },
+     "face_after": "rear",
+     "distance_after_mm": 6.78
+    },
+    {
+     "sweep": 2,
+     "ref": "D8219",
+     "owner": "U8215",
+     "net": "X6620194517CA566F11D6",
+     "face_before": "rear",
+     "distance_before_mm": 12.472,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 12.472
+    },
+    {
+     "sweep": 2,
+     "ref": "R3401",
+     "owner": "U3401",
+     "net": "X8C2FFD649F3569ADA8ED",
+     "face_before": "rear",
+     "distance_before_mm": 11.614,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 11.614
+    },
+    {
+     "sweep": 2,
+     "ref": "DO1503",
+     "owner": "U1516",
+     "net": "X9077FAF9F9336166C62A",
+     "face_before": "rear",
+     "distance_before_mm": 11.523,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 11.523
+    },
+    {
+     "sweep": 2,
+     "ref": "D8236",
+     "owner": "U8216",
+     "net": "XE2AC675F3094421F3C3C",
+     "face_before": "front",
+     "distance_before_mm": 11.155,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 11.155
+    },
+    {
+     "sweep": 2,
+     "ref": "D3404",
+     "owner": "U3404",
+     "net": "X8931370C409ABA765680",
+     "face_before": "front",
+     "distance_before_mm": 10.016,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 10.016
+    }
+   ],
+   "strays_named": [
+    "RB2313 (F3, rear, 80.068 mm to RB2312)",
+    "RB1509 (O5, rear, 50.506 mm to RB1508)",
+    "D3401 (X2, rear, 49.668 mm to U3405)",
+    "D3415 (X2, front, 45.655 mm to U3404)",
+    "D8131 (M5A, rear, 42.31 mm to U8116)",
+    "RB2113 (F1, rear, 32.569 mm to RB2112)",
+    "D2327 (F3, rear, 32.094 mm to U2319)",
+    "R226 (H2, rear, 32.042 mm to R227)",
+    "D2342 (F3, rear, 31.824 mm to U2319)",
+    "RB2308 (F3, front, 30.714 mm to U2318)",
+    "D8117 (M5A, rear, 30.359 mm to U8115)",
+    "D3410 (X2, rear, 29.19 mm to U3404)",
+    "RB1507 (O5, rear, 27.208 mm to RB1506)",
+    "D2332 (F3, front, 26.418 mm to U2319)",
+    "D8127 (M5A, rear, 25.486 mm to U8116)",
+    "RB2310 (F3, front, 25.313 mm to U2318)",
+    "RB1505 (O5, rear, 23.131 mm to RB1504)",
+    "D3408 (X2, rear, 23.063 mm to U3404)",
+    "D2340 (F3, front, 22.82 mm to U2319)",
+    "D8133 (M5A, rear, 21.315 mm to U8116)",
+    "D2304 (F3, front, 21.021 mm to U2317)",
+    "D8129 (M5A, front, 20.779 mm to U8116)",
+    "D2233 (F2, rear, 20.693 mm to U2219)",
+    "D2303 (F3, front, 20.116 mm to U2317)",
+    "D2325 (F3, rear, 19.864 mm to U2319)",
+    "D3302 (X1, rear, 18.452 mm to U3305)",
+    "D8226 (M5B, front, 17.107 mm to U8216)",
+    "RB1508 (O5, rear, 16.952 mm to U1517)",
+    "D8225 (M5B, front, 16.617 mm to U8216)",
+    "DO1504 (O5, rear, 16.422 mm to U1516)",
+    "D3402 (X2, front, 15.977 mm to U3405)",
+    "D2335 (F3, rear, 15.072 mm to U2319)",
+    "DO1502 (O5, rear, 13.825 mm to U1516)",
+    "D8123 (M5A, front, 13.503 mm to U8116)",
+    "D8219 (M5B, rear, 12.472 mm to U8215)",
+    "RB2109 (F1, rear, 11.891 mm to RB2108)",
+    "R3401 (X2, rear, 11.614 mm to U3401)",
+    "DO1503 (O5, rear, 11.523 mm to U1516)",
+    "D8236 (M5B, front, 11.155 mm to U8216)",
+    "RB1502 (O5, rear, 10.9 mm to U1516)",
+    "D3404 (X2, front, 10.016 mm to U3404)"
+   ],
+   "spills_near": 43,
+   "stray_distance_oracle_check_worst_mm": 0.0005,
+   "acceptance": {
+    "strays": {
+     "count": 41,
+     "max_mm": 80.068,
+     "over_40_mm": [
+      "RB2313",
+      "RB1509",
+      "D3401",
+      "D3415",
+      "D8131"
+     ],
+     "pass": false
+    },
+    "placement": {
+     "unplaced": [],
+     "courtyard_overlaps_box_test": [],
+     "courtyard_violations_drc": [],
+     "pad_net_parity_differences": 0,
+     "parity_first": [],
+     "schematic_parity_items_drc": {
+      "today": 0,
+      "candidate": 0
+     },
+     "footprints": {
+      "today": 1081,
+      "candidate": 1081
+     },
+     "pass": true
+    },
+    "fixed_inputs": {
+     "input_hashes_unchanged": true,
+     "fixed_parts_moved": [],
+     "obstacle_hits": [],
+     "pass": true
+    },
+    "links": {
+     "board_links": 10,
+     "failing": [],
+     "pass": true
+    },
+    "M1": {
+     "pairs": 208,
+     "same_face": 204,
+     "M1_by_via": [
+      "U2217/C2247 (0.915 mm)",
+      "U2217/C2248 (0.727 mm)",
+      "U5113/C5142 (0.025 mm)"
+     ],
+     "missed": [
+      "U2219/C2251"
+     ],
+     "limit": 4,
+     "pass": true,
+     "today": {
+      "same_face": 208,
+      "missed": []
+     }
+    },
+    "M2": {
+     "met": 39,
+     "pads": 131,
+     "fraction": 0.2977,
+     "ds277_met": 38,
+     "pass": true
+    },
+    "ratsnest": {
+     "signals_mm": 23492.0,
+     "ds277_mm": 24596.5,
+     "today_mm": 24762.9,
+     "pass": true
+    },
+    "fill": {
+     "per_face": {
+      "rear": 0.5467,
+      "front": 0.3735
+     },
+     "limit": 0.95,
+     "pass": true
+    },
+    "M3": {
+     "met_movable": 13,
+     "counted_movable": 55,
+     "fraction_movable": 0.2364,
+     "today": {
+      "met_movable": 13,
+      "counted_movable": 55,
+      "fraction_movable": 0.2364
+     },
+     "goal": 0.5,
+     "reported": true
+    }
+   },
+   "misses": [
+    "strays"
+   ]
+  },
+  "JR": {
+   "source": "DS-277 round2",
+   "steps": {
+    "1": 19,
+    "2": 12,
+    "3": 2,
+    "4": 8,
+    "5": 20
+   },
+   "moved_parts": [
+    "C4115",
+    "C4272",
+    "C4316",
+    "D4303",
+    "D5221",
+    "D5226",
+    "D7201",
+    "D7202",
+    "D7408",
+    "D7601",
+    "D7603",
+    "D7605",
+    "D8408",
+    "D8409",
+    "D8429",
+    "R4310",
+    "R4313",
+    "R4314",
+    "R4315",
+    "R5210",
+    "R5271",
+    "R5272",
+    "R6124",
+    "R7211",
+    "R7428",
+    "R7510",
+    "R7527",
+    "R7627",
+    "R7628",
+    "R8453",
+    "R8482",
+    "RB4108",
+    "RB4110",
+    "RB4112",
+    "RB4206",
+    "RB4212",
+    "RB4307",
+    "RB4308",
+    "RB4309",
+    "RB4310",
+    "RB4312",
+    "RB4410",
+    "RB4412",
+    "RB4510",
+    "RB4606",
+    "RB4608",
+    "RB4610",
+    "RB4612"
+   ],
+   "log": [
+    {
+     "sweep": 1,
+     "ref": "RB4612",
+     "owner": "RB4611",
+     "net": "XB135FBFA111B60C492D6",
+     "face_before": "front",
+     "distance_before_mm": 89.718,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 0.0
+    },
+    {
+     "sweep": 1,
+     "ref": "RB4310",
+     "owner": "RB4309",
+     "net": "X0EF52E073D58BE26DC24",
+     "face_before": "rear",
+     "distance_before_mm": 71.865,
+     "step": 1,
+     "face_after": "rear",
+     "distance_after_mm": 9.286
+    },
+    {
+     "sweep": 1,
+     "ref": "D7202",
+     "owner": "U7206",
+     "net": "X3926B597179C1BD43BF1",
+     "face_before": "rear",
+     "distance_before_mm": 65.332,
+     "step": 2,
+     "height_class": "C",
+     "face_after": "front",
+     "distance_after_mm": 4.13
+    },
+    {
+     "sweep": 1,
+     "ref": "RB4510",
+     "owner": "RB4509",
+     "net": "XC3BF2DC9FFB1F91A3750",
+     "face_before": "front",
+     "distance_before_mm": 65.285,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 3.104
+    },
+    {
+     "sweep": 1,
+     "ref": "RB4312",
+     "owner": "RB4311",
+     "net": "XA8A91420D85D6774730A",
+     "face_before": "rear",
+     "distance_before_mm": 64.17,
+     "step": 2,
+     "height_class": "D",
+     "face_after": "front",
+     "distance_after_mm": 2.565
+    },
+    {
+     "sweep": 1,
+     "ref": "RB4610",
+     "owner": "RB4609",
+     "net": "XDC7E85A00103FFCA3401",
+     "face_before": "front",
+     "distance_before_mm": 53.383,
+     "step": 4,
+     "partner": "R7627",
+     "partner_before_mm": 40.612,
+     "partner_after_mm": 7.705,
+     "face_after": "front",
+     "distance_after_mm": 26.99
+    },
+    {
+     "sweep": 1,
+     "ref": "RB4112",
+     "owner": "RB4111",
+     "net": "X90D4A5BEB6FE5C4F3453",
+     "face_before": "front",
+     "distance_before_mm": 50.74,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 3.207
+    },
+    {
+     "sweep": 1,
+     "ref": "RB4110",
+     "owner": "RB4109",
+     "net": "X4CCA29BB3C74320BDAB5",
+     "face_before": "front",
+     "distance_before_mm": 49.498,
+     "step": 4,
+     "partner": "RB4307",
+     "partner_before_mm": 31.25,
+     "partner_after_mm": 30.608,
+     "face_after": "front",
+     "distance_after_mm": 28.035
+    },
+    {
+     "sweep": 1,
+     "ref": "D8409",
+     "owner": "U8414",
+     "net": "X134E4973705132A84C3F",
+     "face_before": "rear",
+     "distance_before_mm": 49.394,
+     "step": 2,
+     "height_class": "C",
+     "face_after": "front",
+     "distance_after_mm": 0.042
+    },
+    {
+     "sweep": 1,
+     "ref": "R7428",
+     "owner": "R7427",
+     "net": "X688B4210800B3D5C3DC8",
+     "face_before": "rear",
+     "distance_before_mm": 48.174,
+     "step": 4,
+     "partner": "R7628",
+     "partner_before_mm": 43.288,
+     "partner_after_mm": 18.206,
+     "face_after": "rear",
+     "distance_after_mm": 26.618
+    },
+    {
+     "sweep": 1,
+     "ref": "RB4608",
+     "owner": "RB4607",
+     "net": "X48F2A65C5D6A243AA5A5",
+     "face_before": "rear",
+     "distance_before_mm": 46.482,
+     "step": 1,
+     "face_after": "rear",
+     "distance_after_mm": 2.636
+    },
+    {
+     "sweep": 1,
+     "ref": "R7328",
+     "owner": "R7329",
+     "net": "XAAFC7EABDDD9A637A91C",
+     "face_before": "rear",
+     "distance_before_mm": 46.074,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 46.074
+    },
+    {
+     "sweep": 1,
+     "ref": "RB4412",
+     "owner": "RB4411",
+     "net": "XBCE7461C2C488F4807D2",
+     "face_before": "front",
+     "distance_before_mm": 45.742,
+     "step": 4,
+     "partner": "RB4308",
+     "partner_before_mm": 30.608,
+     "partner_after_mm": 22.353,
+     "face_after": "front",
+     "distance_after_mm": 24.005
+    },
+    {
+     "sweep": 1,
+     "ref": "D8408",
+     "owner": "U8414",
+     "net": "X486E18BBE54A1E7307E0",
+     "face_before": "rear",
+     "distance_before_mm": 43.891,
+     "step": 2,
+     "height_class": "C",
+     "face_after": "front",
+     "distance_after_mm": 5.458
+    },
+    {
+     "sweep": 1,
+     "ref": "RB4108",
+     "owner": "RB4107",
+     "net": "X39D8CF0DDE091FE1EC37",
+     "face_before": "rear",
+     "distance_before_mm": 41.844,
+     "step": 4,
+     "partner": "RB4309",
+     "partner_before_mm": 9.286,
+     "partner_after_mm": 9.587,
+     "face_after": "rear",
+     "distance_after_mm": 33.743
+    },
+    {
+     "sweep": 1,
+     "ref": "R8482",
+     "owner": "R8481",
+     "net": "X0B6F0E83EB1C97AF873C",
+     "face_before": "rear",
+     "distance_before_mm": 41.265,
+     "step": 2,
+     "height_class": "D",
+     "face_after": "front",
+     "distance_after_mm": 0.053
+    },
+    {
+     "sweep": 1,
+     "ref": "D5203",
+     "owner": "U5212",
+     "net": "XC1B28A40D99EA41E0F58",
+     "face_before": "rear",
+     "distance_before_mm": 40.726,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 40.726
+    },
+    {
+     "sweep": 1,
+     "ref": "RB4212",
+     "owner": "RB4211",
+     "net": "X45A4D202C2FD817B42D4",
+     "face_before": "rear",
+     "distance_before_mm": 37.365,
+     "step": 1,
+     "face_after": "rear",
+     "distance_after_mm": 8.478
+    },
+    {
+     "sweep": 1,
+     "ref": "RB4410",
+     "owner": "RB4409",
+     "net": "XB38B2118F07F0FD058DF",
+     "face_before": "front",
+     "distance_before_mm": 35.331,
+     "step": 2,
+     "height_class": "D",
+     "face_after": "rear",
+     "distance_after_mm": 6.288
+    },
+    {
+     "sweep": 1,
+     "ref": "D7401",
+     "owner": "U7406",
+     "net": "XD0EC0FB162FC331E3F8D",
+     "face_before": "rear",
+     "distance_before_mm": 34.094,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 34.094
+    },
+    {
+     "sweep": 1,
+     "ref": "R4310",
+     "owner": "U4303",
+     "net": "X921E5D6D6F789A7D16D7",
+     "face_before": "rear",
+     "distance_before_mm": 31.949,
+     "step": 1,
+     "face_after": "rear",
+     "distance_after_mm": 1.281
+    },
+    {
+     "sweep": 1,
+     "ref": "R5272",
+     "owner": "R5271",
+     "net": "X96D59B926187170471D5",
+     "face_before": "rear",
+     "distance_before_mm": 30.9,
+     "step": 4,
+     "partner": "R6124",
+     "partner_before_mm": 11.828,
+     "partner_after_mm": 4.385,
+     "face_after": "rear",
+     "distance_after_mm": 15.417
+    },
+    {
+     "sweep": 1,
+     "ref": "D5201",
+     "owner": "U5212",
+     "net": "X8E74923CCE2319FBD17C",
+     "face_before": "rear",
+     "distance_before_mm": 30.59,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 30.59
+    },
+    {
+     "sweep": 1,
+     "ref": "RB4408",
+     "owner": "RB4407",
+     "net": "X4C5F39A9DABD52F7FB5F",
+     "face_before": "front",
+     "distance_before_mm": 28.055,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 28.055
+    },
+    {
+     "sweep": 1,
+     "ref": "D8431",
+     "owner": "U8418",
+     "net": "XEEF3D792BA12EE0917D1",
+     "face_before": "rear",
+     "distance_before_mm": 26.281,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 26.281
+    },
+    {
+     "sweep": 1,
+     "ref": "D7601",
+     "owner": "U7606",
+     "net": "XC722B8EFCACB04BD7BB7",
+     "face_before": "front",
+     "distance_before_mm": 26.279,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 0.815
+    },
+    {
+     "sweep": 1,
+     "ref": "D5226",
+     "owner": "U5213",
+     "net": "XF000B7BEC700117F17B0",
+     "face_before": "rear",
+     "distance_before_mm": 23.532,
+     "step": 2,
+     "height_class": "C",
+     "face_after": "front",
+     "distance_after_mm": 2.93
+    },
+    {
+     "sweep": 1,
+     "ref": "R5210",
+     "owner": "U5203",
+     "net": "X42AB31B056A587431435",
+     "face_before": "rear",
+     "distance_before_mm": 23.401,
+     "step": 1,
+     "face_after": "rear",
+     "distance_after_mm": 5.344
+    },
+    {
+     "sweep": 1,
+     "ref": "D7201",
+     "owner": "U7206",
+     "net": "X1A2275C0E74AF26829AC",
+     "face_before": "rear",
+     "distance_before_mm": 20.472,
+     "step": 2,
+     "height_class": "C",
+     "face_after": "front",
+     "distance_after_mm": 9.766
+    },
+    {
+     "sweep": 1,
+     "ref": "RB4606",
+     "owner": "RB4605",
+     "net": "XE712B746D276BEB3F3EE",
+     "face_before": "front",
+     "distance_before_mm": 19.987,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 8.592
+    },
+    {
+     "sweep": 1,
+     "ref": "R4314",
+     "owner": "U4304",
+     "net": "X182E740853DD371730F0",
+     "face_before": "rear",
+     "distance_before_mm": 19.671,
+     "step": 1,
+     "face_after": "rear",
+     "distance_after_mm": 4.55
+    },
+    {
+     "sweep": 1,
+     "ref": "D8433",
+     "owner": "U8418",
+     "net": "XEEF3D792BA12EE0917D1",
+     "face_before": "rear",
+     "distance_before_mm": 19.573,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 19.573
+    },
+    {
+     "sweep": 1,
+     "ref": "R5271",
+     "owner": "U5212",
+     "net": "XE3E6E571CABACACF1B49",
+     "face_before": "rear",
+     "distance_before_mm": 19.373,
+     "step": 1,
+     "face_after": "rear",
+     "distance_after_mm": 9.697
+    },
+    {
+     "sweep": 1,
+     "ref": "D4303",
+     "owner": "U4346",
+     "net": "X0AF4B6DFF9B2FB8891D9",
+     "face_before": "rear",
+     "distance_before_mm": 19.151,
+     "step": 3,
+     "shoved": {
+      "C4272": 0.625,
+      "C4316": 0.125
+     },
+     "face_after": "rear",
+     "distance_after_mm": 8.4
+    },
+    {
+     "sweep": 1,
+     "ref": "R4315",
+     "owner": "U4304",
+     "net": "X157B422EBFCCADE50672",
+     "face_before": "rear",
+     "distance_before_mm": 18.493,
+     "step": 1,
+     "face_after": "rear",
+     "distance_after_mm": 6.984
+    },
+    {
+     "sweep": 1,
+     "ref": "D8429",
+     "owner": "U8418",
+     "net": "X80903D5031278C4090D3",
+     "face_before": "rear",
+     "distance_before_mm": 18.247,
+     "step": 3,
+     "shoved": {
+      "C4115": 0.0,
+      "R8453": 0.125
+     },
+     "face_after": "rear",
+     "distance_after_mm": 5.154
+    },
+    {
+     "sweep": 1,
+     "ref": "D5221",
+     "owner": "U5213",
+     "net": "X2E83B144A00B7355FEC6",
+     "face_before": "rear",
+     "distance_before_mm": 17.829,
+     "step": 2,
+     "height_class": "C",
+     "face_after": "front",
+     "distance_after_mm": 2.454
+    },
+    {
+     "sweep": 1,
+     "ref": "R4313",
+     "owner": "U4304",
+     "net": "X182E740853DD371730F0",
+     "face_before": "rear",
+     "distance_before_mm": 17.305,
+     "step": 1,
+     "face_after": "rear",
+     "distance_after_mm": 9.54
+    },
+    {
+     "sweep": 1,
+     "ref": "D4103",
+     "owner": "U4146",
+     "net": "X48503188C88CC6508BAF",
+     "face_before": "front",
+     "distance_before_mm": 15.924,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 15.924
+    },
+    {
+     "sweep": 1,
+     "ref": "R7528",
+     "owner": "R7529",
+     "net": "X03669719F9215FE96413",
+     "face_before": "front",
+     "distance_before_mm": 15.142,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 15.142
+    },
+    {
+     "sweep": 1,
+     "ref": "D7605",
+     "owner": "U7609",
+     "net": "XECDE54DE992099C3F374",
+     "face_before": "front",
+     "distance_before_mm": 12.031,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 8.911
+    },
+    {
+     "sweep": 1,
+     "ref": "D7408",
+     "owner": "U7409",
+     "net": "X859D7287716EB27AF8CD",
+     "face_before": "rear",
+     "distance_before_mm": 11.454,
+     "step": 2,
+     "height_class": "C",
+     "face_after": "front",
+     "distance_after_mm": 0.047
+    },
+    {
+     "sweep": 1,
+     "ref": "D7603",
+     "owner": "U7609",
+     "net": "XECDE54DE992099C3F374",
+     "face_before": "front",
+     "distance_before_mm": 10.499,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 8.833
+    },
+    {
+     "sweep": 1,
+     "ref": "R7510",
+     "owner": "U7503",
+     "net": "X95F4E76660ADF0255E89",
+     "face_before": "front",
+     "distance_before_mm": 10.383,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 8.88
+    },
+    {
+     "sweep": 1,
+     "ref": "R7211",
+     "owner": "U7203",
+     "net": "XD94F3F2DA99605B7F202",
+     "face_before": "rear",
+     "distance_before_mm": 10.136,
+     "step": 2,
+     "height_class": "C",
+     "face_after": "front",
+     "distance_after_mm": 6.775
+    },
+    {
+     "sweep": 2,
+     "ref": "R7328",
+     "owner": "R7329",
+     "net": "XAAFC7EABDDD9A637A91C",
+     "face_before": "rear",
+     "distance_before_mm": 46.074,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 46.074
+    },
+    {
+     "sweep": 2,
+     "ref": "D5203",
+     "owner": "U5212",
+     "net": "XC1B28A40D99EA41E0F58",
+     "face_before": "rear",
+     "distance_before_mm": 40.726,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 40.726
+    },
+    {
+     "sweep": 2,
+     "ref": "D7401",
+     "owner": "U7406",
+     "net": "XD0EC0FB162FC331E3F8D",
+     "face_before": "rear",
+     "distance_before_mm": 34.094,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 34.094
+    },
+    {
+     "sweep": 2,
+     "ref": "RB4108",
+     "owner": "RB4107",
+     "net": "X39D8CF0DDE091FE1EC37",
+     "face_before": "rear",
+     "distance_before_mm": 33.743,
+     "step": 4,
+     "partner": "RB4206",
+     "partner_before_mm": 31.287,
+     "partner_after_mm": 12.288,
+     "face_after": "rear",
+     "distance_after_mm": 21.039
+    },
+    {
+     "sweep": 2,
+     "ref": "D5201",
+     "owner": "U5212",
+     "net": "X8E74923CCE2319FBD17C",
+     "face_before": "rear",
+     "distance_before_mm": 30.59,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 30.59
+    },
+    {
+     "sweep": 2,
+     "ref": "RB4408",
+     "owner": "RB4407",
+     "net": "X4C5F39A9DABD52F7FB5F",
+     "face_before": "front",
+     "distance_before_mm": 28.055,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 28.055
+    },
+    {
+     "sweep": 2,
+     "ref": "RB4110",
+     "owner": "RB4109",
+     "net": "X4CCA29BB3C74320BDAB5",
+     "face_before": "front",
+     "distance_before_mm": 28.035,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 28.035
+    },
+    {
+     "sweep": 2,
+     "ref": "RB4610",
+     "owner": "RB4609",
+     "net": "XDC7E85A00103FFCA3401",
+     "face_before": "front",
+     "distance_before_mm": 26.99,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 8.25
+    },
+    {
+     "sweep": 2,
+     "ref": "R7428",
+     "owner": "R7427",
+     "net": "X688B4210800B3D5C3DC8",
+     "face_before": "rear",
+     "distance_before_mm": 26.618,
+     "step": 4,
+     "partner": "R7527",
+     "partner_before_mm": 27.901,
+     "partner_after_mm": 13.876,
+     "face_after": "rear",
+     "distance_after_mm": 21.417
+    },
+    {
+     "sweep": 2,
+     "ref": "D8431",
+     "owner": "U8418",
+     "net": "XEEF3D792BA12EE0917D1",
+     "face_before": "rear",
+     "distance_before_mm": 26.281,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 26.281
+    },
+    {
+     "sweep": 2,
+     "ref": "RB4412",
+     "owner": "RB4411",
+     "net": "XBCE7461C2C488F4807D2",
+     "face_before": "front",
+     "distance_before_mm": 24.005,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 24.005
+    },
+    {
+     "sweep": 2,
+     "ref": "RB4307",
+     "owner": "RB4308",
+     "net": "X765B4685DAB37E3818F9",
+     "face_before": "front",
+     "distance_before_mm": 22.353,
+     "step": 1,
+     "face_after": "front",
+     "distance_after_mm": 3.25
+    },
+    {
+     "sweep": 2,
+     "ref": "D8433",
+     "owner": "U8418",
+     "net": "XEEF3D792BA12EE0917D1",
+     "face_before": "rear",
+     "distance_before_mm": 19.573,
+     "step": 5,
+     "face_after": "rear",
+     "distance_after_mm": 19.573
+    },
+    {
+     "sweep": 2,
+     "ref": "D4103",
+     "owner": "U4146",
+     "net": "X48503188C88CC6508BAF",
+     "face_before": "front",
+     "distance_before_mm": 15.924,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 15.924
+    },
+    {
+     "sweep": 2,
+     "ref": "R7528",
+     "owner": "R7529",
+     "net": "X03669719F9215FE96413",
+     "face_before": "front",
+     "distance_before_mm": 15.142,
+     "step": 5,
+     "face_after": "front",
+     "distance_after_mm": 15.142
+    },
+    {
+     "sweep": 2,
+     "ref": "R5272",
+     "owner": "R5271",
+     "net": "X96D59B926187170471D5",
+     "face_before": "rear",
+     "distance_before_mm": 11.725,
+     "step": 2,
+     "height_class": "D",
+     "face_after": "front",
+     "distance_after_mm": 7.165
+    }
+   ],
+   "strays_named": [
+    "R7328 (A03, rear, 46.074 mm to R7329)",
+    "D5203 (W1, rear, 40.726 mm to U5212)",
+    "D7401 (A04, rear, 34.094 mm to U7406)",
+    "D5201 (W1, rear, 30.59 mm to U5212)",
+    "RB4408 (E4, front, 28.055 mm to RB4407)",
+    "RB4110 (E1, front, 28.035 mm to RB4109)",
+    "D8431 (M4B, rear, 26.281 mm to U8418)",
+    "RB4412 (E4, front, 24.005 mm to RB4411)",
+    "R7428 (A04, rear, 21.417 mm to R7427)",
+    "RB4108 (E1, rear, 21.039 mm to RB4107)",
+    "D8433 (M4B, rear, 19.573 mm to U8418)",
+    "D4103 (E1, front, 15.924 mm to U4146)",
+    "R7528 (A05, front, 15.142 mm to R7529)",
+    "R7527 (A05, rear, 13.876 mm to U7506)",
+    "RB4206 (E2, rear, 12.288 mm to RB4205)"
+   ],
+   "spills_near": 32,
+   "stray_distance_oracle_check_worst_mm": 0.0005,
+   "acceptance": {
+    "strays": {
+     "count": 15,
+     "max_mm": 46.074,
+     "over_40_mm": [
+      "R7328",
+      "D5203"
+     ],
+     "pass": false
+    },
+    "placement": {
+     "unplaced": [],
+     "courtyard_overlaps_box_test": [],
+     "courtyard_violations_drc": [],
+     "pad_net_parity_differences": 0,
+     "parity_first": [],
+     "schematic_parity_items_drc": {
+      "today": 0,
+      "candidate": 0
+     },
+     "footprints": {
+      "today": 1027,
+      "candidate": 1027
+     },
+     "pass": true
+    },
+    "fixed_inputs": {
+     "input_hashes_unchanged": true,
+     "fixed_parts_moved": [],
+     "obstacle_hits": [],
+     "pass": true
+    },
+    "links": {
+     "board_links": 7,
+     "failing": [],
+     "pass": true
+    },
+    "M1": {
+     "pairs": 194,
+     "same_face": 189,
+     "M1_by_via": [
+      "U4647/C4675 (0.777 mm)",
+      "U6105/C6117 (0.025 mm)",
+      "U6105/C6118 (0.025 mm)",
+      "U7302/C7309 (0.089 mm)"
+     ],
+     "missed": [
+      "U5203/C5223"
+     ],
+     "limit": 4,
+     "pass": true,
+     "today": {
+      "same_face": 194,
+      "missed": []
+     }
+    },
+    "M2": {
+     "met": 58,
+     "pads": 156,
+     "fraction": 0.3718,
+     "ds277_met": 58,
+     "pass": true
+    },
+    "ratsnest": {
+     "signals_mm": 23549.1,
+     "ds277_mm": 24166.1,
+     "today_mm": 24068.2,
+     "pass": true
+    },
+    "fill": {
+     "per_face": {
+      "rear": 0.7026,
+      "front": 0.5031
+     },
+     "limit": 0.95,
+     "pass": true
+    },
+    "M3": {
+     "met_movable": 5,
+     "counted_movable": 43,
+     "fraction_movable": 0.1163,
+     "today": {
+      "met_movable": 4,
+      "counted_movable": 43,
+      "fraction_movable": 0.093
+     },
+     "goal": 0.5,
+     "reported": true
+    }
+   },
+   "misses": [
+    "strays"
+   ]
+  }
+ },
+ "links_all_62": {
+  "failing": 7,
+  "failing_ids": [
+   "P-K-P-L01.01.02",
+   "P-K-P-L01.02.01",
+   "P-K-P-L03.01",
+   "P-K-P-L08",
+   "JL-P-K-JL-L01",
+   "JL-P-K-P-L01.01.01.01",
+   "JL-P-K-P-L01.01.01.02"
+  ],
+  "non_net_failures": [],
+  "pass": true
+ },
+ "verdict": "miss: a placement on record; the remaining strays return for hand placement",
+ "run_files": [
+  {
+   "path": "JL/acceptance.json",
+   "sha256": "9a5877ddd9b7726371565e4f593589d05ebeb2d56c95f0cd5822cb6c02e0d247"
+  },
+  {
+   "path": "JL/after.json",
+   "sha256": "30a584a3e609e780871fec094f15f31a419a19525381415628d6a4d625452437"
+  },
+  {
+   "path": "JL/applied.json",
+   "sha256": "39531307d85926b59a89225b5c4ce3fcab99113625e4d83266f215f2c33617b6"
+  },
+  {
+   "path": "JL/board/fp-lib-table",
+   "sha256": "c955630d99f031c78365c7c74a94a1d6421d0809ebad419c2b9df12bc814f2b6"
+  },
+  {
+   "path": "JL/board/osc-jack-left.kicad_dru",
+   "sha256": "4f8f95210209c4024c0bde764a6758293e2d294565d9a2d2b6e62ec09910073d"
+  },
+  {
+   "path": "JL/board/osc-jack-left.kicad_pcb",
+   "sha256": "d8eccbae0a2008626ebebd1d1f86b60c7a72e02884a387746ba310f11e2109cc"
+  },
+  {
+   "path": "JL/board/osc-jack-left.kicad_prl",
+   "sha256": "2b764fbab388d14b9540b59f9b4e08a288a0232c673df5835f0362ab232c5526"
+  },
+  {
+   "path": "JL/board/osc-jack-left.kicad_pro",
+   "sha256": "dc632022614d7d985ca97b60ad2546cbc6ddc908c303834ab60abe675191b20b"
+  },
+  {
+   "path": "JL/board/osc-jack-left.kicad_sch",
+   "sha256": "2f6607daf2167115f00d97a6fbe353d3290ec2c367f12dab754fdc81b51a4218"
+  },
+  {
+   "path": "JL/board/sheets/board_interfaces_JL-p2.kicad_sch",
+   "sha256": "57f7f5d66141cd04da4bf2ac44aef912c50e43845775d0342b58d7b3afb6e570"
+  },
+  {
+   "path": "JL/board/sheets/board_interfaces_JL-p3.kicad_sch",
+   "sha256": "00219bdd224132dc88543912eecfa335b6dc7924e6c78d9bf914ae6693a649da"
+  },
+  {
+   "path": "JL/board/sheets/board_interfaces_JL.kicad_sch",
+   "sha256": "d2740dc605785474a7da79c72730e514ca1771110725da569297a5dd4d5c9170"
+  },
+  {
+   "path": "JL/board/sheets/board_power_flags_JL.kicad_sch",
+   "sha256": "757b96c7f0503e4af7d99519bb53652c7a9565ce6fcc7ba77961f301d6012959"
+  },
+  {
+   "path": "JL/board/sheets/filter_F1_JL.kicad_sch",
+   "sha256": "4dde62da2be9ada8b0b9256466ad333258219fa73114b8fc2b284ddc77561ddb"
+  },
+  {
+   "path": "JL/board/sheets/filter_F2_JL.kicad_sch",
+   "sha256": "d4c766f7cd722ef43ece55258308b806341e3de2b566d98da7b93d89c7a8c31c"
+  },
+  {
+   "path": "JL/board/sheets/filter_F3_JL.kicad_sch",
+   "sha256": "ec9b62648e15727d43add95e1878b565ec8a7e8a48df6d189dbfaf1304e7d30d"
+  },
+  {
+   "path": "JL/board/sheets/manual_ab_X1_JL.kicad_sch",
+   "sha256": "4a15b06f1049a4e155c087f9ab7b57511cc37d4269ad2e4d80f2fbb4eb49c11a"
+  },
+  {
+   "path": "JL/board/sheets/manual_ab_X2_JL.kicad_sch",
+   "sha256": "a7747db7983eda14ae9b8fdadf12281d55ddb205c7d3b2c269d50827b484996d"
+  },
+  {
+   "path": "JL/board/sheets/mix5_M5A_JL.kicad_sch",
+   "sha256": "c08bf655270bec0bbd3096dbc6054e39bc09c5301b3f3b07e74c1546356708b9"
+  },
+  {
+   "path": "JL/board/sheets/mix5_M5B_JL.kicad_sch",
+   "sha256": "8a86b389cd5bd6d438c6658deaf5d39eda85518468dcc69bb10ca4b996984e62"
+  },
+  {
+   "path": "JL/board/sheets/mult_B1_JL.kicad_sch",
+   "sha256": "ba8b666007bcbc6252c005b06d39f426030aac17d2224b3a8ef39decec60bf08"
+  },
+  {
+   "path": "JL/board/sheets/mult_B2_JL.kicad_sch",
+   "sha256": "f5d8f182eb07f6608f498a1e94aea46d0dc78f75e512133d720d1fbca48b22b3"
+  },
+  {
+   "path": "JL/board/sheets/oscillator_O1_JL.kicad_sch",
+   "sha256": "064cf257bd95926b8c6d13ae08a5cb036d4f6aee54987659edee57bc8302fd28"
+  },
+  {
+   "path": "JL/board/sheets/oscillator_O2_JL.kicad_sch",
+   "sha256": "18069a05d535ab5fd4bd08be933b7bce5fb4e1334ba0487b2a46395aebcf72a9"
+  },
+  {
+   "path": "JL/board/sheets/oscillator_O3_JL.kicad_sch",
+   "sha256": "3b9eca36d65ed4fad78f69e77c7c1c39b4f595ba8fe996aac12281c22f9861c3"
+  },
+  {
+   "path": "JL/board/sheets/oscillator_O4_JL.kicad_sch",
+   "sha256": "94e3f34230ffc7c4eee54ed303947873747d6b98a6d0e0c9c790c941eef725a6"
+  },
+  {
+   "path": "JL/board/sheets/oscillator_O5_JL.kicad_sch",
+   "sha256": "d21af351e75bdd1a6d5067b6e823991340df656e57fc313a6a42a856539ba014"
+  },
+  {
+   "path": "JL/board/sheets/sample_hold_H1_JL.kicad_sch",
+   "sha256": "e290d9c6ea668087d1b64a811b760560fc1ae56019f681c45c0c08587b5f752c"
+  },
+  {
+   "path": "JL/board/sheets/sample_hold_H2_JL.kicad_sch",
+   "sha256": "e80e6111c420ff37687face25bc7a6df111f106556a1b9a198d46a3238774381"
+  },
+  {
+   "path": "JL/board/sheets/wavefolder_W2_JL.kicad_sch",
+   "sha256": "8ba50fad7f12ccacd87cbcaecebce3be492ba48314aa3441588c93859a1a4a12"
+  },
+  {
+   "path": "JL/board/sym-lib-table",
+   "sha256": "4d9629821ec9ba98113422333cf0734f57985eafd0c48d851d16d58696838324"
+  },
+  {
+   "path": "JL/drc-after-summary.json",
+   "sha256": "d07dc9fae87a881cf287e45456cf290c314f1de16037cb8d0b22b5ca7446f366"
+  },
+  {
+   "path": "JL/front.pdf",
+   "sha256": "32eb283f947788fede6dc84f83590a1ba4cc84abb61f6f9f5c44927c65cc6f11"
+  },
+  {
+   "path": "JL/front.png",
+   "sha256": "4d0224752f25f9229b664e949142bec7cdf161b4d648aaebbdf7fac869e25958"
+  },
+  {
+   "path": "JL/link-check.json",
+   "sha256": "aaad1e131e76fdd5fc8bccd90da5c248f6a272b26e743899b5d79e1684504a20"
+  },
+  {
+   "path": "JL/link-check.log",
+   "sha256": "fbdd26b0d16ea4f86d747bee83e70aa991245d52b3d6960b93a6a5128d5f6603"
+  },
+  {
+   "path": "JL/rear.pdf",
+   "sha256": "1e810ab85169906516793d9bc4cff73e5321b30e17cf2c367542d48a9c4cdcef"
+  },
+  {
+   "path": "JL/rear.png",
+   "sha256": "aefa3bf7f0537d2fb66076ab23d7285fcdb0d2481653fb86fcc68e8dd28bfaec"
+  },
+  {
+   "path": "JL/repair/placement.json",
+   "sha256": "036251a2b0b4e29e0bc834fd6a738b4555c8ee18d46898f2e51073e5e3b86b04"
+  },
+  {
+   "path": "JL/repair/poses.json",
+   "sha256": "8bf0b4882a701c91e770302f4770441e13f301a40b269f57c27e7667864f8217"
+  },
+  {
+   "path": "JL/repair/repair.json",
+   "sha256": "287b7080312631cd747b54a7ebd00074d1bde53fcb0e31002482db61bc581a11"
+  },
+  {
+   "path": "JL/repair.log",
+   "sha256": "da2fb58c0d2c4d426a6a1bfdf90edcf629764a1a28093d0a21726379c5b791a4"
+  },
+  {
+   "path": "JR/acceptance.json",
+   "sha256": "7722fbbc860165c10677fd656ec8c61b6be0925f373eff3c452a2201a2465b9d"
+  },
+  {
+   "path": "JR/after.json",
+   "sha256": "7235adac15691e978e584c778ad3c965d6dc7be8aa46527089a487a41caff07b"
+  },
+  {
+   "path": "JR/applied.json",
+   "sha256": "74c4fa7f62736ec7bd2b544670419b5c0a94973bdeee15f7b115628096bc1c14"
+  },
+  {
+   "path": "JR/board/fp-lib-table",
+   "sha256": "c955630d99f031c78365c7c74a94a1d6421d0809ebad419c2b9df12bc814f2b6"
+  },
+  {
+   "path": "JR/board/osc-jack-right.kicad_dru",
+   "sha256": "f1ae5a9b8f9f11006ae1a7c7f69921a992f104010e181018ae6d9368c0f1836b"
+  },
+  {
+   "path": "JR/board/osc-jack-right.kicad_pcb",
+   "sha256": "da8c4122c418379fc294f684c7a02a92e8480621e8017e33eeb65dfa1a7c4c92"
+  },
+  {
+   "path": "JR/board/osc-jack-right.kicad_prl",
+   "sha256": "9f518de0c0275824c6ab8869174969f36d1c4a38ca5deeb9f58244634dd875c7"
+  },
+  {
+   "path": "JR/board/osc-jack-right.kicad_pro",
+   "sha256": "791c33499a051c67c0a8f64f02bcf24af19ac5e1678f96d7619cd2f59fc86b87"
+  },
+  {
+   "path": "JR/board/osc-jack-right.kicad_sch",
+   "sha256": "eb5d78b8783d9479d47596a4c5534df4f5c2a20ee388590e14b31a2134f83c73"
+  },
+  {
+   "path": "JR/board/sheets/board_interfaces_JR-p2.kicad_sch",
+   "sha256": "4df80c4d3eca61035902d52a7d5b947c23f60af6d00009691c272d775dc10926"
+  },
+  {
+   "path": "JR/board/sheets/board_interfaces_JR-p3.kicad_sch",
+   "sha256": "0c0abde0555aee501d179a876bd0bfe1100bb0f0f433c9ec6fb0a0b8c7109b52"
+  },
+  {
+   "path": "JR/board/sheets/board_interfaces_JR.kicad_sch",
+   "sha256": "415580b4a8f2e78e2e67ccd5cd84862b9e42e92ead35c6fe62cc068949c042d5"
+  },
+  {
+   "path": "JR/board/sheets/board_power_flags_JR.kicad_sch",
+   "sha256": "59f940d8736ccc9942b9691ef410aa20b47ae49d516967ddfe2876a5dc7be0f3"
+  },
+  {
+   "path": "JR/board/sheets/envelope_E1_JR.kicad_sch",
+   "sha256": "2c9ed03b6386d7e5d27a123ff06d1d2f5fe9a7586175ebeebf5ae1729a1fd78e"
+  },
+  {
+   "path": "JR/board/sheets/envelope_E2_JR.kicad_sch",
+   "sha256": "0273739e42551bbcd71219e051bf9f5b604699dea020522f47a66c2e6add6db5"
+  },
+  {
+   "path": "JR/board/sheets/envelope_E3_JR.kicad_sch",
+   "sha256": "497b1eacc0ce90cee4ec8f0fa2872ddfa32631b0076d21262a23b6e9792cf270"
+  },
+  {
+   "path": "JR/board/sheets/envelope_E4_JR.kicad_sch",
+   "sha256": "0dafae249986759a6211b172b745c08a792a47a4a42250a5979544ab6b256591"
+  },
+  {
+   "path": "JR/board/sheets/envelope_E5_JR.kicad_sch",
+   "sha256": "7e2d3532b64648ddd70cf1f41eb78a751a87793c5eb46879d8935af1611a7d24"
+  },
+  {
+   "path": "JR/board/sheets/envelope_E6_JR.kicad_sch",
+   "sha256": "2dd34b95237e45fb076e84e2fd44329a09d56e07666c6b96b423cf73d67e786d"
+  },
+  {
+   "path": "JR/board/sheets/mix4_vca_M4A_JR.kicad_sch",
+   "sha256": "f78515eacb8cf81eb8abd3fe06bdb4e8ffe0fb8dcb2c65b333f22a9eaa0eb403"
+  },
+  {
+   "path": "JR/board/sheets/mix4_vca_M4B_JR.kicad_sch",
+   "sha256": "5c87ecc79125b48e776d70c530f4e2857496b16271b38f20f81abe9e6d4cdaff"
+  },
+  {
+   "path": "JR/board/sheets/noise_N1_JR.kicad_sch",
+   "sha256": "569a2021920f8a210923934ac2db7616042818630aec8fb549ff7e5ebf8e63ca"
+  },
+  {
+   "path": "JR/board/sheets/offset_A01_JR.kicad_sch",
+   "sha256": "f8c8b8d7f6867546716e48c580e1a65ae17d7c7306168685f36f1ea83e908f1b"
+  },
+  {
+   "path": "JR/board/sheets/offset_A02_JR.kicad_sch",
+   "sha256": "82b7048a7465e69558127353813d8b6018762a58585db5d9a2faa5af5e2384fc"
+  },
+  {
+   "path": "JR/board/sheets/offset_A03_JR.kicad_sch",
+   "sha256": "359693c41adedf814eab2f853a1fc82d28cdbade221ff517c5476df70d9b034f"
+  },
+  {
+   "path": "JR/board/sheets/offset_A04_JR.kicad_sch",
+   "sha256": "220315e8d53cff864ddf413d0a11550d9de474c7b94bd8d7a00a4b3c493ff7fc"
+  },
+  {
+   "path": "JR/board/sheets/offset_A05_JR.kicad_sch",
+   "sha256": "7981b1861b364021fa85859b7150dcbcdfe1c75b99db3ef3ab9c9210e6d51448"
+  },
+  {
+   "path": "JR/board/sheets/offset_A06_JR.kicad_sch",
+   "sha256": "85cb985c71a1a457f93b25c0005df0dc16265c2bd3603ca154ea86e544b5ef0d"
+  },
+  {
+   "path": "JR/board/sheets/wavefolder_W1_JR.kicad_sch",
+   "sha256": "c57192ff9b9570de8c81dfe49aae8268c4c207bb63fa1f83ad697a438fae604a"
+  },
+  {
+   "path": "JR/board/sym-lib-table",
+   "sha256": "4d9629821ec9ba98113422333cf0734f57985eafd0c48d851d16d58696838324"
+  },
+  {
+   "path": "JR/drc-after-summary.json",
+   "sha256": "0ebcafe94d9d62ec997784f65cd2ad1345b26d67933de561e333d0a0d06a7fc1"
+  },
+  {
+   "path": "JR/front.pdf",
+   "sha256": "a9042d4f3df0aec3568172c8b092501e3761c13f29fd213e5fffc6c9c3945589"
+  },
+  {
+   "path": "JR/front.png",
+   "sha256": "d50bc428f725689ff2afeb6a803f2bfcb7e2767550abd0089b3d8ac3114424e7"
+  },
+  {
+   "path": "JR/link-check.json",
+   "sha256": "e709cd6a4abb1f1583544c2be54cc5753c83b4408a8c1d3c61dad7346c0a91ca"
+  },
+  {
+   "path": "JR/link-check.log",
+   "sha256": "87117e1c3a15a01759419366bf6c7b63828e8dde76b3de401c6edd5688f3115b"
+  },
+  {
+   "path": "JR/rear.pdf",
+   "sha256": "ee755314fa6c2d92cc52d9801e8b5180ad405d0b6c6feb39ec1db19a2291909c"
+  },
+  {
+   "path": "JR/rear.png",
+   "sha256": "3a316d3c12ca6d0f55236d294c7c38a196008260c50068b0bd8e6a82e1d7b91e"
+  },
+  {
+   "path": "JR/repair/placement.json",
+   "sha256": "4600e1bb9b4795b210e961a5f4b4c58de95feb0063e3fec9986969a296a0e2fe"
+  },
+  {
+   "path": "JR/repair/poses.json",
+   "sha256": "d98b5ca5aefc6a81288b72d1fcdf573858ae6cdd68efea615e8df544b65765b8"
+  },
+  {
+   "path": "JR/repair/repair.json",
+   "sha256": "b7d3eac26611e21ae6fdff42e2a68c88e2523a5d34b1ec9fc9a56b2fefc39efd"
+  },
+  {
+   "path": "JR/repair.log",
+   "sha256": "ac50716d6ecaded8fb932518e9d9de15fc5ee04f8bfa9bccb9ffb067be6881b7"
+  },
+  {
+   "path": "fixed-inputs.sha256",
+   "sha256": "ff0ddea069f59415d0f6751866a855829ccd43c58241d11376e883db6fa856d5"
+  },
+  {
+   "path": "inputs-after.json",
+   "sha256": "b96b5c861a2460c78cb80c63131214885a9a8079b6cf046ffbe36db4abf01815"
+  },
+  {
+   "path": "inputs.json",
+   "sha256": "b96b5c861a2460c78cb80c63131214885a9a8079b6cf046ffbe36db4abf01815"
+  },
+  {
+   "path": "link-check-all.json",
+   "sha256": "66d50de4b0c4a4e023c1f6bb0426329b9291d557eef9bcd3a24010cae282cb68"
+  },
+  {
+   "path": "link-check-all.log",
+   "sha256": "095d654a5313770a0820cc1d9ae6f565c3fd816fa8afe1a03c124461ef34f2ab"
+  }
+ ]
+}
