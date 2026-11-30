@@ -2,7 +2,7 @@
 
 `doc/public/assets/osc-hole-field/instrument-3d.html` is a self-contained, offline 3D preview of the OSC instrument: the panel and all ten native board drafts at their true depths. It is a **dated snapshot**: its banner shows the extraction date and the source commit, and it does not follow later board changes until it is rebuilt (see Reproduce). It is the only committed copy of the page. It makes no network request; Three.js r180 and OrbitControls are inlined from `../workbench/vendor/` (MIT, `THREE-LICENSE.txt`).
 
-**Status.** Every board is an unvalidated draft. Routing is incomplete on K, JL and JR. Component body heights are illustrative display values. This is **not a native KiCad render: KiCad render NOT RUN**, because the pinned KiCad 10.0.6 oracle needs Docker, which is unavailable in the cloud container where this preview was built. Nothing in the page is fit, clearance, electrical or manufacturing evidence. No board, grid, partition, schematic, symbol or footprint file is written by these scripts.
+**Status.** Every board is an unvalidated draft. Routing is incomplete on K, JL and JR. Component body heights are illustrative display values. This is **not a native KiCad render**: the viewer draws boards parsed from the `.kicad_pcb` text. Native KiCad 10.0.6 renders of the K candidate are kept with the study pictures (`scripts/stack/studies/mc04_k_replace/pictures/`). Nothing in the page is fit, clearance, electrical or manufacturing evidence. No board, grid, partition, schematic, symbol or footprint file is written by these scripts.
 
 ## Sources
 

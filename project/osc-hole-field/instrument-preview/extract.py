@@ -607,8 +607,8 @@ def extract(base_commit: str | None):
                    if configuration.get('board_files', {}).get('osc-core', {}).get('copper') is False else 'Routing incomplete on K, JL and JR. ')
                    + ('Flat links are drawn from the link study record and PD20 as simplified outlines and part boxes at an assumed depth. '
                       if links or pd20 else '')
-                   + 'Component heights are illustrative display values. Not a native KiCad render: KiCad render NOT RUN because the pinned oracle needs Docker, '
-                   'which is unavailable in this cloud container. Nothing here is fit, clearance, electrical or '
+                   + 'Component heights are illustrative display values. Not a native KiCad render: this viewer draws boards parsed from the '
+                   '.kicad_pcb text; native KiCad renders of the K candidate are in the study pictures. Nothing here is fit, clearance, electrical or '
                    'manufacturing evidence.'),
         'base_commit': base_commit or git('rev-parse', '--short=10', 'HEAD'),
         'extracted_utc': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d'),
