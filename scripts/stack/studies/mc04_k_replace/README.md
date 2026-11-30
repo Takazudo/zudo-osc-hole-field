@@ -343,3 +343,12 @@ are unchanged.
 - **Not run:** routing, ERC, physical fit and JL re-placement.
 - **Record drift:** `pd20-rotate-study.json` (DS-250) no longer passes `--check`. `link-check-run2c-ds249.json` was
   regenerated after it, so its hash and the L05/L07 tail-zone rows differ. The record was left as committed.
+- **3D preview** (`project/osc-hole-field/instrument-preview`, configuration `k-run2e-links-a20a2b23`):
+  - It shows the run 2e K candidate and the run 2e link re-sites.
+  - PD20 is turned, at y 6.5 to 116.5, and seen from its component face. P r3 sits in front of B20.
+  - J6 and J7 are at their DS-252 positions, and J6 is marked pending.
+  - The panel is drawn from y 8 to 298 and the case wall at y 6, both by configuration overrides only. `extract.py`
+    reads `panel_override`, `enclosure_override` and the PD20 `b20_map` and `overrides`, and the run 2c snapshot is
+    unchanged without them.
+  - Two `test_extract.py` checks fail on JL/JR hash records, as they did before this change. The records name the
+    metadata-only successor boards from 096a57fe, which are not checked out here.

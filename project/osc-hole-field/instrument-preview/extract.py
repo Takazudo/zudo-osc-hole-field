@@ -349,12 +349,14 @@ def links_view(gate, resite, gate_path, resite_path, planes):
 
 def pd20_view(spec):
     """B20 and P r3 from zudo-pd at the pinned commit (git show, read-only), as outline plus part boxes in the panel
-    frame. B20 is seen from its back: panel x = x + 1, panel y = 93 - y. P mates face to face: P(x, y) -> B20(y - 0.5,
-    x + 12)."""
+    frame. P mates face to face: P(x, y) -> B20(y - 0.5, x + 12). Run 2 (default): B20 seen from its back, panel
+    x = x + 1, panel y = 93 - y. A configuration may give ``b20_map`` (panel x = a x + b y + c for each axis), the side
+    facing the panel (``b20_component_face``: front or rear), and per-reference ``overrides`` drawn in place of the
+    pinned position (a study position, flagged on the part)."""
     import tempfile
     repo = (ROOT / spec['repo']).resolve()
     out, ext = [], {}
-    b20_back = spec['b20_back_face_z_mm']
+    b20_back = spec.get('b20_back_face_z_mm')
     for bd in spec['boards']:
         raw = subprocess.run(['git', '-C', str(repo), 'show', f"{spec['commit']}:{bd['path']}"], capture_output=True, check=True).stdout
         ext[f"zudo-pd@{spec['commit'][:12]}:{bd['path']}"] = {'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw)}
@@ -366,15 +368,25 @@ def pd20_view(spec):
         else:
             to_b20 = lambda x, y: (y - 0.5, x + 12)  # noqa: E731
 
+        mx, my = spec.get('b20_map', {'x': [1, 0, 1.0], 'y': [0, -1, 93.0]}).values()
+
         def T(x, y):
             u, v = to_b20(x, y)
-            return (u + 1.0, 93.0 - v)
+            return (mx[0] * u + mx[1] * v + mx[2], my[0] * u + my[1] * v + my[2])
+        front = spec.get('b20_component_face', 'rear') == 'front'
+        over = spec.get('overrides', {}) if bd['key'] == 'B20' else {}
         loops = sorted(outline_loops(b.edges), key=lambda l: -abs(polygon_area(l)))
         outline = [[r2(c) for c in T(x, y)] for x, y in loops[0]]
         t = b.thickness
         if bd['key'] == 'B20':
             b20_back_thickness = t
-        if bd['key'] == 'B20':
+        if front and bd['key'] == 'B20':
+            face_z = spec['b20_front_face_z_mm']   # its component face faces the panel
+            flip = False
+        elif front:
+            face_z = spec['p_back_face_z_mm']      # P's back faces the panel, its F side faces B20 (the rear)
+            flip = True
+        elif bd['key'] == 'B20':
             face_z = b20_back          # its back faces the panel
             flip = True                # its F side faces the rear
         else:
@@ -386,23 +398,28 @@ def pd20_view(spec):
             box = fp.court or fp.fab or fp.padbox
             if not box:
                 continue
-            pts = [T(fp.x + rot(cx, cy, fp.rot)[0], fp.y + rot(cx, cy, fp.rot)[1]) for cx, cy in
+            o = over.get(ref)
+            fx, fy, fr = (o['x'], o['y'], o['rot']) if o else (fp.x, fp.y, fp.rot)
+            pts = [T(fx + rot(cx, cy, fr)[0], fy + rot(cx, cy, fr)[1]) for cx, cy in
                    ((box[0], box[1]), (box[2], box[1]), (box[2], box[3]), (box[0], box[3]))]
             xs = [p_[0] for p_ in pts]; ys = [p_[1] for p_ in pts]
             side = 0 if fp.side == 'F.Cu' else 1
             if flip:
                 side = 1 - side
-            cxp, cyp = T(fp.x, fp.y)
+            cxp, cyp = T(fx, fy)
             parts.append([ref, fp.props.get('Value', ''), fp.props.get('MPN', ''), fp.props.get('Manufacturer', ''),
                           fp.lib.split(':')[-1], r2(cxp), r2(cyp), 0, r2((min(xs) + max(xs)) / 2), r2((min(ys) + max(ys)) / 2),
-                          r2(max(xs) - min(xs)), r2(max(ys) - min(ys)), side, family(fp.lib, ref), bd['key'], '', 'courtyard bbox', 0])
+                          r2(max(xs) - min(xs)), r2(max(ys) - min(ys)), side, family(fp.lib, ref), bd['key'], '',
+                          f"courtyard bbox at a study position: {o['note']}" if o else 'courtyard bbox', 0])
         xs = [p_[0] for p_ in outline]; ys = [p_[1] for p_ in outline]
         out.append({'key': bd['key'], 'title': bd['title'], 'source': f"zudo-pd {spec['commit']} {bd['path']}",
                     'face_z_mm': r2(face_z), 'thickness_mm': t, 'outline': outline,
                     'bbox': [r2(min(xs)), r2(min(ys)), r2(max(xs)), r2(max(ys))], 'size_mm': [r2(max(xs) - min(xs)), r2(max(ys) - min(ys))],
                     'parts': parts, 'footprints': len(b.footprints)})
     return {'status': spec['status'], 'commit': spec['commit'], 'transform': spec['transform'], 'depth': spec['depth_note'],
-            'cooler': spec['cooler'], 'boards': out}, ext
+            'cooler': spec['cooler'], 'boards': out, 'b20_outline_panel': spec.get('b20_outline_panel'),
+            'overrides': {r: o['note'] for r, o in spec.get('overrides', {}).items()},
+            'b20_component_face': spec.get('b20_component_face', 'rear')}, ext
 
 
 def extract(base_commit: str | None):
@@ -625,11 +642,14 @@ def extract(base_commit: str | None):
         'panel': {'file': PANEL_PCB, 'sha256': inputs[PANEL_PCB]['sha256'], 'kicad_to_panel_offset_mm': [pdx, pdy],
                   'footprints': len(panel.footprints), 'features': panel_feats,
                   'width_mm': partition['panel']['width_mm'], 'height_mm': partition['panel']['height_mm'],
+                  'y_range_mm': configuration.get('panel_override', {}).get('y_range_mm', [0, partition['panel']['height_mm']]),
+                  'override': configuration.get('panel_override', {}).get('note'),
                   'thickness_mm': partition['panel']['thickness_mm'], 'corner_radius_mm': partition['panel'].get('corner_radius_mm', 0),
                   'adoption': readiness['panel'].get('adoption', '')},
         'lock': [{k: p.get(k) for k in ('uid', 'ref', 'kind', 'block', 'key', 'label', 'x_mm', 'y_mm', 'rot_deg', 'hole_d_mm', 'led_type', 'component')}
                  for p in lock['placements']],
-        'enclosure': stack_enclosure(partition['enclosure'], stack) if stack else partition['enclosure'],
+        'enclosure': {**(stack_enclosure(partition['enclosure'], stack) if stack else partition['enclosure']),
+                      **configuration.get('enclosure_override', {})},
         'stack': stack_view(stack, configuration['stack_geometry'], hidden_refs, bool(links)) if stack else None,
         'links': links,
         'pd20': pd20,

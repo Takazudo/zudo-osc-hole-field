@@ -134,11 +134,18 @@ class LinksAndPd20(unittest.TestCase):
             self.skipTest('configuration without PD20')
         cut = json.loads((ROOT / VIEW['links']['resite_file']).read_text())['cut_out']
         b20 = next(b for b in VIEW['pd20']['boards'] if b['key'] == 'B20')
-        self.assertEqual(b20['size_mm'], [110.0, 95.0])
+        declared = VIEW['pd20'].get('b20_outline_panel')
+        if declared:
+            # the configuration states where B20 sits (it may stand above K's top edge, inside the case wall)
+            self.assertEqual(b20['bbox'], declared)
+            self.assertEqual(sorted(b20['size_mm']), [95.0, 110.0])
+        else:
+            self.assertEqual(b20['size_mm'], [110.0, 95.0])
+        enc = VIEW['enclosure']['internal_xy_mm']
         for b in VIEW['pd20']['boards']:
             with self.subTest(board=b['key']):
                 x0, y0, x1, y1 = b['bbox']
-                self.assertTrue(x0 >= 0.5 and y0 >= cut[1] and x1 <= cut[2] and y1 <= cut[3])
+                self.assertTrue(x0 >= 0.5 and y0 >= (enc[1] if declared else cut[1]) and x1 <= cut[2] and y1 <= cut[3])
                 self.assertEqual(len(b['parts']), b['footprints'])
         self.assertIn('not drawn', VIEW['pd20']['cooler'])
 
@@ -148,6 +155,14 @@ class PanelFrame(unittest.TestCase):
         self.assertEqual(len(LOCK), 438)
         self.assertEqual(len(VIEW['lock']), 438)
         self.assertEqual(len({q['uid'] for q in VIEW['lock']}), 438)
+
+    def test_panel_outline_range_holds_every_locked_centre(self):
+        y0, y1 = VIEW['panel'].get('y_range_mm', [0, VIEW['panel']['height_mm']])
+        self.assertTrue(0 <= y0 < y1 <= VIEW['panel']['height_mm'])
+        if y0:
+            self.assertIn('study-local', VIEW['panel']['override'])
+        for q in VIEW['lock']:
+            self.assertTrue(y0 < q['y_mm'] < y1, q['uid'])
 
     def test_panel_board_features_coincide_with_lock(self):
         feats = VIEW['panel']['features']
