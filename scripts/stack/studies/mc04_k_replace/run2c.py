@@ -163,11 +163,12 @@ def main(outdir):
     moves = []
     # run 2d (KR_RUN2D, DS-250): the same hand layout with the four bands that border the cut-out re-cut to it
     base_layout = json.loads((HERE / ('area-plan-run2d-layout.json' if os.environ.get('KR_RUN2D') else 'area-plan-run2-layout.json')).read_text())
-    # probes only (off by default, not part of the run 2c method): KR_PROBE_LAYOUT replaces the hand layout file and
-    # KR_PROBE_MOVES fixes the whole-function face moves instead of choosing them
-    if os.environ.get('KR_PROBE_LAYOUT'):
-        base_layout = json.loads(Path(os.environ['KR_PROBE_LAYOUT']).read_text())
-        log['probe_layout'] = os.environ['KR_PROBE_LAYOUT']
+    # run 2d records: KR_RUN2D_LAYOUT names another run 2d hand layout in this folder (the third pass,
+    # area-plan-run2d-third-layout.json); unset, the candidate layout is read
+    if os.environ.get('KR_RUN2D') and os.environ.get('KR_RUN2D_LAYOUT'):
+        base_layout = json.loads((HERE / os.environ['KR_RUN2D_LAYOUT']).read_text())
+    # DS-254: a hand layout may record the whole-function face moves as a hand decision ('hand_face_moves'), like the
+    # hand placements U6101 and U219; the automatic rule below is then not run
 
     def fill_of(mv, tag):
         """Usable fill per face as in the run 2b STOP: need with bands plus 5 % over the usable free area of the
@@ -188,11 +189,12 @@ def main(outdir):
     log['fill_before_moves'] = {f: round(nb[f] / uf[f], 4) for f in 'FB'}
     # (3) whole functions to the front until the rear is at or below 0.95: each step tries every rear function and takes the
     # move that lowers the higher of the two face fills most, never letting the front pass 1.00; it ends when no move helps
-    if os.environ.get('KR_PROBE_MOVES'):
-        moves = os.environ['KR_PROBE_MOVES'].split(',')
+    hand = base_layout.get('hand_face_moves')
+    if hand:
+        moves = list(hand['moves'])
         inp, nb, uf = fill_of(moves, str(len(moves)))
-        log['face_moves'].append({'probe_fixed_moves': moves, 'fill_after': {f: round(nb[f] / uf[f], 4) for f in 'FB'}})
-    while nb['B'] / uf['B'] > FILL_MAX and not os.environ.get('KR_PROBE_MOVES'):
+        log['face_moves'].append({'hand_decision': hand['decision'], 'moves': moves, 'fill_after': {f: round(nb[f] / uf[f], 4) for f in 'FB'}})
+    while nb['B'] / uf['B'] > FILL_MAX and not hand:
         nf = {(f['function'], f['face']): f['need_with_bands_mm2'] for f in inp['functions']}
         cands = sorted({fn for (fn, fc) in nf if fc == 'B' and fn not in moves and nf[(fn, 'B')] > 0})
         cur = max(nb[f] / uf[f] for f in 'FB')

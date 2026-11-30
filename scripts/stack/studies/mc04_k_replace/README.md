@@ -247,3 +247,33 @@ front.
 In every column, the hand moves are R2395, R2393 and RB2117. The only K-side link failure is C1607 in
 P-K-P-L07's K tail zone. Cables L03, L05 and L07 cross B20 with at least 18.0 mm clearance and none crosses P r3.
 In the third pass, U8201 is still the only DS-97 package within 20 mm of the cut-out.
+
+### DS-254 pre-review: the candidate is built, but the reproducibility check STOPs on file metadata
+
+DS-254 makes the N1 probe the run 2d K candidate. Items 1 and 2 of its pre-review list are done. Item 3 STOPs, so
+the result is not re-issued (`result-run2d.json` still holds the third pass) and items 4 and 5 wait for a ruling.
+
+- **C1607 moved by hand** (`tail_zone_fix.py`). It moves 13.91 mm, from (135.46, 264.39) to (121.55, 264.35, 180°),
+  on the rear. It leaves the K tail zone of P-K-P-L07, and the link check of the candidate fails on 39 of 62 links,
+  with no K-side failure. C1607 records no decoupled IC: there is no Decouples field and no `decouples_ref`, so M1
+  does not count it. Its -12V pad now stands 4.97 mm from U1604 pin 11 (9.34 mm before) and 4.76 mm from U1602
+  pin 11 (11.59 mm before). C1607 was locked on today's K board with the OCTAVE_REF cluster, which stands outside the
+  OCTAVE_REF rectangle, so no function rectangle bounds the move. Instead it keeps clear of every K connector body,
+  tail zone and latch margin.
+- **Face move recorded as a plan input.** `KR_PROBE_MOVES` and `KR_PROBE_LAYOUT` are gone. The area plan
+  (`area-plan-run2d-layout.json`) now records both hand decisions with their reasons: `run2d_b_upper_order` puts N1
+  against the cut-out, and `hand_face_moves` moves H1 to the front and keeps the selection test. `run2c.py` reads
+  them only under `KR_RUN2D`. `KR_RUN2D_LAYOUT=area-plan-run2d-third-layout.json` re-runs the third pass. `run2d.sh`
+  runs the whole candidate pipeline.
+- **Reproducibility** (`reproducibility-run2d.json`):
+  - Run 2c is byte-identical.
+  - The third-pass STOP reproduces. Its run log and every JSON output are byte-identical, but its 24 PNGs differ in
+    the PNG time chunk.
+  - Two runs of the candidate agree on 63 files: every pose, plan, meta, metrics, extract, summary, hand-move and
+    link-check file. 27 files differ:
+    - the PNGs, in the time chunk;
+    - the two boards, in the UUIDs of the 2824 items that `apply_k.py` adds;
+    - `drc.json`, in the run date and those UUIDs;
+    - the PDFs, in the CreationDate.
+  - By DS-254 these differences are a STOP. A fix (deterministic UUIDs, PNG and PDF without timestamps) or a ruling
+    on the comparison set is proposed and not made.
