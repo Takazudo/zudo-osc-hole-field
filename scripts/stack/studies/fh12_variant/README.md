@@ -1,4 +1,4 @@
-# FH12 flat-link variant of the board sources (DS-285, stages 1 and 2)
+# FH12 flat-link variant of the board sources (DS-285, stages 1 to 3)
 
 This study builds the flat-link variant of the board schematics behind an explicit switch and checks it. It follows
 the FH12 source brief, Revision 3
@@ -6,7 +6,8 @@ the FH12 source brief, Revision 3
 
 - Every board is an unvalidated draft. Limits are ASSUMED. Nothing is adopted, and #318 stays HOLD.
 - The tracked boards, netlists, reports, partition and `link-gate.json` are not written by the variant.
-- Stage 3 (connectors on copies of the placement candidates) has not started.
+- Stage 3 places the connectors on copies of the placement candidates in ignored directories. The tracked boards
+  and the candidate boards are only read.
 
 ## Stage 2 reached its checkpoint with no STOP
 
@@ -23,6 +24,49 @@ the FH12 source brief, Revision 3
 | Tests | `pnpm circuit:check` passes. `scripts/schgen` unit tests: 75 of 76 pass. `test_rail_options` already fails at the start commit 66905a32 (captured package count changed) |
 
 `result-ds285.json` is the compact record; `gh-disposition.json` and `pin-order-test.json` are the full lists.
+
+## Stage 3 met the board row with no STOP; native DRC reports are not byte-reproducible
+
+| Acceptance row (stage 3) | Result |
+| --- | --- |
+| Boards with connectors | Schematic parity 0 on all 8 boards, EL included, with the joint placeholders excluded. 0 courtyard overlaps. 0 existing footprints moved. The removed set equals the GH header list on every board: JL 31, JR 30, P 127, EL 6, O1, O3 and O5 2 each (200). K run 2h carries none of its 196 listed headers, and none are removed. Lock byte-equal (`297300b0…dbe8`) |
+| Placement | 124 FH12 parts on B.Cu, 62 links, each at its site box with its cable entry; none missing. The geometric pin check agrees with the pin-order test on 62 of 62 links |
+| Reproducibility | Not met as written. Two runs give byte-identical boards, placement records, poses and board tree hashes. The native DRC reports differ beyond the run-date line on 7 boards and on the unmodified P copy: the same counts per type, but in a different order or with other items named for the same violation or unconnected pair. Returned to the design authority |
+
+`result-ds285-s3.json` is the compact record. A durable copy of the eight board trees and run records is in
+`/mnt/project-files/osc-fh12-variant/stage3/`.
+
+- **Boards copied.** K is run 2h (`.circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb`).
+  JL, JR and P are front-replace run 282 (`.circuit-cache/front-replace/run282/{JL,JR,P}/board/`). EL has no
+  placement study of its own: its copy is the tracked `boards/osc-stage-optical/osc-stage-optical.kicad_pcb` at
+  HEAD (SHA-256 `7e0d9a25…2d61`), the routed draft of #42 (2378239a) with the metadata successor e820e3ae. O1, O3
+  and O5 are the tracked boards.
+- **Placement** (`place_s3.py`, in the oracle). Each `J7nnn01` / `J7nnn02` of the variant netlist is placed on
+  B.Cu, with its courtyard centre at the site box (DS-269 record, else run 2e, else `link-gate.json`) and its cable
+  entry from `link-gate-variant.json`. Pad nets come from the variant netlist. The joint placeholders are not in the
+  board netlist and get nothing.
+- **Symbol fields.** The variant paginates the interface sheets differently, so the `Block` field of 36 rail test
+  points changes: K 18 (`INTERFACES_K-P10` to `-P4`), JL 6, JR 6, P 6. This was the only parity difference before
+  sync (36 `footprint_symbol_field_mismatch`). The script sets those fields from the variant netlist, as an update
+  from the schematic does, and lists each change. Nothing else about those parts changes.
+- **Baseline.** The unmodified copy beside today's schematic has parity 0 on every board except K. There it is 196
+  `missing_footprint`, because run 2h already carries no GH headers.
+- **Determinism.** New KIIDs come from a seeded generator, and GH headers are removed after placement, because a
+  removal in this oracle leaves later pcbnew proxies untyped.
+- `run_s3.sh --stage3` runs everything twice, compares the runs and calls `s3_check.py`. It hashes the fixed inputs
+  and the source boards before and after each run; they do not change.
+
+### DRC beyond the acceptance terms (variant copy against the unmodified copy)
+
+KiCad caps each type at 199 or 499 reported items, so a capped figure is a floor.
+
+| Board | New in the copy with connectors |
+| --- | --- |
+| K | `clearance` 0 to 499 (capped), all between pads of one FH12: 0.20 mm land gap against the 0.25 mm `Ground` class clearance |
+| JL, JR | `clearance` 0 to 222 and 229; JR also has `items_not_allowed` 0 to 14 |
+| P | Routed draft: `clearance` 187 to 499, `shorting_items` 27 to 76, `track_dangling` 45 to 199, unconnected 140 to 409. FH12 pads land on the existing tracks and the tracks of the removed headers are left open |
+| EL | `track_dangling` 0 to 31: tracks of the removed headers |
+| O1, O3, O5 | `clearance` 10 to 14, `shorting_items` 1 to 5, `solder_mask_bridge` 11 to 13, unconnected 0 to 7: the FH12 sits on the old header tracks and zone |
 
 ## The switch is the explicit `--variant` argument
 
@@ -83,8 +127,8 @@ the FH12 source brief, Revision 3
 
 ## NOT RUN
 
-- Stage 3: FH12 footprints placed on copies of K run 2h, JL, JR, P, EL, O1, O3 and O5, GH header removal, courtyard
-  and parity checks.
+- A clearance rule for the FH12 land gap (0.20 mm) against the `Ground` class (0.25 mm).
+- Rip-up of the tracks left by the removed GH headers on P, EL, O1, O3 and O5.
 - Routing, including the pass-through tracks, and zone refill.
 - The step 7 link re-check.
 - A physical check of contact numbering and cable orientation on a first article. The pin order is on paper only.
