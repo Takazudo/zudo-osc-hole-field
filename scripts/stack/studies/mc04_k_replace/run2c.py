@@ -162,10 +162,11 @@ def main(outdir):
     log = {'rounds': [], 'face_moves': [], 'edits': [], 'channels_narrowed': []}
     moves = []
     # run 2d (KR_RUN2D, DS-250): the same hand layout with the four bands that border the cut-out re-cut to it
-    base_layout = json.loads((HERE / ('area-plan-run2d-layout.json' if os.environ.get('KR_RUN2D') else 'area-plan-run2-layout.json')).read_text())
+    base_layout = json.loads((HERE / ('area-plan-run2e-layout.json' if os.environ.get('KR_RUN2E') else 'area-plan-run2d-layout.json'
+                                      if os.environ.get('KR_RUN2D') else 'area-plan-run2-layout.json')).read_text())
     # run 2d records: KR_RUN2D_LAYOUT names another run 2d hand layout in this folder (the third pass,
     # area-plan-run2d-third-layout.json); unset, the candidate layout is read
-    if os.environ.get('KR_RUN2D') and os.environ.get('KR_RUN2D_LAYOUT'):
+    if os.environ.get('KR_RUN2D') and os.environ.get('KR_RUN2D_LAYOUT') and not os.environ.get('KR_RUN2E'):
         base_layout = json.loads((HERE / os.environ['KR_RUN2D_LAYOUT']).read_text())
     # DS-254: a hand layout may record the whole-function face moves as a hand decision ('hand_face_moves'), like the
     # hand placements U6101 and U219; the automatic rule below is then not run

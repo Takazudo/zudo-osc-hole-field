@@ -1,0 +1,161 @@
+{
+ "status": "RUN 2E STEP 1 (DS-256), before placement; unvalidated; nothing adopted; #318 stays HOLD",
+ "strip": [
+  4.0,
+  110.5,
+  98.0,
+  118.5
+ ],
+ "cut_out": [
+  4.0,
+  8.0,
+  98.0,
+  118.5
+ ],
+ "affected_links": [
+  {
+   "id": "JL-K-JL-L04",
+   "resited_in_run2d": true,
+   "meets": [
+    "K_connector",
+    "K_latch_margin",
+    "K_tail",
+    "K_tail_zone",
+    "slot"
+   ],
+   "K_connector": [
+    19.38,
+    112.2,
+    25.48,
+    137.8
+   ],
+   "slot": [
+    31.13,
+    114.25,
+    32.63,
+    135.75
+   ]
+  },
+  {
+   "id": "JL-K-JL-L07",
+   "resited_in_run2d": true,
+   "meets": [
+    "K_tail",
+    "K_tail_zone",
+    "slot"
+   ],
+   "K_connector": [
+    53.66,
+    120.62,
+    79.26,
+    126.72
+   ],
+   "slot": [
+    55.71,
+    110.97,
+    77.21,
+    112.47
+   ]
+  }
+ ],
+ "k_sup_1": {
+  "id": "K-SUP-1",
+  "record": [
+   6.5,
+   10.5
+  ],
+  "run2": [
+   25.5,
+   107.5
+  ],
+  "new": [
+   15.5,
+   113.0
+  ],
+  "moved_from_run2_mm": 11.4127,
+  "moved_from_record_mm": 102.8944,
+  "hole_mm": 2.2,
+  "collar_mm": [
+   13.9,
+   111.4,
+   17.1,
+   114.6
+  ],
+  "note": "run 2 site (25.5, 107.5) lies in the strip K loses (y 105 to 110.5); nearest spot with the 3.2 mm collar 0.9 mm inside the edge, off the cut-out and clear of every reservation"
+ },
+ "k_sup_1_in_new_strip": true,
+ "band_changes": [
+  {
+   "band": "F-row1-left",
+   "from": [
+    4.5,
+    111.0,
+    116.5,
+    161.0
+   ],
+   "to": [
+    4.5,
+    119.0,
+    116.5,
+    161.0
+   ]
+  },
+  {
+   "band": "B-row1-left",
+   "from": [
+    4.5,
+    111.0,
+    116.5,
+    155.0
+   ],
+   "to": [
+    4.5,
+    119.0,
+    116.5,
+    155.0
+   ]
+  }
+ ],
+ "fill": {
+  "none": {
+   "F": {
+    "need_mm2": 59212.6,
+    "usable_free_mm2": 63779.8,
+    "fill": 0.9284
+   },
+   "B": {
+    "need_mm2": 43577.0,
+    "usable_free_mm2": 44163.2,
+    "fill": 0.9867
+   },
+   "problems": [
+    "A02 F short side 11.8 mm",
+    "A02 B short side 4.5 mm",
+    "A02 B short side 4.5 mm under its largest IC cell 14.3 mm",
+    "OCTAVE_REF B short side 9.8 mm"
+   ]
+  },
+  "H1": {
+   "F": {
+    "need_mm2": 60766.9,
+    "usable_free_mm2": 63673.8,
+    "fill": 0.9543
+   },
+   "B": {
+    "need_mm2": 42022.7,
+    "usable_free_mm2": 44245.6,
+    "fill": 0.9498
+   },
+   "problems": [
+    "A02 F short side 11.8 mm",
+    "A02 B short side 5.4 mm",
+    "A02 B short side 5.4 mm under its largest IC cell 14.3 mm",
+    "OCTAVE_REF B short side 9.8 mm"
+   ]
+  }
+ },
+ "fill_target": 0.96,
+ "stop_above": 0.97,
+ "stop": null,
+ "reading": "fill = need with bands over the usable free area of the function rectangles (run 2c rule), on run 2d positions of every link and fixing outside the new strip; the affected links and K-SUP-1 are not yet re-sited, so their new sites will take some of this free area"
+}
