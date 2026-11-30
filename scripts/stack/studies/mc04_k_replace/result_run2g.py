@@ -1,11 +1,13 @@
-"""Record run 2g (DS-264: the run 2f layout with U6101 re-sited inside N1 rear) against its acceptance list (DS-264 (6)),
-and against runs 2e and 2f. Run 2g replaces run 2e only when every item holds; otherwise run 2e stands with the U6101
-defect recorded. Spills are reported in two classes (DS-264 (3)): same-face (gated) and face-kept trimmers (reported).
-Host python with shapely, repository root. Usage: result_run2g.py [RUN_A_DIR]   (RUN_A_DIR: the first run, for C9)"""
+"""Record run 2g (DS-264: the run 2f layout with U6101 re-sited inside N1 rear; DS-265: the bypass nudge step) against
+its acceptance list (DS-264 (6)), and against runs 2e and 2f. Under DS-265 run 2g is the K candidate and run 2e is
+history (its U6101 defect named); a pair the nudge cannot bring within 3.0 mm is recorded as a compromise. Spills are
+reported in two classes (DS-264 (3)): same-face (gated) and face-kept trimmers (reported).
+Host python with shapely, repository root. Usage: result_run2g.py"""
 import hashlib
 import json
 import math
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -83,6 +85,26 @@ def main():
     c5f = jl(HERE / 'reproducibility-run2e.json')['c5_fixed_inputs']['files']
     c5 = all(hashlib.sha256((ROOT / f['path']).read_bytes()).hexdigest() == f['sha256'] for f in c5f)
     hand = p.get('hand_placed_check', [])
+    nudge = jl(C / 'fixed/bypass-nudge.json')
+    dec = meta['dec']
+
+    def rail_d(cap, ic):
+        best = None
+        for n, net, xy in W[cap][1]:
+            if not net or net in GROUND:
+                continue
+            for un, unet, uxy in W[ic][1]:
+                if unet == net:
+                    d = math.dist(xy, uxy)
+                    best = d if best is None else min(best, d)
+        return None if best is None else round(best, 3)
+    nudges = [{'cap': x['cap'], 'ic': x['ic'], 'net': x['net'], 'before_mm': x['before_mm'], 'moved': x['moved'],
+               'moved_mm': x.get('moved_mm'), 'after_mm_board': rail_d(x['cap'], x['ic']),
+               'reason': x.get('reason')} for x in nudge['nudges']]
+    unmet = {x['cap']: x for x in m['C6']['M1']['unmet']}
+    compromise = [{'cap': c_, 'ic': x['ic'], 'distance_mm': x.get('distance_mm'), 'why': next(
+        (y['reason'] for y in nudge['nudges'] if y['cap'] == c_ and not y['moved']), 'outside the DS-265 nudge band or the nudge did not reach 3.0 mm')}
+        for c_, x in sorted(unmet.items())]
     acc = [
         {'item': 'C1 to C5 pass', 'value': {'C1': m['C1'].get('pass'), 'C2_overlaps': len(s['courtyards_overlap']), 'C3': m['C3']['pass'],
                                             'C4': m['C4']['pass'], 'C5_fixed_inputs_equal_to_run2c_record': c5},
@@ -106,18 +128,15 @@ def main():
         {'item': 'two byte-identical runs', 'value': repro['candidate']['twice'] if repro else None,
          'pass': bool(repro and repro['candidate']['twice']['byte_identical'])},
     ]
-    others_fail = [x['item'] for x in acc[:-1] if not x['pass']]
-    if not repro and others_fail:
-        acc[-1].update(value='NOT RUN: the first run already fails ' + '; '.join(others_fail) + ', so run 2g cannot replace run 2e', pass_=None)
-        acc[-1]['pass'] = None
-        acc[-1].pop('pass_', None)
     failed = [x['item'] for x in acc if x['pass'] is False]
     res = {
-        'status': ('K CANDIDATE run 2g (DS-264): replaces run 2e; unvalidated draft; not adopted; #318 stays HOLD; physical fit NOT RUN'
-                   if not failed else 'RUN 2G (DS-264): NOT ADOPTED, fails ' + '; '.join(failed) + '; run 2e stands with the U6101 defect recorded; '
-                   'unvalidated draft; #318 stays HOLD'),
-        'decision': 'DS-264',
-        'switch': 'KR_RUN2G=1 with KR_RUN2F and KR_RUN2E (k_rows.py reads u6101-run2g.json); the pipeline is run2g.sh',
+        'status': ('K CANDIDATE run 2g (DS-264, DS-265): replaces run 2e, which is history; unvalidated draft; #318 stays HOLD; '
+                   'physical fit NOT RUN' if not failed else 'RUN 2G (DS-264, DS-265): K candidate with failing items: ' + '; '.join(failed)
+                   + '; unvalidated draft; #318 stays HOLD'),
+        'decision': 'DS-264, DS-265',
+        'switch': 'KR_RUN2G=1 with KR_RUN2F and KR_RUN2E (k_rows.py reads u6101-run2g.json); the pipeline is run2g.sh, with bypass_nudge.py after tail_zone_fix.py',
+        'bypass_nudge_ds265': {'rule': nudge['rule'], 'target_mm': nudge['target_mm'], 'max_move_mm': nudge['max_move_mm'], 'pairs': nudges},
+        'm1_unmet_after_nudge': compromise,
         'u6101': {'site': jl(HERE / 'u6101-run2g.json'), 'block': block, 'c6110_rail_to_supply': c6110},
         'hand_placements': {'U6101': 'DS-264 (1), inside N1 rear', 'U219': 'tool-placed; the DS-246 hand pose is retired (DS-264 (4))'},
         'acceptance': acc, 'failed': failed,
@@ -135,15 +154,28 @@ def main():
         'run2f': {k: jl(HERE / 'result-run2f.json')['run2f'][k] for k in ('M1', 'M2', 'C7_signals_mm', 'C8')},
         'run2e': {k: jl(HERE / 'result-run2e.json')[k] for k in ('M1', 'M2')},
         'reproducibility': repro,
-        'u6101_defect_record': None if not failed else {
-            'run2e_defect': ('U6101 (NOISE2) keeps the DS-245 (1) hand pose (278.0, 24.5) on the rear, inside M4A rear and 141.6 mm '
+        'run2e_history': {
+            'status': 'history (DS-265): replaced by run 2g; not the K candidate',
+            'u6101_defect': ('U6101 (NOISE2) keeps the DS-245 (1) hand pose (278.0, 24.5) on the rear, inside M4A rear and 141.6 mm '
                              'from N1 rear; its block stands with N1, and C6110 is 143.86 mm from the U6101 supply pad (an M1 miss). '
                              'It counts as an IC outside its area under DS-264 (2) (review adee27cd, finding 1)'),
-            'run2g_fix_shown': ('the DS-264 site (124.0, 20.0) inside N1 rear places the whole block within 9.6 mm and C6110 at 2.46 mm, '
-                                'but run 2g misses the M1 limit by one pair (C4123/U4106 at 3.018 mm, a 0.018 mm near-miss of the '
-                                'kind in run 2f), so run 2e stands')},
+            'run2g_fix': 'the DS-264 site (124.0, 20.0) inside N1 rear places the whole block within 9.6 mm and C6110 at 2.46 mm'},
         'not_run': ['routing', 'ERC', 'physical fit', 'JL re-placement for the proposed JL connector sites'],
     }
+    pic = HERE / 'pictures/run2g'
+    pic.mkdir(parents=True, exist_ok=True)
+    for tag in ('final', 'fixed'):
+        for side in ('front', 'rear'):
+            shutil.copy(C / tag / f'board/k-candidate-{side}.png', pic / f'{tag}-k-candidate-{side}.png')
+    for fc in ('F', 'B'):
+        shutil.copy(C / f'plan-r3.{fc}.png', pic / f'plan-r3.{fc}.png')
+    shutil.copy(C / 'area-plan-r3.json', HERE / 'area-plan-run2g-r3.json')
+    shutil.copy(C / 'link-check-ds249.json', HERE / 'link-check-run2g-ds249.json')
+    shutil.copy(C / 'fixed/bypass-nudge.json', HERE / 'bypass-nudge-run2g.json')
+    res['pictures'] = [f'{S}/pictures/run2g/{tag}-k-candidate-{side}.png' for tag in ('final', 'fixed') for side in ('front', 'rear')] + \
+        [f'{S}/pictures/run2g/plan-r3.{fc}.png' for fc in ('F', 'B')]
+    res['candidate_board'] = {'file': '.circuit-cache/mc04-k-replace/run2g/fixed/board/k-candidate.kicad_pcb',
+                              'sha256': hashlib.sha256((C / 'fixed/board/k-candidate.kicad_pcb').read_bytes()).hexdigest()}
     (HERE / 'result-run2g.json').write_text(json.dumps(res, indent=1) + '\n')
     print(json.dumps({k: res[k] for k in ('status', 'acceptance')}, indent=1, default=str)[:6000])
     print(json.dumps(res['u6101']['block'], indent=1))

@@ -411,3 +411,45 @@ are unchanged.
     (DS-251, DS-262 (4))".
   - `link-resite-run2e.json` is not regenerated and still carries the earlier PE-J67 status text; the `step_2e.py`
     string is corrected for its next run.
+
+## Run 2g with the DS-265 bypass nudge: every acceptance item holds, and run 2g is the K candidate; run 2e is history
+
+- **Nudge step** (`bypass_nudge.py`, after `tail_zone_fix.py` in `run2g.sh`; record `bypass-nudge-run2g.json`):
+  - Scope: each bypass pair with its rail pad more than 3.0 mm and at most 3.2 mm from the IC supply pad.
+  - Allowed move: the capacitor may move at most 0.5 mm (0.02 mm grid), on its own face and at its own angle, with its
+    courtyard inside its function rectangle. It must clear every courtyard, reservation and K connector keep-out.
+  - Choice: the smallest move that brings the rail pad within 2.98 mm, kept below 3.0 mm for rounding on apply.
+  - Moved:
+
+    | Pair | Before | After | Moved by |
+    | --- | --- | --- | --- |
+    | C4123/U4106 | 3.018 mm | 2.978 mm | 0.04 mm |
+    | C4127/U4108 | 3.018 mm | 2.978 mm | 0.04 mm |
+    | C4527/U4508 | 3.038 mm | 2.978 mm | 0.06 mm |
+
+  - Not movable within the terms, so they keep their poses and stay M1 misses (`m1_unmet_after_nudge`):
+
+    | Pair | Distance |
+    | --- | --- |
+    | C4223/U4206 | 3.038 mm |
+    | C4227/U4208 | 3.118 mm |
+    | C4327/U4308 | 3.038 mm |
+    | C4423/U4406 | 3.038 mm |
+    | C4427/U4408 | 3.038 mm |
+    | C4523/U4506 | 3.118 mm |
+
+- **Acceptance** (`result-run2g.json`): every DS-264 (6) item holds.
+  - C1 to C5 pass, and the lock is byte-equal.
+  - U6101 is inside N1 rear, and C6110 is 2.46 mm from the U6101 supply pad.
+  - No IC is outside its area. The one edge overlap is U7305, at 0 mm.
+  - M1 is 623 of 629 pairs, and M2 is 702.
+  - There are 9 same-face spills, and the ratsnest is 74,501.3 mm.
+  - C8 is 28.28 mm, and there are no K-side link failures.
+  - Fill is F 0.965 and B 0.932. E1 front is 1.016, and no function falls below 1.00.
+  - The two runs are byte-identical: 97 of 97 files (`reproducibility-run2g.json`).
+- **Records:**
+  - Pictures are in `pictures/run2g/`. The area plan is `area-plan-run2g-r3.json`, and the link check is
+    `link-check-run2g-ds249.json` (38 of 62 failing, none on the K side).
+  - `link-resite-run2e.json` is regenerated with the corrected PE-J67 text; only that status string changes.
+  - Run 2e is recorded as history in `result-run2g.json` (`run2e_history`), and its U6101 defect is named there.
+- **Not run:** routing, ERC, physical fit and JL re-placement. This is an unvalidated draft, and #318 stays HOLD.
