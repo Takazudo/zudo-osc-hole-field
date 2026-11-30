@@ -51,14 +51,15 @@ def schematic_tree_digest(root):
     return digest.hexdigest()
 
 
-def inspect(board):
+def inspect(board, directory=None, cache_dir=None):
+    """Defaults read boards/<id>; a variant passes its board directory in the ignored tree and a cache directory."""
     identity = board['id']
-    directory = ROOT/'boards'/identity
-    target = ROOT/'.circuit-cache/board-erc'/f'{identity}.json'
+    directory = directory or ROOT/'boards'/identity
+    target = (cache_dir or ROOT/'.circuit-cache/board-erc')/f'{identity}.json'
     target.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(['bash', 'scripts/kicad/run.sh', 'kicad-cli', 'sch', 'erc',
                     '--format', 'json', '--severity-all', '-o', str(target.relative_to(ROOT)),
-                    f'boards/{identity}/{identity}.kicad_sch'], cwd=ROOT, check=True,
+                    str((directory/f'{identity}.kicad_sch').relative_to(ROOT))], cwd=ROOT, check=True,
                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     native = json.loads(target.read_text())
     violations = [item for sheet in native['sheets'] for item in sheet['violations']]
@@ -81,7 +82,7 @@ def item_ref(item):
     return item.split()[1]
 
 
-def projected_identities(projected,baseline,board_of,identity):
+def projected_identities(projected,baseline,board_of,identity,header_ref=HEADER_REF):
     """Multisets of warning identities, projected and master. A master warning whose two pins now sit on different
     boards (a net that crosses, such as a moved indicator bridge, MC04-S7) is projected on the board of each pin
     with a GH header pin as the other item; both sides compare with the off-board item replaced by one marker.
@@ -91,7 +92,7 @@ def projected_identities(projected,baseline,board_of,identity):
         return identity({**w,'items':sorted(i if i==keep else marker for i in w['items'])})
     actual=Counter();expected=Counter();split=0
     for w in projected:
-        heads=[i for i in w['items'] if HEADER_REF.match(item_ref(i))]
+        heads=[i for i in w['items'] if header_ref.match(item_ref(i))]
         others=[i for i in w['items'] if i not in heads]
         actual[norm(w,others[0]) if len(heads)==1 and len(others)==1 else identity(w)]+=1
     for w in baseline:
@@ -112,10 +113,11 @@ def projected_identities(projected,baseline,board_of,identity):
     return actual,expected,split
 
 
-def main():
+def main(argv=None, *, target=None, header_ref=HEADER_REF):
+    """Defaults write design/reports/board-erc.json with the GH header reference pattern."""
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     manifest = json.loads((ROOT/'design/partition/partition.json').read_text())
     with ThreadPoolExecutor(max_workers=2) as pool:
         rows = list(pool.map(inspect, manifest['boards']))
@@ -124,7 +126,7 @@ def main():
     identity=lambda w:json.dumps({k:w[k] for k in ('type','description','items')},sort_keys=True)
     board_of={c['ref']:c['board'] for c in manifest['assignment']['components']}
     actual,expected,split=projected_identities([w for r in rows for w in r['warnings'] if w['type']=='pin_to_pin'],
-                                               baseline['warnings'],board_of,identity)
+                                               baseline['warnings'],board_of,identity,header_ref)
     if actual!=expected:raise SystemExit('projected pin-to-pin warnings differ from master baseline identities')
 
     report = {'schema_version': 1, 'status': 'FAIL' if errors else 'PASS - native ERC errors zero; warnings retained; unvalidated drafts',
@@ -134,7 +136,7 @@ def main():
                                                   %(sum(expected.values()),split),
               'errors': errors, 'warnings': sum(r['warning_count'] for r in rows),
               'scope': 'Active manifest schematics only. No routed PCB or physical qualification.'}
-    target = ROOT/'design/reports/board-erc.json'
+    target = target or ROOT/'design/reports/board-erc.json'
     text = dumps(report)+'\n'
     if args.check:
         if not target.exists() or target.read_text() != text:
