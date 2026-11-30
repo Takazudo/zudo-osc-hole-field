@@ -92,6 +92,46 @@
       ],
       "reason": "External housing/contact has an explicit NOT_FOR_PCB numbering-aid footprint without a WRL. Renderer 0.3.0 (since 0.2.0) would publish it footprint-only with an unavailable-model notice, so the 0.1.0 WRL requirement is lifted; it is not re-classified as physical PCB geometry. A 2026-11-08 dry-run selection stopped at the reviewed CAD package lock (the numbering aid has no rendered preview). Still unpublished: whether the numbering aid may be shown as a footprint preview is an owner review, and GH acceptance remains separately owned by issue63.",
       "unblock": "Owner decision on publishing the NOT_FOR_PCB numbering aid as a footprint preview (or exempting it); then render the preview with the pinned KiCad image, add the record and raise expect.packages in a reviewed selection diff."
+    },
+    {
+      "record_id": "rec-fh12-8s",
+      "blockers": [
+        "not-in-board-sources",
+        "package-preview-lock",
+        "document-decision-pending"
+      ],
+      "reason": "Hirose FH12 flat-link connector candidate for the stack links (DS-248, DS-249). Evidence is the retained FH12 series catalogue (circuit-dev-resources hirose/fh12/fh12-catalog-pdf-2016-11-19-lcsc-mirror.pdf, LCSC-hosted mirror, no revision printed); no part is placed in any board source yet (DS-248 step 6), so no generated catalog page is published.",
+      "unblock": "After the FH12 source task places the connectors in the board sources: review the document decision for the LCSC-hosted catalogue mirror, render the footprint preview with the pinned KiCad image, and add the record, sources and expect counts to circuit/publication/selection.json in one reviewed diff."
+    },
+    {
+      "record_id": "rec-fh12-14s",
+      "blockers": [
+        "not-in-board-sources",
+        "package-preview-lock",
+        "document-decision-pending"
+      ],
+      "reason": "Hirose FH12 flat-link connector candidate for the stack links (DS-248, DS-249). Evidence is the retained FH12 series catalogue (circuit-dev-resources hirose/fh12/fh12-catalog-pdf-2016-11-19-lcsc-mirror.pdf, LCSC-hosted mirror, no revision printed); no part is placed in any board source yet (DS-248 step 6), so no generated catalog page is published.",
+      "unblock": "After the FH12 source task places the connectors in the board sources: review the document decision for the LCSC-hosted catalogue mirror, render the footprint preview with the pinned KiCad image, and add the record, sources and expect counts to circuit/publication/selection.json in one reviewed diff."
+    },
+    {
+      "record_id": "rec-fh12-26s",
+      "blockers": [
+        "not-in-board-sources",
+        "package-preview-lock",
+        "document-decision-pending"
+      ],
+      "reason": "Hirose FH12 flat-link connector candidate for the stack links (DS-248, DS-249). Evidence is the retained FH12 series catalogue (circuit-dev-resources hirose/fh12/fh12-catalog-pdf-2016-11-19-lcsc-mirror.pdf, LCSC-hosted mirror, no revision printed); no part is placed in any board source yet (DS-248 step 6), so no generated catalog page is published.",
+      "unblock": "After the FH12 source task places the connectors in the board sources: review the document decision for the LCSC-hosted catalogue mirror, render the footprint preview with the pinned KiCad image, and add the record, sources and expect counts to circuit/publication/selection.json in one reviewed diff."
+    },
+    {
+      "record_id": "rec-fh12-40s",
+      "blockers": [
+        "not-in-board-sources",
+        "package-preview-lock",
+        "document-decision-pending"
+      ],
+      "reason": "Hirose FH12 flat-link connector candidate for the stack links (DS-248, DS-249). Evidence is the retained FH12 series catalogue (circuit-dev-resources hirose/fh12/fh12-catalog-pdf-2016-11-19-lcsc-mirror.pdf, LCSC-hosted mirror, no revision printed); no part is placed in any board source yet (DS-248 step 6), so no generated catalog page is published.",
+      "unblock": "After the FH12 source task places the connectors in the board sources: review the document decision for the LCSC-hosted catalogue mirror, render the footprint preview with the pinned KiCad image, and add the record, sources and expect counts to circuit/publication/selection.json in one reviewed diff."
     }
   ],
   "intentional_exclusions": [
