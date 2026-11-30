@@ -84,3 +84,23 @@ Residuals, each link named in the JSON:
 | Nets | 7 (three causes; see the run 2c section) |
 
 Front-board failures by board: JL 10, JR 7, P 14. These boards have not been re-placed around the link sites yet, which is DS-248 (e) step 5. 22 links pass every hard rule.
+
+## Net allocation regenerated from the board netlists: every crossing net has a position
+
+`scripts/stack/geometry/link_net_allocation.py` (DS-248 d) writes `design/stack/geometry/links/link-net-allocation.json`. Use `--check` for drift. Link sites, sizes and geometry stay as in `link-gate.json`.
+
+Each front board's links must carry the nets that appear on both that board and the K candidate; rails and AGND are excluded. The JL-P links carry the nets that appear on both JL and P but not on K. Order follows DS-62 with DS-77 to DS-79.
+
+| Board | Nets to carry | Kept | Freed | Added | Spares |
+|---|---|---|---|---|---|
+| JL | 117 | 108 | 0 | 9 | 0 |
+| JR | 134 | 118 | 0 | 16 | 0 |
+| P | 246 | 246 | 18 | 0 | 4 |
+| O1 / O3 / O5 | 7 each | 7 each | 0 | 0 | 0 |
+| JL-P | 8 | 8 on each side | 0 | 0 | 0 |
+
+- **Freed on P (18):** the `/E1` to `/E6` `ENV_BUFFER`, `NOT_RISE` and `NOT_FALL` nets. They are not on P; they are already carried on the JR links.
+- **Added (25):** the new stage-indicator `_DRIVE` / `_SENSE` pairs, on JL-K-JL-L06/L08 and JR-K-JR-L04/L07, plus three unused op-amp pin nets (`flags`). The `_DRIVE` / `_SENSE` pairs replace the `_LED_A` / `_LED_K` nets of the earlier stacker era.
+- **Spares:** the P-K-P-L08 positions 26, 27, 29 and 30 become labelled spares for O2/O4 `SUB_SEL_A/B`.
+- **No STOP:** every crossing net found a free position on its own board's links.
+- **Remaining:** P-K-P-L07, L08 and L13.01.01.01 keep the DS-78 outer-position preference miss they already had in `link-gate.json`. The JL-P pass-through still needs nets on K, which belongs to the FH12 source task.
