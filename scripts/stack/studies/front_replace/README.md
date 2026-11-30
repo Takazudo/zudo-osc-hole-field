@@ -331,6 +331,59 @@ Rounds 2 and 3 raise the quota of each function that spilled. Patch fill grows f
 - The two DS-277 runs match on all 160 files (`run277` and `run277-b`, both run at the same path).
 - Once at the end, runs 2e, 2g and 2h, DS-269 and DS-270 were re-run. They match their earlier folders on 90, 97, 97, 73 and 165 files.
 
+## DS-278 spill distances: 113 of 124 spills are strays, more than 10 mm from their owner
+
+`spill_dist_278.py` post-processes the DS-277 best rounds; no placement was run again. The record is
+`result-ds278.json`. For each spill it gives the distance, in plan, from the part's pad to the nearest pad of its owner
+on a shared net, measured on the applied candidate. The owner is found by the first of these rules that applies:
+
+1. the IC of a bypass part;
+2. an IC of the part's function that shares a signal net;
+3. another part of the function that shares a signal net;
+4. an IC of the function that shares a supply net.
+
+Every spill has an owner. Two runs of the post-process are byte-identical, and so is a run on `run277-b`.
+
+| Board, face | Spills | Near (≤ 10 mm): count, median / max | Stray (> 10 mm): count, median / max |
+| --- | --- | --- | --- |
+| JL rear | 51 | 3, 3.6 / 8.9 mm | 48, 30.8 / 112.2 mm |
+| JL front | 26 | 6, 3.5 / 7.3 mm | 20, 26.0 / 94.9 mm |
+| JR rear | 31 | 1, 0.9 / 0.9 mm | 30, 30.7 / 71.9 mm |
+| JR front | 16 | 1, 4.0 / 4.0 mm | 15, 28.1 / 89.7 mm |
+
+Every stray is named in `result-ds278.json` (`faces.*.stray.named`). The farthest are:
+
+- JL: RB1509 (112.2 mm), RB2213 (94.9 mm), RB2113 (92.3 mm), RB2313 (86.5 mm).
+- JR: RB4612 (89.7 mm), RB4310 (71.9 mm), D7202 (65.3 mm), RB4510 (65.3 mm).
+
+These distances show real displacement, which is one of DS-278's named review triggers.
+
+**The third pass takes the pose nearest the part's target, not the first free pose, but the target is not always an
+owner pad.**
+
+- Candidate poses are sorted by distance to the target. Among the legal poses up to 2.0 mm farther than the nearest
+  legal one, the lowest distance + 2.0 × (1 − contact share) wins.
+- For bypass and inverting-node parts the target is the owner's pad. For jack-wired parts it is the jack pin. For
+  net-sharing parts it is the centroid of the pads already placed on the shared nets, and for the rest it is the
+  centroid of the function's ICs.
+- So DS-278's condition, "the pose nearest the owner", holds only for the first two groups, and within a 2.0 mm
+  allowance. The full statement is in the record's `third_pass` field.
+
+## Named compromises (DS-278)
+
+JL and JR are accepted as candidates with these compromises named. Limits are ASSUMED; nothing is adopted; #318 stays
+HOLD; unvalidated draft.
+
+- **Same-face spills:** JL 77, JR 47. The limit of 10 is withdrawn for the patch method; spills are reported by
+  distance instead (above).
+- **M2:** JL 29 %, JR 37 %, both under 40 %.
+- **M3:** JL 23.6 %, JR 18.6 %, both under the 50 % goal.
+- **Under 1.00 × need:**
+  - JL: F3 rear 0.894, O5 rear 0.886, X2 rear 0.808 and F3 front 0.989.
+  - JR: A06 front 0.997.
+- **23 F2 parts moved to the front** by DS-277 (2)(iii); they are named in the DS-277 section above.
+- **M1 by via:** JL 3, JR 4.
+
 ## NOT RUN
 
 - Routing of the DS-277 candidate copies: all tracks and vias were removed. Unconnected items and copper checks are not results.
