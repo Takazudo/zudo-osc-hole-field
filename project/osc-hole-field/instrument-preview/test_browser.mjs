@@ -51,6 +51,17 @@ check(meta.includes(conf.package_manifest ? conf.package_manifest.path : `none (
 const nLayers = await page.evaluate(() => JSON.parse(document.getElementById('data').textContent).boards.reduce((a, b) => a + b.layers.length, 0));
 check(st0.textures === nLayers, `${nLayers} copper textures decoded (${st0.textures})`);
 check(st0.instances > 6000, `instanced bodies and meshes (${st0.instances})`);
+if (viewData.links) {
+  const nl = viewData.links.links.length;
+  check(st0.links === nl && st0.connectors === viewData.links.connectors && st0.ribbons === 3 * nl,
+    `${nl} flat links drawn with ${viewData.links.connectors} FH12 connectors and ${3 * nl} ribbon pieces (${st0.links}, ${st0.connectors}, ${st0.ribbons})`);
+}
+if (viewData.pd20) {
+  const keys = viewData.pd20.boards.map(b => b.key).join(',');
+  check(st0.pd20.join(',') === keys, `PD20 boards drawn in the cut-out (${st0.pd20.join(', ')})`);
+}
+const flag = await page.evaluate(() => document.querySelector('#banner .flag').textContent);
+check(/UNVALIDATED DRAFT/.test(flag), `banner flags an unvalidated draft (${flag})`);
 const shot = async (name, pub) => {
   await page.evaluate(() => window.__preview.idle());
   const file = path.join(outDir, name + '.png');

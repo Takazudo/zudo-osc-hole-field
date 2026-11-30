@@ -22,6 +22,10 @@ BOARDS = {b['id']: b for b in VIEW['boards']}
 TOL = 0.01  # mm
 STACK = VIEW.get('stack')
 HIDDEN = {b['id']: set(b.get('stack_hidden_refs', [])) for b in VIEW['boards']}
+CONF = VIEW['configuration']
+# a placement candidate drawn in place of a board (configuration board_files); its native board is the one it replaces
+CANDIDATE_OF = {o['file']: bid for bid, o in CONF.get('board_files', {}).items()}
+NATIVE = {'osc-core': 'boards/osc-core/osc-core.kicad_pcb'}
 
 
 def sha256(path):
@@ -40,7 +44,7 @@ class InputsAndCounts(unittest.TestCase):
     def test_ten_current_boards_and_exclusions(self):
         self.assertEqual(len(VIEW['boards']), 10 - len(STACK['retired_boards']) if STACK else 10)
         self.assertEqual(BOARDS['osc-control']['file'], 'boards/osc-control/osc-control-routed-draft.kicad_pcb')
-        files = {b['file'] for b in VIEW['boards']}
+        files = {NATIVE.get(CANDIDATE_OF.get(b['file']), b['file']) for b in VIEW['boards']}
         for excluded in VIEW['excluded']:
             self.assertNotIn(excluded, files)
         readiness = json.loads((ROOT / 'design/reports/instrument-readiness.json').read_text())
@@ -72,13 +76,71 @@ class InputsAndCounts(unittest.TestCase):
     def test_board_hashes_match_status_records(self):
         cp = json.loads((ROOT / 'circuit/routing/osc-pcb-current-checkpoint.json').read_text())
         for bid, rec in cp['boards'].items():
+            if BOARDS[bid].get('candidate'):
+                # a placement candidate is not the checkpoint board: its counts must be marked stale, not reused
+                self.assertTrue(BOARDS[bid]['status'].get('open_edges_stale'))
+                continue
             with self.subTest(board=bid):
                 self.assertEqual(BOARDS[bid]['sha256'], rec['metadata_successor']['successor_board_sha256'])
                 self.assertEqual(BOARDS[bid]['status']['open_edges'], rec['connectivity']['open_edges'])
                 self.assertEqual(BOARDS[bid]['label'], rec['metadata_successor']['label'])
         for b in VIEW['boards']:
+            if b.get('candidate'):
+                continue
             with self.subTest(board=b['id'], record='readiness'):
                 self.assertEqual(b['sha256'], b['status']['readiness_board_sha256'])
+
+
+class LinksAndPd20(unittest.TestCase):
+    """Flat links, the K cut-out and PD20, with counts read from their source records."""
+
+    def test_links_equal_the_placed_links_of_the_gate_record(self):
+        if not VIEW.get('links'):
+            self.skipTest('configuration without links')
+        gate = json.loads((ROOT / VIEW['links']['gate_file']).read_text())
+        placed = [l for l in gate['links'] if l.get('placed')]
+        self.assertEqual(len(VIEW['links']['links']) + len(VIEW['links']['not_drawn']), len(placed))
+        self.assertEqual(VIEW['links']['connectors'], 2 * len(VIEW['links']['links']))
+        self.assertEqual(gate['summary']['links'], len(placed))
+        self.assertEqual(gate['summary']['connectors'], VIEW['links']['connectors'])
+        drawn = {b['key'] for b in VIEW['boards']}
+        self.assertTrue(all(l['front'] in drawn for l in VIEW['links']['links']))
+
+    def test_resited_links_use_the_resite_geometry(self):
+        if not VIEW.get('links'):
+            self.skipTest('configuration without links')
+        resite = json.loads((ROOT / VIEW['links']['resite_file']).read_text())
+        by_id = {l['id']: l for l in VIEW['links']['links']}
+        for r in resite['links']:
+            with self.subTest(link=r['id']):
+                for k in ('front_connector', 'slot', 'K_tail', 'K_connector', 'front_tail'):
+                    self.assertEqual(by_id[r['id']][k], [round(v, 2) for v in r['geometry'][k]])
+
+    def test_k_outline_has_the_pd20_cut_out(self):
+        K = BOARDS['osc-core']
+        if not K.get('candidate'):
+            self.skipTest('K is the native board')
+        cut = json.loads((ROOT / VIEW['links']['resite_file']).read_text())['cut_out']
+        pts = {tuple(p) for p in K['outline']}
+        for corner in ((cut[0], cut[3]), (cut[2], cut[3]), (cut[2], cut[1])):
+            self.assertIn(corner, pts)
+        for l in VIEW['links']['links']:
+            r = l['K_connector']
+            with self.subTest(link=l['id']):
+                self.assertFalse(r[0] < cut[2] and r[2] > cut[0] and r[1] < cut[3] and r[3] > cut[1])
+
+    def test_pd20_boards_sit_inside_the_cut_out(self):
+        if not VIEW.get('pd20'):
+            self.skipTest('configuration without PD20')
+        cut = json.loads((ROOT / VIEW['links']['resite_file']).read_text())['cut_out']
+        b20 = next(b for b in VIEW['pd20']['boards'] if b['key'] == 'B20')
+        self.assertEqual(b20['size_mm'], [110.0, 95.0])
+        for b in VIEW['pd20']['boards']:
+            with self.subTest(board=b['key']):
+                x0, y0, x1, y1 = b['bbox']
+                self.assertTrue(x0 >= 0.5 and y0 >= cut[1] and x1 <= cut[2] and y1 <= cut[3])
+                self.assertEqual(len(b['parts']), b['footprints'])
+        self.assertIn('not drawn', VIEW['pd20']['cooler'])
 
 
 class PanelFrame(unittest.TestCase):
@@ -209,7 +271,8 @@ class Configuration(unittest.TestCase):
 
     def test_rejects_a_stale_board_hash(self):
         c = self.conf()
-        c['board_sha256']['boards/osc-core/osc-core.kicad_pcb'] = '0' * 64
+        k = dict((bid, path) for bid, path, _ in self.ex.board_list(c))['osc-core']
+        c['board_sha256'][k] = '0' * 64
         self.rejects(c, 'does not match the checked-out boards')
 
     def test_rejects_a_missing_board(self):
@@ -291,7 +354,8 @@ class Configuration(unittest.TestCase):
         self.rejects(c, 'hash differs from the configuration')
 
     def test_rejects_a_manifest_bound_to_other_boards(self):
-        boards = {**self.conf()['board_sha256'], 'boards/osc-core/osc-core.kicad_pcb': '1' * 64}
+        k = dict((bid, path) for bid, path, _ in self.ex.board_list(self.conf()))['osc-core']
+        boards = {**self.conf()['board_sha256'], k: '1' * 64}
         self.rejects(self.with_manifest({'board_sha256': boards}), 'binds other boards')
 
     def test_rejects_a_manifest_that_is_not_an_object(self):

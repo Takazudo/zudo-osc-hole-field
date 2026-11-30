@@ -16,7 +16,7 @@ const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const LAYER_TINT = {'F.Cu': '#e8975a', 'In1.Cu': '#46b8a6', 'In2.Cu': '#7d8ff0', 'In3.Cu': '#d276c8', 'In4.Cu': '#93c95b', 'B.Cu': '#f0c75e'};
 const BLOCK_PALETTE = ['#e07a5f', '#81b29a', '#f2cc8f', '#6d9dc5', '#c77dff', '#e9c46a', '#2a9d8f', '#f4a261', '#90be6d', '#f28482', '#84a59d', '#b5838d', '#48cae4', '#ffb703', '#a3b18a', '#cdb4db'];
 // Explode offsets (mm along Z) per board key at slider = 1.
-const EXPLODE = D.stack ? {PANEL: 50, EL: 30, JL: 0, JR: 0, P: -14, O1: -26, O3: -26, O5: -26, K: -48}
+const EXPLODE = D.stack ? {PANEL: 50, EL: 30, JL: 0, JR: 0, P: -14, O1: -26, O3: -26, O5: -26, K: -48, B20: -34, P20: -66}
   : {PANEL: 70, EL: 38, JL: 0, JR: 0, P: -16, O1: -30, O3: -30, O5: -30, O2: -44, O4: -44, K: -80};
 
 // ---------- renderer, camera, controls ----------
@@ -263,7 +263,7 @@ const ghost = new THREE.Group(); scene.add(ghost);
   const span = (rear - K.face_z_mm).toFixed(1);
   const bpts = [new THREE.Vector3(rx + 4, ry, rear), new THREE.Vector3(rx + 4, ry, K.face_z_mm), new THREE.Vector3(rx + 2, ry, rear), new THREE.Vector3(rx + 4, ry, rear), new THREE.Vector3(rx + 2, ry, K.face_z_mm), new THREE.Vector3(rx + 4, ry, K.face_z_mm)];
   const brace = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(bpts), new THREE.LineBasicMaterial({color: '#d9b970', depthTest: false, transparent: true})); brace.renderOrder = 20; ghost.add(brace);
-  addLabel(D.stack ? `${span} mm from the deepest front board's rear (${rear}) to K (${K.face_z_mm}). Board-to-board stackers (gold blocks, positions from the stack candidate) bridge it; no harness.` : `${span} mm with no board plane (O2/O4 rear ${rear} → K ${K.face_z_mm}). Harnesses and the EXT inlet reservation live here; neither is modelled.`, new THREE.Vector3(rx + 4, ry, (rear + K.face_z_mm) / 2), 'note', ghost);
+  addLabel(D.stack ? (D.links && D.links.links.length ? `${span} mm from the deepest front board's rear (${rear}) to K (${K.face_z_mm}). ${D.links.links.length} flat links (FH12 connectors and ribbons) bridge it; PD20 sits in K's cut-out.` : `${span} mm from the deepest front board's rear (${rear}) to K (${K.face_z_mm}). Board-to-board stackers (gold blocks, positions from the stack candidate) bridge it; no harness.`) : `${span} mm with no board plane (O2/O4 rear ${rear} → K ${K.face_z_mm}). Harnesses and the EXT inlet reservation live here; neither is modelled.`, new THREE.Vector3(rx + 4, ry, (rear + K.face_z_mm) / 2), 'note', ghost);
   Object.assign(labels[labels.length - 1].el.style, {transform: 'translate(-50%, 14px)', textAlign: 'center', width: '250px'});
     D.spanMm = Number(span);
 }
@@ -289,15 +289,40 @@ function applyColors() {
   invalidate();
 }
 
-// ---------- stack candidate: board-to-board stacker envelopes ----------
+// ---------- flat links (FH12 connectors and ribbons) or, without them, stack-candidate stacker envelopes ----------
 const stackers = [];
-if (D.stack) {
-  const keyOf = {}; for (const R of boards) keyOf[R.b.key] = R;
+const keyOf = {}; for (const R of boards) keyOf[R.b.key] = R;
+const FH12_H = 2.0, RIB_Z = 1.0, RIB_T = .3;   // display heights (mm), ASSUMED
+const links = {list: (D.links && D.links.links || []).filter(l => keyOf[l.front] && keyOf.K)};
+if (links.list.length) {
+  links.conMat = new THREE.MeshStandardMaterial({color: '#e8e2cf', roughness: .5, metalness: .05, transparent: true, opacity: 1});
+  links.ribMat = new THREE.MeshStandardMaterial({color: '#d98c3a', roughness: .6, metalness: .1, transparent: true, opacity: .92, side: THREE.DoubleSide});
+  links.con = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), links.conMat, links.list.length * 2);
+  links.rib = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), links.ribMat, links.list.length * 3);
+  links.con.name = 'fh12-connectors'; links.rib.name = 'flat-cables'; scene.add(links.con, links.rib);
+} else if (D.stack && D.stack.pairs.length) {
   const mat = new THREE.MeshStandardMaterial({color: '#c9a646', roughness: .5, metalness: .3, transparent: true, opacity: .85});
   const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat, D.stack.pairs.length);
   im.name = 'stackers'; scene.add(im);
   D.stack.pairs.forEach(p => stackers.push({p, f: keyOf[p.front], k: keyOf[p.back]}));
   stackers.mesh = im; stackers.mat = mat;
+}
+function placeLinks() {
+  if (!links.con) return;
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3();
+  const box = (im, j, r, z0, z1) => { v.set(wx((r[0] + r[2]) / 2), wy((r[1] + r[3]) / 2), (z0 + z1) / 2); s.set(Math.max(r[2] - r[0], .1), Math.max(r[3] - r[1], .1), Math.max(Math.abs(z0 - z1), .1)); im.setMatrixAt(j, m4.compose(v, q, s)); };
+  const K = keyOf.K;
+  links.list.forEach((l, j) => {
+    const f = keyOf[l.front];
+    const zF = f.b.face_z_mm - f.b.thickness_mm + f.group.position.z, zK = K.b.face_z_mm + K.group.position.z;
+    box(links.con, 2 * j, l.front_connector, zF, zF - FH12_H);
+    box(links.con, 2 * j + 1, l.K_connector, zK, zK + FH12_H);
+    box(links.rib, 3 * j, l.front_tail, zF - RIB_Z - RIB_T / 2, zF - RIB_Z + RIB_T / 2);
+    box(links.rib, 3 * j + 2, l.K_tail, zK + RIB_Z - RIB_T / 2, zK + RIB_Z + RIB_T / 2);
+    const sl = l.slot, wide = sl[2] - sl[0] >= sl[3] - sl[1], cx = (sl[0] + sl[2]) / 2, cy = (sl[1] + sl[3]) / 2;
+    box(links.rib, 3 * j + 1, wide ? [sl[0] + .25, cy - RIB_T / 2, sl[2] - .25, cy + RIB_T / 2] : [cx - RIB_T / 2, sl[1] + .25, cx + RIB_T / 2, sl[3] - .25], zF - RIB_Z, zK + RIB_Z);
+  });
+  links.con.instanceMatrix.needsUpdate = true; links.rib.instanceMatrix.needsUpdate = true;
 }
 function placeStackers() {
   if (!stackers.mesh) return;
@@ -309,6 +334,27 @@ function placeStackers() {
     stackers.mesh.setMatrixAt(j, m4.compose(v, q, s));
   });
   stackers.mesh.instanceMatrix.needsUpdate = true;
+}
+
+// ---------- PD20 in the K cut-out: simplified boards (outline + part boxes) from zudo-pd ----------
+const pd20 = [];
+for (const b of (D.pd20 ? D.pd20.boards : [])) {
+  const g = new THREE.Group(); g.name = 'pd20-' + b.key; scene.add(g);
+  const t = b.thickness_mm, z0 = b.face_z_mm;
+  const mat = new THREE.MeshStandardMaterial({color: b.key === 'B20' ? '#24324a' : '#3a2a4a', roughness: .75, transparent: true, opacity: 1});
+  const sub = new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(b.outline.map(([x, y]) => new THREE.Vector2(wx(x), wy(y)))), {depth: t, bevelEnabled: false}), mat);
+  sub.position.z = z0 - t; g.add(sub);
+  const parts = new THREE.Group(); g.add(parts);
+  for (const side of [0, 1]) {
+    const list = b.parts.filter(p => p[C.side] === side && FAM[p[C.family]].key !== 'mech');
+    if (!list.length) continue;
+    const im = new THREE.InstancedMesh(side ? boxB : boxF, new THREE.MeshStandardMaterial({color: '#ffffff', roughness: .6}), list.length);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sv = new THREE.Vector3(), v = new THREE.Vector3(), c = new THREE.Color();
+    list.forEach((p, j) => { v.set(wx(p[C.cx]), wy(p[C.cy]), side ? z0 - t : z0); sv.set(Math.max(p[C.w], .2), Math.max(p[C.h], .2), FAM[p[C.family]].height_mm); im.setMatrixAt(j, m4.compose(v, q, sv)); im.setColorAt(j, c.set(FAM[p[C.family]].color)); });
+    im.instanceMatrix.needsUpdate = true; parts.add(im);
+  }
+  const lbl = addLabel(`<b>${esc(b.key === 'B20' ? 'PD20 · B20' : 'PD20 · P r3')}</b><span>z ${b.face_z_mm} · simplified</span>`, new THREE.Vector3(wx(b.bbox[0]), wy(b.bbox[b.key === 'B20' ? 1 : 3]), z0), 'board', g);
+  pd20.push({b, g, mat, parts, lbl});
 }
 
 // ---------- mode application ----------
@@ -345,6 +391,8 @@ function apply() {
   }
   ghost.visible = state.show.ghost && !focusId;
   if (stackers.mesh) { placeStackers(); stackers.mesh.visible = state.show.parts && !focusId; stackers.mat.opacity = xray ? .35 : .85; stackers.mat.depthWrite = !xray; }
+  if (links.con) { placeLinks(); links.con.visible = links.rib.visible = state.show.parts && (!focusId || focusId === 'osc-core'); links.conMat.opacity = xray ? .45 : 1; links.ribMat.opacity = xray ? .4 : .92; links.conMat.depthWrite = links.ribMat.depthWrite = !xray; }
+  for (const P of pd20) { P.g.position.z = state.explode * (EXPLODE[P.b.key] ?? 0); P.g.visible = !focusId || focusId === 'osc-core'; P.parts.visible = state.show.parts; P.mat.opacity = xray ? .25 : 1; P.mat.depthWrite = !xray; }
   ghostRoot.visible = true;
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode)));
   $('explodeWrap').style.display = state.mode === 'exploded' ? 'block' : 'none';
@@ -562,10 +610,12 @@ const TOUR = [
     go: () => { state.explode = .55; apply(); return flyTo(new THREE.Vector3(-260, -230, 230), new THREE.Vector3(-10, 10, -14), 1800); }},
   {cap: `Octave adapters · ${octKeys}`, text: D.stack ? `${OCT.length} small two-layer adapters (${octKeys}) at ${octZ[0]} mm hold the rotary octave selectors. The stack candidate retires O2 and O4.` : `Five small two-layer adapters hold the rotary octave selectors, alternating between −16 mm and −29 mm so neighbouring selectors clear each other.`,
     go: () => { state.explode = .2; apply(); return flyTo(new THREE.Vector3(-210, -10, 40), new THREE.Vector3(-110, -36, -24), 1800); }},
-  {cap: 'Across the gap', text: D.stack ? `Then ${D.spanMm} mm down to K. ${D.stack.pairs.length} board-to-board stackers (gold) carry every link; their positions come from the stack candidate and are not yet placed on the boards.` : `Then about ${Math.round(D.spanMm)} mm with no board plane. Harnesses and the external inlet reservation occupy this space; neither is modelled here.`,
+  {cap: links.list.length ? 'Flat links' : 'Across the gap', text: links.list.length ? `Then ${D.spanMm} mm down to K. ${links.list.length} flat cables join the front boards to K: ${links.list.length * 2} small FH12 connectors (white) and thin ribbons (orange). Five were re-sited around the PD20 cut-out. Positions are a study record; no connector is placed on the front boards yet.` : D.stack ? `Then ${D.spanMm} mm down to K. ${D.stack.pairs.length} board-to-board stackers (gold) carry every link; their positions come from the stack candidate and are not yet placed on the boards.` : `Then about ${Math.round(D.spanMm)} mm with no board plane. Harnesses and the external inlet reservation occupy this space; neither is modelled here.`,
     go: () => { state.explode = 0; state.mode = 'assembled'; apply(); return flyTo(new THREE.Vector3(560, 60, K.face_z_mm * .4 + 20), new THREE.Vector3(0, 0, K.face_z_mm * .58), 2000); }},
-  {cap: 'Core board · K', text: `K at ${K.face_z_mm} mm, inside a ${D.enclosure.inside_depth_mm} mm deep enclosure: ${fmt(K.counts.footprint)} footprints and ${fmt(K.counts.segment)} track segments over ${K.layers.length} copper layers. ${fmt(K.status.open_edges)} open edges remain, so its routing is visibly incomplete.`,
+  {cap: 'Core board · K', text: K.candidate ? `K at ${K.face_z_mm} mm in a ${D.enclosure.inside_depth_mm} mm deep case: the run 2c placement candidate. ${fmt(K.counts.footprint)} parts sit in rows inside their function areas. It has no copper yet: routing is not run. The notch at the top left is the PD20 cut-out.` : `K at ${K.face_z_mm} mm, inside a ${D.enclosure.inside_depth_mm} mm deep enclosure: ${fmt(K.counts.footprint)} footprints and ${fmt(K.counts.segment)} track segments over ${K.layers.length} copper layers. ${fmt(K.status.open_edges)} open edges remain, so its routing is visibly incomplete.`,
     go: () => { state.mode = 'xray'; state.focus = null; apply(); return flyTo(new THREE.Vector3(60, -250, K.face_z_mm - 300), new THREE.Vector3(0, 0, K.face_z_mm), 2200); }},
+  ...(D.pd20 ? [{cap: 'PD20 power module', text: `PD20 sits in K's cut-out: B20 (${D.pd20.boards[0].size_mm.join(' × ')} mm) with P r3 mated behind it, from zudo-pd at ${D.pd20.commit.slice(0, 8)}. Shown as outlines and part boxes only, at an assumed depth. The cooler plate is not drawn; that choice is still open.`,
+    go: () => { state.mode = 'exploded'; state.explode = .6; state.focus = null; apply(); return flyTo(new THREE.Vector3(-420, 260, 120), new THREE.Vector3(-103, 90, -30), 2000); }}] : []),
 ];
 let tourTimer = null;
 function stopTour() { if (!state.tour) return; clearTimeout(tourTimer); state.tour = null; $('caption').classList.remove('show'); $('tourBtn').textContent = '▶ Tour'; }
@@ -655,7 +705,7 @@ window.__preview = Object.freeze({
   find: q => find(q).slice(0, 50).map(r => ({board: r.R.b.id, ref: r.R.b.parts[r.i][C.ref]})),
   setExplode: v => { state.explode = v; apply(); }, setPeel, view, startTour, stopTour, setColorBy: c => document.querySelector(`[data-color="${c}"]`).click(),
   idle: () => new Promise(r => { const chk = () => (anim ? setTimeout(chk, 50) : requestAnimationFrame(() => requestAnimationFrame(r))); chk(); }),
-  state: () => ({mode: state.mode, focus: state.focus, explode: state.explode, frames, boards: boards.length, instances: boards.reduce((a, R) => a + R.insts.reduce((s, m) => s + m.count, 0) + R.hw.reduce((s, m) => s + m.count, 0), 0), textures: boards.reduce((a, R) => a + R.planes.filter(m => m.material.uniforms.map.value).length, 0), triangles: renderer.info.render.triangles, tour: state.tour ? state.tour.step : null, selected: state.selected, info: info.classList.contains('show') ? info.querySelector('h3')?.textContent : null}),
+  state: () => ({mode: state.mode, focus: state.focus, explode: state.explode, frames, boards: boards.length, instances: boards.reduce((a, R) => a + R.insts.reduce((s, m) => s + m.count, 0) + R.hw.reduce((s, m) => s + m.count, 0), 0), textures: boards.reduce((a, R) => a + R.planes.filter(m => m.material.uniforms.map.value).length, 0), triangles: renderer.info.render.triangles, tour: state.tour ? state.tour.step : null, links: links.list.length, connectors: links.con ? links.con.count : 0, ribbons: links.rib ? links.rib.count : 0, pd20: pd20.map(P => P.b.key), selected: state.selected, info: info.classList.contains('show') ? info.querySelector('h3')?.textContent : null}),
   screenOf: (board, ref) => { const R = byId[board]; const i = R.b.parts.findIndex(p => p[C.ref] === ref); const w = partWorld(R, i).pos.project(camera); const r = renderer.domElement.getBoundingClientRect(); return {x: r.left + (w.x + 1) / 2 * r.width, y: r.top + (1 - w.y) / 2 * r.height}; },
   partWorld: (board, ref) => { const R = byId[board]; const i = R.b.parts.findIndex(p => p[C.ref] === ref); const w = partWorld(R, i); return {x: w.pos.x, y: w.pos.y, z: w.pos.z}; },
 });

@@ -30,6 +30,14 @@ Excluded: `boards/osc-jack/` (historical single jack board), `boards/fixture-jac
 
 The committed snapshot is the **canonical baseline** (`canonical-baseline-690366aa`): main's board drafts in the cable-partition stack, K F.Cu at z = −100 mm. It is **not** the selected E20 prototype configuration, it has no manufacturing package (#318 HOLD), and owner confirmation is PENDING (#369). The proposed FFC link candidate (K rear z = −32.2 mm) is a different configuration and face datum; it is not shown until it is source-bound as its own configuration. Returned S10 overlays are never part of an accepted view.
 
+## Current configuration: K run 2c with flat links and PD20
+
+`configuration.json` (`k-run2c-links-fad1e9fc`) shows an **unvalidated draft candidate**, not adopted (#318 HOLD, owner confirmation PENDING). It keeps the 40 mm case and the stack planes of `design/stack/geometry/stack-candidate.json`, with three changes:
+
+- **K** is the run 2c fixed placement candidate, `.circuit-cache/mc04-k-replace/run2c/fixed/board/k-candidate.kicad_pcb`. The file lives in an ignored folder, so its SHA-256 is pinned in `board_files`, and `extract.py --check` needs the file present. It has no copper, so routing is NOT RUN and no K copper layer is drawn. Its outline carries the PD20 cut-out (panel x 4 to 116, y 8 to 105). Moved footprints keep their old `FootprintOriginMm`, so the panel offset is declared as (100, 50). The extractor checks it against the common offset of the unmoved footprints.
+- **Flat links** replace the stacker blocks. The 62 placed links and 124 FH12 connectors come from `design/stack/geometry/links/link-gate.json`, with the five re-sites of `scripts/stack/studies/mc04_k_replace/link-resite-run2.json`. Connectors are 2 mm blocks and cables are thin ribbons along their tails and down their slots. These are display heights (ASSUMED).
+- **PD20** sits in the cut-out. It shows B20 and P r3 from zudo-pd `b74a6292`, read with `git show` (read-only, hashes in `external_inputs`). They are simplified: real outlines and courtyard boxes, no copper. The transform is the one run 2 used. The depth is ASSUMED: the B20 back face is at −20.4 mm, and P r3 sits 11.1 mm behind B20's component face. The cooler plate is not drawn because the owner decision is pending.
+
 ## Coordinates
 
 Every footprint in the ten boards carries `FootprintOriginMm`. The difference between the footprint position and this property is the same for every footprint on every board: **(100, 50) mm**. The panel board has no such property; its Edge.Cuts origin is at (100, 50) as well.

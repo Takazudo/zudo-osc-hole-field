@@ -254,11 +254,17 @@ def git(*args):
         return ''
 
 
+def board_list(conf):
+    """BOARDS with the configuration's per-board file overrides (a placement candidate drawn in place of a board)."""
+    over = conf.get('board_files', {})
+    return [(bid, over.get(bid, {}).get('file', path), title) for bid, path, title in BOARDS]
+
+
 def load_configuration(inputs, path=None):
     """The named configuration this snapshot shows. Refuse a snapshot whose boards differ from the configuration's
     declared board hashes, or whose declared package manifest is missing or binds other boards."""
     conf = json.loads((path or ROOT / CONFIGURATION).read_text())
-    boards = {path for _, path, _ in BOARDS} | {PANEL_PCB}
+    boards = {path for _, path, _ in board_list(conf)} | {PANEL_PCB}
     if set(conf['board_sha256']) != boards:
         raise SystemExit(f'FAIL configuration {conf["id"]} names boards {sorted(set(conf["board_sha256"]) ^ boards)} '
                          'that differ from the preview board set')
@@ -306,15 +312,97 @@ def stack_enclosure(enclosure, stack):
             'rear_clearance_from_K_B_face_mm': case['rear_part_clearance_mm']}
 
 
-def stack_view(stack, path, hidden_refs):
+def stack_view(stack, path, hidden_refs, replaced=False):
     pairs = []
+    if replaced:
+        stack = {**stack, 'pairs': []}
     for pr in stack['pairs']:
         f, k = pr['sites']['front'], pr['sites']['back']
         pairs.append({'id': pr['id'], 'family': pr['family'], 'front': f['board'], 'back': k['board'],
                       'envelope': f['envelope'], 'mated_height_mm': pr['mated_height_mm']})
     return {'file': path, 'status': stack['status'], 'planes': stack['planes'], 'retired_boards': stack['retired']['boards'],
             'retired_selectors': stack['retired']['selectors'],
-            'hidden_refs': len(hidden_refs), 'pairs': pairs, 'mated_heights_mm': stack['stack']['mated_heights_mm']}
+            'hidden_refs': len(hidden_refs), 'pairs': pairs, 'mated_heights_mm': stack['stack']['mated_heights_mm'],
+            **({'stackers_replaced_by': 'flat links (links section)'} if replaced else {})}
+
+
+def links_view(gate, resite, gate_path, resite_path, planes):
+    """Flat links: each placed link's two FH12 connectors and its ribbon (front tail, the drop at the slot, K tail),
+    with the re-sited geometry where the re-site file has it. Links to a board not drawn are counted and left out."""
+    re_by_id = {l['id']: l for l in resite['links']}
+    out, skipped = [], []
+    for l in gate['links']:
+        if not l.get('placed'):
+            continue
+        g = re_by_id[l['id']]['geometry'] if l['id'] in re_by_id else l['geometry']
+        if l['front_board'] not in planes:
+            skipped.append(l['id'])
+            continue
+        out.append({'id': l['id'], 'joint': l['joint'], 'front': l['front_board'], 'size': l['size'], 'cable': l['cable'],
+                     'cable_length_mm': l.get('cable_length_mm'), 'resited': l['id'] in re_by_id,
+                     **{k: [r2(v) for v in g[k]] for k in ('front_connector', 'front_tail', 'slot', 'K_tail', 'K_connector')}})
+    return {'gate_file': gate_path, 'resite_file': resite_path, 'status': gate['status'], 'resite_status': resite['status'],
+            'links': out, 'connectors': 2 * len(out), 'resited': sorted(re_by_id), 'not_drawn': skipped,
+            'display': 'FH12 connectors as 2.0 mm blocks on the front board rear face and the K front face; each cable as a '
+                       'flat ribbon along its two tails and down through its slot. Display geometry only (ASSUMED heights).'}
+
+
+def pd20_view(spec):
+    """B20 and P r3 from zudo-pd at the pinned commit (git show, read-only), as outline plus part boxes in the panel
+    frame. B20 is seen from its back: panel x = x + 1, panel y = 93 - y. P mates face to face: P(x, y) -> B20(y - 0.5,
+    x + 12)."""
+    import tempfile
+    repo = (ROOT / spec['repo']).resolve()
+    out, ext = [], {}
+    b20_back = spec['b20_back_face_z_mm']
+    for bd in spec['boards']:
+        raw = subprocess.run(['git', '-C', str(repo), 'show', f"{spec['commit']}:{bd['path']}"], capture_output=True, check=True).stdout
+        ext[f"zudo-pd@{spec['commit'][:12]}:{bd['path']}"] = {'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw)}
+        with tempfile.NamedTemporaryFile(suffix='.kicad_pcb') as f:
+            f.write(raw); f.flush()
+            b = read_board(Path(f.name))
+        if bd['key'] == 'B20':
+            to_b20 = lambda x, y: (x, y)  # noqa: E731
+        else:
+            to_b20 = lambda x, y: (y - 0.5, x + 12)  # noqa: E731
+
+        def T(x, y):
+            u, v = to_b20(x, y)
+            return (u + 1.0, 93.0 - v)
+        loops = sorted(outline_loops(b.edges), key=lambda l: -abs(polygon_area(l)))
+        outline = [[r2(c) for c in T(x, y)] for x, y in loops[0]]
+        t = b.thickness
+        if bd['key'] == 'B20':
+            b20_back_thickness = t
+        if bd['key'] == 'B20':
+            face_z = b20_back          # its back faces the panel
+            flip = True                # its F side faces the rear
+        else:
+            face_z = b20_back - b20_back_thickness - spec['plane_gap_mm']
+            flip = False               # P's F side faces B20, i.e. the panel
+        parts = []
+        for fp in b.footprints:
+            ref = fp.props.get('Reference', '')
+            box = fp.court or fp.fab or fp.padbox
+            if not box:
+                continue
+            pts = [T(fp.x + rot(cx, cy, fp.rot)[0], fp.y + rot(cx, cy, fp.rot)[1]) for cx, cy in
+                   ((box[0], box[1]), (box[2], box[1]), (box[2], box[3]), (box[0], box[3]))]
+            xs = [p_[0] for p_ in pts]; ys = [p_[1] for p_ in pts]
+            side = 0 if fp.side == 'F.Cu' else 1
+            if flip:
+                side = 1 - side
+            cxp, cyp = T(fp.x, fp.y)
+            parts.append([ref, fp.props.get('Value', ''), fp.props.get('MPN', ''), fp.props.get('Manufacturer', ''),
+                          fp.lib.split(':')[-1], r2(cxp), r2(cyp), 0, r2((min(xs) + max(xs)) / 2), r2((min(ys) + max(ys)) / 2),
+                          r2(max(xs) - min(xs)), r2(max(ys) - min(ys)), side, family(fp.lib, ref), bd['key'], '', 'courtyard bbox', 0])
+        xs = [p_[0] for p_ in outline]; ys = [p_[1] for p_ in outline]
+        out.append({'key': bd['key'], 'title': bd['title'], 'source': f"zudo-pd {spec['commit']} {bd['path']}",
+                    'face_z_mm': r2(face_z), 'thickness_mm': t, 'outline': outline,
+                    'bbox': [r2(min(xs)), r2(min(ys)), r2(max(xs)), r2(max(ys))], 'size_mm': [r2(max(xs) - min(xs)), r2(max(ys) - min(ys))],
+                    'parts': parts, 'footprints': len(b.footprints)})
+    return {'status': spec['status'], 'commit': spec['commit'], 'transform': spec['transform'], 'depth': spec['depth_note'],
+            'cooler': spec['cooler'], 'boards': out}, ext
 
 
 def extract(base_commit: str | None):
@@ -325,7 +413,9 @@ def extract(base_commit: str | None):
         inputs[path] = {'sha256': sha256(p), 'bytes': p.stat().st_size}
         return p
 
-    for _, path, _ in BOARDS:
+    raw_conf = json.loads((ROOT / CONFIGURATION).read_text())
+    board_files = board_list(raw_conf)
+    for _, path, _ in board_files:
         use(path)
     use(PANEL_PCB)
     for path in OTHER_INPUTS.values():
@@ -347,11 +437,24 @@ def extract(base_commit: str | None):
         hidden_refs |= set(stack['retired']['K_service_aperture_footprints'])
         hidden_refs |= {s['replaces'] for pr in stack['pairs'] for s in pr['sites'].values() if s.get('replaces')}
 
+    links = pd20 = None
+    external = {}
+    if configuration.get('links'):
+        lk = configuration['links']
+        use(lk['gate']); use(lk['resite'])
+        gate = json.loads((ROOT / lk['gate']).read_text())
+        resite = json.loads((ROOT / lk['resite']).read_text())
+        planes = set(stack['planes']) - set(stack['retired']['boards']) if stack else set()
+        links = links_view(gate, resite, lk['gate'], lk['resite'], planes)
+    if configuration.get('pd20'):
+        pd20, external = pd20_view(configuration['pd20'])
+
     pngs = {}
     boards_out = []
     totals = {'footprints': 0, 'segments': 0, 'vias': 0}
-    for bid, path, title in BOARDS:
+    for bid, path, title in board_files:
         pb = pboards[bid]
+        override = configuration.get('board_files', {}).get(bid, {})
         if stack and pb['board_key'] in retired:
             continue
         b = read_board(ROOT / path)
@@ -368,9 +471,25 @@ def extract(base_commit: str | None):
             if o:
                 ox, oy = (float(v) for v in o.split(','))
                 offs.add((round(fp.x - ox, 3), round(fp.y - oy, 3)))
-        if len(offs) != 1:
-            raise SystemExit(f'{bid}: footprint origin offsets are not uniform: {sorted(offs)[:5]}')
-        dx, dy = offs.pop()
+        if override.get('kicad_to_panel_offset_mm'):
+            # a re-placed candidate keeps the old FootprintOriginMm of every moved footprint, so the offset is the
+            # declared one; the footprints that did not move (the locked ones) must still show it as the common offset
+            dx, dy = override['kicad_to_panel_offset_mm']
+            tally = {}
+            for fp in b.footprints:
+                o = fp.props.get('FootprintOriginMm')
+                if o:
+                    ox, oy = (float(v) for v in o.split(','))
+                    k = (round(fp.x - ox, 3), round(fp.y - oy, 3))
+                    tally[k] = tally.get(k, 0) + 1
+            if max(tally, key=tally.get) != (dx, dy):
+                raise SystemExit(f'{bid}: the declared offset {dx, dy} is not the common footprint offset')
+        else:
+            if len(offs) != 1:
+                raise SystemExit(f'{bid}: footprint origin offsets are not uniform: {sorted(offs)[:5]}')
+            dx, dy = offs.pop()
+        if override.get('copper') is False:
+            b.copper = []
         loops = sorted(outline_loops(b.edges), key=lambda l: -abs(polygon_area(l)))
         outer = loops[0]
         bbox = (min(p[0] for p in outer) - dx, min(p[1] for p in outer) - dy,
@@ -437,6 +556,11 @@ def extract(base_commit: str | None):
         label = status.get('successor_label') if cp and status['checkpoint_successor_sha256'] == sha else (cp or {}).get('label', '')
         if bid == 'osc-control':
             label = 'P routed draft'
+        if override:
+            # the checkpoint's open-edge counts belong to the native board, not to this placement candidate
+            label = override.get('label', label)
+            status['open_edges'] = None
+            status['open_edges_stale'] = True
         totals['footprints'] += len(b.footprints)
         totals['segments'] += b.counts['segment']
         totals['vias'] += b.counts['via']
@@ -452,6 +576,7 @@ def extract(base_commit: str | None):
             'bbox': [r2(v) for v in bbox], 'ppm': ppm, 'raster_px': list(size), 'copper': copper,
             'counts': {**b.counts, 'panel_uid_footprints': sum(1 for p in parts if p[15])},
             'status': status, 'parts': parts,
+            **({'candidate': override['note']} if override.get('note') else {}),
             **({'stack_hidden_refs': board_hidden} if stack else {}),
         })
         print(f'{bid}: {len(b.footprints)} footprints, {b.counts["segment"]} segments, {b.counts["via"]} vias, '
@@ -478,8 +603,11 @@ def extract(base_commit: str | None):
             s['positions'] = [round(v, 3) for v in s['positions']]
     view = {
         'schema': 'osc-instrument-preview-1',
-        'status': ('UNVALIDATED DRAFTS. Routing incomplete on K, JL and JR. Component heights are illustrative display '
-                   'values. Not a native KiCad render: KiCad render NOT RUN because the pinned oracle needs Docker, '
+        'status': ('UNVALIDATED DRAFTS. ' + ('K is a placement candidate without copper (routing NOT RUN); routing incomplete on JL and JR. '
+                   if configuration.get('board_files', {}).get('osc-core', {}).get('copper') is False else 'Routing incomplete on K, JL and JR. ')
+                   + ('Flat links are drawn from the link study record and PD20 as simplified outlines and part boxes at an assumed depth. '
+                      if links or pd20 else '')
+                   + 'Component heights are illustrative display values. Not a native KiCad render: KiCad render NOT RUN because the pinned oracle needs Docker, '
                    'which is unavailable in this cloud container. Nothing here is fit, clearance, electrical or '
                    'manufacturing evidence.'),
         'base_commit': base_commit or git('rev-parse', '--short=10', 'HEAD'),
@@ -502,7 +630,10 @@ def extract(base_commit: str | None):
         'lock': [{k: p.get(k) for k in ('uid', 'ref', 'kind', 'block', 'key', 'label', 'x_mm', 'y_mm', 'rot_deg', 'hole_d_mm', 'led_type', 'component')}
                  for p in lock['placements']],
         'enclosure': stack_enclosure(partition['enclosure'], stack) if stack else partition['enclosure'],
-        'stack': stack_view(stack, configuration['stack_geometry'], hidden_refs) if stack else None,
+        'stack': stack_view(stack, configuration['stack_geometry'], hidden_refs, bool(links)) if stack else None,
+        'links': links,
+        'pd20': pd20,
+        'external_inputs': external,
         'checkpoint': {'recorded': checkpoint['recorded'], 'status': checkpoint['status']},
         'selector': json.loads((ROOT / OTHER_INPUTS['selector']).read_text()).get('instances', []),
         'indicator_window_mm': json.loads((ROOT / OTHER_INPUTS['panel_params']).read_text())['indicator_window']['diameter_mm'],
