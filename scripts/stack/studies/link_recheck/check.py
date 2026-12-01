@@ -47,6 +47,112 @@ BOX_TOL = 0.05        # brief: footprint against its site box, 0.05 mm and 0 deg
 BODY_MM = 2.0         # FH12 body height, SOURCED (Hirose FH12 catalogue p. 4 Note 5)
 L07_L08_MAX = 48.0    # brief: L07 and L08 need at most 48 mm
 RAILS = {'AGND', '+12V', '-12V', '+5V'}
+# DS-290: between two FH12 footprints only, T1 to T3 replace the DS-249 latch-margin and tail-zone terms
+FH12_REF = re.compile(r'^J7\d{5}$')
+T1_LIST_MM = 0.35     # T1: courtyard gaps under this are listed for the first article (ASSUMED, DS-290)
+T2_SIDE_MM = 0.5      # T2: cable width on record plus this each side (ASSUMED, DS-290)
+T3_EDGE_MM = 1.0      # T3: facing opposite-entry connectors with cable-side edges within this (DS-290)
+T3_GAP_MM = 0.5       # T3: actuator ends at least this far apart (ASSUMED, DS-290)
+# LX PH0.5 same-side FFC generic drawing A1 (circuit-dev-resources lx/ffc-0.5mm-same-side/..., SHA-256 1866c1e6...30d62a8),
+# specification table row 'Total Width W: 0.5*(N+1) +/- 0.08'; the maximum is used
+LX_DRAWING = {'path': 'circuit-dev-resources:lx/ffc-0.5mm-same-side/lx-ffc-0.5mm-same-side-generic-drawing-a1-2023-04-12-'
+                      'lcsc-mirror.pdf', 'sha256': '1866c1e6ca5591efe2aa1d1ccfcf58a3384c620ee7db50b9019a2974d30d62a8',
+              'row': 'Total Width W: 0.5*(N+1) +/- 0.08 (single sheet, specification table)',
+              'cables': 'C29534, C81339 (8), C68390 (14), C32128 (26), C26618 (40): LX same-side, owner bundle '
+                        'component-hirose-fh12-0-5sh sources src-fh12-*-lx-ffc'}
+
+
+def cable_width_max(n):
+    return 0.5 * (n + 1) + 0.08
+
+
+# Hirose FH12 catalogue (circuit-dev-resources hirose/fh12/fh12-catalog-pdf-2016-11-19-lcsc-mirror.pdf, SHA-256
+# 9f056f58...3f55bac5) p. 4: the dimension table gives A, B, C, D per size, but the drawing's dimension letters do not
+# render in the retained copy (five text runs in an unembedded font, 'No font in show'), and no dimension is named as
+# the actuator. Only A (contact span, (n-1) x 0.5) and C (overall length, owner bundle) are identified. The actuator
+# length is therefore not dimensioned: empty table, and T3 STOPs on every facing pair (DS-290).
+ACTUATOR_MM = {}
+CATALOGUE_P4_ROWS = {8: {'A': 3.5, 'B': 7.1, 'C': 8.1, 'D': 4.57}, 14: {'A': 6.5, 'B': 10.1, 'C': 11.1, 'D': 7.57},
+                     26: {'A': 12.5, 'B': 16.1, 'C': 17.1, 'D': 13.57}, 40: {'A': 19.5, 'B': 23.1, 'C': 24.1, 'D': 20.57}}
+
+
+def fh12_table(data):
+    """Every FH12 footprint per board: courtyard rectangle (the obstacle reader), cable entry from the pads, cable-side
+    edge, lateral centre and contact count."""
+    out = {}
+    for key in KEYS:
+        if (key, 'B.Cu') not in data['obstacles']:
+            continue
+        rects = {o['ref']: o['rect'] for o in data['obstacles'][(key, 'B.Cu')]
+                 if FH12_REF.match(o['ref']) and o['kind'] == 'courtyard'}
+        for ref, x in data['extract'][key]['fh12'].items():
+            pads = {p: [q[0] - OFFSET[0], q[1] - OFFSET[1], q[2]] for p, q in x['pads'].items()}
+            u, _ = entry_of(pads)
+            r = rects[ref]
+            out[(key, ref)] = {'rect': r, 'entry': u, 'n': sum(1 for p in pads if p.isdigit()),
+                               'edge': (r[2] if u[0] > 0 else r[0]) if u[0] else (r[3] if u[1] > 0 else r[1])}
+    return out
+
+
+def rect_gap(a, b):
+    dx = max(b[0] - a[2], a[0] - b[2], 0)
+    dy = max(b[1] - a[3], a[1] - b[3], 0)
+    return math.hypot(dx, dy)
+
+
+def overlap(a, b):
+    return min(a[2], b[2]) - max(a[0], b[0]) > 1e-9 and min(a[3], b[3]) - max(a[1], b[1]) > 1e-9
+
+
+def fh12_terms(board, ref, e, n, slot, table):
+    """T1, T2 and T3 of DS-290 for one connector end against every other FH12 on its board."""
+    me = table[(board, ref)]
+    r, u = e['rect'], me['entry']
+    ax = 0 if u[0] else 1
+    lat = 1 - ax
+    c = (e['pads']['1'][lat] + e['pads'][str(n)][lat]) / 2
+    hw = cable_width_max(n) / 2 + T2_SIDE_MM
+    edge = me['edge']
+    far = (slot[2] if u[ax] > 0 else slot[0]) if ax == 0 else (slot[3] if u[ax] > 0 else slot[1])
+    lo, hi = min(edge, far), max(edge, far)
+    corridor = [lo, c - hw, hi, c + hw] if ax == 0 else [c - hw, lo, c + hw, hi]
+    t1, t2, t3, fails, stops = [], [], [], [], []
+    for (b, oref), o in sorted(table.items()):
+        if b != board or oref == ref:
+            continue
+        g = rect_gap(r, o['rect'])
+        if overlap(r, o['rect']):
+            fails.append(f'T1 courtyard overlaps FH12 {oref}')
+            t1.append({'other': oref, 'gap_mm': 0.0, 'overlap': True})
+        elif g < T1_LIST_MM - 1e-9:
+            t1.append({'other': oref, 'gap_mm': round(g, 4), 'overlap': False, 'first_article': True})
+        if overlap(corridor, o['rect']):
+            fails.append(f'T2 cable corridor holds FH12 {oref}')
+            t2.append({'other': oref, 'in_corridor': True})
+        else:
+            ax_over = min(corridor[2 + ax], o['rect'][2 + ax]) - max(corridor[ax], o['rect'][ax])
+            if ax_over > 1e-9:
+                side = max(o['rect'][lat] - corridor[2 + lat], corridor[lat] - o['rect'][2 + lat])
+                t2.append({'other': oref, 'in_corridor': False, 'clear_of_corridor_mm': round(side, 4)})
+        ou = o['entry']
+        lat_over = min(r[2 + lat], o['rect'][2 + lat]) - max(r[lat], o['rect'][lat])
+        if (ou[0], ou[1]) == (-u[0], -u[1]) and abs(edge - o['edge']) <= T3_EDGE_MM + 1e-9 and lat_over > 1e-9:
+            off = abs((r[lat] + r[2 + lat]) / 2 - (o['rect'][lat] + o['rect'][2 + lat]) / 2)
+            row = {'other': oref, 'cable_side_edges_apart_mm': round(abs(edge - o['edge']), 4),
+                   'courtyard_lateral_overlap_mm': round(lat_over, 4), 'lateral_centre_offset_mm': round(off, 4),
+                   'largest_mean_actuator_length_that_passes_mm': round(off - T3_GAP_MM, 4)}
+            la, lb = ACTUATOR_MM.get(n), ACTUATOR_MM.get(o['n'])
+            if la is None or lb is None:
+                row['actuator'] = 'NOT DIMENSIONED in the retained catalogue'
+                stops.append(f'T3 facing FH12 {oref}: actuator length not dimensioned in the retained catalogue')
+            else:
+                gap = off - (la + lb) / 2
+                row.update({'actuator_mm': [la, lb], 'actuator_gap_mm': round(gap, 4)})
+                if gap < T3_GAP_MM - 1e-9:
+                    stops.append(f'T3 facing FH12 {oref}: actuators {gap:.3f} mm apart, under {T3_GAP_MM} mm')
+            t3.append(row)
+    return {'corridor': [round(t, 4) for t in corridor], 'cable_width_max_mm': round(cable_width_max(n), 3),
+            'T1': t1, 'T2': t2, 'T3': t3, 'fails': fails, 'stops': stops}
 CHECK_FILES = ['scripts/stack/studies/mc04_k_replace/link_check_ds249.py',
                'scripts/stack/studies/mc04_k_replace/link_check_2c.py']
 
@@ -158,6 +264,7 @@ def run(data):
     st = load(STACK)['candidate']
     planes, stack = st['planes'], st['stack']
     ex, obs = data['extract'], data['obstacles']
+    data['fh12'] = fh12_table(data)
     stops, rows = [], []
     k_rear = planes['K']['rear_z_mm']
     # ---- stage 0: inventory
@@ -208,13 +315,21 @@ def run(data):
                              f' or not on B.Cu')
         fe, ke = ends['front'], ends['K']
         uf, uk = tuple(fe['entry']), tuple(ke['entry'])
-        f_obs = [o for o in obs[(fb, 'B.Cu')] if o['ref'] != v['front_ref']]
-        k_obs = [o for o in obs[('K', 'B.Cu')] if o['ref'] != v['K_ref']]
+        f_all = [o for o in obs[(fb, 'B.Cu')] if o['ref'] != v['front_ref']]
+        k_all = [o for o in obs[('K', 'B.Cu')] if o['ref'] != v['K_ref']]
+        # DS-290: DS-249 terms against every part except another FH12; T1 to T3 against another FH12
+        f_obs = [o for o in f_all if not FH12_REF.match(o['ref'])]
+        k_obs = [o for o in k_all if not FH12_REF.match(o['ref'])]
         slot = g['slot']
         fr = l9.end_check(fe['rect'], uf, f_obs, slot, True, l9.LEAD_GAP_FRONT)
         kr = l9.end_check(ke['rect'], uk, k_obs, slot, False, l9.LEAD_GAP_K, cut=cut)
+        # the DS-249 terms against other FH12 footprints alone, kept to name the first-article pairs (not a gate)
+        fr_fh = l9.end_check(fe['rect'], uf, [o for o in f_all if FH12_REF.match(o['ref'])], slot, True, l9.LEAD_GAP_FRONT)
+        kr_fh = l9.end_check(ke['rect'], uk, [o for o in k_all if FH12_REF.match(o['ref'])], slot, False, l9.LEAD_GAP_K)
+        tf = fh12_terms(fb, v['front_ref'], fe, n, slot, data['fh12'])
+        tk = fh12_terms('K', v['K_ref'], ke, n, slot, data['fh12'])
         slot_front = sorted({l9.tag(o) for o in obs[('K', 'F.Cu')] if lc.hit(slot, o['rect'])})
-        slot_rear = sorted({l9.tag(o) for o in k_obs if lc.hit(slot, o['rect'])})
+        slot_rear = sorted({l9.tag(o) for o in k_all if lc.hit(slot, o['rect'])})
         ko = planes['K']['outline']
         slot_in_outline = all(min(p[0] for p in ko) <= x0 and x1 <= max(p[0] for p in ko) for x0, x1 in [(slot[0], slot[2])]) \
             and all(min(p[1] for p in ko) <= y0 and y1 <= max(p[1] for p in ko) for y0, y1 in [(slot[1], slot[3])])
@@ -278,6 +393,10 @@ def run(data):
                 fails.append(f'{name} tail zone: ' + ', '.join(r['tail_zone_fails']))
             if r.get('tail_zone_in_pd20_cut_out'):
                 fails.append(f'{name} tail zone reaches the PD20 cut-out')
+        for name, t in ((fb, tf), ('K', tk)):
+            fails += [f'{name} {x}' for x in t['fails']]
+            for x in t['stops']:
+                stops.append(f'{lid}: {name} {x}')
         if slot_front:
             fails.append('K front-face parts over the slot: ' + ', '.join(slot_front))
         if slot_rear:
@@ -329,6 +448,10 @@ def run(data):
                      'nets': {'missing_on_K': miss_k, f'missing_on_{fb}': miss_f, 'pad_failures': pad_fail,
                               'positions': len(al[lid]['positions'])},
                      'mounting_pads': mounting, 'fails': fails,
+                     'fh12_terms': {'front': tf, 'K': tk},
+                     'ds249_terms_against_fh12_only': {
+                         'front': {k: fr_fh[k] for k in ('latch_margin_fails', 'tail_zone_fails', 'body_hits')},
+                         'K': {k: kr_fh[k] for k in ('latch_margin_fails', 'tail_zone_fails', 'body_hits')}},
                      'goals': {'front_beyond_slot': fr['goal_beyond_slot'], 'front_short_ends': fr['goal_short_ends'],
                                'K_beyond_slot': kr['goal_beyond_slot'], 'K_short_ends': kr['goal_short_ends']}})
     # ---- pass-throughs: on connector pads only on the board they pass, continuous through their links
@@ -360,6 +483,39 @@ def run(data):
     for p in pts:
         if not p['ok']:
             stops.append(f'pass-through {p["net"]} broken')
+    # DS-290 first-article list, as ruled: latch access on the facing pairs (T3), courtyard gaps under T1_LIST_MM (T1),
+    # and a cable run beside another FH12 whose courtyard is closer to the corridor than T2_SIDE_MM (listing criterion
+    # of this study, so that the corridor margin is not counted twice); every FH12 pair the DS-249 terms flagged is kept
+    # with the term that now governs it
+    fa = {}
+
+    def add(board, me, o, link, item):
+        key = (board, *sorted([me, o]))
+        x = fa.setdefault(key, {'board': board, 'pair': list(key[1:]), 'links': set(), 'items': set()})
+        x['links'].add(link)
+        x['items'].add(item)
+    flagged = {}
+    for r in rows:
+        for e, board in (('front', r['front']), ('K', 'K')):
+            t = r['fh12_terms'][e]
+            me = r[f'{e}_end']['footprint']['ref']
+            for x in t['T3']:
+                add(board, me, x['other'], r['id'], 'latch access, facing actuators (T3)')
+            for x in t['T1']:
+                if not x['overlap']:
+                    add(board, me, x['other'], r['id'], f'courtyard gap {x["gap_mm"]:.3f} mm, under {T1_LIST_MM} mm (T1)')
+            for x in t['T2']:
+                if not x['in_corridor'] and x['clear_of_corridor_mm'] < T2_SIDE_MM - 1e-9:
+                    add(board, me, x['other'], r['id'],
+                        f'cable run beside this connector, corridor clear by {x["clear_of_corridor_mm"]:.3f} mm (T2)')
+            old = r['ds249_terms_against_fh12_only'][e]
+            for tagged in old['latch_margin_fails'] + old['tail_zone_fails'] + old['body_hits']:
+                o = tagged.split()[0]
+                flagged.setdefault((board, *sorted([me, o])), set()).add(r['id'])
+    first_article = [{'board': v['board'], 'pair': v['pair'], 'links': sorted(v['links']), 'items': sorted(v['items'])}
+                     for _, v in sorted(fa.items())]
+    flagged_rows = [{'board': k[0], 'pair': list(k[1:]), 'links': sorted(v),
+                     'first_article': k in fa} for k, v in sorted(flagged.items())]
     mp = [m for r in rows for e in r['mounting_pads'].values() for m in e.values()]
     mp_state = dict(Counter('no net' if not m else 'unconnected-(...) net' if m.startswith('unconnected-(') else 'net'
                             for m in mp))
@@ -378,6 +534,8 @@ def run(data):
         and all(all(v.values()) for v in cleared.values()) and all(p['ok'] for p in pts),
         'pads_1212_and_pairing': positions == 1212 and not s(lambda r: r['nets']['pad_failures']),
         'footprint_against_box': all(d <= BOX_TOL + 1e-9 and a == 0 for _, _, d, a in box),
+        'fh12_terms_T1_T3': not any(('T1' in f or 'T2' in f) for r in rows for f in r['fails'])
+        and not any(' T3 ' in x for x in stops),
     }
     goals = [{'id': r['id'], 'where': k, 'part': x,
               'height': heights_of([x.split()[0]], data['footprints'][r['front'] if k.startswith('front') else 'K'])[0]}
@@ -426,6 +584,24 @@ def run(data):
             'goal_misses': len(goals), 'leads_to_trim': sorted({x for r in rows for e in ('front_end', 'K_end')
                                                                  for x in r[e]['leads_to_trim']}),
             'physical_fit': 'NOT RUN'},
+        'fh12_terms_DS290': {
+            'scope': 'between two FH12 footprints only; every other part keeps the DS-249 terms unchanged',
+            'T1': f'courtyards never overlap; gaps under {T1_LIST_MM} mm listed for the first article (ASSUMED)',
+            'T2': f'cable width on record (maximum) plus {T2_SIDE_MM} mm each side, cable-side edge to the slot far edge, '
+                  'centred on the contact row, holds no other FH12 courtyard',
+            'T3': f'opposite-entry connectors with cable-side edges within {T3_EDGE_MM} mm and lateral courtyard overlap: '
+                  f'actuators must not overlap laterally and end at least {T3_GAP_MM} mm apart; actuator centred on the '
+                  'courtyard; STOP if not dimensioned',
+            'cable_width_source': LX_DRAWING, 'actuator_length_mm': ACTUATOR_MM or 'NOT DIMENSIONED',
+            'catalogue_p4_rows_as_printed': CATALOGUE_P4_ROWS,
+            'catalogue_note': 'A = (n-1) x 0.5 contact span and C = overall length are identified; the drawing letters '
+                              'of B and D do not render in the retained copy and neither is named as the actuator',
+            'T1_fails': s(lambda r: any('T1' in f for f in r['fails'])),
+            'T2_fails': s(lambda r: any('T2' in f for f in r['fails'])),
+            'T3_facing_pairs': sorted({(r['front'] if e == 'front' else 'K', *sorted([r[f'{e}_end']['footprint']['ref'],
+                                       x['other']]), x['lateral_centre_offset_mm'], x['cable_side_edges_apart_mm'])
+                                       for r in rows for e in ('front', 'K') for x in r['fh12_terms'][e]['T3']}),
+            'first_article': first_article, 'pairs_the_ds249_terms_flagged': flagged_rows},
         'goals': goals, 'pass_throughs': pts, 'links': rows}
 
 
@@ -439,12 +615,15 @@ def mutations(data):
     base = run(copy.deepcopy(data))
     base_stops = set(base['stop'] or [])
 
-    def verdict(name, d):
-        # a mutation fails only by a STOP the unmutated run does not have, or a row that turns false
+    def verdict(name, d, term=None):
+        # a mutation fails only by a STOP the unmutated run does not have, or a row that turns false; a DS-290 term
+        # mutation fails only by a new STOP of that term
         r = run(d)
         new = sorted(set(r['stop'] or []) - base_stops)
         rows = sorted(k for k, v in r['acceptance'].items() if base['acceptance'][k] and not v)
-        out.append({'mutation': name, 'fails': bool(new or rows), 'new_stop': new[:3], 'rows_turned_false': rows})
+        hit = [x for x in new if term in x] if term else new
+        out.append({'mutation': name, 'fails': bool(hit) if term else bool(new or rows),
+                    'new_stop': (hit or new)[:3], 'rows_turned_false': rows})
 
     lid = 'JL-K-JL-L01'
     v = vgate[lid]
@@ -475,6 +654,34 @@ def mutations(data):
     jl = vgate[pr['JL_link']]
     d['extract']['K']['fh12'][jl['K_ref']]['pads'][str(jl['circuits'] + 1 - pr['JL_position'])][2] = 'AGND'
     verdict(f'pass-through {pr["net"]}: K end of {pr["JL_link"]} set to AGND', d)
+    # DS-290: one mutation per term
+    def shift(d, board, ref, dx, dy):
+        for o in d['obstacles'][(board, 'B.Cu')]:
+            if o['ref'] == ref:
+                o['rect'] = [o['rect'][0] + dx, o['rect'][1] + dy, o['rect'][2] + dx, o['rect'][3] + dy]
+        for q in d['extract'][board]['fh12'][ref]['pads'].values():
+            q[0] += dx
+            q[1] += dy
+
+    def towards(d, board, ref, other, mm):
+        a = next(o['rect'] for o in d['obstacles'][(board, 'B.Cu')] if o['ref'] == ref and o['kind'] == 'courtyard')
+        b = next(o['rect'] for o in d['obstacles'][(board, 'B.Cu')] if o['ref'] == other and o['kind'] == 'courtyard')
+        sx = 1 if (b[0] + b[2]) > (a[0] + a[2]) else -1
+        shift(d, board, ref, sx * mm, 0)
+    d = copy.deepcopy(data)
+    towards(d, 'P', 'J704401', 'J704001', 0.1)
+    verdict('T1: P J704401 moved 0.1 mm toward J704001 (courtyards overlap)', d, ' T1 ')
+    d = copy.deepcopy(data)
+    towards(d, 'P', 'J702901', 'J703101', 0.2)
+    verdict('T2: P J702901 moved 0.2 mm into the cable corridor of P-K-P-L04.01.02.01', d, ' T2 ')
+    global ACTUATOR_MM
+    saved = ACTUATOR_MM
+    ACTUATOR_MM = {8: 9.0, 14: 12.0, 26: 18.0, 40: 25.0}
+    try:
+        verdict('T3: hypothetical actuator lengths of 9.0 mm on 8 circuits (facing actuators overlap at 8.5 mm offset)',
+                copy.deepcopy(data), 'actuators')
+    finally:
+        ACTUATOR_MM = saved
     return {'cases': len(out), 'all_fail': all(m['fails'] for m in out), 'rows': out}
 
 
