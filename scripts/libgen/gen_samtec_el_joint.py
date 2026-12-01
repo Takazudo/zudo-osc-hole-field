@@ -38,6 +38,8 @@ PITCH = 2.00     # along the row, both prints
 CLT = dict(part='CLT-104-02-L-D-BE-K-TR', symbol='Samtec_CLT-104-02-L-D-BE-K-TR',
            footprint='Samtec_CLT-104-02-xx-D-BE_2x04_P2.00mm_BottomEntry', record='rec-clt-104-02-l-d-be-k-tr',
            pad=(0.89, 1.40), outer_span=5.92, hole=0.86, hole_line=1.000, body=(8.00, 4.00, 2.29), body_tol=0.20,
+           # DS-308, owner decision (option B): project deviation from Samtec layout rev J fig 5, each pad shortened on the NPTH side.
+           npth_side_trim=0.07, tool_version='2',
            url='https://suddendocs.samtec.com/prints/clt-1xx-02-xx-d-xx-x-xx-mkt.pdf', sources=(CLT_PRINT, CLT_LAYOUT))
 # Stacker, TW layout C fig 2: pad 1.02 along, outer span 7.57, inner gap 3.94 (pad 1.815 across derived).
 # Body (print DA): n x 2.00 +/- 0.25 long, 4.00 wide (catalogue -D drawing); "A" 4.32 (-170) to the top of the upper
@@ -45,7 +47,7 @@ CLT = dict(part='CLT-104-02-L-D-BE-K-TR', symbol='Samtec_CLT-104-02-L-D-BE-K-TR'
 TW = dict(part='TW-04-02-L-D-170-SM-P-TR', symbol='Samtec_TW-04-02-L-D-170-SM-P-TR',
           footprint='Samtec_TW-04-02-xx-D-170-SM_2x04_P2.00mm', record='rec-tw-04-02-l-d-170-sm-p-tr',
           pad_along=1.02, outer_span=7.57, inner_gap=3.94, body=(8.00, 4.00, 4.32), body_tol=0.25, post_top=7.85,
-          post=0.50, url='https://suddendocs.samtec.com/prints/tw-xx-xx-xxx-x-xxx-sm-xxx-xx-x-xx-mkt.pdf',
+          post=0.50, tool_version='1', url='https://suddendocs.samtec.com/prints/tw-xx-xx-xxx-x-xxx-sm-xxx-xx-x-xx-mkt.pdf',
           sources=(TW_PRINT, TW_LAYOUT, TW_CATALOGUE))
 
 
@@ -86,7 +88,8 @@ def stacker_pins():
 
 def socket_geometry():
     pw, pl = CLT['pad']
-    pad_y = CLT['outer_span'] / 2 - pl / 2
+    pl = round(pl - CLT['npth_side_trim'], 4)
+    pad_y = round(CLT['outer_span'] / 2 - pl / 2, 4)
     pads = {p: (x, s * pad_y) for p, (x, s) in socket_pins().items()}
     holes = [(x, s * CLT['hole_line']) for x, s in socket_pins().values()]
     return pads, (pw, pl), holes
@@ -138,7 +141,8 @@ def socket_footprint():
     box = envelope_box(CLT, size, pads)
     lines = [f'(footprint "{CLT["footprint"]}"', '  (version 20240108)', '  (generator "samtec-el-joint")', '  (layer "F.Cu")', '  (attr smd)',
              f'  (descr "{CLT["part"]}; Samtec layout J fig 5 bottom entry / pass through and print CT; mating face up in this view, '
-             'placed on EL B.Cu; pin 1 at +x +y (print 01 mark), 2 at +x -y; eight 0.86 +0.05/-0 mm NPTH, no -A holes")',
+             'placed on EL B.Cu; pin 1 at +x +y (print 01 mark), 2 at +x -y; eight 0.86 +0.05/-0 mm NPTH, no -A holes; '
+             'DS-308 project deviation from Samtec layout rev J fig 5: pads 0.07 mm shorter on the NPTH side")',
              '  (property "Reference" "J" (at 0 -4.2 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
              f'  (property "Value" "{CLT["footprint"]}" (at 0 4.6 0) (layer "F.Fab") (effects (font (size 0.6 0.6) (thickness 0.1))))',
              f'  (property "ProjectCourtyardMinimumBox" "{" ".join(g(v) for v in box)}" (at 0 0 0) (layer "F.Fab") (effects (font (size 1 1)) hide))',
@@ -196,6 +200,7 @@ def stacker_model():
 
 
 def receipt(part, asset_id, files, reason, params, remaining):
+    # tool_version is per part: version 2 changes only the socket (DS-308); the stacker output is byte-equal to version 1.
     srcs = {p: h for p, h in part['sources']}
     return {'receipt_version': 1,
             'identity': {'asset_id': asset_id, 'record_id': part['record'], 'manufacturer': 'Samtec', 'mpn': part['part'],
@@ -207,11 +212,25 @@ def receipt(part, asset_id, files, reason, params, remaining):
             'fidelity': {'class': 'derived', 'reason': reason,
                          'evidence': ['Samtec prints and layouts visually inspected (raster pages) and transcribed in scripts/libgen/gen_samtec_el_joint.py']},
             'derivation': {'derived': True, 'input_sha256': srcs, 'output_sha256': {str(p.relative_to(ROOT)): sha(p) for p in files},
-                           'tool': 'scripts/libgen/gen_samtec_el_joint.py', 'tool_version': '1', 'parameters': params},
+                           'tool': 'scripts/libgen/gen_samtec_el_joint.py', 'tool_version': part['tool_version'], 'parameters': params},
             'cad_use': {'symbol': f'{LIB}:{part["symbol"]}', 'footprint': f'{LIB}:{part["footprint"]}',
                         'model_path': f'${{KIPRJMOD}}/../../footprints/kicad/{LIB}.3dshapes/{part["footprint"]}.wrl', 'transform': None, 'seating_plane': None},
             'checks': {'performed': ['figure transcription', 'courtyard against the stack-candidate.json envelope'],
                        'remaining_physical_checks': remaining}}
+
+
+def deviation():
+    pw, pl = CLT['pad']
+    trim = CLT['npth_side_trim']
+    return {'decision': 'DS-308', 'statement': 'project deviation from Samtec layout rev J fig 5 (owner decision, option B)',
+            'vendor_value': {'pad': [pw, pl], 'pad_centre': round(CLT['outer_span'] / 2 - pl / 2, 4),
+                             'npth_side_edge': round(CLT['outer_span'] / 2 - pl, 4), 'outer_span': CLT['outer_span']},
+            'project_value': {'pad': [pw, round(pl - trim, 4)], 'pad_centre': round(CLT['outer_span'] / 2 - (pl - trim) / 2, 4),
+                              'npth_side_edge': round(CLT['outer_span'] / 2 - pl + trim, 4), 'outer_span': CLT['outer_span'],
+                              'npth_side_trim': trim},
+            'pad_to_own_npth': {'vendor': round(CLT['outer_span'] / 2 - pl - CLT['hole_line'] - CLT['hole'] / 2, 4),
+                                'project': round(CLT['outer_span'] / 2 - pl + trim - CLT['hole_line'] - CLT['hole'] / 2, 4)},
+            'sources': [{'path': p, 'sha256': h} for p, h in (CLT_LAYOUT, CLT_PRINT)]}
 
 
 def main():
@@ -231,9 +250,10 @@ def main():
     t_pads, t_size, t_contacts = stacker_geometry()
     rc = {'clt-104-02-l-d-be-k-tr-layout-derived':
           receipt(CLT, 'clt-104-02-l-d-be-k-tr-layout-derived', out[CLT['part']]['files'],
-                  'Pads and NPTH holes from layout J fig 5 (bottom entry) with fig 1 for the unchanged pad width and outer span; body prism from print CT; pin numbering from the 01/02 marks of print CT fig 1 with the Samtec sequence beyond 02 (UNSOURCED).',
+                  'Pads and NPTH holes from layout J fig 5 (bottom entry) with fig 1 for the unchanged pad width and outer span; body prism from print CT; pin numbering from the 01/02 marks of print CT fig 1 with the Samtec sequence beyond 02 (UNSOURCED). DS-308: project deviation from Samtec layout rev J fig 5, each pad shortened 0.07 mm on the NPTH side (1.33 mm across, edge 1.63 mm, outer edge 2.96 mm kept) so the pad to its own NPTH is 0.20 mm.',
                   {'figures': ['layout J sheet 5 fig 5', 'layout J sheet 1 fig 1', 'print CT sheet 1 fig 1 and section A-A'],
-                   'view': 'mating face up; placed on EL B.Cu', 'pin1': '+x +y'},
+                   'view': 'mating face up; placed on EL B.Cu', 'pin1': '+x +y',
+                   'project_deviation': deviation()},
                   ['top entry of the stacker post through the -BE body', 'mated height and numbering on a coupon', 'removal of the -K film before mating']),
           'tw-04-02-l-d-170-sm-p-tr-layout-derived':
           receipt(TW, 'tw-04-02-l-d-170-sm-p-tr-layout-derived', out[TW['part']]['files'],
@@ -251,7 +271,7 @@ def main():
                    'pads': {str(p): [round(x, 4), round(y, 4)] for p, (x, y) in sorted(s_pads.items())}, 'pad_size': list(s_size),
                    'npth': {'diameter': CLT['hole'], 'tolerance': '+0.05/-0.00', 'centres': [[round(x, 4), round(y, 4)] for x, y in s_holes]},
                    'body': {'length': CLT['body'][0], 'length_tolerance': CLT['body_tol'], 'width': CLT['body'][1], 'height': CLT['body'][2]},
-                   'courtyard': [round(v, 4) for v in out[CLT['part']]['courtyard']]},
+                   'courtyard': [round(v, 4) for v in out[CLT['part']]['courtyard']], 'project_deviation': deviation()},
                   {'role': 'stacker (P tab F.Cu)', 'mpn': TW['part'], 'symbol': TW['symbol'], 'footprint': TW['footprint'],
                    'sources': [{'path': p, 'sha256': h} for p, h in TW['sources']],
                    'pads': {str(p): [round(x, 4), round(y, 4)] for p, (x, y) in sorted(t_pads.items())}, 'pad_size': [round(v, 4) for v in t_size],

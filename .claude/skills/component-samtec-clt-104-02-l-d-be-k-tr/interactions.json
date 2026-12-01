@@ -13,6 +13,67 @@
       ],
       "conditions": "EL-to-P joint (DS-14, DS-28): six EL B.Cu sockets over six P F.Cu TW stackers at 7.2 mm; post passes through the -BE body into 0.86 mm EL holes; coupon pending",
       "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-clt-104-be-pad-trim-ds308",
+      "record_ids": [
+        "rec-clt-104-02-l-d-be-k-tr"
+      ],
+      "fact_ids": [
+        "fact-clt-104-be-land-be",
+        "fact-clt-104-be-be-holes"
+      ],
+      "conditions": "DS-308 (owner decision, option B): project deviation from Samtec layout rev J fig 5. On the EL B.Cu footprint each socket pad is shortened 0.07 mm on the NPTH side: 0.89 x 1.33 mm at 2.295 mm, NPTH-side edge 1.63 mm, outer edge 2.96 mm and outer span 5.92 mm kept, NPTH 0.86 mm at 1.000 mm unchanged, so the pad to its own NPTH is 0.200 mm nominal (0.175 mm with the hole at +0.05 mm) instead of 0.130 mm. The vendor fact (pad 1.40 mm across) is unchanged. Foot flat left on the pad 0.945 mm nominal (raster read, ASSUMED). A scoped hole_clearance rule of 0.20 mm covers only a socket pad against its own footprint NPTH on the EL variant copies",
+      "verdict": "NEEDS BENCH",
+      "project_deviation": {
+        "decision": "DS-308",
+        "statement": "project deviation from Samtec layout rev J fig 5",
+        "vendor_value": {
+          "pad_across": 1.4,
+          "pad_centre": 2.26,
+          "npth_side_edge": 1.56,
+          "pad_to_own_npth": 0.13
+        },
+        "project_value": {
+          "pad_across": 1.33,
+          "pad_centre": 2.295,
+          "npth_side_edge": 1.63,
+          "pad_to_own_npth": 0.2,
+          "npth_side_trim": 0.07
+        },
+        "unit": "mm",
+        "cites": [
+          {
+            "what": "Samtec recommended PCB layout rev J (fig 5)",
+            "source_id": "src-clt-104-be-layout",
+            "path": "circuit-dev-resources:samtec/clt/clt-1xx-02-xx-d-recommended-pcb-layout-rev-j.pdf",
+            "sha256": "55368dafc562d29d1c0aaa02933cdeedc27fee0403cb53c40a9caecc1d05ab9f"
+          },
+          {
+            "what": "Samtec print rev CT",
+            "source_id": "src-clt-104-be-print",
+            "path": "circuit-dev-resources:samtec/clt/clt-1xx-02-xx-d-print-rev-ct.pdf",
+            "sha256": "0f2251dfcf25fb80a1f29209bce3a8cf8170c51c4ab75c6faee32055b343c6ef"
+          },
+          {
+            "what": "retained fabricator capabilities capture (NPTH to track 0.2 mm; no NPTH-to-SMD-pad row)",
+            "path": "circuit-dev-resources:distributor-captures/jlcpcb-web/zudo-led-block-a7-20261122/jlc-pcb-capabilities.html.gz",
+            "sha256": "e968a533fbf4aaadd2ac86f1db320a09eda3b1f86ed8fd20b95a42e81267a2bb"
+          },
+          {
+            "what": "DS-301 (6) pad-to-NPTH record",
+            "path": "scripts/stack/studies/el_joint_parts/result-ds301-clt-npth.json",
+            "sha256": "fcbdc2e37110bd34ab7d754deb54bab572f07e4b6bd1399bbb0253e3cd5855a9"
+          }
+        ],
+        "generator": "scripts/libgen/gen_samtec_el_joint.py (npth_side_trim, tool_version 2)",
+        "not_run": [
+          "solder joint strength and wetting on the shortened pad",
+          "foot position against the pad by measurement",
+          "fabricator review and any NPTH-to-SMD-pad figure",
+          "hole position tolerance (+/-0.075 mm in the capture) against the 0.20 mm gap"
+        ]
+      }
     }
   ]
 }
