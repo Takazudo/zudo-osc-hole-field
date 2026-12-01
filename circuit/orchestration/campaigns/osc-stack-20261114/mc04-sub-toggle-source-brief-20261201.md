@@ -1,6 +1,6 @@
-# SUB toggle source task (DS-02, DS-30, DS-285), Revision 6
+# SUB toggle source task (DS-02, DS-30, DS-285), Revision 7
 
-Status: Revision 6 after the stage 3 STOP (DS-301); fixes run, then one independent review. Earlier: Revision 5 after the checkpoint (DS-300). Earlier: Revision 4 after the design authority's reading of stage 0 (DS-297). D has no stage 1 work; stage 2
+Status: Revision 7 after the DS-301 fixes (DS-302): two mechanical steps, then one independent review. Earlier: Revision 6 after the stage 3 STOP (DS-301); fixes run, then one independent review. Earlier: Revision 5 after the checkpoint (DS-300). Earlier: Revision 4 after the design authority's reading of stage 0 (DS-297). D has no stage 1 work; stage 2
 follows the EL joint parts task's stage 3. Limits ASSUMED. Nothing
 adopted; #318 stays HOLD. Every schematic and PCB here is an unvalidated draft.
 
@@ -139,9 +139,9 @@ Copies of the current K and P variant candidates in a new cache directory with t
 | Counts | parts added per SUB oscillator on K and on P, against ST-06 |
 | Rails | NOT RUN: `build_oscillator_current` counts HC logic inside a fixed 5 V reserve and would read 0. The planning figures 3.594 and 7.188 mA are quoted from ST-06 `rail_delta.proposed`, which counts one added Schmitt package. |
 | Designators | the declared table is collision-free in both families; 0 existing references changed against the variant before this task |
-| Links after placement | `link_recheck` on the new K and P copies: geometry, T1 to T3, pads and nets true on 62 of 62, with the SUB allocation file. For the 18 EL nets through P, the P pads are the FH12 link pads plus exactly the one stacker pin of `joint-pin-tables.json` |
-| Undeclared parts | every attribute (`Role`, `LogicalCellKey`, value, footprint, pins) of every part outside the declared list equals the variant before this task |
-| L08 after refill | on a scratch copy with zones refilled, no `clearance` item names an FH12 pad |
+| Links after placement | `link_recheck` on the new K and P copies: geometry, T1 to T3, pads and nets true on 62 of 62, with the SUB allocation file. For the 18 EL nets through P, the P pads are the FH12 link pads plus exactly the one stacker pin of `joint-pin-tables.json`. The joint rule is chosen from the board: with stacker footprints on P, the stacker pin is required; with none, connector pads only. The original `link_recheck/run.sh` on the stage 3 copies reproduces its tracked record byte for byte |
+| Undeclared parts | the specification part and every schematic symbol block of every part outside the declared list equal the variant before this task. A netlist difference is allowed only as the exporter's field pick on a multi-unit package with mixed `Role` values; each is listed with the package's unit table |
+| L08 after refill | on a scratch copy with zones refilled, no `clearance` item between an FH12 pad and a zone fill or a part added by this task; items against old tracks and vias listed as void |
 | Pins | every hash that pins `oscillator.py`, `instrument.py` or `io_partition.py` is unchanged |
 | Boards (stage 3) | parity 0 on K and P; 0 courtyard overlaps; 0 existing parts moved; M1 met for every added bypass or the miss listed; unique UUIDs; every compromise listed with its distance |
 | Switch off | `git diff <start> -- boards schematic design symbols footprints` empty apart from stored hash lines that follow a file this task may change (`project_boards.py`, `verify_cross_board.py`); nothing under `design/spec` differs; the lock, `spec.json`, `floorplan-candidate.json` and the allocation candidate byte-equal |
@@ -175,6 +175,8 @@ Return to the design authority with figures.
 - The grid revision, the panel hole change and the lock change: adoption items.
 - Routing on K and P.
 - Any measurement on hardware.
+- Routing terms for the SUB logic-edge nets over 25 mm and for O4's `R_SUB_ISO` stub: in the K routing brief.
+- O4's SUB logic placed with its core: at adoption, with ST-11.
 - The lever direction that reads PUL on the panel, and the lock's rotation for the toggle: adoption items.
 - The SUB core in `oscillator.py` (ST-11) and its final designators; the variant boards are re-synchronised then.
 
@@ -186,3 +188,4 @@ Return to the design authority with figures.
 - Revision 4: applies the wording changes of DS-297 after the stage 0 report (wt-b 74a799db): restated transform, declared designator table, the added SN74HC14DR, STOP, Designators and Rails rows.
 - Revision 5: applies DS-300 at the checkpoint (wt-b 14448bfa): Switch off and Rails rows, stage 3 clearances and link re-check, the Schmitt-count bullet removed.
 - Revision 6: applies DS-301 after the STOP at wt-b a895a91b: amended pass-through term, Undeclared parts and L08 after refill rows, one STOP.
+- Revision 7: applies DS-302 after the fixes at wt-b b276ef3e: Undeclared parts, L08 after refill and Links after placement rows, two NOT RUN items.

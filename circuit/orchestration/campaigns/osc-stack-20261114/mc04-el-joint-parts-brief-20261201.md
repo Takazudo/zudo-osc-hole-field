@@ -1,6 +1,6 @@
-# EL joint parts task (DS-14, DS-28, DS-285), Revision 6
+# EL joint parts task (DS-14, DS-28, DS-285), Revision 7
 
-Status: Revision 6 after the two STOPs (DS-301); fixes run, then one independent review. Earlier: Revision 5 after the checkpoint (DS-300); Revision 4 after the design authority's reading of stage 0 (DS-297). Stage 1 may run, the `fh12v-lib`
+Status: Revision 7 after the DS-301 fixes (DS-302); then one independent review. Earlier: Revision 6 after the two STOPs (DS-301); fixes run, then one independent review. Earlier: Revision 5 after the checkpoint (DS-300); Revision 4 after the design authority's reading of stage 0 (DS-297). Stage 1 may run, the `fh12v-lib`
 rebuild first. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an
 unvalidated draft.
 
@@ -172,8 +172,9 @@ Return to the design authority with figures.
 - The tab outline in P's tracked source and in the board generator: an adoption item.
 - The plan gaps of the tabs to O1, O3 and O5 (0.15 mm and 2.1 mm, different planes) as physical edge clearances.
 - The power-post lands on `TAB-POWER` and `TAB-POWER-AGND`.
-- A rule or pad change for the socket pad to its own NPTH (0.13 mm against the 0.25 mm board minimum): ruled after
-  the review, from the Samtec figure and the retained fabricator row.
+- The socket pad to its own NPTH (0.130 mm nominal on Samtec's layout, 0.2 mm NPTH to track in the retained fabricator
+  capture, 0.25 mm board minimum): ruled after the review, from the tail-foot position on the print. The 28 items
+  stay unrelaxed.
 - The DS-31 reserve cut in EL's tracked source: an adoption item.
 
 ## Revision log
@@ -184,3 +185,4 @@ Return to the design authority with figures.
 - Revision 4: applies the wording changes of DS-297 after the stage 0 report (wt-b 74a799db): five tabs, the four `land-patterns.json` fields and its hash, two NOT RUN items.
 - Revision 5: applies DS-300 at the checkpoint (wt-b 14448bfa): the Switch off row names the allowed hash lines and records.
 - Revision 6: applies DS-301 after the STOP at wt-b 740f6f94: EL reserve cut to DS-31, Boards row, two NOT RUN items.
+- Revision 7: applies DS-302: the pad-to-NPTH NOT RUN line.
