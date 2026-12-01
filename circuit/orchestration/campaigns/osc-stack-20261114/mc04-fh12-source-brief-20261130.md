@@ -1,4 +1,4 @@
-# FH12 source task brief (DS-248 step 6, DS-283), Revision 2
+# FH12 source task brief (DS-248 step 6, DS-283), Revision 3
 
 Status: Revision 3 after the stage 0 report (9ab6fbfd) and the Revision 2 recheck (e856817b). Stage 2 may start. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an unvalidated draft.
 
