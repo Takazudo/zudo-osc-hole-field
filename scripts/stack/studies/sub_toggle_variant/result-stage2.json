@@ -1,0 +1,961 @@
+{
+ "decision": "brief D stage 2 (DS-297): the SUB core of O2 and O4 in the FH12 variant with the EL joint parts",
+ "status": "candidate; unvalidated draft; limits ASSUMED; nothing adopted; #318 HOLD",
+ "fixed_inputs_sha256": {
+  "design/stack/geometry/links/link-gate.json": "793b7f1962a1c14855b11a36cba57f7544f20ac7c889b3d2e3135ab96be54c9d",
+  "design/partition/partition.json": "09a5ae28137297458a9c36a306673b457abd4e80e4952f32914323513dc732d4",
+  "design/stack/geometry/stack-candidate.json": "22e817eae2af189119ff0a751a8f08099edd735b690954f7c3fbe6e66ff4004d",
+  "scripts/stack/studies/link_net_alloc/link-net-allocation-candidate.json": "8c1bee03e6ac22940791830f316821c1a6916f6b09bec6ee3ae263f1c8907afb",
+  "scripts/stack/studies/mc04_k_replace/link-resite-run2e.json": "1bdd7248387c2bc2a4a424bb2ddad0e0b17fbe54b44e3b7b187a16d052269519",
+  "design/reports/board-erc.json": "b1a23e6e9d069cbd36e92631e38676db9a371137d4b298eb41c804b19fd213b8",
+  "design/connectors/samtec-el-joint.json": "fc16b486bb435204aab5599eeefde7575aff35dfcdf0c7e17fb85a63816543c2",
+  "design/grid/placements.lock.json": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+  "design/partition/floorplan-candidate.json": "12083ea177cad1492f07fa96ad6dbfea8e5f8d2d347199bb555475c5b9e75a38",
+  "design/stack/sub-toggle/spec.json": "47aa4d0ba2f32f73f4c84b4569f42c865dc7a215134ac6cd49421b88bd0938f8",
+  "design/spec/modules/oscillator.py": "18393b0a9f580a91d7394a69a90cf89e2853f882fc55f37eeaa97f306c7c4377",
+  "design/spec/instrument.py": "a499b1822f31ac1fd343d5e94e976e64f0a22e3d4bd44d82488b5316d221894f",
+  "design/spec/modules/io_partition.py": "a4d0190b3391446b563e38cd4ec6d9cecfdfd227f38c2ed1d845f308fcbb02c0",
+  "master.net raw": "4774314e28f6053cff5c732232fd9c886dbbd753cc284505a08bed12838a53ba",
+  "master.net less date": "9da3eba37535b9220391ffd2a0b7ffeb9c145a312f5f68d6799a051a60066b90"
+ },
+ "links": {
+  "allocation_diff": {
+   "positions_original": 1212,
+   "positions_sub": 1212,
+   "changed": [
+    "P-K-P-L08.26",
+    "P-K-P-L08.27",
+    "P-K-P-L08.29",
+    "P-K-P-L08.30"
+   ],
+   "links": 62,
+   "L08_signals_were_spares": [
+    26,
+    27,
+    29,
+    30
+   ]
+  },
+  "ds77_L08": {
+   "runs": [
+    {
+     "run": [
+      26,
+      27
+     ],
+     "left": "ground",
+     "right": "ground"
+    },
+    {
+     "run": [
+      29,
+      30
+     ],
+     "left": "ground",
+     "right": "ground"
+    }
+   ],
+   "ok": true,
+   "problems": []
+  }
+ },
+ "designators": {
+  "table": {
+   "O2": {
+    "R_SUB_A_PULL": "RB1235",
+    "R_SUB_A_SER": "RB1236",
+    "R_SUB_B_PULL": "RB1237",
+    "R_SUB_B_SER": "RB1238",
+    "R_SAW_PULL": "RB1239",
+    "R_SUB_TH_TOP": "RB1240",
+    "R_SUB_TH_BOT": "RB1241",
+    "R_SUB_TH_HYS": "RB1242",
+    "R_SUB_ISO": "RB1243",
+    "U_SUB_FF": "U1219",
+    "U_SUB_NAND": "U1220",
+    "U_SUB_SCHMITT1": "U1221",
+    "C_SUB_A_DB": "C1254",
+    "C_SUB_B_DB": "C1255",
+    "C_DEC_SUB_FF": "C1256",
+    "C_DEC_SUB_NAND": "C1257",
+    "C_DEC_SUB_SCHMITT": "C1258"
+   },
+   "O4": {
+    "R_SUB_A_PULL": "RB1435",
+    "R_SUB_A_SER": "RB1436",
+    "R_SUB_B_PULL": "RB1437",
+    "R_SUB_B_SER": "RB1438",
+    "R_SAW_PULL": "RB1439",
+    "R_SUB_TH_TOP": "RB1440",
+    "R_SUB_TH_BOT": "RB1441",
+    "R_SUB_TH_HYS": "RB1442",
+    "R_SUB_ISO": "RB1443",
+    "U_SUB_FF": "U1419",
+    "U_SUB_NAND": "U1420",
+    "U_SUB_SCHMITT1": "U1421",
+    "C_SUB_A_DB": "C1454",
+    "C_SUB_B_DB": "C1455",
+    "C_DEC_SUB_FF": "C1456",
+    "C_DEC_SUB_NAND": "C1457",
+    "C_DEC_SUB_SCHMITT": "C1458"
+   }
+  },
+  "declared_unused": {
+   "C": [
+    "C59",
+    "C60"
+   ],
+   "U": [],
+   "RB": []
+  }
+ },
+ "sub_master": {
+  "path": ".circuit-cache/sub-master/sub-master.net",
+  "sha256_less_date": "d622579d4f707a6adac57a58565fd0e80611ff512c76f89f494d7fe73ef3b336"
+ },
+ "check1": {
+  "declared_pins": 194,
+  "differing_pins": 194,
+  "outside_the_declared_list": [],
+  "declared_not_found": [],
+  "identity_changes": {
+   "SW201": [
+    "SRBV160803",
+    "2MS3T1B1M2QES"
+   ],
+   "SW401": [
+    "SRBV160803",
+    "2MS3T1B1M2QES"
+   ]
+  },
+  "components_added": [
+   "C1254",
+   "C1255",
+   "C1256",
+   "C1257",
+   "C1258",
+   "C1454",
+   "C1455",
+   "C1456",
+   "C1457",
+   "C1458",
+   "RB1235",
+   "RB1236",
+   "RB1237",
+   "RB1238",
+   "RB1239",
+   "RB1240",
+   "RB1241",
+   "RB1242",
+   "RB1243",
+   "RB1435",
+   "RB1436",
+   "RB1437",
+   "RB1438",
+   "RB1439",
+   "RB1440",
+   "RB1441",
+   "RB1442",
+   "RB1443",
+   "U1219",
+   "U1220",
+   "U1221",
+   "U1419",
+   "U1420",
+   "U1421"
+  ],
+  "components_removed": [],
+  "differences_outside_O2_O4": [],
+  "differing_pins_by_instance_index": {
+   "12": 85,
+   "14": 85,
+   "2": 12,
+   "4": 12
+  },
+  "ok": true
+ },
+ "sensitive_nets": {
+  "nets": {
+   "/O2/TIMING_CAP": {
+    "pins_before": 2,
+    "pins_after": 2,
+    "lost": []
+   },
+   "/O2/EXPO_SUM": {
+    "pins_before": 9,
+    "pins_after": 9,
+    "lost": []
+   },
+   "/O2/SCALE_PIN": {
+    "pins_before": 3,
+    "pins_after": 3,
+    "lost": []
+   },
+   "/O2/SCALE1": {
+    "pins_before": 2,
+    "pins_after": 2,
+    "lost": []
+   },
+   "/O2/SCALE2": {
+    "pins_before": 2,
+    "pins_after": 2,
+    "lost": []
+   },
+   "/O2/LINEAR_REF": {
+    "pins_before": 4,
+    "pins_after": 4,
+    "lost": []
+   },
+   "/O2/HF_PIN": {
+    "pins_before": 2,
+    "pins_after": 2,
+    "lost": []
+   },
+   "/O2/LOCAL_REF5": {
+    "pins_before": 13,
+    "pins_after": 13,
+    "lost": []
+   },
+   "/O2/LOCAL_REFN5": {
+    "pins_before": 6,
+    "pins_after": 6,
+    "lost": []
+   },
+   "/O2/REF25": {
+    "pins_before": 3,
+    "pins_after": 3,
+    "lost": []
+   },
+   "/O2/REF4": {
+    "pins_before": 3,
+    "pins_after": 3,
+    "lost": []
+   },
+   "/O4/TIMING_CAP": {
+    "pins_before": 2,
+    "pins_after": 2,
+    "lost": []
+   },
+   "/O4/EXPO_SUM": {
+    "pins_before": 9,
+    "pins_after": 9,
+    "lost": []
+   },
+   "/O4/SCALE_PIN": {
+    "pins_before": 3,
+    "pins_after": 3,
+    "lost": []
+   },
+   "/O4/SCALE1": {
+    "pins_before": 2,
+    "pins_after": 2,
+    "lost": []
+   },
+   "/O4/SCALE2": {
+    "pins_before": 2,
+    "pins_after": 2,
+    "lost": []
+   },
+   "/O4/LINEAR_REF": {
+    "pins_before": 4,
+    "pins_after": 4,
+    "lost": []
+   },
+   "/O4/HF_PIN": {
+    "pins_before": 2,
+    "pins_after": 2,
+    "lost": []
+   },
+   "/O4/LOCAL_REF5": {
+    "pins_before": 13,
+    "pins_after": 13,
+    "lost": []
+   },
+   "/O4/LOCAL_REFN5": {
+    "pins_before": 6,
+    "pins_after": 6,
+    "lost": []
+   },
+   "/O4/REF25": {
+    "pins_before": 3,
+    "pins_after": 3,
+    "lost": []
+   },
+   "/O4/REF4": {
+    "pins_before": 3,
+    "pins_after": 3,
+    "lost": []
+   },
+   "OSC_GATE_REF": {
+    "pins_before": 7,
+    "pins_after": 7,
+    "lost": []
+   },
+   "OSC_OCT0": {
+    "pins_before": 7,
+    "pins_after": 5,
+    "lost": [
+     "SW201.2",
+     "SW401.2"
+    ]
+   },
+   "OSC_OCT1": {
+    "pins_before": 7,
+    "pins_after": 5,
+    "lost": [
+     "SW201.3",
+     "SW401.3"
+    ]
+   },
+   "OSC_OCT2": {
+    "pins_before": 7,
+    "pins_after": 5,
+    "lost": [
+     "SW201.4",
+     "SW401.4"
+    ]
+   },
+   "OSC_OCT3": {
+    "pins_before": 7,
+    "pins_after": 5,
+    "lost": [
+     "SW201.5",
+     "SW401.5"
+    ]
+   },
+   "OSC_OCT4": {
+    "pins_before": 7,
+    "pins_after": 5,
+    "lost": [
+     "SW201.6",
+     "SW401.6"
+    ]
+   },
+   "OSC_OCT5": {
+    "pins_before": 7,
+    "pins_after": 5,
+    "lost": [
+     "SW201.7",
+     "SW401.7"
+    ]
+   },
+   "OSC_REF5": {
+    "pins_before": 20,
+    "pins_after": 20,
+    "lost": []
+   },
+   "OSC_REFN5": {
+    "pins_before": 17,
+    "pins_after": 17,
+    "lost": []
+   }
+  },
+  "ok": true,
+  "problems": []
+ },
+ "check2": {
+  "status": "PASS - variant links, pass-throughs and joint against the master netlist; only the retired list differs; unvalidated draft",
+  "boards": 8,
+  "physical_components": 6140,
+  "physical_pins": 21124,
+  "retired_components": [],
+  "retired_board_net_pairs": 0,
+  "links": 62,
+  "fh12_parts": 124,
+  "joint_sites": 6,
+  "joint_placeholders": 0,
+  "gh_headers": 0,
+  "pass_through_nets": 26,
+  "pass_through_nets_derived_from_netlists": 26,
+  "cross_board_nets": 495,
+  "joint_parts": 12
+ },
+ "allocation": {
+  "positions": 1212,
+  "disagreements": [],
+  "two_nets": []
+ },
+ "retired": {
+  "stated": {
+   "boards": [
+    "O2",
+    "O4"
+   ],
+   "harnesses": [
+    "K-O2-1",
+    "K-O2-2",
+    "K-O4-1",
+    "K-O4-2"
+   ],
+   "board_net_pairs": {
+    "O2": [
+     "OSC_OCT0",
+     "OSC_OCT1",
+     "OSC_OCT2",
+     "OSC_OCT3",
+     "OSC_OCT4",
+     "OSC_OCT5"
+    ],
+    "O4": [
+     "OSC_OCT0",
+     "OSC_OCT1",
+     "OSC_OCT2",
+     "OSC_OCT3",
+     "OSC_OCT4",
+     "OSC_OCT5"
+    ]
+   },
+   "nets_ceasing": [
+    "/O2/OCT_SELECTED",
+    "/O4/OCT_SELECTED"
+   ],
+   "packages_replaced": {
+    "SW201": "SRBV160803 -> 2MS3T1B1M2QES on P",
+    "SW401": "SRBV160803 -> 2MS3T1B1M2QES on P"
+   }
+  },
+  "check": {
+   "lost_pairs": [
+    "/O2/OCT_SELECTED @ K",
+    "/O2/OCT_SELECTED @ O2",
+    "/O4/OCT_SELECTED @ K",
+    "/O4/OCT_SELECTED @ O4",
+    "OSC_OCT0 @ O2",
+    "OSC_OCT0 @ O4",
+    "OSC_OCT1 @ O2",
+    "OSC_OCT1 @ O4",
+    "OSC_OCT2 @ O2",
+    "OSC_OCT2 @ O4",
+    "OSC_OCT3 @ O2",
+    "OSC_OCT3 @ O4",
+    "OSC_OCT4 @ O2",
+    "OSC_OCT4 @ O4",
+    "OSC_OCT5 @ O2",
+    "OSC_OCT5 @ O4"
+   ],
+   "osc_oct_pairs": 12,
+   "ok": true
+  }
+ },
+ "model": {
+  "O2": {
+   "pin_map_parity": {
+    "problems": [],
+    "found": {
+     "ff": "U1219",
+     "nand": "U1220",
+     "schmitt_sections": {
+      "SUB_PUL_ON": [
+       "U1207",
+       "3",
+       "4"
+      ],
+      "SUB_DIV4_ON": [
+       "U1207",
+       "5",
+       "6"
+      ],
+      "SUB_PUL_OFF": [
+       "U1207",
+       "9",
+       "8"
+      ],
+      "SUB_CLK_GATE": [
+       "U1207",
+       "11",
+       "10"
+      ],
+      "SUB_CLK": [
+       "U1207",
+       "13",
+       "12"
+      ],
+      "PULSE_LOGIC_N": [
+       "U1221",
+       "1",
+       "2"
+      ],
+      "PULSE_CLEAN": [
+       "U1221",
+       "3",
+       "4"
+      ]
+     },
+     "schmitt_spare_sections": [
+      [
+       "U1221",
+       "11",
+       "10"
+      ],
+      [
+       "U1221",
+       "13",
+       "12"
+      ],
+      [
+       "U1221",
+       "5",
+       "6"
+      ],
+      [
+       "U1221",
+       "9",
+       "8"
+      ]
+     ],
+     "sync_chain_section": [
+      [
+       "U1207",
+       "1",
+       "2"
+      ]
+     ],
+     "hc14_packages": [
+      "U1207",
+      "U1221"
+     ]
+    },
+    "ok": true
+   },
+   "replay": {
+    "ok": true,
+    "gates": 12,
+    "flipflops": 2,
+    "runs": 504,
+    "rows": [
+     {
+      "state": "PUL position (pin-3 throw closed)",
+      "mode": "PUL",
+      "sel": [
+       0,
+       1
+      ],
+      "ok": true
+     },
+     {
+      "state": "-1 position (centre, both open)",
+      "mode": "DIV2",
+      "sel": [
+       1,
+       1
+      ],
+      "ok": true
+     },
+     {
+      "state": "-2 position (pin-1 throw closed)",
+      "mode": "DIV4",
+      "sel": [
+       1,
+       0
+      ],
+      "ok": true
+     },
+     {
+      "state": "travel between PUL and -1 (break before make)",
+      "mode": "DIV2",
+      "sel": [
+       1,
+       1
+      ],
+      "ok": true
+     },
+     {
+      "state": "travel between -1 and -2 (break before make)",
+      "mode": "DIV2",
+      "sel": [
+       1,
+       1
+      ],
+      "ok": true
+     },
+     {
+      "state": "both lines low: shorted harness, or the first ~0.4-1.1 ms after +5 V rises while both debounce capacitors charge",
+      "mode": "PUL",
+      "sel": [
+       0,
+       0
+      ],
+      "ok": true
+     },
+     {
+      "state": "joint unmated or toggle missing (pull-ups only)",
+      "mode": "DIV2",
+      "sel": [
+       1,
+       1
+      ],
+      "ok": true
+     }
+    ],
+    "failures": [],
+    "debounced_nodes": {
+     "SUB_SEL_B": "SUB_B_DB",
+     "SUB_SEL_A": "SUB_A_DB"
+    }
+   },
+   "replay_mutation_nand2_B_to_Q1": {
+    "fails": true,
+    "first_failure": [
+     "0 != 1 : O2 -1 position (centre, both open) init=(0, 0): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
+    ]
+   }
+  },
+  "O4": {
+   "pin_map_parity": {
+    "problems": [],
+    "found": {
+     "ff": "U1419",
+     "nand": "U1420",
+     "schmitt_sections": {
+      "SUB_PUL_ON": [
+       "U1407",
+       "3",
+       "4"
+      ],
+      "SUB_DIV4_ON": [
+       "U1407",
+       "5",
+       "6"
+      ],
+      "SUB_PUL_OFF": [
+       "U1407",
+       "9",
+       "8"
+      ],
+      "SUB_CLK_GATE": [
+       "U1407",
+       "11",
+       "10"
+      ],
+      "SUB_CLK": [
+       "U1407",
+       "13",
+       "12"
+      ],
+      "PULSE_LOGIC_N": [
+       "U1421",
+       "1",
+       "2"
+      ],
+      "PULSE_CLEAN": [
+       "U1421",
+       "3",
+       "4"
+      ]
+     },
+     "schmitt_spare_sections": [
+      [
+       "U1421",
+       "11",
+       "10"
+      ],
+      [
+       "U1421",
+       "13",
+       "12"
+      ],
+      [
+       "U1421",
+       "5",
+       "6"
+      ],
+      [
+       "U1421",
+       "9",
+       "8"
+      ]
+     ],
+     "sync_chain_section": [
+      [
+       "U1407",
+       "1",
+       "2"
+      ]
+     ],
+     "hc14_packages": [
+      "U1407",
+      "U1421"
+     ]
+    },
+    "ok": true
+   },
+   "replay": {
+    "ok": true,
+    "gates": 12,
+    "flipflops": 2,
+    "runs": 504,
+    "rows": [
+     {
+      "state": "PUL position (pin-3 throw closed)",
+      "mode": "PUL",
+      "sel": [
+       0,
+       1
+      ],
+      "ok": true
+     },
+     {
+      "state": "-1 position (centre, both open)",
+      "mode": "DIV2",
+      "sel": [
+       1,
+       1
+      ],
+      "ok": true
+     },
+     {
+      "state": "-2 position (pin-1 throw closed)",
+      "mode": "DIV4",
+      "sel": [
+       1,
+       0
+      ],
+      "ok": true
+     },
+     {
+      "state": "travel between PUL and -1 (break before make)",
+      "mode": "DIV2",
+      "sel": [
+       1,
+       1
+      ],
+      "ok": true
+     },
+     {
+      "state": "travel between -1 and -2 (break before make)",
+      "mode": "DIV2",
+      "sel": [
+       1,
+       1
+      ],
+      "ok": true
+     },
+     {
+      "state": "both lines low: shorted harness, or the first ~0.4-1.1 ms after +5 V rises while both debounce capacitors charge",
+      "mode": "PUL",
+      "sel": [
+       0,
+       0
+      ],
+      "ok": true
+     },
+     {
+      "state": "joint unmated or toggle missing (pull-ups only)",
+      "mode": "DIV2",
+      "sel": [
+       1,
+       1
+      ],
+      "ok": true
+     }
+    ],
+    "failures": [],
+    "debounced_nodes": {
+     "SUB_SEL_A": "SUB_A_DB",
+     "SUB_SEL_B": "SUB_B_DB"
+    }
+   },
+   "replay_mutation_nand2_B_to_Q1": {
+    "fails": true,
+    "first_failure": [
+     "0 != 1 : O4 -1 position (centre, both open) init=(0, 0): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
+    ]
+   }
+  }
+ },
+ "frozen_studies": true,
+ "erc": [
+  {
+   "board_id": "osc-jack-left",
+   "errors": 0,
+   "error_items": [],
+   "warnings": 104,
+   "warnings_before": 104,
+   "warning_types": {
+    "endpoint_off_grid": 18,
+    "pin_to_pin": 86
+   },
+   "new_warning_types": [],
+   "new_against_before": [],
+   "gone_against_before": []
+  },
+  {
+   "board_id": "osc-jack-right",
+   "errors": 0,
+   "error_items": [],
+   "warnings": 133,
+   "warnings_before": 133,
+   "warning_types": {
+    "endpoint_off_grid": 15,
+    "pin_to_pin": 118
+   },
+   "new_warning_types": [],
+   "new_against_before": [],
+   "gone_against_before": []
+  },
+  {
+   "board_id": "osc-control",
+   "errors": 0,
+   "error_items": [],
+   "warnings": 58,
+   "warnings_before": 58,
+   "warning_types": {
+    "endpoint_off_grid": 58
+   },
+   "new_warning_types": [],
+   "new_against_before": [],
+   "gone_against_before": []
+  },
+  {
+   "board_id": "osc-core",
+   "errors": 0,
+   "error_items": [],
+   "warnings": 89,
+   "warnings_before": 91,
+   "warning_types": {
+    "endpoint_off_grid": 89
+   },
+   "new_warning_types": [],
+   "new_against_before": [],
+   "gone_against_before": [
+    {
+     "description": "Label connected to only one pin",
+     "items": [
+      "Global Label 'X62232080C40C3946475B'"
+     ],
+     "type": "isolated_pin_label"
+    },
+    {
+     "description": "Label connected to only one pin",
+     "items": [
+      "Global Label 'X64D220928EDA3905C0D6'"
+     ],
+     "type": "isolated_pin_label"
+    }
+   ]
+  },
+  {
+   "board_id": "osc-stage-optical",
+   "errors": 0,
+   "error_items": [],
+   "warnings": 32,
+   "warnings_before": 32,
+   "warning_types": {
+    "endpoint_off_grid": 8,
+    "pin_to_pin": 24
+   },
+   "new_warning_types": [],
+   "new_against_before": [],
+   "gone_against_before": []
+  },
+  {
+   "board_id": "osc-octave-1",
+   "errors": 0,
+   "error_items": [],
+   "warnings": 2,
+   "warnings_before": 2,
+   "warning_types": {
+    "endpoint_off_grid": 1,
+    "isolated_pin_label": 1
+   },
+   "new_warning_types": [],
+   "new_against_before": [],
+   "gone_against_before": []
+  },
+  {
+   "board_id": "osc-octave-3",
+   "errors": 0,
+   "error_items": [],
+   "warnings": 2,
+   "warnings_before": 2,
+   "warning_types": {
+    "endpoint_off_grid": 1,
+    "isolated_pin_label": 1
+   },
+   "new_warning_types": [],
+   "new_against_before": [],
+   "gone_against_before": []
+  },
+  {
+   "board_id": "osc-octave-5",
+   "errors": 0,
+   "error_items": [],
+   "warnings": 2,
+   "warnings_before": 2,
+   "warning_types": {
+    "endpoint_off_grid": 1,
+    "isolated_pin_label": 1
+   },
+   "new_warning_types": [],
+   "new_against_before": [],
+   "gone_against_before": []
+  }
+ ],
+ "oct_selected_warnings": {
+  "gone": 2,
+  "items": [
+   {
+    "description": "Label connected to only one pin",
+    "items": [
+     "Global Label 'X62232080C40C3946475B'"
+    ],
+    "type": "isolated_pin_label"
+   },
+   {
+    "description": "Label connected to only one pin",
+    "items": [
+     "Global Label 'X64D220928EDA3905C0D6'"
+    ],
+    "type": "isolated_pin_label"
+   }
+  ],
+  "ok": true
+ },
+ "identity": {
+  "changed": [],
+  "missing": [],
+  "ok": true
+ },
+ "counts": {
+  "O2": {
+   "added_on_K": 17,
+   "added_on_P": 1,
+   "st06_K": 17,
+   "st06_P": 1
+  },
+  "O4": {
+   "added_on_K": 17,
+   "added_on_P": 1,
+   "st06_K": 17,
+   "st06_P": 1
+  }
+ },
+ "pins": {
+  "sha256": {
+   "design/spec/modules/oscillator.py": "18393b0a9f580a91d7394a69a90cf89e2853f882fc55f37eeaa97f306c7c4377",
+   "design/spec/instrument.py": "a499b1822f31ac1fd343d5e94e976e64f0a22e3d4bd44d82488b5316d221894f",
+   "design/spec/modules/io_partition.py": "a4d0190b3391446b563e38cd4ec6d9cecfdfd227f38c2ed1d845f308fcbb02c0"
+  },
+  "records_contain_current_hash": {
+   "design/reports/instrument-readiness.json": {
+    "design/spec/modules/oscillator.py": true,
+    "design/spec/instrument.py": true,
+    "design/spec/modules/io_partition.py": true
+   },
+   "scripts/checks/mc02_passive_options/source-pins.json": {
+    "design/spec/modules/oscillator.py": true
+   },
+   "design/power/protection58-audit.json": {
+    "design/spec/modules/oscillator.py": true,
+    "design/spec/instrument.py": true,
+    "design/spec/modules/io_partition.py": true
+   }
+  },
+  "design_spec_unchanged_against_HEAD": true,
+  "ok": true
+ },
+ "rails": "NOT RUN: build_oscillator_current counts HC logic inside a fixed 5 V reserve and would read 0; ST-06 planning figures 3.594 mA per SUB oscillator, 7.188 mA for two",
+ "failed_rows": [],
+ "stop": null,
+ "fixed_inputs_unchanged": true
+}
