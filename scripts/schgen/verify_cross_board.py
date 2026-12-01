@@ -284,14 +284,18 @@ def verify(partition, board_netlists, master_netlist, header_record=None):
 
 
 
-def verify_variant(variant, board_netlists, master_netlist, expected_pass_throughs=None):
+def verify_variant(variant, board_netlists, master_netlist, expected_pass_throughs=None, joint_identity=None, joint_pairs=None):
     """Variant check (FH12 source task, DS-285): native board exports against the master netlist, with three interface
     classes in place of the GH harnesses (flat links with a per-link pin order, pass-throughs, the rigid joint pin n
     to pin n) and a retired list that must account for every difference, exactly.
 
     Every non-rail net that sits on a board on interface pins only must be a declared pass-through. When
     expected_pass_throughs (pairs of board key and net, derived by the caller from its own source) is given, the
-    declared pass-throughs must equal it."""
+    declared pass-throughs must equal it.
+
+    joint_identity(connector, node) replaces the placeholder identity check of the joint parts, and joint_pairs[site id]
+    lists the (EL pin, P pin) pairs that meet at each joint hole in place of pin n to pin n; both default to the
+    placeholder joint of DS-285 (brief C stage 3, DS-297)."""
     assignment = {x['ref']: x for x in variant['assignment']['components']}
     retired = variant['retired']
     retired_refs = set(retired['components'])
@@ -352,6 +356,9 @@ def verify_variant(variant, board_netlists, master_netlist, expected_pass_throug
                 ok = (node.value == c['mpn'] and fields.get('MPN') == c['mpn'] and fields.get('Manufacturer') == 'Hirose'
                       and node.footprint == c['footprint'] and 'dnp' not in fields)
                 counts['fh12'] += 1
+            elif joint_identity is not None:
+                ok = joint_identity(c, node)
+                counts['joint_parts'] += 1
             else:
                 ok = node.footprint == '' and node.value == c['value']
                 counts['joint_placeholders'] += 1
@@ -395,10 +402,11 @@ def verify_variant(variant, board_netlists, master_netlist, expected_pass_throug
                 if net not in RAILS_AND_RETURN:
                     riders[(net, frozenset((link['front_board'], 'K')))].add(link['id'])
     for site in variant['joint']:
-        for pin in range(1, site['contacts'] + 1):
-            na, nb = pin_net(site['EL_ref'], pin), pin_net(site['P_ref'], pin)
+        pairs = joint_pairs[site['id']] if joint_pairs is not None else [(p, p) for p in range(1, site['contacts'] + 1)]
+        for ep, pp in pairs:
+            na, nb = pin_net(site['EL_ref'], ep), pin_net(site['P_ref'], pp)
             if na != nb:
-                raise ValueError(f'{site["id"]}: EL pin {pin} {na} meets P pin {pin} {nb}')
+                raise ValueError(f'{site["id"]}: EL pin {ep} {na} meets P pin {pp} {nb}')
             if na is not None:
                 net = inverse.get(na, na)
                 edges[net].add(frozenset(('EL', 'P')))
@@ -459,7 +467,7 @@ def verify_variant(variant, board_netlists, master_netlist, expected_pass_throug
     if lost != declared:
         raise ValueError(f'differences from the master are not the retired list: extra={sorted(lost - declared)[:6]} '
                          f'missing={sorted(declared - lost)[:6]}')
-    return {'status': 'PASS - variant links, pass-throughs and joint against the master netlist; only the retired list '
+    result = {'status': 'PASS - variant links, pass-throughs and joint against the master netlist; only the retired list '
                       'differs; unvalidated draft',
             'boards': len(board_netlists), 'physical_components': len(set(k[0] for k in projected)),
             'physical_pins': len(projected), 'retired_components': sorted(retired_refs),
@@ -468,6 +476,9 @@ def verify_variant(variant, board_netlists, master_netlist, expected_pass_throug
             'gh_headers': counts['gh_headers'], 'pass_through_nets': len(variant['pass_throughs']),
             'pass_through_nets_derived_from_netlists': len(found_pt),
             'cross_board_nets': sum(len(v) > 1 for v in net_boards.values())}
+    if joint_identity is not None:
+        result['joint_parts'] = counts['joint_parts']
+    return result
 
 
 RAILS_AND_RETURN = {'AGND', '+12V', '-12V', '+5V', '+12V_IN', '-12V_IN', '+5V_IN'}
