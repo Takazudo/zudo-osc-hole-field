@@ -1,7 +1,6 @@
-# Step 7 link re-check on the stage 3 boards (DS-248 step 7, DS-287), Revision 1
+# Step 7 link re-check on the stage 3 boards (DS-248 step 7, DS-287), Revision 2
 
-Status: Revision 1, for independent brief review. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic
-and PCB here is an unvalidated draft.
+Status: Revision 2 after the brief review (0f215083). The focused check passed (769a1aad). Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an unvalidated draft.
 
 ## Principle
 
@@ -10,27 +9,33 @@ This task re-checks all 62 links on those footprints and pads. It checks and rep
 
 ## Precondition
 
-The focused check of the stage 3 re-run (51527c93) has passed and its ruling on P `shorting_items` is recorded.
-Otherwise do not start.
+The focused check of the stage 3 re-run (51527c93) passed at 769a1aad. The precondition is met.
 
 ## Start
 
-- `bash scripts/checks/regen-all.sh`, with any tracked regeneration committed before task edits.
-- `pnpm circuit:check` before and after.
+- `bash scripts/checks/regen-all.sh` and `pnpm circuit:check` are run once by the coordinator before this task
+  and the land clearance task start. This task does not run `regen-all.sh`.
+- `pnpm circuit:check` again at the end.
+- Do not run `run_s3.sh`. Read the existing stage 3 copies.
 - KiCad 10.0.6 through `scripts/kicad/run.sh` only. A missing oracle is a failure, not a skip.
 - Record the start commit.
+- Commit only paths under `scripts/stack/studies/link_recheck/`.
 
 ## Inputs, read only, each hashed before and after
 
 | Input | Source |
 | --- | --- |
-| Eight stage 3 board copies (K, JL, JR, P, EL, O1, O3, O5) | `run_s3.sh --stage3` at 51527c93, or the durable copy in `/mnt/project-files/osc-fh12-variant/stage3/` if its hashes equal a fresh run |
+| Eight stage 3 board copies (K, JL, JR, P, EL, O1, O3, O5) | the existing copies in `.circuit-cache/`, each file equal to its entry in `boards.sha256` (175 entries) of the durable copy `/mnt/project-files/osc-fh12-variant/stage3/`. A difference is a STOP |
 | Link records | `design/stack/geometry/links/link-gate.json` (SHA-256 `793b7f19…54c9d`), the DS-269 re-site record, `link-gate-variant.json` |
 | Net allocation | `scripts/stack/studies/link_net_alloc/link-net-allocation-candidate.json` |
 | Variant netlists and master netlist | the stage 2 run recorded in `result-ds285.json` |
 | Stack planes | `design/stack/geometry/stack-candidate.json` |
 | Rules | DS-248 (a) as corrected by DS-249, through `scripts/stack/studies/mc04_k_replace/link_check_ds249.py` |
 | Lock | `design/grid/placements.lock.json` (SHA-256 `297300b0…8dbe8`) |
+
+The variant netlists, the master netlist, `link-gate-variant.json` and the DS-269 re-site record have no hash on
+a tracked record. Hash all four at the start and write the hashes into the result, with the note that they are
+first recorded here. The other input hashes are in `result-ds285.json`.
 
 ## Stage 0, inventory, no edits
 
@@ -41,8 +46,12 @@ Otherwise do not start.
 
 ## Stage 1, geometry from the placed footprints
 
-`link_check_ds249.py` stays unchanged as the rule source. A new script under
-`scripts/stack/studies/link_recheck/` feeds it the footprint geometry in place of the site boxes.
+The rule functions of `link_check_ds249.py` (`bands`, `end_check`) are imported unchanged as the rule source.
+Its `main` reads fixed board paths and is not used. A new script under `scripts/stack/studies/link_recheck/`
+feeds the rule functions the footprint geometry in place of the site boxes.
+
+Obstacles: a link's own two FH12 footprints are not obstacles of that link. Every other FH12 footprint is an
+obstacle. GH parts are absent from the boards and need no removal.
 
 Per link, both ends:
 
@@ -80,18 +89,20 @@ Own code. It must not import `pin_order.py`, `variant.py` or the stage 3 board-l
 - Each of the 26 pass-through nets is on connector pads only on the board it passes, and is continuous end to end
   through its links: the 8 JL-to-P nets through K, the EL nets through P.
 - Each board pad net equals the variant netlist for that reference and pin.
-- No FH12 pad is without a net unless the allocation says so.
+- No FH12 contact pad is without a net unless the allocation says so.
+- Mounting pads (`MP1`, `MP2`, 248 in all) are outside this check. Report their count and net state for the
+  routing briefs to rule on.
 
 ## Acceptance
 
 | Row | Term |
 | --- | --- |
 | Geometry | 62 of 62 links with no body, latch-margin, tail-zone, slot, offset or loop failure |
-| Nets | 62 of 62 links with no net failure. The 6 net-only failures of the earlier check are named and shown cleared |
+| Nets | 62 of 62 links with no net failure. The net-only failures in `scripts/stack/studies/link_net_alloc/README.md` (6 after DS-282: 3 P links and 3 JL-P links; 3 after the allocation revision) are named and shown cleared |
 | Pads | 1,212 positions equal to the allocation; pairing n + 1 − p on all 62 links |
-| Footprint against box | every difference listed; none above 0.05 mm |
+| Footprint against box | every difference listed; none above 0.05 mm. The brief review measured 0.000 mm on K; this row is expected to pass |
 | Goals | every goal miss listed with link, part and height basis; not a gate |
-| Inputs | every input hash equal before and after; the lock byte-equal; `git status` shows only the study directory |
+| Inputs | every input hash equal before and after; the lock byte-equal; `git status` shows changes only under `scripts/stack/studies/link_recheck/` and `scripts/stack/studies/fh12_land_clearance/` |
 | Reproducibility | two runs give byte-identical records |
 | Exit | any STOP or failed row exits non-zero |
 | Mutation | the record of a small mutation set: one pad net swapped, one footprint moved 0.1 mm, one spare off AGND, one pass-through broken. Each must fail |
@@ -104,11 +115,11 @@ with the added pad and cable items, and a README whose headings state the result
 Return to the design authority with figures. Do not move a part, a site or a slot.
 
 - Any geometric failure on a link.
-- Any pad or net difference.
+- Any contact pad or net difference. A mounting pad without a net is not one.
 - A footprint more than 0.05 mm or any rotation off its site box.
 - A cable part or length not on record, a loop under 2.0 mm, or a fold.
 - A jack, pot or toggle that would have to move.
-- A change to any input hash, to the lock or to `link_check_ds249.py`.
+- A stage 3 copy that differs from `boards.sha256`; a change to any input hash, to the lock or to the rule functions of `link_check_ds249.py`.
 - A missing oracle.
 
 ## NOT RUN, to be listed in the result
