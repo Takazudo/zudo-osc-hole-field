@@ -1,0 +1,4567 @@
+{
+ "schema_version": 1,
+ "brief": "mc04-jr-pilot-routing-brief-20261201.md Revision 3 (DS-299)",
+ "status": "UNVALIDATED DRAFT",
+ "result_copy": ".circuit-cache/jr-pilot-r0",
+ "replay_copy": ".circuit-cache/jr-pilot-r0b",
+ "board_sha256": "525841b2cff265e2bd3b79641f28f8aee4e27d383c0e7ccd92eb514bdfb72f1f",
+ "acceptance": {
+  "Inputs": {
+   "status": "PASS",
+   "evidence": {
+    "pins_sha256": {
+     ".circuit-cache/fh12-variant/run/netlists/osc-jack-right.net": "045508fae4015557f73095b731adbbddb9b62b01e26966ed29d44e92c52f0e87",
+     "scripts/stack/studies/link_net_alloc/link-net-allocation-candidate.json": "8c1bee03e6ac22940791830f316821c1a6916f6b09bec6ee3ae263f1c8907afb",
+     "design/grid/placements.lock.json": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
+    },
+    "rule_copy_hash_list_entries": 178,
+    "rule_copy_mismatches": [],
+    "git_status_outside_study": []
+   }
+  },
+  "Placement": {
+   "status": "PASS",
+   "evidence": {
+    "footprints": 1004,
+    "moved_rotated_or_flipped": [],
+    "missing": [],
+    "added": [],
+    "uuid_changed": [],
+    "lock_changed": []
+   }
+  },
+  "Keep-outs": {
+   "status": "PASS",
+   "evidence": {
+    "debit_mm2": 53.5501,
+    "replacement_mm2": 57.72,
+    "neckdown_removed": 44,
+    "no_signal_areas": [
+     "jr-pilot:no-signal:In1.Cu",
+     "jr-pilot:no-signal:In4.Cu"
+    ],
+    "items_not_allowed_final": 0,
+    "dsn_check_before_first_attempt": {
+     "structure_keepouts": 113,
+     "matched_by_group": {
+      "board-definition/keepout": 67,
+      "no-signal/wire_keepout": 2,
+      "output-protection/keepout": 44
+     },
+     "unmatched": [],
+     "stop": false
+    }
+   }
+  },
+  "Rule file": {
+   "status": "PASS",
+   "evidence": {
+    "rule_copy_sha256": "e8f219b8148be3ac3d14b1c99c9d93499a2e8c869197514c3076355cd8598a27",
+    "copies": [
+     "e8f219b8148be3ac3d14b1c99c9d93499a2e8c869197514c3076355cd8598a27",
+     "e8f219b8148be3ac3d14b1c99c9d93499a2e8c869197514c3076355cd8598a27",
+     "e8f219b8148be3ac3d14b1c99c9d93499a2e8c869197514c3076355cd8598a27"
+    ]
+   }
+  },
+  "Prepared board": {
+   "status": "PASS",
+   "evidence": {
+    "end_of_stage1": {
+     "rule_errors": 0,
+     "schematic_parity_issues": 0
+    },
+    "end_of_stage2": {
+     "rule_errors": 0,
+     "schematic_parity_issues": 0
+    }
+   }
+  },
+  "Critical nets, stage 2": {
+   "status": "FAIL",
+   "evidence": {
+    "complete_by_class": {
+     "escapes": true,
+     "m1": true,
+     "rails": true,
+     "m2": false,
+     "m3": true
+    },
+    "m2_open": [
+     "XCB9684BC16FED272BBD3",
+     "X032DEFAB58B5D6A40DD9",
+     "X6ADD434F9EB62A0584C4",
+     "XA8F568312EAF77ECC25A",
+     "X27432EF04788E29311B3",
+     "X17C90830551FE88A20DB",
+     "X55C56052B5DE13AA2445",
+     "XAB28750EBCB09B9B6AD2"
+    ]
+   }
+  },
+  "Critical nets, final": {
+   "status": "FAIL",
+   "evidence": {
+    "critical_nets": 182,
+    "open": 112,
+    "open_list": [
+     {
+      "net": "-12V",
+      "source_net": "-12V",
+      "open_edges": 1,
+      "class": " rail"
+     },
+     {
+      "net": "X010BBC55D32CBEB7B85A",
+      "source_net": "/M4B/1_GAIN",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X032DEFAB58B5D6A40DD9",
+      "source_net": "/A02/C6cb7d9_SENSE",
+      "open_edges": 1,
+      "class": " M2"
+     },
+     {
+      "net": "X03669719F9215FE96413",
+      "source_net": "/A05/OUT_TIP",
+      "open_edges": 1,
+      "class": ""
+     },
+     {
+      "net": "X058BE71DAF00A5A01CA2",
+      "source_net": "/E1/RISE_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X064CAFC6EF9ED70E814C",
+      "source_net": "/M4B/2_BUFFER",
+      "open_edges": 2,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X069AA41BCE4A36C26FB2",
+      "source_net": "/E6/EOC",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X10852B4E217E1D395843",
+      "source_net": "/E2/ENV_BUFFER",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X12779E488E24F1864CD0",
+      "source_net": "/E4/RISE_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X159FBF6DE77D7E9413DA",
+      "source_net": "/M4B/3_GAIN",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X15A31970A06D461453EF",
+      "source_net": "/E6/FALL_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X17C90830551FE88A20DB",
+      "source_net": "/M4B/Cf876de_SENSE",
+      "open_edges": 2,
+      "class": " M2"
+     },
+     {
+      "net": "X19EA6A994AC253A3351F",
+      "source_net": "/E3/C9f1934_LED_A",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X1C4D2385F806310840A0",
+      "source_net": "/A01/IN_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X1D6CB2C11B96B64481EB",
+      "source_net": "/W1/BIAS_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X1DCE0EF1999CB70B9A05",
+      "source_net": "/E3/C9f1934_LED_K",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X1E1299B7B09613B0B0D3",
+      "source_net": "/A03/IN_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X21865D5691F958DB8F2D",
+      "source_net": "/E1/STAGE_HIGH",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X22673737DADEA6D168CE",
+      "source_net": "/M4A/1_GAIN",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X265FED80190F5E11B071",
+      "source_net": "/A06/IN_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X27432EF04788E29311B3",
+      "source_net": "/M4B/C2169e5_SENSE",
+      "open_edges": 2,
+      "class": " M2"
+     },
+     {
+      "net": "X2BA1EDE6C92351885A00",
+      "source_net": "/M4B/2_GAIN",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X3357038F649D93F17C02",
+      "source_net": "/E3/Ce82060_DRIVE",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X336C61AF6CF1D910255B",
+      "source_net": "/M4A/Cf876de_LED_K",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X346DD33A417B8C52D3FF",
+      "source_net": "/E5/BIP_CORE",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X34E6E1A14D764B3D5363",
+      "source_net": "/A02/IN_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X3C092ED557D16F7678FC",
+      "source_net": "/M4A/1_BUFFER",
+      "open_edges": 2,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X3D7CF082942698C676AF",
+      "source_net": "/M4A/C320656_LED_A",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X3DC759138DE26EC48593",
+      "source_net": "/M4A/2_BUFFER",
+      "open_edges": 2,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X3F3C53CC94BD95AE5C54",
+      "source_net": "/E5/FALL_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X43FA9082F43CAA3CD5CC",
+      "source_net": "/E2/RISE_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X45C9091F706AFD0A887F",
+      "source_net": "/E6/SIG_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X498DE6D8563260D00A21",
+      "source_net": "/E2/SIG_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X4B8C26BB8E9C320C2F28",
+      "source_net": "/A01/SUM_NEG",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X53912B1E6E7E640E4157",
+      "source_net": "/M4A/4_BUFFER",
+      "open_edges": 2,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X55C56052B5DE13AA2445",
+      "source_net": "/M4B/C320656_SENSE",
+      "open_edges": 2,
+      "class": " M2"
+     },
+     {
+      "net": "X5742FC5A6BE2F0A1E4D2",
+      "source_net": "/A02/OFFSET_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X5CF8BF33365FA1F3709C",
+      "source_net": "/E3/Cae74f8_LED_A",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X6012073DA8F01B869B3F",
+      "source_net": "/E3/RISE_BUFFER",
+      "open_edges": 2,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X6989F0D5C243DDFAAD15",
+      "source_net": "/E1/BIP_CORE",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X6A0990702B5163F99131",
+      "source_net": "/M4A/SUM_PRELEVEL",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X6A41CB366F009D32C578",
+      "source_net": "/M4B/1_BUFFER",
+      "open_edges": 2,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X6ADD434F9EB62A0584C4",
+      "source_net": "/A03/RESTORE_NODE",
+      "open_edges": 1,
+      "class": " M2"
+     },
+     {
+      "net": "X71B9E05195347FA9C8C2",
+      "source_net": "/E5/ENV_BUFFER",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X7233565AE71A94755195",
+      "source_net": "/A05/SUM_NEG",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X73B2519EBEC246C65607",
+      "source_net": "/A03/OFFSET_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X78BDC6ABACC4E8D7872D",
+      "source_net": "/E2/EOC",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X7A60CDBDD22898ADD05B",
+      "source_net": "/E5/EOC",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X7A887447F4726336445D",
+      "source_net": "/M4B/4_GAIN",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X7B545BC6CA49A1F0FF11",
+      "source_net": "/M4A/ATTEN_BUFFER",
+      "open_edges": 2,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X7DF11C74936D4F35CC1C",
+      "source_net": "/M4B/4_BUFFER",
+      "open_edges": 2,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X862B85B7365A480D1EC4",
+      "source_net": "/E4/BIP_CORE",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X88D1A44E36A22B77BEFF",
+      "source_net": "/E4/FALL_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X8A939B676B6F87E5F9A3",
+      "source_net": "/E3/ENV_BUFFER",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X8B82B2EF48894A1D4808",
+      "source_net": "/W1/IN_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X8C35A836AF988046FF6E",
+      "source_net": "/A05/OFFSET_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X90CB51F278945C8C5062",
+      "source_net": "/A04/SUM_NEG",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X9476738BD551C8789386",
+      "source_net": "/M4B/SUM_PRELEVEL",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X95E38523BB35DF833AE9",
+      "source_net": "/E4/ENV_BUFFER",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X9A11CAC236698B8432E0",
+      "source_net": "/E3/C8c002f_LED_K",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X9B24D85652D0E6A4A818",
+      "source_net": "/E6/RISE_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X9D53207805B8DB8B6983",
+      "source_net": "/E4/EOC",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "X9F61A7055EEEA35F62E7",
+      "source_net": "/E6/ENV_BUFFER",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XA0019CBD381390FABFAF",
+      "source_net": "/E5/STAGE_HIGH",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XA2634CA2C850584C6E04",
+      "source_net": "/M4A/Cd59875_LED_K",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XA485A04AF81D21F345C4",
+      "source_net": "/E4/SIG_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XA504C9B1F853C30BEAC2",
+      "source_net": "/A02/SUM_NEG",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XA83717DFE85A1843AF54",
+      "source_net": "/E6/STAGE_HIGH",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XA8F568312EAF77ECC25A",
+      "source_net": "/M4B/C412fd1_SENSE",
+      "open_edges": 1,
+      "class": " M2"
+     },
+     {
+      "net": "XA92686FC9F41649DE2A6",
+      "source_net": "/E3/SIG_BUFFER",
+      "open_edges": 2,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XA97921AE972567EF91DF",
+      "source_net": "/N1/BROWN_LEVEL",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XAB28750EBCB09B9B6AD2",
+      "source_net": "/M4B/Cd59875_SENSE",
+      "open_edges": 1,
+      "class": " M2"
+     },
+     {
+      "net": "XAF49C00B62D27EE84678",
+      "source_net": "/M4A/C320656_LED_K",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XAFB594C53DCECA3A3AD4",
+      "source_net": "/E2/FALL_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XB1755A15F87901219DD1",
+      "source_net": "/E4/STAGE_HIGH",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XB1B3A0103F218310D268",
+      "source_net": "/W1/FOLD_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XB66E196D7399A865DFDB",
+      "source_net": "/E1/FALL_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XB7C2F315B2A72C7196F7",
+      "source_net": "/E1/ENV_BUFFER",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XB84D06156CC830BD8E3A",
+      "source_net": "/A01/OFFSET_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XB94B6FA28DE6E550608C",
+      "source_net": "/A05/IN_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XBA4A69FA6E9B2B2B3585",
+      "source_net": "/W1/LEVEL_OUT",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XBA90FAD9780242414663",
+      "source_net": "/A03/SUM_NEG",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XBED713F0F20C2BEF6433",
+      "source_net": "/E3/FALL_BUFFER",
+      "open_edges": 2,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XC0EE167C419B9155F9DB",
+      "source_net": "/E5/SIG_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XC2784A0CCE9E3E86FB35",
+      "source_net": "/M4A/C2169e5_LED_A",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XC504154F084880E31BD0",
+      "source_net": "/A06/OFFSET_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XC89A7749C254CCD82B34",
+      "source_net": "/M4A/C2169e5_LED_K",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XC8AA06D3B926ED6C1B00",
+      "source_net": "/M4A/SUM_POSTVCA",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XC960027B02DECF254F85",
+      "source_net": "/E1/EOC",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XCB9684BC16FED272BBD3",
+      "source_net": "/E1/Cae74f8_SENSE",
+      "open_edges": 1,
+      "class": " M2"
+     },
+     {
+      "net": "XCC7BE8A53EDC426CC488",
+      "source_net": "/E3/C5dbedd_DRIVE",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XCD1B35E26F74529DDE12",
+      "source_net": "/E1/SIG_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XCD7957368B0652402848",
+      "source_net": "/A04/IN_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XCE107A8A443162AB8037",
+      "source_net": "/N1/WHITE_LEVEL",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XD2CD8F2DD019093785A4",
+      "source_net": "/E2/STAGE_HIGH",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XD61AA59B6F4656314313",
+      "source_net": "/M4A/3_BUFFER",
+      "open_edges": 2,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XD82409CFD5FB5AACBAB2",
+      "source_net": "/E3/Cae74f8_LED_K",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XDC243BA4733C27D50F5F",
+      "source_net": "/M4A/Cd59875_LED_A",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XDFBA55F8B540FE101CD8",
+      "source_net": "/M4B/3_BUFFER",
+      "open_edges": 2,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XE31A80290D2BC578861C",
+      "source_net": "/M4B/ATTEN_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XE429289AAEFEAA3661F7",
+      "source_net": "/N1/BLUE_LEVEL",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XECCA0B06CABC23AB233D",
+      "source_net": "/N1/PINK_LEVEL",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XEE83BB852CD6F6752923",
+      "source_net": "/A06/SUM_NEG",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XF12351C36A39088567FF",
+      "source_net": "/M4B/SUM_POSTVCA",
+      "open_edges": 2,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XF19CF8B5CE37D561D88A",
+      "source_net": "/A04/OFFSET_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XF5B1F529D58D65D4CFCF",
+      "source_net": "/M4A/Cf876de_LED_A",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XF69333997B8E2F92DE05",
+      "source_net": "/E5/RISE_BUFFER",
+      "open_edges": 3,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XF8917A8C5EEFE26E670F",
+      "source_net": "/E3/Caf802b_DRIVE",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XF8C4861664885936F616",
+      "source_net": "/M4A/2_GAIN",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XFBFE7BE3D8ED3A77CE22",
+      "source_net": "/E6/BIP_CORE",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XFC73C6974CEF7BE10A19",
+      "source_net": "/E3/C8c002f_LED_A",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     },
+     {
+      "net": "XFD6D3BC4F6CA8CDDDA78",
+      "source_net": "/E2/BIP_CORE",
+      "open_edges": 1,
+      "class": "link (FH12)"
+     }
+    ]
+   }
+  },
+  "Critical copper preserved": {
+   "status": "NOT RUN",
+   "evidence": {
+    "after_import": {
+     "critical": 4945,
+     "present_unchanged": 4945,
+     "preserved": true
+    },
+    "after_finishing": null,
+    "finishing": "not run: no session file",
+    "note": "no session file: no import or finishing; the stage 2 copper is checked on the prepared stage 2 board (4945/4945 present unchanged)"
+   }
+  },
+  "FH12 escapes": {
+   "status": "PASS",
+   "evidence": {
+    "lands": 280,
+    "escaped": 280,
+    "vias_in_lands": 0,
+    "wider_than_0_25": 0,
+    "fh12_clearance_items_final": 0,
+    "by_escape": {
+     "inward track to via": 141,
+     "inward track, bend away from an AGND neighbour, via": 2,
+     "inward track, bend, via": 4,
+     "outward track": 113,
+     "outward track to via": 19,
+     "outward track, bend, via": 1
+    },
+    "relaxations": "rule 1 and rule 2 only (rule file byte-equal; no neck-down area on the board)"
+   }
+  },
+  "Planes": {
+   "status": "PASS",
+   "evidence": {
+    "tracks_on_In1_In4": 0,
+    "agnd_plane_islands": 1,
+    "+12V_plane_islands": 1,
+    "-12V_fill_In3_islands": [
+     {
+      "area_mm2": 16579.482,
+      "bbox_mm": [
+       278.0,
+       70.501,
+       413.5,
+       213.5
+      ]
+     },
+     {
+      "area_mm2": 14.063,
+      "bbox_mm": [
+       317.25,
+       146.292,
+       319.649,
+       153.11
+      ]
+     }
+    ],
+    "agnd_surface_islands": {
+     "F.Cu": 4,
+     "B.Cu": 4
+    }
+   }
+  },
+  "Mounting pads": {
+   "status": "PASS",
+   "evidence": [
+    {
+     "pad": "J701601.MP1",
+     "net_before": "unconnected-(J701601-MOUNT-PadMP1)",
+     "net_after": "AGND",
+     "method": "AGND surface fill",
+     "connected": true
+    },
+    {
+     "pad": "J701601.MP2",
+     "net_before": "unconnected-(J701601-MOUNT-PadMP2)",
+     "net_after": "AGND",
+     "method": "AGND surface fill",
+     "connected": true
+    },
+    {
+     "pad": "J701701.MP1",
+     "net_before": "unconnected-(J701701-MOUNT-PadMP1)",
+     "net_after": "AGND",
+     "method": "AGND surface fill",
+     "connected": true
+    },
+    {
+     "pad": "J701701.MP2",
+     "net_before": "unconnected-(J701701-MOUNT-PadMP2)",
+     "net_after": "AGND",
+     "method": "AGND surface fill",
+     "connected": true
+    },
+    {
+     "pad": "J701301.MP1",
+     "net_before": "unconnected-(J701301-MOUNT-PadMP1)",
+     "net_after": "AGND",
+     "method": "AGND surface fill",
+     "connected": true
+    },
+    {
+     "pad": "J701301.MP2",
+     "net_before": "unconnected-(J701301-MOUNT-PadMP2)",
+     "net_after": "AGND",
+     "method": "AGND surface fill",
+     "connected": true
+    },
+    {
+     "pad": "J701901.MP1",
+     "net_before": "unconnected-(J701901-MOUNT-PadMP1)",
+     "net_after": "AGND",
+     "method": "AGND surface fill",
+     "connected": true
+    },
+    {
+     "pad": "J701901.MP2",
+     "net_before": "unconnected-(J701901-MOUNT-PadMP2)",
+     "net_after": "AGND",
+     "method": "AGND surface fill",
+     "connected": true
+    },
+    {
+     "pad": "J701801.MP1",
+     "net_before": "unconnected-(J701801-MOUNT-PadMP1)",
+     "net_after": "AGND",
+     "method": "AGND surface fill",
+     "connected": true
+    },
+    {
+     "pad": "J701801.MP2",
+     "net_before": "unconnected-(J701801-MOUNT-PadMP2)",
+     "net_after": "AGND",
+     "method": "AGND surface fill",
+     "connected": true
+    },
+    {
+     "pad": "J701401.MP1",
+     "net_before": "unconnected-(J701401-MOUNT-PadMP1)",
+     "net_after": "AGND",
+     "method": "AGND surface fill",
+     "connected": true
+    },
+    {
+     "pad": "J701401.MP2",
+     "net_before": "unconnected-(J701401-MOUNT-PadMP2)",
+     "net_after": "AGND",
+     "method": "AGND surface fill",
+     "connected": true
+    },
+    {
+     "pad": "J701501.MP1",
+     "net_before": "unconnected-(J701501-MOUNT-PadMP1)",
+     "net_after": "AGND",
+     "method": "AGND surface fill",
+     "connected": true
+    },
+    {
+     "pad": "J701501.MP2",
+     "net_before": "unconnected-(J701501-MOUNT-PadMP2)",
+     "net_after": "AGND",
+     "method": "AGND surface fill",
+     "connected": true
+    }
+   ]
+  },
+  "DRC, new copper": {
+   "status": "PASS",
+   "evidence": {
+    "forbidden_types": {},
+    "other_types": {
+     "silk_edge_clearance/warning": {
+      "count": 5,
+      "cause": "silkscreen near the board edge (placement, not copper)"
+     },
+     "silk_over_copper/warning": {
+      "count": 199,
+      "cause": "footprint silkscreen over pads (library artwork, not copper)"
+     },
+     "silk_overlap/warning": {
+      "count": 199,
+      "cause": "footprint silkscreen overlaps (library artwork)"
+     },
+     "text_height/warning": {
+      "count": 59,
+      "cause": "footprint text below the minimum height (library)"
+     },
+     "track_dangling/warning": {
+      "count": 97,
+      "cause": "FH12 outward escape stubs and stage 2 copper left for the router to continue (no session imported)"
+     },
+     "via_dangling/warning": {
+      "count": 6,
+      "cause": "stage 2 vias whose onward route the router did not supply"
+     }
+    },
+    "rule_errors": 0
+   }
+  },
+  "Parity, final": {
+   "status": "PASS",
+   "evidence": {
+    "parity_items": 14,
+    "mounting_pad_items": 14
+   }
+  },
+  "Completion": {
+   "status": "FAIL",
+   "evidence": {
+    "native_unconnected_edges": 1007,
+    "open_nets": 575,
+    "basis": "complete native ratsnest (ratsnest.py) of the final board",
+    "session_imported": false,
+    "cause_if_no_session": "time limit: no attempt produced a session file, so the board is the stage 2 board",
+    "open_by_net": [
+     {
+      "net": "-12V",
+      "source_net": "-12V",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "AGND",
+      "source_net": "AGND",
+      "open_edges": 5,
+      "cause": "time limit"
+     },
+     {
+      "net": "X00E50F2E23DDAACC6C34",
+      "source_net": "/E3/BIP_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X00F9F6E62794CEDEDF6E",
+      "source_net": "/A01/OFFSET_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X010BBC55D32CBEB7B85A",
+      "source_net": "/M4B/1_GAIN",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X013F45461BFD44D5C879",
+      "source_net": "/E4/FALL_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X01BA569EC2A79B3ADBB9",
+      "source_net": "/E1/EOC_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X01CDFB4E7B3869F0CE61",
+      "source_net": "/E4/Cae74f8_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X02101D027C839FCDBCBE",
+      "source_net": "/M4B/3_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X0257BF44A829B219FC24",
+      "source_net": "/M4A/C93bba0_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X028C2BA905DDCA5D2ADB",
+      "source_net": "/A06/OUT_TIP",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X02E72A945F4AF84668B6",
+      "source_net": "/A02/C3c74b6_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X032DEFAB58B5D6A40DD9",
+      "source_net": "/A02/C6cb7d9_SENSE",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X03597D15C9AE34DE0683",
+      "source_net": "/E5/FALL_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X03669719F9215FE96413",
+      "source_net": "/A05/OUT_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X051EE90A8E9FA28DD365",
+      "source_net": "/M4B/C93bba0_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X058BE71DAF00A5A01CA2",
+      "source_net": "/E1/RISE_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X064CAFC6EF9ED70E814C",
+      "source_net": "/M4B/2_BUFFER",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X065AE94D97815DB4B9C4",
+      "source_net": "/E6/C887c55_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X069AA41BCE4A36C26FB2",
+      "source_net": "/E6/EOC",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X096EB2BB6C4582126081",
+      "source_net": "/W1/C7cd0c4_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X09AE8E66B716B7E566CA",
+      "source_net": "/E4/LED_PACK_OPA4196IDR_1_IO_UNUSED3",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X0A18D4F4E7E6341EF9E0",
+      "source_net": "/A06/OFFSET_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X0A5FFD2BC327CC3B87ED",
+      "source_net": "/E5/STG_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X0AF4B6DFF9B2FB8891D9",
+      "source_net": "/E3/C7b4897_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X0B323EE56130229AB90F",
+      "source_net": "/A05/Cd4fa3b_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X0B57DBB2B7D7D9BDB772",
+      "source_net": "/M4B/C8321d8_LED_A",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X0B6F0E83EB1C97AF873C",
+      "source_net": "/M4B/Cea264a_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X0BFFCCD2508630F2A9AF",
+      "source_net": "/M4A/IO_EXTRA_19_IO_UNUSED4",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X0C5FC4776A15E06DD774",
+      "source_net": "/A04/C75b051_BUF",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X0CF26BD732FCB537FE64",
+      "source_net": "/E4/C8c002f_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X0D3CA3FFD3971631929E",
+      "source_net": "/M4A/C3848b5_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X0D5162393F09D7E2A244",
+      "source_net": "/E5/C2882f4_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X0D91859D96F823A8AC49",
+      "source_net": "/M4B/Cea264a_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X0DDAB37CF8FE77B9F7E1",
+      "source_net": "/A04/Cd4fa3b_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X0EF52E073D58BE26DC24",
+      "source_net": "/E3/Caf802b_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X10852B4E217E1D395843",
+      "source_net": "/E2/ENV_BUFFER",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X10DAB70D94A40175C4B0",
+      "source_net": "/M4B/C2b7337_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X10FE5A0AC43C9D437B83",
+      "source_net": "/W1/FOLD_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1115019C1072C7182731",
+      "source_net": "/A04/IN_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1130A93CC866F698BE5C",
+      "source_net": "/E2/LED_PACK_OPA4196IDR_1_IO_UNUSED4",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X11F822EAE879AFAE3ED8",
+      "source_net": "/W1/C029db8_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X12779E488E24F1864CD0",
+      "source_net": "/E4/RISE_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1278A3046255B685BA92",
+      "source_net": "/M4B/1_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X131DA2BDE717092520E2",
+      "source_net": "/A05/C6cb7d9_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X134E4973705132A84C3F",
+      "source_net": "/M4B/C5eb398_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1524F8706BC5C6A26763",
+      "source_net": "/A05/C360350_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X157B422EBFCCADE50672",
+      "source_net": "/E3/FALL_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X159FBF6DE77D7E9413DA",
+      "source_net": "/M4B/3_GAIN",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X15A31970A06D461453EF",
+      "source_net": "/E6/FALL_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X16AE28550770C0B73DA6",
+      "source_net": "/E1/C33e306_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1755C1725708CB94F3AB",
+      "source_net": "/A06/C2073e0_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1797BCAB44E8DAA4DE00",
+      "source_net": "/M4B/C72128a_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X17C90830551FE88A20DB",
+      "source_net": "/M4B/Cf876de_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X182E740853DD371730F0",
+      "source_net": "/E3/Ce697df_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X18CA79980F0772E24B14",
+      "source_net": "/M4B/ATTEN_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X195BBB2F19A9D21E9BEC",
+      "source_net": "/A01/C75b051_CLIP_N",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X198DA2639386D5BAC3B5",
+      "source_net": "/A05/OFFSET_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1995E4938E1D61389DBB",
+      "source_net": "/M4A/3_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X19EA6A994AC253A3351F",
+      "source_net": "/E3/C9f1934_LED_A",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1A2275C0E74AF26829AC",
+      "source_net": "/A02/C3833e3_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1A7209F45FB4649767B9",
+      "source_net": "/E6/LED_PACK_OPA4196IDR_1_IO_UNUSED4",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1A82EE5942868BF9A96A",
+      "source_net": "/E2/C9f1934_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1B0FB2F94AED81E3B1A4",
+      "source_net": "/A02/C75b051_CLIP_N",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1B1E576DA5F6E4F74650",
+      "source_net": "/A05/C2073e0_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1BE4D8937F1ECC8B3663",
+      "source_net": "/E5/C7b4897_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1C35CAEA0D1600961522",
+      "source_net": "/E2/Cc9f2ea_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1C4D2385F806310840A0",
+      "source_net": "/A01/IN_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1D6CB2C11B96B64481EB",
+      "source_net": "/W1/BIAS_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1DCE0EF1999CB70B9A05",
+      "source_net": "/E3/C9f1934_LED_K",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1DE31F7E399E8BD8B29C",
+      "source_net": "/A05/C3c74b6_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1E1299B7B09613B0B0D3",
+      "source_net": "/A03/IN_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X1EED81E8472572D05DD4",
+      "source_net": "/A04/C360350_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2012F931B51EE3FD487B",
+      "source_net": "/A02/Cd4fa3b_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X205D3025BB5922B0906C",
+      "source_net": "/E2/Cf758e9_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X20E951D88768ADB0E6E8",
+      "source_net": "/M4A/C93bba0_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2168CC7CD76C7EE2C74D",
+      "source_net": "/A01/C2073e0_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2179014A918EDEA84D0B",
+      "source_net": "/M4A/C2be340_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X21865D5691F958DB8F2D",
+      "source_net": "/E1/STAGE_HIGH",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X21CFD26DCF739FC63810",
+      "source_net": "/E6/Cae74f8_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X22673737DADEA6D168CE",
+      "source_net": "/M4A/1_GAIN",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X228239A7CA2CB53FE2FD",
+      "source_net": "/E2/RISE_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X22AC9BD76097EF7D8CF0",
+      "source_net": "/E3/SIG_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X22C97783CE6739596681",
+      "source_net": "/E5/Cc9f2ea_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X22E52284DFA5EF311201",
+      "source_net": "/A04/C75b051_CLIP_N",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X239A3DB3DF5FFCB3513F",
+      "source_net": "/A06/C38d00f_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X23C8D684CACF7477EEE8",
+      "source_net": "/E1/RISE_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X24772BC467D72B9C9233",
+      "source_net": "/E1/FALL_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X25A978F2114D0833EE1B",
+      "source_net": "/A02/C2073e0_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X26433C0865FB39E7CE14",
+      "source_net": "/A01/C2073e0_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X265FED80190F5E11B071",
+      "source_net": "/A06/IN_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X273FE174B610F626FB54",
+      "source_net": "/E4/RISE_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X27432EF04788E29311B3",
+      "source_net": "/M4B/C2169e5_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2863A5F108C23B7AE967",
+      "source_net": "/E6/SIG_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X28F18EA61E0E88E1126F",
+      "source_net": "/E6/C8c002f_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2955D142B82831A55F6B",
+      "source_net": "/E4/C8c002f_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2991A598B25CC1000259",
+      "source_net": "/E6/Cae74f8_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2A22B23FF0DDB7333CD4",
+      "source_net": "/A01/C75b051_BUF",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2AB0E286C4E0570EED48",
+      "source_net": "/A03/C27197a_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2BA1EDE6C92351885A00",
+      "source_net": "/M4B/2_GAIN",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2BB477A7089E009B0CB5",
+      "source_net": "/E6/BIP_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2BEAEDDC7F43DF21AC61",
+      "source_net": "/A01/C360350_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2CAA6F9DBFA238524FE6",
+      "source_net": "/A02/C6cb7d9_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2D93C4D996A79E84EEDE",
+      "source_net": "/A02/C3c74b6_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2DD23905FFE4D6CD7FFD",
+      "source_net": "/A03/OFFSET_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2E1FE664086331CC21D7",
+      "source_net": "/E4/EOC_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2E83B144A00B7355FEC6",
+      "source_net": "/W1/Cb68133_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2F13D2752E29C14C1184",
+      "source_net": "/E6/RISE_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X2F5B823306974898D9F6",
+      "source_net": "/M4B/C7750d4_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X307FBE6E6BB9F3B9B53F",
+      "source_net": "/N1/Cbe877b_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X30F80CB6FDA544E31346",
+      "source_net": "/E5/C9f1934_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X31C0C9AFC4A94317FFF8",
+      "source_net": "/M4A/C7750d4_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X31EC9A560A1ADFB8E758",
+      "source_net": "/E5/C8c002f_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X31F7F761A6E29A17CBE3",
+      "source_net": "/N1/Ce44f9a_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X31F914D5C9FE2488242A",
+      "source_net": "/A06/OUT_INTERNAL",
+      "open_edges": 4,
+      "cause": "time limit"
+     },
+     {
+      "net": "X32E6DB100FA02FFB3E61",
+      "source_net": "/A05/OFFSET_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X3307A17C148FAA8F7A4D",
+      "source_net": "/A05/C6cb7d9_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X3357038F649D93F17C02",
+      "source_net": "/E3/Ce82060_DRIVE",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X336517393BDCD70FFEC2",
+      "source_net": "/E6/FALL_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X336C61AF6CF1D910255B",
+      "source_net": "/M4A/Cf876de_LED_K",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X33B0DDE222762C8DD7CC",
+      "source_net": "/W1/IN_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X3465EF35289769A01E0F",
+      "source_net": "/E5/FALL_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X346DD33A417B8C52D3FF",
+      "source_net": "/E5/BIP_CORE",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X34D5C2D8512433CCDA51",
+      "source_net": "/N1/Cdbc5aa_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X34E6E1A14D764B3D5363",
+      "source_net": "/A02/IN_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X36ED290BA489A02ADA82",
+      "source_net": "/A06/IN_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X36F94B4A688508955B7D",
+      "source_net": "/E5/Ce697df_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X36FBD7C5242C6BCDC016",
+      "source_net": "/A05/C75b051_CLIP_N",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X3718C406F3878E7AC0C7",
+      "source_net": "/E6/Cf758e9_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X37A5F99EDA77927A3AB2",
+      "source_net": "/E5/C8c002f_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X37F3797C6C4D0B8C99FB",
+      "source_net": "/E6/C5dbedd_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X38C75FB4BEEAD5B20E39",
+      "source_net": "/M4B/IO_EXTRA_19_IO_UNUSED3",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X3926B597179C1BD43BF1",
+      "source_net": "/A02/C360350_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X39ABAC15DF7213CDF7C1",
+      "source_net": "/A04/IN_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X39D8CF0DDE091FE1EC37",
+      "source_net": "/E1/C5dbedd_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X3A604469EFFA14B58D1D",
+      "source_net": "/A01/C3c74b6_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X3B5049AB62B0895D656C",
+      "source_net": "/A06/CLIP_HALF",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X3B84BC126429CCB806EC",
+      "source_net": "/E4/ENV_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X3BC92EDD83D620DF8BD9",
+      "source_net": "/M4A/C412fd1_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X3C092ED557D16F7678FC",
+      "source_net": "/M4A/1_BUFFER",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X3C1FF3AAD7EF81B742F9",
+      "source_net": "/E5/EOC_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X3C8A0F3641BAD8AAF6F6",
+      "source_net": "/E5/Cae74f8_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X3D4F0A12587CE969721E",
+      "source_net": "/M4A/Cc98f53_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X3D7CF082942698C676AF",
+      "source_net": "/M4A/C320656_LED_A",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X3DC759138DE26EC48593",
+      "source_net": "/M4A/2_BUFFER",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X3F3C53CC94BD95AE5C54",
+      "source_net": "/E5/FALL_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X3F46AC77F9918D83949D",
+      "source_net": "/M4B/4_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X40173F1EFBEE533643DB",
+      "source_net": "/E6/Caf802b_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4073DE4FA8B41F2B0330",
+      "source_net": "/A03/Cd4fa3b_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4125686E4FEBA81F8023",
+      "source_net": "/A06/C3c74b6_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X418C53962EE3DA40F8AB",
+      "source_net": "/A06/C6cb7d9_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X41BD24B94BC4F1C42E18",
+      "source_net": "/A03/C2073e0_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X42AB31B056A587431435",
+      "source_net": "/W1/Cfda5dc_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X42D040DE4CDC9B268CC2",
+      "source_net": "/A04/OUT_TIP",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X42D1CD4265A522D2E178",
+      "source_net": "/M4A/C5eb398_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4334B599D599BDE341D0",
+      "source_net": "/A05/C6cb7d9_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X43ED86A6B8C18B0E9FC5",
+      "source_net": "/M4A/C8321d8_LED_A",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X43FA9082F43CAA3CD5CC",
+      "source_net": "/E2/RISE_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X44B39AF81AA91F12A5CB",
+      "source_net": "/A03/Cd4fa3b_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X45232FEF7098A0BA7649",
+      "source_net": "/E4/LED_PACK_OPA4196IDR_1_IO_UNUSED4",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X453F01FDA1D095440860",
+      "source_net": "/A01/IN_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X45525B9822C0268DD26A",
+      "source_net": "/E2/C33e306_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4562B01F6091DD71B345",
+      "source_net": "/E2/C8c002f_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X45A1C764D9DFB856929B",
+      "source_net": "/A02/Cd4fa3b_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X45A4D202C2FD817B42D4",
+      "source_net": "/E2/Ce82060_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X45C9091F706AFD0A887F",
+      "source_net": "/E6/SIG_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4657783CC2A17D62A5CC",
+      "source_net": "/E5/Ce82060_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X47732D32FBDAF078BDBF",
+      "source_net": "/M4B/Cfd8558_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X48503188C88CC6508BAF",
+      "source_net": "/E1/C7b4897_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X486E18BBE54A1E7307E0",
+      "source_net": "/M4B/Caeced9_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X48F2A65C5D6A243AA5A5",
+      "source_net": "/E6/C5dbedd_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X48FC475AAE14A24EF72C",
+      "source_net": "/M4B/C8321d8_CLIP_N",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X498DE6D8563260D00A21",
+      "source_net": "/E2/SIG_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4A748B9D371AA989BA23",
+      "source_net": "/E5/Cf758e9_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4A89227915CDBF0A315A",
+      "source_net": "/M4B/IO_EXTRA_19_IO_UNUSED2",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4AFA8923BD853FA3B38E",
+      "source_net": "/E6/ENV_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4B8C26BB8E9C320C2F28",
+      "source_net": "/A01/SUM_NEG",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4B9915C1321E67959B43",
+      "source_net": "/M4A/4_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4BCA438A3C8AE1E62FBC",
+      "source_net": "/E5/Cc9f2ea_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4BF78DA3D5FDD7481F11",
+      "source_net": "/M4A/4_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4C1C8AC1AA6057F75422",
+      "source_net": "/E5/RISE_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4C2AE9574585096FF635",
+      "source_net": "/M4B/C412fd1_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4C4B527BF79DB9B8B805",
+      "source_net": "/A03/C75b051_CLIP_N",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4C5F39A9DABD52F7FB5F",
+      "source_net": "/E4/C5dbedd_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4C9439BC2B40525BBAB7",
+      "source_net": "/A03/C75b051_BUF",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4CAE019E4716D1FC0B92",
+      "source_net": "/E3/Cc9f2ea_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4CCA29BB3C74320BDAB5",
+      "source_net": "/E1/Caf802b_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4CEBBF33BE1E01D5FB32",
+      "source_net": "/M4A/ATTEN_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4EBFE8DC59067C5E9B97",
+      "source_net": "/E4/C5dbedd_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4F55ED479A43EAD45320",
+      "source_net": "/E1/C8c002f_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X4FA43652D078D3E238FF",
+      "source_net": "/A05/C3833e3_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X511BE6E3731D0F49BA34",
+      "source_net": "/A02/IN_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X51A58A2381EA3AB1D3E3",
+      "source_net": "/E5/BIP_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X53912B1E6E7E640E4157",
+      "source_net": "/M4A/4_BUFFER",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X53BC41BA1A885E119B5E",
+      "source_net": "/M4B/C3848b5_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X54565974A90128538137",
+      "source_net": "/E1/LED_PACK_OPA4196IDR_1_IO_UNUSED3",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X55C56052B5DE13AA2445",
+      "source_net": "/M4B/C320656_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X573E9BEEAC5B20D2A93C",
+      "source_net": "/A01/Cd4fa3b_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X5742FC5A6BE2F0A1E4D2",
+      "source_net": "/A02/OFFSET_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X5783847410A84031AEF0",
+      "source_net": "/E2/C8c002f_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X578DFDE256A661BD115C",
+      "source_net": "/E6/FALL_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X587FF517E3BC822BA20E",
+      "source_net": "/A02/C2073e0_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X58DC3D3C461F41B1BA69",
+      "source_net": "/M4A/Cea264a_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X593156CEB5FC768C07CB",
+      "source_net": "/E2/C887c55_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X5979BA38AAA684147397",
+      "source_net": "/M4A/C412fd1_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X5AF9F33D55C3D366A6C1",
+      "source_net": "/E2/C5dbedd_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X5B28C0D29FDDD6266AC1",
+      "source_net": "/A06/C75b051_LED_A",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X5B649BA93422930DBFBB",
+      "source_net": "/M4B/2_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X5B974DFCB8CB897C1607",
+      "source_net": "/E5/SIG_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X5C263F734F9078661314",
+      "source_net": "/E4/C8c002f_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X5C5796C8494F0AF25303",
+      "source_net": "/E5/C887c55_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X5C65DF1D85E024326DE6",
+      "source_net": "/A03/C75b051_LED_A",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X5CF8BF33365FA1F3709C",
+      "source_net": "/E3/Cae74f8_LED_A",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X5D2EEDA2045AC3E70FB8",
+      "source_net": "/A02/C38d00f_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X5DB9828BBCE66C2EFCBF",
+      "source_net": "/M4A/C8321d8_HALF",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X5E5537346832039393D3",
+      "source_net": "/E3/FALL_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X5EDF1F4CE328973511BF",
+      "source_net": "/A02/C75b051_LED_A",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6012073DA8F01B869B3F",
+      "source_net": "/E3/RISE_BUFFER",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X605FBF8F4CF49FAC742E",
+      "source_net": "/W1/C74d1de_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X60F45D372A3B590CAE48",
+      "source_net": "/E2/BIP_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X61D557664E5A58C8798D",
+      "source_net": "/A05/C3c74b6_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6210DA653178A2C35903",
+      "source_net": "/E6/EOC_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X635ED31CB253CD45AD9E",
+      "source_net": "/N1/Cdbc5aa_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X63FA4E40E8472F0F1809",
+      "source_net": "/E2/C8c002f_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X64865BADC95604847F1E",
+      "source_net": "/A05/Cd4fa3b_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X64BFE7EF4F4720D1C30D",
+      "source_net": "/E4/C9f1934_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X64E682BD189422751C61",
+      "source_net": "/A01/C3833e3_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X64F6B47643FAC29AB9DF",
+      "source_net": "/E5/Cae74f8_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X656C7FAE1FE0151E03D6",
+      "source_net": "/E4/C9f1934_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6646C674480F88E2960E",
+      "source_net": "/E4/SIG_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X66D342B442668BE4D3A6",
+      "source_net": "/E1/Cc9f2ea_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X67A5B6E02FA33495DE9E",
+      "source_net": "/A06/C2073e0_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X683F996258152DD7A764",
+      "source_net": "/M4A/IO_EXTRA_19_IO_UNUSED3",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6860FFC83C73387D35AD",
+      "source_net": "/A01/C27197a_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X688B4210800B3D5C3DC8",
+      "source_net": "/A04/C2073e0_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X694A6B0ABD3E6D710108",
+      "source_net": "/E5/Caf802b_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X69513A592205C9BBD9D1",
+      "source_net": "/M4A/C93bba0_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6989F0D5C243DDFAAD15",
+      "source_net": "/E1/BIP_CORE",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6A0990702B5163F99131",
+      "source_net": "/M4A/SUM_PRELEVEL",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6A41CB366F009D32C578",
+      "source_net": "/M4B/1_BUFFER",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6ADD434F9EB62A0584C4",
+      "source_net": "/A03/RESTORE_NODE",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6B13C7016D662876624D",
+      "source_net": "/E1/C8c002f_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6B33772BC30314E16C07",
+      "source_net": "/A01/Cd4fa3b_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6B94F03147BF61AD9BBA",
+      "source_net": "/E2/C7b4897_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6CFC531F38C215935646",
+      "source_net": "/E1/BIP_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6D1BF2E8278B7A928806",
+      "source_net": "/E5/C5dbedd_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6DE4B8CAB49CAEF04282",
+      "source_net": "/E6/C33e306_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6E16B2A71F92AC90B9FB",
+      "source_net": "/E1/C9f1934_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6E270A29A97F75E31947",
+      "source_net": "/E2/C5dbedd_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6EA12D6C3888DFF4855C",
+      "source_net": "/E4/Cc9f2ea_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6EA77A73C015875EACFB",
+      "source_net": "/M4A/Caeced9_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6F134B8FE55409E97507",
+      "source_net": "/E6/Ce697df_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6F1C7D017419A25C479B",
+      "source_net": "/M4B/Cd59875_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6F24671F5B1939892167",
+      "source_net": "/A05/C38d00f_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6F5A5A8A7F9704DECD3D",
+      "source_net": "/A02/OFFSET_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X6F832E65EA6B0A348C1F",
+      "source_net": "/E1/Cae74f8_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7002CE1A010912D73885",
+      "source_net": "/E6/C9f1934_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X70415F850B3BCE44F653",
+      "source_net": "/E5/ENV_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X709B2897E7BF763D05B2",
+      "source_net": "/M4B/3_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X71B9E05195347FA9C8C2",
+      "source_net": "/E5/ENV_BUFFER",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7233565AE71A94755195",
+      "source_net": "/A05/SUM_NEG",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X73B2519EBEC246C65607",
+      "source_net": "/A03/OFFSET_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X745E1AA11C336F800B2C",
+      "source_net": "/E3/RISE_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X74C0381D4DE8DB6939B8",
+      "source_net": "/M4B/C2169e5_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X765B4685DAB37E3818F9",
+      "source_net": "/E3/C5dbedd_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X77C75EFA6DF86E664B62",
+      "source_net": "/A01/C3c74b6_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7869E410BCFBF31274F7",
+      "source_net": "/W1/C20383d_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7879D06AC60A41938D3B",
+      "source_net": "/E1/C2882f4_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X78912F4C1779EC7A65C7",
+      "source_net": "/A03/C360350_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X78BDC6ABACC4E8D7872D",
+      "source_net": "/E2/EOC",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X794726368E92449E614D",
+      "source_net": "/E4/C887c55_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7975C2D0C4701A52E856",
+      "source_net": "/E5/C8c002f_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X79BBA97430A80FDDA90D",
+      "source_net": "/A01/C75b051_LED_A",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X79D7D6F2BBE7E5161193",
+      "source_net": "/E3/RISE_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7A60CDBDD22898ADD05B",
+      "source_net": "/E5/EOC",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7A887447F4726336445D",
+      "source_net": "/M4B/4_GAIN",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7A9492149F6CE339B4E1",
+      "source_net": "/A05/IN_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7AB58289C9E5344F1443",
+      "source_net": "/N1/Cde1183_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7B545BC6CA49A1F0FF11",
+      "source_net": "/M4A/ATTEN_BUFFER",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7C2AFD7569FC3F7665B1",
+      "source_net": "/A03/C3c74b6_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7C6C3D961AB885E85EB8",
+      "source_net": "/E4/C2882f4_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7CAFBC15DE3CBAEE2277",
+      "source_net": "/E5/C9f1934_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7CECDABD050C672FAF40",
+      "source_net": "/W1/BIAS_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7DF11C74936D4F35CC1C",
+      "source_net": "/M4B/4_BUFFER",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7EE2820E2822FFAFE1A3",
+      "source_net": "/W1/IN_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7EED8E562556FA5AC693",
+      "source_net": "/E1/C887c55_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7F36BD27DD544C4481DB",
+      "source_net": "/M4A/Cb5ae41_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X7FE1C63CD29847C58F01",
+      "source_net": "/E2/Cae74f8_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X803124B7903DF9FB7714",
+      "source_net": "/A01/CLIP_HALF",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X80903D5031278C4090D3",
+      "source_net": "/M4B/Cf876de_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X8108503B645F8B4BCFCC",
+      "source_net": "/E1/Caf802b_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X821C6E3D3881FED9A2B8",
+      "source_net": "/E1/Ce82060_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X824A8048267990E6DA94",
+      "source_net": "/M4B/C320656_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X83C713ED16F08FA363B8",
+      "source_net": "/E6/STG_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X84903A57F9F8AB4DE479",
+      "source_net": "/E1/LED_PACK_OPA4196IDR_1_IO_UNUSED4",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X84E51647AEFBA0482D1F",
+      "source_net": "/A03/C2073e0_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X859D7287716EB27AF8CD",
+      "source_net": "/A04/Cd4fa3b_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X85E18C8444159D933FF2",
+      "source_net": "/A01/C6cb7d9_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X862B85B7365A480D1EC4",
+      "source_net": "/E4/BIP_CORE",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X86ED88FA307031CE35E9",
+      "source_net": "/E5/LED_PACK_OPA4196IDR_1_IO_UNUSED4",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X88D1A44E36A22B77BEFF",
+      "source_net": "/E4/FALL_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X88E9EA599D978373192A",
+      "source_net": "/W1/C20383d_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X8A939B676B6F87E5F9A3",
+      "source_net": "/E3/ENV_BUFFER",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X8AD6B7046BCABC42DADC",
+      "source_net": "/N1/Cbe877b_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X8AE9BC5A579B90DA3644",
+      "source_net": "/A03/C38d00f_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X8B0C393F694EFC451013",
+      "source_net": "/E4/C9f1934_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X8B49C55A30F0958ACB01",
+      "source_net": "/A01/OFFSET_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X8B82B2EF48894A1D4808",
+      "source_net": "/W1/IN_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X8C35A836AF988046FF6E",
+      "source_net": "/A05/OFFSET_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X8C9128AFCFC4010A7724",
+      "source_net": "/E3/STG_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X8E1FD7D94CBDB3BA31EA",
+      "source_net": "/E2/SIG_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X8E74923CCE2319FBD17C",
+      "source_net": "/W1/C8df94f_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X8E85121511616C07E68E",
+      "source_net": "/M4A/C8321d8_BUF",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X8FF683ED77D0A641C6B6",
+      "source_net": "/E6/C9f1934_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X90CB51F278945C8C5062",
+      "source_net": "/A04/SUM_NEG",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X90D4A5BEB6FE5C4F3453",
+      "source_net": "/E1/Ce82060_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X91032BFFF8B0DB27166D",
+      "source_net": "/A01/C6cb7d9_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X913A452C84CAE679958D",
+      "source_net": "/E4/Ce82060_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X921E5D6D6F789A7D16D7",
+      "source_net": "/E3/C887c55_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X923C6DA211C31602DA0A",
+      "source_net": "/E2/C9f1934_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X92E9A0C71FE82C475D94",
+      "source_net": "/E5/C9f1934_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X9317FC4CD3F615874A59",
+      "source_net": "/M4B/2_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X93E0C7A3D557814C9868",
+      "source_net": "/M4B/4_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X9476738BD551C8789386",
+      "source_net": "/M4B/SUM_PRELEVEL",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X94B108273E77AD5B4A88",
+      "source_net": "/A02/C6cb7d9_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X94EA1D24CF22A66FD76B",
+      "source_net": "/A03/CLIP_HALF",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X94EC1B58A2514A69E3E2",
+      "source_net": "/E2/RISE_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X94FAB4314EC47063EA90",
+      "source_net": "/M4B/C2169e5_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X9581C63B8433554E321A",
+      "source_net": "/E5/C5dbedd_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X9581FB93738EE6116E52",
+      "source_net": "/A03/Cd4fa3b_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X95E38523BB35DF833AE9",
+      "source_net": "/E4/ENV_BUFFER",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X95F4E76660ADF0255E89",
+      "source_net": "/A05/C27197a_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X96D59B926187170471D5",
+      "source_net": "/W1/C92bfbf_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X974D2BDA639993C1EA2D",
+      "source_net": "/E1/SIG_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X9814078483EAE61F4C60",
+      "source_net": "/A04/C3c74b6_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X9A11CAC236698B8432E0",
+      "source_net": "/E3/C8c002f_LED_K",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X9B0471B08317381A2C6E",
+      "source_net": "/A06/Cd4fa3b_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X9B24D85652D0E6A4A818",
+      "source_net": "/E6/RISE_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "X9BB483C1B35D5D9C1D65",
+      "source_net": "/M4A/SUM_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X9C733ECAE84FCE1BB12A",
+      "source_net": "/A06/IN_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X9C992B98CB8166B936E6",
+      "source_net": "/E4/Caf802b_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X9D53207805B8DB8B6983",
+      "source_net": "/E4/EOC",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X9E2AA2C7F2AF81B87D78",
+      "source_net": "/M4A/C412fd1_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "X9F61A7055EEEA35F62E7",
+      "source_net": "/E6/ENV_BUFFER",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "X9FB7DB33D0774EE87032",
+      "source_net": "/M4B/C8321d8_HALF",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA0019CBD381390FABFAF",
+      "source_net": "/E5/STAGE_HIGH",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA0178BAACC899BF990A3",
+      "source_net": "/A04/C3c74b6_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA0D49C5876E2BF0946C5",
+      "source_net": "/M4B/C412fd1_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA0DEA185C6C238DDA7F2",
+      "source_net": "/A02/C3c74b6_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA2634CA2C850584C6E04",
+      "source_net": "/M4A/Cd59875_LED_K",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA32952F233C8BCB330E9",
+      "source_net": "/W1/FOLD_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA470D5A5C425774EC38E",
+      "source_net": "/A03/C6cb7d9_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA485A04AF81D21F345C4",
+      "source_net": "/E4/SIG_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA4CE11BE19E6B23B7F95",
+      "source_net": "/E2/Cc9f2ea_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA504C9B1F853C30BEAC2",
+      "source_net": "/A02/SUM_NEG",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA5373E509DF27CC30764",
+      "source_net": "/W1/Cb68133_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA5D3D741C49883F74C6B",
+      "source_net": "/E6/Cae74f8_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA687383F634885E4FAFD",
+      "source_net": "/E6/C8c002f_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA722A4EC7F452FB17AC1",
+      "source_net": "/A04/OFFSET_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA732A58BCD459A5A6E4B",
+      "source_net": "/E5/SIG_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA83717DFE85A1843AF54",
+      "source_net": "/E6/STAGE_HIGH",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA89E257B7EDA63EE26AF",
+      "source_net": "/E5/C33e306_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA8A91420D85D6774730A",
+      "source_net": "/E3/Ce82060_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA8F568312EAF77ECC25A",
+      "source_net": "/M4B/C412fd1_SENSE",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA92686FC9F41649DE2A6",
+      "source_net": "/E3/SIG_BUFFER",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA97921AE972567EF91DF",
+      "source_net": "/N1/BROWN_LEVEL",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XA9CF1D6D47ABF55AC16D",
+      "source_net": "/E4/SIG_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XAA208719A889AE7B7380",
+      "source_net": "/E4/Cae74f8_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XAAB82EC8CB3015741D7F",
+      "source_net": "/W1/Cb68133_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XAAFC7EABDDD9A637A91C",
+      "source_net": "/A03/OUT_TIP",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XAAFD10C25444743DFAF4",
+      "source_net": "/A06/C360350_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XAB28750EBCB09B9B6AD2",
+      "source_net": "/M4B/Cd59875_SENSE",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XAB96B847E3F1F44A0C0F",
+      "source_net": "/E1/Cf758e9_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XABA30592678DB58A6D10",
+      "source_net": "/A04/C75b051_LED_A",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XABA9DBBD58A63AED3DD4",
+      "source_net": "/E3/Cf758e9_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XAC410865A5DE0E116C3E",
+      "source_net": "/E1/FALL_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XAD553017BF8DE394516A",
+      "source_net": "/E4/Ce697df_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XAD8F61EA4AC0C8829245",
+      "source_net": "/E1/STG_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XADC6FB2E431DEB5C2F15",
+      "source_net": "/M4B/C93bba0_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XADC79908442DCAE9C382",
+      "source_net": "/A02/C27197a_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XAE4C6BE08048E73F2F30",
+      "source_net": "/E2/EOC_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XAEC0BB011207C07987C5",
+      "source_net": "/A05/Cd4fa3b_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XAEDF15154A0A910DD8F5",
+      "source_net": "/E2/STG_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XAF49C00B62D27EE84678",
+      "source_net": "/M4A/C320656_LED_K",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XAFB594C53DCECA3A3AD4",
+      "source_net": "/E2/FALL_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB03A216B2E77D513981B",
+      "source_net": "/E2/ENV_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB0CAB89FB9E56CC96911",
+      "source_net": "/E2/Ce82060_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB135FBFA111B60C492D6",
+      "source_net": "/E6/Ce82060_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB1755A15F87901219DD1",
+      "source_net": "/E4/STAGE_HIGH",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB1B3A0103F218310D268",
+      "source_net": "/W1/FOLD_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB1BBEEA77EE7384F92A0",
+      "source_net": "/M4B/Cc98f53_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB2493B2220930439D1B6",
+      "source_net": "/E2/FALL_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB2995A1838A42AAD6881",
+      "source_net": "/E6/C2882f4_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB38B2118F07F0FD058DF",
+      "source_net": "/E4/Caf802b_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB3A33C420403BD46E1A7",
+      "source_net": "/E1/Cae74f8_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB3B331A64107EAE5B0EA",
+      "source_net": "/M4A/C2b7337_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB5AAA5ADCD922CB790A2",
+      "source_net": "/A03/C3c74b6_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB654ABB1ECE7E848E645",
+      "source_net": "/E4/Cae74f8_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB66E196D7399A865DFDB",
+      "source_net": "/E1/FALL_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB6B3721B1D3C60F78457",
+      "source_net": "/W1/BIAS_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB73928ACF46629267BE1",
+      "source_net": "/M4B/C93bba0_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB7B6A0BD5391CACBE3B1",
+      "source_net": "/E3/SIG_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB7BD6D7DCCECFB103DA3",
+      "source_net": "/E5/Ce82060_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB7C2F315B2A72C7196F7",
+      "source_net": "/E1/ENV_BUFFER",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB7D47A04B28561009D3D",
+      "source_net": "/M4B/C2169e5_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB802BB1AFD8AA50C92C0",
+      "source_net": "/W1/OUT_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB84D06156CC830BD8E3A",
+      "source_net": "/A01/OFFSET_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB890CF12B3417893A29A",
+      "source_net": "/E3/Cc9f2ea_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB94B6FA28DE6E550608C",
+      "source_net": "/A05/IN_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "XB9B55D75D0F03299ED7D",
+      "source_net": "/E2/Caf802b_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XBA4A69FA6E9B2B2B3585",
+      "source_net": "/W1/LEVEL_OUT",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XBA90FAD9780242414663",
+      "source_net": "/A03/SUM_NEG",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XBA9A369952873891BD0F",
+      "source_net": "/A04/C38d00f_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XBAA482587D8B41681BC9",
+      "source_net": "/E1/RISE_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XBAD111755282861CD327",
+      "source_net": "/E1/Cae74f8_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XBB3240BF5737C395A5A8",
+      "source_net": "/E4/C33e306_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XBBD59402DD97868CDFB7",
+      "source_net": "/M4B/Cd59875_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XBCE7461C2C488F4807D2",
+      "source_net": "/E4/Ce82060_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XBCFFC542B94539A2FD21",
+      "source_net": "/A01/Cd4fa3b_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XBDB95A30BA3F4BFD31BC",
+      "source_net": "/A06/C27197a_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XBDFFB6CE9C3ACD34BE65",
+      "source_net": "/M4A/C8321d8_CLIP_N",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XBE1A65DF965BC828E160",
+      "source_net": "/N1/BLUE_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XBE3241EF1397E686932F",
+      "source_net": "/A04/OUT_INTERNAL",
+      "open_edges": 4,
+      "cause": "time limit"
+     },
+     {
+      "net": "XBED713F0F20C2BEF6433",
+      "source_net": "/E3/FALL_BUFFER",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XBFC225CD77D7CAD090D3",
+      "source_net": "/A01/C6cb7d9_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XBFEDE8D794AEF63BC667",
+      "source_net": "/A01/C38d00f_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XBFFE8FEC1CC808D7A834",
+      "source_net": "/A06/Cd4fa3b_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC0EE167C419B9155F9DB",
+      "source_net": "/E5/SIG_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC13372BA423E9AD7226E",
+      "source_net": "/E6/Ce82060_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC1B28A40D99EA41E0F58",
+      "source_net": "/W1/C554ad0_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC2169AD9F73DF79633F1",
+      "source_net": "/E5/Cae74f8_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC24582DE84D062FA9BEE",
+      "source_net": "/M4B/IO_EXTRA_19_IO_UNUSED4",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC2784A0CCE9E3E86FB35",
+      "source_net": "/M4A/C2169e5_LED_A",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC2A6B74F372BD7D3E0B3",
+      "source_net": "/E1/SIG_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC342815AAABB88EF8DB3",
+      "source_net": "/A03/OUT_INTERNAL",
+      "open_edges": 4,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC3BF2DC9FFB1F91A3750",
+      "source_net": "/E5/Caf802b_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC447C3CD1E6E6C42C636",
+      "source_net": "/E2/Ce697df_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC4C6D38EA76B57744A16",
+      "source_net": "/A04/CLIP_HALF",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC502F967A400FAE36BA9",
+      "source_net": "/A05/C75b051_LED_A",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC504154F084880E31BD0",
+      "source_net": "/A06/OFFSET_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC6E6336509BF35CE7C7F",
+      "source_net": "/A06/C3c74b6_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC71E6869B74EC2286C2C",
+      "source_net": "/A03/C6cb7d9_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC722B8EFCACB04BD7BB7",
+      "source_net": "/A06/C3833e3_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC75F686D718BCC286D6D",
+      "source_net": "/A04/C3c74b6_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC7DB95396C903C8D8214",
+      "source_net": "/E2/C9f1934_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC842433CF2A2DFDA9DEA",
+      "source_net": "/A01/C3c74b6_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC89A7749C254CCD82B34",
+      "source_net": "/M4A/C2169e5_LED_K",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC8AA06D3B926ED6C1B00",
+      "source_net": "/M4A/SUM_POSTVCA",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC8BD99DE46246634EEC1",
+      "source_net": "/A02/C75b051_BUF",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC8E824A2E2E1E3D2966F",
+      "source_net": "/A03/OFFSET_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC960027B02DECF254F85",
+      "source_net": "/E1/EOC",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC97D6EE925DCC17CD3D4",
+      "source_net": "/M4A/Cea264a_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC996FF03CD8C6297B848",
+      "source_net": "/W1/LED_PACK_OPA4196IDR_0_IO_UNUSED4",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC9EBEDFB63D94D375CAF",
+      "source_net": "/E1/ENV_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XC9F137962F6ED70309E3",
+      "source_net": "/A06/OFFSET_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCA7657DFFDDEA47C9423",
+      "source_net": "/A03/IN_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCAC4B4296175F52A9D9E",
+      "source_net": "/M4B/Cb5ae41_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCB13198F04996FF2B4BF",
+      "source_net": "/E2/FALL_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCB21A3213E45AB3A3136",
+      "source_net": "/M4B/C320656_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCB9684BC16FED272BBD3",
+      "source_net": "/E1/Cae74f8_SENSE",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCC3D11ADA365B386C3F5",
+      "source_net": "/A01/OUT_INTERNAL",
+      "open_edges": 4,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCC7BE8A53EDC426CC488",
+      "source_net": "/E3/C5dbedd_DRIVE",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCC818B534CECF55D55D5",
+      "source_net": "/E2/Cae74f8_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCC96E2237DD9C3D024A0",
+      "source_net": "/E4/C7b4897_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCCFC73EB45D48FD86BED",
+      "source_net": "/A02/CLIP_HALF",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCD1B35E26F74529DDE12",
+      "source_net": "/E1/SIG_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCD54A7C4BBFA6215E278",
+      "source_net": "/A04/C6cb7d9_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCD7957368B0652402848",
+      "source_net": "/A04/IN_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCD8991ED02385833E992",
+      "source_net": "/E3/C2882f4_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCE091C6E3F2AE27456C4",
+      "source_net": "/A04/C2073e0_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCE107A8A443162AB8037",
+      "source_net": "/N1/WHITE_LEVEL",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCF01D69A128CCFC4DF2B",
+      "source_net": "/A01/OUT_TIP",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCF2401730EC3C97312FA",
+      "source_net": "/M4A/1_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCF83A5482404B608925A",
+      "source_net": "/E6/Cc9f2ea_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCFB92733AF975AE666F0",
+      "source_net": "/M4A/1_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XCFF5B3CFEE91628E960B",
+      "source_net": "/A06/C75b051_BUF",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD0EC0FB162FC331E3F8D",
+      "source_net": "/A04/C3833e3_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD14847F1A1881DEC0A65",
+      "source_net": "/E4/RISE_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD19E3DF4C6F678143E34",
+      "source_net": "/E6/C9f1934_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD204E90DA7A75792A8FA",
+      "source_net": "/E5/RISE_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD2CD8F2DD019093785A4",
+      "source_net": "/E2/STAGE_HIGH",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD2E43FF270EBF7BED537",
+      "source_net": "/W1/C20383d_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD2F0FF4101421C14744E",
+      "source_net": "/E1/C8c002f_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD340BEEC39BB11B085BC",
+      "source_net": "/A02/IN_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD3AA77897814E9F8C8F0",
+      "source_net": "/A02/C6cb7d9_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD41EAA031E72EB3BEE8F",
+      "source_net": "/E2/LED_PACK_OPA4196IDR_1_IO_UNUSED3",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD43673CC7E4EF6A3292D",
+      "source_net": "/N1/Cde1183_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD530EC22A6F9A77BF12E",
+      "source_net": "/A04/C6cb7d9_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD61AA59B6F4656314313",
+      "source_net": "/M4A/3_BUFFER",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD651326CA24DB546B1CC",
+      "source_net": "/A05/C3c74b6_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD67839034AC0DCD0D9CD",
+      "source_net": "/E2/Caf802b_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD759F993903CE2F4DD81",
+      "source_net": "/E4/Cc9f2ea_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD7A13A9A1EB2558C62A0",
+      "source_net": "/E3/C33e306_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD81FEF781B78F9FEA3FB",
+      "source_net": "/E5/LED_PACK_OPA4196IDR_1_IO_UNUSED3",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD82409CFD5FB5AACBAB2",
+      "source_net": "/E3/Cae74f8_LED_K",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD842DF22AB53A4248331",
+      "source_net": "/M4B/SUM_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD886B3CFF2D95770A365",
+      "source_net": "/W1/C029db8_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XD94F3F2DA99605B7F202",
+      "source_net": "/A02/OFFSET_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XDBF357245A220030C0E4",
+      "source_net": "/M4A/2_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XDC243BA4733C27D50F5F",
+      "source_net": "/M4A/Cd59875_LED_A",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XDC7E85A00103FFCA3401",
+      "source_net": "/E6/Caf802b_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XDEB8884D6EB1167C263D",
+      "source_net": "/M4B/C412fd1_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XDF1C189412422424A497",
+      "source_net": "/M4A/3_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XDFBA55F8B540FE101CD8",
+      "source_net": "/M4B/3_BUFFER",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE0552DDB8B297C45BA10",
+      "source_net": "/A05/CLIP_HALF",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE0C654B9C056324F3500",
+      "source_net": "/M4B/C2be340_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE19A45AA34D8A59E862A",
+      "source_net": "/E2/SIG_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE1A2FB8E8181850B3420",
+      "source_net": "/A05/IN_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE22E9664C1E871199F17",
+      "source_net": "/A04/OFFSET_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE31A80290D2BC578861C",
+      "source_net": "/M4B/ATTEN_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE3E6E571CABACACF1B49",
+      "source_net": "/W1/C92bfbf_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE429289AAEFEAA3661F7",
+      "source_net": "/N1/BLUE_LEVEL",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE46CE7581822EEEFE313",
+      "source_net": "/W1/C768aa2_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE4A9F1815E7D24945069",
+      "source_net": "/E1/C9f1934_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE54DF400957EAD4C800D",
+      "source_net": "/E1/C9f1934_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE5A598B8E9D641365A4B",
+      "source_net": "/E3/EOC_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE677217D7611F2433ADA",
+      "source_net": "/A04/Cd4fa3b_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE6FE62C90150392F4041",
+      "source_net": "/M4B/ATTEN_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE712B746D276BEB3F3EE",
+      "source_net": "/E6/Cc9f2ea_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE73243717A04484132BF",
+      "source_net": "/A02/OUT_INTERNAL",
+      "open_edges": 4,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE77F5723F212D8B61446",
+      "source_net": "/M4A/Cfd8558_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE8801B1CF3B344ACD7C2",
+      "source_net": "/M4B/C8321d8_BUF",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XE8D12079973B82EE984E",
+      "source_net": "/M4A/ATTEN_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XEA212CC7EDC77E339BDB",
+      "source_net": "/E4/Cf758e9_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XEAA7B3602A3027B006EA",
+      "source_net": "/E4/FALL_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XEAE35C0E4B1AE2519A8C",
+      "source_net": "/E6/C8c002f_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XEB006E1BE0378BC2447C",
+      "source_net": "/A03/C3c74b6_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XEB37C7761AE348802878",
+      "source_net": "/A05/C2073e0_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XECCA0B06CABC23AB233D",
+      "source_net": "/N1/PINK_LEVEL",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XECDE54DE992099C3F374",
+      "source_net": "/A06/C6cb7d9_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XEE359F6EFADBF319263B",
+      "source_net": "/A02/OUT_TIP",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XEE83BB852CD6F6752923",
+      "source_net": "/A06/SUM_NEG",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XEEDE9A9F80EE17D2759A",
+      "source_net": "/E1/Cc9f2ea_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XEEE62D73F3BE68D18226",
+      "source_net": "/E6/LED_PACK_OPA4196IDR_1_IO_UNUSED3",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XEEF3D792BA12EE0917D1",
+      "source_net": "/M4B/C320656_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XEF89235C90F36C0CA20E",
+      "source_net": "/A06/C75b051_CLIP_N",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XEF9710B5EE556EE6B52E",
+      "source_net": "/E6/C7b4897_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XEFDF8E2F2B5816ACF122",
+      "source_net": "/E1/Ce697df_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF000B7BEC700117F17B0",
+      "source_net": "/W1/C029db8_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF0346993E28943770403",
+      "source_net": "/A01/IN_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF03FD2ECA87430194DA9",
+      "source_net": "/A03/IN_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF05CCC36B39527DEEB24",
+      "source_net": "/M4A/2_PROTECTED",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF12351C36A39088567FF",
+      "source_net": "/M4B/SUM_POSTVCA",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF19CF8B5CE37D561D88A",
+      "source_net": "/A04/OFFSET_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF1B640203AFFDA5175E7",
+      "source_net": "/A05/C75b051_BUF",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF20EBAE4CA8B569A1B68",
+      "source_net": "/A03/C6cb7d9_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF2235768EEA3C2184564",
+      "source_net": "/M4B/Cf876de_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF23A3A2D617C3706E9C9",
+      "source_net": "/A05/OUT_INTERNAL",
+      "open_edges": 4,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF2560F2B4DBCDCAC79F8",
+      "source_net": "/E1/C5dbedd_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF2E83C89C621D5E402DC",
+      "source_net": "/M4A/IO_EXTRA_19_IO_UNUSED2",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF5B1F529D58D65D4CFCF",
+      "source_net": "/M4A/Cf876de_LED_A",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF62CD60C7E45DC693648",
+      "source_net": "/N1/BROWN_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF69333997B8E2F92DE05",
+      "source_net": "/E5/RISE_BUFFER",
+      "open_edges": 3,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF749B39BA761FB5838C7",
+      "source_net": "/E6/SIG_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF76C4377A7384029F104",
+      "source_net": "/E2/Cae74f8_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF7FB450C5B7D9F2B2C1B",
+      "source_net": "/E2/C2882f4_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF80280C65F38E93A154C",
+      "source_net": "/A06/C6cb7d9_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF8917A8C5EEFE26E670F",
+      "source_net": "/E3/Caf802b_DRIVE",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF8C4861664885936F616",
+      "source_net": "/M4A/2_GAIN",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF9382071EF8A10195FF4",
+      "source_net": "/A04/C27197a_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XF9E3A78E431C36A0163B",
+      "source_net": "/E4/STG_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XFA0270EBB537DA86D487",
+      "source_net": "/A02/Cd4fa3b_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XFB1C524E8467A32E15F2",
+      "source_net": "/E6/RISE_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XFB3F24FB86B3AED03F57",
+      "source_net": "/M4A/C72128a_ENABLE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XFB50BB75A736A7613627",
+      "source_net": "/A04/C6cb7d9_DRIVE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XFBFE7BE3D8ED3A77CE22",
+      "source_net": "/E6/BIP_CORE",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XFC73C6974CEF7BE10A19",
+      "source_net": "/E3/C8c002f_LED_A",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XFD120F047C85D15988DA",
+      "source_net": "/M4B/1_TIP",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XFD6B00F2EB219AFF7144",
+      "source_net": "/M4B/Cd59875_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XFD6D3BC4F6CA8CDDDA78",
+      "source_net": "/E2/BIP_CORE",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XFD7017F491F8A4B24A6A",
+      "source_net": "/A06/C3c74b6_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XFDAB0234B87E6EFCEC10",
+      "source_net": "/A03/C3833e3_SENSE",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XFDBA2726A966A3659848",
+      "source_net": "/N1/Ce44f9a_ISO_MID",
+      "open_edges": 1,
+      "cause": "time limit"
+     },
+     {
+      "net": "XFDE44650B67AFFF33B56",
+      "source_net": "/M4B/Cf876de_LED_K",
+      "open_edges": 2,
+      "cause": "time limit"
+     },
+     {
+      "net": "XFFED210A6C30CBD7325F",
+      "source_net": "/A06/Cd4fa3b_LED_A",
+      "open_edges": 2,
+      "cause": "time limit"
+     }
+    ],
+    "places": "not extracted: every open connection shares one cause (no routed session), per-net counts only"
+   }
+  },
+  "Figures": {
+   "status": "PASS",
+   "evidence": {
+    "open_nets": 575,
+    "nets_with_pads_on_board": 645,
+    "vias": 619,
+    "track_length_mm_by_layer": {
+     "B.Cu": 1604.168,
+     "F.Cu": 1035.079,
+     "In2.Cu": 965.25,
+     "In3.Cu": 1232.241
+    },
+    "segments_under_0_20_mm": 0,
+    "attempts": [
+     {
+      "dir": ".circuit-cache/jr-pilot-a1",
+      "threads": 2,
+      "time_limit_sec": 3600,
+      "heap_mb": 4096,
+      "nproc": 4,
+      "exit_code": 3,
+      "wall_sec": 3651,
+      "passes_seen_in_log": null,
+      "status": "TIMEOUT DRAFT",
+      "router_runtime_sec": 3600.465,
+      "sampled_peak_memory_mb": 1437.7,
+      "unrouted_net_count": 575,
+      "dsn_sha256": "26e61d49c88bef3bebceffb956db97eb12a78cc99da218fd05eeda61ece54807",
+      "ses_sha256": "absent",
+      "log_sha256": "fc68afa68c2f99e8cb2ea30a70919359e9cbf03578b325932f30f2a200ea590e"
+     },
+     {
+      "dir": ".circuit-cache/jr-pilot-a2",
+      "threads": 2,
+      "time_limit_sec": 7200,
+      "heap_mb": 4096,
+      "nproc": 4,
+      "exit_code": 3,
+      "wall_sec": 7250,
+      "passes_seen_in_log": 1,
+      "status": "TIMEOUT DRAFT",
+      "router_runtime_sec": 7201.536,
+      "sampled_peak_memory_mb": 1156.1,
+      "unrouted_net_count": 575,
+      "dsn_sha256": "2e2032aba18e7beab46fac23df13646601736ab0bc1ed42dc78ef73d88a2853b",
+      "ses_sha256": "absent",
+      "log_sha256": "3c82361c618b8eae9b408b8c14e072851af512e45237a171ad2c72fa1faf6d4d"
+     }
+    ]
+   }
+  },
+  "Reproducibility": {
+   "status": "PASS, router part NOT RUN",
+   "evidence": {
+    "stage1_byte_identical": true,
+    "stage2_byte_identical": true,
+    "router_part": "NOT RUN: no attempt produced a session file",
+    "steps_6_7_second_run": {
+     "osc-jack-right.kicad_pcb": {
+      "result": "525841b2cff265e2bd3b79641f28f8aee4e27d383c0e7ccd92eb514bdfb72f1f",
+      "replay": "525841b2cff265e2bd3b79641f28f8aee4e27d383c0e7ccd92eb514bdfb72f1f",
+      "basis": "raw bytes"
+     },
+     "mp.json": {
+      "result": "ecaee395f93d3034cc09c3514ae1f031fcc509ed7841b7b50b766b4691599e3e",
+      "replay": "ecaee395f93d3034cc09c3514ae1f031fcc509ed7841b7b50b766b4691599e3e",
+      "basis": "JSON without the copy path fields"
+     },
+     "final/drc-summary.json": {
+      "result": "b9e0b17b093847e9fe3c1bd82148af162094e659a63e27d0439ab2752a8e07bd",
+      "replay": "b9e0b17b093847e9fe3c1bd82148af162094e659a63e27d0439ab2752a8e07bd",
+      "basis": "JSON without the copy path fields"
+     },
+     "final/ratsnest.json": {
+      "result": "98cd7b016de14f71d45ec88b11e5e7c4bc29c9ae8834596fa8ab9e07ccbf634e",
+      "replay": "98cd7b016de14f71d45ec88b11e5e7c4bc29c9ae8834596fa8ab9e07ccbf634e",
+      "basis": "JSON without the copy path fields"
+     },
+     "critical-import.json": {
+      "result": "2ba13c55f8226bfc192f5dbf39fdfba00a1016d8dad59b5b866a4fc71447f40d",
+      "replay": "2ba13c55f8226bfc192f5dbf39fdfba00a1016d8dad59b5b866a4fc71447f40d",
+      "basis": "JSON without the copy path fields"
+     }
+    },
+    "drc_compared_by_parity_per_type_unconnected": true,
+    "second_router_run_from_same_dsn": "all attempts share one DSN body; their counts are in Figures"
+   }
+  },
+  "Exit": {
+   "status": "FAIL",
+   "evidence": {
+    "failed_rows_other_than_completion": [
+     "Critical nets, stage 2",
+     "Critical nets, final"
+    ],
+    "stops": []
+   }
+  },
+  "Durable copy": {
+   "status": "NOT RUN",
+   "evidence": "written after this record; see the hash list in the durable folder"
+  }
+ },
+ "not_run": [
+  "electrical checks of the routed copper (current capacity, voltage drop, return paths, crosstalk, stability)",
+  "plane and stitching review beyond the island count",
+  "the fabricator's review; the 0.20 mm mask web at the FH12 lands; solder bridging",
+  "the mounting-pad assignment in the variant source (248 pads), after tasks C and D merge",
+  "neck-down routing (areas for the current placement, router with neck-down keep-outs filtered)",
+  "#59 output-protection reserve geometry",
+  "via sites for 'M1 by via' as a qualified decoupling path (distances only are reported)",
+  "physical fit; a first article",
+  "JL, K, P and EL routing"
+ ]
+}
