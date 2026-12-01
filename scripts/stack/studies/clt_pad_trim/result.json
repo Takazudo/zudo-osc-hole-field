@@ -1,0 +1,2802 @@
+{
+ "test": "DS-308 CLT socket pad shortening, stages 2 and 3",
+ "status": "unvalidated draft; nothing ordered",
+ "start_commit": "da6512ea",
+ "manager_clarifications": [
+  "Rule step (stage 0 fact 1): EL had no .kicad_dru and no variant rule step; rules_trim.py creates the EL rule file holding only the scoped 0.20 mm socket-pad-to-own-NPTH hole_clearance rule; .kicad_pro (min_hole_clearance 0.25) is unchanged. Approved by the manager as a clarification of the brief (no design change) after stage 0 (4c7271ff).",
+  "Rebuild runner (stage 0 fact 2): run_s4.sh and run_cut.sh rewrite tracked results of earlier studies, so run_trim.sh calls place_joint.py and cut_reserve.py directly into new cache prefixes (cltpt4-, cltptcut-, cltptm-); tracked result-*.json of earlier studies are not rewritten. Approved the same way."
+ ],
+ "rows": {
+  "Inputs": {
+   "lock_sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+   "fixed_inputs_equal_before_after": true,
+   "earlier_trees_unchanged": true,
+   "generator_source_hashes_equal_bundle_sources": true,
+   "sibling_repositories": "not read or written by this task",
+   "pass": true
+  },
+  "Footprint": {
+   "pads": [
+    [
+     "1",
+     3.0,
+     2.295,
+     0.89,
+     1.33
+    ],
+    [
+     "2",
+     3.0,
+     -2.295,
+     0.89,
+     1.33
+    ],
+    [
+     "3",
+     1.0,
+     2.295,
+     0.89,
+     1.33
+    ],
+    [
+     "4",
+     1.0,
+     -2.295,
+     0.89,
+     1.33
+    ],
+    [
+     "5",
+     -1.0,
+     2.295,
+     0.89,
+     1.33
+    ],
+    [
+     "6",
+     -1.0,
+     -2.295,
+     0.89,
+     1.33
+    ],
+    [
+     "7",
+     -3.0,
+     2.295,
+     0.89,
+     1.33
+    ],
+    [
+     "8",
+     -3.0,
+     -2.295,
+     0.89,
+     1.33
+    ]
+   ],
+   "npth": [
+    [
+     3.0,
+     1.0,
+     0.86
+    ],
+    [
+     1.0,
+     1.0,
+     0.86
+    ],
+    [
+     -1.0,
+     1.0,
+     0.86
+    ],
+    [
+     -3.0,
+     1.0,
+     0.86
+    ],
+    [
+     3.0,
+     -1.0,
+     0.86
+    ],
+    [
+     1.0,
+     -1.0,
+     0.86
+    ],
+    [
+     -1.0,
+     -1.0,
+     0.86
+    ],
+    [
+     -3.0,
+     -1.0,
+     0.86
+    ]
+   ],
+   "npth_before": [
+    [
+     0.86
+    ],
+    [
+     1.0
+    ]
+   ],
+   "byte_equal_files": {
+    "symbols/src/Samtec_CLT-104-02-L-D-BE-K-TR.kicad_sym": true,
+    "footprints/kicad/zudo-osc-hole-field.3dshapes/Samtec_CLT-104-02-xx-D-BE_2x04_P2.00mm_BottomEntry.wrl": true,
+    "symbols/src/Samtec_TW-04-02-L-D-170-SM-P-TR.kicad_sym": true,
+    "footprints/kicad/zudo-osc-hole-field.pretty/Samtec_TW-04-02-xx-D-170-SM_2x04_P2.00mm.kicad_mod": true,
+    "footprints/kicad/zudo-osc-hole-field.3dshapes/Samtec_TW-04-02-xx-D-170-SM_2x04_P2.00mm.wrl": true,
+    "circuit/cad-receipts/tw-04-02-l-d-170-sm-p-tr-layout-derived.receipt.json": true
+   },
+   "pass": true
+  },
+  "Pad to own NPTH": {
+   "by_geometry": {
+    "s4": {
+     "pairs": 48,
+     "min_gap": 0.2,
+     "max_gap": 0.2,
+     "min_gap_hole_plus_0_05": 0.175,
+     "sizes": [
+      [
+       0.89,
+       1.33
+      ]
+     ],
+     "layers": [
+      [
+       "B.Cu",
+       "B.Mask",
+       "B.Paste"
+      ]
+     ],
+     "base_min_gap": 0.13
+    },
+    "cut": {
+     "pairs": 48,
+     "min_gap": 0.2,
+     "max_gap": 0.2,
+     "min_gap_hole_plus_0_05": 0.175,
+     "sizes": [
+      [
+       0.89,
+       1.33
+      ]
+     ],
+     "layers": [
+      [
+       "B.Cu",
+       "B.Mask",
+       "B.Paste"
+      ]
+     ],
+     "base_min_gap": 0.13
+    },
+    "mnt": {
+     "pairs": 48,
+     "min_gap": 0.2,
+     "max_gap": 0.2,
+     "min_gap_hole_plus_0_05": 0.175,
+     "sizes": [
+      [
+       0.89,
+       1.33
+      ]
+     ],
+     "layers": [
+      [
+       "B.Cu",
+       "B.Mask",
+       "B.Paste"
+      ]
+     ],
+     "base_min_gap": 0.13
+    }
+   },
+   "native_socket_own_hole_clearance": {
+    "s4": {
+     "unrefilled": 0,
+     "refilled": 0
+    },
+    "cut": {
+     "unrefilled": 0,
+     "refilled": 0
+    },
+    "mnt": {
+     "unrefilled": 0,
+     "refilled": 0
+    }
+   },
+   "before_listed": {
+    "s4": {
+     "unrefilled": 29,
+     "refilled": 48
+    },
+    "cut": {
+     "unrefilled": 27,
+     "refilled": 48
+    },
+    "mnt": {
+     "unrefilled": 28,
+     "refilled": 48
+    }
+   },
+   "capped": {
+    "s4": {
+     "unrefilled": [
+      "hole_clearance",
+      "silk_overlap"
+     ],
+     "refilled": [
+      "silk_overlap"
+     ]
+    },
+    "cut": {
+     "unrefilled": [
+      "hole_clearance",
+      "silk_overlap"
+     ],
+     "refilled": [
+      "silk_overlap"
+     ]
+    },
+    "mnt": {
+     "unrefilled": [
+      "hole_clearance",
+      "silk_overlap"
+     ],
+     "refilled": [
+      "silk_overlap"
+     ]
+    }
+   },
+   "pass": true
+  },
+  "Rule scope": {
+   "probe_conditions_passing": [
+    "c1",
+    "c2"
+   ],
+   "chosen": "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && A.memberOfFootprint('J60?01')",
+   "probe_negative_tests_report": true,
+   "rule_files_identical_on_EL_copies": true,
+   "rule_file_rules": 1,
+   "other_hole_clearance_not_lower": {
+    "s4": {
+     "unrefilled": [
+      154,
+      182
+     ],
+     "refilled": [
+      101,
+      101
+     ]
+    },
+    "cut": {
+     "unrefilled": [
+      156,
+      182
+     ],
+     "refilled": [
+      101,
+      101
+     ]
+    },
+    "mnt": {
+     "unrefilled": [
+      157,
+      182
+     ],
+     "refilled": [
+      101,
+      101
+     ]
+    }
+   },
+   "P_rule_file_equal_to_stage4_line": true,
+   "rule_on_a_board_without_the_socket": [],
+   "pass": true
+  },
+  "Foot on the pad": {
+   "tip_from_centreline": [
+    2.575,
+    0.127,
+    "print CT section A-A 5.150 +/- 0.254 / 2"
+   ],
+   "foot_flat_start_from_centreline": [
+    1.538,
+    "ASSUMED (raster read)"
+   ],
+   "pad_npth_side_edge": 1.63,
+   "nominal": 0.945,
+   "range_at_tip_tolerance": [
+    0.818,
+    1.072
+   ],
+   "before": [
+    1.015,
+    [
+     0.888,
+     1.142
+    ]
+   ],
+   "flat_reaches_the_trimmed_edge": true,
+   "marked": "ASSUMED where the raster read is used",
+   "pass": true
+  },
+  "TW side": {
+   "tw_files_byte_equal": true,
+   "tw_record_unchanged": true,
+   "socket_npth_on_tw_posts": true,
+   "pass_through_sites": "PASS",
+   "check_report_unchanged_since_start": true,
+   "check_py_overall": "FAIL (112 fixing_reach errors, present at the start commit, unchanged)",
+   "pass": true
+  },
+  "Placement": {
+   "s4": {
+    "footprints": 221,
+    "moved_rotated_or_flipped": [],
+    "npth_moved": []
+   },
+   "cut": {
+    "footprints": 221,
+    "moved_rotated_or_flipped": [],
+    "npth_moved": []
+   },
+   "mnt": {
+    "footprints": 221,
+    "moved_rotated_or_flipped": [],
+    "npth_moved": []
+   },
+   "pass": true
+  },
+  "Boards": {
+   "s4": {
+    "earlier_copy": "eljs4-osc-stage-optical",
+    "new_copy": "cltpt4-osc-stage-optical",
+    "unrefilled": {
+     "changed": {
+      "footprint:descr,pad 1: at/size,pad 2: at/size,pad 3: at/size,pad 4: at/size,pad 5: at/size,pad 6: at/size,pad 7: at/size,pad 8: at/size": 6
+     },
+     "socket_footprints_changed": [
+      "J60101",
+      "J60201",
+      "J60301",
+      "J60401",
+      "J60501",
+      "J60601"
+     ],
+     "unexpected": []
+    },
+    "refilled": {
+     "changed_kinds": {
+      "footprint": 6,
+      "zone": 1
+     },
+     "zones_changed": [
+      [
+       "pcbgen:osc-stage-optical:pour:optical_agnd:B.Cu",
+       "AGND",
+       true
+      ]
+     ],
+     "zone_fill_area_changes_mm2": {
+      "pcbgen:osc-stage-optical:pour:optical_agnd:B.Cu|07f0874a-4fdc-5c02-9a57-f665e8d3a9b0": [
+       "AGND",
+       4829.934129,
+       4830.170628
+      ]
+     },
+     "unexpected": []
+    },
+    "other_files_equal_to_earlier": true,
+    "other_files": {
+     "cltpt4-osc-stage-optical/fp-lib-table": true,
+     "cltpt4-osc-stage-optical/osc-stage-optical.kicad_pro": true,
+     "cltpt4-osc-stage-optical/osc-stage-optical.kicad_prl": true,
+     "cltpt4-osc-stage-optical/osc-stage-optical.kicad_sch": true,
+     "cltpt4-osc-stage-optical/sym-lib-table": true,
+     "cltpt4-osc-stage-optical/sheets/envelope_E1_EL.kicad_sch": true,
+     "cltpt4-osc-stage-optical/sheets/board_interfaces_EL.kicad_sch": true,
+     "cltpt4-osc-stage-optical/sheets/envelope_E4_EL.kicad_sch": true,
+     "cltpt4-osc-stage-optical/sheets/envelope_E3_EL.kicad_sch": true,
+     "cltpt4-osc-stage-optical/sheets/envelope_E6_EL.kicad_sch": true,
+     "cltpt4-osc-stage-optical/sheets/envelope_E5_EL.kicad_sch": true,
+     "cltpt4-osc-stage-optical/sheets/board_power_flags_EL.kicad_sch": true,
+     "cltpt4-osc-stage-optical/sheets/envelope_E2_EL.kicad_sch": true
+    }
+   },
+   "cut": {
+    "earlier_copy": "eljcut-osc-stage-optical",
+    "new_copy": "cltptcut-osc-stage-optical",
+    "unrefilled": {
+     "changed": {
+      "footprint:descr,pad 1: at/size,pad 2: at/size,pad 3: at/size,pad 4: at/size,pad 5: at/size,pad 6: at/size,pad 7: at/size,pad 8: at/size": 6
+     },
+     "socket_footprints_changed": [
+      "J60101",
+      "J60201",
+      "J60301",
+      "J60401",
+      "J60501",
+      "J60601"
+     ],
+     "unexpected": []
+    },
+    "refilled": {
+     "changed_kinds": {
+      "footprint": 6,
+      "zone": 1
+     },
+     "zones_changed": [
+      [
+       "pcbgen:osc-stage-optical:pour:optical_agnd:B.Cu",
+       "AGND",
+       true
+      ]
+     ],
+     "zone_fill_area_changes_mm2": {
+      "pcbgen:osc-stage-optical:pour:optical_agnd:B.Cu|07f0874a-4fdc-5c02-9a57-f665e8d3a9b0": [
+       "AGND",
+       4829.934129,
+       4830.170628
+      ]
+     },
+     "unexpected": []
+    },
+    "other_files_equal_to_earlier": true,
+    "other_files": {
+     "cltptcut-osc-stage-optical/fp-lib-table": true,
+     "cltptcut-osc-stage-optical/osc-stage-optical.kicad_pro": true,
+     "cltptcut-osc-stage-optical/osc-stage-optical.kicad_prl": true,
+     "cltptcut-osc-stage-optical/osc-stage-optical.kicad_sch": true,
+     "cltptcut-osc-stage-optical/sym-lib-table": true,
+     "cltptcut-osc-stage-optical/sheets/envelope_E1_EL.kicad_sch": true,
+     "cltptcut-osc-stage-optical/sheets/board_interfaces_EL.kicad_sch": true,
+     "cltptcut-osc-stage-optical/sheets/envelope_E4_EL.kicad_sch": true,
+     "cltptcut-osc-stage-optical/sheets/envelope_E3_EL.kicad_sch": true,
+     "cltptcut-osc-stage-optical/sheets/envelope_E6_EL.kicad_sch": true,
+     "cltptcut-osc-stage-optical/sheets/envelope_E5_EL.kicad_sch": true,
+     "cltptcut-osc-stage-optical/sheets/board_power_flags_EL.kicad_sch": true,
+     "cltptcut-osc-stage-optical/sheets/envelope_E2_EL.kicad_sch": true
+    }
+   },
+   "mnt": {
+    "earlier_copy": "mntp-osc-stage-optical",
+    "new_copy": "cltptm-osc-stage-optical",
+    "unrefilled": {
+     "changed": {
+      "footprint:descr,pad 1: at/size,pad 2: at/size,pad 3: at/size,pad 4: at/size,pad 5: at/size,pad 6: at/size,pad 7: at/size,pad 8: at/size": 6
+     },
+     "socket_footprints_changed": [
+      "J60101",
+      "J60201",
+      "J60301",
+      "J60401",
+      "J60501",
+      "J60601"
+     ],
+     "unexpected": []
+    },
+    "refilled": {
+     "changed_kinds": {
+      "footprint": 6,
+      "zone": 1
+     },
+     "zones_changed": [
+      [
+       "pcbgen:osc-stage-optical:pour:optical_agnd:B.Cu",
+       "AGND",
+       true
+      ]
+     ],
+     "zone_fill_area_changes_mm2": {
+      "pcbgen:osc-stage-optical:pour:optical_agnd:B.Cu|07f0874a-4fdc-5c02-9a57-f665e8d3a9b0": [
+       "AGND",
+       4829.934129,
+       4830.170628
+      ]
+     },
+     "unexpected": []
+    },
+    "other_files_equal_to_earlier": true,
+    "other_files": {
+     "cltptm-osc-stage-optical/fp-lib-table": true,
+     "cltptm-osc-stage-optical/osc-stage-optical.kicad_pro": true,
+     "cltptm-osc-stage-optical/osc-stage-optical.kicad_prl": true,
+     "cltptm-osc-stage-optical/osc-stage-optical.kicad_sch": true,
+     "cltptm-osc-stage-optical/sym-lib-table": true,
+     "cltptm-osc-stage-optical/sheets/envelope_E1_EL.kicad_sch": true,
+     "cltptm-osc-stage-optical/sheets/board_interfaces_EL.kicad_sch": true,
+     "cltptm-osc-stage-optical/sheets/envelope_E4_EL.kicad_sch": true,
+     "cltptm-osc-stage-optical/sheets/envelope_E3_EL.kicad_sch": true,
+     "cltptm-osc-stage-optical/sheets/envelope_E6_EL.kicad_sch": true,
+     "cltptm-osc-stage-optical/sheets/envelope_E5_EL.kicad_sch": true,
+     "cltptm-osc-stage-optical/sheets/board_power_flags_EL.kicad_sch": true,
+     "cltptm-osc-stage-optical/sheets/envelope_E2_EL.kicad_sch": true
+    }
+   },
+   "P_tabbed_copy": {
+    "sha256": "82dd8be30da3e71605d6701c92d8a0a37ec88ad68b099c7fb837404ad213fc2c",
+    "stage4_line": "82dd8be30da3e71605d6701c92d8a0a37ec88ad68b099c7fb837404ad213fc2c",
+    "equal": true
+   },
+   "not_rebuilt": "K, JL, JR, O1, O3, O5 and the D/mount copies: hash lists verified by stage0.py (all ok); not touched here",
+   "coupon": "no tracked CLT coupon source exists (stage0.json); nothing regenerated",
+   "pass": true
+  },
+  "DRC, EL": {
+   "s4": {
+    "unrefilled": {
+     "parity_new": 0,
+     "parity_base": 0,
+     "unconnected_new": 22,
+     "unconnected_base": 22,
+     "types_new": {
+      "clearance": 50,
+      "hole_clearance": 199,
+      "hole_to_hole": 12,
+      "items_not_allowed": 2,
+      "shorting_items": 15,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 62,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "types_base": {
+      "clearance": 51,
+      "hole_clearance": 199,
+      "hole_to_hole": 12,
+      "items_not_allowed": 2,
+      "lib_footprint_mismatch": 6,
+      "shorting_items": 14,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 64,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "capped_types": [
+      "hole_clearance",
+      "silk_overlap"
+     ],
+     "socket_own_hole_clearance_new": 0,
+     "socket_own_hole_clearance_base": 29,
+     "socket_own_hole_clearance_new_all_track": 0,
+     "other_hole_clearance_new": 182,
+     "other_hole_clearance_base": 154,
+     "new_items": [
+      [
+       "hole_clearance",
+       [
+        "051da45b-6f61-53b1-90c5-e37d190b6774",
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "371d9d50-6acb-5678-bc69-e53a94a5da7b"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "45a46f9a-13ce-5b70-b727-faa99958de54"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "603ec548-0a3c-5d17-a015-fa07baf9a4ad"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "689ff461-b7c1-5ac3-87be-c1da110d75cd"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "71c99f2b-f04e-50e4-a9bd-94d373619e18"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "7e31d347-2700-5c3b-843c-9bab3645cf77"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "908fd570-3640-5f53-a12d-84e4928f4361"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "b1f8db52-4486-54a9-9be1-8721555fe319"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "c012fbe8-dc94-5716-924e-6affa561a7ad"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "dc39b938-9804-5f23-829a-cb295dab6b71"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "ec0e8f22-d644-5035-b5bf-6eb953d34eb7"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "eeb1d4ea-1cd8-5931-adc7-a024099b0113"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "efd080ee-30bd-5092-bae9-b6b2fefffe14"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "371d9d50-6acb-5678-bc69-e53a94a5da7b",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "3d41e571-bbfd-42a3-8bb4-23d727673901",
+        "c0e117d9-0522-58da-a3d3-caf49d60d501"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "45a46f9a-13ce-5b70-b727-faa99958de54",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "603ec548-0a3c-5d17-a015-fa07baf9a4ad",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "689ff461-b7c1-5ac3-87be-c1da110d75cd",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "7931abff-03fd-5e19-bbe2-78367da738d2"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "908fd570-3640-5f53-a12d-84e4928f4361"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "b1f8db52-4486-54a9-9be1-8721555fe319"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "c012fbe8-dc94-5716-924e-6affa561a7ad"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "d84ee4ce-1a8d-55e7-8151-fa501905f7f5"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "dc39b938-9804-5f23-829a-cb295dab6b71"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "eeb1d4ea-1cd8-5931-adc7-a024099b0113"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "efd080ee-30bd-5092-bae9-b6b2fefffe14"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "768408ca-2a31-424e-b56f-52cb567973f8",
+        "e8f93d0a-6f83-5da1-bd03-4400429c3e11"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "shorting_items",
+       [
+        "6a7a0742-962b-463b-82f1-34d721beeed5",
+        "897a0513-70cd-518b-b051-9c8f2286cfa1"
+       ],
+       "present before: listed in the baseline report with every track error; the default report now reaches it because that track's earlier first error, against a shortened socket pad, is gone"
+      ]
+     ],
+     "removed_items_other_than_socket_own": [
+      [
+       "clearance",
+       [
+        "6a7a0742-962b-463b-82f1-34d721beeed5",
+        "be8adec7-72f5-501f-b661-e52fd74879e2"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "66b54e1e-16b2-5dcc-93c1-c98af871c379"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "6b4b032c-dd1c-53ca-8c57-ead74cba3e42"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "79dc10e5-21d2-5f64-a308-53f3b422a953"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "8c804b43-97af-5346-b2e7-5f7c5d7a15b1"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "b45f4344-4836-57f5-b04b-e6ff0d39a7a3"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "cdc891e4-268f-5fbc-b409-9c9e7d8f40b0"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "solder_mask_bridge",
+       [
+        "6f1fdbd6-be9b-4ec6-be6a-d59865b1189c",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ],
+      [
+       "solder_mask_bridge",
+       [
+        "9b09fe29-523b-49b4-a1f4-9f0ec3845d8d",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ]
+     ],
+     "all_track_types_new": {
+      "clearance": 59,
+      "hole_clearance": 199,
+      "hole_to_hole": 12,
+      "items_not_allowed": 2,
+      "shorting_items": 29,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 62,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "all_track_types_base": {
+      "clearance": 59,
+      "hole_clearance": 199,
+      "hole_to_hole": 12,
+      "items_not_allowed": 2,
+      "lib_footprint_mismatch": 6,
+      "shorting_items": 31,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 64,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "all_track_capped_types": [
+      "hole_clearance",
+      "silk_overlap"
+     ],
+     "all_track_new_items": [
+      [
+       "clearance",
+       [
+        "6f1fdbd6-be9b-4ec6-be6a-d59865b1189c",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "same socket pad and item reported before as shorting_items/solder_mask_bridge; the shortened pad no longer reaches the item, so the pair now reports as clearance"
+      ],
+      [
+       "clearance",
+       [
+        "9b09fe29-523b-49b4-a1f4-9f0ec3845d8d",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "same socket pad and item reported before as shorting_items/solder_mask_bridge; the shortened pad no longer reaches the item, so the pair now reports as clearance"
+      ],
+      [
+       "hole_clearance",
+       [
+        "051da45b-6f61-53b1-90c5-e37d190b6774",
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "051da45b-6f61-53b1-90c5-e37d190b6774",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "689ff461-b7c1-5ac3-87be-c1da110d75cd"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "6906da7c-7f49-57fd-837e-ab369a0684c0"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "8d100aad-2f5d-50a1-b472-55a8a410c40b"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "908fd570-3640-5f53-a12d-84e4928f4361"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "ec0e8f22-d644-5035-b5bf-6eb953d34eb7"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "fbc5f93d-ea9c-5584-a3ec-6b068a738c7b"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "689ff461-b7c1-5ac3-87be-c1da110d75cd",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "6906da7c-7f49-57fd-837e-ab369a0684c0",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "8d100aad-2f5d-50a1-b472-55a8a410c40b"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "908fd570-3640-5f53-a12d-84e4928f4361"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "fbc5f93d-ea9c-5584-a3ec-6b068a738c7b"
+       ],
+       "type at the report cap (listed sample)"
+      ]
+     ],
+     "unexplained": []
+    },
+    "refilled": {
+     "parity_new": 0,
+     "parity_base": 0,
+     "unconnected_new": 22,
+     "unconnected_base": 22,
+     "types_new": {
+      "clearance": 16,
+      "hole_clearance": 121,
+      "hole_to_hole": 12,
+      "items_not_allowed": 2,
+      "shorting_items": 15,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 29,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "types_base": {
+      "clearance": 17,
+      "hole_clearance": 169,
+      "hole_to_hole": 12,
+      "items_not_allowed": 2,
+      "lib_footprint_mismatch": 6,
+      "shorting_items": 14,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 31,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "capped_types": [
+      "silk_overlap"
+     ],
+     "socket_own_hole_clearance_new": 0,
+     "socket_own_hole_clearance_base": 48,
+     "socket_own_hole_clearance_new_all_track": 0,
+     "other_hole_clearance_new": 101,
+     "other_hole_clearance_base": 101,
+     "new_items": [
+      [
+       "shorting_items",
+       [
+        "6a7a0742-962b-463b-82f1-34d721beeed5",
+        "897a0513-70cd-518b-b051-9c8f2286cfa1"
+       ],
+       "present before: listed in the baseline report with every track error; the default report now reaches it because that track's earlier first error, against a shortened socket pad, is gone"
+      ]
+     ],
+     "removed_items_other_than_socket_own": [
+      [
+       "clearance",
+       [
+        "6a7a0742-962b-463b-82f1-34d721beeed5",
+        "be8adec7-72f5-501f-b661-e52fd74879e2"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "66b54e1e-16b2-5dcc-93c1-c98af871c379"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "6b4b032c-dd1c-53ca-8c57-ead74cba3e42"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "79dc10e5-21d2-5f64-a308-53f3b422a953"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "8c804b43-97af-5346-b2e7-5f7c5d7a15b1"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "b45f4344-4836-57f5-b04b-e6ff0d39a7a3"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "cdc891e4-268f-5fbc-b409-9c9e7d8f40b0"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "solder_mask_bridge",
+       [
+        "6f1fdbd6-be9b-4ec6-be6a-d59865b1189c",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ],
+      [
+       "solder_mask_bridge",
+       [
+        "9b09fe29-523b-49b4-a1f4-9f0ec3845d8d",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ]
+     ],
+     "all_track_types_new": {
+      "clearance": 25,
+      "hole_clearance": 163,
+      "hole_to_hole": 12,
+      "items_not_allowed": 2,
+      "shorting_items": 29,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 29,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "all_track_types_base": {
+      "clearance": 25,
+      "hole_clearance": 199,
+      "hole_to_hole": 12,
+      "items_not_allowed": 2,
+      "lib_footprint_mismatch": 6,
+      "shorting_items": 31,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 31,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "all_track_capped_types": [
+      "hole_clearance",
+      "silk_overlap"
+     ],
+     "all_track_new_items": [
+      [
+       "clearance",
+       [
+        "6f1fdbd6-be9b-4ec6-be6a-d59865b1189c",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "same socket pad and item reported before as shorting_items/solder_mask_bridge; the shortened pad no longer reaches the item, so the pair now reports as clearance"
+      ],
+      [
+       "clearance",
+       [
+        "9b09fe29-523b-49b4-a1f4-9f0ec3845d8d",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "same socket pad and item reported before as shorting_items/solder_mask_bridge; the shortened pad no longer reaches the item, so the pair now reports as clearance"
+      ]
+     ],
+     "unexplained": []
+    }
+   },
+   "cut": {
+    "unrefilled": {
+     "parity_new": 0,
+     "parity_base": 0,
+     "unconnected_new": 22,
+     "unconnected_base": 22,
+     "types_new": {
+      "clearance": 50,
+      "hole_clearance": 199,
+      "hole_to_hole": 12,
+      "shorting_items": 15,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 62,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "types_base": {
+      "clearance": 51,
+      "hole_clearance": 199,
+      "hole_to_hole": 12,
+      "lib_footprint_mismatch": 6,
+      "shorting_items": 14,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 64,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "capped_types": [
+      "hole_clearance",
+      "silk_overlap"
+     ],
+     "socket_own_hole_clearance_new": 0,
+     "socket_own_hole_clearance_base": 27,
+     "socket_own_hole_clearance_new_all_track": 0,
+     "other_hole_clearance_new": 182,
+     "other_hole_clearance_base": 156,
+     "new_items": [
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "371d9d50-6acb-5678-bc69-e53a94a5da7b"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "45a46f9a-13ce-5b70-b727-faa99958de54"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "560c3399-1409-5722-97e8-d72cc1e9f647"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "603ec548-0a3c-5d17-a015-fa07baf9a4ad"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "71c99f2b-f04e-50e4-a9bd-94d373619e18"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "7e31d347-2700-5c3b-843c-9bab3645cf77"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "ad53d576-f589-53ad-82f7-892dcbb056e8"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "b1f8db52-4486-54a9-9be1-8721555fe319"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "c012fbe8-dc94-5716-924e-6affa561a7ad"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "c1bc9b36-78cf-552b-a143-1df86ea963b7"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "dc39b938-9804-5f23-829a-cb295dab6b71"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "eeb1d4ea-1cd8-5931-adc7-a024099b0113"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "efd080ee-30bd-5092-bae9-b6b2fefffe14"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "371d9d50-6acb-5678-bc69-e53a94a5da7b",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "45a46f9a-13ce-5b70-b727-faa99958de54",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "560c3399-1409-5722-97e8-d72cc1e9f647",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "603ec548-0a3c-5d17-a015-fa07baf9a4ad",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "7931abff-03fd-5e19-bbe2-78367da738d2"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "7e31d347-2700-5c3b-843c-9bab3645cf77"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "ad53d576-f589-53ad-82f7-892dcbb056e8"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "b1f8db52-4486-54a9-9be1-8721555fe319"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "c012fbe8-dc94-5716-924e-6affa561a7ad"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "c1bc9b36-78cf-552b-a143-1df86ea963b7"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "d84ee4ce-1a8d-55e7-8151-fa501905f7f5"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "eeb1d4ea-1cd8-5931-adc7-a024099b0113"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "efd080ee-30bd-5092-bae9-b6b2fefffe14"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "shorting_items",
+       [
+        "6a7a0742-962b-463b-82f1-34d721beeed5",
+        "897a0513-70cd-518b-b051-9c8f2286cfa1"
+       ],
+       "present before: listed in the baseline report with every track error; the default report now reaches it because that track's earlier first error, against a shortened socket pad, is gone"
+      ]
+     ],
+     "removed_items_other_than_socket_own": [
+      [
+       "clearance",
+       [
+        "6a7a0742-962b-463b-82f1-34d721beeed5",
+        "be8adec7-72f5-501f-b661-e52fd74879e2"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "66b54e1e-16b2-5dcc-93c1-c98af871c379"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "6b4b032c-dd1c-53ca-8c57-ead74cba3e42"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "79dc10e5-21d2-5f64-a308-53f3b422a953"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "8c804b43-97af-5346-b2e7-5f7c5d7a15b1"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "b45f4344-4836-57f5-b04b-e6ff0d39a7a3"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "cdc891e4-268f-5fbc-b409-9c9e7d8f40b0"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "solder_mask_bridge",
+       [
+        "6f1fdbd6-be9b-4ec6-be6a-d59865b1189c",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ],
+      [
+       "solder_mask_bridge",
+       [
+        "9b09fe29-523b-49b4-a1f4-9f0ec3845d8d",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ]
+     ],
+     "all_track_types_new": {
+      "clearance": 59,
+      "hole_clearance": 199,
+      "hole_to_hole": 12,
+      "shorting_items": 29,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 62,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "all_track_types_base": {
+      "clearance": 59,
+      "hole_clearance": 199,
+      "hole_to_hole": 12,
+      "lib_footprint_mismatch": 6,
+      "shorting_items": 31,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 64,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "all_track_capped_types": [
+      "hole_clearance",
+      "silk_overlap"
+     ],
+     "all_track_new_items": [
+      [
+       "clearance",
+       [
+        "6f1fdbd6-be9b-4ec6-be6a-d59865b1189c",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "same socket pad and item reported before as shorting_items/solder_mask_bridge; the shortened pad no longer reaches the item, so the pair now reports as clearance"
+      ],
+      [
+       "clearance",
+       [
+        "9b09fe29-523b-49b4-a1f4-9f0ec3845d8d",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "same socket pad and item reported before as shorting_items/solder_mask_bridge; the shortened pad no longer reaches the item, so the pair now reports as clearance"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "2ce36809-b6d1-5005-832a-2fcc7cd0f145"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "2cfe1e1e-4ef6-59ba-863b-ccc1c85cbac6"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "371d9d50-6acb-5678-bc69-e53a94a5da7b"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "39d1958d-d325-5764-b305-db9ca3c6abe4"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "560c3399-1409-5722-97e8-d72cc1e9f647"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "58252c8b-3267-55b2-b4e3-ef62a601b886"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "59b79a53-ee3b-5781-b6d0-e28da70618b7"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "689ff461-b7c1-5ac3-87be-c1da110d75cd"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "6906da7c-7f49-57fd-837e-ab369a0684c0"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "6bbe98a4-18d9-56b1-b4ae-b657370fc60e"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "7e31d347-2700-5c3b-843c-9bab3645cf77"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "82435454-9949-5a8d-b9c3-32801722e329"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "908fd570-3640-5f53-a12d-84e4928f4361"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "c1bc9b36-78cf-552b-a143-1df86ea963b7"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "e7121d1c-0f03-5ceb-a822-001a5736044e"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "2ce36809-b6d1-5005-832a-2fcc7cd0f145",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "2cfe1e1e-4ef6-59ba-863b-ccc1c85cbac6",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "371d9d50-6acb-5678-bc69-e53a94a5da7b",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "39d1958d-d325-5764-b305-db9ca3c6abe4",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "560c3399-1409-5722-97e8-d72cc1e9f647",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "58252c8b-3267-55b2-b4e3-ef62a601b886",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "59b79a53-ee3b-5781-b6d0-e28da70618b7",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "6906da7c-7f49-57fd-837e-ab369a0684c0",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "6bbe98a4-18d9-56b1-b4ae-b657370fc60e",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "7e31d347-2700-5c3b-843c-9bab3645cf77"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "82435454-9949-5a8d-b9c3-32801722e329"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "908fd570-3640-5f53-a12d-84e4928f4361"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "c1bc9b36-78cf-552b-a143-1df86ea963b7"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "e7121d1c-0f03-5ceb-a822-001a5736044e"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "eabea0b8-6fb1-5faf-b2c9-e90b991d23be"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "eeb1d4ea-1cd8-5931-adc7-a024099b0113"
+       ],
+       "type at the report cap (listed sample)"
+      ]
+     ],
+     "unexplained": []
+    },
+    "refilled": {
+     "parity_new": 0,
+     "parity_base": 0,
+     "unconnected_new": 22,
+     "unconnected_base": 22,
+     "types_new": {
+      "clearance": 16,
+      "hole_clearance": 121,
+      "hole_to_hole": 12,
+      "shorting_items": 15,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 29,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "types_base": {
+      "clearance": 17,
+      "hole_clearance": 169,
+      "hole_to_hole": 12,
+      "lib_footprint_mismatch": 6,
+      "shorting_items": 14,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 31,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "capped_types": [
+      "silk_overlap"
+     ],
+     "socket_own_hole_clearance_new": 0,
+     "socket_own_hole_clearance_base": 48,
+     "socket_own_hole_clearance_new_all_track": 0,
+     "other_hole_clearance_new": 101,
+     "other_hole_clearance_base": 101,
+     "new_items": [
+      [
+       "shorting_items",
+       [
+        "6a7a0742-962b-463b-82f1-34d721beeed5",
+        "897a0513-70cd-518b-b051-9c8f2286cfa1"
+       ],
+       "present before: listed in the baseline report with every track error; the default report now reaches it because that track's earlier first error, against a shortened socket pad, is gone"
+      ]
+     ],
+     "removed_items_other_than_socket_own": [
+      [
+       "clearance",
+       [
+        "6a7a0742-962b-463b-82f1-34d721beeed5",
+        "be8adec7-72f5-501f-b661-e52fd74879e2"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "66b54e1e-16b2-5dcc-93c1-c98af871c379"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "6b4b032c-dd1c-53ca-8c57-ead74cba3e42"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "79dc10e5-21d2-5f64-a308-53f3b422a953"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "8c804b43-97af-5346-b2e7-5f7c5d7a15b1"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "b45f4344-4836-57f5-b04b-e6ff0d39a7a3"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "cdc891e4-268f-5fbc-b409-9c9e7d8f40b0"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "solder_mask_bridge",
+       [
+        "6f1fdbd6-be9b-4ec6-be6a-d59865b1189c",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ],
+      [
+       "solder_mask_bridge",
+       [
+        "9b09fe29-523b-49b4-a1f4-9f0ec3845d8d",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ]
+     ],
+     "all_track_types_new": {
+      "clearance": 25,
+      "hole_clearance": 163,
+      "hole_to_hole": 12,
+      "shorting_items": 29,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 29,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "all_track_types_base": {
+      "clearance": 25,
+      "hole_clearance": 199,
+      "hole_to_hole": 12,
+      "lib_footprint_mismatch": 6,
+      "shorting_items": 31,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 31,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "all_track_capped_types": [
+      "hole_clearance",
+      "silk_overlap"
+     ],
+     "all_track_new_items": [
+      [
+       "clearance",
+       [
+        "6f1fdbd6-be9b-4ec6-be6a-d59865b1189c",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "same socket pad and item reported before as shorting_items/solder_mask_bridge; the shortened pad no longer reaches the item, so the pair now reports as clearance"
+      ],
+      [
+       "clearance",
+       [
+        "9b09fe29-523b-49b4-a1f4-9f0ec3845d8d",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "same socket pad and item reported before as shorting_items/solder_mask_bridge; the shortened pad no longer reaches the item, so the pair now reports as clearance"
+      ]
+     ],
+     "unexplained": []
+    }
+   },
+   "mnt": {
+    "unrefilled": {
+     "parity_new": 0,
+     "parity_base": 0,
+     "unconnected_new": 22,
+     "unconnected_base": 22,
+     "types_new": {
+      "clearance": 50,
+      "hole_clearance": 199,
+      "hole_to_hole": 12,
+      "shorting_items": 15,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 62,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "types_base": {
+      "clearance": 51,
+      "hole_clearance": 199,
+      "hole_to_hole": 12,
+      "lib_footprint_mismatch": 6,
+      "shorting_items": 14,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 64,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "capped_types": [
+      "hole_clearance",
+      "silk_overlap"
+     ],
+     "socket_own_hole_clearance_new": 0,
+     "socket_own_hole_clearance_base": 28,
+     "socket_own_hole_clearance_new_all_track": 0,
+     "other_hole_clearance_new": 182,
+     "other_hole_clearance_base": 157,
+     "new_items": [
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "2ce36809-b6d1-5005-832a-2fcc7cd0f145"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "2cfe1e1e-4ef6-59ba-863b-ccc1c85cbac6"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "58252c8b-3267-55b2-b4e3-ef62a601b886"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "603ec548-0a3c-5d17-a015-fa07baf9a4ad"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "6bbe98a4-18d9-56b1-b4ae-b657370fc60e"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "71c99f2b-f04e-50e4-a9bd-94d373619e18"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "82435454-9949-5a8d-b9c3-32801722e329"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "ad53d576-f589-53ad-82f7-892dcbb056e8"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "b1f8db52-4486-54a9-9be1-8721555fe319"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "c012fbe8-dc94-5716-924e-6affa561a7ad"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "e7121d1c-0f03-5ceb-a822-001a5736044e"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "eabea0b8-6fb1-5faf-b2c9-e90b991d23be"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "efd080ee-30bd-5092-bae9-b6b2fefffe14"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "2ce36809-b6d1-5005-832a-2fcc7cd0f145",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "2cfe1e1e-4ef6-59ba-863b-ccc1c85cbac6",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "58252c8b-3267-55b2-b4e3-ef62a601b886",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "603ec548-0a3c-5d17-a015-fa07baf9a4ad",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "6bbe98a4-18d9-56b1-b4ae-b657370fc60e",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "82435454-9949-5a8d-b9c3-32801722e329"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "b1f8db52-4486-54a9-9be1-8721555fe319"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "c012fbe8-dc94-5716-924e-6affa561a7ad"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "d84ee4ce-1a8d-55e7-8151-fa501905f7f5"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "e7121d1c-0f03-5ceb-a822-001a5736044e"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "eabea0b8-6fb1-5faf-b2c9-e90b991d23be"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "efd080ee-30bd-5092-bae9-b6b2fefffe14"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "shorting_items",
+       [
+        "6a7a0742-962b-463b-82f1-34d721beeed5",
+        "897a0513-70cd-518b-b051-9c8f2286cfa1"
+       ],
+       "present before: listed in the baseline report with every track error; the default report now reaches it because that track's earlier first error, against a shortened socket pad, is gone"
+      ]
+     ],
+     "removed_items_other_than_socket_own": [
+      [
+       "clearance",
+       [
+        "6a7a0742-962b-463b-82f1-34d721beeed5",
+        "be8adec7-72f5-501f-b661-e52fd74879e2"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "66b54e1e-16b2-5dcc-93c1-c98af871c379"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "6b4b032c-dd1c-53ca-8c57-ead74cba3e42"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "79dc10e5-21d2-5f64-a308-53f3b422a953"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "8c804b43-97af-5346-b2e7-5f7c5d7a15b1"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "b45f4344-4836-57f5-b04b-e6ff0d39a7a3"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "cdc891e4-268f-5fbc-b409-9c9e7d8f40b0"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "solder_mask_bridge",
+       [
+        "6f1fdbd6-be9b-4ec6-be6a-d59865b1189c",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ],
+      [
+       "solder_mask_bridge",
+       [
+        "9b09fe29-523b-49b4-a1f4-9f0ec3845d8d",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ]
+     ],
+     "all_track_types_new": {
+      "clearance": 59,
+      "hole_clearance": 199,
+      "hole_to_hole": 12,
+      "shorting_items": 29,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 62,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "all_track_types_base": {
+      "clearance": 59,
+      "hole_clearance": 199,
+      "hole_to_hole": 12,
+      "lib_footprint_mismatch": 6,
+      "shorting_items": 31,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 64,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "all_track_capped_types": [
+      "hole_clearance",
+      "silk_overlap"
+     ],
+     "all_track_new_items": [
+      [
+       "clearance",
+       [
+        "6f1fdbd6-be9b-4ec6-be6a-d59865b1189c",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "same socket pad and item reported before as shorting_items/solder_mask_bridge; the shortened pad no longer reaches the item, so the pair now reports as clearance"
+      ],
+      [
+       "clearance",
+       [
+        "9b09fe29-523b-49b4-a1f4-9f0ec3845d8d",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "same socket pad and item reported before as shorting_items/solder_mask_bridge; the shortened pad no longer reaches the item, so the pair now reports as clearance"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "371d9d50-6acb-5678-bc69-e53a94a5da7b"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "39d1958d-d325-5764-b305-db9ca3c6abe4"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "560c3399-1409-5722-97e8-d72cc1e9f647"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "59b79a53-ee3b-5781-b6d0-e28da70618b7"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "689ff461-b7c1-5ac3-87be-c1da110d75cd"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "7e31d347-2700-5c3b-843c-9bab3645cf77"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "908fd570-3640-5f53-a12d-84e4928f4361"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "c1bc9b36-78cf-552b-a143-1df86ea963b7"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "07f0874a-4fdc-5c02-9a57-f665e8d3a9b0",
+        "eeb1d4ea-1cd8-5931-adc7-a024099b0113"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "371d9d50-6acb-5678-bc69-e53a94a5da7b",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "39d1958d-d325-5764-b305-db9ca3c6abe4",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "45a46f9a-13ce-5b70-b727-faa99958de54",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "560c3399-1409-5722-97e8-d72cc1e9f647",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "59b79a53-ee3b-5781-b6d0-e28da70618b7",
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "7e31d347-2700-5c3b-843c-9bab3645cf77"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "908fd570-3640-5f53-a12d-84e4928f4361"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "c1bc9b36-78cf-552b-a143-1df86ea963b7"
+       ],
+       "type at the report cap (listed sample)"
+      ],
+      [
+       "hole_clearance",
+       [
+        "706d3183-ba91-5d8d-83c9-2f2133eb1769",
+        "eeb1d4ea-1cd8-5931-adc7-a024099b0113"
+       ],
+       "type at the report cap (listed sample)"
+      ]
+     ],
+     "unexplained": []
+    },
+    "refilled": {
+     "parity_new": 0,
+     "parity_base": 0,
+     "unconnected_new": 22,
+     "unconnected_base": 22,
+     "types_new": {
+      "clearance": 16,
+      "hole_clearance": 121,
+      "hole_to_hole": 12,
+      "shorting_items": 15,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 29,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "types_base": {
+      "clearance": 17,
+      "hole_clearance": 169,
+      "hole_to_hole": 12,
+      "lib_footprint_mismatch": 6,
+      "shorting_items": 14,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 31,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "capped_types": [
+      "silk_overlap"
+     ],
+     "socket_own_hole_clearance_new": 0,
+     "socket_own_hole_clearance_base": 48,
+     "socket_own_hole_clearance_new_all_track": 0,
+     "other_hole_clearance_new": 101,
+     "other_hole_clearance_base": 101,
+     "new_items": [
+      [
+       "shorting_items",
+       [
+        "6a7a0742-962b-463b-82f1-34d721beeed5",
+        "897a0513-70cd-518b-b051-9c8f2286cfa1"
+       ],
+       "present before: listed in the baseline report with every track error; the default report now reaches it because that track's earlier first error, against a shortened socket pad, is gone"
+      ]
+     ],
+     "removed_items_other_than_socket_own": [
+      [
+       "clearance",
+       [
+        "6a7a0742-962b-463b-82f1-34d721beeed5",
+        "be8adec7-72f5-501f-b661-e52fd74879e2"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "66b54e1e-16b2-5dcc-93c1-c98af871c379"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "6b4b032c-dd1c-53ca-8c57-ead74cba3e42"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "79dc10e5-21d2-5f64-a308-53f3b422a953"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "8c804b43-97af-5346-b2e7-5f7c5d7a15b1"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "b45f4344-4836-57f5-b04b-e6ff0d39a7a3"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "lib_footprint_mismatch",
+       [
+        "cdc891e4-268f-5fbc-b409-9c9e7d8f40b0"
+       ],
+       "baseline socket carries the previous library footprint (the library changed)"
+      ],
+      [
+       "solder_mask_bridge",
+       [
+        "6f1fdbd6-be9b-4ec6-be6a-d59865b1189c",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ],
+      [
+       "solder_mask_bridge",
+       [
+        "9b09fe29-523b-49b4-a1f4-9f0ec3845d8d",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "involves a socket pad, shortened 0.07 mm on the NPTH side"
+      ]
+     ],
+     "all_track_types_new": {
+      "clearance": 25,
+      "hole_clearance": 163,
+      "hole_to_hole": 12,
+      "shorting_items": 29,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 29,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "all_track_types_base": {
+      "clearance": 25,
+      "hole_clearance": 199,
+      "hole_to_hole": 12,
+      "lib_footprint_mismatch": 6,
+      "shorting_items": 31,
+      "silk_edge_clearance": 2,
+      "silk_over_copper": 76,
+      "silk_overlap": 199,
+      "solder_mask_bridge": 31,
+      "text_height": 12,
+      "track_dangling": 21
+     },
+     "all_track_capped_types": [
+      "hole_clearance",
+      "silk_overlap"
+     ],
+     "all_track_new_items": [
+      [
+       "clearance",
+       [
+        "6f1fdbd6-be9b-4ec6-be6a-d59865b1189c",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "same socket pad and item reported before as shorting_items/solder_mask_bridge; the shortened pad no longer reaches the item, so the pair now reports as clearance"
+      ],
+      [
+       "clearance",
+       [
+        "9b09fe29-523b-49b4-a1f4-9f0ec3845d8d",
+        "ca192d4c-959f-5ae2-bfdc-49adc3f3f362"
+       ],
+       "same socket pad and item reported before as shorting_items/solder_mask_bridge; the shortened pad no longer reaches the item, so the pair now reports as clearance"
+      ]
+     ],
+     "unexplained": []
+    }
+   },
+   "pass": true
+  },
+  "Parity": {
+   "s4": {
+    "unrefilled": 0,
+    "refilled": 0
+   },
+   "cut": {
+    "unrefilled": 0,
+    "refilled": 0
+   },
+   "mnt": {
+    "unrefilled": 0,
+    "refilled": 0
+   },
+   "pass": true
+  },
+  "Evidence": {
+   "generator_comment": true,
+   "receipt": true,
+   "joint_record": true,
+   "bundle_interaction": true,
+   "manifest_lists_interaction": true,
+   "vendor_facts_unchanged": true,
+   "generated_page": "pnpm circuit:generate wrote doc/src/content/docs/components/index.mdx (count 77); the CLT record has no component page of its own in the generated catalogue",
+   "pass": true
+  },
+  "Checks": {
+   "gen_samtec_el_joint_check": true,
+   "circuit_check": "pnpm circuit:check exit 0 before (start) and after (stage 2 and final), logs in the run",
+   "pass": true
+  },
+  "Tracked changes": {
+   "files": {
+    ".claude/skills/component-samtec-clt-104-02-l-d-be-k-tr/interactions.json": "item 3: project deviation interaction int-clt-104-be-pad-trim-ds308",
+    ".claude/skills/component-samtec-clt-104-02-l-d-be-k-tr/manifest.json": "item 3: the new interaction ID on the record (record/interaction parity)",
+    "circuit/cad-receipts/clt-104-02-l-d-be-k-tr-layout-derived.receipt.json": "item 2: regenerated receipt (reason and parameters name the deviation, tool_version 2, output hash)",
+    "design/connectors/samtec-el-joint.json": "item 2: regenerated joint record (socket pads, pad size, project_deviation)",
+    "doc/src/content/docs/components/index.mdx": "item 3: pnpm circuit:generate, interaction count 76 -> 77",
+    "footprints/kicad/zudo-osc-hole-field.pretty/Samtec_CLT-104-02-xx-D-BE_2x04_P2.00mm_BottomEntry.kicad_mod": "item 2: regenerated footprint (8 pads 0.89 x 1.33 at 2.295; descr names DS-308)",
+    "scripts/libgen/gen_samtec_el_joint.py": "item 1: trim parameter, deviation in receipt and record, tool version 2",
+    "scripts/stack/studies/clt_pad_trim/check_trim.py": "clt_pad_trim study file",
+    "scripts/stack/studies/clt_pad_trim/library-unchanged.sha256": "clt_pad_trim study file",
+    "scripts/stack/studies/clt_pad_trim/probe.json": "clt_pad_trim study file",
+    "scripts/stack/studies/clt_pad_trim/probe.sh": "clt_pad_trim study file",
+    "scripts/stack/studies/clt_pad_trim/probe_build.py": "clt_pad_trim study file",
+    "scripts/stack/studies/clt_pad_trim/probe_eval.py": "clt_pad_trim study file",
+    "scripts/stack/studies/clt_pad_trim/read_trim.py": "clt_pad_trim study file",
+    "scripts/stack/studies/clt_pad_trim/result.json": "clt_pad_trim study file",
+    "scripts/stack/studies/clt_pad_trim/rules_trim.py": "clt_pad_trim study file",
+    "scripts/stack/studies/clt_pad_trim/run_trim.sh": "clt_pad_trim study file",
+    "scripts/stack/studies/clt_pad_trim/stage0.json": "clt_pad_trim study file",
+    "scripts/stack/studies/clt_pad_trim/stage0.py": "clt_pad_trim study file"
+   },
+   "outside_expected_set": [],
+   "regen_all": "bash scripts/checks/regen-all.sh after the library change: no tracked change beyond items 1 to 3 (land-patterns.json carries the vendor land from layout J, a source record; no geometry record or input-hash line covers this footprint)",
+   "pass": true
+  },
+  "Reproducibility": {
+   "files_differing_between_runs": [
+    "drc-all-cltpt4.json",
+    "drc-all-cltptb4.json",
+    "drc-all-cltptbcut.json",
+    "drc-all-cltptbm.json",
+    "drc-all-cltptbr4.json",
+    "drc-all-cltptbrcut.json",
+    "drc-all-cltptbrm.json",
+    "drc-all-cltptcut.json",
+    "drc-all-cltptm.json",
+    "drc-all-cltptr4.json",
+    "drc-all-cltptrcut.json",
+    "drc-all-cltptrm.json",
+    "drc-cltpt4.json",
+    "drc-cltptb4.json",
+    "drc-cltptbcut.json",
+    "drc-cltptbm.json",
+    "drc-cltptbr4.json",
+    "drc-cltptbrcut.json",
+    "drc-cltptbrm.json",
+    "drc-cltptcut.json",
+    "drc-cltptm.json",
+    "drc-cltptr4.json",
+    "drc-cltptrcut.json",
+    "drc-cltptrm.json"
+   ],
+   "drc_reports_equal_by_items": {
+    "drc-all-cltpt4.json": true,
+    "drc-all-cltptb4.json": true,
+    "drc-all-cltptbcut.json": true,
+    "drc-all-cltptbm.json": true,
+    "drc-all-cltptbr4.json": true,
+    "drc-all-cltptbrcut.json": true,
+    "drc-all-cltptbrm.json": true,
+    "drc-all-cltptcut.json": true,
+    "drc-all-cltptm.json": true,
+    "drc-all-cltptr4.json": true,
+    "drc-all-cltptrcut.json": true,
+    "drc-all-cltptrm.json": true,
+    "drc-cltpt4.json": true,
+    "drc-cltptb4.json": true,
+    "drc-cltptbcut.json": true,
+    "drc-cltptbm.json": true,
+    "drc-cltptbr4.json": true,
+    "drc-cltptbrcut.json": true,
+    "drc-cltptbrm.json": true,
+    "drc-cltptcut.json": true,
+    "drc-cltptm.json": true,
+    "drc-cltptr4.json": true,
+    "drc-cltptrcut.json": true,
+    "drc-cltptrm.json": true
+   },
+   "terms": "DS-287: every file byte-identical except native DRC reports, which are compared by per-type counts, parity and unconnected items, and item by item (type, item UUIDs, description) for every type below the report cap; KiCad picks one item of equal violations, so a capped type lists a different sample from run to run",
+   "stage2": "regen.sh re-run and gen_samtec_el_joint.py --check leave the tree unchanged",
+   "other_lines": [],
+   "pass": true
+  }
+ },
+ "tree_sha256": "c762df85b9a92262aeb988e8f8f4a8776eecc317599b9cd9c79ed6ca9cde2b7e",
+ "durable_copy": {
+  "path": "/mnt/project-files/osc-fh12-variant/clt-pad-trim/",
+  "hash_list": "/mnt/project-files/osc-fh12-variant/clt-pad-trim/clt-pad-trim.sha256",
+  "boards_hash_list_tracked": "scripts/stack/studies/clt_pad_trim/cltpt-boards.sha256"
+ },
+ "not_run": [
+  "Solder joint strength and wetting on the shortened pad: no bench.",
+  "Foot position against the pad by measurement: no parts; the foot figures rest on a raster read (ASSUMED).",
+  "Fabricator review and any fabricator NPTH-to-SMD-pad figure: no outward action; the retained capture gives 0.2 mm for NPTH to track only.",
+  "Hole position tolerance (+/-0.075 mm in the retained capture) against the 0.20 mm gap: not a term; at the hole upper size the gap is 0.175 mm (reported).",
+  "TW top entry, mated height, the EL-to-P spacer, any coupon or first article: no parts, no coupon source.",
+  "EL routing: not in this task."
+ ],
+ "failed_rows": [],
+ "exit": 0
+}
