@@ -617,5 +617,64 @@
   }
  },
  "note": "unvalidated draft boards in .circuit-cache only; no tracked board changed",
- "stop": "EL reserves meet socket J60101: UNSELECTED-BULK-2 as board copy keep-out (F.Cu): courtyard 1.395 mm in x, 1 NPTH and 1 pads reaching in; UNSELECTED-BULK-2 as DS-31 candidate override: courtyard 0.395 mm in x, 0 NPTH and 0 pads reaching in; UNSELECTED-BULK-3 as board copy keep-out (F.Cu): courtyard 1.395 mm in x, 1 NPTH and 1 pads reaching in; UNSELECTED-BULK-3 as DS-31 candidate override: courtyard 0.395 mm in x, 0 NPTH and 0 pads reaching in"
+ "stop": "EL reserves meet socket J60101: UNSELECTED-BULK-2 as board copy keep-out (F.Cu): courtyard 1.395 mm in x, 1 NPTH and 1 pads reaching in; UNSELECTED-BULK-2 as DS-31 candidate override: courtyard 0.395 mm in x, 0 NPTH and 0 pads reaching in; UNSELECTED-BULK-3 as board copy keep-out (F.Cu): courtyard 1.395 mm in x, 1 NPTH and 1 pads reaching in; UNSELECTED-BULK-3 as DS-31 candidate override: courtyard 0.395 mm in x, 0 NPTH and 0 pads reaching in",
+ "drc_caps_DS303": {
+  "cap_rule": "KiCad JSON DRC report: at most 199 items per type, 499 for clearance and for unconnected items; a count equal to its cap is a lower bound, and a row that says no new item of that type rests on the listed sample",
+  "capped_counts": [
+   [
+    "/boards/EL/drc_violations/hole_clearance",
+    199
+   ],
+   [
+    "/boards/EL/drc_violations/silk_overlap",
+    199
+   ],
+   [
+    "/boards/EL/drc_violations_baseline/silk_overlap",
+    199
+   ],
+   [
+    "/boards/EL/drc_violations_naming_a_joint_part/hole_clearance",
+    199
+   ],
+   [
+    "/boards/P/drc_violations/clearance",
+    499
+   ],
+   [
+    "/boards/P/drc_violations/solder_mask_bridge",
+    199
+   ],
+   [
+    "/boards/P/drc_violations/track_dangling",
+    199
+   ],
+   [
+    "/boards/P/drc_violations_baseline/clearance",
+    499
+   ],
+   [
+    "/boards/P/drc_violations_baseline/solder_mask_bridge",
+    199
+   ],
+   [
+    "/boards/P/drc_violations_baseline/track_dangling",
+    199
+   ]
+  ],
+  "socket_pad_to_own_npth": {
+   "by_geometry": 48,
+   "listed_by_capped_report": 28,
+   "sockets": [
+    "J60101",
+    "J60201",
+    "J60301",
+    "J60401",
+    "J60501",
+    "J60601"
+   ],
+   "basis": "pad to its own NPTH edge under 0.25 mm on every Samtec_CLT-104-02-xx-D-BE_2x04_P2.00mm_BottomEntry of .circuit-cache/eljcut-osc-stage-optical/osc-stage-optical.kicad_pcb; the hole_clearance type stops at 199, so the report lists 28 of them",
+   "statement": "the socket pad-to-own-NPTH count is 48 by geometry; 28 are listed by the capped report"
+  }
+ }
 }

@@ -150,5 +150,38 @@
   "pcbgen:osc-stage-optical:keepout:UNSELECTED-BULK-2:F.Cu",
   "pcbgen:osc-stage-optical:keepout:UNSELECTED-BULK-3:F.Cu"
  ],
- "note": "the cut in the tracked EL source is an adoption item (DS-301); unvalidated draft; #318 HOLD"
+ "note": "the cut in the tracked EL source is an adoption item (DS-301); unvalidated draft; #318 HOLD",
+ "drc_caps_DS303": {
+  "cap_rule": "KiCad JSON DRC report: at most 199 items per type, 499 for clearance and for unconnected items; a count equal to its cap is a lower bound, and a row that says no new item of that type rests on the listed sample",
+  "capped_counts": [
+   [
+    "/drc_counts_stage4_vs_cut/hole_clearance",
+    [
+     199,
+     199
+    ]
+   ],
+   [
+    "/drc_counts_stage4_vs_cut/silk_overlap",
+    [
+     199,
+     199
+    ]
+   ]
+  ],
+  "socket_pad_to_own_npth": {
+   "by_geometry": 48,
+   "listed_by_capped_report": 28,
+   "sockets": [
+    "J60101",
+    "J60201",
+    "J60301",
+    "J60401",
+    "J60501",
+    "J60601"
+   ],
+   "basis": "pad to its own NPTH edge under 0.25 mm on every Samtec_CLT-104-02-xx-D-BE_2x04_P2.00mm_BottomEntry of .circuit-cache/eljcut-osc-stage-optical/osc-stage-optical.kicad_pcb; the hole_clearance type stops at 199, so the report lists 28 of them",
+   "statement": "the socket pad-to-own-NPTH count is 48 by geometry; 28 are listed by the capped report"
+  }
+ }
 }

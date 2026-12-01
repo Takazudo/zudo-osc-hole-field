@@ -36,6 +36,7 @@ sys.dont_write_bytecode = True
 import variant as fv  # noqa: E402
 import variant_joint as vj  # noqa: E402
 import sub_core as sc  # noqa: E402
+import check1_field_picks  # noqa: E402
 import model_check as mc  # noqa: E402
 from scripts.schgen import project_boards as pb  # noqa: E402
 from scripts.schgen import verify_cross_board as vcb  # noqa: E402
@@ -396,6 +397,9 @@ def main():
                                                                        'RB': ('RB', sc.DECLARED_RANGES['RB'])}.items()}}
         result['sub_master'] = {'path': str((MASTER_DIR / 'sub-master.net').relative_to(ROOT)), 'sha256_less_date': sha_nodate(MASTER_DIR / 'sub-master.net')}
         result['check1'] = check1(fs, ins, master, sub)
+        # DS-303 (2): master-level field picks of undeclared multi-unit packages, listed with their unit tables
+        result['check1']['field_picks'] = check1_field_picks.field_picks(master_path, MASTER_DIR / 'sub-master.net')
+        result['check1']['ok'] = result['check1']['ok'] and result['check1']['field_picks']['ok']
         if not result['check1']['ok']:
             raise Stop('the SUB master differs from the tracked master outside the declared list')
         result['sensitive_nets'] = sensitive(master, sub)

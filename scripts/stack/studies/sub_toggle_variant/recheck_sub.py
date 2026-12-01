@@ -6,7 +6,9 @@ The study's check.py is imported unchanged; only its input constants are pointed
   kept);
 - netlists, variant link gate and master: the SUB variant (.circuit-cache/sub-toggle/run/, .circuit-cache/sub-master/);
 - allocation: link-net-allocation-candidate-sub.json (L08 positions 26, 27, 29 and 30 as signals);
-- the DS-269 re-site record is read from the first worktree (read only), where it was written.
+- the DS-269 re-site record is the path given as the fourth argument (DS-303: no path into another worktree's cache;
+  the durable copy is /mnt/project-files/osc-fh12-variant/link-resite-ds269.json); its path and SHA-256 are written
+  into the result as `ds269_record`.
 Host python with shapely, repository root. Read only.
 
 The mutation record: check.py's third mutation takes the first allocation position of kind 'spare'. The SUB
@@ -17,8 +19,10 @@ With SUB_RECHECK_BASE=1 (control run, DS-301) the study reads the unmodified K a
 the variant before task D: the EL joint variant netlists and link gate (.circuit-cache/el-joint/run/), the tracked
 allocation candidate (L08 positions 26, 27, 29 and 30 spare) and the tracked master.
 
-Usage: recheck_sub.py EXTRACT_DIR OUT.json OUT_MUT.json"""
+Usage: recheck_sub.py EXTRACT_DIR OUT.json OUT_MUT.json DS269_RECORD"""
 import copy
+import hashlib
+import json
 import os
 import sys
 from pathlib import Path
@@ -47,7 +51,6 @@ else:
     check.VGATE = '.circuit-cache/el-joint/run/link-gate-variant.json'
     check.MASTER = '.circuit-cache/partition/master.net'
     check.ALLOC = 'scripts/stack/studies/link_net_alloc/link-net-allocation-candidate.json'
-check.DS269 = '/home/user/wt-a/.circuit-cache/front-evict/run270/base/link-resite-ds269.json'
 
 _orig_mutations = check.mutations
 STAND_IN_LINK = 'P-K-P-L08'
@@ -82,4 +85,12 @@ check.mutations = mutations
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    sys.exit(check.main(a[0], a[1], a[2]))
+    if len(a) != 4:
+        sys.exit('usage: recheck_sub.py EXTRACT_DIR OUT.json OUT_MUT.json DS269_RECORD')
+    check.DS269 = a[3]
+    rc = check.main(a[0], a[1], a[2])
+    out = Path(a[1])
+    res = json.loads(out.read_text())
+    res['ds269_record'] = {'path': a[3], 'sha256': hashlib.sha256(Path(a[3]).read_bytes()).hexdigest()}
+    out.write_text(json.dumps(res, indent=1, sort_keys=False) + '\n')
+    sys.exit(rc)

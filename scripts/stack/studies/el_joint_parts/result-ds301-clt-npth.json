@@ -200,5 +200,23 @@
    }
   }
  },
- "verdict": "the 0.13 mm figure is confirmed against the print (nominal 0.130, 0.075 at the print tolerances); it is under the retained fabricator NPTH-to-copper row of 0.2 mm and the 0.25 mm board minimum; DS-301 (6) rules after the review; no rule or pad change here"
+ "verdict": "the 0.13 mm figure is confirmed against the print (nominal 0.130, 0.075 at the print tolerances); it is under the retained fabricator NPTH-to-copper row of 0.2 mm and the 0.25 mm board minimum; DS-301 (6) rules after the review; no rule or pad change here",
+ "drc_caps_DS303": {
+  "cap_rule": "KiCad JSON DRC report: at most 199 items per type, 499 for clearance and for unconnected items; a count equal to its cap is a lower bound, and a row that says no new item of that type rests on the listed sample",
+  "capped_counts": [],
+  "socket_pad_to_own_npth": {
+   "by_geometry": 48,
+   "listed_by_capped_report": 28,
+   "sockets": [
+    "J60101",
+    "J60201",
+    "J60301",
+    "J60401",
+    "J60501",
+    "J60601"
+   ],
+   "basis": "pad to its own NPTH edge under 0.25 mm on every Samtec_CLT-104-02-xx-D-BE_2x04_P2.00mm_BottomEntry of .circuit-cache/eljcut-osc-stage-optical/osc-stage-optical.kicad_pcb; the hole_clearance type stops at 199, so the report lists 28 of them",
+   "statement": "the socket pad-to-own-NPTH count is 48 by geometry; 28 are listed by the capped report"
+  }
+ }
 }

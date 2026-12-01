@@ -342,6 +342,7 @@ def main(out, out_a, result):
                    and links['positions'] == 1212)
     links['amended_rule_DS301'] = 'EL nets through P: on P the FH12 link pad plus exactly the stacker pin of joint-pin-tables.json'
     links['joint_rule_read_from_P_DS302'] = lc_.get('joint_rule')
+    links['ds269_record_DS303'] = lc_.get('ds269_record')
     links['ok'] = links['ok'] and (lc_.get('joint_rule') or {}).get('mode') == 'stacker'
     links['pass_throughs_el'] = [{k: p.get(k) for k in ('net', 'P_other_pad_list', 'joint_stacker_pin', 'joint_site', 'ok')}
                                  for p in lc_['pass_throughs'] if p['class'] == 'EL to K through P']

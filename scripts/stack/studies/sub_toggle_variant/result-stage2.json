@@ -172,7 +172,74 @@
    "2": 12,
    "4": 12
   },
-  "ok": true
+  "ok": true,
+  "field_picks": {
+   "level": "master (tracked master.net against sub-master.net)",
+   "rule": "DS-302/DS-303: a netlist field difference outside the declared list is allowed only as the exporter's field pick on a multi-unit package with mixed Role values, symbol blocks equal",
+   "packages": [
+    {
+     "ref": "U1209",
+     "differs": [
+      [
+       "field Island",
+       "IO_CORE:O2",
+       "OSC_CORE:O2"
+      ],
+      [
+       "field LogicalCellKey",
+       "VEE_DRIVER.1",
+       "OCT_RECEIVER.1"
+      ],
+      [
+       "field Role",
+       "oscillator:package supply",
+       "oscillator:OCT_RECEIVER"
+      ]
+     ],
+     "units": [
+      {
+       "unit": "1",
+       "sheet": "oscillator_tssop_o2.kicad_sch",
+       "Role": "dc_control_source:A",
+       "LogicalCellKey": "dc_control_source_C_O1_TUNE_TUNE__A.1",
+       "Island": "OSC_CORE:${SHEETNAME}"
+      },
+      {
+       "unit": "2",
+       "sheet": "oscillator_tssop_o2.kicad_sch",
+       "Role": "dc_control_source:A",
+       "LogicalCellKey": "dc_control_source_C_O1_FINE_FINE__A.1",
+       "Island": "OSC_CORE:${SHEETNAME}"
+      },
+      {
+       "unit": "3",
+       "sheet": "oscillator_tssop_o2.kicad_sch",
+       "Role": "oscillator:OCT_RECEIVER",
+       "LogicalCellKey": "OCT_RECEIVER.1",
+       "Island": "OSC_CORE:${SHEETNAME}"
+      },
+      {
+       "unit": "4",
+       "sheet": "oscillator_tssop_o2.kicad_sch",
+       "Role": "oscillator:VEE_DRIVER",
+       "LogicalCellKey": "VEE_DRIVER.1",
+       "Island": "OSC_CORE:${SHEETNAME}"
+      },
+      {
+       "unit": "5",
+       "sheet": "oscillator_tssop_o2.kicad_sch",
+       "Role": "oscillator:package supply",
+       "LogicalCellKey": null,
+       "Island": "IO_CORE:${SHEETNAME}"
+      }
+     ],
+     "symbol_blocks_equal": true,
+     "symbol_blocks": 5
+    }
+   ],
+   "differences_not_field_picks": [],
+   "ok": true
+  }
  },
  "sensitive_nets": {
   "nets": {

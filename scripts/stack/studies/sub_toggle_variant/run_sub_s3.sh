@@ -17,6 +17,8 @@ O=${2:-.circuit-cache/sub-toggle/s3}
 V=.circuit-cache/sub-toggle/run
 WA=/home/user/wt-a/.circuit-cache
 PY=${SHAPELY_PYTHON:-/home/user/venv312/bin/python}
+# DS-303 (3): the DS-269 re-site record, by argument to recheck_sub.py (durable copy; no path into another worktree)
+DS269=${SUB_DS269_RECORD:-/mnt/project-files/osc-fh12-variant/link-resite-ds269.json}
 F='/^swig\/python/d;/Debug: Adding duplicate image handler/d'
 export PYTHONDONTWRITEBYTECODE=1
 FIXED="design/grid/placements.lock.json design/stack/geometry/links/link-gate.json design/stack/sub-toggle/spec.json
@@ -24,7 +26,7 @@ FIXED="design/grid/placements.lock.json design/stack/geometry/links/link-gate.js
  scripts/stack/studies/link_net_alloc/link-net-allocation-candidate-sub.json .circuit-cache/partition/master.net
  .circuit-cache/eljs4-osc-control/osc-control.kicad_pcb $WA/fh12s3r-osc-core/osc-core.kicad_pcb
  $WA/fh12s3r-osc-core/osc-core.kicad_dru $WA/fh12s3r-osc-core/osc-core.kicad_pro
- $WA/fh12s3r-osc-control/osc-control.kicad_dru $WA/front-evict/run270/base/link-resite-ds269.json
+ $WA/fh12s3r-osc-control/osc-control.kicad_dru $DS269
  $V/netlists/osc-core.net $V/netlists/osc-control.net $V/link-gate-variant.json .circuit-cache/sub-master/sub-master.net
  scripts/stack/studies/el_joint_parts/joint-pin-tables.json .circuit-cache/el-joint/run/link-gate-variant.json"
 oracle() { bash scripts/kicad/run.sh python3 "$@" 2>&1 | sed -e "$F"; return "${PIPESTATUS[0]}"; }
@@ -78,13 +80,13 @@ one() {
     oracle scripts/stack/studies/link_recheck/extract.py "$B" "$O/extract-$key.json" > /dev/null
     [ -s "$O/extract-$key.json" ] || { echo "STOP: missing oracle extract for $key"; exit 1; }
   done
-  $PY $S/recheck_sub.py "$O" "$O/link-check.json" "$O/link-mutations.json" > "$O/link-check.log" 2>&1 || true
+  $PY $S/recheck_sub.py "$O" "$O/link-check.json" "$O/link-mutations.json" "$DS269" > "$O/link-check.log" 2>&1 || true
   # control (DS-301): the same study on the unmodified K and tabbed P copies with the inputs of the variant before task D
   mkdir -p "$O/base"
   cp "$O"/extract-{JL,JR,EL,O1,O3,O5}.json "$O/base/"
   oracle scripts/stack/studies/link_recheck/extract.py .circuit-cache/subs3base-osc-core/osc-core.kicad_pcb "$O/base/extract-K.json" > /dev/null
   oracle scripts/stack/studies/link_recheck/extract.py .circuit-cache/subs3base-osc-control/osc-control.kicad_pcb "$O/base/extract-P.json" > /dev/null
-  SUB_RECHECK_BASE=1 $PY $S/recheck_sub.py "$O/base" "$O/base/link-check.json" "$O/base/link-mutations.json" > "$O/base/link-check.log" 2>&1 || true
+  SUB_RECHECK_BASE=1 $PY $S/recheck_sub.py "$O/base" "$O/base/link-check.json" "$O/base/link-mutations.json" "$DS269" > "$O/base/link-check.log" 2>&1 || true
   # DS-301 (4): every attribute of every undeclared part against the variant before task D
   python3 $S/undeclared_check.py "$O/undeclared.json" > "$O/undeclared.log" 2>&1 || true
   sha256sum $FIXED > "$O/fixed-inputs-after.sha256"
