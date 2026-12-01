@@ -16,6 +16,8 @@ from shapely.geometry import Point, box
 ROOT = Path(__file__).resolve().parents[4]
 PILOT1_RESULT = ROOT / 'scripts/stack/studies/jr_pilot/result.json'
 IC_ROW_MM = 2.0
+KNOWN_KEEPOUTS = ('future-output-protection-BCu-31:', 'future-output-protection-BCu-19:', 'future-output-protection-BCu-1:')
+KNOWN_PARTS = ('J701701', 'J701901', 'J701801')
 
 
 def jl(p):
@@ -166,6 +168,12 @@ def main(o, start, out):
              'expected': {'copper_zero': True, 'mounting_pads_on_agnd': 14, 'parity': 0, 'drc_error_items': 0}}
     item1['matches_brief'] = {'copper_zero': not any(item1['copper'].values()), 'mounting_pads_on_agnd': item1['mounting_pads']['on_agnd'] == 14,
                               'parity_zero': drc['schematic_parity_issues'] == 0, 'drc_error_items_zero': drc['rule_errors'] == 0}
+    known = [e for e in drc['errors'] if e['type'] == 'items_not_allowed' and any(k in e['description'] for k in KNOWN_KEEPOUTS)
+             and all(any(r in i for r in KNOWN_PARTS) for i in e['items'])]
+    item1['coordinator_ruling'] = {'ruling': 'stage 0 accepted (3c2654cf); "DRC error items 0" reads as the 14 known items_not_allowed of '
+                                             'J701701/J701901/J701801 against BCu-31/19/1 and nothing else; the gate is stage 1 (0 parity, 0 errors)',
+                                   'known_items': len(known), 'other_error_items': drc['rule_errors'] - len(known),
+                                   'holds': len(known) == 14 and drc['rule_errors'] == 14}
     st = {'schema_version': 1, 'brief': 'mc04-jr-pilot2-routing-brief-20261201.md Revision 2 (DS-307)', 'status': 'stage 0 inventory; unvalidated draft; limits ASSUMED',
           'start_commit': start, 'base': '.circuit-cache/jr-pilot2-base', 'k_copy': '.circuit-cache/jr-pilot2-k',
           'metrics_path': str((o / 'metrics.json').relative_to(ROOT)) if o.is_absolute() else str(o / 'metrics.json'),
