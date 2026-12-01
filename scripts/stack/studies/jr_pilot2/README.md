@@ -5,6 +5,13 @@ Unvalidated draft study of the JR board (`mnta-osc-jack-right`, mounting pads on
 84753730, the start commit of this revision). Nothing here is adopted, validated or ready for fabrication. Every limit
 marked ASSUMED in the brief stays ASSUMED. No part was moved; the placement lock is byte-equal.
 
+The result review (a6965d8b, `reviews/mc04-jr-pilot2-result-review-20261201.md`) accepted the run after two record
+fixes, both made here with no new routing:
+- **R1** puts the Method figures on one counting basis and adds wall time;
+- **R2** replaces "no path at all" for the 11 rung 4 pads with the diagnostic's bounds and records branch B's M2 joins.
+
+The non-blocking N1 to N7 are taken where they are record fixes.
+
 `result.json` holds every acceptance row. The exit is FAIL because the row "Critical nets, stage 2" fails: classes 3
 (rail taps), 4 (M2) and 5 (distribution) are incomplete. Under the brief the run went on through stage 2b and both
 branches. No STOP was reached.
@@ -41,7 +48,8 @@ DS-299 neck-down trigger is met (recorded only).
 
 `critical.json` holds the 6,573 tracks and vias of the classes with UUID, geometry and class, each class's scope
 check and record, the DRC after each class (and after the −12V join), the −12V In3.Cu islands, and the comparisons.
-The replay on `.circuit-cache/jr-pilot2-r2/` gave a byte-identical board, `critical.json` and every proposal.
+The replay on `.circuit-cache/jr-pilot2-r2/` gave a byte-identical board, `critical.json` and every proposal. After the
+review, `s3_m2_after_b.py` added one key, `m2_after_branch_b`, to `critical.json`; every other key is unchanged.
 
 | Class | Result |
 | --- | --- |
@@ -49,16 +57,22 @@ The replay on `.circuit-cache/jr-pilot2-r2/` gave a byte-identical board, `criti
 | 2 Bypass M1 | 194 of 194 |
 | 3 Rail taps | **incomplete**: 906 taps (+12V 49, −12V 44, AGND 813); 34 pins stacked over node pads deferred to class 5; 5 AGND pins with no site: U7506.10, TP990019.1, U5203.9, TP990023.1, TP990021.1. Via in the pad at TP990013 and TP990015 |
 | 4 Inverting nodes M2 | **49 of 56 nodes.** Pads by rung: 65 rung 1, 11 rung 2, 69 rung 3, 0 rung 4. 11 pads reached rung 4 and stayed open |
-| 5 Rail distribution | **incomplete**: 31 of 34 deferred taps placed, 3 AGND taps open (islands AGND-134, AGND-206, AGND-251; cause: no path), references X2235AA409133311006A2 and X2D597327EED2D1A7509E open (2 edges each), +5V complete. 3 crossings over node copper on another layer at 67.6, 90 and 90 degrees. Via in the pad at TP990017 |
+| 5 Rail distribution | **incomplete**: 31 of 34 deferred taps placed, 3 AGND taps open (C7521.2, C7121.2, U8406.14; cause: no path), references X2235AA409133311006A2 and X2D597327EED2D1A7509E open (2 edges each), +5V complete. 3 crossings over node copper on another layer at 67.6, 90 and 90 degrees. Via in the pad at TP990017 |
 | 6 Jack and pot M3 | 5 of 5 |
 
 An incomplete class 3 to 6 fails its row and the run continues (brief). Native open edges fell from 2,810 to 2,049
 over the six classes (board as saved; 1,006 after a refill).
 
-### Inverting nodes left open: 7, with 11 pads that no path reaches
+### Inverting nodes left open after stage 2: 7, with 11 pads; branch B later joined 4 of the nodes
 
-The any-path diagnostic (`s2_m2diag.py`, F.Cu, In2.Cu, In3.Cu and B.Cu, any number of vias, rail plan keep-outs) finds
-no path for any of the 11 pads. These are placement requests, with distance from the pin:
+The any-path diagnostic (`s2_m2diag.py`) found no path for any of the 11 pads, under its own bounds:
+- F.Cu, In2.Cu, In3.Cu and B.Cu, any number of vias;
+- the rail tracks as plan-view keep-outs outside the rail pads' area grown by 0.25 mm;
+- a 40 mm window and 6,000,000 expansions;
+- the grid router's raster with its clearance margins.
+
+Its result is `search_exhausted` under those bounds. It does not show that no path exists. The 11 pads, with distance
+from the pin:
 
 - U4148.6: D4120.1 (10.19 mm);
 - U7206.9: R7225.2 (33.09 mm);
@@ -68,7 +82,24 @@ no path for any of the 11 pads. These are placement requests, with distance from
 - U7406.9: R7425.2 (25.56 mm);
 - U8418.6: R8486.1 (4.07 mm), D8430.1 (20.40 mm), D8428.2 (29.00 mm).
 
-`critical.json` lists 30 placement requests for M2 (rung 4 pads and pads over 10 mm) and 63 stacked pairs.
+Branch B's class 3 (no rung limit, no rail plan keep-out) joined U4148.6, U7206.9, U7306.9 and U7406.9 on a fuller
+board (`branch-b.json` `m2_joins`, `critical.json` `m2_after_branch_b`):
+
+| Node | Pad joined | Segments | Vias | Layers | Routed length | Rail tracks crossed in plan view |
+| --- | --- | --- | --- | --- | --- | --- |
+| U4148.6 | D4120.1 | 28 | 2 | B.Cu, In2.Cu | 12.9 mm | 9 (−12V on In3.Cu, F.Cu and B.Cu) |
+| U7206.9 | R7225.2 | 26 | 3 | B.Cu, In2.Cu, In3.Cu | 31.4 mm | 21 (+12V on In2.Cu and F.Cu, AGND on B.Cu) |
+| U7306.9 | R7325.2 | 11 | 1 | In3.Cu | 7.9 mm | 0 |
+| U7406.9 | R7425.2 | 2 | 0 | In3.Cu | 3.1 mm | 0 |
+
+Their placement requests are marked "joined in branch B". Only U7309.9, U7406.13 and U8418.6 remain open on the result
+board:
+- U7309.9: R7332.1 and D7314.2 open;
+- U7406.13: R7429.2 and C7406.2 joined to each other, not to the pin;
+- U8418.6: R8486.1 and D8428.2 joined; D8430.1 open.
+
+`critical.json` lists 30 placement requests for M2 (rung 4 pads and pads over 10 mm) and 63 stacked pairs. Each M2
+request now carries its pad's status on branch B's board.
 
 ### −12V In3.Cu islands: 3 appeared after class 5 and all 3 are joined by via pairs
 
@@ -131,7 +162,12 @@ proposals and boards after every class byte for byte and the same final DRC coun
 
 The −12V In3.Cu fill on branch B's board breaks into 21 islands; 5 hold −12V vias with no connection to the main
 fill (127.4, 41.3, 39.3, 38.7 and 33.1 mm²). The brief joins islands only after classes 3 to 5; these are listed, not
-joined.
+joined. That is not symmetric with stage 2b, which joined the two islands the pre-fan cut off. That join is a step
+beyond the terms and is listed under Scripts.
+
+Branch B's wall time was 3,060 s (second run 3,152 s). It covers the router classes plus each class's apply, DRC and
+critical check, and the final DRC, ratsnest, edges and islands. The process time, 2,806.9 s, covers the router
+classes only.
 
 ## Branch A routed nothing: attempt 1 timed out at 7,200 s before its first routing pass
 
@@ -141,6 +177,10 @@ no-signal 2, output protection 44), image keep-outs 6 from the four NPTH mountin
 7,201.1, sampled peak 1,572 MB, no queue wait. The log shows the auto-routing stage started for 1,249 unrouted items
 and no pass line, so the routing-pass count is 0 and no session was written. Neither condition for attempt 2 holds
 (no routing-pass line; not a normal end), so no attempt 2 ran.
+
+The router tried to send analytics to `api.freerouting.app` (5 log lines). `route.py` runs it with `docker --network
+none`, so the DNS lookup failed and no outward action occurred. Later runs keep `--network none`
+(`branch-a.json` `outward_attempts_blocked`).
 
 Branch A's board is the common base (`.circuit-cache/jr-pilot2-a0/`): 1,003 open edges, DRC 0 and 0, the −12V
 islands all joined.
@@ -157,14 +197,31 @@ Fewest open connections: B 458, A 1,003. On it, DRC with `--severity-all`:
 98 of 182 critical nets are open on it: 94 FH12 link nets (2 of them also the references X2235AA409133311006A2 and
 X2D597327EED2D1A7509E), 3 M2 nodes and −12V (5 edges; a rail and M1 net). Each open edge is in `result.json` with its ends and cause.
 
-## Method: branch B, 5.15 s per completed connection; branch A not defined
+## Method: branch B, 5.15 s (refilled) or 1.87 s (as saved) per completed connection; branch A not defined
 
-| Branch | Time | Completed connections | Seconds per completed connection | K estimate (× 10,679, ASSUMED) |
-| --- | --- | --- | --- | --- |
-| B | 2,806.9 s process time | 545 | 5.15 | 54,997 s (15.3 h) |
-| A | 7,201.1 s `router_runtime_sec` | 0 | not defined | not defined |
+A figure and the K count it multiplies must be counted the same way. Two bases are kept apart:
 
-Completed connections are the common base's native open edges (1,003, refilled) minus the branch's.
+- **Refilled.** `s0_edges.py` after an in-memory refill, where rail and ground vias meet their planes. The common base
+  has 1,003 open edges and branch B 458, so 545 were completed.
+- **As saved.** `ratsnest.py` with the zones as saved. The common base has 2,046 open edges and branch B 546, so 1,500
+  were completed. Branch B built its connections on this basis (177 + 1 + 1,868 = 2,046).
+
+K has 10,679 native open edges on both bases: as saved in `stage0.json`, and refilled in
+`.circuit-cache/jr-pilot2-s0/k-edges-refill.json` (through the oracle and the guard). The K copy has no routed copper,
+so a refill closes none of its edges.
+
+| Branch | Basis | Completed | Process time | s per connection | K estimate | Wall time | s per connection | K estimate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| B | refilled | 545 | 2,806.9 s | 5.150 | 54,997 s | 3,060 s | 5.615 | 59,963 s |
+| B | as saved | 1,500 | 2,806.9 s | 1.871 | 19,980 s | 3,060 s | 2.040 | 21,785 s |
+| A | either | 0 | 7,201.1 s router | not defined | not defined | | | |
+
+Every K estimate is linear and ASSUMED.
+
+Branch B routed connections that a refill would have closed through the planes. Its board carries 3,312 mm of Ground
+and 3,570 mm of Rails track, against 1,294 and 1,613 mm on the common base: 2,017 and 1,958 mm added. The refilled
+figure counts only the connections that stay open after a refill. The as-saved figure counts every connection the
+router was given, plane connections included.
 
 ## Scripts against pilot 1 (cf0a3ed1): the changes beyond paths and terms
 
@@ -177,7 +234,11 @@ Completed connections are the common base's native open edges (1,003, refilled) 
   clearance margin parameter.
 - `s2_run.sh`, `s2_scope.py`, `s2_publish.py`, `s2_critical.py`: the new class order, gates, joins and comparisons.
 - New: `s2_islands.py`, `s2_join12.py`, `s2_m2diag.py`, `s2_resume.sh`, `s2_stop.py`, `s2b_*`, `s3b_*`,
-  `s3_branch.py`, `s3_figures.py`; `s3_attempt.sh` and `s3_result.py` rewritten for the two branches.
+  `s3_branch.py`, `s3_figures.py`, `s3_m2_after_b.py`; `s3_attempt.sh` and `s3_result.py` rewritten for the two
+  branches.
+- **Beyond the terms:** stage 2b joins the −12V islands the pre-fan cut off (`s2b_run.sh`, `prop-7j-join12`). The
+  brief joins islands only after classes 3, 4 and 5. The join applies to both branches. The islands branch B leaves
+  are listed, not joined, so the two choices are not symmetric.
 
 ## NOT RUN, with reasons
 
@@ -198,30 +259,49 @@ Branch A attempt 2 was not run: neither of the brief's conditions held. No secon
 
 ## Which method the JL, K, P and EL briefs should use
 
-Branch B, the study's router class by class, is the only method that completed connections here: 545 of 1,003 in
-2,807 s, 5.15 s each, byte-reproducible. Freerouting with the fanout pass off did not finish one routing pass in
-7,200 s on this board, so its figure is not defined. A linear K estimate from branch B is about 55,000 s (ASSUMED).
-Neither method completed JR: 458 edges stay open, and 94 FH12 link nets of 118 are among them. 89 of the 132 open
-link connections had no layer: In2.Cu and In3.Cu are taken.
+Branch B, the study's router class by class, is the only method that completed connections here. It is
+byte-reproducible:
+- 545 of the 1,003 refilled open edges, in 2,807 s of process time (3,060 s wall);
+- 5.15 s per connection refilled, or 1.87 s on the as-saved basis it routed on.
+
+Freerouting with the fanout pass off did not finish one routing pass in 7,200 s on this board, so its figure is not
+defined.
+
+A linear K estimate from branch B is 55,000 s refilled or 20,000 s as saved, both ASSUMED. The wall-time forms are
+60,000 and 21,800 s.
+
+Neither method completed JR. 458 edges stay open, including 94 of the 118 FH12 link nets. Of the 132 open link
+connections, 89 had no layer: In2.Cu and In3.Cu are taken.
+
+Branch B's routing also costs plane. Its 5,520 mm of In3.Cu track shrinks the main −12V fill from 12,309 mm² (common
+base) to 6,778 mm². The fill splits into 21 islands, 5 of them holding unjoined −12V vias.
 
 What the class order and rung 4 showed:
 
 - **Class order.** Taps before M2, with full distribution after M2, left more inner-layer room for the nodes: M2
   completed 49 of 56 nodes against 47 in Revision 2. Distribution after M2 then needed 3 crossings and left
   2 reference nets and 3 AGND taps open.
-- **Rung 4.** It completed no pad. All 11 pads that reached it have no path at all on this board (any-path diagnostic),
-  so they need placement changes. They are placement requests in `critical.json`.
+- **Rung 4.** It completed no pad. The any-path diagnostic found no path for the 11 pads only under its own bounds
+  (rail plan keep-outs, 40 mm window, raster). Branch B, with no rung limit and no plan keep-out, later joined 4 of the
+  7 open nodes, with 0 to 3 vias and up to 31.4 mm of track. Two of those joins cross rail copper in plan view.
+  Placement requests remain for U7309.9, U7406.13 and U8418.6.
 - **Link nets.** On In2.Cu and In3.Cu they are the main open set after branch B. A brief for JL, K, P or EL should
   route them earlier, or give them a layer before the other classes fill the inner layers.
 
-The design authority decides on the placement requests (11 M2 pads, 30 M2 requests, 63 stacked pairs, 446 pins not
-pre-fanned) and on the method.
+The design authority decides on the placement requests and on the method. The requests are:
+- 11 M2 pads and 30 M2 requests, each marked with its branch B status;
+- 63 stacked pairs;
+- 5 tap pins with no site: U7506.10, U5203.9, TP990019.1, TP990021.1 and TP990023.1. The three terminals raise the
+  same via-in-pad question as TP990013, 15 and 17;
+- 3 open AGND distribution taps: C7521.2, C7121.2 and U8406.14;
+- 446 pins not pre-fanned.
 
 ## Durable copy
 
 `/mnt/project-files/osc-fh12-variant/jr-pilot2/`: both branch boards with their final DRC, ratsnest, edges, islands,
 figures and poses; branch B's proposals and records; branch A attempt 1's DSN, log, report and DSN check (no session
-was written); the stage 2 and common-base boards with the rule and project files; the run logs; the study records.
+was written); the stage 2 and common-base boards with the rule and project files; the K copy's refilled edge count
+(`k/`); the run logs; the study records.
 `SHA256SUMS` there lists every file.
 
 ## Files
@@ -237,4 +317,5 @@ was written); the stage 2 and common-base boards with the rule and project files
 | `branch-b.json`, `s3b_*` | Branch B record and scripts |
 | `branch-a.json`, `s3_attempt.sh`, `s3_dsncheck.py` | Branch A record and scripts |
 | `result.json`, `s3_result.py`, `s3_branch.py`, `s3_figures.py`, `s3_poses.py` | Acceptance rows and the branch records |
+| `s3_m2_after_b.py` | Adds branch B's M2 outcome to `critical.json` (`m2_after_branch_b`) |
 | `pictures/branch-a/`, `pictures/branch-b/` | One `.svgz` per copper layer (refilled copy; B.Cu mirrored) |

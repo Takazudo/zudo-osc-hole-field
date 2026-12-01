@@ -232,6 +232,327 @@
   "process_sec": 2806.925
  },
  "process_sec": 2806.925,
+ "wall_sec": 3060,
+ "wall_sec_second_run": 3152,
+ "wall_basis": "heavy-guard run time of s3b_run.sh: the router classes plus each class apply, DRC and critical check, and the final DRC, ratsnest, edges and islands; queue waits apart",
+ "counting": {
+  "refilled": {
+   "common_base": 1003,
+   "branch": 458,
+   "completed": 545,
+   "basis": "s0_edges.py after an in-memory refill (rail and ground vias meet their planes)"
+  },
+  "as_saved": {
+   "common_base": 2046,
+   "branch": 546,
+   "completed": 1500,
+   "basis": "ratsnest.py on the board with the zones as saved; the router built its connections on this basis (177 + 1 + 1,868 = 2,046)"
+  }
+ },
+ "track_length_mm_by_class": {
+  "branch": {
+   "Default": 13072.024,
+   "Ground": 3311.66,
+   "Rails": 3570.387
+  },
+  "common_base": {
+   "Default": 4265.38,
+   "Ground": 1294.335,
+   "Rails": 1612.751
+  }
+ },
+ "m2_joins": [
+  {
+   "net": "X17C90830551FE88A20DB",
+   "amp_pin": "U8418.6",
+   "node_complete_on_branch_b": false,
+   "connections": [
+    {
+     "ends": [
+      [
+       "U8418.6"
+      ],
+      [
+       "R8486.1"
+      ]
+     ],
+     "ok": true,
+     "cause": null,
+     "vias": 1,
+     "segments": 4
+    },
+    {
+     "ends": [
+      [
+       "D8430.1"
+      ],
+      [
+       "R8486.1",
+       "U8418.6"
+      ]
+     ],
+     "ok": false,
+     "cause": "no channel",
+     "vias": null,
+     "segments": null
+    },
+    {
+     "ends": [
+      [
+       "R8486.1",
+       "U8418.6"
+      ],
+      [
+       "D8428.2"
+      ]
+     ],
+     "ok": true,
+     "cause": null,
+     "vias": 1,
+     "segments": 41
+    }
+   ],
+   "segments": 45,
+   "vias": 2,
+   "layers": [
+    "B.Cu",
+    "In2.Cu",
+    "In3.Cu"
+   ],
+   "routed_length_mm": 35.225,
+   "rail_plan_crossings": {
+    "+12V track on F.Cu, join on B.Cu": 1,
+    "-12V track on In3.Cu, join on B.Cu": 5,
+    "AGND track on B.Cu, join on In3.Cu": 8,
+    "+12V track on B.Cu, join on In3.Cu": 1,
+    "AGND track on F.Cu, join on In3.Cu": 1,
+    "+12V track on F.Cu, join on In3.Cu": 2
+   },
+   "crosses_rail_copper_in_plan": true
+  },
+  {
+   "net": "X2AD336C5EC760D8657A4",
+   "amp_pin": "U7309.9",
+   "node_complete_on_branch_b": false,
+   "connections": [
+    {
+     "ends": [
+      [
+       "D7316.1",
+       "U7309.9"
+      ],
+      [
+       "R7332.1"
+      ]
+     ],
+     "ok": false,
+     "cause": "no channel",
+     "vias": null,
+     "segments": null
+    },
+    {
+     "ends": [
+      [
+       "R7332.1"
+      ],
+      [
+       "D7314.2"
+      ]
+     ],
+     "ok": false,
+     "cause": "no channel",
+     "vias": null,
+     "segments": null
+    }
+   ],
+   "segments": 0,
+   "vias": 0,
+   "layers": [],
+   "routed_length_mm": 0.0,
+   "rail_plan_crossings": {},
+   "crosses_rail_copper_in_plan": false
+  },
+  {
+   "net": "X41EB05739B1DC7B68A3C",
+   "amp_pin": "U7206.9",
+   "node_complete_on_branch_b": true,
+   "connections": [
+    {
+     "ends": [
+      [
+       "R7226.2",
+       "U7206.9"
+      ],
+      [
+       "R7225.2"
+      ]
+     ],
+     "ok": true,
+     "cause": null,
+     "vias": 3,
+     "segments": 26
+    }
+   ],
+   "segments": 26,
+   "vias": 3,
+   "layers": [
+    "B.Cu",
+    "In2.Cu",
+    "In3.Cu"
+   ],
+   "routed_length_mm": 31.368,
+   "rail_plan_crossings": {
+    "+12V track on In2.Cu, join on In3.Cu": 14,
+    "AGND track on B.Cu, join on In3.Cu": 6,
+    "+12V track on F.Cu, join on In3.Cu": 1
+   },
+   "crosses_rail_copper_in_plan": true
+  },
+  {
+   "net": "X5DFD6680674119D1FA3B",
+   "amp_pin": "U4148.6",
+   "node_complete_on_branch_b": true,
+   "connections": [
+    {
+     "ends": [
+      [
+       "D4118.2",
+       "RB4115.1",
+       "U4148.6"
+      ],
+      [
+       "D4120.1"
+      ]
+     ],
+     "ok": true,
+     "cause": null,
+     "vias": 2,
+     "segments": 28
+    }
+   ],
+   "segments": 28,
+   "vias": 2,
+   "layers": [
+    "B.Cu",
+    "In2.Cu"
+   ],
+   "routed_length_mm": 12.887,
+   "rail_plan_crossings": {
+    "-12V track on In3.Cu, join on B.Cu": 2,
+    "-12V track on F.Cu, join on B.Cu": 2,
+    "-12V track on B.Cu, join on In2.Cu": 5
+   },
+   "crosses_rail_copper_in_plan": true
+  },
+  {
+   "net": "X6ADD434F9EB62A0584C4",
+   "amp_pin": "U7306.9",
+   "node_complete_on_branch_b": true,
+   "connections": [
+    {
+     "ends": [
+      [
+       "R7326.2",
+       "U7306.9"
+      ],
+      [
+       "R7325.2"
+      ]
+     ],
+     "ok": true,
+     "cause": null,
+     "vias": 1,
+     "segments": 11
+    }
+   ],
+   "segments": 11,
+   "vias": 1,
+   "layers": [
+    "In3.Cu"
+   ],
+   "routed_length_mm": 7.88,
+   "rail_plan_crossings": {},
+   "crosses_rail_copper_in_plan": false
+  },
+  {
+   "net": "XBC45FBB95B03CA4AC657",
+   "amp_pin": "U7406.13",
+   "node_complete_on_branch_b": false,
+   "connections": [
+    {
+     "ends": [
+      [
+       "R7429.2"
+      ],
+      [
+       "C7406.2"
+      ]
+     ],
+     "ok": true,
+     "cause": null,
+     "vias": 1,
+     "segments": 22
+    },
+    {
+     "ends": [
+      [
+       "C7406.2",
+       "R7429.2"
+      ],
+      [
+       "U7406.13"
+      ]
+     ],
+     "ok": false,
+     "cause": "no channel",
+     "vias": null,
+     "segments": null
+    }
+   ],
+   "segments": 22,
+   "vias": 1,
+   "layers": [
+    "F.Cu",
+    "In3.Cu"
+   ],
+   "routed_length_mm": 11.577,
+   "rail_plan_crossings": {
+    "AGND track on B.Cu, join on F.Cu": 1,
+    "AGND track on B.Cu, join on In3.Cu": 2
+   },
+   "crosses_rail_copper_in_plan": true
+  },
+  {
+   "net": "XC8A3BB52F6673CB5AA53",
+   "amp_pin": "U7406.9",
+   "node_complete_on_branch_b": true,
+   "connections": [
+    {
+     "ends": [
+      [
+       "R7426.2",
+       "U7406.9"
+      ],
+      [
+       "R7425.2"
+      ]
+     ],
+     "ok": true,
+     "cause": null,
+     "vias": 0,
+     "segments": 2
+    }
+   ],
+   "segments": 2,
+   "vias": 0,
+   "layers": [
+    "In3.Cu"
+   ],
+   "routed_length_mm": 3.131,
+   "rail_plan_crossings": {},
+   "crosses_rail_copper_in_plan": false
+  }
+ ],
  "after_each_class": {
   "drc": {
    "1": {

@@ -4,6 +4,16 @@
  "common_base_open_edges": 1003,
  "attempts": [
   {
+   "outward_attempts_blocked": {
+    "lines": [
+     "2026-12-01 16:18:53.816 WARN   Analytics tracking: first delivery failure in this window - /v1/analytics/identify - UnknownHostException: api.freerouting.app. Further failures will be aggregated and reported every 60 minutes. \u2192 Action: DNS resolution failed. Verify that this host has network access and that api.freerouting.app is reachable (try: nslookup api.freerouting.app).",
+     "\u2022 /v1/analytics/track - UnknownHostException: api.freerouting.app: 4\u00d7",
+     "\u2192 Action: DNS resolution failed. Verify that this host has network access and that api.freerouting.app is reachable (try: nslookup api.freerouting.app).",
+     "\u2022 /v1/analytics/identify - UnknownHostException: api.freerouting.app: 1\u00d7",
+     "\u2192 Action: DNS resolution failed. Verify that this host has network access and that api.freerouting.app is reachable (try: nslookup api.freerouting.app)."
+    ],
+    "note": "the router tried to send analytics to api.freerouting.app; route.py runs it with docker --network none, so the DNS lookup failed and no outward action occurred. Later runs keep --network none."
+   },
    "attempt": {
     "dir": ".circuit-cache/jr-pilot2-a1",
     "flags": [

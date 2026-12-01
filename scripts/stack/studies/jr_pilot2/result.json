@@ -15,13 +15,20 @@
      "pass": true
     },
     "inputs_check_now_exit": 0,
-    "tracked_changes_since_start_outside_study": [],
+    "study_commits_changing_files_outside_study": [],
     "git_status_outside_study": [],
-    "commits_since_start": [
+    "study_commits_since_start": [
+     "86c3ea63 JR pilot 2 result: branch B 458 open edges (result board), branch A none routed; exit FAIL on stage 2 critical nets",
      "d5977b1c JR pilot 2 branch B: 545 of 1,003 open edges completed in 2,807 s process time; DRC 0 and 0; second run byte-identical",
      "b2d2af78 JR pilot 2 branch A: attempt 1 timed out at 7,200 s with no routing pass and no session; no attempt 2",
      "7e6bd287 JR pilot 2 stage 2b: 949 of 1,395 pins pre-fanned, two -12V islands joined, DRC 0 and 0, replay byte-identical",
      "df7bf902 JR pilot 2 stage 2 under Revision 3: escapes, M1 and M3 complete; taps, M2 49 of 56 and distribution open"
+    ],
+    "other_commits_since_start": [
+     "a6965d8b Review JR pilot 2 result (DS-309): accept after 2 record fixes",
+     "269944d0 Merge JLCPCB capability evidence and DS-310 into the manager line",
+     "e65bd592 docs(orchestration): record DS-310 (FH12 mask web on 2 oz boards)",
+     "80210541 Evidence: JLCPCB rigid PCB capability capture (2026-12-01) for the FH12 0.20 mm land spacing and the CLT NPTH gap"
     ]
    }
   },
@@ -162,6 +169,9 @@
      "s3_figures.py": {
       "copied": false
      },
+     "s3_m2_after_b.py": {
+      "copied": false
+     },
      "s3_pictures.sh": {
       "copied": true,
       "added_lines": 11,
@@ -174,7 +184,7 @@
      },
      "s3_result.py": {
       "copied": true,
-      "added_lines": 205,
+      "added_lines": 243,
       "removed_lines": 154
      },
      "s3b_route.py": {
@@ -184,7 +194,14 @@
       "copied": false
      }
     },
-    "changes_beyond_paths_and_terms": "listed in the README section on the scripts"
+    "changes_beyond_paths_and_terms": "listed in the README section on the scripts",
+    "beyond_the_terms": [
+     {
+      "what": "stage 2b joins the -12V In3.Cu islands the pre-fan cut off (s2b_run.sh, prop-7j-join12)",
+      "why": "the brief joins islands after classes 3, 4 and 5 only; the join applies to both branches",
+      "asymmetry": "the islands branch B leaves (5 holding -12V vias) are listed, not joined: the choice differs between stage 2b and the branches"
+     }
+    ]
    }
   },
   "Placement": {
@@ -212,7 +229,7 @@
    "status": "PASS",
    "evidence": {
     "record": "prep.json",
-    "stage1_board_equal_on_resume": null,
+    "stage1_board_equal_on_resume": true,
     "drc_end_of_stage1": {
      "rule_errors": 0,
      "schematic_parity_issues": 0
@@ -39197,6 +39214,107 @@
       ],
       "via_within_2mm": true
      }
+    ],
+    "m2_joins_in_branch_b": [
+     {
+      "amp_pin": "U8418.6",
+      "node_complete_on_branch_b": false,
+      "segments": 45,
+      "vias": 2,
+      "layers": [
+       "B.Cu",
+       "In2.Cu",
+       "In3.Cu"
+      ],
+      "routed_length_mm": 35.225,
+      "rail_plan_crossings": {
+       "+12V track on F.Cu, join on B.Cu": 1,
+       "-12V track on In3.Cu, join on B.Cu": 5,
+       "AGND track on B.Cu, join on In3.Cu": 8,
+       "+12V track on B.Cu, join on In3.Cu": 1,
+       "AGND track on F.Cu, join on In3.Cu": 1,
+       "+12V track on F.Cu, join on In3.Cu": 2
+      }
+     },
+     {
+      "amp_pin": "U7309.9",
+      "node_complete_on_branch_b": false,
+      "segments": 0,
+      "vias": 0,
+      "layers": [],
+      "routed_length_mm": 0.0,
+      "rail_plan_crossings": {}
+     },
+     {
+      "amp_pin": "U7206.9",
+      "node_complete_on_branch_b": true,
+      "segments": 26,
+      "vias": 3,
+      "layers": [
+       "B.Cu",
+       "In2.Cu",
+       "In3.Cu"
+      ],
+      "routed_length_mm": 31.368,
+      "rail_plan_crossings": {
+       "+12V track on In2.Cu, join on In3.Cu": 14,
+       "AGND track on B.Cu, join on In3.Cu": 6,
+       "+12V track on F.Cu, join on In3.Cu": 1
+      }
+     },
+     {
+      "amp_pin": "U4148.6",
+      "node_complete_on_branch_b": true,
+      "segments": 28,
+      "vias": 2,
+      "layers": [
+       "B.Cu",
+       "In2.Cu"
+      ],
+      "routed_length_mm": 12.887,
+      "rail_plan_crossings": {
+       "-12V track on In3.Cu, join on B.Cu": 2,
+       "-12V track on F.Cu, join on B.Cu": 2,
+       "-12V track on B.Cu, join on In2.Cu": 5
+      }
+     },
+     {
+      "amp_pin": "U7306.9",
+      "node_complete_on_branch_b": true,
+      "segments": 11,
+      "vias": 1,
+      "layers": [
+       "In3.Cu"
+      ],
+      "routed_length_mm": 7.88,
+      "rail_plan_crossings": {}
+     },
+     {
+      "amp_pin": "U7406.13",
+      "node_complete_on_branch_b": false,
+      "segments": 22,
+      "vias": 1,
+      "layers": [
+       "F.Cu",
+       "In3.Cu"
+      ],
+      "routed_length_mm": 11.577,
+      "rail_plan_crossings": {
+       "AGND track on B.Cu, join on F.Cu": 1,
+       "AGND track on B.Cu, join on In3.Cu": 2
+      }
+     },
+     {
+      "amp_pin": "U7406.9",
+      "node_complete_on_branch_b": true,
+      "segments": 2,
+      "vias": 0,
+      "layers": [
+       "In3.Cu"
+      ],
+      "routed_length_mm": 3.131,
+      "rail_plan_crossings": {}
+     }
     ]
    }
   },
@@ -39205,24 +39323,95 @@
    "evidence": {
     "B": {
      "branch": "B",
-     "time_sec": 2806.925,
-     "time_basis": "process time of branch B (s3b_route.py), queue waits apart",
-     "completed_connections": 545,
-     "seconds_per_completed_connection": 5.15,
-     "k_native_open_edges": 10679,
-     "k_estimate_sec": 54996.9,
-     "k_estimate_basis": "figure times K native open edges, linear (ASSUMED)"
+     "by_counting_basis": {
+      "refilled": {
+       "common_base_open_edges": 1003,
+       "branch_open_edges": 458,
+       "k_native_open_edges": 10679,
+       "by_time": {
+        "process": {
+         "time_sec": 2806.925,
+         "completed_connections": 545,
+         "seconds_per_completed_connection": 5.15,
+         "k_estimate_sec": 54996.9
+        },
+        "wall": {
+         "time_sec": 3060,
+         "completed_connections": 545,
+         "seconds_per_completed_connection": 5.615,
+         "k_estimate_sec": 59962.6
+        }
+       }
+      },
+      "as_saved": {
+       "common_base_open_edges": 2046,
+       "branch_open_edges": 546,
+       "k_native_open_edges": 10679,
+       "by_time": {
+        "process": {
+         "time_sec": 2806.925,
+         "completed_connections": 1500,
+         "seconds_per_completed_connection": 1.871,
+         "k_estimate_sec": 19980.4
+        },
+        "wall": {
+         "time_sec": 3060,
+         "completed_connections": 1500,
+         "seconds_per_completed_connection": 2.04,
+         "k_estimate_sec": 21785.2
+        }
+       }
+      }
+     },
+     "time_bases": {
+      "process": "process time of s3b_route.py (time.process_time), classes 1 to 3 only",
+      "wall": "heavy-guard run time of s3b_run.sh: the router classes plus each class apply, DRC and critical check, and the final DRC, ratsnest, edges and islands; queue waits apart"
+     },
+     "k_estimate_basis": "figure times K native open edges on the same counting basis, linear (ASSUMED)"
     },
     "A": {
      "branch": "A",
-     "time_sec": 7201.119,
-     "time_basis": "router_runtime_sec summed over attempts, queue waits apart",
-     "completed_connections": 0,
-     "seconds_per_completed_connection": "not defined",
-     "k_native_open_edges": 10679,
-     "k_estimate_sec": "not defined",
-     "k_estimate_basis": "figure times K native open edges, linear (ASSUMED)"
-    }
+     "by_counting_basis": {
+      "refilled": {
+       "common_base_open_edges": 1003,
+       "branch_open_edges": 1003,
+       "k_native_open_edges": 10679,
+       "by_time": {
+        "router": {
+         "time_sec": 7201.119,
+         "completed_connections": 0,
+         "seconds_per_completed_connection": "not defined",
+         "k_estimate_sec": "not defined"
+        }
+       }
+      },
+      "as_saved": {
+       "common_base_open_edges": 2046,
+       "branch_open_edges": 2046,
+       "k_native_open_edges": 10679,
+       "by_time": {
+        "router": {
+         "time_sec": 7201.119,
+         "completed_connections": 0,
+         "seconds_per_completed_connection": "not defined",
+         "k_estimate_sec": "not defined"
+        }
+       }
+      }
+     },
+     "time_bases": {
+      "router": "router_runtime_sec summed over attempts, queue waits apart"
+     },
+     "k_estimate_basis": "figure times K native open edges on the same counting basis, linear (ASSUMED)"
+    },
+    "k_counts": {
+     "as_saved": 10679,
+     "refilled": 10679,
+     "refilled_record": ".circuit-cache/jr-pilot2-s0/k-edges-refill.json",
+     "k_board_sha256": "68e34bd5eedbeb1f9dac5f639fdad24c066dad482285955e678b968c07a44e26",
+     "note": "the K copy has no routed copper, so a refill closes none of its edges and both counts are equal"
+    },
+    "note": "branch B built its connections on the as-saved basis (2,046 = 177 + 1 + 1,868) and so also routed rail and ground connections that a refill closes through the planes; see branch-b.json track_length_mm_by_class"
    }
   },
   "Reproducibility": {
@@ -40722,509 +40911,187 @@
       "node": "U4148.6",
       "pad": "D4120.1",
       "distance_mm": 10.1908,
-      "face": "B",
-      "ok": false,
-      "vias": null,
-      "layers": null,
-      "reason": "no path under rungs 1 to 3 (beyond 5.0 mm: rung 3 only)",
-      "request": "placement request: rung 4 pad"
+      "branch_b": "joined in branch B"
      },
      {
       "node": "U7206.9",
       "pad": "R7225.2",
       "distance_mm": 33.0918,
-      "face": "B",
-      "ok": false,
-      "vias": null,
-      "layers": null,
-      "reason": "no path under rungs 1 to 3 (beyond 5.0 mm: rung 3 only)",
-      "request": "placement request: rung 4 pad"
+      "branch_b": "joined in branch B"
      },
      {
       "node": "U7306.9",
       "pad": "R7325.2",
       "distance_mm": 7.7384,
-      "face": "F",
-      "ok": false,
-      "vias": null,
-      "layers": null,
-      "reason": "no path under rungs 1 to 3 (beyond 5.0 mm: rung 3 only)",
-      "request": "placement request: rung 4 pad"
+      "branch_b": "joined in branch B"
      },
      {
       "node": "U7309.9",
       "pad": "R7332.1",
       "distance_mm": 7.327,
-      "face": "F",
-      "ok": false,
-      "vias": null,
-      "layers": null,
-      "reason": "no path under rungs 1 to 3 (beyond 5.0 mm: rung 3 only)",
-      "request": "placement request: rung 4 pad"
+      "branch_b": "open on the result board"
      },
      {
       "node": "U7309.9",
       "pad": "D7314.2",
       "distance_mm": 11.1881,
-      "face": "B",
-      "ok": false,
-      "vias": null,
-      "layers": null,
-      "reason": "no path under rungs 1 to 3 (beyond 5.0 mm: rung 3 only)",
-      "request": "placement request: rung 4 pad"
+      "branch_b": "open on the result board"
      },
      {
       "node": "U7406.13",
       "pad": "R7429.2",
       "distance_mm": 4.0294,
-      "face": "F",
-      "ok": false,
-      "vias": null,
-      "layers": null,
-      "reason": "no path under rungs 1 to 3",
-      "request": "placement request: rung 4 pad"
+      "branch_b": "joined in branch B only to C7406.2; open from U7406.13"
      },
      {
       "node": "U7406.13",
       "pad": "C7406.2",
       "distance_mm": 4.3077,
-      "face": "F",
-      "ok": false,
-      "vias": null,
-      "layers": null,
-      "reason": "no path under rungs 1 to 3",
-      "request": "placement request: rung 4 pad"
+      "branch_b": "joined in branch B only to R7429.2; open from U7406.13"
      },
      {
       "node": "U7406.9",
       "pad": "R7425.2",
       "distance_mm": 25.5564,
-      "face": "B",
-      "ok": false,
-      "vias": null,
-      "layers": null,
-      "reason": "no path under rungs 1 to 3 (beyond 5.0 mm: rung 3 only)",
-      "request": "placement request: rung 4 pad"
+      "branch_b": "joined in branch B"
      },
      {
       "node": "U8418.6",
       "pad": "R8486.1",
       "distance_mm": 4.0732,
-      "face": "B",
-      "ok": false,
-      "vias": null,
-      "layers": null,
-      "reason": "no path under rungs 1 to 3",
-      "request": "placement request: rung 4 pad"
+      "branch_b": "joined to its pin in branch B; the node stays open"
      },
      {
       "node": "U8418.6",
       "pad": "D8430.1",
       "distance_mm": 20.4003,
-      "face": "B",
-      "ok": false,
-      "vias": null,
-      "layers": null,
-      "reason": "no path under rungs 1 to 3 (beyond 5.0 mm: rung 3 only)",
-      "request": "placement request: rung 4 pad"
+      "branch_b": "open on the result board"
      },
      {
       "node": "U8418.6",
       "pad": "D8428.2",
       "distance_mm": 29.0006,
-      "face": "B",
-      "ok": false,
-      "vias": null,
-      "layers": null,
-      "reason": "no path under rungs 1 to 3 (beyond 5.0 mm: rung 3 only)",
-      "request": "placement request: rung 4 pad"
+      "branch_b": "joined to its pin in branch B; the node stays open"
      }
     ],
     "m2_over_10mm": [
      {
-      "net": "X5DFD6680674119D1FA3B",
       "amp_pin": "U4148.6",
       "pads_over_10mm": [
        {
         "pad": "D4120.1",
         "distance_mm": 10.1908,
-        "face": "B"
+        "face": "B",
+        "branch_b": "joined in branch B"
        }
       ]
      },
      {
-      "net": "XC461F226A89444B6A743",
-      "amp_pin": "U4548.6",
-      "pads_over_10mm": [
-       {
-        "pad": "RB4515.1",
-        "distance_mm": 15.8873,
-        "face": "F"
-       }
-      ]
-     },
-     {
-      "net": "X4EE3A0E3D3B3218CE46F",
-      "amp_pin": "U4647.13",
-      "pads_over_10mm": [
-       {
-        "pad": "D4610.1",
-        "distance_mm": 17.2218,
-        "face": "F"
-       }
-      ]
-     },
-     {
-      "net": "XEA7C7050656B2E06AA0A",
-      "amp_pin": "U4648.2",
-      "pads_over_10mm": [
-       {
-        "pad": "RB4614.1",
-        "distance_mm": 15.1696,
-        "face": "F"
-       }
-      ]
-     },
-     {
-      "net": "X34683CFE3D709E727518",
-      "amp_pin": "U4648.6",
-      "pads_over_10mm": [
-       {
-        "pad": "D4618.2",
-        "distance_mm": 10.2986,
-        "face": "F"
-       },
-       {
-        "pad": "RB4615.1",
-        "distance_mm": 12.7483,
-        "face": "F"
-       }
-      ]
-     },
-     {
-      "net": "X1DB1078C31A5B472A306",
-      "amp_pin": "U5213.6",
-      "pads_over_10mm": [
-       {
-        "pad": "R5274.1",
-        "distance_mm": 14.423,
-        "face": "F"
-       }
-      ]
-     },
-     {
-      "net": "X2AB98CAA3941A815B33E",
-      "amp_pin": "U5213.9",
-      "pads_over_10mm": [
-       {
-        "pad": "D5227.1",
-        "distance_mm": 10.5332,
-        "face": "B"
-       },
-       {
-        "pad": "R5275.1",
-        "distance_mm": 11.024,
-        "face": "F"
-       }
-      ]
-     },
-     {
-      "net": "X644D5B39CA94D516B1A0",
-      "amp_pin": "U7106.9",
-      "pads_over_10mm": [
-       {
-        "pad": "R7125.2",
-        "distance_mm": 10.2925,
-        "face": "F"
-       }
-      ]
-     },
-     {
-      "net": "X21DC3F2A5B101B15665E",
-      "amp_pin": "U7109.9",
-      "pads_over_10mm": [
-       {
-        "pad": "D7114.2",
-        "distance_mm": 11.9257,
-        "face": "B"
-       }
-      ]
-     },
-     {
-      "net": "X3AFCEC5B2537486E1F80",
-      "amp_pin": "U7206.13",
-      "pads_over_10mm": [
-       {
-        "pad": "R7229.2",
-        "distance_mm": 25.3862,
-        "face": "B"
-       }
-      ]
-     },
-     {
-      "net": "X41EB05739B1DC7B68A3C",
       "amp_pin": "U7206.9",
       "pads_over_10mm": [
        {
         "pad": "R7226.2",
         "distance_mm": 25.2885,
-        "face": "B"
+        "face": "B",
+        "branch_b": "joined in branch B"
        },
        {
         "pad": "R7225.2",
         "distance_mm": 33.0918,
-        "face": "B"
+        "face": "B",
+        "branch_b": "joined in branch B"
        }
       ]
      },
      {
-      "net": "X032DEFAB58B5D6A40DD9",
-      "amp_pin": "U7209.2",
-      "pads_over_10mm": [
-       {
-        "pad": "D7206.1",
-        "distance_mm": 11.8155,
-        "face": "B"
-       }
-      ]
-     },
-     {
-      "net": "XEDAA78B5B7C8A1AB18D1",
-      "amp_pin": "U7209.9",
-      "pads_over_10mm": [
-       {
-        "pad": "D7216.1",
-        "distance_mm": 14.3286,
-        "face": "B"
-       }
-      ]
-     },
-     {
-      "net": "X1C0C703189E5D7F5570E",
-      "amp_pin": "U7309.6",
-      "pads_over_10mm": [
-       {
-        "pad": "D7311.1",
-        "distance_mm": 11.3299,
-        "face": "B"
-       },
-       {
-        "pad": "R7331.1",
-        "distance_mm": 13.0527,
-        "face": "B"
-       }
-      ]
-     },
-     {
-      "net": "X2AD336C5EC760D8657A4",
       "amp_pin": "U7309.9",
       "pads_over_10mm": [
        {
         "pad": "D7314.2",
         "distance_mm": 11.1881,
-        "face": "B"
+        "face": "B",
+        "branch_b": "open on the result board"
        }
       ]
      },
      {
-      "net": "XC8A3BB52F6673CB5AA53",
       "amp_pin": "U7406.9",
       "pads_over_10mm": [
        {
         "pad": "R7426.2",
         "distance_mm": 24.3527,
-        "face": "B"
+        "face": "B",
+        "branch_b": "joined in branch B"
        },
        {
         "pad": "R7425.2",
         "distance_mm": 25.5564,
-        "face": "B"
+        "face": "B",
+        "branch_b": "joined in branch B"
        }
       ]
      },
      {
-      "net": "X6CC70ECB51546AB13DE1",
-      "amp_pin": "U7409.2",
-      "pads_over_10mm": [
-       {
-        "pad": "R7430.1",
-        "distance_mm": 13.5615,
-        "face": "F"
-       }
-      ]
-     },
-     {
-      "net": "XE8DD7DCFD030742EDE49",
-      "amp_pin": "U7409.6",
-      "pads_over_10mm": [
-       {
-        "pad": "D7411.1",
-        "distance_mm": 13.2001,
-        "face": "F"
-       },
-       {
-        "pad": "R7431.1",
-        "distance_mm": 14.1158,
-        "face": "F"
-       }
-      ]
-     },
-     {
-      "net": "X11CA0C0A530C9144CB65",
-      "amp_pin": "U7409.9",
-      "pads_over_10mm": [
-       {
-        "pad": "R7432.1",
-        "distance_mm": 10.0995,
-        "face": "F"
-       }
-      ]
-     },
-     {
-      "net": "X3D2FF918A6CB0C220791",
-      "amp_pin": "U7509.6",
-      "pads_over_10mm": [
-       {
-        "pad": "D7509.2",
-        "distance_mm": 15.174,
-        "face": "B"
-       }
-      ]
-     },
-     {
-      "net": "X35E745E28FE360C09868",
-      "amp_pin": "U7509.9",
-      "pads_over_10mm": [
-       {
-        "pad": "D7514.2",
-        "distance_mm": 21.3866,
-        "face": "B"
-       },
-       {
-        "pad": "D7516.1",
-        "distance_mm": 23.9243,
-        "face": "B"
-       }
-      ]
-     },
-     {
-      "net": "XAB04BED8A750EB22FCB7",
-      "amp_pin": "U7606.13",
-      "pads_over_10mm": [
-       {
-        "pad": "R7629.2",
-        "distance_mm": 31.5774,
-        "face": "F"
-       }
-      ]
-     },
-     {
-      "net": "XD1E5F8E97315C9D21364",
-      "amp_pin": "U7609.2",
-      "pads_over_10mm": [
-       {
-        "pad": "D7606.1",
-        "distance_mm": 11.6754,
-        "face": "F"
-       }
-      ]
-     },
-     {
-      "net": "X8741F6E803CC71508C5F",
-      "amp_pin": "U7609.6",
-      "pads_over_10mm": [
-       {
-        "pad": "D7609.2",
-        "distance_mm": 19.4251,
-        "face": "F"
-       },
-       {
-        "pad": "R7631.1",
-        "distance_mm": 24.0494,
-        "face": "F"
-       }
-      ]
-     },
-     {
-      "net": "X23F38E54C87FA8ECD948",
-      "amp_pin": "U7609.9",
-      "pads_over_10mm": [
-       {
-        "pad": "D7616.1",
-        "distance_mm": 24.1093,
-        "face": "F"
-       }
-      ]
-     },
-     {
-      "net": "X0FA7E60F86C2C96AD686",
-      "amp_pin": "U8417.13",
-      "pads_over_10mm": [
-       {
-        "pad": "D8420.2",
-        "distance_mm": 17.6169,
-        "face": "B"
-       }
-      ]
-     },
-     {
-      "net": "XAB28750EBCB09B9B6AD2",
-      "amp_pin": "U8418.13",
-      "pads_over_10mm": [
-       {
-        "pad": "D8436.2",
-        "distance_mm": 34.2809,
-        "face": "B"
-       },
-       {
-        "pad": "D8438.1",
-        "distance_mm": 35.7696,
-        "face": "B"
-       }
-      ]
-     },
-     {
-      "net": "X27432EF04788E29311B3",
-      "amp_pin": "U8418.2",
-      "pads_over_10mm": [
-       {
-        "pad": "D8426.1",
-        "distance_mm": 32.0661,
-        "face": "B"
-       }
-      ]
-     },
-     {
-      "net": "X17C90830551FE88A20DB",
       "amp_pin": "U8418.6",
       "pads_over_10mm": [
        {
         "pad": "D8430.1",
         "distance_mm": 20.4003,
-        "face": "B"
+        "face": "B",
+        "branch_b": "open on the result board"
        },
        {
         "pad": "D8428.2",
         "distance_mm": 29.0006,
-        "face": "B"
+        "face": "B",
+        "branch_b": "joined to its pin in branch B; the node stays open"
        }
       ]
+     }
+    ],
+    "m2_note": "each M2 request carries its pad's status on branch B's board (critical.json m2_after_branch_b)",
+    "tap_pins_without_site": [
+     {
+      "island": "AGND-91",
+      "pad": "U7506.10",
+      "cause": "no legal via site within 6.0 mm and no grid plane fanout on the pad face"
      },
      {
-      "net": "X55C56052B5DE13AA2445",
-      "amp_pin": "U8418.9",
-      "pads_over_10mm": [
-       {
-        "pad": "D8432.2",
-        "distance_mm": 34.9602,
-        "face": "B"
-       },
-       {
-        "pad": "D8434.1",
-        "distance_mm": 35.0172,
-        "face": "B"
-       }
-      ]
+      "island": "AGND-506",
+      "pad": "TP990019.1",
+      "cause": "no legal via site within 6.0 mm and no grid plane fanout on the pad face",
+      "question": "a fenced test terminal like TP990013/15/17: via in the pad, as at those three?"
+     },
+     {
+      "island": "AGND-547",
+      "pad": "U5203.9",
+      "cause": "no legal via site within 6.0 mm and no grid plane fanout on the pad face"
+     },
+     {
+      "island": "AGND-591",
+      "pad": "TP990023.1",
+      "cause": "no legal via site within 6.0 mm and no grid plane fanout on the pad face",
+      "question": "a fenced test terminal like TP990013/15/17: via in the pad, as at those three?"
+     },
+     {
+      "island": "AGND-997",
+      "pad": "TP990021.1",
+      "cause": "no legal via site within 6.0 mm and no grid plane fanout on the pad face",
+      "question": "a fenced test terminal like TP990013/15/17: via in the pad, as at those three?"
+     }
+    ],
+    "distribution_taps_open": [
+     {
+      "island": "AGND-134",
+      "pin": "C7521.2"
+     },
+     {
+      "island": "AGND-206",
+      "pin": "C7121.2"
+     },
+     {
+      "island": "AGND-251",
+      "pin": "U8406.14"
      }
     ],
     "pins_not_prefanned": [

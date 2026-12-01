@@ -14350,6 +14350,279 @@
   "changed_in_board": [],
   "set_sha256": "192ea93becb52f361d827ec205810fd3171e6e948b44088cb6b97fee96c7d6d9"
  },
+ "m2_after_branch_b": {
+  "source": "branch-b.json m2_joins (class 3, no rung limit, no rail plan keep-out)",
+  "diagnostic_result": "search_exhausted under the diagnostic's bounds, not proof that no path exists: the rail tracks as plan-view keep-outs outside the rail pads' area grown by 0.25 mm, a 40 mm window, 6,000,000 expansions, and the grid router's raster with its clearance margins (0.2 mm track, 0.21 mm clearance, 0.6 mm vias), on the stage 2 board",
+  "nodes_joined_in_branch_b": [
+   "U4148.6",
+   "U7206.9",
+   "U7306.9",
+   "U7406.9"
+  ],
+  "nodes_open_on_result_board": [
+   "U7309.9",
+   "U7406.13",
+   "U8418.6"
+  ],
+  "joins": [
+   {
+    "amp_pin": "U8418.6",
+    "net": "X17C90830551FE88A20DB",
+    "node_complete_on_branch_b": false,
+    "segments": 45,
+    "vias": 2,
+    "layers": [
+     "B.Cu",
+     "In2.Cu",
+     "In3.Cu"
+    ],
+    "routed_length_mm": 35.225,
+    "crosses_rail_copper_in_plan": true,
+    "rail_plan_crossings": {
+     "+12V track on F.Cu, join on B.Cu": 1,
+     "-12V track on In3.Cu, join on B.Cu": 5,
+     "AGND track on B.Cu, join on In3.Cu": 8,
+     "+12V track on B.Cu, join on In3.Cu": 1,
+     "AGND track on F.Cu, join on In3.Cu": 1,
+     "+12V track on F.Cu, join on In3.Cu": 2
+    }
+   },
+   {
+    "amp_pin": "U7309.9",
+    "net": "X2AD336C5EC760D8657A4",
+    "node_complete_on_branch_b": false,
+    "segments": 0,
+    "vias": 0,
+    "layers": [],
+    "routed_length_mm": 0.0,
+    "crosses_rail_copper_in_plan": false,
+    "rail_plan_crossings": {}
+   },
+   {
+    "amp_pin": "U7206.9",
+    "net": "X41EB05739B1DC7B68A3C",
+    "node_complete_on_branch_b": true,
+    "segments": 26,
+    "vias": 3,
+    "layers": [
+     "B.Cu",
+     "In2.Cu",
+     "In3.Cu"
+    ],
+    "routed_length_mm": 31.368,
+    "crosses_rail_copper_in_plan": true,
+    "rail_plan_crossings": {
+     "+12V track on In2.Cu, join on In3.Cu": 14,
+     "AGND track on B.Cu, join on In3.Cu": 6,
+     "+12V track on F.Cu, join on In3.Cu": 1
+    }
+   },
+   {
+    "amp_pin": "U4148.6",
+    "net": "X5DFD6680674119D1FA3B",
+    "node_complete_on_branch_b": true,
+    "segments": 28,
+    "vias": 2,
+    "layers": [
+     "B.Cu",
+     "In2.Cu"
+    ],
+    "routed_length_mm": 12.887,
+    "crosses_rail_copper_in_plan": true,
+    "rail_plan_crossings": {
+     "-12V track on In3.Cu, join on B.Cu": 2,
+     "-12V track on F.Cu, join on B.Cu": 2,
+     "-12V track on B.Cu, join on In2.Cu": 5
+    }
+   },
+   {
+    "amp_pin": "U7306.9",
+    "net": "X6ADD434F9EB62A0584C4",
+    "node_complete_on_branch_b": true,
+    "segments": 11,
+    "vias": 1,
+    "layers": [
+     "In3.Cu"
+    ],
+    "routed_length_mm": 7.88,
+    "crosses_rail_copper_in_plan": false,
+    "rail_plan_crossings": {}
+   },
+   {
+    "amp_pin": "U7406.13",
+    "net": "XBC45FBB95B03CA4AC657",
+    "node_complete_on_branch_b": false,
+    "segments": 22,
+    "vias": 1,
+    "layers": [
+     "F.Cu",
+     "In3.Cu"
+    ],
+    "routed_length_mm": 11.577,
+    "crosses_rail_copper_in_plan": true,
+    "rail_plan_crossings": {
+     "AGND track on B.Cu, join on F.Cu": 1,
+     "AGND track on B.Cu, join on In3.Cu": 2
+    }
+   },
+   {
+    "amp_pin": "U7406.9",
+    "net": "XC8A3BB52F6673CB5AA53",
+    "node_complete_on_branch_b": true,
+    "segments": 2,
+    "vias": 0,
+    "layers": [
+     "In3.Cu"
+    ],
+    "routed_length_mm": 3.131,
+    "crosses_rail_copper_in_plan": false,
+    "rail_plan_crossings": {}
+   }
+  ],
+  "rung4_pads": [
+   {
+    "node": "U4148.6",
+    "pad": "D4120.1",
+    "distance_mm": 10.1908,
+    "branch_b": "joined in branch B"
+   },
+   {
+    "node": "U7206.9",
+    "pad": "R7225.2",
+    "distance_mm": 33.0918,
+    "branch_b": "joined in branch B"
+   },
+   {
+    "node": "U7306.9",
+    "pad": "R7325.2",
+    "distance_mm": 7.7384,
+    "branch_b": "joined in branch B"
+   },
+   {
+    "node": "U7309.9",
+    "pad": "R7332.1",
+    "distance_mm": 7.327,
+    "branch_b": "open on the result board"
+   },
+   {
+    "node": "U7309.9",
+    "pad": "D7314.2",
+    "distance_mm": 11.1881,
+    "branch_b": "open on the result board"
+   },
+   {
+    "node": "U7406.13",
+    "pad": "R7429.2",
+    "distance_mm": 4.0294,
+    "branch_b": "joined in branch B only to C7406.2; open from U7406.13"
+   },
+   {
+    "node": "U7406.13",
+    "pad": "C7406.2",
+    "distance_mm": 4.3077,
+    "branch_b": "joined in branch B only to R7429.2; open from U7406.13"
+   },
+   {
+    "node": "U7406.9",
+    "pad": "R7425.2",
+    "distance_mm": 25.5564,
+    "branch_b": "joined in branch B"
+   },
+   {
+    "node": "U8418.6",
+    "pad": "R8486.1",
+    "distance_mm": 4.0732,
+    "branch_b": "joined to its pin in branch B; the node stays open"
+   },
+   {
+    "node": "U8418.6",
+    "pad": "D8430.1",
+    "distance_mm": 20.4003,
+    "branch_b": "open on the result board"
+   },
+   {
+    "node": "U8418.6",
+    "pad": "D8428.2",
+    "distance_mm": 29.0006,
+    "branch_b": "joined to its pin in branch B; the node stays open"
+   }
+  ],
+  "placement_requests": [
+   {
+    "amp_pin": "U4148.6",
+    "pads_over_10mm": [
+     {
+      "pad": "D4120.1",
+      "distance_mm": 10.1908,
+      "face": "B",
+      "branch_b": "joined in branch B"
+     }
+    ]
+   },
+   {
+    "amp_pin": "U7206.9",
+    "pads_over_10mm": [
+     {
+      "pad": "R7226.2",
+      "distance_mm": 25.2885,
+      "face": "B",
+      "branch_b": "joined in branch B"
+     },
+     {
+      "pad": "R7225.2",
+      "distance_mm": 33.0918,
+      "face": "B",
+      "branch_b": "joined in branch B"
+     }
+    ]
+   },
+   {
+    "amp_pin": "U7309.9",
+    "pads_over_10mm": [
+     {
+      "pad": "D7314.2",
+      "distance_mm": 11.1881,
+      "face": "B",
+      "branch_b": "open on the result board"
+     }
+    ]
+   },
+   {
+    "amp_pin": "U7406.9",
+    "pads_over_10mm": [
+     {
+      "pad": "R7426.2",
+      "distance_mm": 24.3527,
+      "face": "B",
+      "branch_b": "joined in branch B"
+     },
+     {
+      "pad": "R7425.2",
+      "distance_mm": 25.5564,
+      "face": "B",
+      "branch_b": "joined in branch B"
+     }
+    ]
+   },
+   {
+    "amp_pin": "U8418.6",
+    "pads_over_10mm": [
+     {
+      "pad": "D8430.1",
+      "distance_mm": 20.4003,
+      "face": "B",
+      "branch_b": "open on the result board"
+     },
+     {
+      "pad": "D8428.2",
+      "distance_mm": 29.0006,
+      "face": "B",
+      "branch_b": "joined to its pin in branch B; the node stays open"
+     }
+    ]
+   }
+  ]
+ },
  "items": [
   {"class":"FH12 escapes","end_nm":[399350000,98950000],"kind":"segment","layer":"B.Cu","net":"X3357038F649D93F17C02","start_nm":[398200000,98950000],"uuid":"d0212a2e-5b80-54f2-9794-911d4d615a8a","width_nm":250000},
   {"class":"FH12 escapes","end_nm":[399350000,97950000],"kind":"segment","layer":"B.Cu","net":"XC89A7749C254CCD82B34","start_nm":[398200000,97950000],"uuid":"a4a9c909-2c6a-5793-824e-c436e5f4fa77","width_nm":250000},

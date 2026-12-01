@@ -19,6 +19,9 @@ START = '84753730'
 P1_COMMIT = 'cf0a3ed1'
 PREP, R2 = '.circuit-cache/jr-pilot2-prep', '.circuit-cache/jr-pilot2-r2'
 PY = '/home/user/venv312/bin/python'
+# The pins of the deferred AGND taps class 5 left open (rec-5-dist.json names only the islands): s2_route.tap_islands on
+# stage2/dump-5-before-join.json with the deferred pins of rec-3-taps.json, read only, after the result review (N5).
+DIST_OPEN_PINS = {'AGND-134': 'C7521.2', 'AGND-206': 'C7121.2', 'AGND-251': 'U8406.14'}
 
 
 def load(p):
@@ -74,12 +77,21 @@ def scripts_diff():
     return out
 
 
-def method(name, sec, completed, k_edges, basis):
-    fig = round(sec / completed, 3) if completed else None
-    return {'branch': name, 'time_sec': sec, 'time_basis': basis, 'completed_connections': completed,
-            'seconds_per_completed_connection': fig if fig is not None else 'not defined',
-            'k_native_open_edges': k_edges, 'k_estimate_sec': round(fig * k_edges, 1) if fig is not None else 'not defined',
-            'k_estimate_basis': 'figure times K native open edges, linear (ASSUMED)'}
+def per(sec, completed, k_edges):
+    fig = round(sec / completed, 3) if sec is not None and completed else None
+    return {'time_sec': sec, 'completed_connections': completed, 'seconds_per_completed_connection': fig if fig is not None else 'not defined',
+            'k_estimate_sec': round(fig * k_edges, 1) if fig is not None else 'not defined'}
+
+
+def method(name, times, counting, k_edges):
+    """Each time basis on each counting basis; the K count matches the counting basis (result review R1)."""
+    return {'branch': name,
+            'by_counting_basis': {basis: {'common_base_open_edges': c['common_base'], 'branch_open_edges': c['branch'],
+                                          'k_native_open_edges': k_edges[basis],
+                                          'by_time': {t: per(sec, c['completed'], k_edges[basis]) for t, (sec, _) in times.items()}}
+                                  for basis, c in counting.items()},
+            'time_bases': {t: why for t, (_, why) in times.items()},
+            'k_estimate_basis': 'figure times K native open edges on the same counting basis, linear (ASSUMED)'}
 
 
 def main(out):
@@ -88,16 +100,25 @@ def main(out):
     rows = {}
     # Inputs
     seed = subprocess.run([PY, str(D / 's0_seed.py'), 'check', '/dev/stdout'], cwd=ROOT, capture_output=True, text=True)
-    changed = [l for l in git('diff', '--name-status', START, '--').splitlines() if not l.split('\t')[-1].startswith(REL)]
+    # The study's own commits (those that touch the study folder) may change nothing else; commits of the manager line
+    # merged after the start commit are listed apart (review a6965d8b: 80210541, e65bd592, 269944d0 and the review itself).
+    own = git('log', '--format=%H', f'{START}..HEAD', '--', REL).split()
+    changed = sorted({f'{c[:8]} {f}' for c in own for f in git('show', '--name-only', '--format=', c).split() if not f.startswith(REL)})
+    others = [l for l in git('log', '--format=%h %s', f'{START}..HEAD').splitlines() if not any(c.startswith(l.split()[0]) for c in own)]
     status = [s for s in git('status', '--porcelain').splitlines() if not s[3:].startswith(REL)]
     rows['Inputs'] = row('PASS' if seed.returncode == 0 and resume['pass'] and not changed and not status else 'FAIL',
                          {'start_commit': START, 'resume_check': {k: resume[k] for k in ('pass',) if k in resume},
-                          'inputs_check_now_exit': seed.returncode, 'tracked_changes_since_start_outside_study': changed,
+                          'inputs_check_now_exit': seed.returncode, 'study_commits_changing_files_outside_study': changed,
                           'git_status_outside_study': status,
-                          'commits_since_start': git('log', '--format=%h %s', f'{START}..HEAD').splitlines()})
+                          'study_commits_since_start': git('log', '--format=%h %s', f'{START}..HEAD', '--', REL).splitlines(),
+                          'other_commits_since_start': others})
     sd = scripts_diff()
     rows['Scripts'] = row('RECORDED', {'against': f'scripts/stack/studies/jr_pilot/ at {P1_COMMIT}', 'files': sd,
-                                       'changes_beyond_paths_and_terms': 'listed in the README section on the scripts'})
+                                       'changes_beyond_paths_and_terms': 'listed in the README section on the scripts',
+                                       'beyond_the_terms': [{'what': 'stage 2b joins the -12V In3.Cu islands the pre-fan cut off (s2b_run.sh, prop-7j-join12)',
+                                                             'why': 'the brief joins islands after classes 3, 4 and 5 only; the join applies to both branches',
+                                                             'asymmetry': 'the islands branch B leaves (5 holding -12V vias) are listed, not joined: the choice '
+                                                                          'differs between stage 2b and the branches'}]})
     # branch boards
     boards = {'A': ba['board'] if ba else None, 'B': bb['board'] if bb else None}
     cand = [(k, v) for k, v in boards.items() if v and v.get('native_open_edges') is not None and v.get('figures')]
@@ -108,7 +129,7 @@ def main(out):
                             {k: p and {kk: (len(vv) if isinstance(vv, list) else vv) for kk, vv in p.items()} for k, p in poses.items()})
     d1 = prep['drc_end_of_stage1']
     rows['Preparation'] = row('PASS' if not d1['rule_errors'] and not d1['schematic_parity_issues'] else 'FAIL',
-                              {'record': 'prep.json', 'stage1_board_equal_on_resume': resume.get('stage1', {}).get('equal'),
+                              {'record': 'prep.json', 'stage1_board_equal_on_resume': resume['stage1_board']['equal'],
                                'drc_end_of_stage1': {k: d1[k] for k in ('rule_errors', 'schematic_parity_issues')}})
     sc = crit['scope_complete']
     drc_ok = all(not v['rule_errors'] and not v['schematic_parity_issues'] for v in crit['drc_after_each_class'].values())
@@ -190,15 +211,26 @@ def main(out):
                                                                                                          'segments_under_0_20_mm')} for k, v in boards.items()},
                            'inverting_nodes': crit['class_records'].get('m2', {}).get('nodes'),
                            'crossings': crit['scope']['dist']['crossings'], 'crossings_per_node': crit['scope']['dist']['crossings_per_node'],
-                           'm1_via_distances': m1.get('opposite_face')})
-    k_edges = st0['item6_counts']['boards'][1]['native_unconnected_edges'] if len(st0['item6_counts']['boards']) > 1 else None
+                           'm1_via_distances': m1.get('opposite_face'),
+                           'm2_joins_in_branch_b': bb and [{k: j[k] for k in ('amp_pin', 'node_complete_on_branch_b', 'segments', 'vias', 'layers',
+                                                                               'routed_length_mm', 'rail_plan_crossings')} for j in bb['m2_joins']]})
+    k_refill = load('.circuit-cache/jr-pilot2-s0/k-edges-refill.json')
+    k_edges = {'as_saved': st0['item6_counts']['boards'][1]['native_unconnected_edges'], 'refilled': k_refill['native_unconnected_edges']}
     meth = {}
     if bb:
-        meth['B'] = method('B', bb['process_sec'], bb['board']['completed_connections'], k_edges, 'process time of branch B (s3b_route.py), queue waits apart')
+        meth['B'] = method('B', {'process': (bb['process_sec'], 'process time of s3b_route.py (time.process_time), classes 1 to 3 only'),
+                                 'wall': (bb['wall_sec'], bb['wall_basis'])}, bb['counting'], k_edges)
     if ba:
-        meth['A'] = method('A', ba['router_runtime_sec_sum'], ba['board']['completed_connections'], k_edges,
-                           'router_runtime_sec summed over attempts, queue waits apart')
-    rows['Method'] = row('RECORDED', meth)
+        common_saved = load(f'{PREP}/stage2b/ratsnest-common.json')['native_unconnected_edges']
+        meth['A'] = method('A', {'router': (ba['router_runtime_sec_sum'], 'router_runtime_sec summed over attempts, queue waits apart')},
+                           {'refilled': {'common_base': ba['common_base_open_edges'], 'branch': ba['board']['native_open_edges'], 'completed': 0},
+                            'as_saved': {'common_base': common_saved, 'branch': common_saved, 'completed': 0}}, k_edges)
+    rows['Method'] = row('RECORDED', meth | {
+        'k_counts': {'as_saved': k_edges['as_saved'], 'refilled': k_edges['refilled'], 'refilled_record': '.circuit-cache/jr-pilot2-s0/k-edges-refill.json',
+                     'k_board_sha256': k_refill['board_sha256'],
+                     'note': 'the K copy has no routed copper, so a refill closes none of its edges and both counts are equal'},
+        'note': 'branch B built its connections on the as-saved basis (2,046 = 177 + 1 + 1,868) and so also routed rail and ground '
+                'connections that a refill closes through the planes; see branch-b.json track_length_mm_by_class'})
     s2_rep = crit['replay_byte_identical'] and pre.get('replay_byte_identical')
     rows['Reproducibility'] = row('PASS' if s2_rep and bb and bb['reproducibility']['byte_identical'] else 'FAIL',
                                   {'stage2_byte_identical': crit['replay_byte_identical'], 'stage2b_byte_identical': pre.get('replay_byte_identical'),
@@ -206,9 +238,15 @@ def main(out):
                                    'branch_b_second_run_scope': bb and ('classes 1 and 2 only: the first run took more than 7,200 s'
                                                                         if bb['process_sec'] > 7200 else 'all classes'),
                                    'branch_a': 'replayed from each kept session (prepare, then route_kicad.py finish); no second router run'})
+    after = crit.get('m2_after_branch_b', {})
+    tp_fenced = ('TP990019.1', 'TP990021.1', 'TP990023.1')
     req = {'stacked_pairs': {'taps_record': crit['class_records']['taps']['stacked_pairs'], 'dist_record': crit['class_records']['dist']['stacked_pairs']},
-           'rung4_pads': crit['class_records'].get('m2', {}).get('rung4_pads'),
-           'm2_over_10mm': crit['class_records'].get('m2', {}).get('placement_requests'),
+           'rung4_pads': after.get('rung4_pads') or crit['class_records'].get('m2', {}).get('rung4_pads'),
+           'm2_over_10mm': after.get('placement_requests') or crit['class_records'].get('m2', {}).get('placement_requests'),
+           'm2_note': 'each M2 request carries its pad\'s status on branch B\'s board (critical.json m2_after_branch_b)',
+           'tap_pins_without_site': [x | ({'question': 'a fenced test terminal like TP990013/15/17: via in the pad, as at those three?'}
+                                          if x['pad'] in tp_fenced else {}) for x in crit['class_records']['taps']['no_site']],
+           'distribution_taps_open': [{'island': i, 'pin': DIST_OPEN_PINS.get(i)} for i in crit['class_records']['dist']['open']['deferred_taps']],
            'pins_not_prefanned': pre.get('not_placed')}
     rows['Requests'] = row('RECORDED', req)
     gate = ('Inputs', 'Placement', 'Preparation', 'Parity')

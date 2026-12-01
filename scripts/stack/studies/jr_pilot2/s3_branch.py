@@ -1,7 +1,8 @@
 """JR pilot 2 branch records (brief Revision 3, DS-309): branch-b.json and branch-a.json from the branch folders. Host python.
 
 Usage:
-  s3_branch.py b PREP DIR REPLAY_DIR OUT.json
+  s3_branch.py b PREP DIR REPLAY_DIR OUT.json [GUARD_LOG [GUARD_LOG_2]]   (venv python with shapely; a guard log gives
+                                                                         the wall time from its heavy-guard verdict line)
   s3_branch.py a PREP OUT.json ATTEMPT_DIR[:POST_DIR] ...   (POST_DIR is the replay of that attempt's session; omit it
                                                              when the attempt left no session)
 A branch board's folder holds final/drc-summary.json, final/ratsnest.json, final/edges.json (complete native ratsnest
@@ -10,6 +11,8 @@ PREP/stage2b; with no session, branch A's board is its copy in .circuit-cache/jr
 """
 import hashlib
 import json
+import math
+import re
 import sys
 from pathlib import Path
 
@@ -56,8 +59,59 @@ def board_view(d, common_edges):
             'open_by_net': by_net}
 
 
-def branch_b(prep, d, rep, out):
+RAIL_NETS = ('+12V', '-12V', 'AGND', '+5V')
+
+
+def guard_secs(log):
+    if not log or not Path(log).exists():
+        return None
+    m = re.findall(r'heavy-guard: verdict=\S+ exit=\S+ secs=(\d+)', Path(log).read_text(errors='replace'))
+    return int(m[-1]) if m else None
+
+
+def m2_joins(d, st0_path):
+    """Branch B's class 3 copper on each inverting node net left open by stage 2: segments, vias, layers, routed length,
+    and the plan-view crossings of rail copper (+12V, -12V, AGND, +5V tracks on another layer) on the final board."""
+    from shapely.geometry import LineString
+    from shapely.strtree import STRtree
+    st0 = json.loads(Path(st0_path).read_text())['item7_critical_nets']['inverting_nodes_M2']['pad_sets']
+    amp = {x['net']: f"{x['amp']}.{x['pin']}" for x in st0}
+    rec = load(f'{d}/rec-b3.json')['connections_list']
+    left = sorted({x['net'] for x in rec if x.get('stage2_leftover') == 'M2'})
+    prop = load(f'{d}/prop-b3.json')['copper']
+    dump = load(f'{d}/dump-b3.json')
+    seg = lambda a, b: LineString([(a[0] / 1e6, a[1] / 1e6), (b[0] / 1e6, b[1] / 1e6)])
+    rails = [(seg(t['a'], t['b']).buffer(t['width'] / 2e6), t['net'], t['layer']) for t in dump['tracks'] if t['net'] in RAIL_NETS and t['a'] != t['b']]
+    tree = STRtree([g for g, _, _ in rails])
+    out = []
+    edges = {x['net']: [] for x in rec if x['net'] in left}
+    for x in rec:
+        if x['net'] in edges:
+            edges[x['net']].append({'ends': x['ends'], 'ok': x['ok'], 'cause': x.get('cause'), 'vias': x.get('vias'), 'segments': x.get('segments')})
+    open_nets = set((load(f'{d}/final/edges.json') and {e['net'] for e in load(f'{d}/final/edges.json')['edges']}) or [])
+    for n in left:
+        rows = [c for c in prop if c['net'] == n]
+        segs = [c for c in rows if c['kind'] == 'segment' and c['start_nm'] != c['end_nm']]
+        cross = {}
+        for c in segs:
+            ls = seg(c['start_nm'], c['end_nm'])
+            for i in tree.query(ls):
+                g, rn, rl = rails[i]
+                if rl != c['layer'] and g.intersects(ls):
+                    k = f'{rn} track on {rl}, join on {c["layer"]}'
+                    cross[k] = cross.get(k, 0) + 1
+        out.append({'net': n, 'amp_pin': amp.get(n), 'node_complete_on_branch_b': n not in open_nets, 'connections': edges[n],
+                    'segments': len(segs), 'vias': sum(c['kind'] == 'via' for c in rows), 'layers': sorted({c['layer'] for c in segs}),
+                    'routed_length_mm': round(sum(math.dist(c['start_nm'], c['end_nm']) for c in segs) / 1e6, 3),
+                    'rail_plan_crossings': cross, 'crosses_rail_copper_in_plan': bool(cross)})
+    return out
+
+
+def branch_b(prep, d, rep, out, log1=None, log2=None):
     common = load(f'{prep}/stage2b/edges-common.json')['native_unconnected_edges']
+    common_saved = load(f'{prep}/stage2b/ratsnest-common.json')['native_unconnected_edges']
+    saved = load(f'{d}/final/ratsnest.json')['native_unconnected_edges']
+    figs_b, figs_0 = load(f'{d}/figures.json'), load('.circuit-cache/jr-pilot2-a0/figures.json')
     run = load(f'{d}/branch-b-run.json')
     crit = {c: load(f'{d}/critical-b{c}.json') for c in ('1', '2', '3')}
     crit = {c: {k: v[k] for k in ('critical', 'present_unchanged')} | {'missing': len(v['missing_by_uuid']), 'changed': len(v['changed'])}
@@ -85,6 +139,16 @@ def branch_b(prep, d, rep, out):
     keys = ('schematic_parity_issues', 'per_type', 'unconnected_items', 'rule_errors')
     drc_same = d2 is not None and all(d1[k] == d2[k] for k in keys)
     res = {'branch': 'B', 'status': 'UNVALIDATED DRAFT', 'common_base_open_edges': common, 'run': run, 'process_sec': run['process_sec'],
+           'wall_sec': guard_secs(log1), 'wall_sec_second_run': guard_secs(log2),
+           'wall_basis': 'heavy-guard run time of s3b_run.sh: the router classes plus each class apply, DRC and critical check, and the final DRC, '
+                         'ratsnest, edges and islands; queue waits apart',
+           'counting': {'refilled': {'common_base': common, 'branch': view.get('native_open_edges'), 'completed': view.get('completed_connections'),
+                                     'basis': 's0_edges.py after an in-memory refill (rail and ground vias meet their planes)'},
+                        'as_saved': {'common_base': common_saved, 'branch': saved, 'completed': common_saved - saved,
+                                     'basis': 'ratsnest.py on the board with the zones as saved; the router built its connections on this basis '
+                                              '(177 + 1 + 1,868 = 2,046)'}},
+           'track_length_mm_by_class': {'branch': figs_b['copper']['track_length_mm_by_class'], 'common_base': figs_0['copper']['track_length_mm_by_class']},
+           'm2_joins': m2_joins(d, Path(__file__).resolve().parent / 'stage0.json'),
            'after_each_class': {'drc': drcs, 'critical_copper': crit}, 'board': view,
            'reproducibility': {'second_run_dir': rep, 'second_run_classes': sorted(rep_run['classes']) if rep_run else None,
                                'files': repro, 'compared': len(compared),
@@ -102,7 +166,12 @@ def branch_a(prep, out, specs):
         a_dir, _, post = s.partition(':')
         a = load(f'{a_dir}/attempt.json')
         dsn = load(f'{a_dir}-dsn/dsn-check.json') or load(f'{a_dir}/dsn-check.json')
-        r = {'attempt': a, 'dsn_check': dsn and {k: dsn.get(k) for k in ('structure_keepouts', 'matched_by_group', 'unmatched', 'wire_keepouts',
+        logp = ROOT / a_dir / 'routing-work/freerouting.log'
+        blocked = [l.strip() for l in logp.read_text(errors='replace').splitlines() if 'api.freerouting.app' in l] if logp.exists() else []
+        r = {'outward_attempts_blocked': {'lines': blocked, 'note': 'the router tried to send analytics to api.freerouting.app; route.py runs it '
+                                          'with docker --network none, so the DNS lookup failed and no outward action occurred. Later runs '
+                                          'keep --network none.'} if blocked else None,
+             'attempt': a, 'dsn_check': dsn and {k: dsn.get(k) for k in ('structure_keepouts', 'matched_by_group', 'unmatched', 'wire_keepouts',
                                                                           'image_keepouts', 'stop')}}
         if post:
             ci = load(f'{post}/critical-import.json')
@@ -125,6 +194,6 @@ def branch_a(prep, out, specs):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'b':
-        branch_b(*sys.argv[2:6])
+        branch_b(*sys.argv[2:8])
     else:
         branch_a(sys.argv[2], sys.argv[3], sys.argv[4:])
