@@ -8,14 +8,37 @@
 #   native parity; the same unmodified board beside the same schematic (.circuit-cache/subs3base-<id>/) is the
 #   baseline. Hash list of the new trees: .circuit-cache/subs3-boards.sha256.
 # - KiCad runs are serial (one oracle call at a time).
-# Usage: run_sub_s3.sh --stage3 [OUT_DIR]   (default .circuit-cache/sub-toggle/s3)
+# - DS-304 stage 0: the K source board and the rule files come by argument (no path into another worktree's cache),
+#   default the durable copies /mnt/project-files/osc-fh12-variant/stage3-rules/boards/fh12s3r-<id>/, checked first
+#   against fh12s3r-boards.sha256 (178 entries); the durable stage3/ copies are checked against boards.sha256 (175).
+# Usage: run_sub_s3.sh --stage3 [OUT_DIR] [--rules-dir DIR] [--rules-list FILE] [--stage3-dir DIR] [--stage3-list FILE]
+#   (OUT_DIR default .circuit-cache/sub-toggle/s3)
 set -euo pipefail
 if [ "${1:-}" != --stage3 ]; then echo "sub_toggle_variant: pass --stage3 to place the SUB parts; nothing run"; exit 0; fi
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 S=scripts/stack/studies/sub_toggle_variant
-O=${2:-.circuit-cache/sub-toggle/s3}
+shift
+O=.circuit-cache/sub-toggle/s3
+DUR=/mnt/project-files/osc-fh12-variant
+RULES_DIR=$DUR/stage3-rules/boards RULES_LIST=$DUR/stage3-rules/fh12s3r-boards.sha256
+S3_DIR=$DUR/stage3/boards S3_LIST=$DUR/stage3/boards.sha256
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --rules-dir) RULES_DIR=$2; shift 2 ;;
+    --rules-list) RULES_LIST=$2; shift 2 ;;
+    --stage3-dir) S3_DIR=$2; shift 2 ;;
+    --stage3-list) S3_LIST=$2; shift 2 ;;
+    -*) echo "unknown option $1"; exit 2 ;;
+    *) O=$1; shift ;;
+  esac
+done
+# the source copies against their hash lists before anything runs (a differing base copy is a STOP)
+[ "$(grep -c '' "$RULES_LIST")" = 178 ] || { echo "STOP: $RULES_LIST does not hold 178 entries"; exit 1; }
+[ "$(grep -c '' "$S3_LIST")" = 175 ] || { echo "STOP: $S3_LIST does not hold 175 entries"; exit 1; }
+(cd "$RULES_DIR" && sha256sum --quiet -c "$RULES_LIST") || { echo "STOP: a rule copy differs from $RULES_LIST"; exit 1; }
+(cd "$S3_DIR" && sha256sum --quiet -c "$S3_LIST") || { echo "STOP: a stage 3 copy differs from $S3_LIST"; exit 1; }
 V=.circuit-cache/sub-toggle/run
-WA=/home/user/wt-a/.circuit-cache
+WA=$RULES_DIR
 PY=${SHAPELY_PYTHON:-/home/user/venv312/bin/python}
 # DS-303 (3): the DS-269 re-site record, by argument to recheck_sub.py (durable copy; no path into another worktree)
 DS269=${SUB_DS269_RECORD:-/mnt/project-files/osc-fh12-variant/link-resite-ds269.json}

@@ -1,0 +1,661 @@
+{
+ "test": "DS-304 stage 0 items 1 to 5 (FH12 mounting pads to AGND)",
+ "status": "unvalidated draft; read only",
+ "path_fix": {
+  "tree_list": ".circuit-cache/subs3-boards.sha256",
+  "tracked_list": "scripts/stack/studies/sub_toggle_variant/stage3-tree.sha256",
+  "tracked_list_sha256": "5dcd8a1d657543c3528698e3f7a5303d976bd71e0518c75a1577a9f6587154ed",
+  "tree_reproduced": true,
+  "rerun_acceptance_all_true": true,
+  "rerun_stop": null,
+  "rerun_result_keys_differing_from_tracked": [
+   "L08_after_refill",
+   "boards"
+  ],
+  "rerun_note": "the re-run result differs from the tracked record only where the capped DRC reports pick other items (DS-287/DS-303: 199 per type, 499 for clearance and unconnected); the tracked record is kept and the re-run copy is result-stage3-rerun.json beside the extracts",
+  "variant_scripts_searched": [
+   "fh12_variant",
+   "el_joint_parts",
+   "sub_toggle_variant",
+   "link_recheck",
+   "link_net_alloc",
+   "fh12_mount_agnd"
+  ],
+  "worktree_paths_in_variant_scripts": [],
+  "ok": true
+ },
+ "symbols": {
+  "8": {
+   "pins": 10,
+   "contacts": 8,
+   "mounting_pins": [
+    {
+     "number": "MP1",
+     "name": "MOUNT",
+     "electrical_type": "passive",
+     "graphic": "line"
+    },
+    {
+     "number": "MP2",
+     "name": "MOUNT",
+     "electrical_type": "passive",
+     "graphic": "line"
+    }
+   ]
+  },
+  "14": {
+   "pins": 16,
+   "contacts": 14,
+   "mounting_pins": [
+    {
+     "number": "MP1",
+     "name": "MOUNT",
+     "electrical_type": "passive",
+     "graphic": "line"
+    },
+    {
+     "number": "MP2",
+     "name": "MOUNT",
+     "electrical_type": "passive",
+     "graphic": "line"
+    }
+   ]
+  },
+  "26": {
+   "pins": 28,
+   "contacts": 26,
+   "mounting_pins": [
+    {
+     "number": "MP1",
+     "name": "MOUNT",
+     "electrical_type": "passive",
+     "graphic": "line"
+    },
+    {
+     "number": "MP2",
+     "name": "MOUNT",
+     "electrical_type": "passive",
+     "graphic": "line"
+    }
+   ]
+  },
+  "40": {
+   "pins": 42,
+   "contacts": 40,
+   "mounting_pins": [
+    {
+     "number": "MP1",
+     "name": "MOUNT",
+     "electrical_type": "passive",
+     "graphic": "line"
+    },
+    {
+     "number": "MP2",
+     "name": "MOUNT",
+     "electrical_type": "passive",
+     "graphic": "line"
+    }
+   ]
+  }
+ },
+ "symbol_both_tabs_one_net_possible": true,
+ "footprints": {
+  "8": {
+   "footprint": "Hirose_FH12-8S-0.5SH_Horizontal.kicad_mod",
+   "contacts": 8,
+   "mounting": {
+    "MP1": {
+     "pad_mm": [
+      1.8,
+      2.2
+     ],
+     "nearest_contact": "1",
+     "gap_mm": 1.7241
+    },
+    "MP2": {
+     "pad_mm": [
+      1.8,
+      2.2
+     ],
+     "nearest_contact": "8",
+     "gap_mm": 1.7241
+    }
+   }
+  },
+  "14": {
+   "footprint": "Hirose_FH12-14S-0.5SH_Horizontal.kicad_mod",
+   "contacts": 14,
+   "mounting": {
+    "MP1": {
+     "pad_mm": [
+      1.8,
+      2.2
+     ],
+     "nearest_contact": "1",
+     "gap_mm": 1.7241
+    },
+    "MP2": {
+     "pad_mm": [
+      1.8,
+      2.2
+     ],
+     "nearest_contact": "14",
+     "gap_mm": 1.7241
+    }
+   }
+  },
+  "26": {
+   "footprint": "Hirose_FH12-26S-0.5SH_Horizontal.kicad_mod",
+   "contacts": 26,
+   "mounting": {
+    "MP1": {
+     "pad_mm": [
+      1.8,
+      2.2
+     ],
+     "nearest_contact": "1",
+     "gap_mm": 1.7241
+    },
+    "MP2": {
+     "pad_mm": [
+      1.8,
+      2.2
+     ],
+     "nearest_contact": "26",
+     "gap_mm": 1.7241
+    }
+   }
+  },
+  "40": {
+   "footprint": "Hirose_FH12-40S-0.5SH_Horizontal.kicad_mod",
+   "contacts": 40,
+   "mounting": {
+    "MP1": {
+     "pad_mm": [
+      1.8,
+      2.2
+     ],
+     "nearest_contact": "1",
+     "gap_mm": 1.7241
+    },
+    "MP2": {
+     "pad_mm": [
+      1.8,
+      2.2
+     ],
+     "nearest_contact": "40",
+     "gap_mm": 1.7241
+    }
+   }
+  }
+ },
+ "counts": {
+  "K": {
+   "fh12": 62,
+   "mounting_pads": 124,
+   "expected_fh12": 62,
+   "matches": true,
+   "mounting_pad_nets_today": {
+    "unconnected-(...)": 124,
+    "other": 0
+   },
+   "rule_1_present": true,
+   "rule_1_covers_mounting_pad_to_contact": true
+  },
+  "P": {
+   "fh12": 42,
+   "mounting_pads": 84,
+   "expected_fh12": 42,
+   "matches": true,
+   "mounting_pad_nets_today": {
+    "unconnected-(...)": 84,
+    "other": 0
+   },
+   "rule_1_present": true,
+   "rule_1_covers_mounting_pad_to_contact": true
+  },
+  "JL": {
+   "fh12": 10,
+   "mounting_pads": 20,
+   "expected_fh12": 10,
+   "matches": true,
+   "mounting_pad_nets_today": {
+    "unconnected-(...)": 20,
+    "other": 0
+   },
+   "rule_1_present": true,
+   "rule_1_covers_mounting_pad_to_contact": true
+  },
+  "JR": {
+   "fh12": 7,
+   "mounting_pads": 14,
+   "expected_fh12": 7,
+   "matches": true,
+   "mounting_pad_nets_today": {
+    "unconnected-(...)": 14,
+    "other": 0
+   },
+   "rule_1_present": true,
+   "rule_1_covers_mounting_pad_to_contact": true
+  },
+  "EL": {
+   "fh12": 0,
+   "mounting_pads": 0,
+   "expected_fh12": 0,
+   "matches": true,
+   "mounting_pad_nets_today": {
+    "unconnected-(...)": 0,
+    "other": 0
+   },
+   "rule_1_present": null,
+   "rule_1_covers_mounting_pad_to_contact": null
+  },
+  "O1": {
+   "fh12": 1,
+   "mounting_pads": 2,
+   "expected_fh12": 1,
+   "matches": true,
+   "mounting_pad_nets_today": {
+    "unconnected-(...)": 2,
+    "other": 0
+   },
+   "rule_1_present": true,
+   "rule_1_covers_mounting_pad_to_contact": true
+  },
+  "O3": {
+   "fh12": 1,
+   "mounting_pads": 2,
+   "expected_fh12": 1,
+   "matches": true,
+   "mounting_pad_nets_today": {
+    "unconnected-(...)": 2,
+    "other": 0
+   },
+   "rule_1_present": true,
+   "rule_1_covers_mounting_pad_to_contact": true
+  },
+  "O5": {
+   "fh12": 1,
+   "mounting_pads": 2,
+   "expected_fh12": 1,
+   "matches": true,
+   "mounting_pad_nets_today": {
+    "unconnected-(...)": 2,
+    "other": 0
+   },
+   "rule_1_present": true,
+   "rule_1_covers_mounting_pad_to_contact": true
+  }
+ },
+ "totals": {
+  "fh12": 124,
+  "mounting_pads": 248,
+  "expected": [
+   124,
+   248
+  ]
+ },
+ "nearest_contact_net_class": [
+  {
+   "board": "JL",
+   "size": 40,
+   "pad": "MP1",
+   "gap_mm": 1.7241,
+   "nearest_contact": "1",
+   "classes": {
+    "signal": 10
+   }
+  },
+  {
+   "board": "JL",
+   "size": 40,
+   "pad": "MP2",
+   "gap_mm": 1.7241,
+   "nearest_contact": "40",
+   "classes": {
+    "AGND": 10
+   }
+  },
+  {
+   "board": "JR",
+   "size": 40,
+   "pad": "MP1",
+   "gap_mm": 1.7241,
+   "nearest_contact": "1",
+   "classes": {
+    "signal": 7
+   }
+  },
+  {
+   "board": "JR",
+   "size": 40,
+   "pad": "MP2",
+   "gap_mm": 1.7241,
+   "nearest_contact": "40",
+   "classes": {
+    "AGND": 7
+   }
+  },
+  {
+   "board": "K",
+   "size": 8,
+   "pad": "MP1",
+   "gap_mm": 1.7241,
+   "nearest_contact": "1",
+   "classes": {
+    "AGND": 15,
+    "signal": 16
+   }
+  },
+  {
+   "board": "K",
+   "size": 8,
+   "pad": "MP2",
+   "gap_mm": 1.7241,
+   "nearest_contact": "8",
+   "classes": {
+    "signal": 31
+   }
+  },
+  {
+   "board": "K",
+   "size": 14,
+   "pad": "MP1",
+   "gap_mm": 1.7241,
+   "nearest_contact": "1",
+   "classes": {
+    "signal": 3,
+    "AGND": 6
+   }
+  },
+  {
+   "board": "K",
+   "size": 14,
+   "pad": "MP2",
+   "gap_mm": 1.7241,
+   "nearest_contact": "14",
+   "classes": {
+    "signal": 8,
+    "AGND": 1
+   }
+  },
+  {
+   "board": "K",
+   "size": 26,
+   "pad": "MP1",
+   "gap_mm": 1.7241,
+   "nearest_contact": "1",
+   "classes": {
+    "signal": 1,
+    "AGND": 2
+   }
+  },
+  {
+   "board": "K",
+   "size": 26,
+   "pad": "MP2",
+   "gap_mm": 1.7241,
+   "nearest_contact": "26",
+   "classes": {
+    "signal": 3
+   }
+  },
+  {
+   "board": "K",
+   "size": 40,
+   "pad": "MP1",
+   "gap_mm": 1.7241,
+   "nearest_contact": "1",
+   "classes": {
+    "AGND": 19
+   }
+  },
+  {
+   "board": "K",
+   "size": 40,
+   "pad": "MP2",
+   "gap_mm": 1.7241,
+   "nearest_contact": "40",
+   "classes": {
+    "signal": 19
+   }
+  },
+  {
+   "board": "O1",
+   "size": 8,
+   "pad": "MP1",
+   "gap_mm": 1.7241,
+   "nearest_contact": "1",
+   "classes": {
+    "signal": 1
+   }
+  },
+  {
+   "board": "O1",
+   "size": 8,
+   "pad": "MP2",
+   "gap_mm": 1.7241,
+   "nearest_contact": "8",
+   "classes": {
+    "signal": 1
+   }
+  },
+  {
+   "board": "O3",
+   "size": 8,
+   "pad": "MP1",
+   "gap_mm": 1.7241,
+   "nearest_contact": "1",
+   "classes": {
+    "signal": 1
+   }
+  },
+  {
+   "board": "O3",
+   "size": 8,
+   "pad": "MP2",
+   "gap_mm": 1.7241,
+   "nearest_contact": "8",
+   "classes": {
+    "signal": 1
+   }
+  },
+  {
+   "board": "O5",
+   "size": 8,
+   "pad": "MP1",
+   "gap_mm": 1.7241,
+   "nearest_contact": "1",
+   "classes": {
+    "signal": 1
+   }
+  },
+  {
+   "board": "O5",
+   "size": 8,
+   "pad": "MP2",
+   "gap_mm": 1.7241,
+   "nearest_contact": "8",
+   "classes": {
+    "signal": 1
+   }
+  },
+  {
+   "board": "P",
+   "size": 8,
+   "pad": "MP1",
+   "gap_mm": 1.7241,
+   "nearest_contact": "1",
+   "classes": {
+    "signal": 28
+   }
+  },
+  {
+   "board": "P",
+   "size": 8,
+   "pad": "MP2",
+   "gap_mm": 1.7241,
+   "nearest_contact": "8",
+   "classes": {
+    "AGND": 15,
+    "signal": 13
+   }
+  },
+  {
+   "board": "P",
+   "size": 14,
+   "pad": "MP1",
+   "gap_mm": 1.7241,
+   "nearest_contact": "1",
+   "classes": {
+    "signal": 8,
+    "AGND": 1
+   }
+  },
+  {
+   "board": "P",
+   "size": 14,
+   "pad": "MP2",
+   "gap_mm": 1.7241,
+   "nearest_contact": "14",
+   "classes": {
+    "signal": 3,
+    "AGND": 6
+   }
+  },
+  {
+   "board": "P",
+   "size": 26,
+   "pad": "MP1",
+   "gap_mm": 1.7241,
+   "nearest_contact": "1",
+   "classes": {
+    "signal": 3
+   }
+  },
+  {
+   "board": "P",
+   "size": 26,
+   "pad": "MP2",
+   "gap_mm": 1.7241,
+   "nearest_contact": "26",
+   "classes": {
+    "signal": 1,
+    "AGND": 2
+   }
+  },
+  {
+   "board": "P",
+   "size": 40,
+   "pad": "MP1",
+   "gap_mm": 1.7241,
+   "nearest_contact": "1",
+   "classes": {
+    "signal": 2
+   }
+  },
+  {
+   "board": "P",
+   "size": 40,
+   "pad": "MP2",
+   "gap_mm": 1.7241,
+   "nearest_contact": "40",
+   "classes": {
+    "AGND": 2
+   }
+  }
+ ],
+ "rule_1": "\"fh12 same-footprint lands\": A and B pads of one J7????? reference, clearance min 0.20 mm (each board rule file); it covers a mounting pad against a contact land of its own connector",
+ "min_mount_to_contact_gap_mm": 1.7241,
+ "erc_today": {
+  "K": {
+   "errors": 0,
+   "warnings": {
+    "endpoint_off_grid": 89
+   },
+   "markers_on_mounting_pins": [],
+   "AGND_pins_in_netlist": 2643,
+   "AGND_pins_on_fh12_contacts": 681,
+   "agnd_global_label_on_one_pin": false
+  },
+  "P": {
+   "errors": 0,
+   "warnings": {
+    "endpoint_off_grid": 58
+   },
+   "markers_on_mounting_pins": [],
+   "AGND_pins_in_netlist": 463,
+   "AGND_pins_on_fh12_contacts": 232,
+   "agnd_global_label_on_one_pin": false
+  },
+  "JL": {
+   "errors": 0,
+   "warnings": {
+    "endpoint_off_grid": 18,
+    "pin_to_pin": 86
+   },
+   "markers_on_mounting_pins": [],
+   "AGND_pins_in_netlist": 1401,
+   "AGND_pins_on_fh12_contacts": 284,
+   "agnd_global_label_on_one_pin": false
+  },
+  "JR": {
+   "errors": 0,
+   "warnings": {
+    "endpoint_off_grid": 15,
+    "pin_to_pin": 118
+   },
+   "markers_on_mounting_pins": [],
+   "AGND_pins_in_netlist": 1089,
+   "AGND_pins_on_fh12_contacts": 162,
+   "agnd_global_label_on_one_pin": false
+  },
+  "EL": {
+   "errors": 0,
+   "warnings": {
+    "endpoint_off_grid": 8,
+    "pin_to_pin": 24
+   },
+   "markers_on_mounting_pins": [],
+   "AGND_pins_in_netlist": 72,
+   "AGND_pins_on_fh12_contacts": 0,
+   "agnd_global_label_on_one_pin": false
+  },
+  "O1": {
+   "errors": 0,
+   "warnings": {
+    "endpoint_off_grid": 1,
+    "isolated_pin_label": 1
+   },
+   "markers_on_mounting_pins": [],
+   "AGND_pins_in_netlist": 1,
+   "AGND_pins_on_fh12_contacts": 1,
+   "agnd_global_label_on_one_pin": true
+  },
+  "O3": {
+   "errors": 0,
+   "warnings": {
+    "endpoint_off_grid": 1,
+    "isolated_pin_label": 1
+   },
+   "markers_on_mounting_pins": [],
+   "AGND_pins_in_netlist": 1,
+   "AGND_pins_on_fh12_contacts": 1,
+   "agnd_global_label_on_one_pin": true
+  },
+  "O5": {
+   "errors": 0,
+   "warnings": {
+    "endpoint_off_grid": 1,
+    "isolated_pin_label": 1
+   },
+   "markers_on_mounting_pins": [],
+   "AGND_pins_in_netlist": 1,
+   "AGND_pins_on_fh12_contacts": 1,
+   "agnd_global_label_on_one_pin": true
+  }
+ },
+ "o_boards_have_agnd": true,
+ "stops": [],
+ "ok": true
+}
