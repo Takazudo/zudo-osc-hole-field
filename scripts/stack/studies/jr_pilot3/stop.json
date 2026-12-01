@@ -1,0 +1,132 @@
+{
+ "schema_version": 1,
+ "brief": "mc04-jr-pilot3-routing-brief-20261201.md Revision 1 (DS-312)",
+ "status": "STOP (unvalidated draft)",
+ "stop": "a class ends with a DRC error-severity item (brief STOPs, third item)",
+ "class": 9,
+ "class_name": "remainder",
+ "drc_after_class_9": {
+  "rule_errors": 1,
+  "schematic_parity_issues": 0,
+  "record": ".circuit-cache/jr-pilot3-route/stage2/drc-9/drc-summary.json"
+ },
+ "error_item": {
+  "type": "clearance",
+  "description": "Clearance violation (netclass 'Rails' clearance 0.2500 mm; actual 0.2000 mm)",
+  "items": [
+   {
+    "track": "-12V, In2.Cu, 0.40 mm, (380.7, 117.7) to (383.0, 117.7) mm",
+    "uuid": "714423b5-0a9a-58b8-8461-43917aa468ca",
+    "placed_by": "class 9 (prop-9-rest.json)"
+   },
+   {
+    "track": "XC6A7664726BAFEE0BCFA, In2.Cu, 0.20 mm, (383.5, 114.2) to (383.5, 124.5) mm",
+    "uuid": "fe26de9c-6e2f-542f-8ae0-e36c298feda9",
+    "placed_by": "class 8 (prop-8-dist.json), a reference net"
+   }
+  ]
+ },
+ "cause": "tooling: s2_netroute.py routes a rail net at grid clearance 0.21 mm with grid_router grow 0.05 mm on rail copper; the grow widens existing rail obstacles only, so a new -12V track met an existing 0.20 mm signal track at 0.20 mm edge to edge (Rails netclass 0.25 mm). Classes 1 to 8 passed the gate.",
+ "not_done_because_of_the_stop": [
+  "stage 3 (final refill DRC, sort of open edges, pictures, copper use)",
+  "result.json and README",
+  "the second run (started, then stopped at the STOP)"
+ ],
+ "figures_at_stop": {
+  "native_open_edges_as_saved_after_class_9": 535,
+  "router_process_sec_classes_2_to_9": 7219.479,
+  "stage2_wall_sec": 8550,
+  "classes": [
+   {
+    "order": 1,
+    "class": "escapes",
+    "connections": 280,
+    "completed": 280,
+    "open_by_cause": {},
+    "process_sec": "not recorded by s2_escapes.py (pilot 2 script, unchanged); in the wall time"
+   },
+   {
+    "order": 2,
+    "class": "m1",
+    "connections": 194,
+    "completed": 194,
+    "open_by_cause": {
+     "link failed": 0,
+     "via failed": 0
+    },
+    "process_sec": 28.32
+   },
+   {
+    "order": 3,
+    "class": "m2",
+    "connections": 56,
+    "completed": 53,
+    "open_by_cause": {
+     "node left for class 9": 3
+    },
+    "process_sec": 230.838
+   },
+   {
+    "order": 4,
+    "class": "m3",
+    "connections": 5,
+    "completed": 5,
+    "open_by_cause": {},
+    "process_sec": 7.688
+   },
+   {
+    "order": 5,
+    "class": "local",
+    "connections": 153,
+    "completed": 146,
+    "open_by_cause": {
+     "no path on its face": 7
+    },
+    "process_sec": 127.716
+   },
+   {
+    "order": 6,
+    "class": "fanout",
+    "connections": 2128,
+    "completed": 1573,
+    "open_by_cause": {
+     "no via site": 555
+    },
+    "process_sec": 63.633
+   },
+   {
+    "order": 7,
+    "class": "link",
+    "connections": 184,
+    "completed": 83,
+    "open_by_cause": {
+     "budget": 84,
+     "no channel": 17
+    },
+    "process_sec": 264.258
+   },
+   {
+    "order": 8,
+    "class": "dist",
+    "connections": null,
+    "completed": null,
+    "open_by_cause": {
+     "open (see open and open_cause)": 67
+    },
+    "process_sec": 3888.745
+   },
+   {
+    "order": 9,
+    "class": "rest",
+    "connections": 1737,
+    "completed": 1201,
+    "open_by_cause": {
+     "no channel": 525,
+     "rule": 11
+    },
+    "process_sec": 2608.281
+   }
+  ]
+ },
+ "durable_copy": "/mnt/project-files/osc-fh12-variant/jr-pilot3/ (SHA256SUMS; durable-files.sha256 here)"
+}
