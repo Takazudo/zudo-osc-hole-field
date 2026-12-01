@@ -1,0 +1,50 @@
+{
+ "cases": 4,
+ "all_fail": true,
+ "rows": [
+  {
+   "mutation": "JL-K-JL-L01: front pads 1 and 3 nets swapped",
+   "fails": true,
+   "new_stop": [
+    "JL-K-JL-L01: contact pad or net difference: 1: front XBF3BE4FDE28392550991 meets K 40 X878F2A279999CCD4A075"
+   ],
+   "rows_turned_false": [
+    "nets_62_of_62",
+    "pads_1212_and_pairing"
+   ]
+  },
+  {
+   "mutation": "JL-K-JL-L01: K footprint J700102 moved 0.1 mm in x",
+   "fails": true,
+   "new_stop": [
+    "JL-K-JL-L01: K footprint 0.100 mm or 0 deg off its site box or not on B.Cu"
+   ],
+   "rows_turned_false": [
+    "footprint_against_box"
+   ]
+  },
+  {
+   "mutation": "P-K-P-L08: spare position 26 off AGND on K (+12V)",
+   "fails": true,
+   "new_stop": [
+    "P-K-P-L08: contact pad or net difference: 26: front AGND meets K 15 +12V"
+   ],
+   "rows_turned_false": [
+    "nets_62_of_62",
+    "pads_1212_and_pairing"
+   ]
+  },
+  {
+   "mutation": "pass-through /H1/SLEW_BUFFERED: K end of JL-P-K-JL-L01 set to AGND",
+   "fails": true,
+   "new_stop": [
+    "JL-P-K-JL-L01: contact pad or net difference: 1: front X2116EAF991E4FD59E329 meets K 40 AGND",
+    "pass-through /H1/SLEW_BUFFERED broken"
+   ],
+   "rows_turned_false": [
+    "nets_62_of_62",
+    "pads_1212_and_pairing"
+   ]
+  }
+ ]
+}
