@@ -1,6 +1,7 @@
 # FH12 mounting pads to AGND (DS-304)
 
-Brief: `circuit/orchestration/campaigns/osc-stack-20261114/mc04-fh12-mount-agnd-brief-20261201.md`, Revision 1.
+Brief: `circuit/orchestration/campaigns/osc-stack-20261114/mc04-fh12-mount-agnd-brief-20261201.md`, Revision 2
+(DS-305, wt-a d6972149). Revision 1 raised one STOP on the refill check; DS-305 narrowed that term.
 
 - Worktree: `/home/user/wt-b`, start commit `cbfe062a`.
 - Every schematic and board here is an unvalidated draft. Nothing is adopted, limits are ASSUMED, and #318 stays HOLD.
@@ -10,36 +11,55 @@ Brief: `circuit/orchestration/campaigns/osc-stack-20261114/mc04-fh12-mount-agnd-
   - `result.json` (stage 2, every acceptance row)
   - `mount-agnd-boards.sha256` (the new copies, 584 entries)
 
-## STOP: shorts on the refilled P and O copies name a mounting pad
+## Refill check holds under Revision 2: all 39 tab shorts are pre-existing old-copper pairs, listed for rip-up
 
-The STOP was raised. The shorts are on the refilled scratch copies (`.circuit-cache/mntra-<id>/`).
+Revision 1 raised a STOP here. DS-305 closed it by narrowing the term.
 
-**What the shorts are.** In every case the other item is an old track or via. These are void copper from earlier
-routing, overlapping a tab land.
+**The Revision 2 term**, checked on the refilled scratch copies (`.circuit-cache/mntra-<id>/`):
+- No shorting or clearance item between a mounting pad and a zone fill.
+- No shorting or clearance item between a mounting pad and a part added since stage 3. On P those parts are J60102
+  to J60602, SW201 and SW401.
+- A short between a mounting pad and an old track or via is accepted only when two things hold:
+  - the same item pair, by UUID, is in a refilled base report of either run;
+  - the track or via is in the stage 3 copy (`.circuit-cache/fh12s3-<id>/`, by UUID).
 
-**Per board, refilled base against refilled new:**
+**Result: all 39 shorts meet the term** (P 33, O1 1, O3 1, O5 4).
 
-| Board | Shorting items (base / new) | Naming a mounting pad |
+| Board | Shorting items (refilled base / refilled new) | Shorts naming a mounting pad, accepted |
 | --- | --- | --- |
 | P | 83 / 83 | 33 |
 | O1 | 2 / 2 | 1 |
 | O3 | 1 / 1 | 1 |
 | O5 | 5 / 5 | 4 |
 
-The P overlaps include a +12V via and a −12V track.
+- No item fails the term, so there is no STOP.
+- Each pair is listed against its board's rip-up in `result.json` under `refill.<board>.rip_up_list`. Each entry
+  gives the mounting pad and the old copper with its UUID.
+- The P list includes a +12V via and a −12V track.
 
-**What the shorts are not.**
-- Every pair is in the refilled base report as well. KiCad reports only a few items per short, and the extra P items
-  it reports here are other pairs of the same unchanged copper.
-- None is against a zone fill.
-- No clearance item puts a mounting pad against a zone.
+## The tabs on P and the O boards are not grounded: they read connected only through void copper or old fill
 
-**Why it still matters.** With the tabs on AGND, this old copper would join signal and rail nets to AGND. Rip-up of
-void copper is outside this brief (NOT RUN).
+**What the connectivity shows.** On P, O1, O3 and O5, the oracle shows the mounting pads joined to AGND only through
+items that are not real ground connections:
+- old tracks and vias. On P, 45 of them (37 segments, 8 vias) carry former mounting-pad net names, and KiCad loads them
+  on AGND;
+- the old stored fill.
 
-**Effect on the result.**
-- The Refill check row fails its literal term ("no shorting_items").
-- `check_mount.py` exits 1.
+**After rip-up they will show unconnected.** The unconnected rise of P +1 and O +0 does not mean the tabs are
+grounded.
+
+**Until each board's rip-up, no refill, DRC count or connectivity figure on these four boards is a statement about
+the design.** Void copper under the tabs joins other nets to AGND (DS-305).
+
+## Known limit: five older study wrappers name wt-a script folders
+
+These older, non-variant wrappers name wt-a script folders, not caches. DS-305 lists them as a known limit; they are
+not changed here and do not hold the merge.
+- `scripts/stack/studies/mc04_s16_l0301_replan/checkpoints/c13/c13_wrapper.sh`
+- `scripts/stack/studies/mc04_s16_l0301_replan/run-rev3/checkpoints/c13/c13_wrapper.sh`
+- `scripts/stack/studies/mc04_s16b_l0301_continuation/checkpoints/k3/k3_wrapper.sh`
+- `scripts/stack/studies/mc04_s16b_l0301_continuation/stopped-run-1/k3/k3_wrapper.sh`
+- `scripts/stack/studies/mc04_s17_front_face_links/checkpoints/c3/c3_wrapper.sh`
 
 ## Stage 0 passed: the path fix reproduces the D stage 3 tree; 124 parts, 248 pads, 1.7241 mm to the nearest land
 
@@ -87,7 +107,7 @@ void copper is outside this brief (NOT RUN).
 **`link_recheck/check.py`.** It reads the mounting net from the netlists. With the pins unconnected it reproduces
 `link-check-stage3.json` (5ebaafc2…) and `mutations.json` (54086360…) byte for byte.
 
-## Stage 2 rows pass except Refill check
+## Stage 2 rows all pass; the check exits 0
 
 New copies: `.circuit-cache/mnta-<id>/`. Bases beside the AGND schematic: `.circuit-cache/mntb-<id>/`.
 
@@ -124,7 +144,7 @@ New copies: `.circuit-cache/mnta-<id>/`. Bases beside the AGND schematic: `.circ
 
 The total rise is 159, against a limit of 248.
 
-**Refill check.** Failed; see the STOP above.
+**Refill check.** Holds under the Revision 2 term; see the first section.
 
 **Link re-check.**
 - 62 of 62 on the new copies, with every acceptance row true.
@@ -136,7 +156,7 @@ The total rise is 159, against a limit of 248.
 **Reproducibility.** Two runs give equal tree hash lists. The only differing files are DRC reports, which the DS-287
 comparison accepts. Fixed inputs and the earlier trees are unchanged. The lock is 297300b0…dbe8.
 
-**Exit.** `check_mount.py` exits 1 because of the Refill check failure and the STOP.
+**Exit.** No STOP and no failed row, so `check_mount.py` exits 0.
 
 ## NOT RUN
 
@@ -145,6 +165,8 @@ comparison accepts. Fixed inputs and the earlier trees are unchanged. The lock i
 - The owner bundle tab net field: it stays UNASSIGNED until adoption.
 - Zone refill in the stored boards, routing, and rip-up of void copper.
 - Anything physical.
+- Any refill, DRC count or connectivity figure on P, O1, O3 and O5 as a statement about the design. Void copper under
+  the tabs joins other nets to AGND until each board's rip-up.
 
 JR pilot note: against this task's JR netlist the pilot's parity reads 0, not 14. The pilot's own record stays as it is.
 

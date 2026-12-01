@@ -194,39 +194,56 @@ def unconnected_row(out, key_):
             'not_joined': not_joined, 'ok': rise == not_joined and rise <= 248}
 
 
-def refill_row(out, out_a, key_, old):
-    """Scratch copies with every zone refilled (base and new). The term: no shorting item and no clearance item naming
-    a mounting pad against a zone. Each shorting item naming a mounting pad is listed with its other item, and whether
-    the same pair (by UUID) is in a refilled base report of either run (present before this task)."""
+REF = re.compile(r'\(property "Reference" "([^"]+)"')
+
+
+def refill_row(out, out_a, key_, id_, old):
+    """Revision 2 (DS-305) term, on scratch copies with every zone refilled: no shorting or clearance item between a
+    mounting pad and a zone fill, or between a mounting pad and anything added since stage 3. A shorting item between a
+    mounting pad and an old track or via is accepted only if the same item pair (by UUID) is in a refilled base report
+    (either run) and the track or via is in the stage 3 copy (.circuit-cache/fh12s3-<id>/, by UUID); each accepted
+    pair is listed against that board's rip-up. Anything else naming a mounting pad is a STOP."""
     if not (Path(out) / f'drc-refill-{key_}-new.json').is_file():
         return {'note': 'K has no zone: nothing to refill; the stored board stands for the refilled copy',
-                'shorting_items': None, 'shorting_items_naming_a_mounting_pad': [], 'mounting_pad_against_zone': [],
-                'ok_literal': True, 'ok_no_new_short_and_none_against_a_zone': True}
+                'shorting_items': None, 'shorting_items_naming_a_mounting_pad': [], 'rip_up_list': [], 'stop_items': [],
+                'ok': True}
     b, n = load(Path(out) / f'drc-refill-{key_}-base.json'), load(Path(out) / f'drc-refill-{key_}-new.json')
     ba = load(Path(out_a) / f'drc-refill-{key_}-base.json')
     c = drc_compare(b, n, old, ba)
     base_pairs = {key(v) for v in b['violations']} | {key(v) for v in ba['violations']}
-    sh_mp = []
+    s3 = (ROOT / f'.circuit-cache/fh12s3-{id_}/{id_}.kicad_pcb').read_text()
+    s3_uuids = set(UUID.findall(s3))
+    added = sorted(set(REF.findall((ROOT / f'.circuit-cache/mnta-{id_}/{id_}.kicad_pcb').read_text())) - set(REF.findall(s3)))
+    added_re = re.compile(r' of (' + '|'.join(map(re.escape, added)) + r') ') if added else None
+    sh_mp, rip, stop = [], [], []
     for v in n['violations']:
-        if v['type'] == 'shorting_items' and mount_pads(v):
-            sh_mp.append({'items': [i['description'] for i in v['items']],
-                          'other': [kind(i, mount_pads(v)[0].split('.')[0], old) for i in v['items'] if not MP.search(i['description'])],
-                          'same_pair_in_refilled_base': key(v) in base_pairs})
-    zone_mp = [x for x in c['new_items'] if x['type'] in ('clearance', 'shorting_items') and x['names_mounting_pad']
-               and 'zone' in x['kinds']]
-    zone_mp += [{'type': v['type'], 'items': [i['description'] for i in v['items']]} for v in n['violations']
-                if v['type'] in ('clearance', 'shorting_items') and mount_pads(v)
-                and any(i['description'].startswith('Zone') for i in v['items']) and key(v) not in base_pairs]
+        if v['type'] not in ('shorting_items', 'clearance') or not mount_pads(v):
+            continue
+        others = [i for i in v['items'] if not MP.search(i['description'])]
+        kinds = [kind(i, mount_pads(v)[0].split('.')[0], old) for i in others]
+        zone = any(i['description'].startswith('Zone') for i in others)
+        new_part = bool(added_re) and any(added_re.search(i['description']) for i in others)
+        row = {'type': v['type'], 'mounting_pad': mount_pads(v)[0], 'items': [i['description'] for i in v['items']],
+               'item_uuids': [i.get('uuid') for i in v['items']], 'other': kinds,
+               'same_pair_in_refilled_base': key(v) in base_pairs,
+               'other_in_stage3_copy': all(i.get('uuid') in s3_uuids for i in others)}
+        if zone or new_part:
+            row['why'] = 'against a zone fill' if zone else 'against a part added since stage 3'
+            stop.append(row)
+        elif v['type'] == 'shorting_items':
+            sh_mp.append(row)
+            if (row['same_pair_in_refilled_base'] and row['other_in_stage3_copy']
+                    and all(k in ('old track or via', 'old copper on a former mounting-pad net') for k in kinds)):
+                rip.append(row)
+            else:
+                row['why'] = 'old copper pair not in the refilled base report, or not old copper'
+                stop.append(row)
     st = c['types'].get('shorting_items', {'base': 0, 'new': 0})
-    new_sh = [x for x in c['new_items'] if x['type'] == 'shorting_items']
-    return {'shorting_items': st, 'shorting_items_naming_a_mounting_pad': sh_mp,
-            'shorting_items_naming_a_mounting_pad_against_a_zone': [x for x in sh_mp if 'zone' in x['other']],
-            'shorting_items_naming_a_mounting_pad_not_in_the_refilled_base': [x for x in sh_mp if not x['same_pair_in_refilled_base']],
-            'new_shorting_items_by_UUID': new_sh, 'mounting_pad_against_zone': zone_mp, 'types': c['types'],
-            'ok_literal': st['new'] == 0 and not zone_mp,
-            'ok_no_new_short_and_none_against_a_zone': (st['new'] <= st['base'] and not zone_mp
-                                                        and not any('zone' in x['other'] for x in sh_mp)
-                                                        and all(x['disposition'] != 'unexplained' for x in new_sh))}
+    return {'shorting_items': st, 'parts_added_since_stage3': added, 'shorting_items_naming_a_mounting_pad': sh_mp,
+            'rip_up_list': [{'mounting_pad': r['mounting_pad'], 'old_copper': [d for d in r['items'] if not MP.search(d)],
+                             'old_copper_uuid': [u for d, u in zip(r['items'], r['item_uuids']) if not MP.search(d)]}
+                            for r in rip],
+            'stop_items': stop, 'types': c['types'], 'ok': not stop and len(rip) == len(sh_mp)}
 
 
 def git_diff_empty(start):
@@ -255,7 +272,7 @@ def main(out, out_a, stage0, stage1, result, start):
         parity[k] = {'intermediate': c['parity_base'], 'expected_intermediate': 2 * FH12_COUNT[k], 'final': c['parity_new']}
         drcs[k] = c
         unc[k] = unconnected_row(out, k)
-        refill[k] = refill_row(out, out_a, k, old)
+        refill[k] = refill_row(out, out_a, k, b, old)
     el = load(Path(out) / 'drc-EL-new.json')
     parity['EL'] = {'intermediate': None, 'expected_intermediate': 0, 'final': len(el['schematic_parity']),
                     'board': '.circuit-cache/eljcut-osc-stage-optical (cut EL copy, only read) beside the AGND EL schematic'}
@@ -276,18 +293,28 @@ def main(out, out_a, stage0, stage1, result, start):
                           'own_contact_land_items': len(own)}
     rows['DRC'] = not own and not any(unexplained.values()) and not any(more.values())
     rows['Unconnected'] = all(u['ok'] for u in unc.values()) and sum(u['rise'] for u in unc.values()) <= 248
-    shorts = {k: len(r['shorting_items_naming_a_mounting_pad']) for k, r in refill.items() if r['shorting_items_naming_a_mounting_pad']}
-    if shorts or not all(r['ok_literal'] for r in refill.values()):
-        stops.append('a short after refill: shorting items on the refilled copies, those naming a mounting pad per board '
-                     f'{shorts}; see refill (pre-existing pairs and zone pairs listed)')
-    rows['Refill check'] = all(r['ok_literal'] for r in refill.values())
+    for k, r in refill.items():
+        stops += [f"{k} {x['mounting_pad']}: {x['why']}: {x['items']}" for x in r['stop_items']]
+    rows['Refill check'] = all(r['ok'] for r in refill.values())
     res['refill_summary'] = {k: {'shorting_items': r['shorting_items'],
                                  'naming_a_mounting_pad': len(r['shorting_items_naming_a_mounting_pad']),
-                                 'naming_a_mounting_pad_against_a_zone': len(r.get('shorting_items_naming_a_mounting_pad_against_a_zone', [])),
-                                 'naming_a_mounting_pad_not_in_the_refilled_base': len(r.get('shorting_items_naming_a_mounting_pad_not_in_the_refilled_base', [])),
-                                 'mounting_pad_against_zone_items': len(r['mounting_pad_against_zone']),
-                                 'no_new_short_and_none_against_a_zone': r['ok_no_new_short_and_none_against_a_zone']}
-                             for k, r in refill.items()}
+                                 'accepted_pairs_listed_against_rip_up': len(r['rip_up_list']),
+                                 'stop_items': len(r['stop_items'])} for k, r in refill.items()}
+    res['refill_term'] = 'Revision 2 (DS-305)'
+    res['tabs_connected_only_through_void_copper_or_old_fill'] = {
+        k: unc[k]['joined_through'] for k in ('P', 'O1', 'O3', 'O5')}
+    res['tabs_note'] = ('On P, O1, O3 and O5 the mounting pads read as joined to AGND only through void copper (old '
+                        'tracks and vias, 45 of them on P on former mounting-pad nets) or the old stored fill. After '
+                        'each board\'s rip-up they will show unconnected: P +1 and O +0 do not mean the tabs are '
+                        'grounded. No refill, DRC count or connectivity figure on these boards is a statement about '
+                        'the design until that rip-up (DS-305).')
+    res['known_limits'] = ['Older non-variant study wrappers name wt-a script folders (not caches): '
+                           'scripts/stack/studies/mc04_s16_l0301_replan/checkpoints/c13/c13_wrapper.sh, '
+                           'scripts/stack/studies/mc04_s16_l0301_replan/run-rev3/checkpoints/c13/c13_wrapper.sh, '
+                           'scripts/stack/studies/mc04_s16b_l0301_continuation/checkpoints/k3/k3_wrapper.sh, '
+                           'scripts/stack/studies/mc04_s16b_l0301_continuation/stopped-run-1/k3/k3_wrapper.sh, '
+                           'scripts/stack/studies/mc04_s17_front_face_links/checkpoints/c3/c3_wrapper.sh; '
+                           'listed as a known limit by DS-305, not changed here']
     lc, lm = load(Path(out) / 'link-check.json'), load(Path(out) / 'link-mutations.json')
     mrow = lc.get('mounting_DS304') or {}
     mut = [m for m in lm['rows'] if 'mounting pad' in m.get('mutation', m.get('name', json.dumps(m)))]
@@ -316,7 +343,9 @@ def main(out, out_a, stage0, stage1, result, start):
                       'grounding the tabs for shielding or strain relief: a first-article item',
                       'the owner bundle net field: UNASSIGNED until adoption',
                       'zone refill in the stored boards, routing, rip-up of void copper',
-                      'anything physical']
+                      'anything physical',
+                      'any refill, DRC count or connectivity figure on P, O1, O3 and O5 as a statement about the design: '
+                      'void copper under the tabs joins other nets to AGND until each board\'s rip-up']
     res['jr_pilot_note'] = ('against this task\'s JR netlist the pilot\'s parity reads 0, not 14 (the JR copy here: '
                             f"intermediate {parity['JR']['intermediate']}, final {parity['JR']['final']}); the pilot's own record stays as it is")
     failed = [k for k, v in rows.items() if not v]
