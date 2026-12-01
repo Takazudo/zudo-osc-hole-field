@@ -1,7 +1,7 @@
-# JR pilot routing brief, with the keep-out trim (DS-248 routing step, DS-291, DS-295, DS-296), Revision 2
+# JR pilot routing brief, with the keep-out trim (DS-248 routing step, DS-291, DS-295, DS-296), Revision 3
 
-Status: Revision 2 after the brief review (a9fc6131). Stage 0 may run. Stage 1 and later wait for the focused
-recheck of B1 to B5. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an
+Status: Revision 3 after the focused recheck (da14f249) and stage 0 (c5e30435). Stages 1 to 3 may run. Limits
+ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an
 unvalidated draft. A routed pilot is not order-ready and is never described as such.
 
 ## Principle
@@ -9,7 +9,8 @@ unvalidated draft. A routed pilot is not order-ready and is never described as s
 JR (`osc-jack-right`) is routed first, as a pilot, on a copy of its variant candidate. The pilot shows whether the
 re-placed board routes on six layers under the project's classes and the two FH12 rules, and what the JL, K, P and
 EL briefs must change. Critical nets are routed first and by a stated order, as a designer would. The router then
-takes the rest. No part moves. Every compromise is reported.
+takes the rest. No part moves. Every compromise is reported. The pilot uses no neck-down: every track is at its
+class width or wider, 0.20 mm at least.
 
 ## Base
 
@@ -51,10 +52,9 @@ that `${KIPRJMOD}/../../` in the library tables resolves:
 | Step | Command |
 | --- | --- |
 | DRC | `kicad-cli pcb drc --schematic-parity --refill-zones --format json --severity-all`, through `scripts/kicad/run.sh`, with `ratsnest.py` for the complete native ratsnest. `check.sh` is not used: it takes a board id and writes under `boards/` |
-| Router attempt | `bash scripts/pcbgen/route.sh osc-jack-right --board <attempt copy> --threads 4 --timeout-sec 3600 --heap-mb 4096` |
+| Router attempt | `bash scripts/pcbgen/route.sh osc-jack-right --board <attempt copy> --threads <N> --timeout-sec <T> --heap-mb 4096`, with N = min(4, half the host CPU count) and T = 3600 on attempt 1; T may be 7200 on attempt 2 or 3 if the attempt before timed out. N, T and `nproc` are recorded per attempt |
 | Replay from a session file | `route_kicad.py finish osc-jack-right --board … --ses … --stats …`, through `scripts/kicad/run.sh` |
 | Finishing | `finish_routes.py` with `--max-rips 0`, through `scripts/kicad/run.sh` |
-| Neck-down areas | `neckdown_areas.py osc-jack-right --board <copy>`, default mode only; `--select` is never used |
 
 `route.sh` exits 2 or 3 on an incomplete or timed-out run. The study's wrapper records the exit code and goes on.
 
@@ -100,18 +100,19 @@ Each step writes a record in `prep.json`. Nothing here moves a part.
 
 1. **Clean base.** Today's copy has no tracks, arcs or vias, so this step is expected to change nothing. If
    stage 0 item 1 finds any, remove them and record the counts. Zones stay.
-2. **Keep-out trim.** BCu-19, BCu-31 and BCu-1 are cut back by the FH12 courtyards of J701901, J701701 and
-   J701801, with no margin. The debit is 53.97 mm² of 494.28 mm². If stage 0 item 5 found at least 54 mm² of free
-   rear area, add it as keep-out and record the allowance as whole. If not, record the debit against #59. The
-   other 40 keep-outs do not change. If KiCad still reports an item where a courtyard only touches a trimmed
+2. **Keep-out trim.** BCu-19, BCu-31 and BCu-1 are cut back by the native courtyard polygons of J701901,
+   J701701 and J701801, with no margin. The debit is 53.55 mm² of 494.28 mm² (53.97 mm² by courtyard boxes, for
+   reference). A replacement keep-out of at least 54 mm² and at most 60 mm² is added inside the first candidate
+   rectangle of stage 0, `[202.6, 146.9, 217.4, 153.1]` (panel frame, B.Cu), with the same properties as the
+   others, and the allowance is recorded as whole. The other 40 keep-outs do not change. If KiCad still reports an item where a courtyard only touches a trimmed
    area, return the case to the design authority; do not add a margin.
-3. **Neck-down areas.** If stage 0 item 3 shows stale areas, run the default mode on the copy. It rewrites the
-   rule file with the neck-down text only. Re-append the DS-290 comment, rule 1 and rule 2 byte-equal from the
-   rule copy and diff the file. If the areas are not stale, nothing is run.
-4. **Rules.** The rule file is: the neck-down rules, then the DS-290 comment, rule 1 (two pads of one FH12,
-   0.20 mm) and rule 2 (FH12 pad against track or arc, 0.20 mm). KiCad takes the later matching rule, so inside a
-   neck-down area an FH12 land against a Default track takes 0.20 mm, not 0.15 mm. Rule 2 also sets 0.20 mm for a
-   Rails or Ground track against an FH12 land; that is the expected relaxation.
+3. **Neck-down areas removed.** The 44 neck-down rule areas are removed from the pilot copy and recorded with
+   their UUIDs. They are stale (43 of 97 ICs covered), and the DSN export turns each into a full keep-out on four
+   layers. `neckdown_areas.py` is not run. Attempt copies therefore carry none.
+4. **Rules.** The rule file is byte-equal to the rule copy's file: the two neck-down rules, the DS-290 comment,
+   rule 1 (two pads of one FH12, 0.20 mm) and rule 2 (FH12 pad against track or arc, 0.20 mm). With no neck-down
+   area on the board the two neck-down rules match nothing. Rule 2 sets 0.20 mm for a Rails or Ground track
+   against an FH12 land; that is the expected relaxation.
 5. **No signal on In1 and In4.** Two rule areas over the board outline, on In1.Cu and on In4.Cu, named
    `jr-pilot:no-signal:In1.Cu` and `jr-pilot:no-signal:In4.Cu`, disallowing tracks only. Vias, pads and zone fills
    are allowed. If stage 0 item 9 showed that the DSN carries no keep-out from them, set the two layers to type
@@ -134,6 +135,9 @@ Every track and via gets a recorded UUID, geometry, layer, width and net.
 | 4 | Inverting nodes (M2) | pad to pad, on the pads' own layer; a via only where the pads are on opposite faces. Track length and via count per node are reported |
 | 5 | Jack and pot nets (M3) | from the hardware pad to their first part |
 
+No track is narrower than 0.20 mm and no clearance relies on a neck-down rule. The 16 local reference nets are
+routed at Default width.
+
 Escapes may lie in the trimmed part of a keep-out only. No copper enters the remaining keep-outs. In1 and In4
 carry no signal track. In3 carries inner signals with the −12V fill.
 
@@ -143,8 +147,10 @@ router attempts are recorded as not run, with the items listed, and the Critical
 ## Stage 3, the remainder
 
 1. **Attempts.** At most three, each on its own fresh copy of the stage 2 board, with the command in the table
-   above: 4 threads, 3,600 s, 4096 MB. `--max-passes` may be raised once, on the third attempt. Each attempt keeps
-   its DSN, its session file if one exists, its log and its exit code, all hashed.
+   above. `--max-passes` may be raised once, on the third attempt. Each attempt keeps its DSN, its session file
+   if one exists, its log and its exit code, all hashed, with N, T and `nproc`. Before the first attempt, check
+   in the DSN that In1.Cu and In4.Cu each carry the full-outline wire keep-out and that no other keep-out comes
+   from a rule area that forbids nothing.
 2. **Attempt results.** `TIMEOUT DRAFT` and `ROUTER FAILED DRAFT` are attempt results, recorded with the log. If
    no attempt yields a session file, Completion reports the stage 2 board and the Reproducibility row for the
    router part is NOT RUN with that reason.
@@ -159,8 +165,8 @@ router attempts are recorded as not run, with the items listed, and the Critical
 7. **Final refill and DRC**, with the commands in the table above.
 8. `replicate.py` is not used unless stage 0 shows blocks that are still exact translations of one another.
 
-Freerouting and `finish_routes.py` see class rules only. They keep 0.20 or 0.25 mm at FH12 lands and never neck
-down. The "neck-down use" figure therefore comes from stage 2 copper only, and the README says so.
+Freerouting and `finish_routes.py` see class rules only. They keep 0.20 or 0.25 mm at FH12 lands. Neck-down use is
+0 by construction in this pilot.
 
 ## Acceptance
 
@@ -168,8 +174,8 @@ down. The "neck-down use" figure therefore comes from stage 2 copper only, and t
 | --- | --- |
 | Inputs | stage 3 copies and rule copies equal to their hash lists before and after; netlist `045508fa…` and allocation `8c1bee03…` unchanged; lock byte-equal; from the start commit, `git status` shows changes only under `scripts/stack/studies/jr_pilot/` |
 | Placement | 0 footprints moved, rotated or flipped against the stage 3 JR copy |
-| Keep-outs | 3 trimmed by exactly the FH12 courtyards; 40 unchanged; the two `jr-pilot:no-signal` areas listed as added, or the layer-type change recorded; `items_not_allowed` 0 (was 14); replacement area added or the debit recorded |
-| Rule file | the neck-down text, then the DS-290 comment, rule 1 and rule 2 byte-equal to the rule copy's lines |
+| Keep-outs | 3 trimmed by exactly the native FH12 courtyard polygons (53.55 mm²); 40 unchanged; one replacement area of 54 to 60 mm² added; the two `jr-pilot:no-signal` areas added; the 44 neck-down areas removed; `items_not_allowed` 0 (was 14) |
+| Rule file | byte-equal to the rule copy's `.kicad_dru` |
 | Prepared board | 0 parity items and 0 error-severity rule items at the end of stage 1 and of stage 2 |
 | Critical nets, stage 2 | each class complete on its scope in the stage 2 table |
 | Critical nets, final | every critical net complete, or listed under the first STOP with the part and the move that would clear it |
@@ -179,8 +185,8 @@ down. The "neck-down use" figure therefore comes from stage 2 copper only, and t
 | Mounting pads | 14 on AGND; each connected, or listed under Completion |
 | DRC, new copper | 0 `clearance`, `shorting_items`, `track_width`, `hole_clearance`, `copper_edge_clearance` and `items_not_allowed` items; every other type listed with a cause |
 | Parity, final | exactly the 14 mounting-pad net items; 0 others |
-| Completion | the unconnected count from the complete native ratsnest. Target 0. Above 0, every open connection is listed with its nets, its place and a cause: no channel, no layer, keep-out, hardware pad, rule, time limit |
-| Figures | routed and open nets, vias, track length by layer, segments under 0.20 mm width and where, neck-down use (stage 2 copper only), and per attempt: exit code, time, memory, passes |
+| Completion | the unconnected count from the complete native ratsnest. Target 0. Above 0, every open connection is listed with its nets, its place and a cause: no channel, no layer, keep-out, hardware pad, rule, time limit, no channel at an IC pin row (counted apart) |
+| Figures | routed and open nets, vias, track length by layer, 0 segments under 0.20 mm width, and per attempt: exit code, time, memory, passes |
 | Reproducibility | stages 1 and 2 byte-identical on a second run. From each kept session file: replay, finishing, mounting pads, refill and DRC give byte-identical boards and records on a second run, with native DRC compared by parity items, courtyard items, per-type and unconnected counts; a capped type is a floor (DS-287). A second router run from the same DSN is compared by counts and reported, not gated. With no session file, the router part is NOT RUN |
 | Exit | any STOP or failed row other than Completion exits non-zero |
 | Durable copy | the pilot board, rule file, records, DSN and session files, logs and reports under `/mnt/project-files/osc-fh12-variant/jr-pilot/` with a hash list |
@@ -207,8 +213,12 @@ Return to the design authority with figures.
 - A stage 3 copy, a rule copy, the netlist or the allocation differs from its pin.
 - The router image is missing or not digest-pinned; the oracle is missing.
 - A tracked file outside the study directory changes after the start commit.
+- `route.py` refuses the run on a resource bound (threads, heap or time limit).
+- The DSN of an attempt copy carries a keep-out other than the two no-signal areas, the output-protection areas
+  (43 plus the replacement, as listed in `prep.json`) and the board's own.
+- A critical net cannot be completed at class width without a neck-down. List the IC and the pins.
 
-Not a STOP: no 54 mm² of replacement keep-out area (record the debit); a router time-out or failure (an attempt
+Not a STOP: a router time-out or failure (an attempt
 result); open non-critical connections after three attempts; a mounting pad left unconnected (listed).
 
 ## NOT RUN, to be listed in the result
@@ -217,7 +227,8 @@ result); open non-critical connections after three attempts; a mounting pad left
 - Plane and stitching review beyond the island count.
 - The fabricator's review; the 0.20 mm mask web at the FH12 lands; solder bridging.
 - The mounting-pad assignment in the variant source, for all 248 pads: after tasks C and D merge.
-- A new IC list for the neck-down areas in `design/partition/neckdown-areas.json`: reported only.
+- Neck-down routing: areas regenerated for today's placement, and the router driven with the neck-down keep-outs
+  filtered from the DSN. Ruled after the pilot, from its "no channel at an IC pin row" count.
 - #59: what the output-protection reserve needs, and its geometry.
 - Via sites for "M1 by via" as a qualified decoupling path; distances only are reported.
 - Physical fit of anything; a first article.
@@ -227,3 +238,4 @@ result); open non-critical connections after three attempts; a mounting pad left
 
 - Revision 1: first brief, DS-296.
 - Revision 2: applies DS-298 after the brief review at a9fc6131, findings B1 to B5 and N1 to N9.
+- Revision 3: applies DS-299 after the focused recheck at da14f249 (R1 threads, R2 option (b): no neck-down) and stage 0 at c5e30435 (native-polygon trim, replacement keep-out).
