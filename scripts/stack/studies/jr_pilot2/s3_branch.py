@@ -81,11 +81,15 @@ def branch_b(prep, d, rep, out):
     for v in repro.values():
         v['byte_identical'] = v['first'] is not None and v['first'] == v['second']
     compared = {f: v for f, v in repro.items() if v['second'] is not None}
+    d1, d2 = load(f'{d}/final/drc-summary.json'), load(f'{rep}/final/drc-summary.json') if rep else None
+    keys = ('schematic_parity_issues', 'per_type', 'unconnected_items', 'rule_errors')
+    drc_same = d2 is not None and all(d1[k] == d2[k] for k in keys)
     res = {'branch': 'B', 'status': 'UNVALIDATED DRAFT', 'common_base_open_edges': common, 'run': run, 'process_sec': run['process_sec'],
            'after_each_class': {'drc': drcs, 'critical_copper': crit}, 'board': view,
            'reproducibility': {'second_run_dir': rep, 'second_run_classes': sorted(rep_run['classes']) if rep_run else None,
                                'files': repro, 'compared': len(compared),
-                               'byte_identical': bool(compared) and all(v['byte_identical'] for v in compared.values())}}
+                               'final_drc_equal': drc_same, 'final_drc_basis': 'parity, per-type counts (courtyard types among them), unconnected and error counts',
+                               'byte_identical': bool(compared) and all(v['byte_identical'] for v in compared.values()) and drc_same}}
     Path(out).write_text(json.dumps(res, indent=1) + '\n')
     print(json.dumps({'open': view.get('native_open_edges'), 'completed': view.get('completed_connections'), 'process_sec': run['process_sec'],
                       'repro': res['reproducibility']['byte_identical']}))
