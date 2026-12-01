@@ -1,7 +1,8 @@
-# JR pilot routing brief, with the keep-out trim (DS-248 routing step, DS-291, DS-295), Revision 1
+# JR pilot routing brief, with the keep-out trim (DS-248 routing step, DS-291, DS-295, DS-296), Revision 2
 
-Status: Revision 1, for independent brief review. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic
-and PCB here is an unvalidated draft. A routed pilot is not order-ready and is never described as such.
+Status: Revision 2 after the brief review (a9fc6131). Stage 0 may run. Stage 1 and later wait for the focused
+recheck of B1 to B5. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an
+unvalidated draft. A routed pilot is not order-ready and is never described as such.
 
 ## Principle
 
@@ -15,120 +16,176 @@ takes the rest. No part moves. Every compromise is reported.
 | Input | Pin |
 | --- | --- |
 | JR stage 3 board copy | `boards.sha256` (175 entries), durable `/mnt/project-files/osc-fh12-variant/stage3/` |
-| JR rule copy (`.kicad_dru` with rule 1 and rule 2) | `fh12s3r-boards.sha256` (178 entries), durable `/mnt/project-files/osc-fh12-variant/stage3-rules/` |
+| JR rule copy (`.kicad_dru` with the DS-290 comment, rule 1 and rule 2) | `fh12s3r-boards.sha256` (178 entries, `bba71fee…`), durable `/mnt/project-files/osc-fh12-variant/stage3-rules/`; the JR board is byte-equal in both copies (`482024a5…`) |
 | Board definition | `design/boards/osc-jack-right.json`, read only |
-| Variant netlist of JR and the allocation | the records named in `link-check-stage3.json` |
-| Lock | `design/grid/placements.lock.json` (SHA-256 `297300b0…8dbe8`) |
+| JR variant netlist | `.circuit-cache/fh12-variant/run/netlists/osc-jack-right.net`, SHA-256 `045508fa…` |
+| Allocation | `scripts/stack/studies/link_net_alloc/link-net-allocation-candidate.json`, SHA-256 `8c1bee03…` |
+| Lock | `design/grid/placements.lock.json`, SHA-256 `297300b0…8dbe8` |
 
-All work is on new copies under `.circuit-cache/jr-pilot/`. The stage 3 copies and the rule copies are not written.
+The stage 3 copies and the rule copies are not written. Work copies sit two folders below the repository root, so
+that `${KIPRJMOD}/../../` in the library tables resolves:
+
+| Copy | Path |
+| --- | --- |
+| Preparation and critical nets | `.circuit-cache/jr-pilot-prep/` |
+| Router attempt n (1 to 3) | `.circuit-cache/jr-pilot-a<n>/`, each a fresh copy of the stage 2 board |
+| Replay of an attempt | `.circuit-cache/jr-pilot-r<n>/` |
+| Scratch for stage 0 probes | `.circuit-cache/jr-pilot-s0/` |
 
 ## Start
 
-- `bash scripts/checks/regen-all.sh`, with any tracked regeneration committed before task edits. No other task in
-  this worktree runs it at the same time.
+- `bash scripts/checks/regen-all.sh`. Any tracked regeneration is committed first. The start commit is recorded
+  after that commit; the Inputs row and the tracked-file STOP apply from there.
+- No other task in this worktree runs `regen-all.sh` at the same time.
 - `pnpm circuit:check` before and after.
 - KiCad 10.0.6 through `scripts/kicad/run.sh` only. A missing oracle is a failure, not a skip.
 - The router is the digest-pinned Freerouting image of `scripts/pcbgen/router.env`, offline, through
-  `scripts/pcbgen/route.sh --board`. A missing or unpinned image is a failure.
+  `scripts/pcbgen/route.sh`. A missing or unpinned image is a failure.
 - Heavy runs go through the machine's heavy-run guard.
-- Record the start commit. `git add` by path only, under `scripts/stack/studies/jr_pilot/`.
+- `git add` by path only, under `scripts/stack/studies/jr_pilot/`.
 - Do not edit `scripts/stack/studies/fh12_variant/variant.py`, `design/`, `boards/` or any generator.
 - A cache export with a time stamp is hashed raw and with its date line removed.
 
-## Stage 0, inventory, no edits
+## Commands, as they are meant
 
-Report all of this. Stage 1 may follow at once unless an item is a STOP.
+| Step | Command |
+| --- | --- |
+| DRC | `kicad-cli pcb drc --schematic-parity --refill-zones --format json --severity-all`, through `scripts/kicad/run.sh`, with `ratsnest.py` for the complete native ratsnest. `check.sh` is not used: it takes a board id and writes under `boards/` |
+| Router attempt | `bash scripts/pcbgen/route.sh osc-jack-right --board <attempt copy> --threads 4 --timeout-sec 3600 --heap-mb 4096` |
+| Replay from a session file | `route_kicad.py finish osc-jack-right --board … --ses … --stats …`, through `scripts/kicad/run.sh` |
+| Finishing | `finish_routes.py` with `--max-rips 0`, through `scripts/kicad/run.sh` |
+| Neck-down areas | `neckdown_areas.py osc-jack-right --board <copy>`, default mode only; `--select` is never used |
 
-1. **Copper today.** Tracks, arcs, vias and zones on the JR copy, by layer. The unconnected count from the
-   complete native ratsnest, not the capped DRC list.
-2. **Layers and classes.** The stackup roles and net classes from the board definition, and what the copy's
-   `.kicad_pro` holds. Any difference.
-3. **Neck-down areas.** Each neck-down rule area on the copy against today's IC pin rows: which rows it covers,
-   which rows have none, which areas cover no row. Say whether `neckdown_areas.py` can write areas for a board
-   path and a placement other than the tracked ones.
-4. **Zones.** Every zone in the board definition and on the copy: net, layers, clearance, priority.
-5. **Keep-outs.** The 43 `future-output-protection` rule areas on B.Cu: area each, what they forbid, and the three
-   that meet FH12 courtyards (BCu-19 with J701901, BCu-31 with J701701, BCu-1 with J701801; 21.77, 17.88 and
-   14.32 mm²). Free rear area beside the remaining keep-outs, as candidate replacement rectangles with no part
-   moved.
-6. **FH12 on JR.** The seven connectors: reference, link, circuits, face, the nets per land from the allocation,
-   the count of AGND and spare lands, and the mounting pads (14) with their nets. What the owner bundle
-   `component-hirose-fh12-0-5sh` says about the mounting tabs.
-7. **Critical net lists**, each as a count and a list:
-   - link nets: every net on an FH12 land;
-   - rails: +12V, −12V, +5V and every local reference net;
-   - bypass pairs: each supply pad with its bypass rail pad, same face or opposite face ("M1 by via");
-   - inverting nodes: the M2 pad sets;
+`route.sh` exits 2 or 3 on an incomplete or timed-out run. The study's wrapper records the exit code and goes on.
+
+## Stage 0, inventory and probes, no edits to any candidate
+
+Report all of this. The brief review already found the figures in brackets; confirm them.
+
+1. **Copper today.** Tracks, arcs and vias on the JR copy (0, 0, 0), the pours (5, with their UUIDs), and the
+   unconnected count from the complete native ratsnest, not the capped DRC list.
+2. **Layers and classes.** Stackup roles and net classes from the board definition against the copy's
+   `.kicad_pro` (Default 0.2/0.2; Rails 0.4/0.25 for +12V, −12V, +5V; Ground 0.5/0.25 for AGND). The layer type of
+   each copper layer on the copy.
+3. **Neck-down areas.** The 44 areas against today's IC pin rows: rows covered, rows without an area, areas
+   covering no row. What the default mode of `neckdown_areas.py --board` would redraw, and the IC list it uses.
+   A different IC list is reported, not written.
+4. **Zones.** Every zone in the definition and on the copy: name, net, layers, clearance, priority. Name
+   `agnd_plane` (In1.Cu), `+12V_plane` (In4.Cu), the −12V fill on In3.Cu and the AGND surface fills.
+5. **Keep-outs.** The 43 `future-output-protection-BCu-*` areas (494.28 mm²; BCu-1, BCu-19 and BCu-31 are
+   28.49 mm² each) and what they forbid. The three overlaps: BCu-19 with J701901 (21.77 mm²), BCu-31 with J701701
+   (17.88 mm²), BCu-1 with J701801 (14.32 mm²). Free rear area: on B.Cu, inside the reserve rectangle
+   `[177.5, 143, 310, 161]` (panel frame), clear of every courtyard, pad and remaining keep-out. List candidate
+   replacement rectangles.
+6. **FH12 on JR.** The seven FH12-40S parts on B.Cu (J701301 to J701901, links L01 to L07): nets per land from the
+   allocation, AGND lands per connector (20 to 28), and the 14 mounting pads with their nets. The owner bundle
+   `component-hirose-fh12-0-5sh` on the mounting tabs (metal fitting, net UNASSIGNED).
+7. **Critical net lists**, each as a count and a list, with the producer named
+   (`scripts/stack/studies/front_replace/metrics.py`, or the record that holds the set):
+   - link nets: every net on an FH12 land (118 signal lands);
+   - rails: +12V, −12V, +5V. Local reference nets are listed apart; they are Default class;
+   - bypass pairs (M1): each supply pad with its bypass rail pad, same face or opposite face;
+   - inverting nodes (M2): the pad sets;
    - jack and pot nets within 10 mm of their hardware pad (M3).
 8. **Fixed hardware.** Every locked or through-hole pad that a critical net must reach, and the layers open to it.
+9. **Plane probe, on a scratch copy.** Add the two rule areas of stage 1 step 5, export the DSN as `route.py` does,
+   and show that In1.Cu and In4.Cu each carry a wire keep-out over the outline. If they do not, repeat with the
+   two layers set to type `power` and show what the DSN then offers the router. Report both results.
+10. **Prepared-DRC probe, on a scratch copy.** With the keep-out trim applied, run the DRC that `route.py` runs
+    before routing and list every parity item and every error-severity rule item.
 
-## Stage 1, preparation on the copy
+## Stage 1, preparation on `.circuit-cache/jr-pilot-prep/`
 
-Each step writes a record. Nothing here moves a part.
+Each step writes a record in `prep.json`. Nothing here moves a part.
 
-1. **Clean base.** If stage 0 item 1 finds tracks, arcs or vias, remove them and record the counts. Zones stay.
+1. **Clean base.** Today's copy has no tracks, arcs or vias, so this step is expected to change nothing. If
+   stage 0 item 1 finds any, remove them and record the counts. Zones stay.
 2. **Keep-out trim.** BCu-19, BCu-31 and BCu-1 are cut back by the FH12 courtyards of J701901, J701701 and
    J701801, with no margin. The debit is 53.97 mm² of 494.28 mm². If stage 0 item 5 found at least 54 mm² of free
-   rear area beside remaining keep-outs, add it as keep-out and record the allowance as whole. If not, record the
-   debit against #59. The other 40 keep-outs do not change.
-3. **Mounting pads.** The 14 FH12 mounting pads on JR take AGND on the board copy, unless the owner bundle says
-   otherwise (then STOP). The variant source is not edited. Parity then shows these 14 pad-net items and no other.
-4. **Neck-down areas.** If stage 0 item 3 shows stale areas and the generator can write for this copy, regenerate
-   them into the copy and its rule file, keeping rule 1 and rule 2 as the last lines. If it cannot, route with no
-   neck-down area and say so.
-5. **Rules.** The rule file is: the neck-down rules, then rule 1 (two pads of one FH12, 0.20 mm), then rule 2 (FH12
-   pad against track or arc, 0.20 mm). Inside a neck-down area an FH12 land against a Default track takes 0.20 mm,
-   not 0.15 mm: rule 2 follows the neck-down rule and is the stricter one.
+   rear area, add it as keep-out and record the allowance as whole. If not, record the debit against #59. The
+   other 40 keep-outs do not change. If KiCad still reports an item where a courtyard only touches a trimmed
+   area, return the case to the design authority; do not add a margin.
+3. **Neck-down areas.** If stage 0 item 3 shows stale areas, run the default mode on the copy. It rewrites the
+   rule file with the neck-down text only. Re-append the DS-290 comment, rule 1 and rule 2 byte-equal from the
+   rule copy and diff the file. If the areas are not stale, nothing is run.
+4. **Rules.** The rule file is: the neck-down rules, then the DS-290 comment, rule 1 (two pads of one FH12,
+   0.20 mm) and rule 2 (FH12 pad against track or arc, 0.20 mm). KiCad takes the later matching rule, so inside a
+   neck-down area an FH12 land against a Default track takes 0.20 mm, not 0.15 mm. Rule 2 also sets 0.20 mm for a
+   Rails or Ground track against an FH12 land; that is the expected relaxation.
+5. **No signal on In1 and In4.** Two rule areas over the board outline, on In1.Cu and on In4.Cu, named
+   `jr-pilot:no-signal:In1.Cu` and `jr-pilot:no-signal:In4.Cu`, disallowing tracks only. Vias, pads and zone fills
+   are allowed. If stage 0 item 9 showed that the DSN carries no keep-out from them, set the two layers to type
+   `power` on the copy and say so.
+6. **Mounting pads are not touched here.** They keep their `unconnected-(…)` nets until stage 3, because
+   `route.py` refuses a board with parity items.
+
+At the end of stage 1 the DRC must show 0 parity items and 0 error-severity rule items.
 
 ## Stage 2, critical nets, in this order
 
-Routed by a script in the study, deterministic, with each net class checked before the next starts.
+Routed by a deterministic script in the study. Each class is checked on its own scope before the next starts.
+Every track and via gets a recorded UUID, geometry, layer, width and net.
 
-1. **FH12 escapes.** Every land leaves at a track width of 0.25 mm or less, straight for at least 0.5 mm, then to
-   a via or onward. No via in a land. AGND and spare lands go to the In1 plane by the shortest via. Escapes may lie
-   in the trimmed part of a keep-out only. No copper enters the remaining keep-outs.
-2. **Mounting pads** to AGND, one via each or by the local fill.
-3. **Bypass.** Each bypass rail pad to its supply pad on the outer layer, and each to its plane by its own via.
-   For an opposite-face pair, the via sits within 2.0 mm of the supply pad; report every distance.
-4. **Rails and references.** Rails by via to In4 (+12V), the In3 fill (−12V) and their tracks at the Rails class
-   width. No rail track crosses an inverting node.
-5. **Inverting nodes.** Shortest path on the pads' own layer; a via only where the pads are on opposite faces.
-   Report each node's track length and via count.
-6. **Jack and pot nets** from the hardware pad to their first part.
+| Order | Class | Scope that must be complete |
+| --- | --- | --- |
+| 1 | FH12 escapes | each land leaves at a track width of 0.25 mm or less, straight for at least 0.5 mm, to a via or to a track end clear of the land row. No via in a land. AGND lands reach the In1 plane by the shortest via |
+| 2 | Bypass (M1) | each bypass rail pad to its supply pad on the outer layer, pad to pad, and each to its plane by its own via. For an opposite-face pair, the via sits within 2.0 mm of the supply pad; every distance is reported |
+| 3 | Rails | each rail pad to its plane (In4 for +12V, the In3 fill for −12V) or to a Rails-class track. Local reference nets are routed at Default width. No rail track crosses an inverting node |
+| 4 | Inverting nodes (M2) | pad to pad, on the pads' own layer; a via only where the pads are on opposite faces. Track length and via count per node are reported |
+| 5 | Jack and pot nets (M3) | from the hardware pad to their first part |
 
-In1 and In4 carry no signal track. In3 carries inner signals with the −12V fill, as the board definition says.
+Escapes may lie in the trimmed part of a keep-out only. No copper enters the remaining keep-outs. In1 and In4
+carry no signal track. In3 carries inner signals with the −12V fill.
+
+At the end of stage 2 the DRC must again show 0 parity items and 0 error-severity rule items. If it does not, the
+router attempts are recorded as not run, with the items listed, and the Critical nets row fails.
 
 ## Stage 3, the remainder
 
-- `route.sh --board` on the copy with the critical copper kept as fixed wiring. Threads, heap and time limit from
-  `router.env`. At most three attempts; `--max-passes` may be raised once. Each attempt keeps its DSN, its session
-  file and its log, hashed.
-- `finish_routes.py` once on the best attempt.
-- `replicate.py` is not used unless stage 0 shows blocks that are still exact translations of one another.
-- Zone refill, then `check.sh`-equivalent DRC on the copy with schematic parity and all severities.
+1. **Attempts.** At most three, each on its own fresh copy of the stage 2 board, with the command in the table
+   above: 4 threads, 3,600 s, 4096 MB. `--max-passes` may be raised once, on the third attempt. Each attempt keeps
+   its DSN, its session file if one exists, its log and its exit code, all hashed.
+2. **Attempt results.** `TIMEOUT DRAFT` and `ROUTER FAILED DRAFT` are attempt results, recorded with the log. If
+   no attempt yields a session file, Completion reports the stage 2 board and the Reproducibility row for the
+   router part is NOT RUN with that reason.
+3. **Best attempt.** The one with the fewest unconnected items, then the fewest vias.
+4. **Critical copper check.** After import, every stage 2 track and via is present with unchanged geometry,
+   layer, width and net.
+5. **Finishing.** `finish_routes.py --max-rips 0` once on the best attempt, then the critical copper check
+   again. If the check fails after finishing, the pre-finishing board is the result and finishing is recorded as
+   dropped, with the items it removed or changed.
+6. **Mounting pads.** Now the 14 FH12 mounting pads take AGND on the board. Each is connected by the AGND surface
+   fill or by one via to In1. A pad that cannot be connected without moving copper is listed under Completion.
+7. **Final refill and DRC**, with the commands in the table above.
+8. `replicate.py` is not used unless stage 0 shows blocks that are still exact translations of one another.
 
-"Best attempt" is the one with the fewest unconnected items, then the fewest vias.
+Freerouting and `finish_routes.py` see class rules only. They keep 0.20 or 0.25 mm at FH12 lands and never neck
+down. The "neck-down use" figure therefore comes from stage 2 copper only, and the README says so.
 
 ## Acceptance
 
 | Row | Term |
 | --- | --- |
-| Inputs | stage 3 copies and rule copies equal to their hash lists before and after; lock byte-equal; `git status` shows changes only under `scripts/stack/studies/jr_pilot/` |
+| Inputs | stage 3 copies and rule copies equal to their hash lists before and after; netlist `045508fa…` and allocation `8c1bee03…` unchanged; lock byte-equal; from the start commit, `git status` shows changes only under `scripts/stack/studies/jr_pilot/` |
 | Placement | 0 footprints moved, rotated or flipped against the stage 3 JR copy |
-| Keep-outs | 3 trimmed by exactly the FH12 courtyards; 40 unchanged; `items_not_allowed` 0 (was 14); replacement area added or the debit recorded |
-| Mounting pads | 14 on AGND and connected |
-| Critical nets | every net of stage 2 fully connected: link nets, rails, bypass pairs, inverting nodes, jack and pot nets |
-| FH12 escapes | every land escaped at 0.25 mm or less; no via in a land; 0 `clearance` items at an FH12 other than none; rule 1 and rule 2 the only relaxations used there |
-| Planes | 0 signal tracks on In1 and In4; the AGND and +12V zones each one connected area after refill, or every island listed |
+| Keep-outs | 3 trimmed by exactly the FH12 courtyards; 40 unchanged; the two `jr-pilot:no-signal` areas listed as added, or the layer-type change recorded; `items_not_allowed` 0 (was 14); replacement area added or the debit recorded |
+| Rule file | the neck-down text, then the DS-290 comment, rule 1 and rule 2 byte-equal to the rule copy's lines |
+| Prepared board | 0 parity items and 0 error-severity rule items at the end of stage 1 and of stage 2 |
+| Critical nets, stage 2 | each class complete on its scope in the stage 2 table |
+| Critical nets, final | every critical net complete, or listed under the first STOP with the part and the move that would clear it |
+| Critical copper preserved | every stage 2 track and via present and unchanged after import and after finishing; or finishing dropped and recorded |
+| FH12 escapes | every land escaped at 0.25 mm or less; no via in a land; 0 `clearance` items with an FH12 pad as either item; rule 1 and rule 2 the only relaxations used there, Rails and Ground tracks at 0.20 mm against a land included |
+| Planes | 0 signal tracks on In1.Cu and In4.Cu; `agnd_plane` and `+12V_plane` each one connected area after refill, or every island listed; islands of the −12V fill on In3.Cu counted and listed. The F.Cu and B.Cu AGND surface fills are counted, not required to be one area |
+| Mounting pads | 14 on AGND; each connected, or listed under Completion |
 | DRC, new copper | 0 `clearance`, `shorting_items`, `track_width`, `hole_clearance`, `copper_edge_clearance` and `items_not_allowed` items; every other type listed with a cause |
-| Parity | exactly the 14 mounting-pad net items; 0 others |
-| Completion | the unconnected count from the complete native ratsnest. Target 0. Above 0, every open connection is listed with its nets, its place and a cause: no channel, no layer, keep-out, hardware pad, rule |
-| Figures | routed and open nets, vias, track length by layer, segments under 0.20 mm width and where, neck-down use, router time and memory per attempt |
-| Reproducibility | from each kept session file: import, finishing, refill and DRC give byte-identical boards and records on a second run, with native DRC compared by parity items, courtyard items, per-type and unconnected counts; a capped type is a floor (DS-287). Stages 1 and 2 byte-identical on a second run. A second router run from the same DSN is compared by counts and reported, not gated |
+| Parity, final | exactly the 14 mounting-pad net items; 0 others |
+| Completion | the unconnected count from the complete native ratsnest. Target 0. Above 0, every open connection is listed with its nets, its place and a cause: no channel, no layer, keep-out, hardware pad, rule, time limit |
+| Figures | routed and open nets, vias, track length by layer, segments under 0.20 mm width and where, neck-down use (stage 2 copper only), and per attempt: exit code, time, memory, passes |
+| Reproducibility | stages 1 and 2 byte-identical on a second run. From each kept session file: replay, finishing, mounting pads, refill and DRC give byte-identical boards and records on a second run, with native DRC compared by parity items, courtyard items, per-type and unconnected counts; a capped type is a floor (DS-287). A second router run from the same DSN is compared by counts and reported, not gated. With no session file, the router part is NOT RUN |
 | Exit | any STOP or failed row other than Completion exits non-zero |
-| Durable copy | the pilot board, rule file, records, session files and reports under `/mnt/project-files/osc-fh12-variant/jr-pilot/` with a hash list |
+| Durable copy | the pilot board, rule file, records, DSN and session files, logs and reports under `/mnt/project-files/osc-fh12-variant/jr-pilot/` with a hash list |
 
-An open connection is a pilot result. It is returned, not hidden and not forced.
+An open non-critical connection is a pilot result. It is returned, not hidden and not forced.
 
 Output: `scripts/stack/studies/jr_pilot/` with `stage0.json`, `prep.json`, `critical.json`, `result.json`,
 pictures of each face and each inner layer, and a README whose headings state the results. The README ends with
@@ -141,16 +198,18 @@ Return to the design authority with figures.
 - A critical net cannot be completed without moving a part, entering a remaining keep-out or breaking a class
   clearance. List the part and the move that would clear it; do not move it.
 - An FH12 land cannot escape under rule 1, rule 2 and a 0.25 mm track.
+- Neither the two rule areas nor the `power` layer type keeps the router off In1 and In4; or copper would be
+  needed on In1 or In4 for a signal.
+- A trimmed keep-out still reports a footprint or pad item at an edge contact.
 - The owner bundle forbids AGND on the mounting tabs.
 - A fixed hardware pad cannot be reached on any layer.
 - A jack, pot or toggle would have to move; any lock byte change.
-- A stage 3 copy or rule copy differs from its hash list.
-- Copper would be needed on In1 or In4 for a signal.
+- A stage 3 copy, a rule copy, the netlist or the allocation differs from its pin.
 - The router image is missing or not digest-pinned; the oracle is missing.
-- A tracked file outside the study directory changes.
+- A tracked file outside the study directory changes after the start commit.
 
-Not a STOP: no 54 mm² of replacement keep-out area (record the debit); stale neck-down areas that cannot be
-regenerated (route without, and say so); open non-critical connections after three attempts.
+Not a STOP: no 54 mm² of replacement keep-out area (record the debit); a router time-out or failure (an attempt
+result); open non-critical connections after three attempts; a mounting pad left unconnected (listed).
 
 ## NOT RUN, to be listed in the result
 
@@ -158,7 +217,13 @@ regenerated (route without, and say so); open non-critical connections after thr
 - Plane and stitching review beyond the island count.
 - The fabricator's review; the 0.20 mm mask web at the FH12 lands; solder bridging.
 - The mounting-pad assignment in the variant source, for all 248 pads: after tasks C and D merge.
+- A new IC list for the neck-down areas in `design/partition/neckdown-areas.json`: reported only.
 - #59: what the output-protection reserve needs, and its geometry.
 - Via sites for "M1 by via" as a qualified decoupling path; distances only are reported.
 - Physical fit of anything; a first article.
 - JL, K, P and EL routing.
+
+## Revision log
+
+- Revision 1: first brief, DS-296.
+- Revision 2: applies DS-298 after the brief review at a9fc6131, findings B1 to B5 and N1 to N9.
