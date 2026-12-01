@@ -1,0 +1,228 @@
+{
+ "schema_version": 1,
+ "brief": "mc04-via-site-census-brief-20261201.md Revision 1 (DS-311)",
+ "status": "UNVALIDATED DRAFT; read only",
+ "start_commit": "58eec9bf",
+ "start_note": "regen-all.sh changed four tracked schematic exports; they were committed (5f99e031, 58eec9bf) before any task edit, and the start commit is recorded after them. The brief is at 21534ed1.",
+ "lock": {
+  "path": "design/grid/placements.lock.json",
+  "sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+  "expected": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+  "equal": true
+ },
+ "boards": {
+  "jr": {
+   "board": "osc-jack-right",
+   "copy": ".circuit-cache/via-census-jr",
+   "durable_folder": "/mnt/project-files/osc-fh12-variant/mount-agnd/boards/mnta-osc-jack-right",
+   "hash_list": "/mnt/project-files/osc-fh12-variant/mount-agnd/mount-agnd-boards.sha256",
+   "hash_list_sha256": "48f89f5ee07ce73d0e404702ee180597b8e54c0b25df0ec940ca038f70234d39",
+   "hash_line": "f739e8ac9a34e141755c693b77179a087547645389956599003d5fb3df202bd2  mnta-osc-jack-right/osc-jack-right.kicad_pcb",
+   "entries": 26,
+   "equal_to_hash_lines": true,
+   "fh12_mounting_pad_nets": [
+    "AGND"
+   ],
+   "alternatives": [
+    {
+     "copy": "mount-agnd/boards/mntra-osc-jack-right",
+     "why_not": "refilled scratch copy of the DS-304 refill check, not a candidate"
+    },
+    {
+     "copy": "jr-pilot2/branch-a, branch-b",
+     "why_not": "pilot results carrying study copper; the brief names the pilot base mnta"
+    }
+   ],
+   "note": null,
+   "legality_terms": {
+    "class via and stub width": "from the copy .kicad_pro net classes: Default 0.6/0.3 via, 0.2 track, 0.2 clearance, Ground 0.7/0.3 via, 0.5 track, 0.25 clearance, Rails 0.7/0.3 via, 0.4 track, 0.25 clearance",
+    "keep-outs": "110 rule areas forbid vias, 110 forbid tracks (154 rule areas)",
+    "FH12 land row": "7 FH12 parts; track to land 0.2 mm from the copy .kicad_dru",
+    "-12V fill": {
+     "applies": true,
+     "zone": "pcbgen:osc-jack-right:pour:-12V_plane:In3.Cu",
+     "layer": "In3.Cu",
+     "main_island_area_mm2": 18028.112,
+     "islands": 1
+    },
+    "holes and outline": "hole clearance 0.25, hole to hole 0.25, outline 0.5 mm (.kicad_pro)",
+    "copper layers": [
+     "F.Cu",
+     "In1.Cu",
+     "In2.Cu",
+     "In3.Cu",
+     "In4.Cu",
+     "B.Cu"
+    ]
+   },
+   "copper_on_board": {
+    "tracks": 0,
+    "vias": 0
+   }
+  },
+  "jl": {
+   "board": "osc-jack-left",
+   "copy": ".circuit-cache/via-census-jl",
+   "durable_folder": "/mnt/project-files/osc-fh12-variant/mount-agnd/boards/mnta-osc-jack-left",
+   "hash_list": "/mnt/project-files/osc-fh12-variant/mount-agnd/mount-agnd-boards.sha256",
+   "hash_list_sha256": "48f89f5ee07ce73d0e404702ee180597b8e54c0b25df0ec940ca038f70234d39",
+   "hash_line": "0e33056effeac4a0a8cabde97698ed5cc4c2c003ff56cc533fa1e3b9c7a12b02  mnta-osc-jack-left/osc-jack-left.kicad_pcb",
+   "entries": 27,
+   "equal_to_hash_lines": true,
+   "fh12_mounting_pad_nets": [
+    "AGND"
+   ],
+   "alternatives": [
+    {
+     "copy": "mount-agnd/boards/mntra-osc-jack-left",
+     "why_not": "refilled scratch copy of the DS-304 refill check, not a candidate"
+    }
+   ],
+   "note": null,
+   "legality_terms": {
+    "class via and stub width": "from the copy .kicad_pro net classes: Default 0.6/0.3 via, 0.2 track, 0.2 clearance, Ground 0.7/0.3 via, 0.5 track, 0.25 clearance, Rails 0.7/0.3 via, 0.4 track, 0.25 clearance",
+    "keep-outs": "77 rule areas forbid vias, 77 forbid tracks (123 rule areas)",
+    "FH12 land row": "10 FH12 parts; track to land 0.2 mm from the copy .kicad_dru",
+    "-12V fill": {
+     "applies": true,
+     "zone": "pcbgen:osc-jack-left:pour:-12V_plane:In3.Cu",
+     "layer": "In3.Cu",
+     "main_island_area_mm2": 22844.792,
+     "islands": 1
+    },
+    "holes and outline": "hole clearance 0.25, hole to hole 0.25, outline 0.5 mm (.kicad_pro)",
+    "copper layers": [
+     "F.Cu",
+     "In1.Cu",
+     "In2.Cu",
+     "In3.Cu",
+     "In4.Cu",
+     "B.Cu"
+    ]
+   },
+   "copper_on_board": {
+    "tracks": 0,
+    "vias": 0
+   }
+  },
+  "k": {
+   "board": "osc-core",
+   "copy": ".circuit-cache/via-census-k",
+   "durable_folder": "/mnt/project-files/osc-fh12-variant/mount-agnd/boards/mnta-osc-core",
+   "hash_list": "/mnt/project-files/osc-fh12-variant/mount-agnd/mount-agnd-boards.sha256",
+   "hash_list_sha256": "48f89f5ee07ce73d0e404702ee180597b8e54c0b25df0ec940ca038f70234d39",
+   "hash_line": "68e34bd5eedbeb1f9dac5f639fdad24c066dad482285955e678b968c07a44e26  mnta-osc-core/osc-core.kicad_pcb",
+   "entries": 43,
+   "equal_to_hash_lines": true,
+   "fh12_mounting_pad_nets": [
+    "AGND"
+   ],
+   "alternatives": [],
+   "note": null,
+   "legality_terms": {
+    "class via and stub width": "from the copy .kicad_pro net classes: Default 0.6/0.3 via, 0.2 track, 0.2 clearance, Ground 0.7/0.3 via, 0.5 track, 0.25 clearance, Rails 0.7/0.3 via, 0.4 track, 0.25 clearance",
+    "keep-outs": "0 rule areas forbid vias, 0 forbid tracks (0 rule areas)",
+    "FH12 land row": "62 FH12 parts; track to land 0.2 mm from the copy .kicad_dru",
+    "-12V fill": {
+     "applies": false,
+     "reason": "the board has no -12V copper fill; as in the pilot for +5V and every other net without a fill, a -12V pin takes a stub-end via"
+    },
+    "holes and outline": "hole clearance 0.25, hole to hole 0.25, outline 0.5 mm (.kicad_pro)",
+    "copper layers": [
+     "F.Cu",
+     "In1.Cu",
+     "In2.Cu",
+     "In3.Cu",
+     "In4.Cu",
+     "B.Cu"
+    ]
+   },
+   "copper_on_board": {
+    "tracks": 0,
+    "vias": 0
+   }
+  },
+  "p": {
+   "board": "osc-control",
+   "copy": ".circuit-cache/via-census-p",
+   "durable_folder": "/mnt/project-files/osc-fh12-variant/mount-agnd/boards/mnta-osc-control",
+   "hash_list": "/mnt/project-files/osc-fh12-variant/mount-agnd/mount-agnd-boards.sha256",
+   "hash_list_sha256": "48f89f5ee07ce73d0e404702ee180597b8e54c0b25df0ec940ca038f70234d39",
+   "hash_line": "e1a075ebaf4e478bc39c00c0c5543ab093145e484edba86c5ab96f9e973cc5e9  mnta-osc-control/osc-control.kicad_pcb",
+   "entries": 41,
+   "equal_to_hash_lines": true,
+   "fh12_mounting_pad_nets": [
+    "AGND"
+   ],
+   "alternatives": [
+    {
+     "copy": "clt-pad-trim/boards/cltpt4-osc-control",
+     "why_not": "later (DS-308) but its FH12 mounting pads are unconnected-(...), not AGND, so it is not a mount-AGND candidate"
+    },
+    {
+     "copy": "mount-agnd/boards/mntra-osc-control",
+     "why_not": "refilled scratch copy of the DS-304 refill check, not a candidate"
+    }
+   ],
+   "note": null,
+   "legality_terms": {
+    "class via and stub width": "from the copy .kicad_pro net classes: Default 0.7/0.3 via, 0.3 track, 0.25 clearance, Ground 0.7/0.3 via, 0.5 track, 0.25 clearance, Rails 0.7/0.3 via, 0.4 track, 0.25 clearance",
+    "keep-outs": "75 rule areas forbid vias, 81 forbid tracks (87 rule areas)",
+    "FH12 land row": "42 FH12 parts; track to land 0.2 mm from the copy .kicad_dru",
+    "-12V fill": {
+     "applies": false,
+     "reason": "the board has no -12V copper fill; as in the pilot for +5V and every other net without a fill, a -12V pin takes a stub-end via"
+    },
+    "holes and outline": "hole clearance 0.25, hole to hole 0.25, outline 0.5 mm (.kicad_pro)",
+    "copper layers": [
+     "F.Cu",
+     "In1.Cu",
+     "In2.Cu",
+     "B.Cu"
+    ]
+   },
+   "copper_on_board": {
+    "tracks": 3978,
+    "vias": 526
+   }
+  },
+  "el": {
+   "board": "osc-stage-optical",
+   "copy": ".circuit-cache/via-census-el",
+   "durable_folder": "/mnt/project-files/osc-fh12-variant/clt-pad-trim/boards/cltptm-osc-stage-optical",
+   "hash_list": "/mnt/project-files/osc-fh12-variant/clt-pad-trim/clt-pad-trim.sha256",
+   "hash_list_sha256": "55e23b9fb36e421286b0fa3d6d6d03118729f0583973646dfce3ef393aad5485",
+   "hash_line": "d0f450b0da5062de581b5641cf6de2f1277a17adec68ec87cd41f158fd978577  boards/cltptm-osc-stage-optical/osc-stage-optical.kicad_pcb",
+   "entries": 15,
+   "equal_to_hash_lines": true,
+   "fh12_mounting_pad_nets": [],
+   "alternatives": [
+    {
+     "copy": "mount-agnd/boards/mntp-osc-stage-optical",
+     "why_not": "qualifies (the cut EL board beside the AGND EL schematic, DS-304); the later copy is taken, as the brief says"
+    }
+   ],
+   "note": "cltptm-osc-stage-optical (DS-308) is mntp with the CLT socket pads shortened 0.07 mm; the clt-pad-trim study records mntp as its baseline. EL has no FH12 part, so it has no mounting pad to put on AGND.",
+   "legality_terms": {
+    "class via and stub width": "from the copy .kicad_pro net classes: Default 0.6/0.3 via, 0.25 track, 0.25 clearance, Ground 0.7/0.3 via, 0.4 track, 0.25 clearance, Rails 0.7/0.3 via, 0.4 track, 0.25 clearance",
+    "keep-outs": "122 rule areas forbid vias, 122 forbid tracks (122 rule areas)",
+    "FH12 land row": "no FH12 part; the term has no object",
+    "-12V fill": {
+     "applies": false,
+     "reason": "the board has no -12V copper fill; as in the pilot for +5V and every other net without a fill, a -12V pin takes a stub-end via"
+    },
+    "holes and outline": "hole clearance 0.25, hole to hole 0.25, outline 0.5 mm (.kicad_pro)",
+    "copper layers": [
+     "F.Cu",
+     "B.Cu"
+    ]
+   },
+   "copper_on_board": {
+    "tracks": 2242,
+    "vias": 335
+   }
+  }
+ },
+ "legality_application": "The stage 2b terms apply on all five boards with their own rule values. The one term that differs in object is the -12V fill: JR and JL have a -12V In3.Cu fill and the term applies as in the pilot; K, P and EL have no -12V fill, and a -12V pin takes a stub-end via as the pilot gives +5V and every other net. The pilot's degenerate own-axis for a one-pad part (no other pad, so no direction) is kept as copied and counted per board.",
+ "stops": []
+}
