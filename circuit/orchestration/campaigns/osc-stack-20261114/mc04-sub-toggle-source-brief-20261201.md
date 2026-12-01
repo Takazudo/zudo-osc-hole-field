@@ -1,7 +1,7 @@
-# SUB toggle source task (DS-02, DS-30, DS-285), Revision 1
+# SUB toggle source task (DS-02, DS-30, DS-285), Revision 2
 
-Status: Revision 1, for independent brief review. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic
-and PCB here is an unvalidated draft.
+Status: Revision 2 after the brief review (c65a589c). Stage 0 may run. Stage 2 and later wait for the recheck of the
+blocking items. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an unvalidated draft.
 
 ## Principle
 
@@ -12,8 +12,15 @@ into the FH12 variant of the sources. It takes the four `SUB_SEL` positions on P
 
 ## Scope: the variant only
 
-- Tracked generators gain parameters that default to today's behaviour. With the switch off, every tracked output
-  is byte-identical.
+- Nothing under `design/` changes. The core source is `design/spec/modules/oscillator.py`, assembled by
+  `design/spec/instrument.py` and split by `design/spec/modules/io_partition.py`; all three are pinned by hash
+  in `design/reports/instrument-readiness.json`, `scripts/checks/mc02_passive_options/source-pins.json` and
+  `design/power/protection58-audit.json`, and stay byte-equal.
+- The SUB core is a transform in the variant study, applied to the assembled specification and passed to
+  `scripts/schgen/project_boards.py` through a hook parameter that defaults to none.
+- Panel binding: the lock rows of SW201 and SW401 keep uid `C:Ox.OCT`, component, hole and rotation.
+  `region()` is not edited. The variant's partition overlay assigns the two toggles to P. The uid rename, the
+  component, the 5.2 mm hole and the rotation are adoption items.
 - `design/grid/placements.lock.json`, the grid source and the panel are not edited. The ST-06 grid revision
   (uid, domain O to P, hole 7.0 to 5.2 mm) is listed as an adoption item.
 - `design/stack/sub-toggle/spec.json` and its generator are read, not changed.
@@ -22,7 +29,13 @@ into the FH12 variant of the sources. It takes the four `SUB_SEL` positions on P
 
 ## Start
 
-- This task's stage 2 starts after the EL joint parts task has finished its stage 3.
+- This task runs in the same second worktree as the EL joint parts task, after that task's stage 4.
+- Stage 2 starts only after the independent review of the link re-check and land clearance results has landed
+  (DS-292) and after the EL joint parts task's stage 3.
+- `git add` by path only. If both tasks add inventory lines, the aggregate outputs are regenerated, not
+  hand-merged.
+- `.circuit-cache/partition/master.net` is never overwritten by this task's outputs. It is hashed raw and with
+  its date line removed.
 - `bash scripts/checks/regen-all.sh`, with any tracked regeneration committed before task edits. One task at a
   time runs it.
 - `pnpm circuit:check` before and after.
@@ -34,19 +47,28 @@ into the FH12 variant of the sources. It takes the four `SUB_SEL` positions on P
 
 Report all of this. Stage 2 waits for the design authority's reading.
 
-1. **Source owner.** The file and function that generate the O2 and O4 oscillator cores, and how O4's TSSOP split
-   is made. Where `R_OCT_SER` pin 1 and `/O2/OCT_SELECTED`, `/O4/OCT_SELECTED` are set today.
+1. **Source and pins.** Confirm the owner files named under Scope. List every record that pins any of them by
+   hash. Say where the transform can act: on the specification that `specification()` returns, before or after
+   `finish()` and `refine()`, and what of those two functions the SUB parts need (the +5 V bypass branch, the
+   spare Schmitt sections of the SYNC SN74HC14DR).
 2. **The four traps** in `spec.json` (SUB variant composing with the O4 split; `finish()` and the +5 V branch;
    `b.cell("switch_button_input")` moving parts to P; exact contact-resistor part numbers): how each will be met.
 3. **Parts.** Every part of the proposal against the inventory: owner bundle, exact line, symbol, footprint.
    Count per oscillator against ST-06 (17 parts, 299.0 mm² on K).
+   `R_SAW_PULL`, `R_SUB_TH_HYS` and `R_SUB_ISO` sit on the series line `line-r-precision` as UNRESOLVED (series
+   representative, value not exact), like the existing `PUL_PULL`. A series line counts as an inventory line for
+   this variant; the status is carried and listed.
 4. **Link positions.** P-K-P-L08 positions 26, 27, 29 and 30 and their neighbours 25, 28 and 31. Check DS-77: a run
    of two logic lines needs a ground on each side and may not include position 1 or the last position.
-5. **Toggle sites.** SW201 at (31.5, 185) and SW401 at (65.5, 185) in the lock: component and hole recorded there
-   today. Is each point inside the P candidate outline? What is on P and on O1, O3, O5 within 10 mm?
+5. **Toggle sites.** The lock rows of SW201 and SW401 as they are. The two points lie on `TAB-CONTROL-O2` and
+   `TAB-CONTROL-O4`, which the tabbed P copy of the EL joint parts task carries. Report the toggle courtyard
+   against each tab rectangle and against the selector courtyards of O1, O3 and O5.
 6. **K room.** For each of O2 and O4: the core's function area on the K candidate, the position of `PULSE_CMP`, and
    the free same-face and opposite-face room within 25 mm of it, as area and as a picture.
 7. **Evidence needs.** The list in `spec.json` by part, each marked retained or open. Open needs stay open.
+8. **Verifier and producers.** The lines of `verify_variant` and `project()` that raise on added packages, on a
+   reference both assigned and retired, on the retired packages and on a reference missing from
+   `floorplan-candidate.json`. The producer of the rail ledger and whether it can run on a variant into the cache.
 
 ## Stage 1, evidence
 
@@ -55,16 +77,25 @@ workflow for it in its own commit, or STOP if its source is not retained.
 
 ## Stage 2, sources under the switch
 
-- O2 and O4 take the SUB variant of the core: `SAW_LOGIC` from the free half of `PULSE_CMP`, the SN74HC74DR
-  divider, the SN74HC00DR select logic, the two conditioned contact lines on K, `R_SUB_ISO`, and `R_OCT_SER`
-  pin 1 to AGND. Nets, pins and values come from `spec.json`, not from this brief.
+- O2 and O4 take the SUB core through the transform. Parts and pins come from `spec.json`: `parts.added_K`,
+  `parts.added_P`, `parts.changed`, `parts.removed`, and the `divider` and `gating` pin maps. The
+  `clock_node.pulse` netlist is the rejected alternative and is not used. The existing SYNC SN74HC14DR changes:
+  its five spare sections are filled.
+- **Reference.** A SUB master netlist is exported from the transformed specification to its own path. Check 1:
+  SUB master against the tracked master differs by exactly the declared list from `spec.json`, for O2 and O4.
+  Check 2: the variant against the SUB master, as `verify_variant` does today.
+- **Floorplan.** The new references get entries in an in-memory overlay; `floorplan-candidate.json` stays
+  byte-equal.
 - O1, O3 and O5 do not change.
 - One 2MS3T1B1M2QES toggle per SUB oscillator on P, keeping the references SW201 and SW401. Pin 3 is the PUL throw,
   pin 2 the common to AGND, pin 1 the −2 throw.
 - `SUB_SEL_A` and `SUB_SEL_B` of O2 and O4 take P-K-P-L08 positions 26, 27, 29 and 30, as the allocation labels
   them. The allocation with these four positions as signals is written as
   `link-net-allocation-candidate-sub.json`.
-- `/O2/OCT_SELECTED` and `/O4/OCT_SELECTED` no longer exist as open ends. The retired list of 14 nets stays.
+- **Retired list.** The selector packages SW201 and SW401 (SRBV160803) are removed by the transform and are no
+  longer retired packages; the toggles reuse the references. `/O2/OCT_SELECTED` and `/O4/OCT_SELECTED` cease to
+  exist, their K end going to AGND. The retired list becomes the O2 and O4 boards, their four harnesses and the
+  12 `OSC_OCT0..5` board-net pairs. The executor states the exact list and the verifier matches it exactly.
 - The unused Schmitt sections follow the project convention: input to AGND, output open.
 
 Checkpoint: return the stage 2 result. Stage 3 waits for the design authority.
@@ -78,8 +109,8 @@ Copies of the current K and P variant candidates in a new cache directory with t
   `PULSE_CMP`. The divider and logic sit with the core, then as near as room allows.
 - No existing part moves. If a part finds no room within 25 mm of `PULSE_CMP`, place it at the nearest free room,
   report the distance, and go on. Report every compromise. Do not answer "no place".
-- P: the two toggles at their lock coordinates and rotation 0. If stage 0 item 5 shows a point outside the P
-  outline, place nothing on P and return the figures.
+- P: the two toggles at their lock coordinates, rotation 0, on the tabbed P copy of the EL joint parts task. The
+  lock row's rotation of 180 belongs to the selector; the difference is recorded.
 - L08: the four pad nets change at both ends. Run the pad and net part of the link re-check on L08.
 - The lock stays byte-equal.
 
@@ -87,15 +118,16 @@ Copies of the current K and P variant candidates in a new cache directory with t
 
 | Row | Term |
 | --- | --- |
-| Model | `python3 scripts/checks/frozen_studies.py discover scripts/stack/sub_toggle` passes, unchanged |
-| Netlist | O1, O3 and O5 cores equal to the variant before this task. O2 and O4 differ from it by exactly the comparison netlist in `spec.json`; every difference listed |
+| Model | pin-map parity: the exported O2 and O4 netlists equal the `divider` and `gating` pin maps of `spec.json`, pin by pin. Gate-level replay: the gate network read from the exported netlists reproduces the state table of `spec.json` in the `sub_toggle` model, every row. `frozen_studies.py discover scripts/stack/sub_toggle` still passes; it is a precondition, not the test |
+| Netlist | Check 1 of stage 2: the difference list equals `parts.added_K`, `parts.added_P`, `parts.changed` and `parts.removed` for O2 and O4, every difference listed. O1, O3 and O5 cores equal |
 | Sensitive nets | no new connection on `TIMING_CAP`, `EXPO_SUM`, the scale nodes, `LINEAR_REF`, `HF_PIN`, `LOCAL_REF5`, `REF25`, `REF4` or any `OSC_*` reference net |
 | ERC | 0 errors on all 8 boards; the two `OCT_SELECTED` warnings gone; no new warning class |
-| Links | the verifier passes with 62 links and 1,212 positions; L08 carries four signals where it had four spares; DS-77 holds on L08; no other position changes |
+| Links | Check 2 of stage 2 passes with 62 links and 1,212 positions; L08 carries four signals where it had four spares; DS-77 holds on L08; no other position changes; the retired list equals the stated new list |
 | Counts | parts added per SUB oscillator on K and on P, against ST-06 |
-| Rails | the +5 V change per oscillator and in total, against 3.594 and 7.188 mA planning; 0 on ±12 V |
+| Rails | the +5 V change per oscillator and in total from the producer named in stage 0, run on the variant into the cache, against 3.594 and 7.188 mA planning. If no producer can run on a variant, this row is NOT RUN with the reason |
+| Pins | every hash that pins `oscillator.py`, `instrument.py` or `io_partition.py` is unchanged |
 | Boards (stage 3) | parity 0 on K and P; 0 courtyard overlaps; 0 existing parts moved; M1 met for every added bypass or the miss listed; unique UUIDs; every compromise listed with its distance |
-| Switch off | `git diff <start> -- boards schematic design symbols footprints` empty apart from the stored generator source-hash line allowed by DS-286; the lock, `spec.json` and the allocation candidate byte-equal |
+| Switch off | `git diff <start> -- boards schematic design symbols footprints` empty apart from the stored generator source-hash line of `project_boards.py` allowed by DS-286; nothing under `design/spec` differs; the lock, `spec.json`, `floorplan-candidate.json` and the allocation candidate byte-equal |
 | Tests | `pnpm circuit:check` passes; no schgen test that passes at the start commit fails |
 | Reproducibility | the DS-287 term |
 | Exit | any STOP or failed row exits non-zero |
@@ -104,14 +136,17 @@ Copies of the current K and P variant candidates in a new cache directory with t
 
 Return to the design authority with figures.
 
-- The source owner of the O2 and O4 cores cannot take a SUB variant without changing O1, O3 or O5.
-- A part of the proposal has no exact inventory line and no retained source.
+- The transform cannot produce the SUB core without changing a file under `design/`, or without repeating the
+  logic of `finish()` or `refine()` outside it.
+- A part of the proposal has no inventory line at all and no retained source. A series line with UNRESOLVED status is not this STOP.
 - DS-77 fails on L08 at the four positions, or a `SUB_SEL` line would need another position or another link.
 - A new connection on a sensitive or reference net.
 - An ERC error; a net difference outside the comparison netlist.
-- SW201 or SW401 lies outside the P candidate outline, or its body meets a part of O1, O3 or O5 (stage 3 for P).
+- A toggle courtyard leaves its tab rectangle, or meets a courtyard of O1, O3 or O5 (stage 3 for P).
 - A jack, pot or toggle would have to move; any lock byte change.
 - A tracked output changes with the switch off.
+- The SUB master differs from the tracked master outside the declared list.
+- `master.net` or `floorplan-candidate.json` would be overwritten.
 
 ## NOT RUN, to be listed in the result
 
@@ -122,3 +157,8 @@ Return to the design authority with figures.
 - The grid revision, the panel hole change and the lock change: adoption items.
 - Routing on K and P.
 - Any measurement on hardware.
+
+## Revision log
+
+- Revision 1 (SHA-256 `a7017f1bd4b5d75e837c680942bd699c4b3908aa7479fed7192d5c60f8ea7632`): first brief, DS-292.
+- Revision 2: applies the design authority's text changes of DS-293 after the brief review at c65a589c, findings D1 to D9.
