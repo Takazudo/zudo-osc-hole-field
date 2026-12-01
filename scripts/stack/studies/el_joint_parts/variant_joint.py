@@ -7,8 +7,9 @@ unchanged.
 
 Anchor (brief C stage 3): relief_holes[n].center with pin_map[n-1] in stack-candidate.json; the net at hole n is
 pin_map[n-1]. Each part's own pin at a hole comes from its footprint (design/connectors/samtec-el-joint.json: print
-numbering) and the mated position: socket on EL B.Cu and stacker on P F.Cu, both at the site centre with rotation 0
-and the long axis along x. Status DERIVED from SOURCED prints with an ASSUMED mating orientation, until the coupon.
+numbering) and the mated position: socket on EL B.Cu as the KiCad left-right flip of its footprint (KiCad shows
+orientation 180; a pure mirror in x) and stacker on P F.Cu at orientation 0, both at the site centre with the long
+axis along x. Status DERIVED from SOURCED prints with an ASSUMED mating orientation, until the coupon.
 
 Usage (repository root): variant_joint.py --variant OUT_DIR [--prefix eljv-]
 The board tree goes to .circuit-cache/<prefix><board id>/ (the depth of boards/<id>/); records go to OUT_DIR. The
@@ -91,7 +92,8 @@ def anchor_tables():
         if sorted(r['socket_pin'] for r in rows) != list(range(1, 9)) or sorted(r['stacker_pin'] for r in rows) != list(range(1, 9)):
             raise Stop(f'{q["id"]}: the table does not use each pin once')
         tables[q['id']] = {'site': q['id'], 'center': front['center'], 'status': TABLE_STATUS, 'rows': rows,
-                           'socket': {'mpn': sock['mpn'], 'board': 'EL', 'side': 'B.Cu', 'rotation': 0},
+                           'socket': {'mpn': sock['mpn'], 'board': 'EL', 'side': 'B.Cu',
+                                      'rotation': 'KiCad 180 on B.Cu: the left-right flip of the footprint, a mirror in x'},
                            'stacker': {'mpn': stk['mpn'], 'board': 'P', 'side': 'F.Cu', 'rotation': 0}}
     if len(tables) != 6:
         raise Stop(f'{len(tables)} EL-P sites in stack-candidate.json, 6 expected')

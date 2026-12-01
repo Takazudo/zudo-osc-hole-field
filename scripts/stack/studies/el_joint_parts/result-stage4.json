@@ -1,0 +1,451 @@
+{
+ "test": "EL joint parts, brief C stage 4 (DS-297)",
+ "status": "PASS",
+ "failed_rows": [],
+ "boards": {
+  "EL": {
+   "board": "osc-stage-optical",
+   "footprints_before": 215,
+   "footprints_after": 221,
+   "joint_added": [
+    "J60101",
+    "J60201",
+    "J60301",
+    "J60401",
+    "J60501",
+    "J60601"
+   ],
+   "placement_problems": [],
+   "nets_assigned": {
+    "J60101": 8,
+    "J60201": 8,
+    "J60301": 8,
+    "J60401": 8,
+    "J60501": 8,
+    "J60601": 8
+   },
+   "pose_mismatch": [],
+   "moved_existing": [],
+   "parity": 0,
+   "parity_types": {},
+   "parity_baseline": 6,
+   "parity_types_baseline": {
+    "missing_footprint": 6
+   },
+   "courtyards_overlap": 0,
+   "courtyards_overlap_joint": [],
+   "courtyards_overlap_baseline": 0,
+   "joint_courtyards": {
+    "J60101": [
+     "B",
+     314.105,
+     218.745,
+     322.895,
+     225.255
+    ],
+    "J60201": [
+     "B",
+     331.105,
+     218.745,
+     339.895,
+     225.255
+    ],
+    "J60301": [
+     "B",
+     348.105,
+     218.745,
+     356.895,
+     225.255
+    ],
+    "J60401": [
+     "B",
+     365.105,
+     218.745,
+     373.895,
+     225.255
+    ],
+    "J60501": [
+     "B",
+     382.105,
+     218.745,
+     390.895,
+     225.255
+    ],
+    "J60601": [
+     "B",
+     399.105,
+     218.745,
+     407.895,
+     225.255
+    ]
+   },
+   "joint_courtyards_outside_outline": [],
+   "drc_violations": {
+    "clearance": 51,
+    "hole_clearance": 199,
+    "hole_to_hole": 12,
+    "items_not_allowed": 2,
+    "shorting_items": 14,
+    "silk_edge_clearance": 2,
+    "silk_over_copper": 76,
+    "silk_overlap": 199,
+    "solder_mask_bridge": 64,
+    "text_height": 12,
+    "track_dangling": 21
+   },
+   "drc_violations_baseline": {
+    "silk_edge_clearance": 2,
+    "silk_over_copper": 76,
+    "silk_overlap": 199,
+    "text_height": 12,
+    "track_dangling": 31
+   },
+   "drc_violations_naming_a_joint_part": {
+    "clearance": 51,
+    "hole_clearance": 199,
+    "hole_to_hole": 12,
+    "items_not_allowed": 2,
+    "shorting_items": 14,
+    "solder_mask_bridge": 64
+   },
+   "note_drc": "copper, hole and mask items against existing routing and pours: routing and void-copper rip-up NOT RUN",
+   "unconnected": 22,
+   "unconnected_baseline": 0,
+   "board_items_removed_less_uuids": {},
+   "board_items_added_less_uuids": {
+    "footprint J60501": 1,
+    "footprint J60101": 1,
+    "footprint J60201": 1,
+    "footprint J60401": 1,
+    "footprint J60601": 1,
+    "footprint J60301": 1
+   },
+   "board_items_changed_outside_the_joint": [],
+   "oracle_resave_normalised_items": [],
+   "uuids": {
+    "objects": 8075,
+    "distinct": 8075,
+    "repeated_values": 0
+   },
+   "uuids_unmodified_copy": {
+    "objects": 7841,
+    "distinct": 7841,
+    "repeated_values": 0
+   },
+   "ok": true
+  },
+  "P": {
+   "board": "osc-control",
+   "footprints_before": 369,
+   "footprints_after": 375,
+   "joint_added": [
+    "J60102",
+    "J60202",
+    "J60302",
+    "J60402",
+    "J60502",
+    "J60602"
+   ],
+   "placement_problems": [],
+   "nets_assigned": {
+    "J60102": 8,
+    "J60202": 8,
+    "J60302": 8,
+    "J60402": 8,
+    "J60502": 8,
+    "J60602": 8
+   },
+   "pose_mismatch": [],
+   "moved_existing": [],
+   "parity": 0,
+   "parity_types": {},
+   "parity_baseline": 6,
+   "parity_types_baseline": {
+    "missing_footprint": 6
+   },
+   "courtyards_overlap": 0,
+   "courtyards_overlap_joint": [],
+   "courtyards_overlap_baseline": 0,
+   "joint_courtyards": {
+    "J60102": [
+     "F",
+     314.075,
+     217.915,
+     322.925,
+     226.085
+    ],
+    "J60202": [
+     "F",
+     331.075,
+     217.915,
+     339.925,
+     226.085
+    ],
+    "J60302": [
+     "F",
+     348.075,
+     217.915,
+     356.925,
+     226.085
+    ],
+    "J60402": [
+     "F",
+     365.075,
+     217.915,
+     373.925,
+     226.085
+    ],
+    "J60502": [
+     "F",
+     382.075,
+     217.915,
+     390.925,
+     226.085
+    ],
+    "J60602": [
+     "F",
+     399.075,
+     217.915,
+     407.925,
+     226.085
+    ]
+   },
+   "joint_courtyards_outside_outline": [],
+   "drc_violations": {
+    "clearance": 499,
+    "hole_clearance": 20,
+    "items_not_allowed": 1,
+    "shorting_items": 78,
+    "silk_edge_clearance": 7,
+    "silk_over_copper": 148,
+    "silk_overlap": 91,
+    "solder_mask_bridge": 199,
+    "track_dangling": 199,
+    "via_dangling": 25
+   },
+   "drc_violations_baseline": {
+    "clearance": 499,
+    "hole_clearance": 20,
+    "items_not_allowed": 1,
+    "shorting_items": 77,
+    "silk_edge_clearance": 1,
+    "silk_over_copper": 148,
+    "silk_overlap": 91,
+    "solder_mask_bridge": 199,
+    "track_dangling": 199,
+    "via_dangling": 25
+   },
+   "drc_violations_naming_a_joint_part": {
+    "silk_edge_clearance": 6
+   },
+   "note_drc": "copper, hole and mask items against existing routing and pours: routing and void-copper rip-up NOT RUN",
+   "unconnected": 457,
+   "unconnected_baseline": 409,
+   "board_items_removed_less_uuids": {
+    "gr_line Edge.Cuts": 10
+   },
+   "board_items_added_less_uuids": {
+    "footprint J60302": 1,
+    "footprint J60402": 1,
+    "footprint J60602": 1,
+    "footprint J60502": 1,
+    "footprint J60102": 1,
+    "footprint J60202": 1,
+    "gr_line Edge.Cuts": 30
+   },
+   "board_items_changed_outside_the_joint": [],
+   "oracle_resave_normalised_items": [
+    "footprint J701101",
+    "footprint J701201",
+    "footprint J702301",
+    "footprint J702401",
+    "footprint J702501",
+    "footprint J702601",
+    "footprint J702701",
+    "footprint J702801",
+    "footprint J702901",
+    "footprint J703001",
+    "footprint J703101",
+    "footprint J703201",
+    "footprint J703301",
+    "footprint J703401",
+    "footprint J703501",
+    "footprint J703601",
+    "footprint J703701",
+    "footprint J703801",
+    "footprint J703901",
+    "footprint J704001",
+    "footprint J704101",
+    "footprint J704201",
+    "footprint J704301",
+    "footprint J704401",
+    "footprint J704501",
+    "footprint J704601",
+    "footprint J704701",
+    "footprint J704801",
+    "footprint J704901",
+    "footprint J705001",
+    "footprint J705101",
+    "footprint J705201",
+    "footprint J705301",
+    "footprint J705401",
+    "footprint J705501",
+    "footprint J705601",
+    "footprint J705701",
+    "footprint J705801",
+    "footprint J705901",
+    "footprint J706001",
+    "footprint J706101",
+    "footprint J706201"
+   ],
+   "uuids": {
+    "objects": 16106,
+    "distinct": 16106,
+    "repeated_values": 0
+   },
+   "uuids_unmodified_copy": {
+    "objects": 15900,
+    "distinct": 15900,
+    "repeated_values": 0
+   },
+   "ok": true
+  }
+ },
+ "outline": {
+  "vertices": 30,
+  "old_area_mm2": 34989.26,
+  "new_area_mm2": 36709.14765,
+  "tab_area_outside_old_mm2": {
+   "TAB-EL": 846.58665,
+   "TAB-CONTROL-O2": 236.578,
+   "TAB-CONTROL-O4": 244.223,
+   "TAB-POWER": 295.0,
+   "TAB-POWER-AGND": 97.5
+  },
+  "saved_board_equals_union": true,
+  "symmetric_difference_mm2": 0.0,
+  "segments_after": 30,
+  "one_loop_no_hole": true,
+  "ok": true
+ },
+ "pad_check": {
+  "holes": 48,
+  "pass": 48,
+  "failures": [],
+  "mutations": {
+   "two contacts swapped on one side (EL socket, holes 1 and 4 of EL-P-E1)": {
+    "fails": true,
+    "failing_holes": 2
+   },
+   "table mirrored along the row (both halves)": {
+    "fails": true,
+    "failing_holes": 48
+   },
+   "the two rows swapped (both halves)": {
+    "fails": true,
+    "failing_holes": 48
+   }
+  },
+  "ok": true
+ },
+ "heights": {
+  "status": "nominal arithmetic; stacker \"A\" datum ASSUMED (tail underside to top of upper insulator); physical NOT RUN",
+  "mated_height_mm": 7.2,
+  "socket_body_mm": 2.29,
+  "socket_mating_face_above_P_mm": 4.91,
+  "stacker_post_top_above_P_mm": 7.85,
+  "insertion_mm": 2.94,
+  "catalogue_insertion_range_mm": [
+   2.08,
+   4.37
+  ],
+  "top_entry_minimum_mm": 1.4,
+  "post_past_socket_into_EL_mm": 0.65,
+  "EL_thickness_mm": 1.6,
+  "stacker_body_mm": 4.32,
+  "body_gap_mm": 0.59
+ },
+ "reproducibility": {
+  "non_drc_files_differing": [],
+  "drc_reports": [
+   {
+    "file": "drc-EL.json",
+    "byte_identical_less_date": false,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected_equal": true,
+    "types": {
+     "clearance": "equal",
+     "hole_clearance": "equal",
+     "hole_to_hole": "equal",
+     "items_not_allowed": "equal",
+     "shorting_items": "equal",
+     "silk_edge_clearance": "equal",
+     "silk_over_copper": "equal",
+     "silk_overlap": "equal",
+     "solder_mask_bridge": "equal",
+     "text_height": "equal",
+     "track_dangling": "equal"
+    },
+    "ok": true
+   },
+   {
+    "file": "drc-P.json",
+    "byte_identical_less_date": false,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected_equal": true,
+    "types": {
+     "clearance": "floor",
+     "hole_clearance": "equal",
+     "items_not_allowed": "equal",
+     "shorting_items": "equal",
+     "silk_edge_clearance": "equal",
+     "silk_over_copper": "equal",
+     "silk_overlap": "equal",
+     "solder_mask_bridge": "equal",
+     "track_dangling": "equal",
+     "via_dangling": "equal"
+    },
+    "ok": true
+   },
+   {
+    "file": "drc-base-EL.json",
+    "byte_identical_less_date": true,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected_equal": true,
+    "types": {
+     "silk_edge_clearance": "equal",
+     "silk_over_copper": "equal",
+     "silk_overlap": "equal",
+     "text_height": "equal",
+     "track_dangling": "equal"
+    },
+    "ok": true
+   },
+   {
+    "file": "drc-base-P.json",
+    "byte_identical_less_date": false,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected_equal": true,
+    "types": {
+     "clearance": "floor",
+     "hole_clearance": "equal",
+     "items_not_allowed": "equal",
+     "shorting_items": "equal",
+     "silk_edge_clearance": "equal",
+     "silk_over_copper": "equal",
+     "silk_overlap": "equal",
+     "solder_mask_bridge": "equal",
+     "track_dangling": "equal",
+     "via_dangling": "equal"
+    },
+    "ok": true
+   }
+  ],
+  "ok": true
+ },
+ "note": "unvalidated draft boards in .circuit-cache only; no tracked board changed"
+}
