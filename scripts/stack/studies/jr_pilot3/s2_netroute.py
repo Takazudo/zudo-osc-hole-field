@@ -16,7 +16,10 @@ Terms of this brief:
         +12V, -12V or AGND cluster with no via or plated hole may take a plane via. Inverting nodes and rail edges left
         open by their classes are routed here with no rung limit and no plan keep-out and are reported apart. After the
         pass, one retry of every connection that ended on "budget", at 1,000,000 expansions, in the same order.
-Every clearance adds 0.01 mm (0.21 mm; rails and AGND grown 0.05 mm as pilot 2). Causes: budget, no channel, no layer,
+Every clearance adds 0.01 mm: the grid clearance is the routed net's net-class clearance in the project file plus
+0.01 mm (Default 0.21, Rails and Ground 0.26), and rails and AGND copper on the board is grown 0.05 mm as pilot 2.
+(Fix of 2026-12-01, authorised as a script correctness fix after the class 9 STOP: the first run used 0.21 mm for every
+net, so a new rail track could pass an existing signal track at 0.20 mm against the 0.25 mm Rails clearance.) Causes: budget, no channel, no layer,
 rule (the -12V In3.Cu fill guard), keep-out, safety stop. No decision reads a clock except the safety stop: when
 PRIOR_PROCESS_SEC plus this process's time passes 14,400 s, the connections completed so far are written and the rest
 are open with cause "safety stop"; the completed-connection index is recorded. MAX_INDEX replays to a recorded index.
@@ -35,7 +38,15 @@ import s3b_route as B  # noqa: E402
 
 BUDGET, RETRY_BUDGET = 200_000, 1_000_000
 SAFETY_SEC = 14_400
-CLEARANCE = 0.21
+MARGIN_ADD = 0.01
+
+
+def class_clearance(board_path):
+    """Net name -> net-class clearance + 0.01 mm, from the project file beside the board (exact-name patterns)."""
+    pro = json.loads(Path(board_path).with_suffix('.kicad_pro').read_text())['net_settings']
+    cl = {c['name']: c['clearance'] for c in pro['classes']}
+    pat = {x['pattern']: x['netclass'] for x in pro.get('netclass_patterns') or []}
+    return lambda net: round(cl[pat.get(net, 'Default')] + MARGIN_ADD, 4), {n: round(cl[c] + MARGIN_ADD, 4) for n, c in pat.items()} | {'Default': round(cl['Default'] + MARGIN_ADD, 4)}
 SIGNAL_LAYERS = ['F.Cu', 'In2.Cu', 'In3.Cu', 'B.Cu']
 LINK_COST = {'F.Cu': 3.0, 'In1.Cu': 1.0, 'In2.Cu': 1.0, 'In3.Cu': 1.5, 'In4.Cu': 1.0, 'B.Cu': 3.0}
 
@@ -44,6 +55,7 @@ def main(cls, dump_p, st0_p, prop_p, rec_p, prior, max_index=None):
     prior = float(prior)
     max_index = int(max_index) if max_index not in (None, '', 'none') else None
     dump = json.loads(Path(dump_p).read_text())
+    clr, clr_table = class_clearance(ROOT / dump['board'])
     st0 = json.loads(Path(st0_p).read_text())
     i7 = st0['item7_critical_nets']
     link = {n['net'] for n in i7['link_nets']['nets']}
@@ -106,7 +118,7 @@ def main(cls, dump_p, st0_p, prop_p, rec_p, prior, max_index=None):
                 if not hasv(lone):
                     sub['islands'] = {net: [lone]}
                     planes = {net: plane}
-        res, _ = GR.route(sub, nets=[net], clearance=CLEARANCE, rail_nets=[net] if w > 0.2 else [], rail_width=w, signal_width=w,
+        res, _ = GR.route(sub, nets=[net], clearance=clr(net), rail_nets=[net] if w > 0.2 else [], rail_width=w, signal_width=w,
                           via_diameter=vd, signal_via_diameter=vd, via_drill=0.3, hole_clearance=0.26, edge_clearance=0.51,
                           max_expansions=budget, plane_max_expansions=budget, allowed_layers=allowed, planes=planes, grow=B.GROW,
                           window_mm=8.0, plane_window_mm=3.0, log=lambda m: None, diagnostics=diag, bounds_mm=bx, layer_cost=lcost,
@@ -192,7 +204,7 @@ def main(cls, dump_p, st0_p, prop_p, rec_p, prior, max_index=None):
             blocks.append({'block': b, 'connections': len(xs), 'completed': sum(x['ok'] for x in xs),
                            'open_by_cause': {c: sum(1 for x in xs if not x['ok'] and x['cause'] == c) for c in causes if any(not x['ok'] and x['cause'] == c for x in xs)}})
     rec = {'class': cls, 'order': 7 if cls == 'link' else 9, 'name': 'link nets' if cls == 'link' else 'remainder', 'layers': allowed,
-           'layer_cost': LINK_COST if cls == 'link' else 'router default (inner 1.0, outer 3.0)', 'clearance_mm': CLEARANCE,
+           'layer_cost': LINK_COST if cls == 'link' else 'router default (inner 1.0, outer 3.0)', 'clearance_mm': clr_table,
            'budget_expansions': BUDGET, 'retry_budget_expansions': RETRY_BUDGET if cls == 'rest' else None, 'budget': 'ASSUMED',
            'safety_stop_sec': SAFETY_SEC, 'prior_process_sec': prior, 'process_sec': sec,
            'connections': len(final), 'completed': sum(x['ok'] for x in final),

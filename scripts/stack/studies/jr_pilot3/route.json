@@ -3,9 +3,9 @@
  "brief": "mc04-jr-pilot3-routing-brief-20261201.md Revision 1 (DS-312)",
  "status": "UNVALIDATED DRAFT",
  "route_dir": ".circuit-cache/jr-pilot3-route",
- "board_stage2_sha256": null,
+ "board_stage2_sha256": "a878149ba553ddced50b6877850121c5c01fa8e1a3409acdf4bba9519230d0f4",
  "safety_stop_class": null,
- "process_sec_total": 7219.479,
+ "process_sec_total": 7175.736,
  "classes": [
   {
    "order": 1,
@@ -3796,18 +3796,18 @@
    "order": 9,
    "class": "rest",
    "title": "Remainder",
-   "process_sec": 2608.281,
-   "segments": 16106,
-   "vias": 662,
+   "process_sec": 2564.538,
+   "segments": 15584,
+   "vias": 671,
    "connections": 1737,
-   "completed": 1201,
+   "completed": 1145,
    "open_by_cause": {
-    "no channel": 525,
-    "rule": 11
+    "no channel": 580,
+    "rule": 12
    },
    "retry": {
-    "tried": 29,
-    "completed": 3
+    "tried": 31,
+    "completed": 5
    },
    "safety_stop_index": null,
    "completed_connection_index": null,
@@ -3818,7 +3818,13 @@
     "B.Cu"
    ],
    "layer_cost": "router default (inner 1.0, outer 3.0)",
-   "clearance_mm": 0.21,
+   "clearance_mm": {
+    "+12V": 0.26,
+    "-12V": 0.26,
+    "+5V": 0.26,
+    "AGND": 0.26,
+    "Default": 0.21
+   },
    "budget_expansions": 200000,
    "retry_budget_expansions": 1000000,
    "blocks": [
@@ -3960,10 +3966,10 @@
     {
      "block": "no region",
      "connections": 1063,
-     "completed": 810,
+     "completed": 754,
      "open_by_cause": {
-      "no channel": 252,
-      "rule": 1
+      "no channel": 307,
+      "rule": 2
      }
     }
    ],
@@ -3974,11 +3980,11 @@
     },
     "distribution": {
      "connections": 976,
-     "completed": 808
+     "completed": 751
     },
     "link": {
      "connections": 87,
-     "completed": 2
+     "completed": 3
     },
     "M3": {
      "connections": 1,
@@ -3988,11 +3994,740 @@
    "after_class": {
     "9": {
      "drc": {
-      "rule_errors": 1,
+      "rule_errors": 0,
       "schematic_parity_issues": 0
      },
-     "earlier_copper": null,
-     "minus12v_In3": null
+     "earlier_copper": {
+      "items": 10695,
+      "missing": [],
+      "changed": [],
+      "unchanged": true
+     },
+     "minus12v_In3": {
+      "islands": 35,
+      "main_fill_mm2": 3436.482,
+      "needing_join": [
+       {
+        "area_mm2": 373.747,
+        "bbox_mm": [
+         283.351,
+         139.466,
+         320.332,
+         180.079
+        ]
+       },
+       {
+        "area_mm2": 310.634,
+        "bbox_mm": [
+         389.644,
+         112.778,
+         411.585,
+         165.239
+        ]
+       },
+       {
+        "area_mm2": 293.219,
+        "bbox_mm": [
+         310.25,
+         165.818,
+         338.149,
+         200.2
+        ]
+       },
+       {
+        "area_mm2": 197.75,
+        "bbox_mm": [
+         382.801,
+         149.3,
+         406.75,
+         175.149
+        ]
+       },
+       {
+        "area_mm2": 121.032,
+        "bbox_mm": [
+         302.268,
+         135.512,
+         315.702,
+         154.95
+        ]
+       },
+       {
+        "area_mm2": 120.292,
+        "bbox_mm": [
+         369.574,
+         102.642,
+         384.757,
+         126.658
+        ]
+       },
+       {
+        "area_mm2": 108.892,
+        "bbox_mm": [
+         378.13,
+         123.759,
+         388.649,
+         143.183
+        ]
+       },
+       {
+        "area_mm2": 74.835,
+        "bbox_mm": [
+         385.72,
+         105.442,
+         399.45,
+         124.302
+        ]
+       },
+       {
+        "area_mm2": 40.639,
+        "bbox_mm": [
+         325.25,
+         176.501,
+         339.275,
+         188.591
+        ]
+       },
+       {
+        "area_mm2": 35.417,
+        "bbox_mm": [
+         317.934,
+         141.716,
+         331.25,
+         157.908
+        ]
+       },
+       {
+        "area_mm2": 27.376,
+        "bbox_mm": [
+         378.351,
+         112.592,
+         386.281,
+         124.205
+        ]
+       },
+       {
+        "area_mm2": 22.713,
+        "bbox_mm": [
+         301.718,
+         168.582,
+         311.298,
+         176.25
+        ]
+       },
+       {
+        "area_mm2": 19.294,
+        "bbox_mm": [
+         386.851,
+         134.242,
+         390.55,
+         148.119
+        ]
+       },
+       {
+        "area_mm2": 13.945,
+        "bbox_mm": [
+         282.851,
+         160.851,
+         289.856,
+         171.557
+        ]
+       },
+       {
+        "area_mm2": 10.865,
+        "bbox_mm": [
+         410.495,
+         154.076,
+         413.5,
+         160.532
+        ]
+       },
+       {
+        "area_mm2": 10.703,
+        "bbox_mm": [
+         322.451,
+         148.725,
+         327.14,
+         155.11
+        ]
+       },
+       {
+        "area_mm2": 9.221,
+        "bbox_mm": [
+         397.45,
+         134.127,
+         400.349,
+         140.449
+        ]
+       },
+       {
+        "area_mm2": 7.368,
+        "bbox_mm": [
+         329.456,
+         167.419,
+         335.281,
+         171.384
+        ]
+       },
+       {
+        "area_mm2": 0.922,
+        "bbox_mm": [
+         292.403,
+         92.637,
+         293.467,
+         93.85
+        ]
+       }
+      ]
+     }
+    },
+    "9j": {
+     "drc": {
+      "rule_errors": 0,
+      "schematic_parity_issues": 0
+     },
+     "earlier_copper": {
+      "items": 26950,
+      "missing": [],
+      "changed": [],
+      "unchanged": true
+     },
+     "minus12v_In3": {
+      "islands": 35,
+      "main_fill_mm2": 3436.482,
+      "needing_join": [
+       {
+        "area_mm2": 310.634,
+        "bbox_mm": [
+         389.644,
+         112.778,
+         411.585,
+         165.239
+        ]
+       },
+       {
+        "area_mm2": 293.219,
+        "bbox_mm": [
+         310.25,
+         165.818,
+         338.149,
+         200.2
+        ]
+       },
+       {
+        "area_mm2": 197.75,
+        "bbox_mm": [
+         382.801,
+         149.3,
+         406.75,
+         175.149
+        ]
+       },
+       {
+        "area_mm2": 121.032,
+        "bbox_mm": [
+         302.268,
+         135.512,
+         315.702,
+         154.95
+        ]
+       },
+       {
+        "area_mm2": 120.292,
+        "bbox_mm": [
+         369.574,
+         102.642,
+         384.757,
+         126.658
+        ]
+       },
+       {
+        "area_mm2": 108.892,
+        "bbox_mm": [
+         378.13,
+         123.759,
+         388.649,
+         143.183
+        ]
+       },
+       {
+        "area_mm2": 74.835,
+        "bbox_mm": [
+         385.72,
+         105.442,
+         399.45,
+         124.302
+        ]
+       },
+       {
+        "area_mm2": 40.639,
+        "bbox_mm": [
+         325.25,
+         176.501,
+         339.275,
+         188.591
+        ]
+       },
+       {
+        "area_mm2": 35.417,
+        "bbox_mm": [
+         317.934,
+         141.716,
+         331.25,
+         157.908
+        ]
+       },
+       {
+        "area_mm2": 27.376,
+        "bbox_mm": [
+         378.351,
+         112.592,
+         386.281,
+         124.205
+        ]
+       },
+       {
+        "area_mm2": 19.294,
+        "bbox_mm": [
+         386.851,
+         134.242,
+         390.55,
+         148.119
+        ]
+       },
+       {
+        "area_mm2": 10.865,
+        "bbox_mm": [
+         410.495,
+         154.076,
+         413.5,
+         160.532
+        ]
+       },
+       {
+        "area_mm2": 10.703,
+        "bbox_mm": [
+         322.451,
+         148.725,
+         327.14,
+         155.11
+        ]
+       },
+       {
+        "area_mm2": 9.221,
+        "bbox_mm": [
+         397.45,
+         134.127,
+         400.349,
+         140.449
+        ]
+       },
+       {
+        "area_mm2": 7.368,
+        "bbox_mm": [
+         329.456,
+         167.419,
+         335.281,
+         171.384
+        ]
+       },
+       {
+        "area_mm2": 0.922,
+        "bbox_mm": [
+         292.403,
+         92.637,
+         293.467,
+         93.85
+        ]
+       }
+      ]
+     }
+    },
+    "join12": {
+     "class": "join12",
+     "term": "Usage: s2_join12.py DUMP.json ISLANDS.json TAG OUT_PROPOSAL.json OUT_RECORD.json ISLANDS is s2_islands.py of the same board after a refill. For every island marked needs_join, from each -12V via or plated hole inside it (in order), a Rails-class track (0.4, then 0.3 mm) on In3.Cu to a point 0.5 mm inside the main island's fill (points on that inset outline within 8 mm, nearest first; straight or one bend, s2_exact.mids), checked exactly against every other copper with the M2 margin (+0.01 mm). The first legal path joins the island. Failing that, a via pair: from the same item, a Rails-class track (0.4, then 0.3 mm) on In2.Cu, B.Cu or F.Cu to a new 0.7 mm -12V via at a point 0.8 mm inside the main fill (within 10 mm, nearest first), track and via checked the same way. An island with no legal path is listed open. Unvalidated draft tooling. ",
+     "islands": [
+      {
+       "island_bbox_mm": [
+        283.351,
+        139.466,
+        320.332,
+        180.079
+       ],
+       "area_mm2": 373.747,
+       "items": 11,
+       "joined": true,
+       "how": "via pair",
+       "layer": "F.Cu",
+       "new_via_mm": [
+        280.8495,
+        162.9583
+       ],
+       "from_item": {
+        "item": "via",
+        "uuid": "70864e5c-bfb7-5d38-a3f2-1f064b34f126"
+       },
+       "width_mm": 0.4,
+       "path": [
+        [
+         289.175,
+         159.175
+        ],
+        [
+         280.8495,
+         162.9583
+        ]
+       ],
+       "length_mm": 9.145
+      },
+      {
+       "island_bbox_mm": [
+        389.644,
+        112.778,
+        411.585,
+        165.239
+       ],
+       "area_mm2": 310.634,
+       "items": 9,
+       "joined": false,
+       "cause": "no legal In3.Cu path within 8 mm and no via pair within 10 mm"
+      },
+      {
+       "island_bbox_mm": [
+        310.25,
+        165.818,
+        338.149,
+        200.2
+       ],
+       "area_mm2": 293.219,
+       "items": 5,
+       "joined": false,
+       "cause": "no legal In3.Cu path within 8 mm and no via pair within 10 mm"
+      },
+      {
+       "island_bbox_mm": [
+        382.801,
+        149.3,
+        406.75,
+        175.149
+       ],
+       "area_mm2": 197.75,
+       "items": 5,
+       "joined": false,
+       "cause": "no legal In3.Cu path within 8 mm and no via pair within 10 mm"
+      },
+      {
+       "island_bbox_mm": [
+        302.268,
+        135.512,
+        315.702,
+        154.95
+       ],
+       "area_mm2": 121.032,
+       "items": 2,
+       "joined": false,
+       "cause": "no legal In3.Cu path within 8 mm and no via pair within 10 mm"
+      },
+      {
+       "island_bbox_mm": [
+        369.574,
+        102.642,
+        384.757,
+        126.658
+       ],
+       "area_mm2": 120.292,
+       "items": 4,
+       "joined": false,
+       "cause": "no legal In3.Cu path within 8 mm and no via pair within 10 mm"
+      },
+      {
+       "island_bbox_mm": [
+        378.13,
+        123.759,
+        388.649,
+        143.183
+       ],
+       "area_mm2": 108.892,
+       "items": 1,
+       "joined": false,
+       "cause": "no legal In3.Cu path within 8 mm and no via pair within 10 mm"
+      },
+      {
+       "island_bbox_mm": [
+        385.72,
+        105.442,
+        399.45,
+        124.302
+       ],
+       "area_mm2": 74.835,
+       "items": 1,
+       "joined": false,
+       "cause": "no legal In3.Cu path within 8 mm and no via pair within 10 mm"
+      },
+      {
+       "island_bbox_mm": [
+        325.25,
+        176.501,
+        339.275,
+        188.591
+       ],
+       "area_mm2": 40.639,
+       "items": 1,
+       "joined": false,
+       "cause": "no legal In3.Cu path within 8 mm and no via pair within 10 mm"
+      },
+      {
+       "island_bbox_mm": [
+        317.934,
+        141.716,
+        331.25,
+        157.908
+       ],
+       "area_mm2": 35.417,
+       "items": 2,
+       "joined": false,
+       "cause": "no legal In3.Cu path within 8 mm and no via pair within 10 mm"
+      },
+      {
+       "island_bbox_mm": [
+        378.351,
+        112.592,
+        386.281,
+        124.205
+       ],
+       "area_mm2": 27.376,
+       "items": 1,
+       "joined": false,
+       "cause": "no legal In3.Cu path within 8 mm and no via pair within 10 mm"
+      },
+      {
+       "island_bbox_mm": [
+        301.718,
+        168.582,
+        311.298,
+        176.25
+       ],
+       "area_mm2": 22.713,
+       "items": 2,
+       "joined": false,
+       "cause": "no legal In3.Cu path within 8 mm and no via pair within 10 mm"
+      },
+      {
+       "island_bbox_mm": [
+        386.851,
+        134.242,
+        390.55,
+        148.119
+       ],
+       "area_mm2": 19.294,
+       "items": 1,
+       "joined": false,
+       "cause": "no legal In3.Cu path within 8 mm and no via pair within 10 mm"
+      },
+      {
+       "island_bbox_mm": [
+        282.851,
+        160.851,
+        289.856,
+        171.557
+       ],
+       "area_mm2": 13.945,
+       "items": 1,
+       "joined": true,
+       "how": "via pair",
+       "layer": "B.Cu",
+       "new_via_mm": [
+        280.9495,
+        171.9454
+       ],
+       "from_item": {
+        "item": "via",
+        "uuid": "a0a54d25-b4f6-54c0-8949-84e04d99fc97"
+       },
+       "width_mm": 0.4,
+       "path": [
+        [
+         288.3368,
+         171.0639
+        ],
+        [
+         288.3368,
+         171.9454
+        ],
+        [
+         280.9495,
+         171.9454
+        ]
+       ],
+       "length_mm": 8.269
+      },
+      {
+       "island_bbox_mm": [
+        410.495,
+        154.076,
+        413.5,
+        160.532
+       ],
+       "area_mm2": 10.865,
+       "items": 1,
+       "joined": false,
+       "cause": "no legal In3.Cu path within 8 mm and no via pair within 10 mm"
+      },
+      {
+       "island_bbox_mm": [
+        322.451,
+        148.725,
+        327.14,
+        155.11
+       ],
+       "area_mm2": 10.703,
+       "items": 2,
+       "joined": false,
+       "cause": "no legal In3.Cu path within 8 mm and no via pair within 10 mm"
+      },
+      {
+       "island_bbox_mm": [
+        397.45,
+        134.127,
+        400.349,
+        140.449
+       ],
+       "area_mm2": 9.221,
+       "items": 1,
+       "joined": false,
+       "cause": "no legal In3.Cu path within 8 mm and no via pair within 10 mm"
+      },
+      {
+       "island_bbox_mm": [
+        329.456,
+        167.419,
+        335.281,
+        171.384
+       ],
+       "area_mm2": 7.368,
+       "items": 1,
+       "joined": false,
+       "cause": "no legal In3.Cu path within 8 mm and no via pair within 10 mm"
+      },
+      {
+       "island_bbox_mm": [
+        292.403,
+        92.637,
+        293.467,
+        93.85
+       ],
+       "area_mm2": 0.922,
+       "items": 1,
+       "joined": false,
+       "cause": "no legal In3.Cu path within 8 mm and no via pair within 10 mm"
+      }
+     ],
+     "segments": 3,
+     "vias": 2,
+     "failed": [
+      [
+       389.644,
+       112.778,
+       411.585,
+       165.239
+      ],
+      [
+       310.25,
+       165.818,
+       338.149,
+       200.2
+      ],
+      [
+       382.801,
+       149.3,
+       406.75,
+       175.149
+      ],
+      [
+       302.268,
+       135.512,
+       315.702,
+       154.95
+      ],
+      [
+       369.574,
+       102.642,
+       384.757,
+       126.658
+      ],
+      [
+       378.13,
+       123.759,
+       388.649,
+       143.183
+      ],
+      [
+       385.72,
+       105.442,
+       399.45,
+       124.302
+      ],
+      [
+       325.25,
+       176.501,
+       339.275,
+       188.591
+      ],
+      [
+       317.934,
+       141.716,
+       331.25,
+       157.908
+      ],
+      [
+       378.351,
+       112.592,
+       386.281,
+       124.205
+      ],
+      [
+       301.718,
+       168.582,
+       311.298,
+       176.25
+      ],
+      [
+       386.851,
+       134.242,
+       390.55,
+       148.119
+      ],
+      [
+       410.495,
+       154.076,
+       413.5,
+       160.532
+      ],
+      [
+       322.451,
+       148.725,
+       327.14,
+       155.11
+      ],
+      [
+       397.45,
+       134.127,
+       400.349,
+       140.449
+      ],
+      [
+       329.456,
+       167.419,
+       335.281,
+       171.384
+      ],
+      [
+       292.403,
+       92.637,
+       293.467,
+       93.85
+      ]
+     ]
     }
    }
   }
