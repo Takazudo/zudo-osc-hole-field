@@ -1,6 +1,6 @@
-# EL joint parts task (DS-14, DS-28, DS-285), Revision 4
+# EL joint parts task (DS-14, DS-28, DS-285), Revision 5
 
-Status: Revision 4 after the design authority's reading of stage 0 (DS-297). Stage 1 may run, the `fh12v-lib`
+Status: Revision 5 after the checkpoint (DS-300); earlier: Revision 4 after the design authority's reading of stage 0 (DS-297). Stage 1 may run, the `fh12v-lib`
 rebuild first. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an
 unvalidated draft.
 
@@ -137,7 +137,7 @@ Copies of the stage 3 EL and P candidates in a new cache directory with their ow
 | Outline | the P copy outline equals the old outline plus the five tab rectangles; one closed loop; no other item differs from the stage 3 P copy |
 | Boards | parity 0 on EL and P with the joint parts included; 0 courtyard overlaps; every stacker courtyard inside the tabbed outline; 0 existing parts moved; unique UUIDs |
 | Heights | body heights and pin length against 7.2 mm, as figures |
-| Switch off | `git diff <start> -- boards schematic design symbols footprints` shows only: the new files under `symbols/src/` and the footprint library; the two new symbols in `symbols/zudo-osc-hole-field.kicad_sym`; `design/stack/connectors/land-patterns.json`; a new record under `design/connectors/` if the precedent's generator writes one; new 3D models under `footprints/kicad/zudo-osc-hole-field.3dshapes/`, if the generator writes any; in `design/reports/instrument-readiness.json` the two new symbol hash lines and the generator source-hash line of DS-286. Outside that path set, listed in the result: the stage 1 files, `circuit/cad-receipts/` for the two parts, and `scripts/libgen/` |
+| Switch off | No tracked board, schematic or generator output changes. `git diff <start> -- boards schematic design symbols footprints` shows only: the new symbol sources and footprints, and 3D models under `footprints/kicad/zudo-osc-hole-field.3dshapes/`; the two new symbols in `symbols/zudo-osc-hole-field.kicad_sym`; `design/stack/connectors/land-patterns.json`; `design/connectors/samtec-el-joint.json`; the two unpublished-record entries in `design/standard/catalogue-publication.json`; and stored hash lines that follow an allowed file, in `design/reports/instrument-readiness.json`, `design/power/monitor-permit-native-report.json` and `design/power/monitor-reference-capacitance-report.json`. Every changed line is listed in the result |
 | Reproducibility | the DS-287 term |
 | Exit | any STOP or failed row exits non-zero |
 
@@ -176,3 +176,4 @@ Return to the design authority with figures.
 - Revision 2: applies the design authority's text changes of DS-293 after the brief review at c65a589c, findings C1 to C9.
 - Revision 3: applies the design authority's text changes of DS-295 after the focused recheck at 25e46d6e.
 - Revision 4: applies the wording changes of DS-297 after the stage 0 report (wt-b 74a799db): five tabs, the four `land-patterns.json` fields and its hash, two NOT RUN items.
+- Revision 5: applies DS-300 at the checkpoint (wt-b 14448bfa): the Switch off row names the allowed hash lines and records.
