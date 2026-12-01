@@ -1,0 +1,354 @@
+{
+ "status": "DS-287 FH12 land clearance stage 2 (brief Revision 2, DS-290) on unvalidated drafts; Limits ASSUMED; nothing adopted; #318 HOLD",
+ "stop": [
+  "negative test track_outside (Ground track 0.20 mm from a land, centreline outside the courtyard) is no longer reported with the rules"
+ ],
+ "record": {
+  "path": "circuit-dev-resources:distributor-captures/jlcpcb-web/zudo-led-block-a7-20261122/jlc-pcb-capabilities.html.gz",
+  "sha256": "e968a533fbf4aaadd2ac86f1db320a09eda3b1f86ed8fd20b95a42e81267a2bb",
+  "captured": "2026-11-22T06:17:04Z",
+  "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+  "page": "web capture, no page numbers",
+  "rows": [
+   "Traces: \"Min. track width and spacing (2 oz)\" \"0.16 / 0.16 mm (6.5 / 6.5 mil)\" \"2-layer: 0.16 / 0.16 mm (6.5 / 6.5 mil)\" \"Multilayer: 0.15 / 0.15 mm (6 / 6 mil)\"",
+   "Traces: \"SMD pad to pad clearance (different nets)\" \"0.15mm\"",
+   "Traces: \"Min. track width and spacing (1 oz)\" \"1- and 2-layer: 0.10 / 0.10 mm (4 / 4 mil)\"",
+   "Soldermask: \"Soldermask bridge\" \"0.10mm\" \"2oz:\" \"Min. pad spacing: 0.20 mm (any color)\""
+  ],
+  "figure_mm": 0.15,
+  "rule_mm": 0.2,
+  "margin_mm": 0.05,
+  "conditions": "finished outer copper 2 oz, multilayer (K, JL, JR 6 layers; P 4 layers); O boards 2 layers 1 oz: 0.10 mm",
+  "standing": "a planning basis, not a qualification: no fabricator is selected for this project and nothing is ordered (DS-290)"
+ },
+ "rules": {
+  "written_by": "scripts/stack/studies/fh12_variant/rules_s3.py --stage3",
+  "where": ".circuit-cache/fh12s3r-<id>/<id>.kicad_dru, copies of the stage 3 trees; the stage 3 copies themselves stay byte-equal to boards.sha256",
+  "pattern": "J7?????",
+  "matched": 124,
+  "fh12_parts": 124,
+  "pattern_matches_exactly_the_fh12_parts": true,
+  "boards": {
+   "K": {
+    "refs": 62,
+    "rule_file": "appended",
+    "existing_text_byte_equal_ahead": true,
+    "rules_added": 63,
+    "sha256": "1721ac000cd5fc4738bbbf4a9110095981d93b435048822620592013d6329cfc",
+    "other_files_byte_equal": true
+   },
+   "JL": {
+    "refs": 10,
+    "rule_file": "appended",
+    "existing_text_byte_equal_ahead": true,
+    "rules_added": 11,
+    "sha256": "f9aa0563ded41a545b7ee6ae23a40003270160af233901a2261c7cfbc3501460",
+    "other_files_byte_equal": true
+   },
+   "JR": {
+    "refs": 7,
+    "rule_file": "appended",
+    "existing_text_byte_equal_ahead": true,
+    "rules_added": 8,
+    "sha256": "b6248fcb8202212c8fda025c16a31392301b56a3f89381c159de02d6d45beb18",
+    "other_files_byte_equal": true
+   },
+   "P": {
+    "refs": 42,
+    "rule_file": "appended",
+    "existing_text_byte_equal_ahead": true,
+    "rules_added": 43,
+    "sha256": "84c05d4d738cf2099f17a9c66a1d9b8348a679f958f65884db5f804807a5c35a",
+    "other_files_byte_equal": true
+   },
+   "EL": {
+    "refs": 0,
+    "rule_file": "none (no FH12)",
+    "other_files_byte_equal": true
+   },
+   "O1": {
+    "refs": 1,
+    "rule_file": "created",
+    "existing_text_byte_equal_ahead": true,
+    "rules_added": 2,
+    "sha256": "f3d5c11f98535e9df6467fea5a331863de32b8276204d3be304647f9413128f6",
+    "other_files_byte_equal": true
+   },
+   "O3": {
+    "refs": 1,
+    "rule_file": "created",
+    "existing_text_byte_equal_ahead": true,
+    "rules_added": 2,
+    "sha256": "f8d6633f2a5411345bfaf21e2d4514787a031abe5c38fdfd1719bec87dcd7947",
+    "other_files_byte_equal": true
+   },
+   "O5": {
+    "refs": 1,
+    "rule_file": "created",
+    "existing_text_byte_equal_ahead": true,
+    "rules_added": 2,
+    "sha256": "d70a23b25edac5cff81c5d80ce84c1dec9b84001b8ad8669815b3348fe6bd3b3",
+    "other_files_byte_equal": true
+   }
+  }
+ },
+ "rule2_scope": {
+  "ruled": "0.20 mm between an FH12 land and a track segment that lies inside that same footprint courtyard",
+  "oracle": "B.intersectsCourtyard('<ref>'), one rule per reference; KiCad 10.0.6 offers no enclosed-by-courtyard test (enclosedByArea takes rule areas only)",
+  "geometry": "every FH12 land lies 0.25 mm inside its courtyard line (footprint: lands end at y -2.5 and x +/-4.55, courtyard at y -2.75 and x +/-4.80), so any copper 0.20 mm from a land is inside the courtyard; a track wholly outside the courtyard is at least 0.25 mm from every land",
+  "finding": "the track whose centreline lies outside the courtyard and whose copper reaches 0.20 mm from the land is relaxed by the rule: the oracle scopes \"intersects the courtyard\", not \"lies inside it\""
+ },
+ "tests": {
+  "via": {
+   "kind": "negative",
+   "what": "Ground via 0.20 mm from a land",
+   "placed": {
+    "centre_from_land_end_mm": 0.5,
+    "diameter": 0.6,
+    "kind": "via"
+   },
+   "land": 10,
+   "land_net": "XA182BFDAEE78E0F2784C",
+   "reported_without_rules": [
+    "Clearance violation (netclass 'Ground' clearance 0.2500 mm; actual 0.2000 mm)"
+   ],
+   "reported_with_rules": [
+    "Clearance violation (netclass 'Ground' clearance 0.2500 mm; actual 0.2000 mm)"
+   ],
+   "as_required": true,
+   "same_footprint_land_items_with_rules": 0
+  },
+  "zone-isolated": {
+   "kind": "negative",
+   "what": "Ground zone 0.20 mm from a land (scratch K with the other 61 FH12 parts taken off)",
+   "placed": {
+    "filled_to_outline": true,
+    "kind": "zone",
+    "near_edge_from_land_end_mm": 0.2
+   },
+   "land": 10,
+   "land_net": "XA182BFDAEE78E0F2784C",
+   "reported_without_rules": [
+    "Clearance violation (netclass 'Ground' clearance 0.2500 mm; actual 0.2000 mm)"
+   ],
+   "reported_with_rules": [
+    "Clearance violation (netclass 'Ground' clearance 0.2500 mm; actual 0.2000 mm)"
+   ],
+   "as_required": true,
+   "same_footprint_land_items_with_rules": 0
+  },
+  "track_outside": {
+   "kind": "negative",
+   "what": "Ground track 0.20 mm from a land, centreline outside the courtyard",
+   "placed": {
+    "centreline_along": 246.05,
+    "centreline_outside_courtyard_mm": 0.005,
+    "copper_from_land_mm": 0.2,
+    "kind": "track",
+    "width": 0.2
+   },
+   "land": 10,
+   "land_net": "XA182BFDAEE78E0F2784C",
+   "reported_without_rules": [
+    "Clearance violation (netclass 'Ground' clearance 0.2500 mm; actual 0.2000 mm)"
+   ],
+   "reported_with_rules": [],
+   "as_required": false,
+   "same_footprint_land_items_with_rules": 0
+  },
+  "two_fh12-isolated": {
+   "kind": "negative",
+   "what": "lands of two FH12 footprints 0.20 mm apart (scratch K, other FH12 parts off)",
+   "placed": {
+    "kind": "footprint copy",
+    "nets": [
+     "X878F2A279999CCD4A075",
+     "AGND"
+    ],
+    "pair": [
+     "J700102 pad 40",
+     "J799998 pad 1"
+    ],
+    "reference": "J799998",
+    "shift_mm": -20.0
+   },
+   "land": 40,
+   "land_net": "X878F2A279999CCD4A075",
+   "reported_without_rules": [
+    "Clearance violation (netclass 'Ground' clearance 0.2500 mm; actual 0.2000 mm)"
+   ],
+   "reported_with_rules": [
+    "Clearance violation (netclass 'Ground' clearance 0.2500 mm; actual 0.2000 mm)"
+   ],
+   "as_required": true,
+   "same_footprint_land_items_with_rules": 0
+  },
+  "track_inside": {
+   "kind": "positive",
+   "what": "Ground track 0.20 mm from a land, wholly inside the courtyard",
+   "placed": {
+    "centreline_along": 244.14999999999998,
+    "centreline_outside_courtyard_mm": -1.895,
+    "copper_from_land_mm": 0.2,
+    "kind": "track",
+    "width": 0.2
+   },
+   "land": 10,
+   "land_net": "XA182BFDAEE78E0F2784C",
+   "reported_without_rules": [
+    "Clearance violation (netclass 'Ground' clearance 0.2500 mm; actual 0.2000 mm)"
+   ],
+   "reported_with_rules": [],
+   "as_required": true,
+   "same_footprint_land_items_with_rules": 0
+  },
+  "escape": {
+   "kind": "positive",
+   "what": "0.30 mm escape track on a land axis, neighbour land on AGND 0.20 mm away",
+   "placed": {
+    "kind": "track",
+    "leaves_courtyard_by_mm": 1.0,
+    "neighbour": 11,
+    "neighbour_net": "AGND",
+    "net": "XA182BFDAEE78E0F2784C",
+    "width": 0.3
+   },
+   "land": 10,
+   "land_net": "XA182BFDAEE78E0F2784C",
+   "reported_without_rules": [
+    "Clearance violation (netclass 'Ground' clearance 0.2500 mm; actual 0.2000 mm)"
+   ],
+   "reported_with_rules": [],
+   "as_required": true,
+   "same_footprint_land_items_with_rules": 0
+  }
+ },
+ "keepout_report_JR": {
+  "producer": "scripts/pcbgen/sync.py writes each design/boards/osc-jack-right.json keepout as a rule area \"pcbgen:osc-jack-right:keepout:<id>:B.Cu\" that disallows tracks, vias, pads, zone fills and footprints; the keepouts are the remaining allowance of the partition reserve \"future-output-protection\" (design/partition/partition.json)",
+  "reserve": {
+   "rect_panel_mm": [
+    177.5,
+    143,
+    310,
+    161
+   ],
+   "status": "PROPOSAL #59 unknown geometry; physical exclusions subtracted in receipt",
+   "keepouts": 43,
+   "keepout_area_total_mm2": 494.28,
+   "receipt_remaining_area_mm2": 494.28,
+   "needs": "the exact protection geometry of #59 is OPEN (\"PROPOSAL #59 unknown geometry; physical exclusions subtracted in receipt\"); the reserve records an area allowance, not a part, so what it needs at each keep-out is not fixed by any record"
+  },
+  "rows": [
+   {
+    "keepout": "pcbgen:osc-jack-right:keepout:future-output-protection-BCu-19:B.Cu",
+    "source": "design/boards/osc-jack-right.json keepouts id future-output-protection-BCu-19 (panel frame)",
+    "rect_board_frame_mm": [
+     340.3,
+     193.0,
+     347.7,
+     196.85
+    ],
+    "area_mm2": 28.49,
+    "forbids_on_B.Cu": [
+     "copperpour",
+     "footprints",
+     "pads",
+     "tracks",
+     "vias"
+    ],
+    "fh12": "J701901",
+    "link": "JR-K-JR-L07",
+    "fh12_courtyard_board_frame_mm": [
+     339.813,
+     175.847,
+     345.953,
+     201.487
+    ],
+    "overlap_mm2": 21.765,
+    "overlap_share_of_keepout": 0.764
+   },
+   {
+    "keepout": "pcbgen:osc-jack-right:keepout:future-output-protection-BCu-31:B.Cu",
+    "source": "design/boards/osc-jack-right.json keepouts id future-output-protection-BCu-31 (panel frame)",
+    "rect_board_frame_mm": [
+     374.3,
+     193.0,
+     381.7,
+     196.85
+    ],
+    "area_mm2": 28.49,
+    "forbids_on_B.Cu": [
+     "copperpour",
+     "footprints",
+     "pads",
+     "tracks",
+     "vias"
+    ],
+    "fh12": "J701701",
+    "link": "JR-K-JR-L05",
+    "fh12_courtyard_board_frame_mm": [
+     374.08,
+     170.38,
+     380.22,
+     196.02
+    ],
+    "overlap_mm2": 17.878,
+    "overlap_share_of_keepout": 0.628
+   },
+   {
+    "keepout": "pcbgen:osc-jack-right:keepout:future-output-protection-BCu-1:B.Cu",
+    "source": "design/boards/osc-jack-right.json keepouts id future-output-protection-BCu-1 (panel frame)",
+    "rect_board_frame_mm": [
+     289.3,
+     193.0,
+     296.7,
+     196.85
+    ],
+    "area_mm2": 28.49,
+    "forbids_on_B.Cu": [
+     "copperpour",
+     "footprints",
+     "pads",
+     "tracks",
+     "vias"
+    ],
+    "fh12": "J701801",
+    "link": "JR-K-JR-L06",
+    "fh12_courtyard_board_frame_mm": [
+     292.98,
+     176.38,
+     299.12,
+     202.02
+    ],
+    "overlap_mm2": 14.322,
+    "overlap_share_of_keepout": 0.503
+   }
+  ],
+  "overlap_total_mm2": 53.965,
+  "note": "read only; no site moves; the design authority rules before the JR pilot routing brief"
+ },
+ "P_project_file": {
+  "copy": ".circuit-cache/fh12s3-osc-control/osc-control.kicad_pro",
+  "copy_sha256": "2cc7a673fa45c5231ea309fba63024293ec73e7c76ce57b7518bc56984b6fdfb",
+  "tracked": "boards/osc-control/osc-control.kicad_pro",
+  "tracked_sha256": "e8c2f32e3f830005550d43cb597e3cdc7515139d9eef5b3b1913a9a741b66cee",
+  "source_of_copy": ".circuit-cache/front-replace/run282/P/board/osc-control-routed-draft.kicad_pro",
+  "changed": false
+ },
+ "open_items": [
+  {
+   "item": "mask web",
+   "figure": "0.200 mm web between lands (1:1 openings) against the 2 oz soldermask-bridge minimum pad spacing 0.20 mm: zero margin",
+   "options": "accept at the limit, a ganged opening, or other outer copper (DS-290)",
+   "status": "open fabrication-preparation item; the footprint is not changed"
+  },
+  {
+   "item": "P's 5 new non-FH12 items",
+   "status": "void old copper whose net changed; goes with the rip-up at the start of the P routing brief"
+  }
+ ],
+ "stage3_copies": {
+  "boards_sha256_entries": 175,
+  "differing": []
+ }
+}

@@ -10,7 +10,85 @@ Inputs:
 `run.sh` runs the oracle land extract (`extract_lands.py`, KiCad 10.0.6 through `scripts/kicad/run.sh`) and
 `breakdown.py` twice, and the two runs are byte-identical. `probe_rule.sh` holds the stage 0 item 4 probe.
 
-## Stage 2 NOT RUN: it waits for the design authority, and a rigid multilayer fabricator record is retained
+## Stage 2 (DS-290) STOPs: the oracle cannot scope rule 2 to a track that lies inside the courtyard
+
+Stage 2 ran from 21605063, after its own `regen-all.sh` (exit 0, no tracked change).
+
+The rule copies:
+- `fh12_variant/rules_s3.py --stage3` writes the rules into `.circuit-cache/fh12s3r-<id>/`, which are byte copies of the stage 3 trees.
+- Each `.kicad_dru` keeps its existing text byte-equal ahead of the rules. It gains one comment line, rule 1, and one rule 2 per FH12 reference.
+- O1, O3 and O5 have their rule file created. EL gets none.
+- The stage 3 copies themselves stay byte-equal to `boards.sha256`.
+- No tracked rule producer or tracked file was edited.
+
+Results (`result-stage2.json`):
+- **Rule 1** (`A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == B.Reference && A.memberOfFootprint('J7?????')`, 0.20 mm) works as ruled.
+  - The pattern matches exactly the 124 FH12 references and no other footprint.
+  - On scratch K it removed all same-footprint land items.
+  - On the O1 rule copy, clearance fell from 14 to 12 with every other type unchanged.
+- **Rule 2** (`B.intersectsCourtyard('<ref>')`) is broader than ruled.
+  - A Ground track whose centreline lies outside the courtyard, with its copper 0.20 mm from a land, is reported without the rules and not with them.
+  - KiCad 10.0.6 has no enclosed-by-courtyard test; `enclosedByArea` takes rule areas only.
+  - The geometry leaves no other case: every FH12 land lies 0.25 mm inside its courtyard line. Copper 0.20 mm from a land is always inside the courtyard, and copper wholly outside it is at least 0.25 mm away.
+  - The ruled negative test therefore cannot pass with this scope. This goes back to the design authority.
+
+| Test on scratch K (J700102, land 10, Default class) | Kind | Without the rules | With the rules |
+| --- | --- | --- | --- |
+| Ground via 0.20 mm from the land | negative | reported (Ground 0.25, actual 0.20) | reported |
+| Ground zone 0.20 mm from the land (other FH12 parts off) | negative | reported | reported |
+| Ground track 0.20 mm from the land, centreline outside the courtyard | negative | reported | **not reported (STOP)** |
+| Lands of two FH12 footprints 0.20 mm apart (other FH12 parts off) | negative | reported | reported |
+| Ground track wholly inside the courtyard, 0.20 mm from the land | positive | reported | not reported |
+| 0.30 mm escape track on the land axis, AGND neighbour 0.20 mm away | positive | reported | not reported |
+
+The native report lists at most 499 items of a type. On full K the zone and two-footprint items were cut from the
+list, so those two tests ran on scratch K with the other 61 FH12 parts taken off.
+
+The full-board DRC of the eight rule copies is NOT RUN; the STOP ended the run. That leaves these acceptance rows
+unproved: rule effect on every board, nothing else relaxed, reproducibility, and parity and courtyards.
+
+## The JLCPCB capture is cited as a planning basis, 0.05 mm under the rule
+
+The capture is `jlc-pcb-capabilities.html.gz` (SHA-256 `e968a533…dbafe`), captured 2026-11-22, a web page with no page numbers.
+
+Rows cited:
+- "Min. track width and spacing (2 oz) … Multilayer: 0.15 / 0.15 mm (6 / 6 mil)"
+- "SMD pad to pad clearance (different nets) 0.15mm"
+
+These give 0.15 mm against the 0.20 mm rule, a margin of 0.05 mm, on 2 oz multilayer outer copper. No fabricator is
+selected and nothing is ordered; the figure is not a qualification. The rule comment line carries this text.
+
+## JR keep-outs BCu-19, BCu-31 and BCu-1 lose 50 to 76 % of their area to the FH12 courtyards
+
+`scripts/pcbgen/sync.py` writes each keep-out as a B.Cu rule area. Each disallows tracks, vias, pads, zone fills and
+footprints. They are drawn from `design/boards/osc-jack-right.json`.
+
+The keep-outs are the remaining allowance of the partition reserve `future-output-protection`: `[177.5, 143, 310, 161]`,
+status "PROPOSAL #59 unknown geometry". That allowance is 43 keep-outs totalling 494.28 mm².
+
+| Keep-out (board frame) | Area | FH12 (link) | Overlap with the courtyard |
+| --- | --- | --- | --- |
+| BCu-19 `[340.3, 193, 347.7, 196.85]` | 28.49 mm² | J701901 (JR-K-JR-L07) | 21.77 mm² (76 %) |
+| BCu-31 `[374.3, 193, 381.7, 196.85]` | 28.49 mm² | J701701 (JR-K-JR-L05) | 17.88 mm² (63 %) |
+| BCu-1 `[289.3, 193, 296.7, 196.85]` | 28.49 mm² | J701801 (JR-K-JR-L06) | 14.32 mm² (50 %) |
+
+Together the overlaps are 53.97 mm², 11 % of the allowance. What the reserve needs at these places is not fixed by
+any record: the #59 protection geometry is OPEN. No site moved.
+
+## P's project file differs from the tracked file and is unchanged
+
+| File | SHA-256 |
+| --- | --- |
+| Copy | `2cc7a673…6fdfb`, from the run 282 routed draft |
+| Tracked `boards/osc-control/osc-control.kicad_pro` | `e8c2f32e…66cee` |
+
+## Mask web stays an open fabrication-preparation item
+
+The web between lands is 0.200 mm (1:1 openings), against the 2 oz soldermask-bridge minimum of 0.20 mm: zero margin.
+DS-290 lists three options: accept at the limit, use a ganged opening, or change the outer copper. The footprint is
+not changed. Solder bridging is NOT RUN.
+
+## Stage 0 found a rigid multilayer fabricator record (DS-290: it counts)
 
 The brief expected a STOP for want of a rigid-board record. One is retained in circuit-dev-resources: the JLCPCB PCB
 capabilities page.
@@ -120,7 +198,7 @@ These are lands whose class clearance to a neighbour on another net is above 0.2
 
 ## NOT RUN
 
-- Stage 2, the rule. It waits for the design authority's reading of this report, including whether the record above counts.
+- Stage 2 full-board DRC of the rule copies, reproducibility and parity: the rule 2 scope STOP ended the run.
 - A track-to-land or zone-to-land rule for FH12 escapes. Stage 1 gives the figures; the design authority rules with the routing briefs.
 - Rip-up of void copper on P, EL, O1, O3 and O5.
 - Routing and zone refill.
