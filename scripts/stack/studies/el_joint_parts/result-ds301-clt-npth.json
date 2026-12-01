@@ -118,5 +118,87 @@
   "pad_gap_meets_0_2": false
  },
  "board_rule": "hole_clearance 0.25 mm on the EL board rules (DRC item kind hole_clearance)",
+ "tail_foot_DS302": {
+  "source": {
+   "file": "samtec/clt/clt-1xx-02-xx-d-print-rev-ct.pdf",
+   "resources_commit": "025f5c1",
+   "sha256": "0f2251dfcf25fb80a1f29209bce3a8cf8170c51c4ab75c6faee32055b343c6ef",
+   "sha256_match_record": true
+  },
+  "printed_found": {
+   "tip_span_5_150": true,
+   "note_6_shear_tails": true,
+   "body_4_00_ref": true,
+   "fig6_same_as_fig1": true,
+   "section_a_a": true
+  },
+  "printed_mm": {
+   "tail_tip_span": [
+    5.15,
+    0.254,
+    "section A-A .203 +/- .010 [5.150 +/- 0.254], note 6"
+   ],
+   "tail_tip_from_centreline": [
+    2.575,
+    0.127,
+    "DERIVED: 5.150/2"
+   ],
+   "body_width_ref": [
+    4.0,
+    "figure 1 .1575 [4.00] REF"
+   ],
+   "tail_beyond_body_nominal": [
+    0.575,
+    "DERIVED"
+   ]
+  },
+  "raster_read_mm": {
+   "note": "RASTER READ of a DO NOT SCALE print (section A-A at 900 dpi, scale from the printed tip span); +/- 1 px = +/- 0.007 mm, drawing accuracy unknown; ASSUMED",
+   "px_per_mm": 142.72,
+   "tips_px": [
+    66,
+    801
+   ],
+   "centreline_px": 433.5,
+   "foot_flat_underside_starts_from_centreline": 1.538,
+   "foot_flat_length": 1.037,
+   "bend_end_within_0_18_mm_of_the_floor_from_centreline": 1.405,
+   "left_right_flat_start": [
+    1.538,
+    1.538
+   ]
+  },
+  "on_the_pad_from_its_npth_side_mm": {
+   "pad_npth_side_edge_from_centreline": 1.56,
+   "pad_outer_edge_from_centreline": 2.96,
+   "npth_edge_from_centreline": 1.43,
+   "foot_flat_start_from_pad_npth_edge": -0.022,
+   "foot_tip_from_pad_npth_edge_nominal": 1.015,
+   "foot_tip_range_from_pad_npth_edge": [
+    0.888,
+    1.142
+   ],
+   "tip_to_pad_outer_edge_nominal": 0.385,
+   "foot_flat_start_from_npth_edge": 0.108,
+   "bend_end_from_pad_npth_edge": -0.155,
+   "reading": "the flat underside of the foot begins 1.538 mm from the centreline, 0.022 mm toward the NPTH from the pad's NPTH-side edge (raster read), and runs 1.037 mm to the printed tip (1.015 mm from that pad edge); the bend toward the leg, lifted up to about 0.18 mm, spans the 0.13 mm strip and ends 1.405 mm from the centreline, against the NPTH edge at 1.430 mm"
+  },
+  "trim_cases": {
+   "to the 0.2 mm fabricator row": {
+    "trimmed_pad_npth_edge_from_centreline": 1.63,
+    "strip_removed_mm": 0.07,
+    "foot_flat_on_removed_strip_mm": 0.07,
+    "foot_flat_left_on_pad_mm": 0.945,
+    "foot_lies_on_the_strip": true
+   },
+   "to the 0.25 mm board minimum": {
+    "trimmed_pad_npth_edge_from_centreline": 1.68,
+    "strip_removed_mm": 0.12,
+    "foot_flat_on_removed_strip_mm": 0.12,
+    "foot_flat_left_on_pad_mm": 0.895,
+    "foot_lies_on_the_strip": true
+   }
+  }
+ },
  "verdict": "the 0.13 mm figure is confirmed against the print (nominal 0.130, 0.075 at the print tolerances); it is under the retained fabricator NPTH-to-copper row of 0.2 mm and the 0.25 mm board minimum; DS-301 (6) rules after the review; no rule or pad change here"
 }
