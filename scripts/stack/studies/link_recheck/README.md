@@ -1,34 +1,30 @@
 # Step 7 link re-check on the stage 3 boards (DS-248 step 7, DS-287, brief Revision 2, DS-289)
 
 Status: courtyard-level check on unvalidated drafts. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every
-schematic and PCB here is an unvalidated draft. Start commit a6609de9; DS-290 amendment from 6afb8a09. Inputs: the existing stage 3 copies in
+schematic and PCB here is an unvalidated draft. Start commit a6609de9; DS-290 amendment from 6afb8a09; T3 restated by DS-291 (92ccefbc). Inputs: the existing stage 3 copies in
 `.circuit-cache/fh12s3-*/`; `run_s3.sh` and `regen-all.sh` were not run.
 
 `bash scripts/stack/studies/link_recheck/run.sh` runs the oracle extract (`extract.py`, KiCad 10.0.6 through
 `scripts/kicad/run.sh`) and `check.py` twice, compares both runs byte for byte, and writes
-`link-check-stage3.json` and `mutations.json`. It exits 1.
+`link-check-stage3.json` and `mutations.json`. It exits 0.
 
-## STOP (DS-290 T3): the FH12 actuator length is not dimensioned in the retained catalogue
+## The re-check passes: T3 holds on all three facing pairs with a 0.4 mm overall-length gap
 
-Amendment under DS-290. Between two FH12 footprints, three terms replace the DS-249 latch-margin and tail-zone terms;
-every other part keeps DS-249 unchanged. With these terms, 0 links fail T1 or T2. T3 cannot be judged on three facing
-pairs (five links) because the actuator length is not dimensioned, so the run STOPs as the ruling requires.
+DS-291 restates T3. Facing opposite-entry connectors pass when their overall lengths do not overlap laterally. The overall
+length is catalogue column C, 8.1 mm for 8 circuits, with both connectors placed on their courtyard centres. The
+three K pairs are recorded compromises (DS-291), and latch access stays on the first-article list. The actuator
+length stays NOT ESTABLISHED.
 
-| Facing pair on K | Links | Cable-side edges apart | Courtyard lateral overlap | Centre offset |
-| --- | --- | --- | --- | --- |
-| J703002 / J703302 | P-K-P-L04.01.01.02, P-K-P-L04.02.01.02 | 0.300 mm | 1.1 mm | 8.5 mm |
-| J703202 / J703302 | P-K-P-L04.02.01.01, P-K-P-L04.02.01.02 | 0.300 mm | 1.1 mm | 8.5 mm |
-| J702902 / J705802 | P-K-P-L04.01.01.01, P-K-P-L15.01.01.01 | 0.467 mm | 1.1 mm | 8.5 mm |
+| Facing pair on K | Links | Cable-side edges apart | Courtyard lateral overlap | Centre offset | Overall-length gap |
+| --- | --- | --- | --- | --- | --- |
+| J703002 / J703302 | P-K-P-L04.01.01.02, P-K-P-L04.02.01.02 | 0.300 mm | 1.1 mm | 8.5 mm | 0.4 mm |
+| J703202 / J703302 | P-K-P-L04.02.01.01, P-K-P-L04.02.01.02 | 0.300 mm | 1.1 mm | 8.5 mm | 0.4 mm |
+| J702902 / J705802 | P-K-P-L04.01.01.01, P-K-P-L15.01.01.01 | 0.467 mm | 1.1 mm | 8.5 mm | 0.4 mm |
 
-All three are 8-circuit pairs. A mean actuator length up to 8.0 mm would pass, leaving 0.5 mm between the actuator ends.
-
-What the retained catalogue shows (`hirose/fh12/fh12-catalog-pdf-2016-11-19-lcsc-mirror.pdf`, SHA-256 `9f056f58…bac5`):
-- The p. 4 table prints A, B, C and D per size. For 8 circuits: A 3.5, B 7.1, C 8.1, D 4.57 mm.
-- The drawing's dimension letters do not render in this copy: five text runs on p. 4 use a font that is not
-  embedded. No dimension is named as the actuator.
-- Only two letters are identified. A is the contact span, (n − 1) × 0.5. C is the overall length, as in the owner bundle.
-
-Reading B as the actuator would give a 1.4 mm gap; reading C would give 0.4 mm. Neither reading is sourced.
+All three are 8-circuit pairs: 8.5 − (8.1 + 8.1) / 2 = 0.4 mm. A pair whose overall lengths overlap is a STOP of the
+run. Retained catalogue: `hirose/fh12/fh12-catalog-pdf-2016-11-19-lcsc-mirror.pdf`, SHA-256 `9f056f58…bac5`, p. 4
+(8 circuits: A 3.5, B 7.1, C 8.1, D 4.57 mm). The drawing's dimension letters do not render in this copy, and no
+dimension is named as the actuator.
 
 ## DS-290 terms T1 and T2 pass on every link
 
@@ -98,7 +94,7 @@ Parts under the cable path: 118 parts, all class E, so there is no height figure
 - class D and E, with no figure;
 - 5 class A, at 0.8 mm.
 
-The amendment removed the other FH12 footprints from the DS-249 goal terms, taking the count from 157 to 127.
+Goal misses went from 157 to 127 because the DS-290 amendment took the other FH12 neighbours out of the DS-249 goal lists; T1 to T3 govern them.
 
 These are goals, not a gate.
 
@@ -119,15 +115,15 @@ Each mutation is judged against the unmutated run, by a new STOP or a row that t
 - a broken pass-through;
 - T1: J704401 moved 0.1 mm into J704001, so the courtyards overlap;
 - T2: J702901 moved 0.2 mm into the L04.01.02.01 corridor;
-- T3: hypothetical 9.0 mm actuators, which overlap at the 8.5 mm offset.
+- T3: K J703302 moved 0.5 mm laterally toward J703002, so the overall lengths overlap by 0.100 mm.
 
-Each DS-290 mutation fails only by a new STOP of its own term. `link_check_ds249.py` is unchanged.
+Each T mutation fails only by a new STOP of its own term. `link_check_ds249.py` is unchanged.
 
 ## NOT RUN
 
 - Physical cable fit, bend and latch access on a first article.
 - Physical contact numbering. The order stays DERIVED on UNSOURCED figures with an ASSUMED cable path.
-- Open-actuator height, and the actuator length (not dimensioned in the retained catalogue; T3 STOP).
+- Open-actuator height, and the actuator length (NOT ESTABLISHED; T3 is judged on the overall length, DS-291).
 - Routing, zone refill and the DRC of routed copper.
 - The EL-to-P joint parts and the SUB toggle circuit.
 - Rail current and voltage drop across the links.

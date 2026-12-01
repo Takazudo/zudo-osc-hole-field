@@ -54,6 +54,7 @@
     "P-K-P-L11.01.01.01: geometric failure: P T1 courtyard overlaps FH12 J704001"
    ],
    "rows_turned_false": [
+    "fh12_terms_T1_T3",
     "footprint_against_box",
     "geometry_62_of_62"
    ]
@@ -65,19 +66,22 @@
     "P-K-P-L04.01.02.01: geometric failure: P T2 cable corridor holds FH12 J702901"
    ],
    "rows_turned_false": [
+    "fh12_terms_T1_T3",
     "footprint_against_box",
     "geometry_62_of_62"
    ]
   },
   {
-   "mutation": "T3: hypothetical actuator lengths of 9.0 mm on 8 circuits (facing actuators overlap at 8.5 mm offset)",
+   "mutation": "T3: K J703302 moved 0.5 mm laterally toward J703002 (overall lengths overlap by 0.1 mm)",
    "fails": true,
    "new_stop": [
-    "P-K-P-L04.01.01.01: K T3 facing FH12 J705802: actuators -0.500 mm apart, under 0.5 mm",
-    "P-K-P-L04.01.01.02: K T3 facing FH12 J703302: actuators -0.500 mm apart, under 0.5 mm",
-    "P-K-P-L04.02.01.01: K T3 facing FH12 J703302: actuators -0.500 mm apart, under 0.5 mm"
+    "P-K-P-L04.01.01.02: K T3 facing FH12 J703302: overall lengths overlap laterally by 0.100 mm",
+    "P-K-P-L04.02.01.02: K T3 facing FH12 J703002: overall lengths overlap laterally by 0.100 mm"
    ],
-   "rows_turned_false": []
+   "rows_turned_false": [
+    "fh12_terms_T1_T3",
+    "footprint_against_box"
+   ]
   }
  ]
 }
