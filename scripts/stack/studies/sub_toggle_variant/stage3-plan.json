@@ -691,21 +691,22 @@
      "group": "logic",
      "lib": "R0603",
      "layer": "F.Cu",
-     "rot": 0,
-     "x": 150.494,
-     "y": 229.519,
+     "rot": 180,
+     "x": 164.725,
+     "y": 236.05,
      "courtyard": [
-      148.859,
-      228.614,
-      152.129,
-      230.424
+      163.09,
+      235.145,
+      166.36,
+      236.955
      ],
-     "distance_to_pulse_cmp_mm": 24.903,
-     "within_25mm_of_pulse_cmp": true,
+     "distance_to_pulse_cmp_mm": 35.484,
+     "within_25mm_of_pulse_cmp": false,
      "face_of_pulse_cmp": false,
-     "search_stage": 1,
-     "signal_length_estimate_mm": 38.164,
+     "search_stage": "DS-302 tidy",
+     "signal_length_estimate_mm": 39.139,
      "compromises": [
+      "35.48 mm from U1408 (no free room within 25 mm)",
       "on F.Cu, the face opposite U1408"
      ]
     },
@@ -907,10 +908,35 @@
   "U1419: 34.96 mm from U1408 (no free room within 25 mm)",
   "C1456: 38.13 mm from U1408 (no free room within 25 mm)",
   "RB1439: on F.Cu, the face opposite U1408",
+  "RB1443: 35.48 mm from U1408 (no free room within 25 mm)",
   "RB1443: on F.Cu, the face opposite U1408",
   "RB1436: on F.Cu, the face opposite U1408",
   "C1454: on F.Cu, the face opposite U1408",
   "C1455: on F.Cu, the face opposite U1408",
   "RB1437: on F.Cu, the face opposite U1408"
- ]
+ ],
+ "tidy_DS302": {
+  "RB1443": {
+   "ref": "RB1443",
+   "pin": "RB1443.2",
+   "to": "U1414.12",
+   "limit_mm": 5.0,
+   "before": {
+    "layer": "F.Cu",
+    "rot": 0,
+    "x": 150.494,
+    "y": 229.519,
+    "pad_to_pin_mm": 14.308
+   },
+   "moved": true,
+   "after": {
+    "layer": "F.Cu",
+    "rot": 180,
+    "x": 164.725,
+    "y": 236.05,
+    "pad_to_pin_mm": 0.0
+   },
+   "stub_mm": 0.0
+  }
+ }
 }

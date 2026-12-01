@@ -1,12 +1,8 @@
 {
- "test": "SUB toggle source, brief D stage 3 (Revision 6, DS-301)",
- "status": "STOP",
- "stop": [
-  "DS-301 (4) STOP: an undeclared part attribute changes in the board netlist and cannot be removed from the transform (U1412 Role/LogicalCellKey: KiCad picks the fields of one unit per package; see result-undeclared.json)"
- ],
- "failed_rows": [
-  "undeclared_parts_unchanged"
- ],
+ "test": "SUB toggle source, brief D stage 3 (Revision 7, DS-302)",
+ "status": "PASS",
+ "stop": null,
+ "failed_rows": [],
  "acceptance": {
   "boards_parity_0_K_and_P": true,
   "boards_0_courtyard_overlaps": true,
@@ -16,13 +12,13 @@
   "boards_every_compromise_listed_with_distance": true,
   "added_parts_clear_of_zones_slots_cut_out_keep_outs_holes": true,
   "drc_no_new_copper_item_with_an_fh12_pad": true,
-  "L08_after_refill_no_clearance_item_on_the_four_pads": true,
+  "L08_after_refill_no_fh12_pad_item_against_zone_fill_or_added_part": true,
   "drc_every_new_copper_item_against_void_copper_or_listed": true,
   "renetted_pads_declared_or_L08": true,
   "toggles_at_lock_rotation_0_inside_tabs": true,
   "links_after_placement_62_of_62": true,
   "links_control_unmodified_62_of_62": true,
-  "undeclared_parts_unchanged": false,
+  "undeclared_parts_spec_and_symbol_level_field_picks_listed": true,
   "lock_and_fixed_inputs_byte_equal": true,
   "reproducibility_DS287": true
  },
@@ -140,10 +136,10 @@
    "unconnected": 499,
    "unconnected_baseline": 499,
    "drc_new_items_by_type": {
-    "silk_over_copper": 192,
+    "silk_over_copper": 199,
     "silk_overlap": 199
    },
-   "drc_new_items_naming_an_added_part": 9,
+   "drc_new_items_naming_an_added_part": 0,
    "drc_new_copper_items_with_an_fh12_pad": [],
    "drc_new_fh12_items_renetted_pad_against_void_copper": [],
    "drc_new_copper_items_added_part_with_an_fh12_pad": [],
@@ -155,7 +151,7 @@
    ],
    "drc_new_copper_items_not_against_void_copper": [],
    "drc_new_copper_items_not_against_void_copper_count": 0,
-   "drc_new_items_against_void_old_copper": 30,
+   "drc_new_items_against_void_old_copper": 32,
    "board_copper": {
     "tracks": 0,
     "vias": 0
@@ -236,7 +232,7 @@
    "drc_new_items_by_type": {
     "clearance": 11,
     "shorting_items": 8,
-    "solder_mask_bridge": 15,
+    "solder_mask_bridge": 44,
     "track_dangling": 5
    },
    "drc_new_items_naming_an_added_part": 0,
@@ -419,20 +415,6 @@
     {
      "type": "shorting_items",
      "items": [
-      "Pad 23 [AGND] of J703701 on B.Cu",
-      "Track [X547DC548216A545CE445] on B.Cu, length 10.5000 mm"
-     ],
-     "kinds": [
-      "existing pad",
-      "void old copper"
-     ],
-     "names_added_part": false,
-     "fh12_pad": true,
-     "names_renetted_pad": false
-    },
-    {
-     "type": "shorting_items",
-     "items": [
       "Pad 12 [AGND] of J702401 on B.Cu",
       "Track [X81661675DED6E82682D1] on B.Cu, length 0.9146 mm"
      ],
@@ -503,6 +485,20 @@
     {
      "type": "shorting_items",
      "items": [
+      "Pad 23 [AGND] of J703701 on B.Cu",
+      "Track [X547DC548216A545CE445] on B.Cu, length 10.5000 mm"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "shorting_items",
+     "items": [
       "Pad 6 [AGND] of J706001 on B.Cu",
       "Track [X46270C135ACB2EB383FC] on B.Cu, length 15.3387 mm"
      ],
@@ -559,8 +555,8 @@
     {
      "type": "solder_mask_bridge",
      "items": [
-      "Track [X5270B2A325DCFA73F65F] on B.Cu, length 9.2017 mm",
-      "Pad MP1 [unconnected-(J704901-MOUNT-PadMP1)] of J704901 on B.Cu"
+      "Via [+12V] on F.Cu - B.Cu",
+      "Pad MP1 [unconnected-(J704801-MOUNT-PadMP1)] of J704801 on B.Cu"
      ],
      "kinds": [
       "void old copper",
@@ -573,8 +569,8 @@
     {
      "type": "solder_mask_bridge",
      "items": [
-      "Track [X2235AA409133311006A2] on B.Cu, length 14.2230 mm",
-      "Pad MP2 [unconnected-(J705701-MOUNT-PadMP2)] of J705701 on B.Cu"
+      "Via [X1CB7E660D7B486B8C4E6] on F.Cu - B.Cu",
+      "Pad 13 [AGND] of J703401 on B.Cu"
      ],
      "kinds": [
       "void old copper",
@@ -587,12 +583,12 @@
     {
      "type": "solder_mask_bridge",
      "items": [
-      "Pad 1 [X5270B2A325DCFA73F65F] of J704801 on B.Cu",
-      "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+      "Via [X130E2D2473EEC58833A8] on F.Cu - B.Cu",
+      "Pad MP2 [unconnected-(J702301-MOUNT-PadMP2)] of J702301 on B.Cu"
      ],
      "kinds": [
-      "existing pad",
-      "void old copper"
+      "void old copper",
+      "existing pad"
      ],
      "names_added_part": false,
      "fh12_pad": true,
@@ -601,12 +597,12 @@
     {
      "type": "solder_mask_bridge",
      "items": [
-      "Pad 2 [XFACEAC4AD4236AE2EDC7] of J704801 on B.Cu",
-      "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+      "Track [X130E2D2473EEC58833A8] on B.Cu, length 4.0000 mm",
+      "Pad MP2 [unconnected-(J702301-MOUNT-PadMP2)] of J702301 on B.Cu"
      ],
      "kinds": [
-      "existing pad",
-      "void old copper"
+      "void old copper",
+      "existing pad"
      ],
      "names_added_part": false,
      "fh12_pad": true,
@@ -615,12 +611,376 @@
     {
      "type": "solder_mask_bridge",
      "items": [
-      "Pad 3 [X8FFBDC9C42EC02C29B2F] of J704801 on B.Cu",
-      "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+      "Via [XC1A8C7D75E8208D95A79] on F.Cu - B.Cu",
+      "Pad MP1 [unconnected-(J704801-MOUNT-PadMP1)] of J704801 on B.Cu"
      ],
      "kinds": [
-      "existing pad",
-      "void old copper"
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X8A58565164C7AD5DB771] on B.Cu, length 9.1924 mm",
+      "Pad 25 [AGND] of J702701 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X8A58565164C7AD5DB771] on B.Cu, length 9.1924 mm",
+      "Pad 26 [XFD5706614908F1E1329B] of J702701 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X8A58565164C7AD5DB771] on B.Cu, length 9.1924 mm",
+      "Pad 24 [XCC667F25662CC0A86294] of J702701 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X8A58565164C7AD5DB771] on B.Cu, length 1.0000 mm",
+      "Pad 24 [XCC667F25662CC0A86294] of J702701 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Via [X81661675DED6E82682D1] on F.Cu - B.Cu",
+      "Pad 11 [XE1168244D1DE58C973DA] of J702401 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Via [X81661675DED6E82682D1] on F.Cu - B.Cu",
+      "Pad 12 [AGND] of J702401 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X81661675DED6E82682D1] on B.Cu, length 0.9146 mm",
+      "Pad 12 [AGND] of J702401 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X81661675DED6E82682D1] on B.Cu, length 0.9146 mm",
+      "Pad 13 [AGND] of J702401 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X81661675DED6E82682D1] on B.Cu, length 1.5780 mm",
+      "Pad 13 [AGND] of J702401 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X9480A1F10120402F93CC] on B.Cu, length 9.0000 mm",
+      "Pad 14 [AGND] of J703401 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XDC689FCDF5CBA0DA1EF3] on B.Cu, length 11.0890 mm",
+      "Pad MP1 [unconnected-(J705201-MOUNT-PadMP1)] of J705201 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XF1FB9B9571EC724C1984] on B.Cu, length 5.6569 mm",
+      "Pad 4 [AGND] of J702501 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XF1FB9B9571EC724C1984] on B.Cu, length 5.6569 mm",
+      "Pad 5 [X131A163062BE66F69054] of J702501 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XF1FB9B9571EC724C1984] on B.Cu, length 5.6569 mm",
+      "Pad 6 [AGND] of J702501 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XF1FB9B9571EC724C1984] on B.Cu, length 5.6569 mm",
+      "Pad 7 [X01A05DBEFB68471D9824] of J702501 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XA585181D0B9DE3587445] on B.Cu, length 10.3330 mm",
+      "Pad MP1 [unconnected-(J706001-MOUNT-PadMP1)] of J706001 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XBD6357A0B75FD46712BB] on B.Cu, length 4.9497 mm",
+      "Pad MP1 [unconnected-(J703101-MOUNT-PadMP1)] of J703101 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XBD6357A0B75FD46712BB] on B.Cu, length 1.0000 mm",
+      "Pad MP1 [unconnected-(J703101-MOUNT-PadMP1)] of J703101 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XBD6357A0B75FD46712BB] on B.Cu, length 0.5000 mm",
+      "Pad MP1 [unconnected-(J703101-MOUNT-PadMP1)] of J703101 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XBD6357A0B75FD46712BB] on B.Cu, length 11.0000 mm",
+      "Pad MP1 [unconnected-(J703001-MOUNT-PadMP1)] of J703001 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XBD6357A0B75FD46712BB] on B.Cu, length 11.0000 mm",
+      "Pad MP2 [unconnected-(J703001-MOUNT-PadMP2)] of J703001 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X98302BA4179BABC520A9] on B.Cu, length 7.0711 mm",
+      "Pad 12 [X81661675DED6E82682D1] of J702301 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X98302BA4179BABC520A9] on B.Cu, length 7.0711 mm",
+      "Pad 13 [AGND] of J702301 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X98302BA4179BABC520A9] on B.Cu, length 7.0711 mm",
+      "Pad 14 [XC22E458B0CC1481C514F] of J702301 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X52268074E547F37C1BDF] on B.Cu, length 6.0517 mm",
+      "Pad 8 [X7CA4825DF75BA1068B88] of J703501 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X52268074E547F37C1BDF] on B.Cu, length 6.0517 mm",
+      "Pad 9 [AGND] of J703501 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
      ],
      "names_added_part": false,
      "fh12_pad": true,
@@ -633,7 +993,7 @@
    ],
    "drc_new_copper_items_not_against_void_copper": [],
    "drc_new_copper_items_not_against_void_copper_count": 0,
-   "drc_new_items_against_void_old_copper": 39,
+   "drc_new_items_against_void_old_copper": 68,
    "board_copper": {
     "tracks": 3978,
     "vias": 526
@@ -1293,19 +1653,19 @@
    "core": "O4",
    "group": "logic",
    "pose": [
-    150.494,
-    229.519,
-    0.0,
+    164.725,
+    236.05,
+    180.0,
     "F.Cu"
    ],
    "pose_as_planned": true,
    "courtyard": [
-    148.859,
-    228.614,
-    152.129,
-    230.424
+    163.09,
+    235.145,
+    166.36,
+    236.955
    ],
-   "distance_to_pulse_cmp_mm": 24.903,
+   "distance_to_pulse_cmp_mm": 35.484,
    "link_or_cut_out_regions_hit": [],
    "over_a_hole_or_keep_out": false,
    "inside_outline": true
@@ -1513,13 +1873,14 @@
   "U1419: 34.96 mm from U1408 (no free room within 25 mm)",
   "C1456: 38.13 mm from U1408 (no free room within 25 mm)",
   "RB1439: on F.Cu, the face opposite U1408",
+  "RB1443: 35.48 mm from U1408 (no free room within 25 mm)",
   "RB1443: on F.Cu, the face opposite U1408",
   "RB1436: on F.Cu, the face opposite U1408",
   "C1454: on F.Cu, the face opposite U1408",
   "C1455: on F.Cu, the face opposite U1408",
   "RB1437: on F.Cu, the face opposite U1408"
  ],
- "compromise_count": 23,
+ "compromise_count": 24,
  "toggles": [
   {
    "ref": "SW201",
@@ -1655,6 +2016,19 @@
   },
   "ok": true,
   "amended_rule_DS301": "EL nets through P: on P the FH12 link pad plus exactly the stacker pin of joint-pin-tables.json",
+  "joint_rule_read_from_P_DS302": {
+   "mode": "stacker",
+   "read_from": "extract-P.json other_refs",
+   "stacker_footprints_on_P": [
+    "J60102",
+    "J60202",
+    "J60302",
+    "J60402",
+    "J60502",
+    "J60602"
+   ],
+   "term": "DS-301/DS-302: each EL net through P on its FH12 link pad plus exactly the one stacker pin of joint-pin-tables.json"
+  },
   "pass_throughs_el": [
    {
     "net": "/E5/ENV_BUFFER",
@@ -1912,6 +2286,30 @@
   ]
  },
  "declared_pins_error": null,
+ "R_SUB_ISO_tidy_DS302": {
+  "RB1443": {
+   "ref": "RB1443",
+   "pin": "RB1443.2",
+   "to": "U1414.12",
+   "limit_mm": 5.0,
+   "before": {
+    "layer": "F.Cu",
+    "rot": 0,
+    "x": 150.494,
+    "y": 229.519,
+    "pad_to_pin_mm": 14.308
+   },
+   "moved": true,
+   "after": {
+    "layer": "F.Cu",
+    "rot": 180,
+    "x": 164.725,
+    "y": 236.05,
+    "pad_to_pin_mm": 0.0
+   },
+   "stub_mm": 0.0
+  }
+ },
  "lock_sha256_line": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8  design/grid/placements.lock.json",
  "fixed_inputs_equal": true,
  "earlier_trees_unchanged": true,
@@ -2006,6 +2404,177 @@
  },
  "L08_after_refill": {
   "board": ".circuit-cache/subs3refill-osc-control (scratch copy of the new P, every zone refilled)",
+  "row_revision_7": "no clearance item between an FH12 pad and a zone fill or a part added by this task; items against old tracks and vias listed as void",
+  "fh12_pad_against_zone_fill": [],
+  "fh12_pad_against_added_part": [],
+  "added_parts_on_P": [
+   "SW201",
+   "SW401"
+  ],
+  "void_items_against_old_tracks_and_vias": [
+   [
+    "Via [X3A090CBB9D59BF6BFA74] on F.Cu - B.Cu",
+    "Pad MP1 [unconnected-(J704501-MOUNT-PadMP1)] of J704501 on B.Cu"
+   ],
+   [
+    "Track [unconnected-(J702701-MOUNT-PadMP2)] on B.Cu, length 0.4643 mm",
+    "Pad 2 [X9A815A035049F63C9E88] of U208 on B.Cu"
+   ],
+   [
+    "Pad 12 [AGND] of J702401 on B.Cu",
+    "Track [X81661675DED6E82682D1] on B.Cu, length 1.5780 mm"
+   ],
+   [
+    "Track [X8A58565164C7AD5DB771] on B.Cu, length 1.4142 mm",
+    "Pad 24 [XCC667F25662CC0A86294] of J702701 on B.Cu"
+   ],
+   [
+    "Via [X1CB7E660D7B486B8C4E6] on F.Cu - B.Cu",
+    "Pad 12 [AGND] of J703401 on B.Cu"
+   ],
+   [
+    "Track [XD925A488BFF88EC55A0E] on B.Cu, length 1.5501 mm",
+    "Pad MP2 [unconnected-(J702701-MOUNT-PadMP2)] of J702701 on B.Cu"
+   ],
+   [
+    "Track [XD925A488BFF88EC55A0E] on B.Cu, length 1.2517 mm",
+    "Pad MP2 [unconnected-(J702701-MOUNT-PadMP2)] of J702701 on B.Cu"
+   ],
+   [
+    "Pad 25 [AGND] of J702701 on B.Cu",
+    "Track [XD925A488BFF88EC55A0E] on B.Cu, length 1.1885 mm"
+   ],
+   [
+    "Track [X65E4D2E1B5D6DE7493A2] on B.Cu, length 0.4612 mm",
+    "Pad MP1 [unconnected-(J704801-MOUNT-PadMP1)] of J704801 on B.Cu"
+   ],
+   [
+    "Track [XE94499060CE17305BDE7] on B.Cu, length 7.0711 mm",
+    "Pad MP1 [unconnected-(J703001-MOUNT-PadMP1)] of J703001 on B.Cu"
+   ],
+   [
+    "Track [XBD6357A0B75FD46712BB] on B.Cu, length 1.0000 mm",
+    "Pad 1 [X48EC6FDDD901F447E0D7] of J702901 on B.Cu"
+   ],
+   [
+    "Track [XBD6357A0B75FD46712BB] on B.Cu, length 6.3640 mm",
+    "Pad MP1 [unconnected-(J702901-MOUNT-PadMP1)] of J702901 on B.Cu"
+   ],
+   [
+    "Pad 5 [X05B3B6DFB0CF591143F1] of J705401 on B.Cu",
+    "Via [XE41711BCCEBB68517871] on F.Cu - B.Cu"
+   ],
+   [
+    "Track [XF1FB9B9571EC724C1984] on B.Cu, length 5.6569 mm",
+    "Pad 3 [X89D5E3CA45DE92E8F54F] of J702501 on B.Cu"
+   ],
+   [
+    "Pad 7 [X1675C414E0F088C8B0F2] of J705501 on B.Cu",
+    "Track [XD0AEDF2201C438BC951F] on B.Cu, length 11.6201 mm"
+   ],
+   [
+    "Pad MP1 [unconnected-(J701101-MOUNT-PadMP1)] of J701101 on B.Cu",
+    "Track [X6641CDA99062907B3A69] on B.Cu, length 6.8563 mm"
+   ],
+   [
+    "Pad MP1 [unconnected-(J703201-MOUNT-PadMP1)] of J703201 on B.Cu",
+    "Via [XE31F05877B8C46E4CC67] on F.Cu - B.Cu"
+   ],
+   [
+    "Pad 18 [AGND] of J703701 on B.Cu",
+    "Track [X03899EF77CFB15DF4250] on B.Cu, length 2.0154 mm"
+   ],
+   [
+    "Track [X03899EF77CFB15DF4250] on B.Cu, length 1.2792 mm",
+    "Pad 15 [AGND] of J703701 on B.Cu"
+   ],
+   [
+    "Pad MP2 [unconnected-(J702501-MOUNT-PadMP2)] of J702501 on B.Cu",
+    "Track [XED165ED96D75C15A85C4] on B.Cu, length 4.9497 mm"
+   ],
+   [
+    "Pad 7 [X7B5C74E08F15CF029DD6] of J706201 on B.Cu",
+    "Track [X1C49E274E70449E3D265] on B.Cu, length 5.6569 mm"
+   ],
+   [
+    "Track [X24E3C16307B2FAA35477] on B.Cu, length 6.8301 mm",
+    "Pad MP2 [unconnected-(J704701-MOUNT-PadMP2)] of J704701 on B.Cu"
+   ],
+   [
+    "Pad 2 [AGND] of J706101 on B.Cu",
+    "Track [XD0AB63C429782D345CFA] on B.Cu, length 9.1924 mm"
+   ],
+   [
+    "Pad MP1 [unconnected-(J706201-MOUNT-PadMP1)] of J706201 on B.Cu",
+    "Track [XD0AB63C429782D345CFA] on B.Cu, length 0.7071 mm"
+   ],
+   [
+    "Pad 1 [X4E9DA5171986B7A73694] of J706101 on B.Cu",
+    "Track [XD0AB63C429782D345CFA] on B.Cu, length 13.0000 mm"
+   ],
+   [
+    "Pad MP1 [unconnected-(J706201-MOUNT-PadMP1)] of J706201 on B.Cu",
+    "Track [XD0AB63C429782D345CFA] on B.Cu, length 0.5000 mm"
+   ],
+   [
+    "Pad 8 [AGND] of J706001 on B.Cu",
+    "Track [XD0AB63C429782D345CFA] on B.Cu, length 0.5000 mm"
+   ],
+   [
+    "Track [XD0AB63C429782D345CFA] on B.Cu, length 3.5355 mm",
+    "Pad 8 [AGND] of J706001 on B.Cu"
+   ],
+   [
+    "Pad 14 [AGND] of J703901 on B.Cu",
+    "Via [XA019E807E2A752FFC687] on F.Cu - B.Cu"
+   ],
+   [
+    "Track [XEA71DBF9A3F5D1DD1ED4] on B.Cu, length 11.3444 mm",
+    "Pad MP1 [unconnected-(J701201-MOUNT-PadMP1)] of J701201 on B.Cu"
+   ],
+   [
+    "Track [X5768B5A3D3AC9B88DB51] on B.Cu, length 4.6226 mm",
+    "Pad 1 [X1CB7E660D7B486B8C4E6] of J701201 on B.Cu"
+   ],
+   [
+    "Via [X61C55F327009ADDFA763] on F.Cu - B.Cu",
+    "Pad 3 [X7232057F47316092B5DF] of J703801 on B.Cu"
+   ],
+   [
+    "Via [XAB90894E398C3C7E5F74] on F.Cu - B.Cu",
+    "Pad 1 [X9D0800DA698428AE22E5] of J705701 on B.Cu"
+   ],
+   [
+    "Pad MP2 [unconnected-(J702501-MOUNT-PadMP2)] of J702501 on B.Cu",
+    "Track [X32DCB2CFC06DB06B386F] on B.Cu, length 0.7071 mm"
+   ],
+   [
+    "Pad 7 [AGND] of J705601 on B.Cu",
+    "Track [X649135E2E9A5ED5B0367] on B.Cu, length 6.2488 mm"
+   ],
+   [
+    "Pad 7 [AGND] of J705601 on B.Cu",
+    "Track [X649135E2E9A5ED5B0367] on B.Cu, length 11.6145 mm"
+   ],
+   [
+    "Pad 4 [XBE98C64E37574FAA5054] of J704101 on B.Cu",
+    "Track [-12V] on B.Cu, length 2.0000 mm"
+   ],
+   [
+    "Track [-12V] on B.Cu, length 0.7071 mm",
+    "Pad 4 [XBE98C64E37574FAA5054] of J704101 on B.Cu"
+   ],
+   [
+    "Pad MP2 [unconnected-(J704201-MOUNT-PadMP2)] of J704201 on B.Cu",
+    "Via [-12V] on F.Cu - B.Cu"
+   ],
+   [
+    "Pad 7 [XF33834373CE4E1458596] of J701201 on B.Cu",
+    "Track [X0B332CC3F3D75834394B] on B.Cu, length 19.1636 mm"
+   ]
+  ],
+  "void_count": 40,
+  "other_fh12_items": [],
   "L08_clearance_items_before_refill": [
    [
     "Pad 26 [XD574FA228E70D9D282AE] of J704001 on B.Cu",
@@ -2049,9 +2618,14 @@
   "their_other_item_all_old_copper": true
  },
  "undeclared_parts": {
+  "row_revision_7": "the specification part and every schematic symbol block of every part outside the declared list equal the variant before this task; a netlist difference only as the exporter's field pick on a multi-unit package with mixed Role values, listed with the unit table",
   "specification_level_ok": true,
-  "netlist_level_ok": false,
-  "netlist_level_differences": [
+  "symbol_level": {
+   "blocks_compared": 8566,
+   "blocks_differing": [],
+   "ok": true
+  },
+  "netlist_field_picks": [
    {
     "board": "osc-core",
     "ref": "U1412",
@@ -2066,11 +2640,45 @@
       "bipolar_attenuverter:A",
       "remote_buffer:A"
      ]
+    ],
+    "units": [
+     {
+      "unit": "1",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "remote_buffer:A",
+      "LogicalCellKey": "remote_buffer_J_O1_1V_FM__A.1"
+     },
+     {
+      "unit": "2",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "bipolar_attenuverter:A",
+      "LogicalCellKey": "bipolar_attenuverter_C_O1_FM__FM__A.1"
+     },
+     {
+      "unit": "3",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "remote_buffer:A",
+      "LogicalCellKey": "remote_buffer_J_O1_1V_PWM__A.1"
+     },
+     {
+      "unit": "4",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "bipolar_attenuverter:A",
+      "LogicalCellKey": "bipolar_attenuverter_C_O1_PWM__PWM__A.1"
+     },
+     {
+      "unit": "5",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "oscillator:package supply",
+      "LogicalCellKey": null
+     }
     ]
    }
   ],
-  "stop_evidence": {
-   "stop": "DS-301 (4) STOP: the U1412 Role/LogicalCellKey change in the osc-core board netlist is forced. The five units of package PACK_OPA4196IDR_0 (U1412) are equal before and after transform() in every attribute, and their symbol blocks in oscillator_O4_K.kicad_sch are byte-identical (same UUIDs, positions, units). KiCad exports one Role and one LogicalCellKey per multi-unit package, taken from one of its units; which unit is picked changes with other content of the same sheet (the declared pin changes of U1407, U1408, U1414 and R1435 sit on that sheet).",
+  "netlist_differences_not_field_picks": [],
+  "ok": true,
+  "DS302_closure": "DS-302 (1): the U1412 STOP is closed as KiCad's field pick; tools must not key on Role or LogicalCellKey of the netlist for such packages (adoption finding)",
+  "evidence": {
    "U1412_unit_list": [
     {
      "key": "PACK_OPA4196IDR_0.1",
@@ -2388,6 +2996,24 @@
    ],
    "faces": [
     "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "XCD0FD324562225C63743",
+   "pads": [
+    "RB1443.1",
+    "U1420.6"
+   ],
+   "longest_pad_to_pad_mm": 39.139,
+   "between": [
+    "U1420.6",
+    "RB1443.1"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
    ],
    "kind": "logic edge"
   },
@@ -2870,7 +3496,7 @@
     "RB1443.2",
     "U1414.12"
    ],
-   "longest_pad_to_pad_mm": 14.308,
+   "longest_pad_to_pad_mm": 0.0,
    "between": [
     "U1414.12",
     "RB1443.2"
@@ -3048,7 +3674,7 @@
     "RB1443.1",
     "U1420.6"
    ],
-   "longest_pad_to_pad_mm": 23.855,
+   "longest_pad_to_pad_mm": 39.139,
    "between": [
     "U1420.6",
     "RB1443.1"
@@ -3371,12 +3997,12 @@
    "ref": "RB1443",
    "face": "F.Cu",
    "centre": [
-    150.494,
-    229.519
+    164.725,
+    236.05
    ],
-   "to_PULSE_CMP_centre_mm": 24.903,
+   "to_PULSE_CMP_centre_mm": 35.484,
    "PULSE_CMP": "U1408 B.Cu",
-   "to_PUL_SCALE_pin12_mm": 14.98,
+   "to_PUL_SCALE_pin12_mm": 0.75,
    "PUL_SCALE": "U1414.12 B.Cu"
   }
  ],

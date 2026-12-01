@@ -341,6 +341,8 @@ def main(out, out_a, result):
     links['ok'] = (links['links'] == 62 and all(lc_['acceptance'].values()) and not lc_['stop'] and mut['all_fail']
                    and links['positions'] == 1212)
     links['amended_rule_DS301'] = 'EL nets through P: on P the FH12 link pad plus exactly the stacker pin of joint-pin-tables.json'
+    links['joint_rule_read_from_P_DS302'] = lc_.get('joint_rule')
+    links['ok'] = links['ok'] and (lc_.get('joint_rule') or {}).get('mode') == 'stacker'
     links['pass_throughs_el'] = [{k: p.get(k) for k in ('net', 'P_other_pad_list', 'joint_stacker_pin', 'joint_site', 'ok')}
                                  for p in lc_['pass_throughs'] if p['class'] == 'EL to K through P']
     links['mutation_rows'] = [{'mutation': m['mutation'], 'fails': m['fails']} for m in mut['rows']]
@@ -362,7 +364,18 @@ def main(out, out_a, result):
                 if v['type'] == 'clearance' and any(FH12.search(i['description']) and 'pad' in i['description'].lower() for i in v['items'])]
     fh_kinds = Counter('zone' if any(i.startswith('Zone') for i in it) else 'track' if any(i.startswith('Track') for i in it)
                        else 'via' if any(i.startswith('Via') for i in it) else 'other' for it in fh_after)
+    added_p = [t['ref'] for t in plan['boards']['P']['parts']]
+    fh_zone = [it for it in fh_after if any(i.startswith('Zone') for i in it)]
+    fh_added = [it for it in fh_after if any(re.search(rf' of {r}\b', i) for r in added_p for i in it)]
+    fh_void = [it for it in fh_after if it not in fh_zone and it not in fh_added
+               and any(i.startswith(('Track', 'Via')) for i in it)]
     refill = {'board': '.circuit-cache/subs3refill-osc-control (scratch copy of the new P, every zone refilled)',
+              'row_revision_7': 'no clearance item between an FH12 pad and a zone fill or a part added by this task; '
+                                'items against old tracks and vias listed as void',
+              'fh12_pad_against_zone_fill': fh_zone, 'fh12_pad_against_added_part': fh_added,
+              'added_parts_on_P': added_p, 'void_items_against_old_tracks_and_vias': fh_void,
+              'void_count': len(fh_void),
+              'other_fh12_items': [it for it in fh_after if it not in fh_zone and it not in fh_added and it not in fh_void],
               'L08_clearance_items_before_refill': before_l08, 'L08_clearance_items_after_refill': surv,
               'zone_dependent_count_changes': {t: [c0[t], c1[t]] for t in sorted(set(c0) | set(c1)) if c0[t] != c1[t]},
               'unconnected': [len(p0['unconnected_items']), len(rf['unconnected_items'])],
@@ -373,17 +386,26 @@ def main(out, out_a, result):
               'their_other_item_all_old_copper': all(k in ('track', 'via') for k in fh_kinds)}
     if surv:
         stops.append(f'L08 clearance item survives the zone refill: {surv[0]}')
+    l08_ok = not surv and not fh_zone and not fh_added and not refill['other_fh12_items']
     # DS-301 (4): undeclared parts
     und = load(out / 'undeclared.json')
     ev = load(HERE / 'result-undeclared.json')
-    undeclared_row = {'specification_level_ok': und['specification_level']['ok'],
-                      'netlist_level_ok': und['netlist_level']['ok'],
-                      'netlist_level_differences': und['netlist_level']['parts_differing'],
-                      'stop_evidence': {k: ev.get(k) for k in ('stop', 'U1412_unit_list', 'evidence')}}
-    if not und['netlist_level']['ok']:
-        stops.append('DS-301 (4) STOP: an undeclared part attribute changes in the board netlist and cannot be removed '
-                     'from the transform (U1412 Role/LogicalCellKey: KiCad picks the fields of one unit per package; '
-                     'see result-undeclared.json)')
+    undeclared_row = {'row_revision_7': 'the specification part and every schematic symbol block of every part outside '
+                                        'the declared list equal the variant before this task; a netlist difference only '
+                                        'as the exporter\'s field pick on a multi-unit package with mixed Role values, '
+                                        'listed with the unit table',
+                      'specification_level_ok': und['specification_level']['ok'],
+                      'symbol_level': {k: und['symbol_level'][k] for k in ('blocks_compared', 'blocks_differing', 'ok')},
+                      'netlist_field_picks': [{'board': x['board'], 'ref': x['ref'], 'differs': x['differs'],
+                                               'units': x['units']} for x in und['netlist_field_picks']['packages']],
+                      'netlist_differences_not_field_picks': und['netlist_field_picks']['differences_not_field_picks'],
+                      'ok': und['row_ok_revision_7'],
+                      'DS302_closure': 'DS-302 (1): the U1412 STOP is closed as KiCad\'s field pick; tools must not key on '
+                                       'Role or LogicalCellKey of the netlist for such packages (adoption finding)',
+                      'evidence': {k: ev.get(k) for k in ('U1412_unit_list', 'evidence')}}
+    if not und['row_ok_revision_7']:
+        stops.append('Undeclared parts (Revision 7): a specification part or symbol block differs, or a netlist difference '
+                     'is not a field pick')
     # DS-301 (5): SUB nets over 25 mm pad to pad, and the comparator network against PULSE_CMP and the PUL_SCALE input
     sub_tables = sub_net_tables(plan, after_k, nodes)
     fixed_ok = (out / 'fixed-inputs.sha256').read_text() == (out / 'fixed-inputs-after.sha256').read_text()
@@ -406,7 +428,7 @@ def main(out, out_a, result):
             p['link_or_cut_out_regions_hit'] or p['over_a_hole_or_keep_out'] or not p['inside_outline'] for p in parts),
         'drc_no_new_copper_item_with_an_fh12_pad': all(not boards[k]['drc_new_copper_items_added_part_with_an_fh12_pad']
                                                        for k in boards) and not surv,
-        'L08_after_refill_no_clearance_item_on_the_four_pads': not surv,
+        'L08_after_refill_no_fh12_pad_item_against_zone_fill_or_added_part': l08_ok,
         'drc_every_new_copper_item_against_void_copper_or_listed': all(
             boards[k]['drc_new_copper_items_not_against_void_copper_count'] == 0 for k in boards),
         'renetted_pads_declared_or_L08': all(not boards[k]['pads_renetted_undeclared'] for k in boards) and declared is not None,
@@ -414,16 +436,17 @@ def main(out, out_a, result):
                                                      for t in toggles),
         'links_after_placement_62_of_62': links['ok'],
         'links_control_unmodified_62_of_62': control_ok,
-        'undeclared_parts_unchanged': und['specification_level']['ok'] and und['netlist_level']['ok'],
+        'undeclared_parts_spec_and_symbol_level_field_picks_listed': und['row_ok_revision_7'],
         'lock_and_fixed_inputs_byte_equal': fixed_ok and guard_ok,
         'reproducibility_DS287': rp['ok'],
     }
-    res = {'test': 'SUB toggle source, brief D stage 3 (Revision 6, DS-301)',
+    res = {'test': 'SUB toggle source, brief D stage 3 (Revision 7, DS-302)',
            'status': 'STOP' if stops else ('PASS' if all(acceptance.values()) and not fails else 'FAIL'),
            'stop': stops or None, 'failed_rows': sorted(k for k, v in acceptance.items() if not v) + fails,
            'acceptance': acceptance, 'boards': boards, 'K_added_parts': parts, 'M1': m1, 'M1_missed': m1_missed,
            'compromises': compromises, 'compromise_count': len(compromises), 'toggles': toggles, 'links_after_placement': links,
            'plan_rules': plan['rules'], 'declared_pins_error': declared_err,
+           'R_SUB_ISO_tidy_DS302': plan.get('tidy_DS302'),
            'lock_sha256_line': lock_line, 'fixed_inputs_equal': fixed_ok, 'earlier_trees_unchanged': guard_ok,
            'reproducibility': rp, 'L08_after_refill': refill, 'undeclared_parts': undeclared_row,
            'sub_nets_over_25mm': sub_tables['nets_over_25mm'], 'sub_nets_all': sub_tables['nets'],

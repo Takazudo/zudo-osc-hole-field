@@ -47,6 +47,8 @@ M1_MM = 3.0           # brief D stage 3: bypass rail pad within 3.0 mm of its su
 FACE_PENALTY = 5.0
 STEP = 0.25
 CORES = {'O2': {'pre': '12', 'cmp': 'U1208'}, 'O4': {'pre': '14', 'cmp': 'U1408'}}
+# DS-302 (5): one tidy try for O4's R_SUB_ISO, its PUL_SCALE-side pad to within 5 mm of the PUL_SCALE input pin
+TIDY = {'ref': 'RB1443', 'pin_ic': ('U1414', '12'), 'limit_mm': 5.0}
 FOOT = {'U': 'SOIC-14_3.9x8.7mm_P1.27mm', 'R': 'R0603', 'C': 'C0603'}
 # role -> (designator prefix, number), from sub_core.DESIGNATORS; VCC pad of the logic packages is 14
 ORDER = [('U', 21, 'logic'), ('U', 20, 'logic'), ('U', 19, 'logic'),
@@ -168,7 +170,7 @@ def main(read_k_path, read_p_path, probe_path, net_path, out):
     for r, pins in nodes.items():
         for p, n in pins.items():
             bynet.setdefault(n, []).append((r, p))
-    plan, report = [], []
+    plan, report, tidy = [], [], {}
     for core, cfg in CORES.items():
         pre = cfg['pre']
         cmp_fp = fps[cfg['cmp']]
@@ -276,6 +278,54 @@ def main(read_k_path, read_p_path, probe_path, net_path, out):
             report.append(f'{ref:7s} {side}.Cu rot {rot:3d} ({x:.2f}, {y:.2f}) {d_cmp:6.2f} mm from {cfg["cmp"]}'
                           + (f' M1 {row["M1"]["distance_mm"]:.3f}' if m1 else '') + (' | ' + '; '.join(comp) if comp else ''))
 
+        def tidy_try(cmp_side, other):
+            """DS-302 (5): the part alone is lifted and re-posed on the same rules (holes, keep-outs, link regions, slots,
+            tail zones, corridors, courtyards of every other part, which stay where they are); the pose must put its
+            pad on the PUL_SCALE input net within 5 mm of that pin. Nearest pad first, the IC's face first."""
+            ref, (ic, pin), lim = TIDY['ref'], TIDY['pin_ic'], TIDY['limit_mm']
+            row = next(r for r in plan if r['ref'] == ref)
+            net = nodes[ic][pin]
+            rpin = next(p for p, n in nodes[ref].items() if n == net)
+            target = padpos[(ic, pin)]
+            before = math.dist(padpos[(ref, rpin)], target)
+            ic_side = 'B' if fps[ic]['pose'][3] == 'B.Cu' else 'F'
+            side0 = row['layer'][0]
+            brd.added[side0].remove(row['courtyard'])
+            n = int((lim + 1.5) / STEP)
+            best = None
+            for i in range(-n, n + 1):
+                for j in range(-n, n + 1):
+                    x, y = round(target[0] + i * STEP, 3), round(target[1] + j * STEP, 3)
+                    for side in (ic_side, 'F' if ic_side == 'B' else 'B'):
+                        for rot in (0, 90, 180, 270):
+                            rect, pads = pose_geom(probe, row['lib'], side, rot, x, y)
+                            d = math.dist(pads[rpin], target)
+                            if d > lim + 1e-9:
+                                continue
+                            key = (side != ic_side, round(d, 6), rot, x, y)
+                            if (best is None or key < best[0]) and brd.ok(side, rect):
+                                best = (key, side, rot, x, y, rect, pads, d)
+            out = {'ref': ref, 'pin': f'{ref}.{rpin}', 'to': f'{ic}.{pin}', 'limit_mm': lim,
+                   'before': {'layer': row['layer'], 'rot': row['rot'], 'x': row['x'], 'y': row['y'],
+                              'pad_to_pin_mm': round(before, 3)}}
+            if best is None:
+                brd.added[side0].append(row['courtyard'])
+                out.update({'moved': False, 'stub_mm': round(before, 3),
+                            'reason': 'no free pose within 5 mm on either face with every other part fixed'})
+                return {ref: out}
+            _, side, rot, x, y, rect, pads, d = best
+            brd.add(side, rect)
+            for p_, xy in pads.items():
+                padpos[(ref, p_)] = xy
+            idx = plan.index(row)
+            plan.pop(idx)
+            tg = targets(ref)
+            record(ref, row['lib'], row['group'], (0.0, side, rot, x, y, rect, pads), tg, 'DS-302 tidy')
+            plan.insert(idx, plan.pop())
+            out.update({'moved': True, 'after': {'layer': f'{side}.Cu', 'rot': rot, 'x': x, 'y': y,
+                                                 'pad_to_pin_mm': round(d, 3)}, 'stub_mm': round(d, 3)})
+            return {ref: out}
+
         def commit(ref, best):
             brd.add(best[1], best[5])
             for p, xy in best[6].items():
@@ -311,6 +361,8 @@ def main(read_k_path, read_p_path, probe_path, net_path, out):
                 best, tg, stage = search(ref, lib, group, (cmp_side, other))
                 commit(ref, best)
                 record(ref, lib, group, best, tg, stage)
+        if TIDY['ref'].startswith(f'RB{pre}'):
+            tidy.update(tidy_try(cmp_side, other))
     placements = load(LOCK)['placements']
     toggles = []
     for ref in ('SW201', 'SW401'):
@@ -325,10 +377,12 @@ def main(read_k_path, read_p_path, probe_path, net_path, out):
                      'M1_mm': M1_MM, 'face_penalty_mm': FACE_PENALTY, 'grid_mm': STEP,
                      'regions': len(regions), 'region_kinds': sorted({r['kind'] for r in regions})},
            'boards': {'K': {'parts': plan}, 'P': {'parts': toggles}},
-           'compromises': [f"{r['ref']}: {c}" for r in plan for c in r['compromises']]}
+           'compromises': [f"{r['ref']}: {c}" for r in plan for c in r['compromises']],
+           'tidy_DS302': tidy}
     Path(out).write_text(json.dumps(res, indent=1) + '\n')
     print('\n'.join(report))
     print(f'compromises: {len(res["compromises"])}')
+    print('tidy:', json.dumps(tidy))
 
 
 if __name__ == '__main__':

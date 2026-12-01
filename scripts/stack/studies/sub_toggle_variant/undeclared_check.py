@@ -6,6 +6,11 @@ transformed specification itself. Host python, repository root. Read only.
   declared references (the SUB parts, the changed parts, the toggles) and nets renamed only by the retired selector.
 - Specification level: each Part of the O2 and O4 families outside the declared list, before and after transform(),
   compared field by field (attributes, value, footprint, symbol, unit, pins, page, position).
+- DS-302 (Revision 7) symbol level: every placed symbol block (one per unit) of every reference outside the declared
+  list, in every sheet of the eight board schematics (.circuit-cache/eljv-<board> against subv-<board>), compared as
+  text. A netlist difference is allowed only as the exporter's field pick on a multi-unit package with mixed Role
+  values: each differing field takes, before and after, a value that one of the package's own unit blocks carries;
+  each such package is listed with its unit table.
 Usage: undeclared_check.py OUT.json"""
 import json
 import re
@@ -21,6 +26,8 @@ from design.spec.instrument import specification  # noqa: E402
 
 BEFORE = ROOT / '.circuit-cache/el-joint/run/netlists'
 AFTER = ROOT / '.circuit-cache/sub-toggle/run/netlists'
+SCH_BEFORE, SCH_AFTER = '.circuit-cache/eljv-{}', '.circuit-cache/subv-{}'
+SYMBOL = re.compile(r'^  \(symbol \(lib_id "([^"]+)"\)')
 BOARDS = ['osc-core', 'osc-control', 'osc-jack-left', 'osc-jack-right', 'osc-stage-optical', 'osc-octave-1',
           'osc-octave-3', 'osc-octave-5']
 
@@ -39,6 +46,29 @@ def comps(path):
         for r, pin in re.findall(r'\(node\s+\(ref\s+"([^"]+)"\)\s+\(pin\s+"([^"]+)"\)', chunk):
             pins.setdefault(r, {})[pin] = name
     return out, pins
+
+
+def symbol_blocks(board_dir, board):
+    """{(sheet file, reference, unit): (block text, {property: value}, lib_id)} for every placed symbol."""
+    out = {}
+    d = ROOT / board_dir.format(board)
+    for f in [d / f'{board}.kicad_sch'] + sorted((d / 'sheets').glob('*.kicad_sch')):
+        lines = f.read_text().splitlines(keepends=True)
+        i = 0
+        while i < len(lines):
+            m = SYMBOL.match(lines[i])
+            if not m:
+                i += 1
+                continue
+            j = i + 1
+            while lines[j] != '  )\n':
+                j += 1
+            block = ''.join(lines[i:j + 1])
+            props = dict(re.findall(r'\(property "([^"]+)" "([^"]*)"', block))
+            unit = re.search(r'\(unit (\d+)\)', lines[i])[1]
+            out[(f.name, props.get('Reference', ''), unit)] = (block, props, m[1])
+            i = j + 1
+    return out
 
 
 def main(out):
@@ -91,13 +121,47 @@ def main(out):
                     d.append([f'pin {pin}', x, y])
             if d:
                 net_rows.append({'board': b, 'ref': ref, 'differs': d})
-    res = {'test': 'DS-301 (4) undeclared parts against the variant before task D',
+    # symbol level (DS-302)
+    sym_rows, sym_count, units = [], 0, {}
+    for b in BOARDS:
+        sa, sb = symbol_blocks(SCH_BEFORE, b), symbol_blocks(SCH_AFTER, b)
+        for k in sorted(set(sa) | set(sb)):
+            ref = k[1]
+            if ref in declared_refs or ref.startswith('#'):
+                continue
+            if k in sa and k in sb:
+                sym_count += 1
+                units.setdefault((b, ref), []).append((k[0], k[2], sa[k][1]))
+                if sa[k][0] != sb[k][0]:
+                    sym_rows.append({'board': b, 'sheet': k[0], 'ref': ref, 'unit': k[2], 'differs': 'block text'})
+            else:
+                sym_rows.append({'board': b, 'sheet': k[0], 'ref': ref, 'unit': k[2],
+                                 'differs': 'missing after' if k in sa else 'missing before'})
+    # netlist differences: field picks of multi-unit packages with mixed Role values, or not allowed
+    picks, not_allowed = [], []
+    for r in net_rows:
+        u = units.get((r['board'], r['ref']), [])
+        roles = {p.get('Role') for _, _, p in u}
+        ok = len(u) > 1 and len(roles) > 1 and all(
+            d[0].startswith('field ') and all(v in {p.get(d[0][6:]) for _, _, p in u} for v in d[1:]) for d in r['differs'])
+        if ok:
+            picks.append({**r, 'units': [{'unit': un, 'sheet': sh, 'Role': p.get('Role'),
+                                          'LogicalCellKey': p.get('LogicalCellKey')}
+                                         for sh, un, p in sorted(u, key=lambda t: int(t[1]))]})
+        else:
+            not_allowed.append(r)
+    res = {'test': 'DS-301 (4) undeclared parts against the variant before task D; DS-302 symbol level and field picks',
            'declared_refs': sorted(declared_refs), 'declared_l08_pins': sorted(f'{r}.{p}' for r, p in l08),
            'specification_level': {'parts_differing': spec_rows, 'ok': not spec_rows},
-           'netlist_level': {'parts_differing': net_rows, 'ok': not net_rows}}
+           'netlist_level': {'parts_differing': net_rows, 'ok': not net_rows},
+           'symbol_level': {'blocks_compared': sym_count, 'blocks_differing': sym_rows, 'ok': not sym_rows and sym_count > 0},
+           'netlist_field_picks': {'packages': picks, 'differences_not_field_picks': not_allowed, 'ok': not not_allowed},
+           'row_ok_revision_7': not spec_rows and not sym_rows and sym_count > 0 and not not_allowed}
     Path(out).write_text(json.dumps(res, indent=1) + '\n')
     print(json.dumps({'spec_ok': res['specification_level']['ok'], 'spec_rows': len(spec_rows),
-                      'netlist_ok': res['netlist_level']['ok'], 'netlist_rows': net_rows[:20]}, indent=0)[:4000])
+                      'netlist_ok': res['netlist_level']['ok'], 'netlist_rows': net_rows[:20],
+                      'symbol_blocks': sym_count, 'symbol_rows': sym_rows[:10], 'field_picks': [p['ref'] for p in picks],
+                      'not_field_picks': not_allowed[:10], 'row_ok_revision_7': res['row_ok_revision_7']}, indent=0)[:4000])
 
 
 if __name__ == '__main__':

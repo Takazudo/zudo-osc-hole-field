@@ -1,5 +1,5 @@
 {
- "test": "DS-301 (4) undeclared parts against the variant before task D",
+ "test": "DS-301 (4) undeclared parts against the variant before task D; DS-302 symbol level and field picks",
  "declared_refs": [
   "C1254",
   "C1255",
@@ -81,7 +81,69 @@
   ],
   "ok": false
  },
- "stop": "DS-301 (4) STOP: the U1412 Role/LogicalCellKey change in the osc-core board netlist is forced. The five units of package PACK_OPA4196IDR_0 (U1412) are equal before and after transform() in every attribute, and their symbol blocks in oscillator_O4_K.kicad_sch are byte-identical (same UUIDs, positions, units). KiCad exports one Role and one LogicalCellKey per multi-unit package, taken from one of its units; which unit is picked changes with other content of the same sheet (the declared pin changes of U1407, U1408, U1414 and R1435 sit on that sheet).",
+ "symbol_level": {
+  "blocks_compared": 8566,
+  "blocks_differing": [],
+  "ok": true
+ },
+ "netlist_field_picks": {
+  "packages": [
+   {
+    "board": "osc-core",
+    "ref": "U1412",
+    "differs": [
+     [
+      "field LogicalCellKey",
+      "bipolar_attenuverter_C_O1_FM__FM__A.1",
+      "remote_buffer_J_O1_1V_PWM__A.1"
+     ],
+     [
+      "field Role",
+      "bipolar_attenuverter:A",
+      "remote_buffer:A"
+     ]
+    ],
+    "units": [
+     {
+      "unit": "1",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "remote_buffer:A",
+      "LogicalCellKey": "remote_buffer_J_O1_1V_FM__A.1"
+     },
+     {
+      "unit": "2",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "bipolar_attenuverter:A",
+      "LogicalCellKey": "bipolar_attenuverter_C_O1_FM__FM__A.1"
+     },
+     {
+      "unit": "3",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "remote_buffer:A",
+      "LogicalCellKey": "remote_buffer_J_O1_1V_PWM__A.1"
+     },
+     {
+      "unit": "4",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "bipolar_attenuverter:A",
+      "LogicalCellKey": "bipolar_attenuverter_C_O1_PWM__PWM__A.1"
+     },
+     {
+      "unit": "5",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "oscillator:package supply",
+      "LogicalCellKey": null
+     }
+    ]
+   }
+  ],
+  "differences_not_field_picks": [],
+  "ok": true
+ },
+ "row_ok_revision_7": true,
+ "stop": null,
+ "stop_DS301": "DS-301 (4) STOP: the U1412 Role/LogicalCellKey change in the osc-core board netlist is forced. The five units of package PACK_OPA4196IDR_0 (U1412) are equal before and after transform() in every attribute, and their symbol blocks in oscillator_O4_K.kicad_sch are byte-identical (same UUIDs, positions, units). KiCad exports one Role and one LogicalCellKey per multi-unit package, taken from one of its units; which unit is picked changes with other content of the same sheet (the declared pin changes of U1407, U1408, U1414 and R1435 sit on that sheet).",
+ "closed_DS302": "DS-302 (1): the U1412 STOP is closed. Specification parts and all symbol blocks are equal; the changed Role and LogicalCellKey are KiCad's field pick for a multi-unit package with mixed roles. Adoption finding: tools must not key on these two netlist fields for such packages.",
  "U1412_unit_list": [
   {
    "key": "PACK_OPA4196IDR_0.1",
