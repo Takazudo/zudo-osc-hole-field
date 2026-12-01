@@ -11,8 +11,10 @@ verifier and ERC through their explicit arguments; the tracked boards, reports a
 - O2 and O4 retired (DS-02, DS-40): SW201 and SW401 and the four K-O2 / K-O4 harnesses; the two OCT_SELECTED ends stay
   open on K, waiting for the SUB toggle source task.
 - All 200 GH harnesses leave the variant, each with one disposition.
+- DS-304: the FH12 mounting tabs (MP1, MP2) take the mounting net, AGND by default; with `--mount-net none` they stay
+  unconnected and the earlier tree is rebuilt byte for byte.
 
-Usage (repository root, host python): variant.py --variant OUT_DIR
+Usage (repository root, host python): variant.py --variant OUT_DIR [--mount-net AGND|none]
 The board tree goes to .circuit-cache/fh12v-<board id>/ (ignored, at the depth of boards/<id>/); everything else to
 OUT_DIR. Every board is an unvalidated draft; nothing is adopted.
 """
@@ -51,6 +53,23 @@ RAILS = {'AGND', '+12V', '-12V', '+5V'}
 JOINT_VALUE = 'joint placeholder; parts per DS-14 and DS-28; no footprint'
 JOINT_SYMBOL = 'fh12-variant:JointPlaceholder_2x4'
 WAITING_SUB = 'waiting for the SUB toggle source task'
+MOUNT_PADS = ('MP1', 'MP2')
+MOUNT_NET = 'AGND'   # DS-304: the variant parameter; None leaves the mounting tabs unconnected (the earlier tree)
+
+
+def mount_net(arg):
+    """The --mount-net argument: AGND or none."""
+    if arg not in ('AGND', 'none'):
+        raise SystemExit(f'--mount-net must be AGND or none, not {arg!r}')
+    return None if arg == 'none' else arg
+
+
+def fh12_pins(pm):
+    """Pin map and mechanical pads of one FH12 end: with a mounting net the tabs join the pin map on that net."""
+    pins = dict(sorted(pm.items(), key=lambda kv: int(kv[0])))
+    if MOUNT_NET is None:
+        return {'pin_map': pins, 'mechanical_pads': list(MOUNT_PADS)}
+    return {'pin_map': {**pins, **{m: MOUNT_NET for m in MOUNT_PADS}}, 'mechanical_pads': [], 'mounting_net': MOUNT_NET}
 
 
 class Stop(Exception):
@@ -124,7 +143,7 @@ def build():
         for end, board, r, pm, entry in (('front', x['front_board'], fr, front_map, o['front_entry']),
                                           ('K', 'K', kr, k_map, o['K_entry'])):
             conn.append({'id': f'{x["id"]}:{end}', 'kind': 'fh12', 'board': board, 'pcb_reference': r, 'contacts': n,
-                         'pin_map': dict(sorted(pm.items(), key=lambda kv: int(kv[0]))), 'mechanical_pads': ['MP1', 'MP2'],
+                         **fh12_pins(pm),
                          'mpn': rec['mpn'], 'lcsc': rec['lcsc'],
                          'symbol': f'zudo-osc-hole-field:Hirose_FH12-{n}S-0.5SH',
                          'footprint': f'zudo-osc-hole-field:{rec["package"]}', 'side': 'B.Cu', 'cable_entry': entry,
@@ -352,7 +371,11 @@ def erc(variant, out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--variant', required=True, help='output directory (ignored); the switch is this explicit argument')
-    out = Path(ap.parse_args().variant).resolve()
+    ap.add_argument('--mount-net', default='AGND', help='FH12 mounting tabs: AGND (default) or none (earlier tree)')
+    a = ap.parse_args()
+    global MOUNT_NET
+    MOUNT_NET = mount_net(a.mount_net)
+    out = Path(a.variant).resolve()
     out.mkdir(parents=True, exist_ok=True)
     fixed = {k: sha(k) for k in (GATE, PARTITION, STACK, ALLOC, RUN2E, ERC_BASE, 'design/grid/placements.lock.json')}
     result = {'decision': 'DS-285 FH12 source task stage 2', 'status': 'candidate; unvalidated draft; limits ASSUMED; '

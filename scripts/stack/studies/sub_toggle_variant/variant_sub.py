@@ -14,7 +14,7 @@ parts (brief C stage 3, variant_joint.py), behind the explicit --variant argumen
 5. Check 2: verify_variant of the variant netlists against the SUB master; the allocation check; ERC on 8 boards
    against the variant before this task (.circuit-cache/el-joint/run/erc); the Model row (model_check.py).
 
-Usage (repository root): variant_sub.py --variant OUT_DIR [--prefix subv-]
+Usage (repository root): variant_sub.py --variant OUT_DIR [--prefix subv-] [--mount-net AGND|none]
 Every board is an unvalidated draft; nothing is adopted.
 """
 import argparse
@@ -370,8 +370,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--variant', required=True, help='records directory (ignored); the switch is this explicit argument')
     ap.add_argument('--prefix', default='subv-')
+    ap.add_argument('--mount-net', default='AGND', help='FH12 mounting tabs: AGND (default) or none (DS-304)')
     a = ap.parse_args()
     out, prefix = Path(a.variant).resolve(), a.prefix
+    fv.MOUNT_NET = fv.mount_net(a.mount_net)
     if prefix.startswith(FORBIDDEN_PREFIXES) or not re.fullmatch(r'[a-z0-9]+-', prefix):
         print(f'STOP: prefix {prefix!r} would overwrite an earlier tree'); return 1
     out.mkdir(parents=True, exist_ok=True)

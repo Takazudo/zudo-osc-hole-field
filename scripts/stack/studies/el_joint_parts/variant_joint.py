@@ -11,7 +11,7 @@ numbering) and the mated position: socket on EL B.Cu as the KiCad left-right fli
 orientation 180; a pure mirror in x) and stacker on P F.Cu at orientation 0, both at the site centre with the long
 axis along x. Status DERIVED from SOURCED prints with an ASSUMED mating orientation, until the coupon.
 
-Usage (repository root): variant_joint.py --variant OUT_DIR [--prefix eljv-]
+Usage (repository root): variant_joint.py --variant OUT_DIR [--prefix eljv-] [--mount-net AGND|none]
 The board tree goes to .circuit-cache/<prefix><board id>/ (the depth of boards/<id>/); records go to OUT_DIR. The
 prefix may not be fh12v- or fh12s3-: the stage 3 tree of the earlier run is never overwritten. Unvalidated draft.
 """
@@ -194,8 +194,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--variant', required=True, help='records directory (ignored); the switch is this explicit argument')
     ap.add_argument('--prefix', default='eljv-', help='board tree directory prefix under .circuit-cache')
+    ap.add_argument('--mount-net', default='AGND', help='FH12 mounting tabs: AGND (default) or none (DS-304)')
     a = ap.parse_args()
     out, prefix = Path(a.variant).resolve(), a.prefix
+    fv.MOUNT_NET = fv.mount_net(a.mount_net)
     if prefix.startswith(FORBIDDEN_PREFIXES) or not re.fullmatch(r'[a-z0-9]+-', prefix):
         print(f'STOP: prefix {prefix!r} would overwrite the stage 3 tree of the earlier run'); return 1
     out.mkdir(parents=True, exist_ok=True)

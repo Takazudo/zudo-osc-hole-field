@@ -13,6 +13,10 @@ through K keep "connector pads only"; two mutations cover the amended term.
 DS-302: the joint rule is read from the P board. With stacker footprints (the J6i02 of joint-pin-tables.json) on P,
 the DS-301 term, its two mutations and the pin table's hash apply and the result names the mode; with none, the
 original stage 2 rule ("connector pads only") and its record are kept byte for byte.
+DS-304: the expected FH12 mounting net is read from the board netlists (pins MP1 and MP2). When every mounting pin
+there sits on one net, each mounting pad of every FH12 on the boards must carry it: the result gets a mounting row and
+one mutation (a mounting pad on another net). When the netlists leave the pins unconnected, nothing changes and the
+record stays byte for byte.
 Pads and nets (stage 2) are own code: no import of pin_order.py, variant.py or the stage 3 board-level check.
 Host python with shapely (the study virtual environment), repository root. Read only.
 
@@ -173,6 +177,17 @@ def board_path(key):
 
 
 JOINT_MODE = None   # set by main() from the P extract: 'stacker' or 'connector pads only'
+MOUNT_NET = None    # set by main() from the netlists: the FH12 mounting net, or None (pins unconnected)
+
+
+def read_mount_net(netlists):
+    """The one net of every FH12 mounting pin in the board netlists; None when they are unconnected; a mix is an error."""
+    nets = {n for k in netlists for (r, p), n in netlists[k].items() if re.fullmatch(r'J7\d{5}', r) and p in ('MP1', 'MP2')}
+    if nets == {None}:
+        return None
+    if len(nets) != 1 or None in nets:
+        raise SystemExit(f'STOP: FH12 mounting pins on more than one net in the netlists: {sorted(map(str, nets))[:4]}')
+    return next(iter(nets))
 
 
 def stacker_refs():
@@ -584,6 +599,13 @@ def run(data):
     geo_ok = not any(f for r in rows for f in r['fails'] if not f.startswith(('pads', 'nets')))
     box = [(r['id'], e, r[f'{e}_end']['footprint']['centre_offset_mm'], r[f'{e}_end']['footprint']['rotation_off_deg'])
            for r in rows for e in ('front', 'K')]
+    mount_row = None
+    if MOUNT_NET is not None:
+        pads_all = [(k, ref, m, x['pads'][m][2]) for k in ex for ref, x in ex[k]['fh12'].items() for m in ('MP1', 'MP2')]
+        off = [f'{k} {ref}.{m}: {n}' for k, ref, m, n in pads_all if n != MOUNT_NET]
+        mount_row = {'net_from_netlists': MOUNT_NET, 'pads': len(pads_all),
+                     'on_the_net': sum(n == MOUNT_NET for *_, n in pads_all), 'elsewhere': off,
+                     'per_board': {k: sum(1 for b, *_ in pads_all if b == k) for k in KEYS}}
     acceptance = {
         'geometry_62_of_62': len(rows) == 62 and geo_ok,
         'nets_62_of_62': len(rows) == 62 and not s(lambda r: any(f.startswith(('pads', 'nets')) for f in r['fails']))
@@ -593,10 +615,12 @@ def run(data):
         'fh12_terms_T1_T3': not any(('T1' in f or 'T2' in f) for r in rows for f in r['fails'])
         and not any(' T3 ' in x for x in stops),
     }
+    if mount_row is not None:
+        acceptance['mounting_pads_on_the_netlist_net'] = not mount_row['elsewhere'] and mount_row['pads'] == 248
     goals = [{'id': r['id'], 'where': k, 'part': x,
               'height': heights_of([x.split()[0]], data['footprints'][r['front'] if k.startswith('front') else 'K'])[0]}
              for r in rows for k, xs in r['goals'].items() for x in xs]
-    return {
+    res = {
         'status': 'DS-248 step 7 LINK RE-CHECK on the stage 3 boards (DS-287, brief Revision 2, DS-289); courtyard level '
                   'on unvalidated drafts; no routing; physical fit NOT RUN; open-actuator height NOT ESTABLISHED; contact '
                   'numbering DERIVED on UNSOURCED figures with an ASSUMED cable path; nothing adopted; #318 HOLD',
@@ -663,6 +687,9 @@ def run(data):
                                        for r in rows for e in ('front', 'K') for x in r['fh12_terms'][e]['T3']}),
             'first_article': first_article, 'pairs_the_ds249_terms_flagged': flagged_rows},
         'goals': goals, 'pass_throughs': pts, 'links': rows}
+    if mount_row is not None:
+        res['mounting_DS304'] = mount_row
+    return res
 
 
 def stacker_mutations(data, alloc, verdict):
@@ -735,6 +762,13 @@ def mutations(data):
     # DS-301: the stacker pin of one EL net through P moved to a neighbouring pin; a second P pad on one of those nets
     if JOINT_MODE == 'stacker':
         stacker_mutations(data, alloc, verdict)
+    # DS-304: one mounting pad on another net
+    if MOUNT_NET is not None:
+        d = copy.deepcopy(data)
+        k0 = next(k for k in KEYS if d['extract'][k]['fh12'])
+        r0 = sorted(d['extract'][k0]['fh12'])[0]
+        d['extract'][k0]['fh12'][r0]['pads']['MP1'][2] = '+5V'
+        verdict(f'mounting pad {k0} {r0}.MP1 set to +5V', d)
     # DS-290: one mutation per term
     def shift(d, board, ref, dx, dy):
         for o in d['obstacles'][(board, 'B.Cu')]:
@@ -778,6 +812,8 @@ def main(extract, out, mut_out=None):
     JOINT_MODE, found = read_joint_mode(extract)
     before = input_hashes()
     data = collect()
+    global MOUNT_NET
+    MOUNT_NET = read_mount_net(data['netlists'])
     res = run(data)
     after = input_hashes()
     res['inputs'] = {
