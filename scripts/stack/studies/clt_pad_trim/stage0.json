@@ -1,0 +1,228 @@
+{
+ "test": "DS-308 stage 0 (CLT socket pad shortening), no edits",
+ "status": "unvalidated draft; read only",
+ "footprint_before": {
+  "file": "footprints/kicad/zudo-osc-hole-field.pretty/Samtec_CLT-104-02-xx-D-BE_2x04_P2.00mm_BottomEntry.kicad_mod",
+  "sha256": "c05be15fa2feefa0f4738c4e7fff4be22ff8401ecb87326619ac643ae81d7ed2",
+  "read": {
+   "pads": 8,
+   "npth": 8,
+   "pad_size": [
+    [
+     0.89,
+     1.4
+    ]
+   ],
+   "pad_centre": [
+    2.26
+   ],
+   "pad_npth_side_edge": [
+    1.56
+   ],
+   "pad_outer_edge": [
+    2.96
+   ],
+   "outer_span": [
+    5.92
+   ],
+   "npth_diameter": [
+    0.86
+   ],
+   "npth_centre": [
+    1.0
+   ],
+   "pad_to_own_npth": [
+    0.13
+   ],
+   "pad_to_own_npth_hole_plus_0_05": [
+    0.105
+   ]
+  },
+  "brief_before": {
+   "pad_npth_side_edge": 1.56,
+   "pad_outer_edge": 2.96,
+   "pad_length_across": 1.4,
+   "pad_centre": 2.26,
+   "pad_width_along": 0.89,
+   "outer_span": 5.92,
+   "npth_diameter": 0.86,
+   "npth_centre": 1.0,
+   "pad_to_own_npth_nominal": 0.13,
+   "pad_to_own_npth_hole_plus_0_05": 0.105
+  },
+  "matches_before": true
+ },
+ "hash_lists": {
+  "eljs4 (EL and tabbed P with the joint parts; run_s4.sh -> place_joint.py)": {
+   "list": "scripts/stack/studies/el_joint_parts/stage4-tree.sha256",
+   "list_sha256": "d2c47b94ff6681e1bfce4500a807a75d5c98029b1889fa620585d71e26da5670",
+   "entries": 110,
+   "differing_or_missing": [],
+   "boards": [
+    "eljs4-osc-control",
+    "eljs4-osc-stage-optical",
+    "eljs4base-osc-control",
+    "eljs4base-osc-stage-optical"
+   ],
+   "ok": true
+  },
+  "eljcut (EL reserves cut; run_cut.sh -> cut_reserve.py)": {
+   "list": "scripts/stack/studies/el_joint_parts/ds301-cut-tree.sha256",
+   "list_sha256": "cbaf5002cfee0a1b36cf4c9a76c937d0a7450eb45b894ab15b512ab0adf68c92",
+   "entries": 14,
+   "differing_or_missing": [],
+   "boards": [
+    "eljcut-osc-stage-optical"
+   ],
+   "ok": true
+  },
+  "subs3 (D stage 3 K and P; run_sub_s3.sh)": {
+   "list": "scripts/stack/studies/sub_toggle_variant/stage3-tree.sha256",
+   "list_sha256": "5dcd8a1d657543c3528698e3f7a5303d976bd71e0518c75a1577a9f6587154ed",
+   "entries": 209,
+   "differing_or_missing": [],
+   "boards": [
+    "subs3-osc-control",
+    "subs3-osc-core",
+    "subs3base-osc-control",
+    "subs3base-osc-core",
+    "subs3refill-osc-control"
+   ],
+   "ok": true
+  },
+  "mount-agnd (mnta/mntb/mntr*/mntp; run_mount.sh)": {
+   "list": "scripts/stack/studies/fh12_mount_agnd/mount-agnd-boards.sha256",
+   "list_sha256": "48f89f5ee07ce73d0e404702ee180597b8e54c0b25df0ec940ca038f70234d39",
+   "entries": 584,
+   "differing_or_missing": [],
+   "boards": [
+    "mnta-osc-control",
+    "mnta-osc-core",
+    "mnta-osc-jack-left",
+    "mnta-osc-jack-right",
+    "mnta-osc-octave-1",
+    "mnta-osc-octave-3",
+    "mnta-osc-octave-5",
+    "mntb-osc-control",
+    "mntb-osc-core",
+    "mntb-osc-jack-left",
+    "mntb-osc-jack-right",
+    "mntb-osc-octave-1",
+    "mntb-osc-octave-3",
+    "mntb-osc-octave-5",
+    "mntp-osc-stage-optical",
+    "mntra-osc-control",
+    "mntra-osc-jack-left",
+    "mntra-osc-jack-right",
+    "mntra-osc-octave-1",
+    "mntra-osc-octave-3",
+    "mntra-osc-octave-5",
+    "mntrb-osc-control",
+    "mntrb-osc-jack-left",
+    "mntrb-osc-jack-right",
+    "mntrb-osc-octave-1",
+    "mntrb-osc-octave-3",
+    "mntrb-osc-octave-5"
+   ],
+   "ok": true
+  },
+  "fh12s3 durable (stage 3 boards; K, JL, JR, EL, O1, O3, O5)": {
+   "list": "/mnt/project-files/osc-fh12-variant/stage3/boards.sha256",
+   "list_sha256": "21db265f8a25cea07a27889ba97b3b2fe06c8acec7432a6f0882d853391762ee",
+   "entries": 175,
+   "differing_or_missing": [],
+   "boards": [
+    "fh12s3-osc-control",
+    "fh12s3-osc-core",
+    "fh12s3-osc-jack-left",
+    "fh12s3-osc-jack-right",
+    "fh12s3-osc-octave-1",
+    "fh12s3-osc-octave-3",
+    "fh12s3-osc-octave-5",
+    "fh12s3-osc-stage-optical"
+   ],
+   "ok": true
+  }
+ },
+ "socket_boards_in_cache": [
+  {
+   "board": ".circuit-cache/eljcut-osc-stage-optical/osc-stage-optical.kicad_pcb",
+   "sockets": 6,
+   "sha256": "5a88a5a1d678e01e88c093dfebc44387e5bcce4d8d69f0e633c0207b7f099cea",
+   "kicad_dru": false
+  },
+  {
+   "board": ".circuit-cache/eljs4-osc-stage-optical/osc-stage-optical.kicad_pcb",
+   "sockets": 6,
+   "sha256": "151f7c0d54ef41a710f8e6a30a44d3f1b600faa399e08d8a9a7f13037cb61856",
+   "kicad_dru": false
+  },
+  {
+   "board": ".circuit-cache/mntp-osc-stage-optical/osc-stage-optical.kicad_pcb",
+   "sockets": 6,
+   "sha256": "5a88a5a1d678e01e88c093dfebc44387e5bcce4d8d69f0e633c0207b7f099cea",
+   "kicad_dru": false
+  }
+ ],
+ "el_rules": {
+  "eljs4-osc-stage-optical": {
+   "kicad_dru_present": false,
+   "min_hole_clearance": 0.25,
+   "min_hole_to_hole": 0.25,
+   "min_clearance": 0.0
+  },
+  "eljcut-osc-stage-optical": {
+   "kicad_dru_present": false,
+   "min_hole_clearance": 0.25,
+   "min_hole_to_hole": 0.25,
+   "min_clearance": 0.0
+  },
+  "mntp-osc-stage-optical": {
+   "kicad_dru_present": false,
+   "min_hole_clearance": 0.25,
+   "min_hole_to_hole": 0.25,
+   "min_clearance": 0.0
+  }
+ },
+ "bundle": {
+  "dir": ".claude/skills/component-samtec-clt-104-02-l-d-be-k-tr",
+  "files": [
+   "SKILL.md",
+   "coverage.json",
+   "facts.json",
+   "interactions.json",
+   "manifest.json",
+   "pin-map.json",
+   "routing.json",
+   "sources.json"
+  ],
+  "deviation_record_file": "interactions.json",
+  "reason": "the contract requires interaction_id, record_ids, fact_ids, conditions and verdict and allows further keys; a new interaction on rec-clt-104-02-l-d-be-k-tr citing fact-clt-104-be-land-be carries the deviation without touching facts.json, sources.json or pin-map.json; routing.json holds only routing cases. manifest.json must list the new interaction ID (record/interaction parity)",
+  "interactions_now": [
+   "int-clt-104-be"
+  ]
+ },
+ "coupon": {
+  "tracked_clt_coupon_files": [],
+  "tracked_coupon_board_sources": [
+   "design/architecture-278/implementation/stage36/gh4-coupon-native/gh4-coupon.kicad_pcb",
+   "design/architecture-278/implementation/stage36/gh4-coupon-native/gh4-coupon.kicad_sch"
+  ],
+  "coupon_boards_with_clt_footprint": [],
+  "exists": false,
+  "note": "design/architecture-278/.../gh4-coupon-jlc-candidate is a JST GH coupon package, not the EL joint; scripts/stack/mechanics/stack_mechanics.py renders a coupon plan section from data, not a board"
+ },
+ "lock_sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+ "build_chain": [
+  "run_joint.sh (variant_joint.py): EL joint variant schematics .circuit-cache/eljv-<id>/ and netlists .circuit-cache/el-joint/run/netlists",
+  "run_s4.sh -> place_joint.py: sockets J60101..J60601 from the footprint library onto the stage 3 EL board (.circuit-cache/fh12s3-osc-stage-optical) -> .circuit-cache/eljs4-osc-stage-optical; TW stackers onto the stage 3 P board -> .circuit-cache/eljs4-osc-control (tabbed P); list stage4-tree.sha256 (writes tracked result-stage4.json)",
+  "run_cut.sh -> cut_reserve.py: .circuit-cache/eljs4-osc-stage-optical -> .circuit-cache/eljcut-osc-stage-optical; list ds301-cut-tree.sha256 (writes tracked result-ds301-cut.json)",
+  "run_sub.sh / run_sub_s3.sh: EL board not rebuilt (schematics only); P from eljs4-osc-control -> subs3-osc-control",
+  "run_mount.sh: .circuit-cache/eljcut-osc-stage-optical copied to .circuit-cache/mntp-osc-stage-optical beside the AGND EL schematic (parity only); list mount-agnd-boards.sha256"
+ ],
+ "unlike_the_brief": [
+  "No EL board copy has a .kicad_dru, and no variant rule step writes one for EL (fh12_variant/rules_s3.py writes the FH12 boards only; EL carries no FH12). The EL hole clearance is min_hole_clearance 0.25 in the .kicad_pro board rules. The scoped rule therefore needs a new rule step under scripts/stack/studies/clt_pad_trim/.",
+  "run_s4.sh and run_cut.sh rewrite tracked results (result-stage4.json, result-ds301-cut.json); a rebuild through them would change tracked files outside the expected set, so the rebuild drives their tracked oracle scripts (place_joint.py, cut_reserve.py) from a runner under clt_pad_trim/ into new cache copies."
+ ],
+ "ok": true
+}

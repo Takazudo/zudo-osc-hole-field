@@ -1,0 +1,1698 @@
+{
+ "test": "DS-308 stage 1 probe: scoped hole_clearance 0.20 for a CLT socket pad against its own NPTH",
+ "status": "unvalidated draft; scratch boards only",
+ "oracle": "KiCad 10.0.6 via scripts/kicad/run.sh (kicad-cli pcb drc --severity-all)",
+ "board_rules": "EL .kicad_pro copied from .circuit-cache/eljcut-osc-stage-optical (min_hole_clearance 0.25)",
+ "no_rule_positive_case": {
+  "items": 8,
+  "rule_min": [
+   0.25
+  ],
+  "actual": [
+   0.2
+  ]
+ },
+ "floor": "the 0.25 board-setup min_hole_clearance is not a floor for a custom hole_clearance rule: the positive case reports 8 items with no rule file and none with the rule",
+ "cases": {
+  "pos_020": {
+   "designed": {
+    "case": "pos_020",
+    "note": {},
+    "gaps_under_0_30": [
+     {
+      "pad": "J60101.1",
+      "pad_uuid": "6fdd4bc3-73c2-4a31-addc-bb0c837defe8",
+      "hole_ref": "J60101",
+      "hole_uuid": "c0ac09ab-4a7e-4f7f-81d1-92d56c743f30",
+      "hole_at": [
+       47.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.2",
+      "pad_uuid": "57592f4b-2b7e-4b17-ae47-8be6692aeec8",
+      "hole_ref": "J60101",
+      "hole_uuid": "774e1379-684e-40c9-9272-63cfb85099bb",
+      "hole_at": [
+       47.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.3",
+      "pad_uuid": "7f377b2c-34a8-4750-b8e6-cfd7a59c8eb3",
+      "hole_ref": "J60101",
+      "hole_uuid": "b983dcaa-2886-437f-a69b-67fbbdf7612f",
+      "hole_at": [
+       49.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.4",
+      "pad_uuid": "4d0b3989-b916-461d-ae8a-fdabb5de1164",
+      "hole_ref": "J60101",
+      "hole_uuid": "d0636e44-d5b4-4d74-8530-21bc9592bff7",
+      "hole_at": [
+       49.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.5",
+      "pad_uuid": "df444be3-893c-4d29-b1d1-0f51bd21139b",
+      "hole_ref": "J60101",
+      "hole_uuid": "0d20edb0-862b-42e2-94aa-c31293cf91e6",
+      "hole_at": [
+       51.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.6",
+      "pad_uuid": "601b73a5-dc02-4a0e-8d0d-22f786802b98",
+      "hole_ref": "J60101",
+      "hole_uuid": "5a85cd47-5c79-4a23-870b-ddbe91a0dd2d",
+      "hole_at": [
+       51.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.7",
+      "pad_uuid": "ea5283c7-2fc5-4e65-a3fd-c129283f3024",
+      "hole_ref": "J60101",
+      "hole_uuid": "08efffc9-5e86-47a2-92d4-1fb0300bc75e",
+      "hole_at": [
+       53.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.8",
+      "pad_uuid": "e3bb77d2-a633-42ab-9572-97ab9829921e",
+      "hole_ref": "J60101",
+      "hole_uuid": "714c6e0b-5625-4582-bf64-36cf825fb8df",
+      "hole_at": [
+       53.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     }
+    ]
+   },
+   "board_sha256": "8676cf56e908f487b4f11a0600d7ad7282f1fb7bb227eed6223d897de87ceb2e",
+   "c0": {
+    "condition": "",
+    "hole_clearance": [
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 7 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "ea5283c7-2fc5-4e65-a3fd-c129283f3024",
+       "08efffc9-5e86-47a2-92d4-1fb0300bc75e"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 8 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "e3bb77d2-a633-42ab-9572-97ab9829921e",
+       "714c6e0b-5625-4582-bf64-36cf825fb8df"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 5 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "df444be3-893c-4d29-b1d1-0f51bd21139b",
+       "0d20edb0-862b-42e2-94aa-c31293cf91e6"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 6 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "601b73a5-dc02-4a0e-8d0d-22f786802b98",
+       "5a85cd47-5c79-4a23-870b-ddbe91a0dd2d"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 3 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "7f377b2c-34a8-4750-b8e6-cfd7a59c8eb3",
+       "b983dcaa-2886-437f-a69b-67fbbdf7612f"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 4 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "4d0b3989-b916-461d-ae8a-fdabb5de1164",
+       "d0636e44-d5b4-4d74-8530-21bc9592bff7"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 1 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "6fdd4bc3-73c2-4a31-addc-bb0c837defe8",
+       "c0ac09ab-4a7e-4f7f-81d1-92d56c743f30"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 2 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "57592f4b-2b7e-4b17-ae47-8be6692aeec8",
+       "774e1379-684e-40c9-9272-63cfb85099bb"
+      ]
+     }
+    ],
+    "violation_types": {
+     "hole_clearance": 8,
+     "lib_footprint_issues": 1
+    },
+    "other_types_equal_no_rule": true,
+    "kicad_dru_sha256": null
+   },
+   "c1": {
+    "condition": "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && A.memberOfFootprint('J60?01')",
+    "hole_clearance": [],
+    "violation_types": {
+     "lib_footprint_issues": 1
+    },
+    "other_types_equal_no_rule": true,
+    "kicad_dru_sha256": "fce3afaee9c8323999a48822014262eab351775ecdce302f36fae2feaba030ae",
+    "pass": true
+   },
+   "c2": {
+    "condition": "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == B.Reference && A.memberOfFootprint('J60?01')",
+    "hole_clearance": [],
+    "violation_types": {
+     "lib_footprint_issues": 1
+    },
+    "other_types_equal_no_rule": true,
+    "kicad_dru_sha256": "879270baa9abe18c6fda32594b98c03835031a960f294744d81b4cfab9908f3f",
+    "pass": true
+   }
+  },
+  "neg_pad_019": {
+   "designed": {
+    "case": "neg_pad_019",
+    "note": {},
+    "gaps_under_0_30": [
+     {
+      "pad": "J60101.1",
+      "pad_uuid": "9b990d3f-2c1c-4286-9f01-3daa26fd2d35",
+      "hole_ref": "J60101",
+      "hole_uuid": "0c7f9077-71fb-4aae-83af-c307b2c8aa06",
+      "hole_at": [
+       47.0,
+       51.0
+      ],
+      "gap": 0.19,
+      "own": true
+     },
+     {
+      "pad": "J60101.2",
+      "pad_uuid": "5deb5364-eb2e-4a21-9a15-7368d1c16327",
+      "hole_ref": "J60101",
+      "hole_uuid": "c8b353dc-2e7a-4b0f-ae8e-54fc6f5ca390",
+      "hole_at": [
+       47.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.3",
+      "pad_uuid": "5aedfbe9-81e3-4344-aab7-d8d86a3e6f69",
+      "hole_ref": "J60101",
+      "hole_uuid": "6c96346c-7bc3-4100-8b22-c8f7e57552ac",
+      "hole_at": [
+       49.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.4",
+      "pad_uuid": "93582fa5-d1f4-460d-9dbc-b89429253501",
+      "hole_ref": "J60101",
+      "hole_uuid": "cae612b9-64f8-4178-9215-749c4ff5c6f7",
+      "hole_at": [
+       49.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.5",
+      "pad_uuid": "9ad31996-814e-4fa2-a191-ec42d6ae4e70",
+      "hole_ref": "J60101",
+      "hole_uuid": "00043e21-48d5-4063-8c1d-b96b6169ea60",
+      "hole_at": [
+       51.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.6",
+      "pad_uuid": "f4ea39a3-ca27-4973-ae3f-ccaa7b3442f8",
+      "hole_ref": "J60101",
+      "hole_uuid": "e3e4840a-25af-4874-b512-80b4963ecb05",
+      "hole_at": [
+       51.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.7",
+      "pad_uuid": "223506b9-c5b4-40f3-a0f3-c19a13f85ac6",
+      "hole_ref": "J60101",
+      "hole_uuid": "79633fa8-bcf6-42c6-96d0-e061045ac2c1",
+      "hole_at": [
+       53.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.8",
+      "pad_uuid": "e9a83f28-4326-4520-bc3d-bc043e850c93",
+      "hole_ref": "J60101",
+      "hole_uuid": "8065efe6-38ba-404b-92b8-208fa1b007de",
+      "hole_at": [
+       53.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     }
+    ]
+   },
+   "board_sha256": "003f2298dd9e881a12d62ad29cd409bc05780e1d3f5e4bee47f8907d0554a8fc",
+   "c0": {
+    "condition": "",
+    "hole_clearance": [
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 7 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "223506b9-c5b4-40f3-a0f3-c19a13f85ac6",
+       "79633fa8-bcf6-42c6-96d0-e061045ac2c1"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 8 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "e9a83f28-4326-4520-bc3d-bc043e850c93",
+       "8065efe6-38ba-404b-92b8-208fa1b007de"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 5 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "9ad31996-814e-4fa2-a191-ec42d6ae4e70",
+       "00043e21-48d5-4063-8c1d-b96b6169ea60"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 6 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "f4ea39a3-ca27-4973-ae3f-ccaa7b3442f8",
+       "e3e4840a-25af-4874-b512-80b4963ecb05"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 3 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "5aedfbe9-81e3-4344-aab7-d8d86a3e6f69",
+       "6c96346c-7bc3-4100-8b22-c8f7e57552ac"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 4 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "93582fa5-d1f4-460d-9dbc-b89429253501",
+       "cae612b9-64f8-4178-9215-749c4ff5c6f7"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1900 mm)",
+      "rule_min": 0.25,
+      "actual": 0.19,
+      "items": [
+       "Pad 1 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "9b990d3f-2c1c-4286-9f01-3daa26fd2d35",
+       "0c7f9077-71fb-4aae-83af-c307b2c8aa06"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 2 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "5deb5364-eb2e-4a21-9a15-7368d1c16327",
+       "c8b353dc-2e7a-4b0f-ae8e-54fc6f5ca390"
+      ]
+     }
+    ],
+    "violation_types": {
+     "hole_clearance": 8,
+     "lib_footprint_issues": 1
+    },
+    "other_types_equal_no_rule": true,
+    "kicad_dru_sha256": null
+   },
+   "c1": {
+    "condition": "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && A.memberOfFootprint('J60?01')",
+    "hole_clearance": [
+     {
+      "description": "Hole clearance violation (rule 'clt socket pad to own npth' clearance 0.2000 mm; actual 0.1900 mm)",
+      "rule_min": 0.2,
+      "actual": 0.19,
+      "items": [
+       "Pad 1 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "9b990d3f-2c1c-4286-9f01-3daa26fd2d35",
+       "0c7f9077-71fb-4aae-83af-c307b2c8aa06"
+      ]
+     }
+    ],
+    "violation_types": {
+     "hole_clearance": 1,
+     "lib_footprint_issues": 1
+    },
+    "other_types_equal_no_rule": true,
+    "kicad_dru_sha256": "fce3afaee9c8323999a48822014262eab351775ecdce302f36fae2feaba030ae",
+    "pass": true
+   },
+   "c2": {
+    "condition": "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == B.Reference && A.memberOfFootprint('J60?01')",
+    "hole_clearance": [
+     {
+      "description": "Hole clearance violation (rule 'clt socket pad to own npth' clearance 0.2000 mm; actual 0.1900 mm)",
+      "rule_min": 0.2,
+      "actual": 0.19,
+      "items": [
+       "Pad 1 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "9b990d3f-2c1c-4286-9f01-3daa26fd2d35",
+       "0c7f9077-71fb-4aae-83af-c307b2c8aa06"
+      ]
+     }
+    ],
+    "violation_types": {
+     "hole_clearance": 1,
+     "lib_footprint_issues": 1
+    },
+    "other_types_equal_no_rule": true,
+    "kicad_dru_sha256": "879270baa9abe18c6fda32594b98c03835031a960f294744d81b4cfab9908f3f",
+    "pass": true
+   }
+  },
+  "neg_track_022": {
+   "designed": {
+    "case": "neg_track_022",
+    "note": {
+     "track": {
+      "x": 53.75,
+      "width": 0.2,
+      "to_npth_at": [
+       53.0,
+       51.0
+      ]
+     }
+    },
+    "gaps_under_0_30": [
+     {
+      "pad": "J60101.1",
+      "pad_uuid": "bee15c67-e753-4da5-9179-f46ec8c356de",
+      "hole_ref": "J60101",
+      "hole_uuid": "fa960264-ccb4-479f-a2fc-af2b5bd6273d",
+      "hole_at": [
+       47.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.2",
+      "pad_uuid": "2ab86e66-cbe7-42f1-8dff-1505486f6c07",
+      "hole_ref": "J60101",
+      "hole_uuid": "ba84bb8b-e494-408b-99cb-7db9f01b51f9",
+      "hole_at": [
+       47.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.3",
+      "pad_uuid": "269bc7d4-9d2a-4342-a3d0-468043323385",
+      "hole_ref": "J60101",
+      "hole_uuid": "1f800025-2165-4e42-8339-7e33c336638d",
+      "hole_at": [
+       49.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.4",
+      "pad_uuid": "fa4e8296-1a01-458a-b187-619cc528719f",
+      "hole_ref": "J60101",
+      "hole_uuid": "1a68d463-7c9a-4a56-bb2a-00859bc8042e",
+      "hole_at": [
+       49.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.5",
+      "pad_uuid": "548e73c5-c3bd-480c-8ce1-604b0c3f432e",
+      "hole_ref": "J60101",
+      "hole_uuid": "b981c979-1e29-48b1-861f-cc5e7eb1b0ba",
+      "hole_at": [
+       51.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.6",
+      "pad_uuid": "60514672-ea17-4818-989e-f2d7bfed03a9",
+      "hole_ref": "J60101",
+      "hole_uuid": "5e08f4ac-dfca-40ff-9348-99eec4870f6c",
+      "hole_at": [
+       51.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.7",
+      "pad_uuid": "ed694e73-eb97-43c9-80df-2068679bd9ab",
+      "hole_ref": "J60101",
+      "hole_uuid": "1e28ad54-8a88-4f1c-a709-81bdee9dc6be",
+      "hole_at": [
+       53.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.8",
+      "pad_uuid": "403fbdb1-426a-407c-a445-b535ff817ed2",
+      "hole_ref": "J60101",
+      "hole_uuid": "079ab6b1-7a8b-4c90-902b-86b55e8c4f5f",
+      "hole_at": [
+       53.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     }
+    ]
+   },
+   "board_sha256": "9567189624a677481d8c3f40c6fc31a0c293e8aec539425198cf4d1cff13b5bb",
+   "c0": {
+    "condition": "",
+    "hole_clearance": [
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2200 mm)",
+      "rule_min": 0.25,
+      "actual": 0.22,
+      "items": [
+       "Track [PROBE_TRACK] on B.Cu, length 0.6000 mm",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "0f540abb-8df3-4a17-804c-f487f8b52363",
+       "1e28ad54-8a88-4f1c-a709-81bdee9dc6be"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 7 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "ed694e73-eb97-43c9-80df-2068679bd9ab",
+       "1e28ad54-8a88-4f1c-a709-81bdee9dc6be"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 8 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "403fbdb1-426a-407c-a445-b535ff817ed2",
+       "079ab6b1-7a8b-4c90-902b-86b55e8c4f5f"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 5 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "548e73c5-c3bd-480c-8ce1-604b0c3f432e",
+       "b981c979-1e29-48b1-861f-cc5e7eb1b0ba"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 6 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "60514672-ea17-4818-989e-f2d7bfed03a9",
+       "5e08f4ac-dfca-40ff-9348-99eec4870f6c"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 3 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "269bc7d4-9d2a-4342-a3d0-468043323385",
+       "1f800025-2165-4e42-8339-7e33c336638d"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 4 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "fa4e8296-1a01-458a-b187-619cc528719f",
+       "1a68d463-7c9a-4a56-bb2a-00859bc8042e"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 1 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "bee15c67-e753-4da5-9179-f46ec8c356de",
+       "fa960264-ccb4-479f-a2fc-af2b5bd6273d"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 2 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "2ab86e66-cbe7-42f1-8dff-1505486f6c07",
+       "ba84bb8b-e494-408b-99cb-7db9f01b51f9"
+      ]
+     }
+    ],
+    "violation_types": {
+     "hole_clearance": 9,
+     "track_dangling": 1,
+     "lib_footprint_issues": 1
+    },
+    "other_types_equal_no_rule": true,
+    "kicad_dru_sha256": null
+   },
+   "c1": {
+    "condition": "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && A.memberOfFootprint('J60?01')",
+    "hole_clearance": [
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2200 mm)",
+      "rule_min": 0.25,
+      "actual": 0.22,
+      "items": [
+       "Track [PROBE_TRACK] on B.Cu, length 0.6000 mm",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "0f540abb-8df3-4a17-804c-f487f8b52363",
+       "1e28ad54-8a88-4f1c-a709-81bdee9dc6be"
+      ]
+     }
+    ],
+    "violation_types": {
+     "hole_clearance": 1,
+     "track_dangling": 1,
+     "lib_footprint_issues": 1
+    },
+    "other_types_equal_no_rule": true,
+    "kicad_dru_sha256": "fce3afaee9c8323999a48822014262eab351775ecdce302f36fae2feaba030ae",
+    "pass": true
+   },
+   "c2": {
+    "condition": "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == B.Reference && A.memberOfFootprint('J60?01')",
+    "hole_clearance": [
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2200 mm)",
+      "rule_min": 0.25,
+      "actual": 0.22,
+      "items": [
+       "Track [PROBE_TRACK] on B.Cu, length 0.6000 mm",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "0f540abb-8df3-4a17-804c-f487f8b52363",
+       "1e28ad54-8a88-4f1c-a709-81bdee9dc6be"
+      ]
+     }
+    ],
+    "violation_types": {
+     "hole_clearance": 1,
+     "track_dangling": 1,
+     "lib_footprint_issues": 1
+    },
+    "other_types_equal_no_rule": true,
+    "kicad_dru_sha256": "879270baa9abe18c6fda32594b98c03835031a960f294744d81b4cfab9908f3f",
+    "pass": true
+   }
+  },
+  "neg_other_022": {
+   "designed": {
+    "case": "neg_other_022",
+    "note": {
+     "R1_pad_centre": [
+      53.85,
+      51.0
+     ]
+    },
+    "gaps_under_0_30": [
+     {
+      "pad": "R1.1",
+      "pad_uuid": "fe206496-6ea4-4b8b-b3f7-0cb3210a980e",
+      "hole_ref": "J60101",
+      "hole_uuid": "2e51815f-c066-4d9d-b0a9-41a3aa8ddec9",
+      "hole_at": [
+       53.0,
+       51.0
+      ],
+      "gap": 0.22,
+      "own": false
+     },
+     {
+      "pad": "J60101.1",
+      "pad_uuid": "1d4c4957-e4bb-4089-9917-182939c5b7cc",
+      "hole_ref": "J60101",
+      "hole_uuid": "0d2ae25b-ab58-4166-9a0a-62dbb491f061",
+      "hole_at": [
+       47.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.2",
+      "pad_uuid": "fafdf179-bf7d-4cb4-9574-9bd4053d19e9",
+      "hole_ref": "J60101",
+      "hole_uuid": "65e722f2-20c9-4dad-aa52-fdf57e330ade",
+      "hole_at": [
+       47.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.3",
+      "pad_uuid": "af185f40-0c41-4b36-a351-ab3c6b7f286c",
+      "hole_ref": "J60101",
+      "hole_uuid": "c7c850ae-ad1a-4c95-a531-e76c7f52cccb",
+      "hole_at": [
+       49.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.4",
+      "pad_uuid": "9329c2ab-96f0-495a-ac6a-58975b42d1a9",
+      "hole_ref": "J60101",
+      "hole_uuid": "1813e4eb-1476-4a66-a495-39bd0b685079",
+      "hole_at": [
+       49.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.5",
+      "pad_uuid": "be6e5750-9909-4edd-8c0d-3d2b0124bce2",
+      "hole_ref": "J60101",
+      "hole_uuid": "3b7ae958-eb36-423c-b413-336fe65eec44",
+      "hole_at": [
+       51.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.6",
+      "pad_uuid": "41f36044-3f26-4d6b-939f-c0c6f3336b4a",
+      "hole_ref": "J60101",
+      "hole_uuid": "b785208d-a00b-4bf3-964d-0b70ff5f7194",
+      "hole_at": [
+       51.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.7",
+      "pad_uuid": "72841866-5b91-4470-a051-afcd3dbfdeb0",
+      "hole_ref": "J60101",
+      "hole_uuid": "2e51815f-c066-4d9d-b0a9-41a3aa8ddec9",
+      "hole_at": [
+       53.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.8",
+      "pad_uuid": "5d9d649c-20c4-4e9d-a7e0-a4dc24e6f6f5",
+      "hole_ref": "J60101",
+      "hole_uuid": "b5a6fa61-4d07-4e32-b9fc-7a641df1ae57",
+      "hole_at": [
+       53.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     }
+    ]
+   },
+   "board_sha256": "ce197f357f66e8389511686dbebfe2af2db61386cd7da0cc4f9edf4bbcb93351",
+   "c0": {
+    "condition": "",
+    "hole_clearance": [
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 7 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "72841866-5b91-4470-a051-afcd3dbfdeb0",
+       "2e51815f-c066-4d9d-b0a9-41a3aa8ddec9"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2200 mm)",
+      "rule_min": 0.25,
+      "actual": 0.22,
+      "items": [
+       "Pad 1 [<no net>] of R1 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "fe206496-6ea4-4b8b-b3f7-0cb3210a980e",
+       "2e51815f-c066-4d9d-b0a9-41a3aa8ddec9"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 8 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "5d9d649c-20c4-4e9d-a7e0-a4dc24e6f6f5",
+       "b5a6fa61-4d07-4e32-b9fc-7a641df1ae57"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 5 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "be6e5750-9909-4edd-8c0d-3d2b0124bce2",
+       "3b7ae958-eb36-423c-b413-336fe65eec44"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 6 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "41f36044-3f26-4d6b-939f-c0c6f3336b4a",
+       "b785208d-a00b-4bf3-964d-0b70ff5f7194"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 3 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "af185f40-0c41-4b36-a351-ab3c6b7f286c",
+       "c7c850ae-ad1a-4c95-a531-e76c7f52cccb"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 4 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "9329c2ab-96f0-495a-ac6a-58975b42d1a9",
+       "1813e4eb-1476-4a66-a495-39bd0b685079"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 1 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "1d4c4957-e4bb-4089-9917-182939c5b7cc",
+       "0d2ae25b-ab58-4166-9a0a-62dbb491f061"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 2 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "fafdf179-bf7d-4cb4-9574-9bd4053d19e9",
+       "65e722f2-20c9-4dad-aa52-fdf57e330ade"
+      ]
+     }
+    ],
+    "violation_types": {
+     "hole_clearance": 9,
+     "lib_footprint_issues": 2,
+     "silk_over_copper": 3
+    },
+    "other_types_equal_no_rule": true,
+    "kicad_dru_sha256": null
+   },
+   "c1": {
+    "condition": "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && A.memberOfFootprint('J60?01')",
+    "hole_clearance": [
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2200 mm)",
+      "rule_min": 0.25,
+      "actual": 0.22,
+      "items": [
+       "Pad 1 [<no net>] of R1 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "fe206496-6ea4-4b8b-b3f7-0cb3210a980e",
+       "2e51815f-c066-4d9d-b0a9-41a3aa8ddec9"
+      ]
+     }
+    ],
+    "violation_types": {
+     "hole_clearance": 1,
+     "lib_footprint_issues": 2,
+     "silk_over_copper": 3
+    },
+    "other_types_equal_no_rule": true,
+    "kicad_dru_sha256": "fce3afaee9c8323999a48822014262eab351775ecdce302f36fae2feaba030ae",
+    "pass": true
+   },
+   "c2": {
+    "condition": "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == B.Reference && A.memberOfFootprint('J60?01')",
+    "hole_clearance": [
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2200 mm)",
+      "rule_min": 0.25,
+      "actual": 0.22,
+      "items": [
+       "Pad 1 [<no net>] of R1 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "fe206496-6ea4-4b8b-b3f7-0cb3210a980e",
+       "2e51815f-c066-4d9d-b0a9-41a3aa8ddec9"
+      ]
+     }
+    ],
+    "violation_types": {
+     "hole_clearance": 1,
+     "lib_footprint_issues": 2,
+     "silk_over_copper": 3
+    },
+    "other_types_equal_no_rule": true,
+    "kicad_dru_sha256": "879270baa9abe18c6fda32594b98c03835031a960f294744d81b4cfab9908f3f",
+    "pass": true
+   }
+  },
+  "neg_cross_022": {
+   "designed": {
+    "case": "neg_cross_022",
+    "note": {
+     "J60201": {
+      "rotation_extra": 0,
+      "at": [
+       42.905,
+       51.561
+      ],
+      "side_of_pad_1": "left of pad 1, offset 0.2 of the edge"
+     }
+    },
+    "gaps_under_0_30": [
+     {
+      "pad": "J60201.1",
+      "pad_uuid": "b20304dc-5a86-4823-b7c0-e73c0eb0852a",
+      "hole_ref": "J60201",
+      "hole_uuid": "6edd0fa9-17e2-41c6-8a01-fbc37ad9ba7b",
+      "hole_at": [
+       39.905,
+       52.561
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60201.2",
+      "pad_uuid": "e521eaa0-1d9b-4246-8bbd-c930df5ecdb3",
+      "hole_ref": "J60201",
+      "hole_uuid": "390fcd7c-9440-4e58-9e25-495321d9e5c0",
+      "hole_at": [
+       39.905,
+       50.561
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60201.3",
+      "pad_uuid": "c52aa05e-ce61-4720-8924-b07e959efb1d",
+      "hole_ref": "J60201",
+      "hole_uuid": "db03e41f-df0d-4031-814a-b4c707d0914c",
+      "hole_at": [
+       41.905,
+       52.561
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60201.4",
+      "pad_uuid": "ef7c6794-47f3-4161-bf08-046c1c8e5af6",
+      "hole_ref": "J60201",
+      "hole_uuid": "0de97937-1743-413a-af35-73534272bcf8",
+      "hole_at": [
+       41.905,
+       50.561
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60201.5",
+      "pad_uuid": "af76d776-2e73-43f7-8e35-776f59c61063",
+      "hole_ref": "J60201",
+      "hole_uuid": "cab01038-a755-4a37-9833-41683d752fe8",
+      "hole_at": [
+       43.905,
+       52.561
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60201.6",
+      "pad_uuid": "43ef44bf-8365-4490-8464-a944ac51c40f",
+      "hole_ref": "J60201",
+      "hole_uuid": "6b77cdbd-04a3-42e1-81ad-419c14a31cf6",
+      "hole_at": [
+       43.905,
+       50.561
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60201.7",
+      "pad_uuid": "49eed296-cfe3-440a-b395-c013f88e9f2f",
+      "hole_ref": "J60201",
+      "hole_uuid": "f2a81b68-9bdc-434a-a376-ecf12ad2a846",
+      "hole_at": [
+       45.905,
+       52.561
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60201.8",
+      "pad_uuid": "35d3ea9b-c967-4cc3-a04f-ac5fd73fdfcc",
+      "hole_ref": "J60201",
+      "hole_uuid": "1f122425-5b32-4c78-bb74-74dde3d68086",
+      "hole_at": [
+       45.905,
+       50.561
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60201.8",
+      "pad_uuid": "35d3ea9b-c967-4cc3-a04f-ac5fd73fdfcc",
+      "hole_ref": "J60101",
+      "hole_uuid": "274ce589-5415-44a7-b5ac-8ecb91af8cab",
+      "hole_at": [
+       47.0,
+       49.0
+      ],
+      "gap": 0.22,
+      "own": false
+     },
+     {
+      "pad": "J60101.1",
+      "pad_uuid": "60c34fda-346f-4e7f-8961-5e0c99c3e650",
+      "hole_ref": "J60201",
+      "hole_uuid": "f2a81b68-9bdc-434a-a376-ecf12ad2a846",
+      "hole_at": [
+       45.905,
+       52.561
+      ],
+      "gap": 0.22,
+      "own": false
+     },
+     {
+      "pad": "J60101.1",
+      "pad_uuid": "60c34fda-346f-4e7f-8961-5e0c99c3e650",
+      "hole_ref": "J60101",
+      "hole_uuid": "55f36ef4-6347-487a-9aed-e7f371e6647c",
+      "hole_at": [
+       47.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.2",
+      "pad_uuid": "9ab5db58-8bb4-447f-a3ef-09e219b65f57",
+      "hole_ref": "J60101",
+      "hole_uuid": "274ce589-5415-44a7-b5ac-8ecb91af8cab",
+      "hole_at": [
+       47.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.3",
+      "pad_uuid": "419bf801-a6da-437a-be6a-4303d559158a",
+      "hole_ref": "J60101",
+      "hole_uuid": "9da0e8f0-db01-4ea3-84fd-afa6502d7f8a",
+      "hole_at": [
+       49.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.4",
+      "pad_uuid": "e90d816f-f00a-4bec-8595-a0a8297567ff",
+      "hole_ref": "J60101",
+      "hole_uuid": "68bd898b-6c0c-466c-8666-7b7dc5553687",
+      "hole_at": [
+       49.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.5",
+      "pad_uuid": "9be14d62-21bc-4839-ac60-1a7502ad7c3c",
+      "hole_ref": "J60101",
+      "hole_uuid": "92696e5b-162a-47b3-973b-ad93582fe5f3",
+      "hole_at": [
+       51.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.6",
+      "pad_uuid": "ae6d7a76-3596-4f6e-849e-befb842adc7a",
+      "hole_ref": "J60101",
+      "hole_uuid": "218d6e82-d604-4636-aab5-6cea0fa3a814",
+      "hole_at": [
+       51.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.7",
+      "pad_uuid": "7ad97104-2533-4110-bf80-97d6111e8376",
+      "hole_ref": "J60101",
+      "hole_uuid": "f28300b3-0b4b-4eca-8c3a-3f0e98348f89",
+      "hole_at": [
+       53.0,
+       51.0
+      ],
+      "gap": 0.2,
+      "own": true
+     },
+     {
+      "pad": "J60101.8",
+      "pad_uuid": "30e82ca6-12a5-4459-a214-1136043e7c5f",
+      "hole_ref": "J60101",
+      "hole_uuid": "7d199524-2f02-48f5-b972-bfc6e4d5ae7f",
+      "hole_at": [
+       53.0,
+       49.0
+      ],
+      "gap": 0.2,
+      "own": true
+     }
+    ]
+   },
+   "board_sha256": "8cf1d7e79e161014e0bf173146d0e63827741f1f15c22a419288775d738ab7de",
+   "c0": {
+    "condition": "",
+    "hole_clearance": [
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 7 [<no net>] of J60201 on B.Cu",
+       "NPTH pad of J60201"
+      ],
+      "uuids": [
+       "49eed296-cfe3-440a-b395-c013f88e9f2f",
+       "f2a81b68-9bdc-434a-a376-ecf12ad2a846"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 7 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "7ad97104-2533-4110-bf80-97d6111e8376",
+       "f28300b3-0b4b-4eca-8c3a-3f0e98348f89"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2200 mm)",
+      "rule_min": 0.25,
+      "actual": 0.22,
+      "items": [
+       "Pad 1 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60201"
+      ],
+      "uuids": [
+       "60c34fda-346f-4e7f-8961-5e0c99c3e650",
+       "f2a81b68-9bdc-434a-a376-ecf12ad2a846"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 8 [<no net>] of J60201 on B.Cu",
+       "NPTH pad of J60201"
+      ],
+      "uuids": [
+       "35d3ea9b-c967-4cc3-a04f-ac5fd73fdfcc",
+       "1f122425-5b32-4c78-bb74-74dde3d68086"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 8 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "30e82ca6-12a5-4459-a214-1136043e7c5f",
+       "7d199524-2f02-48f5-b972-bfc6e4d5ae7f"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 5 [<no net>] of J60201 on B.Cu",
+       "NPTH pad of J60201"
+      ],
+      "uuids": [
+       "af76d776-2e73-43f7-8e35-776f59c61063",
+       "cab01038-a755-4a37-9833-41683d752fe8"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 5 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "9be14d62-21bc-4839-ac60-1a7502ad7c3c",
+       "92696e5b-162a-47b3-973b-ad93582fe5f3"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 6 [<no net>] of J60201 on B.Cu",
+       "NPTH pad of J60201"
+      ],
+      "uuids": [
+       "43ef44bf-8365-4490-8464-a944ac51c40f",
+       "6b77cdbd-04a3-42e1-81ad-419c14a31cf6"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 6 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "ae6d7a76-3596-4f6e-849e-befb842adc7a",
+       "218d6e82-d604-4636-aab5-6cea0fa3a814"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 3 [<no net>] of J60201 on B.Cu",
+       "NPTH pad of J60201"
+      ],
+      "uuids": [
+       "c52aa05e-ce61-4720-8924-b07e959efb1d",
+       "db03e41f-df0d-4031-814a-b4c707d0914c"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 4 [<no net>] of J60201 on B.Cu",
+       "NPTH pad of J60201"
+      ],
+      "uuids": [
+       "ef7c6794-47f3-4161-bf08-046c1c8e5af6",
+       "0de97937-1743-413a-af35-73534272bcf8"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 3 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "419bf801-a6da-437a-be6a-4303d559158a",
+       "9da0e8f0-db01-4ea3-84fd-afa6502d7f8a"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 1 [<no net>] of J60201 on B.Cu",
+       "NPTH pad of J60201"
+      ],
+      "uuids": [
+       "b20304dc-5a86-4823-b7c0-e73c0eb0852a",
+       "6edd0fa9-17e2-41c6-8a01-fbc37ad9ba7b"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 2 [<no net>] of J60201 on B.Cu",
+       "NPTH pad of J60201"
+      ],
+      "uuids": [
+       "e521eaa0-1d9b-4246-8bbd-c930df5ecdb3",
+       "390fcd7c-9440-4e58-9e25-495321d9e5c0"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 4 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "e90d816f-f00a-4bec-8595-a0a8297567ff",
+       "68bd898b-6c0c-466c-8666-7b7dc5553687"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 1 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "60c34fda-346f-4e7f-8961-5e0c99c3e650",
+       "55f36ef4-6347-487a-9aed-e7f371e6647c"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2000 mm)",
+      "rule_min": 0.25,
+      "actual": 0.2,
+      "items": [
+       "Pad 2 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "9ab5db58-8bb4-447f-a3ef-09e219b65f57",
+       "274ce589-5415-44a7-b5ac-8ecb91af8cab"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2200 mm)",
+      "rule_min": 0.25,
+      "actual": 0.22,
+      "items": [
+       "Pad 8 [<no net>] of J60201 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "35d3ea9b-c967-4cc3-a04f-ac5fd73fdfcc",
+       "274ce589-5415-44a7-b5ac-8ecb91af8cab"
+      ]
+     }
+    ],
+    "violation_types": {
+     "hole_clearance": 18,
+     "courtyards_overlap": 1,
+     "npth_inside_courtyard": 4,
+     "lib_footprint_issues": 2
+    },
+    "other_types_equal_no_rule": true,
+    "kicad_dru_sha256": null
+   },
+   "c1": {
+    "condition": "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && A.memberOfFootprint('J60?01')",
+    "hole_clearance": [
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2200 mm)",
+      "rule_min": 0.25,
+      "actual": 0.22,
+      "items": [
+       "Pad 1 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60201"
+      ],
+      "uuids": [
+       "60c34fda-346f-4e7f-8961-5e0c99c3e650",
+       "f2a81b68-9bdc-434a-a376-ecf12ad2a846"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2200 mm)",
+      "rule_min": 0.25,
+      "actual": 0.22,
+      "items": [
+       "Pad 8 [<no net>] of J60201 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "35d3ea9b-c967-4cc3-a04f-ac5fd73fdfcc",
+       "274ce589-5415-44a7-b5ac-8ecb91af8cab"
+      ]
+     }
+    ],
+    "violation_types": {
+     "hole_clearance": 2,
+     "courtyards_overlap": 1,
+     "npth_inside_courtyard": 4,
+     "lib_footprint_issues": 2
+    },
+    "other_types_equal_no_rule": true,
+    "kicad_dru_sha256": "fce3afaee9c8323999a48822014262eab351775ecdce302f36fae2feaba030ae",
+    "pass": true
+   },
+   "c2": {
+    "condition": "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == B.Reference && A.memberOfFootprint('J60?01')",
+    "hole_clearance": [
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2200 mm)",
+      "rule_min": 0.25,
+      "actual": 0.22,
+      "items": [
+       "Pad 1 [<no net>] of J60101 on B.Cu",
+       "NPTH pad of J60201"
+      ],
+      "uuids": [
+       "60c34fda-346f-4e7f-8961-5e0c99c3e650",
+       "f2a81b68-9bdc-434a-a376-ecf12ad2a846"
+      ]
+     },
+     {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2200 mm)",
+      "rule_min": 0.25,
+      "actual": 0.22,
+      "items": [
+       "Pad 8 [<no net>] of J60201 on B.Cu",
+       "NPTH pad of J60101"
+      ],
+      "uuids": [
+       "35d3ea9b-c967-4cc3-a04f-ac5fd73fdfcc",
+       "274ce589-5415-44a7-b5ac-8ecb91af8cab"
+      ]
+     }
+    ],
+    "violation_types": {
+     "hole_clearance": 2,
+     "courtyards_overlap": 1,
+     "npth_inside_courtyard": 4,
+     "lib_footprint_issues": 2
+    },
+    "other_types_equal_no_rule": true,
+    "kicad_dru_sha256": "879270baa9abe18c6fda32594b98c03835031a960f294744d81b4cfab9908f3f",
+    "pass": true
+   }
+  }
+ },
+ "conditions_passing_all": [
+  "c1",
+  "c2"
+ ],
+ "chosen": "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && A.memberOfFootprint('J60?01')",
+ "notes": [
+  "A no-net track is not checked against a no-net NPTH by KiCad 10.0.6 (a scratch run showed no item at 0.10 without a net and an item with one), so the probe track carries the net PROBE_TRACK, as every EL track has a net.",
+  "neg_cross_022: by the land symmetry the placement gives two cross pairs at 0.22 (J60101 pad to J60201 NPTH and J60201 pad to J60101 NPTH); both must report, and both do.",
+  "lib_footprint_issues items come from the scratch location (no library table); they are equal with and without the rule."
+ ],
+ "ok": true
+}

@@ -24,40 +24,40 @@
       "pads": {
         "1": [
           3.0,
-          2.26
+          2.295
         ],
         "2": [
           3.0,
-          -2.26
+          -2.295
         ],
         "3": [
           1.0,
-          2.26
+          2.295
         ],
         "4": [
           1.0,
-          -2.26
+          -2.295
         ],
         "5": [
           -1.0,
-          2.26
+          2.295
         ],
         "6": [
           -1.0,
-          -2.26
+          -2.295
         ],
         "7": [
           -3.0,
-          2.26
+          2.295
         ],
         "8": [
           -3.0,
-          -2.26
+          -2.295
         ]
       },
       "pad_size": [
         0.89,
-        1.4
+        1.33
       ],
       "npth": {
         "diameter": 0.86,
@@ -108,7 +108,44 @@
         -3.21,
         4.35,
         3.21
-      ]
+      ],
+      "project_deviation": {
+        "decision": "DS-308",
+        "statement": "project deviation from Samtec layout rev J fig 5 (owner decision, option B)",
+        "vendor_value": {
+          "pad": [
+            0.89,
+            1.4
+          ],
+          "pad_centre": 2.26,
+          "npth_side_edge": 1.56,
+          "outer_span": 5.92
+        },
+        "project_value": {
+          "pad": [
+            0.89,
+            1.33
+          ],
+          "pad_centre": 2.295,
+          "npth_side_edge": 1.63,
+          "outer_span": 5.92,
+          "npth_side_trim": 0.07
+        },
+        "pad_to_own_npth": {
+          "vendor": 0.13,
+          "project": 0.2
+        },
+        "sources": [
+          {
+            "path": "circuit-dev-resources:samtec/clt/clt-1xx-02-xx-d-recommended-pcb-layout-rev-j.pdf",
+            "sha256": "55368dafc562d29d1c0aaa02933cdeedc27fee0403cb53c40a9caecc1d05ab9f"
+          },
+          {
+            "path": "circuit-dev-resources:samtec/clt/clt-1xx-02-xx-d-print-rev-ct.pdf",
+            "sha256": "0f2251dfcf25fb80a1f29209bce3a8cf8170c51c4ab75c6faee32055b343c6ef"
+          }
+        ]
+      }
     },
     {
       "role": "stacker (P tab F.Cu)",
