@@ -1,6 +1,9 @@
-"""FH12 source task (DS-285), independent pin-order test for the 62 links.
+"""FH12 source task (DS-285), site-alignment test for the 62 links (relabelled by DS-287; it was called the
+independent pin-order test).
 
-It does not use pin_order.py. For each link it places the real footprint pads (read from the .kicad_mod files) in
+It does not use pin_order.py, but it takes the generator's two assumptions: the K cable entry is the opposite of the
+link direction, and both ends are mirrored. With them, any link whose two sites are aligned gives n + 1 - p, so the
+test can fail only on misaligned sites. The pin-order acceptance item is the board-level check in s3_check.py. For each link it places the real footprint pads (read from the .kicad_mod files) in
 panel coordinates and follows each conductor of a same-side cable along its Z path:
 - front connector on the front board's rear face, K connector on K's rear face (DS-61): both seen mirrored from the
   panel side, so a pad's local x is negated;
@@ -69,14 +72,14 @@ def main(gate_variant, out, resite=None):
             order[a] = hit[0]
         agree = order == gen[lid]['pin_order']
         if not agree:
-            fails.append(f'{lid}: independent order differs from the generator')
+            fails.append(f'{lid}: site-aligned order differs from the generator')
         rows.append({'id': lid, 'circuits': n, 'direction': d, 'site_from': 'DS-269' if lid in r269 else
                      'run2e' if lid in run2e else 'link-gate', 'front_contact_1_meets_K': order.get('1'),
                      'agrees': agree})
-    res = {'test': 'independent FH12 pin order, DS-285', 'status': 'DERIVED on UNSOURCED figures; cable path ASSUMED',
+    res = {'test': 'FH12 site-alignment test, DS-285 (relabelled DS-287)', 'status': 'DERIVED on UNSOURCED figures; cable path ASSUMED',
            'links': len(rows), 'agree': sum(r['agrees'] for r in rows), 'failures': fails, 'rows': rows}
     Path(out).write_text(json.dumps(res, indent=1) + '\n')
-    print(f"pin order: {res['agree']} of {res['links']} links agree; failures {len(fails)}")
+    print(f"site alignment: {res['agree']} of {res['links']} links agree; failures {len(fails)}")
     return 1 if fails or res['agree'] != 62 else 0
 
 

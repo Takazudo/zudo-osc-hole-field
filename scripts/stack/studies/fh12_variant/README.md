@@ -14,27 +14,38 @@ the FH12 source brief, Revision 3
 | Acceptance row (stages 1 and 2) | Result |
 | --- | --- |
 | Board ERC on the variant | 0 errors on all 8 boards. After the interface relabel, 5 warnings are new: the two open `OCT_SELECTED` ends on K and one `AGND` label on each of O1, O3 and O5 |
-| Nets | `verify_variant` passes against the master netlist for 62 links, 26 pass-through nets and 6 joint sites. The only difference is the retired list: SW201, SW401 and 14 board-net pairs, matched exactly |
-| Pin order | The independent test agrees with the generator on 62 of 62 links |
+| Nets | `verify_variant` passes against the master netlist for 62 links, 26 pass-through nets and 6 joint sites. The only difference is the retired list: SW201, SW401 and 14 board-net pairs, matched exactly. The 26 pass-throughs are derived from the netlists (every non-rail net that sits on a board on connector pins only) and equal the declared set in both directions; they also equal the set from the allocation candidate (8 K, 18 P). `verifier_mutation_test.py`: 56 of 56 cases as expected; removing any one of the 26 from the declaration fails |
+| Site alignment | The site-alignment test (`pin_order_test.py`, called the independent pin-order test before DS-287) agrees with the generator on 62 of 62 links. It shares the generator's two assumptions, so it can fail only on misaligned sites. The pin-order item is the board-level check of stage 3 |
 | Allocation | 1212 positions, no disagreement with the variant netlists, no position with two nets |
 | Counts | 62 links, 124 FH12 parts, 6 joint sites, 12 placeholders, 0 GH headers, 0 GH harnesses; O2 and O4 absent. The verifier counts the same |
 | GH disposition | 200 of 200 harnesses listed: 186 named link, 4 K pass-through, 6 P pass-through and joint, 4 retired |
 | Reproducibility | Two runs identical, except the native ERC receipts, which carry the run date |
+| Exit paths | A STOP, an ERC error (now a STOP), a site-alignment failure and a verifier mutation failure each end the run with a non-zero exit. No `|| true` remains in the run scripts |
 | Switch off | Not met as written: one line differs under `design/`. `regen-all.sh --check` passes, `git status --porcelain` is empty and the `link-gate.json` hash is unchanged. `git diff 66905a32 -- boards schematic design symbols footprints` shows the source hash of `project_boards.py` in `design/reports/instrument-readiness.json`, which the tracked regeneration writes whenever that generator changes. Returned to the design authority |
 | Tests | `pnpm circuit:check` passes. `scripts/schgen` unit tests: 75 of 76 pass. `test_rail_options` already fails at the start commit 66905a32 (captured package count changed) |
 
-`result-ds285.json` is the compact record; `gh-disposition.json` and `pin-order-test.json` are the full lists.
+`result-ds285.json` is the compact record; `gh-disposition.json`, `pin-order-test.json` and
+`verifier-mutation-test.json` are the full lists.
 
-## Stage 3 met the board row with no STOP; native DRC reports are not byte-reproducible
+The bundle work (3d818ec6, with the publication count in 83d2d50d) also changed three tracked files outside the
+switch-off path set: `circuit/generated/preflight.json`, `circuit/publication/selection.json` and
+`doc/src/content/docs/components/index.mdx`. Sources go from 211 to 213 and facts from 932 to 938; `selected` stays
+178, so the FH12 records stay unpublished.
+
+## Stage 3 met every acceptance item with no STOP, after the DS-287 UUID fix
 
 | Acceptance row (stage 3) | Result |
 | --- | --- |
 | Boards with connectors | Schematic parity 0 on all 8 boards, EL included, with the joint placeholders excluded. 0 courtyard overlaps. 0 existing footprints moved. The removed set equals the GH header list on every board: JL 31, JR 30, P 127, EL 6, O1, O3 and O5 2 each (200). K run 2h carries none of its 196 listed headers, and none are removed. Lock byte-equal (`297300b0…dbe8`) |
-| Placement | 124 FH12 parts on B.Cu, 62 links, each at its site box with its cable entry; none missing. The geometric pin check agrees with the pin-order test on 62 of 62 links |
-| Reproducibility | Not met as written. Two runs give byte-identical boards, placement records, poses and board tree hashes. The native DRC reports differ beyond the run-date line on 7 boards and on the unmodified P copy: the same counts per type, but in a different order or with other items named for the same violation or unconnected pair. Returned to the design authority |
+| UUIDs | 0 repeated UUID values in every board file, over all objects (K 136,013, JL 37,218, JR 35,215, P 15,900, EL 7,841, O1, O3 and O5 121 each). The 19530e4d copies repeated 120 values on K, 48 on JL and JR and 120 on P, because each FH12 copy kept the library's UUIDs |
+| Block fields | Exactly the 36 listed `Block` fields on TP99 test points change (`block-sync-expected.json`: K 18, JL 6, JR 6, P 6); any other changed field is a STOP |
+| Pin order (board level) | 62 of 62 links. Entries come from each connector box to its tail box in the link record (49 `link-gate.json`, 13 DS-269); the lateral offset is 0.000 mm on every link; every pad pair at the same lateral coordinate carries the same net with the pairing n + 1 − p. The check reads the saved boards and does not use `pin_order.py` or the opposite-entry assumption |
+| Placement | 124 FH12 parts on B.Cu, 62 links, each at its site box with its cable entry; none missing |
+| Reproducibility (DS-287) | Met. Boards, placement records, poses and tree hashes are byte-identical across the two runs. Native DRC: parity items, `courtyards_overlap` items, per-type counts and unconnected counts equal on all 16 reports; a type at the 499 cap is recorded as "at least 499" (K and P `clearance`; unconnected on K, JL and JR). The raw reports of both runs are kept |
+| Against 19530e4d | Poses, placement records and board content less UUIDs equal on all 8 copies. DRC counts equal except P `shorting_items`, 76 to 77 (both new runs give 77, both old runs 76): with shared UUIDs, KiCad likely folded two markers on different FH12 pads into one |
 
-`result-ds285-s3.json` is the compact record. A durable copy of the eight board trees and run records is in
-`/mnt/project-files/osc-fh12-variant/stage3/`.
+`result-ds285-s3.json` is the compact record. A durable copy of the eight board trees and the records and raw DRC
+reports of both runs is in `/mnt/project-files/osc-fh12-variant/stage3/`.
 
 - **Boards copied.** K is run 2h (`.circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb`).
   JL, JR and P are front-replace run 282 (`.circuit-cache/front-replace/run282/{JL,JR,P}/board/`). EL has no
@@ -44,27 +55,31 @@ the FH12 source brief, Revision 3
 - **Placement** (`place_s3.py`, in the oracle). Each `J7nnn01` / `J7nnn02` of the variant netlist is placed on
   B.Cu, with its courtyard centre at the site box (DS-269 record, else run 2e, else `link-gate.json`) and its cable
   entry from `link-gate-variant.json`. Pad nets come from the variant netlist. The joint placeholders are not in the
-  board netlist and get nothing.
+  board netlist and get nothing. The footprint and each of its fields, pads and graphics get a name-based UUID from
+  board, link, end and child index.
 - **Symbol fields.** The variant paginates the interface sheets differently, so the `Block` field of 36 rail test
   points changes: K 18 (`INTERFACES_K-P10` to `-P4`), JL 6, JR 6, P 6. This was the only parity difference before
   sync (36 `footprint_symbol_field_mismatch`). The script sets those fields from the variant netlist, as an update
-  from the schematic does, and lists each change. Nothing else about those parts changes.
+  from the schematic does, and lists each change. Nothing else about those parts changes. `s3_check.py` stops on any
+  change outside `block-sync-expected.json`.
 - **Baseline.** The unmodified copy beside today's schematic has parity 0 on every board except K. There it is 196
   `missing_footprint`, because run 2h already carries no GH headers.
 - **Determinism.** New KIIDs come from a seeded generator, and GH headers are removed after placement, because a
   removal in this oracle leaves later pcbnew proxies untyped.
-- `run_s3.sh --stage3` runs everything twice, compares the runs and calls `s3_check.py`. It hashes the fixed inputs
-  and the source boards before and after each run; they do not change.
+- `run_s3.sh --stage3 [OUT] [VARIANT_RUN] [REF]` runs everything twice, compares the runs and calls `s3_check.py`,
+  which exits non-zero on a STOP or a failed item. It hashes the fixed inputs and the source boards before and after
+  each run; they do not change.
 
 ### DRC beyond the acceptance terms (variant copy against the unmodified copy)
 
-KiCad caps each type at 199 or 499 reported items, so a capped figure is a floor.
+KiCad lists at most 499 items of one type, so a figure of 499 is a floor. Several types stop at exactly 199 on many
+boards; those may be capped as well.
 
 | Board | New in the copy with connectors |
 | --- | --- |
 | K | `clearance` 0 to 499 (capped), all between pads of one FH12: 0.20 mm land gap against the 0.25 mm `Ground` class clearance |
 | JL, JR | `clearance` 0 to 222 and 229; JR also has `items_not_allowed` 0 to 14 |
-| P | Routed draft: `clearance` 187 to 499, `shorting_items` 27 to 76, `track_dangling` 45 to 199, unconnected 140 to 409. FH12 pads land on the existing tracks and the tracks of the removed headers are left open |
+| P | Routed draft: `clearance` 187 to 499, `shorting_items` 27 to 77, `track_dangling` 45 to 199, unconnected 140 to 409. FH12 pads land on the existing tracks and the tracks of the removed headers are left open |
 | EL | `track_dangling` 0 to 31: tracks of the removed headers |
 | O1, O3, O5 | `clearance` 10 to 14, `shorting_items` 1 to 5, `solder_mask_bridge` 11 to 13, unconnected 0 to 7: the FH12 sits on the old header tracks and zone |
 

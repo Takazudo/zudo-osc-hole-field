@@ -284,10 +284,14 @@ def verify(partition, board_netlists, master_netlist, header_record=None):
 
 
 
-def verify_variant(variant, board_netlists, master_netlist):
+def verify_variant(variant, board_netlists, master_netlist, expected_pass_throughs=None):
     """Variant check (FH12 source task, DS-285): native board exports against the master netlist, with three interface
     classes in place of the GH harnesses (flat links with a per-link pin order, pass-throughs, the rigid joint pin n
-    to pin n) and a retired list that must account for every difference, exactly."""
+    to pin n) and a retired list that must account for every difference, exactly.
+
+    Every non-rail net that sits on a board on interface pins only must be a declared pass-through. When
+    expected_pass_throughs (pairs of board key and net, derived by the caller from its own source) is given, the
+    declared pass-throughs must equal it."""
     assignment = {x['ref']: x for x in variant['assignment']['components']}
     retired = variant['retired']
     retired_refs = set(retired['components'])
@@ -413,6 +417,28 @@ def verify_variant(variant, board_netlists, master_netlist):
         holders = {(r, p) for (r, p), (b, t) in actual_all.items() if b == board and t == net_token(pt['net'])}
         if holders != {tuple(x) for x in pt['pins']} or any(r in assignment for r, _ in holders):
             raise ValueError(f'{pt["net"]}: pass-through on {board} joins {sorted(holders)}, declared {pt["pins"]}')
+    declared_pt = {(pt['board'], net_token(pt['net'])) for pt in variant['pass_throughs']}
+    iface_only = defaultdict(set)
+    other = set()
+    for (ref, _pin), (board, token) in actual_all.items():
+        if token is None:
+            continue
+        if ref in assignment:
+            other.add((board, token))
+        else:
+            iface_only[(board, token)].add(ref)
+    found_pt = {k for k, refs in iface_only.items() if k not in other and len(refs) > 1
+                and inverse.get(k[1], k[1]) not in RAILS_AND_RETURN}
+    if found_pt != declared_pt:
+        raise ValueError(f'pass-throughs in the netlists differ from the declaration: undeclared='
+                         f'{sorted((b, inverse.get(t, t)) for b, t in found_pt - declared_pt)[:6]} '
+                         f'not found={sorted((b, inverse.get(t, t)) for b, t in declared_pt - found_pt)[:6]}')
+    if expected_pass_throughs is not None:
+        expected_pt = {(b, net_token(n)) for b, n in expected_pass_throughs}
+        if expected_pt != declared_pt:
+            raise ValueError(f'declared pass-throughs differ from the expected set: missing='
+                             f'{sorted((b, inverse.get(t, t)) for b, t in expected_pt - declared_pt)[:6]} '
+                             f'extra={sorted((b, inverse.get(t, t)) for b, t in declared_pt - expected_pt)[:6]}')
     for net, boards in net_boards.items():
         if len(boards) < 2:
             continue
@@ -440,6 +466,7 @@ def verify_variant(variant, board_netlists, master_netlist):
             'retired_board_net_pairs': len(declared), 'links': len(variant['links']), 'fh12_parts': counts['fh12'],
             'joint_sites': len(variant['joint']), 'joint_placeholders': counts['joint_placeholders'],
             'gh_headers': counts['gh_headers'], 'pass_through_nets': len(variant['pass_throughs']),
+            'pass_through_nets_derived_from_netlists': len(found_pt),
             'cross_board_nets': sum(len(v) > 1 for v in net_boards.values())}
 
 

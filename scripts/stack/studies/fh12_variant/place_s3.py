@@ -11,12 +11,13 @@ KiCad oracle (scripts/kicad/run.sh python3), repository root.
 Board frame = panel frame + (100, 50) mm on every board.
 
 Usage: place_s3.py BOARD_IN BOARD_OUT BOARD_KEY VARIANT_NETLIST LINK_GATE_VARIANT OUT.json [RESITE_DS269.json]
-       place_s3.py --poses BOARD OUT.json"""
+       place_s3.py --poses BOARD POSES.json PADS.json"""
 import json
 import math
 import os
 import re
 import sys
+import uuid
 from pathlib import Path
 
 import pcbnew
@@ -70,6 +71,15 @@ def frame(fp):
     return e, (m[0] - 1.1 * e[0], m[1] - 1.1 * e[1])
 
 
+def fresh_uuids(fp, key, lid, end):
+    """The copy of a library footprint keeps the library's UUIDs for itself and every child. Give the footprint and
+    each field, pad, graphic and zone a name-based UUID from board, link, end and child index, so that each placed part
+    is unique on the board and two runs give the same board."""
+    items = [fp] + list(fp.GetFields()) + list(fp.Pads()) + list(fp.GraphicalItems()) + list(fp.Zones())
+    for i, item in enumerate(items):
+        item.SetUuid(pcbnew.KIID(str(uuid.uuid5(uuid.NAMESPACE_URL, f'zudo-osc-hole-field/fh12-stage3/{key}/{lid}/{end}/{i}'))))
+
+
 def main(board_in, board_out, key, net_path, gate_path, out, resite=None):
     # new KIIDs come from a seeded generator, so that two runs give the same board (KiCad orders saved items by KIID)
     pcbnew.KIID.SeedGenerator(sum(key.encode()) + 285)
@@ -112,6 +122,7 @@ def main(board_in, board_out, key, net_path, gate_path, out, resite=None):
                 if k != 'Footprint':
                     fp.SetField(k, v)
                     fp.GetField(k).SetVisible(False)
+            fresh_uuids(fp, key, lid, end)
             board.Add(fp)
             fp.SetPosition(pcbnew.VECTOR2I(0, 0))
             fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
@@ -170,15 +181,21 @@ def main(board_in, board_out, key, net_path, gate_path, out, resite=None):
     print(f'{key}: removed {len(gh)} GH, placed {len(placed)} FH12, fields synced {len(synced)}, problems {len(problems)}')
 
 
-def poses(board_path, out):
-    """Footprint poses of a saved board, read in a fresh oracle process (s3_check compares them with poses_before)."""
-    Path(out).write_text(json.dumps({fp.GetReference(): pose(fp) for fp in pcbnew.LoadBoard(board_path).GetFootprints()},
-                                    indent=0, sort_keys=True) + '\n')
+def poses(board_path, out, pads_out):
+    """Footprint poses of a saved board, read in a fresh oracle process (s3_check compares them with poses_before), and
+    the pads of every FH12 part: number, position and net (for the board-level pin check in s3_check)."""
+    board = pcbnew.LoadBoard(board_path)
+    fps = list(board.GetFootprints())
+    Path(out).write_text(json.dumps({fp.GetReference(): pose(fp) for fp in fps}, indent=0, sort_keys=True) + '\n')
+    pads = {fp.GetReference(): {p.GetNumber(): [round(p.GetPosition().x / MM, 6), round(p.GetPosition().y / MM, 6),
+                                                p.GetNetname()] for p in fp.Pads()}
+            for fp in fps if re.fullmatch(r'J7\d{5}', fp.GetReference())}
+    Path(pads_out).write_text(json.dumps(pads, indent=0, sort_keys=True) + '\n')
 
 
 if __name__ == '__main__':
     if sys.argv[1] == '--poses':
-        poses(*sys.argv[2:4])
+        poses(*sys.argv[2:5])
     else:
         main(*sys.argv[1:8])
     # skip interpreter teardown: after board.Remove() the oracle can crash while freeing the removed footprints

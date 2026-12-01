@@ -4,13 +4,16 @@
 # Each board copy goes to .circuit-cache/fh12s3-<id>/ beside a copy of its variant schematic, so that the native
 # DRC schematic-parity check compares the two. The same unmodified board beside today's schematic
 # (.circuit-cache/fh12s3base-<id>/) gives the baseline. Tracked boards are only read.
-# Usage: run_s3.sh --stage3 [OUT_DIR] [VARIANT_RUN]
+# Usage: run_s3.sh --stage3 [OUT_DIR] [VARIANT_RUN] [REF_DIR]
+# REF_DIR: an earlier stage 3 run (run/ and boards/) to compare poses, records, board content less UUIDs and DRC counts.
+# Raw native DRC reports of both runs stay in OUT_DIR-a and OUT_DIR.
 set -euo pipefail
 if [ "${1:-}" != --stage3 ]; then echo "fh12_variant: pass --stage3 to place the connectors; nothing run"; exit 0; fi
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 S=scripts/stack/studies/fh12_variant
 O=${2:-.circuit-cache/fh12-stage3/run}
 V=${3:-.circuit-cache/fh12-variant/run}
+REF=${4:-}
 RESITE=.circuit-cache/front-evict/run270/base/link-resite-ds269.json
 FR=.circuit-cache/front-replace/run282
 K=.circuit-cache/mc04-k-replace/run2h/fixed/board
@@ -39,8 +42,8 @@ one() {
     tree "$B" "boards/$id" "$id" "$src" "$base"
     cp "$src/$base.kicad_pcb" "$B/$id.kicad_pcb"
     bash scripts/kicad/run.sh python3 $S/place_s3.py "$src/$base.kicad_pcb" "$T/$id.kicad_pcb" "$key" "$V/netlists/$id.net" \
-      "$V/link-gate-variant.json" "$O/place-$key.json" "$RESITE" 2>&1 | { grep -v -e '^swig/python' -e 'Debug: Adding duplicate image handler' || true; }
-    bash scripts/kicad/run.sh python3 $S/place_s3.py --poses "$T/$id.kicad_pcb" "$O/poses-$key.json" 2>&1 | { grep -v -e '^swig/python' -e 'Debug: Adding duplicate image handler' || true; }
+      "$V/link-gate-variant.json" "$O/place-$key.json" "$RESITE" 2>&1 | sed -e '/^swig\/python/d' -e '/Debug: Adding duplicate image handler/d'
+    bash scripts/kicad/run.sh python3 $S/place_s3.py --poses "$T/$id.kicad_pcb" "$O/poses-$key.json" "$O/pads-$key.json" 2>&1 | sed -e '/^swig\/python/d' -e '/Debug: Adding duplicate image handler/d'
     for x in "$T:drc-$key" "$B:drc-base-$key"; do
       bash scripts/kicad/run.sh kicad-cli pcb drc --schematic-parity --format json --severity-all -o "$O/${x#*:}.json" "${x%%:*}/$id.kicad_pcb" > /dev/null
     done
@@ -53,7 +56,8 @@ one() {
 one
 rm -rf "$O-a"; cp -a "$O" "$O-a"
 one
-# native DRC reports carry one run-date line (DS-286 (4)); everything else must match byte for byte
+# list every file that differs beyond the run-date line; s3_check.py requires all but the native DRC reports to
+# match byte for byte and compares those by parity, courtyard items and counts (DS-287)
 if diff -rq -I '"date":' "$O-a" "$O" > "$O-repro.txt"; then echo "two runs identical (only the run-date line of native reports left out)"
 else echo "two runs differ:"; cat "$O-repro.txt"; fi
-python3 $S/s3_check.py "$O" "$V" $S
+python3 $S/s3_check.py "$O" "$V" $S $REF

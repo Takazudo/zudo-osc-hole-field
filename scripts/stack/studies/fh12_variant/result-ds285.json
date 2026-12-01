@@ -37,6 +37,7 @@
   "joint_placeholders": 12,
   "gh_headers": 0,
   "pass_through_nets": 26,
+  "pass_through_nets_derived_from_netlists": 26,
   "cross_board_nets": 491
  },
  "counts": {
@@ -68,10 +69,19 @@
   "disagreements": [],
   "two_nets": []
  },
- "pin_order_test": {
+ "site_alignment_test": {
+  "test": "FH12 site-alignment test, DS-285 (relabelled DS-287)",
   "status": "DERIVED on UNSOURCED figures; cable path ASSUMED",
   "links": 62,
   "agree": 62,
+  "failures": []
+ },
+ "verifier_mutation_test": {
+  "test": "verify_variant pass-through mutations, DS-285",
+  "expected_pass_throughs": 26,
+  "declared_pass_throughs": 26,
+  "cases": 56,
+  "good": 56,
   "failures": []
  },
  "erc": [

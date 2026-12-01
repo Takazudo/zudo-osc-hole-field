@@ -1,6 +1,6 @@
-"""Compact record of a variant run (DS-285 stage 2) for the study folder: verifier, counts, allocation, pin order,
-board ERC against design/reports/board-erc.json (new warnings after the interface relabel listed in full), and the GH
-disposition. Usage: summarize.py RUN_DIR OUT_DIR"""
+"""Compact record of a variant run (DS-285 stage 2) for the study folder: verifier, counts, allocation, site-alignment
+test, verifier mutations, board ERC against design/reports/board-erc.json (new warnings after the interface relabel
+listed in full), and the GH disposition. Usage: summarize.py RUN_DIR OUT_DIR"""
 import json
 import re
 import sys
@@ -23,11 +23,15 @@ def main(run, out):
     rec = {k: r.get(k) for k in ('decision', 'status', 'stop', 'fixed_inputs_sha256', 'placeholders_in_joint_view_only',
                                  'verifier', 'counts')}
     rec['allocation'] = r.get('allocation')
-    rec['pin_order_test'] = {k: pin[k] for k in ('status', 'links', 'agree', 'failures')}
+    rec['site_alignment_test'] = {k: pin[k] for k in ('test', 'status', 'links', 'agree', 'failures')}
+    mut = json.loads((run / 'verifier-mutation-test.json').read_text())
+    rec['verifier_mutation_test'] = {k: mut[k] for k in ('test', 'expected_pass_throughs', 'declared_pass_throughs',
+                                                         'cases', 'good', 'failures')}
     rec['erc'] = erc
     (out / 'result-ds285.json').write_text(json.dumps(rec, indent=1) + '\n')
     (out / 'gh-disposition.json').write_text((run / 'gh-disposition.json').read_text())
     (out / 'pin-order-test.json').write_text((run / 'pin-order-test.json').read_text())
+    (out / 'verifier-mutation-test.json').write_text((run / 'verifier-mutation-test.json').read_text())
 
 
 if __name__ == '__main__':

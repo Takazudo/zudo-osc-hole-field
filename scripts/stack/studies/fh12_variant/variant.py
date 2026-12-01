@@ -318,6 +318,12 @@ def allocation_check(variant, netlists, canon):
     return {'positions': sum(len(x['positions']) for x in alloc.values()), 'disagreements': bad, 'two_nets': two}
 
 
+def expected_pass_throughs():
+    """The pass-through set from the allocation candidate: 8 K nets (JL to P) and 18 P nets (EL to K)."""
+    alloc = read(ALLOC)
+    return {('K', pr['net']) for pr in alloc['pass_through_pairs']} | {('P', e['net']) for e in alloc['el_pass_through_via_P']}
+
+
 def erc(variant, out):
     base = {r['board_id']: r for r in read(ERC_BASE)['boards']}
     ident = lambda w: json.dumps({k: w[k] for k in ('type', 'description', 'items')}, sort_keys=True)  # noqa: E731
@@ -361,7 +367,8 @@ def main():
         result['placeholders_in_joint_view_only'] = excluded_check(variant, boards, netlists)
         master = (ROOT / MASTER).read_text()
         try:
-            result['verifier'] = vcb.verify_variant(variant, netlists, master)
+            result['verifier'] = vcb.verify_variant(variant, netlists, master,
+                                                    expected_pass_throughs=expected_pass_throughs())
         except ValueError as e:
             raise Stop(f'variant cross-board check against the master netlist fails: {e}')
         canon = json.loads((out / 'board-net-tokens.json').read_text())
@@ -369,6 +376,9 @@ def main():
         if result['allocation']['disagreements'] or result['allocation']['two_nets']:
             raise Stop('a net in the allocation disagrees with the regenerated variant netlist')
         result['erc'] = erc(variant, out)
+        errs = [f"{r['board_id']}: {r['errors']}" for r in result['erc'] if r['errors']]
+        if errs:
+            raise Stop('ERC errors on the variant: ' + ', '.join(errs))
         result['counts'] = {'boards': [b['board_key'] for b in variant['boards']], 'links': len(variant['links']),
                             'fh12_parts': sum(c['kind'] == 'fh12' for c in variant['connectors']),
                             'joint_sites': len(variant['joint']),
@@ -380,7 +390,7 @@ def main():
         result['stop'] = str(e)
     (out / 'result.json').write_text(json.dumps(result, indent=1) + '\n')
     print('STOP: ' + result['stop'] if result['stop'] else 'no STOP')
-    return 0
+    return 1 if result['stop'] else 0
 
 
 if __name__ == '__main__':

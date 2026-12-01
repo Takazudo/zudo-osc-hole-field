@@ -1,5 +1,5 @@
 {
- "decision": "DS-285 FH12 source task stage 3 (DS-286 terms)",
+ "decision": "DS-285 FH12 source task stage 3 (DS-286 and DS-287 terms)",
  "status": "candidate; unvalidated draft; limits ASSUMED; nothing adopted; #318 HOLD",
  "stop": null,
  "acceptance": {
@@ -8,10 +8,12 @@
   "no_existing_footprint_moved": true,
   "removed_set_equals_gh_list": true,
   "lock_byte_equal": true,
+  "no_repeated_uuid_in_any_board_file": true,
+  "block_sync_equals_the_36_listed": true,
   "fh12_all_placed": true,
-  "pin_order_agrees": true,
+  "board_level_pin_check_62_of_62": true,
   "fixed_inputs_unchanged": true,
-  "two_runs_identical": false
+  "reproducible_ds287": true
  },
  "lock": {
   "head_sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
@@ -21,6 +23,7 @@
  "links": 62,
  "fh12_placed_total": 124,
  "gh_removed_total": 200,
+ "fields_synced_total": 36,
  "boards": {
   "K": {
    "board_in": ".circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb",
@@ -237,6 +240,18 @@
    "fields_synced_kinds": [
     "Block: INTERFACES_K-P10 -> INTERFACES_K-P4"
    ],
+   "uuids": {
+    "objects": 136013,
+    "distinct": 136013,
+    "repeated_values": 0,
+    "objects_sharing": 0
+   },
+   "uuids_unmodified_copy": {
+    "objects": 133189,
+    "distinct": 133189,
+    "repeated_values": 0,
+    "objects_sharing": 0
+   },
    "parity": 0,
    "parity_types": {},
    "parity_baseline": 196,
@@ -244,7 +259,7 @@
    "courtyards_overlap_fh12": 0,
    "courtyards_overlap_baseline": 0,
    "drc_violations": {
-    "clearance": 499,
+    "clearance": "at least 499",
     "silk_edge_clearance": 23,
     "silk_over_copper": 199,
     "silk_overlap": 199,
@@ -256,8 +271,8 @@
     "silk_overlap": 199,
     "text_height": 4
    },
-   "unconnected": 499,
-   "unconnected_baseline": 499
+   "unconnected": "at least 499",
+   "unconnected_baseline": "at least 499"
   },
   "JL": {
    "board_in": ".circuit-cache/front-replace/run282/JL/board/osc-jack-left.kicad_pcb",
@@ -277,6 +292,18 @@
    "fields_synced_kinds": [
     "Block: INTERFACES_JL-P3 -> INTERFACES_JL-P2"
    ],
+   "uuids": {
+    "objects": 37218,
+    "distinct": 37218,
+    "repeated_values": 0,
+    "objects_sharing": 0
+   },
+   "uuids_unmodified_copy": {
+    "objects": 37487,
+    "distinct": 37487,
+    "repeated_values": 0,
+    "objects_sharing": 0
+   },
    "parity": 0,
    "parity_types": {},
    "parity_baseline": 0,
@@ -296,8 +323,8 @@
     "silk_overlap": 199,
     "text_height": 43
    },
-   "unconnected": 499,
-   "unconnected_baseline": 499
+   "unconnected": "at least 499",
+   "unconnected_baseline": "at least 499"
   },
   "JR": {
    "board_in": ".circuit-cache/front-replace/run282/JR/board/osc-jack-right.kicad_pcb",
@@ -317,6 +344,18 @@
    "fields_synced_kinds": [
     "Block: INTERFACES_JR-P3 -> INTERFACES_JR-P2"
    ],
+   "uuids": {
+    "objects": 35215,
+    "distinct": 35215,
+    "repeated_values": 0,
+    "objects_sharing": 0
+   },
+   "uuids_unmodified_copy": {
+    "objects": 35683,
+    "distinct": 35683,
+    "repeated_values": 0,
+    "objects_sharing": 0
+   },
    "parity": 0,
    "parity_types": {},
    "parity_baseline": 0,
@@ -337,8 +376,8 @@
     "silk_overlap": 199,
     "text_height": 59
    },
-   "unconnected": 499,
-   "unconnected_baseline": 499
+   "unconnected": "at least 499",
+   "unconnected_baseline": "at least 499"
   },
   "P": {
    "board_in": ".circuit-cache/front-replace/run282/P/board/osc-control-routed-draft.kicad_pcb",
@@ -358,6 +397,18 @@
    "fields_synced_kinds": [
     "Block: INTERFACES_P-P7 -> INTERFACES_P-P3"
    ],
+   "uuids": {
+    "objects": 15900,
+    "distinct": 15900,
+    "repeated_values": 0,
+    "objects_sharing": 0
+   },
+   "uuids_unmodified_copy": {
+    "objects": 17221,
+    "distinct": 17221,
+    "repeated_values": 0,
+    "objects_sharing": 0
+   },
    "parity": 0,
    "parity_types": {},
    "parity_baseline": 0,
@@ -365,10 +416,10 @@
    "courtyards_overlap_fh12": 0,
    "courtyards_overlap_baseline": 0,
    "drc_violations": {
-    "clearance": 499,
+    "clearance": "at least 499",
     "hole_clearance": 20,
     "items_not_allowed": 1,
-    "shorting_items": 76,
+    "shorting_items": 77,
     "silk_edge_clearance": 1,
     "silk_over_copper": 148,
     "silk_overlap": 91,
@@ -406,6 +457,18 @@
    "unexpected_new": [],
    "fields_synced": 0,
    "fields_synced_kinds": [],
+   "uuids": {
+    "objects": 7841,
+    "distinct": 7841,
+    "repeated_values": 0,
+    "objects_sharing": 0
+   },
+   "uuids_unmodified_copy": {
+    "objects": 8027,
+    "distinct": 8027,
+    "repeated_values": 0,
+    "objects_sharing": 0
+   },
    "parity": 0,
    "parity_types": {},
    "parity_baseline": 0,
@@ -444,6 +507,18 @@
    "unexpected_new": [],
    "fields_synced": 0,
    "fields_synced_kinds": [],
+   "uuids": {
+    "objects": 121,
+    "distinct": 121,
+    "repeated_values": 0,
+    "objects_sharing": 0
+   },
+   "uuids_unmodified_copy": {
+    "objects": 141,
+    "distinct": 141,
+    "repeated_values": 0,
+    "objects_sharing": 0
+   },
    "parity": 0,
    "parity_types": {},
    "parity_baseline": 0,
@@ -478,6 +553,18 @@
    "unexpected_new": [],
    "fields_synced": 0,
    "fields_synced_kinds": [],
+   "uuids": {
+    "objects": 121,
+    "distinct": 121,
+    "repeated_values": 0,
+    "objects_sharing": 0
+   },
+   "uuids_unmodified_copy": {
+    "objects": 141,
+    "distinct": 141,
+    "repeated_values": 0,
+    "objects_sharing": 0
+   },
    "parity": 0,
    "parity_types": {},
    "parity_baseline": 0,
@@ -510,6 +597,18 @@
    "unexpected_new": [],
    "fields_synced": 0,
    "fields_synced_kinds": [],
+   "uuids": {
+    "objects": 121,
+    "distinct": 121,
+    "repeated_values": 0,
+    "objects_sharing": 0
+   },
+   "uuids_unmodified_copy": {
+    "objects": 141,
+    "distinct": 141,
+    "repeated_values": 0,
+    "objects_sharing": 0
+   },
    "parity": 0,
    "parity_types": {},
    "parity_baseline": 0,
@@ -529,180 +628,1743 @@
    "unconnected_baseline": 0
   }
  },
- "pin_order_geometric": {
-  "agree": 62,
+ "board_level_pin_check": {
+  "status": "cable path ASSUMED; contact numbering on UNSOURCED figures",
+  "ok": 62,
   "of": 62,
-  "failures": []
+  "records": {
+   "link-gate": 49,
+   "DS-269": 13
+  },
+  "lateral_offsets_mm": [
+   0.0
+  ],
+  "rows": [
+   {
+    "id": "JL-K-JL-L01",
+    "record": "link-gate",
+    "entry_front": [
+     1,
+     0
+    ],
+    "entry_K": [
+     -1,
+     0
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JL-K-JL-L02",
+    "record": "link-gate",
+    "entry_front": [
+     1,
+     0
+    ],
+    "entry_K": [
+     -1,
+     0
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JL-K-JL-L03",
+    "record": "DS-269",
+    "entry_front": [
+     1,
+     0
+    ],
+    "entry_K": [
+     -1,
+     0
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JL-K-JL-L04",
+    "record": "DS-269",
+    "entry_front": [
+     -1,
+     0
+    ],
+    "entry_K": [
+     1,
+     0
+    ],
+    "lateral_offset_mm": -0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JL-K-JL-L05",
+    "record": "DS-269",
+    "entry_front": [
+     1,
+     0
+    ],
+    "entry_K": [
+     -1,
+     0
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JL-K-JL-L06",
+    "record": "DS-269",
+    "entry_front": [
+     1,
+     0
+    ],
+    "entry_K": [
+     -1,
+     0
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JL-K-JL-L07",
+    "record": "DS-269",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JL-K-JL-L08",
+    "record": "DS-269",
+    "entry_front": [
+     1,
+     0
+    ],
+    "entry_K": [
+     -1,
+     0
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JL-K-JL-L09",
+    "record": "link-gate",
+    "entry_front": [
+     -1,
+     0
+    ],
+    "entry_K": [
+     1,
+     0
+    ],
+    "lateral_offset_mm": -0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JL-P-K-JL-L01",
+    "record": "link-gate",
+    "entry_front": [
+     -1,
+     0
+    ],
+    "entry_K": [
+     1,
+     0
+    ],
+    "lateral_offset_mm": -0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JL-P-K-P-L01.01.01.01",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     -1
+    ],
+    "entry_K": [
+     0,
+     1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JL-P-K-P-L01.01.01.02",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JR-K-JR-L01",
+    "record": "link-gate",
+    "entry_front": [
+     -1,
+     0
+    ],
+    "entry_K": [
+     1,
+     0
+    ],
+    "lateral_offset_mm": -0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JR-K-JR-L02",
+    "record": "link-gate",
+    "entry_front": [
+     1,
+     0
+    ],
+    "entry_K": [
+     -1,
+     0
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JR-K-JR-L03",
+    "record": "link-gate",
+    "entry_front": [
+     -1,
+     0
+    ],
+    "entry_K": [
+     1,
+     0
+    ],
+    "lateral_offset_mm": -0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JR-K-JR-L04",
+    "record": "link-gate",
+    "entry_front": [
+     1,
+     0
+    ],
+    "entry_K": [
+     -1,
+     0
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JR-K-JR-L05",
+    "record": "link-gate",
+    "entry_front": [
+     1,
+     0
+    ],
+    "entry_K": [
+     -1,
+     0
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JR-K-JR-L06",
+    "record": "link-gate",
+    "entry_front": [
+     -1,
+     0
+    ],
+    "entry_K": [
+     1,
+     0
+    ],
+    "lateral_offset_mm": -0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "JR-K-JR-L07",
+    "record": "link-gate",
+    "entry_front": [
+     1,
+     0
+    ],
+    "entry_K": [
+     -1,
+     0
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "O-K-O1",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "O-K-O3",
+    "record": "link-gate",
+    "entry_front": [
+     -1,
+     0
+    ],
+    "entry_K": [
+     1,
+     0
+    ],
+    "lateral_offset_mm": -0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "O-K-O5",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L01.01.01",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 14,
+    "front_contact_1_meets_K": "14",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L01.01.02",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     -1
+    ],
+    "entry_K": [
+     0,
+     1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 14,
+    "front_contact_1_meets_K": "14",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L01.02.01",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 14,
+    "front_contact_1_meets_K": "14",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L02.01.01",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 14,
+    "front_contact_1_meets_K": "14",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L03.01",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     -1
+    ],
+    "entry_K": [
+     0,
+     1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 26,
+    "front_contact_1_meets_K": "26",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L03.02.01",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 14,
+    "front_contact_1_meets_K": "14",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L04.01.01.01",
+    "record": "DS-269",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L04.01.01.02",
+    "record": "DS-269",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L04.01.02.01",
+    "record": "DS-269",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L04.02.01.01",
+    "record": "DS-269",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L04.02.01.02",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     -1
+    ],
+    "entry_K": [
+     0,
+     1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L05.01.01",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 14,
+    "front_contact_1_meets_K": "14",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L06.01.01",
+    "record": "DS-269",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 14,
+    "front_contact_1_meets_K": "14",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L06.01.02.01",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L06.02",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 26,
+    "front_contact_1_meets_K": "26",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L06.03.01",
+    "record": "DS-269",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 14,
+    "front_contact_1_meets_K": "14",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L07",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L08",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 40,
+    "front_contact_1_meets_K": "40",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L10.01.01.01",
+    "record": "link-gate",
+    "entry_front": [
+     -1,
+     0
+    ],
+    "entry_K": [
+     1,
+     0
+    ],
+    "lateral_offset_mm": -0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L10.01.02",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     -1
+    ],
+    "entry_K": [
+     0,
+     1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 14,
+    "front_contact_1_meets_K": "14",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L10.02",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 26,
+    "front_contact_1_meets_K": "26",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L11.01.01.01",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     -1
+    ],
+    "entry_K": [
+     0,
+     1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L11.01.01.02",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L11.01.02.01",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L12.01.01.02",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L12.01.02.02",
+    "record": "DS-269",
+    "entry_front": [
+     0,
+     -1
+    ],
+    "entry_K": [
+     0,
+     1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L12.02.01.01",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     -1
+    ],
+    "entry_K": [
+     0,
+     1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L12.02.01.02",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L13.01.01.01",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L13.01.01.02",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     -1
+    ],
+    "entry_K": [
+     0,
+     1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L13.01.02.01",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     -1
+    ],
+    "entry_K": [
+     0,
+     1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L14.01.01.02",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L14.01.02.01",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L14.01.02.02",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L14.02.01.02",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L15.01.01.01",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     -1
+    ],
+    "entry_K": [
+     0,
+     1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L15.01.01.02",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L15.01.02.01",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L15.01.02.02",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   },
+   {
+    "id": "P-K-P-L15.02.01.01",
+    "record": "link-gate",
+    "entry_front": [
+     0,
+     1
+    ],
+    "entry_K": [
+     0,
+     -1
+    ],
+    "lateral_offset_mm": 0.0,
+    "pairs": 8,
+    "front_contact_1_meets_K": "8",
+    "ok": true,
+    "why": []
+   }
+  ]
  },
- "reproducibility_differences": [
-  {
-   "file": "drc-JL.json",
-   "violations": {
-    "count_a": 667,
-    "count_b": 667,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": true
+ "reproducibility": {
+  "non_drc_files_differing": [],
+  "drc_reports": [
+   {
+    "file": "drc-EL.json",
+    "byte_identical_less_date": true,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected": {
+     "run_a": 0,
+     "run_b": 0,
+     "result": "equal"
+    },
+    "types": {
+     "silk_edge_clearance": {
+      "run_a": 2,
+      "run_b": 2,
+      "result": "equal"
+     },
+     "silk_over_copper": {
+      "run_a": 76,
+      "run_b": 76,
+      "result": "equal"
+     },
+     "silk_overlap": {
+      "run_a": 199,
+      "run_b": 199,
+      "result": "equal"
+     },
+     "text_height": {
+      "run_a": 12,
+      "run_b": 12,
+      "result": "equal"
+     },
+     "track_dangling": {
+      "run_a": 31,
+      "run_b": 31,
+      "result": "equal"
+     }
+    },
+    "ok": true
    },
-   "unconnected_items": {
-    "count_a": 499,
-    "count_b": 499,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": true
+   {
+    "file": "drc-JL.json",
+    "byte_identical_less_date": false,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected": {
+     "run_a": "at least 499",
+     "run_b": "at least 499",
+     "result": "floor, not compared"
+    },
+    "types": {
+     "clearance": {
+      "run_a": 222,
+      "run_b": 222,
+      "result": "equal"
+     },
+     "silk_edge_clearance": {
+      "run_a": 4,
+      "run_b": 4,
+      "result": "equal"
+     },
+     "silk_over_copper": {
+      "run_a": 199,
+      "run_b": 199,
+      "result": "equal"
+     },
+     "silk_overlap": {
+      "run_a": 199,
+      "run_b": 199,
+      "result": "equal"
+     },
+     "text_height": {
+      "run_a": 43,
+      "run_b": 43,
+      "result": "equal"
+     }
+    },
+    "ok": true
    },
-   "schematic_parity": {
-    "count_a": 0,
-    "count_b": 0,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": true
+   {
+    "file": "drc-JR.json",
+    "byte_identical_less_date": false,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected": {
+     "run_a": "at least 499",
+     "run_b": "at least 499",
+     "result": "floor, not compared"
+    },
+    "types": {
+     "clearance": {
+      "run_a": 229,
+      "run_b": 229,
+      "result": "equal"
+     },
+     "items_not_allowed": {
+      "run_a": 14,
+      "run_b": 14,
+      "result": "equal"
+     },
+     "silk_edge_clearance": {
+      "run_a": 5,
+      "run_b": 5,
+      "result": "equal"
+     },
+     "silk_over_copper": {
+      "run_a": 199,
+      "run_b": 199,
+      "result": "equal"
+     },
+     "silk_overlap": {
+      "run_a": 199,
+      "run_b": 199,
+      "result": "equal"
+     },
+     "text_height": {
+      "run_a": 59,
+      "run_b": 59,
+      "result": "equal"
+     }
+    },
+    "ok": true
+   },
+   {
+    "file": "drc-K.json",
+    "byte_identical_less_date": false,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected": {
+     "run_a": "at least 499",
+     "run_b": "at least 499",
+     "result": "floor, not compared"
+    },
+    "types": {
+     "clearance": {
+      "run_a": "at least 499",
+      "run_b": "at least 499",
+      "result": "floor, not compared"
+     },
+     "silk_edge_clearance": {
+      "run_a": 23,
+      "run_b": 23,
+      "result": "equal"
+     },
+     "silk_over_copper": {
+      "run_a": 199,
+      "run_b": 199,
+      "result": "equal"
+     },
+     "silk_overlap": {
+      "run_a": 199,
+      "run_b": 199,
+      "result": "equal"
+     },
+     "text_height": {
+      "run_a": 4,
+      "run_b": 4,
+      "result": "equal"
+     }
+    },
+    "ok": true
+   },
+   {
+    "file": "drc-O1.json",
+    "byte_identical_less_date": false,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected": {
+     "run_a": 7,
+     "run_b": 7,
+     "result": "equal"
+    },
+    "types": {
+     "clearance": {
+      "run_a": 14,
+      "run_b": 14,
+      "result": "equal"
+     },
+     "hole_clearance": {
+      "run_a": 1,
+      "run_b": 1,
+      "result": "equal"
+     },
+     "isolated_copper": {
+      "run_a": 2,
+      "run_b": 2,
+      "result": "equal"
+     },
+     "shorting_items": {
+      "run_a": 2,
+      "run_b": 2,
+      "result": "equal"
+     },
+     "solder_mask_bridge": {
+      "run_a": 11,
+      "run_b": 11,
+      "result": "equal"
+     },
+     "track_dangling": {
+      "run_a": 7,
+      "run_b": 7,
+      "result": "equal"
+     }
+    },
+    "ok": true
+   },
+   {
+    "file": "drc-O3.json",
+    "byte_identical_less_date": false,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected": {
+     "run_a": 7,
+     "run_b": 7,
+     "result": "equal"
+    },
+    "types": {
+     "clearance": {
+      "run_a": 13,
+      "run_b": 13,
+      "result": "equal"
+     },
+     "shorting_items": {
+      "run_a": 1,
+      "run_b": 1,
+      "result": "equal"
+     },
+     "solder_mask_bridge": {
+      "run_a": 11,
+      "run_b": 11,
+      "result": "equal"
+     },
+     "track_dangling": {
+      "run_a": 7,
+      "run_b": 7,
+      "result": "equal"
+     }
+    },
+    "ok": true
+   },
+   {
+    "file": "drc-O5.json",
+    "byte_identical_less_date": false,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected": {
+     "run_a": 7,
+     "run_b": 7,
+     "result": "equal"
+    },
+    "types": {
+     "clearance": {
+      "run_a": 10,
+      "run_b": 10,
+      "result": "equal"
+     },
+     "hole_clearance": {
+      "run_a": 1,
+      "run_b": 1,
+      "result": "equal"
+     },
+     "isolated_copper": {
+      "run_a": 2,
+      "run_b": 2,
+      "result": "equal"
+     },
+     "shorting_items": {
+      "run_a": 5,
+      "run_b": 5,
+      "result": "equal"
+     },
+     "solder_mask_bridge": {
+      "run_a": 13,
+      "run_b": 13,
+      "result": "equal"
+     },
+     "track_dangling": {
+      "run_a": 5,
+      "run_b": 5,
+      "result": "equal"
+     }
+    },
+    "ok": true
+   },
+   {
+    "file": "drc-P.json",
+    "byte_identical_less_date": false,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected": {
+     "run_a": 409,
+     "run_b": 409,
+     "result": "equal"
+    },
+    "types": {
+     "clearance": {
+      "run_a": "at least 499",
+      "run_b": "at least 499",
+      "result": "floor, not compared"
+     },
+     "hole_clearance": {
+      "run_a": 20,
+      "run_b": 20,
+      "result": "equal"
+     },
+     "items_not_allowed": {
+      "run_a": 1,
+      "run_b": 1,
+      "result": "equal"
+     },
+     "shorting_items": {
+      "run_a": 77,
+      "run_b": 77,
+      "result": "equal"
+     },
+     "silk_edge_clearance": {
+      "run_a": 1,
+      "run_b": 1,
+      "result": "equal"
+     },
+     "silk_over_copper": {
+      "run_a": 148,
+      "run_b": 148,
+      "result": "equal"
+     },
+     "silk_overlap": {
+      "run_a": 91,
+      "run_b": 91,
+      "result": "equal"
+     },
+     "solder_mask_bridge": {
+      "run_a": 199,
+      "run_b": 199,
+      "result": "equal"
+     },
+     "track_dangling": {
+      "run_a": 199,
+      "run_b": 199,
+      "result": "equal"
+     },
+     "via_dangling": {
+      "run_a": 25,
+      "run_b": 25,
+      "result": "equal"
+     }
+    },
+    "ok": true
+   },
+   {
+    "file": "drc-base-EL.json",
+    "byte_identical_less_date": true,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected": {
+     "run_a": 0,
+     "run_b": 0,
+     "result": "equal"
+    },
+    "types": {
+     "silk_edge_clearance": {
+      "run_a": 2,
+      "run_b": 2,
+      "result": "equal"
+     },
+     "silk_over_copper": {
+      "run_a": 76,
+      "run_b": 76,
+      "result": "equal"
+     },
+     "silk_overlap": {
+      "run_a": 199,
+      "run_b": 199,
+      "result": "equal"
+     },
+     "text_height": {
+      "run_a": 12,
+      "run_b": 12,
+      "result": "equal"
+     }
+    },
+    "ok": true
+   },
+   {
+    "file": "drc-base-JL.json",
+    "byte_identical_less_date": true,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected": {
+     "run_a": "at least 499",
+     "run_b": "at least 499",
+     "result": "floor, not compared"
+    },
+    "types": {
+     "silk_edge_clearance": {
+      "run_a": 4,
+      "run_b": 4,
+      "result": "equal"
+     },
+     "silk_over_copper": {
+      "run_a": 199,
+      "run_b": 199,
+      "result": "equal"
+     },
+     "silk_overlap": {
+      "run_a": 199,
+      "run_b": 199,
+      "result": "equal"
+     },
+     "text_height": {
+      "run_a": 43,
+      "run_b": 43,
+      "result": "equal"
+     }
+    },
+    "ok": true
+   },
+   {
+    "file": "drc-base-JR.json",
+    "byte_identical_less_date": true,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected": {
+     "run_a": "at least 499",
+     "run_b": "at least 499",
+     "result": "floor, not compared"
+    },
+    "types": {
+     "silk_edge_clearance": {
+      "run_a": 8,
+      "run_b": 8,
+      "result": "equal"
+     },
+     "silk_over_copper": {
+      "run_a": 199,
+      "run_b": 199,
+      "result": "equal"
+     },
+     "silk_overlap": {
+      "run_a": 199,
+      "run_b": 199,
+      "result": "equal"
+     },
+     "text_height": {
+      "run_a": 59,
+      "run_b": 59,
+      "result": "equal"
+     }
+    },
+    "ok": true
+   },
+   {
+    "file": "drc-base-K.json",
+    "byte_identical_less_date": true,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected": {
+     "run_a": "at least 499",
+     "run_b": "at least 499",
+     "result": "floor, not compared"
+    },
+    "types": {
+     "silk_edge_clearance": {
+      "run_a": 23,
+      "run_b": 23,
+      "result": "equal"
+     },
+     "silk_over_copper": {
+      "run_a": 199,
+      "run_b": 199,
+      "result": "equal"
+     },
+     "silk_overlap": {
+      "run_a": 199,
+      "run_b": 199,
+      "result": "equal"
+     },
+     "text_height": {
+      "run_a": 4,
+      "run_b": 4,
+      "result": "equal"
+     }
+    },
+    "ok": true
+   },
+   {
+    "file": "drc-base-O1.json",
+    "byte_identical_less_date": true,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected": {
+     "run_a": 0,
+     "run_b": 0,
+     "result": "equal"
+    },
+    "types": {},
+    "ok": true
+   },
+   {
+    "file": "drc-base-O3.json",
+    "byte_identical_less_date": true,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected": {
+     "run_a": 0,
+     "run_b": 0,
+     "result": "equal"
+    },
+    "types": {},
+    "ok": true
+   },
+   {
+    "file": "drc-base-O5.json",
+    "byte_identical_less_date": true,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected": {
+     "run_a": 0,
+     "run_b": 0,
+     "result": "equal"
+    },
+    "types": {},
+    "ok": true
+   },
+   {
+    "file": "drc-base-P.json",
+    "byte_identical_less_date": false,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected": {
+     "run_a": 140,
+     "run_b": 140,
+     "result": "equal"
+    },
+    "types": {
+     "clearance": {
+      "run_a": 187,
+      "run_b": 187,
+      "result": "equal"
+     },
+     "hole_clearance": {
+      "run_a": 8,
+      "run_b": 8,
+      "result": "equal"
+     },
+     "isolated_copper": {
+      "run_a": 1,
+      "run_b": 1,
+      "result": "equal"
+     },
+     "shorting_items": {
+      "run_a": 27,
+      "run_b": 27,
+      "result": "equal"
+     },
+     "silk_over_copper": {
+      "run_a": 53,
+      "run_b": 53,
+      "result": "equal"
+     },
+     "silk_overlap": {
+      "run_a": 72,
+      "run_b": 72,
+      "result": "equal"
+     },
+     "solder_mask_bridge": {
+      "run_a": 154,
+      "run_b": 154,
+      "result": "equal"
+     },
+     "track_dangling": {
+      "run_a": 45,
+      "run_b": 45,
+      "result": "equal"
+     },
+     "via_dangling": {
+      "run_a": 27,
+      "run_b": 27,
+      "result": "equal"
+     }
+    },
+    "ok": true
+   }
+  ],
+  "ok": true
+ },
+ "against_reference_run": {
+  "K": {
+   "poses_equal": true,
+   "placement_record_equal": true,
+   "board_equal_less_uuids": true,
+   "board_items_differing_less_uuids": 0,
+   "drc_counts_equal": true
+  },
+  "JL": {
+   "poses_equal": true,
+   "placement_record_equal": true,
+   "board_equal_less_uuids": true,
+   "board_items_differing_less_uuids": 0,
+   "drc_counts_equal": true
+  },
+  "JR": {
+   "poses_equal": true,
+   "placement_record_equal": true,
+   "board_equal_less_uuids": true,
+   "board_items_differing_less_uuids": 0,
+   "drc_counts_equal": true
+  },
+  "P": {
+   "poses_equal": true,
+   "placement_record_equal": true,
+   "board_equal_less_uuids": true,
+   "board_items_differing_less_uuids": 0,
+   "drc_counts_equal": false,
+   "drc_counts_ref": {
+    "clearance": 499,
+    "hole_clearance": 20,
+    "items_not_allowed": 1,
+    "shorting_items": 76,
+    "silk_edge_clearance": 1,
+    "silk_over_copper": 148,
+    "silk_overlap": 91,
+    "solder_mask_bridge": 199,
+    "track_dangling": 199,
+    "via_dangling": 25,
+    "unconnected": 409
+   },
+   "drc_counts_now": {
+    "clearance": 499,
+    "hole_clearance": 20,
+    "items_not_allowed": 1,
+    "shorting_items": 77,
+    "silk_edge_clearance": 1,
+    "silk_over_copper": 148,
+    "silk_overlap": 91,
+    "solder_mask_bridge": 199,
+    "track_dangling": 199,
+    "via_dangling": 25,
+    "unconnected": 409
    }
   },
-  {
-   "file": "drc-JR.json",
-   "violations": {
-    "count_a": 705,
-    "count_b": 705,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": true
-   },
-   "unconnected_items": {
-    "count_a": 499,
-    "count_b": 499,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": true
-   },
-   "schematic_parity": {
-    "count_a": 0,
-    "count_b": 0,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": true
-   }
+  "EL": {
+   "poses_equal": true,
+   "placement_record_equal": true,
+   "board_equal_less_uuids": true,
+   "board_items_differing_less_uuids": 0,
+   "drc_counts_equal": true
   },
-  {
-   "file": "drc-K.json",
-   "violations": {
-    "count_a": 924,
-    "count_b": 924,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": false
-   },
-   "unconnected_items": {
-    "count_a": 499,
-    "count_b": 499,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": true
-   },
-   "schematic_parity": {
-    "count_a": 0,
-    "count_b": 0,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": true
-   }
+  "O1": {
+   "poses_equal": true,
+   "placement_record_equal": true,
+   "board_equal_less_uuids": true,
+   "board_items_differing_less_uuids": 0,
+   "drc_counts_equal": true
   },
-  {
-   "file": "drc-O1.json",
-   "violations": {
-    "count_a": 37,
-    "count_b": 37,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": true
-   },
-   "unconnected_items": {
-    "count_a": 7,
-    "count_b": 7,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": false
-   },
-   "schematic_parity": {
-    "count_a": 0,
-    "count_b": 0,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": true
-   }
+  "O3": {
+   "poses_equal": true,
+   "placement_record_equal": true,
+   "board_equal_less_uuids": true,
+   "board_items_differing_less_uuids": 0,
+   "drc_counts_equal": true
   },
-  {
-   "file": "drc-O3.json",
-   "violations": {
-    "count_a": 32,
-    "count_b": 32,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": true
-   },
-   "unconnected_items": {
-    "count_a": 7,
-    "count_b": 7,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": false
-   },
-   "schematic_parity": {
-    "count_a": 0,
-    "count_b": 0,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": true
-   }
-  },
-  {
-   "file": "drc-O5.json",
-   "violations": {
-    "count_a": 36,
-    "count_b": 36,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": true
-   },
-   "unconnected_items": {
-    "count_a": 7,
-    "count_b": 7,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": false
-   },
-   "schematic_parity": {
-    "count_a": 0,
-    "count_b": 0,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": true
-   }
-  },
-  {
-   "file": "drc-P.json",
-   "violations": {
-    "count_a": 1259,
-    "count_b": 1259,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": false
-   },
-   "unconnected_items": {
-    "count_a": 409,
-    "count_b": 409,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": false
-   },
-   "schematic_parity": {
-    "count_a": 0,
-    "count_b": 0,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": true
-   }
-  },
-  {
-   "file": "drc-base-P.json",
-   "violations": {
-    "count_a": 574,
-    "count_b": 574,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": true
-   },
-   "unconnected_items": {
-    "count_a": 140,
-    "count_b": 140,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": false
-   },
-   "schematic_parity": {
-    "count_a": 0,
-    "count_b": 0,
-    "counts_by_type_equal": true,
-    "same_items_ignoring_order": true
-   }
+  "O5": {
+   "poses_equal": true,
+   "placement_record_equal": true,
+   "board_equal_less_uuids": true,
+   "board_items_differing_less_uuids": 0,
+   "drc_counts_equal": true
   }
- ],
- "fields_synced_total": 36
+ }
 }

@@ -17,7 +17,8 @@ one() {
   rm -rf "$O"; mkdir -p "$O"
   sha256sum $FIXED > "$O/fixed-inputs.sha256"
   python3 $S/variant.py --variant "$O" > "$O/variant.log" 2>&1
-  python3 $S/pin_order_test.py "$O/link-gate-variant.json" "$O/pin-order-test.json" "$RESITE" > "$O/pin-order-test.log" 2>&1 || true
+  python3 $S/pin_order_test.py "$O/link-gate-variant.json" "$O/pin-order-test.json" "$RESITE" > "$O/pin-order-test.log" 2>&1
+  python3 $S/verifier_mutation_test.py "$O" "$O/verifier-mutation-test.json" > "$O/verifier-mutation-test.log" 2>&1
   sha256sum $FIXED > "$O/fixed-inputs-after.sha256"
   cmp "$O/fixed-inputs.sha256" "$O/fixed-inputs-after.sha256"
   # native ERC receipts carry the run date; everything else must match byte for byte
@@ -26,6 +27,7 @@ one() {
 one
 rm -rf "$O-a"; cp -a "$O" "$O-a"
 one
-diff -r -x erc "$O-a" "$O" && echo "two runs identical (native ERC receipts excluded: they carry the run date)"
-tail -1 "$O/variant.log"; cat "$O/pin-order-test.log"
+diff -r -x erc "$O-a" "$O"
+echo "two runs identical (native ERC receipts excluded: they carry the run date)"
+tail -1 "$O/variant.log"; cat "$O/pin-order-test.log" "$O/verifier-mutation-test.log"
 python3 $S/summarize.py "$O" $S
