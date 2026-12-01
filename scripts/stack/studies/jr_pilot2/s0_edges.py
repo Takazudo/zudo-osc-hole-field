@@ -41,6 +41,8 @@ def main(board_p, out_p, refill=None):
     board = pcbnew.LoadBoard(board_p)
     if refill == 'refill' and not pcbnew.ZONE_FILLER(board).Fill(board.Zones()):
         raise SystemExit('refill failed')
+    if refill == 'refill':
+        board.BuildConnectivity()   # the fill changes zone islands; the connectivity is rebuilt from it
     conn = board.GetConnectivity()
     conn.RecalculateRatsnest()
     seeds = [p for fp in board.GetFootprints() for p in fp.Pads()] + list(board.GetTracks())

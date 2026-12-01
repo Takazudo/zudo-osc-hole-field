@@ -14,8 +14,9 @@ from pathlib import Path
 
 CLASSES = [('1', 'escapes', 'FH12 escapes'), ('2', 'm1', 'Bypass (M1)'), ('3', 'taps', 'Rail taps'), ('3j', 'join12', '-12V island joins'),
            ('4', 'm2', 'Inverting nodes (M2)'), ('4j', 'join12', '-12V island joins'), ('5', 'dist', 'Rail distribution'),
-           ('5j', 'join12', '-12V island joins'), ('6', 'm3', 'Jack and pot nets (M3)'), ('7', 'prefan', 'Pre-fan (stage 2b)')]
-OPTIONAL = ('3j', '4j', '5j', '7')   # a join only when an island needs it; the stage 2 record has no stage 2b proposal
+           ('5j', 'join12', '-12V island joins'), ('6', 'm3', 'Jack and pot nets (M3)'), ('7', 'prefan', 'Pre-fan (stage 2b)'),
+           ('7j', 'join12', '-12V island joins')]
+OPTIONAL = ('3j', '4j', '5j', '7', '7j')   # a join only when an island needs it; the stage 2 record has no stage 2b proposal
 
 
 def key_of(item):

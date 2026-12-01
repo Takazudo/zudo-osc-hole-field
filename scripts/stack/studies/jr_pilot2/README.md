@@ -1,4 +1,4 @@
-# JR pilot 2 (brief Revision 3, DS-309): stage 2 done; classes 1, 2 and 6 complete, classes 3, 4 and 5 not
+# JR pilot 2 (brief Revision 3, DS-309): stages 2 and 2b done; classes 1, 2 and 6 complete, classes 3, 4 and 5 not
 
 Unvalidated draft study of the JR board (`mnta-osc-jack-right`, mounting pads on AGND) under
 `circuit/orchestration/campaigns/osc-stack-20261114/mc04-jr-pilot2-routing-brief-20261201.md` Revision 3 (commit
@@ -78,6 +78,22 @@ island is joined when its −12V items share a cluster with the main fill.
   (+12V, −12V, AGND). Pass 2, up to 3 rounds, admits a crossing only on another layer at 60 to 90 degrees.
 - **−12V join.** An In3.Cu track to 0.5 mm inside the main fill within 8 mm, else a via pair within 10 mm.
 
+## Stage 2b pre-fanned 949 of 1,395 pins; DRC 0 and 0; stage 2 copper unchanged; replay byte-identical
+
+`prefan.json` (`s2b_run.sh`, `s2b_prefan.py`, `s2b_publish.py`). The set is every SMD pad at an end of an edge of the
+complete native ratsnest (after a refill) that touches no track or via: 1,395 pins. 949 got a stub and class via
+within 1.0 mm (ASSUMED) of the pad edge. 446 were not placed: 445 for a via keep-out, pad or clearance, 1 for an FH12
+land row. Every clearance carries the M2 margin (+0.01 mm); a first run without it gave two DRC clearance items
+(0.1995 and 0.1976 mm against 0.20 mm).
+
+The pre-fan vias cut the −12V In3.Cu fill into six islands. Two held −12V vias without a connection to the main fill
+(2,123.8 and 30.9 mm²). Both were joined as after classes 3 to 5, by via pairs on In2.Cu (8.4 and 2.1 mm), and the DRC
+again showed 0 and 0.
+
+The common base (`stage2b/board-common.kicad_pcb`, a5ed2ccf…) holds the 6,573 stage 2 items unchanged, 949 pre-fan
+vias and stubs and the 5 join items. It has 3,526 SMD pins and 1,003 native open edges after a refill (2,046 with the
+zones as saved). The replay on `.circuit-cache/jr-pilot2-r2/` gave the same board, proposals and records byte for byte.
+
 ## Files
 
 | File | What it holds |
@@ -87,3 +103,4 @@ island is joined when its −12V items share a cluster with the main fill.
 | `critical-rev2.json`, `stop-rev2.json` | The Revision 2 run's records |
 | `s0_*`, `s1_*` | Stage 0 and 1 scripts |
 | `s2_*` | Stage 2 scripts. `s2_run.sh` runs the classes; `s2_publish.py` writes `critical.json` |
+| `prefan.json`, `s2b_*` | Stage 2b record and scripts |
