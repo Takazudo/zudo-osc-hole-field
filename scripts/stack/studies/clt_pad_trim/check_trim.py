@@ -38,6 +38,8 @@ EXPECTED_TRACKED = {
     '.claude/skills/component-samtec-clt-104-02-l-d-be-k-tr/manifest.json':
         'item 3: the new interaction ID on the record (record/interaction parity)',
     'doc/src/content/docs/components/index.mdx': 'item 3: pnpm circuit:generate, interaction count 76 -> 77',
+    'circuit/orchestration/campaigns/osc-stack-20261114/reviews/mc04-clt-pad-trim-result-review-20261201.md':
+        'not from this task: the manager\'s result review (1146c4e2)',
 }
 
 
@@ -186,10 +188,18 @@ def capped_types(*counters):
     return sorted({t for c in counters for t in c if c[t] >= (499 if t == 'clearance' else CAP)})
 
 
+def unconnected(d):
+    return {tuple(sorted(i['uuid'] for i in v['items'])): [i['description'] for i in v['items']]
+            for v in d.get('unconnected_items', [])}
+
+
 def drc_compare(run, new, base, rd_new, rd_base):
-    """Default reports compared item by item (type and item UUIDs). Every difference gets a cause; a difference with
-    none fails the row. The --all-track-errors reports of the same boards give the cause for items that KiCad's default
-    first-error-per-track report lists on one side only, and are compared the same way."""
+    """Default reports compared item by item. Key: (type, item UUIDs, description) for a type below the report cap,
+    (type, item UUIDs) for a capped type (its listed sample changes from run to run); an item whose UUIDs match but
+    whose description differs is listed as changed. Unconnected items are compared one by one on their item UUIDs.
+    Every difference gets a cause; a difference with none fails the row. The --all-track-errors reports of the same
+    boards give the cause for items that KiCad's default first-error-per-track report lists on one side only, and are
+    compared on (type, item UUIDs). The other run (RUN-a) shows whether an unconnected endpoint also varies there."""
     dn, db = load(run / f'drc-{new}.json'), load(run / f'drc-{base}.json')
     an, ab = load(run / f'drc-all-{new}.json'), load(run / f'drc-all-{base}.json')
     own = own_pairs(rd_new) | own_pairs(rd_base)
@@ -231,6 +241,31 @@ def drc_compare(run, new, base, rd_new, rd_base):
     new_items = [[t, list(u), new_cause(t, u)] for t, u in sorted(kn - kb)]
     removed = [[t, list(u), removed_cause(t, u)] for t, u in sorted(kb - kn) if not (t == 'hole_clearance' and u in own)]
     all_new = [[t, list(u), new_cause(t, u, capped_all)] for t, u in sorted(kan - kab)]
+    # same items, different description (uncapped types): the reported distance or detail changed
+    dsc_n = {(t, u): d for t, u, d in inn if t not in capped}
+    dsc_b = {(t, u): d for t, u, d in inb if t not in capped}
+    changed = []
+    for k in sorted(set(dsc_n) & set(dsc_b)):
+        if dsc_n[k] != dsc_b[k]:
+            cause = ('same items; the socket pad is shortened 0.07 mm on the NPTH side, so the reported distance '
+                     'changes' if set(k[1]) & spads else None)
+            changed.append([k[0], list(k[1]), dsc_b[k], dsc_n[k], cause])
+    # unconnected items one by one
+    other = Path(f'{run}-a')
+    un, ub = unconnected(dn), unconnected(db)
+    un_o, ub_o = (unconnected(load(other / f'drc-{x}.json')) if (other / f'drc-{x}.json').is_file() else None for x in (new, base))
+    varies = (un_o is not None and set(un_o) != set(un)) or (ub_o is not None and set(ub_o) != set(ub))
+
+    def un_cause(u):
+        if not set(u) & spads:
+            return None
+        if varies:
+            return ('KiCad reports a different endpoint for the same unconnected socket pad from run to run (this board '
+                    'pair also differs between the two runs: ' + ('new' if un_o is not None and set(un_o) != set(un) else '')
+                    + (' baseline' if ub_o is not None and set(ub_o) != set(ub) else '') + '); not caused by the trim')
+        return 'involves a socket pad shortened 0.07 mm on the NPTH side; the reported endpoint changes'
+    un_diff = ([['new only', list(u), un[u], un_cause(u)] for u in sorted(set(un) - set(ub))]
+               + [['baseline only', list(u), ub[u], un_cause(u)] for u in sorted(set(ub) - set(un))])
     own_n = sum(1 for t, u in kn if t == 'hole_clearance' and u in own)
     own_b = sum(1 for t, u in kb if t == 'hole_clearance' and u in own)
     return {'parity_new': len(dn.get('schematic_parity', [])), 'parity_base': len(db.get('schematic_parity', [])),
@@ -243,7 +278,9 @@ def drc_compare(run, new, base, rd_new, rd_base):
             'new_items': new_items, 'removed_items_other_than_socket_own': removed,
             'all_track_types_new': dict(sorted(tan.items())), 'all_track_types_base': dict(sorted(tab.items())),
             'all_track_capped_types': capped_all, 'all_track_new_items': all_new,
-            'unexplained': [x for x in new_items + removed + all_new if x[2] is None]}
+            'changed_descriptions': changed, 'unconnected_differences': un_diff,
+            'unexplained': [x for x in new_items + removed + all_new if x[2] is None]
+            + [x for x in changed if x[4] is None] + [x for x in un_diff if x[3] is None]}
 
 
 def main(run, out):
@@ -415,13 +452,17 @@ def main(run, out):
     repro = (ROOT / f'{run}-repro.txt')
     differing = re.findall(r'Files \S+/(\S+) and \S+ differ', repro.read_text()) if repro.is_file() else ['missing']
     other_runs = Path(f'{run}-a')
-    drc_same = {}
+    drc_same, un_runs = {}, {}
     for f in differing:
         if f.startswith('drc-') and f.endswith('.json'):
             a, b = load(run / f), load(other_runs / f)
             ta = collections.Counter(t for t, _, _ in drc_items(a))
             tb = collections.Counter(t for t, _, _ in drc_items(b))
             cap = capped_types(ta, tb)
+            ua, ub2 = unconnected(a), unconnected(b)
+            if set(ua) != set(ub2):
+                un_runs[f] = {'this_run_only': [[list(u), ua[u]] for u in sorted(set(ua) - set(ub2))],
+                              'other_run_only': [[list(u), ub2[u]] for u in sorted(set(ub2) - set(ua))]}
             drc_same[f] = (ta == tb and sorted(x for x in drc_items(a) if x[0] not in cap)
                            == sorted(x for x in drc_items(b) if x[0] not in cap)
                            and len(a.get('unconnected_items', [])) == len(b.get('unconnected_items', []))
@@ -430,10 +471,14 @@ def main(run, out):
         else:
             drc_same[f] = False
     rows['Reproducibility'] = {'files_differing_between_runs': differing, 'drc_reports_equal_by_items': drc_same,
-                               'terms': 'DS-287: every file byte-identical except native DRC reports, which are compared '
-                                        'by per-type counts, parity and unconnected items, and item by item (type, item '
-                                        'UUIDs, description) for every type below the report cap; KiCad picks one item of '
-                                        'equal violations, so a capped type lists a different sample from run to run',
+                               'unconnected_run_to_run': un_runs,
+                               'terms': 'DS-287: every file byte-identical except native DRC reports. Two runs of one '
+                                        'board compare per-type counts, the parity list, the unconnected count, and the '
+                                        'items of every type below the report cap one by one on (type, item UUIDs, '
+                                        'description); KiCad picks one item of equal violations, so a capped type lists a '
+                                        'different sample from run to run. Unconnected items are compared by count here, '
+                                        'because KiCad reports a different endpoint for the same unconnected pad from run '
+                                        'to run (listed in unconnected_run_to_run)',
                                'stage2': 'regen.sh re-run and gen_samtec_el_joint.py --check leave the tree unchanged'}
     lines = repro.read_text().splitlines() if repro.is_file() else []
     rows['Reproducibility']['other_lines'] = [ln for ln in lines if not re.match(r'Files \S+ and \S+ differ$', ln)]

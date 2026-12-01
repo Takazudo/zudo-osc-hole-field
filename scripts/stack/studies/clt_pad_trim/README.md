@@ -110,6 +110,13 @@ Three EL copies were rebuilt, and each compares with a baseline copy of the earl
     and that track's first error had been a clearance item against pad 1, which the trim removes.
   - With `--all-track-errors`, 2 shorting items between old tracks and J60401 pad 7 become clearance items at
     0.037 mm.
+  - Changed description, same items (added after review N1): J60201 pad 7 (+5V) against a +12V track goes from
+    0.0297 mm to 0.0792 mm on all six copies, because the pad is shortened on the NPTH side.
+  - Unconnected items, compared one by one (review N1): the count stays 22. On `cltptm` (J60601 pad 7) and `cltptr4`
+    (J60601 pad 3), the reported track endpoint of the same unconnected pad differs from the baseline. This is not
+    caused by the trim: KiCad picks a different endpoint for that pad from run to run. In the other run, `cltptm`
+    matches its baseline exactly, and the baseline `cltptbr4` itself swaps between the two runs (listed under
+    `unconnected_run_to_run`).
 
 These old tracks are the pre-rip-up routing already listed in DS-305.
 
@@ -124,8 +131,13 @@ flat start of 1.538 mm is a raster read.
 
 **Reproducibility.** Two runs agree by DS-287 terms:
 - every file except the native DRC reports is byte-identical;
-- the DRC reports agree in per-type counts, parity and unconnected counts, and item by item for every type below the
-  cap.
+- the DRC reports agree in per-type counts, the parity list and the unconnected count, and item by item on
+  (type, item UUIDs, description) for every type below the cap. Unconnected items are compared by count between runs,
+  because KiCad's reported endpoint for the same unconnected pad varies from run to run.
+
+Against the baseline, `drc_compare()` matches items on (type, item UUIDs, description) for uncapped types and on
+(type, item UUIDs) for capped types. It also lists same-UUID items whose description changed, and compares unconnected
+items one by one.
 
 A second `regen.sh` and `--check` leave the tree unchanged.
 
