@@ -1,7 +1,8 @@
-# EL joint parts task (DS-14, DS-28, DS-285), Revision 2
+# EL joint parts task (DS-14, DS-28, DS-285), Revision 3
 
-Status: Revision 2 after the brief review (c65a589c). Stage 0 may run. Stage 1 and later wait for the recheck of the
-blocking items. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an unvalidated draft.
+Status: Revision 3 after the focused recheck (25e46d6e). Stage 0 may run; stage 1 follows the design authority's
+reading of the stage 0 report. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an
+unvalidated draft.
 
 ## Principle
 
@@ -20,12 +21,16 @@ the switch off, every tracked board output stays byte-identical.
 - This task runs in its own worktree on its own branch, seeded from the durable stage 3 copy
   (`/mnt/project-files/osc-fh12-variant/stage3/`), each file equal to `boards.sha256`. It shares no cache
   with the link re-check or the land clearance work.
+- The durable seed holds no `fh12v-lib`, which every copied `sym-lib-table` names. Before any ERC or parity run
+  on the seed, rebuild the variant tree with `variant.py` in this worktree, to a seed output root. Its counts
+  must equal `result-ds285.json` (62 links, 124 FH12 parts, 6 joint sites, 12 placeholders, 26 pass-throughs,
+  0 ERC errors). A difference is a STOP.
 - `bash scripts/checks/regen-all.sh` in that worktree, with any tracked regeneration committed before task edits.
 - `pnpm circuit:check` before and after, and before and after stage 1. `--online` is never used.
 - KiCad 10.0.6 through `scripts/kicad/run.sh` only. A missing oracle is a failure, not a skip.
 - Record the start commit. It is the diff base for the switch-off term.
-- Stage 3 and stage 4 start only after the independent review of the link re-check and land clearance results
-  has landed (DS-292).
+- The review of the link re-check and land clearance results has landed (0822bc3b); the DS-292 gate for stage 3
+  and stage 4 is met.
 - `git add` by path only. Aggregate outputs that conflict at merge are regenerated, not hand-merged.
 - A cache export with a time stamp (`master.net`) is hashed raw and with its date line removed; the second hash
   is the one compared.
@@ -81,6 +86,8 @@ Follow `.claude/skills/component-spec-audit/references/new-component-workflow.md
 - Symbols and footprints from a generator beside `scripts/libgen/gen_fh12_connectors.py`, following the FH12
   precedent (4d5fe9c6). Existing symbol and footprint blocks stay byte-equal; the aggregate
   `symbols/zudo-osc-hole-field.kicad_sym` gains only the two new symbols.
+- Courtyards of both new footprints by `courtyard_growth_mm` of `land-patterns.json`, the rule the envelopes in
+  `stack-candidate.json` were derived with. Report each courtyard against its recorded envelope.
 - Socket footprint from the bottom-entry figure of the retained layout: the eight 0.86 +0.05/-0 mm NPTH
   pass-through holes, without the `-A` holes. Stacker footprint from the double-row figure, without the `-A` or
   `-LC` holes.
@@ -120,7 +127,7 @@ Copies of the stage 3 EL and P candidates in a new cache directory with their ow
 | --- | --- |
 | Evidence | `pnpm circuit:check` passes; every fact has a source or says UNSOURCED; `selected` unchanged; only the listed stage 1 files changed |
 | Record | `clt-d-2x4` names the `-BE-` code; `land-pattern.json`, `parameters.json` and `stack-candidate.json` byte-equal |
-| Library | existing symbol and footprint blocks byte-equal; footprint pads and holes equal the retained figures, dimension by dimension, in a table; no `-A` hole |
+| Library | existing symbol and footprint blocks byte-equal; footprint pads and holes equal the retained figures, dimension by dimension, in a table; no `-A` hole; each courtyard equals its recorded envelope within 0.01 mm, or the difference is listed with its cause |
 | Counts | 62 links, 124 FH12 parts, 6 joint sites, 12 joint parts with footprints, 0 placeholders, 0 GH headers |
 | Nets | the verifier passes against the master netlist; 48 contacts: 18 signal, 12 AGND, 18 rail; 26 pass-throughs; the retired list unchanged |
 | Numbering | the per-site table; the independent pad check passes at 48 of 48 holes; mutations each fail: two contacts swapped on one side, the table mirrored along the row, the two rows swapped |
@@ -128,7 +135,7 @@ Copies of the stage 3 EL and P candidates in a new cache directory with their ow
 | Outline | the P copy outline equals the old outline plus the three tab rectangles; one closed loop; no other item differs from the stage 3 P copy |
 | Boards | parity 0 on EL and P with the joint parts included; 0 courtyard overlaps; every stacker courtyard inside the tabbed outline; 0 existing parts moved; unique UUIDs |
 | Heights | body heights and pin length against 7.2 mm, as figures |
-| Switch off | `git diff <start> -- boards schematic design symbols footprints` shows only: the new files under `symbols/src/` and the footprint library; the two new symbols in `symbols/zudo-osc-hole-field.kicad_sym`; `design/stack/connectors/land-patterns.json`; a new record under `design/connectors/` if the precedent's generator writes one; in `design/reports/instrument-readiness.json` the two new symbol hash lines and the generator source-hash line of DS-286. Outside that path set, listed in the result: the stage 1 files, `circuit/cad-receipts/` for the two parts, `scripts/libgen/`, and 3D models if any |
+| Switch off | `git diff <start> -- boards schematic design symbols footprints` shows only: the new files under `symbols/src/` and the footprint library; the two new symbols in `symbols/zudo-osc-hole-field.kicad_sym`; `design/stack/connectors/land-patterns.json`; a new record under `design/connectors/` if the precedent's generator writes one; new 3D models under `footprints/kicad/zudo-osc-hole-field.3dshapes/`, if the generator writes any; in `design/reports/instrument-readiness.json` the two new symbol hash lines and the generator source-hash line of DS-286. Outside that path set, listed in the result: the stage 1 files, `circuit/cad-receipts/` for the two parts, and `scripts/libgen/` |
 | Reproducibility | the DS-287 term |
 | Exit | any STOP or failed row exits non-zero |
 

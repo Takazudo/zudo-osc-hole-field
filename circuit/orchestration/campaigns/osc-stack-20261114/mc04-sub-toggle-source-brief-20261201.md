@@ -1,7 +1,7 @@
-# SUB toggle source task (DS-02, DS-30, DS-285), Revision 2
+# SUB toggle source task (DS-02, DS-30, DS-285), Revision 3
 
-Status: Revision 2 after the brief review (c65a589c). Stage 0 may run. Stage 2 and later wait for the recheck of the
-blocking items. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an unvalidated draft.
+Status: Revision 3 after the focused recheck (25e46d6e). Stage 0 and stage 1 may run. Limits ASSUMED. Nothing
+adopted; #318 stays HOLD. Every schematic and PCB here is an unvalidated draft.
 
 ## Principle
 
@@ -12,7 +12,8 @@ into the FH12 variant of the sources. It takes the four `SUB_SEL` positions on P
 
 ## Scope: the variant only
 
-- Nothing under `design/` changes. The core source is `design/spec/modules/oscillator.py`, assembled by
+- Nothing under `design/` changes, except the stored generator source-hash line of `project_boards.py` in
+  `design/reports/instrument-readiness.json`, which DS-286 allows. The core source is `design/spec/modules/oscillator.py`, assembled by
   `design/spec/instrument.py` and split by `design/spec/modules/io_partition.py`; all three are pinned by hash
   in `design/reports/instrument-readiness.json`, `scripts/checks/mc02_passive_options/source-pins.json` and
   `design/power/protection58-audit.json`, and stay byte-equal.
@@ -29,9 +30,11 @@ into the FH12 variant of the sources. It takes the four `SUB_SEL` positions on P
 
 ## Start
 
-- This task runs in the same second worktree as the EL joint parts task, after that task's stage 4.
-- Stage 2 starts only after the independent review of the link re-check and land clearance results has landed
-  (DS-292) and after the EL joint parts task's stage 3.
+- This task runs in the same second worktree as the EL joint parts task.
+- Stage 0 and stage 1 may run now.
+- Stage 2 starts after the EL joint parts task's stage 3. The review of the link re-check and land clearance
+  results has landed (0822bc3b), so that gate is met.
+- Stage 3 starts after the EL joint parts task's stage 4, because it uses the tabbed P copy.
 - `git add` by path only. If both tasks add inventory lines, the aggregate outputs are regenerated, not
   hand-merged.
 - `.circuit-cache/partition/master.net` is never overwritten by this task's outputs. It is hashed raw and with
@@ -141,7 +144,7 @@ Return to the design authority with figures.
 - A part of the proposal has no inventory line at all and no retained source. A series line with UNRESOLVED status is not this STOP.
 - DS-77 fails on L08 at the four positions, or a `SUB_SEL` line would need another position or another link.
 - A new connection on a sensitive or reference net.
-- An ERC error; a net difference outside the comparison netlist.
+- An ERC error; a net difference outside the declared list.
 - A toggle courtyard leaves its tab rectangle, or meets a courtyard of O1, O3 or O5 (stage 3 for P).
 - A jack, pot or toggle would have to move; any lock byte change.
 - A tracked output changes with the switch off.
