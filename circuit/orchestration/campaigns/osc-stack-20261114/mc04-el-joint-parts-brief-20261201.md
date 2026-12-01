@@ -1,6 +1,6 @@
-# EL joint parts task (DS-14, DS-28, DS-285), Revision 5
+# EL joint parts task (DS-14, DS-28, DS-285), Revision 6
 
-Status: Revision 5 after the checkpoint (DS-300); earlier: Revision 4 after the design authority's reading of stage 0 (DS-297). Stage 1 may run, the `fh12v-lib`
+Status: Revision 6 after the two STOPs (DS-301); fixes run, then one independent review. Earlier: Revision 5 after the checkpoint (DS-300); Revision 4 after the design authority's reading of stage 0 (DS-297). Stage 1 may run, the `fh12v-lib`
 rebuild first. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an
 unvalidated draft.
 
@@ -122,6 +122,9 @@ Copies of the stage 3 EL and P candidates in a new cache directory with their ow
 - No existing part moves. The lock stays byte-equal.
 - **Independent pad check**, written apart from the table generator and importing none of it: at each of the 48
   hole centres, the socket pad and the stacker pad of that column and row side carry `pin_map[n-1]`.
+- On the EL copy, `UNSELECTED-BULK-2:F.Cu` and `UNSELECTED-BULK-3:F.Cu` are cut to x ≤ 214.5 mm (DS-31, panel
+  frame; the same edge reads x ≤ 314.5 mm in the board frame of the stage 4 report), with areas recorded before
+  and after. The tracked EL board is not edited.
 
 ## Acceptance
 
@@ -135,7 +138,7 @@ Copies of the stage 3 EL and P candidates in a new cache directory with their ow
 | Numbering | the per-site table; the independent pad check passes at 48 of 48 holes; mutations each fail: two contacts swapped on one side, the table mirrored along the row, the two rows swapped |
 | ERC | 0 errors on all 8 boards; no warning that the stage 2 record of the FH12 task does not have |
 | Outline | the P copy outline equals the old outline plus the five tab rectangles; one closed loop; no other item differs from the stage 3 P copy |
-| Boards | parity 0 on EL and P with the joint parts included; 0 courtyard overlaps; every stacker courtyard inside the tabbed outline; 0 existing parts moved; unique UUIDs |
+| Boards | parity 0 on EL and P with the joint parts included; 0 courtyard overlaps; every stacker courtyard inside the tabbed outline; 0 existing parts moved; unique UUIDs; `items_not_allowed` 0 on EL after the DS-31 cut |
 | Heights | body heights and pin length against 7.2 mm, as figures |
 | Switch off | No tracked board, schematic or generator output changes. `git diff <start> -- boards schematic design symbols footprints` shows only: the new symbol sources and footprints, and 3D models under `footprints/kicad/zudo-osc-hole-field.3dshapes/`; the two new symbols in `symbols/zudo-osc-hole-field.kicad_sym`; `design/stack/connectors/land-patterns.json`; `design/connectors/samtec-el-joint.json`; the two unpublished-record entries in `design/standard/catalogue-publication.json`; and stored hash lines that follow an allowed file, in `design/reports/instrument-readiness.json`, `design/power/monitor-permit-native-report.json` and `design/power/monitor-reference-capacitance-report.json`. Every changed line is listed in the result |
 | Reproducibility | the DS-287 term |
@@ -169,6 +172,9 @@ Return to the design authority with figures.
 - The tab outline in P's tracked source and in the board generator: an adoption item.
 - The plan gaps of the tabs to O1, O3 and O5 (0.15 mm and 2.1 mm, different planes) as physical edge clearances.
 - The power-post lands on `TAB-POWER` and `TAB-POWER-AGND`.
+- A rule or pad change for the socket pad to its own NPTH (0.13 mm against the 0.25 mm board minimum): ruled after
+  the review, from the Samtec figure and the retained fabricator row.
+- The DS-31 reserve cut in EL's tracked source: an adoption item.
 
 ## Revision log
 
@@ -177,3 +183,4 @@ Return to the design authority with figures.
 - Revision 3: applies the design authority's text changes of DS-295 after the focused recheck at 25e46d6e.
 - Revision 4: applies the wording changes of DS-297 after the stage 0 report (wt-b 74a799db): five tabs, the four `land-patterns.json` fields and its hash, two NOT RUN items.
 - Revision 5: applies DS-300 at the checkpoint (wt-b 14448bfa): the Switch off row names the allowed hash lines and records.
+- Revision 6: applies DS-301 after the STOP at wt-b 740f6f94: EL reserve cut to DS-31, Boards row, two NOT RUN items.
