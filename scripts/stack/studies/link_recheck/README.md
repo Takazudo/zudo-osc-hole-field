@@ -26,6 +26,24 @@ run. Retained catalogue: `hirose/fh12/fh12-catalog-pdf-2016-11-19-lcsc-mirror.pd
 (8 circuits: A 3.5, B 7.1, C 8.1, D 4.57 mm). The drawing's dimension letters do not render in this copy, and no
 dimension is named as the actuator.
 
+## DS-294 re-run equals the 10791711 record in every row; only the input record changed
+
+`export_twice.sh` exports the master netlist twice with the `regen.sh` command, into
+`.circuit-cache/link-recheck/master-export/`. The two exports differ only in the `(date "...")` line. `ds294.py`
+writes `ds294-rerun.json`.
+
+| Item | Raw SHA-256 | Date-stripped SHA-256 |
+| --- | --- | --- |
+| Export a | `84eb4e30…71b23` | `1eddb7ba…7b0240` |
+| Export b | `56e1657b…5f3c87` | `1eddb7ba…7b0240` |
+| `master.net` used | `d8b9f8c5…178025` | `1eddb7ba…7b0240` |
+
+- Every result row, and `mutations.json`, equals the 10791711 record. Only the raw `master.net` hash differs among the inputs.
+- `check.py` now records each cache export with a time stamp twice, raw and date-stripped: `master.net` and the eight variant netlists. The date-stripped hash is the one compared.
+- `git diff 10791711 HEAD -- schematic scripts/partition scripts/checks/io_partition60.py design` is empty.
+- The lost copy `ce4e5f9c…` that 10791711 recorded is not comparable. It was overwritten by a later `regen-all.sh`, and no copy was kept.
+- The `master.net` used is kept at `/mnt/project-files/osc-fh12-variant/master.net`.
+
 ## DS-290 terms T1 and T2 pass on every link
 
 The cable width comes from the retained LX drawing, not from the ruling's 4.5 mm.

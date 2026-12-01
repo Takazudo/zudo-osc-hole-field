@@ -171,6 +171,25 @@ def input_hashes():
     return {f: sha(f) for f in files}
 
 
+DATE_LINE = re.compile(rb'^\s*\(date "[^"]*"\)\s*$')
+
+
+def stripped_sha(p):
+    """DS-293/DS-294: a KiCad netlist export carries its export time on one (date "...") line; the hash compared is
+    the one with that line removed (empty (date) title-block lines stay)."""
+    lines = ((ROOT / p).read_bytes()).splitlines(keepends=True)
+    kept = [ln for ln in lines if not DATE_LINE.match(ln)]
+    return hashlib.sha256(b''.join(kept)).hexdigest(), len(lines) - len(kept)
+
+
+def timestamped_hashes():
+    out = {}
+    for f in [MASTER] + [f'{NETLISTS}/{KEYS[k]}.net' for k in KEYS]:
+        h, n = stripped_sha(f)
+        out[f] = {'raw': sha(f), 'date_stripped': h, 'date_lines_removed': n}
+    return out
+
+
 def durable_check():
     """Each file of the eight stage 3 copies against its entry in boards.sha256 of the durable copy (175 entries)."""
     rows = [ln.split(None, 1) for ln in Path(DURABLE).read_text().splitlines() if ln.strip()]
@@ -699,6 +718,12 @@ def main(extract, out, mut_out=None):
     after = input_hashes()
     res['inputs'] = {
         'sha256': before, 'equal_before_and_after': before == after,
+        'timestamped_exports': timestamped_hashes(),
+        'timestamp_rule': 'DS-293/DS-294: cache exports with a time stamp are hashed raw and with the (date "...") line '
+                          'removed; the date-stripped hash is the one compared',
+        'master_net_lost_copy': {'sha256_raw': 'ce4e5f9c790e3bafa9335dea7921274f355e6be4e23ad2fbf3f0c3347af7195a',
+                                 'recorded_by': '10791711', 'status': 'not comparable: that export was overwritten '
+                                 'by a later regen-all.sh and no copy was kept (DS-293)'},
         'first_recorded_here': [VGATE, MASTER, DS269] + [f'{NETLISTS}/{KEYS[k]}.net' for k in KEYS],
         'note': 'the variant netlists, the master netlist, link-gate-variant.json and the DS-269 re-site record have no '
                 'hash on a tracked record; their hashes are first recorded here (brief Revision 2)',

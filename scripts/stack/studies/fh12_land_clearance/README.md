@@ -37,6 +37,23 @@ Rows that pass on all eight boards:
 - no new clearance item where stage 3 was uncapped;
 - DS-287 reproducibility between two runs: parity items, courtyard items, per-type and unconnected counts, with a capped type as a floor.
 
+### DS-294: on P stripped of copper, rule 1 takes 389 same-footprint items to 0, with nothing else changed
+
+`run_p_strip.sh` copies the P rule copy twice and removes every track, via and zone with `strip_copper.py`.
+- Removed: 3,978 tracks, 526 vias, 3 copper zones and 87 rule areas.
+- Kept: 369 footprints and the outline.
+- The P rule copy stays equal to its hash list.
+
+`p_strip.py` writes `result-p-strip-ds294.json`.
+
+| Run | Clearance | Same-footprint | Other types | Unconnected | Parity |
+| --- | --- | --- | --- | --- | --- |
+| Without the rules | 389, all listed | 389 | silk_edge 1, silk_overlap 91, silk_over_copper 148 | 499 (floor) | 0 |
+| With the rules | 0 | 0 | the same | 499 (floor) | 0 |
+
+On the P rule copy as it is, the shorting items (77 to 85) and the capped clearance are recorded as void-copper
+effects, against the P rip-up (DS-294). The six connectors are J702501, J702801, J703501, J704101, J706001 and J706101.
+
 ### Rules: rule 1 unchanged, rule 2 simplified as ruled
 
 `fh12_variant/rules_s3.py --stage3` writes `.circuit-cache/fh12s3r-<id>/`, byte copies of the stage 3 trees. Each
