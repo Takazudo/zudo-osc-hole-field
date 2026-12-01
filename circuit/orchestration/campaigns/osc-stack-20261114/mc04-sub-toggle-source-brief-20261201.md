@@ -1,6 +1,7 @@
-# SUB toggle source task (DS-02, DS-30, DS-285), Revision 3
+# SUB toggle source task (DS-02, DS-30, DS-285), Revision 4
 
-Status: Revision 3 after the focused recheck (25e46d6e). Stage 0 and stage 1 may run. Limits ASSUMED. Nothing
+Status: Revision 4 after the design authority's reading of stage 0 (DS-297). D has no stage 1 work; stage 2
+follows the EL joint parts task's stage 3. Limits ASSUMED. Nothing
 adopted; #318 stays HOLD. Every schematic and PCB here is an unvalidated draft.
 
 ## Principle
@@ -17,8 +18,16 @@ into the FH12 variant of the sources. It takes the four `SUB_SEL` positions on P
   `design/spec/instrument.py` and split by `design/spec/modules/io_partition.py`; all three are pinned by hash
   in `design/reports/instrument-readiness.json`, `scripts/checks/mc02_passive_options/source-pins.json` and
   `design/power/protection58-audit.json`, and stay byte-equal.
-- The SUB core is a transform in the variant study, applied to the assembled specification and passed to
-  `scripts/schgen/project_boards.py` through a hook parameter that defaults to none.
+- The SUB core is a transform in the variant study. It acts on the `oscillator_tssop_o2` and
+  `oscillator_tssop_o4` families that `specification()` returns, after `finish()` and `refine()`, and is passed
+  to `scripts/schgen/project_boards.py` through a hook parameter that defaults to none. It does not patch or
+  wrap any function of `design/spec`.
+- New designators come from a table declared in the study: per family RB35 to RB43, U19 to U21, C54 to C60; the
+  toggle keeps the selector's reference. The study checks that each is unused, that the form matches the
+  family's own, and that no existing reference changes. They are provisional until ST-11.
+- The added SN74HC14DR is declared unit by unit from `spec.json` `gating.schmitt_packing`.
+- Where `rail_delta.added_schmitt_packages` disagrees with `parts.added_K`, `parts.added_K` is followed and
+  the disagreement is listed.
 - Panel binding: the lock rows of SW201 and SW401 keep uid `C:Ox.OCT`, component, hole and rotation.
   `region()` is not edited. The variant's partition overlay assigns the two toggles to P. The uid rename, the
   component, the 5.2 mm hole and the rotation are adoption items.
@@ -127,7 +136,8 @@ Copies of the current K and P variant candidates in a new cache directory with t
 | ERC | 0 errors on all 8 boards; the two `OCT_SELECTED` warnings gone; no new warning class |
 | Links | Check 2 of stage 2 passes with 62 links and 1,212 positions; L08 carries four signals where it had four spares; DS-77 holds on L08; no other position changes; the retired list equals the stated new list |
 | Counts | parts added per SUB oscillator on K and on P, against ST-06 |
-| Rails | the +5 V change per oscillator and in total from the producer named in stage 0, run on the variant into the cache, against 3.594 and 7.188 mA planning. If no producer can run on a variant, this row is NOT RUN with the reason |
+| Rails | NOT RUN: `build_oscillator_current` counts HC logic inside a fixed 5 V reserve and would read 0. The planning figures 3.594 and 7.188 mA are quoted from ST-06, with the note that the record disagrees on the added Schmitt package |
+| Designators | the declared table is collision-free in both families; 0 existing references changed against the variant before this task |
 | Pins | every hash that pins `oscillator.py`, `instrument.py` or `io_partition.py` is unchanged |
 | Boards (stage 3) | parity 0 on K and P; 0 courtyard overlaps; 0 existing parts moved; M1 met for every added bypass or the miss listed; unique UUIDs; every compromise listed with its distance |
 | Switch off | `git diff <start> -- boards schematic design symbols footprints` empty apart from the stored generator source-hash line of `project_boards.py` allowed by DS-286; nothing under `design/spec` differs; the lock, `spec.json`, `floorplan-candidate.json` and the allocation candidate byte-equal |
@@ -139,8 +149,8 @@ Copies of the current K and P variant candidates in a new cache directory with t
 
 Return to the design authority with figures.
 
-- The transform cannot produce the SUB core without changing a file under `design/`, or without repeating the
-  logic of `finish()` or `refine()` outside it.
+- The transform cannot produce the SUB core without changing a file under `design/`, or without patching or
+  wrapping a function of `design/spec`.
 - A part of the proposal has no inventory line at all and no retained source. A series line with UNRESOLVED status is not this STOP.
 - DS-77 fails on L08 at the four positions, or a `SUB_SEL` line would need another position or another link.
 - A new connection on a sensitive or reference net.
@@ -160,8 +170,11 @@ Return to the design authority with figures.
 - The grid revision, the panel hole change and the lock change: adoption items.
 - Routing on K and P.
 - Any measurement on hardware.
+- The SUB core in `oscillator.py` (ST-11) and its final designators; the variant boards are re-synchronised then.
 
 ## Revision log
 
 - Revision 1 (SHA-256 `a7017f1bd4b5d75e837c680942bd699c4b3908aa7479fed7192d5c60f8ea7632`): first brief, DS-292.
 - Revision 2: applies the design authority's text changes of DS-293 after the brief review at c65a589c, findings D1 to D9.
+- Revision 3: applies the design authority's text changes of DS-295 after the focused recheck at 25e46d6e.
+- Revision 4: applies the wording changes of DS-297 after the stage 0 report (wt-b 74a799db): restated transform, declared designator table, the added SN74HC14DR, STOP, Designators and Rails rows.

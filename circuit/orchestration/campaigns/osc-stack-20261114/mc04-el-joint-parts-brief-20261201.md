@@ -1,7 +1,7 @@
-# EL joint parts task (DS-14, DS-28, DS-285), Revision 3
+# EL joint parts task (DS-14, DS-28, DS-285), Revision 4
 
-Status: Revision 3 after the focused recheck (25e46d6e). Stage 0 may run; stage 1 follows the design authority's
-reading of the stage 0 report. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an
+Status: Revision 4 after the design authority's reading of stage 0 (DS-297). Stage 1 may run, the `fh12v-lib`
+rebuild first. Limits ASSUMED. Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an
 unvalidated draft.
 
 ## Principle
@@ -92,8 +92,9 @@ Follow `.claude/skills/component-spec-audit/references/new-component-workflow.md
   pass-through holes, without the `-A` holes. Stacker footprint from the double-row figure, without the `-A` or
   `-LC` holes.
 - Pad numbers follow each print's own pin numbering.
-- Edit `design/stack/connectors/land-patterns.json` only: `part_working_code` of `clt-d-2x4` to
-  `CLT-104-02-L-D-BE-K-TR`, and the stale status texts. Nothing is regenerated from it. A byte change in
+- Edit `design/stack/connectors/land-patterns.json` only, in entry `clt-d-2x4`: `part_working_code` to
+  `CLT-104-02-L-D-BE-K-TR`; `pegs_holes.pass_through_relief_holes` status and `superseded_reason`;
+  `pass_through.status`. Record the file's SHA-256 before and after. Nothing is regenerated from it. A byte change in
   `design/stack/geometry/land-pattern.json`, `parameters.json` or `stack-candidate.json` is a STOP.
 
 ## Stage 3, the variant
@@ -113,8 +114,9 @@ Follow `.claude/skills/component-spec-audit/references/new-component-workflow.md
 
 Copies of the stage 3 EL and P candidates in a new cache directory with their own hash list.
 
-- **Tabbed P copy.** The P copy's outline becomes the union of its present outline and `TAB-EL`,
-  `TAB-CONTROL-O2` and `TAB-CONTROL-O4` from `candidate.tabs`: one closed Edge.Cuts loop, no other item changed.
+- **Tabbed P copy.** The P copy's outline becomes the union of its present outline and the five rectangles of
+  `candidate.tabs`: `TAB-EL`, `TAB-CONTROL-O2`, `TAB-CONTROL-O4`, `TAB-POWER` and `TAB-POWER-AGND`. Outline only;
+  the power-post lands are not placed. The result is one closed Edge.Cuts loop, no other item changed.
   The tracked P board is not edited. The SUB toggle task uses this copy.
 - Six sockets on EL B.Cu and six stackers on P F.Cu, each at its site centre and axis from `stack-candidate.json`.
 - No existing part moves. The lock stays byte-equal.
@@ -132,7 +134,7 @@ Copies of the stage 3 EL and P candidates in a new cache directory with their ow
 | Nets | the verifier passes against the master netlist; 48 contacts: 18 signal, 12 AGND, 18 rail; 26 pass-throughs; the retired list unchanged |
 | Numbering | the per-site table; the independent pad check passes at 48 of 48 holes; mutations each fail: two contacts swapped on one side, the table mirrored along the row, the two rows swapped |
 | ERC | 0 errors on all 8 boards; no warning that the stage 2 record of the FH12 task does not have |
-| Outline | the P copy outline equals the old outline plus the three tab rectangles; one closed loop; no other item differs from the stage 3 P copy |
+| Outline | the P copy outline equals the old outline plus the five tab rectangles; one closed loop; no other item differs from the stage 3 P copy |
 | Boards | parity 0 on EL and P with the joint parts included; 0 courtyard overlaps; every stacker courtyard inside the tabbed outline; 0 existing parts moved; unique UUIDs |
 | Heights | body heights and pin length against 7.2 mm, as figures |
 | Switch off | `git diff <start> -- boards schematic design symbols footprints` shows only: the new files under `symbols/src/` and the footprint library; the two new symbols in `symbols/zudo-osc-hole-field.kicad_sym`; `design/stack/connectors/land-patterns.json`; a new record under `design/connectors/` if the precedent's generator writes one; new 3D models under `footprints/kicad/zudo-osc-hole-field.3dshapes/`, if the generator writes any; in `design/reports/instrument-readiness.json` the two new symbol hash lines and the generator source-hash line of DS-286. Outside that path set, listed in the result: the stage 1 files, `circuit/cad-receipts/` for the two parts, and `scripts/libgen/` |
@@ -165,8 +167,12 @@ Return to the design authority with figures.
 - Orderability of either part.
 - Removal of the `-K` film and the `-P` pad before mating.
 - The tab outline in P's tracked source and in the board generator: an adoption item.
+- The plan gaps of the tabs to O1, O3 and O5 (0.15 mm and 2.1 mm, different planes) as physical edge clearances.
+- The power-post lands on `TAB-POWER` and `TAB-POWER-AGND`.
 
 ## Revision log
 
 - Revision 1 (SHA-256 `9ef5e834ce3d7fe8acb57ff262dbb2a347f4d9283a61c8eb702a3f77abf054cb`): first brief, DS-292.
 - Revision 2: applies the design authority's text changes of DS-293 after the brief review at c65a589c, findings C1 to C9.
+- Revision 3: applies the design authority's text changes of DS-295 after the focused recheck at 25e46d6e.
+- Revision 4: applies the wording changes of DS-297 after the stage 0 report (wt-b 74a799db): five tabs, the four `land-patterns.json` fields and its hash, two NOT RUN items.
