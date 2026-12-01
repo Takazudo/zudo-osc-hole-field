@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-clt-104-be-identity",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Every option of the exact code is decoded from the manufacturer print; the supplier line is a listing observation only.",
+      "fact_ids": [
+        "fact-clt-104-be-identity",
+        "fact-clt-104-be-manufacturer"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-clt-104-be-land",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "domain": "land_pattern",
+      "status": "COVERED",
+      "reason": "Bottom-entry land and pass-through holes from layout J figures 5 and 1; -A holes left out.",
+      "fact_ids": [
+        "fact-clt-104-be-land-be",
+        "fact-clt-104-be-be-holes",
+        "fact-clt-104-be-alignment-holes",
+        "fact-clt-104-be-pitch"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-clt-104-be-pinout",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "domain": "pinout",
+      "status": "OPEN",
+      "reason": "The print marks only 01 and 02; the sequence beyond them is UNSOURCED and needs a first-article check.",
+      "fact_ids": [
+        "fact-clt-104-be-pin-ends",
+        "fact-clt-104-be-pin-sequence"
+      ],
+      "blocking_fact_ids": [
+        "fact-clt-104-be-pin-sequence"
+      ]
+    },
+    {
+      "coverage_id": "cov-clt-104-be-mechanical",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "domain": "mechanical_fit",
+      "status": "OPEN",
+      "reason": "Body and insertion figures are sourced; the mated stack, top entry through the -BE socket and the mating orientation need the coupon.",
+      "fact_ids": [
+        "fact-clt-104-be-body",
+        "fact-clt-104-be-insertion",
+        "fact-clt-104-be-k-pad",
+        "fact-clt-104-be-mating"
+      ],
+      "blocking_fact_ids": [
+        "fact-clt-104-be-mating"
+      ]
+    },
+    {
+      "coverage_id": "cov-clt-104-be-electrical",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "domain": "electrical_rating",
+      "status": "COVERED",
+      "reason": "Catalogue current and voltage rating per pin, 2 pins powered; the rail current and drop of the joint are NOT RUN (integration).",
+      "fact_ids": [
+        "fact-clt-104-be-rating"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-clt-104-be-orderability",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "domain": "orderability",
+      "status": "OPEN",
+      "reason": "Only a distributor listing observation exists (UNSOURCED as identity); orderability is NOT RUN.",
+      "fact_ids": [
+        "fact-clt-104-be-listing-observation"
+      ],
+      "blocking_fact_ids": [
+        "fact-clt-104-be-listing-observation"
+      ]
+    }
+  ]
+}

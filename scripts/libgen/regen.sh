@@ -23,6 +23,7 @@ if [[ $check_mode == true ]]; then
   python3 scripts/libgen/gen_selector_assembly.py --check
   python3 scripts/libgen/gen_gh_connectors.py --check
   python3 scripts/libgen/gen_fh12_connectors.py --check
+  python3 scripts/libgen/gen_samtec_el_joint.py --check
   python3 scripts/libgen/build_monitor_candidate_assets.py --check
   python3 scripts/libgen/build_s2b_switch_assets.py --check
   python3 scripts/libgen/build_symbol_lib.py --check
@@ -35,6 +36,7 @@ else
   python3 scripts/libgen/gen_selector_diagram.py
   python3 scripts/libgen/gen_gh_connectors.py
   python3 scripts/libgen/gen_fh12_connectors.py
+  python3 scripts/libgen/gen_samtec_el_joint.py
   python3 scripts/libgen/build_monitor_candidate_assets.py
   python3 scripts/libgen/build_s2b_switch_assets.py
   python3 scripts/libgen/build_symbol_lib.py

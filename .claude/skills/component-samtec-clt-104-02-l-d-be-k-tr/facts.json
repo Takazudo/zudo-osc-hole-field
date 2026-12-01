@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-clt-104-be-identity",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "source_id": "src-clt-104-be-print",
+      "class": "PROJECT_STATE",
+      "value": {
+        "series": "CLT 2.00 mm low profile socket strip",
+        "positions_per_row": "04 (1XX = 104)",
+        "lead_style": "-02 surface mount",
+        "plating": "-L 10u\" selective gold in contact area, matte tin on tail",
+        "rows": "-D double row",
+        "option": "-BE bottom entry (fig 6); no -A",
+        "pick_and_place": "-K polyimide film pad (positions 4 to 50)",
+        "packaging": "-TR tape and reel (02 to 36 positions)"
+      },
+      "unit": "NONE",
+      "conditions": "every option of the exact code decoded from the print ordering block; no -A alignment pin ordered",
+      "locator": "print CT sheet 1 ordering block (title block CLT-1XX-02-XX-D-XX-X-XX)",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-clt-104-be-manufacturer",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "source_id": "src-clt-104-be-print",
+      "class": "PROJECT_STATE",
+      "value": "Samtec",
+      "unit": "NONE",
+      "conditions": "print title block",
+      "locator": "print CT sheet 1 title block (Samtec, New Albany IN)",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-clt-104-be-listing-observation",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "source_id": "src-clt-104-be-listing",
+      "class": "PROJECT_STATE",
+      "value": "JLCPCB/LCSC listing C6143646 names CLT-104-02-L-D-BE-K-TR (Samtec, extended library, stock 0) on 2026-11-14; a listing observation only, not identity evidence and not orderability",
+      "unit": "NONE",
+      "conditions": "distributor capture 2026-11-14; nothing ordered or contacted",
+      "locator": "capture row componentCode C6143646",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-clt-104-be-pin-ends",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "source_id": "src-clt-104-be-print",
+      "class": "PROJECT_STATE",
+      "value": "in the figure 1 top view the end marks 01 (lower row) and 02 (upper row) sit at the right end: positions 1 and 2 are the two contacts of the end column, odd numbers on one row and even on the other",
+      "unit": "NONE",
+      "conditions": "top view, mating face up",
+      "locator": "print CT sheet 1 figure 1, end marks 01 and 02",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-clt-104-be-pin-sequence",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "source_id": "src-clt-104-be-print",
+      "class": "PROJECT_STATE",
+      "value": "numbering continues column by column away from the 01/02 end (3 and 4 next to 1 and 2, up to 7 and 8 at the far end); the print marks only 01 and 02, so the sequence beyond them is the Samtec double-row convention, not a printed fact",
+      "unit": "NONE",
+      "conditions": "project reading; first-article check",
+      "locator": "print CT sheet 1 figure 1 marks only 01 and 02 (no further pin numbers printed)",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-clt-104-be-pitch",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "source_id": "src-clt-104-be-print",
+      "class": "PROJECT_STATE",
+      "value": {
+        "pitch_along_row": 2.0,
+        "row_spacing": 2.0
+      },
+      "unit": "mm",
+      "conditions": "REF dimensions",
+      "locator": "print CT sheet 1 figure 1, .07874[2.00] REF and (No of POS x .07874[2.00]) - .07874[2.00] REF",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-clt-104-be-body",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "source_id": "src-clt-104-be-print",
+      "class": "PROJECT_STATE",
+      "value": {
+        "length": "8.00 +/- 0.20 (n x 2.00, cut to position)",
+        "width": "4.00 REF",
+        "height": "2.29 +/- 0.05 measured at bend",
+        "tail_span": "5.150 +/- 0.254",
+        "tail_section": "0.51 x 0.127 REF"
+      },
+      "unit": "mm",
+      "conditions": "n = 4 positions per row",
+      "locator": "print CT sheet 1 figure 1 and section A-A",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-clt-104-be-land-be",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "source_id": "src-clt-104-be-layout",
+      "class": "PROJECT_STATE",
+      "value": {
+        "pad_along_row": 0.89,
+        "pad_across": "1.40 +/- 0.03",
+        "outer_pad_edge_span": 5.92,
+        "pad_centre_from_centreline": 2.26,
+        "pitch": 2.0,
+        "stencil_thickness": 0.152
+      },
+      "unit": "mm",
+      "conditions": "figure 5 is \"same as figure 1, different as shown\": the 0.89 mm width and the 5.92 mm outer span carry over from figure 1, the 1.40 mm pad length replaces 1.91 mm; pad centre 5.92/2 - 1.40/2 = 2.26 is derived",
+      "locator": "layout J sheet 5 figure 5 (.055+/-.001[1.40+/-0.03] TYP) with sheet 1 figure 1 (.035[0.89], .233[5.92], .0787[2.000])",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-clt-104-be-be-holes",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "source_id": "src-clt-104-be-layout",
+      "class": "PROJECT_STATE",
+      "value": {
+        "diameter": "0.86 +0.05/-0.00",
+        "type": "NPTH",
+        "count_2x4": 8,
+        "position": "under each contact, on two lines 2.000 apart (1.000 each side of the centreline), 2.000 pitch along the row"
+      },
+      "unit": "mm",
+      "conditions": "bottom entry / pass through pattern (-BE)",
+      "locator": "layout J sheet 5 figure 5, dia .034 +.002/-.000 [0.86 +0.05/-0.00] (NPTH), .0787[2.000]",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-clt-104-be-alignment-holes",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "source_id": "src-clt-104-be-layout",
+      "class": "PROJECT_STATE",
+      "value": "two 0.76 mm NPTH alignment holes belong to the -A option only; the exact code has no -A, so the footprint leaves them out",
+      "unit": "NONE",
+      "conditions": "figure 1 \"(use with -A option)\"",
+      "locator": "layout J sheet 1 figure 1, dia .030[0.76] (NPTH) (USE WITH -A OPTION)",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-clt-104-be-k-pad",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "source_id": "src-clt-104-be-print",
+      "class": "PROJECT_STATE",
+      "value": "-K polyimide film pad, diameter 5.00 REF, positions 4 to 50; it is removed before mating (process step, not a land feature)",
+      "unit": "NONE",
+      "conditions": "-K option",
+      "locator": "print CT sheet 2 figure 5 and sheet 1 ordering block",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-clt-104-be-insertion",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "source_id": "src-clt-104-be-catalogue",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "insertion_depth": "2.08 to 4.37 with 0.38 wipe, or pass-through",
+        "top_entry_min": 1.4,
+        "bottom_entry_min": "2.57 (add board thickness for the post OAL)"
+      },
+      "unit": "mm",
+      "conditions": "CLT with TMMH-style posts",
+      "locator": "catalogue F-226 specifications block, Insertion Depth rows",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-clt-104-be-rating",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "source_id": "src-clt-104-be-catalogue",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "current_per_pin": "4.2 A (2 pins powered)",
+        "voltage": "405 VAC / 573 VDC",
+        "operating_temperature": "-55 to +125 C"
+      },
+      "unit": "NONE",
+      "conditions": "catalogue rating with 2 pins powered; a 48-contact joint with 18 rail contacts is not that condition",
+      "locator": "catalogue F-226 specifications block, Current Rating (CLT/TMMH) row",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-clt-104-be-mating",
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "source_id": "src-clt-104-be-print",
+      "class": "PROJECT_STATE",
+      "value": "EL B.Cu socket mated with the P F.Cu TW-04-02-L-D-170-SM-P-TR stacker at 7.2 mm (DS-14, DS-28): the post enters the mating face and passes through the -BE body into the 0.86 mm EL holes; top entry through the bottom-entry socket, mating orientation and numbering are physical checks (coupon)",
+      "unit": "NONE",
+      "conditions": "DS-14, DS-28, DS-297; mating orientation ASSUMED",
+      "locator": "print CT sheet 1 figure 6 (-BE) and note 11; project stack record stack-candidate.json EL-P sites",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

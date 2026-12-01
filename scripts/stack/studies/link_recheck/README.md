@@ -137,6 +137,14 @@ Each mutation is judged against the unmutated run, by a new STOP or a row that t
 
 Each T mutation fails only by a new STOP of its own term. `link_check_ds249.py` is unchanged.
 
+## Joint rule read from the P board; the stage 3 record reproduces byte for byte (DS-302)
+
+`check.py` reads the joint mode from the P extract (`other_refs`, the references of every non-FH12 footprint):
+- With a stacker footprint of `el_joint_parts/joint-pin-tables.json` (J6i02) on P, the DS-301 term applies. Each EL net through P must sit on its FH12 link pad plus exactly the one stacker pin. The pin table is hashed into the inputs, two more mutations run (9 in all), and the result carries `joint_rule`.
+- With none, the original rule ("connector pads only") applies, with its row text, input list and 7 mutations. The record is unchanged, so the mode is not written into it there; the per-row `joint` text names the placeholders that have no footprint.
+
+`ds302-repro.json` records the proof. The unchanged `run.sh` ran on the stage 3 copies in a scratch tree of the tracked files (`.circuit-cache/ds302-repro`), with the retained `master.net` (d8b9f8c5…). It reproduces `link-check-stage3.json` and `mutations.json` byte for byte in both runs. The mode read was "connector pads only".
+
 ## NOT RUN
 
 - Physical cable fit, bend and latch access on a first article.

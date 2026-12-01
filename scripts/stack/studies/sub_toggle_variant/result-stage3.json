@@ -1,0 +1,4285 @@
+{
+ "test": "SUB toggle source, brief D stage 3 (Revision 7, DS-302)",
+ "status": "PASS",
+ "stop": null,
+ "failed_rows": [],
+ "acceptance": {
+  "boards_parity_0_K_and_P": true,
+  "boards_0_courtyard_overlaps": true,
+  "boards_0_existing_parts_moved": true,
+  "boards_M1_met_or_listed": true,
+  "boards_unique_uuids": true,
+  "boards_every_compromise_listed_with_distance": true,
+  "added_parts_clear_of_zones_slots_cut_out_keep_outs_holes": true,
+  "drc_no_new_copper_item_with_an_fh12_pad": true,
+  "L08_after_refill_no_fh12_pad_item_against_zone_fill_or_added_part": true,
+  "drc_every_new_copper_item_against_void_copper_or_listed": true,
+  "renetted_pads_declared_or_L08": true,
+  "toggles_at_lock_rotation_0_inside_tabs": true,
+  "links_after_placement_62_of_62": true,
+  "links_control_unmodified_62_of_62": true,
+  "undeclared_parts_spec_and_symbol_level_field_picks_listed": true,
+  "lock_and_fixed_inputs_byte_equal": true,
+  "reproducibility_DS287": true
+ },
+ "boards": {
+  "K": {
+   "footprints_before": 3739,
+   "footprints_after": 3773,
+   "added": [
+    "C1254",
+    "C1255",
+    "C1256",
+    "C1257",
+    "C1258",
+    "C1454",
+    "C1455",
+    "C1456",
+    "C1457",
+    "C1458",
+    "RB1235",
+    "RB1236",
+    "RB1237",
+    "RB1238",
+    "RB1239",
+    "RB1240",
+    "RB1241",
+    "RB1242",
+    "RB1243",
+    "RB1435",
+    "RB1436",
+    "RB1437",
+    "RB1438",
+    "RB1439",
+    "RB1440",
+    "RB1441",
+    "RB1442",
+    "RB1443",
+    "U1219",
+    "U1220",
+    "U1221",
+    "U1419",
+    "U1420",
+    "U1421"
+   ],
+   "added_equals_plan": true,
+   "placement_problems": [],
+   "moved_existing": [],
+   "removed_existing": [],
+   "pads_renetted": 34,
+   "pads_renetted_list": [
+    "R1435.1: X62232080C40C3946475B -> AGND",
+    "U1207.3: AGND -> X29F2273CA087DE7834FB",
+    "U1207.4: unconnected-(U1207-Pad4) -> X15E9B3437C2CE79C08A2",
+    "U1207.5: AGND -> XCD764C422BDEFE560D3B",
+    "U1207.6: unconnected-(U1207-Pad6) -> X7A5DEF0C76A157F2182E",
+    "U1207.8: unconnected-(U1207-Pad8) -> XAD5E83908AD43B5698E2",
+    "U1207.9: AGND -> X15E9B3437C2CE79C08A2",
+    "U1207.10: unconnected-(U1207-Pad10) -> X75ECF60AE8F5BEC76FDD",
+    "U1207.11: AGND -> X32E982BCFDC48FC4737B",
+    "U1207.12: unconnected-(U1207-Pad12) -> X303A3E8A3D4F88874BE2",
+    "U1207.13: AGND -> X75ECF60AE8F5BEC76FDD",
+    "U1408.5: AGND -> XC86043511830ED5832B2",
+    "U1408.6: +5V -> X8155CFB345211D94E7E1",
+    "U1408.7: unconnected-(U1408-Pad7) -> X5F731EBDAE4F1AD644D4",
+    "U1208.5: AGND -> X10FA5E64D6EEC8B54F66",
+    "U1208.6: +5V -> XE199F24543D4BE605F31",
+    "U1208.7: unconnected-(U1208-Pad7) -> X32E982BCFDC48FC4737B",
+    "U1414.12: X4675570B5E238C794F75 -> X7FACE0A341406A1E6CCA",
+    "U1214.12: X0B78D69DA859B032ED3C -> XA7AAF695C86F1F8237F1",
+    "R1235.1: X64D220928EDA3905C0D6 -> AGND",
+    "U1407.3: AGND -> X32756B41C62BC523F53F",
+    "U1407.4: unconnected-(U1407-Pad4) -> X98E5C24C07510ECB4921",
+    "U1407.5: AGND -> XDCB7C247AC647B3D3DB6",
+    "U1407.6: unconnected-(U1407-Pad6) -> XB412D7F4BFF1D78E2E7A",
+    "U1407.8: unconnected-(U1407-Pad8) -> XF144256C2A69110F9450",
+    "U1407.9: AGND -> X98E5C24C07510ECB4921",
+    "U1407.10: unconnected-(U1407-Pad10) -> XC02DD633259B8FB591C7",
+    "U1407.11: AGND -> X5F731EBDAE4F1AD644D4",
+    "U1407.12: unconnected-(U1407-Pad12) -> X209EB7695631DA623E0E",
+    "U1407.13: AGND -> XC02DD633259B8FB591C7",
+    "J704002.11: AGND -> X964B392F34FAEE13B8D1",
+    "J704002.12: AGND -> X2A7EAD56121EC595ED45",
+    "J704002.14: AGND -> X6C23AC3D9FA950E98F66",
+    "J704002.15: AGND -> XD574FA228E70D9D282AE"
+   ],
+   "pads_renetted_undeclared": [],
+   "L08_pads_renetted": [
+    "J704002.11: AGND -> X964B392F34FAEE13B8D1",
+    "J704002.12: AGND -> X2A7EAD56121EC595ED45",
+    "J704002.14: AGND -> X6C23AC3D9FA950E98F66",
+    "J704002.15: AGND -> XD574FA228E70D9D282AE"
+   ],
+   "parity": 0,
+   "parity_types": {},
+   "parity_baseline": 77,
+   "parity_types_baseline": {
+    "missing_footprint": 34,
+    "footprint_symbol_field_mismatch": 9,
+    "net_conflict": 34
+   },
+   "courtyards_overlap": 0,
+   "courtyards_overlap_items": [],
+   "courtyards_overlap_baseline": 0,
+   "drc_violations": {
+    "silk_edge_clearance": 23,
+    "silk_over_copper": 199,
+    "silk_overlap": 199,
+    "text_height": 4
+   },
+   "drc_violations_baseline": {
+    "silk_edge_clearance": 23,
+    "silk_over_copper": 199,
+    "silk_overlap": 199,
+    "text_height": 4
+   },
+   "unconnected": 499,
+   "unconnected_baseline": 499,
+   "drc_new_items_by_type": {
+    "silk_over_copper": 199,
+    "silk_overlap": 199
+   },
+   "drc_new_items_naming_an_added_part": 0,
+   "drc_new_copper_items_with_an_fh12_pad": [],
+   "drc_new_fh12_items_renetted_pad_against_void_copper": [],
+   "drc_new_copper_items_added_part_with_an_fh12_pad": [],
+   "drc_new_items_naming_a_renetted_pad": [],
+   "drc_fh12_items_differing_from_baseline_not_naming_a_change": [],
+   "drc_shorting_items": [
+    0,
+    0
+   ],
+   "drc_new_copper_items_not_against_void_copper": [],
+   "drc_new_copper_items_not_against_void_copper_count": 0,
+   "drc_new_items_against_void_old_copper": 32,
+   "board_copper": {
+    "tracks": 0,
+    "vias": 0
+   },
+   "uuids": {
+    "objects": 137273,
+    "distinct": 137273,
+    "repeated_values": 0
+   },
+   "uuids_unmodified_copy": {
+    "objects": 136013,
+    "distinct": 136013,
+    "repeated_values": 0
+   },
+   "ok": true
+  },
+  "P": {
+   "footprints_before": 375,
+   "footprints_after": 377,
+   "added": [
+    "SW201",
+    "SW401"
+   ],
+   "added_equals_plan": true,
+   "placement_problems": [],
+   "moved_existing": [],
+   "removed_existing": [],
+   "pads_renetted": 4,
+   "pads_renetted_list": [
+    "J704001.26: AGND -> XD574FA228E70D9D282AE",
+    "J704001.27: AGND -> X6C23AC3D9FA950E98F66",
+    "J704001.29: AGND -> X2A7EAD56121EC595ED45",
+    "J704001.30: AGND -> X964B392F34FAEE13B8D1"
+   ],
+   "pads_renetted_undeclared": [],
+   "L08_pads_renetted": [
+    "J704001.26: AGND -> XD574FA228E70D9D282AE",
+    "J704001.27: AGND -> X6C23AC3D9FA950E98F66",
+    "J704001.29: AGND -> X2A7EAD56121EC595ED45",
+    "J704001.30: AGND -> X964B392F34FAEE13B8D1"
+   ],
+   "parity": 0,
+   "parity_types": {},
+   "parity_baseline": 6,
+   "parity_types_baseline": {
+    "missing_footprint": 2,
+    "net_conflict": 4
+   },
+   "courtyards_overlap": 0,
+   "courtyards_overlap_items": [],
+   "courtyards_overlap_baseline": 0,
+   "drc_violations": {
+    "clearance": 499,
+    "hole_clearance": 20,
+    "items_not_allowed": 1,
+    "shorting_items": 83,
+    "silk_edge_clearance": 7,
+    "silk_over_copper": 148,
+    "silk_overlap": 91,
+    "solder_mask_bridge": 199,
+    "track_dangling": 199,
+    "via_dangling": 25
+   },
+   "drc_violations_baseline": {
+    "clearance": 499,
+    "hole_clearance": 20,
+    "items_not_allowed": 1,
+    "shorting_items": 86,
+    "silk_edge_clearance": 7,
+    "silk_over_copper": 148,
+    "silk_overlap": 91,
+    "solder_mask_bridge": 199,
+    "track_dangling": 199,
+    "via_dangling": 25
+   },
+   "unconnected": 463,
+   "unconnected_baseline": 457,
+   "drc_new_items_by_type": {
+    "clearance": 11,
+    "shorting_items": 8,
+    "solder_mask_bridge": 66,
+    "track_dangling": 5
+   },
+   "drc_new_items_naming_an_added_part": 0,
+   "drc_new_copper_items_with_an_fh12_pad": [
+    {
+     "type": "clearance",
+     "items": [
+      "Pad 26 [XD574FA228E70D9D282AE] of J704001 on B.Cu",
+      "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": true
+    },
+    {
+     "type": "clearance",
+     "items": [
+      "Pad 27 [X6C23AC3D9FA950E98F66] of J704001 on B.Cu",
+      "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": true
+    },
+    {
+     "type": "clearance",
+     "items": [
+      "Pad 29 [X2A7EAD56121EC595ED45] of J704001 on B.Cu",
+      "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": true
+    },
+    {
+     "type": "clearance",
+     "items": [
+      "Pad 30 [X964B392F34FAEE13B8D1] of J704001 on B.Cu",
+      "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": true
+    }
+   ],
+   "drc_new_fh12_items_renetted_pad_against_void_copper": [
+    {
+     "type": "clearance",
+     "items": [
+      "Pad 26 [XD574FA228E70D9D282AE] of J704001 on B.Cu",
+      "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": true
+    },
+    {
+     "type": "clearance",
+     "items": [
+      "Pad 27 [X6C23AC3D9FA950E98F66] of J704001 on B.Cu",
+      "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": true
+    },
+    {
+     "type": "clearance",
+     "items": [
+      "Pad 29 [X2A7EAD56121EC595ED45] of J704001 on B.Cu",
+      "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": true
+    },
+    {
+     "type": "clearance",
+     "items": [
+      "Pad 30 [X964B392F34FAEE13B8D1] of J704001 on B.Cu",
+      "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": true
+    }
+   ],
+   "drc_new_copper_items_added_part_with_an_fh12_pad": [],
+   "drc_new_items_naming_a_renetted_pad": [
+    {
+     "type": "clearance",
+     "items": [
+      "Pad 26 [XD574FA228E70D9D282AE] of J704001 on B.Cu",
+      "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": true
+    },
+    {
+     "type": "clearance",
+     "items": [
+      "Pad 27 [X6C23AC3D9FA950E98F66] of J704001 on B.Cu",
+      "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": true
+    },
+    {
+     "type": "clearance",
+     "items": [
+      "Pad 29 [X2A7EAD56121EC595ED45] of J704001 on B.Cu",
+      "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": true
+    },
+    {
+     "type": "clearance",
+     "items": [
+      "Pad 30 [X964B392F34FAEE13B8D1] of J704001 on B.Cu",
+      "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": true
+    }
+   ],
+   "drc_fh12_items_differing_from_baseline_not_naming_a_change": [
+    {
+     "type": "shorting_items",
+     "items": [
+      "Pad 12 [AGND] of J702401 on B.Cu",
+      "Track [X81661675DED6E82682D1] on B.Cu, length 0.9146 mm"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "shorting_items",
+     "items": [
+      "Pad 12 [AGND] of J702401 on B.Cu",
+      "Via [X81661675DED6E82682D1] on F.Cu - B.Cu"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "shorting_items",
+     "items": [
+      "Track [X52268074E547F37C1BDF] on B.Cu, length 6.0517 mm",
+      "Pad 9 [AGND] of J703501 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "shorting_items",
+     "items": [
+      "Track [XBD6357A0B75FD46712BB] on B.Cu, length 11.0000 mm",
+      "Pad MP1 [unconnected-(J703001-MOUNT-PadMP1)] of J703001 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "clearance",
+     "items": [
+      "Track [X03899EF77CFB15DF4250] on B.Cu, length 1.2792 mm",
+      "Pad 15 [AGND] of J703701 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "shorting_items",
+     "items": [
+      "Pad 23 [AGND] of J703701 on B.Cu",
+      "Track [X547DC548216A545CE445] on B.Cu, length 10.5000 mm"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "shorting_items",
+     "items": [
+      "Pad 6 [AGND] of J706001 on B.Cu",
+      "Track [X46270C135ACB2EB383FC] on B.Cu, length 15.3387 mm"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "clearance",
+     "items": [
+      "Pad 7 [AGND] of J705601 on B.Cu",
+      "Track [X649135E2E9A5ED5B0367] on B.Cu, length 6.2488 mm"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "clearance",
+     "items": [
+      "Pad 4 [XBE98C64E37574FAA5054] of J704101 on B.Cu",
+      "Track [-12V] on B.Cu, length 2.0000 mm"
+     ],
+     "kinds": [
+      "existing pad",
+      "void old copper"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "clearance",
+     "items": [
+      "Track [-12V] on B.Cu, length 0.7071 mm",
+      "Pad 4 [XBE98C64E37574FAA5054] of J704101 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X5270B2A325DCFA73F65F] on B.Cu, length 9.2017 mm",
+      "Pad MP1 [unconnected-(J704901-MOUNT-PadMP1)] of J704901 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X2235AA409133311006A2] on B.Cu, length 14.2230 mm",
+      "Pad MP2 [unconnected-(J705701-MOUNT-PadMP2)] of J705701 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Via [+12V] on F.Cu - B.Cu",
+      "Pad MP1 [unconnected-(J704801-MOUNT-PadMP1)] of J704801 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X52268074E547F37C1BDF] on B.Cu, length 6.0517 mm",
+      "Pad 8 [X7CA4825DF75BA1068B88] of J703501 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X52268074E547F37C1BDF] on B.Cu, length 6.0517 mm",
+      "Pad 9 [AGND] of J703501 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X92F7EC5BF13E7E12AB51] on B.Cu, length 1.2000 mm",
+      "Pad 6 [X741DF1C2056440887FCB] of J703501 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X567D5C752D604876B08A] on B.Cu, length 1.5148 mm",
+      "Pad 11 [X1B80C209713652D469B7] of J703901 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X567D5C752D604876B08A] on B.Cu, length 1.5148 mm",
+      "Pad 10 [AGND] of J703901 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X567D5C752D604876B08A] on B.Cu, length 23.1391 mm",
+      "Pad 11 [X1B80C209713652D469B7] of J703901 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X567D5C752D604876B08A] on B.Cu, length 23.1391 mm",
+      "Pad 10 [AGND] of J703901 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XE94499060CE17305BDE7] on B.Cu, length 1.5000 mm",
+      "Pad MP2 [unconnected-(J703201-MOUNT-PadMP2)] of J703201 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XE94499060CE17305BDE7] on B.Cu, length 1.4142 mm",
+      "Pad MP2 [unconnected-(J703201-MOUNT-PadMP2)] of J703201 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Via [XD925A488BFF88EC55A0E] on F.Cu - B.Cu",
+      "Pad 25 [AGND] of J702701 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Via [XD925A488BFF88EC55A0E] on F.Cu - B.Cu",
+      "Pad 26 [XFD5706614908F1E1329B] of J702701 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XD925A488BFF88EC55A0E] on B.Cu, length 1.1885 mm",
+      "Pad 26 [XFD5706614908F1E1329B] of J702701 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XF0DC26E7D2B4314CF41F] on B.Cu, length 3.9500 mm",
+      "Pad MP1 [unconnected-(J703201-MOUNT-PadMP1)] of J703201 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XD0AB63C429782D345CFA] on B.Cu, length 2.0000 mm",
+      "Pad MP1 [unconnected-(J706201-MOUNT-PadMP1)] of J706201 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XD0AB63C429782D345CFA] on B.Cu, length 0.7071 mm",
+      "Pad MP1 [unconnected-(J706201-MOUNT-PadMP1)] of J706201 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XD0AB63C429782D345CFA] on B.Cu, length 9.1924 mm",
+      "Pad 3 [XB77A49BB412844B458C3] of J706101 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XD0AB63C429782D345CFA] on B.Cu, length 9.1924 mm",
+      "Pad 4 [AGND] of J706101 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XD0AB63C429782D345CFA] on B.Cu, length 9.1924 mm",
+      "Pad 5 [X649135E2E9A5ED5B0367] of J706101 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XD0AB63C429782D345CFA] on B.Cu, length 9.1924 mm",
+      "Pad 6 [AGND] of J706101 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XD0AB63C429782D345CFA] on B.Cu, length 9.1924 mm",
+      "Pad MP2 [unconnected-(J706101-MOUNT-PadMP2)] of J706101 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X46270C135ACB2EB383FC] on B.Cu, length 17.0311 mm",
+      "Pad MP2 [unconnected-(J706101-MOUNT-PadMP2)] of J706101 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X46270C135ACB2EB383FC] on B.Cu, length 13.8381 mm",
+      "Pad MP1 [unconnected-(J706101-MOUNT-PadMP1)] of J706101 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X46270C135ACB2EB383FC] on B.Cu, length 15.3387 mm",
+      "Pad MP2 [unconnected-(J706001-MOUNT-PadMP2)] of J706001 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X46270C135ACB2EB383FC] on B.Cu, length 15.3387 mm",
+      "Pad 6 [AGND] of J706001 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X46270C135ACB2EB383FC] on B.Cu, length 15.3387 mm",
+      "Pad 7 [X58381FC52FCDDA9B0131] of J706001 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X46270C135ACB2EB383FC] on B.Cu, length 15.3387 mm",
+      "Pad 8 [AGND] of J706001 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X547DC548216A545CE445] on B.Cu, length 10.5000 mm",
+      "Pad 22 [AGND] of J703701 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X547DC548216A545CE445] on B.Cu, length 10.5000 mm",
+      "Pad 23 [AGND] of J703701 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X1C49E274E70449E3D265] on B.Cu, length 5.6569 mm",
+      "Pad MP2 [unconnected-(J706201-MOUNT-PadMP2)] of J706201 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X1C49E274E70449E3D265] on B.Cu, length 5.6569 mm",
+      "Pad 8 [AGND] of J706201 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X1C49E274E70449E3D265] on B.Cu, length 3.0000 mm",
+      "Pad MP2 [unconnected-(J706201-MOUNT-PadMP2)] of J706201 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XE2B9B937D5CAF54AD63F] on B.Cu, length 6.5027 mm",
+      "Pad MP2 [unconnected-(J703301-MOUNT-PadMP2)] of J703301 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [XED165ED96D75C15A85C4] on B.Cu, length 4.2426 mm",
+      "Pad MP1 [unconnected-(J702501-MOUNT-PadMP1)] of J702501 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X77E7E88701ED796DE532] on B.Cu, length 3.9433 mm",
+      "Pad MP2 [unconnected-(J704801-MOUNT-PadMP2)] of J704801 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X77E7E88701ED796DE532] on B.Cu, length 0.2150 mm",
+      "Pad MP2 [unconnected-(J704801-MOUNT-PadMP2)] of J704801 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X77E7E88701ED796DE532] on B.Cu, length 1.6754 mm",
+      "Pad MP2 [unconnected-(J704801-MOUNT-PadMP2)] of J704801 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X77E7E88701ED796DE532] on B.Cu, length 2.6167 mm",
+      "Pad MP2 [unconnected-(J704801-MOUNT-PadMP2)] of J704801 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X77E7E88701ED796DE532] on B.Cu, length 4.4935 mm",
+      "Pad MP2 [unconnected-(J704801-MOUNT-PadMP2)] of J704801 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X03899EF77CFB15DF4250] on B.Cu, length 2.2909 mm",
+      "Pad 14 [AGND] of J703701 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X03899EF77CFB15DF4250] on B.Cu, length 0.7552 mm",
+      "Pad 14 [AGND] of J703701 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Track [X03899EF77CFB15DF4250] on B.Cu, length 0.7552 mm",
+      "Pad 15 [AGND] of J703701 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    },
+    {
+     "type": "solder_mask_bridge",
+     "items": [
+      "Via [XE31F05877B8C46E4CC67] on F.Cu - B.Cu",
+      "Pad MP1 [unconnected-(J703201-MOUNT-PadMP1)] of J703201 on B.Cu"
+     ],
+     "kinds": [
+      "void old copper",
+      "existing pad"
+     ],
+     "names_added_part": false,
+     "fh12_pad": true,
+     "names_renetted_pad": false
+    }
+   ],
+   "drc_shorting_items": [
+    83,
+    86
+   ],
+   "drc_new_copper_items_not_against_void_copper": [],
+   "drc_new_copper_items_not_against_void_copper_count": 0,
+   "drc_new_items_against_void_old_copper": 90,
+   "board_copper": {
+    "tracks": 3978,
+    "vias": 526
+   },
+   "uuids": {
+    "objects": 16162,
+    "distinct": 16162,
+    "repeated_values": 0
+   },
+   "uuids_unmodified_copy": {
+    "objects": 16106,
+    "distinct": 16106,
+    "repeated_values": 0
+   },
+   "ok": true
+  }
+ },
+ "K_added_parts": [
+  {
+   "ref": "U1221",
+   "core": "O2",
+   "group": "logic",
+   "pose": [
+    216.957,
+    226.712,
+    90.0,
+    "F.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    212.012,
+    223.017,
+    221.632,
+    230.407
+   ],
+   "distance_to_pulse_cmp_mm": 9.213,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "C1258",
+   "core": "O2",
+   "group": "bypass:U1221",
+   "pose": [
+    210.897,
+    223.487,
+    90.0,
+    "F.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    209.942,
+    221.852,
+    211.852,
+    225.122
+   ],
+   "distance_to_pulse_cmp_mm": 8.193,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true,
+   "M1": {
+    "ic": "U1221",
+    "supply_pad": "U1221.14",
+    "rail_pad": "C1258.1",
+    "distance_mm": 2.2506,
+    "met": true
+   }
+  },
+  {
+   "ref": "U1220",
+   "core": "O2",
+   "group": "logic",
+   "pose": [
+    197.074,
+    224.387,
+    90.0,
+    "B.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    192.399,
+    220.692,
+    202.019,
+    228.082
+   ],
+   "distance_to_pulse_cmp_mm": 20.607,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "C1257",
+   "core": "O2",
+   "group": "bypass:U1220",
+   "pose": [
+    200.134,
+    219.662,
+    180.0,
+    "B.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    198.499,
+    218.707,
+    201.769,
+    220.617
+   ],
+   "distance_to_pulse_cmp_mm": 16.507,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true,
+   "M1": {
+    "ic": "U1220",
+    "supply_pad": "U1220.14",
+    "rail_pad": "C1257.1",
+    "distance_mm": 2.2506,
+    "met": true
+   }
+  },
+  {
+   "ref": "U1219",
+   "core": "O2",
+   "group": "logic",
+   "pose": [
+    197.078,
+    214.853,
+    90.0,
+    "B.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    192.403,
+    211.158,
+    202.023,
+    218.548
+   ],
+   "distance_to_pulse_cmp_mm": 19.603,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "C1256",
+   "core": "O2",
+   "group": "bypass:U1219",
+   "pose": [
+    203.138,
+    211.628,
+    90.0,
+    "B.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    202.183,
+    209.993,
+    204.093,
+    213.263
+   ],
+   "distance_to_pulse_cmp_mm": 14.599,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true,
+   "M1": {
+    "ic": "U1219",
+    "supply_pad": "U1219.14",
+    "rail_pad": "C1256.1",
+    "distance_mm": 2.2506,
+    "met": true
+   }
+  },
+  {
+   "ref": "RB1240",
+   "core": "O2",
+   "group": "comparator",
+   "pose": [
+    218.238,
+    215.558,
+    0.0,
+    "F.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    216.603,
+    214.653,
+    219.873,
+    216.463
+   ],
+   "distance_to_pulse_cmp_mm": 2.614,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "RB1241",
+   "core": "O2",
+   "group": "comparator",
+   "pose": [
+    217.741,
+    217.546,
+    180.0,
+    "F.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    216.106,
+    216.641,
+    219.376,
+    218.451
+   ],
+   "distance_to_pulse_cmp_mm": 1.242,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "RB1242",
+   "core": "O2",
+   "group": "comparator",
+   "pose": [
+    217.373,
+    220.18,
+    90.0,
+    "F.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    216.468,
+    218.545,
+    218.278,
+    221.815
+   ],
+   "distance_to_pulse_cmp_mm": 2.809,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "RB1239",
+   "core": "O2",
+   "group": "comparator",
+   "pose": [
+    213.37,
+    225.564,
+    -90.0,
+    "B.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    212.465,
+    223.929,
+    214.275,
+    227.199
+   ],
+   "distance_to_pulse_cmp_mm": 8.641,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "RB1243",
+   "core": "O2",
+   "group": "logic",
+   "pose": [
+    202.855,
+    236.156,
+    0.0,
+    "F.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    201.22,
+    235.251,
+    204.49,
+    237.061
+   ],
+   "distance_to_pulse_cmp_mm": 23.105,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "RB1236",
+   "core": "O2",
+   "group": "debounce",
+   "pose": [
+    197.862,
+    228.258,
+    0.0,
+    "F.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    196.227,
+    227.353,
+    199.497,
+    229.163
+   ],
+   "distance_to_pulse_cmp_mm": 21.515,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "C1254",
+   "core": "O2",
+   "group": "debounce",
+   "pose": [
+    208.276,
+    228.516,
+    0.0,
+    "B.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    206.641,
+    227.561,
+    209.911,
+    229.471
+   ],
+   "distance_to_pulse_cmp_mm": 13.739,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "RB1235",
+   "core": "O2",
+   "group": "debounce",
+   "pose": [
+    195.19,
+    226.631,
+    -90.0,
+    "F.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    194.285,
+    224.996,
+    196.095,
+    228.266
+   ],
+   "distance_to_pulse_cmp_mm": 23.18,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "RB1238",
+   "core": "O2",
+   "group": "debounce",
+   "pose": [
+    208.766,
+    231.515,
+    0.0,
+    "F.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    207.131,
+    230.61,
+    210.401,
+    232.42
+   ],
+   "distance_to_pulse_cmp_mm": 15.999,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "C1255",
+   "core": "O2",
+   "group": "debounce",
+   "pose": [
+    212.221,
+    231.512,
+    0.0,
+    "F.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    210.586,
+    230.557,
+    213.856,
+    232.467
+   ],
+   "distance_to_pulse_cmp_mm": 14.641,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "RB1237",
+   "core": "O2",
+   "group": "debounce",
+   "pose": [
+    200.669,
+    227.573,
+    -90.0,
+    "F.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    199.764,
+    225.938,
+    201.574,
+    229.208
+   ],
+   "distance_to_pulse_cmp_mm": 18.759,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "U1421",
+   "core": "O4",
+   "group": "logic",
+   "pose": [
+    111.85,
+    261.56,
+    180.0,
+    "B.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    108.155,
+    256.615,
+    115.545,
+    266.235
+   ],
+   "distance_to_pulse_cmp_mm": 25.458,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "C1458",
+   "core": "O4",
+   "group": "bypass:U1421",
+   "pose": [
+    107.125,
+    257.0,
+    90.0,
+    "B.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    106.17,
+    255.365,
+    108.08,
+    258.635
+   ],
+   "distance_to_pulse_cmp_mm": 26.492,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true,
+   "M1": {
+    "ic": "U1421",
+    "supply_pad": "U1421.14",
+    "rail_pad": "C1458.1",
+    "distance_mm": 2.2506,
+    "met": true
+   }
+  },
+  {
+   "ref": "U1420",
+   "core": "O4",
+   "group": "logic",
+   "pose": [
+    134.1,
+    212.06,
+    -90.0,
+    "B.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    129.155,
+    208.365,
+    138.775,
+    215.755
+   ],
+   "distance_to_pulse_cmp_mm": 32.001,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "C1457",
+   "core": "O4",
+   "group": "bypass:U1420",
+   "pose": [
+    127.29,
+    214.035,
+    180.0,
+    "B.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    125.655,
+    213.08,
+    128.925,
+    214.99
+   ],
+   "distance_to_pulse_cmp_mm": 29.907,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true,
+   "M1": {
+    "ic": "U1420",
+    "supply_pad": "U1420.14",
+    "rail_pad": "C1457.1",
+    "distance_mm": 2.3537,
+    "met": true
+   }
+  },
+  {
+   "ref": "U1419",
+   "core": "O4",
+   "group": "logic",
+   "pose": [
+    143.6,
+    211.56,
+    90.0,
+    "B.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    138.925,
+    207.865,
+    148.545,
+    215.255
+   ],
+   "distance_to_pulse_cmp_mm": 34.962,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "C1456",
+   "core": "O4",
+   "group": "bypass:U1419",
+   "pose": [
+    149.66,
+    211.085,
+    -90.0,
+    "B.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    148.705,
+    209.45,
+    150.615,
+    212.72
+   ],
+   "distance_to_pulse_cmp_mm": 38.125,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true,
+   "M1": {
+    "ic": "U1419",
+    "supply_pad": "U1419.14",
+    "rail_pad": "C1456.1",
+    "distance_mm": 2.5986,
+    "met": true
+   }
+  },
+  {
+   "ref": "RB1440",
+   "core": "O4",
+   "group": "comparator",
+   "pose": [
+    134.837,
+    242.858,
+    90.0,
+    "B.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    133.932,
+    241.223,
+    135.742,
+    244.493
+   ],
+   "distance_to_pulse_cmp_mm": 4.832,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "RB1441",
+   "core": "O4",
+   "group": "comparator",
+   "pose": [
+    137.403,
+    241.408,
+    0.0,
+    "B.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    135.768,
+    240.503,
+    139.038,
+    242.313
+   ],
+   "distance_to_pulse_cmp_mm": 7.688,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "RB1442",
+   "core": "O4",
+   "group": "comparator",
+   "pose": [
+    125.916,
+    235.347,
+    -90.0,
+    "B.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    125.011,
+    233.712,
+    126.821,
+    236.982
+   ],
+   "distance_to_pulse_cmp_mm": 9.441,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "RB1439",
+   "core": "O4",
+   "group": "comparator",
+   "pose": [
+    123.544,
+    235.492,
+    90.0,
+    "F.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    122.639,
+    233.857,
+    124.449,
+    237.127
+   ],
+   "distance_to_pulse_cmp_mm": 10.591,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "RB1443",
+   "core": "O4",
+   "group": "logic",
+   "pose": [
+    164.725,
+    236.05,
+    180.0,
+    "F.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    163.09,
+    235.145,
+    166.36,
+    236.955
+   ],
+   "distance_to_pulse_cmp_mm": 35.484,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "RB1436",
+   "core": "O4",
+   "group": "debounce",
+   "pose": [
+    139.832,
+    250.228,
+    180.0,
+    "F.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    138.197,
+    249.323,
+    141.467,
+    251.133
+   ],
+   "distance_to_pulse_cmp_mm": 11.658,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "C1454",
+   "core": "O4",
+   "group": "debounce",
+   "pose": [
+    122.803,
+    238.239,
+    180.0,
+    "F.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    121.168,
+    237.284,
+    124.438,
+    239.194
+   ],
+   "distance_to_pulse_cmp_mm": 9.181,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "RB1435",
+   "core": "O4",
+   "group": "debounce",
+   "pose": [
+    146.175,
+    256.375,
+    0.0,
+    "B.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    144.54,
+    255.47,
+    147.81,
+    257.28
+   ],
+   "distance_to_pulse_cmp_mm": 20.403,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "RB1438",
+   "core": "O4",
+   "group": "debounce",
+   "pose": [
+    135.832,
+    245.458,
+    180.0,
+    "B.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    134.197,
+    244.553,
+    137.467,
+    246.363
+   ],
+   "distance_to_pulse_cmp_mm": 5.964,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "C1455",
+   "core": "O4",
+   "group": "debounce",
+   "pose": [
+    121.803,
+    232.834,
+    180.0,
+    "F.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    120.168,
+    231.879,
+    123.438,
+    233.789
+   ],
+   "distance_to_pulse_cmp_mm": 13.759,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  },
+  {
+   "ref": "RB1437",
+   "core": "O4",
+   "group": "debounce",
+   "pose": [
+    143.698,
+    256.511,
+    0.0,
+    "F.Cu"
+   ],
+   "pose_as_planned": true,
+   "courtyard": [
+    142.063,
+    255.606,
+    145.333,
+    257.416
+   ],
+   "distance_to_pulse_cmp_mm": 18.607,
+   "link_or_cut_out_regions_hit": [],
+   "over_a_hole_or_keep_out": false,
+   "inside_outline": true
+  }
+ ],
+ "M1": [
+  {
+   "ic": "U1221",
+   "supply_pad": "U1221.14",
+   "rail_pad": "C1258.1",
+   "distance_mm": 2.2506,
+   "met": true,
+   "cap": "C1258"
+  },
+  {
+   "ic": "U1220",
+   "supply_pad": "U1220.14",
+   "rail_pad": "C1257.1",
+   "distance_mm": 2.2506,
+   "met": true,
+   "cap": "C1257"
+  },
+  {
+   "ic": "U1219",
+   "supply_pad": "U1219.14",
+   "rail_pad": "C1256.1",
+   "distance_mm": 2.2506,
+   "met": true,
+   "cap": "C1256"
+  },
+  {
+   "ic": "U1421",
+   "supply_pad": "U1421.14",
+   "rail_pad": "C1458.1",
+   "distance_mm": 2.2506,
+   "met": true,
+   "cap": "C1458"
+  },
+  {
+   "ic": "U1420",
+   "supply_pad": "U1420.14",
+   "rail_pad": "C1457.1",
+   "distance_mm": 2.3537,
+   "met": true,
+   "cap": "C1457"
+  },
+  {
+   "ic": "U1419",
+   "supply_pad": "U1419.14",
+   "rail_pad": "C1456.1",
+   "distance_mm": 2.5986,
+   "met": true,
+   "cap": "C1456"
+  }
+ ],
+ "M1_missed": [],
+ "compromises": [
+  "U1221: on F.Cu, the face opposite U1208",
+  "C1258: on F.Cu, the face opposite U1208",
+  "RB1240: on F.Cu, the face opposite U1208",
+  "RB1241: on F.Cu, the face opposite U1208",
+  "RB1242: on F.Cu, the face opposite U1208",
+  "RB1243: on F.Cu, the face opposite U1208",
+  "RB1236: on F.Cu, the face opposite U1208",
+  "RB1235: on F.Cu, the face opposite U1208",
+  "RB1238: on F.Cu, the face opposite U1208",
+  "C1255: on F.Cu, the face opposite U1208",
+  "RB1237: on F.Cu, the face opposite U1208",
+  "U1421: 25.46 mm from U1408 (no free room within 25 mm)",
+  "C1458: 26.49 mm from U1408 (no free room within 25 mm)",
+  "U1420: 32.00 mm from U1408 (no free room within 25 mm)",
+  "C1457: 29.91 mm from U1408 (no free room within 25 mm)",
+  "U1419: 34.96 mm from U1408 (no free room within 25 mm)",
+  "C1456: 38.13 mm from U1408 (no free room within 25 mm)",
+  "RB1439: on F.Cu, the face opposite U1408",
+  "RB1443: 35.48 mm from U1408 (no free room within 25 mm)",
+  "RB1443: on F.Cu, the face opposite U1408",
+  "RB1436: on F.Cu, the face opposite U1408",
+  "C1454: on F.Cu, the face opposite U1408",
+  "C1455: on F.Cu, the face opposite U1408",
+  "RB1437: on F.Cu, the face opposite U1408"
+ ],
+ "compromise_count": 24,
+ "toggles": [
+  {
+   "ref": "SW201",
+   "pose": [
+    131.5,
+    235.0,
+    0.0,
+    "F.Cu"
+   ],
+   "lock_xy": [
+    31.5,
+    185.0
+   ],
+   "at_lock_xy": true,
+   "rotation": 0.0,
+   "lock_rotation": 180,
+   "rotation_difference_recorded": "lock row 180 (the selector's); toggle at 0; adoption item",
+   "tab": "TAB-CONTROL-O2",
+   "courtyard_inside_tab": true,
+   "courtyard_margin_to_tab_edges_mm": [
+    2.635,
+    4.775,
+    2.635,
+    5.755
+   ],
+   "gap_to_selector_courtyards_mm": {
+    "SW101": 3.09,
+    "SW301": 3.09,
+    "SW501": 37.09
+   },
+   "pad_nets": {
+    "1": "X6C23AC3D9FA950E98F66",
+    "2": "AGND",
+    "3": "XD574FA228E70D9D282AE"
+   }
+  },
+  {
+   "ref": "SW401",
+   "pose": [
+    165.5,
+    235.0,
+    0.0,
+    "F.Cu"
+   ],
+   "lock_xy": [
+    65.5,
+    185.0
+   ],
+   "at_lock_xy": true,
+   "rotation": 0.0,
+   "lock_rotation": 180,
+   "rotation_difference_recorded": "lock row 180 (the selector's); toggle at 0; adoption item",
+   "tab": "TAB-CONTROL-O4",
+   "courtyard_inside_tab": true,
+   "courtyard_margin_to_tab_edges_mm": [
+    2.635,
+    5.325,
+    2.635,
+    5.755
+   ],
+   "gap_to_selector_courtyards_mm": {
+    "SW101": 37.09,
+    "SW301": 3.09,
+    "SW501": 3.09
+   },
+   "pad_nets": {
+    "1": "X964B392F34FAEE13B8D1",
+    "2": "AGND",
+    "3": "X2A7EAD56121EC595ED45"
+   }
+  }
+ ],
+ "links_after_placement": {
+  "acceptance": {
+   "geometry_62_of_62": true,
+   "nets_62_of_62": true,
+   "pads_1212_and_pairing": true,
+   "footprint_against_box": true,
+   "fh12_terms_T1_T3": true
+  },
+  "links": 62,
+  "stop": null,
+  "links_failing": 0,
+  "positions": 1212,
+  "pass_throughs": {
+   "checked": 26,
+   "ok": 26
+  },
+  "mutations": {
+   "cases": 9,
+   "all_fail": true
+  },
+  "durable_copy_of_unchanged_boards": true,
+  "inputs_equal_before_and_after": true,
+  "L08": {
+   "id": "P-K-P-L08",
+   "positions_now_signals": [
+    26,
+    27,
+    29,
+    30
+   ],
+   "pad_failures": [],
+   "missing_on_K": [],
+   "fails": []
+  },
+  "K_tail_zone": [],
+  "K_latch_margin": [],
+  "K_over_slot": [],
+  "front_tail_zone": [],
+  "geometric_fails_not_against_an_fh12": [],
+  "first_article_pairs": 5,
+  "pass_throughs_broken": [],
+  "pass_throughs_broken_only_by_joint_stacker_pads": true,
+  "control_unmodified_K_and_P": {
+   "acceptance": {
+    "geometry_62_of_62": true,
+    "nets_62_of_62": true,
+    "pads_1212_and_pairing": true,
+    "footprint_against_box": true,
+    "fh12_terms_T1_T3": true
+   },
+   "stop": null,
+   "same_stop_list": true,
+   "stops_only_on_new_copies": [],
+   "stops_only_on_unmodified_copies": [],
+   "note": "DS-301: the same study on the unmodified K and tabbed P copies with the inputs of the variant before task D (EL joint netlists and link gate, tracked allocation, tracked master)",
+   "ok": true,
+   "mutations": {
+    "cases": 9,
+    "all_fail": true
+   }
+  },
+  "ok": true,
+  "amended_rule_DS301": "EL nets through P: on P the FH12 link pad plus exactly the stacker pin of joint-pin-tables.json",
+  "joint_rule_read_from_P_DS302": {
+   "mode": "stacker",
+   "read_from": "extract-P.json other_refs",
+   "stacker_footprints_on_P": [
+    "J60102",
+    "J60202",
+    "J60302",
+    "J60402",
+    "J60502",
+    "J60602"
+   ],
+   "term": "DS-301/DS-302: each EL net through P on its FH12 link pad plus exactly the one stacker pin of joint-pin-tables.json"
+  },
+  "ds269_record_DS303": {
+   "path": "/mnt/project-files/osc-fh12-variant/link-resite-ds269.json",
+   "sha256": "0c9f5e50ba19bf0ea90f24c58afd6b14e2d1f434a6f4ec01a8b578fb78afac3b"
+  },
+  "pass_throughs_el": [
+   {
+    "net": "/E5/ENV_BUFFER",
+    "P_other_pad_list": [
+     "J60502.2"
+    ],
+    "joint_stacker_pin": [
+     "J60502.2"
+    ],
+    "joint_site": "EL-P-E5",
+    "ok": true
+   },
+   {
+    "net": "/E5/NOT_FALL",
+    "P_other_pad_list": [
+     "J60502.6"
+    ],
+    "joint_stacker_pin": [
+     "J60502.6"
+    ],
+    "joint_site": "EL-P-E5",
+    "ok": true
+   },
+   {
+    "net": "/E6/ENV_BUFFER",
+    "P_other_pad_list": [
+     "J60602.2"
+    ],
+    "joint_stacker_pin": [
+     "J60602.2"
+    ],
+    "joint_site": "EL-P-E6",
+    "ok": true
+   },
+   {
+    "net": "/E6/NOT_RISE",
+    "P_other_pad_list": [
+     "J60602.3"
+    ],
+    "joint_stacker_pin": [
+     "J60602.3"
+    ],
+    "joint_site": "EL-P-E6",
+    "ok": true
+   },
+   {
+    "net": "/E6/NOT_FALL",
+    "P_other_pad_list": [
+     "J60602.6"
+    ],
+    "joint_stacker_pin": [
+     "J60602.6"
+    ],
+    "joint_site": "EL-P-E6",
+    "ok": true
+   },
+   {
+    "net": "/E5/NOT_RISE",
+    "P_other_pad_list": [
+     "J60502.3"
+    ],
+    "joint_stacker_pin": [
+     "J60502.3"
+    ],
+    "joint_site": "EL-P-E5",
+    "ok": true
+   },
+   {
+    "net": "/E4/ENV_BUFFER",
+    "P_other_pad_list": [
+     "J60402.2"
+    ],
+    "joint_stacker_pin": [
+     "J60402.2"
+    ],
+    "joint_site": "EL-P-E4",
+    "ok": true
+   },
+   {
+    "net": "/E4/NOT_FALL",
+    "P_other_pad_list": [
+     "J60402.6"
+    ],
+    "joint_stacker_pin": [
+     "J60402.6"
+    ],
+    "joint_site": "EL-P-E4",
+    "ok": true
+   },
+   {
+    "net": "/E4/NOT_RISE",
+    "P_other_pad_list": [
+     "J60402.3"
+    ],
+    "joint_stacker_pin": [
+     "J60402.3"
+    ],
+    "joint_site": "EL-P-E4",
+    "ok": true
+   },
+   {
+    "net": "/E1/ENV_BUFFER",
+    "P_other_pad_list": [
+     "J60102.2"
+    ],
+    "joint_stacker_pin": [
+     "J60102.2"
+    ],
+    "joint_site": "EL-P-E1",
+    "ok": true
+   },
+   {
+    "net": "/E1/NOT_FALL",
+    "P_other_pad_list": [
+     "J60102.6"
+    ],
+    "joint_stacker_pin": [
+     "J60102.6"
+    ],
+    "joint_site": "EL-P-E1",
+    "ok": true
+   },
+   {
+    "net": "/E2/ENV_BUFFER",
+    "P_other_pad_list": [
+     "J60202.2"
+    ],
+    "joint_stacker_pin": [
+     "J60202.2"
+    ],
+    "joint_site": "EL-P-E2",
+    "ok": true
+   },
+   {
+    "net": "/E2/NOT_RISE",
+    "P_other_pad_list": [
+     "J60202.3"
+    ],
+    "joint_stacker_pin": [
+     "J60202.3"
+    ],
+    "joint_site": "EL-P-E2",
+    "ok": true
+   },
+   {
+    "net": "/E2/NOT_FALL",
+    "P_other_pad_list": [
+     "J60202.6"
+    ],
+    "joint_stacker_pin": [
+     "J60202.6"
+    ],
+    "joint_site": "EL-P-E2",
+    "ok": true
+   },
+   {
+    "net": "/E3/ENV_BUFFER",
+    "P_other_pad_list": [
+     "J60302.2"
+    ],
+    "joint_stacker_pin": [
+     "J60302.2"
+    ],
+    "joint_site": "EL-P-E3",
+    "ok": true
+   },
+   {
+    "net": "/E3/NOT_RISE",
+    "P_other_pad_list": [
+     "J60302.3"
+    ],
+    "joint_stacker_pin": [
+     "J60302.3"
+    ],
+    "joint_site": "EL-P-E3",
+    "ok": true
+   },
+   {
+    "net": "/E3/NOT_FALL",
+    "P_other_pad_list": [
+     "J60302.6"
+    ],
+    "joint_stacker_pin": [
+     "J60302.6"
+    ],
+    "joint_site": "EL-P-E3",
+    "ok": true
+   },
+   {
+    "net": "/E1/NOT_RISE",
+    "P_other_pad_list": [
+     "J60102.3"
+    ],
+    "joint_stacker_pin": [
+     "J60102.3"
+    ],
+    "joint_site": "EL-P-E1",
+    "ok": true
+   }
+  ],
+  "mutation_rows": [
+   {
+    "mutation": "JL-K-JL-L01: front pads 1 and 3 nets swapped",
+    "fails": true
+   },
+   {
+    "mutation": "JL-K-JL-L01: K footprint J700102 moved 0.1 mm in x",
+    "fails": true
+   },
+   {
+    "mutation": "P-K-P-L08: spare position 2 off AGND on K (+12V)",
+    "fails": true
+   },
+   {
+    "mutation": "pass-through /H1/SLEW_BUFFERED: K end of JL-P-K-JL-L01 set to AGND",
+    "fails": true
+   },
+   {
+    "mutation": "pass-through /E5/ENV_BUFFER: stacker pin J60502.2 moved to the neighbouring pin J60502.3",
+    "fails": true
+   },
+   {
+    "mutation": "pass-through /E5/ENV_BUFFER: a second P pad (R9999.1) on the net",
+    "fails": true
+   },
+   {
+    "mutation": "T1: P J704401 moved 0.1 mm toward J704001 (courtyards overlap)",
+    "fails": true
+   },
+   {
+    "mutation": "T2: P J702901 moved 0.2 mm into the cable corridor of P-K-P-L04.01.02.01",
+    "fails": true
+   },
+   {
+    "mutation": "T3: K J703302 moved 0.5 mm laterally toward J703002 (overall lengths overlap by 0.1 mm)",
+    "fails": true
+   }
+  ],
+  "spare_stand_in": "the SUB allocation has no spare position; P-K-P-L08 ground position 2 stood in for the spare of the third mutation (mutation run only)"
+ },
+ "plan_rules": {
+  "cut_out_margin_mm": 2.0,
+  "hole_gap_mm": 0.25,
+  "courtyard_gap_mm": 0.02,
+  "M1_mm": 3.0,
+  "face_penalty_mm": 5.0,
+  "grid_mm": 0.25,
+  "regions": 249,
+  "region_kinds": [
+   "K latch margin",
+   "K tail zone",
+   "PD20 cut-out + 2.0 mm",
+   "front tail zone",
+   "slot"
+  ]
+ },
+ "declared_pins_error": null,
+ "R_SUB_ISO_tidy_DS302": {
+  "RB1443": {
+   "ref": "RB1443",
+   "pin": "RB1443.2",
+   "to": "U1414.12",
+   "limit_mm": 5.0,
+   "before": {
+    "layer": "F.Cu",
+    "rot": 0,
+    "x": 150.494,
+    "y": 229.519,
+    "pad_to_pin_mm": 14.308
+   },
+   "moved": true,
+   "after": {
+    "layer": "F.Cu",
+    "rot": 180,
+    "x": 164.725,
+    "y": 236.05,
+    "pad_to_pin_mm": 0.0
+   },
+   "stub_mm": 0.0
+  }
+ },
+ "lock_sha256_line": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8  design/grid/placements.lock.json",
+ "fixed_inputs_equal": true,
+ "earlier_trees_unchanged": true,
+ "reproducibility": {
+  "non_drc_files_differing": [],
+  "drc_reports": [
+   {
+    "file": "drc-K.json",
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected_equal": true,
+    "types": {
+     "silk_edge_clearance": "equal",
+     "silk_over_copper": "equal",
+     "silk_overlap": "equal",
+     "text_height": "equal"
+    },
+    "ok": true
+   },
+   {
+    "file": "drc-P.json",
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected_equal": true,
+    "types": {
+     "clearance": "floor",
+     "hole_clearance": "equal",
+     "items_not_allowed": "equal",
+     "shorting_items": "equal",
+     "silk_edge_clearance": "equal",
+     "silk_over_copper": "equal",
+     "silk_overlap": "equal",
+     "solder_mask_bridge": "equal",
+     "track_dangling": "equal",
+     "via_dangling": "equal"
+    },
+    "ok": true
+   },
+   {
+    "file": "drc-base-K.json",
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected_equal": true,
+    "types": {
+     "silk_edge_clearance": "equal",
+     "silk_over_copper": "equal",
+     "silk_overlap": "equal",
+     "text_height": "equal"
+    },
+    "ok": true
+   },
+   {
+    "file": "drc-base-P.json",
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected_equal": true,
+    "types": {
+     "clearance": "floor",
+     "hole_clearance": "equal",
+     "items_not_allowed": "equal",
+     "shorting_items": "equal",
+     "silk_edge_clearance": "equal",
+     "silk_over_copper": "equal",
+     "silk_overlap": "equal",
+     "solder_mask_bridge": "equal",
+     "track_dangling": "equal",
+     "via_dangling": "equal"
+    },
+    "ok": true
+   },
+   {
+    "file": "drc-refill-P.json",
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected_equal": true,
+    "types": {
+     "clearance": "equal",
+     "hole_clearance": "equal",
+     "items_not_allowed": "equal",
+     "shorting_items": "equal",
+     "silk_edge_clearance": "equal",
+     "silk_over_copper": "equal",
+     "silk_overlap": "equal",
+     "solder_mask_bridge": "equal",
+     "track_dangling": "equal",
+     "via_dangling": "equal"
+    },
+    "ok": true
+   }
+  ],
+  "ok": true
+ },
+ "L08_after_refill": {
+  "board": ".circuit-cache/subs3refill-osc-control (scratch copy of the new P, every zone refilled)",
+  "row_revision_7": "no clearance item between an FH12 pad and a zone fill or a part added by this task; items against old tracks and vias listed as void",
+  "fh12_pad_against_zone_fill": [],
+  "fh12_pad_against_added_part": [],
+  "added_parts_on_P": [
+   "SW201",
+   "SW401"
+  ],
+  "void_items_against_old_tracks_and_vias": [
+   [
+    "Via [X3A090CBB9D59BF6BFA74] on F.Cu - B.Cu",
+    "Pad MP1 [unconnected-(J704501-MOUNT-PadMP1)] of J704501 on B.Cu"
+   ],
+   [
+    "Track [unconnected-(J702701-MOUNT-PadMP2)] on B.Cu, length 0.4643 mm",
+    "Pad 2 [X9A815A035049F63C9E88] of U208 on B.Cu"
+   ],
+   [
+    "Pad 12 [AGND] of J702401 on B.Cu",
+    "Track [X81661675DED6E82682D1] on B.Cu, length 1.5780 mm"
+   ],
+   [
+    "Track [X8A58565164C7AD5DB771] on B.Cu, length 1.4142 mm",
+    "Pad 24 [XCC667F25662CC0A86294] of J702701 on B.Cu"
+   ],
+   [
+    "Via [X1CB7E660D7B486B8C4E6] on F.Cu - B.Cu",
+    "Pad 12 [AGND] of J703401 on B.Cu"
+   ],
+   [
+    "Track [XD925A488BFF88EC55A0E] on B.Cu, length 1.5501 mm",
+    "Pad MP2 [unconnected-(J702701-MOUNT-PadMP2)] of J702701 on B.Cu"
+   ],
+   [
+    "Track [XD925A488BFF88EC55A0E] on B.Cu, length 1.2517 mm",
+    "Pad MP2 [unconnected-(J702701-MOUNT-PadMP2)] of J702701 on B.Cu"
+   ],
+   [
+    "Pad 25 [AGND] of J702701 on B.Cu",
+    "Track [XD925A488BFF88EC55A0E] on B.Cu, length 1.1885 mm"
+   ],
+   [
+    "Track [X65E4D2E1B5D6DE7493A2] on B.Cu, length 0.4612 mm",
+    "Pad MP1 [unconnected-(J704801-MOUNT-PadMP1)] of J704801 on B.Cu"
+   ],
+   [
+    "Track [XE94499060CE17305BDE7] on B.Cu, length 7.0711 mm",
+    "Pad MP1 [unconnected-(J703001-MOUNT-PadMP1)] of J703001 on B.Cu"
+   ],
+   [
+    "Track [XBD6357A0B75FD46712BB] on B.Cu, length 1.0000 mm",
+    "Pad 1 [X48EC6FDDD901F447E0D7] of J702901 on B.Cu"
+   ],
+   [
+    "Track [XBD6357A0B75FD46712BB] on B.Cu, length 6.3640 mm",
+    "Pad MP1 [unconnected-(J702901-MOUNT-PadMP1)] of J702901 on B.Cu"
+   ],
+   [
+    "Pad 5 [X05B3B6DFB0CF591143F1] of J705401 on B.Cu",
+    "Via [XE41711BCCEBB68517871] on F.Cu - B.Cu"
+   ],
+   [
+    "Track [XF1FB9B9571EC724C1984] on B.Cu, length 5.6569 mm",
+    "Pad 3 [X89D5E3CA45DE92E8F54F] of J702501 on B.Cu"
+   ],
+   [
+    "Pad 7 [X1675C414E0F088C8B0F2] of J705501 on B.Cu",
+    "Track [XD0AEDF2201C438BC951F] on B.Cu, length 11.6201 mm"
+   ],
+   [
+    "Pad MP1 [unconnected-(J701101-MOUNT-PadMP1)] of J701101 on B.Cu",
+    "Track [X6641CDA99062907B3A69] on B.Cu, length 6.8563 mm"
+   ],
+   [
+    "Pad MP1 [unconnected-(J703201-MOUNT-PadMP1)] of J703201 on B.Cu",
+    "Via [XE31F05877B8C46E4CC67] on F.Cu - B.Cu"
+   ],
+   [
+    "Pad 18 [AGND] of J703701 on B.Cu",
+    "Track [X03899EF77CFB15DF4250] on B.Cu, length 2.0154 mm"
+   ],
+   [
+    "Track [X03899EF77CFB15DF4250] on B.Cu, length 1.2792 mm",
+    "Pad 15 [AGND] of J703701 on B.Cu"
+   ],
+   [
+    "Pad MP2 [unconnected-(J702501-MOUNT-PadMP2)] of J702501 on B.Cu",
+    "Track [XED165ED96D75C15A85C4] on B.Cu, length 4.9497 mm"
+   ],
+   [
+    "Pad 7 [X7B5C74E08F15CF029DD6] of J706201 on B.Cu",
+    "Track [X1C49E274E70449E3D265] on B.Cu, length 5.6569 mm"
+   ],
+   [
+    "Track [X24E3C16307B2FAA35477] on B.Cu, length 6.8301 mm",
+    "Pad MP2 [unconnected-(J704701-MOUNT-PadMP2)] of J704701 on B.Cu"
+   ],
+   [
+    "Pad MP1 [unconnected-(J706201-MOUNT-PadMP1)] of J706201 on B.Cu",
+    "Track [XD0AB63C429782D345CFA] on B.Cu, length 0.7071 mm"
+   ],
+   [
+    "Pad 2 [AGND] of J706101 on B.Cu",
+    "Track [XD0AB63C429782D345CFA] on B.Cu, length 9.1924 mm"
+   ],
+   [
+    "Pad 1 [X4E9DA5171986B7A73694] of J706101 on B.Cu",
+    "Track [XD0AB63C429782D345CFA] on B.Cu, length 13.0000 mm"
+   ],
+   [
+    "Pad MP1 [unconnected-(J706201-MOUNT-PadMP1)] of J706201 on B.Cu",
+    "Track [XD0AB63C429782D345CFA] on B.Cu, length 0.5000 mm"
+   ],
+   [
+    "Pad 8 [AGND] of J706001 on B.Cu",
+    "Track [XD0AB63C429782D345CFA] on B.Cu, length 0.5000 mm"
+   ],
+   [
+    "Track [XD0AB63C429782D345CFA] on B.Cu, length 3.5355 mm",
+    "Pad 8 [AGND] of J706001 on B.Cu"
+   ],
+   [
+    "Pad 14 [AGND] of J703901 on B.Cu",
+    "Via [XA019E807E2A752FFC687] on F.Cu - B.Cu"
+   ],
+   [
+    "Track [XEA71DBF9A3F5D1DD1ED4] on B.Cu, length 11.3444 mm",
+    "Pad MP1 [unconnected-(J701201-MOUNT-PadMP1)] of J701201 on B.Cu"
+   ],
+   [
+    "Track [X5768B5A3D3AC9B88DB51] on B.Cu, length 4.6226 mm",
+    "Pad 1 [X1CB7E660D7B486B8C4E6] of J701201 on B.Cu"
+   ],
+   [
+    "Via [X61C55F327009ADDFA763] on F.Cu - B.Cu",
+    "Pad 3 [X7232057F47316092B5DF] of J703801 on B.Cu"
+   ],
+   [
+    "Via [XAB90894E398C3C7E5F74] on F.Cu - B.Cu",
+    "Pad 1 [X9D0800DA698428AE22E5] of J705701 on B.Cu"
+   ],
+   [
+    "Pad MP2 [unconnected-(J702501-MOUNT-PadMP2)] of J702501 on B.Cu",
+    "Track [X32DCB2CFC06DB06B386F] on B.Cu, length 0.7071 mm"
+   ],
+   [
+    "Pad 7 [AGND] of J705601 on B.Cu",
+    "Track [X649135E2E9A5ED5B0367] on B.Cu, length 11.6145 mm"
+   ],
+   [
+    "Pad 7 [AGND] of J705601 on B.Cu",
+    "Track [X649135E2E9A5ED5B0367] on B.Cu, length 6.2488 mm"
+   ],
+   [
+    "Pad 4 [XBE98C64E37574FAA5054] of J704101 on B.Cu",
+    "Track [-12V] on B.Cu, length 2.0000 mm"
+   ],
+   [
+    "Track [-12V] on B.Cu, length 0.7071 mm",
+    "Pad 4 [XBE98C64E37574FAA5054] of J704101 on B.Cu"
+   ],
+   [
+    "Pad MP2 [unconnected-(J704201-MOUNT-PadMP2)] of J704201 on B.Cu",
+    "Via [-12V] on F.Cu - B.Cu"
+   ],
+   [
+    "Pad 7 [XF33834373CE4E1458596] of J701201 on B.Cu",
+    "Track [X0B332CC3F3D75834394B] on B.Cu, length 19.1636 mm"
+   ]
+  ],
+  "void_count": 40,
+  "other_fh12_items": [],
+  "L08_clearance_items_before_refill": [
+   [
+    "Pad 26 [XD574FA228E70D9D282AE] of J704001 on B.Cu",
+    "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+   ],
+   [
+    "Pad 27 [X6C23AC3D9FA950E98F66] of J704001 on B.Cu",
+    "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+   ],
+   [
+    "Pad 29 [X2A7EAD56121EC595ED45] of J704001 on B.Cu",
+    "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+   ],
+   [
+    "Pad 30 [X964B392F34FAEE13B8D1] of J704001 on B.Cu",
+    "Zone 'pcbgen:osc-control:pour:agnd_feasibility:B.Cu' [AGND] on B.Cu, priority 0"
+   ]
+  ],
+  "L08_clearance_items_after_refill": [],
+  "zone_dependent_count_changes": {
+   "clearance": [
+    499,
+    70
+   ],
+   "solder_mask_bridge": [
+    199,
+    142
+   ]
+  },
+  "unconnected": [
+   463,
+   451
+  ],
+  "parity_after_refill": 0,
+  "cap_note": "KiCad lists at most 499 items of one type (clearance before refill at the cap)",
+  "clearance_items_with_an_fh12_pad_after_refill": 40,
+  "their_other_item": {
+   "via": 8,
+   "track": 32
+  },
+  "their_other_item_all_old_copper": true
+ },
+ "undeclared_parts": {
+  "row_revision_7": "the specification part and every schematic symbol block of every part outside the declared list equal the variant before this task; a netlist difference only as the exporter's field pick on a multi-unit package with mixed Role values, listed with the unit table",
+  "specification_level_ok": true,
+  "symbol_level": {
+   "blocks_compared": 8566,
+   "blocks_differing": [],
+   "ok": true
+  },
+  "netlist_field_picks": [
+   {
+    "board": "osc-core",
+    "ref": "U1412",
+    "differs": [
+     [
+      "field LogicalCellKey",
+      "bipolar_attenuverter_C_O1_FM__FM__A.1",
+      "remote_buffer_J_O1_1V_PWM__A.1"
+     ],
+     [
+      "field Role",
+      "bipolar_attenuverter:A",
+      "remote_buffer:A"
+     ]
+    ],
+    "units": [
+     {
+      "unit": "1",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "remote_buffer:A",
+      "LogicalCellKey": "remote_buffer_J_O1_1V_FM__A.1"
+     },
+     {
+      "unit": "2",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "bipolar_attenuverter:A",
+      "LogicalCellKey": "bipolar_attenuverter_C_O1_FM__FM__A.1"
+     },
+     {
+      "unit": "3",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "remote_buffer:A",
+      "LogicalCellKey": "remote_buffer_J_O1_1V_PWM__A.1"
+     },
+     {
+      "unit": "4",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "bipolar_attenuverter:A",
+      "LogicalCellKey": "bipolar_attenuverter_C_O1_PWM__PWM__A.1"
+     },
+     {
+      "unit": "5",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "oscillator:package supply",
+      "LogicalCellKey": null
+     }
+    ]
+   }
+  ],
+  "netlist_differences_not_field_picks": [],
+  "ok": true,
+  "DS302_closure": "DS-302 (1): the U1412 STOP is closed as KiCad's field pick; tools must not key on Role or LogicalCellKey of the netlist for such packages (adoption finding)",
+  "evidence": {
+   "U1412_unit_list": [
+    {
+     "key": "PACK_OPA4196IDR_0.1",
+     "unit": 1,
+     "value": "OPA4196IDR",
+     "footprint": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+     "Role": "remote_buffer:A",
+     "LogicalCellKey": "remote_buffer_J_O1_1V_FM__A.1",
+     "pins": {
+      "1": "C953c1a_DRIVE",
+      "2": "C953c1a_FB",
+      "3": "FM_BUFFER"
+     }
+    },
+    {
+     "key": "PACK_OPA4196IDR_0.2",
+     "unit": 2,
+     "value": "OPA4196IDR",
+     "footprint": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+     "Role": "bipolar_attenuverter:A",
+     "LogicalCellKey": "bipolar_attenuverter_C_O1_FM__FM__A.1",
+     "pins": {
+      "7": "FM_DEPTH",
+      "6": "C1eb779_SUM",
+      "5": "C1eb779_W_SENSE"
+     }
+    },
+    {
+     "key": "PACK_OPA4196IDR_0.3",
+     "unit": 3,
+     "value": "OPA4196IDR",
+     "footprint": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+     "Role": "remote_buffer:A",
+     "LogicalCellKey": "remote_buffer_J_O1_1V_PWM__A.1",
+     "pins": {
+      "8": "C461f80_DRIVE",
+      "9": "C461f80_FB",
+      "10": "PWM_BUFFER"
+     }
+    },
+    {
+     "key": "PACK_OPA4196IDR_0.4",
+     "unit": 4,
+     "value": "OPA4196IDR",
+     "footprint": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+     "Role": "bipolar_attenuverter:A",
+     "LogicalCellKey": "bipolar_attenuverter_C_O1_PWM__PWM__A.1",
+     "pins": {
+      "14": "PWM_DEPTH",
+      "13": "C42d8cd_SUM",
+      "12": "C42d8cd_W_SENSE"
+     }
+    },
+    {
+     "key": "PACK_OPA4196IDR_0.5",
+     "unit": 5,
+     "value": "OPA4196IDR",
+     "footprint": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+     "Role": "oscillator:package supply",
+     "LogicalCellKey": null,
+     "pins": {
+      "4": "+12V",
+      "11": "-12V"
+     }
+    }
+   ],
+   "evidence": {
+    "tracked_master_netlist_U1412": "remote_buffer:A / remote_buffer_J_O1_1V_FM__A.1 (unit 1)",
+    "el_joint_board_netlist_U1412": "bipolar_attenuverter:A / bipolar_attenuverter_C_O1_FM__FM__A.1 (unit 2)",
+    "sub_board_netlist_U1412": "remote_buffer:A / remote_buffer_J_O1_1V_PWM__A.1 (unit 3)",
+    "el_joint_board_netlist_U1214": "Role oscillator:package supply (unit 5) with LogicalCellKey PUL_SCALE.1 (unit 4): fields of one package from two units already before task D",
+    "experiments_kicad_cli_sch_export_netlist": {
+     "el-joint schematic re-exported": "U1412 bipolar_attenuverter:A (reproduces the stored export)",
+     "SUB schematic with the 29 added symbol blocks removed from oscillator_O4_K": "U1412 remote_buffer:A (not restored)",
+     "el-joint schematic with the SUB oscillator_O2_K and board_interfaces_K-p2 sheets": "U1412 bipolar_attenuverter:A (unchanged)",
+     "el-joint schematic with only the SUB oscillator_O4_K sheet": "U1412 remote_buffer:A / remote_buffer_J_O1_1V_PWM__A.1 (flips)"
+    },
+    "scratch": ".circuit-cache/sub-toggle/u1412-exp (a, b, c, d)"
+   }
+  }
+ },
+ "sub_nets_over_25mm": [
+  {
+   "core": "O4",
+   "net_token": "X209EB7695631DA623E0E",
+   "pads": [
+    "U1407.12",
+    "U1419.3"
+   ],
+   "longest_pad_to_pad_mm": 31.757,
+   "between": [
+    "U1407.12",
+    "U1419.3"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "X2A7EAD56121EC595ED45",
+   "pads": [
+    "J704002.12",
+    "RB1435.2",
+    "RB1436.1"
+   ],
+   "longest_pad_to_pad_mm": 37.939,
+   "between": [
+    "J704002.12",
+    "RB1436.1"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O2",
+   "net_token": "X303A3E8A3D4F88874BE2",
+   "pads": [
+    "U1207.12",
+    "U1219.3"
+   ],
+   "longest_pad_to_pad_mm": 31.753,
+   "between": [
+    "U1207.12",
+    "U1219.3"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "X32756B41C62BC523F53F",
+   "pads": [
+    "C1454.1",
+    "RB1436.2",
+    "U1407.3"
+   ],
+   "longest_pad_to_pad_mm": 38.645,
+   "between": [
+    "U1407.3",
+    "RB1436.2"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O2",
+   "net_token": "X32E982BCFDC48FC4737B",
+   "pads": [
+    "RB1239.2",
+    "RB1242.1",
+    "U1207.11",
+    "U1208.7"
+   ],
+   "longest_pad_to_pad_mm": 31.285,
+   "between": [
+    "U1207.11",
+    "U1208.7"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "X4675570B5E238C794F75",
+   "pads": [
+    "R1486.2",
+    "U1408.1",
+    "U1421.1"
+   ],
+   "longest_pad_to_pad_mm": 59.91,
+   "between": [
+    "R1486.2",
+    "U1421.1"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "X5F731EBDAE4F1AD644D4",
+   "pads": [
+    "RB1439.2",
+    "RB1442.1",
+    "U1407.11",
+    "U1408.7"
+   ],
+   "longest_pad_to_pad_mm": 27.373,
+   "between": [
+    "U1407.11",
+    "U1408.7"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O2",
+   "net_token": "X6C23AC3D9FA950E98F66",
+   "pads": [
+    "J704002.14",
+    "RB1237.2",
+    "RB1238.1"
+   ],
+   "longest_pad_to_pad_mm": 57.823,
+   "between": [
+    "J704002.14",
+    "RB1238.1"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O2",
+   "net_token": "X75ECF60AE8F5BEC76FDD",
+   "pads": [
+    "U1207.10",
+    "U1207.13",
+    "U1220.9"
+   ],
+   "longest_pad_to_pad_mm": 29.856,
+   "between": [
+    "U1207.13",
+    "U1220.9"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "X964B392F34FAEE13B8D1",
+   "pads": [
+    "J704002.11",
+    "RB1437.2",
+    "RB1438.1"
+   ],
+   "longest_pad_to_pad_mm": 43.733,
+   "between": [
+    "J704002.11",
+    "RB1438.1"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O4",
+   "net_token": "X98E5C24C07510ECB4921",
+   "pads": [
+    "U1407.4",
+    "U1407.9",
+    "U1420.2"
+   ],
+   "longest_pad_to_pad_mm": 25.629,
+   "between": [
+    "U1407.4",
+    "U1420.2"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O4",
+   "net_token": "XA746797D939BE07802E9",
+   "pads": [
+    "U1420.1",
+    "U1421.4"
+   ],
+   "longest_pad_to_pad_mm": 54.372,
+   "between": [
+    "U1420.1",
+    "U1421.4"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O2",
+   "net_token": "XAD5E83908AD43B5698E2",
+   "pads": [
+    "U1207.8",
+    "U1219.10"
+   ],
+   "longest_pad_to_pad_mm": 32.366,
+   "between": [
+    "U1207.8",
+    "U1219.10"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "XCD0FD324562225C63743",
+   "pads": [
+    "RB1443.1",
+    "U1420.6"
+   ],
+   "longest_pad_to_pad_mm": 39.139,
+   "between": [
+    "U1420.6",
+    "RB1443.1"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O2",
+   "net_token": "XD574FA228E70D9D282AE",
+   "pads": [
+    "J704002.15",
+    "RB1235.2",
+    "RB1236.1"
+   ],
+   "longest_pad_to_pad_mm": 53.897,
+   "between": [
+    "J704002.15",
+    "RB1236.1"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O4",
+   "net_token": "XDCB7C247AC647B3D3DB6",
+   "pads": [
+    "C1455.1",
+    "RB1438.2",
+    "U1407.5"
+   ],
+   "longest_pad_to_pad_mm": 34.181,
+   "between": [
+    "U1407.5",
+    "RB1438.2"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O4",
+   "net_token": "XF144256C2A69110F9450",
+   "pads": [
+    "U1407.8",
+    "U1419.10"
+   ],
+   "longest_pad_to_pad_mm": 29.332,
+   "between": [
+    "U1407.8",
+    "U1419.10"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  }
+ ],
+ "sub_nets_all": [
+  {
+   "core": "O4",
+   "net_token": "X03E62E651F165F210ED1",
+   "pads": [
+    "U1419.5",
+    "U1420.10",
+    "U1420.12"
+   ],
+   "longest_pad_to_pad_mm": 9.513,
+   "between": [
+    "U1419.5",
+    "U1420.12"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O2",
+   "net_token": "X0B78D69DA859B032ED3C",
+   "pads": [
+    "R1286.2",
+    "U1208.1",
+    "U1221.1"
+   ],
+   "longest_pad_to_pad_mm": 19.663,
+   "between": [
+    "R1286.2",
+    "U1208.1"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O2",
+   "net_token": "X10FA5E64D6EEC8B54F66",
+   "pads": [
+    "RB1240.2",
+    "RB1241.1",
+    "RB1242.2",
+    "U1208.5"
+   ],
+   "longest_pad_to_pad_mm": 4.195,
+   "between": [
+    "RB1240.2",
+    "RB1242.2"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "analogue"
+  },
+  {
+   "core": "O2",
+   "net_token": "X15E9B3437C2CE79C08A2",
+   "pads": [
+    "U1207.4",
+    "U1207.9",
+    "U1220.2"
+   ],
+   "longest_pad_to_pad_mm": 20.0,
+   "between": [
+    "U1207.4",
+    "U1220.2"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O4",
+   "net_token": "X209EB7695631DA623E0E",
+   "pads": [
+    "U1407.12",
+    "U1419.3"
+   ],
+   "longest_pad_to_pad_mm": 31.757,
+   "between": [
+    "U1407.12",
+    "U1419.3"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O2",
+   "net_token": "X29F2273CA087DE7834FB",
+   "pads": [
+    "C1254.1",
+    "RB1236.2",
+    "U1207.3"
+   ],
+   "longest_pad_to_pad_mm": 20.48,
+   "between": [
+    "U1207.3",
+    "C1254.1"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O4",
+   "net_token": "X2A7EAD56121EC595ED45",
+   "pads": [
+    "J704002.12",
+    "RB1435.2",
+    "RB1436.1"
+   ],
+   "longest_pad_to_pad_mm": 37.939,
+   "between": [
+    "J704002.12",
+    "RB1436.1"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O2",
+   "net_token": "X303A3E8A3D4F88874BE2",
+   "pads": [
+    "U1207.12",
+    "U1219.3"
+   ],
+   "longest_pad_to_pad_mm": 31.753,
+   "between": [
+    "U1207.12",
+    "U1219.3"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "X32756B41C62BC523F53F",
+   "pads": [
+    "C1454.1",
+    "RB1436.2",
+    "U1407.3"
+   ],
+   "longest_pad_to_pad_mm": 38.645,
+   "between": [
+    "U1407.3",
+    "RB1436.2"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O2",
+   "net_token": "X32E982BCFDC48FC4737B",
+   "pads": [
+    "RB1239.2",
+    "RB1242.1",
+    "U1207.11",
+    "U1208.7"
+   ],
+   "longest_pad_to_pad_mm": 31.285,
+   "between": [
+    "U1207.11",
+    "U1208.7"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O2",
+   "net_token": "X3736B2D5A9CD10C6258F",
+   "pads": [
+    "U1219.2",
+    "U1220.11"
+   ],
+   "longest_pad_to_pad_mm": 5.243,
+   "between": [
+    "U1219.2",
+    "U1220.11"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "X4619901D3E16041D54A3",
+   "pads": [
+    "U1419.9",
+    "U1420.5"
+   ],
+   "longest_pad_to_pad_mm": 5.712,
+   "between": [
+    "U1419.9",
+    "U1420.5"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "X4675570B5E238C794F75",
+   "pads": [
+    "R1486.2",
+    "U1408.1",
+    "U1421.1"
+   ],
+   "longest_pad_to_pad_mm": 59.91,
+   "between": [
+    "R1486.2",
+    "U1421.1"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "X48DEA2A8F78A21F9EFB5",
+   "pads": [
+    "U1420.3",
+    "U1420.4"
+   ],
+   "longest_pad_to_pad_mm": 1.27,
+   "between": [
+    "U1420.3",
+    "U1420.4"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O2",
+   "net_token": "X4F4A225089E745992A3E",
+   "pads": [
+    "U1219.9",
+    "U1220.5"
+   ],
+   "longest_pad_to_pad_mm": 14.539,
+   "between": [
+    "U1219.9",
+    "U1220.5"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "X526B8A47883C34A8B08B",
+   "pads": [
+    "U1419.2",
+    "U1420.11"
+   ],
+   "longest_pad_to_pad_mm": 12.05,
+   "between": [
+    "U1419.2",
+    "U1420.11"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O2",
+   "net_token": "X5B404F72ED3C2C7531F9",
+   "pads": [
+    "U1219.5",
+    "U1220.10",
+    "U1220.12"
+   ],
+   "longest_pad_to_pad_mm": 5.239,
+   "between": [
+    "U1219.5",
+    "U1220.12"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "X5F731EBDAE4F1AD644D4",
+   "pads": [
+    "RB1439.2",
+    "RB1442.1",
+    "U1407.11",
+    "U1408.7"
+   ],
+   "longest_pad_to_pad_mm": 27.373,
+   "between": [
+    "U1407.11",
+    "U1408.7"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "X6C006617BA40219A98DB",
+   "pads": [
+    "U1419.11",
+    "U1420.8"
+   ],
+   "longest_pad_to_pad_mm": 7.879,
+   "between": [
+    "U1419.11",
+    "U1420.8"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O2",
+   "net_token": "X6C23AC3D9FA950E98F66",
+   "pads": [
+    "J704002.14",
+    "RB1237.2",
+    "RB1238.1"
+   ],
+   "longest_pad_to_pad_mm": 57.823,
+   "between": [
+    "J704002.14",
+    "RB1238.1"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O2",
+   "net_token": "X75ECF60AE8F5BEC76FDD",
+   "pads": [
+    "U1207.10",
+    "U1207.13",
+    "U1220.9"
+   ],
+   "longest_pad_to_pad_mm": 29.856,
+   "between": [
+    "U1207.13",
+    "U1220.9"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O2",
+   "net_token": "X774274270F6C17C41E39",
+   "pads": [
+    "U1220.3",
+    "U1220.4"
+   ],
+   "longest_pad_to_pad_mm": 1.27,
+   "between": [
+    "U1220.3",
+    "U1220.4"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O2",
+   "net_token": "X7A5DEF0C76A157F2182E",
+   "pads": [
+    "U1207.6",
+    "U1220.13"
+   ],
+   "longest_pad_to_pad_mm": 22.401,
+   "between": [
+    "U1207.6",
+    "U1220.13"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O4",
+   "net_token": "X7FACE0A341406A1E6CCA",
+   "pads": [
+    "RB1443.2",
+    "U1414.12"
+   ],
+   "longest_pad_to_pad_mm": 0.0,
+   "between": [
+    "U1414.12",
+    "RB1443.2"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "analogue"
+  },
+  {
+   "core": "O2",
+   "net_token": "X95846FC3745F1A838FD8",
+   "pads": [
+    "U1219.11",
+    "U1220.8"
+   ],
+   "longest_pad_to_pad_mm": 10.269,
+   "between": [
+    "U1219.11",
+    "U1220.8"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "X964B392F34FAEE13B8D1",
+   "pads": [
+    "J704002.11",
+    "RB1437.2",
+    "RB1438.1"
+   ],
+   "longest_pad_to_pad_mm": 43.733,
+   "between": [
+    "J704002.11",
+    "RB1438.1"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O4",
+   "net_token": "X98E5C24C07510ECB4921",
+   "pads": [
+    "U1407.4",
+    "U1407.9",
+    "U1420.2"
+   ],
+   "longest_pad_to_pad_mm": 25.629,
+   "between": [
+    "U1407.4",
+    "U1420.2"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O4",
+   "net_token": "XA746797D939BE07802E9",
+   "pads": [
+    "U1420.1",
+    "U1421.4"
+   ],
+   "longest_pad_to_pad_mm": 54.372,
+   "between": [
+    "U1420.1",
+    "U1421.4"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O2",
+   "net_token": "XA7AAF695C86F1F8237F1",
+   "pads": [
+    "RB1243.2",
+    "U1214.12"
+   ],
+   "longest_pad_to_pad_mm": 3.134,
+   "between": [
+    "U1214.12",
+    "RB1243.2"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "analogue"
+  },
+  {
+   "core": "O2",
+   "net_token": "XAD5E83908AD43B5698E2",
+   "pads": [
+    "U1207.8",
+    "U1219.10"
+   ],
+   "longest_pad_to_pad_mm": 32.366,
+   "between": [
+    "U1207.8",
+    "U1219.10"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "XB412D7F4BFF1D78E2E7A",
+   "pads": [
+    "U1407.6",
+    "U1420.13"
+   ],
+   "longest_pad_to_pad_mm": 22.467,
+   "between": [
+    "U1407.6",
+    "U1420.13"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O4",
+   "net_token": "XC02DD633259B8FB591C7",
+   "pads": [
+    "U1407.10",
+    "U1407.13",
+    "U1420.9"
+   ],
+   "longest_pad_to_pad_mm": 24.521,
+   "between": [
+    "U1407.13",
+    "U1420.9"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "XC86043511830ED5832B2",
+   "pads": [
+    "RB1440.2",
+    "RB1441.1",
+    "RB1442.2",
+    "U1408.5"
+   ],
+   "longest_pad_to_pad_mm": 11.979,
+   "between": [
+    "RB1441.1",
+    "RB1442.2"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "analogue"
+  },
+  {
+   "core": "O4",
+   "net_token": "XCD0FD324562225C63743",
+   "pads": [
+    "RB1443.1",
+    "U1420.6"
+   ],
+   "longest_pad_to_pad_mm": 39.139,
+   "between": [
+    "U1420.6",
+    "RB1443.1"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O2",
+   "net_token": "XCD764C422BDEFE560D3B",
+   "pads": [
+    "C1255.1",
+    "RB1238.2",
+    "U1207.5"
+   ],
+   "longest_pad_to_pad_mm": 17.259,
+   "between": [
+    "U1207.5",
+    "C1255.1"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O2",
+   "net_token": "XD185ABA33C3ADEC98285",
+   "pads": [
+    "U1220.1",
+    "U1221.4"
+   ],
+   "longest_pad_to_pad_mm": 16.24,
+   "between": [
+    "U1220.1",
+    "U1221.4"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O2",
+   "net_token": "XD574FA228E70D9D282AE",
+   "pads": [
+    "J704002.15",
+    "RB1235.2",
+    "RB1236.1"
+   ],
+   "longest_pad_to_pad_mm": 53.897,
+   "between": [
+    "J704002.15",
+    "RB1236.1"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O2",
+   "net_token": "XD7C551AF3CFD905D4755",
+   "pads": [
+    "RB1243.1",
+    "U1220.6"
+   ],
+   "longest_pad_to_pad_mm": 11.987,
+   "between": [
+    "U1220.6",
+    "RB1243.1"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O2",
+   "net_token": "XDC6DB87F3F9139E00097",
+   "pads": [
+    "U1221.2",
+    "U1221.3"
+   ],
+   "longest_pad_to_pad_mm": 1.27,
+   "between": [
+    "U1221.2",
+    "U1221.3"
+   ],
+   "faces": [
+    "F.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "XDCB7C247AC647B3D3DB6",
+   "pads": [
+    "C1455.1",
+    "RB1438.2",
+    "U1407.5"
+   ],
+   "longest_pad_to_pad_mm": 34.181,
+   "between": [
+    "U1407.5",
+    "RB1438.2"
+   ],
+   "faces": [
+    "B.Cu",
+    "F.Cu"
+   ],
+   "kind": "static select"
+  },
+  {
+   "core": "O2",
+   "net_token": "XDFE87867C36198004115",
+   "pads": [
+    "U1219.12",
+    "U1219.8"
+   ],
+   "longest_pad_to_pad_mm": 5.08,
+   "between": [
+    "U1219.12",
+    "U1219.8"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "XE7B0BDA2310C183488C9",
+   "pads": [
+    "U1421.2",
+    "U1421.3"
+   ],
+   "longest_pad_to_pad_mm": 1.27,
+   "between": [
+    "U1421.2",
+    "U1421.3"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "XF144256C2A69110F9450",
+   "pads": [
+    "U1407.8",
+    "U1419.10"
+   ],
+   "longest_pad_to_pad_mm": 29.332,
+   "between": [
+    "U1407.8",
+    "U1419.10"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  },
+  {
+   "core": "O4",
+   "net_token": "XFBF0E0C9A6964E05B514",
+   "pads": [
+    "U1419.12",
+    "U1419.8"
+   ],
+   "longest_pad_to_pad_mm": 5.08,
+   "between": [
+    "U1419.12",
+    "U1419.8"
+   ],
+   "faces": [
+    "B.Cu"
+   ],
+   "kind": "logic edge"
+  }
+ ],
+ "comparator_network_positions": [
+  {
+   "core": "O2",
+   "role": "R_SAW_PULL",
+   "ref": "RB1239",
+   "face": "B.Cu",
+   "centre": [
+    213.37,
+    225.564
+   ],
+   "to_PULSE_CMP_centre_mm": 8.641,
+   "PULSE_CMP": "U1208 B.Cu",
+   "to_PUL_SCALE_pin12_mm": 14.324,
+   "PUL_SCALE": "U1214.12 B.Cu"
+  },
+  {
+   "core": "O2",
+   "role": "R_SUB_TH_TOP",
+   "ref": "RB1240",
+   "face": "F.Cu",
+   "centre": [
+    218.238,
+    215.558
+   ],
+   "to_PULSE_CMP_centre_mm": 2.614,
+   "PULSE_CMP": "U1208 B.Cu",
+   "to_PUL_SCALE_pin12_mm": 25.435,
+   "PUL_SCALE": "U1214.12 B.Cu"
+  },
+  {
+   "core": "O2",
+   "role": "R_SUB_TH_BOT",
+   "ref": "RB1241",
+   "face": "F.Cu",
+   "centre": [
+    217.741,
+    217.546
+   ],
+   "to_PULSE_CMP_centre_mm": 1.242,
+   "PULSE_CMP": "U1208 B.Cu",
+   "to_PUL_SCALE_pin12_mm": 23.454,
+   "PUL_SCALE": "U1214.12 B.Cu"
+  },
+  {
+   "core": "O2",
+   "role": "R_SUB_TH_HYS",
+   "ref": "RB1242",
+   "face": "F.Cu",
+   "centre": [
+    217.373,
+    220.18
+   ],
+   "to_PULSE_CMP_centre_mm": 2.809,
+   "PULSE_CMP": "U1208 B.Cu",
+   "to_PUL_SCALE_pin12_mm": 21.004,
+   "PUL_SCALE": "U1214.12 B.Cu"
+  },
+  {
+   "core": "O2",
+   "role": "R_SUB_ISO",
+   "ref": "RB1243",
+   "face": "F.Cu",
+   "centre": [
+    202.855,
+    236.156
+   ],
+   "to_PULSE_CMP_centre_mm": 23.105,
+   "PULSE_CMP": "U1208 B.Cu",
+   "to_PUL_SCALE_pin12_mm": 3.774,
+   "PUL_SCALE": "U1214.12 B.Cu"
+  },
+  {
+   "core": "O4",
+   "role": "R_SAW_PULL",
+   "ref": "RB1439",
+   "face": "F.Cu",
+   "centre": [
+    123.544,
+    235.492
+   ],
+   "to_PULSE_CMP_centre_mm": 10.591,
+   "PULSE_CMP": "U1408 B.Cu",
+   "to_PUL_SCALE_pin12_mm": 40.435,
+   "PUL_SCALE": "U1414.12 B.Cu"
+  },
+  {
+   "core": "O4",
+   "role": "R_SUB_TH_TOP",
+   "ref": "RB1440",
+   "face": "B.Cu",
+   "centre": [
+    134.837,
+    242.858
+   ],
+   "to_PULSE_CMP_centre_mm": 4.832,
+   "PULSE_CMP": "U1408 B.Cu",
+   "to_PUL_SCALE_pin12_mm": 29.923,
+   "PUL_SCALE": "U1414.12 B.Cu"
+  },
+  {
+   "core": "O4",
+   "role": "R_SUB_TH_BOT",
+   "ref": "RB1441",
+   "face": "B.Cu",
+   "centre": [
+    137.403,
+    241.408
+   ],
+   "to_PULSE_CMP_centre_mm": 7.688,
+   "PULSE_CMP": "U1408 B.Cu",
+   "to_PUL_SCALE_pin12_mm": 27.107,
+   "PUL_SCALE": "U1414.12 B.Cu"
+  },
+  {
+   "core": "O4",
+   "role": "R_SUB_TH_HYS",
+   "ref": "RB1442",
+   "face": "B.Cu",
+   "centre": [
+    125.916,
+    235.347
+   ],
+   "to_PULSE_CMP_centre_mm": 9.441,
+   "PULSE_CMP": "U1408 B.Cu",
+   "to_PUL_SCALE_pin12_mm": 38.065,
+   "PUL_SCALE": "U1414.12 B.Cu"
+  },
+  {
+   "core": "O4",
+   "role": "R_SUB_ISO",
+   "ref": "RB1443",
+   "face": "F.Cu",
+   "centre": [
+    164.725,
+    236.05
+   ],
+   "to_PULSE_CMP_centre_mm": 35.484,
+   "PULSE_CMP": "U1408 B.Cu",
+   "to_PUL_SCALE_pin12_mm": 0.75,
+   "PUL_SCALE": "U1414.12 B.Cu"
+  }
+ ],
+ "note": "unvalidated drafts; courtyard level; no routing on K or P; physical fit NOT RUN; limits ASSUMED; nothing adopted; #318 HOLD",
+ "drc_caps_DS303": {
+  "cap_rule": "KiCad JSON DRC report: at most 199 items per type, 499 for clearance and for unconnected items; a count equal to its cap is a lower bound, and a row that says no new item of that type rests on the listed sample",
+  "capped_counts": [
+   [
+    "/boards/K/drc_violations/silk_over_copper",
+    199
+   ],
+   [
+    "/boards/K/drc_violations/silk_overlap",
+    199
+   ],
+   [
+    "/boards/K/drc_violations_baseline/silk_over_copper",
+    199
+   ],
+   [
+    "/boards/K/drc_violations_baseline/silk_overlap",
+    199
+   ],
+   [
+    "/boards/K/unconnected",
+    499
+   ],
+   [
+    "/boards/K/unconnected_baseline",
+    499
+   ],
+   [
+    "/boards/K/drc_new_items_by_type/silk_over_copper",
+    199
+   ],
+   [
+    "/boards/K/drc_new_items_by_type/silk_overlap",
+    199
+   ],
+   [
+    "/boards/P/drc_violations/clearance",
+    499
+   ],
+   [
+    "/boards/P/drc_violations/solder_mask_bridge",
+    199
+   ],
+   [
+    "/boards/P/drc_violations/track_dangling",
+    199
+   ],
+   [
+    "/boards/P/drc_violations_baseline/clearance",
+    499
+   ],
+   [
+    "/boards/P/drc_violations_baseline/solder_mask_bridge",
+    199
+   ],
+   [
+    "/boards/P/drc_violations_baseline/track_dangling",
+    199
+   ],
+   [
+    "/L08_after_refill/zone_dependent_count_changes/clearance",
+    [
+     499,
+     70
+    ]
+   ],
+   [
+    "/L08_after_refill/zone_dependent_count_changes/solder_mask_bridge",
+    [
+     199,
+     142
+    ]
+   ]
+  ]
+ }
+}

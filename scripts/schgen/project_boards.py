@@ -37,14 +37,19 @@ def load_partition():
     return json.loads((ROOT / 'design/partition/partition.json').read_text())
 
 
-def project(partition=None, retired_refs=frozenset()):
-    """retired_refs: master packages left out on purpose (a variant's retired boards); empty for the tracked boards."""
+def project(partition=None, retired_refs=frozenset(), transform=None, floorplan_overlay=None):
+    """retired_refs: master packages left out on purpose (a variant's retired boards); empty for the tracked boards.
+    transform(families, instances) -> (families, instances): a variant's change to the finished specification;
+    floorplan_overlay {ref: placement}: entries a variant adds or replaces in memory. Both None for the tracked boards."""
     partition = partition or load_partition()
     source_families, source_instances = specification()
+    if transform is not None:
+        source_families, source_instances = transform(source_families, source_instances)
     family_by_name = {f.name: f for f in source_families}
     assignment = {x['ref']: x for x in partition['assignment']['components']}
-    floorplan = {x['ref']: x for x in json.loads((ROOT/'design/partition/floorplan-candidate.json').read_text())['placements']
-                 if x['ref'] not in retired_refs}
+    floorplan = {x['ref']: x for x in json.loads((ROOT/'design/partition/floorplan-candidate.json').read_text())['placements']}
+    floorplan.update(floorplan_overlay or {})
+    floorplan = {r: x for r, x in floorplan.items() if r not in retired_refs}
     if set(floorplan) != set(assignment): raise ValueError('floorplan/assignment reference mismatch')
     if len(assignment) != len(partition['assignment']['components']):
         raise ValueError('duplicate assigned package')
@@ -191,12 +196,14 @@ INTERFACE_SYMBOLS = ('JST_GH3_BM', 'JST_GH7_BM', 'JST_GH8_BM', 'TestPoint')
 
 
 def main(partition=None, *, retired_refs=frozenset(), output_root=None, connector_style=gh_header_style, board_dir=None,
-         interface_symbols=INTERFACE_SYMBOLS, extra_symbols=None, extra_sym_libs=(), write_shared=True, token_report=None):
+         interface_symbols=INTERFACE_SYMBOLS, extra_symbols=None, extra_sym_libs=(), write_shared=True, token_report=None,
+         transform=None, floorplan_overlay=None):
     """Defaults regenerate the tracked boards. A variant passes its in-memory partition, its retired packages, an
     ignored output root, a board directory name so that each board sits at the depth of boards/<id>/, and its
     connector style; write_shared=False leaves the shared
-    footprint and receipt untouched, and token_report moves the net-token report off design/reports."""
-    partition, _, _, short_to_id, families, instances, canon = project(partition, retired_refs)
+    footprint and receipt untouched, and token_report moves the net-token report off design/reports; transform and
+    floorplan_overlay are passed to project()."""
+    partition, _, _, short_to_id, families, instances, canon = project(partition, retired_refs, transform, floorplan_overlay)
     output_root = output_root or ROOT/'boards'
     if write_shared:
         write_footprint()

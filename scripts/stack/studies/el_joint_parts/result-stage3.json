@@ -1,0 +1,182 @@
+{
+ "decision": "brief C stage 3 (DS-297): the FH12 variant with the EL joint parts",
+ "status": "candidate; unvalidated draft; limits ASSUMED; nothing adopted; #318 HOLD",
+ "fixed_inputs_sha256": {
+  "design/stack/geometry/links/link-gate.json": "793b7f1962a1c14855b11a36cba57f7544f20ac7c889b3d2e3135ab96be54c9d",
+  "design/partition/partition.json": "09a5ae28137297458a9c36a306673b457abd4e80e4952f32914323513dc732d4",
+  "design/stack/geometry/stack-candidate.json": "22e817eae2af189119ff0a751a8f08099edd735b690954f7c3fbe6e66ff4004d",
+  "scripts/stack/studies/link_net_alloc/link-net-allocation-candidate.json": "8c1bee03e6ac22940791830f316821c1a6916f6b09bec6ee3ae263f1c8907afb",
+  "scripts/stack/studies/mc04_k_replace/link-resite-run2e.json": "1bdd7248387c2bc2a4a424bb2ddad0e0b17fbe54b44e3b7b187a16d052269519",
+  "design/reports/board-erc.json": "b1a23e6e9d069cbd36e92631e38676db9a371137d4b298eb41c804b19fd213b8",
+  "design/connectors/samtec-el-joint.json": "fc16b486bb435204aab5599eeefde7575aff35dfcdf0c7e17fb85a63816543c2",
+  "design/grid/placements.lock.json": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+  "design/stack/connectors/land-patterns.json": "bec8349aed9566bea9a1ef4494b61fb72c0b9e265e13c58d6d2c48b5c0341856"
+ },
+ "verifier": {
+  "status": "PASS - variant links, pass-throughs and joint against the master netlist; only the retired list differs; unvalidated draft",
+  "boards": 8,
+  "physical_components": 6104,
+  "physical_pins": 20978,
+  "retired_components": [
+   "SW201",
+   "SW401"
+  ],
+  "retired_board_net_pairs": 14,
+  "links": 62,
+  "fh12_parts": 124,
+  "joint_sites": 6,
+  "joint_placeholders": 0,
+  "gh_headers": 0,
+  "pass_through_nets": 26,
+  "pass_through_nets_derived_from_netlists": 26,
+  "cross_board_nets": 491,
+  "joint_parts": 12
+ },
+ "allocation": {
+  "positions": 1212,
+  "disagreements": 0,
+  "two_nets": 0
+ },
+ "erc": [
+  {
+   "board_id": "osc-jack-left",
+   "errors": 0,
+   "warnings": 104,
+   "warning_types": {
+    "endpoint_off_grid": 18,
+    "pin_to_pin": 86
+   },
+   "seed_warnings": 104,
+   "new_against_seed": 0,
+   "gone_against_seed": 0
+  },
+  {
+   "board_id": "osc-jack-right",
+   "errors": 0,
+   "warnings": 133,
+   "warning_types": {
+    "endpoint_off_grid": 15,
+    "pin_to_pin": 118
+   },
+   "seed_warnings": 133,
+   "new_against_seed": 0,
+   "gone_against_seed": 0
+  },
+  {
+   "board_id": "osc-control",
+   "errors": 0,
+   "warnings": 58,
+   "warning_types": {
+    "endpoint_off_grid": 58
+   },
+   "seed_warnings": 58,
+   "new_against_seed": 0,
+   "gone_against_seed": 0
+  },
+  {
+   "board_id": "osc-core",
+   "errors": 0,
+   "warnings": 91,
+   "warning_types": {
+    "endpoint_off_grid": 89,
+    "isolated_pin_label": 2
+   },
+   "seed_warnings": 91,
+   "new_against_seed": 0,
+   "gone_against_seed": 0
+  },
+  {
+   "board_id": "osc-stage-optical",
+   "errors": 0,
+   "warnings": 32,
+   "warning_types": {
+    "endpoint_off_grid": 8,
+    "pin_to_pin": 24
+   },
+   "seed_warnings": 32,
+   "new_against_seed": 0,
+   "gone_against_seed": 0
+  },
+  {
+   "board_id": "osc-octave-1",
+   "errors": 0,
+   "warnings": 2,
+   "warning_types": {
+    "endpoint_off_grid": 1,
+    "isolated_pin_label": 1
+   },
+   "seed_warnings": 2,
+   "new_against_seed": 0,
+   "gone_against_seed": 0
+  },
+  {
+   "board_id": "osc-octave-3",
+   "errors": 0,
+   "warnings": 2,
+   "warning_types": {
+    "endpoint_off_grid": 1,
+    "isolated_pin_label": 1
+   },
+   "seed_warnings": 2,
+   "new_against_seed": 0,
+   "gone_against_seed": 0
+  },
+  {
+   "board_id": "osc-octave-5",
+   "errors": 0,
+   "warnings": 2,
+   "warning_types": {
+    "endpoint_off_grid": 1,
+    "isolated_pin_label": 1
+   },
+   "seed_warnings": 2,
+   "new_against_seed": 0,
+   "gone_against_seed": 0
+  }
+ ],
+ "contacts": {
+  "signal": 18,
+  "AGND": 12,
+  "rail": 18
+ },
+ "counts": {
+  "boards": [
+   "JL",
+   "JR",
+   "P",
+   "K",
+   "EL",
+   "O1",
+   "O3",
+   "O5"
+  ],
+  "links": 62,
+  "fh12_parts": 124,
+  "joint_sites": 6,
+  "joint_parts_with_footprints": 12,
+  "joint_placeholders": 0,
+  "gh_headers": 0,
+  "gh_harnesses": 0,
+  "pass_through_nets": 26,
+  "retired_components": [
+   "SW201",
+   "SW401"
+  ],
+  "retired_board_net_pairs": 14
+ },
+ "stop": null,
+ "seed_rebuild": {
+  "command": "python3 scripts/stack/studies/fh12_variant/variant.py --variant .circuit-cache/fh12-variant/seed",
+  "equal_to_result_ds285": [
+   "verifier",
+   "counts",
+   "allocation",
+   "placeholders_in_joint_view_only",
+   "fixed_inputs_sha256",
+   "erc errors, warnings and types"
+  ],
+  "stop": null
+ },
+ "reproducibility": "run_joint.sh: two runs identical except native ERC receipts (run date); fh12v-* and fh12s3-* hashed before and after, unchanged",
+ "start_commit": "74a799db"
+}

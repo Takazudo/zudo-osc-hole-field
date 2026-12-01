@@ -132,6 +132,26 @@
       ],
       "reason": "Hirose FH12 flat-link connector candidate for the stack links (DS-248, DS-249). Evidence is the retained FH12 series catalogue (circuit-dev-resources hirose/fh12/fh12-catalog-pdf-2016-11-19-lcsc-mirror.pdf, LCSC-hosted mirror, no revision printed); no part is placed in any board source yet (DS-248 step 6), so no generated catalog page is published.",
       "unblock": "After the FH12 source task places the connectors in the board sources: review the document decision for the LCSC-hosted catalogue mirror, render the footprint preview with the pinned KiCad image, and add the record, sources and expect counts to circuit/publication/selection.json in one reviewed diff."
+    },
+    {
+      "record_id": "rec-clt-104-02-l-d-be-k-tr",
+      "blockers": [
+        "not-in-board-sources",
+        "package-preview-lock",
+        "document-decision-pending"
+      ],
+      "reason": "Samtec CLT-104-02-L-D-BE-K-TR, the bottom-entry socket on EL B.Cu of the EL-to-P joint (DS-14, DS-28, brief C). Evidence is the retained Samtec print, recommended layout and catalogue page in circuit-dev-resources samtec/; the part is placed only in the FH12 variant study, not in the tracked board sources, so no generated catalog page is published (brief C: selected does not rise).",
+      "unblock": "After adoption places the joint parts in the board sources: review the document decision, render the footprint preview with the pinned KiCad image, and add the record, sources and expect counts to circuit/publication/selection.json in one reviewed diff."
+    },
+    {
+      "record_id": "rec-tw-04-02-l-d-170-sm-p-tr",
+      "blockers": [
+        "not-in-board-sources",
+        "package-preview-lock",
+        "document-decision-pending"
+      ],
+      "reason": "Samtec TW-04-02-L-D-170-SM-P-TR, the board stacker on the P tab F.Cu of the EL-to-P joint (DS-14, DS-28, brief C). Evidence is the retained Samtec print, recommended layout and catalogue page in circuit-dev-resources samtec/; the part is placed only in the FH12 variant study, not in the tracked board sources, so no generated catalog page is published (brief C: selected does not rise).",
+      "unblock": "After adoption places the joint parts in the board sources: review the document decision, render the footprint preview with the pinned KiCad image, and add the record, sources and expect counts to circuit/publication/selection.json in one reviewed diff."
     }
   ],
   "intentional_exclusions": [
