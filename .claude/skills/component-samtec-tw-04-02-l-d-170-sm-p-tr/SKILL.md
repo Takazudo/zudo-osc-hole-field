@@ -11,7 +11,7 @@ One exact code, the stacker half of the six EL-to-P joint sites (DS-14), on the 
 - Every option is decoded from print DA; no `-A` or `-LC` is ordered, so the 1.22 mm holes are left out.
 - The land is layout C figure 2: 1.02 mm pads on a 7.57 mm outer span with a 3.94 mm inner gap (pad 1.815 mm derived).
 - Pin numbers 01, 02, 99, 100 are printed (print DA) and 01 to 03 on the layout.
-- Post length: catalogue OAL 7.85 mm for lead style `-02`; print table 1 (raster) gives MAX "A" 7.85 with "B" >= 0 and
+- Post length: catalogue OAL 7.85 mm for lead style `-02`; print table 1 (read from raster) gives MAX "A" 7.85 with "B" >= 0 and
   overall pin length 9.6 mm. The post-top datum stays ASSUMED (DS-297).
 - The JLCPCB line C20387359 is a listing observation only (DS-297); orderability is NOT RUN.
 - CAD assets: `scripts/libgen/` (stage 2 of brief C). Not selected for publication.
