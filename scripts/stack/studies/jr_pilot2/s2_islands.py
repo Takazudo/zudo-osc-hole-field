@@ -2,7 +2,9 @@
 
 Usage: python3 s2_islands.py BOARD OUT.json
 Each filled island of the -12V In3.Cu zone with its area, bounds, and the -12V vias and plated holes inside it; the
-largest island is the main fill. An island that holds -12V copper other than the main one must be joined (brief).
+largest island is the main fill. An island other than the main one that holds -12V copper is joined when the native
+connectivity (after the refill) puts its first -12V item in one cluster with a -12V item of the main island, through
+any copper on any layer; otherwise it must be joined (brief).
 Unvalidated draft tooling.
 """
 import json
@@ -36,10 +38,19 @@ def main(board_p, out_p):
                         'bbox_mm': [round(bb.GetLeft() / MM, 3), round(bb.GetTop() / MM, 3), round(bb.GetRight() / MM, 3), round(bb.GetBottom() / MM, 3)],
                         'minus12v_items': inside, 'rings': {'outline': ring(o), 'holes': [ring(polys.Hole(i, h)) for h in range(polys.HoleCount(i))]}})
     out.sort(key=lambda x: -x['area_mm2'])
+    b.BuildConnectivity()
+    conn = b.GetConnectivity()
+    items = {t.m_Uuid.AsString(): t for t in b.GetTracks()}
+    items.update({p.m_Uuid.AsString(): p for fp in b.GetFootprints() for p in fp.Pads()})
+    main_items = {it['uuid'] for it in out[0]['minus12v_items']} if out else set()
     for k, x in enumerate(out):
         x['main'] = k == 0
         x['holds_minus12v_copper'] = bool(x['minus12v_items'])
-        x['needs_join'] = k > 0 and bool(x['minus12v_items'])
+        x['connected_to_main'] = None
+        if k > 0 and x['minus12v_items']:
+            cluster = {g.m_Uuid.AsString() for g in conn.GetConnectedItems(items[x['minus12v_items'][0]['uuid']])}
+            x['connected_to_main'] = bool(cluster & main_items)
+        x['needs_join'] = k > 0 and bool(x['minus12v_items']) and not x['connected_to_main']
     Path(out_p).write_text(json.dumps({'islands': out, 'count': len(out), 'needing_join': [{k: v for k, v in x.items() if k != 'rings'} for x in out if x['needs_join']]}) + '\n')
     print('In3 -12V islands', len(out), 'needing join', sum(x['needs_join'] for x in out), [x['area_mm2'] for x in out][:6])
 

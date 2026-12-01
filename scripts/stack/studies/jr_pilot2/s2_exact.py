@@ -21,6 +21,7 @@ CLASS_CL = {'+12V': 0.25, '-12V': 0.25, '+5V': 0.25, 'AGND': 0.25}
 CU = ['F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'B.Cu']
 HOLE_CL, EDGE_CL, VIA_DRILL = 0.25, 0.5, 0.3
 TOL = 1e-6
+DEFAULT_MARGIN = -TOL   # s2_route.py raises it to +0.01 mm for classes 3 and 5 (rail taps, distribution)
 
 
 def cl(a, b):
@@ -40,11 +41,11 @@ def is_fh12(ref):
 
 
 class Exact:
-    def __init__(self, dump, margin=-TOL):
+    def __init__(self, dump, margin=None):
         # margin is added to every required distance: -TOL reproduces pilot 1 (classes 2 and 5 are compared with it); the
         # pilot 2 M2 class uses +0.01 mm, since shapely's buffered circles sit up to 0.006 mm inside the true arcs and
         # native DRC measured 0.1967 mm against 0.20 mm on the first run
-        self.margin = margin
+        self.margin = DEFAULT_MARGIN if margin is None else margin
         self.pads = []
         for p in dump['pads']:
             poly = Polygon([(mm(x), mm(y)) for x, y in p['poly']]).buffer(0) if p['poly'] else None

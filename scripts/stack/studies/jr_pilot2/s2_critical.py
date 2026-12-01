@@ -12,8 +12,10 @@ import json
 import sys
 from pathlib import Path
 
-CLASSES = [('1', 'escapes', 'FH12 escapes'), ('2', 'm1', 'Bypass (M1)'), ('3', 'rails', 'Rails'), ('4', 'm2', 'Inverting nodes (M2)'),
-           ('5', 'm3', 'Jack and pot nets (M3)'), ('6', 'prefan', 'Pre-fan (stage 2b)')]
+CLASSES = [('1', 'escapes', 'FH12 escapes'), ('2', 'm1', 'Bypass (M1)'), ('3', 'taps', 'Rail taps'), ('3j', 'join12', '-12V island joins'),
+           ('4', 'm2', 'Inverting nodes (M2)'), ('4j', 'join12', '-12V island joins'), ('5', 'dist', 'Rail distribution'),
+           ('5j', 'join12', '-12V island joins'), ('6', 'm3', 'Jack and pot nets (M3)'), ('7', 'prefan', 'Pre-fan (stage 2b)')]
+OPTIONAL = ('3j', '4j', '5j', '7')   # a join only when an island needs it; the stage 2 record has no stage 2b proposal
 
 
 def key_of(item):
@@ -37,8 +39,8 @@ def record(dump_p, s2dir, out_p):
     items, missing, changed = [], [], []
     for n, cls, label in CLASSES:
         prop = next(Path(s2dir).glob(f'prop-{n}-*.json'), None)
-        if prop is None and n == '6':
-            continue   # the stage 2 record has no stage 2b proposal
+        if prop is None and n in OPTIONAL:
+            continue
         for r in json.loads(prop.read_text())['copper']:
             it = {'uuid': r['uuid'], 'class': label, 'kind': r['kind'], 'net': r['net']}
             if r['kind'] == 'segment':

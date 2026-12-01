@@ -1,29 +1,26 @@
-"""JR pilot stage 2 orders 2 to 5: critical nets by a deterministic grid route (brief Revision 3, DS-299). Host python.
+"""JR pilot 2 stage 2 orders 2 to 6: critical nets by a deterministic grid route (brief Revision 3, DS-309). Host python.
 
-Usage: s2_route.py CLASS DUMP.json STAGE0.json OUT_PROPOSAL.json OUT_RECORD.json [PRIOR_RECORDS.json ...]
-CLASS is one of m1, rails, m2, m3. DUMP is grid_dump.py of the current stage 2 board.
+Usage: s2_route.py CLASS DUMP.json STAGE0.json OUT_PROPOSAL.json OUT_RECORD.json
+CLASS is one of m1 (order 2), taps (3), m2 (4), dist (5), m3 (6). DUMP is grid_dump.py of the current stage 2 board.
+dist reads the class 3 record from $JR2_S2/rec-3-taps.json (the deferred taps).
 
 Each class calls scripts/pcbgen/grid_router.route unchanged (0.1 mm raster, conservative clearances) on a copy of
-the dump. A pair job (M1 pair, M3 jack-to-first-part) relabels its own pads, and its own earlier copper, to a pseudo
-net "NET#job", so it is routed pad to pad and treats every other copper of the same net as foreign. Routed copper
-carries the real net. Signal tracks never use In1.Cu or In4.Cu; no neck-down area exists, so no track is narrower
-than the width tried (never under 0.20 mm). Widths are tried widest first; a failed job is retried narrower.
-  No rail track (M1 or rails) and no inverting-node (M2) copper cross in plan view on any layer, outside the area of
-  the rail pads themselves (grown 0.25 mm; a stacked part on the other face can leave no choice there): routing-only
-  keep-outs over the other side's copper enforce it and are dropped before the proposal is written.
-  m1     each bypass pair: cap rail pad to IC supply pad on the pair's face (opposite-face pairs: F.Cu and B.Cu with a
-         through via), then each pair's own plane via from the cap pad (+12V In4.Cu, -12V In3.Cu)
-  rails  every +12V/-12V island without a via or through-hole pad: plane fanout via; +5V and the 16 local reference
-         nets: every island joined (+5V at Rails width first, references at 0.20 mm Default width)
-  m2     each inverting-node net joined on its pads' face; F.Cu and B.Cu with a via only where pads are on both faces
+the dump. A pair job (M1 pair, M3 jack-to-first-part, an M2 pad) relabels its own pads, and its own earlier copper, to a
+pseudo net "NET#job", so it is routed pad to pad and treats every other copper of the same net as foreign. Routed
+copper carries the real net. Signal tracks never use In1.Cu or In4.Cu; no track is narrower than 0.20 mm. Widths are
+tried widest first. Plan-view rules use routing-only keep-outs that are dropped before the proposal is written.
+  m1     each bypass pair: cap rail pad to IC supply pad, then the pair's own plane via (as the Revision 2 run)
+  taps   +12V/-12V/AGND islands without a via: a stub on the pad's face and one class via; stacked pins deferred
+  m2     each inverting node, per pad by rungs 1 to 4 (see m2_inner)
+  dist   deferred taps, +12V/-12V islands still without a via, +5V and the 16 reference nets; crossings (see dist)
   m3     each jack net: jack tip pad to the first part's pad (metrics.py M3 row)
-Every class first uses the exact short paths of s2_exact.py (single bend, then two-bend detours, exact clearances);
-the grid router is the fallback for what they leave, on the same layers and widths.
+Every class first uses the exact short paths of s2_exact.py; the grid router is the fallback.
 Unvalidated draft tooling.
 """
 import copy
 import json
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -37,13 +34,15 @@ import s2_exact as X  # noqa: E402
 
 BOARD_ID = 'osc-jack-right'
 SIGNAL_LAYERS = ['F.Cu', 'In2.Cu', 'In3.Cu', 'B.Cu']
-PLANE = {'+12V': 'In4.Cu', '-12V': 'In3.Cu'}
+PLANE = {'+12V': 'In4.Cu', '-12V': 'In3.Cu', 'AGND': 'In1.Cu'}
+TAP_NETS = ('+12V', '-12V', 'AGND')
 RAILS = ('+12V', '-12V', '+5V')
 RAIL_WIDTHS = [0.4, 0.3, 0.25, 0.2]
 # Brief Revision 2: a via in the pad only at these LoadWireTerminal_4x4mm pads (load_terminal_transfer, #38; NOT RUN #65).
 TP_VIA_IN_PAD = ('TP990013', 'TP990015', 'TP990017')
 M2_NEAR_MM, M2_REQUEST_MM = 5.0, 10.0
 M2_MARGIN = 0.01   # extra clearance (mm) on every M2 check: see s2_exact.Exact
+GRID_MARGIN = 0.0   # added to every grid clearance; main() sets M2_MARGIN for classes taps and dist (native DRC measured 0.2459 mm against 0.25 mm)
 GROW = {'+12V': 0.05, '-12V': 0.05, '+5V': 0.05, 'AGND': 0.05}
 COMMON = dict(res=0.1, via_drill=0.3, hole_clearance=0.25, edge_clearance=0.5, window_mm=8.0, plane_window_mm=3.0,
               max_expansions=2_000_000, plane_max_expansions=300_000)
@@ -81,7 +80,7 @@ def pseudo_batch(dump, jobs, layers, width, rail, clearance, via_d, planes=False
     d['islands'] = {pn: [list(g) for g in j['groups']] for pn, j in names.items()}
     kw = dict(COMMON)
     kw.update(extra or {})
-    res, _ = GR.route(d, nets=list(names), clearance=clearance, rail_nets=list(names) if rail else [], rail_width=width,
+    res, _ = GR.route(d, nets=list(names), clearance=clearance + GRID_MARGIN, rail_nets=list(names) if rail else [], rail_width=width,
                       signal_width=width, via_diameter=via_d, signal_via_diameter=via_d, allowed_layers=layers,
                       planes={pn: PLANE[j['net']] for pn, j in names.items()} if planes else None,
                       grow=GROW, log=log or (lambda m: None), **kw)
@@ -140,7 +139,7 @@ def staged_pairs(dump, jobs, layer_sets, widths, clearance, via_d, tag, rail, pl
 def net_batch(dump, nets, layers, width, clearance, via_d, tag, rail_nets=(), planes=None, logs=None, wide=False):
     d = copy.deepcopy(dump)
     kw = dict(COMMON, **(WIDE if wide else {}))
-    res, _ = GR.route(d, nets=nets, clearance=clearance, rail_nets=list(rail_nets), rail_width=width, signal_width=width,
+    res, _ = GR.route(d, nets=nets, clearance=clearance + GRID_MARGIN, rail_nets=list(rail_nets), rail_width=width, signal_width=width,
                       via_diameter=via_d, signal_via_diameter=via_d, allowed_layers=layers, planes=planes, grow=GROW,
                       log=log_to(logs) if logs is not None else (lambda m: None), **kw)
     good = [r for r in res if r['path']]
@@ -158,19 +157,19 @@ PSEUDO = 'jr-pilot-s2-plan-view'
 ALL_CU = ['F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'B.Cu']
 
 
-def rail_pad_zone(dump):
+def rail_pad_zone(dump, nets=RAILS):
     """Plan-view area of every rail pad grown by 0.25 mm: a rail track entering its own pad may lie over a part on the
     other face there (stacked placement leaves no choice), so that area is exempt from the crossing rule."""
     from shapely.geometry import Polygon as PG
     from shapely.ops import unary_union as UU
-    return UU([PG(p['poly']).buffer(0) for p in dump['pads'] if p['net'] in RAILS and len(p['poly']) >= 3]).buffer(250000)
+    return UU([PG(p['poly']).buffer(0) for p in dump['pads'] if p['net'] in nets and len(p['poly']) >= 3]).buffer(250000)
 
 
-def add_plan_keepouts(dump, geoms_nm, what):
+def add_plan_keepouts(dump, geoms_nm, what, zone_nets=RAILS):
     """Routing-only keep-outs (tracks, every copper layer) so no rail track and inverting-node copper cross in plan
     view outside the rail pads' own area; removed again before the proposal is written. They never reach the board."""
     from shapely.ops import unary_union as UU
-    g = UU(geoms_nm).difference(rail_pad_zone(dump))
+    g = UU(geoms_nm).difference(rail_pad_zone(dump, zone_nets))
     parts = [g] if g.geom_type == 'Polygon' else list(getattr(g, 'geoms', []))
     i = 0
     for q in parts:
@@ -437,11 +436,243 @@ def rails_inner(dump, st0, logs):
     return rows, rec
 
 
-def stacked_pairs(dump, st0):
+def tap_islands(dump, ex, nets, only=None):
+    """Islands of the tap nets with no via and no through-hole pad: (net, index, island uuids, pads sorted)."""
+    vias = {v['uuid'] for v in dump['vias']}
+    th = {p['uuid'] for p in dump['pads'] if p['drill'] and not p['npth']}
+    out = []
+    for net in nets:
+        for i, g in enumerate(dump['islands'].get(net, [])):
+            if any(u in vias or u in th for u in g):
+                continue
+            # FH12 lands escape in class 1; the FH12 mounting pads (MP1/MP2, on AGND) take taps like any other pin
+            pads = sorted([p for p in ex.pads if p['uuid'] in g and p['g'] is not None and X.face_layers(p)
+                           and not (X.is_fh12(p['ref']) and not p['pad'].startswith('MP'))], key=lambda p: (p['ref'], p['pad']))
+            if only is not None:
+                pads = [p for p in pads if f"{p['ref']}.{p['pad']}" in only]
+            out.append((net, i, list(g), pads))
+    return out
+
+
+def place_taps(dump, isl, tag, logs, layers_of=None):
+    """One tap per island: a stub on the pad's face and one class via (0.7/0.3 mm) to the net's plane or fill, nearest
+    legal site within 3.0 mm, then 6.0 mm; a via in the pad only for TP990013/15/17; then the grid router in its
+    plane-fanout mode on the pad's face (layers_of overrides). Returns rows, records."""
+    ex = X.Exact(dump)
+    rows, recs, jobs = [], [], []
+    for net, i, g, pads in isl:
+        rr, got = [], None
+        for p in [ex.pad_by[(q['ref'], q['pad'])] for q in pads]:   # this Exact's own pad dicts (in_pad compares identity)
+            w, vc, how = X.pad_via(ex, p, X.face_layers(p)[0], net, RAIL_WIDTHS, 0.7, rr)
+            if vc is None:
+                w, vc, how = X.pad_via(ex, p, X.face_layers(p)[0], net, RAIL_WIDTHS, 0.7, rr, r_max=6.0, in_pad_ok=p['ref'] in TP_VIA_IN_PAD)
+            if vc:
+                got = {'island': f'{net}-{i}', 'net': net, 'pad': f"{p['ref']}.{p['pad']}", 'width_mm': w, 'track_mm': round(math.dist(vc, p['c']), 3),
+                       'how': how, 'via': [round(vc[0], 4), round(vc[1], 4)]}
+                break
+        with_uuids(rr, f'{tag}:{net}-{i}')
+        rows += rr
+        if got:
+            recs.append(got)
+        elif pads:
+            recs.append({'island': f'{net}-{i}', 'net': net, 'pad': f"{pads[0]['ref']}.{pads[0]['pad']}", 'failed': True})
+            jobs.append({'id': f'{net}-{i}', 'net': net, 'groups': [list(g)], 'face': X.face_layers(pads[0])[0]})
+    add_rows_to_dump(dump, rows)
+    lay = layers_of or (lambda j: [j['face']])
+    rg, out = staged_pairs(dump, jobs, lay, RAIL_WIDTHS, 0.25, 0.7, f'{tag}-grid', True, planes=True, logs=logs) if jobs else ([], {})
+    rows += rg
+    for j in jobs:
+        f = next(x for x in recs if x['island'] == j['id'])
+        if not out.get(j['id'], {}).get('failed') and out.get(j['id'], {}).get('copper_uuids'):
+            f.update({'failed': False, 'how': 'grid, plane fanout', 'width_mm': out[j['id']]['width_mm']})
+    for net in {x[0] for x in isl}:
+        dump['islands'] = recompute_islands(dump, net)
+    return rows, recs
+
+
+def taps(dump, st0, logs):
+    """Class 3, rail taps (brief Revision 3): +12V, -12V and AGND islands not served by M1 get a stub on the pad's face
+    and one class via to In4.Cu, the In3.Cu fill or In1.Cu. A tap whose only pins are stacked over an inverting-node pad
+    (plan area grown 0.25 mm overlaps a node pad on the other face) is deferred to class 5; those pins are listed. No
+    tap copper crosses an inverting-node pad in plan view outside the rail pads' own area grown by 0.25 mm."""
+    stacked = stacked_pairs(dump, st0, nets=TAP_NETS)
+    deferred_pins = sorted({s_['rail_pad'] for s_ in stacked})
+    add_plan_keepouts(dump, m2_pad_geoms(dump, st0), 'inverting-node pad')
+    try:
+        ex = X.Exact(dump)
+        allisl = tap_islands(dump, ex, TAP_NETS)
+        todo, deferred = [], []
+        for net, i, g, pads in allisl:
+            keep = [p for p in pads if f"{p['ref']}.{p['pad']}" not in deferred_pins]
+            if pads and not keep:
+                deferred.append({'island': f'{net}-{i}', 'net': net, 'pins': [f"{p['ref']}.{p['pad']}" for p in pads]})
+            else:
+                todo.append((net, i, g, keep))
+        rows, recs = place_taps(dump, todo, 'jr-pilot2-s2-taps', logs)
+    finally:
+        drop_plan_keepouts(dump)
+    failed = [r for r in recs if r.get('failed')]
+    rec = {'term': taps.__doc__.replace('\n', ' '), 'islands_without_via': len(allisl), 'taps': recs,
+           'tap_counts': {n: sum(1 for r in recs if r['net'] == n and not r.get('failed')) for n in TAP_NETS},
+           'no_site': [{'island': r['island'], 'pad': r['pad'], 'cause': 'no legal via site within 6.0 mm and no grid plane fanout on the pad face'}
+                       for r in failed],
+           'deferred_to_class5': deferred, 'stacked_pairs': stacked,
+           'via_in_pad': [r for r in recs if 'via in the pad' in str(r.get('how'))],
+           'failed': [r['island'] for r in failed]}
+    return rows, rec
+
+
+def node_copper(dump, st0):
+    """Plan-view geometry (nm) of inverting-node copper: pads, tracks and vias of the 56 node nets."""
+    from shapely.geometry import LineString as LS, Point as PT, Polygon as PG
+    m2n = set(m2_nets(st0))
+    items = []
+    for p in dump['pads']:
+        if p['net'] in m2n and len(p['poly']) >= 3:
+            items.append({'kind': 'pad', 'net': p['net'], 'name': f"{p['ref']}.{p['pad']}", 'layers': p['layers'], 'g': PG(p['poly']).buffer(0)})
+    for t in dump['tracks']:
+        if t['net'] in m2n:
+            items.append({'kind': 'track', 'net': t['net'], 'name': t['uuid'], 'layers': [t['layer']], 'a': t['a'], 'b': t['b'],
+                          'g': LS([t['a'], t['b']]).buffer(t['width'] / 2, quad_segs=4)})
+    for v in dump['vias']:
+        if v['net'] in m2n:
+            items.append({'kind': 'via', 'net': v['net'], 'name': v['uuid'], 'layers': ALL_CU, 'g': PT(v['xy']).buffer(v['diameter'] / 2)})
+    return items
+
+
+def crossing_check(dump, rows, nodes, zone):
+    """Every distribution segment against node copper in plan view: an overlap outside the rail pad zone is allowed only
+    as a crossing of a node track on another layer at 60 to 90 degrees. Returns (crossings, violations)."""
+    from shapely.geometry import LineString as LS
+    from shapely.strtree import STRtree
+    tree = STRtree([n['g'] for n in nodes]) if nodes else None
+    cross, bad = [], []
+    for r in rows:
+        if r['kind'] != 'segment' or tree is None:
+            continue
+        g = LS([r['start_nm'], r['end_nm']]).buffer(r['width_nm'] / 2, quad_segs=4)
+        for k in tree.query(g):
+            n = nodes[k]
+            ov = g.intersection(n['g'])
+            if ov.is_empty or ov.area < 1e4 or ov.difference(zone).area < 1e4:
+                continue
+            ang = None
+            if n['kind'] == 'track' and r['layer'] not in n['layers']:
+                u = (r['end_nm'][0] - r['start_nm'][0], r['end_nm'][1] - r['start_nm'][1])
+                v = (n['b'][0] - n['a'][0], n['b'][1] - n['a'][1])
+                lu, lv = math.hypot(*u), math.hypot(*v)
+                if lu and lv:
+                    ang = math.degrees(math.acos(min(1.0, abs(u[0] * v[0] + u[1] * v[1]) / lu / lv)))
+            item = {'net': r['net'], 'layer': r['layer'], 'segment': r['uuid'], 'node_net': n['net'], 'node_item': n['kind'], 'node_ref': n['name'],
+                    'node_layers': n['layers'], 'angle_deg': None if ang is None else round(ang, 2)}
+            if ang is not None and 60 - 1e-6 <= ang <= 90 + 1e-6:
+                cross.append(item)
+            else:
+                bad.append({**item, '_g': n['g']})
+    return cross, bad
+
+
+def remove_rows(dump, rows):
+    ids = {r['uuid'] for r in rows}
+    dump['tracks'] = [t for t in dump['tracks'] if t['uuid'] not in ids]
+    dump['vias'] = [v for v in dump['vias'] if v['uuid'] not in ids]
+    for n in {r['net'] for r in rows}:
+        dump['islands'] = recompute_islands(dump, n)
+
+
+def dist_pass(dump, st0, logs, tag, defer_pins):
+    """One pass of class 5 on what is still open: deferred taps, +12V/-12V islands still without a via (the -12V edge),
+    +5V, the 16 reference nets. Returns rows and the per-part records."""
+    ex = X.Exact(dump)
+    rows, rec = [], {}
+    isl = tap_islands(dump, ex, TAP_NETS, only=set(defer_pins))
+    r1, rec['deferred_taps'] = place_taps(dump, [x for x in isl if x[3]], f'{tag}-deferred-taps', logs)
+    rows += r1
+    left = [x for x in tap_islands(dump, X.Exact(dump), ('+12V', '-12V')) if x[3]]
+    r2, rec['rail_islands_without_via'] = place_taps(dump, left, f'{tag}-rail-islands', logs, layers_of=lambda j: SIGNAL_LAYERS)
+    rows += r2
+    r5, per5 = exact_join_nets(dump, ['+5V'], RAIL_WIDTHS, 0.7, f'{tag}-5v')
+    g5, gr5 = grid_join(dump, ['+5V'], SIGNAL_LAYERS, RAIL_WIDTHS, 0.25, 0.7, f'{tag}-5v-grid', True, logs)
+    rows += r5 + g5
+    f5, ff5 = fanout_then_grid(dump, ['+5V'], RAIL_WIDTHS, 0.25, 0.7, f'{tag}-5v', True, logs) if dump['islands'].get('+5V') else ([], None)
+    rows += f5
+    rec['plus5v'] = {'exact': per5['+5V'], 'grid': gr5, 'fanout_then_grid': ff5}
+    refs = [n['net'] for n in st0['item7_critical_nets']['rails']['local_reference_nets']['nets']]
+    open_refs = [n for n in refs if dump['islands'].get(n)]
+    rr3, per3 = exact_join_nets(dump, open_refs, [0.2], 0.6, f'{tag}-ref')
+    rows += rr3
+    open3 = [n for n in refs if dump['islands'].get(n)]
+    f3, ff3 = fanout_then_grid(dump, open3, [0.2], 0.2, 0.6, f'{tag}-ref', False, logs) if open3 else ([], None)
+    rows += f3
+    rec['local_references'] = {'exact': per3, 'fanout_then_grid': ff3}
+    return rows, rec
+
+
+def dist(dump, st0, logs):
+    """Class 5, rail distribution (brief Revision 3): the deferred taps, +12V/-12V islands still without a via (the
+    -12V edge), +5V at Rails width and the 16 reference nets at 0.20 mm. Pass 1 keeps clear of inverting-node copper in
+    plan view (routing-only keep-outs) outside the rail pads' own area grown by 0.25 mm. Pass 2, for what pass 1 left
+    open, drops those keep-outs; its copper is then checked: an overlap with node copper is kept only as a crossing of a
+    node track on another layer at 60 to 90 degrees. A net whose pass 2 copper breaks that is removed, the node copper it
+    hit becomes a keep-out, and the net is tried again (at most 3 rounds). Crossings are listed per node."""
+    defer = [p for x in json.loads((Path(os.environ['JR2_S2']) / 'rec-3-taps.json').read_text())['deferred_to_class5'] for p in x['pins']]
+    nodes = node_copper(dump, st0)
+    zone = rail_pad_zone(dump, RAILS + ('AGND',))   # the deferred taps include AGND pins: their own pad area is exempt too
+    add_plan_keepouts(dump, [n['g'] for n in nodes], 'inverting-node copper', RAILS + ('AGND',))
+    try:
+        rows, rec1 = dist_pass(dump, st0, logs, 'jr-pilot2-s2-dist-p1', defer)
+    finally:
+        drop_plan_keepouts(dump)
+    rec = {'term': dist.__doc__.replace('\n', ' '), 'deferred_pins': defer, 'pass1': rec1, 'rounds': []}
+    extra = []
+    for k in range(1, 4):
+        refs = [n['net'] for n in st0['item7_critical_nets']['rails']['local_reference_nets']['nets']]
+        if not (tap_islands(dump, X.Exact(dump), TAP_NETS, only=set(defer)) and any(x[3] for x in tap_islands(dump, X.Exact(dump), TAP_NETS, only=set(defer)))) \
+                and not any(x[3] for x in tap_islands(dump, X.Exact(dump), ('+12V', '-12V'))) and not dump['islands'].get('+5V') \
+                and not any(dump['islands'].get(n) for n in refs):
+            break
+        if extra:
+            add_plan_keepouts(dump, extra, 'crossing rejected', RAILS + ('AGND',))
+        try:
+            r2, rec2 = dist_pass(dump, st0, logs, f'jr-pilot2-s2-dist-p2r{k}', defer)
+        finally:
+            drop_plan_keepouts(dump)
+        cross, bad = crossing_check(dump, r2, node_copper(dump, st0), zone)
+        bad_nets = sorted({b['net'] for b in bad})
+        drop = [r for r in r2 if r['net'] in bad_nets]
+        if drop:
+            remove_rows(dump, drop)
+        keep = [r for r in r2 if r['net'] not in bad_nets]
+        rows += keep
+        extra += [b['_g'] for b in bad]
+        rec['rounds'].append({'round': k, 'record': rec2, 'rows_kept': len(keep), 'rows_removed': len(drop), 'nets_removed': bad_nets,
+                              'violations': [{k_: v for k_, v in b.items() if k_ != '_g'} for b in bad]})
+        if not bad:
+            break
+    cross, bad = crossing_check(dump, rows, node_copper(dump, st0), zone)
+    refs = [n['net'] for n in st0['item7_critical_nets']['rails']['local_reference_nets']['nets']]
+    still = tap_islands(dump, X.Exact(dump), TAP_NETS, only=set(defer))
+    last_removed = set(rec['rounds'][-1]['nets_removed']) if rec['rounds'] else set()
+    rec['open_cause'] = {n: ('crossing rule: every route found crossed node copper other than at 60 to 90 degrees on another layer'
+                             if n in last_removed else 'no path') for n in ['AGND', '+12V', '-12V', '+5V'] + refs}
+    open_ = {'deferred_taps': [f'{n}-{i}' for n, i, g, p in still if p],
+             'rail_islands_without_via': [f'{n}-{i}' for n, i, g, p in tap_islands(dump, X.Exact(dump), ('+12V', '-12V')) if p],
+             '+5V': len(dump['islands'].get('+5V', [])), 'references': {n: len(dump['islands'][n]) for n in refs if dump['islands'].get(n)}}
+    by_node = {}
+    for c in cross:
+        by_node.setdefault(c['node_net'], []).append(c)
+    rec.update({'crossings': cross, 'crossings_per_node': {n: len(v) for n, v in sorted(by_node.items())},
+                'violations_final': [{k_: v for k_, v in b.items() if k_ != '_g'} for b in bad], 'open': open_,
+                'stacked_pairs': stacked_pairs(dump, st0, nets=RAILS + ('AGND',)),
+                'failed': open_['deferred_taps'] + open_['rail_islands_without_via'] + (['+5V'] if open_['+5V'] else []) + sorted(open_['references'])})
+    return rows, rec
+
+
+def stacked_pairs(dump, st0, nets=RAILS):
     """Rail pads whose plan area grown by 0.25 mm overlaps an inverting-node pad on the other face: placement requests."""
     from shapely.geometry import Polygon as PG
     m2n = set(m2_nets(st0))
-    rp = [(p, PG(p['poly']).buffer(0)) for p in dump['pads'] if p['net'] in RAILS and len(p['poly']) >= 3 and face(p) != 'TH']
+    rp = [(p, PG(p['poly']).buffer(0)) for p in dump['pads'] if p['net'] in nets and len(p['poly']) >= 3 and face(p) != 'TH']
     mp = [(p, PG(p['poly']).buffer(0)) for p in dump['pads'] if p['net'] in m2n and len(p['poly']) >= 3 and face(p) != 'TH']
     out = []
     for a, ga in rp:
@@ -630,11 +861,26 @@ def rung3(dump, ex, net, pad, pin, tag, logs):
     return None
 
 
+def rung4(dump, ex, net, pad, pin, tag, logs):
+    """Brief Revision 3 rung 4: pad to pin on F.Cu, In2.Cu, In3.Cu and B.Cu with at most 4 vias (grid router)."""
+    job = {'id': 'r4', 'net': net, 'groups': [[pad['uuid']], [pin['uuid']]]}
+    d2 = copy.deepcopy(dump)
+    res, names = pseudo_batch(d2, [job], SIGNAL_LAYERS, 0.2, False, 0.2 + M2_MARGIN, 0.6, log=log_to(logs),
+                              extra=dict(window_mm=40.0, max_expansions=6_000_000))
+    if res and all(r['path'] for r in res):
+        g, _ = to_rows(res, names, f'{tag}:grid4')
+        if sum(r['kind'] == 'via' for r in g) <= 4:
+            commit(dump, ex, g, tag, net)
+            return {'method': 'grid, pad to pin, up to 4 vias', 'rows': g}
+    return None
+
+
 def m2_inner(dump, st0, logs):
-    """Brief Revision 2 term, per pad: distance is plan distance from pad centre to the inverting-input pin centre.
+    """Brief Revision 3 term, per pad: distance is plan distance from pad centre to the inverting-input pin centre.
     Rung 1: within 5.0 mm on the pin's face, joined on that face with no via. Rung 2: within 5.0 mm on the opposite face,
     one via. Rung 3: beyond 5.0 mm, or a near pad with no path under rung 1 or 2: one via pair with the inner track on
-    In2.Cu or In3.Cu. Exact candidates first, the grid router (one layer) as fallback. Pads nearest first."""
+    In2.Cu or In3.Cu. Rung 4: a pad with no path under rungs 1 to 3 may use up to 4 vias on F.Cu, In2.Cu, In3.Cu and
+    B.Cu. Exact candidates first, the grid router as fallback. Pads nearest first."""
     ex = X.Exact(dump, margin=M2_MARGIN)
     sets = sorted(st0['item7_critical_nets']['inverting_nodes_M2']['pad_sets'], key=lambda s: (s['amp'], s['pin']))
     rows, nodes = [], []
@@ -671,17 +917,25 @@ def m2_inner(dump, st0, logs):
                 got = rung3(dump, ex, net, pad, pin, tag, logs)
                 r['rung'] = 3
             if got is None:
+                r['rung4_reason'] = 'no path under rungs 1 to 3' + (' (beyond 5.0 mm: rung 3 only)' if d > M2_NEAR_MM else '')
+                got = rung4(dump, ex, net, pad, pin, tag, logs)
+                r['rung'] = 4
+            if got is None:
                 r.update({'ok': False})
             else:
                 rows += got['rows']
                 r.update({'ok': True, 'method': got['method'], 'length_mm': path_len(got['rows']), 'vias': sum(x['kind'] == 'via' for x in got['rows']),
+                          'layers': sorted({x['layer'] for x in got['rows'] if x['kind'] == 'segment'}),
                           'copper': [x['uuid'] for x in got['rows']]})
             per.append(r)
         done = not dump['islands'].get(net)
         nodes.append({'net': net, 'source_net': s['source_net'], 'amp_pin': f"{s['amp']}.{s['pin']}", 'pin_face': pf[0], 'complete': done,
                       'pads': per, 'farthest_pad_mm': max((x['distance_mm'] for x in per), default=0.0)})
     rec = {'term': m2_inner.__doc__.replace('\n', ' '), 'nodes': nodes,
-           'rung_counts': {str(k): sum(1 for n in nodes for x in n['pads'] if x.get('rung') == k) for k in (0, 1, 2, 3)},
+           'rung_counts': {str(k): sum(1 for n in nodes for x in n['pads'] if x.get('rung') == k) for k in (0, 1, 2, 3, 4)},
+           'rung4_pads': [{'node': n['amp_pin'], 'pad': x['pad'], 'distance_mm': x['distance_mm'], 'face': x['face'], 'ok': x['ok'],
+                           'vias': x.get('vias'), 'layers': x.get('layers'), 'reason': x.get('rung4_reason'),
+                           'request': 'placement request: rung 4 pad'} for n in nodes for x in n['pads'] if x.get('rung') == 4],
            'placement_requests': [{'net': n['net'], 'amp_pin': n['amp_pin'], 'pads_over_10mm': [{'pad': x['pad'], 'distance_mm': x['distance_mm'], 'face': x['face']}
                                                                                                  for x in n['pads'] if x['distance_mm'] > M2_REQUEST_MM]}
                                   for n in nodes if any(x['distance_mm'] > M2_REQUEST_MM for x in n['pads'])],
@@ -729,7 +983,10 @@ def main(cls, dump_p, st0_p, prop_p, rec_p):
     dump = json.loads(Path(dump_p).read_text())
     st0 = json.loads(Path(st0_p).read_text())
     logs = []
-    rows, rec = {'m1': m1, 'rails': rails, 'm2': m2, 'm3': m3}[cls](dump, st0, logs)
+    global GRID_MARGIN
+    if cls in ('taps', 'dist'):
+        X.DEFAULT_MARGIN, GRID_MARGIN = M2_MARGIN, M2_MARGIN
+    rows, rec = {'m1': m1, 'taps': taps, 'm2': m2, 'dist': dist, 'm3': m3}[cls](dump, st0, logs)
     seen = set()
     for r in rows:
         assert r['uuid'] not in seen
