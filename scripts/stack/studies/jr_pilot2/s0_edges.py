@@ -1,6 +1,6 @@
 """JR pilot 2: open connections of a board with their two ends (oracle, read only).
 
-Usage: python3 s0_edges.py BOARD OUT.json
+Usage: python3 s0_edges.py BOARD OUT.json [refill]   (refill: zones filled in memory first; the file is not saved)
 Clusters per net are those of scripts/pcbgen/ratsnest.py (native GetConnectedItems, zone islands included, orphan
 zone-only islands excluded), so the edge count equals GetUnconnectedCount(False). SWIG exposes no ratsnest edge, so
 each net's open edges are a minimum spanning tree over its clusters by the shortest distance between their anchors
@@ -37,8 +37,10 @@ def anchors(item):
     return []
 
 
-def main(board_p, out_p):
+def main(board_p, out_p, refill=None):
     board = pcbnew.LoadBoard(board_p)
+    if refill == 'refill' and not pcbnew.ZONE_FILLER(board).Fill(board.Zones()):
+        raise SystemExit('refill failed')
     conn = board.GetConnectivity()
     conn.RecalculateRatsnest()
     seeds = [p for fp in board.GetFootprints() for p in fp.Pads()] + list(board.GetTracks())
@@ -86,10 +88,10 @@ def main(board_p, out_p):
     if len(edges) != total:
         raise SystemExit(f'edge count {len(edges)} differs from native {total}')
     Path(out_p).write_text(json.dumps({'board': board_p, 'board_sha256': hashlib.sha256(Path(board_p).read_bytes()).hexdigest(),
-                                       'native_unconnected_edges': total, 'basis': __doc__.split('\n\n')[1].replace('\n', ' '),
+                                       'native_unconnected_edges': total, 'refilled_in_memory': refill == 'refill', 'basis': __doc__.split('\n\n')[1].replace('\n', ' '),
                                        'edges': edges}, indent=1) + '\n')
     print('edges', len(edges), 'nets', len({e['net'] for e in edges}))
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])
