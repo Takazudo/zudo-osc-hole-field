@@ -1,0 +1,24 @@
+{
+ "test": "DS-302 (1): original link_recheck/run.sh on the stage 3 copies (fh12s3-*) with the conditional joint rule",
+ "how": "run.sh unchanged, run in a scratch tree of the tracked files at the working state (.circuit-cache/ds302-repro, inside the repository so the oracle mounts it), because the master.net of the DS-295 record (d8b9f8c5) is kept only at /mnt/project-files/osc-fh12-variant/master.net and .circuit-cache/partition/master.net may not be overwritten; the fh12-variant netlists, link-gate-variant.json and the DS-269 record copied from wt-a with hashes equal to the record; the eight fh12s3 copies copied and verified by the record's own durable_copy check (175 entries)",
+ "joint_mode_read_from_P": "connector pads only",
+ "stacker_footprints_on_P": [],
+ "mode_in_result": "not written in \"connector pads only\" mode: the record must equal DS-295 byte for byte; there the per-row joint text names the footprint-free placeholders. In stacker mode the result carries joint_rule",
+ "files": {
+  "link-check-stage3.json": {
+   "tracked": "5ebaafc2acab1b7ce2cf090ae08db613e802abce381a40e9a896a4366d883aa6",
+   "reproduced_run1": "5ebaafc2acab1b7ce2cf090ae08db613e802abce381a40e9a896a4366d883aa6",
+   "reproduced_run2": "5ebaafc2acab1b7ce2cf090ae08db613e802abce381a40e9a896a4366d883aa6"
+  },
+  "mutations.json": {
+   "tracked": "540863601544812fb703544a86ed1f3881ef775ac8e6cf807516f45b063a3557",
+   "reproduced_run1": "540863601544812fb703544a86ed1f3881ef775ac8e6cf807516f45b063a3557",
+   "reproduced_run2": "540863601544812fb703544a86ed1f3881ef775ac8e6cf807516f45b063a3557"
+  }
+ },
+ "master_net_used": "d8b9f8c5cc9fecc6097d935d1d6b511c21ecc1429962f1beae07f78174178025",
+ "check_py": "03732a985584bbcb7da3cdcde9888b27f4776b96fd7bb5c796d39ac452bd68cc",
+ "extract_py": "8b2a04dfd300eee394a7be89ae39b391257c46ac97e23f27791c7fb6af4c8dd7",
+ "run_sh": "089944b99174320583a37e4705cff8b4f4275b4dda115f108e68d45a48ba7ca7",
+ "byte_identical": true
+}
