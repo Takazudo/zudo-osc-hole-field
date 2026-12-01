@@ -1,13 +1,14 @@
-"""FH12 land clearance stage 2 (DS-287, brief Revision 2, DS-290): one test item on a scratch copy of a stage 3 board.
+"""FH12 land clearance stage 2 (DS-287, brief Revision 2, DS-290, DS-291): one test item on a scratch copy of a stage 3 board.
 Runs in the pinned KiCad oracle (scripts/kicad/run.sh python3), repository root. Reads SRC, writes OUT (a scratch copy;
 the stage 3 copies are never written). Every test item is placed 0.20 mm from a land of FOOTPRINT; the record of what
-was placed goes to OUT_JSON.
+was placed goes to OUT_JSON (track_019 alone is placed 0.19 mm away).
 
 Tests (net classes: the test item is on AGND, class Ground 0.25 mm; the land is on a Default-class net):
   via            AGND through via 0.6/0.3, 0.20 mm beyond the land's outer end            (rule must not cover it)
   zone           AGND zone on the land's layer, filled to its outline, 0.20 mm beyond it   (rule must not cover it)
   track_outside  AGND track 0.20 mm wide whose centreline lies outside the courtyard, its
-                 copper edge 0.20 mm beyond the land's outer end                          (rule must not cover it)
+                 copper edge 0.20 mm beyond the land's outer end      (rule 2 covers it, DS-291 stated effect)
+  track_019      as track_outside, copper edge 0.19 mm beyond the land's outer end        (still reported)
   two_fh12       a copy of FOOTPRINT (reference J799998) beside it, its pad 1 0.20 mm from
                  the last contact land of FOOTPRINT                                       (rule must not cover it)
   track_inside   AGND track 0.20 mm wide wholly inside the courtyard, 0.20 mm beyond the
@@ -103,10 +104,11 @@ def main(src, out, out_json, test, ref, isolate=''):
         z.SetNeedRefill(False)
         board.Add(z)
         rec['item'] = {'kind': 'zone', 'filled_to_outline': True, 'near_edge_from_land_end_mm': GAP}
-    elif test in ('track_outside', 'track_inside'):
+    elif test in ('track_outside', 'track_inside', 'track_019'):
         t = pcbnew.PCB_TRACK(board)
         w = 0.20
-        along = (outer + s * (GAP + w / 2)) if test == 'track_outside' else (inner - s * (GAP + w / 2))
+        g = 0.19 if test == 'track_019' else GAP
+        along = (outer + s * (g + w / 2)) if test != 'track_inside' else (inner - s * (g + w / 2))
         t.SetStart(pt(along, lat_c - 0.05))
         t.SetEnd(pt(along, lat_c + 0.05))
         t.SetWidth(iu(w))
@@ -116,7 +118,7 @@ def main(src, out, out_json, test, ref, isolate=''):
         edge = cyb[2 + ax] if s > 0 else cyb[ax]
         rec['item'] = {'kind': 'track', 'width': w, 'centreline_along': along,
                        'centreline_outside_courtyard_mm': round(s * (along - edge), 4),
-                       'copper_from_land_mm': GAP}
+                       'copper_from_land_mm': g}
     elif test == 'escape':
         t = pcbnew.PCB_TRACK(board)
         t.SetStart(pt(c[ax], lat_c))

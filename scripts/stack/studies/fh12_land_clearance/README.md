@@ -1,7 +1,9 @@
-# FH12 land clearance, stages 0 and 1 (DS-287, brief Revision 2, DS-289)
+# FH12 land clearance, stages 0 to 2 (DS-287, brief Revision 2, DS-289, DS-290, DS-291)
 
-Status: inventory and DRC breakdown, read only, on unvalidated drafts. Limits ASSUMED. No rule was written. Nothing
-is adopted, and #318 stays HOLD. Start commit a6609de9.
+Status: inventory, DRC breakdown and rule copies on unvalidated drafts. Limits ASSUMED. Rules are written only into
+`.circuit-cache/fh12s3r-*/` copies; no tracked file or producer changed. Nothing is adopted, and #318 stays HOLD.
+Start commit a6609de9; stage 2 completed from 10791711 (DS-291). Stage 2 runs: `fh12_variant/rules_s3.py --stage3`,
+`run_negative.sh`, `run_full_drc.sh`, then `stage2.py result-stage2.json`.
 
 Inputs:
 - The existing stage 3 copies: all 175 entries of `boards.sha256` match.
@@ -10,42 +12,61 @@ Inputs:
 `run.sh` runs the oracle land extract (`extract_lands.py`, KiCad 10.0.6 through `scripts/kicad/run.sh`) and
 `breakdown.py` twice, and the two runs are byte-identical. `probe_rule.sh` holds the stage 0 item 4 probe.
 
-## Stage 2 (DS-290) STOPs: the oracle cannot scope rule 2 to a track that lies inside the courtyard
+## Stage 2 (DS-291) STOPs on P: rule 2 unmasks 8 shorting items and P's clearance stays at the 499 cap
 
-Stage 2 ran from 21605063, after its own `regen-all.sh` (exit 0, no tracked change).
+Seven boards meet brief B Revision 2 acceptance. P fails it on two rows, so the run STOPs there (`result-stage2.json`, `acceptance`).
 
-The rule copies:
-- `fh12_variant/rules_s3.py --stage3` writes the rules into `.circuit-cache/fh12s3r-<id>/`, which are byte copies of the stage 3 trees.
-- Each `.kicad_dru` keeps its existing text byte-equal ahead of the rules. It gains one comment line, rule 1, and one rule 2 per FH12 reference.
-- O1, O3 and O5 have their rule file created. EL gets none.
-- The stage 3 copies themselves stay byte-equal to `boards.sha256`.
-- No tracked rule producer or tracked file was edited.
+| Board | Clearance, stage 3 to rules | Reference (DS-290) | Same-footprint items left | Other types | Result |
+| --- | --- | --- | --- | --- | --- |
+| K | 499 (cap) to 0 | listed-items term, own count 749 | 0 | unchanged | met |
+| JL | 222 to 0 | exactly 222 | 0 | unchanged | met |
+| JR | 229 to 0 | exactly 229 | 0 | unchanged | met |
+| O1, O3, O5 | 14/13/10 to 12/11/8 | exactly 2 each | 0 | unchanged | met |
+| EL | 0 to 0 | no FH12 | 0 | unchanged | met |
+| P | 499 (cap) to 499 (cap) | listed-items term, own count 389 | 0 listed | shorting_items 77 to 85 | **not met** |
 
-Results (`result-stage2.json`):
-- **Rule 1** (`A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == B.Reference && A.memberOfFootprint('J7?????')`, 0.20 mm) works as ruled.
-  - The pattern matches exactly the 124 FH12 references and no other footprint.
-  - On scratch K it removed all same-footprint land items.
-  - On the O1 rule copy, clearance fell from 14 to 12 with every other type unchanged.
-- **Rule 2** (`B.intersectsCourtyard('<ref>')`) is broader than ruled.
-  - A Ground track whose centreline lies outside the courtyard, with its copper 0.20 mm from a land, is reported without the rules and not with them.
-  - KiCad 10.0.6 has no enclosed-by-courtyard test; `enclosedByArea` takes rule areas only.
-  - The geometry leaves no other case: every FH12 land lies 0.25 mm inside its courtyard line. Copper 0.20 mm from a land is always inside the courtyard, and copper wholly outside it is at least 0.25 mm away.
-  - The ruled negative test therefore cannot pass with this scope. This goes back to the design authority.
+The two P failures:
+- **Shorting items rise by 8.** Each new item pairs an FH12 pad with void old track copper, on a track whose 0.200–0.233 mm item to another FH12 pad rule 2 now relaxes. KiCad reported one item per track before, so the relaxed items had masked these overlaps. They involve J704101, J702801, J703501, J702501, J706101 and J706001.
+- **Clearance stays at the cap.** All 192 listed same-footprint items are gone, and 203 hidden items take their place. 431 of the 499 are pad-to-zone items, so the listed-items term cannot be shown for P.
 
-| Test on scratch K (J700102, land 10, Default class) | Kind | Without the rules | With the rules |
+Rule 2 also relaxes 11 P items that are not same-footprint pairs: FH12 pads against void old track copper at 0.200–0.233 mm under P's 0.25 mm class. That is inside DS-291's scope (pad to track). On O1 and O3, the 2 remaining pad-to-track items now name the rule but stay reported (actual 0.029 and 0.140 mm).
+
+Rows that pass on all eight boards:
+- parity 0 and courtyards 0, as at stage 3;
+- unconnected counts unchanged (K, JL, JR at the 499 floor);
+- no new clearance item where stage 3 was uncapped;
+- DS-287 reproducibility between two runs: parity items, courtyard items, per-type and unconnected counts, with a capped type as a floor.
+
+### Rules: rule 1 unchanged, rule 2 simplified as ruled
+
+`fh12_variant/rules_s3.py --stage3` writes `.circuit-cache/fh12s3r-<id>/`, byte copies of the stage 3 trees. Each
+`.kicad_dru` keeps its existing text byte-equal and gains three lines:
+- the comment, which quotes the two JLCPCB rows: "Min. track width and spacing (2 oz) Multilayer: 0.15 / 0.15 mm (6 / 6 mil)" and "SMD pad to pad clearance (different nets) 0.15mm";
+- rule 1: `A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == B.Reference && A.memberOfFootprint('J7?????')`, 0.20 mm;
+- rule 2: `A.Type == 'Pad' && A.memberOfFootprint('J7?????') && (B.Type == 'Track' || B.Type == 'Arc')`, 0.20 mm.
+
+O1, O3 and O5 have their rule file created; EL gets none. The pattern matches exactly the 124 FH12 references.
+
+Every board file and every other file is byte-equal to its stage 3 copy; only `.kicad_dru` differs.
+- Hash list: `.circuit-cache/fh12s3r-boards.sha256`, 178 entries, SHA-256 `bba71fee…72fa9e`.
+- Durable copy: `/mnt/project-files/osc-fh12-variant/stage3-rules/`, with `boards/`, the hash list, both DRC runs, `rules.json` and `result-stage2.json`.
+
+### Negative tests stay reported with the rules; positive tests are relaxed
+
+Each test was first shown reported without the rules. Tests ran on scratch K at J700102, land 10 (Default class).
+
+| Test | Kind | Without the rules | With the rules |
 | --- | --- | --- | --- |
-| Ground via 0.20 mm from the land | negative | reported (Ground 0.25, actual 0.20) | reported |
-| Ground zone 0.20 mm from the land (other FH12 parts off) | negative | reported | reported |
-| Ground track 0.20 mm from the land, centreline outside the courtyard | negative | reported | **not reported (STOP)** |
-| Lands of two FH12 footprints 0.20 mm apart (other FH12 parts off) | negative | reported | reported |
-| Ground track wholly inside the courtyard, 0.20 mm from the land | positive | reported | not reported |
-| 0.30 mm escape track on the land axis, AGND neighbour 0.20 mm away | positive | reported | not reported |
+| Ground via, 0.20 mm from the land | negative | Ground 0.25, actual 0.20 | reported |
+| Ground zone, 0.20 mm (other FH12 parts off) | negative | reported | reported |
+| Another footprint's pad, 0.20 mm (second FH12, other FH12 parts off) | negative | reported | reported |
+| Ground track, 0.19 mm past the end of the land row | negative | Ground 0.25, actual 0.19 | reported, rule 0.20, actual 0.19 |
+| Ground track, 0.20 mm past the end of the land row (DS-291 stated effect) | positive | reported | not reported |
+| Ground track, 0.20 mm, inside the courtyard | positive | reported | not reported |
+| 0.30 mm escape track, AGND neighbour 0.20 mm away | positive | reported | not reported |
 
-The native report lists at most 499 items of a type. On full K the zone and two-footprint items were cut from the
-list, so those two tests ran on scratch K with the other 61 FH12 parts taken off.
-
-The full-board DRC of the eight rule copies is NOT RUN; the STOP ended the run. That leaves these acceptance rows
-unproved: rule effect on every board, nothing else relaxed, reproducibility, and parity and courtyards.
+The DS-290 negative test "track outside the courtyard" is withdrawn (DS-291). The JR keep-out trim belongs to the JR
+pilot routing brief and is NOT RUN here.
 
 ## The JLCPCB capture is cited as a planning basis, 0.05 mm under the rule
 
@@ -198,7 +219,8 @@ These are lands whose class clearance to a neighbour on another net is above 0.2
 
 ## NOT RUN
 
-- Stage 2 full-board DRC of the rule copies, reproducibility and parity: the rule 2 scope STOP ended the run.
+- The JR keep-out trim: it belongs to the JR pilot routing brief (DS-291).
+- A resolution of the P STOP: rip-up of P's void old copper goes with the P routing brief; nothing was changed here.
 - A track-to-land or zone-to-land rule for FH12 escapes. Stage 1 gives the figures; the design authority rules with the routing briefs.
 - Rip-up of void copper on P, EL, O1, O3 and O5.
 - Routing and zone refill.

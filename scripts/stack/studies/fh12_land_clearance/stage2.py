@@ -1,7 +1,9 @@
-"""FH12 land clearance stage 2 (DS-287, brief Revision 2, DS-290): result record, read only.
+"""FH12 land clearance stage 2 (DS-287, brief Revision 2, DS-290, DS-291): result record, read only.
 
-Collects the rule copies (fh12_variant/rules_s3.py), the negative and positive tests (run_negative.sh), the JR keep-out
-report, the P project-file hash difference and the open items, and applies the STOP terms. The stage 3 copies are
+Collects the rule copies (fh12_variant/rules_s3.py), the negative and positive tests (run_negative.sh), the full-board
+DRC of the eight rule copies (run_full_drc.sh, brief B Revision 2 acceptance with the DS-290 references, DS-287
+reproducibility), the durable copy, the JR keep-out report, the P project-file hash difference and the open items,
+and applies the STOP terms. The stage 3 copies are
 checked against boards.sha256 (they are never written; the rules live in .circuit-cache/fh12s3r-*/).
 Usage: stage2.py OUT.json   (exit 1 on a STOP)"""
 import hashlib
@@ -13,6 +15,15 @@ ROOT = Path(__file__).resolve().parents[4]
 S2 = ROOT / '.circuit-cache/fh12-land/stage2'
 NEG = S2 / 'negative'
 DURABLE = Path('/mnt/project-files/osc-fh12-variant/stage3/boards.sha256')
+DURABLE_RULES = Path('/mnt/project-files/osc-fh12-variant/stage3-rules')
+FULL = S2 / 'full'
+STAGE3_DRC = ROOT / '.circuit-cache/fh12-stage3/run'
+KEYS = {'K': 'osc-core', 'JL': 'osc-jack-left', 'JR': 'osc-jack-right', 'P': 'osc-control',
+        'EL': 'osc-stage-optical', 'O1': 'osc-octave-1', 'O3': 'osc-octave-3', 'O5': 'osc-octave-5'}
+CAP = {'error': 499, 'warning': 199}
+# DS-290 references: exact clearance drop where the type is not capped; K and P on the listed-items term
+EXACT_DROP = {'JL': 222, 'JR': 229, 'O1': 2, 'O3': 2, 'O5': 2, 'EL': 0}
+LISTED_TERM = {'K': 749, 'P': 389}
 OFFSET = (100.0, 50.0)   # board frame = panel frame + (100, 50)
 RECORD = {
     'path': 'circuit-dev-resources:distributor-captures/jlcpcb-web/zudo-led-block-a7-20261122/jlc-pcb-capabilities.html.gz',
@@ -32,9 +43,11 @@ NEG_TESTS = {
     'via': ('negative', 'Ground via 0.20 mm from a land', 'Via'),
     'zone-isolated': ('negative', 'Ground zone 0.20 mm from a land (scratch K with the other 61 FH12 parts taken off)',
                       'Zone'),
-    'track_outside': ('negative', 'Ground track 0.20 mm from a land, centreline outside the courtyard', 'Track'),
-    'two_fh12-isolated': ('negative', 'lands of two FH12 footprints 0.20 mm apart (scratch K, other FH12 parts off)',
-                          'J799998'),
+    'two_fh12-isolated': ('negative', "another footprint's pad 0.20 mm from a land: a second FH12 beside it (scratch "
+                          'K, other FH12 parts off)', 'J799998'),
+    'track_019': ('negative', 'Ground track 0.19 mm from a land, past the end of the land row', 'Track'),
+    'track_outside': ('positive', 'Ground track 0.20 mm from a land, past the end of the land row (DS-291 stated '
+                      'effect: also allowed)', 'Track'),
     'track_inside': ('positive', 'Ground track 0.20 mm from a land, wholly inside the courtyard', 'Track'),
     'escape': ('positive', '0.30 mm escape track on a land axis, neighbour land on AGND 0.20 mm away', 'Track'),
 }
@@ -59,6 +72,133 @@ def test_item(rep, test, key):
                 continue
             out.append(v['description'])
     return out
+
+
+def canon(v):
+    # the items, not the description: the description names the governing constraint, which a rule renames
+    return (v['type'], tuple(sorted(i['description'] for i in v['items'])))
+
+
+def same_footprint(v):
+    refs = [i['description'].split(' of ')[-1].split()[0] for i in v['items']
+            if i['description'].startswith('Pad ') and ' of J7' in i['description']]
+    return v['type'] == 'clearance' and len(v['items']) == 2 and len(refs) == 2 and refs[0] == refs[1]
+
+
+def cap_of(rep, t):
+    sev = next((v['severity'] for v in rep['violations'] if v['type'] == t), 'error')
+    return CAP.get(sev, 499)
+
+
+def counts(rep):
+    c = {}
+    for v in rep['violations']:
+        c[v['type']] = c.get(v['type'], 0) + 1
+    return c
+
+
+def full_board():
+    """Brief B Revision 2 acceptance on the eight rule copies against the stage 3 reports, and DS-287 reproducibility
+    between the two runs (parity items, courtyard items, per-type and unconnected counts; a type at the cap is a
+    floor)."""
+    rows, stops = {}, []
+    for key in KEYS:
+        base = json.loads((STAGE3_DRC / f'drc-{key}.json').read_text())
+        r1 = json.loads((FULL / 'run1' / f'drc-{key}.json').read_text())
+        r2 = json.loads((FULL / 'run2' / f'drc-{key}.json').read_text())
+        cb, c1, c2 = counts(base), counts(r1), counts(r2)
+        floor = lambda rep, c, t: c.get(t, 0) >= cap_of(rep, t)  # noqa: E731
+        types = {}
+        for t in sorted(set(cb) | set(c1)):
+            types[t] = {'stage3': cb.get(t, 0), 'rules': c1.get(t, 0),
+                        'stage3_at_cap': floor(base, cb, t), 'rules_at_cap': floor(r1, c1, t)}
+        other_types_unchanged = all(v['stage3'] == v['rules'] for t, v in types.items() if t != 'clearance')
+        changed = {}
+        for t, v in types.items():
+            if t != 'clearance' and v['stage3'] != v['rules']:
+                a = {canon(x) for x in base['violations'] if x['type'] == t}
+                b = {canon(x) for x in r1['violations'] if x['type'] == t}
+                changed[t] = {'new': [' / '.join(x[1]) for x in sorted(b - a)],
+                              'gone': [' / '.join(x[1]) for x in sorted(a - b)]}
+        bset = {canon(v) for v in base['violations'] if v['type'] == 'clearance'}
+        rset = {canon(v) for v in r1['violations'] if v['type'] == 'clearance'}
+        removed = [v for v in base['violations'] if v['type'] == 'clearance' and canon(v) not in rset]
+        added = sorted(rset - bset)
+        renamed = sum(1 for v in r1['violations'] if v['type'] == 'clearance' and "rule 'fh12" in v['description'])
+        same_fp_rules = sum(1 for v in r1['violations'] if same_footprint(v))
+        removed_same = sum(1 for v in removed if same_footprint(v))
+        removed_other = [v['description'] + ' | ' + ' / '.join(i['description'] for i in v['items'])
+                         for v in removed if not same_footprint(v)]
+        clr_capped_rules = floor(r1, c1, 'clearance')
+        row = {'types': types, 'other_types_unchanged': other_types_unchanged, 'other_types_changed': changed,
+               'clearance_stage3': cb.get('clearance', 0), 'clearance_rules': c1.get('clearance', 0),
+               'clearance_drop': cb.get('clearance', 0) - c1.get('clearance', 0),
+               'same_footprint_items_rules': same_fp_rules,
+               'remaining_items_now_under_an_fh12_rule': renamed, 'removed_same_footprint_listed': removed_same,
+               'removed_not_same_footprint': removed_other, 'clearance_items_new_with_rules': [] if types.get('clearance', {}).get('stage3_at_cap') else
+               [list(x) for x in added],
+               'clearance_items_newly_listed_under_the_cap': len(added) if types.get('clearance', {})
+               .get('stage3_at_cap') else 0,
+               'clearance_all_listed_with_rules': not clr_capped_rules,
+               'parity_items': {'stage3': len(base['schematic_parity']), 'rules': len(r1['schematic_parity'])},
+               'courtyards_overlap': {'stage3': cb.get('courtyards_overlap', 0), 'rules': c1.get('courtyards_overlap', 0)},
+               'unconnected': {'stage3': len(base['unconnected_items']), 'rules': len(r1['unconnected_items'])}}
+        if key in EXACT_DROP:
+            row['reference'] = f'clearance falls by exactly {EXACT_DROP[key]}'
+            row['reference_met'] = (row['clearance_drop'] == EXACT_DROP[key] and not types.get('clearance', {})
+                                    .get('stage3_at_cap'))
+        else:
+            row['reference'] = (f'listed-items term: own count {LISTED_TERM[key]} same-footprint pairs; every '
+                                'remaining clearance item listed and none a same-footprint pair')
+            row['reference_met'] = not clr_capped_rules
+        row['acceptance'] = (row['reference_met'] and same_fp_rules == 0 and not row['clearance_items_new_with_rules']
+                             and other_types_unchanged
+                             and row['parity_items']['rules'] == row['parity_items']['stage3'] == 0
+                             and row['courtyards_overlap']['rules'] == row['courtyards_overlap']['stage3'] == 0
+                             and row['unconnected']['rules'] == row['unconnected']['stage3'])
+        # DS-287 reproducibility, run 1 against run 2
+        rep_types = {}
+        for t in sorted(set(c1) | set(c2)):
+            if floor(r1, c1, t) and floor(r2, c2, t):
+                rep_types[t] = 'floor, not compared'
+            else:
+                rep_types[t] = 'equal' if c1.get(t, 0) == c2.get(t, 0) else 'differs'
+        cy = lambda d: sorted(canon(x) for x in d['violations'] if x['type'] == 'courtyards_overlap')  # noqa: E731
+        pa = lambda d: sorted(json.dumps(x, sort_keys=True) for x in d['schematic_parity'])  # noqa: E731
+        repro = {'parity_items_equal': pa(r1) == pa(r2), 'courtyard_items_equal': cy(r1) == cy(r2),
+                 'unconnected_equal': len(r1['unconnected_items']) == len(r2['unconnected_items']),
+                 'types': rep_types}
+        repro['ok'] = (repro['parity_items_equal'] and repro['courtyard_items_equal'] and repro['unconnected_equal']
+                       and 'differs' not in rep_types.values())
+        row['reproducibility_ds287'] = repro
+        if not row['acceptance']:
+            stops.append(f'full-board DRC {key}: acceptance not met')
+        if not repro['ok']:
+            stops.append(f'full-board DRC {key}: not reproducible under the DS-287 term')
+        rows[key] = row
+    return rows, stops
+
+
+def durable_rules():
+    """The durable copy beside stage 3: every hash-list entry present there and equal; each board file byte-equal to
+    its stage 3 copy."""
+    hl = DURABLE_RULES / 'fh12s3r-boards.sha256'
+    if not hl.exists():
+        return {'path': str(DURABLE_RULES) + '/', 'present': False}
+    rows = [ln.split(None, 1) for ln in hl.read_text().splitlines() if ln.strip()]
+    bad = [p for h, p in rows if not (DURABLE_RULES / 'boards' / p).exists() or sha(DURABLE_RULES / 'boards' / p) != h]
+    local = (ROOT / '.circuit-cache/fh12s3r-boards.sha256').read_text() == hl.read_text()
+    s3 = dict((p, h) for h, p in (ln.split(None, 1) for ln in DURABLE.read_text().splitlines() if ln.strip()))
+    pcb = {}
+    for h, p in rows:
+        if p.endswith('.kicad_pcb'):
+            q = p.replace('fh12s3r-', 'fh12s3-', 1)
+            pcb[p] = s3.get(q) == h
+    nondru = all(s3.get(p.replace('fh12s3r-', 'fh12s3-', 1)) == h for h, p in rows if not p.endswith('.kicad_dru'))
+    return {'path': str(DURABLE_RULES) + '/', 'present': True, 'entries': len(rows), 'differing': bad,
+            'hash_list_equal_to_local': local, 'board_files_byte_equal_to_stage3': pcb,
+            'every_file_but_kicad_dru_equal_to_stage3_hash': nondru,
+            'ok': not bad and local and all(pcb.values()) and nondru}
 
 
 def keepouts():
@@ -117,6 +257,18 @@ def main(out):
         stops.append(f'a stage 3 copy differs from boards.sha256: {bad[:3]}')
     if not rules['pattern_matches_exactly_the_fh12_parts']:
         stops.append('the pattern does not match exactly the 124 FH12 references')
+    hl = ROOT / '.circuit-cache/fh12s3r-boards.sha256'
+    hrows = [ln.split(None, 1) for ln in hl.read_text().splitlines() if ln.strip()]
+    hbad = [p for h, p in hrows if sha(ROOT / '.circuit-cache' / p) != h]
+    if hbad:
+        stops.append(f'a rule copy differs from fh12s3r-boards.sha256: {hbad[:3]}')
+    if not all(b['other_files_byte_equal'] and b['kicad_pcb_byte_equal_to_stage3'] for b in rules['boards'].values()):
+        stops.append('a rule copy differs from its stage 3 copy outside the .kicad_dru')
+    full, fstops = full_board()
+    stops += fstops
+    dur = durable_rules()
+    if not dur.get('ok'):
+        stops.append('the durable copy of the rule copies is missing or differs')
     tests = {}
     for t, (kind, what, key) in NEG_TESTS.items():
         rec = json.loads((NEG / f'{t}-without.json').read_text())
@@ -138,7 +290,7 @@ def main(out):
             stops.append(f'negative test {t} ({what}) is no longer reported with the rules')
         tests[t] = row
     result = {
-        'status': 'DS-287 FH12 land clearance stage 2 (brief Revision 2, DS-290) on unvalidated drafts; Limits ASSUMED; '
+        'status': 'DS-287 FH12 land clearance stage 2 (brief Revision 2, DS-290, DS-291) on unvalidated drafts; Limits ASSUMED; '
                   'nothing adopted; #318 HOLD',
         'stop': stops or None,
         'record': RECORD,
@@ -147,16 +299,30 @@ def main(out):
                            'copies themselves stay byte-equal to boards.sha256',
                   **rules},
         'rule2_scope': {
-            'ruled': '0.20 mm between an FH12 land and a track segment that lies inside that same footprint courtyard',
-            'oracle': "B.intersectsCourtyard('<ref>'), one rule per reference; KiCad 10.0.6 offers no enclosed-by-"
-                      'courtyard test (enclosedByArea takes rule areas only)',
-            'geometry': 'every FH12 land lies 0.25 mm inside its courtyard line (footprint: lands end at y -2.5 and '
-                        'x +/-4.55, courtyard at y -2.75 and x +/-4.80), so any copper 0.20 mm from a land is inside '
-                        'the courtyard; a track wholly outside the courtyard is at least 0.25 mm from every land',
-            'finding': 'the track whose centreline lies outside the courtyard and whose copper reaches 0.20 mm from '
-                       'the land is relaxed by the rule: the oracle scopes "intersects the courtyard", not "lies '
-                       'inside it"'},
+            'ruled': 'DS-291: 0.20 mm between an FH12 pad (J7?????) and a track segment or arc, with no courtyard '
+                     'condition; not covered: vias, zones, other footprints\' pads, track to track',
+            'stated_effect': 'a Ground track passing the end of a land row at 0.20 mm is also allowed (test '
+                             'track_outside, positive)',
+            'withdrawn': 'the DS-290 negative test "track outside the courtyard" (DS-291)'},
         'tests': tests,
+        'rule_copies_hash_list': {'path': '.circuit-cache/fh12s3r-boards.sha256', 'entries': len(hrows),
+                                  'sha256': sha(hl), 'differing': hbad},
+        'durable_copy': dur,
+        'full_board_drc': full,
+        'acceptance': {
+            'same_footprint_clearance_items_0': all(r['same_footprint_items_rules'] == 0 for r in full.values()),
+            'other_types_unchanged': all(r['other_types_unchanged'] for r in full.values()),
+            'references_DS290': {k: r['reference_met'] for k, r in full.items()},
+            'no_new_clearance_items': all(not r['clearance_items_new_with_rules'] for r in full.values()),
+            'parity_0': all(r['parity_items']['rules'] == 0 for r in full.values()),
+            'courtyards_0': all(r['courtyards_overlap']['rules'] == 0 for r in full.values()),
+            'unconnected_unchanged': all(r['unconnected']['rules'] == r['unconnected']['stage3'] for r in full.values()),
+            'reproducible_ds287': all(r['reproducibility_ds287']['ok'] for r in full.values()),
+            'negative_tests_reported_without_and_with': all(v['as_required'] for v in tests.values()
+                                                            if v['kind'] == 'negative'),
+            'positive_tests_relaxed': all(v['as_required'] for v in tests.values() if v['kind'] == 'positive'),
+            'durable_copy': bool(dur.get('ok'))},
+        'jr_keepout_trim': 'NOT RUN: belongs to the JR pilot routing brief (DS-291)',
         'keepout_report_JR': keepouts(),
         'P_project_file': {'copy': '.circuit-cache/fh12s3-osc-control/osc-control.kicad_pro',
                            'copy_sha256': sha(ROOT / '.circuit-cache/fh12s3-osc-control/osc-control.kicad_pro'),
@@ -175,6 +341,10 @@ def main(out):
     for t, r in tests.items():
         print(t, r['kind'], 'without', len(r['reported_without_rules']), 'with', len(r['reported_with_rules']),
               'ok' if r['as_required'] else 'NOT AS REQUIRED')
+    for k, r in full.items():
+        print(k, 'clearance', r['clearance_stage3'], '->', r['clearance_rules'], 'same-fp', r['same_footprint_items_rules'],
+              'other', len(r['removed_not_same_footprint']), 'accept', r['acceptance'],
+              'repro', r['reproducibility_ds287']['ok'])
     print('STOP: ' + '; '.join(stops) if stops else 'no STOP')
     return 1 if stops else 0
 
