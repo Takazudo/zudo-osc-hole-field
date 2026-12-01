@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "status": "layout-derived nominal geometry for the EL-to-P joint (brief C stage 2, DS-297); unvalidated draft; physical fit NOT RUN",
+  "courtyard_rule": {
+    "growth_mm": 0.25,
+    "source": "design/stack/connectors/land-patterns.json courtyard_growth_mm"
+  },
+  "parts": [
+    {
+      "role": "socket (EL B.Cu)",
+      "mpn": "CLT-104-02-L-D-BE-K-TR",
+      "symbol": "Samtec_CLT-104-02-L-D-BE-K-TR",
+      "footprint": "Samtec_CLT-104-02-xx-D-BE_2x04_P2.00mm_BottomEntry",
+      "sources": [
+        {
+          "path": "circuit-dev-resources:samtec/clt/clt-1xx-02-xx-d-print-rev-ct.pdf",
+          "sha256": "0f2251dfcf25fb80a1f29209bce3a8cf8170c51c4ab75c6faee32055b343c6ef"
+        },
+        {
+          "path": "circuit-dev-resources:samtec/clt/clt-1xx-02-xx-d-recommended-pcb-layout-rev-j.pdf",
+          "sha256": "55368dafc562d29d1c0aaa02933cdeedc27fee0403cb53c40a9caecc1d05ab9f"
+        }
+      ],
+      "pads": {
+        "1": [
+          3.0,
+          2.26
+        ],
+        "2": [
+          3.0,
+          -2.26
+        ],
+        "3": [
+          1.0,
+          2.26
+        ],
+        "4": [
+          1.0,
+          -2.26
+        ],
+        "5": [
+          -1.0,
+          2.26
+        ],
+        "6": [
+          -1.0,
+          -2.26
+        ],
+        "7": [
+          -3.0,
+          2.26
+        ],
+        "8": [
+          -3.0,
+          -2.26
+        ]
+      },
+      "pad_size": [
+        0.89,
+        1.4
+      ],
+      "npth": {
+        "diameter": 0.86,
+        "tolerance": "+0.05/-0.00",
+        "centres": [
+          [
+            3.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            -1.0,
+            1.0
+          ],
+          [
+            -3.0,
+            1.0
+          ],
+          [
+            3.0,
+            -1.0
+          ],
+          [
+            1.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            -1.0
+          ],
+          [
+            -3.0,
+            -1.0
+          ]
+        ]
+      },
+      "body": {
+        "length": 8.0,
+        "length_tolerance": 0.2,
+        "width": 4.0,
+        "height": 2.29
+      },
+      "courtyard": [
+        -4.35,
+        -3.21,
+        4.35,
+        3.21
+      ]
+    },
+    {
+      "role": "stacker (P tab F.Cu)",
+      "mpn": "TW-04-02-L-D-170-SM-P-TR",
+      "symbol": "Samtec_TW-04-02-L-D-170-SM-P-TR",
+      "footprint": "Samtec_TW-04-02-xx-D-170-SM_2x04_P2.00mm",
+      "sources": [
+        {
+          "path": "circuit-dev-resources:samtec/tw-sm/tw-sm-print-rev-da.pdf",
+          "sha256": "5ebc9747de16c3e22064cd311cd5df98b331248a69685112900a9ced8a091a61"
+        },
+        {
+          "path": "circuit-dev-resources:samtec/tw-sm/tw-recommended-pcb-layout-rev-c.pdf",
+          "sha256": "ab03319ec45dbfc53789f17286e63477745c8bb85eea27c6f75c04c6258ee8d0"
+        },
+        {
+          "path": "circuit-dev-resources:samtec/tw-sm/tw-sm-tw-th-catalog-page-f-226-pdf-2025-10-20.pdf",
+          "sha256": "a165c6f3f2131addb0f8f039304c845cafbcd5603b79c7751986afbde7f89ee5"
+        }
+      ],
+      "pads": {
+        "1": [
+          -3.0,
+          2.8775
+        ],
+        "2": [
+          -3.0,
+          -2.8775
+        ],
+        "3": [
+          -1.0,
+          2.8775
+        ],
+        "4": [
+          -1.0,
+          -2.8775
+        ],
+        "5": [
+          1.0,
+          2.8775
+        ],
+        "6": [
+          1.0,
+          -2.8775
+        ],
+        "7": [
+          3.0,
+          2.8775
+        ],
+        "8": [
+          3.0,
+          -2.8775
+        ]
+      },
+      "pad_size": [
+        1.02,
+        1.815
+      ],
+      "post_centres": {
+        "1": [
+          -3.0,
+          1.0
+        ],
+        "2": [
+          -3.0,
+          -1.0
+        ],
+        "3": [
+          -1.0,
+          1.0
+        ],
+        "4": [
+          -1.0,
+          -1.0
+        ],
+        "5": [
+          1.0,
+          1.0
+        ],
+        "6": [
+          1.0,
+          -1.0
+        ],
+        "7": [
+          3.0,
+          1.0
+        ],
+        "8": [
+          3.0,
+          -1.0
+        ]
+      },
+      "body": {
+        "length": 8.0,
+        "length_tolerance": 0.25,
+        "width": 4.0,
+        "space_option_A": 4.32,
+        "post_top": 7.85,
+        "post_top_datum": "ASSUMED (DS-297)"
+      },
+      "courtyard": [
+        -4.38,
+        -4.04,
+        4.38,
+        4.04
+      ]
+    }
+  ],
+  "orientation": "socket footprint drawn mating face up (placed flipped on EL B.Cu); stacker footprint drawn posts up (P F.Cu); site anchor and per-site pin tables live in the variant study"
+}

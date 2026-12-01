@@ -1,0 +1,94 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "tw-04-02-l-d-170-sm-p-tr-layout-derived",
+    "record_id": "rec-tw-04-02-l-d-170-sm-p-tr",
+    "manufacturer": "Samtec",
+    "mpn": "TW-04-02-L-D-170-SM-P-TR",
+    "package": "Samtec_TW-04-02-xx-D-170-SM_2x04_P2.00mm",
+    "variant_notes": "Exact code; options not ordered (-A, -LC) are left out"
+  },
+  "acquisition": {
+    "provider": "manufacturer prints and recommended layouts retained in circuit-dev-resources",
+    "library_release_tag": null,
+    "source_url": "https://suddendocs.samtec.com/prints/tw-xx-xx-xxx-x-xxx-sm-xxx-xx-x-xx-mkt.pdf",
+    "acquired_on": "2026-11-14",
+    "original_filenames": [
+      "tw-sm-print-rev-da.pdf",
+      "tw-recommended-pcb-layout-rev-c.pdf",
+      "tw-sm-tw-th-catalog-page-f-226-pdf-2025-10-20.pdf"
+    ],
+    "sha256": {
+      "circuit-dev-resources:samtec/tw-sm/tw-sm-print-rev-da.pdf": "5ebc9747de16c3e22064cd311cd5df98b331248a69685112900a9ced8a091a61",
+      "circuit-dev-resources:samtec/tw-sm/tw-recommended-pcb-layout-rev-c.pdf": "ab03319ec45dbfc53789f17286e63477745c8bb85eea27c6f75c04c6258ee8d0",
+      "circuit-dev-resources:samtec/tw-sm/tw-sm-tw-th-catalog-page-f-226-pdf-2025-10-20.pdf": "a165c6f3f2131addb0f8f039304c845cafbcd5603b79c7751986afbde7f89ee5"
+    }
+  },
+  "representation": {
+    "files": [
+      "symbols/src/Samtec_TW-04-02-L-D-170-SM-P-TR.kicad_sym",
+      "footprints/kicad/zudo-osc-hole-field.pretty/Samtec_TW-04-02-xx-D-170-SM_2x04_P2.00mm.kicad_mod",
+      "footprints/kicad/zudo-osc-hole-field.3dshapes/Samtec_TW-04-02-xx-D-170-SM_2x04_P2.00mm.wrl"
+    ],
+    "formats": [
+      "kicad_sym",
+      "kicad_mod",
+      "wrl"
+    ],
+    "units": "footprint mm; WRL 2.54 mm per unit",
+    "original_paths": [
+      "circuit-dev-resources:samtec/tw-sm/tw-sm-print-rev-da.pdf",
+      "circuit-dev-resources:samtec/tw-sm/tw-recommended-pcb-layout-rev-c.pdf",
+      "circuit-dev-resources:samtec/tw-sm/tw-sm-tw-th-catalog-page-f-226-pdf-2025-10-20.pdf"
+    ]
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Pads from layout C fig 2 (pad across derived from span and gap); body and post prisms from print DA fig 1 and table 1 with the catalogue -02 OAL; post-top datum ASSUMED (DS-297).",
+    "evidence": [
+      "Samtec prints and layouts visually inspected (raster pages) and transcribed in scripts/libgen/gen_samtec_el_joint.py"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "circuit-dev-resources:samtec/tw-sm/tw-sm-print-rev-da.pdf": "5ebc9747de16c3e22064cd311cd5df98b331248a69685112900a9ced8a091a61",
+      "circuit-dev-resources:samtec/tw-sm/tw-recommended-pcb-layout-rev-c.pdf": "ab03319ec45dbfc53789f17286e63477745c8bb85eea27c6f75c04c6258ee8d0",
+      "circuit-dev-resources:samtec/tw-sm/tw-sm-tw-th-catalog-page-f-226-pdf-2025-10-20.pdf": "a165c6f3f2131addb0f8f039304c845cafbcd5603b79c7751986afbde7f89ee5"
+    },
+    "output_sha256": {
+      "symbols/src/Samtec_TW-04-02-L-D-170-SM-P-TR.kicad_sym": "be99caa27dcad8eac5b2ebfa18006f1d553bec822c19ab7cdadba7c84bdf4992",
+      "footprints/kicad/zudo-osc-hole-field.pretty/Samtec_TW-04-02-xx-D-170-SM_2x04_P2.00mm.kicad_mod": "31e9dfb64db31e2c0faaf151b4610f2cb394bdd60253d378ac19af33dadf4266",
+      "footprints/kicad/zudo-osc-hole-field.3dshapes/Samtec_TW-04-02-xx-D-170-SM_2x04_P2.00mm.wrl": "bb2f363ac16d91ff0ab98baa377d5a0c5f3c7b4577808546d2cf38f43f3b2229"
+    },
+    "tool": "scripts/libgen/gen_samtec_el_joint.py",
+    "tool_version": "1",
+    "parameters": {
+      "figures": [
+        "layout C sheet 2 fig 2",
+        "print DA sheet 1 fig 1, -D view and table 1",
+        "catalogue F-226 -02 row"
+      ],
+      "view": "posts up; placed on the P tab F.Cu",
+      "pin1": "-x +y"
+    }
+  },
+  "cad_use": {
+    "symbol": "zudo-osc-hole-field:Samtec_TW-04-02-L-D-170-SM-P-TR",
+    "footprint": "zudo-osc-hole-field:Samtec_TW-04-02-xx-D-170-SM_2x04_P2.00mm",
+    "model_path": "${KIPRJMOD}/../../footprints/kicad/zudo-osc-hole-field.3dshapes/Samtec_TW-04-02-xx-D-170-SM_2x04_P2.00mm.wrl",
+    "transform": null,
+    "seating_plane": null
+  },
+  "checks": {
+    "performed": [
+      "figure transcription",
+      "courtyard against the stack-candidate.json envelope"
+    ],
+    "remaining_physical_checks": [
+      "post-top height above the seating plane",
+      "mated height and numbering on a coupon",
+      "removal of the -P pad before mating"
+    ]
+  }
+}
