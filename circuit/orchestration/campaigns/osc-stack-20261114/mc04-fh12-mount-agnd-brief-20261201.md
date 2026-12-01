@@ -1,6 +1,6 @@
-# FH12 mounting pads to AGND in the variant source (DS-290, DS-296, DS-303), Revision 1
+# FH12 mounting pads to AGND in the variant source (DS-290, DS-296, DS-303), Revision 2
 
-Status: Revision 1. Bounded task, no separate brief review; a focused result check follows. Limits ASSUMED.
+Status: Revision 2 (DS-305). Bounded task, no separate brief review; a focused result check follows. Limits ASSUMED.
 Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an unvalidated draft.
 
 ## Principle
@@ -75,7 +75,7 @@ and O5 copies with their rule files; the cut EL copy is not touched.
 | Link re-check | `link_recheck` on the new copies: geometry, T1 to T3, pads and nets true on 62 of 62; the mounting row reads 248 on AGND; a mutation putting one mounting pad on another net fails |
 | DRC | with the rule files in place: no `clearance` item between a mounting pad and a contact land of its own connector; every other new item names a mounting pad and old copper or a zone and is listed as void or as waiting for a refill; all other types keep their counts. Capped counts are named |
 | Unconnected | the rise in unconnected items equals the mounting pads not joined by an existing AGND fill, at most 248, listed per board |
-| Refill check | on scratch copies with zones refilled: no `shorting_items` and no `clearance` item naming a mounting pad against a zone |
+| Refill check | on scratch copies with zones refilled: no `shorting_items` or `clearance` item between a mounting pad and a zone fill, or between a mounting pad and anything added since stage 3. A shorting item between a mounting pad and an old track or via is accepted only if the same item pair is in the refilled base report; each is listed against that board's rip-up |
 | Switch off | `git diff <start> -- boards schematic design symbols footprints` empty apart from stored hash lines that follow a file this task may change |
 | Reproducibility | the DS-287 term |
 | Exit | any STOP or failed row exits non-zero |
@@ -92,7 +92,8 @@ parity reads 0, not 14. The pilot's own record stays as it is.
 Return to the design authority with figures.
 
 - A mounting pad lies under 0.20 mm from a contact land of another net, or rule 1 does not cover the pair.
-- A mounting pad on AGND shorts to copper of another net after a refill on the scratch copy.
+- After a refill on the scratch copy, a mounting pad on AGND shorts to a zone fill, to anything added since stage 3,
+  or to old copper in a pair that the refilled base report does not have.
 - The symbol cannot put both tabs on AGND without a library change.
 - An ERC error; a changed link position, pass-through or joint contact.
 - `run_sub_s3.sh` does not reproduce the D stage 3 tree from the durable copies.
@@ -106,6 +107,8 @@ Return to the design authority with figures.
 3. Each board differs from its base only in mounting-pad nets.
 4. The link re-check passes 62 of 62 and its mounting mutation fails.
 5. No tracked study script reads a worktree cache by absolute path.
+6. An oracle load of each new board shows every mounting pad on AGND and no item on a net absent from that board's
+   netlist.
 
 ## NOT RUN, to be listed in the result
 
@@ -114,7 +117,10 @@ Return to the design authority with figures.
 - The bundle's net field for the tabs: stays UNASSIGNED until adoption.
 - Zone refill in the stored boards; routing; rip-up of void copper.
 - Anything physical.
+- Any refill, DRC count or connectivity figure on P, O1, O3 and O5 as a statement about the design: void copper
+  under the tabs joins other nets to AGND until each board's rip-up.
 
 ## Revision log
 
 - Revision 1: first brief, DS-304.
+- Revision 2: applies DS-305: narrowed refill term and STOP, focused check item 6, one NOT RUN item.
