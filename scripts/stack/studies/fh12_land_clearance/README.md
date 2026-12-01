@@ -96,6 +96,24 @@ Rows cited:
 These give 0.15 mm against the 0.20 mm rule, a margin of 0.05 mm, on 2 oz multilayer outer copper. No fabricator is
 selected and nothing is ordered; the figure is not a qualification. The rule comment line carries this text.
 
+## A second capture of 2026-12-01 gives the same rows; the 2 oz mask web stays at its limit
+
+The owner saved https://jlcpcb.com/capabilities/pcb-capabilities on 2026-12-01. It is retained in circuit-dev-resources
+as `distributor-captures/jlcpcb-web/zudo-osc-hole-field-pcb-capabilities-20261201/`:
+- zip SHA-256 `abbf2c1e…1f55`;
+- main HTML `dd1c1999…8242`;
+- `SHA256SUMS` `75140a07…6024`.
+
+Its rows match the 2026-11-22 capture above. The FH12 owner bundle records them, with the per-board conditions, in
+interaction `int-fh12-land-spacing-fabricator`:
+- 0.20 mm meets SMD pad to pad (0.15 mm) on every FH12 board.
+- The mask web is 0.20 mm against the 2 oz bridge minimum of 0.20 mm (any colour) on K, JL, JR and P, so the margin
+  is 0.
+- On the 1 oz boards (O1, O3, O5) the web is over the 0.10 mm (green) or 0.13 mm (black or white) minimum.
+- No record fixes the circuit-board mask colour.
+
+This is no review of the design and no guarantee against solder bridging.
+
 ## JR keep-outs BCu-19, BCu-31 and BCu-1 lose 50 to 76 % of their area to the FH12 courtyards
 
 `scripts/pcbgen/sync.py` writes each keep-out as a B.Cu rule area. Each disallows tracks, vias, pads, zone fills and
