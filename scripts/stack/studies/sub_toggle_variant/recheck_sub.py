@@ -13,7 +13,9 @@ The mutation record: check.py's third mutation takes the first allocation positi
 allocation has none (its only four spares, on P-K-P-L08, became the SUB_SEL signals), so for the mutation run alone the
 first ground position of P-K-P-L08 stands in for it (check.py compares every non-signal position with AGND in the
 same way); the stand-in is named in the mutation record. The gate run itself reads the allocation unchanged.
-With SUB_RECHECK_BASE=1 the K and P paths are the unmodified copies beside the same schematic (control run).
+With SUB_RECHECK_BASE=1 (control run, DS-301) the study reads the unmodified K and tabbed P copies with the inputs of
+the variant before task D: the EL joint variant netlists and link gate (.circuit-cache/el-joint/run/), the tracked
+allocation candidate (L08 positions 26, 27, 29 and 30 spare) and the tracked master.
 
 Usage: recheck_sub.py EXTRACT_DIR OUT.json OUT_MUT.json"""
 import copy
@@ -35,10 +37,16 @@ def board_path(key):
 
 
 check.board_path = board_path
-check.NETLISTS = '.circuit-cache/sub-toggle/run/netlists'
-check.VGATE = '.circuit-cache/sub-toggle/run/link-gate-variant.json'
-check.MASTER = '.circuit-cache/sub-master/sub-master.net'
-check.ALLOC = 'scripts/stack/studies/link_net_alloc/link-net-allocation-candidate-sub.json'
+if PRE == 'subs3':
+    check.NETLISTS = '.circuit-cache/sub-toggle/run/netlists'
+    check.VGATE = '.circuit-cache/sub-toggle/run/link-gate-variant.json'
+    check.MASTER = '.circuit-cache/sub-master/sub-master.net'
+    check.ALLOC = 'scripts/stack/studies/link_net_alloc/link-net-allocation-candidate-sub.json'
+else:
+    check.NETLISTS = '.circuit-cache/el-joint/run/netlists'
+    check.VGATE = '.circuit-cache/el-joint/run/link-gate-variant.json'
+    check.MASTER = '.circuit-cache/partition/master.net'
+    check.ALLOC = 'scripts/stack/studies/link_net_alloc/link-net-allocation-candidate.json'
 check.DS269 = '/home/user/wt-a/.circuit-cache/front-evict/run270/base/link-resite-ds269.json'
 
 _orig_mutations = check.mutations

@@ -25,7 +25,8 @@ FIXED="design/grid/placements.lock.json design/stack/geometry/links/link-gate.js
  .circuit-cache/eljs4-osc-control/osc-control.kicad_pcb $WA/fh12s3r-osc-core/osc-core.kicad_pcb
  $WA/fh12s3r-osc-core/osc-core.kicad_dru $WA/fh12s3r-osc-core/osc-core.kicad_pro
  $WA/fh12s3r-osc-control/osc-control.kicad_dru $WA/front-evict/run270/base/link-resite-ds269.json
- $V/netlists/osc-core.net $V/netlists/osc-control.net $V/link-gate-variant.json .circuit-cache/sub-master/sub-master.net"
+ $V/netlists/osc-core.net $V/netlists/osc-control.net $V/link-gate-variant.json .circuit-cache/sub-master/sub-master.net
+ scripts/stack/studies/el_joint_parts/joint-pin-tables.json .circuit-cache/el-joint/run/link-gate-variant.json"
 oracle() { bash scripts/kicad/run.sh python3 "$@" 2>&1 | sed -e "$F"; return "${PIPESTATUS[0]}"; }
 guard() { (cd .circuit-cache && find fh12v-* fh12s3-* eljv-* eljs4* subv-* -type f | sort | xargs sha256sum); }
 mkdir -p "$(dirname "$O")"
@@ -61,6 +62,13 @@ one() {
         ".circuit-cache/${x%%:*}/$id.kicad_pcb" > /dev/null
     done
   done
+  # DS-301 (3): a scratch copy of the new P with every zone refilled, DRC with the rule file
+  rm -rf ./.circuit-cache/subs3refill-osc-control
+  cp -r .circuit-cache/subs3-osc-control .circuit-cache/subs3refill-osc-control
+  oracle $S/place_sub.py --refill .circuit-cache/subs3refill-osc-control/osc-control.kicad_pcb \
+    .circuit-cache/subs3refill-osc-control/osc-control.kicad_pcb
+  bash scripts/kicad/run.sh kicad-cli pcb drc --schematic-parity --format json --severity-all -o "$O/drc-refill-P.json" \
+    .circuit-cache/subs3refill-osc-control/osc-control.kicad_pcb > /dev/null
   # the whole link_recheck study: oracle extract of all eight boards, then check.py through recheck_sub.py
   for kv in osc-core:K osc-jack-left:JL osc-jack-right:JR osc-control:P osc-stage-optical:EL \
             osc-octave-1:O1 osc-octave-3:O3 osc-octave-5:O5; do
@@ -71,15 +79,17 @@ one() {
     [ -s "$O/extract-$key.json" ] || { echo "STOP: missing oracle extract for $key"; exit 1; }
   done
   $PY $S/recheck_sub.py "$O" "$O/link-check.json" "$O/link-mutations.json" > "$O/link-check.log" 2>&1 || true
-  # control: the same study on the unmodified K and P copies beside the same SUB schematic (JL..O5 unchanged)
+  # control (DS-301): the same study on the unmodified K and tabbed P copies with the inputs of the variant before task D
   mkdir -p "$O/base"
   cp "$O"/extract-{JL,JR,EL,O1,O3,O5}.json "$O/base/"
   oracle scripts/stack/studies/link_recheck/extract.py .circuit-cache/subs3base-osc-core/osc-core.kicad_pcb "$O/base/extract-K.json" > /dev/null
   oracle scripts/stack/studies/link_recheck/extract.py .circuit-cache/subs3base-osc-control/osc-control.kicad_pcb "$O/base/extract-P.json" > /dev/null
   SUB_RECHECK_BASE=1 $PY $S/recheck_sub.py "$O/base" "$O/base/link-check.json" "$O/base/link-mutations.json" > "$O/base/link-check.log" 2>&1 || true
+  # DS-301 (4): every attribute of every undeclared part against the variant before task D
+  python3 $S/undeclared_check.py "$O/undeclared.json" > "$O/undeclared.log" 2>&1 || true
   sha256sum $FIXED > "$O/fixed-inputs-after.sha256"
   cmp "$O/fixed-inputs.sha256" "$O/fixed-inputs-after.sha256"
-  (cd .circuit-cache && find subs3-osc-* subs3base-osc-* -type f | sort | xargs sha256sum) > .circuit-cache/subs3-boards.sha256
+  (cd .circuit-cache && find subs3-osc-* subs3base-osc-* subs3refill-osc-* -type f | sort | xargs sha256sum) > .circuit-cache/subs3-boards.sha256
   cp .circuit-cache/subs3-boards.sha256 "$O/tree.sha256"
 }
 one

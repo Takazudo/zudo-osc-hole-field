@@ -82,6 +82,53 @@ def l08_pads(alloc, vgate):
     return lk['id'], sig, {('P', v['front_ref'], str(p)) for p in sig} | {('K', v['K_ref'], str(n + 1 - p)) for p in sig}
 
 
+SUB_PREFIX = re.compile(r'^(RB1[24](3[5-9]|4[0-3])|U1[24](19|20|21)|C1[24](5[4-8]))$')
+
+
+def sub_net_tables(plan, after_k, nodes):
+    """Every K net that touches an added part: pad count, longest pad-to-pad distance and its kind; and where
+    R_SAW_PULL, the threshold divider and R_SUB_ISO sit against PULSE_CMP and the PUL_SCALE input pin (pin 12)."""
+    padxy = {(f['ref'], q['number']): (tuple(q['at']), f['pose'][3]) for f in after_k['footprints'] for q in f['pads']}
+    bynet = {}
+    for r, pins in nodes.items():
+        for p, n in pins.items():
+            bynet.setdefault(n, []).append((r, p))
+    core = {'12': ('O2', 'U1208', 'U1214'), '14': ('O4', 'U1408', 'U1414')}
+    rows = []
+    for n, members in sorted(bynet.items()):
+        if n in ('AGND', '+5V', '+12V', '-12V') or n.startswith('unconnected-('):
+            continue
+        if not any(SUB_PREFIX.match(r) for r, _ in members):
+            continue
+        pts = [(f'{r}.{p}', padxy[(r, p)]) for r, p in members if (r, p) in padxy]
+        best = max(((math.dist(a[1][0], b[1][0]), a[0], b[0]) for i, a in enumerate(pts) for b in pts[i + 1:]), default=(0, '', ''))
+        refs = {r for r, _ in members}
+        pins = {f'{r}.{p}' for r, p in members}
+        pre = next(r[-4:-2] for r in refs if SUB_PREFIX.match(r))
+        o, cmp_, scale = core[pre]
+        if f'{cmp_}.5' in pins or f'{scale}.12' in pins:
+            kind = 'analogue'
+        elif any(r.startswith('J7') for r in refs) or any(f'U{pre}07.{k}' in pins for k in ('3', '4', '5', '6', '9')) \
+                or any(r in refs for r in (f'C{pre}54', f'C{pre}55')):
+            kind = 'static select'
+        else:
+            kind = 'logic edge'
+        rows.append({'core': o, 'net_token': n, 'pads': sorted(pins), 'longest_pad_to_pad_mm': round(best[0], 3),
+                     'between': [best[1], best[2]], 'faces': sorted({x[1][1] for x in pts}), 'kind': kind})
+    pos = []
+    for pre, (o, cmp_, scale) in core.items():
+        fp = {f['ref']: f for f in after_k['footprints']}
+        c = tuple(fp[cmp_]['pose'][:2])
+        s12 = padxy[(scale, '12')][0]
+        for role, num in (('R_SAW_PULL', 39), ('R_SUB_TH_TOP', 40), ('R_SUB_TH_BOT', 41), ('R_SUB_TH_HYS', 42), ('R_SUB_ISO', 43)):
+            ref = f'RB{pre}{num}'
+            x = tuple(fp[ref]['pose'][:2])
+            pos.append({'core': o, 'role': role, 'ref': ref, 'face': fp[ref]['pose'][3], 'centre': list(x),
+                        'to_PULSE_CMP_centre_mm': round(math.dist(x, c), 3), 'PULSE_CMP': f'{cmp_} {fp[cmp_]["pose"][3]}',
+                        'to_PUL_SCALE_pin12_mm': round(math.dist(x, s12), 3), 'PUL_SCALE': f'{scale}.12 {padxy[(scale, "12")][1]}'})
+    return {'nets': rows, 'nets_over_25mm': [r for r in rows if r['longest_pad_to_pad_mm'] > 25.0], 'positions': pos}
+
+
 def main(out, out_a, result):
     out = Path(out)
     stops, fails = [], []
@@ -179,8 +226,8 @@ def main(out, out_a, result):
              'board_copper': {'tracks': after['tracks'], 'vias': len(after['vias'])},
              'uuids': uuids(board_file), 'uuids_unmodified_copy': uuids(base_file)}
         b['ok'] = (b['parity'] == 0 and b['courtyards_overlap'] == 0 and not moved and not removed and b['added_equals_plan']
-                   and not place['problems'] and b['uuids']['repeated_values'] == 0 and not undeclared and not fh12_clear
-                   and not unlabelled_copper)
+                   and not place['problems'] and b['uuids']['repeated_values'] == 0 and not undeclared
+                   and not b['drc_new_copper_items_added_part_with_an_fh12_pad'] and not unlabelled_copper)
         boards[key] = b
         if not b['ok']:
             fails.append(f'boards {key}')
@@ -285,12 +332,60 @@ def main(out, out_a, result):
             'same_stop_list': sorted(bl['stop'] or []) == sorted(lc_['stop'] or []),
             'stops_only_on_new_copies': sorted(set(lc_['stop'] or []) - set(bl['stop'] or [])),
             'stops_only_on_unmodified_copies': sorted(set(bl['stop'] or []) - set(lc_['stop'] or [])),
-            'note': 'the same study on the unmodified K and tabbed P copies beside the same SUB schematic; L08 pad '
-                    'failures expected there (the four pads still AGND)'}
+            'note': 'DS-301: the same study on the unmodified K and tabbed P copies with the inputs of the variant before '
+                    'task D (EL joint netlists and link gate, tracked allocation, tracked master)'}
+        bm = load(out / 'base' / 'link-mutations.json')
+        links['control_unmodified_K_and_P']['ok'] = (len(bl['links']) == 62 and all(bl['acceptance'].values())
+                                                     and not bl['stop'] and bm['all_fail'])
+        links['control_unmodified_K_and_P']['mutations'] = {'cases': bm['cases'], 'all_fail': bm['all_fail']}
     links['ok'] = (links['links'] == 62 and all(lc_['acceptance'].values()) and not lc_['stop'] and mut['all_fail']
                    and links['positions'] == 1212)
+    links['amended_rule_DS301'] = 'EL nets through P: on P the FH12 link pad plus exactly the stacker pin of joint-pin-tables.json'
+    links['pass_throughs_el'] = [{k: p.get(k) for k in ('net', 'P_other_pad_list', 'joint_stacker_pin', 'joint_site', 'ok')}
+                                 for p in lc_['pass_throughs'] if p['class'] == 'EL to K through P']
+    links['mutation_rows'] = [{'mutation': m['mutation'], 'fails': m['fails']} for m in mut['rows']]
+    links['spare_stand_in'] = mut.get('spare_stand_in')
     if not links['ok']:
         stops.append('link_recheck on the new K and P copies does not pass 62 of 62 on every row')
+    control_ok = links.get('control_unmodified_K_and_P', {}).get('ok', False)
+    if not control_ok:
+        stops.append('link_recheck on the unmodified control copies does not pass 62 of 62 on every row')
+    # DS-301 (3): L08 after a zone refill on a scratch copy of the new P
+    rf, p0 = load(out / 'drc-refill-P.json'), load(out / 'drc-P.json')
+    l08_re = re.compile(r'Pad (26|27|29|30) \[[^]]*\] of J704001\b')
+    surv = [[i['description'] for i in v['items']] for v in rf['violations']
+            if v['type'] == 'clearance' and any(l08_re.match(i['description']) for i in v['items'])]
+    before_l08 = [[i['description'] for i in v['items']] for v in p0['violations']
+                  if v['type'] == 'clearance' and any(l08_re.match(i['description']) for i in v['items'])]
+    c0, c1 = Counter(x['type'] for x in p0['violations']), Counter(x['type'] for x in rf['violations'])
+    fh_after = [[i['description'] for i in v['items']] for v in rf['violations']
+                if v['type'] == 'clearance' and any(FH12.search(i['description']) and 'pad' in i['description'].lower() for i in v['items'])]
+    fh_kinds = Counter('zone' if any(i.startswith('Zone') for i in it) else 'track' if any(i.startswith('Track') for i in it)
+                       else 'via' if any(i.startswith('Via') for i in it) else 'other' for it in fh_after)
+    refill = {'board': '.circuit-cache/subs3refill-osc-control (scratch copy of the new P, every zone refilled)',
+              'L08_clearance_items_before_refill': before_l08, 'L08_clearance_items_after_refill': surv,
+              'zone_dependent_count_changes': {t: [c0[t], c1[t]] for t in sorted(set(c0) | set(c1)) if c0[t] != c1[t]},
+              'unconnected': [len(p0['unconnected_items']), len(rf['unconnected_items'])],
+              'parity_after_refill': len(rf['schematic_parity']),
+              'cap_note': 'KiCad lists at most 499 items of one type (clearance before refill at the cap)',
+              'clearance_items_with_an_fh12_pad_after_refill': len(fh_after),
+              'their_other_item': dict(fh_kinds),
+              'their_other_item_all_old_copper': all(k in ('track', 'via') for k in fh_kinds)}
+    if surv:
+        stops.append(f'L08 clearance item survives the zone refill: {surv[0]}')
+    # DS-301 (4): undeclared parts
+    und = load(out / 'undeclared.json')
+    ev = load(HERE / 'result-undeclared.json')
+    undeclared_row = {'specification_level_ok': und['specification_level']['ok'],
+                      'netlist_level_ok': und['netlist_level']['ok'],
+                      'netlist_level_differences': und['netlist_level']['parts_differing'],
+                      'stop_evidence': {k: ev.get(k) for k in ('stop', 'U1412_unit_list', 'evidence')}}
+    if not und['netlist_level']['ok']:
+        stops.append('DS-301 (4) STOP: an undeclared part attribute changes in the board netlist and cannot be removed '
+                     'from the transform (U1412 Role/LogicalCellKey: KiCad picks the fields of one unit per package; '
+                     'see result-undeclared.json)')
+    # DS-301 (5): SUB nets over 25 mm pad to pad, and the comparator network against PULSE_CMP and the PUL_SCALE input
+    sub_tables = sub_net_tables(plan, after_k, nodes)
     fixed_ok = (out / 'fixed-inputs.sha256').read_text() == (out / 'fixed-inputs-after.sha256').read_text()
     guard_ok = Path(f'{out}-guard-before.sha256').read_text() == Path(f'{out}-guard-after.sha256').read_text()
     lock_line = next(ln for ln in (out / 'fixed-inputs.sha256').read_text().splitlines() if 'placements.lock.json' in ln)
@@ -309,24 +404,30 @@ def main(out, out_a, result):
         'boards_every_compromise_listed_with_distance': all('distance_to_pulse_cmp_mm' in p for p in parts),
         'added_parts_clear_of_zones_slots_cut_out_keep_outs_holes': not any(
             p['link_or_cut_out_regions_hit'] or p['over_a_hole_or_keep_out'] or not p['inside_outline'] for p in parts),
-        'drc_no_new_copper_item_with_an_fh12_pad': all(not boards[k]['drc_new_copper_items_with_an_fh12_pad'] for k in boards),
+        'drc_no_new_copper_item_with_an_fh12_pad': all(not boards[k]['drc_new_copper_items_added_part_with_an_fh12_pad']
+                                                       for k in boards) and not surv,
+        'L08_after_refill_no_clearance_item_on_the_four_pads': not surv,
         'drc_every_new_copper_item_against_void_copper_or_listed': all(
             boards[k]['drc_new_copper_items_not_against_void_copper_count'] == 0 for k in boards),
         'renetted_pads_declared_or_L08': all(not boards[k]['pads_renetted_undeclared'] for k in boards) and declared is not None,
         'toggles_at_lock_rotation_0_inside_tabs': all(t['at_lock_xy'] and t['rotation'] == 0 and t['courtyard_inside_tab']
                                                      for t in toggles),
         'links_after_placement_62_of_62': links['ok'],
+        'links_control_unmodified_62_of_62': control_ok,
+        'undeclared_parts_unchanged': und['specification_level']['ok'] and und['netlist_level']['ok'],
         'lock_and_fixed_inputs_byte_equal': fixed_ok and guard_ok,
         'reproducibility_DS287': rp['ok'],
     }
-    res = {'test': 'SUB toggle source, brief D stage 3 (Revision 5, DS-300)',
+    res = {'test': 'SUB toggle source, brief D stage 3 (Revision 6, DS-301)',
            'status': 'STOP' if stops else ('PASS' if all(acceptance.values()) and not fails else 'FAIL'),
            'stop': stops or None, 'failed_rows': sorted(k for k, v in acceptance.items() if not v) + fails,
            'acceptance': acceptance, 'boards': boards, 'K_added_parts': parts, 'M1': m1, 'M1_missed': m1_missed,
            'compromises': compromises, 'compromise_count': len(compromises), 'toggles': toggles, 'links_after_placement': links,
            'plan_rules': plan['rules'], 'declared_pins_error': declared_err,
            'lock_sha256_line': lock_line, 'fixed_inputs_equal': fixed_ok, 'earlier_trees_unchanged': guard_ok,
-           'reproducibility': rp,
+           'reproducibility': rp, 'L08_after_refill': refill, 'undeclared_parts': undeclared_row,
+           'sub_nets_over_25mm': sub_tables['nets_over_25mm'], 'sub_nets_all': sub_tables['nets'],
+           'comparator_network_positions': sub_tables['positions'],
            'note': 'unvalidated drafts; courtyard level; no routing on K or P; physical fit NOT RUN; limits ASSUMED; '
                    'nothing adopted; #318 HOLD'}
     Path(result).write_text(json.dumps(res, indent=1) + '\n')

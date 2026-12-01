@@ -9,7 +9,8 @@ Board frame = panel frame + (100, 50) mm.
 
 Usage: place_sub.py BOARD_IN BOARD_OUT BOARD_KEY VARIANT_NETLIST PLAN.json OUT.json
        place_sub.py --read BOARD OUT.json      (geometry for the planner and the checks)
-       place_sub.py --probe OUT.json           (library footprints at the origin, both faces, four rotations)"""
+       place_sub.py --probe OUT.json           (library footprints at the origin, both faces, four rotations)
+       place_sub.py --refill BOARD_IN BOARD_OUT (DS-301 (3): every zone refilled, on a scratch copy)"""
 import json
 import os
 import sys
@@ -189,8 +190,18 @@ def main(board_in, board_out, key, net_path, plan_path, out):
     print(f'{key}: placed {len(placed)}, pads re-netted {len(changed)}, fields synced {len(fields_synced)}, problems {len(problems)}')
 
 
+def refill(board_in, board_out):
+    board = pcbnew.LoadBoard(board_in)
+    zones = board.Zones()
+    pcbnew.ZONE_FILLER(board).Fill(zones)
+    pcbnew.SaveBoard(board_out, board)
+    print(f'{board_in}: {len(zones)} zones refilled')
+
+
 if __name__ == '__main__':
-    if sys.argv[1] == '--read':
+    if sys.argv[1] == '--refill':
+        refill(*sys.argv[2:4])
+    elif sys.argv[1] == '--read':
         read(*sys.argv[2:4])
     elif sys.argv[1] == '--probe':
         probe(sys.argv[2])

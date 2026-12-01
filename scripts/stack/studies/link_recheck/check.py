@@ -7,6 +7,9 @@ FH12 footprints in place of the site boxes:
 - the cable entry of each connector comes from its pads (mounting pads lie toward the entry, contacts toward the
   leads), not from the link direction;
 - a link's own two FH12 footprints are not its obstacles; every other FH12 footprint is.
+DS-301 amendment: each EL net through P has, on P, its FH12 link pad plus exactly the one TW stacker pin that
+el_joint_parts/joint-pin-tables.json gives for its site and net (zero, two or the wrong pin fails); the JL-to-P nets
+through K keep "connector pads only"; two mutations cover the amended term.
 Pads and nets (stage 2) are own code: no import of pin_order.py, variant.py or the stage 3 board-level check.
 Host python with shapely (the study virtual environment), repository root. Read only.
 
@@ -41,6 +44,7 @@ NETLISTS = '.circuit-cache/fh12-variant/run/netlists'
 MASTER = '.circuit-cache/partition/master.net'
 ALLOC = 'scripts/stack/studies/link_net_alloc/link-net-allocation-candidate.json'
 STACK = 'design/stack/geometry/stack-candidate.json'
+JOINT_PINS = 'scripts/stack/studies/el_joint_parts/joint-pin-tables.json'
 LOCK = 'design/grid/placements.lock.json'
 DURABLE = '/mnt/project-files/osc-fh12-variant/stage3/boards.sha256'
 BOX_TOL = 0.05        # brief: footprint against its site box, 0.05 mm and 0 degrees
@@ -166,7 +170,7 @@ def board_path(key):
 
 
 def input_hashes():
-    files = [GATE, RUN2E, DS269, VGATE, MASTER, ALLOC, STACK, LOCK] + CHECK_FILES + \
+    files = [GATE, RUN2E, DS269, VGATE, MASTER, ALLOC, STACK, LOCK, JOINT_PINS] + CHECK_FILES + \
         [f'{NETLISTS}/{KEYS[k]}.net' for k in KEYS]
     return {f: sha(f) for f in files}
 
@@ -483,17 +487,27 @@ def run(data):
             and ex['JL']['other_pad_nets'].get(tok, 0) > 0 and ex['P']['other_pad_nets'].get(tok, 0) > 0
         pts.append({'class': 'JL to P through K', 'net': pr['net'], 'segments': segs, 'K_connector_pads': on_k,
                     'K_other_pads': ex['K']['other_pad_nets'].get(tok, 0), 'ok': ok})
+    # DS-301: the EL-to-P joint has real parts on P (the TW stackers J6i02 of site EL-P-Ei): on P, an EL net through P
+    # sits on its FH12 link pad and on exactly the one stacker pin that joint-pin-tables.json gives for the site and net
+    joint = load(JOINT_PINS)
+    stacker_pin = {r['net']: (f"J6{int(site[-1]):02d}02", str(r['stacker_pin']), site)
+                   for site, t in joint.items() for r in t['rows'] if r['net'].startswith('/E')}
     for e in alloc['el_pass_through_via_P']:
         tok = lc.net_token(e['net'])
         lk = vgate[e['link']]
         segs = {'P front': ex['P']['fh12'][lk['front_ref']]['pads'][str(e['pos'])][2],
                 'K end': ex['K']['fh12'][lk['K_ref']]['pads'][str(lk['circuits'] + 1 - e['pos'])][2]}
         on_p = sum(1 for x in ex['P']['fh12'].values() for q in x['pads'].values() if q[2] == tok)
-        ok = all(s == tok for s in segs.values()) and ex['P']['other_pad_nets'].get(tok, 0) == 0 and on_p == 1 \
+        want = stacker_pin.get(e['net'])
+        p_other = sorted(ex['P'].get('other_pads', {}).get(tok, []))
+        want_pads = [f'{want[0]}.{want[1]}'] if want else None
+        ok = all(s == tok for s in segs.values()) and on_p == 1 and want_pads is not None and p_other == want_pads \
+            and ex['P']['other_pad_nets'].get(tok, 0) == 1 \
             and ex['EL']['other_pad_nets'].get(tok, 0) > 0 and ex['K']['other_pad_nets'].get(tok, 0) > 0
         pts.append({'class': 'EL to K through P', 'net': e['net'], 'segments': segs, 'P_connector_pads': on_p,
-                    'P_other_pads': ex['P']['other_pad_nets'].get(tok, 0),
-                    'joint': 'EL-to-P segment through the joint placeholders, which have no footprint (stage 2 verifier)',
+                    'P_other_pads': ex['P']['other_pad_nets'].get(tok, 0), 'P_other_pad_list': p_other,
+                    'joint_stacker_pin': want_pads, 'joint_site': want[2] if want else None,
+                    'joint': 'DS-301: on P the FH12 link pad plus exactly the stacker pin of joint-pin-tables.json',
                     'ok': ok})
     for p in pts:
         if not p['ok']:
@@ -673,6 +687,22 @@ def mutations(data):
     jl = vgate[pr['JL_link']]
     d['extract']['K']['fh12'][jl['K_ref']]['pads'][str(jl['circuits'] + 1 - pr['JL_position'])][2] = 'AGND'
     verdict(f'pass-through {pr["net"]}: K end of {pr["JL_link"]} set to AGND', d)
+    # DS-301: the stacker pin of one EL net through P moved to a neighbouring pin; a second P pad on one of those nets
+    joint = load(JOINT_PINS)
+    e0 = alloc['el_pass_through_via_P'][0]
+    tok0 = lc.net_token(e0['net'])
+    row0 = next((site, r) for site, t in joint.items() for r in t['rows'] if r['net'] == e0['net'])
+    ref0, pin0 = f"J6{int(row0[0][-1]):02d}02", str(row0[1]['stacker_pin'])
+    d = copy.deepcopy(data)
+    op = d['extract']['P'].setdefault('other_pads', {})
+    nb = str(int(pin0) + 1 if int(pin0) < 8 else int(pin0) - 1)
+    op[tok0] = sorted(x if x != f'{ref0}.{pin0}' else f'{ref0}.{nb}' for x in op.get(tok0, []))
+    verdict(f'pass-through {e0["net"]}: stacker pin {ref0}.{pin0} moved to the neighbouring pin {ref0}.{nb}', d)
+    d = copy.deepcopy(data)
+    op = d['extract']['P'].setdefault('other_pads', {})
+    op[tok0] = sorted(op.get(tok0, []) + ['R9999.1'])
+    d['extract']['P']['other_pad_nets'][tok0] = d['extract']['P']['other_pad_nets'].get(tok0, 0) + 1
+    verdict(f'pass-through {e0["net"]}: a second P pad (R9999.1) on the net', d)
     # DS-290: one mutation per term
     def shift(d, board, ref, dx, dy):
         for o in d['obstacles'][(board, 'B.Cu')]:

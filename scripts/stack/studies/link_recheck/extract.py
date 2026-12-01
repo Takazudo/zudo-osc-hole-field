@@ -2,7 +2,7 @@
 Runs in the pinned KiCad oracle (scripts/kicad/run.sh python3), repository root. Read only.
 Per FH12 footprint (references J7nnnnn): layer, position, orientation, courtyard bounding box (it includes the
 courtyard line width), and every pad with its number, position and net. For every net, the number of pads of other
-footprints that carry it (the pass-through check). Board frame; the check subtracts (100, 50) mm for the panel frame.
+footprints that carry it (the pass-through check), and (DS-301) those pads by reference and number. Board frame; the check subtracts (100, 50) mm for the panel frame.
 Usage: extract.py BOARD OUT.json"""
 import json
 import os
@@ -17,7 +17,7 @@ MM = 1e6
 
 def main(board_path, out):
     board = pcbnew.LoadBoard(board_path)
-    rows, other = {}, {}
+    rows, other, other_pads = {}, {}, {}
     for fp in board.GetFootprints():
         ref = fp.GetReference()
         if not re.fullmatch(r'J7\d{5}', ref):
@@ -25,6 +25,7 @@ def main(board_path, out):
                 n = q.GetNetname()
                 if n:
                     other[n] = other.get(n, 0) + 1
+                    other_pads.setdefault(n, []).append(f'{ref}.{q.GetNumber()}')
             continue
         layer = fp.GetLayerName()
         cy = fp.GetCourtyard(pcbnew.B_CrtYd if layer == 'B.Cu' else pcbnew.F_CrtYd).BBox()
@@ -36,7 +37,8 @@ def main(board_path, out):
                                round(cy.GetRight() / MM, 6), round(cy.GetBottom() / MM, 6)],
             'pads': {q.GetNumber(): [round(q.GetPosition().x / MM, 6), round(q.GetPosition().y / MM, 6), q.GetNetname()]
                      for q in fp.Pads()}}
-    Path(out).write_text(json.dumps({'fh12': rows, 'other_pad_nets': other}, indent=0, sort_keys=True) + '\n')
+    Path(out).write_text(json.dumps({'fh12': rows, 'other_pad_nets': other,
+                                    'other_pads': {k: sorted(v) for k, v in other_pads.items()}}, indent=0, sort_keys=True) + '\n')
     print(f'{board_path}: {len(rows)} FH12 parts')
 
 
