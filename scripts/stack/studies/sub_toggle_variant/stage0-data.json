@@ -1,0 +1,670 @@
+{
+ "status": "SUB toggle source brief Revision 2, stage 0, read only; unvalidated drafts; nothing adopted; #318 HOLD",
+ "inputs_sha256": {
+  "design/stack/sub-toggle/spec.json": "47aa4d0ba2f32f73f4c84b4569f42c865dc7a215134ac6cd49421b88bd0938f8",
+  "design/stack/geometry/stack-candidate.json": "22e817eae2af189119ff0a751a8f08099edd735b690954f7c3fbe6e66ff4004d",
+  "design/grid/placements.lock.json": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+  "scripts/stack/studies/link_net_alloc/link-net-allocation-candidate.json": "8c1bee03e6ac22940791830f316821c1a6916f6b09bec6ee3ae263f1c8907afb",
+  ".claude/skills/component-spec-audit/references/inventory.json": "1a019ac20af8458e716d00f220628b3e5141d61cc23c5c79014fa4483fcae21a",
+  "design/reports/board-net-tokens.json": "7ef8a93c0ced61f602448f53e1276d7164d6e5567096bc806685fcd3ea880c1c",
+  "design/spec/modules/oscillator.py": "18393b0a9f580a91d7394a69a90cf89e2853f882fc55f37eeaa97f306c7c4377",
+  "design/spec/instrument.py": "a499b1822f31ac1fd343d5e94e976e64f0a22e3d4bd44d82488b5316d221894f",
+  "design/spec/modules/io_partition.py": "a4d0190b3391446b563e38cd4ec6d9cecfdfd227f38c2ed1d845f308fcbb02c0"
+ },
+ "item3": {
+  "parts": [
+   {
+    "board": "K",
+    "key": "U_SUB_FF",
+    "line": "line-flipflop",
+    "mpn": "SN74HC74DR",
+    "value": null,
+    "inventory_line": true,
+    "line_mpn": "SN74HC74DR",
+    "exact_line": true,
+    "series_line_unresolved": false,
+    "owner_skill": "component-ti-sn74hc74dr",
+    "identity_state": "VERIFIED",
+    "source_state": "AVAILABLE",
+    "symbol": true,
+    "footprint": "SOIC-14_3.9x8.7mm_P1.27mm",
+    "footprint_in_library": true
+   },
+   {
+    "board": "K",
+    "key": "U_SUB_NAND",
+    "line": "line-nand",
+    "mpn": "SN74HC00DR",
+    "value": null,
+    "inventory_line": true,
+    "line_mpn": "SN74HC00DR",
+    "exact_line": true,
+    "series_line_unresolved": false,
+    "owner_skill": "component-ti-sn74hc00dr",
+    "identity_state": "VERIFIED",
+    "source_state": "AVAILABLE",
+    "symbol": true,
+    "footprint": "SOIC-14_3.9x8.7mm_P1.27mm",
+    "footprint_in_library": true
+   },
+   {
+    "board": "K",
+    "key": "U_SUB_SCHMITT1 (packing overflow)",
+    "line": "line-schmitt",
+    "mpn": "SN74HC14DR",
+    "value": null,
+    "inventory_line": true,
+    "line_mpn": "SN74HC14DR",
+    "exact_line": true,
+    "series_line_unresolved": false,
+    "owner_skill": "component-ti-sn74hc14dr",
+    "identity_state": "VERIFIED",
+    "source_state": "AVAILABLE",
+    "symbol": true,
+    "footprint": "SOIC-14_3.9x8.7mm_P1.27mm",
+    "footprint_in_library": true
+   },
+   {
+    "board": "K",
+    "key": "R_SUB_A_PULL",
+    "line": "line-contact-pullup-r",
+    "mpn": "RC0603FR-0710KL",
+    "value": "10 k\u03a9",
+    "inventory_line": true,
+    "line_mpn": "RC0603FR-0710KL",
+    "exact_line": true,
+    "series_line_unresolved": false,
+    "owner_skill": "component-yageo-rc0603fr-0710kl",
+    "identity_state": "VERIFIED",
+    "source_state": "AVAILABLE",
+    "symbol": true,
+    "footprint": "R0603",
+    "footprint_in_library": true
+   },
+   {
+    "board": "K",
+    "key": "R_SUB_A_SER",
+    "line": "line-contact-debounce-r",
+    "mpn": "RC0603FR-071KL",
+    "value": "1 k\u03a9",
+    "inventory_line": true,
+    "line_mpn": "RC0603FR-071KL",
+    "exact_line": true,
+    "series_line_unresolved": false,
+    "owner_skill": "component-yageo-rc0603fr-071kl",
+    "identity_state": "VERIFIED",
+    "source_state": "AVAILABLE",
+    "symbol": true,
+    "footprint": "R0603",
+    "footprint_in_library": true
+   },
+   {
+    "board": "K",
+    "key": "C_SUB_A_DB",
+    "line": "line-c-bypass",
+    "mpn": "GRM188R71H104KA93D",
+    "value": "100 nF",
+    "inventory_line": true,
+    "line_mpn": "GRM188R71H104KA93D",
+    "exact_line": true,
+    "series_line_unresolved": false,
+    "owner_skill": "component-passives-family",
+    "identity_state": "VERIFIED",
+    "source_state": "SOURCE UNAVAILABLE",
+    "symbol": true,
+    "footprint": "C0603",
+    "footprint_in_library": true
+   },
+   {
+    "board": "K",
+    "key": "R_SUB_B_PULL",
+    "line": "line-contact-pullup-r",
+    "mpn": "RC0603FR-0710KL",
+    "value": "10 k\u03a9",
+    "inventory_line": true,
+    "line_mpn": "RC0603FR-0710KL",
+    "exact_line": true,
+    "series_line_unresolved": false,
+    "owner_skill": "component-yageo-rc0603fr-0710kl",
+    "identity_state": "VERIFIED",
+    "source_state": "AVAILABLE",
+    "symbol": true,
+    "footprint": "R0603",
+    "footprint_in_library": true
+   },
+   {
+    "board": "K",
+    "key": "R_SUB_B_SER",
+    "line": "line-contact-debounce-r",
+    "mpn": "RC0603FR-071KL",
+    "value": "1 k\u03a9",
+    "inventory_line": true,
+    "line_mpn": "RC0603FR-071KL",
+    "exact_line": true,
+    "series_line_unresolved": false,
+    "owner_skill": "component-yageo-rc0603fr-071kl",
+    "identity_state": "VERIFIED",
+    "source_state": "AVAILABLE",
+    "symbol": true,
+    "footprint": "R0603",
+    "footprint_in_library": true
+   },
+   {
+    "board": "K",
+    "key": "C_SUB_B_DB",
+    "line": "line-c-bypass",
+    "mpn": "GRM188R71H104KA93D",
+    "value": "100 nF",
+    "inventory_line": true,
+    "line_mpn": "GRM188R71H104KA93D",
+    "exact_line": true,
+    "series_line_unresolved": false,
+    "owner_skill": "component-passives-family",
+    "identity_state": "VERIFIED",
+    "source_state": "SOURCE UNAVAILABLE",
+    "symbol": true,
+    "footprint": "C0603",
+    "footprint_in_library": true
+   },
+   {
+    "board": "K",
+    "key": "R_SAW_PULL",
+    "line": "line-r-precision",
+    "mpn": "UNRESOLVED (series representative, value not exact)",
+    "value": "4.7 k\u03a9",
+    "inventory_line": true,
+    "line_mpn": "RT0603BRD07100KL",
+    "exact_line": false,
+    "series_line_unresolved": true,
+    "owner_skill": "component-passives-family",
+    "identity_state": "VERIFIED",
+    "source_state": "AVAILABLE",
+    "symbol": null,
+    "footprint": "R0603",
+    "footprint_in_library": true
+   },
+   {
+    "board": "K",
+    "key": "R_SUB_TH_TOP",
+    "line": "line-r-precision",
+    "mpn": "RT0603BRD07100KL",
+    "value": "100 k\u03a9",
+    "inventory_line": true,
+    "line_mpn": "RT0603BRD07100KL",
+    "exact_line": true,
+    "series_line_unresolved": false,
+    "owner_skill": "component-passives-family",
+    "identity_state": "VERIFIED",
+    "source_state": "AVAILABLE",
+    "symbol": true,
+    "footprint": "R0603",
+    "footprint_in_library": true
+   },
+   {
+    "board": "K",
+    "key": "R_SUB_TH_BOT",
+    "line": "line-r-precision",
+    "mpn": "RT0603BRD07100KL",
+    "value": "100 k\u03a9",
+    "inventory_line": true,
+    "line_mpn": "RT0603BRD07100KL",
+    "exact_line": true,
+    "series_line_unresolved": false,
+    "owner_skill": "component-passives-family",
+    "identity_state": "VERIFIED",
+    "source_state": "AVAILABLE",
+    "symbol": true,
+    "footprint": "R0603",
+    "footprint_in_library": true
+   },
+   {
+    "board": "K",
+    "key": "R_SUB_TH_HYS",
+    "line": "line-r-precision",
+    "mpn": "UNRESOLVED (series representative, value not exact)",
+    "value": "1 M\u03a9",
+    "inventory_line": true,
+    "line_mpn": "RT0603BRD07100KL",
+    "exact_line": false,
+    "series_line_unresolved": true,
+    "owner_skill": "component-passives-family",
+    "identity_state": "VERIFIED",
+    "source_state": "AVAILABLE",
+    "symbol": null,
+    "footprint": "R0603",
+    "footprint_in_library": true
+   },
+   {
+    "board": "K",
+    "key": "R_SUB_ISO",
+    "line": "line-r-precision",
+    "mpn": "UNRESOLVED (series representative, value not exact)",
+    "value": "4.7 k\u03a9",
+    "inventory_line": true,
+    "line_mpn": "RT0603BRD07100KL",
+    "exact_line": false,
+    "series_line_unresolved": true,
+    "owner_skill": "component-passives-family",
+    "identity_state": "VERIFIED",
+    "source_state": "AVAILABLE",
+    "symbol": null,
+    "footprint": "R0603",
+    "footprint_in_library": true
+   },
+   {
+    "board": "K",
+    "key": "C_DEC_SUB_FF",
+    "line": "line-c-bypass",
+    "mpn": "GRM188R71H104KA93D",
+    "value": "100 nF",
+    "inventory_line": true,
+    "line_mpn": "GRM188R71H104KA93D",
+    "exact_line": true,
+    "series_line_unresolved": false,
+    "owner_skill": "component-passives-family",
+    "identity_state": "VERIFIED",
+    "source_state": "SOURCE UNAVAILABLE",
+    "symbol": true,
+    "footprint": "C0603",
+    "footprint_in_library": true
+   },
+   {
+    "board": "K",
+    "key": "C_DEC_SUB_NAND",
+    "line": "line-c-bypass",
+    "mpn": "GRM188R71H104KA93D",
+    "value": "100 nF",
+    "inventory_line": true,
+    "line_mpn": "GRM188R71H104KA93D",
+    "exact_line": true,
+    "series_line_unresolved": false,
+    "owner_skill": "component-passives-family",
+    "identity_state": "VERIFIED",
+    "source_state": "SOURCE UNAVAILABLE",
+    "symbol": true,
+    "footprint": "C0603",
+    "footprint_in_library": true
+   },
+   {
+    "board": "K",
+    "key": "C_DEC_SUB_SCHMITT",
+    "line": "line-c-bypass",
+    "mpn": "GRM188R71H104KA93D",
+    "value": "100 nF",
+    "inventory_line": true,
+    "line_mpn": "GRM188R71H104KA93D",
+    "exact_line": true,
+    "series_line_unresolved": false,
+    "owner_skill": "component-passives-family",
+    "identity_state": "VERIFIED",
+    "source_state": "SOURCE UNAVAILABLE",
+    "symbol": true,
+    "footprint": "C0603",
+    "footprint_in_library": true
+   },
+   {
+    "board": "P",
+    "key": "SUB_TOGGLE",
+    "line": "line-2ms3",
+    "mpn": "2MS3T1B1M2QES",
+    "value": null,
+    "inventory_line": true,
+    "line_mpn": "2MS3T1B1M2QES",
+    "exact_line": true,
+    "series_line_unresolved": false,
+    "owner_skill": "component-dailywell-2ms3t1b1m2qes",
+    "identity_state": "UNRESOLVED",
+    "source_state": "SOURCE UNAVAILABLE",
+    "symbol": true,
+    "footprint": "Toggle_Dailywell_2MS_T1B1M2",
+    "footprint_in_library": true
+   }
+  ],
+  "per_oscillator": {
+   "K": 17,
+   "P": 1
+  },
+  "area_K_record": {
+   "parts": 17,
+   "by_footprint": {
+    "SOIC-14_3.9x8.7mm_P1.27mm": 3,
+    "R0603": 9,
+    "C0603": 5
+   },
+   "courtyard_mm2": 299.0004
+  }
+ },
+ "item4": {
+  "link": "P-K-P-L08",
+  "circuits": 40,
+  "positions_24_to_32": [
+   {
+    "pos": 24,
+    "kind": "signal",
+    "net": "/O5/SYNC_GATE",
+    "class": "LOGIC",
+    "site": "K-P-115"
+   },
+   {
+    "pos": 25,
+    "kind": "ground"
+   },
+   {
+    "pos": 26,
+    "kind": "spare",
+    "label": "spare: O2:SUB_SEL_A",
+    "reason": "planning placeholder (DS-248 d)"
+   },
+   {
+    "pos": 27,
+    "kind": "spare",
+    "label": "spare: O2:SUB_SEL_B",
+    "reason": "planning placeholder (DS-248 d)"
+   },
+   {
+    "pos": 28,
+    "kind": "ground"
+   },
+   {
+    "pos": 29,
+    "kind": "spare",
+    "label": "spare: O4:SUB_SEL_A",
+    "reason": "planning placeholder (DS-248 d)"
+   },
+   {
+    "pos": 30,
+    "kind": "spare",
+    "label": "spare: O4:SUB_SEL_B",
+    "reason": "planning placeholder (DS-248 d)"
+   },
+   {
+    "pos": 31,
+    "kind": "ground"
+   },
+   {
+    "pos": 32,
+    "kind": "signal",
+    "net": "/O5/PWM_REMOTE",
+    "class": "ANALOGUE",
+    "site": "K-P-114"
+   }
+  ],
+  "ds77": [
+   {
+    "run": [
+     26,
+     27
+    ],
+    "ground_before": true,
+    "ground_after": true,
+    "includes_end_position": false
+   },
+   {
+    "run": [
+     29,
+     30
+    ],
+    "ground_before": true,
+    "ground_after": true,
+    "includes_end_position": false
+   }
+  ],
+  "ds77_holds_on_paper": true
+ },
+ "item5": [
+  {
+   "ref": "SW201",
+   "lock_row": {
+    "uid": "C:O2.OCT",
+    "slug": "C_O2_OCT",
+    "ref": "SW201",
+    "kind": "octave",
+    "block": "O2",
+    "family": "OSC",
+    "key": "OCT",
+    "label": "OCT",
+    "field": "controls",
+    "col": 1,
+    "row": 0,
+    "x_mm": 31.5,
+    "y_mm": 185.0,
+    "rot_deg": 180,
+    "domain": "O",
+    "domain_status": "PROPOSAL",
+    "accent": true,
+    "hole_d_mm": 7.0,
+    "hole_status": "PROPOSAL",
+    "component": "alps-srbv160803",
+    "assembly_pcb_z_mm": -29,
+    "assembly_group": "rear"
+   },
+   "toggle_courtyard_rot0": [
+    27.18,
+    181.75,
+    35.82,
+    188.25
+   ],
+   "tab": "TAB-CONTROL-O2",
+   "tab_rect": [
+    24.55,
+    176.98,
+    38.45,
+    194.0
+   ],
+   "courtyard_inside_tab": true,
+   "courtyard_margin_to_tab_edges_mm": [
+    2.63,
+    4.77,
+    2.63,
+    5.75
+   ],
+   "point_inside_P_candidate_outline": false,
+   "point_to_P_candidate_outline_mm": 9.0,
+   "courtyard_gap_to_selector_courtyards_mm": {
+    "SW101": 3.085,
+    "SW301": 3.085,
+    "SW501": 37.085
+   },
+   "point_to_selector_courtyards_mm": {
+    "SW101": 7.405,
+    "SW301": 7.405,
+    "SW501": 41.405
+   },
+   "P_parts_within_10_mm_of_point": []
+  },
+  {
+   "ref": "SW401",
+   "lock_row": {
+    "uid": "C:O4.OCT",
+    "slug": "C_O4_OCT",
+    "ref": "SW401",
+    "kind": "octave",
+    "block": "O4",
+    "family": "OSC",
+    "key": "OCT",
+    "label": "OCT",
+    "field": "controls",
+    "col": 3,
+    "row": 0,
+    "x_mm": 65.5,
+    "y_mm": 185.0,
+    "rot_deg": 180,
+    "domain": "O",
+    "domain_status": "PROPOSAL",
+    "accent": true,
+    "hole_d_mm": 7.0,
+    "hole_status": "PROPOSAL",
+    "component": "alps-srbv160803",
+    "assembly_pcb_z_mm": -29,
+    "assembly_group": "rear"
+   },
+   "toggle_courtyard_rot0": [
+    61.18,
+    181.75,
+    69.82,
+    188.25
+   ],
+   "tab": "TAB-CONTROL-O4",
+   "tab_rect": [
+    58.55,
+    176.43,
+    72.45,
+    194.0
+   ],
+   "courtyard_inside_tab": true,
+   "courtyard_margin_to_tab_edges_mm": [
+    2.63,
+    5.32,
+    2.63,
+    5.75
+   ],
+   "point_inside_P_candidate_outline": false,
+   "point_to_P_candidate_outline_mm": 9.0,
+   "courtyard_gap_to_selector_courtyards_mm": {
+    "SW101": 37.085,
+    "SW301": 3.085,
+    "SW501": 3.085
+   },
+   "point_to_selector_courtyards_mm": {
+    "SW101": 41.405,
+    "SW301": 7.405,
+    "SW501": 7.405
+   },
+   "P_parts_within_10_mm_of_point": []
+  }
+ ],
+ "item6": {
+  "O2": {
+   "PULSE_CMP": "U1208",
+   "face": "B.Cu",
+   "centre_lock_frame": [
+    116.5,
+    167.51
+   ],
+   "core_parts_on_K": 167,
+   "same_face": {
+    "free_within_25mm_mm2": 1344.2,
+    "disk_on_K_mm2": 1963.4,
+    "core_parts": 103,
+    "core_courtyard_mm2": 1230.9,
+    "core_hull_bbox": [
+     61.35,
+     164.66,
+     126.37,
+     235.62
+    ],
+    "core_hull_mm2": 3245.1,
+    "free_in_core_hull_mm2": 2791.6
+   },
+   "opposite_face": {
+    "free_within_25mm_mm2": 1354.7,
+    "disk_on_K_mm2": 1963.4,
+    "core_parts": 64,
+    "core_courtyard_mm2": 642.2,
+    "core_hull_bbox": [
+     90.35,
+     165.66,
+     122.65,
+     212.23
+    ],
+    "core_hull_mm2": 1123.4,
+    "free_in_core_hull_mm2": 798.9
+   },
+   "svg": "O2-k-room.svg"
+  },
+  "O4": {
+   "PULSE_CMP": "U1408",
+   "face": "B.Cu",
+   "centre_lock_frame": [
+    30.1,
+    193.81
+   ],
+   "core_parts_on_K": 170,
+   "same_face": {
+    "free_within_25mm_mm2": 1028.2,
+    "disk_on_K_mm2": 1963.4,
+    "core_parts": 130,
+    "core_courtyard_mm2": 1430.3,
+    "core_hull_bbox": [
+     6.36,
+     164.66,
+     72.62,
+     231.76
+    ],
+    "core_hull_mm2": 3927.1,
+    "free_in_core_hull_mm2": 2817.3
+   },
+   "opposite_face": {
+    "free_within_25mm_mm2": 962.9,
+    "disk_on_K_mm2": 1963.4,
+    "core_parts": 40,
+    "core_courtyard_mm2": 529.2,
+    "core_hull_bbox": [
+     7.16,
+     173.56,
+     43.84,
+     259.07
+    ],
+    "core_hull_mm2": 1707.1,
+    "free_in_core_hull_mm2": 1248.7
+   },
+   "svg": "O4-k-room.svg"
+  }
+ },
+ "item7": [
+  {
+   "part": "ALFA RPAR AS3340D",
+   "need": "sawtooth output low and high level, shape and drive at +12 V / -5 V",
+   "used_for": "saw threshold window (needs low < 2.38 V and high > 2.62 V nominal) and LM393 input >= -0.3 V",
+   "state": "open"
+  },
+  {
+   "part": "ALFA RPAR AS3340D",
+   "need": "pulse output polarity relative to the saw reset; PW input span for 0 % and 100 %",
+   "used_for": "comparison claims for the PULSE_LOGIC clock",
+   "state": "open"
+  },
+  {
+   "part": "ALFA RPAR AS3340D",
+   "need": "hard and soft sync reset behaviour",
+   "used_for": "player-facing sync description",
+   "state": "open"
+  },
+  {
+   "part": "Texas Instruments LM393BIDR",
+   "need": "VOL at about 1.1 mA sink; input common-mode range at VCC 12 V; large-signal response time",
+   "used_for": "HC14 VT- margin, SAW_RAW range, edge latency",
+   "state": "open"
+  },
+  {
+   "part": "Texas Instruments SN74HC00DR",
+   "need": "VOH/VOL rows, input transition-time limit, propagation delay",
+   "used_for": "exact PUL level and timing model bracket (1..60 ns assumed)",
+   "state": "open"
+  },
+  {
+   "part": "Texas Instruments SN74HC74DR / SN74HC14DR",
+   "need": "VOH/VOL rows and 5 V threshold rows; unused-input rule",
+   "used_for": "levels; the project convention replaces the missing rule",
+   "state": "open"
+  },
+  {
+   "part": "Dailywell 2MS3T1B1M2QES",
+   "need": "contact map (common pin, lever-to-throw), break-before-make, bounce time, suffix equivalence",
+   "used_for": "pin map, legend order, debounce adequacy",
+   "state": "open"
+  },
+  {
+   "part": "Texas Instruments OPA4196IDR",
+   "need": "input bias current",
+   "used_for": "IN+ error term across 4.7 k\u03a9 (same as today)",
+   "state": "open"
+  },
+  {
+   "part": "1\u00d73 board-to-board pair",
+   "need": "no connector selected (ST-01)",
+   "used_for": "land pattern width against the 0.7 mm window",
+   "state": "open"
+  }
+ ]
+}
