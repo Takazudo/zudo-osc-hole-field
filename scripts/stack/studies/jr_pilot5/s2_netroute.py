@@ -20,7 +20,9 @@ Every clearance adds 0.01 mm: the grid clearance is the routed net's net-class c
 0.01 mm (Default 0.21, Rails and Ground 0.26), and rails and AGND copper on the board is grown 0.05 mm as pilot 2.
 (Fix of 2026-12-01, authorised as a script correctness fix after the class 9 STOP: the first run used 0.21 mm for every
 net, so a new rail track could pass an existing signal track at 0.20 mm against the 0.25 mm Rails clearance.) Causes: budget, no channel, no layer,
-rule (the -12V In3.Cu fill guard), keep-out, safety stop. No decision reads a clock except the safety stop: when
+rule (the -12V In3.Cu fill guard), keep-out, safety stop, exact clearance (JR pilot 5 fix after its 6L class 9 STOP,
+manager ruling: every router path is checked exactly against true pad shapes, tracks and vias at the net-class
+clearance before it is accepted, s2_exactclr.py; a path that fails is not placed and its connection stays open). No decision reads a clock except the safety stop: when
 PRIOR_PROCESS_SEC plus this process's time passes 14,400 s, the connections completed so far are written and the rest
 are open with cause "safety stop"; the completed-connection index is recorded. MAX_INDEX replays to a recorded index.
 Unvalidated draft tooling.
@@ -36,6 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scripts.pcbgen import grid_router as GR  # noqa: E402
 import s3b_route as B  # noqa: E402
 import s2_route as R  # noqa: E402
+import s2_exactclr as EX  # noqa: E402
 import stack as S  # noqa: E402
 
 BUDGET, RETRY_BUDGET = 200_000, 1_000_000
@@ -59,6 +62,7 @@ def main(cls, dump_p, st0_p, prop_p, rec_p, prior, max_index=None):
     max_index = int(max_index) if max_index not in (None, '', 'none') else None
     dump = json.loads(Path(dump_p).read_text())
     clr, clr_table = class_clearance(ROOT / dump['board'])
+    EX.install(GR, EX.net_clearance_nm(Path(ROOT / dump['board']).with_suffix('.kicad_pro')), cls, Path(dump_p).parent / 'padshapes.json')
     st0 = json.loads(Path(st0_p).read_text())
     i7 = st0['item7_critical_nets']
     link = {n['net'] for n in i7['link_nets']['nets']}
@@ -137,7 +141,7 @@ def main(cls, dump_p, st0_p, prop_p, rec_p, prior, max_index=None):
         good = [x for x in res if x['path']]
         if not good or len(good) != len(res):
             reason = diag[-1]['reason'] if diag else 'unknown'
-            cause = B.CAUSE.get(reason, 'no channel')
+            cause = EX.REASON if any(x.get('exact_clearance_rejected') for x in res) else B.CAUSE.get(reason, 'no channel')
             if cause == 'no channel' and all(any(B.GR_inside(k, xy) for k in keep[l] for xy in a_xy[:1]) for l in allowed):
                 cause = 'keep-out'
             out.update({'ok': False, 'cause': cause, 'router_reason': reason, 'expansions': exp})
@@ -227,6 +231,8 @@ def main(cls, dump_p, st0_p, prop_p, rec_p, prior, max_index=None):
            'left_by_class': {k_: {'connections': sum(1 for x in final if x.get('left_by_class') == k_), 'completed': sum(1 for x in final if x.get('left_by_class') == k_ and x['ok'])}
                              for k_ in ('M2', 'distribution', 'link', 'M3')} if cls == 'rest' else None,
            'segments': sum(c['kind'] == 'segment' for c in rows), 'vias': sum(c['kind'] == 'via' for c in rows),
+           'exact_clearance': {'rule': EX.__doc__.split('\n\n', 1)[1].split('Unvalidated')[0].strip(), 'rejected_paths': len(EX.LOG),
+                               'rejections': EX.LOG, 'pads_on_polygon_fallback': EX.FALLBACK},
            'connections_list': final, 'rule': __doc__.split('\n\n', 2)[2].split('Unvalidated')[0].strip()}
     Path(rec_p).write_text(json.dumps(rec, indent=1) + '\n')
     print(json.dumps({k_: rec[k_] for k_ in ('class', 'connections', 'completed', 'open_by_cause', 'retry', 'process_sec', 'safety_stop_index', 'segments', 'vias')}))

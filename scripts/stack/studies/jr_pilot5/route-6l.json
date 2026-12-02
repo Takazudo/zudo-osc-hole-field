@@ -1,0 +1,786 @@
+{
+ "schema_version": 1,
+ "brief": "mc04-jr-pilot5-ground-fanout-brief-20261202.md Revision 1 (DS-315)",
+ "status": "UNVALIDATED DRAFT",
+ "branch": "6l",
+ "route_dir": ".circuit-cache/jr-pilot5-6l",
+ "board_stage2_sha256": "dab78e990dd6db9113fa647fd6753db03a1065e3d7afa29397a2d15856b24ad1",
+ "board_after_5_sha256": "0f0aaf87605d5545b3891722cdab1e2b6654032e72f2e50590d4e14073522caa",
+ "board_after_6_sha256": "d97059ee26c5a203a3cdcca6a891a5d590354cd38d877035594bda591a53522f",
+ "safety_stop_class": null,
+ "process_sec_total": 5573.929,
+ "planes_before_class_1": [
+  {
+   "net": "AGND",
+   "layer": "In1.Cu",
+   "islands": 1,
+   "area_mm2": 18481.591,
+   "largest_mm2": 18481.591
+  },
+  {
+   "net": "-12V",
+   "layer": "In3.Cu",
+   "islands": 1,
+   "area_mm2": 18028.112,
+   "largest_mm2": 18028.112
+  },
+  {
+   "net": "+12V",
+   "layer": "In4.Cu",
+   "islands": 1,
+   "area_mm2": 18028.112,
+   "largest_mm2": 18028.112
+  }
+ ],
+ "classes": [
+  {
+   "label": "1",
+   "class": "escapes",
+   "title": "FH12 escapes",
+   "process_sec": "not recorded by s2_escapes.py (pilot 2 script, unchanged); in the wall time",
+   "segments": 317,
+   "vias": 279,
+   "connections": 280,
+   "completed": 280,
+   "open_by_cause": {},
+   "link_stub_end_vias": 118,
+   "after_class": {
+    "drc": {
+     "rule_errors": 0,
+     "schematic_parity_issues": 0
+    },
+    "earlier_copper": null,
+    "planes": [
+     {
+      "net": "AGND",
+      "layer": "In1.Cu",
+      "islands": 1,
+      "area_mm2": 18371.444,
+      "largest_mm2": 18371.444
+     },
+     {
+      "net": "-12V",
+      "layer": "In3.Cu",
+      "islands": 1,
+      "area_mm2": 17761.487,
+      "largest_mm2": 17761.487
+     },
+     {
+      "net": "+12V",
+      "layer": "In4.Cu",
+      "islands": 1,
+      "area_mm2": 17761.487,
+      "largest_mm2": 17761.487
+     }
+    ]
+   }
+  },
+  {
+   "label": "2",
+   "class": "m1",
+   "title": "Bypass (M1)",
+   "process_sec": 24.623,
+   "segments": 443,
+   "vias": 198,
+   "connections": 194,
+   "completed": 194,
+   "open_by_cause": {
+    "link failed": 0,
+    "via failed": 0
+   },
+   "after_class": {
+    "drc": {
+     "rule_errors": 0,
+     "schematic_parity_issues": 0
+    },
+    "earlier_copper": {
+     "items": 596,
+     "missing": [],
+     "changed": [],
+     "unchanged": true
+    },
+    "planes": [
+     {
+      "net": "AGND",
+      "layer": "In1.Cu",
+      "islands": 1,
+      "area_mm2": 18147.008,
+      "largest_mm2": 18147.008
+     },
+     {
+      "net": "-12V",
+      "layer": "In3.Cu",
+      "islands": 1,
+      "area_mm2": 17649.995,
+      "largest_mm2": 17649.995
+     },
+     {
+      "net": "+12V",
+      "layer": "In4.Cu",
+      "islands": 1,
+      "area_mm2": 17648.366,
+      "largest_mm2": 17648.366
+     }
+    ]
+   }
+  },
+  {
+   "label": "3",
+   "class": "m2",
+   "title": "Inverting nodes (M2)",
+   "process_sec": 210.148,
+   "segments": 1062,
+   "vias": 155,
+   "connections": 56,
+   "completed": 53,
+   "unit": "inverting nodes",
+   "rung_counts": {
+    "0": 0,
+    "1": 67,
+    "2": 11,
+    "3": 78,
+    "4": 0
+   },
+   "open_by_cause": {
+    "node left for class 9": 3
+   },
+   "after_class": {
+    "drc": {
+     "rule_errors": 0,
+     "schematic_parity_issues": 0
+    },
+    "earlier_copper": {
+     "items": 1237,
+     "missing": [],
+     "changed": [],
+     "unchanged": true
+    },
+    "planes": [
+     {
+      "net": "AGND",
+      "layer": "In1.Cu",
+      "islands": 1,
+      "area_mm2": 18003.124,
+      "largest_mm2": 18003.124
+     },
+     {
+      "net": "-12V",
+      "layer": "In3.Cu",
+      "islands": 1,
+      "area_mm2": 17393.678,
+      "largest_mm2": 17393.678
+     },
+     {
+      "net": "+12V",
+      "layer": "In4.Cu",
+      "islands": 1,
+      "area_mm2": 17504.538,
+      "largest_mm2": 17504.538
+     }
+    ]
+   }
+  },
+  {
+   "label": "4",
+   "class": "m3",
+   "title": "Jack and pot nets (M3)",
+   "process_sec": 7.83,
+   "segments": 26,
+   "vias": 1,
+   "connections": 5,
+   "completed": 5,
+   "open_by_cause": {},
+   "after_class": {
+    "drc": {
+     "rule_errors": 0,
+     "schematic_parity_issues": 0
+    },
+    "earlier_copper": {
+     "items": 2454,
+     "missing": [],
+     "changed": [],
+     "unchanged": true
+    },
+    "planes": [
+     {
+      "net": "AGND",
+      "layer": "In1.Cu",
+      "islands": 1,
+      "area_mm2": 18002.167,
+      "largest_mm2": 18002.167
+     },
+     {
+      "net": "-12V",
+      "layer": "In3.Cu",
+      "islands": 1,
+      "area_mm2": 17384.822,
+      "largest_mm2": 17384.822
+     },
+     {
+      "net": "+12V",
+      "layer": "In4.Cu",
+      "islands": 1,
+      "area_mm2": 17503.606,
+      "largest_mm2": 17503.606
+     }
+    ]
+   }
+  },
+  {
+   "label": "5",
+   "class": "local",
+   "title": "Local connections",
+   "process_sec": 127.407,
+   "segments": 363,
+   "vias": 0,
+   "connections": 153,
+   "completed": 146,
+   "open_by_cause": {
+    "no path on its face": 7
+   },
+   "methods": {
+    "exact, detour": 13,
+    "exact, one bend": 120,
+    "grid, one face": 13
+   },
+   "limit_mm": 5.0,
+   "budget_expansions": 200000,
+   "after_class": {
+    "drc": {
+     "rule_errors": 0,
+     "schematic_parity_issues": 0
+    },
+    "earlier_copper": {
+     "items": 2481,
+     "missing": [],
+     "changed": [],
+     "unchanged": true
+    },
+    "planes": [
+     {
+      "net": "AGND",
+      "layer": "In1.Cu",
+      "islands": 1,
+      "area_mm2": 18002.167,
+      "largest_mm2": 18002.167
+     },
+     {
+      "net": "-12V",
+      "layer": "In3.Cu",
+      "islands": 1,
+      "area_mm2": 17384.822,
+      "largest_mm2": 17384.822
+     },
+     {
+      "net": "+12V",
+      "layer": "In4.Cu",
+      "islands": 1,
+      "area_mm2": 17503.606,
+      "largest_mm2": 17503.606
+     }
+    ]
+   }
+  },
+  {
+   "label": "6",
+   "class": "fanout",
+   "title": "Fan-out",
+   "process_sec": 95.509,
+   "segments": 1926,
+   "vias": 1662,
+   "pins_at_open_edge_ends": 2294,
+   "connections": 2128,
+   "completed": 1868,
+   "open_by_cause": {
+    "no via site": 260
+   },
+   "skipped": {
+    "its island already holds a via or plated hole": 127,
+    "the pad already touches a track or via of its net": 39
+   },
+   "rail_and_ground": {
+    "pins": 945,
+    "by_rung": {
+     "a": 603,
+     "b": 99,
+     "c": 206,
+     "d": 7
+    },
+    "rung_c_joined_not_connected": 2,
+    "no_legal_rung": 28
+   },
+   "signal": {
+    "pins": 1183,
+    "sited": 953
+   },
+   "sited_cumulative": {
+    "1.0": 1371,
+    "2.0": 1504,
+    "3.0": 1553
+   },
+   "via_in_pad": [
+    "TP990013.1",
+    "TP990015.1",
+    "TP990017.1"
+   ],
+   "by_target": {
+    "In1.Cu plane": 615,
+    "In3.Cu fill": 42,
+    "In4.Cu plane": 52,
+    "stub-end via": 953
+   },
+   "not_sited_by_reason": {
+    "rung c join: the joined copper holds no via or plated hole at the end of the class": 2,
+    "via keep-out, pad or clearance": 258
+   },
+   "rail_pins_no_site": [
+    "C7121.2",
+    "C7122.2",
+    "C7123.2",
+    "U7106.10",
+    "C7214.2",
+    "D7202.1",
+    "R7232.2",
+    "U7206.10",
+    "C7314.2",
+    "C7323.2",
+    "U7306.10",
+    "U7406.10",
+    "C7521.2",
+    "C7522.2",
+    "U7506.10",
+    "U7606.10",
+    "C4116.2",
+    "C4119.2",
+    "R4109.2",
+    "C4420.2",
+    "C4516.2",
+    "D4603.1",
+    "RB4614.2",
+    "C8428.2",
+    "C8448.2",
+    "C5222.2",
+    "R5275.2",
+    "TP990019.1",
+    "TP990021.1",
+    "TP990023.1"
+   ],
+   "cause_record_process_sec": 419.84,
+   "after_class": {
+    "drc": {
+     "rule_errors": 0,
+     "schematic_parity_issues": 0
+    },
+    "earlier_copper": {
+     "items": 2844,
+     "missing": [],
+     "changed": [],
+     "unchanged": true
+    },
+    "planes": [
+     {
+      "net": "AGND",
+      "layer": "In1.Cu",
+      "islands": 1,
+      "area_mm2": 16995.085,
+      "largest_mm2": 16995.085
+     },
+     {
+      "net": "-12V",
+      "layer": "In3.Cu",
+      "islands": 1,
+      "area_mm2": 15796.166,
+      "largest_mm2": 15796.166
+     },
+     {
+      "net": "+12V",
+      "layer": "In4.Cu",
+      "islands": 1,
+      "area_mm2": 15926.144,
+      "largest_mm2": 15926.144
+     }
+    ]
+   }
+  },
+  {
+   "label": "7",
+   "class": "link",
+   "title": "Link nets",
+   "process_sec": 266.941,
+   "segments": 6212,
+   "vias": 329,
+   "connections": 182,
+   "completed": 137,
+   "open_by_cause": {
+    "budget": 23,
+    "no channel": 22
+   },
+   "retry": null,
+   "safety_stop_index": null,
+   "completed_connection_index": null,
+   "layers": [
+    "F.Cu",
+    "In2.Cu",
+    "In3.Cu",
+    "B.Cu"
+   ],
+   "layer_cost": {
+    "F.Cu": 3.0,
+    "In1.Cu": 1.0,
+    "In2.Cu": 1.0,
+    "In3.Cu": 1.5,
+    "In4.Cu": 1.0,
+    "B.Cu": 3.0
+   },
+   "clearance_mm": {
+    "+12V": 0.26,
+    "-12V": 0.26,
+    "+5V": 0.26,
+    "AGND": 0.26,
+    "Default": 0.21
+   },
+   "budget_expansions": 1000000,
+   "retry_budget_expansions": null,
+   "left_by_class": null,
+   "after_class": {
+    "drc": {
+     "rule_errors": 0,
+     "schematic_parity_issues": 0
+    },
+    "earlier_copper": {
+     "items": 6432,
+     "missing": [],
+     "changed": [],
+     "unchanged": true
+    },
+    "planes": [
+     {
+      "net": "AGND",
+      "layer": "In1.Cu",
+      "islands": 1,
+      "area_mm2": 16682.809,
+      "largest_mm2": 16682.809
+     },
+     {
+      "net": "-12V",
+      "layer": "In3.Cu",
+      "islands": 12,
+      "area_mm2": 13121.124,
+      "largest_mm2": 12636.733
+     },
+     {
+      "net": "+12V",
+      "layer": "In4.Cu",
+      "islands": 1,
+      "area_mm2": 15613.788,
+      "largest_mm2": 15613.788
+     }
+    ]
+   }
+  },
+  {
+   "label": "8a",
+   "class": "m12",
+   "title": "-12V as a net (6L, class 8 first part)",
+   "process_sec": 156.028,
+   "segments": 1370,
+   "vias": 33,
+   "connections": 138,
+   "completed": 98,
+   "open_by_cause": {
+    "no channel": 40
+   },
+   "retry": null,
+   "safety_stop_index": null,
+   "completed_connection_index": null,
+   "layers": [
+    "F.Cu",
+    "In2.Cu",
+    "In3.Cu",
+    "B.Cu"
+   ],
+   "layer_cost": "router default (inner 1.0, outer 3.0)",
+   "clearance_mm": {
+    "+12V": 0.26,
+    "-12V": 0.26,
+    "+5V": 0.26,
+    "AGND": 0.26,
+    "Default": 0.21
+   },
+   "budget_expansions": 200000,
+   "retry_budget_expansions": null,
+   "left_by_class": null,
+   "after_class": {
+    "drc": {
+     "rule_errors": 0,
+     "schematic_parity_issues": 0
+    },
+    "earlier_copper": {
+     "items": 12973,
+     "missing": [],
+     "changed": [],
+     "unchanged": true
+    },
+    "planes": [
+     {
+      "net": "AGND",
+      "layer": "In1.Cu",
+      "islands": 1,
+      "area_mm2": 16645.519,
+      "largest_mm2": 16645.519
+     },
+     {
+      "net": "-12V",
+      "layer": "In3.Cu",
+      "islands": 12,
+      "area_mm2": 13121.124,
+      "largest_mm2": 12636.733
+     },
+     {
+      "net": "+12V",
+      "layer": "In4.Cu",
+      "islands": 1,
+      "area_mm2": 15576.474,
+      "largest_mm2": 15576.474
+     }
+    ]
+   }
+  },
+  {
+   "label": "8",
+   "class": "dist",
+   "title": "Rail distribution",
+   "process_sec": 2125.688,
+   "segments": 1502,
+   "vias": 102,
+   "connections": null,
+   "completed": null,
+   "deferred_pins": 28,
+   "failed": [
+    "AGND-5",
+    "AGND-41",
+    "AGND-69",
+    "AGND-85",
+    "AGND-86",
+    "AGND-129",
+    "AGND-139",
+    "AGND-199",
+    "AGND-227",
+    "AGND-288",
+    "AGND-291",
+    "AGND-318",
+    "AGND-335",
+    "AGND-343",
+    "AGND-391",
+    "AGND-405",
+    "AGND-479",
+    "AGND-482",
+    "AGND-599",
+    "AGND-701",
+    "AGND-746",
+    "+5V",
+    "X2D597327EED2D1A7509E",
+    "XD2D99513A5A51F131C78"
+   ],
+   "open": {
+    "deferred_taps": [
+     "AGND-5",
+     "AGND-41",
+     "AGND-69",
+     "AGND-85",
+     "AGND-86",
+     "AGND-129",
+     "AGND-139",
+     "AGND-199",
+     "AGND-227",
+     "AGND-288",
+     "AGND-291",
+     "AGND-318",
+     "AGND-335",
+     "AGND-343",
+     "AGND-391",
+     "AGND-405",
+     "AGND-479",
+     "AGND-482",
+     "AGND-599",
+     "AGND-701",
+     "AGND-746"
+    ],
+    "rail_islands_without_via": [],
+    "+5V": 10,
+    "references": {
+     "X2D597327EED2D1A7509E": 2,
+     "XD2D99513A5A51F131C78": 2
+    }
+   },
+   "crossings": [
+    {
+     "net": "AGND",
+     "layer": "F.Cu",
+     "segment": "d9e9bfc9-ef9e-5621-9554-7dc5b60873c1",
+     "node_net": "X1C0C703189E5D7F5570E",
+     "node_item": "track",
+     "node_ref": "5cd6c482-e580-5a8b-9c58-95baff5e5f6d",
+     "node_layers": [
+      "In2.Cu"
+     ],
+     "angle_deg": 73.01
+    },
+    {
+     "net": "AGND",
+     "layer": "B.Cu",
+     "segment": "973cf029-0ccc-5ff4-b36f-60e642fb5065",
+     "node_net": "X2AD336C5EC760D8657A4",
+     "node_item": "track",
+     "node_ref": "e1c5b9ef-481e-58e9-8acb-a4070a6565c7",
+     "node_layers": [
+      "In2.Cu"
+     ],
+     "angle_deg": 88.21
+    },
+    {
+     "net": "AGND",
+     "layer": "B.Cu",
+     "segment": "973cf029-0ccc-5ff4-b36f-60e642fb5065",
+     "node_net": "X1C0C703189E5D7F5570E",
+     "node_item": "track",
+     "node_ref": "5cd6c482-e580-5a8b-9c58-95baff5e5f6d",
+     "node_layers": [
+      "In2.Cu"
+     ],
+     "angle_deg": 88.21
+    }
+   ],
+   "violations_final": [],
+   "rounds": 3,
+   "open_by_cause": {
+    "open (see open)": 24
+   },
+   "note": "the class works by nets and islands, not one connection list",
+   "after_class": {
+    "drc": {
+     "rule_errors": 0,
+     "schematic_parity_issues": 0
+    },
+    "earlier_copper": {
+     "items": 14376,
+     "missing": [],
+     "changed": [],
+     "unchanged": true
+    },
+    "planes": [
+     {
+      "net": "AGND",
+      "layer": "In1.Cu",
+      "islands": 1,
+      "area_mm2": 16541.685,
+      "largest_mm2": 16541.685
+     },
+     {
+      "net": "-12V",
+      "layer": "In3.Cu",
+      "islands": 23,
+      "area_mm2": 12126.807,
+      "largest_mm2": 9554.804
+     },
+     {
+      "net": "+12V",
+      "layer": "In4.Cu",
+      "islands": 1,
+      "area_mm2": 15465.004,
+      "largest_mm2": 15465.004
+     }
+    ]
+   }
+  },
+  {
+   "label": "9",
+   "class": "rest",
+   "title": "Remainder",
+   "process_sec": 2559.755,
+   "segments": 11376,
+   "vias": 583,
+   "connections": 1662,
+   "completed": 979,
+   "open_by_cause": {
+    "exact clearance": 1,
+    "no channel": 682
+   },
+   "retry": {
+    "tried": 10,
+    "completed": 4
+   },
+   "safety_stop_index": null,
+   "completed_connection_index": null,
+   "layers": [
+    "F.Cu",
+    "In2.Cu",
+    "In3.Cu",
+    "B.Cu"
+   ],
+   "layer_cost": "router default (inner 1.0, outer 3.0)",
+   "clearance_mm": {
+    "+12V": 0.26,
+    "-12V": 0.26,
+    "+5V": 0.26,
+    "AGND": 0.26,
+    "Default": 0.21
+   },
+   "budget_expansions": 200000,
+   "retry_budget_expansions": 1000000,
+   "left_by_class": {
+    "M2": {
+     "connections": 4,
+     "completed": 2
+    },
+    "distribution": {
+     "connections": 946,
+     "completed": 665
+    },
+    "link": {
+     "connections": 42,
+     "completed": 1
+    },
+    "M3": {
+     "connections": 1,
+     "completed": 1
+    }
+   },
+   "after_class": {
+    "drc": {
+     "rule_errors": 0,
+     "schematic_parity_issues": 0
+    },
+    "earlier_copper": {
+     "items": 15980,
+     "missing": [],
+     "changed": [],
+     "unchanged": true
+    },
+    "planes": [
+     {
+      "net": "AGND",
+      "layer": "In1.Cu",
+      "islands": 1,
+      "area_mm2": 16038.084,
+      "largest_mm2": 16038.084
+     },
+     {
+      "net": "-12V",
+      "layer": "In3.Cu",
+      "islands": 68,
+      "area_mm2": 8177.724,
+      "largest_mm2": 2053.557
+     },
+     {
+      "net": "+12V",
+      "layer": "In4.Cu",
+      "islands": 1,
+      "area_mm2": 14921.597,
+      "largest_mm2": 14921.597
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -159,6 +159,26 @@ def main(study):
     w('Class 6 process time is the fan-out alone; the cause record of the pins with no legal rung took '
       + ' and '.join(f"{fmt(f6[b].get('cause_record_process_sec'))} s ({b.upper()})" for b in B) + ' more and is not in the router total.')
     w('')
+    ln = {b: cr[b].get('link_against_pilot4') for b in B}
+    w('## Class 7 had ' + ' and '.join(f"{ln[b]['pilot5_connections']} link connections on {b.upper()}" for b in B if ln[b])
+      + ' against 184 in pilot 4: class 6 already joined two pads of the nets listed')
+    w('')
+    for b in B:
+        if ln[b]:
+            for d_ in ln[b]['nets_that_differ']:
+                w(f"- {b.upper()} `{d_['net']}`: {d_['pilot4']} connections in pilot 4, {d_['pilot5']} here; islands after class 5 "
+                  f"{d_['islands_after_class5']}, after class 6 {d_['islands_after_class6']}.")
+    w('')
+    w(ln['8l']['why'] + '.' if ln['8l'] else '')
+    w('')
+    ex = acc['Scripts']['evidence']['exact_clearance_fix']
+    w('## Classes 7 to 9 ran with an exact clearance check after the first 6L class 9 stopped on one router clearance error')
+    w('')
+    w(f"Defect: {ex['defect']}. Fix: {ex['fix']}. Test: the STOP track is "
+      f"{'refused' if ex['test']['stop_case']['stop_track_rejected'] else 'NOT refused'}; pilot 4's class 7 to 9 rows that would fail: "
+      f"{json.dumps(ex['test']['pilot4_rows_that_would_fail'])}. {ex['stricter_than_native_drc'][0].upper() + ex['stricter_than_native_drc'][1:]}. "
+      f"Paths refused in this run: {json.dumps(ex['paths_rejected_in_this_run'])}.")
+    w('')
     # -12V
     m = acc['-12V, per branch']['evidence']
     w(f"## −12V: {m['6l']['status']} on 6L without the In3.Cu fill; 8L {m['8l']['status']}")
@@ -209,7 +229,8 @@ def main(study):
     line('fan-out pins sited', lambda c: c['fanout'][0])
     line('M2 nodes after class 3 (of 56)', lambda c: c['m2_nodes']['class3'])
     line('M2 nodes final (of 56)', lambda c: c['m2_nodes']['final'])
-    line('link connections (of 184)', lambda c: c['link'][0])
+    line('link connections completed', lambda c: c['link'][0])
+    line('link connections given (brief: 184)', lambda c: c['link'][1])
     line('vias', lambda c: c['vias'])
     lays = sorted({l for c in cols for l in (comp[c]['track_length_mm_by_layer'] or {})}, key=lambda l: ['F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'B.Cu'].index(l))
     for l in lays:
@@ -220,7 +241,9 @@ def main(study):
     line('wall time (s)', lambda c: c['wall_sec'])
     w('')
     w('Pilot 4\'s unsited pins by class are the relief analysis\'s replay of pilot 4 (c01732d1). Wall time: heavy-guard run time of '
-      'the branch (pilot 5: classes 1 to 5, classes 6 to 9 resumed from the board after class 5, stage 3).')
+      'the branch (pilot 5: classes 1 to 5, classes 6 to 9 resumed from the board after class 5, stage 3; 6L also counts the run of classes '
+      '6 to 9 that the class 9 STOP ended, whose classes 7 to 9 were rerun with the exact clearance check: '
+      + json.dumps(comp['pilot5 6l'].get('wall_parts_sec')) + ').')
     w('')
     # NOT RUN
     w('## NOT RUN: electrical, thermal, fabricator, placement, stackup and finishing checks')
@@ -237,7 +260,7 @@ def main(study):
           f"{fmt((a5['sort'] or {}).get('no via site'))}; \"no channel\" {fmt(a4['sort'].get('no channel'))} → {fmt((a5['sort'] or {}).get('no channel'))}; "
           f"unsited Ground pins {a4['unsited_by_class']['Ground']} → {(a5['unsited_by_class'] or {}).get('Ground')}, Rails "
           f"{a4['unsited_by_class']['Rails']} → {(a5['unsited_by_class'] or {}).get('Rails')}, Signal {a4['unsited_by_class']['Signal']} → "
-          f"{(a5['unsited_by_class'] or {}).get('Signal')}; link connections {a4['link'][0]} → {a5['link'][0]} of 184; vias {fmt(a4['vias'])} → {fmt(a5['vias'])}.")
+          f"{(a5['unsited_by_class'] or {}).get('Signal')}; link connections {a4['link'][0]} of {a4['link'][1]} → {a5['link'][0]} of {a5['link'][1]}; vias {fmt(a4['vias'])} → {fmt(a5['vias'])}.")
     w('- Still open on both branches: the open edges listed per region in `open-edges-<b>.json` and the Requests row, the pins '
       'with no legal rung by cause above, and every check under NOT RUN.')
     w('')

@@ -9,7 +9,9 @@
 # check that every item of the earlier classes is present and unchanged, and the plane and fill areas and islands after
 # a refill (s2_islands.py; no island join). After class 5: the board compared with pilot 4's board after class 5 by its
 # hash in pilot 4's durable list (ac4c326b). After class 6: the via-in-pad count (s2_vip.py) and the native check of the
-# rung c joins (s2_joins.py).
+# rung c joins (s2_joins.py). Before class 7: the true pad shapes of the board after class 5 (s2_padshapes.py, oracle) for
+# the exact clearance check that classes 7 to 9 apply to every grid-router path (s2_exactclr.py; fix after the 6L class 9
+# STOP, manager ruling).
 # A STOP (exit 1): a DRC error or parity item, earlier copper changed, classes 1 or 2 incomplete, the board after class 5
 # differing from pilot 4's. An incomplete class 3 to 9 is a result.
 # Usage: JR4_STACK=6l|8l bash scripts/stack/studies/jr_pilot5/s2_run.sh PREP_DIR ROUTE_DIR [LAST_CLASS] [FROM_CLASS]
@@ -71,6 +73,9 @@ for n in $(seq "$FROM" "$LAST"); do
   c=${names[$n]}; prev=$S/dump-$((n - 1)).json
   isl=$S/islands-$((n - 1)).json
   echo "== class $n $c"
+  if [[ $n -ge 7 && ! -f $S/padshapes.json ]]; then   # true pad shapes for the exact clearance check of classes 7 to 9
+    bash scripts/kicad/run.sh python3 $D/s2_padshapes.py "$S/board-after-5.kicad_pcb" "$S/padshapes.json" 2>&1 | q
+  fi
   case $c in
     escapes) $PY $D/s2_escapes.py "$prev" $ST0 "$S/prop-$n-$c.json" "$S/rec-$n-$c.json" | grep -v '^FAIL' | tail -3 ;;
     dist)
@@ -128,5 +133,5 @@ PY
   fi
 done
 cp -p "$PCB" "$S/board-stage2.kicad_pcb"
-(cd "$S" && sha256sum board-stage2.kicad_pcb prop-*.json rec-*.json > files.sha256)
+(cd "$S" && sha256sum board-stage2.kicad_pcb prop-*.json rec-*.json $(ls padshapes.json 2>/dev/null) > files.sha256)
 head -1 "$S/files.sha256"

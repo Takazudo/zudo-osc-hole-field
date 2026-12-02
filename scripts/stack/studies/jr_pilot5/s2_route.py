@@ -999,6 +999,11 @@ def main(cls, dump_p, st0_p, prop_p, rec_p):
     global GRID_MARGIN
     if cls in ('taps', 'dist'):
         X.DEFAULT_MARGIN, GRID_MARGIN = M2_MARGIN, M2_MARGIN
+    if cls == 'dist':
+        # JR pilot 5, class 8 only (classes 1 to 5 keep pilot 4's router as it was): exact clearance check of every router
+        # path (s2_exactclr.py), the fix after the 6L class 9 STOP
+        import s2_exactclr as EX
+        EX.install(GR, EX.net_clearance_nm(Path(ROOT / dump['board']).with_suffix('.kicad_pro')), cls, Path(dump_p).parent / 'padshapes.json')
     rows, rec = {'m1': m1, 'taps': taps, 'm2': m2, 'dist': dist, 'm3': m3}[cls](dump, st0, logs)
     seen = set()
     for r in rows:
@@ -1010,7 +1015,8 @@ def main(cls, dump_p, st0_p, prop_p, rec_p):
                                         'removed_uuids': [], 'copper': rows}, indent=1) + '\n')
     rec = {'class': cls, 'segments': sum(r['kind'] == 'segment' for r in rows), 'vias': sum(r['kind'] == 'via' for r in rows),
            'router': 'scripts/pcbgen/grid_router.route, unchanged', 'params': {**COMMON, 'grow': GROW, 'signal_layers': SIGNAL_LAYERS},
-           **rec, 'process_sec': round(time.process_time() - t0, 3), 'log_tail': [l for l in logs if l.startswith('NOPATH')][:200]}
+           **rec, **({'exact_clearance': {'rejected_paths': len(EX.LOG), 'rejections': EX.LOG, 'pads_on_polygon_fallback': EX.FALLBACK}} if cls == 'dist' else {}),
+           'process_sec': round(time.process_time() - t0, 3), 'log_tail': [l for l in logs if l.startswith('NOPATH')][:200]}
     Path(rec_p).write_text(json.dumps(rec, indent=1) + '\n')
     print(cls, 'segments', rec['segments'], 'vias', rec['vias'],
           {k: (len(v) if isinstance(v, list) else v) for k, v in rec.items() if k in ('link_failed', 'via_failed', 'failed', 'plane_fanout_failures')})

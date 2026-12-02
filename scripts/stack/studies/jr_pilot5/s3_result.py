@@ -51,6 +51,9 @@ CHANGES = [
      'to its record, for rung c; nothing else changes'},
     {'file': 's2_run.sh', 'what': 'after class 5 the board is compared with pilot 4\'s by its hash in pilot 4\'s durable list (a STOP '
      'if it differs) instead of pilot 3\'s board after class 6; after class 6 the native join check (s2_joins.py, new)'},
+    {'file': 's2_exactclr.py, s2_padshapes.py, s2_netroute.py, s2_route.py, s2_run.sh, s2_exactclr_test.py',
+     'what': 'correctness fix authorised by the manager after the 6L class 9 STOP (see exact_clearance_fix in this row): every '
+     'grid-router path of classes 7, 8, 8a and 9 is checked exactly before it is accepted; classes 1 to 6 are unchanged'},
     {'file': 's3_run.sh', 'what': 'adds s3_dangling.py (pilot 4\'s uncapped dangling-via count, added there after its review) to stage 3'},
     {'file': 's3_sort.py', 'what': 'picture label "JR pilot 5"'},
     {'file': 'fanout_trace.py, relief_geom.py', 'what': 'copied from the relief analysis at c01732d1 unchanged; s2_fanout.py imports '
@@ -355,7 +358,15 @@ def fanout_record(b, x, st0, p4_pins):
                           'explanation': 'a signal pin is searched exactly as in pilot 4; a difference comes from rail and ground copper of rungs '
                                          'b to d placed earlier in the same class (part by part order), or from a rail pin that took a site '
                                          'first; each difference lists the pilot 5 obstacles'}
-    out['pins'] = pins
+    def trim(p):
+        q = {k: v for k, v in p.items() if not k.endswith('rejections') and k not in ('cause', 'one_pad_part', 'part', 'class')}
+        c = p.get('cause')
+        if c:
+            q['main_cause'] = c['main_cause'] and [c['main_cause']['kind'], c['main_cause']['identity'], c['main_cause']['share']]
+        return q
+    out['pins_note'] = (f'every pin with its rung, width, length, via and main cause; the rung failure counts and the whole cause record '
+                        f'(every obstacle) are in the class record rec-6-fanout.json, durable copy {b}/stage2/rec-6-fanout.json')
+    out['pins'] = [trim(p) for p in pins]
     return out
 
 
@@ -377,7 +388,8 @@ def main(study):
         (Path(study) / f'route-{b}.json').write_text(json.dumps(x['route'], indent=1) + '\n')
         fans[b] = fanout_record(b, x, st0, p4fan[b])
         if fans[b]:
-            (Path(study) / f'fanout-{b}.json').write_text(json.dumps(fans[b], indent=1) + '\n')
+            (Path(study) / f'fanout-{b}.json').write_text(json.dumps({k: v for k, v in fans[b].items() if k != 'pins'}, indent=1)[:-2] + ',\n "pins": [\n'
+                                                          + ',\n'.join(json.dumps(p_, separators=(',', ':')) for p_ in fans[b]['pins']) + '\n ]\n}\n')
     rows = {}
     seed = subprocess.run([PY, str(D / 's0_seed.py'), 'check', '/dev/stdout'], cwd=ROOT, capture_output=True, text=True)
     own = git('log', '--format=%H', f'{START}..HEAD', '--', REL).split()
@@ -386,7 +398,7 @@ def main(study):
     lock = git('diff', '--name-only', START, '--', 'design/grid/placements.lock.json').split()
     mgr = [c for c in git('log', '--format=%H', f'{START}..HEAD').split() if c not in own]
     mgr_rec = [{'commit': c[:8], 'subject': git('log', '-1', '--format=%s', c).strip(), 'files': git('show', '--name-only', '--format=', c).split()} for c in mgr]
-    mgr_ok = all(c.startswith('ab730b8c') for c in mgr)
+    mgr_ok = all(c[:8] in ('ab730b8c', '84cc5643') for c in mgr)
     lock_sha = sha('design/grid/placements.lock.json')
     rows['Inputs'] = row('PASS' if seed.returncode == 0 and st0['inputs_after'].get('all_equal', True) and not changed and not status and not lock and mgr_ok
                          and lock_sha.startswith('297300b0') else 'FAIL',
@@ -395,9 +407,11 @@ def main(study):
                           'git_status_outside_study': status, 'study_commits_since_start': git('log', '--format=%h %s', f'{START}..HEAD', '--', REL).splitlines(),
                           'own_changes': 'only under the study folder (the commits above and the working tree)',
                           'manager_commits_outside_study': mgr_rec,
-                          'manager_commits_note': 'ab730b8c, the manager\'s commit on top of 5439411b, only appends DS-316 to decisions.md; it is not a pilot 5 change'})
+                          'manager_commits_note': 'the manager\'s commits outside the study: ab730b8c appends DS-316 to decisions.md and 84cc5643 restores '
+                                                  'decisions.md rows DS-1 to DS-314 lost in 5439411b; neither is a pilot 5 change'})
     rows['Scripts'] = row('RECORDED', {'against': f'{P4_REL} at {P4} and {RA_REL} at {RA}', 'mapping': '.circuit-cache/jr-pilot4- -> .circuit-cache/jr-pilot5-, jr_pilot4 -> jr_pilot5',
                                        'files': scripts_diff(), 'changes_beyond_paths_and_terms': CHANGES, 'term_applications': TERMS,
+                                       'exact_clearance_fix': exact_fix(),
                                        'wrappers': {'folder': 'wrappers/', 'invocations': INVOCATIONS}})
     pl = {}
     for b, x in X.items():
@@ -452,6 +466,7 @@ def main(study):
                        'm2_nodes_class3': [m2 and sum(nd['complete'] for nd in m2['nodes']), 56],
                        'fanout_sited': [recs.get('fanout') and recs['fanout']['completed'], recs.get('fanout') and recs['fanout']['connections']],
                        'link': [recs.get('link') and recs['link']['completed'], recs.get('link') and recs['link']['connections']],
+                       'link_against_pilot4': link_note(b, recs.get('link')),
                        'per_class': [{k: v for k, v in c.items() if k not in ('after_class',)} for c in x['classes']],
                        'gate_after_every_class': gate_ok, 'after_class': after}
         oe = x['oe']
@@ -546,6 +561,11 @@ def main(study):
         w3 = guard_secs_all(f'{LOGS}/s3-{b}.log')
         w1 = w15[0 if b == '6l' else 1] if len(w15) > (0 if b == '6l' else 1) else None
         parts = {'classes_1_to_5': w1, 'classes_6_to_9': ws[-1] if ws else None, 'stage3': w3[-1] if w3 else None}
+        w7 = guard_secs_all(f'{LOGS}/s2-{b}-from7.log')
+        if w7:
+            # 6L: class 6 ran in the run that the class 9 STOP ended; classes 7 to 9 were rerun with the exact check
+            parts = {'classes_1_to_5': w1, 'classes_6_to_9_stopped_at_class_9': ws[-1] if ws else None,
+                     'classes_7_to_9_rerun': w7[-1], 'stage3': w3[-1] if w3 else None}
         fr = fans.get(b) or {}
         comp[f'pilot5 {b}'] = {'open_edges': x['edges'] and x['edges']['native_unconnected_edges'], 'sort': x['oe'] and x['oe']['sort_counts'],
                                'unsited_by_class': fr.get('unsited', {}).get('by_class'),
@@ -556,7 +576,9 @@ def main(study):
                                'router_process_sec': x['route']['process_sec_total'],
                                'wall_sec': sum(v for v in parts.values() if v) if all(parts.values()) else None, 'wall_parts_sec': parts,
                                'wall_basis': 'heavy-guard run time of this branch: classes 1 to 5, classes 6 to 9 (resumed from the board after class 5), '
-                                             'stage 3; stages 0 and 1 and the 8L copy (65 s, shared) not included'}
+                                             'stage 3; stages 0 and 1 and the 8L copy (65 s, shared) not included'
+                                             + ('; 6L includes the run of classes 6 to 9 that the class 9 STOP ended (its classes 7 to 9 superseded) '
+                                                'and the rerun of classes 7 to 9' if w7 else '')}
     rows['Comparison'] = row('RECORDED', {'basis': 'refilled (complete native ratsnest after an in-memory refill)', 'table': comp,
                                           'pilot4_records': f'{P4_REL}result.json at {P4}; unsited pins by class from {RA_REL}pins-<b>.json at {RA}'})
     rep = {}
@@ -566,13 +588,19 @@ def main(study):
         fr = {f: {'first': sha(f'{BR[b]}/stage2/{f}'), 'second': sha(f'{REP[b]}/stage2/{f}')} for f in files}
         for v in fr.values():
             v['byte_identical'] = v['first'] is not None and v['first'] == v['second']
+        d1, d2 = load(f'{BR[b]}/stage2/dump-6.json'), load(f'{REP[b]}/stage2/dump-6.json')
+        if d1 and d2 and not fr['dump-6.json']['byte_identical']:
+            same = {k: v for k, v in d1.items() if k != 'board'} == {k: v for k, v in d2.items() if k != 'board'}
+            fr['dump-6.json']['equal_apart_from_its_board_path'] = same
+            fr['dump-6.json']['note'] = (f"the dump names the board it was read from ({d1['board']} and {d2['board']}); every other field "
+                                         f"{'is equal' if same else 'DIFFERS'}")
         ra_, rb_ = load(f'{BR[b]}/stage2/rec-6-fanout.json'), load(f'{REP[b]}/stage2/rec-6-fanout.json')
         strip = lambda r: r and {k: v for k, v in r.items() if k not in ('process_sec', 'cause_record_process_sec')}
         rec_same = bool(ra_ and rb_) and strip(ra_) == strip(rb_)
         keys = ('schematic_parity_issues', 'per_type', 'unconnected_items', 'rule_errors')
         da, db = load(f'{BR[b]}/stage2/drc-6/drc-summary.json'), load(f'{REP[b]}/stage2/drc-6/drc-summary.json')
         drc_same = bool(da and db) and all(da[k] == db[k] for k in keys)
-        ok = all(v['byte_identical'] for v in fr.values()) and rec_same and drc_same
+        ok = all(v['byte_identical'] or v.get('equal_apart_from_its_board_path') for v in fr.values()) and rec_same and drc_same
         ok_all &= ok
         rep[b] = {'second_folder': REP[b], 'files': fr, 'record_equal_apart_from_process_time': rec_same, 'drc_after_class_6_equal': drc_same,
                   'drc_basis': 'DS-287 terms: parity, per-type counts, unconnected and error counts', 'pass': ok}
@@ -602,6 +630,11 @@ INVOCATIONS = [
      'log': 'run15.log'},
     {'step': 'classes 6 to 9 per branch, resumed from the board after class 5', 'wrapper': 'wrappers/run-branch.sh <b> .circuit-cache/jr-pilot5-<b> 9 6',
      'env': 'as above', 'log': 's2-<b>-from6.log'},
+    {'step': '6L classes 7 to 9 rerun with the exact clearance check, from the 6L board after class 6',
+     'wrapper': 'wrappers/run-branch.sh 6l .circuit-cache/jr-pilot5-6l 9 7', 'env': 'as above', 'log': 's2-6l-from7.log'},
+    {'step': 'test of the exact clearance check', 'env': 'PYTHONDONTWRITEBYTECODE=1 (host python, no guard)',
+     'command': 'grid_dump.py (oracle) on pilot 4\'s final boards and s2_padshapes.py (oracle) on both boards after class 5 into '
+                '.circuit-cache/jr-pilot5-exactclr-test/; s2_exactclr_test.py ... exactclr-test.json'},
     {'step': 'stage 3 per branch', 'wrapper': 'wrappers/run3.sh <b>', 'env': 'PYTHONDONTWRITEBYTECODE=1 JR4_STACK=<b> HEAVY_GUARD_MAX_RUN=7200', 'log': 's3-<b>.log'},
     {'step': 'class 6 replays', 'wrapper': 'wrappers/repro.sh <b>', 'env': 'as run-branch.sh; second folder .circuit-cache/jr-pilot5-r<b>', 'log': 'repro-<b>.log'},
     {'step': 'sort and copper use', 'env': 'JR4_STACK=<b>', 'command': 's3_sort.py .circuit-cache/jr-pilot5-<b> stage0.json open-edges-<b>.json '
@@ -612,6 +645,67 @@ INVOCATIONS = [
 ATTEMPTS = []   # filled from attempts.json when present (superseded or failed attempts, with their cost)
 if (D / 'attempts.json').exists():
     ATTEMPTS = json.loads((D / 'attempts.json').read_text())
+
+
+def link_note(b, rec):
+    """Link connections per net against pilot 4's class 7 (durable copy), with the class 6 island joins that explain them."""
+    p = Path(f'/mnt/project-files/osc-fh12-variant/jr-pilot4/{b}/stage2/rec-7-link.json')
+    if not rec or not p.exists():
+        return None
+    p4 = json.loads(p.read_text())
+    ca, cb = {}, {}
+    for x in p4['connections_list']:
+        ca[x['net']] = ca.get(x['net'], 0) + 1
+    for x in rec['connections_list']:
+        cb[x['net']] = cb.get(x['net'], 0) + 1
+    S_ = ROOT / BR[b] / 'stage2'
+    d5, d6 = (json.loads((S_ / f'dump-{n}.json').read_text()) for n in (5, 6))
+    by = {x['uuid']: f"{x['ref']}.{x['pad']}" for x in d5['pads']}
+    diff = []
+    for n in sorted(set(ca) | set(cb)):
+        if ca.get(n, 0) != cb.get(n, 0):
+            diff.append({'net': n, 'pilot4': ca.get(n, 0), 'pilot5': cb.get(n, 0),
+                         'islands_after_class5': [[by[u] for u in g if u in by] for g in d5['islands'].get(n, [])],
+                         'islands_after_class6': [[by[u] for u in g if u in by] for g in d6['islands'].get(n, [])]})
+    return {'pilot4_connections': p4['connections'], 'pilot5_connections': rec['connections'], 'nets_that_differ': diff,
+            'why': 'a link connection is an edge of the minimum spanning tree over a net\'s islands after class 6. Where pilot 5 has fewer, '
+                   'class 6 left two pads of the net in one island: a signal stub (pilot 4\'s rule, unchanged) took another site than in '
+                   'pilot 4, as the class 6 records show, the rail and ground ladder copper of this class being the only change to its '
+                   'obstacles, and the moved stub copper meets the other pin\'s copper, so the net reaches class 7 with one island fewer'}
+
+
+def exact_fix():
+    t = load(f'{REL}exactclr-test.json') or {}
+    rej = {}
+    for b in BR:
+        for n in ('7-link', '8-dist', '8a-m12', '9-rest'):
+            r = load(f'.circuit-cache/jr-pilot5-{b}/stage2/rec-{n}.json')
+            if r and 'exact_clearance' in r:
+                rej[f'{b} class {n}'] = {'paths_rejected': r['exact_clearance']['rejected_paths'],
+                                         'pads_on_polygon_fallback': len(r['exact_clearance']['pads_on_polygon_fallback'])}
+    return {'authority': 'manager ruling on the pilot 5 STOP (after 037dac7a): a correctness fix of the same kind as pilot 3\'s '
+                         's2_netroute.py fix; no rule widened, no net class or margin term changed',
+            'defect': 'the grid router (scripts/pcbgen/grid_router.py, 0.1 mm raster) undercut its 0.26 mm grid clearance (Ground '
+                      '0.25 mm + 0.01 mm) to 0.2495 mm at the 0.05 mm corner radius of a roundrect pad: AGND track 56836089 (F.Cu, '
+                      '0.50 mm, 325.0/126.9 to 325.0/126.8 mm) beside U8402 pad 15 (0.60 x 0.30 mm), the one DRC error of the first '
+                      '6L class 9 (stop-6l-class9.json)',
+            'fix': 's2_exactclr.py wraps grid_router.route (the router file is unchanged) in classes 7, 8 (dist), 8a and 9 only: each '
+                   'result path becomes its copper rows (grid_router.copper_rows) and is tested exactly against every pad (its true '
+                   'shape on that layer from s2_padshapes.py through the oracle: rectangle or roundrect = core rectangle grown by the '
+                   'corner radius, circle = centre grown by the radius; checked against grid_dump\'s polygon), track and via of '
+                   'another net on a shared layer at the larger net-class clearance of the two nets with no added margin; a path '
+                   'that fails is not placed and its connection is open with cause "exact clearance". Classes 1 to 5 (s2_escapes, '
+                   's2_route m1/m2/m3, s2_local) and class 6 (s2_fanout, no router) are untouched, so the equality through class 5 '
+                   'and the 6L class 6 board stand. s2_route.py is shared with classes 2 to 4: the check is gated on its class '
+                   'name dist',
+            'test': {k: t.get(k) for k in ('test', 'pass', 'max_arc_error_mm', 'pads_on_polygon_fallback')} | {
+                'stop_case': {k: (t.get('stop_case') or {}).get(k) for k in ('rows', 'rejected_rows', 'stop_track_rejected', 'rejected')},
+                'pilot4_rows_that_would_fail': {b: {n: c['would_fail'] for n, c in x['classes'].items()} for b, x in (t.get('pilot4') or {}).items()},
+                'record': f'{REL}exactclr-test.json', 'record_sha256': sha(f'{REL}exactclr-test.json')},
+            'stricter_than_native_drc': 'the FH12 custom rules (0.20 mm land to track) are not used: the check holds those tracks at the '
+                                        'net-class clearance, which may refuse a path native DRC would accept, never the reverse',
+            'not_checked_exactly': 'holes, board edge, keep-out areas and zone fills stay with the router and native DRC',
+            'paths_rejected_in_this_run': rej}
 
 
 def S_roles(b):
