@@ -1,6 +1,6 @@
 {
  "status": "UNVALIDATED DRAFT",
- "rule": "Usage: s3_sort.py ROUTE_DIR STAGE0.json OUT_OPEN_EDGES.json OUT_PICTURE.svgz OUT_COPPER_USE.json\nOpen edges are those of the complete native ratsnest after a refill (ROUTE_DIR/stage3/edges.json); the clusters at their\nends come from stage3/ends.json. Each edge is sorted by its ends (brief):\n- \"no via site\": at least one end is an SMD pin with no track and no via (its cluster is SMD pads only);\n- \"no channel\": both ends are fanned or routed, and the router found no path for that net: the latest of classes 9,\n  8, 7 and 3 that attempted the net gave a failed connection with cause no channel, no layer, rule or budget;\n- \"other\", with the cause.\nRegion: the net's instance (stage 0 item 4 net membership), else the instance of the first end that is a pad on a\nfootprint of one instance, else \"no region\". Cell: the 5 mm cell, counted from the board outline's lower-left\ncorner (minimum x, minimum y), that holds the edge's midpoint. Copper use per signal layer (F.Cu, In2.Cu, In3.Cu,\nB.Cu) and 5 mm cell: the area of the union of track shapes (round ends) and via disks on that layer within the cell\nover the cell's area inside the outline's bounding box.",
+ "rule": "Usage: s3_sort.py ROUTE_DIR STAGE0.json OUT_OPEN_EDGES.json OUT_PICTURE.svgz OUT_COPPER_USE.json\nOpen edges are those of the complete native ratsnest after a refill (ROUTE_DIR/stage3/edges.json); the clusters at their\nends come from stage3/ends.json. Each edge is sorted by its ends (brief):\n- \"no via site\": at least one end is an SMD pin with no track and no via (its cluster is SMD pads only);\n- \"no channel\": both ends are fanned or routed, and the router found no path for that net: the latest of classes 9,\n  8, 7 and 3 that attempted the net gave a failed connection with cause no channel, no layer, rule or budget. The\n  attribution is per net, not per edge: a failure on another edge of the same net counts, and an edge carries every\n  such cause of its net (so cause totals can exceed the edge count);\n- \"other\", with the cause.\nRegion: the net's instance (stage 0 item 4 net membership), else the instance of the first end that is a pad on a\nfootprint of one instance, else \"no region\". Cell: the 5 mm cell, counted from the board outline's lower-left\ncorner (minimum x, minimum y), that holds the edge's midpoint. Copper use per signal layer (F.Cu, In2.Cu, In3.Cu,\nB.Cu) and 5 mm cell: the area of the union of track shapes (round ends) and via disks on that layer within the cell\nover the cell's area inside the outline's bounding box.",
  "board_sha256": "a878149ba553ddced50b6877850121c5c01fa8e1a3409acdf4bba9519230d0f4",
  "basis": "complete native ratsnest after an in-memory refill (s0_edges.py refill)",
  "open_edges": 392,
@@ -16,6 +16,8 @@
    "rule": 11
   }
  },
+ "edges_with_more_than_one_cause": 5,
+ "cause_attribution": "per net: the failed causes of the latest router class that attempted the edge's net",
  "no_via_site_pins_by_fanout_reason": {
   "via keep-out, pad or clearance": 187
  },

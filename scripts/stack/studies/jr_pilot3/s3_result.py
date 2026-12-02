@@ -49,7 +49,7 @@ CHANGES = [
      'instead of 0.21 mm for every net. Only class 9 routed rail nets through this script (class 7 routed link nets only, all Default, '
      'whose clearance is unchanged), so stage 2 was resumed from class 9 on board-after-8; the second run checks class 7 under the '
      'fixed script. The STOP run\'s board is kept in the durable folder as stage2/board-at-stop-after-9.kicad_pcb and its error in stop.json; its class 9 proposal, record and DRC summary were replaced there by the resumed ones (the originals\' hashes are in durable-files.sha256 at 808c95d0).'},
-    {'file': 's3_run.sh, s3_ends.py, s3_sort.py, s3_result.py', 'what': 'new: stage 3 final checks, the sort of open edges, copper use and '
+    {'file': 's3_run.sh, s3_ends.py, s3_sort.py, s3_result.py, s3_kzones.py', 'what': 'new: stage 3 final checks, the sort of open edges, copper use, the zoned K recount (result review 2717f72b) and '
      'this record'},
 ]
 TERMS = [
@@ -318,7 +318,8 @@ def main(route_out, result_out):
           '+12V_plane_islands': [x['islands'] for x in p12], 'minus12v_In3_final': m12 and {'islands': m12['islands'], 'largest_mm2': m12['largest_mm2'],
                                                                                          'island_list': m12['island_list'][:20]},
           'minus12v_main_fill_after_each_class_mm2': fill_after, 'minus12v_main_fill_stage1_mm2': 18028.112,
-          'unjoined_islands_under_50_mm2': isl and [{k: v for k, v in x.items() if k in ('area_mm2', 'bbox_mm')} for x in isl['needing_join'] if x['area_mm2'] < 50],
+          'unjoined_islands': isl and [{k: v for k, v in x.items() if k in ('area_mm2', 'bbox_mm')} for x in isl['needing_join']],
+          'join_search_limits': 'an In3.Cu path within 8 mm and a via pair within 10 mm (s2_join12.py; ASSUMED, not terms of the brief)',
           'final_islands_record': isl and {'count': isl['count'], 'needing_join': [{k: v for k, v in x.items() if k in ('area_mm2', 'bbox_mm')} for x in isl['needing_join']]}}
     rows['Planes'] = row('PASS' if figs and pl['tracks_on_In1_In4'] == 0 and pl['agnd_plane_islands'] == [1] and pl['+12V_plane_islands'] == [1]
                          and isl and not isl['needing_join'] else 'FAIL', pl)
@@ -359,24 +360,38 @@ def main(route_out, result_out):
     w_a, w_b = guard_secs(f'{LOGS}/s2-run1.log'), guard_secs(f'{LOGS}/s2-run1-resume9.log')
     wall2 = (w_a or 0) + (w_b or 0) if w_a else None   # the STOP run (classes 1 to 9 with the old class 9) plus the class 9 resume
     wall3 = guard_secs(f'{LOGS}/s3-run1.log')
-    wall = (wall2 or 0) + (wall3 or 0) if wall2 else None
-    k_counts = res2['acceptance']['Method']['evidence']['k_counts']
-    kk = {'as_saved': st0['item6_counts']['boards'][1]['native_unconnected_edges'], 'refilled': k_counts['refilled']}
+    wall_first = (wall2 or 0) + (wall3 or 0) if wall2 else None
+    wall = guard_secs(f'{LOGS}/repro.log')   # the second run: stages 1 to 3, all classes, no superseded class
+    kz = load('.circuit-cache/jr-pilot3-k/out/k-edges-refill.json')
+    ks = load('.circuit-cache/jr-pilot3-k/out/k-edges-saved.json')
+    kk = {'as_saved': st0['item6_counts']['boards'][1]['native_unconnected_edges'], 'refilled': kz['native_unconnected_edges']}
     counting = {'refilled': {'stage1_open_edges': e1 and e1['native_unconnected_edges'], 'final': edges and edges['native_unconnected_edges']},
                 'as_saved': {'stage1_open_edges': prep['native_open_edges_as_saved'], 'final': saved and saved['native_unconnected_edges']}}
     meth = {b: {**c, 'completed': (c['stage1_open_edges'] - c['final']) if c['final'] is not None and c['stage1_open_edges'] is not None else None,
                 'k_native_open_edges': kk[b]} for b, c in counting.items()}
     for b, c in meth.items():
-        c['by_time'] = {'process': per(proc, c['completed'], kk[b]), 'wall': per(wall, c['completed'], kk[b])}
+        c['by_time'] = {'process': per(proc, c['completed'], kk[b]), 'wall': per(wall, c['completed'], kk[b]),
+                        'wall_first_run': per(wall_first, c['completed'], kk[b])}
     rows['Method'] = row('RECORDED', {'by_counting_basis': meth,
                                       'time_bases': {'process': 'time.process_time of the class scripts, classes 2 to 9 summed (s2_escapes.py, a pilot 2 '
                                                                 'script, records none)',
-                                                     'wall': 'heavy-guard run time of s2_run.sh (all classes with their apply, DRC, keep and island steps: the first '
-                                                             'run to the class 9 STOP plus the class 9 resume, so the superseded class 9 is included) '
-                                                             'plus s3_run.sh; queue waits apart'},
-                                      'wall_sec': {'stage2_to_stop': w_a, 'stage2_class9_resume': w_b, 'stage3': wall3}, 'queue_wait_sec': {'stage2': guard_wait(f'{LOGS}/s2-run1.log'), 'stage2_resume': guard_wait(f'{LOGS}/s2-run1-resume9.log'),
+                                                     'wall': 'heavy-guard run time of the second run (s1_run.sh, s2_run.sh with all nine classes and their apply, '
+                                                             'DRC, keep and island steps, s3_run.sh), which has no superseded class; queue waits apart. '
+                                                             'It includes stage 1 (about one minute)',
+                                                     'wall_first_run': 'the first run to the class 9 STOP plus the class 9 resume plus s3_run.sh; it '
+                                                                       'includes the superseded class 9 of the STOP run and excludes stage 1'},
+                                      'wall_sec': {'second_run_stages_1_to_3': wall, 'first_run': {'stage2_to_stop': w_a, 'stage2_class9_resume': w_b, 'stage3': wall3, 'sum': wall_first}}, 'queue_wait_sec': {'stage2': guard_wait(f'{LOGS}/s2-run1.log'), 'stage2_resume': guard_wait(f'{LOGS}/s2-run1-resume9.log'),
                                                                                                           'stage3': guard_wait(f'{LOGS}/s3-run1.log')},
-                                      'k_counts': {**kk, 'refilled_source': f'pilot 2 result.json Method k_counts at {P2} (the K copy has no routed copper)'},
+                                      'k_counts': {**kk, 'as_saved_source': 'stage0.json item6_counts (the durable mnta-osc-core board, which holds no zones); '
+                                                                         f'recounted here on a fresh copy: {ks["native_unconnected_edges"]}',
+                                                   'refilled_source': 'result review fix (2717f72b): a scratch copy .circuit-cache/jr-pilot3-k/ of the durable '
+                                                                      'mnta-osc-core folder (checked against mount-agnd-boards.sha256), with the 4 zone '
+                                                                      'specifications of design/boards/osc-core.json added as route_kicad.py prepare does '
+                                                                      '(s3_kzones.py: apply_classes, ensure_zones; 5 zone layers), then s0_edges.py refill',
+                                                   'refilled_board_sha256': kz['board_sha256'],
+                                                   'correction': 'the earlier refilled count, 10,679, came from pilot 2, whose K copy had no zones, so a '
+                                                                 'refill closed nothing; the earlier reason "the K copy has no routed copper" was wrong. '
+                                                                 'Pilot 2\'s Method row carries the same limit (not changed here)'},
                                       'k_estimate_basis': 'figure times K native open edges on the same counting basis, linear (ASSUMED)'})
     # reproducibility
     s2b = load(f'{R2}/stage2/rec-9-rest.json') is not None

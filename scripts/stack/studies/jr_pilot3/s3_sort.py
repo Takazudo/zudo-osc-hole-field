@@ -6,7 +6,9 @@ Open edges are those of the complete native ratsnest after a refill (ROUTE_DIR/s
 ends come from stage3/ends.json. Each edge is sorted by its ends (brief):
 - "no via site": at least one end is an SMD pin with no track and no via (its cluster is SMD pads only);
 - "no channel": both ends are fanned or routed, and the router found no path for that net: the latest of classes 9,
-  8, 7 and 3 that attempted the net gave a failed connection with cause no channel, no layer, rule or budget;
+  8, 7 and 3 that attempted the net gave a failed connection with cause no channel, no layer, rule or budget. The
+  attribution is per net, not per edge: a failure on another edge of the same net counts, and an edge carries every
+  such cause of its net (so cause totals can exceed the edge count);
 - "other", with the cause.
 Region: the net's instance (stage 0 item 4 net membership), else the instance of the first end that is a pad on a
 footprint of one instance, else "no region". Cell: the 5 mm cell, counted from the board outline's lower-left
@@ -155,6 +157,8 @@ def main(route_dir, st0_p, out_p, pic_p, use_p):
            'board_sha256': edges['board_sha256'], 'basis': 'complete native ratsnest after an in-memory refill (s0_edges.py refill)',
            'open_edges': len(out), 'open_nets': len({x['net'] for x in out}), 'sort_counts': count(out),
            'causes_by_sort': {k: dict(sorted(v.items(), key=lambda kv: (-kv[1], str(kv[0])))) for k, v in sorted(sub_other.items())},
+           'edges_with_more_than_one_cause': sum(1 for x in out if x['sort'] != 'no via site' and len(x['cause']) > 1),
+           'cause_attribution': 'per net: the failed causes of the latest router class that attempted the edge\'s net',
            'no_via_site_pins_by_fanout_reason': dict(sorted(no_site_reasons.items(), key=lambda kv: (-kv[1], str(kv[0])))),
            'by_region': by_region, 'cell_mm': CELL, 'origin_mm': [round(x0, 3), round(y0, 3)], 'by_cell': by_cell, 'edges': out}
     head = json.dumps({k: v for k, v in res.items() if k != 'edges'}, indent=1)

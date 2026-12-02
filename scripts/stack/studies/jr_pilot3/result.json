@@ -15,6 +15,7 @@
     "study_commits_changing_files_outside_study": [],
     "git_status_outside_study": [],
     "study_commits_since_start": [
+     "ff2ec821 JR pilot 3 reproducibility: second run of stages 1 to 3 byte-identical",
      "a014812a JR pilot 3 stage 3: 392 open edges (181 no via site, 211 no channel)",
      "1488ee81 JR pilot 3 stage 2: class 9 resumed with the net-class clearance fix",
      "e54045a8 JR pilot 3 stage 3 tooling, not run (stage 2 STOP)",
@@ -22,7 +23,9 @@
      "6950c886 JR pilot 3 stage 1 (DS-312): pilot 2 preparation unchanged; board equals aaea92b8, 0 parity and 0 error items",
      "75e4f3d1 JR pilot 3 stage 0 (DS-312): base equal to its hash lines, netlist equal to pilot 2's, 14 known items as the allowance"
     ],
-    "other_commits_since_start": []
+    "other_commits_since_start": [
+     "2717f72b JR pilot 3 result review (DS-312): accept after one record fix"
+    ]
    }
   },
   "Scripts": {
@@ -186,6 +189,9 @@
       "beyond_paths_added": 0,
       "beyond_paths_removed": 0
      },
+     "s3_kzones.py": {
+      "copied": false
+     },
      "s3_pictures.sh": {
       "copied": true,
       "added_lines": 5,
@@ -202,9 +208,9 @@
      },
      "s3_result.py": {
       "copied": true,
-      "added_lines": 352,
+      "added_lines": 367,
       "removed_lines": 188,
-      "beyond_paths_added": 351,
+      "beyond_paths_added": 366,
       "beyond_paths_removed": 187
      },
      "s3_run.sh": {
@@ -247,8 +253,8 @@
       "what": "fix after the class 9 STOP (authorised by the coordinator as a script correctness fix, not a change of terms): the grid clearance is the routed net's net-class clearance plus 0.01 mm (Default 0.21, Rails and Ground 0.26) instead of 0.21 mm for every net. Only class 9 routed rail nets through this script (class 7 routed link nets only, all Default, whose clearance is unchanged), so stage 2 was resumed from class 9 on board-after-8; the second run checks class 7 under the fixed script. The STOP run's board is kept in the durable folder as stage2/board-at-stop-after-9.kicad_pcb and its error in stop.json; its class 9 proposal, record and DRC summary were replaced there by the resumed ones (the originals' hashes are in durable-files.sha256 at 808c95d0)."
      },
      {
-      "file": "s3_run.sh, s3_ends.py, s3_sort.py, s3_result.py",
-      "what": "new: stage 3 final checks, the sort of open edges, copper use and this record"
+      "file": "s3_run.sh, s3_ends.py, s3_sort.py, s3_result.py, s3_kzones.py",
+      "what": "new: stage 3 final checks, the sort of open edges, copper use, the zoned K recount (result review 2717f72b) and this record"
      }
     ],
     "term_applications": [
@@ -3774,7 +3780,70 @@
      }
     },
     "minus12v_main_fill_stage1_mm2": 18028.112,
-    "unjoined_islands_under_50_mm2": [
+    "unjoined_islands": [
+     {
+      "area_mm2": 310.634,
+      "bbox_mm": [
+       389.644,
+       112.778,
+       411.585,
+       165.239
+      ]
+     },
+     {
+      "area_mm2": 293.219,
+      "bbox_mm": [
+       310.25,
+       165.818,
+       338.149,
+       200.2
+      ]
+     },
+     {
+      "area_mm2": 197.75,
+      "bbox_mm": [
+       382.801,
+       149.3,
+       406.75,
+       175.149
+      ]
+     },
+     {
+      "area_mm2": 121.032,
+      "bbox_mm": [
+       302.268,
+       135.512,
+       315.702,
+       154.95
+      ]
+     },
+     {
+      "area_mm2": 120.292,
+      "bbox_mm": [
+       369.574,
+       102.642,
+       384.757,
+       126.658
+      ]
+     },
+     {
+      "area_mm2": 108.892,
+      "bbox_mm": [
+       378.13,
+       123.759,
+       388.649,
+       143.183
+      ]
+     },
+     {
+      "area_mm2": 74.835,
+      "bbox_mm": [
+       385.72,
+       105.442,
+       399.45,
+       124.302
+      ]
+     },
      {
       "area_mm2": 40.639,
       "bbox_mm": [
@@ -3857,6 +3926,7 @@
       ]
      }
     ],
+    "join_search_limits": "an In3.Cu path within 8 mm and a via pair within 10 mm (s2_join12.py; ASSUMED, not terms of the brief)",
     "final_islands_record": {
      "count": 35,
      "needing_join": [
@@ -4124,19 +4194,25 @@
       "stage1_open_edges": 1711,
       "final": 392,
       "completed": 1319,
-      "k_native_open_edges": 10679,
+      "k_native_open_edges": 7913,
       "by_time": {
        "process": {
         "time_sec": 7175.736,
         "completed_connections": 1319,
         "seconds_per_completed_connection": 5.44,
-        "k_estimate_sec": 58093.8
+        "k_estimate_sec": 43046.7
        },
        "wall": {
+        "time_sec": 7870,
+        "completed_connections": 1319,
+        "seconds_per_completed_connection": 5.967,
+        "k_estimate_sec": 47216.9
+       },
+       "wall_first_run": {
         "time_sec": 11441,
         "completed_connections": 1319,
         "seconds_per_completed_connection": 8.674,
-        "k_estimate_sec": 92629.6
+        "k_estimate_sec": 68637.4
        }
       }
      },
@@ -4153,6 +4229,12 @@
         "k_estimate_sec": 34503.8
        },
        "wall": {
+        "time_sec": 7870,
+        "completed_connections": 2221,
+        "seconds_per_completed_connection": 3.543,
+        "k_estimate_sec": 37835.7
+       },
+       "wall_first_run": {
         "time_sec": 11441,
         "completed_connections": 2221,
         "seconds_per_completed_connection": 5.151,
@@ -4163,12 +4245,17 @@
     },
     "time_bases": {
      "process": "time.process_time of the class scripts, classes 2 to 9 summed (s2_escapes.py, a pilot 2 script, records none)",
-     "wall": "heavy-guard run time of s2_run.sh (all classes with their apply, DRC, keep and island steps: the first run to the class 9 STOP plus the class 9 resume, so the superseded class 9 is included) plus s3_run.sh; queue waits apart"
+     "wall": "heavy-guard run time of the second run (s1_run.sh, s2_run.sh with all nine classes and their apply, DRC, keep and island steps, s3_run.sh), which has no superseded class; queue waits apart. It includes stage 1 (about one minute)",
+     "wall_first_run": "the first run to the class 9 STOP plus the class 9 resume plus s3_run.sh; it includes the superseded class 9 of the STOP run and excludes stage 1"
     },
     "wall_sec": {
-     "stage2_to_stop": 8550,
-     "stage2_class9_resume": 2715,
-     "stage3": 176
+     "second_run_stages_1_to_3": 7870,
+     "first_run": {
+      "stage2_to_stop": 8550,
+      "stage2_class9_resume": 2715,
+      "stage3": 176,
+      "sum": 11441
+     }
     },
     "queue_wait_sec": {
      "stage2": {
@@ -4186,8 +4273,11 @@
     },
     "k_counts": {
      "as_saved": 10679,
-     "refilled": 10679,
-     "refilled_source": "pilot 2 result.json Method k_counts at 605351c0 (the K copy has no routed copper)"
+     "refilled": 7913,
+     "as_saved_source": "stage0.json item6_counts (the durable mnta-osc-core board, which holds no zones); recounted here on a fresh copy: 10679",
+     "refilled_source": "result review fix (2717f72b): a scratch copy .circuit-cache/jr-pilot3-k/ of the durable mnta-osc-core folder (checked against mount-agnd-boards.sha256), with the 4 zone specifications of design/boards/osc-core.json added as route_kicad.py prepare does (s3_kzones.py: apply_classes, ensure_zones; 5 zone layers), then s0_edges.py refill",
+     "refilled_board_sha256": "d5fc3f961ad0e0f0987cb2119801eb1b73f55f047d8814e66e42c95747078f2a",
+     "correction": "the earlier refilled count, 10,679, came from pilot 2, whose K copy had no zones, so a refill closed nothing; the earlier reason \"the K copy has no routed copper\" was wrong. Pilot 2's Method row carries the same limit (not changed here)"
     },
     "k_estimate_basis": "figure times K native open edges on the same counting basis, linear (ASSUMED)"
    }

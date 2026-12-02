@@ -15,7 +15,7 @@ edge, and `copper-use.json` gives copper use per 5 mm cell. Large per-class reco
 | Classes 3 to 9 | INCOMPLETE (a result): every class had a clean DRC and left earlier copper unchanged, but only M3 completed |
 | Completion | FAIL: 392 open edges after a refill (589 as saved); target 0 |
 | Critical nets | FAIL: 83 of 182 critical nets open, 79 of them FH12 link nets |
-| Planes | FAIL: the −12V In3.Cu fill is in 35 islands; 16 hold unjoined −12V copper, 9 of them under 50 mm² |
+| Planes | FAIL: the −12V In3.Cu fill is in 35 islands; 16 of them hold unjoined −12V copper |
 | Reproducibility | PASS: the second run of stages 1 to 3, all nine classes, is byte-identical |
 | Scripts, Against pilot 2, Method, Requests, Durable copy | RECORDED |
 | Exit | PASS (no failed gate row; incomplete classes are a result) |
@@ -69,19 +69,27 @@ The main fill area after each class was:
 After class 9, 35 islands remain and 16 hold −12V copper that is not joined. The joins (`s2_join12.py`) connected
 6 of 10 islands after class 8 and 2 of 19 after class 9.
 
-The unjoined islands under 50 mm² fail the Planes row. They are not a STOP. Areas and bounds in mm:
+All 16 unjoined islands fail the Planes row; that is a result, not a STOP. The join searches an In3.Cu path within
+8 mm and a via pair within 10 mm. Both limits are ASSUMED; they are not terms of the brief. Areas and bounds in mm:
 
 | Area (mm²) | Bounds (x0, y0, x1, y1) |
 | --- | --- |
-| 40.6 | 325.3, 176.5, 339.3, 188.6 |
-| 35.4 | 317.9, 141.7, 331.3, 157.9 |
+| 310.6 | 389.6, 112.8, 411.6, 165.2 |
+| 293.2 | 310.2, 165.8, 338.1, 200.2 |
+| 197.8 | 382.8, 149.3, 406.8, 175.1 |
+| 121.0 | 302.3, 135.5, 315.7, 154.9 |
+| 120.3 | 369.6, 102.6, 384.8, 126.7 |
+| 108.9 | 378.1, 123.8, 388.6, 143.2 |
+| 74.8 | 385.7, 105.4, 399.4, 124.3 |
+| 40.6 | 325.2, 176.5, 339.3, 188.6 |
+| 35.4 | 317.9, 141.7, 331.2, 157.9 |
 | 27.4 | 378.4, 112.6, 386.3, 124.2 |
 | 19.3 | 386.9, 134.2, 390.6, 148.1 |
 | 10.9 | 410.5, 154.1, 413.5, 160.5 |
 | 10.7 | 322.5, 148.7, 327.1, 155.1 |
-| 9.2 | 397.5, 134.1, 400.3, 140.4 |
+| 9.2 | 397.4, 134.1, 400.3, 140.4 |
 | 7.4 | 329.5, 167.4, 335.3, 171.4 |
-| 0.9 | 292.4, 92.6, 293.5, 93.9 |
+| 0.9 | 292.4, 92.6, 293.5, 93.8 |
 
 The other planes:
 - `agnd_plane` (In1.Cu) and `+12V_plane` (In4.Cu) are one area each.
@@ -112,20 +120,31 @@ All figures are on the refilled basis.
 | Vias | 3,241 | 3,245 |
 | Track length F / In2 / In3 / B (mm) | 3,716 / 7,600 / 6,173 / 3,948 | 3,492 / 7,368 / 5,520 / 3,574 |
 
-## Method: 5.44 s per completed connection on the refilled basis
+## Method: 5.44 s per completed connection refilled, 3.23 s as saved; K estimates 43,047 s and 34,504 s
 
 Both bases count from the stage 1 board's open edges.
 - **Router process time:** 7,176 s for classes 2 to 9 after the resume. `s2_escapes.py`, pilot 2's script, records
   none.
-- **Wall time:** 11,441 s. This is the stage 2 run to the STOP plus the class 9 resume plus stage 3, with no queue
-  waits.
+- **Wall time:** 7,870 s, the second run of stages 1 to 3 with all nine classes. It includes no superseded class and
+  had no queue wait. The first run's 11,441 s (stage 2 to the STOP, plus the class 9 resume, plus stage 3) includes
+  the superseded class 9 and is kept in `result.json` as `wall_first_run`.
 
-| Basis | Stage 1 edges → final | Completed | Process s per connection | K estimate (process) | Wall s per connection | K estimate (wall) |
-| --- | --- | --- | --- | --- | --- | --- |
-| Refilled | 1,711 → 392 | 1,319 | 5.44 | 58,094 s | 8.67 | 92,630 s |
-| As saved | 2,810 → 589 | 2,221 | 3.23 | 34,504 s | 5.15 | 55,008 s |
+| Basis | Stage 1 edges → final | Completed | K edges | Process s per connection | K estimate (process) | Wall s per connection | K estimate (wall) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Refilled | 1,711 → 392 | 1,319 | 7,913 | 5.44 | 43,047 s | 5.97 | 47,217 s |
+| As saved | 2,810 → 589 | 2,221 | 10,679 | 3.23 | 34,504 s | 3.54 | 37,836 s |
 
-The K estimate takes the figure times K's 10,679 native open edges and is linear (ASSUMED).
+The K estimate takes the figure times K's native open edges on the same basis and is linear (ASSUMED).
+
+The K counts were corrected after the result review (2717f72b):
+- The refilled K count is now 7,913. It comes from a scratch copy of the durable `mnta-osc-core` folder in
+  `.circuit-cache/jr-pilot3-k/`, checked against its hash list. `s3_kzones.py` added the four zone specifications of
+  `design/boards/osc-core.json` to that copy, as `route_kicad.py prepare` does, then `s0_edges.py … refill` counted
+  the edges.
+- The earlier refilled count, 10,679, was taken from pilot 2. Pilot 2's K copy holds no zones, so a refill closed
+  nothing, and the stated reason, "no routed copper", was wrong.
+- Pilot 2's Method row has the same limit. It is not changed here.
+- No candidate board was written and no tracked design file changed.
 
 ## Reproducibility passed: the second run of stages 1 to 3 is byte-identical
 
@@ -168,7 +187,9 @@ The 392 open edges sort into:
 - **"no via site": 181.** One end is an SMD pin with no track and no via. Fan-out found no site for every such pin
   (via keep-out, pad or clearance).
 - **"no channel": 211.** Both ends were fanned or routed, and the router found no path. Causes: 205 no channel,
-  11 rule (the −12V fill guard).
+  11 rule (the −12V fill guard). 5 edges carry both causes, so the causes add up to 216. The cause is assigned per
+  net, not per edge: an edge carries the failed causes of the last router class that attempted its net (class 9 for
+  all 211), so a failure on another edge of the same net counts.
 - **"other": 0.**
 
 Worst regions by open edges:
