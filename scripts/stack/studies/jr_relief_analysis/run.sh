@@ -62,6 +62,6 @@ $PY $D/readme.py "$OUT"
 for f in trace-6l.json trace-8l.json sizes-jr.json sizes-jl.json sizes-k.json blocks.json fp-6l.json fp-8l.json fab-rows.json inputs-before.json inputs-after.json; do
   cp "$W/$f" "$DUR/$f"
 done
-(cd "$DUR" && sha256sum $(ls | grep -v '^SHA256SUMS$' | sort) > SHA256SUMS)
+(cd "$DUR" && find . -type f ! -path ./SHA256SUMS -printf '%P\n' | LC_ALL=C sort | xargs -d '\n' sha256sum > SHA256SUMS)
 cp "$DUR/SHA256SUMS" "$OUT/durable-files.sha256"
 echo "run complete"

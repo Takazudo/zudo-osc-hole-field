@@ -96,6 +96,117 @@ def svg(dump_edges, pins_xy, rows, title, colors):
     return buf.getvalue()
 
 
+
+# Record fixes after the result review mc04-jr-relief-analysis-result-review-20261202.md (1e4fb4a6); computed from the
+# same step outputs, no measure rerun.
+RAIL_NETS = ('+12V', '-12V', '+5V', 'AGND')   # s2_exact.CLASS_CL: 0.25 mm for these nets, 0.20 mm for every other net
+STUB_W = {'Ground': 0.50, 'Rails': 0.40, 'Default': 0.20}   # s2_fanout.py:11, stage0 item3_class_vias
+TIE_RULE = ('obstacles are ordered by share, largest first; equal shares by kind in the order same-face pad, opposite-face '
+            'pad, hole, keep-out, FH12 land row, board edge, earlier copper, outside the -12V target, inverting-node copper '
+            '(relief_geom.KIND_ORDER); then by identity')
+
+
+def cl(a, b):
+    return max(0.25 if a in RAIL_NETS else 0.20, 0.25 if b in RAIL_NETS else 0.20)
+
+
+def review_fixes(rows, dump, parts, types, sh_rows, nvs_count):
+    from shapely.geometry import Point, Polygon
+    pads = defaultdict(list)
+    for q in dump['pads']:
+        if q['poly'] and not q['drill']:
+            pads[q['ref']].append(q)
+    own = [r for r in rows if r['cause_label'] == 'own part']
+    split = {}
+    for r in own:
+        k = split.setdefault(r['class'], {'share_1.0': 0, 'share_below_1.0': 0})
+        k['share_1.0' if r['main_cause']['share'] == 1.0 else 'share_below_1.0'] += 1
+    by_class = {}
+    for r in rows:
+        by_class.setdefault(r['cause_label'], Counter())[r['class']] += 1
+    one = [r for r in own if r['main_cause']['share'] == 1.0]
+    origin = []
+    for r in one:
+        ref, num = r['pin'].rsplit('.', 1)
+        me = next(q for q in pads[ref] if q['pad'] == num)
+        c = Point(me['xy'][0] / 1e6, me['xy'][1] / 1e6)
+        face = r['face']
+        best = None
+        for q in pads[ref]:
+            if q is me or q['net'] == r['net'] or face not in q['layers']:
+                continue
+            d = c.distance(Polygon([(x / 1e6, y / 1e6) for x, y in q['poly']]).buffer(0))
+            need = STUB_W[r['class']] / 2 + cl(r['net'], q['net']) + 0.01
+            if best is None or d - need < best[0] - best[1]:
+                best = (d, need, f"{ref}.{q['pad']}", q['net'])
+        origin.append({'pin': r['pin'], 'part': r['role'].split('@')[0], 'net': r['net'], 'nearest_other_net_own_pad': best[2] if best else None,
+                       'distance_from_pad_centre_mm': round(best[0], 4) if best else None, 'needed_by_ground_stub_mm': round(best[1], 4) if best else None,
+                       'needed_by_default_stub_mm': round(STUB_W['Default'] / 2 + cl(r['net'], best[3]) + 0.01, 4) if best else None})
+    ties = [r for r in rows if r['main_cause']['own_part'] and r['main_cause_apart_from_own_part']
+            and r['main_cause_apart_from_own_part']['share'] == r['main_cause']['share']]
+    tie_with = Counter((r['main_cause']['share'] == 1.0, r['main_cause_apart_from_own_part']['identity'].split(', net')[0]) for r in ties)
+    # measure 3: an edge ending at two unsited pins of different main causes is counted under both
+    per_cause = defaultdict(set)
+    per_type = defaultdict(set)
+    for r in rows:
+        for e in r['edges_at_stake']:
+            per_cause[r['cause_label']].add(e['edge'])
+            per_type[r['block_type']].add(e['edge'])
+    distinct = set().union(*per_cause.values()) if per_cause else set()
+    # measure 2 over the instances that hold the role
+    holders = defaultdict(set)
+    for ref, v in parts.items():
+        holders[(v['block_type'], v['role'])].add(v['instance'])
+    groups = defaultdict(set)
+    for r in rows:
+        groups[(r['block_type'], r['role'])].add(r['instance'])
+    hold_rows = []
+    for (t, role), insts in sorted(groups.items(), key=lambda kv: (kv[0][0], natural(kv[0][1]))):
+        if t.startswith('no region') or len(types.get(t, [])) < 2:
+            continue
+        h = sorted(holders[(t, role.rsplit(' pad ', 1)[0])])
+        hold_rows.append({'block_type': t, 'role': role, 'unsited_in': sorted(insts), 'holding_instances': h, 'instances_of_type': len(types[t]),
+                          'every_holding_instance': len(insts) == len(h), 'repeating_by_holders': len(h) >= 2 and 2 * len(insts) >= len(h),
+                          'repeating_by_type': 2 * len(insts) >= len(types[t])})
+    ext = [s for s in sh_rows if s['scope'].startswith('extension')]
+    share = {r['pin']: r['main_cause']['share'] for r in rows}
+    ext1 = [s for s in ext if share[s['pin']] == 1.0]
+    return {
+        'measure1_record_fix': {
+            'own_part_by_class_and_share': dict(sorted(split.items())),
+            'main_cause_by_class': {k: dict(sorted(v.items())) for k, v in sorted(by_class.items())},
+            'unsited_by_class': dict(sorted(Counter(r['class'] for r in rows).items())),
+            'own_part_multi_pad_ics': sum(1 for r in own if '+' in r['role'].split(' pad ')[0]),
+            'own_part_share_1.0': {'pins': len(one), 'parts': dict(sorted(Counter(o['part'] for o in origin).items())),
+                                   'nets': dict(sorted(Counter(o['net'] for o in origin).items())),
+                                   'stub_fails_at_its_origin': sum(1 for o in origin if o['distance_from_pad_centre_mm'] is not None and o['distance_from_pad_centre_mm'] < o['needed_by_ground_stub_mm']),
+                                   'term': 'pilot 4 Ground stub: 0.50 mm wide with 0.25 mm clearance (jr_pilot4/s2_fanout.py:11); a stub starts at the pad centre, '
+                                           'so when an other-net pad of the same part lies closer than 0.25 + 0.25 + 0.01 mm to that centre every stub fails',
+                                   'rows': origin},
+            'tie_rule': TIE_RULE,
+            'own_part_rows_tied_with_next_cause': len(ties),
+            'ties_by_share_1.0_and_next_cause': [[k[0], k[1], v] for k, v in tie_with.most_common()]},
+        'measure2_record_fix': {
+            'rule': 'repeating by holders: unsited in at least half of the instances whose sheet holds the role (two or more holders); '
+                    'one-instance types (noise, wavefolder on JR) and no-region parts are set apart',
+            'roles': len(hold_rows), 'repeating_by_holders': sum(r['repeating_by_holders'] for r in hold_rows),
+            'repeating_by_type': sum(r['repeating_by_type'] for r in hold_rows),
+            'every_holding_instance': sum(r['every_holding_instance'] and len(r['holding_instances']) >= 2 for r in hold_rows),
+            'every_instance_of_type': sum(len(r['unsited_in']) == r['instances_of_type'] for r in hold_rows),
+            'every_holding_but_not_every_instance_of_type': [r for r in hold_rows if r['every_holding_instance'] and len(r['holding_instances']) >= 2 and len(r['unsited_in']) < r['instances_of_type']],
+            'single_holder_roles': [r for r in hold_rows if len(r['holding_instances']) < 2],
+            'rows': hold_rows},
+        'measure3_record_fix': {'edges_by_main_cause_sum': sum(len(v) for v in per_cause.values()), 'edges_distinct': len(distinct),
+                                'edges_counted_under_two_causes': sum(len(v) for v in per_cause.values()) - len(distinct),
+                                'edges_by_block_type_sum': sum(len(v) for v in per_type.values()), 'no_via_site_edges': nvs_count},
+        'measure4_record_fix': {'sited_state_reading': 'INTERPRETATION: "sited state unchanged" read as every pin the fan-out sited still gets a site; a gain is not a '
+                                                       'failure; unsited pins of the moved part and neighbours of a moved blocking part are not checked',
+                                'extension': 'INTERPRETATION beyond the brief: pins whose main cause is their own part and whose next cause is a pad of another part',
+                                'extension_pins': len(ext), 'extension_share_1.0': len(ext1), 'extension_share_1.0_found': sum(1 for s in ext1 if s['shift'])},
+        'measure6_record_fix': {'pins_the_trial_default_via_can_change': sum(r['class'] == 'Default' for r in rows),
+                                'pins_keeping_their_via': dict(sorted(Counter(r['class'] for r in rows if r['class'] != 'Default').items()))},
+    }
+
 COLORS = {'own part': '#7f7f7f', "another part's pad (same face)": '#d62728', "another part's pad (opposite face)": '#9467bd',
           'earlier copper': '#ff7f0e', 'keep-out': '#1f77b4', 'FH12 land row': '#2ca02c', 'inverting-node copper': '#8c564b',
           'hole': '#e377c2', 'board edge': '#17becf', 'outside the -12V target': '#bcbd22'}
@@ -216,6 +327,7 @@ def main(work, top, study, durable):
                                                               'pins': len(rows) - len(sh_rows)}},
             'measure6_fanout_sizes': {k: {kk: v[kk] for kk in ('sited', 'unsited') } | ({'freed_against_0.6/0.3': len(v['freed_against_0.6/0.3']), 'lost_against_0.6/0.3': len(v['lost_against_0.6/0.3'])} if 'freed_against_0.6/0.3' in v else {}) for k, v in tr['sizes'].items()},
         }
+        br.update(review_fixes(rows, dumps[b], parts, types, sh_rows, nvs_count))
         an['branches'][b] = br
         D.mkdir(parents=True, exist_ok=True)
         (D / f'obstacles-{b}.json').write_text(json.dumps({'branch': b, 'board_after_class_5_sha256': tr['board_sha256'], 'pins': full}, sort_keys=True) + '\n')
@@ -261,6 +373,10 @@ def main(work, top, study, durable):
                         'edges_at_stake_vs_no_via_site': {b: [an['branches'][b]['measure3_edges']['edges_ending_at_an_unsited_pin'], an['branches'][b]['measure3_edges']['no_via_site_edges_final']] for b in BRANCHES},
                         'fanout_0.6/0.3_sited_equal_pilot4': {b: sizes_fan[b]['0.6/0.3']['sited'] == p4[b] for b in BRANCHES},
                         'census_0.6/0.3_equal': {k: census[k]['0.6/0.3'].get('equals_census_record', False) for k in census}},
+        'reproducibility': {'record': 'reproducibility.json', 'method': 'a second complete run.sh into a scratch folder; analysis.json, pins-6l.json, '
+                            'pins-8l.json, shifts.json, via-sizes.json, the two pictures and the durable hash list (run outputs) compared byte for byte by repro.py',
+                            'note': 'the result lives in reproducibility.json, written after both runs, so that this file stays comparable'},
+        'exit': {'rule': 'run.sh and analysis.py exit non-zero on a STOP or a failed row', 'failed_rows_in_this_run': fails},
         'failures': fails}
     if not (ib['all_equal'] and ia['all_equal'] and scope['only_study'] and not scope['pcb_files_written']):
         fails.append('inputs or scope row failed')
