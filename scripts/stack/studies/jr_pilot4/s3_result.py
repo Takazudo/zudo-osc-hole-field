@@ -299,7 +299,10 @@ def main(study):
         esc_ok = bool(e) and not e['failed'] and len(e['lands']) == 280 and e['link_stub_end_vias'] == 118
         m1_ok = bool(m1) and not m1['link_failed'] and not m1['via_failed'] and len(m1['pairs']) == 194
         m2 = recs.get('m2')
-        cls_rows[b] = {'status': 'PASS' if gate_ok and esc_ok and m1_ok and len(x['labels']) >= 9 else ('FAIL' if not (gate_ok and esc_ok and m1_ok) else 'INCOMPLETE'),
+        incomplete = [c['label'] for c in x['classes'] if c['class'] not in ('escapes', 'm1') and
+                      ((c.get('connections') is not None and c.get('completed') != c.get('connections')) or (c['class'] == 'dist' and c.get('failed')))]
+        cls_rows[b] = {'status': 'FAIL' if not (gate_ok and esc_ok and m1_ok and len(x['labels']) >= 9) else
+                       ('PASS' if not incomplete else 'GATES PASS; classes incomplete (a result): ' + ', '.join(incomplete)),
                        'escapes': [sum(t['ok'] for t in e['lands']), len(e['lands'])] if e else None,
                        'm1': [m1 and len(m1['pairs']) - len(set(m1['link_failed']) | set(m1['via_failed'])), m1 and len(m1['pairs'])],
                        'm2_nodes_class3': [m2 and sum(nd['complete'] for nd in m2['nodes']), 56],
@@ -324,7 +327,7 @@ def main(study):
             m12_rows[b] = {'status': 'PASS' if planes and planes[0]['islands'] == 1 else 'FAIL',
                            'minus12v_plane_In4': planes and {k: planes[0][k] for k in ('islands', 'largest_mm2')},
                            'pins_with_no_tap': {'fanout_no_site': [p_['pin'] for p_ in fan.get('pins', []) if p_.get('net') == '-12V' and p_.get('sited') is False],
-                                                'dist_open': [o for o in dist.get('failed', []) if '-12V' in json.dumps(o)]},
+                                                'dist_open_islands': sorted({o if isinstance(o, str) else json.dumps(o) for o in dist.get('failed', []) if '-12V' in json.dumps(o)})},
                            'open_minus12v_edges_final': sum(1 for e_ in (x['oe'] or {}).get('edges', []) if e_['net'] == '-12V')}
         oe, edges, saved, drc = x['oe'], x['edges'], x['saved'], x['drc']
         pt = drc['per_type'] if drc else {}
@@ -371,8 +374,7 @@ def main(study):
         req_rows[b] = {'m2_pads_over_10mm': m2r and m2r['placement_requests'],
                        'pins_without_site': [{'pin': p_['pin'], 'net': p_['net'], 'reason': p_['reason']} for p_ in fanr.get('pins', []) if p_.get('sited') is False],
                        'regions_holding_open_edges': oe and oe['by_region']}
-    rows['Classes, per branch'] = row('PASS' if all(r['status'] == 'PASS' for r in cls_rows.values()) else
-                                      ('FAIL' if any(r['status'] == 'FAIL' for r in cls_rows.values()) else 'INCOMPLETE (a result)'), cls_rows)
+    rows['Classes, per branch'] = row(' / '.join(f'{b}: {r["status"]}' for b, r in cls_rows.items()), cls_rows)
     rows['-12V, per branch'] = row(' / '.join(f'{b}: {r["status"]}' for b, r in m12_rows.items()), m12_rows)
     rows['Completion, per branch'] = row(' / '.join(f'{b}: {r["status"]}' for b, r in comp_rows.items()), comp_rows)
     rows['Via in pad, per branch'] = row('RECORDED', vip_rows)
@@ -399,7 +401,8 @@ def main(study):
                    'track_length_mm_by_layer': f.get('copper', {}).get('track_length_mm_by_layer'),
                    'copper_use': x['cu'] and {l: {'peak': v['max'], 'mean': v['mean']} for l, v in x['cu']['layers'].items()},
                    'router_process_sec': x['route']['process_sec_total'], 'wall_sec': wall(b)['total'], 'wall_parts_sec': wall(b),
-                   'wall_basis': 'heavy-guard run time of this branch: stage 2 (with any resume), stage 3' + (' and the 8L copy' if b == '8l' else '')}
+                   'wall_basis': 'heavy-guard run time of this branch: stage 2 (with any resume), stage 3' + (' and the 8L copy' if b == '8l' else '') +
+                                 '; stage 1 (36 s, shared) not included; the superseded 8L attempt not included'}
     rows['Comparison'] = row('RECORDED', {'basis': 'refilled (complete native ratsnest after an in-memory refill)', 'table': comp,
                                           'pilot3_records': f'{P3_REL}{{result,route,open-edges,copper-use}}.json at {P3}'})
     # reproducibility: the 8L transform and classes 1 to 6 on 8L
@@ -421,6 +424,7 @@ def main(study):
     gate = ('Inputs', 'Placement', 'Preparation', '6L equality', '8L copy', 'Parity')
     fails = [k for k in gate if rows[k]['status'] == 'FAIL']
     stops = [f'{b}: a class ended with a DRC error or parity item, or changed earlier copper' for b, g in gate_all.items() if not g]
+    stops += [f'{b}: escapes or M1 incomplete, or a class missing' for b, r in cls_rows.items() if r['status'] == 'FAIL']
     rows['Exit'] = row('FAIL' if fails or stops else 'PASS', {'failed_gate_rows': fails, 'stops': stops,
                                                               'note': 'an incomplete branch or open edges at the end are a result (brief)'})
     rows['Durable copy'] = row('RECORDED', {'folder': DURABLE, 'hash_list': 'SHA256SUMS there; durable-files.sha256 here', 'written': 'after this record'})
