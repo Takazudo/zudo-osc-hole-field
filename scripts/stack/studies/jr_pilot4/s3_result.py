@@ -4,7 +4,7 @@ row, the comparison of pilot 3, 6L and 8L). Host python.
 Usage: s3_result.py STUDY_DIR   (writes STUDY_DIR/route-6l.json, route-8l.json and result.json)
 Reads the study's stage0.json, prep.json, open-edges-<b>.json and copper-use-<b>.json; the branch folders
 .circuit-cache/jr-pilot4-6l/ and -8l/ (stage2 class records, DRC, keep, island, via-in-pad and equality records; stage3
-final checks); the 8L copy .circuit-cache/jr-pilot4-prep/s8/; the replays .circuit-cache/jr-pilot4-r1-s8/ and
+final checks); the 8L copy .circuit-cache/jr-pilot4-prep/s8/; the replays .circuit-cache/jr-pilot4-r2/s8/ (same folder depth as prep/s8) and
 .circuit-cache/jr-pilot4-r1/; the heavy-guard logs in .circuit-cache/jr-pilot4-logs/; and pilot 3's records at ab15af28
 through git show. It checks the inputs again (s0_seed.py check) and the git status from the start commit, and diffs
 the copied scripts against pilot 3 at ab15af28. Unvalidated draft tooling.
@@ -25,7 +25,7 @@ P3_REL = 'scripts/stack/studies/jr_pilot3/'
 PREP = '.circuit-cache/jr-pilot4-prep'
 BR = {'6l': '.circuit-cache/jr-pilot4-6l', '8l': '.circuit-cache/jr-pilot4-8l'}
 S8 = f'{PREP}/s8'
-R1S8, R1 = '.circuit-cache/jr-pilot4-r1-s8', '.circuit-cache/jr-pilot4-r1'
+R1S8, R1 = '.circuit-cache/jr-pilot4-r2/s8', '.circuit-cache/jr-pilot4-r1'
 LOGS = '.circuit-cache/jr-pilot4-logs'
 DURABLE = '/mnt/project-files/osc-fh12-variant/jr-pilot4/'
 PY = '/home/user/venv312/bin/python'
@@ -58,6 +58,13 @@ CHANGES = [
     {'file': 's3_run.sh, s3_sort.py', 'what': 's3_m12.py on 6L; the 8a record among the classes the sort reads'},
     {'file': 's2_vip.py, s8_make.py, s8_run.sh, s3_m12.py, s3_result.py', 'what': 'new: via-in-pad count, the 8L copy and its checks, '
      '-12V completion without the fill, this record'},
+    {'file': 's8_make.py (correction during the run)', 'what': 'the first 8L copy refilled every zone and saved the fill; the stage 1 '
+     'board is saved unfilled, so the router started 8L from 1,711 native open edges instead of 2,810 (fan-out set 1,282 instead of '
+     '2,128): a difference of fill state, not of stackup. That run was stopped in class 7, kept as '
+     '.circuit-cache/jr-pilot4-8l-superseded-filled/ (logs s8-superseded-filled.log, s2-8l-superseded-filled-stopped-in-class7.log), '
+     'and the copy remade unfilled (step 7) with a gate that its saved native open edges equal the stage 1 board\'s; 8L stage 2 '
+     'then ran again in fresh folders. Three earlier attempts of s8_make.py stopped at once on script errors (wxString sort, no '
+     'stackup descriptor binding, ZONE.Duplicate argument) and wrote no board; their logs are s8-attempt1..3-script-error.log'},
     {'file': 'all copied scripts', 'what': 'UUID tags (jr-pilot3-*, jr-pilot2-*, jr-pilot-*) kept as in pilot 3 so classes 1 to 6 '
      'are byte-equal on 6L'},
 ]
@@ -354,7 +361,10 @@ def main(study):
                                              'isolated_copper': 'zone fill fragments (2 on the stage 1 board)',
                                              'copper_sliver': 'zone fill slivers next to routed copper; warning severity',
                                              'silk_*': 'footprint artwork (library), not copper', 'text_height': 'footprint artwork (library)',
-                                             'unconnected_items': 'the open connections of the Completion row'},
+                                             'unconnected_items': 'the open connections of the Completion row',
+                                             'lib_footprint_issues (8L copy check only)': 'the copy check runs in .circuit-cache/jr-pilot4-prep/s8/, '
+                                             'one folder deeper than the project, so fp-lib-table\'s ${KIPRJMOD}/../../footprints path does not '
+                                             'resolve; warning severity; absent in the route folders'},
                        'capped_counts': 'unconnected_items (kicad-cli DRC JSON); the complete count is the native ratsnest'}
         par_rows[b] = drc and drc['schematic_parity_issues']
         fanr, m2r = recs.get('fanout') or {}, recs.get('m2')

@@ -4,7 +4,8 @@
 # project and rule files unchanged, native DRC with schematic parity (s2_drc.sh, refill in memory), footprint poses
 # against the stage 1 board (s3_poses.py), plane areas and islands after a refill (s2_islands.py) and a dump.
 # A STOP (exit 1): the transform changed a footprint, pad, net, outline or rule file; a parity or error-severity item;
-# a footprint moved; a plane (In1.Cu AGND, In4.Cu -12V, In5.Cu +12V) not one area.
+# a footprint moved; a plane (In1.Cu AGND, In4.Cu -12V, In5.Cu +12V) not one area; the saved copy's native open edges
+# differ from the stage 1 board's (both saved unfilled, so the routing starts from the same connectivity).
 # Usage: bash scripts/stack/studies/jr_pilot4/s8_run.sh PREP_DIR OUT_DIR   (repository root). Unvalidated draft tooling.
 set -euo pipefail
 cd "$(dirname "$0")/../../../.."
@@ -44,9 +45,12 @@ rows = {
     'planes': {f'{n} {l}': {'islands': planes[(n, l)]['islands'] if (n, l) in planes else None,
                             'area_mm2': planes[(n, l)]['area_mm2'] if (n, l) in planes else None} for n, l in want},
     'other_copper_zones': [p for p in isl['planes'] if (p['net'], p['layer']) not in want],
+    'native_open_edges_as_saved': dump['open_edges'],
+    'stage1_native_open_edges_as_saved': json.loads(Path('scripts/stack/studies/jr_pilot4/prep.json').read_text())['native_open_edges_as_saved'],
 }
 ok = (rows['parity_items'] == 0 and rows['error_items'] == 0 and rows['footprints_moved_rotated_flipped'] == 0
       and rows['footprints_missing_added'] == 0 and all(v['islands'] == 1 for v in rows['planes'].values())
+      and rows['native_open_edges_as_saved'] == rows['stage1_native_open_edges_as_saved']
       and dump['layers'] == ['F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'B.Cu'])
 rows['verdict'] = 'PASS' if ok else 'STOP'
 (o / 's8-check.json').write_text(json.dumps(rows, indent=1) + '\n')
