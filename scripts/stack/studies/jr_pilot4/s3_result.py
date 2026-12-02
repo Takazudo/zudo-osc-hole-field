@@ -82,7 +82,10 @@ TERMS = [
      'cost In2.Cu 1.0, In3.Cu 1.5, In6.Cu 2.0, F.Cu and B.Cu 3.0 (pilot 3\'s method)'},
     {'term': 'via-in-pad count', 'applied_as': 'a class via (Default 0.6/0.3, Rails and Ground 0.7/0.3 mm) centred on the pad, on the '
      'board after class 6, under the exact clearances with a 0.01 mm margin on every copper layer; the pin\'s own pad is exempt'},
-    {'term': 'link class budget 1,000,000 (ASSUMED)', 'applied_as': 'first pass of class 7 only'},
+    {'term': 'link class budget 1,000,000 (ASSUMED)', 'applied_as': 'first pass of class 7 only. On 6L class 7 also differs from pilot 3 in a '
+     'second way: the -12V fill guard and the -12V plane are off from class 7 (branch rule that nothing depends on the In3.Cu fill), so '
+     'link copper may cut the fill; the In3.Cu fill was in 15 islands after class 7 (pilot 3: 1). The link gain (83 -> 139) is not the '
+     'budget\'s alone (result review finding 2)'},
 ]
 NOT_RUN = [
     'any electrical check of the routed copper: current and voltage drop of -12V on tracks, return paths, crosstalk, stability, vias on '
@@ -272,7 +275,8 @@ def main(study):
     mk = load(f'{S8}/s8-make.json')
     rows['Scripts'] = row('RECORDED', {'against': f'{P3_REL} at {P3}', 'mapping': '.circuit-cache/jr-pilot3- -> .circuit-cache/jr-pilot4-, jr_pilot3 -> jr_pilot4',
                                        'files': scripts_diff(), 'changes_beyond_paths_and_terms': CHANGES, 'term_applications': TERMS,
-                                       '8l_transform_steps': mk and mk['steps'], '8l_transform_script': 's8_make.py (docstring lists the steps)'})
+                                       '8l_transform_steps': mk and mk['steps'], '8l_transform_script': 's8_make.py (docstring lists the steps)',
+                                       'wrappers': {'folder': 'wrappers/ (tracked copies of the run wrappers and probes, result review finding 7)', 'invocations': INVOCATIONS}})
     pl = {}
     for b, x in X.items():
         p = x['poses']
@@ -324,7 +328,9 @@ def main(study):
             fan = recs.get('fanout') or {}
             planes = [z for z in (f or {}).get('zones', []) if z['net'] == '-12V' and z['layer'] == 'In4.Cu']
             dist = recs.get('dist') or {}
-            m12_rows[b] = {'status': 'PASS' if planes and planes[0]['islands'] == 1 else 'FAIL',
+            n_open = sum(1 for e_ in (x['oe'] or {}).get('edges', []) if e_['net'] == '-12V')
+            m12_rows[b] = {'status': (f'one area (term met); {n_open} -12V edges open' if planes and planes[0]['islands'] == 1 else 'FAIL'),
+                           'term': 'brief: -12V plane one area, pins with no tap listed (no 0-edge target for 8L)',
                            'minus12v_plane_In4': planes and {k: planes[0][k] for k in ('islands', 'largest_mm2')},
                            'pins_with_no_tap': {'fanout_no_site': [p_['pin'] for p_ in fan.get('pins', []) if p_.get('net') == '-12V' and p_.get('sited') is False],
                                                 'dist_open_islands': sorted({o if isinstance(o, str) else json.dumps(o) for o in dist.get('failed', []) if '-12V' in json.dumps(o)})},
@@ -368,7 +374,13 @@ def main(study):
                                              'lib_footprint_issues (8L copy check only)': 'the copy check runs in .circuit-cache/jr-pilot4-prep/s8/, '
                                              'one folder deeper than the project, so fp-lib-table\'s ${KIPRJMOD}/../../footprints path does not '
                                              'resolve; warning severity; absent in the route folders'},
-                       'capped_counts': 'unconnected_items (kicad-cli DRC JSON); the complete count is the native ratsnest'}
+                       'capped_counts': {'rule': 'kicad-cli DRC reports at most 199 items per type; a count of 199 is a floor (result review finding 1)',
+                                         'capped_types': sorted(k for k, n in pt.items() if n == 199),
+                                         'unconnected_items': 'capped in the DRC JSON; the complete count is the native ratsnest (Completion row)',
+                                         'via_dangling_uncapped': DANG.get(x['route']['board_stage2_sha256']),
+                                         'via_dangling_source': 'dangling-vias.json (s3_dangling.py: native TestTrackEndpointDangling on the refilled board; '
+                                                                'checked equal to the DRC count under the cap, 118 = 118)',
+                                         'silk_over_copper, silk_overlap': 'at least 199 (capped); footprint artwork, already 199 on the stage 1 board; not counted further'}}
         par_rows[b] = drc and drc['schematic_parity_issues']
         fanr, m2r = recs.get('fanout') or {}, recs.get('m2')
         req_rows[b] = {'m2_pads_over_10mm': m2r and m2r['placement_requests'],
@@ -403,7 +415,13 @@ def main(study):
                    'router_process_sec': x['route']['process_sec_total'], 'wall_sec': wall(b)['total'], 'wall_parts_sec': wall(b),
                    'wall_basis': 'heavy-guard run time of this branch: stage 2 (with any resume), stage 3' + (' and the 8L copy' if b == '8l' else '') +
                                  '; stage 1 (36 s, shared) not included; the superseded 8L attempt not included'}
+    m6 = m12_rows.get('6l') or {}
+    sup = SUPERSEDED()
     rows['Comparison'] = row('RECORDED', {'basis': 'refilled (complete native ratsnest after an in-memory refill)', 'table': comp,
+                                          'notes': {'6l_minus12v': f"6L, with the In3.Cu fill removed: {m6.get('minus12v_open_edges_without_fill')} -12V edges; the 446 on "
+                                                                   f"the refilled basis counts {sum(1 for e_ in (X['6l']['oe'] or {}).get('edges', []) if e_['net'] == '-12V')}, "
+                                                                   'since the refill still lets the In3.Cu fill join -12V',
+                                                    'superseded_8l_attempt_excluded': sup},
                                           'pilot3_records': f'{P3_REL}{{result,route,open-edges,copper-use}}.json at {P3}'})
     # reproducibility: the 8L transform and classes 1 to 6 on 8L
     t1, t2 = sha(f'{S8}/osc-jack-right.kicad_pcb'), sha(f'{R1S8}/osc-jack-right.kicad_pcb')
@@ -434,6 +452,45 @@ def main(study):
     (Path(study) / 'result.json').write_text(json.dumps(res, indent=1) + '\n')
     print(json.dumps({k: v['status'] for k, v in rows.items()}, indent=0))
     return 1 if fails or stops else 0
+
+
+DANG = {r['board_sha256']: r['dangling_vias'] for r in (json.loads((D / 'dangling-vias.json').read_text())['boards']
+                                                       if (D / 'dangling-vias.json').exists() else [])}
+INVOCATIONS = [
+    {'step': 'stage 0 and 1', 'command': 'heavy-guard.sh -- s0_run.sh 5efa19c6, then s1_run.sh .circuit-cache/jr-pilot4-base .circuit-cache/jr-pilot4-prep',
+     'env': 'PYTHONDONTWRITEBYTECODE=1', 'note': 'an inline guarded command; the exact line and its HEAVY_GUARD_MAX_RUN were not kept (log s01.log)'},
+    {'step': '6L stage 2', 'wrapper': 'wrappers/run6l.sh', 'env': 'JR4_STACK=6l HEAVY_GUARD_MAX_RUN=18000 (14,400 + 3,600)',
+     'command': 's2_run.sh .circuit-cache/jr-pilot4-prep .circuit-cache/jr-pilot4-6l'},
+    {'step': 'stage 3', 'wrapper': 'wrappers/run3.sh <6l|8l>', 'env': 'JR4_STACK=<branch> HEAVY_GUARD_MAX_RUN=7200',
+     'command': 's3_run.sh .circuit-cache/jr-pilot4-prep .circuit-cache/jr-pilot4-<branch>'},
+    {'step': '8L copy', 'wrapper': 'wrappers/run8.sh .circuit-cache/jr-pilot4-prep/s8', 'env': 'HEAVY_GUARD_MAX_RUN=7200',
+     'command': 's8_run.sh .circuit-cache/jr-pilot4-prep .circuit-cache/jr-pilot4-prep/s8'},
+    {'step': '8L stage 2', 'wrapper': 'wrappers/run8l.sh .circuit-cache/jr-pilot4-8l', 'env': 'JR4_STACK=8l HEAVY_GUARD_MAX_RUN=18000 '
+     'JR4_START_BOARD=.circuit-cache/jr-pilot4-prep/s8/osc-jack-right.kicad_pcb', 'command': 's2_run.sh .circuit-cache/jr-pilot4-prep .circuit-cache/jr-pilot4-8l 9'},
+    {'step': 'reproducibility', 'wrapper': 'wrappers/repro.sh', 'env': 'HEAVY_GUARD_MAX_RUN=18000; JR4_STACK=8l '
+     'JR4_START_BOARD=.circuit-cache/jr-pilot4-r2/s8/osc-jack-right.kicad_pcb for s2_run.sh',
+     'command': 's8_run.sh .circuit-cache/jr-pilot4-prep .circuit-cache/jr-pilot4-r2/s8, then s2_run.sh .circuit-cache/jr-pilot4-prep .circuit-cache/jr-pilot4-r1 6'},
+    {'step': 'sort and copper use', 'env': 'JR4_STACK=<branch>', 'command': 's3_sort.py .circuit-cache/jr-pilot4-<b> stage0.json open-edges-<b>.json '
+     'pictures/<b>/jr-pilot4-<b>-open-edges.svgz copper-use-<b>.json (host python, no guard)'},
+    {'step': 'dangling vias', 'command': 'scripts/kicad/run.sh python3 s3_dangling.py dangling-vias.json <boards> (no guard)'},
+    {'step': 'durable copy', 'wrapper': 'wrappers/durable.sh'},
+    {'note': 'every wrapper also sets PYTHONDONTWRITEBYTECODE=1 and runs from /home/user/wt-a'},
+]
+
+
+def SUPERSEDED():
+    sup = '.circuit-cache/jr-pilot4-8l-superseded-filled/route/stage2'
+    proc = 0.0
+    for f in sorted((ROOT / sup).glob('rec-*.json')):
+        p_ = json.loads(f.read_text()).get('process_sec')
+        proc += p_ if isinstance(p_, (int, float)) else 0
+    return {'filled_copy_wall_sec': guard_secs(f'{LOGS}/s8-superseded-filled.log'),
+            'stage2_wall_sec': guard_secs(f'{LOGS}/s2-8l-superseded-filled-stopped-in-class7.log'),
+            'stage2_end': 'killed in class 7 (heavy-guard exit 143)',
+            'stage2_router_process_sec_classes_2_to_6': round(proc, 3),
+            'class_7_process_sec': 'not recorded (killed before its record)',
+            'script_error_attempts': '3, each about 1 to 2 s, no board written',
+            'excluded_from': 'the 8L wall and router process time in the table'}
 
 
 def S_roles(b):

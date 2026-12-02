@@ -1,0 +1,24 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "method": "Usage: python3 s3_dangling.py OUT.json BOARD...   (through scripts/kicad/run.sh) kicad-cli DRC reports at most 199 items per type, so its via_dangling figure of 199 is a floor. Each board is refilled in memory, its connectivity rebuilt, and every via tested with the native CONNECTIVITY_DATA.TestTrackEndpointDangling, the test behind the DRC's via_dangling check. Checked against the DRC on boards under the cap: 118 = 118 after classes 1 and 5 on 6L. Unvalidated draft tooling. ",
+ "boards": [
+  {
+   "board": ".circuit-cache/jr-pilot4-6l/stage2/board-after-1.kicad_pcb",
+   "board_sha256": "b8a78cd4769ce198cc8ff8ab327fb62106f639fd5f37565f9c99791176b0e134",
+   "vias": 279,
+   "dangling_vias": 118
+  },
+  {
+   "board": ".circuit-cache/jr-pilot4-6l/stage2/board-stage2.kicad_pcb",
+   "board_sha256": "68fbf26b9904b8837b2aa50f4fdb22c3f7e391be53c87a8f996ca47965339ce1",
+   "vias": 3378,
+   "dangling_vias": 515
+  },
+  {
+   "board": ".circuit-cache/jr-pilot4-8l/stage2/board-stage2.kicad_pcb",
+   "board_sha256": "f345e105b649a1699df33010dc40b48de9f423a1cba4f5b686ae375d98e430f2",
+   "vias": 3267,
+   "dangling_vias": 307
+  }
+ ]
+}

@@ -24,6 +24,7 @@
     "study_commits_changing_files_outside_study": [],
     "git_status_outside_study": [],
     "study_commits_since_start": [
+     "fd956a24 docs(jr-pilot4): result, per-branch routes, README and durable hash list (DS-313)",
      "75a23461 feat(jr-pilot4): 8L branch copy, stage 2 and 3 records (DS-313)",
      "c6dcbe9a feat(jr-pilot4): 6L branch stage 2 and 3 records (DS-313)",
      "a4bd9144 feat(jr-pilot4): stage 0 and 1 records and pilot 4 tooling (DS-313)"
@@ -200,6 +201,9 @@
      "s2_vip.py": {
       "copied": false
      },
+     "s3_dangling.py": {
+      "copied": false
+     },
      "s3_ends.py": {
       "copied": true,
       "added_lines": 0,
@@ -233,9 +237,9 @@
      },
      "s3_result.py": {
       "copied": true,
-      "added_lines": 316,
+      "added_lines": 373,
       "removed_lines": 322,
-      "beyond_paths_added": 314,
+      "beyond_paths_added": 371,
       "beyond_paths_removed": 320
      },
      "s3_run.sh": {
@@ -346,7 +350,7 @@
      },
      {
       "term": "link class budget 1,000,000 (ASSUMED)",
-      "applied_as": "first pass of class 7 only"
+      "applied_as": "first pass of class 7 only. On 6L class 7 also differs from pilot 3 in a second way: the -12V fill guard and the -12V plane are off from class 7 (branch rule that nothing depends on the In3.Cu fill), so link copper may cut the fill; the In3.Cu fill was in 15 islands after class 7 (pilot 3: 1). The link gain (83 -> 139) is not the budget's alone (result review finding 2)"
      }
     ],
     "8l_transform_steps": [
@@ -411,7 +415,64 @@
       "fill_state": "saved unfilled, as the stage 1 board (no filled polygons); the plane check refills in memory (s2_islands.py)"
      }
     ],
-    "8l_transform_script": "s8_make.py (docstring lists the steps)"
+    "8l_transform_script": "s8_make.py (docstring lists the steps)",
+    "wrappers": {
+     "folder": "wrappers/ (tracked copies of the run wrappers and probes, result review finding 7)",
+     "invocations": [
+      {
+       "step": "stage 0 and 1",
+       "command": "heavy-guard.sh -- s0_run.sh 5efa19c6, then s1_run.sh .circuit-cache/jr-pilot4-base .circuit-cache/jr-pilot4-prep",
+       "env": "PYTHONDONTWRITEBYTECODE=1",
+       "note": "an inline guarded command; the exact line and its HEAVY_GUARD_MAX_RUN were not kept (log s01.log)"
+      },
+      {
+       "step": "6L stage 2",
+       "wrapper": "wrappers/run6l.sh",
+       "env": "JR4_STACK=6l HEAVY_GUARD_MAX_RUN=18000 (14,400 + 3,600)",
+       "command": "s2_run.sh .circuit-cache/jr-pilot4-prep .circuit-cache/jr-pilot4-6l"
+      },
+      {
+       "step": "stage 3",
+       "wrapper": "wrappers/run3.sh <6l|8l>",
+       "env": "JR4_STACK=<branch> HEAVY_GUARD_MAX_RUN=7200",
+       "command": "s3_run.sh .circuit-cache/jr-pilot4-prep .circuit-cache/jr-pilot4-<branch>"
+      },
+      {
+       "step": "8L copy",
+       "wrapper": "wrappers/run8.sh .circuit-cache/jr-pilot4-prep/s8",
+       "env": "HEAVY_GUARD_MAX_RUN=7200",
+       "command": "s8_run.sh .circuit-cache/jr-pilot4-prep .circuit-cache/jr-pilot4-prep/s8"
+      },
+      {
+       "step": "8L stage 2",
+       "wrapper": "wrappers/run8l.sh .circuit-cache/jr-pilot4-8l",
+       "env": "JR4_STACK=8l HEAVY_GUARD_MAX_RUN=18000 JR4_START_BOARD=.circuit-cache/jr-pilot4-prep/s8/osc-jack-right.kicad_pcb",
+       "command": "s2_run.sh .circuit-cache/jr-pilot4-prep .circuit-cache/jr-pilot4-8l 9"
+      },
+      {
+       "step": "reproducibility",
+       "wrapper": "wrappers/repro.sh",
+       "env": "HEAVY_GUARD_MAX_RUN=18000; JR4_STACK=8l JR4_START_BOARD=.circuit-cache/jr-pilot4-r2/s8/osc-jack-right.kicad_pcb for s2_run.sh",
+       "command": "s8_run.sh .circuit-cache/jr-pilot4-prep .circuit-cache/jr-pilot4-r2/s8, then s2_run.sh .circuit-cache/jr-pilot4-prep .circuit-cache/jr-pilot4-r1 6"
+      },
+      {
+       "step": "sort and copper use",
+       "env": "JR4_STACK=<branch>",
+       "command": "s3_sort.py .circuit-cache/jr-pilot4-<b> stage0.json open-edges-<b>.json pictures/<b>/jr-pilot4-<b>-open-edges.svgz copper-use-<b>.json (host python, no guard)"
+      },
+      {
+       "step": "dangling vias",
+       "command": "scripts/kicad/run.sh python3 s3_dangling.py dangling-vias.json <boards> (no guard)"
+      },
+      {
+       "step": "durable copy",
+       "wrapper": "wrappers/durable.sh"
+      },
+      {
+       "note": "every wrapper also sets PYTHONDONTWRITEBYTECODE=1 and runs from /home/user/wt-a"
+      }
+     ]
+    }
    }
   },
   "Placement": {
@@ -2916,7 +2977,7 @@
    }
   },
   "-12V, per branch": {
-   "status": "6l: OPEN (a result) / 8l: PASS",
+   "status": "6l: OPEN (a result) / 8l: one area (term met); 2 -12V edges open",
    "evidence": {
     "6l": {
      "status": "OPEN (a result)",
@@ -3271,7 +3332,8 @@
      ]
     },
     "8l": {
-     "status": "PASS",
+     "status": "one area (term met); 2 -12V edges open",
+     "term": "brief: -12V plane one area, pins with no tap listed (no 0-edge target for 8L)",
      "minus12v_plane_In4": {
       "islands": 1,
       "largest_mm2": 15049.451
@@ -3994,7 +4056,18 @@
       "unconnected_items": "the open connections of the Completion row",
       "lib_footprint_issues (8L copy check only)": "the copy check runs in .circuit-cache/jr-pilot4-prep/s8/, one folder deeper than the project, so fp-lib-table's ${KIPRJMOD}/../../footprints path does not resolve; warning severity; absent in the route folders"
      },
-     "capped_counts": "unconnected_items (kicad-cli DRC JSON); the complete count is the native ratsnest"
+     "capped_counts": {
+      "rule": "kicad-cli DRC reports at most 199 items per type; a count of 199 is a floor (result review finding 1)",
+      "capped_types": [
+       "silk_over_copper/warning",
+       "silk_overlap/warning",
+       "via_dangling/warning"
+      ],
+      "unconnected_items": "capped in the DRC JSON; the complete count is the native ratsnest (Completion row)",
+      "via_dangling_uncapped": 515,
+      "via_dangling_source": "dangling-vias.json (s3_dangling.py: native TestTrackEndpointDangling on the refilled board; checked equal to the DRC count under the cap, 118 = 118)",
+      "silk_over_copper, silk_overlap": "at least 199 (capped); footprint artwork, already 199 on the stage 1 board; not counted further"
+     }
     },
     "8l": {
      "status": "PASS",
@@ -4024,7 +4097,18 @@
       "unconnected_items": "the open connections of the Completion row",
       "lib_footprint_issues (8L copy check only)": "the copy check runs in .circuit-cache/jr-pilot4-prep/s8/, one folder deeper than the project, so fp-lib-table's ${KIPRJMOD}/../../footprints path does not resolve; warning severity; absent in the route folders"
      },
-     "capped_counts": "unconnected_items (kicad-cli DRC JSON); the complete count is the native ratsnest"
+     "capped_counts": {
+      "rule": "kicad-cli DRC reports at most 199 items per type; a count of 199 is a floor (result review finding 1)",
+      "capped_types": [
+       "silk_over_copper/warning",
+       "silk_overlap/warning",
+       "via_dangling/warning"
+      ],
+      "unconnected_items": "capped in the DRC JSON; the complete count is the native ratsnest (Completion row)",
+      "via_dangling_uncapped": 307,
+      "via_dangling_source": "dangling-vias.json (s3_dangling.py: native TestTrackEndpointDangling on the refilled board; checked equal to the DRC count under the cap, 118 = 118)",
+      "silk_over_copper, silk_overlap": "at least 199 (capped); footprint artwork, already 199 on the stage 1 board; not counted further"
+     }
     }
    }
   },
@@ -4205,6 +4289,18 @@
        "total": 9803
       },
       "wall_basis": "heavy-guard run time of this branch: stage 2 (with any resume), stage 3 and the 8L copy; stage 1 (36 s, shared) not included; the superseded 8L attempt not included"
+     }
+    },
+    "notes": {
+     "6l_minus12v": "6L, with the In3.Cu fill removed: 15 -12V edges; the 446 on the refilled basis counts 14, since the refill still lets the In3.Cu fill join -12V",
+     "superseded_8l_attempt_excluded": {
+      "filled_copy_wall_sec": 37,
+      "stage2_wall_sec": 1587,
+      "stage2_end": "killed in class 7 (heavy-guard exit 143)",
+      "stage2_router_process_sec_classes_2_to_6": 437.737,
+      "class_7_process_sec": "not recorded (killed before its record)",
+      "script_error_attempts": "3, each about 1 to 2 s, no board written",
+      "excluded_from": "the 8L wall and router process time in the table"
      }
     },
     "pilot3_records": "scripts/stack/studies/jr_pilot3/{result,route,open-edges,copper-use}.json at ab15af28"
