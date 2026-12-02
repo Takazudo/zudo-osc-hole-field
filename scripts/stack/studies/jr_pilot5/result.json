@@ -25,10 +25,18 @@
     "study_commits_changing_files_outside_study": [],
     "git_status_outside_study": [],
     "study_commits_since_start": [
+     "0350b6d5 study(jr-pilot5): exact clearance fix, both branches through stage 3, result and README",
      "037dac7a study(jr-pilot5): scripts, stage 0, preparation and the 6L class 9 STOP record"
     ],
     "own_changes": "only under the study folder (the commits above and the working tree)",
     "manager_commits_outside_study": [
+     {
+      "commit": "05c390d9",
+      "subject": "JR pilot 5 result review (DS-315): accept with record fixes",
+      "files": [
+       "circuit/orchestration/campaigns/osc-stack-20261114/reviews/mc04-jr-pilot5-result-review-20261202.md"
+      ]
+     },
      {
       "commit": "84cc5643",
       "subject": "fix(campaign): restore decisions.md rows DS-1 to DS-314 lost in 5439411b",
@@ -44,7 +52,7 @@
       ]
      }
     ],
-    "manager_commits_note": "the manager's commits outside the study: ab730b8c appends DS-316 to decisions.md and 84cc5643 restores decisions.md rows DS-1 to DS-314 lost in 5439411b; neither is a pilot 5 change"
+    "manager_commits_note": "the manager's commits outside the study: ab730b8c appends DS-316 to decisions.md and 84cc5643 restores decisions.md rows DS-1 to DS-314 lost in 5439411b; 05c390d9 adds the result review of this study (reviews/mc04-jr-pilot5-result-review-20261202.md), after which only the record fixes were made; none is a pilot 5 change"
    }
   },
   "Scripts": {
@@ -335,10 +343,10 @@
      "s3_result.py": {
       "copied": true,
       "from": "scripts/stack/studies/jr_pilot4/s3_result.py at ac4c326b",
-      "added_lines": 445,
-      "removed_lines": 230,
-      "beyond_paths_added": 441,
-      "beyond_paths_removed": 226
+      "added_lines": 519,
+      "removed_lines": 232,
+      "beyond_paths_added": 515,
+      "beyond_paths_removed": 228
      },
      "s3_run.sh": {
       "copied": true,
@@ -464,6 +472,10 @@
      {
       "term": "rung b: a second segment at class width may follow the neck to reach a site within the 3.0 mm reach",
       "applied_as": "directions as rung a around the neck direction without 180 degrees, 0.05 mm steps; the via centre within 1.0, then 2.0, then 3.0 mm of the point where the neck leaves the pad (rung a's reach is the via distance beyond the pad edge); a via at the neck end first"
+     },
+     {
+      "term": "rung b: the neck leaves along the pad's long axis, away from its part's centre (brief Revision 1)",
+      "applied_as": "a pad within 0.01 mm of the centre of its part's other pads (the 43 TMUX7412FRRPR exposed pads 17) has no away direction, so it gets no neck; rung d covers exactly those pads. Decided after the first 6L record run, whose rung b sent a neck out of U7403.17 in a direction taken from rounding noise (attempts.json, superseded, with its cost). The brief's STOP for a term that cannot be applied without changing its meaning was not invoked: the term is applied unchanged to every pad that has an away direction, and for a pad with none the brief itself supplies the route, rung d, so no meaning changes"
      },
      {
       "term": "rung c: a track at the rung a or b width, at most 1.5 mm, to copper of the same net on the pin's face",
@@ -3936,7 +3948,15 @@
        "Rails": 6,
        "Signal": 215
       },
-      "unsited_basis": "relief analysis pins at c01732d1 (pilot 4 replay)"
+      "unsited_basis": "relief analysis pins at c01732d1 (pilot 4 replay)",
+      "minus12v": {
+       "open_edges_without_in3_fill": 15,
+       "class_8a": [
+        109,
+        138
+       ]
+      },
+      "wall_runs": "one pass"
      },
      "pilot5 6l": {
       "open_edges": 435,
@@ -3995,6 +4015,24 @@
        "classes_6_to_9_stopped_at_class_9": 5824,
        "classes_7_to_9_rerun": 5499,
        "stage3": 281
+      },
+      "wall_runs": "two runs combined (classes 6 to 9 stopped at class 9, then classes 7 to 9 again)",
+      "wall_single_pass": {
+       "wall_sec": 7732,
+       "parts_sec": {
+        "classes_1_to_5": 1366,
+        "class_6_share_of_the_stopped_run": 586,
+        "classes_7_to_9_rerun": 5499,
+        "stage3": 281
+       },
+       "how": "class 6 share = modification time of stage2/joins-6.json (the last file class 6 writes) less the stopped run's start (modification time of s2-6l-from6.log, written last at its end, less its heavy-guard seconds); the rerun of classes 7 to 9 stands for them because its boards after classes 7, 8a and 8 equal the stopped run's byte for byte; one pass on pilot 4's basis, but for the exact check's own cost in the rerun"
+      },
+      "minus12v": {
+       "open_edges_without_in3_fill": 21,
+       "class_8a": [
+        98,
+        138
+       ]
       },
       "wall_basis": "heavy-guard run time of this branch: classes 1 to 5, classes 6 to 9 (resumed from the board after class 5), stage 3; stages 0 and 1 and the 8L copy (65 s, shared) not included; 6L includes the run of classes 6 to 9 that the class 9 STOP ended (its classes 7 to 9 superseded) and the rerun of classes 7 to 9"
      },
@@ -4055,7 +4093,23 @@
        "Rails": 6,
        "Signal": 220
       },
-      "unsited_basis": "relief analysis pins at c01732d1 (pilot 4 replay)"
+      "unsited_basis": "relief analysis pins at c01732d1 (pilot 4 replay)",
+      "minus12v": {
+       "open_minus12v_edges_final": 2,
+       "pins_with_no_tap": {
+        "fanout_no_site": [
+         "D7202.1",
+         "D4603.1",
+         "D8312.1",
+         "D8409.1"
+        ],
+        "dist_open_islands": [
+         "-12V-53",
+         "-12V-85"
+        ]
+       }
+      },
+      "wall_runs": "one pass"
      },
      "pilot5 8l": {
       "open_edges": 304,
@@ -4119,7 +4173,107 @@
        "classes_6_to_9": 6123,
        "stage3": 292
       },
+      "wall_runs": "one pass",
+      "wall_single_pass": null,
+      "minus12v": {
+       "open_minus12v_edges_final": 1,
+       "pins_with_no_tap": {
+        "fanout_not_sited": [
+         "D7202.1",
+         "D4603.1"
+        ],
+        "dist_open_islands": [
+         "-12V-85"
+        ]
+       }
+      },
       "wall_basis": "heavy-guard run time of this branch: classes 1 to 5, classes 6 to 9 (resumed from the board after class 5), stage 3; stages 0 and 1 and the 8L copy (65 s, shared) not included"
+     }
+    },
+    "why_unsited_pins_halved_while_open_edges_barely_moved": {
+     "6l": {
+      "rail_pins_were_joined_later_in_pilot4": {
+       "class8_deferred_pins": {
+        "pilot4": 336,
+        "pilot5": 28
+       },
+       "class8_process_sec": {
+        "pilot4": 4974.256,
+        "pilot5": 2125.688
+       },
+       "no_via_site_rail_edges": {
+        "pilot4": 11,
+        "pilot5": 6
+       }
+      },
+      "no_via_site_edges_are_signal": {
+       "pilot4": [
+        172,
+        183
+       ],
+       "pilot5": [
+        189,
+        195
+       ]
+      },
+      "ladder_copper_took_signal_sites": {
+       "signal_pins_sited": {
+        "pilot4": 968,
+        "pilot5": 953
+       },
+       "signal_pins_lost": 15,
+       "signal_pins_gained": 0,
+       "lost_with_class6_fanout_copper_among_top_obstacles": 15,
+       "new_bare_pins_at_no_via_site_ends": 23,
+       "of_them_unsited_signal_pins": 23
+      },
+      "no_channel_fell": {
+       "pilot4": 263,
+       "pilot5": 240
+      },
+      "basis": "pilot 4 open edges from its tracked open-edges-<b>.json at ac4c326b; pilot 4 class 8 record from its durable copy; rail edges are +12V, -12V and AGND, every other net is signal"
+     },
+     "8l": {
+      "rail_pins_were_joined_later_in_pilot4": {
+       "class8_deferred_pins": {
+        "pilot4": 338,
+        "pilot5": 30
+       },
+       "class8_process_sec": {
+        "pilot4": 4837.755,
+        "pilot5": 2137.16
+       },
+       "no_via_site_rail_edges": {
+        "pilot4": 9,
+        "pilot5": 6
+       }
+      },
+      "no_via_site_edges_are_signal": {
+       "pilot4": [
+        160,
+        169
+       ],
+       "pilot5": [
+        178,
+        184
+       ]
+      },
+      "ladder_copper_took_signal_sites": {
+       "signal_pins_sited": {
+        "pilot4": 963,
+        "pilot5": 949
+       },
+       "signal_pins_lost": 14,
+       "signal_pins_gained": 0,
+       "lost_with_class6_fanout_copper_among_top_obstacles": 14,
+       "new_bare_pins_at_no_via_site_ends": 27,
+       "of_them_unsited_signal_pins": 27
+      },
+      "no_channel_fell": {
+       "pilot4": 138,
+       "pilot5": 120
+      },
+      "basis": "pilot 4 open edges from its tracked open-edges-<b>.json at ac4c326b; pilot 4 class 8 record from its durable copy; rail edges are +12V, -12V and AGND, every other net is signal"
      }
     },
     "pilot4_records": "scripts/stack/studies/jr_pilot4/result.json at ac4c326b; unsited pins by class from scripts/stack/studies/jr_relief_analysis/pins-<b>.json at c01732d1"

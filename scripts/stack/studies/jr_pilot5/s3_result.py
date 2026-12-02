@@ -74,6 +74,13 @@ TERMS = [
      'applied_as': 'directions as rung a around the neck direction without 180 degrees, 0.05 mm steps; the via centre within 1.0, then '
                    '2.0, then 3.0 mm of the point where the neck leaves the pad (rung a\'s reach is the via distance beyond the pad '
                    'edge); a via at the neck end first'},
+    {'term': 'rung b: the neck leaves along the pad\'s long axis, away from its part\'s centre (brief Revision 1)',
+     'applied_as': 'a pad within 0.01 mm of the centre of its part\'s other pads (the 43 TMUX7412FRRPR exposed pads 17) has no away '
+                   'direction, so it gets no neck; rung d covers exactly those pads. Decided after the first 6L record run, whose rung b '
+                   'sent a neck out of U7403.17 in a direction taken from rounding noise (attempts.json, superseded, with its cost). '
+                   'The brief\'s STOP for a term that cannot be applied without changing its meaning was not invoked: the term is '
+                   'applied unchanged to every pad that has an away direction, and for a pad with none the brief itself supplies the '
+                   'route, rung d, so no meaning changes'},
     {'term': 'rung c: a track at the rung a or b width, at most 1.5 mm, to copper of the same net on the pin\'s face',
      'applied_as': 'a straight track from the pad centre to the nearest point of the target (a pad shrunk by 0.02 mm, a track\'s '
                    'centreline, a via disk shrunk by 0.05 mm, the AGND surface fill island shrunk by 0.05 mm as filled after class '
@@ -398,7 +405,7 @@ def main(study):
     lock = git('diff', '--name-only', START, '--', 'design/grid/placements.lock.json').split()
     mgr = [c for c in git('log', '--format=%H', f'{START}..HEAD').split() if c not in own]
     mgr_rec = [{'commit': c[:8], 'subject': git('log', '-1', '--format=%s', c).strip(), 'files': git('show', '--name-only', '--format=', c).split()} for c in mgr]
-    mgr_ok = all(c[:8] in ('ab730b8c', '84cc5643') for c in mgr)
+    mgr_ok = all(c[:8] in ('ab730b8c', '84cc5643', '05c390d9') for c in mgr)
     lock_sha = sha('design/grid/placements.lock.json')
     rows['Inputs'] = row('PASS' if seed.returncode == 0 and st0['inputs_after'].get('all_equal', True) and not changed and not status and not lock and mgr_ok
                          and lock_sha.startswith('297300b0') else 'FAIL',
@@ -408,7 +415,8 @@ def main(study):
                           'own_changes': 'only under the study folder (the commits above and the working tree)',
                           'manager_commits_outside_study': mgr_rec,
                           'manager_commits_note': 'the manager\'s commits outside the study: ab730b8c appends DS-316 to decisions.md and 84cc5643 restores '
-                                                  'decisions.md rows DS-1 to DS-314 lost in 5439411b; neither is a pilot 5 change'})
+                                                  'decisions.md rows DS-1 to DS-314 lost in 5439411b; 05c390d9 adds the result review of this study '
+                                                  '(reviews/mc04-jr-pilot5-result-review-20261202.md), after which only the record fixes were made; none is a pilot 5 change'})
     rows['Scripts'] = row('RECORDED', {'against': f'{P4_REL} at {P4} and {RA_REL} at {RA}', 'mapping': '.circuit-cache/jr-pilot4- -> .circuit-cache/jr-pilot5-, jr_pilot4 -> jr_pilot5',
                                        'files': scripts_diff(), 'changes_beyond_paths_and_terms': CHANGES, 'term_applications': TERMS,
                                        'exact_clearance_fix': exact_fix(),
@@ -556,6 +564,8 @@ def main(study):
         p4 = t4[b]
         comp[f'pilot4 {b}'] = {k: p4[k] for k in ('open_edges', 'sort', 'm2_nodes', 'link', 'fanout', 'vias', 'track_length_mm_by_layer', 'copper_use',
                                                    'router_process_sec', 'wall_sec')} | {'unsited_by_class': ua[b], 'unsited_basis': 'relief analysis pins at c01732d1 (pilot 4 replay)'}
+        comp[f'pilot4 {b}']['minus12v'] = m12_p4(b)
+        comp[f'pilot4 {b}']['wall_runs'] = 'one pass'
         f = x['figs'] or {}
         ws = guard_secs_all(f'{LOGS}/s2-{b}-from6.log')
         w3 = guard_secs_all(f'{LOGS}/s3-{b}.log')
@@ -566,6 +576,18 @@ def main(study):
             # 6L: class 6 ran in the run that the class 9 STOP ended; classes 7 to 9 were rerun with the exact check
             parts = {'classes_1_to_5': w1, 'classes_6_to_9_stopped_at_class_9': ws[-1] if ws else None,
                      'classes_7_to_9_rerun': w7[-1], 'stage3': w3[-1] if w3 else None}
+        single = None
+        if w7 and ws:
+            # class 6 share of the stopped run: from the guard start (log end time less its run time) to the last class 6 file
+            lg, j6 = ROOT / LOGS / f's2-{b}-from6.log', ROOT / BR[b] / 'stage2' / 'joins-6.json'
+            c6 = round(j6.stat().st_mtime - (lg.stat().st_mtime - ws[-1]))
+            single = {'wall_sec': w1 + c6 + w7[-1] + (w3[-1] if w3 else 0),
+                      'parts_sec': {'classes_1_to_5': w1, 'class_6_share_of_the_stopped_run': c6, 'classes_7_to_9_rerun': w7[-1],
+                                    'stage3': w3[-1] if w3 else None},
+                      'how': 'class 6 share = modification time of stage2/joins-6.json (the last file class 6 writes) less the stopped '
+                             'run\'s start (modification time of s2-6l-from6.log, written last at its end, less its heavy-guard seconds); '
+                             'the rerun of classes 7 to 9 stands for them because its boards after classes 7, 8a and 8 equal the '
+                             'stopped run\'s byte for byte; one pass on pilot 4\'s basis, but for the exact check\'s own cost in the rerun'}
         fr = fans.get(b) or {}
         comp[f'pilot5 {b}'] = {'open_edges': x['edges'] and x['edges']['native_unconnected_edges'], 'sort': x['oe'] and x['oe']['sort_counts'],
                                'unsited_by_class': fr.get('unsited', {}).get('by_class'),
@@ -575,11 +597,18 @@ def main(study):
                                'copper_use': x['cu'] and {l: {'peak': v['max'], 'mean': v['mean']} for l, v in x['cu']['layers'].items()},
                                'router_process_sec': x['route']['process_sec_total'],
                                'wall_sec': sum(v for v in parts.values() if v) if all(parts.values()) else None, 'wall_parts_sec': parts,
+                               'wall_runs': 'two runs combined (classes 6 to 9 stopped at class 9, then classes 7 to 9 again)' if w7 else 'one pass',
+                               'wall_single_pass': single,
+                               'minus12v': ({'open_edges_without_in3_fill': m12_rows[b]['minus12v_open_edges_without_fill'],
+                                             'class_8a': m12_rows[b]['class_8a'] and [m12_rows[b]['class_8a']['completed'], m12_rows[b]['class_8a']['connections']]}
+                                            if b == '6l' else {'open_minus12v_edges_final': m12_rows[b].get('open_minus12v_edges_final'),
+                                                               'pins_with_no_tap': m12_rows[b].get('pins_with_no_tap')}),
                                'wall_basis': 'heavy-guard run time of this branch: classes 1 to 5, classes 6 to 9 (resumed from the board after class 5), '
                                              'stage 3; stages 0 and 1 and the 8L copy (65 s, shared) not included'
                                              + ('; 6L includes the run of classes 6 to 9 that the class 9 STOP ended (its classes 7 to 9 superseded) '
                                                 'and the rerun of classes 7 to 9' if w7 else '')}
     rows['Comparison'] = row('RECORDED', {'basis': 'refilled (complete native ratsnest after an in-memory refill)', 'table': comp,
+                                          'why_unsited_pins_halved_while_open_edges_barely_moved': {b: explain(b, fans.get(b) or {}, X[b]) for b in X},
                                           'pilot4_records': f'{P4_REL}result.json at {P4}; unsited pins by class from {RA_REL}pins-<b>.json at {RA}'})
     rep = {}
     ok_all = True
@@ -645,6 +674,49 @@ INVOCATIONS = [
 ATTEMPTS = []   # filled from attempts.json when present (superseded or failed attempts, with their cost)
 if (D / 'attempts.json').exists():
     ATTEMPTS = json.loads((D / 'attempts.json').read_text())
+
+
+def m12_p4(b):
+    e = at(P4, P4_REL, 'result.json')['acceptance']['-12V, per branch']['evidence'][b]
+    if b == '6l':
+        return {'open_edges_without_in3_fill': e['minus12v_open_edges_without_fill'], 'class_8a': [e['class_8a']['completed'], e['class_8a']['connections']]}
+    return {'open_minus12v_edges_final': e['open_minus12v_edges_final'], 'pins_with_no_tap': e['pins_with_no_tap']}
+
+
+def explain(b, fan, x):
+    """Figures for: unsited pins halved, open edges barely moved, "no via site" rose (result review finding 1)."""
+    rails = {'+12V', '-12V', 'AGND'}
+    o4 = at(P4, P4_REL, f'open-edges-{b}.json')['edges']
+    o5 = load(f'{REL}open-edges-{b}.json')['edges']
+    nv = lambda o: [e for e in o if e['sort'] == 'no via site']
+    bare = lambda o: {p_['pin'] for e in nv(o) for p_ in e['bare_pins']}
+    pins = {p_['pin']: p_ for p_ in fan.get('pins', [])}
+    new_bare = sorted(bare(o5) - bare(o4))
+    p4d = Path(f'/mnt/project-files/osc-fh12-variant/jr-pilot4/{b}/stage2/rec-8-dist.json')
+    d4 = json.loads(p4d.read_text()) if p4d.exists() else {}
+    d5 = x['recs'].get('dist') or {}
+    sg = fan.get('signal_pins', {})
+    lost = [d_['pin'] for d_ in sg.get('differences', []) if d_['pilot4']['sited'] and not d_['pilot5']['sited']]
+    gained = [d_['pin'] for d_ in sg.get('differences', []) if not d_['pilot4']['sited'] and d_['pilot5']['sited']]
+    lost_with_fanout = [d_['pin'] for d_ in sg.get('differences', []) if d_['pilot4']['sited'] and not d_['pilot5']['sited']
+                        and any(o[0] == 'earlier copper' and 'class 6 fanout' in o[1] for o in d_['pilot5'].get('top_obstacles', []))]
+    return {
+        'rail_pins_were_joined_later_in_pilot4': {
+            'class8_deferred_pins': {'pilot4': len(d4.get('deferred_pins') or []), 'pilot5': len(d5.get('deferred_pins') or [])},
+            'class8_process_sec': {'pilot4': d4.get('process_sec'), 'pilot5': d5.get('process_sec')},
+            'no_via_site_rail_edges': {'pilot4': sum(e['net'] in rails for e in nv(o4)), 'pilot5': sum(e['net'] in rails for e in nv(o5))}},
+        'no_via_site_edges_are_signal': {'pilot4': [sum(e['net'] not in rails for e in nv(o4)), len(nv(o4))],
+                                         'pilot5': [sum(e['net'] not in rails for e in nv(o5)), len(nv(o5))]},
+        'ladder_copper_took_signal_sites': {
+            'signal_pins_sited': {'pilot4': sg.get('pilot4', {}).get('sited'), 'pilot5': sg.get('pilot5', {}).get('sited')},
+            'signal_pins_lost': len(lost), 'signal_pins_gained': len(gained),
+            'lost_with_class6_fanout_copper_among_top_obstacles': len(lost_with_fanout),
+            'new_bare_pins_at_no_via_site_ends': len(new_bare),
+            'of_them_unsited_signal_pins': sum(1 for p_ in new_bare if p_ in pins and pins[p_]['net'] not in rails and pins[p_].get('sited') is False)},
+        'no_channel_fell': {'pilot4': at(P4, P4_REL, f'open-edges-{b}.json')['sort_counts'].get('no channel'),
+                            'pilot5': load(f'{REL}open-edges-{b}.json')['sort_counts'].get('no channel')},
+        'basis': 'pilot 4 open edges from its tracked open-edges-<b>.json at ac4c326b; pilot 4 class 8 record from its durable copy; '
+                 'rail edges are +12V, -12V and AGND, every other net is signal'}
 
 
 def link_note(b, rec):

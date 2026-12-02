@@ -43,7 +43,9 @@ def main(study):
       'pins is a ladder of four rungs. Nothing here is adopted, validated or ready for fabrication; #318 stays HOLD. Every limit '
       'the brief marks ASSUMED stays ASSUMED. The eight-layer board is a scratch study copy, not a proposal. No part moved, no '
       'via size changed and no rule file changed; the placement lock is byte-equal. Only the study router was used; Freerouting was not. '
-      'The manager\'s commit ab730b8c (on top of the start commit) only appends DS-316 to decisions.md; it is outside the study and not a pilot 5 change.')
+      'Three commits by the manager lie between the start commit and this record, all outside the study and none a pilot 5 change: '
+      'ab730b8c appends DS-316 to decisions.md, 84cc5643 restores decisions.md rows DS-1 to DS-314 lost in 5439411b, and 05c390d9 adds '
+      'the result review of this study, after which only its record fixes were made (no rerun).')
     w('')
     w('`result.json` holds every acceptance row and the comparison table. `route-<b>.json` gives the figures per class, '
       '`fanout-<b>.json` every class 6 pin with its rung, width, length and via (or its cause), `open-edges-<b>.json` sorts '
@@ -177,7 +179,9 @@ def main(study):
     w(f"Defect: {ex['defect']}. Fix: {ex['fix']}. Test: the STOP track is "
       f"{'refused' if ex['test']['stop_case']['stop_track_rejected'] else 'NOT refused'}; pilot 4's class 7 to 9 rows that would fail: "
       f"{json.dumps(ex['test']['pilot4_rows_that_would_fail'])}. {ex['stricter_than_native_drc'][0].upper() + ex['stricter_than_native_drc'][1:]}. "
-      f"Paths refused in this run: {json.dumps(ex['paths_rejected_in_this_run'])}.")
+      f"Paths refused in this run: {json.dumps(ex['paths_rejected_in_this_run'])}. "
+      "What the check leaves out (holes, the board edge, keep-out areas and zone fills) stays covered by the native DRC gate after "
+      "every class: a raster undercut there would end the class with an error-severity item, a STOP, so it cannot pass unseen.")
     w('')
     # -12V
     m = acc['-12V, per branch']['evidence']
@@ -237,13 +241,20 @@ def main(study):
         line(f'track length {l} (mm)', lambda c, l=l: (c['track_length_mm_by_layer'] or {}).get(l))
     for l in lays:
         line(f'copper use {l}, peak / mean', lambda c, l=l: None if not (c['copper_use'] or {}).get(l) else f"{c['copper_use'][l]['peak']:.3f} / {c['copper_use'][l]['mean']:.3f}")
+    line('−12V edges open without the In3.Cu fill (6L)', lambda c: (c.get('minus12v') or {}).get('open_edges_without_in3_fill'))
+    line('class 8a, −12V as a net: completed of 138 (6L)', lambda c: ((c.get('minus12v') or {}).get('class_8a') or [None])[0])
+    line('−12V edges open at the end (8L)', lambda c: (c.get('minus12v') or {}).get('open_minus12v_edges_final'))
     line('router process time (s)', lambda c: c['router_process_sec'])
-    line('wall time (s)', lambda c: c['wall_sec'])
+    w('| wall time (s) | ' + ' | '.join(fmt(comp[c]['wall_sec']) + (' (two runs combined)' if comp[c].get('wall_runs', 'one pass') != 'one pass' else '')
+                                      for c in cols) + ' |')
+    line('wall time, one pass (s)', lambda c: (c.get('wall_single_pass') or {}).get('wall_sec') if c.get('wall_single_pass') else c['wall_sec'])
     w('')
     w('Pilot 4\'s unsited pins by class are the relief analysis\'s replay of pilot 4 (c01732d1). Wall time: heavy-guard run time of '
       'the branch (pilot 5: classes 1 to 5, classes 6 to 9 resumed from the board after class 5, stage 3; 6L also counts the run of classes '
       '6 to 9 that the class 9 STOP ended, whose classes 7 to 9 were rerun with the exact clearance check: '
-      + json.dumps(comp['pilot5 6l'].get('wall_parts_sec')) + ').')
+      + json.dumps(comp['pilot5 6l'].get('wall_parts_sec')) + '). The 6L one-pass figure is '
+      + json.dumps((comp['pilot5 6l'].get('wall_single_pass') or {}).get('parts_sec')) + ': '
+      + ((comp['pilot5 6l'].get('wall_single_pass') or {}).get('how') or 'n/a') + '.')
     w('')
     # NOT RUN
     w('## NOT RUN: electrical, thermal, fabricator, placement, stackup and finishing checks')
@@ -261,6 +272,31 @@ def main(study):
           f"unsited Ground pins {a4['unsited_by_class']['Ground']} → {(a5['unsited_by_class'] or {}).get('Ground')}, Rails "
           f"{a4['unsited_by_class']['Rails']} → {(a5['unsited_by_class'] or {}).get('Rails')}, Signal {a4['unsited_by_class']['Signal']} → "
           f"{(a5['unsited_by_class'] or {}).get('Signal')}; link connections {a4['link'][0]} of {a4['link'][1]} → {a5['link'][0]} of {a5['link'][1]}; vias {fmt(a4['vias'])} → {fmt(a5['vias'])}.")
+    ex_ = acc['Comparison']['evidence']['why_unsited_pins_halved_while_open_edges_barely_moved']
+    e6, e8 = ex_['6l'], ex_['8l']
+    r6, r8 = e6['rail_pins_were_joined_later_in_pilot4'], e8['rail_pins_were_joined_later_in_pilot4']
+    w(f"- **Why unsited pins halved while open edges barely moved: rail and ground pins were already joined later in pilot 4.** Its "
+      f"class 8 took {r6['class8_deferred_pins']['pilot4']} (6L) and {r8['class8_deferred_pins']['pilot4']} (8L) deferred pins; here "
+      f"{r6['class8_deferred_pins']['pilot5']} and {r8['class8_deferred_pins']['pilot5']}, and class 8 process time fell from "
+      f"{fmt(r6['class8_process_sec']['pilot4'])} to {fmt(r6['class8_process_sec']['pilot5'])} s (6L) and from "
+      f"{fmt(r8['class8_process_sec']['pilot4'])} to {fmt(r8['class8_process_sec']['pilot5'])} s (8L). \"No via site\" rail edges were "
+      f"already few: {r6['no_via_site_rail_edges']['pilot4']} → {r6['no_via_site_rail_edges']['pilot5']} (6L), "
+      f"{r8['no_via_site_rail_edges']['pilot4']} → {r8['no_via_site_rail_edges']['pilot5']} (8L).")
+    s6, s8 = e6['no_via_site_edges_are_signal'], e8['no_via_site_edges_are_signal']
+    w(f"- **\"No via site\" edges are almost all signal:** {s6['pilot5'][0]} of {s6['pilot5'][1]} on 6L (pilot 4: {s6['pilot4'][0]} of "
+      f"{s6['pilot4'][1]}) and {s8['pilot5'][0]} of {s8['pilot5'][1]} on 8L (pilot 4: {s8['pilot4'][0]} of {s8['pilot4'][1]}).")
+    l6, l8 = e6['ladder_copper_took_signal_sites'], e8['ladder_copper_took_signal_sites']
+    w(f"- **The ladder copper took signal sites:** {l6['signal_pins_lost']} signal pins lost their site on 6L and {l8['signal_pins_lost']} "
+      f"on 8L, none gained one; every lost pin has class 6 fan-out copper among its main obstacles (`signal_pins.differences`). "
+      f"{l6['new_bare_pins_at_no_via_site_ends']} (6L) and {l8['new_bare_pins_at_no_via_site_ends']} (8L) bare pins are new at \"no via "
+      f"site\" ends, {l6['of_them_unsited_signal_pins']} and {l8['of_them_unsited_signal_pins']} of them unsited signal pins.")
+    w(f"- **\"No channel\" fell:** {e6['no_channel_fell']['pilot4']} → {e6['no_channel_fell']['pilot5']} (6L) and "
+      f"{e8['no_channel_fell']['pilot4']} → {e8['no_channel_fell']['pilot5']} (8L), which roughly offsets the rise in \"no via site\".")
+    m4, m5 = comp['pilot4 6l']['minus12v'], comp['pilot5 6l']['minus12v']
+    w(f"- **−12V lost ground on 6L:** {m5['open_edges_without_in3_fill']} −12V edges open without the In3.Cu fill (pilot 4: "
+      f"{m4['open_edges_without_in3_fill']}); class 8a completed {m5['class_8a'][0]} of {m5['class_8a'][1]} (pilot 4: {m4['class_8a'][0]}). "
+      f"8L: {comp['pilot5 8l']['minus12v']['open_minus12v_edges_final']} −12V edge open at the end (pilot 4: "
+      f"{comp['pilot4 8l']['minus12v']['open_minus12v_edges_final']}), on one In4.Cu plane area.")
     w('- Still open on both branches: the open edges listed per region in `open-edges-<b>.json` and the Requests row, the pins '
       'with no legal rung by cause above, and every check under NOT RUN.')
     w('')
