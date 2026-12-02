@@ -16,7 +16,7 @@ edge, and `copper-use.json` gives copper use per 5 mm cell. Large per-class reco
 | Completion | FAIL: 392 open edges after a refill (589 as saved); target 0 |
 | Critical nets | FAIL: 83 of 182 critical nets open, 79 of them FH12 link nets |
 | Planes | FAIL: the −12V In3.Cu fill is in 35 islands; 16 hold unjoined −12V copper, 9 of them under 50 mm² |
-| Reproducibility | pending (second run in progress) |
+| Reproducibility | PASS: the second run of stages 1 to 3, all nine classes, is byte-identical |
 | Scripts, Against pilot 2, Method, Requests, Durable copy | RECORDED |
 | Exit | PASS (no failed gate row; incomplete classes are a result) |
 
@@ -28,8 +28,9 @@ routed every net at 0.21 mm. The coordinator authorised a fix as a script correc
 Each net is now routed at its net-class clearance plus 0.01 mm: Default 0.21 mm, Rails and Ground 0.26 mm.
 
 Only class 9 had routed rail nets through this script. Class 7 routed only Default link nets, whose clearance did not
-change. So stage 2 was resumed from class 9 on `board-after-8`. `stop.json` and the durable `stage2/` files keep the
-STOP run.
+change. So stage 2 was resumed from class 9 on `board-after-8`. The STOP run's board is kept in the durable folder as
+`stage2/board-at-stop-after-9.kicad_pcb`, and its error is in `stop.json`. Its class 9 proposal, record and DRC
+summary were replaced there by the resumed ones; the hashes of the originals are in `durable-files.sha256` at 808c95d0.
 
 ## Classes 1 and 2 match pilot 2 exactly
 
@@ -126,9 +127,21 @@ Both bases count from the stage 1 board's open edges.
 
 The K estimate takes the figure times K's 10,679 native open edges and is linear (ASSUMED).
 
-## Reproducibility
+## Reproducibility passed: the second run of stages 1 to 3 is byte-identical
 
-Pending: the second run of stages 1 to 3 was interrupted at class 8 by a container restart and is being rerun from the start; this section and the Reproducibility row are filled when it ends.
+The second run is `.circuit-cache/jr-pilot3-r2-prep/` and `.circuit-cache/jr-pilot3-r2/`, with all nine classes.
+Router process time was 7,176 s, under the brief's 7,200 s limit, so every class was rerun. Compared with the first
+run:
+- the stage 1 board is equal;
+- all 21 compared files are byte-identical: every proposal, including both −12V joins, the board after each class and
+  the stage 2 board;
+- the final DRC is equal on the DS-287 terms (parity, per-type counts, unconnected and error counts);
+- the final open-edge list is equal.
+
+The second run also routes class 7 under the fixed `s2_netroute.py`, and its class 7 copper is byte-identical to the
+first run's. Its wall time was 7,870 s. An earlier attempt was interrupted at class 8 by a container restart. A
+relaunch then failed in 3 s because the restart had stopped the Docker daemon, so the KiCad oracle could not start.
+The daemon was restarted, and the run went again from the start into fresh folders. No partial output was reused.
 
 ## Scripts: the changes beyond paths and terms are listed in result.json
 

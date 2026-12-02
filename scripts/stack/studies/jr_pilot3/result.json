@@ -15,6 +15,8 @@
     "study_commits_changing_files_outside_study": [],
     "git_status_outside_study": [],
     "study_commits_since_start": [
+     "a014812a JR pilot 3 stage 3: 392 open edges (181 no via site, 211 no channel)",
+     "1488ee81 JR pilot 3 stage 2: class 9 resumed with the net-class clearance fix",
      "e54045a8 JR pilot 3 stage 3 tooling, not run (stage 2 STOP)",
      "808c95d0 JR pilot 3 stage 2: STOP after class 9 (one Rails clearance error)",
      "6950c886 JR pilot 3 stage 1 (DS-312): pilot 2 preparation unchanged; board equals aaea92b8, 0 parity and 0 error items",
@@ -200,9 +202,9 @@
      },
      "s3_result.py": {
       "copied": true,
-      "added_lines": 351,
+      "added_lines": 352,
       "removed_lines": 188,
-      "beyond_paths_added": 350,
+      "beyond_paths_added": 351,
       "beyond_paths_removed": 187
      },
      "s3_run.sh": {
@@ -242,7 +244,7 @@
      },
      {
       "file": "s2_netroute.py",
-      "what": "fix after the class 9 STOP (authorised by the coordinator as a script correctness fix, not a change of terms): the grid clearance is the routed net's net-class clearance plus 0.01 mm (Default 0.21, Rails and Ground 0.26) instead of 0.21 mm for every net. Only class 9 routed rail nets through this script (class 7 routed link nets only, all Default, whose clearance is unchanged), so stage 2 was resumed from class 9 on board-after-8; the second run checks class 7 under the fixed script. The STOP run is kept in the durable folder (stage2/, board-at-stop-after-9.kicad_pcb)."
+      "what": "fix after the class 9 STOP (authorised by the coordinator as a script correctness fix, not a change of terms): the grid clearance is the routed net's net-class clearance plus 0.01 mm (Default 0.21, Rails and Ground 0.26) instead of 0.21 mm for every net. Only class 9 routed rail nets through this script (class 7 routed link nets only, all Default, whose clearance is unchanged), so stage 2 was resumed from class 9 on board-after-8; the second run checks class 7 under the fixed script. The STOP run's board is kept in the durable folder as stage2/board-at-stop-after-9.kicad_pcb and its error in stop.json; its class 9 proposal, record and DRC summary were replaced there by the resumed ones (the originals' hashes are in durable-files.sha256 at 808c95d0)."
      },
      {
       "file": "s3_run.sh, s3_ends.py, s3_sort.py, s3_result.py",
@@ -4027,9 +4029,10 @@
     "forbidden_types": {},
     "fh12_clearance_items": 0,
     "other_type_causes": {
-     "track_dangling": "stubs whose onward route no class supplied (finish_routes.py not run)",
+     "track_dangling": "one 0.10 mm -12V track on In2.Cu at (358.3, 148.5) mm from class 9; finish_routes.py not run",
      "via_dangling": "stub-end and fan-out vias whose onward route no class supplied",
      "isolated_copper": "zone fill fragments of the base (2 on the stage 1 board)",
+     "copper_sliver": "one sliver on In2.Cu, first reported after class 3 (M2); warning severity; kicad-cli gives no item or position for it",
      "silk_*": "footprint artwork (library), not copper",
      "text_height": "footprint artwork (library)",
      "unconnected_items": "the open connections of the Completion row; the DRC JSON caps this list, the complete count is the native ratsnest"
@@ -4190,7 +4193,7 @@
    }
   },
   "Reproducibility": {
-   "status": "FAIL",
+   "status": "PASS",
    "evidence": {
     "second_run": {
      "prep": ".circuit-cache/jr-pilot3-r2-prep",
@@ -4201,115 +4204,115 @@
     "files": {
      "board-after-1.kicad_pcb": {
       "first": "b8a78cd4769ce198cc8ff8ab327fb62106f639fd5f37565f9c99791176b0e134",
-      "second": null,
-      "byte_identical": false
+      "second": "b8a78cd4769ce198cc8ff8ab327fb62106f639fd5f37565f9c99791176b0e134",
+      "byte_identical": true
      },
      "board-after-2.kicad_pcb": {
       "first": "1e9a5d8808c272adbc9412f708f43c36704d8ba2184dad1f7c2fc46de39bd750",
-      "second": null,
-      "byte_identical": false
+      "second": "1e9a5d8808c272adbc9412f708f43c36704d8ba2184dad1f7c2fc46de39bd750",
+      "byte_identical": true
      },
      "board-after-3.kicad_pcb": {
       "first": "22dee0ff3cf8574a91319b0b155adbe8bd673c05bdc274462fd3a040dc35b617",
-      "second": null,
-      "byte_identical": false
+      "second": "22dee0ff3cf8574a91319b0b155adbe8bd673c05bdc274462fd3a040dc35b617",
+      "byte_identical": true
      },
      "board-after-4.kicad_pcb": {
       "first": "a37548800ec853906a2009bbd48d16e36bf1aca87cc1bf699e5d331d0c987003",
-      "second": null,
-      "byte_identical": false
+      "second": "a37548800ec853906a2009bbd48d16e36bf1aca87cc1bf699e5d331d0c987003",
+      "byte_identical": true
      },
      "board-after-5.kicad_pcb": {
       "first": "0f0aaf87605d5545b3891722cdab1e2b6654032e72f2e50590d4e14073522caa",
-      "second": null,
-      "byte_identical": false
+      "second": "0f0aaf87605d5545b3891722cdab1e2b6654032e72f2e50590d4e14073522caa",
+      "byte_identical": true
      },
      "board-after-6.kicad_pcb": {
       "first": "d7a59897a5843f07af4d401f0af1bca213c501a664f90aa0e9f0532eb043fd1b",
-      "second": null,
-      "byte_identical": false
+      "second": "d7a59897a5843f07af4d401f0af1bca213c501a664f90aa0e9f0532eb043fd1b",
+      "byte_identical": true
      },
      "board-after-7.kicad_pcb": {
       "first": "dae9cd1ffcc479e473726ee858bd6bed31e09507f0530465e6d3e8770f0fdf0b",
-      "second": null,
-      "byte_identical": false
+      "second": "dae9cd1ffcc479e473726ee858bd6bed31e09507f0530465e6d3e8770f0fdf0b",
+      "byte_identical": true
      },
      "board-after-8.kicad_pcb": {
       "first": "e26f6db809520f82249de9522b5646d35b924221cd1cb39c760e4eac2ea2e5fa",
-      "second": null,
-      "byte_identical": false
+      "second": "e26f6db809520f82249de9522b5646d35b924221cd1cb39c760e4eac2ea2e5fa",
+      "byte_identical": true
      },
      "board-after-9.kicad_pcb": {
       "first": "a878149ba553ddced50b6877850121c5c01fa8e1a3409acdf4bba9519230d0f4",
-      "second": null,
-      "byte_identical": false
+      "second": "a878149ba553ddced50b6877850121c5c01fa8e1a3409acdf4bba9519230d0f4",
+      "byte_identical": true
      },
      "board-stage2.kicad_pcb": {
       "first": "a878149ba553ddced50b6877850121c5c01fa8e1a3409acdf4bba9519230d0f4",
-      "second": null,
-      "byte_identical": false
+      "second": "a878149ba553ddced50b6877850121c5c01fa8e1a3409acdf4bba9519230d0f4",
+      "byte_identical": true
      },
      "prop-1-escapes.json": {
       "first": "a24993c4ea5313e75c232068156901dc7d9495a00a1a55fd3ce3313d4d980049",
-      "second": null,
-      "byte_identical": false
+      "second": "a24993c4ea5313e75c232068156901dc7d9495a00a1a55fd3ce3313d4d980049",
+      "byte_identical": true
      },
      "prop-2-m1.json": {
       "first": "3c6208f14723b907a43be2424a3bd88332175cceddb3f713059749b8ccf36600",
-      "second": null,
-      "byte_identical": false
+      "second": "3c6208f14723b907a43be2424a3bd88332175cceddb3f713059749b8ccf36600",
+      "byte_identical": true
      },
      "prop-3-m2.json": {
       "first": "5d7d1e1f4cdbfd0a35b38614affca96dd94f8afaec6c687fe23010f541ef2e55",
-      "second": null,
-      "byte_identical": false
+      "second": "5d7d1e1f4cdbfd0a35b38614affca96dd94f8afaec6c687fe23010f541ef2e55",
+      "byte_identical": true
      },
      "prop-4-m3.json": {
       "first": "00d43b87e2af08710470c09a7a3b21b9e28d1ea3402912b2daf0d13d3f9d896b",
-      "second": null,
-      "byte_identical": false
+      "second": "00d43b87e2af08710470c09a7a3b21b9e28d1ea3402912b2daf0d13d3f9d896b",
+      "byte_identical": true
      },
      "prop-5-local.json": {
       "first": "d67190c674a71628bcb2231be1a19ddb6ead973edea44e2ab4bf84237f8a3eaf",
-      "second": null,
-      "byte_identical": false
+      "second": "d67190c674a71628bcb2231be1a19ddb6ead973edea44e2ab4bf84237f8a3eaf",
+      "byte_identical": true
      },
      "prop-6-fanout.json": {
       "first": "02a80f57bb55ca66bf33242330c781edbde5faa166828228407d0b02095e3fe0",
-      "second": null,
-      "byte_identical": false
+      "second": "02a80f57bb55ca66bf33242330c781edbde5faa166828228407d0b02095e3fe0",
+      "byte_identical": true
      },
      "prop-7-link.json": {
       "first": "0501f67231ba8a51ed2254501a1d83cbaef726ee86a4bdb4a44a328387b12304",
-      "second": null,
-      "byte_identical": false
+      "second": "0501f67231ba8a51ed2254501a1d83cbaef726ee86a4bdb4a44a328387b12304",
+      "byte_identical": true
      },
      "prop-8-dist.json": {
       "first": "a541335e8bb49f2208d0860601d698add8db4bc0898ca0b2f7eaa552e33b3682",
-      "second": null,
-      "byte_identical": false
+      "second": "a541335e8bb49f2208d0860601d698add8db4bc0898ca0b2f7eaa552e33b3682",
+      "byte_identical": true
      },
      "prop-8j-join12.json": {
       "first": "9d8bdf055a96f1c91fdeeb5ca0f3356d9081d37e46c5a1e014ca7223c18d4281",
-      "second": null,
-      "byte_identical": false
+      "second": "9d8bdf055a96f1c91fdeeb5ca0f3356d9081d37e46c5a1e014ca7223c18d4281",
+      "byte_identical": true
      },
      "prop-9-rest.json": {
       "first": "503504591d503efdbfc5c538593273620f15950f079906b2521ad16b6ba258e5",
-      "second": null,
-      "byte_identical": false
+      "second": "503504591d503efdbfc5c538593273620f15950f079906b2521ad16b6ba258e5",
+      "byte_identical": true
      },
      "prop-9j-join12.json": {
       "first": "e45cfdb5e0d33eeda383d9ec28d93c342b0f5e0f56c2dd71d17bce541da188da",
-      "second": null,
-      "byte_identical": false
+      "second": "e45cfdb5e0d33eeda383d9ec28d93c342b0f5e0f56c2dd71d17bce541da188da",
+      "byte_identical": true
      }
     },
-    "compared": 0,
-    "final_drc_equal": false,
-    "final_open_edges_equal": false,
+    "compared": 21,
+    "final_drc_equal": true,
+    "final_open_edges_equal": true,
     "final_drc_basis": "DS-287 terms: parity, per-type counts (courtyard types among them), unconnected and error counts",
-    "wall_sec_second_run": null
+    "wall_sec_second_run": 7870
    }
   },
   "Requests": {

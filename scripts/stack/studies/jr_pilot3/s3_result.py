@@ -48,7 +48,7 @@ CHANGES = [
      'change of terms): the grid clearance is the routed net\'s net-class clearance plus 0.01 mm (Default 0.21, Rails and Ground 0.26) '
      'instead of 0.21 mm for every net. Only class 9 routed rail nets through this script (class 7 routed link nets only, all Default, '
      'whose clearance is unchanged), so stage 2 was resumed from class 9 on board-after-8; the second run checks class 7 under the '
-     'fixed script. The STOP run is kept in the durable folder (stage2/, board-at-stop-after-9.kicad_pcb).'},
+     'fixed script. The STOP run\'s board is kept in the durable folder as stage2/board-at-stop-after-9.kicad_pcb and its error in stop.json; its class 9 proposal, record and DRC summary were replaced there by the resumed ones (the originals\' hashes are in durable-files.sha256 at 808c95d0).'},
     {'file': 's3_run.sh, s3_ends.py, s3_sort.py, s3_result.py', 'what': 'new: stage 3 final checks, the sort of open edges, copper use and '
      'this record'},
 ]
