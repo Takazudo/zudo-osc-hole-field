@@ -16,10 +16,17 @@ import pcbnew
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from scripts.pcbgen.uuid_tools import stable_uuid
 from scripts.pcbgen.grid_dump import dump
+from scripts.pcbgen.definition import load_definition
 
 ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/'design/partition/neckdown-areas.json'
-SIGNAL_LAYERS=('F.Cu','In2.Cu','In3.Cu','B.Cu')
+
+
+def signal_layers(definition):
+    """Copper layers whose stackup role carries signals, in stack order (F, In2, In3, In6, B on eight layers)."""
+    layers=tuple(r['layer'] for r in definition.stackup if r['layer'].endswith('.Cu') and 'signals' in r.get('role',''))
+    if not layers:raise ValueError(f'{definition.board_id}: no signal layer in the stackup')
+    return layers
 
 
 def dru_text(area,rule):
@@ -56,7 +63,7 @@ def main():
     missing=[r for r in refs if r not in fps]
     if missing:raise ValueError(f'neck-down refs not on {a.board_id}: {missing}')
     m=pcbnew.FromMM(rule['margin_mm']);lset=pcbnew.LSET()
-    for name in SIGNAL_LAYERS:lset.AddLayer(board.GetLayerID(name))
+    for name in signal_layers(load_definition(ROOT/'design/boards'/f'{a.board_id}.json')):lset.AddLayer(board.GetLayerID(name))
     for ref in refs:
         box=None
         for pad in fps[ref].Pads():
