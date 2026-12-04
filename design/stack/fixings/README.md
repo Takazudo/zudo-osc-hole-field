@@ -181,12 +181,12 @@ Keys with unchanged meaning: `id`, `kind`, `xy`, `front_xy`, `front_board`, `boa
 | design/stack/power-posts/joint-design.json joints | cb58dd654f2b169336a22d2bdef50de8448c63dca9c7dfb74e3e4d3980b0b218 |
 | design/stack/spacers/spacer-set.json sleeve, length_allowance_mm, members | fed1446f89d2345d2692e822ac0e91b228c124d880bada37fdeb3c7f9bf4c436 |
 | boards/osc-control/osc-control-routed-draft.kicad_pcb | 111c5af77fa5fff3ebe96de988197fac36f37eb54d332c66b36477fa3b6e7f44 |
-| boards/osc-core/osc-core.kicad_pcb | 2c7535d13e88a0d4b9a438d51919829708c7c5825753dad7bb3e50a660c871b3 |
-| boards/osc-jack-left/osc-jack-left.kicad_pcb | 35a4b3430dabbd93d83b00e200757c66e878f47f067142d12fdae2d9c5403a10 |
-| boards/osc-jack-right/osc-jack-right.kicad_pcb | c235cf4f6aa7c13bf1a12e839e0b3cd049b63f1453a6a06981a2a14e4f3cfad7 |
+| boards/osc-core/osc-core.kicad_pcb | e866406a65645fb0cc3a126b63c55172b0a8e5a1af2808132dd7665f1f1aa2f1 |
+| boards/osc-jack-left/osc-jack-left.kicad_pcb | 94d79e3d0b5db1ea7209eb4034c9e6206f8f96d5fe2afc73c92802adffc3e53b |
+| boards/osc-jack-right/osc-jack-right.kicad_pcb | 1dc550996816da9f03815230de811fb47dea5b1f3a615f49a75637c5ee0bb423 |
 | boards/osc-stage-optical/osc-stage-optical.kicad_pcb | 7e0d9a25c13a5108439d391815409ddd60cc837db0563d45adb5f5a137fa2d61 |
 | design/grid/placements.lock.json | 297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8 |
-| design/partition/partition.json | 09a5ae28137297458a9c36a306673b457abd4e80e4952f32914323513dc732d4 |
+| design/partition/partition.json | fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa |
 | design/stack/fixings/ruled-list.json | fb18e85e1c7a9be576a5c9d5d5efd2738999a86449afeae00e8ed84d65ce234d |
 | scripts/stack/fixings/fixings.py | d1b1dbe6eaab479aa1b890c1c7fd446d03411bab3259498b750862d41eb0f48c |
 | scripts/stack/fixings/fixings_check.py | 02d565882c7211f2eebc1d36ef33d66922a04952382e30dac91d9616e46e76e7 |
