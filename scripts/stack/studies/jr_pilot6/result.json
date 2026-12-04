@@ -1035,7 +1035,20 @@
      }
     },
     "note": "PASS here means the geometry terms hold (0 segments under 0.15 mm, 0 under 0.20 mm outside an area, no Rails/Ground segment under class width that pilot 5's 8L proposals do not hold); no electrical or fabrication property is claimed",
-    "areas_note": "each of the 44 areas lies on all four of F.Cu, In2.Cu, In3.Cu and B.Cu; areas_by_layer (24 per layer) counts the merged polygons per layer, not areas; none is on In6.Cu"
+    "areas_note": "each of the 44 areas lies on all four of F.Cu, In2.Cu, In3.Cu and B.Cu; areas_by_layer (24 per layer) counts the merged polygons per layer, not areas; none is on In6.Cu",
+    "rails_ground_set_equality": {
+     "pilot5_board": "/mnt/project-files/osc-fh12-variant/jr-pilot5/8l/stage2/board-stage2.kicad_pcb (hash checked against d583550e durable-files.sha256)",
+     "narrow_rails_ground_segments": {
+      "pilot5_final_8l": 561,
+      "after_class_9": 561,
+      "final": 561
+     },
+     "added": 0,
+     "removed": 0,
+     "basis": "set of (net, layer, ends, width) for AGND, +12V, -12V and +5V segments under class width",
+     "replaces": "the geometry rows' wider exception (any narrow segment found in pilot 5's 8L proposals); the result is the same: nothing new is excused"
+    },
+    "in6_note": "DS-320 and DS-321 send the In6.Cu neck-down areas and the neck-down source lists to the routing work (review finding 7); nothing changes here"
    }
   },
   "Classes 6 to 9": {
@@ -9056,10 +9069,12 @@
    2,
    3,
    4,
-   5
+   5,
+   6
   ],
   "where": "result.json (Swap pass, DRC new copper, Neck-down) and README.md, by hand",
   "unchanged": "no board, script, proposal, record or durable file; s3_result.py and readme.py do not carry these fixes",
-  "checked_here": "every figure recomputed from rec-s-swap.json, dump-9.json, dump-s.json, drc-s/drc.json and the two open-edge lists, except the pass 2 queue (446, from the pass 1 entries), which differs from the review's 439"
+  "checked_here": "every figure recomputed from rec-s-swap.json, dump-9.json, dump-s.json, drc-s/drc.json and the two open-edge lists, except the pass 2 queue (446, from the pass 1 entries), which differs from the review's 439",
+  "finding_7": "ruled in DS-320 and DS-321; one line added (Neck-down in6_note, README)"
  }
 }
