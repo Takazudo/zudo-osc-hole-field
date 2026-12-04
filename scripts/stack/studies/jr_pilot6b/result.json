@@ -1,0 +1,746 @@
+{
+ "schema_version": 1,
+ "brief": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-jr-pilot6b-swap-rerun-brief-20261204.md Revision 1 (DS-321)",
+ "status": "UNVALIDATED DRAFT",
+ "start_commit": "71cbaa31",
+ "result_board": {
+  "path": ".circuit-cache/jr-pilot6b-swap/stage2/board-after-swap.kicad_pcb",
+  "sha256": "1f45802ba0a67f496d4e8b58ca30c7b87c05f4646a75088ca6b9d6e89df6ad7d",
+  "durable": "/mnt/project-files/osc-fh12-variant/jr-pilot6b/swap/stage2/board-after-swap.kicad_pcb"
+ },
+ "acceptance": {
+  "Inputs": {
+   "status": "PASS",
+   "evidence": {
+    "start_commit": "71cbaa31",
+    "regen_all": "run at the start; no tracked file changed (regen.log)",
+    "starting_board": {
+     "path": ".circuit-cache/jr-pilot6b-start/stage2/board-after-9.kicad_pcb",
+     "sha256": "685ee0ad13820dbc66379d81a63b06f9b72bb58baf183d4678adfbd9383b2280",
+     "pilot6_durable_hash_list": "/mnt/project-files/osc-fh12-variant/jr-pilot6/SHA256SUMS (8l/stage2/board-after-9.kicad_pcb)",
+     "seed_inputs_checked": "seed-inputs.sha256 (every seeded file against that list)"
+    },
+    "start_folder_checks": [
+     "before .circuit-cache/jr-pilot6b-swap-dev start_folder_and_lock_ok=1 lock=297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+     "after .circuit-cache/jr-pilot6b-swap-dev start_folder_and_lock_ok=1 lock=297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+     "before .circuit-cache/jr-pilot6b-swap start_folder_and_lock_ok=1 lock=297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+     "after .circuit-cache/jr-pilot6b-swap start_folder_and_lock_ok=1 lock=297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+     "before .circuit-cache/jr-pilot6b-r1 start_folder_and_lock_ok=1 lock=297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+     "after .circuit-cache/jr-pilot6b-r1 start_folder_and_lock_ok=1 lock=297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+     "result start_folder_and_lock_ok=1 lock=297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+     "result start_folder_and_lock_ok=1 lock=297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+     "result start_folder_and_lock_ok=1 lock=297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+     "result start_folder_and_lock_ok=1 lock=297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+     "result start_folder_and_lock_ok=1 lock=297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
+    ],
+    "lock_sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+    "git_status_outside_study": [],
+    "tracked_changes_outside_study_since_start": [
+     "circuit/orchestration/campaigns/osc-stack-20261114/decisions.md",
+     "circuit/orchestration/campaigns/osc-stack-20261114/mc04-eight-layer-definitions-stage4-brief-20261204.md",
+     "circuit/orchestration/campaigns/osc-stack-20261114/reviews/mc04-eight-layer-definitions-result-review-20261204.md"
+    ],
+    "commits_since_start": [
+     "c97371aa docs(campaign): eight-layer definitions result review (DS-319, DS-320), accept with record fixes",
+     "8c2ba082 docs(campaign): record DS-322 and the eight-layer definitions stage 4 brief"
+    ],
+    "changes_outside_study_not_in_the_manager_campaign_folder": [],
+    "manager_note": "the commits since the start and the untracked review are the manager's, in circuit/orchestration/campaigns/; none touches design/, boards/, scripts/pcbgen/ or the lock",
+    "project_files": {
+     "osc-jack-right.kicad_pro": "791c33499a051c67c0a8f64f02bcf24af19ac5e1678f96d7619cd2f59fc86b87",
+     "osc-jack-right.kicad_dru": "e8f219b8148be3ac3d14b1c99c9d93499a2e8c869197514c3076355cd8598a27",
+     "osc-jack-right.kicad_sch": "0e1505189090cd961ce197b2fe69ab6a1d11fc05d66d80a9656e000d517d9bf8"
+    },
+    "project_files_from": ".circuit-cache/jr-pilot6-prep (this worktree's pilot 6 preparation folder, as pilot 6)"
+   }
+  },
+  "Queue": {
+   "status": "PASS",
+   "evidence": {
+    "refilled_open_edges": 293,
+    "pilot6_open_edges_after_9": 293,
+    "equal_edge_for_edge": true,
+    "compared_on": "net, length, both ends (item and position)",
+    "queued_edges_on_a_net_the_planes_join": 0,
+    "plane_join_test": "an edge of AGND, -12V or +12V whose two clusters both hold a via or plated hole (each plane is one area)",
+    "cluster_items_not_in_the_dump": 0,
+    "by_sort": {
+     "no via site": 177,
+     "no channel": 116
+    },
+    "inverting_node_edges": 2,
+    "by_net_class": {
+     "Default": 278,
+     "Ground": 9,
+     "Rails": 6
+    }
+   }
+  },
+  "Swap pass": {
+   "status": "PASS",
+   "evidence": {
+    "edges_tried": 496,
+    "edge_records": 575,
+    "trials": 3920,
+    "swaps_kept": 11,
+    "swaps_kept_by_edge_net_class": {
+     "Ground": 1,
+     "Default": 10
+    },
+    "lifted_by_net_class": {
+     "Default": 11
+    },
+    "swaps_kept_by_edge_sort": {
+     "no channel": 9,
+     "no via site": 2
+    },
+    "passes": {
+     "1": {
+      "swaps_kept": 11
+     },
+     "2": {
+      "swaps_kept": 0
+     }
+    },
+    "process_sec": 14403.323,
+    "safety_stop_trial": 3920,
+    "safety_stop_queue_position": [
+     2,
+     202
+    ],
+    "outcomes": {
+     "edge never completed": 381,
+     "lifted connection could not be rerouted": 103,
+     "not reached": 79,
+     "safety stop": 1,
+     "swap kept": 11
+    },
+    "refilled_open_edges_before": 293,
+    "refilled_open_edges_after": 282,
+    "not_raised": true,
+    "every_kept_swap_closes_one_refilled_open_edge": true,
+    "after_equals_before_minus_kept": true,
+    "liftable_connections": 571,
+    "liftable_by_class": {
+     "7": 122,
+     "9": 449
+    },
+    "terms": {
+     "budget_expansions": 200000,
+     "grow_mm": 5.0,
+     "max_candidates": 8,
+     "max_lifts_per_connection": 2,
+     "safety_stop_sec": 14400
+    },
+    "exact_clearance": {
+     "rejected_paths": 7,
+     "pads_on_polygon_fallback": {}
+    }
+   }
+  },
+  "Copper": {
+   "status": "PASS",
+   "evidence": {
+    "classes_1_to_6_and_8": {
+     "proposals": {
+      "prop-1-escapes.json": {
+       "items": 596,
+       "missing": 0,
+       "changed": 0
+      },
+      "prop-2-m1.json": {
+       "items": 641,
+       "missing": 0,
+       "changed": 0
+      },
+      "prop-3-m2.json": {
+       "items": 1145,
+       "missing": 0,
+       "changed": 0
+      },
+      "prop-4-m3.json": {
+       "items": 27,
+       "missing": 0,
+       "changed": 0
+      },
+      "prop-5-local.json": {
+       "items": 363,
+       "missing": 0,
+       "changed": 0
+      },
+      "prop-6-fanout.json": {
+       "items": 3589,
+       "missing": 0,
+       "changed": 0
+      },
+      "prop-8-dist.json": {
+       "items": 2134,
+       "missing": 0,
+       "changed": 0
+      }
+     },
+     "items": 8495,
+     "missing": 0,
+     "changed": 0
+    },
+    "classes_7_and_9_not_lifted": {
+     "items": 23134,
+     "missing": 0,
+     "changed": 0
+    },
+    "added_by_net_class": {
+     "Default": {
+      "length_mm": 769.8733,
+      "vias": 43,
+      "segments": 838
+     },
+     "Ground": {
+      "length_mm": 0.3828,
+      "vias": 1,
+      "segments": 2
+     }
+    },
+    "removed_by_net_class": {
+     "Default": {
+      "length_mm": 383.1531,
+      "vias": 12,
+      "segments": 380
+     }
+    },
+    "removed_items": 392,
+    "added_items": 884
+   }
+  },
+  "DRC and parity": {
+   "status": "PASS",
+   "evidence": {
+    "after_the_swap_pass": {
+     "rule_errors": 0,
+     "schematic_parity_issues": 0,
+     "rule_warnings": 662,
+     "unconnected_items": 282,
+     "per_type": {
+      "copper_sliver/warning": 1,
+      "silk_edge_clearance/warning": 5,
+      "silk_over_copper/warning": 199,
+      "silk_overlap/warning": 199,
+      "text_height/warning": 59,
+      "via_dangling/warning": 199
+     },
+     "forbidden_types": {},
+     "capped_at_199": [
+      "silk_over_copper/warning",
+      "silk_overlap/warning",
+      "via_dangling/warning"
+     ],
+     "fh12_clearance_items": 0
+    },
+    "final_stage3": {
+     "rule_errors": 0,
+     "schematic_parity_issues": 0,
+     "rule_warnings": 662,
+     "unconnected_items": 282,
+     "per_type": {
+      "copper_sliver/warning": 1,
+      "silk_edge_clearance/warning": 5,
+      "silk_over_copper/warning": 199,
+      "silk_overlap/warning": 199,
+      "text_height/warning": 59,
+      "via_dangling/warning": 199
+     },
+     "forbidden_types": {},
+     "capped_at_199": [
+      "silk_over_copper/warning",
+      "silk_overlap/warning",
+      "via_dangling/warning"
+     ],
+     "fh12_clearance_items": 0
+    },
+    "forbidden_types_checked": [
+     "clearance",
+     "shorting_items",
+     "track_width",
+     "hole_clearance",
+     "copper_edge_clearance",
+     "items_not_allowed"
+    ],
+    "capped_note": "KiCad reports at most 199 items of a type; a count of 199 is a cap, not a total",
+    "dangling_vias_uncapped": 278,
+    "vias_on_board": 3228,
+    "poses": {
+     "reference": ".circuit-cache/jr-pilot6b-start/8l-copy/osc-jack-right.kicad_pcb",
+     "board": ".circuit-cache/jr-pilot6b-swap/osc-jack-right.kicad_pcb",
+     "footprints": 1004,
+     "missing": 0,
+     "added": 0,
+     "moved_rotated_or_flipped": 0,
+     "uuid_changed": 0,
+     "lock_changed": 0
+    }
+   }
+  },
+  "Completion": {
+   "status": "RECORDED",
+   "evidence": {
+    "refilled_open_edges_after_the_pass": 282,
+    "sort_counts": {
+     "no via site": 175,
+     "no channel": 107,
+     "other": 0
+    },
+    "by_region": [
+     {
+      "region": "A01",
+      "open_edges": 11,
+      "no via site": 10,
+      "no channel": 1,
+      "other": 0
+     },
+     {
+      "region": "A02",
+      "open_edges": 12,
+      "no via site": 8,
+      "no channel": 4,
+      "other": 0
+     },
+     {
+      "region": "A03",
+      "open_edges": 19,
+      "no via site": 16,
+      "no channel": 3,
+      "other": 0
+     },
+     {
+      "region": "A04",
+      "open_edges": 19,
+      "no via site": 17,
+      "no channel": 2,
+      "other": 0
+     },
+     {
+      "region": "A05",
+      "open_edges": 12,
+      "no via site": 9,
+      "no channel": 3,
+      "other": 0
+     },
+     {
+      "region": "A06",
+      "open_edges": 14,
+      "no via site": 6,
+      "no channel": 8,
+      "other": 0
+     },
+     {
+      "region": "E1",
+      "open_edges": 14,
+      "no via site": 9,
+      "no channel": 5,
+      "other": 0
+     },
+     {
+      "region": "E2",
+      "open_edges": 16,
+      "no via site": 14,
+      "no channel": 2,
+      "other": 0
+     },
+     {
+      "region": "E3",
+      "open_edges": 13,
+      "no via site": 8,
+      "no channel": 5,
+      "other": 0
+     },
+     {
+      "region": "E4",
+      "open_edges": 18,
+      "no via site": 15,
+      "no channel": 3,
+      "other": 0
+     },
+     {
+      "region": "E5",
+      "open_edges": 19,
+      "no via site": 8,
+      "no channel": 11,
+      "other": 0
+     },
+     {
+      "region": "E6",
+      "open_edges": 26,
+      "no via site": 7,
+      "no channel": 19,
+      "other": 0
+     },
+     {
+      "region": "M4A",
+      "open_edges": 22,
+      "no via site": 14,
+      "no channel": 8,
+      "other": 0
+     },
+     {
+      "region": "M4B",
+      "open_edges": 38,
+      "no via site": 23,
+      "no channel": 15,
+      "other": 0
+     },
+     {
+      "region": "N1",
+      "open_edges": 1,
+      "no via site": 1,
+      "no channel": 0,
+      "other": 0
+     },
+     {
+      "region": "W1",
+      "open_edges": 16,
+      "no via site": 10,
+      "no channel": 6,
+      "other": 0
+     },
+     {
+      "region": "no region",
+      "open_edges": 11,
+      "no via site": 0,
+      "no channel": 11,
+      "other": 0
+     }
+    ],
+    "pilot6_after_class_9": 293,
+    "pilot6_after_its_swap_pass": 286,
+    "pilot6_after_9_sort_counts": {
+     "no via site": 177,
+     "no channel": 116,
+     "other": 0
+    },
+    "pilot6_final_sort_counts": {
+     "no via site": 176,
+     "no channel": 110,
+     "other": 0
+    },
+    "board_sha256": "1f45802ba0a67f496d4e8b58ca30c7b87c05f4646a75088ca6b9d6e89df6ad7d"
+   }
+  },
+  "Untried": {
+   "status": "RECORDED",
+   "evidence": {
+    "safety_stop_reached": true,
+    "edges_not_reached": 79,
+    "safety_stop_queue_position": [
+     2,
+     202
+    ]
+   }
+  },
+  "Reproducibility": {
+   "status": "PASS",
+   "evidence": {
+    "scope": "the first 50 queued edges (the record run took more than 3,600 s of process time)",
+    "proposal_sha256_record_at_entry_50": "37363fa2b21868e4b0be0c61de56829ced2b3e038744702002e3b77dada8d558",
+    "proposal_sha256_second": "37363fa2b21868e4b0be0c61de56829ced2b3e038744702002e3b77dada8d558",
+    "proposal_byte_identical": true,
+    "edge_records_equal": true,
+    "swap_records_equal": true,
+    "second_run_trials": 373,
+    "second_run_process_sec": 1300.279,
+    "identical": true,
+    "record": "repro-r1.json"
+   }
+  },
+  "Scripts": {
+   "status": "RECORDED",
+   "evidence": {
+    "against": "scripts/stack/studies/jr_pilot6/ at 71cbaa31",
+    "mapping": "jr-pilot6- -> jr-pilot6b-, jr_pilot6 -> jr_pilot6b",
+    "scripts_pcbgen_edited": false,
+    "files": {
+     "s0_edges.py": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s0_edges.py at 71cbaa31",
+      "added_lines": 0,
+      "removed_lines": 0,
+      "beyond_paths_added": 0,
+      "beyond_paths_removed": 0
+     },
+     "s2_apply.sh": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s2_apply.sh at 71cbaa31",
+      "added_lines": 2,
+      "removed_lines": 2,
+      "beyond_paths_added": 0,
+      "beyond_paths_removed": 0
+     },
+     "s2_drc.sh": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s2_drc.sh at 71cbaa31",
+      "added_lines": 2,
+      "removed_lines": 2,
+      "beyond_paths_added": 0,
+      "beyond_paths_removed": 0
+     },
+     "s2_exact.py": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s2_exact.py at 71cbaa31",
+      "added_lines": 0,
+      "removed_lines": 0,
+      "beyond_paths_added": 0,
+      "beyond_paths_removed": 0
+     },
+     "s2_exactclr.py": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s2_exactclr.py at 71cbaa31",
+      "added_lines": 0,
+      "removed_lines": 0,
+      "beyond_paths_added": 0,
+      "beyond_paths_removed": 0
+     },
+     "s2_islands.py": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s2_islands.py at 71cbaa31",
+      "added_lines": 0,
+      "removed_lines": 0,
+      "beyond_paths_added": 0,
+      "beyond_paths_removed": 0
+     },
+     "s2_keep.py": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s2_keep.py at 71cbaa31",
+      "added_lines": 0,
+      "removed_lines": 0,
+      "beyond_paths_added": 0,
+      "beyond_paths_removed": 0
+     },
+     "s2_netroute.py": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s2_netroute.py at 71cbaa31",
+      "added_lines": 1,
+      "removed_lines": 1,
+      "beyond_paths_added": 0,
+      "beyond_paths_removed": 0
+     },
+     "s2_route.py": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s2_route.py at 71cbaa31",
+      "added_lines": 0,
+      "removed_lines": 0,
+      "beyond_paths_added": 0,
+      "beyond_paths_removed": 0
+     },
+     "s2b_run.sh": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s2b_run.sh at 71cbaa31",
+      "added_lines": 45,
+      "removed_lines": 22,
+      "beyond_paths_added": 45,
+      "beyond_paths_removed": 22
+     },
+     "s2b_swap.py": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s2b_swap.py at 71cbaa31",
+      "added_lines": 147,
+      "removed_lines": 62,
+      "beyond_paths_added": 145,
+      "beyond_paths_removed": 60
+     },
+     "s3_dangling.py": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s3_dangling.py at 71cbaa31",
+      "added_lines": 0,
+      "removed_lines": 0,
+      "beyond_paths_added": 0,
+      "beyond_paths_removed": 0
+     },
+     "s3_ends.py": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s3_ends.py at 71cbaa31",
+      "added_lines": 0,
+      "removed_lines": 0,
+      "beyond_paths_added": 0,
+      "beyond_paths_removed": 0
+     },
+     "s3_figures.py": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s3_figures.py at 71cbaa31",
+      "added_lines": 0,
+      "removed_lines": 0,
+      "beyond_paths_added": 0,
+      "beyond_paths_removed": 0
+     },
+     "s3_pictures.sh": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s3_pictures.sh at 71cbaa31",
+      "added_lines": 4,
+      "removed_lines": 4,
+      "beyond_paths_added": 0,
+      "beyond_paths_removed": 0
+     },
+     "s3_poses.py": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s3_poses.py at 71cbaa31",
+      "added_lines": 0,
+      "removed_lines": 0,
+      "beyond_paths_added": 0,
+      "beyond_paths_removed": 0
+     },
+     "s3_run.sh": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s3_run.sh at 71cbaa31",
+      "added_lines": 9,
+      "removed_lines": 8,
+      "beyond_paths_added": 8,
+      "beyond_paths_removed": 7
+     },
+     "s3_sort.py": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s3_sort.py at 71cbaa31",
+      "added_lines": 1,
+      "removed_lines": 1,
+      "beyond_paths_added": 1,
+      "beyond_paths_removed": 1
+     },
+     "s3b_route.py": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/s3b_route.py at 71cbaa31",
+      "added_lines": 0,
+      "removed_lines": 0,
+      "beyond_paths_added": 0,
+      "beyond_paths_removed": 0
+     },
+     "s6b_clusters.py": {
+      "copied": false,
+      "new": true
+     },
+     "s6b_repro.py": {
+      "copied": false,
+      "new": true
+     },
+     "s6b_result.py": {
+      "copied": false,
+      "new": true
+     },
+     "stack.py": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/stack.py at 71cbaa31",
+      "added_lines": 0,
+      "removed_lines": 0,
+      "beyond_paths_added": 0,
+      "beyond_paths_removed": 0
+     },
+     "wrappers/check-start.sh": {
+      "copied": false,
+      "new": true
+     },
+     "wrappers/durable.sh": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/wrappers/durable.sh at 71cbaa31",
+      "added_lines": 24,
+      "removed_lines": 27,
+      "beyond_paths_added": 24,
+      "beyond_paths_removed": 27
+     },
+     "wrappers/repro.sh": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/wrappers/repro.sh at 71cbaa31",
+      "added_lines": 9,
+      "removed_lines": 23,
+      "beyond_paths_added": 9,
+      "beyond_paths_removed": 23
+     },
+     "wrappers/run3.sh": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/wrappers/run3.sh at 71cbaa31",
+      "added_lines": 8,
+      "removed_lines": 11,
+      "beyond_paths_added": 8,
+      "beyond_paths_removed": 11
+     },
+     "wrappers/seed.sh": {
+      "copied": false,
+      "new": true
+     },
+     "wrappers/swap.sh": {
+      "copied": true,
+      "from": "scripts/stack/studies/jr_pilot6/wrappers/swap.sh at 71cbaa31",
+      "added_lines": 12,
+      "removed_lines": 13,
+      "beyond_paths_added": 12,
+      "beyond_paths_removed": 13
+     }
+    },
+    "changes_beyond_paths_and_terms": {
+     "s2b_swap.py": [
+      "queue: the refilled clusters and open edges of s6b_clusters.py (in place of the dump islands as saved), each edge taking its sort from pilot 6's open-edges-after-9.json, which it must equal edge for edge (STOP exit 3 otherwise); order inverting node, \"no channel\", \"no via site\", each shortest first, ties by net name",
+      "MAX_CANDIDATES 6 -> 8 (brief DS-321)",
+      "per queued edge: sort, trials and the outcome (swap kept; no candidate; edge never completed; lifted connection could not be rerouted; already joined by an earlier swap; safety stop; not reached); the edges not reached are listed",
+      "the ends of a queued edge are the current clusters holding its queued items (pilot 6 re-derived the open edges per pass from the dump islands)",
+      "replay range by queue entries (MAX_EDGES) in place of the trial count; a proposal checkpoint at queue entry 50",
+      "the project file is the work folder's (pilot 6 read the one beside dump-9's board path, a pilot 6 cache path)",
+      "record additions: queue, queue_check, outcomes, untried count, safety stop queue position, queue edges open before and after, and per kept swap the queue index, sort and one item of each end"
+     ],
+     "s2b_run.sh": [
+      "arguments: the base folder (the start folder), stage 0 and pilot 6 open edges paths, MAX_EDGES",
+      "the refilled clusters before and after the pass (s6b_clusters.py through the oracle)",
+      "open edges not raised on the refilled basis (pilot 6 counted the dump islands as saved) and the closure check of every kept swap"
+     ],
+     "s3_run.sh": [
+      "the pose reference board and the board and output names by argument (pilot 6 used its base folder)"
+     ],
+     "s3_sort.py": [
+      "picture label JR pilot 6b"
+     ],
+     "wrappers/swap.sh, run3.sh, repro.sh, durable.sh": [
+      "rewritten for the 6b folders: the start folder as the only seed (checked before and after each run by check-start.sh), one stage 3 run on the final board, the replay by queue entries with its comparison (s6b_repro.py), the 6b durable layout"
+     ]
+    }
+   }
+  },
+  "Exit": {
+   "status": "PASS",
+   "evidence": {
+    "failed_rows": [],
+    "note": "open edges at the end are a result, not a failure"
+   }
+  },
+  "Durable copy": {
+   "status": "RECORDED",
+   "evidence": {
+    "path": "/mnt/project-files/osc-fh12-variant/jr-pilot6b/",
+    "hash_list": "SHA256SUMS there; tracked copy durable-files.sha256"
+   }
+  }
+ },
+ "attempts": [
+  {
+   "what": "tooling check run in .circuit-cache/jr-pilot6b-swap-dev (swap.sh with MAX_EDGES 3), before the record run",
+   "outcome": "completed: queue equal to pilot 6 (293), 20 trials, 1 swap kept, refilled open edges 293 -> 292, DRC 0 errors and 0 parity, classes 1 to 6 and 8 unchanged; not a result",
+   "cost": "77 s process time of the swap script; 210 s under heavy-guard; 662 s wall with the queue wait"
+  },
+  {
+   "what": "record swap run in .circuit-cache/jr-pilot6b-swap",
+   "outcome": "completed at the safety stop (trial 3,920), no interruption; 11 swaps kept",
+   "cost": "14,403 s process time; heavy-guard secs 14,626; 29,471 s wall including about 14,800 s queued behind a wt-b heavy run"
+  },
+  {
+   "what": "replay in .circuit-cache/jr-pilot6b-r1 (first 50 queued edges)",
+   "outcome": "byte-identical to the record run's proposal at queue entry 50",
+   "cost": "1,300 s process time; heavy-guard secs 1,451; 4,249 s wall"
+  },
+  {
+   "what": "stage 3 of the final board (run3.sh)",
+   "outcome": "completed, no interruption",
+   "cost": "heavy-guard secs 255; 610 s wall"
+  }
+ ],
+ "not_run": [
+  "any electrical check: current in a 0.15 mm track, crosstalk, return paths, stability",
+  "the fabricator's review of 0.15 mm track and spacing at 2 oz copper",
+  "part shifts and any placement change",
+  "a smaller signal via; via in the pad for signal pins",
+  "the eight-layer stackup itself; cost; no quote is requested",
+  "finishing by finish_routes.py",
+  "JL, K, P and EL routing"
+ ]
+}
