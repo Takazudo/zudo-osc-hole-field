@@ -73,7 +73,8 @@
      "Default": 278,
      "Ground": 9,
      "Rails": 6
-    }
+    },
+    "plane_join_test_note": "near-tautological on the refilled basis: two clusters that both hold a via on a one-area plane are already one cluster, so 0 is guaranteed; the proof is the equality with pilot 6's open-edges-after-9.json"
    }
   },
   "Swap pass": {
@@ -135,7 +136,8 @@
     "exact_clearance": {
      "rejected_paths": 7,
      "pads_on_polygon_fallback": {}
-    }
+    },
+    "outcomes_scope": "both passes: 293 pass-1 records plus 282 pass-2 records (575); the README outcome table is pass 1 only"
    }
   },
   "Copper": {
@@ -276,7 +278,8 @@
      "moved_rotated_or_flipped": 0,
      "uuid_changed": 0,
      "lock_changed": 0
-    }
+    },
+    "dangling_vias_origin": "all 278 exist on the board after class 9 (290 there); each of the 44 added vias ends at least 2 tracks of its own net, so none dangles"
    }
   },
   "Completion": {
@@ -421,7 +424,30 @@
      "no channel": 110,
      "other": 0
     },
-    "board_sha256": "1f45802ba0a67f496d4e8b58ca30c7b87c05f4646a75088ca6b9d6e89df6ad7d"
+    "board_sha256": "1f45802ba0a67f496d4e8b58ca30c7b87c05f4646a75088ca6b9d6e89df6ad7d",
+    "list_comparison": {
+     "against": "pilot 6 open-edges-after-9.json by (net, length, both ends)",
+     "removed": 12,
+     "added": 1,
+     "closed": 11,
+     "opened": 0,
+     "moved_edge": {
+      "net": "XA722A4EC7F452FB17AC1",
+      "from": "U7403.16",
+      "to": "own-net In6.Cu track",
+      "before_mm": 6.9429,
+      "after_mm": 7.3335,
+      "track_end_before": [
+       372.7,
+       157.8
+      ],
+      "track_end_after": [
+       372.7,
+       156.5
+      ],
+      "cause": "its connection (class 9 #148) was lifted and rerouted in swap 1"
+     }
+    }
    }
   },
   "Untried": {
@@ -432,7 +458,8 @@
     "safety_stop_queue_position": [
      2,
      202
-    ]
+    ],
+    "note": "every queued edge was tried once in pass 1 (293); the stop came in pass 2 at position 202 of 282 still-open edges, so the 79 not reached are pass-2 retries"
    }
   },
   "Reproducibility": {
@@ -742,5 +769,15 @@
   "the eight-layer stackup itself; cost; no quote is requested",
   "finishing by finish_routes.py",
   "JL, K, P and EL routing"
- ]
+ ],
+ "review_fixes": {
+  "review": "circuit/orchestration/campaigns/osc-stack-20261114/reviews/mc04-jr-pilot6b-result-review-20261204.md (0012f477)",
+  "findings_applied": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "note": "record wording only; no board, script or durable change (the durable reports copy keeps the reviewed text)"
+ }
 }

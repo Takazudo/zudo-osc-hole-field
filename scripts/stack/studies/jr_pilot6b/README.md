@@ -6,13 +6,17 @@ Brief: `mc04-jr-pilot6b-swap-rerun-brief-20261204.md`, Revision 1. Start commit 
 
 Pilot 6 ended at 286 from 293. Each kept swap closes one refilled open edge: True (after = before - kept: True).
 
+Matching pilot 6's after-class-9 list with `open-edges-final.json` by (net, length, both ends) gives 12 removed and 1 added: 11 closed, 0 opened. The twelfth removed edge is not a closure but a moved end: XA722A4EC7F452FB17AC1, U7403.16 to its own net's In6.Cu track, 6.9429 mm (track end at 372.7, 157.8) becomes 7.3335 mm (track end at 372.7, 156.5), because that net's connection (class 9 #148) was lifted and rerouted in swap 1.
+
 ## Queue equals pilot 6's 293 open edges, none on a plane-joined net
 
 293 edges, equal edge for edge (net, length, both ends (item and position)); 2 inverting-node edges; by sort {'no via site': 177, 'no channel': 116}; by net class {'Default': 278, 'Ground': 9, 'Rails': 6}.
 
+The proof is this equality with pilot 6's refilled `open-edges-after-9.json`. The 0 of `queue_check`'s plane-join test is close to a tautology: on the refilled basis two clusters that both hold a via on a one-area plane are already one cluster.
+
 ## 3920 trials on 496 edges in 14403 s of process time; safety stop reached
 
-Passes: {"1": {"swaps_kept": 11}, "2": {"swaps_kept": 0}}. Edges not reached at the safety stop: 79. Kept by edge net class {'Ground': 1, 'Default': 10}, by edge sort {'no channel': 9, 'no via site': 2}; lifted net class {'Default': 11}.
+Passes: {"1": {"swaps_kept": 11}, "2": {"swaps_kept": 0}}. Every queued edge was tried once in pass 1 (293 edges); the safety stop came in pass 2 at position 202 of the 282 still-open edges, so 79 of the 282 pass-2 retries were not reached. Kept by edge net class {'Ground': 1, 'Default': 10}, by edge sort {'no channel': 9, 'no via site': 2}; lifted net class {'Default': 11}.
 
 ## Classes 1 to 6 and 8 unchanged item for item (8495 items)
 
@@ -20,7 +24,7 @@ Class 7 and 9 copper not lifted: 23134 items, missing 0, changed 0. Added by net
 
 ## DRC: 0 errors, 0 parity items, no forbidden type
 
-Final refill DRC warnings 662; counts capped at 199: silk_over_copper/warning, silk_overlap/warning, via_dangling/warning. Uncapped dangling vias 278 of 3228. Footprint poses against the 8L copy: {"reference": ".circuit-cache/jr-pilot6b-start/8l-copy/osc-jack-right.kicad_pcb", "board": ".circuit-cache/jr-pilot6b-swap/osc-jack-right.kicad_pcb", "footprints": 1004, "missing": 0, "added": 0, "moved_rotated_or_flipped": 0, "uuid_changed": 0, "lock_changed": 0}.
+Final refill DRC warnings 662; counts capped at 199: silk_over_copper/warning, silk_overlap/warning, via_dangling/warning. Uncapped dangling vias 278 of 3228. All 278 exist on the board after class 9 (290 there, pilot 6's count on the same board); none comes from the swap pass: each of the 44 added vias ends at least 2 tracks of its own net. Footprint poses against the 8L copy: {"reference": ".circuit-cache/jr-pilot6b-start/8l-copy/osc-jack-right.kicad_pcb", "board": ".circuit-cache/jr-pilot6b-swap/osc-jack-right.kicad_pcb", "footprints": 1004, "missing": 0, "added": 0, "moved_rotated_or_flipped": 0, "uuid_changed": 0, "lock_changed": 0}.
 
 ## Final open edges: 282 (175 no via site, 107 no channel)
 
@@ -73,16 +77,20 @@ Record: `repro-r1.json` in the durable logs.
 
 ## What the swap pass can and cannot close
 
-Pass 1 records 293 queued edges; outcomes over both passes: {'edge never completed': 381, 'swap kept': 11, 'lifted connection could not be rerouted': 103, 'safety stop': 1, 'not reached': 79}.
+Every queued edge was tried once in pass 1 (293 edges); the 79 not reached are pass-2 retries cut off by the safety stop. Outcomes over both passes (293 pass-1 records plus 282 pass-2 records): {'edge never completed': 381, 'swap kept': 11, 'lifted connection could not be rerouted': 103, 'safety stop': 1, 'not reached': 79}.
+
+Pass 1 only:
 
 | Sort | edge never completed | lifted connection could not be rerouted | not reached | safety stop | swap kept |
 | --- | --- | --- | --- | --- | --- |
 | no channel | 66 | 41 | 0 | 0 | 9 |
 | no via site | 163 | 12 | 0 | 0 | 2 |
 
+Bullets below count pass 1.
+
 - Closed: 11 edges, where lifting one class 7 or 9 connection made room and that connection found another path.
 - No candidate: 0 edges had no liftable class 7 or 9 Default-class copper of another net within 5.0 mm of the edge box; the swap pass cannot act on them.
 - Edge never completed: 229 edges stayed open with every candidate lifted in turn; trial causes {'no channel': 1713, 'budget': 119}. Removing one connection did not open a path for them.
 - Lifted connection could not be rerouted: 53 edges completed in a trial, but the lifted connection then found no path, so the board was restored.
-- Not reached: 79 edges.
+- Not reached: 0 in pass 1; 79 pass-2 retries cut off by the safety stop.
 
