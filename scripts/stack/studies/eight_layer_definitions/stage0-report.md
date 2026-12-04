@@ -21,6 +21,9 @@ quoted.
    −12V segments on In3 (JL 2 segments / 4.0 mm, K 4 / 7.7 mm), which lose their In3 fill but still reach the
    In4 −12V plane through the through vias they end on. Listed, not moved. The design authority decides whether
    this literal STOP stands.
+   **Correction (DS-320, stage 3):** the JL pair does not end on a via. Its two ends, (202.550,150.650) and
+   (206.200,151.500), touch no pad and no via; it was joined only through the In3 −12V fill and floats on the
+   eight-layer board (see `README.md`). The K segments are reported in stage 3.
 2. **Ruling: the board definitions are generated.** `design/boards/osc-*.json` are written by
    `scripts/checks/partition35.py` (lines 332-337) from `design/partition/partition-input.json`; DS-318 (2)
    names the JSON files as the place of change. Stage 1 must edit `partition-input.json` and `partition35.py`.
