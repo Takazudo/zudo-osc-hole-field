@@ -65,14 +65,17 @@
      ]
     ]
    }
-  },
+  }
+ ],
+ "held_not_applied": [
   {
    "record": "project/osc-hole-field/instrument-preview/configuration.json",
    "pin": "board_sha256.boards/osc-jack-left/osc-jack-left.kicad_pcb",
    "source": "boards/osc-jack-left/osc-jack-left.kicad_pcb",
    "old_sha256": "35a4b3430dabbd93d83b00e200757c66e878f47f067142d12fdae2d9c5403a10",
    "change": "DS-322 step 4",
-   "reason": "the osc-jack-left board changed in DS-319 stage 2 only by layer count, layer table, zones and rule areas; placement and every track and via are identical item for item (receipts/osc-jack-left-acceptance.json), so the preview configuration names the same board on eight layers"
+   "reason": "the osc-jack-left board changed in DS-319 stage 2 only by layer count, layer table, zones and rule areas; placement and every track and via are identical item for item (receipts/osc-jack-left-acceptance.json), so the preview configuration names the same board on eight layers",
+   "held": "DS-322 step 4 STOP: the preview regeneration changes more than hashes and JR/JL layer data (receipts/preview-class-c.json), so the configuration keeps its old board pins"
   },
   {
    "record": "project/osc-hole-field/instrument-preview/configuration.json",
@@ -80,7 +83,8 @@
    "source": "boards/osc-jack-right/osc-jack-right.kicad_pcb",
    "old_sha256": "c235cf4f6aa7c13bf1a12e839e0b3cd049b63f1453a6a06981a2a14e4f3cfad7",
    "change": "DS-322 step 4",
-   "reason": "the osc-jack-right board changed in DS-319 stage 2 only by layer count, layer table, zones and rule areas; placement and every track and via are identical item for item (receipts/osc-jack-right-acceptance.json), so the preview configuration names the same board on eight layers"
+   "reason": "the osc-jack-right board changed in DS-319 stage 2 only by layer count, layer table, zones and rule areas; placement and every track and via are identical item for item (receipts/osc-jack-right-acceptance.json), so the preview configuration names the same board on eight layers",
+   "held": "DS-322 step 4 STOP: the preview regeneration changes more than hashes and JR/JL layer data (receipts/preview-class-c.json), so the configuration keeps its old board pins"
   }
  ]
 }
