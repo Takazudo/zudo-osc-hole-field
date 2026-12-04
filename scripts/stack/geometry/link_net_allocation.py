@@ -22,7 +22,6 @@ from scripts.schgen.project_boards import project, interface_family  # noqa: E40
 GATE = 'design/stack/geometry/links/link-gate.json'
 OUT = 'design/stack/geometry/links/link-net-allocation.json'
 K_FILE = '.circuit-cache/mc04-k-replace/run2c/fixed/board/k-candidate.kicad_pcb'
-K_ALT = 'boards/osc-core/osc-core.kicad_pcb'
 FRONT = {'JL': 'boards/osc-jack-left/osc-jack-left.kicad_pcb', 'JR': 'boards/osc-jack-right/osc-jack-right.kicad_pcb',
          'P': 'boards/osc-control/osc-control-routed-draft.kicad_pcb', 'O1': 'boards/osc-octave-1/osc-octave-1.kicad_pcb',
          'O3': 'boards/osc-octave-3/osc-octave-3.kicad_pcb', 'O5': 'boards/osc-octave-5/osc-octave-5.kicad_pcb'}
@@ -39,9 +38,10 @@ def nets(path):
 
 
 def main():
+    if not (ROOT / K_FILE).exists(): raise SystemExit(f'{K_FILE} is absent; seed that K candidate (the tracked K board is not the allocation source)')
     check = sys.argv[1:] == ['--check']
     gate = json.loads((ROOT / GATE).read_text())
-    k_path = K_FILE if (ROOT / K_FILE).exists() else K_ALT
+    k_path = K_FILE
     part, _sf, _si, _s2i, _fam, _inst, canon = project()
     for b in ('JL', 'JR', 'P', 'O1', 'O3', 'O5', 'K'):
         interface_family(b, part, canon)
