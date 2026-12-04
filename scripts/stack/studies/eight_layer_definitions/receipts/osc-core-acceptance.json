@@ -1,0 +1,129 @@
+{
+ "board": "osc-core",
+ "copper": {
+  "identical": true,
+  "items": 93227,
+  "pass": true,
+  "per_layer_after": {
+   "segment B.Cu": 16442,
+   "segment F.Cu": 15405,
+   "segment In2.Cu": 38483,
+   "segment In3.Cu": 15979,
+   "via F.Cu B.Cu": 6918
+  },
+  "per_layer_before": {
+   "segment B.Cu": 16442,
+   "segment F.Cu": 15405,
+   "segment In2.Cu": 38483,
+   "segment In3.Cu": 15979,
+   "via F.Cu B.Cu": 6918
+  },
+  "zones_after": {
+   "+12V|In5.Cu|pour": 1,
+   "-12V|In4.Cu|pour": 1,
+   "AGND|B.Cu|pour": 1,
+   "AGND|F.Cu|pour": 1,
+   "AGND|In1.Cu|pour": 1,
+   "None|B.Cu|rule": 12,
+   "None|F.Cu B.Cu In2.Cu In3.Cu|rule": 326,
+   "None|F.Cu|rule": 8
+  },
+  "zones_before": {
+   "+12V|In4.Cu|pour": 1,
+   "-12V|In3.Cu|pour": 1,
+   "AGND|B.Cu|pour": 1,
+   "AGND|F.Cu|pour": 1,
+   "AGND|In1.Cu|pour": 1,
+   "None|B.Cu|rule": 12,
+   "None|F.Cu B.Cu In2.Cu In3.Cu|rule": 326,
+   "None|F.Cu|rule": 8
+  }
+ },
+ "drc": {
+  "after": {
+   "errors_by_type": {},
+   "parity": 0,
+   "unconnected_items": 499,
+   "warnings": 600
+  },
+  "before": {
+   "errors_by_type": {},
+   "parity": 0,
+   "unconnected_items": 499,
+   "warnings": 600
+  },
+  "new_error_types_or_counts": {},
+  "parity_equal": true
+ },
+ "layer_table": {
+  "after": [
+   "F.Cu",
+   "In1.Cu",
+   "In2.Cu",
+   "In3.Cu",
+   "In4.Cu",
+   "In5.Cu",
+   "In6.Cu",
+   "B.Cu"
+  ],
+  "before": [
+   "F.Cu",
+   "In1.Cu",
+   "In2.Cu",
+   "In3.Cu",
+   "In4.Cu",
+   "B.Cu"
+  ],
+  "pass": true
+ },
+ "placement": {
+  "added": [],
+  "footprints": 4069,
+  "moved_rotated_or_flipped": [],
+  "pass": true,
+  "removed": []
+ },
+ "planes": {
+  "+12V": {
+   "area_mm2": 77563.806,
+   "extra_islands": [],
+   "islands": 1,
+   "layer": "In5.Cu",
+   "zones": 1
+  },
+  "-12V": {
+   "area_mm2": 77336.633,
+   "extra_islands": [],
+   "islands": 1,
+   "layer": "In4.Cu",
+   "zones": 1
+  },
+  "AGND": {
+   "area_mm2": 77063.675,
+   "extra_islands": [],
+   "islands": 1,
+   "layer": "In1.Cu",
+   "zones": 1
+  },
+  "minus12V_fill_on_In3": [],
+  "pass": true
+ },
+ "rails": {
+  "higher": {},
+  "open_edges_after": {
+   "+12V": 27,
+   "-12V": 28,
+   "AGND": 22
+  },
+  "open_edges_before": {
+   "+12V": 27,
+   "-12V": 28,
+   "AGND": 22
+  },
+  "open_edges_total_after": 77,
+  "open_edges_total_before": 77,
+  "pass": true,
+  "rail_vias": 966,
+  "rail_vias_outside_their_plane": []
+ }
+}

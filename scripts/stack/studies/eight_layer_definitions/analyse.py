@@ -49,6 +49,8 @@ def main(board):
     # The before report comes from the whole base project folder (before_drc.sh); the bare board copy in WORK
     # lacks the hierarchical sheets, so its parity items are spurious.
     full=ROOT/'.circuit-cache/el8-before'/board/'drc.json'
+    # K's before report is the native DRC of the step 1 repaired board in its own project folder (DS-320).
+    if board=='osc-core':full=ROOT/'.circuit-cache/el8-stage3/k-repair-after-drc.json'
     db,da=drc(full if full.exists() else WORK/board/'before-drc.json'),drc(ROOT/'boards'/board/'reports/drc.json')
     new_errors={t:n-db['errors_by_type'].get(t,0) for t,n in da['errors_by_type'].items() if n>db['errors_by_type'].get(t,0)}
     rb,ra=(json.loads((r/f'{board}-{w}-rails.json').read_text()) for w in ('before','after'))

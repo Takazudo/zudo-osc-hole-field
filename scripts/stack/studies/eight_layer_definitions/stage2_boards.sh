@@ -31,8 +31,12 @@ for board in ${BOARDS:-osc-jack-right osc-jack-left osc-core}; do
   echo "== $board: neck-down areas"
   # JL and JR: design/partition/neckdown-areas.json names ICs that the K block move took off these boards, so the
   # generator refuses before saving and the tracked areas stay as they are (reported, not hand-edited).
+  # DS-320: K (stage 3) runs with NECKDOWN=0, so In6 neck-down areas stay NOT RUN on all three boards alike.
+  if [[ ${NECKDOWN:-1} == 0 ]]; then echo "== $board: neck-down areas NOT RUN (DS-320: In6 neck-down areas and source lists are out of scope)"
+  else
   k python3 scripts/pcbgen/neckdown_areas.py "$board" 2>&1 | grep -v "memory leak" \
     || echo "== $board: neck-down areas NOT RUN (source list names ICs absent from the board)"
+  fi
   echo "== $board: native DRC with parity"
   bash scripts/pcbgen/check.sh "$board" || true
   k python3 "$study/rails_planes.py" "$dir/$board.kicad_pcb" --out "$study/receipts/$board-after-rails.json"
