@@ -1,107 +1,155 @@
-# Eight-layer definitions, stages 1 and 2: JR passes, JL fails the rails row, K is not regenerated
+# Eight-layer definitions, stages 1 to 3: JR and K pass every row, JL is accepted with one listed pair, two records hold at class C
 
-DS-318 / DS-319, worktree wt-b, base `39b23683`. Every schematic and PCB here stays an unvalidated draft; #318 stays
-HOLD; nothing was ordered, quoted or pushed. The lock `design/grid/placements.lock.json` is byte-equal
-(`297300b0…8dbe8`). Commits: `5158b789` (stage 1), `eec546cf` (neck-down rerun fix), `a835f16f` (stage 2 outputs),
-plus the commit that adds this study record.
+DS-318, DS-319 and DS-320, worktree wt-b, base `39b23683`. Every schematic and PCB here stays an unvalidated draft;
+#318 stays HOLD; nothing was ordered, quoted, pushed or merged. The lock `design/grid/placements.lock.json` is
+byte-equal (`297300b0…8dbe8`); no footprint moved.
+
+| Commit | Content |
+| --- | --- |
+| `5158b789` | stage 1: definitions source and readers on eight layers |
+| `eec546cf` | neck-down rerun fix |
+| `a835f16f` | stage 2: definitions, partition records, JR and JL boards |
+| `e61379ab` | stage 2 receipts and record |
+| `bc604c46` | DS-320 step 1: K duplicate UUID repair, script, test, receipt |
+| `8cc8f7d3` | `prepare_source_planes.py` restores owner copper in one pass (same bytes, hours to seconds on K) |
+| `4d546859` | DS-320 step 2: K board on eight layers |
+| `ebd006a5` | stage 0 correction on the JL pair |
+| `4bbc4ba8` | DS-320 step 3: stack records, class A |
+| `9742a4df` | DS-320 step 3: cad-receipt, class A; reproducibility driver |
+| this commit | stage 3 record |
 
 ## The not-modelled note sits in each stackup row's `material` field
 
 For an eight-layer board, `partition35.py` writes `material: "not modelled; no fabricator 8-layer stackup is
-retained"` on every stackup row. `material` is a field the stackup rows already accept (fixture dielectric rows and
-the feasibility generators use it); `definition.py` was not edited.
+retained"` on every stackup row; `definition.py` was not edited.
 
-## JR passes all five acceptance rows
+## JR is accepted as a draft result: all rows pass
 
 | Row | Result |
 | --- | --- |
 | Placement | 0 footprints moved, rotated, flipped, added or removed |
-| Copper | identical item for item, 37949 items (F 5676, In1 15, In2 16390, In3 8081, B 5209 segments; 2578 vias); only zones and rule areas change |
+| Copper | identical item for item, 37949 items (F 5676, In1 15, In2 16390, In3 8081, B 5209 segments; 2578 vias) |
 | Layer table | F, In1–In6, B; no −12V fill on In3 |
-| Planes | one zone, one island each: AGND In1 16074.01 mm², −12V In4 15782.413 mm², +12V In5 15798.807 mm² |
+| Planes | one area each: AGND In1 16074.01 mm², −12V In4 15782.413 mm², +12V In5 15798.807 mm² |
 | Rails | open edges AGND 8→8, +12V 17→17, −12V 16→16; all 431 rail vias inside their plane |
 | DRC | errors 0→0, parity 0→0, unconnected 358→358, warnings 886→687 |
 
-## JL fails the rails row: −12V rises 23→24 (STOP)
+## JL is accepted: rails not higher apart from one listed pair, no pad affected
 
-The new island is exactly the two −12V In3.Cu segments listed in stage 0: (202.550,150.650)–(205.350,150.650) and
-(205.350,150.650)–(206.200,151.500), UUIDs `ecfc245a…` and `55788bb9…`. They were joined only through the old In3
-−12V fill and now float; no pad lost its connection (main island 878→876 items). Receipts:
-`receipts/osc-jack-left-minus12V-islands-{before,after}.json`. Stage 0 expected these to reach In4 through a via; they
-do not. Everything else passes: placement 0 changes; copper identical, 28778 items (In2 13914, In3 4000, F 3905,
-B 4483; 2476 vias); planes one island each (AGND In1 21096.075 mm², −12V In4 20695.949 mm², +12V In5 20688.686 mm²);
-AGND 4→4, +12V 26→26; all 441 rail vias inside their plane; DRC errors 0, parity 0→0, unconnected 484→485 (the
-same pair), warnings 882→683.
+Ruling DS-320. −12V open edges 24 against 23; the extra island is exactly the two −12V In3.Cu segments
+`ecfc245a…` (202.550,150.650)–(205.350,150.650) and `55788bb9…` (205.350,150.650)–(206.200,151.500). They touch no
+pad and no via; they were joined only through the old In3 −12V fill. No via was added and no copper removed. AGND
+4→4, +12V 26→26; all 441 rail vias inside their plane; placement 0 changes; copper identical (28778 items); planes
+one area each (AGND In1 21096.075 mm², −12V In4 20695.949 mm², +12V In5 20688.686 mm²); DRC errors 0, parity
+0→0, unconnected 484→485 (the same pair). Receipts: `receipts/osc-jack-left-minus12V-islands-{before,after}.json`.
 
-## K is not regenerated: its board holds duplicate track UUIDs (STOP)
+**Correction of stage 0.** Stage 0 said the In3 −12V segments reach In4 through the vias they end on. That holds
+for K (both of its chains run via–segment–segment–via) but not for JL: the JL pair ends on no via. Corrected in
+`stage0-report.md`.
 
-The six-layer K board carries 6 duplicated track identities (5 AGND F.Cu segments and 1 via, from CI stage
-`agnd-stitch-1`; e.g. `6ad7a8ef…`, `5d905700…`). `prepare_source_planes.py` refuses with "segment: missing/duplicate
-identity". K was restored to HEAD, so the eight-layer K definition is out of step with the six-layer K board until
-the design authority rules. `receipts/osc-core-before-rails.json` is the only K receipt.
+**For JL routing:** the floating pair above, to be joined or removed by the routing work.
 
-## Neck-down areas on JR and JL are NOT RUN: stale source lists
+## K's six duplicate UUIDs were UUID-only shares and are re-identified with DRC and ratsnest equal
 
-The neck-down source lists name ICs no longer on the boards (JR U4347, U4348, U8318; JL U2119, U2218, left from
-the K block move). `neckdown_areas.py` refuses before saving, so the existing areas stay on F/In2/In3/B and no In6
-area is added. Not hand-edited.
+All six groups share only the UUID: same net (AGND), same layer (F.Cu, or F/B for the via), different geometry.
+Emitted by the CI routing stage `agnd-stitch-1` of `scripts/pcbgen/route_jack_grid.py` at `9a44e8bc`
+(2026-10-08), when `grid_router.py` keyed identities by stage, net and index rather than geometry.
 
-## Stack chain and cad-receipt change by digest only and are not committed (STOP class)
+| UUID | Kind | Occurrence 0 (kept) | Occurrence 1 | New UUID of occurrence 1 |
+| --- | --- | --- | --- | --- |
+| `5d905700…` | via | (310.5,266.25) | (291.6,153.15) | `4675ae8c…` |
+| `6ad7a8ef…` | segment | (309.9,265.8)–(310,265.9) | (291.45,153.4)–(291.55,153.3) | `aa574d9d…` |
+| `7a9f1a78…` | segment | (310,265.9)–(310.15,265.9) | (291.55,153.3)–(291.55,153.2) | `3843f215…` |
+| `7bc22643…` | segment | (310.15,265.9)–(310.5,266.25) | (291.55,153.2)–(291.6,153.15) | `c2e08065…` |
+| `8ed29fa2…` | segment | (156.1,174.8)–(156.1,174.95) | (287.35,105.65)–(287.35,106) | `a5d56bab…` |
+| `9dd204e2…` | segment | (309.75,265.8)–(309.9,265.8) | (291.45,153.55)–(291.45,153.4) | `aa145bc1…` |
 
-- Stack chain (`stack-candidate.json` via generate.py; `link-candidate.json`, `link-candidate-p-small.json` via
-  links.py; `link-gate.json` via links_gate.py; `fixing-sites.json` and `design/stack/fixings/README.md` via
-  fixings.py) changes only in JR/JL board hashes, the partition hash and the stack-candidate hash. These outputs
-  serve all boards, so they were regenerated, saved as `receipts/stack-chain-digest-only.patch` and restored. Left
-  stale, the stack tests show 8 failures over the base's 21 environment errors (fixings ×3, test_links ×2,
-  test_stack_geometry ×1, power_posts `test_repository_sources_are_current` ×2 via `joint-design.json`).
-- `circuit/cad-receipts/footprint-load-wire-terminal-4x4mm.receipt.json` (written by
-  `scripts/schgen/project_boards.py:192`) records the `partition-input.json` sha256 twice (1370eda3… → 2ab8bdbf…);
-  its `output_sha256` is unchanged. It serves P, so it was restored to HEAD; patch in
-  `receipts/cad-receipt-digest-only.patch`.
-- Not regenerated, also binding these hashes: `stackups.json`, the trimmers relocation plan, the instrument-preview
-  files and `doc/public/assets/osc-hole-field/instrument-3d.html`.
+`scripts/pcbgen/repair_copper_duplicates.py` (test `test_repair_copper_duplicates.py`) removes a later occurrence
+equal to an earlier one in kind, layers, net and geometry, and gives any other later occurrence
+`uuid5(NORMALIZATION_NAMESPACE, old_uuid\0ordinal)`; it touches nothing else and is idempotent. On K: 0 removed,
+6 re-identified, six UUID tokens changed. Counts by kind and layer equal before and after (F 15405, In2 38483,
+In3 15979, B 16442 segments; 6918 vias). Native DRC equal (0 errors, 600 warnings, 499 unconnected, parity 0) and
+ratsnest equal (77 open edges; AGND 22, +12V 27, −12V 28). The legacy allowlist is now empty; the two
+`test_copper_identity` tests on the canonical K board now require zero duplicate groups and each of the twelve
+UUIDs to name one AGND F.Cu object (the stale K sha256 pin, failing since the K block move, is gone). Receipt:
+`receipts/osc-core-uuid-repair.json`. No routing stage was re-run; the emitting stage is a follow-up.
 
-## Shared records change only where DS-319 allows
+## K passes every row on eight layers
 
-- `connector-packing-candidate.json`, `loom-candidate.json`: `partition_source_digest` only (2247502… → 7e90c220…).
-- `instrument-readiness.json`: lines 342 and 1179 (JL board hash), 369 and 2565 (JR board hash), 448–450 (K, JL, JR
-  definition hashes), 462–463 (partition-input and partition hashes). `instrument_readiness.py` rerun after K was
-  restored: exit 0, 0 discrepancies.
-
-## Changed files and their generators
-
-| File | Generator / author |
+| Row | Result |
 | --- | --- |
-| `design/partition/partition-input.json`, `scripts/checks/partition35.py` | hand-edited source (stage 1) |
-| `design/boards/osc-{core,jack-left,jack-right}.json`, `partition.json`, `board-stack-candidate.svg`, connector-packing and loom candidates | `partition35.py` via `scripts/partition/regen.sh` (regen-all) |
-| `instrument-readiness.json` | `instrument_readiness.py` |
-| JR, JL `.kicad_pcb` | `sync.py`, `prepare_source_planes.py` (`stage2_boards.sh`); `reflow_pins.py` ran in regen-all |
-| JR, JL `reports/drc.json`, `top.png`, `bottom.png` | `check.sh` (KiCad 10.0.6 via `scripts/kicad/run.sh`) |
-| `neckdown_areas.py`, `jack_locality.py`, `route_jack_grid.py`, `local_repair_pilot.py`, `test_route_jack_grid.py` | hand-edited readers and tests |
-| `osc-board-stack.mdx`, `next-actions.mdx`, `osc-pcb-core.mdx`, `osc-pcb-jack.mdx` | hand-written docs |
-| this folder | study tooling and receipts |
+| Placement | 0 footprints moved, rotated, flipped, added or removed |
+| Copper | identical item for item to the step 1 board, 93227 items (F 15405, In2 38483, In3 15979, B 16442 segments; 6918 vias); only zones change |
+| Layer table | F, In1–In6, B; no −12V fill on In3 |
+| Planes | one area each: AGND In1 77063.675 mm², −12V In4 77336.633 mm², +12V In5 77563.806 mm² |
+| Rails | open edges AGND 22→22, +12V 27→27, −12V 28→28; all 966 rail vias inside their plane; the four −12V In3 segments form two via-to-via chains |
+| DRC | errors 0→0, parity 0→0, unconnected 499→499, warnings 600→600 |
 
-## Regeneration completed on the fifth run after two restarts and a usage stop
+Neck-down areas NOT RUN on K (run with `NECKDOWN=0`), as on JR and JL.
 
-Run 1 and run 2 were killed by heavy-guard max-run (1800 s); run 3 stopped on the KiCad 10 SWIG defect in
-`neckdown_areas.py` (fixed in `eec546cf`) and the stale source lists; run 4 was lost to a container restart while
-queued; run 5 (2026-12-04) completed JR and JL and stopped on K's duplicate UUIDs. After each restart dockerd was
-restarted, partial boards and receipts were discarded and the steps rerun; no partial output was reused. regen-all
-PASSed on runs 2 and 5. The before DRC was rerun on whole base project folders (`before_drc.sh`), because the
-tracked HEAD reports predate the boards and a bare board copy gives spurious parity.
+## Digest-binding records: class A committed, two class C held (STOP)
 
-## Tests pass except pre-existing failures
+| Record | Generator | Class |
+| --- | --- | --- |
+| `design/stack/geometry/stack-candidate.json` | `geometry/generate.py` | A |
+| `design/stack/geometry/check-report.json` | `geometry/check.py` | A |
+| `link-candidate.json`, `link-candidate-p-small.json` | `geometry/links.py` | A |
+| `link-gate.json` | `geometry/links_gate.py` | A |
+| `fixing-sites.json`, `design/stack/fixings/README.md` | `fixings/fixings.py` | A |
+| `threading-procedure.json`, `threading-procedure.md` | `fixings/procedure.py` | A |
+| `design/stack/trimmers/relocation-plan.json` | `trimmers/generate.py` | A |
+| `design/stack/mechanics/stackups.json` | `stack_mechanics.py --refresh-geometry`; top-level S-GEOM, S-PART by `refresh_pins.py` | A |
+| `design/stack/power-posts/joint-design.json` S-GEOM, S-PART | `refresh_pins.py` (hand record, no generator) | A |
+| `circuit/cad-receipts/footprint-load-wire-terminal-4x4mm.receipt.json` | `regen-all.sh` (`project_boards.py`) | A |
+| `design/reports/instrument-readiness.json` K entries | `instrument_readiness.py` | A |
+| `design/stack/thermal/thermal-screen.json` | `thermal/extract_inputs.py` | B (JR, JL, K `layers` 6→8, pin), held with its README |
+| `design/stack/thermal/README.md` | `thermal/thermal_readme.py` | **C: restored, STOP** |
+| `design/stack/geometry/links/link-net-allocation.json` | `geometry/link_net_allocation.py` | **C: restored, STOP** |
+| `joint-design.json` S-P35 | none | **C: not changed, STOP** |
+| instrument-preview files, `instrument-3d.html` | `instrument-preview/rebuild.sh` | NOT RUN |
 
-Router, local-repair, coupled-repair and grid-router tests: 83 OK (venv with scipy/shapely). `test_jack_locality`
-OK. `test_peripheral_ground_source`: 1 failure and 4 errors at base and after (stale epoch). `pnpm circuit:check`
-PASS before and after stage 1.
+Byte diffs: `receipts/step3-class-a-stack.patch`, `receipts/step3-class-a-cad-receipt.patch` (A);
+`receipts/thermal-class-c.patch`, `receipts/link-net-allocation-class-c.patch` (C). `regen-all.sh` rewrote no
+other tracked file.
+
+- **Thermal (C).** K's layer count enters the copper spreading length (`thermal.py` `spreading_length_mm`), so
+  eight layers change the derived figures of the ST-05 README: K's warm region 6.4–8.9 K becomes 5.6–7.7 K above
+  K's mean, and CL10A105KB8NNNC and SN74HC74DR at 120 mm move from NOT SHOWN to MET ON PAPER. The screen and its
+  README were restored together, so the thermal record stays self-consistent on six layers; its pin test fails.
+- **Link net allocation (C).** Its K netlist source is `.circuit-cache/mc04-k-replace/run2c/…/k-candidate.kicad_pcb`,
+  absent in wt-b; the generator falls back to the tracked K and records a different source.
+- **S-P35 (C).** `scripts/checks/partition35.py` changed in stage 1; the cited lines 247 and 252–260 are unchanged
+  in content but now sit at 252 and 257–265. Refreshing the hash alone would leave a wrong locator, and the
+  locator is not a hash field, so the pin is left stale.
+- **Instrument preview (NOT RUN).** `extract.py` reads `.circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb`
+  (the DS-266 K placement candidate), which is absent in wt-b; the configuration pins that file and a snapshot
+  commit. `viewer.js` stays out of scope.
+
+## Stack tests return to the base apart from the two held records
+
+Runner: every `scripts/stack/*/` test directory (studies excluded), `unittest discover`, venv Python 3.12. Base
+`39b23683`: 524 tests, 0 failures, 0 errors. Now: 524 tests, 2 failures, both from the class C holds above:
+`test_power_posts.AttemptA2.test_repository_sources_are_current` (S-P35) and
+`test_thermal.Screen.test_inputs_and_pins_match_the_repository`. No test was weakened. (The stage 2 figure of
+"21 environment errors" came from another runner; with this one the base has none.)
+
+## Reproducibility
+
+See `reproduce.sh`; the result is recorded below by the commit that closes stage 3.
+
+## Earlier stages
+
+Stage 2 restart record: runs 1 and 2 killed by heavy-guard max-run; run 3 stopped on the KiCad 10 SWIG defect
+(fixed in `eec546cf`) and the stale neck-down lists; run 4 lost to a container restart; run 5 completed JR and JL.
+After each interruption dockerd was restarted and partial outputs were discarded. Stage 3 ran without restarts;
+its K plane step took about 3 h 45 min under the old quadratic copper restore, fixed afterwards in `8cc8f7d3`.
 
 ## NOT RUN
 
-- Neck-down areas on JR and JL: stale source lists (above).
-- K board regeneration: duplicate track UUIDs (above).
-- Stack chain, cad-receipt and other hash-binding records: STOP class, held for the design authority.
-- Second regeneration from a clean tree (reproducibility): not run for time.
-- Electrical, signal-integrity, impedance, fabrication and cost review: out of scope; no fabricator 8-layer
-  stackup is retained.
-- `viewer.js` layer handling: out of scope, follow-up.
+- Neck-down areas on In6.Cu and the neck-down source lists. Follow-up for the routing work: the stale entries
+  JR U4347, U4348, U8318 and JL U2119, U2218.
+- The dielectric stackup, via aspect ratio, fabricator review and cost; no quote requested.
+- Any electrical check; routing of any board (including the JL pair and the `agnd-stitch` emitting stage); the FH12
+  variant rebuild on eight layers.
+- The instrument preview rebuild (input absent, above); `viewer.js`.
+- The merge into the first worktree: the manager's, after the result check.
