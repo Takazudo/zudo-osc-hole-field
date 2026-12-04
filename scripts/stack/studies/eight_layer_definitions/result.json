@@ -1,0 +1,16 @@
+{
+ "brief": "DS-318/DS-319 stages 1 and 2",
+ "status": "unvalidated draft",
+ "commits": ["5158b789", "eec546cf", "a835f16f"],
+ "note_field": "stackup[].material",
+ "boards": {
+  "osc-jack-right": {"placement": true, "copper": true, "layer_table": true, "rails": true, "planes": true, "drc_new_errors": 0, "parity": [0, 0], "neckdown": "NOT RUN: stale source list (U4347, U4348, U8318)"},
+  "osc-jack-left": {"placement": true, "copper": true, "layer_table": true, "rails": false, "planes": true, "drc_new_errors": 0, "parity": [0, 0],
+   "rails_stop": {"net": "-12V", "open_edges": [23, 24], "island": ["In3.Cu (202.550,150.650)-(205.350,150.650)", "In3.Cu (205.350,150.650)-(206.200,151.500)"]},
+   "neckdown": "NOT RUN: stale source list (U2119, U2218)"},
+  "osc-core": {"regenerated": false, "stop": "duplicate track UUIDs (5 AGND F.Cu segments, 1 via) refused by prepare_source_planes.py"}
+ },
+ "digest_only_held": ["design/stack/geometry/stack-candidate.json", "link-candidate.json", "link-candidate-p-small.json", "link-gate.json", "fixing-sites.json", "design/stack/fixings/README.md", "circuit/cad-receipts/footprint-load-wire-terminal-4x4mm.receipt.json"],
+ "lock_sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+ "not_run": ["neck-down JR/JL", "K board regeneration", "stack chain and cad-receipt regeneration", "reproducibility rerun", "electrical/SI/fab/cost", "viewer.js"]
+}
