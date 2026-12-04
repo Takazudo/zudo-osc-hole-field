@@ -1,29 +1,169 @@
 {
  "brief": "DS-318, DS-319, DS-320 stages 1 to 3",
  "status": "unvalidated draft",
- "commits": ["5158b789", "eec546cf", "a835f16f", "e61379ab", "bc604c46", "8cc8f7d3", "4d546859", "ebd006a5", "4bbc4ba8", "9742a4df"],
+ "commits": [
+  "5158b789",
+  "eec546cf",
+  "a835f16f",
+  "e61379ab",
+  "bc604c46",
+  "8cc8f7d3",
+  "4d546859",
+  "ebd006a5",
+  "4bbc4ba8",
+  "9742a4df",
+  "7404c161"
+ ],
  "note_field": "stackup[].material",
  "lock_sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
  "boards": {
-  "osc-jack-right": {"accepted": "draft result (DS-320)", "placement": true, "copper": true, "layer_table": true, "rails": true, "planes": true, "drc_new_errors": 0, "parity": [0, 0]},
-  "osc-jack-left": {"accepted": "DS-320", "placement": true, "copper": true, "layer_table": true, "planes": true, "drc_new_errors": 0, "parity": [0, 0],
+  "osc-jack-right": {
+   "accepted": "draft result (DS-320)",
+   "placement": true,
+   "copper": true,
+   "layer_table": true,
+   "rails": true,
+   "planes": true,
+   "drc_new_errors": 0,
+   "parity": [
+    0,
+    0
+   ]
+  },
+  "osc-jack-left": {
+   "accepted": "DS-320",
+   "placement": true,
+   "copper": true,
+   "layer_table": true,
+   "planes": true,
+   "drc_new_errors": 0,
+   "parity": [
+    0,
+    0
+   ],
    "rails": "not higher apart from this listed pair, no pad affected",
-   "rails_open_edges_minus12V": [23, 24],
-   "for_jl_routing": [{"uuid": "ecfc245a", "layer": "In3.Cu", "net": "-12V", "from": [202.55, 150.65], "to": [205.35, 150.65]},
-                      {"uuid": "55788bb9", "layer": "In3.Cu", "net": "-12V", "from": [205.35, 150.65], "to": [206.2, 151.5]}],
-   "stage0_correction": "the pair touches no pad and no via; stage 0 wrongly said it ends on vias"},
-  "osc-core": {"uuid_repair": {"groups": 6, "removed": 0, "re_identified": 6, "drc_equal": true, "ratsnest_equal": true, "emitted_by": "agnd-stitch-1 at 9a44e8bc"},
-   "placement": true, "copper": true, "layer_table": true, "rails": true, "planes": true, "drc_new_errors": 0, "parity": [0, 0],
-   "rails_open_edges": {"AGND": [22, 22], "+12V": [27, 27], "-12V": [28, 28]}}
+   "rails_open_edges_minus12V": [
+    23,
+    24
+   ],
+   "for_jl_routing": [
+    {
+     "uuid": "ecfc245a",
+     "layer": "In3.Cu",
+     "net": "-12V",
+     "from": [
+      202.55,
+      150.65
+     ],
+     "to": [
+      205.35,
+      150.65
+     ]
+    },
+    {
+     "uuid": "55788bb9",
+     "layer": "In3.Cu",
+     "net": "-12V",
+     "from": [
+      205.35,
+      150.65
+     ],
+     "to": [
+      206.2,
+      151.5
+     ]
+    }
+   ],
+   "stage0_correction": "the pair touches no pad and no via; stage 0 wrongly said it ends on vias"
+  },
+  "osc-core": {
+   "uuid_repair": {
+    "groups": 6,
+    "removed": 0,
+    "re_identified": 6,
+    "drc_equal": true,
+    "ratsnest_equal": true,
+    "emitted_by": "agnd-stitch-1 at 9a44e8bc"
+   },
+   "placement": true,
+   "copper": true,
+   "layer_table": true,
+   "rails": true,
+   "planes": true,
+   "drc_new_errors": 0,
+   "parity": [
+    0,
+    0
+   ],
+   "rails_open_edges": {
+    "AGND": [
+     22,
+     22
+    ],
+    "+12V": [
+     27,
+     27
+    ],
+    "-12V": [
+     28,
+     28
+    ]
+   }
+  }
  },
  "records": {
-  "class_A_committed": ["stack-candidate.json", "check-report.json", "link-candidate.json", "link-candidate-p-small.json", "link-gate.json", "fixing-sites.json", "design/stack/fixings/README.md", "threading-procedure.json", "threading-procedure.md", "relocation-plan.json", "stackups.json", "joint-design.json S-GEOM S-PART", "footprint-load-wire-terminal-4x4mm.receipt.json", "instrument-readiness.json"],
-  "class_B_held_with_C": ["design/stack/thermal/thermal-screen.json"],
-  "class_C_stop": ["design/stack/thermal/README.md", "design/stack/geometry/links/link-net-allocation.json", "joint-design.json S-P35 locator"],
-  "not_run": ["instrument-preview files and instrument-3d.html: input K candidate absent from wt-b"]
+  "class_A_committed": [
+   "stack-candidate.json",
+   "check-report.json",
+   "link-candidate.json",
+   "link-candidate-p-small.json",
+   "link-gate.json",
+   "fixing-sites.json",
+   "design/stack/fixings/README.md",
+   "threading-procedure.json",
+   "threading-procedure.md",
+   "relocation-plan.json",
+   "stackups.json",
+   "joint-design.json S-GEOM S-PART",
+   "footprint-load-wire-terminal-4x4mm.receipt.json",
+   "instrument-readiness.json"
+  ],
+  "class_B_held_with_C": [
+   "design/stack/thermal/thermal-screen.json"
+  ],
+  "class_C_stop": [
+   "design/stack/thermal/README.md",
+   "design/stack/geometry/links/link-net-allocation.json",
+   "joint-design.json S-P35 locator"
+  ],
+  "not_run": [
+   "instrument-preview files and instrument-3d.html: input K candidate absent from wt-b"
+  ]
  },
- "stack_tests": {"base_failures": 0, "now_failures": 2, "tests": 524, "remaining": ["power_posts S-P35", "thermal inputs and pins"]},
+ "stack_tests": {
+  "base_failures": 0,
+  "now_failures": 2,
+  "tests": 524,
+  "remaining": [
+   "power_posts S-P35",
+   "thermal inputs and pins"
+  ]
+ },
  "circuit_check": "PASS before and after",
- "reproducibility": "see README",
- "not_run": ["neck-down areas on In6.Cu and the neck-down source lists (stale: JR U4347, U4348, U8318; JL U2119, U2218)", "dielectric stackup, via aspect ratio, fabricator review, cost", "electrical checks; routing of any board; FH12 variant rebuild on eight layers", "instrument preview rebuild; viewer.js", "merge into the first worktree"]
+ "reproducibility": {
+  "boards_byte_identical": true,
+  "records_byte_identical": true,
+  "not_byte_identical": [
+   "reports/drc.json (date; endpoint choice of some unconnected items; counts and violations equal)",
+   "3 PNG renders"
+  ],
+  "receipt": "receipts/reproducibility.json"
+ },
+ "not_run": [
+  "neck-down areas on In6.Cu and the neck-down source lists (stale: JR U4347, U4348, U8318; JL U2119, U2218)",
+  "dielectric stackup, via aspect ratio, fabricator review, cost",
+  "electrical checks; routing of any board; FH12 variant rebuild on eight layers",
+  "instrument preview rebuild; viewer.js",
+  "merge into the first worktree"
+ ]
 }

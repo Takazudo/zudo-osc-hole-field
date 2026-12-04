@@ -133,9 +133,15 @@ Runner: every `scripts/stack/*/` test directory (studies excluded), `unittest di
 `test_thermal.Screen.test_inputs_and_pins_match_the_repository`. No test was weakened. (The stage 2 figure of
 "21 environment errors" came from another runner; with this one the base has none.)
 
-## Reproducibility
+## Reproducibility: boards and records byte-identical; KiCad reports and renders are not
 
-See `reproduce.sh`; the result is recorded below by the commit that closes stage 3.
+`reproduce.sh` regenerated JR, JL and K in a clean worktree at `7404c161` (JR and JL from `5158b789`, K from
+`bc604c46`), then ran `regen-all.sh`, the stack chain and `instrument_readiness.py` (47 min, heavy-guard PASS).
+All three `.kicad_pcb` files and every record under `design/`, `circuit/`, `doc/` and `project/` are
+byte-identical to the commit. Not byte-identical: each board's `reports/drc.json` (the `date` field, and the
+endpoint pair KiCad names for 16 of K's, 55 of JL's and 25 of JR's unconnected items; violation lists identical
+as multisets, unconnected counts 499, 485, 358 equal) and three renders (`osc-jack-left` top and bottom,
+`osc-jack-right` top), whose pixels differ run to run. Receipt: `receipts/reproducibility.json`.
 
 ## Earlier stages
 

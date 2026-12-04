@@ -1,0 +1,52 @@
+{
+ "boards_byte_identical": {
+  "osc-core": true,
+  "osc-jack-left": true,
+  "osc-jack-right": true
+ },
+ "commit": "7404c1614fa3eda28de69dc0baf3e5ca012591b2",
+ "drc_reports": {
+  "osc-core": {
+   "other_fields_differing": [
+    "date"
+   ],
+   "unconnected_count": [
+    499,
+    499
+   ],
+   "unconnected_entries_with_other_endpoint_choice": 16,
+   "violations_identical_multiset": true
+  },
+  "osc-jack-left": {
+   "other_fields_differing": [
+    "date"
+   ],
+   "unconnected_count": [
+    485,
+    485
+   ],
+   "unconnected_entries_with_other_endpoint_choice": 55,
+   "violations_identical_multiset": true
+  },
+  "osc-jack-right": {
+   "other_fields_differing": [
+    "date"
+   ],
+   "unconnected_count": [
+    358,
+    358
+   ],
+   "unconnected_entries_with_other_endpoint_choice": 25,
+   "violations_identical_multiset": true
+  }
+ },
+ "tracked_files_differing": [
+  "boards/osc-core/reports/drc.json",
+  "boards/osc-jack-left/reports/bottom.png",
+  "boards/osc-jack-left/reports/drc.json",
+  "boards/osc-jack-left/reports/top.png",
+  "boards/osc-jack-right/reports/drc.json",
+  "boards/osc-jack-right/reports/top.png"
+ ],
+ "tree": ".circuit-cache/el8-repro (clean worktree), reproduce.sh: stage2_boards.sh JR and JL from 5158b789, K from bc604c46 with NECKDOWN=0, regen-all.sh, stack chain, instrument_readiness.py"
+}
