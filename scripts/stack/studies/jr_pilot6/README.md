@@ -2,6 +2,8 @@
 
 This is an unvalidated draft study of the JR board (`mnta-osc-jack-right`) on the eight-layer scratch copy only. It follows `circuit/orchestration/campaigns/osc-stack-20261114/mc04-jr-pilot6-finishing-brief-20261202.md` Revision 1 (handed over at 3f96fc51, start commit 39b23683, pilot 5 input d583550e). It repeats pilot 5's 8L run with two additions: the board's 44 neck-down rule areas are kept and used (Default-class track 0.15 mm wide and 0.15 mm from other Default copper inside them), and a swap pass after class 9 that keeps a swap only when both connections complete. Nothing here is adopted, validated or ready for fabrication. Every limit the brief marks ASSUMED stays ASSUMED. No part moved, no via size changed and the rule file is byte-equal; the placement lock is byte-equal. `scripts/pcbgen/` was not edited and no router copy was needed. Only the study router was used; Freerouting was not.
 
+Record fixes from the result review (reviews/mc04-jr-pilot6-result-review-20261204.md, 778e1679, findings 1 to 5) were made by hand in this README and in result.json (`record_fixes`). No board, script or durable file changed. `readme.py` and `s3_result.py` do not carry them, so running either again would drop them.
+
 Commits by the manager outside the study, none a pilot 6 change: 7e830f7f (records DS-319, the eight-layer definitions checkpoint (decisions.md, one line)); 39b23683 (records DS-318 and the eight-layer definitions brief (decisions.md and the campaign folder); made after the hand-over at 3f96fc51 and before this study started; the start commit).
 
 `result.json` holds every acceptance row and the comparison table. `route-8l.json` gives the figures per class, `fanout-8l.json` every class 6 pin (with the neck-down stubs), `swaps.json` the swap pass (every edge, trial and kept swap), `open-edges-after-9.json` and `open-edges-final.json` sort every open edge, and `copper-use-after-9.json` and `copper-use.json` give copper use per 5 mm cell. Pictures per copper layer are in `pictures/after9/` and `pictures/final/`. Large records, boards and logs are in `/mnt/project-files/osc-fh12-variant/jr-pilot6/`, listed by hash in `durable-files.sha256`.
@@ -35,16 +37,32 @@ Commits by the manager outside the study, none a pilot 6 change: 7e830f7f (recor
 | class 9 failed connections | 299 | 9 | 132.5 mm |
 | swap pass (edge or rejoin under the term) | | 9 | 216.8 mm |
 
-Class 6 stubs: D1508.2, D1103.1, D1104.2, D1105.2, D1207.2. The areas lie on F.Cu, In2.Cu, In3.Cu and B.Cu (24 each); none is on In6.Cu, so a router path narrowed on In6.Cu is refused by the exact check and its connection stays open. The router narrows only where its raster cell lies in the area mask eroded by one cell.
+Class 6 stubs: D1508.2, D1103.1, D1104.2, D1105.2, D1207.2. Each of the 44 areas lies on all four of F.Cu, In2.Cu, In3.Cu and B.Cu. Merged per layer, they form 24 polygons on each of those layers (`areas_by_layer` in the class 6 record counts these merged polygons, not areas). None is on In6.Cu, so a router path narrowed on In6.Cu is refused by the exact check and its connection stays open. The router narrows only where its raster cell lies in the area mask eroded by one cell.
 
 - after class 9: 0 segments under 0.15 mm, 0 under 0.20 mm outside an area, 0 Rails/Ground segments under class width that pilot 5's 8L proposals do not hold (561 narrow ones are pilot 5's own: {"prop-1-escapes.json": 176, "prop-2-m1.json": 5, "prop-5-local.json": 10, "prop-6-fanout.json": 246, "prop-8-dist.json": 124}); 142.2 mm of track at 0.15 mm.
 - final: 0 segments under 0.15 mm, 0 under 0.20 mm outside an area, 0 Rails/Ground segments under class width that pilot 5's 8L proposals do not hold (561 narrow ones are pilot 5's own: {"prop-1-escapes.json": 176, "prop-2-m1.json": 5, "prop-5-local.json": 10, "prop-6-fanout.json": 246, "prop-8-dist.json": 124}); 232.6 mm of track at 0.15 mm.
 
-## The swap pass kept 89 swaps in 5,087 trials; open edges 528 to 439 by its own count
+## The swap pass gained 7 connections on the refilled basis (6 signal, 1 AGND); 82 of its 89 kept swaps closed edges already joined through a plane
 
-Liftable: 571 class 7 and 9 connections on Default nets ({"7": 122, "9": 449}). Passes: {"1": {"swaps_kept": 82}, "2": {"swaps_kept": 7}}. Process time 14,404.1 s; safety stop reached at trial 5087. Edges by result: {"no swap kept": 813, "safety stop": 1, "swap kept": 89}. The open-edge count here is the swap script's own (minimum spanning tree edges over the native islands of the dump), not the refilled ratsnest of the Completion row.
+On the refilled basis of the Completion row, open edges went from 293 after class 9 to 286 final. The 7 connections gained are 6 signal edges and 1 AGND edge (the refilled AGND count fell from 9 to 8). The pass queued its edges on the dump's native islands, which do not count a plane join (s2b_swap.py, the minimum spanning tree over `dump['islands']`). The brief counts open edges on the refilled basis everywhere else.
 
-Of the kept swaps, 83 completed a Rails/Ground edge and 6 a signal edge (edges tried: {"rails/ground": 424, "signal": 479}). In 19 kept swaps the lifted connection came back with the same length, vias and segments: the pass tries an edge only with a candidate lifted, as the brief sets it, so in those the lift was not what made room. A Rails/Ground edge counted open on the dump's islands may already be joined through its plane once the zones are refilled; that is why the refilled count (Completion row) moved less than the pass's own count.
+- **Kept swaps by edge net:** AGND 35, −12V 26, +12V 22, signal 6. The refilled list after class 9 holds 0 +12V edges and 1 −12V edge, so 82 of the 89 kept swaps closed no refilled open edge.
+- **Cost of those 82 swaps:**
+  - 817 mm of Rails/Ground copper and 41 vias on the 83 Rails/Ground edges, all at class width;
+  - on the same swaps, the lifted Default connections net +77.5 mm and +10 vias (42 came back longer).
+- **What was lifted:** every lifted connection is a class 7 (26) or class 9 (63) Default-net connection; no Rails/Ground copper was lifted.
+- **Tries spent and edges left untried:**
+  - Rails/Ground edges took 424 of the 903 edges tried.
+  - The pass-2 queue held 446 edges (pass 1's 528 less its 82 kept swaps). The safety stop came at the 375th of them, partway through its candidates, leaving 71 untried.
+  - The review counts 64 of 439 untried; 439 is the pass's own count after pass 2, not at its start.
+- **Proposal for any rerun, from the review:** take the swap queue from the refilled open edges. The decision belongs to the design authority.
+
+
+Liftable: 571 class 7 and 9 connections on Default nets ({"7": 122, "9": 449}). Passes: {"1": {"swaps_kept": 82}, "2": {"swaps_kept": 7}}. Process time 14,404.1 s; safety stop reached at trial 5087. Edges by result: {"no swap kept": 813, "safety stop": 1, "swap kept": 89}.
+
+On the native-island basis, open edges went from 528 to 439 by the pass's own bookkeeping, and to 442 on the applied board (`open-edges-swap-check.json`, and 442 native open edges as saved). The 3-edge gap is all AGND: on the saved board AGND has 99 tree edges against the 96 expected (131 less 35 kept). At three kept AGND swaps, the pass merged the edge's two islands with the new copper without recomputing them (s2b_swap.py:310, `ga + gb + edge_cu`), and those joins do not hold on the applied board. Neither figure is the refilled count, which the gap does not affect.
+
+Of the kept swaps, 83 completed a Rails/Ground edge and 6 a signal edge (edges tried: {"rails/ground": 424, "signal": 479}). In 19 kept swaps the lifted connection came back with the same length, vias and segments: the pass tries an edge only with a candidate lifted, as the brief sets it, so in those the lift was not what made room. These 19 gained nothing: all are Rails/Ground edges (AGND 10, −12V 6, +12V 3, all routed as links) in the plane-joined group above. A Rails/Ground edge counted open on the dump's islands may already be joined through its plane once the zones are refilled; that is why the refilled count (Completion row) moved less than the pass's own count.
 
 | Edge net | Edge length mm | New length mm / vias | Lifted connection | Old length mm / vias | New length mm / vias |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -162,7 +180,11 @@ Track length by layer and copper use per layer (peak and mean of the 5 mm cells)
 
 ## DRC: 0 errors on both boards; capped counts (199 is a floor): silk_over_copper/warning, silk_overlap/warning, via_dangling/warning
 
-Uncapped dangling vias (stage 3, native check): after class 9 290, final 290. Unconnected items are capped in the DRC JSON; the complete count is the Completion row.
+Uncapped dangling vias (stage 3, native check): after class 9 290, final 290. The final board adds one `track_dangling` warning:
+
+- the segment is bdd69443, 0.1 mm long on In6.Cu, net X7C2AFD7569FC3F7665B1;
+- it belongs to class 9 connection #123 and was not lifted;
+- it ended on the copper of the same net's class 9 connection #121, which the swap pass lifted and rerouted elsewhere, so its end now touches nothing. Unconnected items are capped in the DRC JSON; the complete count is the Completion row.
 
 ## Replays: class 6 byte-identical, swap pass byte-identical
 
@@ -192,4 +214,4 @@ Class 6 was run again from the board after class 5; its proposal, board after cl
 
 ## What neck-down gained, what the swap pass gained, and what is still open
 
-Neck-down sited 5 of 147 signal pins that lay in an area with no class-width site, and completed 0 of 60 failed class 7 connections and 9 of 299 failed class 9 connections when retried under the term; the final board carries 232.6 mm of track at 0.15 mm. After class 9 the board has 293 open edges against pilot 5's 304, a difference that also contains the knock-on of the class 6 stubs on the minimum spanning trees of classes 7 and 9. The swap pass kept 89 swaps (6 on signal edges) before its safety stop, which lowered the refilled count by 7, leaving 286 open edges (176 with a bare pin, 110 with no channel). Still open: every edge in `open-edges-final.json`, the electrical and fabrication questions of 0.15 mm track at 2 oz, and every item under NOT RUN.
+Neck-down sited 5 of 147 signal pins that lay in an area with no class-width site, and completed 0 of 60 failed class 7 connections and 9 of 299 failed class 9 connections when retried under the term; the final board carries 232.6 mm of track at 0.15 mm. After class 9 the board has 293 open edges against pilot 5's 304, a difference that also contains the knock-on of the class 6 stubs on the minimum spanning trees of classes 7 and 9. The swap pass kept 89 swaps before its safety stop. It gained 7 connections on the refilled basis (6 signal, 1 AGND). The other 82 added 817 mm of Rails/Ground copper and 41 vias on plane-joined edges, and the lifted Default connections grew by 77.5 mm and 10 vias. That leaves 286 open edges (176 with a bare pin, 110 with no channel). Still open: every edge in `open-edges-final.json`, the electrical and fabrication questions of 0.15 mm track at 2 oz, and every item under NOT RUN.

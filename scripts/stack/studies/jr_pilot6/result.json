@@ -1034,7 +1034,8 @@
       "8l/stage2/prop-8-dist.json": 124
      }
     },
-    "note": "PASS here means the geometry terms hold (0 segments under 0.15 mm, 0 under 0.20 mm outside an area, no Rails/Ground segment under class width that pilot 5's 8L proposals do not hold); no electrical or fabrication property is claimed"
+    "note": "PASS here means the geometry terms hold (0 segments under 0.15 mm, 0 under 0.20 mm outside an area, no Rails/Ground segment under class width that pilot 5's 8L proposals do not hold); no electrical or fabrication property is claimed",
+    "areas_note": "each of the 44 areas lies on all four of F.Cu, In2.Cu, In3.Cu and B.Cu; areas_by_layer (24 per layer) counts the merged polygons per layer, not areas; none is on In6.Cu"
    }
   },
   "Classes 6 to 9": {
@@ -6181,7 +6182,72 @@
      "safety stop": 1,
      "swap kept": 89
     },
-    "record": "swaps.json"
+    "record": "swaps.json",
+    "gain_refilled_basis": {
+     "connections_gained": 7,
+     "signal": 6,
+     "AGND": 1,
+     "open_edges_after_class_9": 293,
+     "open_edges_final": 286,
+     "note": "the gain on the basis the brief uses for open edges (refilled native ratsnest); open_edges_before/after above (528/439) are the pass's own count on the dump's native islands, which ignore plane joins"
+    },
+    "kept_swaps_by_edge_net": {
+     "AGND": 35,
+     "-12V": 26,
+     "+12V": 22,
+     "signal": 6
+    },
+    "plane_joined_swaps": {
+     "count": 82,
+     "why": "the refilled list after class 9 holds 0 +12V edges and 1 -12V edge, and its AGND count fell only from 9 to 8; 82 of the 89 kept swaps closed no refilled open edge",
+     "rails_ground_copper_added_mm": 817.2,
+     "rails_ground_vias_added": 41,
+     "rails_ground_edges_completed": 83,
+     "lifted_default_connections_on_those_swaps": {
+      "net_length_mm": 77.5,
+      "net_vias": 10,
+      "came_back_longer": 42
+     },
+     "lifted_connections_all_swaps_by_class": {
+      "7": 26,
+      "9": 63
+     },
+     "rails_ground_copper_lifted": 0
+    },
+    "edges_tried_and_untried": {
+     "rails_ground_edges_tried": 424,
+     "edges_tried": 903,
+     "pass2_queue": 446,
+     "pass2_queue_basis": "pass 1 queue 528 less its 82 kept swaps (each closes one native-island tree edge)",
+     "pass2_entries_at_the_safety_stop": 375,
+     "pass2_untried": 71,
+     "review_figure": "the review counts 64 of 439; 439 is the pass's own count after pass 2, not the pass 2 queue"
+    },
+    "own_count_439_against_applied_442": {
+     "pass_own_count_after": 439,
+     "applied_board_native_islands": 442,
+     "gap": 3,
+     "net": "AGND",
+     "agnd_tree_edges": {
+      "after_class_9": 131,
+      "kept_agnd_swaps": 35,
+      "expected": 96,
+      "applied_board": 99
+     },
+     "cause": "s2b_swap.py:310 merges the edge's two islands with the new copper (ga + gb + edge_cu) without recomputing them; for three AGND swaps that join does not hold on the applied board",
+     "refilled_count_affected": false
+    },
+    "unchanged_lift_swaps": {
+     "count": 19,
+     "by_edge_net": {
+      "AGND": 10,
+      "-12V": 6,
+      "+12V": 3
+     },
+     "how": "all link",
+     "gained": "nothing: each lifted connection came back identical, so its copper did not block the edge, and every one of the 19 is in the plane-joined group"
+    },
+    "proposal_from_the_review": "for any rerun, the swap queue uses the refilled open edges; for the design authority to decide"
    }
   },
   "Completion": {
@@ -6838,7 +6904,8 @@
      "isolated_copper": "zone fill fragments",
      "copper_sliver": "zone fill slivers next to routed copper; warning severity",
      "silk_*, text_height": "footprint artwork (library), not copper",
-     "unconnected_items": "the open connections of the Completion row"
+     "unconnected_items": "the open connections of the Completion row",
+     "track_dangling (final board, 1)": "segment bdd69443, 0.1 mm on In6.Cu, net X7C2AFD7569FC3F7665B1: class 9 copper of connection #123, not lifted, which ended on the copper of the same net's class 9 connection #121; the swap pass lifted #121 and rerouted it, so the stub's end now touches nothing"
     }
    }
   },
@@ -8981,5 +9048,18 @@
   "#59 output-protection geometry; qualified 'M1 by via' sites",
   "physical fit and any first article",
   "JL, K, P and EL routing"
- ]
+ ],
+ "record_fixes": {
+  "review": "circuit/orchestration/campaigns/osc-stack-20261114/reviews/mc04-jr-pilot6-result-review-20261204.md (778e1679)",
+  "findings_applied": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "where": "result.json (Swap pass, DRC new copper, Neck-down) and README.md, by hand",
+  "unchanged": "no board, script, proposal, record or durable file; s3_result.py and readme.py do not carry these fixes",
+  "checked_here": "every figure recomputed from rec-s-swap.json, dump-9.json, dump-s.json, drc-s/drc.json and the two open-edge lists, except the pass 2 queue (446, from the pass 1 entries), which differs from the review's 439"
+ }
 }
