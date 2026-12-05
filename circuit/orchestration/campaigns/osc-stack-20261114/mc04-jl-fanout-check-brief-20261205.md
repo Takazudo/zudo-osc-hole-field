@@ -252,3 +252,56 @@ All other terms of Revision 1 and addenda 1 and 2 stand unless changed here.
 | Rev | Date | Change |
 | --- | --- | --- |
 | Addendum 3 | 2026-12-05 | DS-334: zero-tolerance filter kept; JR regression rebased with an item-level record; three change classes; epsilon query optional; JL rerun released |
+
+## Addendum 4 (DS-335, 2026-12-05): class 2 incomplete is a listed result
+
+Worktree wt-b, on top of `6be767d5`. Every board stays an unvalidated draft; nothing is adopted; #318 stays HOLD.
+All other terms of Revision 1 and addenda 1 to 3 stand unless changed here.
+
+### 1. Run term
+
+- In `s2_run.sh`, an incomplete class 2 no longer stops the run. It prints "class 2 INCOMPLETE" with the count,
+  writes the open pairs to the class record and continues.
+- Class the edit as "ruled method change", citing DS-335. Expected counts: 56 board data, 2 correctness,
+  6 ruled method change, plus 5 board data in `s0r_items.py`. "Other" stays empty.
+- JR is not rerun. Its class 2 is complete, so the term never fires there.
+
+### 2. STOPs that remain
+
+- A signal land without its stub-end via.
+- A native DRC error or a parity item after any class.
+- Earlier copper changed by a later class.
+- A non-empty "other" change class.
+
+### 3. Restart
+
+- Resume from the board after class 2 if the chain can do so and the board hash equals that of `6be767d5`.
+- Otherwise rerun classes 1 and 2 and confirm that both proposals equal those of `6be767d5` by hash. A difference
+  is a STOP.
+- Then run classes 3 to 6, the class 6 tables, the picture and the replay, as in Revision 1.
+
+### 4. Record for each open M1 pair
+
+| Field | Content |
+| --- | --- |
+| Pair | capacitor and pin, part and pin, net, face of each |
+| Distance | pad to pad, in mm |
+| Attempts | each rung tried and what blocked it (reference, net, layer) |
+| Plane reach | whether the capacitor pad and the supply pin each still reach their plane separately |
+| Later classes | whether class 5, 6 or 8 closes the pair, and by what copper |
+
+### 5. Record for each unescaped AGND land
+
+- Add one line per land: the nearest blocker in each direction, and whether it is class 1 copper of this run or
+  fixed hardware (jack pad, part pad).
+
+### 6. Blocking items for JL routing
+
+- The README lists, under one heading, every open M1 pair still open after class 6 and every unescaped FH12 AGND
+  land. Each must be closed before JL is called routed. This check does not close them and changes no placement.
+
+### Revision log
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 4 | 2026-12-05 | DS-335: class 2 incomplete becomes a listed result; remaining STOPs restated; records for open M1 pairs and unescaped AGND lands; blocking-item list |
