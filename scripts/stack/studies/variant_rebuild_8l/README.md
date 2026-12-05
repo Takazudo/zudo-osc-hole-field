@@ -1,4 +1,4 @@
-# FH12 variant copies of JR, JL and K on eight layers: 13 of 14 rows pass; the K prepare row is FAILED (DS-326)
+# FH12 variant copies of JR, JL and K on eight layers: the K prepare row passes after the plane step fix; JR and JL fail the fixed step on plane zone identity
 
 This is brief `mc04-variant-rebuild-8l-brief-20261204.md` Revision 2 (DS-325), run in worktree wt-b.
 
@@ -7,8 +7,9 @@ This is brief `mc04-variant-rebuild-8l-brief-20261204.md` Revision 2 (DS-325), r
 - **Status.** Every board here is an unvalidated draft and #318 stays HOLD. Nothing was routed, pushed or adopted.
 - **Revision 1.** `stage0.json` keeps the stage 0 record. That run stopped because the chain does not take the
   tracked boards.
-- **Exit code.** `v8_result.py` exits 1 on the K prepare row, which DS-326 records as FAILED; 13 of 14 rows pass.
-  DS-326 accepts JR and JL as draft routing bases and K as a layer-table conversion only.
+- **Exit code.** At 74e6bfae, `v8_result.py` exited 1 on the K prepare row, which DS-326 recorded as FAILED (13 of
+  14). DS-326 accepted JR and JL as draft routing bases and K as a layer-table conversion only. After the plane step
+  fix (`a7649204`), the K row passes and all 14 rows pass. The JR and JL scratch check of the fix brief fails (below).
 
 ## The tracked JR, JL and K boards are older-placement drafts, not the routing base
 
@@ -30,7 +31,89 @@ The same list is in `eight-layer/SUPERSEDES.md`. The six-layer folders were only
 The durable copy was re-read after writing: `sha256sum -c` passes on all 96 board files and on `records.sha256`. No
 PNG is part of this output.
 
-## K prepare row FAILED: the plane step rewrote child UUIDs in 3,050 of K's footprints and its own guard refused (DS-326)
+## The plane step fix lets K's planes in with 0 footprint lines changed; tracked JR, JL and K boards regenerate byte-identical
+
+The fix follows brief `mc04-plane-step-fix-brief-20261205.md` (DS-326).
+
+### Where the old step rewrote footprints, and why the tracked boards passed
+
+`prepare_source_planes.py` saved the board with pcbnew. It then called
+`normalize_file(output, board_id, refs, …)`, where `refs` is every footprint whose root UUID equals
+`stable_uuid(board, 'footprint:<ref>', 'root')`.
+
+For each such footprint, `uuid_tools.normalize` rewrote every child UUID, in text order, to
+`stable_uuid(board, 'footprint:<ref>', 'child:<n>')`. It also sorted those footprint blocks by reference. On K this
+touched 3,050 footprints: KiCad's save puts their children in a different order from the order in which their UUIDs
+were assigned, so the UUID at position n is not `child:n`. The footprint guard then refused the result.
+
+The tracked boards passed because the same generators wrote them. Their children already carry `child:n` in saved
+order, so the normalisation rewrote nothing.
+
+### The fixed step owns only its zones
+
+1. **Zones only.** `normalize_file` now runs with no footprint refs, so it normalises zone identities and order only.
+2. **Footprints pass through.** Every footprint block is written back from the source, byte for byte and in source
+   order, in the same pass that already restores the source copper.
+3. **The guard is unchanged.** It still compares every footprint block with the source.
+
+### The regression test fails on the old step and passes on the fix
+
+`scripts/pcbgen/test_prepare_zones_only.sh` runs `prepare_zones_only_check.py` in the oracle. Its fixture is the
+tracked JR board, with the first two non-pad child UUIDs of one owned footprint (C4115) swapped and the three plane
+zones removed.
+
+- **Old step.** It refuses with "owned-plane regeneration changed footprint".
+- **Fixed step.** It adds AGND In1.Cu, −12V In4.Cu and +12V In5.Cu, and all 1,027 footprint blocks are byte-identical.
+
+### Existing tests still pass
+
+- **`test_prepare_restore.py`** passes.
+- **The stack tests** pass with 525 tests and 0 failures.
+- **No test was weakened.**
+
+### K on a scratch copy now passes
+
+The fixed step was run on a copy of the converted K. The result is in `psf.json`, made by `psf_check.sh`.
+
+- **Footprints.** It accepted the board and changed 0 of 3,773 footprint blocks.
+- **Planes.** After a refill each plane is one area: AGND In1.Cu 74,426.41 mm², −12V In4.Cu 74,409.019 mm² and
+  +12V In5.Cu 74,409.019 mm².
+- **DRC.** Parity 0, 0 errors and 499 unconnected items.
+- **Durable copies.** The converted K copy and the other durable copies are unchanged by hash.
+
+### JR and JL on scratch copies: the fixed step refuses on plane zone identity
+
+On copies of the converted JR and JL, the step stops with "unowned zone name conflict" and writes nothing.
+
+- **The −12V In4.Cu plane** carries the pilot 4 namespace UUID (JR `bd74cd88…`, JL `4b77bdce…`) instead of
+  `stable_uuid(board, 'pour', '-12V_plane:In4.Cu')` (JR `066cb0ce…`, JL `ff3593c2…`).
+- **The +12V In5.Cu plane** kept the UUID of `+12V_plane:In4.Cu` (JR `b7143357…` against `6c9a7c09…`).
+- **The AGND plane** matches.
+
+The conversion therefore gave the moved and added planes generator names but not generator identities, and a later
+plane step does not recognise them. The step was not changed to accept them. Re-identifying the two plane zones of
+each copy, or another route, is for the design authority.
+
+Because nothing was written, the figures in `psf.json` describe the converted copies: 0 footprints changed, the three
+planes one area each and parity 0.
+
+### The clean-tree regeneration reproduces every tracked board; DRC reports and renders differ as before
+
+`eight_layer_definitions/reproduce.sh 360426a1` passed heavy-guard. It compared 9,139 tracked files and 951 outputs
+(`plane-fix-reproducibility.json`).
+
+- **Boards.** All three tracked `.kicad_pcb` files and every record are byte-identical.
+- **Generators.** Each exited 0, apart from `check.py`'s designed exit 1.
+- **What differs, as in every earlier reproduction:**
+  - the three `reports/drc.json` files, in `date` and in KiCad's choice of endpoint for some unconnected items.
+    Violations (600, 683 and 687), unconnected items (499, 485 and 358) and parity (0) are equal as multisets.
+  - the renders: JL top and bottom, and JR top and bottom.
+
+No tracked file in wt-b changed. The regeneration ran in a scratch worktree.
+
+`pnpm circuit:check` passes before and after, and the lock is byte-equal.
+
+## Before the fix, the K prepare row FAILED: the plane step rewrote child UUIDs in 3,050 of K's footprints and its own guard refused
 
 `scripts/pcbgen/prepare_source_planes.py osc-core` ran on a scratch copy of the converted K and stopped with
 "owned-plane regeneration changed footprint". Its `normalize_file` step had rewritten child UUID lines in 3,050 of
@@ -176,6 +259,9 @@ Other tools in this folder:
 The oracle container sees only the repository, so the pilot copy is seeded into `.circuit-cache` and checked there.
 
 ## NOT RUN
+
+- **Routing of K.** Neither the routing nor the In6.Cu neck-down areas were run.
+- **The merge into the first worktree.** That is the manager's step, after a result check.
 
 - **The variant chain rerun.** Its stage 3 sources are cache candidates and are not rebuilt.
 - **Conversion of the intermediate six-layer copies** (stage 3, rule copies, SUB stage 3).

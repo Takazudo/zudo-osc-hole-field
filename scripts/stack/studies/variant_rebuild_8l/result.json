@@ -14,15 +14,11 @@
   "Against the scratch copy": true,
   "DRC and parity": true,
   "Links": true,
-  "K prepare check": false,
+  "K prepare check": true,
   "Reproducibility": true
  },
- "failed_rows": [
-  "K prepare check"
- ],
- "stops": [
-  "the prepare step refuses to add K's planes on a scratch copy: ValueError: owned-plane regeneration changed footprint"
- ],
+ "failed_rows": [],
+ "stops": [],
  "pins": {
   "lock_equal": true,
   "allocation_8c1bee03": true,
@@ -38,9 +34,87 @@
   },
   "text_and_items_equal": true
  },
- "rows_passed": "13 of 14",
- "k_prepare_row": {
+ "rows_passed": "14 of 14",
+ "k_prepare_row_after_fix": {
+  "status": "PASS",
+  "fix": "scripts/pcbgen/prepare_source_planes.py writes and normalises only its zones (DS-326)",
+  "osc-core": {
+   "prepare": "accepted",
+   "footprints": 3773,
+   "footprints_changed": 0,
+   "planes_after_refill": {
+    "-12V In4.Cu": {
+     "islands": 1,
+     "area_mm2": 74409.019
+    },
+    "+12V In5.Cu": {
+     "islands": 1,
+     "area_mm2": 74409.019
+    },
+    "AGND In1.Cu": {
+     "islands": 1,
+     "area_mm2": 74426.41
+    }
+   },
+   "parity": 0,
+   "errors": 0,
+   "unconnected": 499,
+   "pass": true
+  },
+  "record": "psf.json (psf_check.sh)"
+ },
+ "jr_jl_scratch_check_after_fix": {
+  "osc-jack-right": {
+   "prepare": "refused",
+   "footprints": 1004,
+   "footprints_changed": 0,
+   "planes_after_refill": {
+    "AGND In1.Cu": {
+     "islands": 1,
+     "area_mm2": 18481.591
+    },
+    "-12V In4.Cu": {
+     "islands": 1,
+     "area_mm2": 18028.112
+    },
+    "+12V In5.Cu": {
+     "islands": 1,
+     "area_mm2": 18028.112
+    }
+   },
+   "parity": 0,
+   "errors": 14,
+   "unconnected": 499,
+   "pass": false
+  },
+  "osc-jack-left": {
+   "prepare": "refused",
+   "footprints": 1060,
+   "footprints_changed": 0,
+   "planes_after_refill": {
+    "AGND In1.Cu": {
+     "islands": 1,
+     "area_mm2": 23411.64
+    },
+    "-12V In4.Cu": {
+     "islands": 1,
+     "area_mm2": 22844.792
+    },
+    "+12V In5.Cu": {
+     "islands": 1,
+     "area_mm2": 22844.792
+    }
+   },
+   "parity": 0,
+   "errors": 0,
+   "unconnected": 499,
+   "pass": false
+  },
   "status": "FAILED",
+  "cause": "the plane step refuses \"unowned zone name conflict\": the -12V In4.Cu and +12V In5.Cu plane zones of the converted JR and JL copies carry the generator names but not the generator UUIDs stable_uuid(board, \"pour\", name) (-12V: the pilot 4 namespace UUID; +12V: the UUID of +12V_plane:In4.Cu); the step wrote no output, so the planes and footprints measured are the converted copies' own"
+ },
+ "k_prepare_row": {
+  "status": "FAILED (before the fix, 74e6bfae)",
   "ruling": "DS-326: K accepted as a layer-table conversion only",
   "cause": "scripts/pcbgen/prepare_source_planes.py normalize_file rewrote child UUID lines in 3050 of 3773 K footprints (only those lines); its own footprint byte guard then refused the output"
  },
@@ -64,5 +138,5 @@
   },
   "proof": "resave-proof.json (resave_proof.sh)"
  },
- "exit_code": 1
+ "exit_code": 0
 }

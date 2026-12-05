@@ -132,7 +132,9 @@ def main():
         'Against the scratch copy': compare['JR_against_pilot4']['layers_equal'] and all(compare['JR_against_pilot4']['plane_zones_equal'].values()),
         'DRC and parity': all(c['drc']['new']['parity'] == 0 for c in C),
         'Links': all(c['link_extract_equal'] for c in C),
-        'K prepare check': compare['K']['k_prepare']['status'] == 'accepted',
+        # DS-326: after the plane step fix (psf_check.sh), the row takes the fixed step's outcome on the scratch copy
+        'K prepare check': (j(HERE / 'psf.json')['osc-core']['pass'] if (HERE / 'psf.json').exists()
+                            else compare['K']['k_prepare']['status'] == 'accepted'),
         'Reproducibility': rep['trees_byte_identical'] and all(rep['drc_ds287_equal'].values()) and rep['text_and_items_equal'],
     }
     if not rows['K prepare check']:
@@ -147,8 +149,17 @@ def main():
            'pins': {'lock_equal': lock_ok, 'allocation_8c1bee03': alloc_ok, 'outside_output_folder': outside},
            'reproducibility': rep}
     res['rows_passed'] = f"{sum(rows.values())} of {len(rows)}"
-    if not rows['K prepare check']:
-        res['k_prepare_row'] = {'status': 'FAILED', 'ruling': 'DS-326: K accepted as a layer-table conversion only',
+    psf = j(HERE / 'psf.json') if (HERE / 'psf.json').exists() else None
+    if psf:
+        res['k_prepare_row_after_fix'] = {'status': 'PASS' if psf['osc-core']['pass'] else 'FAILED', 'fix': 'scripts/pcbgen/prepare_source_planes.py writes and normalises only its zones (DS-326)',
+                                          'osc-core': psf['osc-core'], 'record': 'psf.json (psf_check.sh)'}
+        res['jr_jl_scratch_check_after_fix'] = {b: psf[b] for b in ('osc-jack-right', 'osc-jack-left')}
+        res['jr_jl_scratch_check_after_fix']['status'] = 'FAILED' if not all(psf[b]['pass'] for b in ('osc-jack-right', 'osc-jack-left')) else 'PASS'
+        res['jr_jl_scratch_check_after_fix']['cause'] = ('the plane step refuses "unowned zone name conflict": the -12V In4.Cu and +12V In5.Cu plane zones of the '
+            'converted JR and JL copies carry the generator names but not the generator UUIDs stable_uuid(board, "pour", name) '
+            '(-12V: the pilot 4 namespace UUID; +12V: the UUID of +12V_plane:In4.Cu); the step wrote no output, so the planes and footprints measured are the converted copies\' own')
+    if True:
+        res['k_prepare_row'] = {'status': 'FAILED (before the fix, 74e6bfae)', 'ruling': 'DS-326: K accepted as a layer-table conversion only',
             'cause': 'scripts/pcbgen/prepare_source_planes.py normalize_file rewrote child UUID lines in '
                      f"{j(HERE / 'kprep-analysis.json')['footprints_changed']} of {j(HERE / 'kprep-analysis.json')['footprints']} K footprints "
                      '(only those lines); its own footprint byte guard then refused the output'}
