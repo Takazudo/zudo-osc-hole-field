@@ -38,5 +38,31 @@
   },
   "text_and_items_equal": true
  },
+ "rows_passed": "13 of 14",
+ "k_prepare_row": {
+  "status": "FAILED",
+  "ruling": "DS-326: K accepted as a layer-table conversion only",
+  "cause": "scripts/pcbgen/prepare_source_planes.py normalize_file rewrote child UUID lines in 3050 of 3773 K footprints (only those lines); its own footprint byte guard then refused the output"
+ },
+ "save_normalisation_class": {
+  "ruling": "DS-326: permitted by exact pattern and count",
+  "pattern": "an added line of exactly five tabs and '(thickness 0.15)', right after '(size ...)' in '(effects (font ...))' of a hidden user property of a footprint (not Reference, Value, Footprint, Datasheet or Description); anything else is other",
+  "count": {
+   "JR": 98,
+   "JL": 140,
+   "K": 490
+  },
+  "plain_resave_of_reference": {
+   "JR": 98,
+   "JL": 140,
+   "K": 490
+  },
+  "other_in_plain_resave": {
+   "JR": 0,
+   "JL": 0,
+   "K": 0
+  },
+  "proof": "resave-proof.json (resave_proof.sh)"
+ },
  "exit_code": 1
 }

@@ -1,4 +1,4 @@
-# FH12 variant copies of JR, JL and K on eight layers: converted copies pass every row; K's prepare step refuses (STOP)
+# FH12 variant copies of JR, JL and K on eight layers: 13 of 14 rows pass; the K prepare row is FAILED (DS-326)
 
 This is brief `mc04-variant-rebuild-8l-brief-20261204.md` Revision 2 (DS-325), run in worktree wt-b.
 
@@ -7,7 +7,8 @@ This is brief `mc04-variant-rebuild-8l-brief-20261204.md` Revision 2 (DS-325), r
 - **Status.** Every board here is an unvalidated draft and #318 stays HOLD. Nothing was routed, pushed or adopted.
 - **Revision 1.** `stage0.json` keeps the stage 0 record. That run stopped because the chain does not take the
   tracked boards.
-- **Exit code.** `v8_result.py` exits 1, because the K prepare check fails. All other rows pass.
+- **Exit code.** `v8_result.py` exits 1 on the K prepare row, which DS-326 records as FAILED; 13 of 14 rows pass.
+  DS-326 accepts JR and JL as draft routing bases and K as a layer-table conversion only.
 
 ## The tracked JR, JL and K boards are older-placement drafts, not the routing base
 
@@ -29,7 +30,7 @@ The same list is in `eight-layer/SUPERSEDES.md`. The six-layer folders were only
 The durable copy was re-read after writing: `sha256sum -c` passes on all 96 board files and on `records.sha256`. No
 PNG is part of this output.
 
-## STOP: the prepare step refuses to add K's planes on a scratch copy
+## K prepare row FAILED: the plane step rewrote child UUIDs in 3,050 of K's footprints and its own guard refused (DS-326)
 
 `scripts/pcbgen/prepare_source_planes.py osc-core` ran on a scratch copy of the converted K and stopped with
 "owned-plane regeneration changed footprint". Its `normalize_file` step had rewritten child UUID lines in 3,050 of
@@ -89,7 +90,7 @@ K's 3,773 footprints, and only those lines. Its own byte guard then refused the 
 | JR | 18,481.591 mm² | 18,028.112 mm² | 18,028.112 mm² |
 | JL | 23,411.64 mm² | 22,844.792 mm² | 22,844.792 mm² |
 
-## The "other" diff class is empty; KiCad's save adds explicit font thickness lines, listed apart
+## The "other" diff class is empty; the save-normalisation class is JR 98, JL 140, K 490 lines (permitted by DS-326)
 
 `compare_text.py` sorts each changed line of the converted board into a class.
 
@@ -108,8 +109,11 @@ The property-font-thickness lines come from saving the board, not from the conve
   adds the same 98, 140 and 490 lines.
 - **Proof that nothing changes.** The oracle reads every field's thickness as equal before and after.
 
-They are listed separately so the design authority can rule on them. If they count as "something outside the layer
-table and the named zones", every KiCad save of these copies trips that STOP.
+DS-326 permits this class by exact pattern and count. The pattern is one added line of exactly five tabs and
+`(thickness 0.15)`, directly after `(size …)` in the `(effects (font …))` of a hidden user property of a footprint
+(not Reference, Value, Footprint, Datasheet or Description). The counts are JR 98, JL 140 and K 490. Any changed line
+outside the pattern stays in "other". The proof is `resave-proof.json`, made by `resave_proof.sh`: a plain load and
+save of each reference, classed by `compare_text.py`, gives the same counts and 0 "other" lines.
 
 ## DRC and parity are equal to the references, type by type
 

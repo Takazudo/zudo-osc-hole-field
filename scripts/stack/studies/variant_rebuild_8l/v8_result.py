@@ -146,6 +146,22 @@ def main():
            'rows': rows, 'failed_rows': [r for r, ok in rows.items() if not ok], 'stops': stops,
            'pins': {'lock_equal': lock_ok, 'allocation_8c1bee03': alloc_ok, 'outside_output_folder': outside},
            'reproducibility': rep}
+    res['rows_passed'] = f"{sum(rows.values())} of {len(rows)}"
+    if not rows['K prepare check']:
+        res['k_prepare_row'] = {'status': 'FAILED', 'ruling': 'DS-326: K accepted as a layer-table conversion only',
+            'cause': 'scripts/pcbgen/prepare_source_planes.py normalize_file rewrote child UUID lines in '
+                     f"{j(HERE / 'kprep-analysis.json')['footprints_changed']} of {j(HERE / 'kprep-analysis.json')['footprints']} K footprints "
+                     '(only those lines); its own footprint byte guard then refused the output'}
+    proof = j(HERE / 'resave-proof.json')['changed_lines']
+    res['save_normalisation_class'] = {'ruling': 'DS-326: permitted by exact pattern and count',
+        'pattern': "an added line of exactly five tabs and '(thickness 0.15)', right after '(size ...)' in '(effects (font ...))' of a "
+                   'hidden user property of a footprint (not Reference, Value, Footprint, Datasheet or Description); anything else is other',
+        'count': {KEY[b]: compare[KEY[b]]['text_diff']['property_font_thickness'] for b in BOARDS},
+        'plain_resave_of_reference': {KEY[b]: proof[b]['property_font_thickness'] for b in BOARDS},
+        'other_in_plain_resave': {KEY[b]: proof[b]['other'] for b in BOARDS}, 'proof': 'resave-proof.json (resave_proof.sh)'}
+    if res['save_normalisation_class']['count'] != res['save_normalisation_class']['plain_resave_of_reference'] or \
+            res['save_normalisation_class']['count'] != {'JR': 98, 'JL': 140, 'K': 490}:
+        stops.append('the save-normalisation count differs from the ruled count or from the plain resave')
     res['exit_code'] = 1 if res['failed_rows'] or stops else 0
     Path(HERE / 'result.json').write_text(json.dumps(res, indent=1) + '\n')
     print(json.dumps({'rows': rows, 'stops': stops}, indent=1))
