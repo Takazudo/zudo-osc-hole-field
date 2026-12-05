@@ -1,30 +1,42 @@
 {
- "brief": "mc04-variant-rebuild-8l-brief-20261204.md Revision 1",
- "start_commit": "1229b1e1",
+ "brief": "mc04-variant-rebuild-8l-brief-20261204.md Revision 2 (DS-325)",
  "status": "unvalidated draft",
- "verdict": "STOP at stage 0",
- "stops": [
-  "run_s3.sh lines 18-24 fix the K, JL, JR, P sources to six-layer candidate boards; taking the tracked boards needs a script change",
-  "tracked boards and chain sources differ in placement: JR 782, JL 839, K 3625 footprints (plus 30, 31, 392 tracked-only references)"
- ],
- "stage0": "stage0.json",
  "rows": {
-  "tracked_boards_8L_and_equal": "PASS",
-  "switch_off": "PASS",
-  "layer_names_in_scripts": "none needing change",
-  "stage1": "NOT RUN",
-  "stage2": "NOT RUN",
-  "acceptance": "NOT RUN"
+  "Inputs": true,
+  "Placement": true,
+  "Nets and pads": true,
+  "Copper": true,
+  "Rules and areas": true,
+  "Layers": true,
+  "Zones": true,
+  "Only-layers difference": true,
+  "Planes": true,
+  "Against the scratch copy": true,
+  "DRC and parity": true,
+  "Links": true,
+  "K prepare check": false,
+  "Reproducibility": true
  },
- "lock_sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
- "circuit_check": "PASS before and after",
- "durable_copy": "none written",
- "not_run": [
-  "stages 1 and 2, acceptance, second run",
-  "routing; placement relief and part shifts",
-  "neck-down lists and In6.Cu areas",
-  "P, EL, tabbed P and CLT copies",
-  "dielectric stackup, fabricator review, cost",
-  "electrical checks, physical fit"
- ]
+ "failed_rows": [
+  "K prepare check"
+ ],
+ "stops": [
+  "the prepare step refuses to add K's planes on a scratch copy: ValueError: owned-plane regeneration changed footprint"
+ ],
+ "pins": {
+  "lock_equal": true,
+  "allocation_8c1bee03": true,
+  "outside_output_folder": []
+ },
+ "reproducibility": {
+  "trees_byte_identical": true,
+  "files": 96,
+  "drc_ds287_equal": {
+   "JR": true,
+   "JL": true,
+   "K": true
+  },
+  "text_and_items_equal": true
+ },
+ "exit_code": 1
 }

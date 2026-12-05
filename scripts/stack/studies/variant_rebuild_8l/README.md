@@ -1,92 +1,182 @@
-# FH12 variant rebuild on eight layers: STOP at stage 0, the chain is not built from the tracked boards
+# FH12 variant copies of JR, JL and K on eight layers: converted copies pass every row; K's prepare step refuses (STOP)
 
-Brief `mc04-variant-rebuild-8l-brief-20261204.md` Revision 1 (DS-321 step 3, DS-323), worktree wt-b. Start commit
-`1229b1e1`, the DS-322 merge, reached by fast-forward. `regen-all.sh` left nothing to commit, and
-`pnpm circuit:check` passes before and after. Every board is still an unvalidated draft and #318 stays HOLD.
-Stage 1 was not started. No board copy was built, nothing was written to
-`/mnt/project-files/osc-fh12-variant/eight-layer/`, and the six-layer durable folders were only read. The full
-record is in `stage0.json`.
+This is brief `mc04-variant-rebuild-8l-brief-20261204.md` Revision 2 (DS-325), run in worktree wt-b.
 
-## The tracked boards are eight-layer and equal the definitions hashes
+- **Start.** The start commit is `9119b70f`, reached by fast-forward. `regen-all.sh` left nothing to commit, and
+  `pnpm circuit:check` passes before and after.
+- **Status.** Every board here is an unvalidated draft and #318 stays HOLD. Nothing was routed, pushed or adopted.
+- **Revision 1.** `stage0.json` keeps the stage 0 record. That run stopped because the chain does not take the
+  tracked boards.
+- **Exit code.** `v8_result.py` exits 1, because the K prepare check fails. All other rows pass.
 
-JR is `1dc55099…`, JL `94d79e3d…` and K `e866406a…`. Each has 8 copper layers. Their placement equals the
-six-layer tracked boards at `39b23683`; for JR, 0 of 1,027 footprints differ.
+## The tracked JR, JL and K boards are older-placement drafts, not the routing base
 
-## The variant chain has five steps, and steps 2 and 3 also write P, EL and O1 to O5
+The tracked boards `boards/osc-jack-right`, `osc-jack-left` and `osc-core` are eight-layer, but they carry the older
+J9-link placement. The routing base is the FH12 variant line. Its final copies are converted here.
 
-| Step | Command | Writes |
-| --- | --- | --- |
-| 1 | `fh12_variant/run_variant.sh --variant` | `fh12v-<id>` schematics and netlists for all eight boards |
-| 2 | `fh12_variant/run_s3.sh --stage3` | stage 3 placement and FH12 parts: `fh12s3-<id>` for K, JL, JR, P, EL, O1, O3, O5 |
-| 3 | `fh12_variant/rules_s3.py --stage3 OUT` | `fh12s3r-<id>` with land rules 1 and 2, all eight boards |
-| 4 (K) | `sub_toggle_variant/run_sub_s3.sh --stage3` | `subs3-osc-core`, and `subs3-osc-control` for P |
-| 5 | `fh12_mount_agnd/run_mount.sh --stage2` | `mntb-` and `mnta-<id>` for K, JL, JR, P, O1, O3, O5; `mntp-` for EL |
+## Later briefs pin these three eight-layer copies
 
-## STOP: run_s3.sh would need a change to take the tracked boards
+The copies are in `/mnt/project-files/osc-fh12-variant/eight-layer/boards/`. The full trees are listed in
+`eight-layer-boards.sha256` (96 files), which is also kept beside this README.
 
-Lines 18–24 of `run_s3.sh` hard-code the stage 3 sources as fixed paths, and no argument can replace them:
-
-- K: `.circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb`
-- JL, JR and P: `.circuit-cache/front-replace/run282/<key>/board/`
-
-All of these sources are six-layer candidate boards. Only EL and O1 to O5 come from the tracked boards. Steps 3 to 5
-read only the output of step 2 and the durable six-layer copies.
-
-## STOP: the chain sources and the tracked boards are placed differently
-
-Each tracked board was compared with its six-layer stage 3 reference `fh12s3-<id>` on reference, pose and face.
-
-| Board | Same reference, other pose or face | Only in tracked | Only in reference (all FH12) |
+| Board | Copy | Board sha256 | Supersedes (six-layer, stale but kept) |
 | --- | --- | --- | --- |
-| JR | 782 of 1,027 | 30 | 7 |
-| JL | 839 of 1,081 | 31 | 10 |
-| K | 3,625 of 4,069 | 392 | 62 |
+| JR | `v8-osc-jack-right/` | `10239aee1a5c4926874050f79570524d8202ad58e886a1579ccd7ee988c18059` | `mount-agnd/boards/mnta-osc-jack-right/` (`f739e8ac…`) |
+| JL | `v8-osc-jack-left/` | `07675863f53a4f18faf110ff7986de0e3dba4db1fae34537fd7c4f96cf615935` | `mount-agnd/boards/mnta-osc-jack-left/` (`0e33056e…`) |
+| K | `v8-osc-core/` | `2d6ddeaacd1d6c048613113638b78172d5ddea625810867702c25d2828ab87b2` | `mount-agnd/boards/mnta-osc-core/` (`68e34bd5…`) |
 
-The six-layer variant line was built from the K placement candidate (run2h) and the front-replace candidates (run282).
-The tracked boards still have the older placement with the J9 link connectors. A rebuild from the tracked boards would
-therefore fail the Placement row by thousands of footprints, and that is a STOP in the brief.
+The same list is in `eight-layer/SUPERSEDES.md`. The six-layer folders were only read; their hash lists still check.
+The durable copy was re-read after writing: `sha256sum -c` passes on all 96 board files and on `records.sha256`. No
+PNG is part of this output.
 
-## The switch is off by default
+## STOP: the prepare step refuses to add K's planes on a scratch copy
 
-All five commands print "nothing run" when given no argument, and `git status` stays empty afterwards.
+`scripts/pcbgen/prepare_source_planes.py osc-core` ran on a scratch copy of the converted K and stopped with
+"owned-plane regeneration changed footprint". Its `normalize_file` step had rewritten child UUID lines in 3,050 of
+K's 3,773 footprints, and only those lines. Its own byte guard then refused the result. The breakdown is in
+`kprep-analysis.json`:
 
-## No chain script names an inner layer or a six-layer table
+| Reference prefix | Footprints rewritten |
+| --- | --- |
+| R | 1,387 |
+| C | 814 |
+| U | 340 |
+| RB | 185 |
+| D | 183 |
+| Q | 59 |
+| RV | 49 |
+| RVO | 24 |
+| others | 9 |
 
-The only layer names in the chain are F.Cu and B.Cu face checks, which hold on eight layers too. The places are listed
-in `stage0.json`.
+- **Likely cause.** The variant chain wrote these footprints with their graphic child UUIDs in a different order
+  from the one the generator's normalisation assigns.
+- **Planes still form.** The output was written before the guard ran, and after a refill it holds AGND on In1.Cu,
+  −12V on In4.Cu and +12V on In5.Cu, one area each (74,426, 74,409 and 74,409 mm²).
+- **Why I did not fix it.** Changing the prepare step or K's UUIDs is outside this brief.
+- **Effect.** The converted K copy itself has no zones, as specified. Its planes are not in place until the design
+  authority decides on this.
 
-## Every plane and fill comes from the source board
+## Placement, pads, nets, copper, rules and rule areas match the six-layer references
 
-- `run_s3.sh` copies the source board and adds parts to it.
-- `rules_s3.py` makes a byte copy.
-- `run_sub_s3.sh` and `run_mount.sh` copy and re-net the board without refilling it. Refills happen only in scratch
-  copies.
+| Board | Footprints (0 differ) | Pads (0 differ) | FH12 contact pads | Tracks and vias | Zones | Rule areas |
+| --- | --- | --- | --- | --- | --- | --- |
+| JR | 1,004 | 3,770 | 294 | 0 and 0 | 159 → 159 | 154 |
+| JL | 1,060 | 4,283 | 450 | 0 and 0 | 128 → 128 | 123 |
+| K | 3,773 | 14,082 | 1,336 | 0 and 0 | 0 | 0 |
 
-The six-layer `mnta-` references carry these zones:
+- **Footprints** were compared on reference, position, rotation, face, lock, UUID and attributes.
+- **Fields.** Every footprint field is equal: text, position, visibility, size, thickness and layer.
+- **Nets.** Pad nets are identical to the reference, pad by pad. That covers the FH12 contacts, which DS-304 checked
+  against the allocation, and the mounting pads on AGND.
+- **Allocation.** The allocation `8c1bee03…` and the lock `297300b0…` are byte-equal before and after both runs.
+- **Rules and areas.** `.kicad_dru`, `.kicad_pro`, the schematics and the tables are byte-equal to the references.
+  Rule areas and keep-outs are identical item for item, and the neck-down areas stay on their four layers.
 
-| Reference | Zones | Planes | Keep-outs |
+## Layers and zones changed exactly as specified
+
+- **Copper layers on all three boards.** F.Cu, In1.Cu to In6.Cu, then B.Cu, equal to `design/boards/<board>.json`.
+- **JR and JL.**
+  - `pcbgen:<board>:pour:+12V_plane:In4.Cu` moved to In5.Cu and was renamed to `…:In5.Cu`; its outline and settings
+    are unchanged.
+  - `…:-12V_plane:In3.Cu` was removed.
+  - `…:-12V_plane:In4.Cu` was added, using the +12V outline and settings.
+  - Every other zone is identical, and no −12V zone remains on In3.Cu.
+- **K.** It has 0 zones, as its reference does.
+- **Planes after a refill.** Each plane is one area:
+
+| Board | AGND, In1.Cu | −12V, In4.Cu | +12V, In5.Cu |
 | --- | --- | --- | --- |
-| JR | 159 | one each on In1.Cu, In3.Cu and In4.Cu | 44 |
-| JL | 128 | one each on In1.Cu, In3.Cu and In4.Cu | 46 |
-| K | 0 | none | none |
+| JR | 18,481.591 mm² | 18,028.112 mm² | 18,028.112 mm² |
+| JL | 23,411.64 mm² | 22,844.792 mm² | 22,844.792 mm² |
 
-K has no zones because the run2h candidate has none.
+## The "other" diff class is empty; KiCad's save adds explicit font thickness lines, listed apart
 
-## A new brief decision is needed to continue
+`compare_text.py` sorts each changed line of the converted board into a class.
 
-JR pilot 4 built its eight-layer copy by applying the eight-layer transform (`s8_make.py`) to the six-layer variant copy
-`mnta-osc-jack-right`. It did not rerun the chain. To keep the variant placement, either:
+| Board | Layer table | Named zones | Property font thickness | Other |
+| --- | --- | --- | --- | --- |
+| JR | 2 | 10 | 98 | 0 |
+| JL | 2 | 10 | 140 | 0 |
+| K | 2 | 0 | 490 | 0 |
 
-- apply the DS-318 transform to each six-layer variant copy, or
-- seed the chain with eight-layer versions of the run2h and run282 candidates.
+The property-font-thickness lines come from saving the board, not from the conversion:
 
-The JL, JR and P run282 sources are absent from wt-b in any case.
+- **What they are.** Each is a `(thickness 0.15)` line, added inside the font of a hidden user property.
+- **Where they come from.** They are on parts the variant chain added: FH12 parts on JR and JL, SUB parts on K.
+  Their saved text carried no thickness.
+- **Proof that only the save adds them.** A plain load and save of each reference in KiCad 10.0.6, with no transform,
+  adds the same 98, 140 and 490 lines.
+- **Proof that nothing changes.** The oracle reads every field's thickness as equal before and after.
+
+They are listed separately so the design authority can rule on them. If they count as "something outside the layer
+table and the named zones", every KiCad save of these copies trips that STOP.
+
+## DRC and parity are equal to the references, type by type
+
+Native DRC was run with schematic parity and refill, on each copy and on a scratch copy of its reference.
+
+| Board | Parity | Courtyard items | Unconnected |
+| --- | --- | --- | --- |
+| JR | 0 | 0 | 499 |
+| JL | 0 | 0 | 499 |
+| K | 0 | 0 | 499 |
+
+- **Equal to the references.** Each of these figures equals its reference, and every per-type count is equal.
+- **Floors.** `silk_over_copper` and `silk_overlap` are at the 199 cap, so those counts are floors.
+- **JR's existing errors.** JR carries 14 `items_not_allowed` errors, in its reference and in the copy alike.
+
+## The link inputs are unchanged
+
+The FH12 link extract (`link_recheck/extract.py`) of each copy equals the reference's. The DS-304 link re-check passed
+on those references and reads only these extracts, so its result holds for the copies. `scripts/stack/geometry/check.py`
+reads no board; it reads only tracked records, so its result is the same as before.
+
+## JR equals pilot 4's eight-layer starting copy in layers and planes
+
+The layer table and the three plane zones (AGND In1.Cu, −12V In4.Cu, +12V In5.Cu) are equal field for field,
+including UUIDs: the transform keeps the pilot's name rule and namespace. The other differences come from the pilot's
+preparation:
+
+- 44 neck-down areas are present here, and the pilot removed them.
+- 3 `future-output-protection` keep-outs have outlines the pilot trimmed.
+- The pilot added 3 `jr-pilot:no-signal` areas and 1 replacement keep-out.
+
+Footprints and pads are equal.
+
+## A second conversion is byte-identical
+
+Run 2 (`.circuit-cache/v8r2-<board>/`) gives the same 96 files byte for byte. Its item and text comparisons are equal,
+and its DRC is equal on DS-287 terms.
+
+## The transform is pilot 4's, changed only where the mnta- copies need it
+
+`v8_make.py` is a copy of `jr_pilot4/s8_make.py`. `islands.py` and `stack.py` are copied unchanged. These are the
+changes, each with its reason:
+
+- **Plane zones found by suffix.** It finds the plane zones by their generator-name suffix, so it works on any board
+  id and needs no prepared stage 1 board.
+- **K gets the layer table only.** K has no zones, so it takes only the layer-table step. A copy that has zones but
+  lacks the two plane zones is a STOP.
+- **No-signal step removed.** Pilot step 6 copied the jr-pilot no-signal area onto In5.Cu. The mnta- copies have no
+  such area, and the brief writes no rule area.
+- **The record names the board.** The record names the board and its source, not the pilot.
+
+Other tools in this folder:
+
+- `v8_run.sh TAG`: runs the conversion and every measurement.
+- `compare_oracle.py`: compares the boards item by item.
+- `compare_text.py`: sorts the text diff into classes.
+- `kprep_analysis.py`: analyses the K prepare refusal.
+- `v8_result.py`: computes the rows. It writes `convert.json`, `compare.json` and `result.json`.
+
+The oracle container sees only the repository, so the pilot copy is seeded into `.circuit-cache` and checked there.
 
 ## NOT RUN
 
-- **Stages 1 and 2, acceptance and the second run.** Stopped at stage 0. For the same reason there is no `compare.json`, durable copy or `SUPERSEDES.md`.
-- **Routing**, placement relief and part shifts.
-- **The neck-down lists and In6.Cu areas.**
-- **P and EL copies, and the EL, tabbed-P and CLT copies.**
-- **The dielectric stackup, fabricator review and cost.** No quote was requested.
-- **Electrical checks and physical fit.**
+- **The variant chain rerun.** Its stage 3 sources are cache candidates and are not rebuilt.
+- **Conversion of the intermediate six-layer copies** (stage 3, rule copies, SUB stage 3).
+- **P, EL and O1 to O5.** These are not eight-layer boards and were not touched.
+- **K's planes.** The prepare step refused (STOP above).
+- **Routing, placement relief, neck-down source lists and In6.Cu neck-down areas.**
+- **Dielectric stackup, fabricator review and cost.** No quote was requested.
+- **Electrical checks, physical fit and any first article.**
