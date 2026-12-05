@@ -111,3 +111,41 @@ neck-down list.
 ## Revision log
 
 - Revision 1: first brief, DS-329.
+
+# JL fan-out check, addendum 1: board data by parameter (DS-330)
+
+Applies to the DS-329 brief. Everything not named here stands.
+
+## Allowed changes
+
+The copied scripts may take from the board's own stage 0 record every value that is board data:
+
+- completeness counts: FH12 lands, link stub-end vias, bypass pairs, inverting nodes, jack and pot nets,
+  neck-down areas;
+- the preparation's trim map and replacement area: for a board with none, the step does nothing and says so;
+- the connector-to-link map and the other stage 0 items, assembled from the board's own stage 0;
+- the sheet suffix (`_JL`).
+
+For JL: 400 lands, 116 link stub-end vias, M1 208, M2 47, M3 12, 46 neck-down areas; no trim, no replacement
+area; no-signal areas on In1.Cu, In4.Cu and In5.Cu; neck-down areas kept as the base carries them. The
+comparison with pilot 5's JR proposals is not run.
+
+Each change is listed in `scripts-diff.json` with file, line, old and new text and reason, classed "board
+data" or "other". Routing terms, rungs, clearances, margins, budgets, orders and legality do not change.
+
+## Added acceptance rows
+
+| Row | Term |
+| --- | --- |
+| Changes | every change classed "board data"; "other" is empty |
+| JR regression | the parametrised scripts, given JR's stage 0 values and JR pilot 6's base, reproduce JR pilot 6's stage 1 board and its boards after classes 1 and 2, by hash from its durable list |
+| JL preparation | 0 keep-outs trimmed, no replacement area, 46 neck-down areas present, no-signal areas on the three plane layers; 0 parity and 0 error-severity items |
+
+## Added STOPs
+
+- The JR regression gives a different hash. Give the first differing item.
+- A needed change is not board data.
+
+## NOT RUN, added
+
+- Any keep-out trim on JL: none applies.
