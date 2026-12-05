@@ -244,6 +244,26 @@ Stage 2 restart record: runs 1 and 2 killed by heavy-guard max-run; run 3 stoppe
 After each interruption dockerd was restarted and partial outputs were discarded. Stage 3 ran without restarts;
 its K plane step took about 3 h 45 min under the old quadratic copper restore, fixed afterwards in `8cc8f7d3`.
 
+## Stale until the 3D preview rebuild (DS-324): the instrument preview files, its configuration pins and `test_extract.py`
+
+DS-324 rules that these stay stale and uncommitted until the 3D preview rebuild task. They are left as restored:
+
+- `project/osc-hole-field/instrument-preview/` data files (`view-data.json`, `data/`), and the JL and JR board pins in
+  `configuration.json` (`pins.json` `held_not_applied`);
+- `doc/public/assets/osc-hole-field/instrument-3d.html` and its screenshots;
+- `project/osc-hole-field/instrument-preview/test_extract.py`, which has pinned the old JR and JL hashes since stage 2
+  and is outside both test runners (the stack runner and `scripts/checks/run-python-tests.sh`).
+
+Receipt: `receipts/preview-class-c.json`. Observed differences beyond hashes and JR/JL layer data: `extracted_utc`
+(2026-11-30 → 2026-12-04), `base_commit` (`8a44e899` → `c14d2c5baf`), and the order of the JL and JR parts and npth
+lists (same entries). The cause of the order change is unexplained; the preview rebuild settles it.
+`build.py --check` reports `view-data.json` stale for six inputs; only `rebuild.sh` runs it.
+
+The site build does not read these files and would not fail on them (checked by inspection, not run): `pnpm build`
+(`zudo-circuit-doc models`, `generate`, `zfb build`) and `pnpm check:site` (asset size, host, built-page scan, links)
+serve the committed `instrument-3d.html` (6.7 MB, under the 25 MiB asset limit) as a static asset; neither runs
+`extract.py`, `build.py --check` or `test_extract.py`, and no CI step in `.github/workflows/check.yml` does.
+
 ## NOT RUN
 
 - Thermal measurement or a thermal model of the eight-layer boards; the screen stays a paper screen (caveat above).
@@ -252,5 +272,5 @@ its K plane step took about 3 h 45 min under the old quadratic copper restore, f
   JR U4347, U4348, U8318 and JL U2119, U2218.
 - Any electrical check; routing of any board (including the JL pair and the `agnd-stitch` emitting stage); the FH12
   variant rebuild on eight layers.
-- The instrument preview commit (class C STOP) and its stale `test_extract.py`; `viewer.js`.
+- The instrument preview commit (class C STOP, stale by DS-324 until the 3D preview rebuild) and `test_extract.py`; `viewer.js`.
 - The merge into the first worktree: the manager's, after the result check.

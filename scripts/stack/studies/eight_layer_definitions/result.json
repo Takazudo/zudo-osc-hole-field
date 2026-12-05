@@ -173,7 +173,7 @@
   "dielectric stackup, via aspect ratio, fabricator review, cost",
   "neck-down areas on In6.Cu and the neck-down source lists (stale: JR U4347, U4348, U8318; JL U2119, U2218)",
   "electrical checks; routing of any board; FH12 variant rebuild on eight layers",
-  "instrument preview commit (class C STOP); viewer.js",
+  "instrument preview commit (class C STOP; stale by DS-324 until the 3D preview rebuild); viewer.js",
   "merge into the first worktree"
  ],
  "stage4": {
@@ -264,5 +264,22 @@
    "explanation": "JR/JL drop is lib_footprint_issues 199->0 (library not enabled in the git-archive before run); all other types equal",
    "receipt": "receipts/drc-warnings-by-type.json"
   }
+ },
+ "stale_until_preview_rebuild": {
+  "ruling": "DS-324",
+  "files": [
+   "project/osc-hole-field/instrument-preview data (view-data.json, data/)",
+   "project/osc-hole-field/instrument-preview/configuration.json JL and JR board pins",
+   "doc/public/assets/osc-hole-field/instrument-3d.html and screenshots",
+   "project/osc-hole-field/instrument-preview/test_extract.py"
+  ],
+  "receipt": "receipts/preview-class-c.json",
+  "observed_differences": [
+   "extracted_utc 2026-11-30 -> 2026-12-04",
+   "base_commit 8a44e899 -> c14d2c5baf",
+   "order of JL/JR parts and npth lists (same entries); cause unexplained, settled in the preview rebuild"
+  ],
+  "test_extract": "pins old JR/JL hashes since stage 2; outside the stack runner and run-python-tests.sh",
+  "site_build": "does not read the preview data and would not fail (inspection, not run): pnpm build and check:site serve the committed instrument-3d.html (6.7 MB < 25 MiB); no build, check:site or CI step runs extract.py, build.py --check or test_extract.py"
  }
 }
