@@ -27,16 +27,21 @@ def prepare(board_id,source,output,receipt,definition_path=None,retired_vias_pat
     board.SetFileName(str(output));apply_classes(board,definition.routing);new_ids,managed=ensure_zones(board,board_id,definition);managed.update(retired)
     if not pcbnew.ZONE_FILLER(board).Fill(board.Zones()):raise ValueError('native owned-plane refill failed')
     pcbnew.SaveBoard(str(output),board)
-    refs={fp.GetReference() for fp in board.GetFootprints() if fp.m_Uuid.AsString()==stable_uuid(board_id,'footprint:'+fp.GetReference(),'root')}
-    normalize_file(output,board_id,refs,new_ids,False,managed)
-    # Preserve all prior copper exactly, including owner lock state.
-    text=output.read_text();replacements=[]
+    # The step owns only its zones (DS-326): normalise zone identities and order, never footprints.
+    normalize_file(output,board_id,set(),new_ids,False,managed)
+    # Preserve all prior copper exactly, including owner lock state, and pass every footprint through byte for byte
+    # in source order (KiCad's save may rewrite footprint children; their order differs between processes).
+    text=output.read_text();replacements=[];footprints=list(original['footprint'].values());slot=0
     for start,end in top_level_spans(text):
         block=text[start:end];kind=re.match(r'\(([A-Za-z0-9_]+)',block)
         if kind and kind[1] in ('segment','via','arc'):
             key=UUID_RE.search(block)[1]
             if key not in original[kind[1]]:raise ValueError('plane regeneration unexpectedly introduced copper')
             replacements.append((start,end,original[kind[1]][key]))
+        elif kind and kind[1]=='footprint':
+            if slot>=len(footprints):raise ValueError('owned-plane regeneration changed footprint')
+            replacements.append((start,end,footprints[slot]));slot+=1
+    if slot!=len(footprints):raise ValueError('owned-plane regeneration changed footprint')
     text=replace_spans(text,replacements)
     output.write_text(text);candidate=blocks(output)
     for kind in ('footprint','segment','via','arc'):
