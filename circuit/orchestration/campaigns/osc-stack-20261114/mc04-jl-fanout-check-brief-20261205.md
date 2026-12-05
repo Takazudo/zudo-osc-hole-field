@@ -1,0 +1,113 @@
+# JL fan-out check: classes 1 to 6 on the eight-layer copy (DS-329)
+
+Status: Revision 1, bounded check, no brief review. Runs in the second worktree (wt-b). Limits ASSUMED.
+Nothing adopted; #318 stays HOLD. Every schematic and PCB here is an unvalidated draft. Nothing is routed
+beyond the six short classes, and no result is a candidate.
+
+## Purpose
+
+JR showed that the pins left without a via site decide whether a board can be finished. This check runs the
+same six classes on JL and reports its unsited pins by class, cause and block family, so the next ruling can
+say whether JL needs the relief JR needs. No part moves.
+
+## Inputs, pinned
+
+| Input | Pin |
+| --- | --- |
+| JL base | `/mnt/project-files/osc-fh12-variant/eight-layer/boards/` `v8r2-osc-jack-left` (board `4035ce51…`) with rule, project and schematic files, by `eight-layer-r2-boards.sha256` |
+| Scripts | `scripts/stack/studies/jr_pilot6/` at this worktree's head: preparation, classes 1 to 6, fan-out with its cause record, 8L handling; copied with the board and paths by argument |
+| Critical sets | `scripts/stack/studies/front_replace/metrics.py`, read only |
+| Allocation | `link-net-allocation-candidate.json`, SHA-256 `8c1bee03…` |
+| Board definition | `design/boards/osc-jack-left.json`, read only |
+| JR reference figures | `scripts/stack/studies/jr_pilot6/` records: class 6 on eight layers |
+| Lock | `design/grid/placements.lock.json`, SHA-256 `297300b0…8dbe8` |
+
+Work copies: `.circuit-cache/jl-fanout-base/` (seeded, checked, never written), `jl-fanout-prep/`,
+`jl-fanout-route/`. Output: `scripts/stack/studies/jl_fanout_check/`. Durable copy:
+`/mnt/project-files/osc-fh12-variant/jl-fanout-check/`. The diff of the copied scripts against `jr_pilot6` is
+recorded, and every change beyond paths and the board name is listed.
+
+## Start
+
+- `bash scripts/checks/regen-all.sh`; any tracked regeneration is committed first, and the start commit is
+  recorded after it.
+- `pnpm circuit:check` before and after.
+- KiCad 10.0.6 through `scripts/kicad/run.sh` only. A missing oracle is a failure, not a skip.
+- Heavy runs go through `$HOME/.claude/scripts/heavy-guard.sh`. The slot is shared with the first worktree;
+  waiting is expected and is recorded apart from run time.
+- `git add` by path only, under the output folder. No force push, no amend.
+- Do not edit `design/`, `boards/`, `scripts/pcbgen/`, the variant source, any generator or another study
+  folder. No script reads another worktree's cache by path. No package is installed.
+
+## Stage 0, no edits
+
+1. The base against its hash line; tracks and vias (0 expected); mounting pads on AGND; parity 0; every DRC
+   error-severity item of the base, listed by type and place.
+2. Counts: SMD pins, FH12 connectors and contacts, link contacts by the allocation, native open edges.
+3. The critical sets for JL, derived as the pilot derived JR's: bypass pairs (M1), inverting nodes (M2), jack
+   and pot nets (M3). For each set say whether it derives, its size, and what is missing if it does not.
+4. The neck-down areas the base carries, their layers and count. They are used as they are; the stale source
+   list (U2119, U2218) is not regenerated.
+5. What the pilot's preparation does on JL: keep-outs trimmed, any replacement area, no-signal areas on the
+   plane layers. Anything written for JR only is named.
+
+## Stage 1, preparation
+
+Pilot 6's preparation on the base, with the neck-down areas kept. The board already has eight layers and its
+planes, so the 8L transform is not run. After it: 0 parity items and 0 error-severity items.
+
+## Stage 2, classes 1 to 6
+
+Terms as JR pilot 6 on eight layers: FH12 escapes with stub-end vias; bypass; inverting nodes by rungs 1 to 3;
+jack and pot nets; local same-face connections; fan-out part by part with rungs a to d for rail and ground pins
+and the neck-down stub for signal pins inside an area. A class whose set did not derive at stage 0 is recorded
+NOT RUN with the reason and the run goes on.
+
+After every class: DRC 0 parity and 0 error-severity items; earlier copper unchanged; plane areas recorded.
+Classes 7 to 9 and the swap pass are not run.
+
+## Acceptance
+
+| Row | Term |
+| --- | --- |
+| Inputs | every pin equal before and after; lock byte-equal; from the start commit, `git status` shows changes only under the output folder |
+| Placement | 0 footprints moved, rotated or flipped |
+| Preparation | 0 parity and 0 error-severity items; rule file byte-equal to the base's |
+| Classes 1 to 5 | per class: given, completed, open by cause, process time, or NOT RUN with the reason; FH12 escapes complete of the lands; DRC 0 and 0 after each |
+| Fan-out | pins in the set; sited by rung (a, b, c, d, signal, neck-down); unsited by class (Ground, Rails, Signal) and by main cause (own part at share 1.0, own part below 1.0, earlier copper, opposite-face pad, keep-out, node copper) |
+| By family | unsited pins per block family and region instance, and the pin roles unsited in at least half of a family's instances |
+| Against JR | one table beside JR pilot 6's class 6: pins in the set, sited, unsited by class and cause, per 100 pins; the block families JL shares with JR named |
+| Planes | AGND, −12V and +12V one area each after class 6, or each island listed |
+| Reproducibility | a second run of class 6 from the board after class 5 is byte-identical (DS-287 terms for DRC) |
+| Exit | non-zero on a STOP or a failed Inputs, Placement or Preparation row. Unsited pins and a NOT RUN class are results |
+| Durable copy | the boards after classes 5 and 6, records and logs under `/mnt/project-files/osc-fh12-variant/jl-fanout-check/` with a hash list |
+
+Output: `stage0.json`, `prep.json`, `route.json`, `fanout.json`, `result.json`, one picture marking unsited
+pins by cause, and a README whose headings state the results. It ends with "How JL's unsited pins compare with
+JR's", from the table, with no recommendation.
+
+## STOPs
+
+Return to the design authority with figures.
+
+- The base differs from its hash line, or carries tracks or vias.
+- Preparation does not end with 0 error-severity items and 0 parity items. List the items; do not remove them.
+- FH12 escapes cannot be completed.
+- A class ends with a DRC error-severity or parity item, or changes earlier copper.
+- A script needs a change beyond paths and the board name to run on JL. Say which line and why.
+- Any lock byte change; a tracked file outside the output folder changes; the oracle is missing.
+
+Not a STOP: a critical set that does not derive (that class is NOT RUN); a pin with no legal rung; the stale
+neck-down list.
+
+## NOT RUN, to be listed in the result
+
+- Classes 7 to 9, the swap pass and any open-edge figure for the whole board.
+- Placement relief, part shifts and any placement change.
+- Neck-down source lists and In6.Cu neck-down areas.
+- Any electrical check; the fabricator's review; the dielectric stackup; cost.
+- Physical fit and any first article.
+
+## Revision log
+
+- Revision 1: first brief, DS-329.
