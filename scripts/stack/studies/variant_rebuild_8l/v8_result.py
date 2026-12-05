@@ -110,11 +110,12 @@ def main():
     # repro: board trees byte-identical, DRC by DS-287 terms
     def tree(p, pfx):
         return {l.split('  ', 1)[1].replace(pfx, 'v8-', 1): l.split('  ', 1)[0] for l in p.read_text().split('\n') if l}
-    t1, t2 = tree(REC / 'run1/boards.sha256', 'v8-'), tree(REC / 'run2/boards.sha256', 'v8r2-')
+    p2 = (REC / 'run2/boards.sha256').read_text().split('  ', 1)[1].split('-osc', 1)[0] + '-'   # v8r2- (before DS-328) or v8run2-
+    t1, t2 = tree(REC / 'run1/boards.sha256', 'v8-'), tree(REC / 'run2/boards.sha256', p2)
     rep = {'trees_byte_identical': t1 == t2, 'files': len(t1),
            'drc_ds287_equal': {KEY[b]: (lambda x, y: x['parity'] == y['parity'] and x['unconnected'] == y['unconnected'] and x['per_type'] == y['per_type']
                                         and x['courtyard_items'] == y['courtyard_items'])(drc_terms(j(REC / f'run1/drc-{b}.json')), drc_terms(j(REC / f'run2/drc-{b}.json'))) for b in BOARDS},
-           'text_and_items_equal': all((REC / f'run1/{n}-{b}.json').read_bytes().replace(b'v8-osc', b'X') == (REC / f'run2/{n}-{b}.json').read_bytes().replace(b'v8r2-osc', b'X')
+           'text_and_items_equal': all((REC / f'run1/{n}-{b}.json').read_bytes().replace(b'v8-osc', b'X') == (REC / f'run2/{n}-{b}.json').read_bytes().replace(p2.encode() + b'osc', b'X')
                                        for b in BOARDS for n in ('items', 'text'))}
     g = subprocess.run(['git', 'status', '--porcelain'], cwd=ROOT, capture_output=True, text=True).stdout.split('\n')
     outside = [l for l in g if l and 'scripts/stack/studies/variant_rebuild_8l/' not in l]

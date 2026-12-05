@@ -4,7 +4,7 @@
 #   bash scripts/stack/studies/variant_rebuild_8l/v8_run.sh TAG   (repository root; TAG 1 or 2)
 # References: .circuit-cache/v8-ref-<board>/ seeded from /mnt/project-files/osc-fh12-variant/mount-agnd/boards/ and
 # checked against mount-agnd-boards.sha256 (before and after); never written. Run 1 builds .circuit-cache/v8-<board>/,
-# run 2 .circuit-cache/v8r2-<board>/ (the reproducibility run). Records: .circuit-cache/v8-records/run<TAG>/.
+# run 2 .circuit-cache/v8run2-<board>/ (the reproducibility run; v8r2- before DS-328). Records: .circuit-cache/v8-records/run<TAG>/.
 # Per board: the transform (v8_make.py, from jr_pilot4/s8_make.py), every non-board file against the reference, the
 # oracle item comparison (compare_oracle.py), the classed text diff (compare_text.py), native DRC with schematic
 # parity and refill on the copy and on a scratch copy of the reference, plane islands after a refill (islands.py; JR,
@@ -15,7 +15,7 @@ cd "$(dirname "$0")/../../../.."
 TAG=${1:?tag}
 S=scripts/stack/studies/variant_rebuild_8l
 DUR=/mnt/project-files/osc-fh12-variant
-PFX=v8; [ "$TAG" = 1 ] || PFX=v8r$TAG
+PFX=v8; [ "$TAG" = 1 ] || PFX=v8run$TAG   # DS-328: v8r2- now names the durable revision
 R=.circuit-cache/v8-records/run$TAG
 F='/^swig\/python/d;/Debug: Adding duplicate image handler/d'
 oracle() { bash scripts/kicad/run.sh python3 "$@" 2>&1 | sed -e "$F"; return "${PIPESTATUS[0]}"; }

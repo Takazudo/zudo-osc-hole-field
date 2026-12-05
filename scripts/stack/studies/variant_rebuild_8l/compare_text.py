@@ -41,13 +41,14 @@ def owner(lines, starts, n):
     return s, head, name
 
 
-def classify(lines, starts, n, text):
+def classify(lines, starts, n, text, added=True):
     s, head, name = owner(lines, starts, n)
     if head.startswith('(layers'):
         return 'layer_table', head
     if head.startswith('(zone') and name and name.endswith(PLANES):
         return 'named_zones', name
-    if head.startswith('(footprint') and text == '\t\t\t\t\t(thickness 0.15)':
+    # DS-328 review note 2: the class covers added lines only; a removed thickness line is 'other'
+    if added and head.startswith('(footprint') and text == '\t\t\t\t\t(thickness 0.15)':
         j = n
         while j > s and not lines[j].startswith('\t\t('):
             j -= 1
@@ -77,7 +78,7 @@ def main(ref_p, new_p, out_p):
         a1, a2, op, b1, b2 = int(m.group(1)), int(m.group(2) or m.group(1)), m.group(3), int(m.group(4)), int(m.group(5) or m.group(4))
         if op in 'cd':
             for n in range(a1, a2 + 1):
-                c, where = classify(a, sa, n - 1, a[n - 1])
+                c, where = classify(a, sa, n - 1, a[n - 1], added=False)
                 cls[c].append(['-', n, a[n - 1].strip()[:100], where])
         if op in 'ca':
             for n in range(b1, b2 + 1):

@@ -9,7 +9,9 @@ Changes against jr_pilot4/s8_make.py, each needed to run on the bare mnta- copie
  c. step 6 (the jr-pilot no-signal copy onto In5.Cu) is removed: the mnta- copies have no jr-pilot rule areas and the
     brief writes no rule area;
  d. the record names the board and the source instead of the pilot.
-The -12V plane keeps the pilot's name rule and UUID namespace, so JR's new plane carries the pilot 4 UUID.
+ e. (DS-328, revision v8r2) the moved +12V plane and the new -12V plane take the generator's UUIDs,
+    stable_uuid(board, 'pour', '<name>:<layer>') of scripts/pcbgen/uuid_tools.py, so the plane step recognises them
+    (revision v8 kept the +12V plane's In4.Cu UUID and gave the -12V plane the pilot 4 namespace UUID).
 
 The pilot's original description follows.
 JR pilot 4 (brief Revision 1, DS-313): the scratch eight-layer copy of the stage 1 board (oracle).
@@ -40,6 +42,9 @@ import uuid
 from pathlib import Path
 
 import pcbnew
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
+from scripts.pcbgen.uuid_tools import stable_uuid  # noqa: E402
 
 NS = uuid.UUID('6f1d1f0e-5a8c-4c7e-9f36-0b5a3c2e4d81')   # fixed namespace of this study's added items
 
@@ -91,13 +96,16 @@ def main(src, out, rec_p):
                              'thicknesses are not modelled'})
     planes = [z for z in b.Zones() if z.GetZoneName().endswith((':+12V_plane:In4.Cu', ':-12V_plane:In3.Cu'))]
     changed_zones = {'moved': [], 'removed': [], 'added': []}
-    p12 = nz = None
+    p12 = nz = p12_old = None
     if planes:
         p12 = zone_by(b, ':+12V_plane:In4.Cu')
         old12 = p12.GetZoneName()
         p12.UnFill()
         p12.SetLayer(b.GetLayerID('In5.Cu'))
         p12.SetZoneName(old12.replace(':In4.Cu', ':In5.Cu'))
+        board_id = old12.split(':')[1]
+        p12_old = p12.m_Uuid.AsString()
+        p12.SetUuid(pcbnew.KIID(stable_uuid(board_id, 'pour', '+12V_plane:In5.Cu')))
         steps.append({'step': 3, 'zone': p12.GetZoneName(), 'uuid': p12.m_Uuid.AsString(), 'from': 'In4.Cu', 'to': 'In5.Cu', 'net': p12.GetNetname()})
         m12 = zone_by(b, ':-12V_plane:In3.Cu')
         m12_uuid = m12.m_Uuid.AsString()
@@ -106,7 +114,7 @@ def main(src, out, rec_p):
         nz = pcbnew.Cast_to_ZONE(p12.Duplicate(False)) if hasattr(pcbnew, 'Cast_to_ZONE') else p12.Duplicate(False)
         name = old12.replace(':+12V_plane:In4.Cu', ':-12V_plane:In4.Cu')
         nz.SetParent(b)
-        nz.SetUuid(kiid(name))
+        nz.SetUuid(pcbnew.KIID(stable_uuid(board_id, 'pour', '-12V_plane:In4.Cu')))
         nz.SetLayer(b.GetLayerID('In4.Cu'))
         nz.SetNet(b.FindNet('-12V'))
         nz.SetZoneName(name)
@@ -115,7 +123,7 @@ def main(src, out, rec_p):
                       'clearance_mm': pcbnew.ToMM(nz.GetLocalClearance() or 0), 'priority': nz.GetAssignedPriority(),
                       'pad_connection': int(nz.GetPadConnection()), 'island_removal': int(nz.GetIslandRemovalMode()),
                       'min_thickness_mm': pcbnew.ToMM(nz.GetMinThickness())})
-        changed_zones = {'moved': [p12.m_Uuid.AsString()], 'removed': [m12_uuid], 'added': [nz.m_Uuid.AsString()]}
+        changed_zones = {'moved': [p12_old, p12.m_Uuid.AsString()], 'removed': [m12_uuid], 'added': [nz.m_Uuid.AsString()]}
     elif len(list(b.Zones())):
         raise SystemExit('STOP: the copy has zones but not the +12V In4.Cu and -12V In3.Cu plane zones')
     else:
@@ -130,14 +138,14 @@ def main(src, out, rec_p):
                   'fill_state': 'saved unfilled, as the stage 1 board (no filled polygons); the plane check refills in memory (s2_islands.py)'})
     a = snapshot(a_board)
     zb, za = dict(before['zones']), dict(a['zones'])
-    for u in changed_zones['moved'] + changed_zones['removed']:
+    for u in changed_zones['moved'][:1] + changed_zones['removed']:
         zb.pop(u, None)
-    for u in changed_zones['moved'] + changed_zones['added']:
+    for u in changed_zones['moved'][1:] + changed_zones['added']:
         za.pop(u, None)
     cmp = {k: before[k] == a[k] for k in ('footprints', 'pads', 'nets', 'edge', 'tracks')}
     cmp['other_zones'] = zb == za
-    moved_outline = p12 is None or before['zones'][p12.m_Uuid.AsString()][4] == a['zones'][p12.m_Uuid.AsString()][4]
-    new_outline = nz is None or before['zones'][p12.m_Uuid.AsString()][4] == a['zones'][nz.m_Uuid.AsString()][4]
+    moved_outline = p12 is None or before['zones'][p12_old][4] == a['zones'][p12.m_Uuid.AsString()][4]
+    new_outline = nz is None or before['zones'][p12_old][4] == a['zones'][nz.m_Uuid.AsString()][4]
     rec = {'brief': 'DS-325, variant rebuild on eight layers, Revision 2 (transform from jr_pilot4/s8_make.py)', 'status': 'UNVALIDATED DRAFT',
            'source': src, 'output': out, 'steps': steps,
            'copper_layers_after': [a_board.GetLayerName(l) for l in a_board.GetEnabledLayers().CuStack()], 'changed_zones': changed_zones,
