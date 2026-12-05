@@ -4,9 +4,10 @@ Each changed line (GNU diff) is placed in its top-level item (a line starting wi
 - layer_table: inside the '(layers' block;
 - named_zones: inside a zone whose name ends with a plane name the conversion changes (+12V_plane:In4.Cu/In5.Cu,
   -12V_plane:In3.Cu/In4.Cu);
-- property_font_thickness: an added line '(thickness 0.15)' inside a footprint property's font, which KiCad 10.0.6
-  writes on every save of these copies (a plain load and save of the reference adds the same lines; the oracle
-  comparison finds every field's loaded thickness equal);
+- property_font_thickness (DS-326 save-normalisation class): an added line, exactly five tabs and '(thickness 0.15)',
+  right after '(size ...)' in the '(effects (font ...))' of a hidden user property of a footprint (not Reference,
+  Value, Footprint, Datasheet or Description). KiCad 10.0.6 writes it on every save of these copies: a plain load and
+  save of each reference adds the same lines (resave_proof.py), and the oracle reads every field's thickness as equal;
 - other: anything else.
 Unvalidated draft tooling."""
 import bisect
@@ -15,6 +16,7 @@ import re
 import subprocess
 import sys
 
+SYSTEM_FIELDS = ('Reference', 'Value', 'Footprint', 'Datasheet', 'Description')
 PLANES = ('+12V_plane:In4.Cu', '+12V_plane:In5.Cu', '-12V_plane:In3.Cu', '-12V_plane:In4.Cu')
 
 
@@ -39,17 +41,27 @@ def owner(lines, starts, n):
     return s, head, name
 
 
-def classify(lines, starts, n, text):
+def classify(lines, starts, n, text, added=True):
     s, head, name = owner(lines, starts, n)
     if head.startswith('(layers'):
         return 'layer_table', head
     if head.startswith('(zone') and name and name.endswith(PLANES):
         return 'named_zones', name
-    if head.startswith('(footprint') and text.strip() == '(thickness 0.15)':
+    # DS-328 review note 2: the class covers added lines only; a removed thickness line is 'other'
+    if added and head.startswith('(footprint') and text == '\t\t\t\t\t(thickness 0.15)':
         j = n
         while j > s and not lines[j].startswith('\t\t('):
             j -= 1
-        if lines[j].startswith('\t\t(property'):
+        e = j + 1
+        while e < len(lines) and not lines[e].startswith('\t\t('):
+            e += 1
+        prop = re.match(r'\t\t\(property "([^"]*)"', lines[j])
+        body = lines[j:e]
+        # DS-326 save-normalisation class: the line sits in the (effects (font ...)) of a hidden user property, right
+        # after the font size; anything else stays 'other'
+        if (prop and prop.group(1) not in SYSTEM_FIELDS and '\t\t\t(hide yes)' in body
+                and lines[n - 1].startswith('\t\t\t\t\t(size ') and lines[n - 2] == '\t\t\t\t(font'
+                and lines[n - 3] == '\t\t\t(effects'):
             return 'property_font_thickness', lines[j].strip()[:60]
     return 'other', f'{head[:60]} {name or ""}'.strip()
 
@@ -66,7 +78,7 @@ def main(ref_p, new_p, out_p):
         a1, a2, op, b1, b2 = int(m.group(1)), int(m.group(2) or m.group(1)), m.group(3), int(m.group(4)), int(m.group(5) or m.group(4))
         if op in 'cd':
             for n in range(a1, a2 + 1):
-                c, where = classify(a, sa, n - 1, a[n - 1])
+                c, where = classify(a, sa, n - 1, a[n - 1], added=False)
                 cls[c].append(['-', n, a[n - 1].strip()[:100], where])
         if op in 'ca':
             for n in range(b1, b2 + 1):

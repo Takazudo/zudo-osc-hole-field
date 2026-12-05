@@ -110,11 +110,12 @@ def main():
     # repro: board trees byte-identical, DRC by DS-287 terms
     def tree(p, pfx):
         return {l.split('  ', 1)[1].replace(pfx, 'v8-', 1): l.split('  ', 1)[0] for l in p.read_text().split('\n') if l}
-    t1, t2 = tree(REC / 'run1/boards.sha256', 'v8-'), tree(REC / 'run2/boards.sha256', 'v8r2-')
+    p2 = (REC / 'run2/boards.sha256').read_text().split('  ', 1)[1].split('-osc', 1)[0] + '-'   # v8r2- (before DS-328) or v8run2-
+    t1, t2 = tree(REC / 'run1/boards.sha256', 'v8-'), tree(REC / 'run2/boards.sha256', p2)
     rep = {'trees_byte_identical': t1 == t2, 'files': len(t1),
            'drc_ds287_equal': {KEY[b]: (lambda x, y: x['parity'] == y['parity'] and x['unconnected'] == y['unconnected'] and x['per_type'] == y['per_type']
                                         and x['courtyard_items'] == y['courtyard_items'])(drc_terms(j(REC / f'run1/drc-{b}.json')), drc_terms(j(REC / f'run2/drc-{b}.json'))) for b in BOARDS},
-           'text_and_items_equal': all((REC / f'run1/{n}-{b}.json').read_bytes().replace(b'v8-osc', b'X') == (REC / f'run2/{n}-{b}.json').read_bytes().replace(b'v8r2-osc', b'X')
+           'text_and_items_equal': all((REC / f'run1/{n}-{b}.json').read_bytes().replace(b'v8-osc', b'X') == (REC / f'run2/{n}-{b}.json').read_bytes().replace(p2.encode() + b'osc', b'X')
                                        for b in BOARDS for n in ('items', 'text'))}
     g = subprocess.run(['git', 'status', '--porcelain'], cwd=ROOT, capture_output=True, text=True).stdout.split('\n')
     outside = [l for l in g if l and 'scripts/stack/studies/variant_rebuild_8l/' not in l]
@@ -132,7 +133,9 @@ def main():
         'Against the scratch copy': compare['JR_against_pilot4']['layers_equal'] and all(compare['JR_against_pilot4']['plane_zones_equal'].values()),
         'DRC and parity': all(c['drc']['new']['parity'] == 0 for c in C),
         'Links': all(c['link_extract_equal'] for c in C),
-        'K prepare check': compare['K']['k_prepare']['status'] == 'accepted',
+        # DS-326: after the plane step fix (psf_check.sh), the row takes the fixed step's outcome on the scratch copy
+        'K prepare check': (j(HERE / 'psf.json')['osc-core']['pass'] if (HERE / 'psf.json').exists()
+                            else compare['K']['k_prepare']['status'] == 'accepted'),
         'Reproducibility': rep['trees_byte_identical'] and all(rep['drc_ds287_equal'].values()) and rep['text_and_items_equal'],
     }
     if not rows['K prepare check']:
@@ -146,6 +149,31 @@ def main():
            'rows': rows, 'failed_rows': [r for r, ok in rows.items() if not ok], 'stops': stops,
            'pins': {'lock_equal': lock_ok, 'allocation_8c1bee03': alloc_ok, 'outside_output_folder': outside},
            'reproducibility': rep}
+    res['rows_passed'] = f"{sum(rows.values())} of {len(rows)}"
+    psf = j(HERE / 'psf.json') if (HERE / 'psf.json').exists() else None
+    if psf:
+        res['k_prepare_row_after_fix'] = {'status': 'PASS' if psf['osc-core']['pass'] else 'FAILED', 'fix': 'scripts/pcbgen/prepare_source_planes.py writes and normalises only its zones (DS-326)',
+                                          'osc-core': psf['osc-core'], 'record': 'psf.json (psf_check.sh)'}
+        res['jr_jl_scratch_check_after_fix'] = {b: psf[b] for b in ('osc-jack-right', 'osc-jack-left')}
+        res['jr_jl_scratch_check_after_fix']['status'] = 'FAILED' if not all(psf[b]['pass'] for b in ('osc-jack-right', 'osc-jack-left')) else 'PASS'
+        res['jr_jl_scratch_check_after_fix']['cause'] = ('the plane step refuses "unowned zone name conflict": the -12V In4.Cu and +12V In5.Cu plane zones of the '
+            'converted JR and JL copies carry the generator names but not the generator UUIDs stable_uuid(board, "pour", name) '
+            '(-12V: the pilot 4 namespace UUID; +12V: the UUID of +12V_plane:In4.Cu); the step wrote no output, so the planes and footprints measured are the converted copies\' own')
+    if True:
+        res['k_prepare_row'] = {'status': 'FAILED (before the fix, 74e6bfae)', 'ruling': 'DS-326: K accepted as a layer-table conversion only',
+            'cause': 'scripts/pcbgen/prepare_source_planes.py normalize_file rewrote child UUID lines in '
+                     f"{j(HERE / 'kprep-analysis.json')['footprints_changed']} of {j(HERE / 'kprep-analysis.json')['footprints']} K footprints "
+                     '(only those lines); its own footprint byte guard then refused the output'}
+    proof = j(HERE / 'resave-proof.json')['changed_lines']
+    res['save_normalisation_class'] = {'ruling': 'DS-326: permitted by exact pattern and count',
+        'pattern': "an added line of exactly five tabs and '(thickness 0.15)', right after '(size ...)' in '(effects (font ...))' of a "
+                   'hidden user property of a footprint (not Reference, Value, Footprint, Datasheet or Description); anything else is other',
+        'count': {KEY[b]: compare[KEY[b]]['text_diff']['property_font_thickness'] for b in BOARDS},
+        'plain_resave_of_reference': {KEY[b]: proof[b]['property_font_thickness'] for b in BOARDS},
+        'other_in_plain_resave': {KEY[b]: proof[b]['other'] for b in BOARDS}, 'proof': 'resave-proof.json (resave_proof.sh)'}
+    if res['save_normalisation_class']['count'] != res['save_normalisation_class']['plain_resave_of_reference'] or \
+            res['save_normalisation_class']['count'] != {'JR': 98, 'JL': 140, 'K': 490}:
+        stops.append('the save-normalisation count differs from the ruled count or from the plain resave')
     res['exit_code'] = 1 if res['failed_rows'] or stops else 0
     Path(HERE / 'result.json').write_text(json.dumps(res, indent=1) + '\n')
     print(json.dumps({'rows': rows, 'stops': stops}, indent=1))
