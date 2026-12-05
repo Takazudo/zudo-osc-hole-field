@@ -60,7 +60,7 @@ Shifts read: 15 usable rows; skipped moved part in another instance or family 3,
 
 ## Level 2 leaves 204 parts without a seat: no family's reserve fits inside its regions (noise has no fine-pitch part)
 
-Rings per fine-pitch part: 1.0 mm 42, 1.25 mm 1, 1.75 mm 1, 2.0 mm 4, 2.25 mm 1, 2.5 mm 1, 2.75 mm 2. Parts without a seat by reason: every seat breaks a guard (M1, M2 or M3 distance or a met flag) 135; pad in the reserve but the part belongs to another instance 69. Level 3 board sum 1699.5591 mm² (courtyard area of the parts without a seat).
+Rings per fine-pitch part: 1.0 mm 42, 1.25 mm 1, 1.75 mm 1, 2.0 mm 4, 2.25 mm 1, 2.5 mm 1, 2.75 mm 2. Parts without a seat by reason: seat-searched with no legal seat 135 (all have M1, M2 or M3 guard partners; per the records, 12 failed on the guard alone and 123 also had seats fail on courtyard, region or reserve); pad in the reserve but the part belongs to another instance 69 (never seat-searched). Level 3 board sum 1699.5591 mm² is the courtyard area of the 135 searched parts only; the 69 unsearched parts are excluded.
 
 ## Geometry and guards pass on both JR scratch boards
 
@@ -72,6 +72,8 @@ Rings per fine-pitch part: 1.0 mm 42, 1.25 mm 1, 1.75 mm 1, 2.0 mm 4, 2.25 mm 1,
 T1 to T3: the FH12 footprints are identical to the base, and T1 to T3 read nothing else, so they are as on the base. `scripts/stack/geometry/check.py` reads only tracked design sources; it was run, and its tracked report is unchanged.
 
 ## Via sites: the trial leaves 229 unsited signal pins on the base, 222 on level 2
+
+The two figures are not on the same connection set: class 6 works on 2163 connections on level 2 against 2128 on the base, because moved parts change which pins sit at open-edge ends.
 
 | Board | Census free 1/2/3 mm | Greedy 1/2/3 mm | No site alone 1/2/3 mm | Stacked different-net pairs | Trial escapes | Trial M1 | Trial M2 nodes | Class 6 completed | Trial unsited (signal) | Unsited by class |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -117,11 +119,13 @@ Pictures: the 12 pictures were rebuilt from the run 2 proof reads, levels and tr
 
 ## Which scratch board pilot 7 should route
 
+Superseded by DS-331: level 2 is not adopted and is not replayed; pilot 7 starts from pilot 6b's final board. The executor's recommendation below is kept as written.
+
 The level 2 scratch board (`.circuit-cache/jr-relief2-scratch/run1/jr-L2/`, durable copy under `jr-block-relief/`, scratch, not a candidate). It leaves 222 unsited signal pins after class 6, against 229 on the base, with escapes 280 of 280, M1 194 of 194 and M2 nodes 53 of 56. Pilot 7 takes the DS-328 re-identified board, so the moves of this level must first be replayed on it (`.circuit-cache/jr-relief2-run/run1/moves-jr/moves-L2.json`, in the durable copy under `records/`). Class 6 completes 1916 of 2163 connections on it, against 1869 of 2128 on the base (moved parts change which pins sit at open-edge ends).
 
 ## What does not fit inside the regions
 
-Level 2's reserves need 1699.5591 mm² of courtyard area on JR that no legal seat inside the regions takes. Per family: envelope 695.1159 mm²; offset 579.6339 mm²; mix4_vca 322.489 mm²; wavefolder 102.3203 mm². On K: envelope 951.2802 mm²; offset 49.3116 mm²; wavefolder 18.4101 mm². This is the measured shortfall only; no statement on board area beyond it.
+Level 2's reserves need 1699.5591 mm² of courtyard area on JR that no legal seat inside the regions takes. Per family: envelope 695.1159 mm²; offset 579.6339 mm²; mix4_vca 322.489 mm²; wavefolder 102.3203 mm². On K: envelope 951.2802 mm²; offset 49.3116 mm²; wavefolder 18.4101 mm². This is the courtyard area of the 135 seat-searched parts only; the 69 parts held by another instance's reserve are excluded. The main cause is the "not farther than base" M1/M2 distance guard, which rejects most candidate seats (for example 289,126 of 289,651 for C4117), not area alone, so the figure is not a board-area requirement. No statement on board area beyond it.
 
 ## Pictures are in pictures/
 
