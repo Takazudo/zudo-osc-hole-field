@@ -1,5 +1,5 @@
 {
- "brief": "DS-318, DS-319, DS-320 stages 1 to 3",
+ "brief": "DS-318, DS-319, DS-320 stages 1 to 3; DS-322 stage 4",
  "status": "unvalidated draft",
  "commits": [
   "5158b789",
@@ -12,7 +12,17 @@
   "ebd006a5",
   "4bbc4ba8",
   "9742a4df",
-  "7404c161"
+  "7404c161",
+  "b065dbb9",
+  "b560b768",
+  "c14d2c5b",
+  "1488da0d",
+  "8148e4db",
+  "08f72d65",
+  "786a6833",
+  "bfda57ee",
+  "151ffe65",
+  "82b15985"
  ],
  "note_field": "stackup[].material",
  "lock_sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
@@ -126,44 +136,133 @@
    "stackups.json",
    "joint-design.json S-GEOM S-PART",
    "footprint-load-wire-terminal-4x4mm.receipt.json",
-   "instrument-readiness.json"
+   "instrument-readiness.json",
+   "link-net-allocation.json (stage 4)"
   ],
-  "class_B_held_with_C": [
-   "design/stack/thermal/thermal-screen.json"
+  "committed_stage4": [
+   "thermal-screen.json (B)",
+   "design/stack/thermal/README.md (brief step 1, with caveat)",
+   "joint-design.json S-P35 hash and locator"
   ],
   "class_C_stop": [
-   "design/stack/thermal/README.md",
-   "design/stack/geometry/links/link-net-allocation.json",
-   "joint-design.json S-P35 locator"
-  ],
-  "not_run": [
-   "instrument-preview files and instrument-3d.html: input K candidate absent from wt-b"
+   "instrument-preview files and configuration board pins (receipts/preview-class-c.json)"
   ]
  },
  "stack_tests": {
   "base_failures": 0,
-  "now_failures": 2,
-  "tests": 524,
-  "remaining": [
-   "power_posts S-P35",
-   "thermal inputs and pins"
-  ]
+  "now_failures": 0,
+  "now_errors": 0,
+  "tests": 525
  },
- "circuit_check": "PASS before and after",
+ "circuit_check": "PASS before and after stage 4",
  "reproducibility": {
+  "commit": "82b15985",
+  "tracked_files_compared": 8977,
+  "outputs_hashed": 951,
   "boards_byte_identical": true,
   "records_byte_identical": true,
+  "untracked_new": 0,
   "not_byte_identical": [
-   "reports/drc.json (date; endpoint choice of some unconnected items; counts and violations equal)",
-   "3 PNG renders"
+   "3 x reports/drc.json (date; endpoint choice of some unconnected items; violations and unconnected equal as multisets)",
+   "osc-jack-left top/bottom and osc-jack-right top renders"
   ],
   "receipt": "receipts/reproducibility.json"
  },
  "not_run": [
-  "neck-down areas on In6.Cu and the neck-down source lists (stale: JR U4347, U4348, U8318; JL U2119, U2218)",
+  "thermal measurement or model",
   "dielectric stackup, via aspect ratio, fabricator review, cost",
+  "neck-down areas on In6.Cu and the neck-down source lists (stale: JR U4347, U4348, U8318; JL U2119, U2218)",
   "electrical checks; routing of any board; FH12 variant rebuild on eight layers",
-  "instrument preview rebuild; viewer.js",
+  "instrument preview commit (class C STOP); viewer.js",
   "merge into the first worktree"
- ]
+ ],
+ "stage4": {
+  "thermal": {
+   "caveat": "Recomputed for eight copper layers under the screen's existing assumption that every copper layer spreads heat. In6.Cu is a signal layer, not a sheet, and the eight-layer dielectric stack is not modelled. MET ON PAPER is not a measured or qualified result.",
+   "changes": [
+    "screen JR/JL/K layers 6->8; partition pin 7005df7c->3e1b0f71",
+    "CL10A105KB8NNNC 120 mm NOT SHOWN->MET ON PAPER",
+    "SN74HC74DR 120 mm NOT SHOWN->MET ON PAPER",
+    "K warm region 6.4-8.9 K -> 5.6-7.7 K",
+    "K part sensor U4538->U4530"
+   ],
+   "receipt": "receipts/thermal-changes.json"
+  },
+  "k_seeds": "receipts/k-candidate-seeds.json (run2h from /mnt/project-files/osc-k-replace by hash; run2c manual one-time seed from wt-a cache after sha256 match)",
+  "link_net_allocation": {
+   "class": "A",
+   "candidate_8c1bee03_byte_equal": true,
+   "patch": "receipts/link-net-allocation-class-a.patch"
+  },
+  "instrument_preview": {
+   "class": "C",
+   "stop": true,
+   "extra_changes": [
+    "extracted_utc",
+    "base_commit",
+    "order of JL/JR parts and npth lists"
+   ],
+   "restored": true,
+   "test_extract": "stale since stage 2 on old JR/JL pins; outside run-python-tests.sh"
+  },
+  "s_p35": {
+   "sha256": [
+    "ddd50c69",
+    "4a7347e6"
+   ],
+   "locator": [
+    "build(), lines 247 and 252-260",
+    "build(), lines 252 and 257-265"
+   ],
+   "cited_text_identical": true,
+   "receipt": "receipts/s-p35-cited-lines.json"
+  },
+  "speed_fix": {
+   "byte_identical": {
+    "JR": "1dc55099",
+    "JL": "94d79e3d",
+    "K": "e866406a"
+   },
+   "old_outputs_recorded_in": [
+    "receipts/osc-jack-right-planes.json (e61379ab)",
+    "receipts/osc-jack-left-planes.json (e61379ab)",
+    "receipts/osc-core-planes.json (4d546859)"
+   ],
+   "receipt": "receipts/speed-fix-proof.json"
+  },
+  "refresh_pins": {
+   "mode": "explicit pin list only, reason required",
+   "pins": [
+    "stackups.json S-GEOM",
+    "stackups.json S-PART",
+    "joint-design.json S-GEOM",
+    "joint-design.json S-PART",
+    "joint-design.json S-P35 (rewritten c14d2c5b)"
+   ],
+   "held": [
+    "instrument-preview configuration JL and JR board pins"
+   ]
+  },
+  "fallback": {
+   "was": "link_net_allocation.py line 44 fell back to the tracked K",
+   "fix": "08f72d65 one-line refusal guard and test"
+  },
+  "copper_identity_test": "re-pinned to K e866406a (bfda57ee)",
+  "drc_warnings": {
+   "JR": [
+    886,
+    687
+   ],
+   "JL": [
+    882,
+    683
+   ],
+   "K": [
+    600,
+    600
+   ],
+   "explanation": "JR/JL drop is lib_footprint_issues 199->0 (library not enabled in the git-archive before run); all other types equal",
+   "receipt": "receipts/drc-warnings-by-type.json"
+  }
+ }
 }

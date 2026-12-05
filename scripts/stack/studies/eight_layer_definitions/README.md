@@ -1,6 +1,6 @@
-# Eight-layer definitions, stages 1 to 3: JR and K pass every row, JL is accepted with one listed pair, two records hold at class C
+# Eight-layer definitions, stages 1 to 4: JR and K pass every row, JL is accepted with one listed pair; only the instrument preview holds at class C
 
-DS-318, DS-319 and DS-320, worktree wt-b, base `39b23683`. Every schematic and PCB here stays an unvalidated draft;
+DS-318, DS-319, DS-320 and DS-322, worktree wt-b, base `39b23683`. Every schematic and PCB here stays an unvalidated draft;
 #318 stays HOLD; nothing was ordered, quoted, pushed or merged. The lock `design/grid/placements.lock.json` is
 byte-equal (`297300b0…8dbe8`); no footprint moved.
 
@@ -16,7 +16,7 @@ byte-equal (`297300b0…8dbe8`); no footprint moved.
 | `ebd006a5` | stage 0 correction on the JL pair |
 | `4bbc4ba8` | DS-320 step 3: stack records, class A |
 | `9742a4df` | DS-320 step 3: cad-receipt, class A; reproducibility driver |
-| this commit | stage 3 record |
+| `7404c161`, `b065dbb9` | stage 3 record and reproducibility result |
 
 ## The not-modelled note sits in each stackup row's `material` field
 
@@ -87,7 +87,100 @@ UUIDs to name one AGND F.Cu object (the stale K sha256 pin, failing since the K 
 
 Neck-down areas NOT RUN on K (run with `NECKDOWN=0`), as on JR and JL.
 
-## Digest-binding records: class A committed, two class C held (STOP)
+## Stage 4 (DS-322): thermal, allocation, S-P35 and pins committed; the instrument preview holds at class C (STOP)
+
+| Commit | Step | Result |
+| --- | --- | --- |
+| `b560b768` | 1 | thermal screen and README on eight layers; `receipts/thermal-changes.json` |
+| `c14d2c5b` | 5, 7 | S-P35 hash and locator; `refresh_pins.py` takes an explicit pin list (`pins.json`) |
+| `1488da0d` | 4 | instrument preview regenerated, class C, restored: `receipts/preview-class-c.json` |
+| `8148e4db` | 6 | speed fix byte proof: `scripts/pcbgen/test_prepare_restore.py`, `receipts/speed-fix-proof.json` |
+| `08f72d65` | 8 | `link_net_allocation.py` refuses instead of falling back to the tracked K; test |
+| `786a6833` | 2, 3 | K candidates seeded; `link-net-allocation.json` class A |
+| `bfda57ee` | review 3 | `test_copper_identity` re-pinned to the eight-layer K |
+| `151ffe65` | review 4 | `receipts/drc-warnings-by-type.json` |
+| `82b15985` | review 1 | `reproduce.sh` compares hashes itself |
+| this commit | 9 | stage 4 record, `receipts/reproducibility.json` |
+
+### Thermal is recomputed on paper for eight layers; two 120 mm rows move to MET ON PAPER
+
+Caveat: recomputed for eight copper layers under the screen's existing assumption that every copper layer spreads
+heat. In6.Cu is a signal layer, not a sheet, and the eight-layer dielectric stack is not modelled. MET ON PAPER is
+not a measured or qualified result.
+
+The screen counts every copper layer (`layers × oz × coverage` in the spreading length), so the caveat's second
+sentence stands as written. The generator has no note field, so the caveat is recorded here and in
+`receipts/thermal-changes.json`, not in the screen. Changes (79 README lines, each pair in the receipt):
+
+- `thermal-screen.json`: JR, JL and K `layers` 6 → 8; the partition-boards pin `7005df7c…` → `3e1b0f71…`.
+- CL10A105KB8NNNC at 120 mm and SN74HC74DR at 120 mm: NOT SHOWN → MET ON PAPER (first column; the other two stay NOT SHOWN).
+- K's warm region above K's mean: 6.4–8.9 K → 5.6–7.7 K.
+- K's part sensor: U4538 → U4530.
+
+### K candidates are seeded by hash; one came from the wt-a cache as the authorised manual seed
+
+`receipts/k-candidate-seeds.json`. The run2h candidate (`c12c1616…`, hash at
+`/mnt/project-files/osc-fh12-variant/stage3/run/fixed-inputs.sha256` line 7) was copied from
+`/mnt/project-files/osc-k-replace/run2h/candidate-board/`, because osc-fh12-variant holds only the hash line. The
+run2c candidate (`91d26cc7…`) is in neither project-files folder (manifest line only); it was copied once,
+read-only, from `/home/user/wt-a/.circuit-cache/mc04-k-replace/run2c/fixed/board/k-candidate.kicad_pcb` after its
+sha256 matched the pin. No script names a wt-a path. The inputs exist in wt-a's cache; they were absent from
+wt-b, not unavailable.
+
+### Link-net allocation is class A; the pinned candidate is byte-equal
+
+Regenerated from the seeded run2c K: only hash fields change (the link-gate pin and the JR and JL board hashes),
+`receipts/link-net-allocation-class-a.patch`. `link-net-allocation-candidate.json` stays byte-equal at `8c1bee03`.
+
+### The fallback to the tracked K is fixed with a one-line guard and a test
+
+The defect was at `link_net_allocation.py` line 44, `k_path = K_FILE if (ROOT / K_FILE).exists() else K_ALT`: with
+the candidate absent, the allocation silently read the tracked K and recorded a different source. `main()` now
+starts with `if not (ROOT / K_FILE).exists(): raise SystemExit(...)`; `K_ALT` is removed.
+`scripts/stack/geometry/test_link_net_allocation.py` checks the refusal.
+
+### Instrument preview: STOP at class C, restored
+
+`extract.py` with the seeded run2h candidate changes, beyond hashes and the JR and JL layer rasters and lists,
+`extracted_utc` (2026-11-30 → 2026-12-04), `base_commit` (`8a44e899` → `c14d2c5baf`) and the order of the JL and JR
+parts and npth lists (same entries). JR's F and B rasters change from zone fills (class B). All preview files and
+the configuration's board pins were restored; `pins.json` lists those pins under `held_not_applied`.
+`project/osc-hole-field/instrument-preview/test_extract.py` fails on the old JR and JL pins; it has been stale since
+stage 2 and is outside `run-python-tests.sh` (which covers `scripts/` and `design/`).
+
+### S-P35 moved with identical cited text
+
+`joint-design.json` S-P35: sha256 `ddd50c69…` → `4a7347e6…`; locator "build(), lines 247 and 252-260" →
+"build(), lines 252 and 257-265". The cited lines at `39b23683` and in the working tree are the same text
+(`receipts/s-p35-cited-lines.json`, both sides listed, `identical_text: true`).
+
+### `refresh_pins.py` rewrites only listed pins, five in all
+
+Usage `refresh_pins.py <pin-list.json> [--check]`; no all-pins mode; every entry needs a reason; the stored value
+must equal the listed old pin or the current hash; a `cited_lines` entry must show identical text at the old commit
+and the working tree; each replaced string must be unique in the record. Pins in `pins.json`:
+`stackups.json` S-GEOM and S-PART, `joint-design.json` S-GEOM and S-PART (refreshed in stage 3, now current), and
+`joint-design.json` S-P35 (rewritten in `c14d2c5b`, hash and locator). The two preview configuration pins are held.
+
+### The speed fix is byte-identical on JR, JL and K
+
+Old-path plane outputs (per-block restore): JR `1dc55099…` and JL `94d79e3d…` in
+`receipts/osc-jack-{right,left}-planes.json` (committed `e61379ab`), K `e866406a…` in `receipts/osc-core-planes.json`
+(committed `4d546859`). The one-pass restore reproduced each byte for byte in the clean worktree
+(`receipts/speed-fix-proof.json`); `scripts/pcbgen/test_prepare_restore.py` checks one pass against the loop on
+200 random cases.
+
+### `test_copper_identity` is re-pinned to the eight-layer K
+
+`K_SHA = e866406a…`; a K regeneration must refresh it in the same commit.
+
+### DRC warnings are equal by type; the JR and JL drops are library resolution only
+
+`receipts/drc-warnings-by-type.json`. JR 886 → 687 and JL 882 → 683 are entirely `lib_footprint_issues` 199 → 0:
+the before reports ran on a git-archive copy where KiCad says the footprint library 'zudo-osc-hole-field' is not
+enabled. Every other type is equal. K 600 → 600, equal by type.
+
+## Stage 3 digest-binding records: class A committed; its class C holds are resolved in stage 4
 
 | Record | Generator | Class |
 | --- | --- | --- |
@@ -102,11 +195,11 @@ Neck-down areas NOT RUN on K (run with `NECKDOWN=0`), as on JR and JL.
 | `design/stack/power-posts/joint-design.json` S-GEOM, S-PART | `refresh_pins.py` (hand record, no generator) | A |
 | `circuit/cad-receipts/footprint-load-wire-terminal-4x4mm.receipt.json` | `regen-all.sh` (`project_boards.py`) | A |
 | `design/reports/instrument-readiness.json` K entries | `instrument_readiness.py` | A |
-| `design/stack/thermal/thermal-screen.json` | `thermal/extract_inputs.py` | B (JR, JL, K `layers` 6→8, pin), held with its README |
-| `design/stack/thermal/README.md` | `thermal/thermal_readme.py` | **C: restored, STOP** |
-| `design/stack/geometry/links/link-net-allocation.json` | `geometry/link_net_allocation.py` | **C: restored, STOP** |
-| `joint-design.json` S-P35 | none | **C: not changed, STOP** |
-| instrument-preview files, `instrument-3d.html` | `instrument-preview/rebuild.sh` | NOT RUN |
+| `design/stack/thermal/thermal-screen.json` | `thermal/extract_inputs.py` | B; committed in stage 4 (`b560b768`) |
+| `design/stack/thermal/README.md` | `thermal/thermal_readme.py` | C in stage 3; committed with the caveat in stage 4 (`b560b768`) |
+| `design/stack/geometry/links/link-net-allocation.json` | `geometry/link_net_allocation.py` | C in stage 3 (K fallback); A in stage 4 (`786a6833`) |
+| `joint-design.json` S-P35 | none | C in stage 3; hash and locator moved in stage 4 (`c14d2c5b`) |
+| instrument-preview files, `instrument-3d.html` | `instrument-preview/extract.py` | **C in stage 4: restored, STOP** |
 
 Byte diffs: `receipts/step3-class-a-stack.patch`, `receipts/step3-class-a-cad-receipt.patch` (A);
 `receipts/thermal-class-c.patch`, `receipts/link-net-allocation-class-c.patch` (C). `regen-all.sh` rewrote no
@@ -121,27 +214,28 @@ other tracked file.
 - **S-P35 (C).** `scripts/checks/partition35.py` changed in stage 1; the cited lines 247 and 252–260 are unchanged
   in content but now sit at 252 and 257–265. Refreshing the hash alone would leave a wrong locator, and the
   locator is not a hash field, so the pin is left stale.
-- **Instrument preview (NOT RUN).** `extract.py` reads `.circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb`
-  (the DS-266 K placement candidate), which is absent in wt-b; the configuration pins that file and a snapshot
-  commit. `viewer.js` stays out of scope.
+- **Instrument preview.** In stage 3 its K candidate was absent from wt-b (present in wt-a's cache, not
+  unavailable); stage 4 seeded it and ran `extract.py`, which is class C (above). `viewer.js` stays out of scope.
 
-## Stack tests return to the base apart from the two held records
+## Stack tests: 525 tests, 0 failures, 0 errors
 
 Runner: every `scripts/stack/*/` test directory (studies excluded), `unittest discover`, venv Python 3.12. Base
-`39b23683`: 524 tests, 0 failures, 0 errors. Now: 524 tests, 2 failures, both from the class C holds above:
-`test_power_posts.AttemptA2.test_repository_sources_are_current` (S-P35) and
-`test_thermal.Screen.test_inputs_and_pins_match_the_repository`. No test was weakened. (The stage 2 figure of
-"21 environment errors" came from another runner; with this one the base has none.)
+`39b23683`: 524 tests, 0 failures. Stage 3 ended at 2 failures (S-P35, thermal pins); `c14d2c5b` and `b560b768`
+resolve both. Now 525 tests (one new allocation guard test), 0 failures, 0 errors. No test was weakened;
+`test_copper_identity` was re-pinned to the new K bytes, not relaxed. `scripts/pcbgen/test_prepare_restore.py`
+passes (2 tests). `pnpm circuit:check` passes after the stage 4 changes.
 
-## Reproducibility: boards and records byte-identical; KiCad reports and renders are not
+## Reproducibility: every record and board is byte-identical at `82b15985`; only DRC reports and three renders differ
 
-`reproduce.sh` regenerated JR, JL and K in a clean worktree at `7404c161` (JR and JL from `5158b789`, K from
-`bc604c46`), then ran `regen-all.sh`, the stack chain and `instrument_readiness.py` (47 min, heavy-guard PASS).
-All three `.kicad_pcb` files and every record under `design/`, `circuit/`, `doc/` and `project/` are
-byte-identical to the commit. Not byte-identical: each board's `reports/drc.json` (the `date` field, and the
-endpoint pair KiCad names for 16 of K's, 55 of JL's and 25 of JR's unconnected items; violation lists identical
-as multisets, unconnected counts 499, 485, 358 equal) and three renders (`osc-jack-left` top and bottom,
-`osc-jack-right` top), whose pixels differ run to run. Receipt: `receipts/reproducibility.json`.
+`reproduce.sh 82b15985` (heavy-guard PASS, 47 min) regenerated JR, JL and K in a clean worktree from the same
+inputs, ran `regen-all.sh`, the full stack chain including `link_net_allocation.py` and the thermal screen and
+README, `refresh_pins.py --check` and `instrument_readiness.py`, then compared the sha256 of all 8,977 tracked files
+with `git cat-file blob 82b15985:<path>`. `receipts/reproducibility.json` lists the regenerated and committed sha256
+of 951 outputs. Every stage 4 record (thermal screen and README, link-net allocation, joint-design, stackups,
+link-gate) and all three `.kicad_pcb` files are equal; no untracked file appeared. Differing, as in stage 3: each
+board's `reports/drc.json` (`date`, and KiCad's choice of endpoint pair for some unconnected items; violations
+600/683/687 and unconnected 499/485/358 equal as multisets, parity 0) and the renders `osc-jack-left` top and
+bottom and `osc-jack-right` top. The neck-down step stops on the stale source lists, as recorded under NOT RUN.
 
 ## Earlier stages
 
@@ -152,10 +246,11 @@ its K plane step took about 3 h 45 min under the old quadratic copper restore, f
 
 ## NOT RUN
 
+- Thermal measurement or a thermal model of the eight-layer boards; the screen stays a paper screen (caveat above).
+- The dielectric stackup, via aspect ratio, fabricator review and cost; no quote requested.
 - Neck-down areas on In6.Cu and the neck-down source lists. Follow-up for the routing work: the stale entries
   JR U4347, U4348, U8318 and JL U2119, U2218.
-- The dielectric stackup, via aspect ratio, fabricator review and cost; no quote requested.
 - Any electrical check; routing of any board (including the JL pair and the `agnd-stitch` emitting stage); the FH12
   variant rebuild on eight layers.
-- The instrument preview rebuild (input absent, above); `viewer.js`.
+- The instrument preview commit (class C STOP) and its stale `test_extract.py`; `viewer.js`.
 - The merge into the first worktree: the manager's, after the result check.
