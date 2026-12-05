@@ -1,0 +1,259 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "folder": ".circuit-cache/jr-pilot7-b",
+ "start_board_sha256": "909bc917f849d8edbde58937f748598c81ea5dced81c0c646c59ed4fd94ed19a",
+ "minima": {
+  "rule": "only the minima that forbid a 0.45/0.20 mm via are lowered, on the scratch copy only",
+  "changed": [
+   {
+    "rule": "min_via_diameter",
+    "project_value_mm": 0.5,
+    "scratch_value_mm": 0.45
+   },
+   {
+    "rule": "min_through_hole_diameter",
+    "project_value_mm": 0.3,
+    "scratch_value_mm": 0.2
+   }
+  ],
+  "unchanged_min_via_annular_width_mm": 0.1,
+  "annular_ring_of_the_new_via_mm": 0.125
+ },
+ "new_default_via": "0.45/0.20 mm (ring 0.125 mm); Rails/Ground vias unchanged 0.7/0.3",
+ "run": {
+  "guard": "heavy-guard PASS, run 16,499 s (queued about 1,700 s behind wt-b)",
+  "exit": 0,
+  "HEAVY_GUARD_MAX_RUN": 36000
+ },
+ "step1_fanout": {
+  "signal_pins": 142,
+  "sited": 1,
+  "not_sited_by_reason": {
+   "via keep-out, pad or clearance": 141
+  },
+  "skipped": {
+   "not a signal pin (JR pilot 7 branch B: signal pins only)": 130,
+   "the pad already touches a track or via of its net": 83
+  },
+  "signal_pins_in_neckdown_area_without_class_width_site": 86,
+  "copper": {
+   "segments": 1,
+   "vias_0.45_0.20": 1
+  },
+  "process_sec": 33.287,
+  "cause_record_process_sec": 92.345,
+  "open_edges_after": 282
+ },
+ "step2_class9": {
+  "connections": 282,
+  "completed": 1,
+  "open_by_cause": {
+   "no channel": 281
+  },
+  "retry": {
+   "tried": 17,
+   "completed": 0
+  },
+  "neck_down_retry": {
+   "tried": 267,
+   "completed": 0,
+   "length_at_0_15_mm": 0
+  },
+  "left_by_class": {
+   "M2": {
+    "connections": 2,
+    "completed": 0
+   },
+   "distribution": {
+    "connections": 15,
+    "completed": 0
+   },
+   "link": {
+    "connections": 48,
+    "completed": 0
+   },
+   "M3": {
+    "connections": 0,
+    "completed": 0
+   }
+  },
+  "copper": {
+   "segments": 33,
+   "vias": 0
+  },
+  "process_sec": 1125.211,
+  "open_edges_after": 281
+ },
+ "step3_swap": {
+  "liftable_connections": 572,
+  "liftable_by_class": {
+   "7": 122,
+   "9": 450
+  },
+  "trials": 3699,
+  "passes": {
+   "1": {
+    "swaps_kept": 6
+   },
+   "2": {
+    "swaps_kept": 0
+   }
+  },
+  "outcomes": {
+   "edge never completed": 365,
+   "lifted connection could not be rerouted": 94,
+   "not reached": 90,
+   "safety stop": 1,
+   "swap kept": 6
+  },
+  "safety_stop": {
+   "sec": 14400,
+   "reached": true,
+   "trial": 3699,
+   "queue_position_pass_index": [
+    2,
+    184
+   ],
+   "untried": 90
+  },
+  "removed_items": 245,
+  "removed_items_net_class": {
+   "Default": 245
+  },
+  "removed_from": {
+   "prop-9-rest (pilot 6 class 9, not lifted by pilot 6b)": 166,
+   "prop-7-link (pilot 6 class 7)": 79
+  },
+  "copper": {
+   "segments_0.20": 488,
+   "segments_0.15_neckdown": 90,
+   "vias_0.45_0.20": 38
+  },
+  "process_sec": 14403.828,
+  "open_edges_before": 281,
+  "open_edges_after": 275
+ },
+ "gates_after_each_step": {
+  "b0": {
+   "rule_errors": 0,
+   "unconnected_items": 282,
+   "schematic_parity_issues": 0,
+   "per_type": {
+    "copper_sliver/warning": 1,
+    "silk_edge_clearance/warning": 5,
+    "silk_over_copper/warning": 199,
+    "silk_overlap/warning": 199,
+    "text_height/warning": 59,
+    "via_dangling/warning": 199
+   }
+  },
+  "b1": {
+   "rule_errors": 0,
+   "unconnected_items": 282,
+   "schematic_parity_issues": 0,
+   "per_type": {
+    "copper_sliver/warning": 1,
+    "silk_edge_clearance/warning": 5,
+    "silk_over_copper/warning": 199,
+    "silk_overlap/warning": 199,
+    "text_height/warning": 59,
+    "via_dangling/warning": 199
+   }
+  },
+  "b2": {
+   "rule_errors": 0,
+   "unconnected_items": 281,
+   "schematic_parity_issues": 0,
+   "per_type": {
+    "copper_sliver/warning": 1,
+    "silk_edge_clearance/warning": 5,
+    "silk_over_copper/warning": 199,
+    "silk_overlap/warning": 199,
+    "text_height/warning": 59,
+    "via_dangling/warning": 199
+   }
+  },
+  "b3": {
+   "rule_errors": 0,
+   "unconnected_items": 275,
+   "schematic_parity_issues": 0,
+   "per_type": {
+    "copper_sliver/warning": 1,
+    "silk_edge_clearance/warning": 5,
+    "silk_over_copper/warning": 199,
+    "silk_overlap/warning": 199,
+    "text_height/warning": 59,
+    "via_dangling/warning": 199
+   }
+  }
+ },
+ "kept_copper_check": {
+  "b1": {
+   "kept": true,
+   "kept_items": 8495,
+   "free_not_lifted": true,
+   "free_items": 24018
+  },
+  "b2": {
+   "kept": true,
+   "kept_items": 8495,
+   "free_not_lifted": true,
+   "free_items": 24020
+  },
+  "b3": {
+   "kept": true,
+   "kept_items": 8495,
+   "free_not_lifted": true,
+   "free_items": 23808
+  }
+ },
+ "final": {
+  "refill_drc": {
+   "rule_errors": 0,
+   "unconnected_items": 275,
+   "schematic_parity_issues": 0,
+   "per_type": {
+    "copper_sliver/warning": 1,
+    "silk_edge_clearance/warning": 5,
+    "silk_over_copper/warning": 199,
+    "silk_overlap/warning": 199,
+    "text_height/warning": 59,
+    "via_dangling/warning": 199
+   }
+  },
+  "open_edges": 275,
+  "open_nets": 221,
+  "sort": {
+   "no via site": 173,
+   "no channel": 102,
+   "other": 0
+  },
+  "causes_by_sort": {
+   "no channel": {
+    "no channel": 102
+   }
+  },
+  "unsited_pins": {
+   "pins": 146,
+   "by_class": {
+    "Default": 136,
+    "Rails": 5,
+    "Ground": 5
+   },
+   "cause": "via keep-out, pad or clearance (all)"
+  },
+  "record": "open-edges-b.json"
+ },
+ "process_sec_total": 15654.7,
+ "reproducibility": {
+  "rule": "process time over 3,600 s, so the fan-out step only",
+  "folder": ".circuit-cache/jr-pilot7-r1",
+  "guard": "PASS 231 s",
+  "prop-b1-fanout.json": "byte-identical (sha256 005de613...)",
+  "board-b1.kicad_pcb": "byte-identical (sha256 140edcb5...)",
+  "board-b0.kicad_pcb": "byte-identical (909bc917...)",
+  "rec-b1-fanout.json": "differs only in process_sec and cause_record_process_sec",
+  "dump-b1.json": "differs only in the board path field",
+  "gate": "0 errors, parity 0, 282; kept and free copper unchanged"
+ }
+}

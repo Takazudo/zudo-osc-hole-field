@@ -1,0 +1,95 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "brief": "DS-331 Revision 1 with addendum 1 (DS-333)",
+ "start_open_edges": 282,
+ "branch_a": {
+  "open_edges": 282,
+  "closed": 0,
+  "outcome": "router time-out, no session"
+ },
+ "branch_b": {
+  "open_edges": 275,
+  "closed": 7,
+  "outcome": "completed; swap pass reached its safety stop"
+ },
+ "comparison_table": {
+  "columns": [
+   "Measure",
+   "Pilot 6b final (common start)",
+   "Branch A (Freerouting)",
+   "Branch B (0.45/0.20 via)"
+  ],
+  "rows": [
+   [
+    "Open edges (start 282)",
+    "282",
+    "282",
+    "275"
+   ],
+   [
+    "Closed against 282",
+    "-",
+    "0",
+    "7 (1 class 9, 6 swap)"
+   ],
+   [
+    "Sort no via site / no channel",
+    "175 / 107",
+    "175 / 107",
+    "173 / 102"
+   ],
+   [
+    "Open nets",
+    "226",
+    "226",
+    "221"
+   ],
+   [
+    "Unsited pins (Default/Rails/Ground)",
+    "148 (138/5/5)",
+    "148 (138/5/5)",
+    "146 (136/5/5)"
+   ],
+   [
+    "New copper",
+    "-",
+    "none imported",
+    "612 segments (90 at 0.15 mm in neck-down areas), 39 vias 0.45/0.20; 245 free Default items lifted by the swap pass"
+   ],
+   [
+    "Process time",
+    "-",
+    "router 14,400.6 s (time-out)",
+    "fan-out 33 s + cause 92 s, class 9 1,125 s, swap 14,404 s (safety stop)"
+   ],
+   [
+    "DRC errors / parity",
+    "0 / 0",
+    "0 / 0 (prepared; no import)",
+    "0 / 0 after every step"
+   ],
+   [
+    "Kept copper",
+    "-",
+    "unchanged",
+    "unchanged"
+   ]
+  ]
+ },
+ "forbidden_drc_types_present": {
+  "A": [],
+  "B": []
+ },
+ "NOT_RUN": [
+  "whether a 0.45/0.20 mm via is acceptable at 2 oz (ring, plating, current, fabricator review)",
+  "any electrical check",
+  "placement relief; level 2 not replayed",
+  "hand finishing; via in the pad",
+  "the stackup itself and cost (no quote)",
+  "finish_routes.py; the neck-down source lists; the In6 neck-down areas",
+  "JL, K, P and EL routing",
+  "routing by Freerouting under the neck-down term (the router works at 0.20/0.20 mm inside the areas)",
+  "branch A import, post-import native DRC and neck-down copper count (no session)",
+  "branch A attempt 2 and replay (no session)"
+ ]
+}

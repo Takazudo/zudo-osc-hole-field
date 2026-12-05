@@ -1,0 +1,195 @@
+{
+ "status": "RUN under DS-333: attempt 1 ended in a router time-out with no session; no attempt 2 (its condition, a normal end with a session and fewer open edges, was not met); nothing imported; 282 open edges",
+ "brief_stops": [
+  "the DSN carries a keep-out outside the expected set",
+  "a term of this brief cannot be applied without changing its meaning: the neck-down removal term"
+ ],
+ "dsn_areas_kept": {
+  "copy": ".circuit-cache/jr-pilot7-a0-dsn",
+  "record": "branch-a/dsn-check-areas-kept.json",
+  "structure_keepouts": 290,
+  "matched": 114,
+  "matched_by_group": {
+   "board-definition": 67,
+   "no-signal wire keep-out": 3,
+   "output-protection": 44
+  },
+  "plane_wire_keepouts": {
+   "In1.Cu": 1,
+   "In4.Cu": 1,
+   "In5.Cu": 1
+  },
+  "unmatched": 176,
+  "unmatched_cause": "the 44 neck-down rule areas (allow everything) exported as full keep-outs on F.Cu, B.Cu, In2.Cu and In3.Cu",
+  "wiring": {
+   "dsn_wire_segments": 29285,
+   "board_segments": 29285,
+   "dsn_vias": 3228,
+   "all_type_fix": true
+  },
+  "layers": 8
+ },
+ "dsn_areas_removed": {
+  "copy": ".circuit-cache/jr-pilot7-a0-nd",
+  "record": "branch-a/dsn-check-areas-removed.json",
+  "areas_removed": 44,
+  "structure_keepouts": 114,
+  "unmatched": 0,
+  "plane_wire_keepouts_present": true,
+  "prepared_drc": {
+   "record": "branch-a/prepared-drc-areas-removed.json",
+   "rule_errors": 5,
+   "schematic_parity_issues": 0,
+   "unconnected_items": 282,
+   "errors": [
+    {
+     "type": "clearance",
+     "rule": "Default 0.2000 mm",
+     "actual_mm": 0.1902,
+     "pad": "D1508 pad 1"
+    },
+    {
+     "type": "clearance",
+     "rule": "Default 0.2000 mm",
+     "actual_mm": 0.1902,
+     "pad": "D1207 pad 1"
+    },
+    {
+     "type": "clearance",
+     "rule": "Default 0.2000 mm",
+     "actual_mm": 0.1902,
+     "pad": "D1103 pad 2"
+    },
+    {
+     "type": "clearance",
+     "rule": "Default 0.2000 mm",
+     "actual_mm": 0.1902,
+     "pad": "D1104 pad 1"
+    },
+    {
+     "type": "clearance",
+     "rule": "Default 0.2000 mm",
+     "actual_mm": 0.1902,
+     "pad": "D1105 pad 1"
+    }
+   ],
+   "copper": "five 0.15 mm F.Cu stubs from pilot 6 class 6 (prop-6-fanout.json), kept copper; legal only under the neck-down custom rules",
+   "route_py_effect": "prepared DRC with rule errors -> router_skipped, PIPELINE FAILED; the router would not run"
+  }
+ },
+ "earlier_pilots": "the earlier pilots removed the areas with no kept copper inside them; here kept class 6 stubs rely on the areas",
+ "attempts_run": 1,
+ "router_runs": 1,
+ "nproc": 4,
+ "threads": 2,
+ "heap_mb": 4096,
+ "ds333": {
+  "mechanism": "a_route.py imports scripts/pcbgen/route.py unchanged (sha256 57d51889...) and wraps only its module-level run() helper so a_dsnfilter.py runs right after route_kicad.py prepare exports routing-work/input.dsn; no copy of route.py, so there is no diff; router image, flags, heap, threads, limits, prepared DRC, import and post DRC are route.py's own",
+  "route_py_sha256": "57d518895423bfad0b42969f7114ea0f40b4d237acf22cf7895436ecdad69d57",
+  "filter_dry_check": {
+   "dsn": ".circuit-cache/jr-pilot7-a0-dsn/routing-work/input.dsn (copy in the session scratchpad)",
+   "neckdown_areas": 44,
+   "structure_entries": 290,
+   "removed": 176,
+   "kept": 114,
+   "stop": false,
+   "filtered_dsn_check": {
+    "structure_keepouts": 114,
+    "unmatched": 0,
+    "plane_layer_wire_keepouts": {
+     "In1.Cu": 1,
+     "In4.Cu": 1,
+     "In5.Cu": 1
+    },
+    "wiring_present": true
+   },
+   "diff": "352 lines removed (176 two-line entries), nothing added; placement onward byte-identical"
+  }
+ },
+ "attempt_1": {
+  "folder": ".circuit-cache/jr-pilot7-a1",
+  "command": "a_route.py (route.py unchanged) under scripts/pcbgen/with_route_guard.sh, HEAVY_GUARD_MAX_RUN 18000",
+  "flags": [
+   "--no-fanout",
+   "--max-passes",
+   "3",
+   "--threads",
+   "2",
+   "--heap-mb",
+   "4096",
+   "--timeout-sec",
+   "14400"
+  ],
+  "nproc": 4,
+  "board_in_sha256": "909bc917f849d8edbde58937f748598c81ea5dced81c0c646c59ed4fd94ed19a",
+  "dsn_filter": {
+   "structure_entries": 290,
+   "removed": 176,
+   "kept": 114,
+   "stop": false,
+   "unfiltered_dsn_sha256": "ec338b44bb6037a37ed6b5d66ea2bd4276f8cfa8a1c7f1167ac0b98f4512a3e7",
+   "filtered_dsn_sha256": "c9c58b5b79ad0d0095942b6541c6fd51c5254388c57e990168fbe5cb8f430c40",
+   "removed_entries_list": "branch-a/a1/dsn-filter.json",
+   "filtered_dsn_check": {
+    "structure_keepouts": 114,
+    "unmatched": 0,
+    "plane_layer_wire_keepouts": {
+     "In1.Cu": 1,
+     "In4.Cu": 1,
+     "In5.Cu": 1
+    },
+    "wiring_present": true,
+    "layers": 8
+   },
+   "unfiltered_dsn_check": {
+    "structure_keepouts": 290,
+    "unmatched": 176
+   }
+  },
+  "prepared_drc_with_areas": {
+   "rule_errors": 0,
+   "schematic_parity_issues": 0,
+   "unconnected_items": 282
+  },
+  "router": {
+   "exit": "time-out (route.py exit 3, TIMEOUT DRAFT)",
+   "router_runtime_sec": 14400.61,
+   "wall_sec": 14519,
+   "queue_wait_sec": 0,
+   "sampled_peak_memory_mb": 1958.91,
+   "session": false,
+   "routing_passes_completed": 0,
+   "router_reported_unrouted_items_at_start": 1427,
+   "log_note": "Freerouting v2.4.1; In1/In4/In5 auto-configured as power planes; one auto-routing stage started at 14:38:41 and no pass line was written before the 14,400 s limit; 8 WARN lines BasicBoard.normalizeTraces reached 2000 iterations (nets XAFB594C53DCECA3A3AD4, X88D1A44E36A22B77BEFF, X3357038F649D93F17C02, X265FED80190F5E11B071, X8B82B2EF48894A1D4808, XC960027B02DECF254F85, XB66E196D7399A865DFDB, X058BE71DAF00A5A01CA2)",
+   "outside_requests_blocked": "analytics calls to api.freerouting.app failed on DNS (--network none); hostname lookup errors at start"
+  },
+  "router_log_lines_on_existing_wires_breaking_its_clearance": [],
+  "router_log_lines_on_existing_wires_note": "none: the log (branch-a/a1/freerouting.log, 9,750 bytes) holds no line about existing or fixed wires, clearance or violations; the three lines matching the search terms are the start-up hostname errors",
+  "import": "NOT RUN (no session)",
+  "post_import_native_drc": "NOT RUN (no session); route.py native ratsnest on the board: 282 edges, 226 nets",
+  "kept_copper_check": {
+   "board": "the prepared board after the time-out",
+   "kept_items": 8495,
+   "missing": 0,
+   "changed": 0,
+   "free_items": 24018,
+   "free_missing": 0,
+   "free_changed": 0,
+   "tracks": 29285,
+   "vias": 3228
+  },
+  "new_router_copper_in_neckdown_areas": "0 (nothing imported); a_neckcopper.py not run on a board without new copper",
+  "replay": "NOT RUN: no kept session"
+ },
+ "attempt_2": "not run: attempt 1 did not end normally with a session",
+ "final": {
+  "open_edges": 282,
+  "open_nets": 226,
+  "sort": {
+   "no via site": 175,
+   "no channel": 107,
+   "other": 0
+  },
+  "record": "open-edges-a.json (the common start sort)"
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "brief": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-jr-pilot7-finisher-brief-20261205.md Revision 1 (DS-331)",
+ "start_commit": "f8343a65a71b5b9409bdbdb9c474c232d0fe3a6e",
+ "stated_head": "1cb3d9a4",
+ "head_note": "HEAD f8343a65 is 1cb3d9a4 plus one manager commit touching only scripts/stack/studies/jr_block_relief/README.md",
+ "regen_all": "rc 0, no tracked regeneration",
+ "circuit_check_before": "PASS",
+ "lock_sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+ "start": {
+  "folder": ".circuit-cache/jr-pilot7-start/ (never written)",
+  "board_source": "/mnt/project-files/osc-fh12-variant/jr-pilot6b/swap/stage2/board-after-swap.kicad_pcb",
+  "board_sha256": "1f45802b (matches the jr-pilot6b durable SHA256SUMS line)",
+  "files_hashed": 48,
+  "note": "project, sheet and rule files are not in pilot 6b's durable copy; they came from the local pilot 6b start and were checked against the mount's logs/start.sha256"
+ },
+ "reidentification": {
+  "rule": "DS-328",
+  "record": "reidentify.json",
+  "lines_changed": 2,
+  "zones": {
+   "-12V_plane:In4.Cu": [
+    "bd74cd88-aac2-53fa-8cca-2e327b4c2737",
+    "066cb0ce-776b-5d11-a42d-8b810a0c21a1"
+   ],
+   "+12V_plane:In5.Cu": [
+    "b7143357-21bc-5a08-912f-0d11c12aac4c",
+    "6c9a7c09-482f-581b-8736-d24bbc96e897"
+   ]
+  },
+  "common_board_sha256": "909bc917f849d8edbde58937f748598c81ea5dced81c0c646c59ed4fd94ed19a"
+ },
+ "common_start_refill_drc": {
+  "rule_errors": 0,
+  "schematic_parity_issues": 0,
+  "unconnected_items": 282,
+  "rule_warnings": 662,
+  "per_type": {
+   "copper_sliver/warning": 1,
+   "silk_edge_clearance/warning": 5,
+   "silk_over_copper/warning": 199,
+   "silk_overlap/warning": 199,
+   "text_height/warning": 59,
+   "via_dangling/warning": 199
+  },
+  "per_type_equal_to_pilot6b": true
+ },
+ "open_edges": {
+  "count": 282,
+  "open_nets": 226,
+  "sort": {
+   "no via site": 175,
+   "no channel": 107,
+   "other": 0
+  },
+  "equal_edge_for_edge_to_pilot6b": true,
+  "record": "open-edges-common.json"
+ },
+ "via_limits": {
+  "project_minima": {
+   "min_via_diameter": 0.5,
+   "min_through_hole_diameter": 0.3,
+   "min_via_annular_width": 0.1,
+   "min_hole_clearance": 0.25,
+   "min_hole_to_hole": 0.25,
+   "min_microvia_diameter": 0.2,
+   "min_microvia_drill": 0.1
+  },
+  "net_classes": {
+   "Default": {
+    "via": "0.6/0.3",
+    "track": 0.2,
+    "clearance": 0.2
+   },
+   "Rails": {
+    "via": "0.7/0.3",
+    "track": 0.4,
+    "clearance": 0.25
+   },
+   "Ground": {
+    "via": "0.7/0.3",
+    "track": 0.5,
+    "clearance": 0.25
+   }
+  },
+  "branch_b_new_default_via": "0.45/0.20 (ring 0.125 mm)",
+  "minima_forbidding_it": {
+   "min_via_diameter": "0.5 -> 0.45",
+   "min_through_hole_diameter": "0.3 -> 0.2"
+  },
+  "minima_not_changed": [
+   "min_via_annular_width 0.1 (0.125 ring satisfies it)",
+   "min_hole_clearance",
+   "min_hole_to_hole"
+  ]
+ },
+ "copper_classes": {
+  "record": "classes.json",
+  "board_items": 32513,
+  "kept": 13981,
+  "free": 18532,
+  "every_item_classed_once": true,
+  "kept_rule": "classes 1-6 and 8, plus the Rails/Ground copper of classes 7, 9 and the swap pass",
+  "free_rule": "Default-class copper of classes 7 and 9 not lifted by the swap pass, and of the swap pass"
+ },
+ "nproc": 4,
+ "router_threads": 2,
+ "router_image": "digest-pinned in router.env (sha256:67794b10...), present locally, run with --network none"
+}
