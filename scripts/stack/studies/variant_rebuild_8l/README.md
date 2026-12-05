@@ -103,8 +103,11 @@ a repeated or unknown footprint refuses with "owned-plane regeneration changed f
   output of the `a7649204` step byte for byte (JR `8c28906c…`, JL `06818276…`, K `70b7fe48…`).
 - **Host test.** `scripts/pcbgen/test_sexpr_canonical.py` (5 tests) covers child order, atom order and values, added
   or removed children, quoted parentheses and malformed input.
-- **Runner.** CI's documentation job (`.github/workflows/check.yml`), which already runs the oracle `.sh` tests
-  (`test_placer.sh`, `test_fixture.sh`, `test_route.sh --dense`), now runs `test_prepare_zones_only.sh` too.
+- **Runner.** CI's "Python and native checks" job (`python-checks` in `.github/workflows/check.yml`), which already
+  runs the oracle `.sh` tests (`test_placer.sh`, `test_fixture.sh`, `test_route.sh --dense`), now runs
+  `test_prepare_zones_only.sh` too, as its own step with `timeout-minutes: 10` and no `continue-on-error`. Its first
+  GitHub run is still pending: the job currently fails earlier, at "Run Python unit tests" (baseline failures), so the
+  step is skipped there.
 
 `compare_text.py` (review note 2) now puts only added lines in the save-normalisation class; a removed
 `(thickness 0.15)` line is "other". Re-run on the v8 and v8r2 copies against their references: JR 98, JL 140, K 490,

@@ -138,6 +138,7 @@ jobs:
         run: bash scripts/pcbgen/test_fixture.sh
 
       - name: Check that the plane step writes only its zones and refuses a footprint change
+        timeout-minutes: 10
         run: bash scripts/pcbgen/test_prepare_zones_only.sh
 
       - name: Run native monitor/permit candidate checks
