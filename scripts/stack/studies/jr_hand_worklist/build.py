@@ -204,6 +204,7 @@ def main(out_dir):
                      'link_net': e['net'] in link, 'branch_b': bstat,
                      '_b_kind': ob['edges'][status[i]]['sort'] if i in status else None,
                      '_b_region': ob['edges'][status[i]]['region'] if i in status else None,
+                     '_b_edge': ob['edges'][status[i]] if i in status else None,
                      '_main_causes': [((rec6.get(p, {}).get('cause') or {}).get('main_cause') or {}).get('kind') for p in un],
                      '_unsited_full': [(p, ((rec6.get(p, {}).get('cause') or {}).get('main_cause') or {})) for p in un]})
     rows.sort(key=lambda r: (r['net'], r['end_a'], r['end_b']))
@@ -221,9 +222,32 @@ def main(out_dir):
     (out / 'worklist.csv').write_text(buf.getvalue())
     (out / 'inputs.json').write_text(json.dumps({k: {'path': INPUTS[k], 'sha256': hashes[k]} for k in INPUTS}, indent=1) + '\n')
     tables = build_tables(rows, ob)
+    tables['first_batch'] = first_batch(rows)
     (out / 'tables.json').write_text(json.dumps(tables, indent=1) + '\n')
     (out / 'README.md').write_text(readme(rows, tables, hashes, rec_closures))
     print(json.dumps({'rows': len(pub), 'closed_in_b': len(closed), 'still_open': len(pub) - len(closed)}))
+
+
+BATCH_RULE = ('About 10 edges for a first interactive-router trial: Default class, not a link net, still open in branch B, both ends in one '
+              'region, no end on a panel part (J*, or a D1xxx panel LED); the 6 shortest in M4B and the 4 shortest in M4A, the two densest instances. '
+              'End coordinates in mm (KiCad board frame) from branch B\'s open-edge record; no footprint moved between 6b and branch B.')
+
+
+def first_batch(rows):
+    def panel(lbl):
+        ref = lbl.split('.')[0]
+        return ref.startswith('J') or re.fullmatch(r'D1\d{3}', ref) is not None
+    out = []
+    for inst, n in (('M4B', 6), ('M4A', 4)):
+        c = [r for r in rows if r['instance'] == inst and r['net_class'] == 'Default' and not r['link_net'] and r['branch_b'] == 'still open'
+             and not r['crosses_regions'] and not panel(r['end_a']) and not panel(r['end_b']) and r['_b_edge'] is not None]
+        for r in sorted(c, key=lambda r: (r['distance_mm'], r['net'], r['end_a']))[:n]:
+            e = r['_b_edge']
+            ea, eb = (e['a'], e['b']) if end_label(e['a']) == r['end_a'] else (e['b'], e['a'])
+            out.append({'instance': inst, 'net': r['net'], 'end_a': r['end_a'], 'face_a': r['face_a'], 'xy_a_mm': ea['xy'],
+                        'end_b': r['end_b'], 'face_b': r['face_b'], 'xy_b_mm': eb['xy'], 'distance_mm': r['distance_mm'], 'kind': r['kind'],
+                        'neckdown_a': r['neckdown_a'], 'neckdown_b': r['neckdown_b']})
+    return {'rule': BATCH_RULE, 'edges': out}
 
 
 def kinds(rs, col='kind'):
@@ -384,6 +408,13 @@ def readme(rows, t, hashes, rec):
     L += ['', f"## {len(t['rails_ground_edges'])} Rails and Ground edges and {len(t['link_net_edges'])} link-net edges need care beyond one circuit", '',
           'Rails and Ground:', ''] + [f'- {x}' for x in t['rails_ground_edges']] + ['', 'Link nets (FH12 link contacts):', ''] + \
          [f'- {x}' for x in t['link_net_edges']] + ['']
+    fb = t['first_batch']
+    L += [f"## Suggested first batch: {len(fb['edges'])} short Default edges in M4B and M4A", '', fb['rule'], '',
+          '| # | Instance | Net | End A | Face | A x, y (mm) | End B | Face | B x, y (mm) | Distance (mm) | Kind |', '|---|---|---|---|---|---|---|---|---|---|---|'] + \
+         [f"| {n} | {e['instance']} | {e['net']} | {e['end_a']} | {e['face_a']} | {e['xy_a_mm'][0]:.3f}, {e['xy_a_mm'][1]:.3f} | {e['end_b']} | {e['face_b']} | "
+          f"{e['xy_b_mm'][0]:.3f}, {e['xy_b_mm'][1]:.3f} | {e['distance_mm']:.2f} | {e['kind']} |" for n, e in enumerate(fb['edges'], 1)] + \
+         ['', 'Ends on different faces need a via; every edge here was left open because the router found no via site or channel, so a hand '
+          'route may need a via placed off the pad row. A suggestion only; nothing here was routed or checked.', '']
     L += ['## Branch B closures (small via only)', ''] + [f"- {c['step']} {c['index']}: net {c['net']}, ends {c['ends']}" for c in rec] + ['']
     cv = t['coverage']
     L += ['## Acceptance', '', '| Row | Result |', '|---|---|',

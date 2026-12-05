@@ -249,6 +249,25 @@ Link nets (FH12 link contacts):
 - XFBFE7BE3D8ED3A77CE22: U4647.3 - track end at (299.350, 190.950) (no channel, E6, 144.3035 mm)
 - XFD6D3BC4F6CA8CDDDA78: J701601.23 - U4247.3 (no via site, E2, 54.9919 mm)
 
+## Suggested first batch: 10 short Default edges in M4B and M4A
+
+About 10 edges for a first interactive-router trial: Default class, not a link net, still open in branch B, both ends in one region, no end on a panel part (J*, or a D1xxx panel LED); the 6 shortest in M4B and the 4 shortest in M4A, the two densest instances. End coordinates in mm (KiCad board frame) from branch B's open-edge record; no footprint moved between 6b and branch B.
+
+| # | Instance | Net | End A | Face | A x, y (mm) | End B | Face | B x, y (mm) | Distance (mm) | Kind |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | M4B | X134E4973705132A84C3F | D8409.3 | F.Cu | 327.900, 148.188 | U8414.5 | B.Cu | 325.975, 149.270 | 2.21 | no via site |
+| 2 | M4B | X1797BCAB44E8DAA4DE00 | U8402.15 | F.Cu | 324.680, 127.545 | R8405.1 | F.Cu | 324.250, 123.675 | 3.89 | no via site |
+| 3 | M4B | X80903D5031278C4090D3 | U8418.7 | B.Cu | 311.975, 120.810 | D8429.1 | B.Cu | 317.200, 120.600 | 5.23 | no via site |
+| 4 | M4B | XB1BBEEA77EE7384F92A0 | U8404.15 | F.Cu | 311.680, 85.445 | R8425.1 | B.Cu | 322.625, 78.125 | 13.17 | no via site |
+| 5 | M4B | X9FB7DB33D0774EE87032 | U8415.2 | F.Cu | 310.100, 113.355 | U8416.3 | F.Cu | 308.830, 126.755 | 13.46 | no via site |
+| 6 | M4B | XBBD59402DD97868CDFB7 | D8435.2 | F.Cu | 313.025, 91.675 | D8437.1 | F.Cu | 326.725, 94.075 | 13.91 | no via site |
+| 7 | M4A | XCFB92733AF975AE666F0 | R8307.1 | F.Cu | 290.750, 122.500 | track end at (293.495, 124.500) | F.Cu | 293.495, 124.500 | 3.40 | no via site |
+| 8 | M4A | XE77F5723F212D8B61446 | R8336.2 | F.Cu | 295.750, 78.875 | U8305.15 | F.Cu | 294.680, 85.445 | 6.66 | no via site |
+| 9 | M4A | X6EA77A73C015875EACFB | D8308.3 | F.Cu | 295.387, 136.875 | U8314.3 | B.Cu | 295.363, 146.350 | 9.47 | no via site |
+| 10 | M4A | XB3B331A64107EAE5B0EA | R8350.1 | F.Cu | 295.475, 76.750 | U8306.15 | B.Cu | 309.925, 78.150 | 14.52 | no via site |
+
+Ends on different faces need a via; every edge here was left open because the router found no via site or channel, so a hand route may need a via placed off the pad row. A suggestion only; nothing here was routed or checked.
+
 ## Branch B closures (small via only)
 
 - class 9 164: net X0257BF44A829B219FC24, ends [['D8319.2', 'D8321.1'], ['U8317.14']]
