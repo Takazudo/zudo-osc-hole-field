@@ -17,6 +17,11 @@ WIND_AUDIT_STEP = (
 UNIT_STEP = '      - name: Run Python unit tests\n'
 UNIT_COMMAND = '        run: bash scripts/checks/run-python-tests.sh\n'
 CURRENT_COMMAND = '        run: bash scripts/checks/run-python-tests.sh current\n'
+ZONES_ONLY_STEP = (
+    '      - name: Check that the plane step writes only its zones and refuses a footprint change\n'
+    '        timeout-minutes: 10\n'
+    '        run: bash scripts/pcbgen/test_prepare_zones_only.sh\n\n')
+MONITOR_STEP = '      - name: Run native monitor/permit candidate checks\n'
 REPLAY_STEP = (
     '      - name: Replay superseded studies at their pinned commits\n'
     '        run: bash scripts/checks/run-python-tests.sh frozen\n\n')
@@ -82,6 +87,10 @@ class JobSplitTests(unittest.TestCase):
         self.assertEqual(self.checks.count(UNIT_COMMAND), 1)
         self.assertEqual(self.checks.index(UNIT_COMMAND), len(UNIT_STEP))
         current_checks = self.checks.replace(UNIT_COMMAND, CURRENT_COMMAND, 1)
+        # One reviewed addition after the split: the plane-step zones-only
+        # regression (DS-326, DS-328). Any other change to the job still fails.
+        self.assertEqual(current_checks.count(MONITOR_STEP), 1)
+        current_checks = current_checks.replace(MONITOR_STEP, ZONES_ONLY_STEP + MONITOR_STEP, 1)
         for key, name, body in (
             ('python-checks', 'Python and native checks', current_checks),
             ('frozen-replay', 'Superseded study replay', REPLAY_STEP),
