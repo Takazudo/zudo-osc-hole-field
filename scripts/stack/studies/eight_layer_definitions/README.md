@@ -32,7 +32,7 @@ retained"` on every stackup row; `definition.py` was not edited.
 | Layer table | F, In1–In6, B; no −12V fill on In3 |
 | Planes | one area each: AGND In1 16074.01 mm², −12V In4 15782.413 mm², +12V In5 15798.807 mm² |
 | Rails | open edges AGND 8→8, +12V 17→17, −12V 16→16; all 431 rail vias inside their plane |
-| DRC | errors 0→0, parity 0→0, unconnected 358→358, warnings 886→687 |
+| DRC | errors 0→0, parity 0→0, unconnected 358→358, warnings 886→687 (199 of the 886 are `lib_footprint_issues` from the git-archive basis of the before run, where the project footprint library is not enabled; every other type is equal, `receipts/drc-warnings-by-type.json`) |
 
 ## JL is accepted: rails not higher apart from one listed pair, no pad affected
 
@@ -117,15 +117,18 @@ sentence stands as written. The generator has no note field, so the caveat is re
 - K's warm region above K's mean: 6.4–8.9 K → 5.6–7.7 K.
 - K's part sensor: U4538 → U4530.
 
-### K candidates are seeded by hash; one came from the wt-a cache as the authorised manual seed
+### K candidates are seeded by hash; both now have a durable copy under /mnt/project-files
 
 `receipts/k-candidate-seeds.json`. The run2h candidate (`c12c1616…`, hash at
 `/mnt/project-files/osc-fh12-variant/stage3/run/fixed-inputs.sha256` line 7) was copied from
 `/mnt/project-files/osc-k-replace/run2h/candidate-board/`, because osc-fh12-variant holds only the hash line. The
-run2c candidate (`91d26cc7…`) is in neither project-files folder (manifest line only); it was copied once,
-read-only, from `/home/user/wt-a/.circuit-cache/mc04-k-replace/run2c/fixed/board/k-candidate.kicad_pcb` after its
-sha256 matched the pin. No script names a wt-a path. The inputs exist in wt-a's cache; they were absent from
-wt-b, not unavailable.
+run2c candidate (`91d26cc7…`) was in neither project-files folder (manifest line only). Its wt-b seed was a
+manager-authorised one-time manual seed (manager instruction 2026-12-04): a read-only copy of
+`/home/user/wt-a/.circuit-cache/mc04-k-replace/run2c/fixed/board/k-candidate.kicad_pcb`, made after its sha256
+matched the pin. That seed is superseded by a durable copy, written on 2026-12-05 to
+`/mnt/project-files/osc-k-replace/run2c/candidate-board/k-candidate.kicad_pcb` (28,129,024 bytes, as in the run2c
+manifest) with `k-candidate.sha256` beside it and re-read with `sha256sum -c` after the write, so a fresh
+environment can seed both candidates from project-files. No script names a wt-a path.
 
 ### Link-net allocation is class A; the pinned candidate is byte-equal
 
@@ -143,7 +146,9 @@ starts with `if not (ROOT / K_FILE).exists(): raise SystemExit(...)`; `K_ALT` is
 
 `extract.py` with the seeded run2h candidate changes, beyond hashes and the JR and JL layer rasters and lists,
 `extracted_utc` (2026-11-30 → 2026-12-04), `base_commit` (`8a44e899` → `c14d2c5baf`) and the order of the JL and JR
-parts and npth lists (same entries). JR's F and B rasters change from zone fills (class B). All preview files and
+parts and npth lists (same entries). The JL order follows its board file, which lists footprints in another order
+on eight layers; the JR reorder is unconfirmed, because JR's footprint order is unchanged, and is left to the 3D
+preview rebuild. JR's F and B rasters change from zone fills (class B). All preview files and
 the configuration's board pins were restored; `pins.json` lists those pins under `held_not_applied`.
 `project/osc-hole-field/instrument-preview/test_extract.py` fails on the old JR and JL pins; it has been stale since
 stage 2 and is outside `run-python-tests.sh` (which covers `scripts/` and `design/`).
@@ -156,7 +161,8 @@ stage 2 and is outside `run-python-tests.sh` (which covers `scripts/` and `desig
 
 ### `refresh_pins.py` rewrites only listed pins, five in all
 
-Usage `refresh_pins.py <pin-list.json> [--check]`; no all-pins mode; every entry needs a reason; the stored value
+Usage `refresh_pins.py <pin-list.json> [--check]`; no all-pins mode; every entry needs a reason that names the source change (not a placeholder, at least 40
+characters, naming the source file or a commit; `test_refresh_pins.py`); the stored value
 must equal the listed old pin or the current hash; a `cited_lines` entry must show identical text at the old commit
 and the working tree; each replaced string must be unique in the record. Pins in `pins.json`:
 `stackups.json` S-GEOM and S-PART, `joint-design.json` S-GEOM and S-PART (refreshed in stage 3, now current), and
@@ -237,6 +243,13 @@ board's `reports/drc.json` (`date`, and KiCad's choice of endpoint pair for some
 600/683/687 and unconnected 499/485/358 equal as multisets, parity 0) and the renders `osc-jack-left` top and
 bottom and `osc-jack-right` top. The neck-down step stops on the stale source lists, as recorded under NOT RUN.
 
+That receipt was made with the earlier line `$P $s >/dev/null 2>&1 || true`, which discarded each stack
+generator's exit code and stderr, so its log cannot show whether a generator crashed. `reproduce.sh` now records
+each generator's exit code and traceback flag in `generator_exit_codes` and fails on any non-zero exit or traceback,
+except `geometry/check.py`'s designed exit 1 after it writes a report listing errors (112 at the base and now). Run
+again in wt-b on 2026-12-05 with the same inputs, the eleven generators exited 0, apart from that check exit 1. The
+47-minute reproduction was not repeated.
+
 ## Earlier stages
 
 Stage 2 restart record: runs 1 and 2 killed by heavy-guard max-run; run 3 stopped on the KiCad 10 SWIG defect
@@ -256,7 +269,9 @@ DS-324 rules that these stay stale and uncommitted until the 3D preview rebuild 
 
 Receipt: `receipts/preview-class-c.json`. Observed differences beyond hashes and JR/JL layer data: `extracted_utc`
 (2026-11-30 → 2026-12-04), `base_commit` (`8a44e899` → `c14d2c5baf`), and the order of the JL and JR parts and npth
-lists (same entries). The cause of the order change is unexplained; the preview rebuild settles it.
+lists (same entries). JL's reorder follows its eight-layer board file, whose footprint order changed; JR's footprint
+order is unchanged, so its reorder is unconfirmed and left to the preview rebuild, which first shows whether JR
+reordered at all and, if so, which input caused it.
 `build.py --check` reports `view-data.json` stale for six inputs; only `rebuild.sh` runs it.
 
 The site build does not read these files and would not fail on them (checked by inspection, not run): `pnpm build`

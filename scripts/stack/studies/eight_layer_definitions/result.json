@@ -166,7 +166,8 @@
    "3 x reports/drc.json (date; endpoint choice of some unconnected items; violations and unconnected equal as multisets)",
    "osc-jack-left top/bottom and osc-jack-right top renders"
   ],
-  "receipt": "receipts/reproducibility.json"
+  "receipt": "receipts/reproducibility.json",
+  "generator_exit_codes": "not recorded in the 82b15985 receipt (old line discarded exit codes); reproduce.sh now records them and fails on a crash; a 2026-12-05 rerun of the chain in wt-b exited 0 apart from check.py designed exit 1"
  },
  "not_run": [
   "thermal measurement or model",
@@ -188,7 +189,7 @@
    ],
    "receipt": "receipts/thermal-changes.json"
   },
-  "k_seeds": "receipts/k-candidate-seeds.json (run2h from /mnt/project-files/osc-k-replace by hash; run2c manual one-time seed from wt-a cache after sha256 match)",
+  "k_seeds": "receipts/k-candidate-seeds.json: run2h from /mnt/project-files/osc-k-replace by hash; run2c was a manager-authorised one-time manual seed from the wt-a cache (2026-12-04, after hash match), superseded by the durable copy /mnt/project-files/osc-k-replace/run2c/candidate-board/k-candidate.kicad_pcb with k-candidate.sha256",
   "link_net_allocation": {
    "class": "A",
    "candidate_8c1bee03_byte_equal": true,
@@ -200,7 +201,7 @@
    "extra_changes": [
     "extracted_utc",
     "base_commit",
-    "order of JL/JR parts and npth lists"
+    "order of JL/JR parts and npth lists: JL follows its board file order; JR unconfirmed, left to the preview rebuild"
    ],
    "restored": true,
    "test_extract": "stale since stage 2 on old JR/JL pins; outside run-python-tests.sh"
@@ -241,7 +242,8 @@
    ],
    "held": [
     "instrument-preview configuration JL and JR board pins"
-   ]
+   ],
+   "reason_rule": "non-empty, not a placeholder, at least 40 characters, naming the source file or a commit; test_refresh_pins.py"
   },
   "fallback": {
    "was": "link_net_allocation.py line 44 fell back to the tracked K",
@@ -262,7 +264,8 @@
     600
    ],
    "explanation": "JR/JL drop is lib_footprint_issues 199->0 (library not enabled in the git-archive before run); all other types equal",
-   "receipt": "receipts/drc-warnings-by-type.json"
+   "receipt": "receipts/drc-warnings-by-type.json",
+   "note": "JR 886 and JL 882 include 199 environment lib_footprint_issues each; also noted in README and the acceptance receipts"
   }
  },
  "stale_until_preview_rebuild": {
@@ -277,7 +280,7 @@
   "observed_differences": [
    "extracted_utc 2026-11-30 -> 2026-12-04",
    "base_commit 8a44e899 -> c14d2c5baf",
-   "order of JL/JR parts and npth lists (same entries); cause unexplained, settled in the preview rebuild"
+   "order of JL/JR parts and npth lists (same entries): JL follows its eight-layer board footprint order; JR reorder unconfirmed, left to the preview rebuild"
   ],
   "test_extract": "pins old JR/JL hashes since stage 2; outside the stack runner and run-python-tests.sh",
   "site_build": "does not read the preview data and would not fail (inspection, not run): pnpm build and check:site serve the committed instrument-3d.html (6.7 MB < 25 MiB); no build, check:site or CI step runs extract.py, build.py --check or test_extract.py"
