@@ -192,3 +192,63 @@ Applies to the DS-329 brief with addendum 1. Everything not named here stands.
 ### Order
 
 The heavy slot is shared. JR pilot 7 in the first worktree has priority; this check queues through the guard.
+
+## Addendum 3 (DS-334, 2026-12-05): zero-tolerance filter, rebased JR regression, change classes
+
+Worktree wt-b, on top of `db96f214`. Every board stays an unvalidated draft; nothing is adopted; #318 stays HOLD.
+All other terms of Revision 1 and addenda 1 and 2 stand unless changed here.
+
+### 1. Exact filter
+
+- The class 1 exact pad-shape filter is kept as implemented, with no tolerance and no margin change.
+- Do not add a tolerance, a switch or a per-board exception.
+
+### 2. JR regression, rebased for this check only
+
+- The hash condition of addendum 2 ("JR boards after classes 5 and 6 equal pilot 6 by hash") is withdrawn.
+- Do not rerun JR. Use the existing run of `db96f214` (1,791 s).
+- `jr-regression.json` keeps the pilot 6 rows as they are and gains:
+  - the reference name "JR with the exact filter" and the hashes of this run for each compared file;
+  - the two moved vias with pilot 6 position, new position, nearest pad, exact distance and clearance;
+  - per class 1 to 6: items equal to pilot 6, items different, and the reason for each group of differences
+    (for example order or identifier only, or geometry); geometry differences are listed item by item;
+  - per class 1 to 6: completion counts and native DRC counts beside pilot 6's;
+  - open edges after class 6 on the refilled basis, beside pilot 6's figure.
+- PASS condition: class 1 differs only in the two vias and their tracks; every class gate 1 to 6 has 0 parity and
+  0 errors; every geometry difference in classes 2 to 6 is listed.
+- STOP: a geometry difference that cannot be traced to the two vias, or a class completion count below pilot 6's
+  without a listed cause.
+- The README states that JR pilots 6, 6b and 7 are unchanged, and that the two pilot 6 vias pass the native DRC
+  while being 0.47 µm and 0.38 µm under 0.25 mm by the exact measure.
+
+### 3. Change classes in `scripts-diff.json`
+
+| Class | Test | Edits |
+| --- | --- | --- |
+| board data | value of the board, no method term | 56, plus 5 in `s0r_items.py` |
+| correctness | JR output is byte-identical with the edit alone | `s2_padshapes.py` 15, `s2_run.sh` 76 |
+| ruled method change | cites the DS row that ruled it | `s2_escapes.py` 79, 138, 155 (DS-332 filter), `s2_escapes.py` 530 and `s2_run.sh` 113 (DS-332 rung and listing) |
+
+- Rename "addendum 2 rule" to "ruled method change". Each such edit names its DS row.
+- "Other" stays empty; a non-empty "other" is a STOP.
+
+### 4. KiCad DRC epsilon
+
+- Not a gate. If the oracle slot is free, one query through `scripts/kicad/run.sh` may record the value and where it
+  was read. Otherwise the README keeps "NOT VERIFIED" with the reason. Do not state 0.0005 mm as fact.
+
+### 5. JL rerun
+
+- Proceed after sections 2 and 3 are written, in the shared heavy queue behind JR pilot 7.
+- Run class 1 with the filter and the AGND rung, then classes 2 to 6, the class 6 tables, the picture and the
+  replay, as in Revision 1 and addendum 2.
+- Report for class 1: escapes of 400, stub-end vias of 116, AGND lands escaped by the added rung with stub length,
+  and each unescaped land with its position and blockers per direction.
+- STOPs are unchanged: a signal land without its stub-end via, a native DRC error after any class, or parity.
+- The 4.0 mm limit of the added rung stays ASSUMED and is reported with the longest stub used.
+
+### Revision log
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 3 | 2026-12-05 | DS-334: zero-tolerance filter kept; JR regression rebased with an item-level record; three change classes; epsilon query optional; JL rerun released |
