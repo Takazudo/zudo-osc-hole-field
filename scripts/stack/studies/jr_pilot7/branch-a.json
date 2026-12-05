@@ -169,12 +169,19 @@
   "post_import_native_drc": "NOT RUN (no session); route.py native ratsnest on the board: 282 edges, 226 nets",
   "kept_copper_check": {
    "board": "the prepared board after the time-out",
-   "kept_items": 8495,
-   "missing": 0,
-   "changed": 0,
-   "free_items": 24018,
-   "free_missing": 0,
-   "free_changed": 0,
+   "kept_items_13981": "all present and unchanged",
+   "check_1_classes_1_6_8": {
+    "items": 8495,
+    "missing": 0,
+    "changed": 0
+   },
+   "check_2_prop-79-not-lifted_and_prop-s-swap": {
+    "items": 24018,
+    "of_which_kept_rails_ground": 5486,
+    "of_which_free_default": 18532,
+    "missing": 0,
+    "changed": 0
+   },
    "tracks": 29285,
    "vias": 3228
   },
@@ -191,5 +198,64 @@
    "other": 0
   },
   "record": "open-edges-a.json (the common start sort)"
- }
+ },
+ "kept_definition": {
+  "kept_total_items": 13981,
+  "kept_definition": "classes 1-6 and 8 (all copper) plus the Rails/Ground copper of classes 7, 9 and the swap pass (stage0.json, classes.json)",
+  "kept_split": {
+   "classes_1_6_8_items": 8495,
+   "rails_ground_of_7_9_swap_items": 5486,
+   "rails_ground_detail": {
+    "prop-79-not-lifted Ground": 3010,
+    "prop-79-not-lifted Rails": 2473,
+    "prop-s-swap Ground": 3
+   }
+  },
+  "how_the_two_checks_cover_it": "check 1 (s2_keep.py over prop-1..6 and prop-8) covers the 8,495 items; check 2 (s2_keep.py over the not-lifted proposals) covers the other 5,486 kept items together with the free copper not lifted; every one of the 13,981 kept items is in one of the two checks"
+ },
+ "completion": {
+  "planes": {
+   "In1.Cu AGND": 1,
+   "In4.Cu -12V": 1,
+   "In5.Cu +12V": 1
+  },
+  "signal_tracks_on_In1_In4_In5": 0,
+  "agnd_surface_islands": {
+   "F.Cu": 16,
+   "B.Cu": 19
+  },
+  "record": "branch-a/a1/stage3-figures.json"
+ },
+ "placement": {
+  "footprints": 1004,
+  "moved_rotated_or_flipped": 0,
+  "missing": 0,
+  "added": 0,
+  "uuid_changed": 0,
+  "lock_changed": 0,
+  "reference": "the 8L copy before routing",
+  "record": "branch-a/a1/stage3-poses.json"
+ },
+ "copper": {
+  "vias": 3228,
+  "track_length_mm_by_layer": {
+   "F.Cu": 3503.365,
+   "In2.Cu": 6942.852,
+   "In3.Cu": 6303.686,
+   "In6.Cu": 6457.452,
+   "B.Cu": 3685.736
+  },
+  "track_length_mm_by_class": {
+   "Default": 20443.133,
+   "Rails": 3415.572,
+   "Ground": 3034.383
+  },
+  "note": "equal to the common start: nothing imported"
+ },
+ "wall_time_sec": {
+  "attempt_1": 14519,
+  "router": 14400.61,
+  "queue_wait": 0
+ },
+ "figures_basis": "s3_poses.py and s3_figures.py run on the a1 board after the review (read-only oracle checks; no rerun)"
 }

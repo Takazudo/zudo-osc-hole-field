@@ -101,7 +101,17 @@
   "free": 18532,
   "every_item_classed_once": true,
   "kept_rule": "classes 1-6 and 8, plus the Rails/Ground copper of classes 7, 9 and the swap pass",
-  "free_rule": "Default-class copper of classes 7 and 9 not lifted by the swap pass, and of the swap pass"
+  "free_rule": "Default-class copper of classes 7 and 9 not lifted by the swap pass, and of the swap pass",
+  "kept_split": {
+   "classes_1_6_8_items": 8495,
+   "rails_ground_of_7_9_swap_items": 5486,
+   "rails_ground_detail": {
+    "prop-79-not-lifted Ground": 3010,
+    "prop-79-not-lifted Rails": 2473,
+    "prop-s-swap Ground": 3
+   }
+  },
+  "checks": "check 1 (s2_keep.py over prop-1..6 and prop-8) covers the 8,495 items; check 2 (s2_keep.py over the not-lifted proposals) covers the other 5,486 kept items together with the free copper not lifted; every one of the 13,981 kept items is in one of the two checks"
  },
  "nproc": 4,
  "router_threads": 2,
