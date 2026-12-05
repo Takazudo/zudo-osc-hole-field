@@ -138,5 +138,31 @@
   },
   "proof": "resave-proof.json (resave_proof.sh)"
  },
- "exit_code": 0
+ "exit_code": 0,
+ "ds328": {
+  "brief": "mc04-v8r2-zone-identities-brief-20261205.md",
+  "pins": {
+   "v8r2-osc-jack-right/osc-jack-right.kicad_pcb": "fb58d7d5d05d87c6286114aeb667807220865bb4b60c125a2d45002287c7dcb6",
+   "v8r2-osc-jack-left/osc-jack-left.kicad_pcb": "4035ce51dee7b0137509ad2d0c3f570afffc549dcfdbc552926b2748c3b108c4",
+   "v8-osc-core/osc-core.kicad_pcb": "2d6ddeaacd1d6c048613113638b78172d5ddea625810867702c25d2828ab87b2"
+  },
+  "rows": {
+   "Diff": {
+    "osc-jack-right": 2,
+    "osc-jack-left": 2
+   },
+   "Identities": true,
+   "Plane step": true,
+   "DRC": true,
+   "Transform": {
+    "osc-jack-right": "v8r2",
+    "osc-jack-left": "v8r2",
+    "osc-core": "v8 (unchanged)"
+   },
+   "Callers": true,
+   "Guard (review note 1)": true
+  },
+  "reproducibility": "boards and records byte-identical; `reports/drc.json` equal by the DS-287 terms; render images differ with equal board hashes",
+  "unconnected_note": "every board reports 499 unconnected items, a report cap; parity and per-type counts carry the DRC rows"
+ }
 }

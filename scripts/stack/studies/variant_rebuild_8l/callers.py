@@ -90,7 +90,8 @@ def main(guard_p, repro_p):
                             'boards/osc-core/osc-core.kicad_pcb', 'scripts/stack/studies/eight_layer_definitions/receipts/<board>-planes.json'],
          'evidence': {'reproduce.sh_commit': repro['commit'], 'boards_byte_identical': repro['boards_byte_identical'],
                       'planes_receipts_byte_identical': repro['planes_receipts_byte_identical'],
-                      'differing': repro['differing']},
+                      'differing': repro['differing'], 'untracked_new': repro['untracked_new'],
+                      'drc_ds287_equal': {b: r['equal_ds287'] for b, r in repro['drc_ds287'].items()}},
          'footprint_order': 'byte-identical boards: source order equals the earlier reference order on all three'})
     for b, src in (('osc-jack-right', 'v8r2'), ('osc-jack-left', 'v8r2'), ('osc-core', 'v8')):
         g = guard[b]
@@ -101,8 +102,10 @@ def main(guard_p, repro_p):
          'tracked_output': None, 'output': 'test verdict only (temporary directory)', 'evidence': guard['oracle_test']})
     add({'caller': 'scripts/stack/studies/variant_rebuild_8l/r2_check.sh, psf_check.sh, v8_run.sh (study scratch runs)', 'class': 'B',
          'tracked_output': ['r2.json (r2_check.sh)'],
-         'evidence': 'r2_check.sh reruns after this commit (r2.json); psf_check.sh and v8_run.sh are DS-326/DS-325 records whose '
-                     'scratch inputs are now v8r2 (the same plane step runs in guard_check.sh on the same inputs, byte-identical)'})
+         'evidence': 'r2_check.sh ran the a7649204 step on v8r2 JR and JL (r2.json); psf_check.sh (psf.json) and v8_run.sh '
+                     '(K prepare row) are the DS-326 and DS-325 records on v8 K. guard_check.sh reran the hardened step on '
+                     'the same inputs (v8r2 JR, v8r2 JL, v8 K): each output byte-identical to the earlier output, so those '
+                     'records stand unchanged'})
     add({'caller': 'scripts/pcbgen/build_control_ground_feasibility.py', 'class': 'C', 'tracked_output': None,
          'reason': 'issue-38 disposable P candidate written to a fresh argument path and cache; nothing tracked. Its pinned '
                    'inputs no longer match this tree, so it refuses before the plane step.', 'preconditions': control(),
@@ -127,8 +130,28 @@ def main(guard_p, repro_p):
          'tracked_output': None, 'reason': 'archived source bytes kept for hash identity (historical_model_test_view.py reads '
                                             'them as bytes); never executed, so they produce no output.', 'why_unaltered': 'not executed'})
     res['tracked_output_in_class_c'] = [c['caller'] for c in res['callers'] if c['class'] == 'C' and c['tracked_output']]
-    res['pass'] = not res['tracked_output_in_class_c'] and repro['boards_byte_identical'] and guard['pass']
+    res['pass'] = (not res['tracked_output_in_class_c'] and repro['boards_byte_identical'] and repro['planes_receipts_byte_identical']
+                   and not repro['untracked_new'] and all(r['equal_ds287'] for r in repro['drc_ds287'].values()) and guard['pass'])
     (HERE / 'callers.json').write_text(json.dumps(res, indent=1) + '\n')
+    # DS-328 rows into result.json (v8_result.py cannot rerun: the run-2 JR/JL trees took the v8r2 name)
+    r2 = json.loads((HERE / 'r2.json').read_text())
+    result = json.loads((HERE / 'result.json').read_text())
+    result['ds328'] = {
+        'brief': 'mc04-v8r2-zone-identities-brief-20261205.md',
+        'pins': {'v8r2-osc-jack-right/osc-jack-right.kicad_pcb': 'fb58d7d5d05d87c6286114aeb667807220865bb4b60c125a2d45002287c7dcb6',
+                 'v8r2-osc-jack-left/osc-jack-left.kicad_pcb': '4035ce51dee7b0137509ad2d0c3f570afffc549dcfdbc552926b2748c3b108c4',
+                 'v8-osc-core/osc-core.kicad_pcb': '2d6ddeaacd1d6c048613113638b78172d5ddea625810867702c25d2828ab87b2'},
+        'rows': {'Diff': {b: json.loads((HERE / f'reidentify-{b}.json').read_text())['lines_changed'] for b in ('osc-jack-right', 'osc-jack-left')},
+                 'Identities': all(all(r2[b]['identities_generator'].values()) for b in ('osc-jack-right', 'osc-jack-left')),
+                 'Plane step': all(r2[b]['prepare'] == 'accepted' and r2[b]['footprints_changed'] == 0
+                                   and all(v['islands'] == 1 for v in r2[b]['planes_after_refill'].values()) for b in ('osc-jack-right', 'osc-jack-left')),
+                 'DRC': all(r2[b]['drc']['equal_to_v8_ds287'] and r2[b]['drc']['parity'] == 0 for b in ('osc-jack-right', 'osc-jack-left')),
+                 'Transform': r2['transform_reproduces'],
+                 'Callers': res['pass'],
+                 'Guard (review note 1)': guard['pass']},
+        'reproducibility': repro['row'],
+        'unconnected_note': 'every board reports 499 unconnected items, a report cap; parity and per-type counts carry the DRC rows'}
+    (HERE / 'result.json').write_text(json.dumps(result, indent=1) + '\n')
     print(json.dumps({'pass': res['pass'], 'classes': [(c['class'], c['caller'][:60]) for c in res['callers']]}, indent=1))
     sys.exit(0 if res['pass'] else 1)
 
