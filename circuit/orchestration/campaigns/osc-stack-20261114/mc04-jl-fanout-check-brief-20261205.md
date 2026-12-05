@@ -149,3 +149,46 @@ data" or "other". Routing terms, rungs, clearances, margins, budgets, orders and
 ## NOT RUN, added
 
 - Any keep-out trim on JL: none applies.
+
+## Addendum 2: exact clearance in class 1 and the AGND lands (DS-332)
+
+Applies to the DS-329 brief with addendum 1. Everything not named here stands.
+
+### Exact clearance in class 1
+
+- In `s2_escapes.py`, a candidate track or via must pass the existing polygon check and, in addition, an exact
+  check against the true pad shape (circle, oval, rectangle, rounded rectangle) at the clearance the net
+  classes and the rule file give. No margin is added to the exact check. Nothing else in the script changes.
+- The change is listed in `scripts-diff.json` as "correctness", apart from "board data", with file, line, old
+  and new text.
+- JR regression, run again with the filter: the boards after classes 5 and 6 equal JR pilot 6's by hash. A
+  difference is a STOP with the first differing item.
+
+### AGND lands
+
+- After the existing ladder fails for an AGND land, one added rung: a stub at land width, 0.30 mm, straight
+  out along the land's axis and then at most one bend, at most 4.0 mm long (ASSUMED), to a Ground-class via.
+  It keeps 0.20 mm against other lands (rule 2) and the Ground clearance elsewhere. The native DRC is the gate.
+- A land still unescaped is listed with reference, pad, position and what blocks each direction. Class 1 is
+  then recorded as incomplete with the count, and the run continues with class 2.
+
+### Changed acceptance rows
+
+| Row | Term |
+| --- | --- |
+| Changes | every change classed "board data" or "correctness"; "other" is empty |
+| JR regression | equal by hash with the exact filter in place |
+| Class 1 | lands escaped of 400, by rung, with the added rung counted apart; link stub-end vias of 116; unescaped lands listed; DRC 0 parity and 0 error-severity items |
+
+### Changed STOPs
+
+- Removed for this check: "FH12 escapes cannot be completed". Unescaped AGND lands are a listed result.
+- Added: the JR regression differs with the filter; class 1 still ends with a DRC error-severity item.
+
+### Added to the README
+
+- "For JL's routing, an FH12 ground contact with no escape is a blocking item", with the lands that remain.
+
+### Order
+
+The heavy slot is shared. JR pilot 7 in the first worktree has priority; this check queues through the guard.
