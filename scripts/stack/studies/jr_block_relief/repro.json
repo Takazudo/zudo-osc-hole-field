@@ -1,0 +1,462 @@
+{
+ "schema_version": 1,
+ "rule": "Usage: repro.py OUT.json\nCompares every file of run 1 with the file of the same relative path in run 2, over the four run folders under\n.circuit-cache/ (jr-relief2-run, -scratch, -proof, -trial). Terms (DS-287): boards, move lists, records, pictures and\nproposals byte-identical; the one normalisation is the run folder name (\"run1\"/\"run2\") inside path strings that a\nrecord names, which is replaced before the compare and counted. Timing fields (process_sec, cause_record_process_sec,\nwall seconds, heavy-guard and log lines) are not results and are removed before the compare; each removal is counted.\nA hash list (files.sha256) may differ only in rows of JSON records that are themselves equal after those terms.\nNative DRC (drc.json, drc-summary.json): parity items, courtyard items, per-type and unconnected counts and the error\nitems; a capped type (199) is a floor. Exit 1 when any compared file differs.",
+ "files_compared": 560,
+ "byte_identical": 449,
+ "equal_after_named_terms": 111,
+ "normalised_files": 85,
+ "timing_fields_removed": 24,
+ "differences": [],
+ "pass": true,
+ "term_rows": [
+  {
+   "file": "jr-relief2-run/proof-jr.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-scratch/jr-L1/SCRATCH-NOT-A-CANDIDATE.txt",
+   "equal_after": "run folder name"
+  },
+  {
+   "file": "jr-relief2-scratch/jr-L1/apply.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-scratch/jr-L2/SCRATCH-NOT-A-CANDIDATE.txt",
+   "equal_after": "run folder name"
+  },
+  {
+   "file": "jr-relief2-scratch/jr-L2/apply.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-scratch/k-L2/SCRATCH-NOT-A-CANDIDATE.txt",
+   "equal_after": "run folder name"
+  },
+  {
+   "file": "jr-relief2-scratch/k-L2/apply.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/base-jr/drc/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-proof/base-jr/extract.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/base-jr/fp.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/base-jr/metrics.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/base-jr/oracle.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/base-k/drc/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-proof/base-k/extract.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/base-k/fp.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/base-k/metrics.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/base-k/oracle.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/jr-L1/drc/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-proof/jr-L1/extract.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/jr-L1/fp.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/jr-L1/metrics.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/jr-L1/oracle.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/jr-L2/drc/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-proof/jr-L2/extract.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/jr-L2/fp.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/jr-L2/metrics.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/jr-L2/oracle.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/k-L2/drc/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-proof/k-L2/extract.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/k-L2/fp.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/k-L2/metrics.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-proof/k-L2/oracle.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/drc-start/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/extract.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/metrics.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/prep-edit.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/prep-ns5.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/drc-1/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/drc-2/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/drc-3/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/drc-4/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/drc-5/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/drc-6/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/dump-0.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/dump-1.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/dump-2.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/dump-3.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/dump-4.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/dump-5.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/dump-6.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/files.sha256",
+   "equal_after": "hash rows of records that are equal after the timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/rec-2-m1.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/rec-3-m2.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/rec-4-m3.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/rec-5-local.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/route/stage2/rec-6-fanout.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/base-jr/stage0.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/drc-start/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/extract.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/metrics.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/prep/SCRATCH-NOT-A-CANDIDATE.txt",
+   "equal_after": "run folder name"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/prep/apply.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/prep-edit.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/prep-ns5.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/drc-1/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/drc-2/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/drc-3/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/drc-4/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/drc-5/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/drc-6/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/dump-0.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/dump-1.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/dump-2.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/dump-3.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/dump-4.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/dump-5.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/dump-6.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/files.sha256",
+   "equal_after": "hash rows of records that are equal after the timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/rec-2-m1.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/rec-3-m2.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/rec-4-m3.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/rec-5-local.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/route/stage2/rec-6-fanout.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L1/stage0.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/drc-start/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/extract.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/metrics.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/prep/SCRATCH-NOT-A-CANDIDATE.txt",
+   "equal_after": "run folder name"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/prep/apply.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/prep-edit.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/prep-ns5.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/drc-1/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/drc-2/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/drc-3/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/drc-4/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/drc-5/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/drc-6/drc.json",
+   "equal_after": "DRC terms (DS-287)"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/dump-0.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/dump-1.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/dump-2.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/dump-3.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/dump-4.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/dump-5.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/dump-6.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/files.sha256",
+   "equal_after": "hash rows of records that are equal after the timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/rec-2-m1.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/rec-3-m2.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/rec-4-m3.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/rec-5-local.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/route/stage2/rec-6-fanout.json",
+   "equal_after": "run folder name and timing fields"
+  },
+  {
+   "file": "jr-relief2-trial/jr-L2/stage0.json",
+   "equal_after": "run folder name and timing fields"
+  }
+ ],
+ "pictures": {
+  "rule": "the 12 pictures were rebuilt from the run 2 proof reads, levels and trials and compared with the tracked ones (built from run 1)",
+  "byte_identical": 12,
+  "differ": 0
+ }
+}
