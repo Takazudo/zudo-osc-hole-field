@@ -5,7 +5,8 @@ unittest. Fixture: the tracked eight-layer osc-jack-right board with (a) the two
 generator-owned footprint swapped, the order in which the FH12 variant chain saves such children, and (b) its three
 plane zones removed. Asserts that the fixture would be rewritten by the footprint normalisation (so it reproduces the
 K refusal), that prepare() adds AGND In1.Cu, -12V In4.Cu and +12V In5.Cu, and that every footprint block, in order,
-is byte-identical to the fixture. Unvalidated draft tooling."""
+is byte-identical to the fixture. A second case (DS-328) moves one footprint in memory before the save and asserts that
+the guard refuses it before the write-back. Unvalidated draft tooling."""
 import re
 import sys
 import tempfile
@@ -13,6 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+import pcbnew  # noqa: E402
+import scripts.pcbgen.prepare_source_planes as psp  # noqa: E402
 from scripts.pcbgen.prepare_source_planes import prepare  # noqa: E402
 from scripts.pcbgen.uuid_tools import REF_RE, UUID_RE, normalize, stable_uuid, top_level_spans  # noqa: E402
 
@@ -46,6 +49,30 @@ def fixture(text):
     return text, swapped
 
 
+def guard_refuses_moved_footprint(fix, ref):
+    original = psp.apply_classes
+
+    def mutate(board, routing):
+        original(board, routing)
+        fp = board.FindFootprintByReference(ref)
+        fp.SetPosition(fp.GetPosition() + pcbnew.VECTOR2I(pcbnew.FromMM(0.1), 0))
+
+    psp.apply_classes = mutate
+    try:
+        with tempfile.TemporaryDirectory(prefix='prepare-guard-', dir=ROOT / '.circuit-cache') as d:
+            d = Path(d)
+            (d / 'fixture.kicad_pcb').write_text(fix)
+            try:
+                prepare(BOARD, d / 'fixture.kicad_pcb', d / 'out.kicad_pcb', d / 'receipt.json')
+            except ValueError as e:
+                assert str(e) == f'owned-plane regeneration changed footprint {ref}', f'unexpected refusal: {e}'
+                assert not (d / 'receipt.json').exists(), 'receipt written despite the refusal'
+                return ref
+    finally:
+        psp.apply_classes = original
+    raise AssertionError('the guard accepted a footprint moved in memory')
+
+
 def main():
     src = (ROOT / f'boards/{BOARD}/{BOARD}.kicad_pcb').read_text()
     fix, ref = fixture(src)
@@ -62,6 +89,8 @@ def main():
     assert footprints(out) == footprints(fix), 'a footprint line changed'
     for p in PLANES:
         assert f'(name "pcbgen:{BOARD}:pour:{p}")' in out, f'plane {p} not added'
+    moved = guard_refuses_moved_footprint(fix, ref)
+    print(f'PASS: guard refused footprint {moved} moved in memory before the save')
     print(f'PASS: planes added ({", ".join(PLANES)}); {len(footprints(fix))} footprints byte-identical; swapped children of {ref}')
 
 

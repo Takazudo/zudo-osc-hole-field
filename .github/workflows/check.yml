@@ -137,6 +137,9 @@ jobs:
       - name: Check update-in-place PCB sync
         run: bash scripts/pcbgen/test_fixture.sh
 
+      - name: Check that the plane step writes only its zones and refuses a footprint change
+        run: bash scripts/pcbgen/test_prepare_zones_only.sh
+
       - name: Run native monitor/permit candidate checks
         run: python3 scripts/checks/monitor_permit_native.py --check
 
