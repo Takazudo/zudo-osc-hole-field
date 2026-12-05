@@ -1,0 +1,77 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "rule": "Usage: cost.py WORK_BASE_DIR LEVELS.json MOVES_L2.json OUT.json   (host python, study venv; JRG_GUARD_SLACK_MM as for the run)\nFrom the level record: parts moved, face changes, parts without a seat as entries and as distinct parts, split into\nsearched with no legal seat, unsearched (pad in another instance's reserve, search off) and already moved once; of the\nsearched parts with no seat, those whose every tried seat on each face tried was rejected by \"guard (pad centres)\" or\n\"guard\"; the courtyard area of the searched parts with no seat (distinct parts) with their count.\nDistance cost: the base model with the level 2 moves applied (rb_lib.State, as levels.py writes them), measured with\nfront_evict/metrics_front.py against the base: every M1 pair and M2 row whose distance grew (base and new), the count,\nmedian and largest growth, the largest absolute M1 and M2 distances after the moves (all rows, and the grown rows),\nmet flags lost (M1 and M2) and M3 met flag changes (front_replace/metrics.py m3), and rb_lib.guards at the run's slack.",
+ "slack_mm": 0.0,
+ "parts_moved": 114,
+ "face_changes": 4,
+ "other_instance_parts_moved": [],
+ "without_seat": {
+  "entries": 204,
+  "distinct_parts": 191,
+  "searched_no_legal_seat": {
+   "entries": 135,
+   "distinct_parts": 135
+  },
+  "unsearched_other_instance": {
+   "entries": 69,
+   "distinct_parts": 67
+  },
+  "already_moved_still_in_a_reserve": {
+   "entries": 0,
+   "distinct_parts": 0
+  }
+ },
+ "searched_no_seat_guard_only": {
+  "parts": 12,
+  "of": 135,
+  "list": [
+   "U4147",
+   "U4246",
+   "U4247",
+   "U4446",
+   "U4447",
+   "U4547",
+   "U5212",
+   "U7109",
+   "U7209",
+   "U7509",
+   "U8317",
+   "U8414"
+  ],
+  "rule": "every tried seat on each face tried rejected by \"guard (pad centres)\" or \"guard\""
+ },
+ "courtyard_area_searched_no_seat_mm2": {
+  "area": 1699.5591,
+  "parts": 135
+ },
+ "distance_cost": {
+  "m1_grown": 0,
+  "m2_grown": 0,
+  "grown_total": 0,
+  "median_growth_mm": 0.0,
+  "largest_growth_mm": 0.0,
+  "largest_m1_mm_all": 8.882,
+  "largest_m2_mm_all": 35.77,
+  "largest_m1_mm_grown": null,
+  "largest_m2_mm_grown": null,
+  "base_largest_m1_mm": 8.987,
+  "base_largest_m2_mm": 35.77,
+  "m1_rows": [],
+  "m2_rows": []
+ },
+ "met_flags_lost": [],
+ "m3_changes": [],
+ "guards_at_slack": {
+  "ok": true,
+  "failures": [],
+  "figures": {
+   "M1_met": 189,
+   "M1_pairs": 194,
+   "M2_met": 71,
+   "M2_pads": 156,
+   "M2_over_10mm": 39,
+   "M3_met_movable": 5,
+   "M3_counted_movable": 43
+  }
+ }
+}

@@ -1,0 +1,584 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "source_commit": "1d8e7f4bbbc31af5f9a85938e9b61b6ece1415a2",
+ "source_folder": "scripts/stack/studies/jr_block_relief",
+ "copy_rule": [
+  [
+   "jr-relief2-",
+   "jr-relief-guard/"
+  ],
+  [
+   "jr_block_relief",
+   "jr_relief_guard"
+  ]
+ ],
+ "skipped_files": [
+  "durable.sh",
+  "readme.py",
+  "repro.py",
+  "result.py"
+ ],
+ "classes": {
+  "board data": "a value from the board data",
+  "correctness": "output byte-identical with the edit alone",
+  "ruled method change": "DS-337 (brief mc04-jr-relief-guard-study-brief-20261205.md Revision 2)"
+ },
+ "class_counts": {
+  "correctness": 2,
+  "ruled method change": 13
+ },
+ "other": [],
+ "files": [
+  {
+   "file": "apply_moves.py",
+   "source_sha256": "71941b1d78f85f870d5d11d6f6f4a0675e6c07f964a164ba7af7e4454c3122e8",
+   "copied_sha256": "6eabbf7d65bae84c5cf0366f61fb3dee8e9b352c00310fab6360045d9f9fcdc9",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 3,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 10
+  },
+  {
+   "file": "blocks.py",
+   "source_sha256": "0ecbfe5da725a0e1d43021ff42a3b8a6640d9f23607b2929f66b92d3daf5faaa",
+   "copied_sha256": "0ecbfe5da725a0e1d43021ff42a3b8a6640d9f23607b2929f66b92d3daf5faaa",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "census.py",
+   "source_sha256": "c801294f9a9c1664f5e048e2bb0dfffd0918366ee9f11e2c73fa271b0faffcc5",
+   "copied_sha256": "c801294f9a9c1664f5e048e2bb0dfffd0918366ee9f11e2c73fa271b0faffcc5",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "census_oracle.py",
+   "source_sha256": "43538bd16e9dcff6b8872af0e3a29b010ad3bfaf76ce5e3a0cac97598bcbfe66",
+   "copied_sha256": "43538bd16e9dcff6b8872af0e3a29b010ad3bfaf76ce5e3a0cac97598bcbfe66",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "demand.py",
+   "source_sha256": "0c88345d6c269989315cbe22423ada208c3ce234d31d374c05984c8f647e8e01",
+   "copied_sha256": "f21a9263019d232fab2ba7f42bbd8ce981c30d12ba018621ab48c36440a7b660",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 4,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 14
+  },
+  {
+   "file": "fanout_trace.py",
+   "source_sha256": "9635108db047d27c0aa91efad980eaaf8f4824b74e7477b37195d7c05d29ef69",
+   "copied_sha256": "9635108db047d27c0aa91efad980eaaf8f4824b74e7477b37195d7c05d29ef69",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "levels.py",
+   "source_sha256": "b8cafa8a9c56536530c34e9c2c5e965269f38f879742e71bb8684508b8658df9",
+   "copied_sha256": "7cbcfa2a5c0b337a43c5d76fc099234760a186770e5344498366335a440cad14",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 2,
+    "jr_block_relief": 0
+   },
+   "edits": [
+    {
+     "edit": 5,
+     "line": 39,
+     "old": "import math\nimport subprocess\n",
+     "new": "import math\nimport os\nimport subprocess\n",
+     "reason": "import os for the parameters (no behaviour change)",
+     "class": "correctness"
+    },
+    {
+     "edit": 6,
+     "line": 69,
+     "old": "NAMES = {'jr'",
+     "new": "SEARCH_OTHER = os.environ.get('JRG_SEARCH_OTHER_INSTANCES') == '1'  # DS-337 search_other_instances\nSKIP_LEVEL1 = os.environ.get('JRG_SKIP_LEVEL1') == '1'  # DS-337: level 1 not run\nNAMES = {'jr'",
+     "reason": "DS-337 search_other_instances: a part whose pad lies in a reserve of another instance is seat-searched once, in its own region instance, against the reserves of both instances, unless it was already moved; a part moves at most once per run; off = unsearched as before",
+     "class": "ruled method change"
+    },
+    {
+     "edit": 7,
+     "line": 150,
+     "old": "<= dmax + 0.0015 for a, b in pairs",
+     "new": "<= dmax + L.GUARD_SLACK_MM + 0.0015 for a, b in pairs",
+     "reason": "DS-337 guard_slack_mm: an M1 bypass distance or M2 node-pad distance may exceed its base value by at most JRG_GUARD_SLACK_MM; at 0 the comparison is the original",
+     "class": "ruled method change"
+    },
+    {
+     "edit": 8,
+     "line": 165,
+     "old": "x['distance_mm'] > y['distance_mm'] + 1e-9:\n                return False, f\"M1",
+     "new": "x['distance_mm'] > y['distance_mm'] + L.GUARD_SLACK_MM + 1e-9:\n                return False, f\"M1",
+     "reason": "DS-337 guard_slack_mm: an M1 bypass distance or M2 node-pad distance may exceed its base value by at most JRG_GUARD_SLACK_MM; at 0 the comparison is the original",
+     "class": "ruled method change"
+    },
+    {
+     "edit": 9,
+     "line": 173,
+     "old": "            if x['distance_mm'] > y['distance_mm'] + 1e-9:\n                return False, f\"M2",
+     "new": "            if x['distance_mm'] > y['distance_mm'] + L.GUARD_SLACK_MM + 1e-9:\n                return False, f\"M2",
+     "reason": "DS-337 guard_slack_mm: an M1 bypass distance or M2 node-pad distance may exceed its base value by at most JRG_GUARD_SLACK_MM; at 0 the comparison is the original",
+     "class": "ruled method change"
+    },
+    {
+     "edit": 10,
+     "line": 454,
+     "old": "def level2(B, S, G, dump, rules, census, families):\n",
+     "new": "_ZCACHE = {}\n\n\ndef other_zones(B, dump, rules, set_by, removable, owners_by_inst, fam, inst):\n    \"\"\"DS-337: the reserves of another instance (the same ring search as its own pass; cached).\"\"\"\n    k = (fam, inst)\n    if k not in _ZCACHE:\n        owners = owners_by_inst.get(k, [])\n        zs = []\n        for o in owners:\n            rs = ring_search(B, dump, rules, o, set_by.get(o, set()), removable, set(owners))\n            if rs['zone'] is not None:\n                zs.append((o, rs['zone']))\n        _ZCACHE[k] = zs\n    return _ZCACHE[k]\n\n\ndef level2(B, S, G, dump, rules, census, families):\n",
+     "reason": "DS-337 search_other_instances: a part whose pad lies in a reserve of another instance is seat-searched once, in its own region instance, against the reserves of both instances, unless it was already moved; a part moves at most once per run; off = unsearched as before",
+     "class": "ruled method change"
+    },
+    {
+     "edit": 11,
+     "line": 508,
+     "old": "            for e in order:\n                if B.parts[e]['instance'] != inst:\n                    unseated[e] = {'reason': 'pad in the reserve but the part belongs to another instance', 'owner': evict[e][1]}\n                    continue\n                q, dx, dy, tried = find_seat(S, G, e, zones)\n                if q is not None:\n                    S.apply(e, q, dx, dy)\n                    seated[e] = {'dx': dx, 'dy': dy, 'flip': False, 'move_mm': round(math.hypot(dx, dy), 4), 'owner': evict[e][1], 'seats_tried': tried['seats']}\n                    continue\n                q, dx, dy, tried2 = find_seat(S, G, e, zones, flip=True)\n                if q is not None:\n                    S.apply(e, q, dx, dy, flip=True)\n                    flips[e] = {'dx': dx, 'dy': dy, 'flip': True, 'move_mm': round(math.hypot(dx, dy), 4), 'owner': evict[e][1], 'rejections_on_own_face': tried}\n                    continue\n",
+     "new": "            for e in order:\n                other = B.parts[e]['instance'] != inst\n                if other and not SEARCH_OTHER:\n                    unseated[e] = {'reason': 'pad in the reserve but the part belongs to another instance', 'owner': evict[e][1]}\n                    continue\n                ez = zones\n                if SEARCH_OTHER:\n                    # DS-337: a part is moved at most once per run; a part of another instance is searched in its own\n                    # region instance against the reserves of both instances\n                    if e in S.moves:\n                        cur = unary_union([pd['g'] for pd in S.cur[e]['pads'] if pd['g'] is not None])\n                        if any(z.intersects(cur) for o, z in zones if o != e):\n                            unseated[e] = {'reason': 'pad in the reserve; part already moved once in this run (not moved again)',\n                                           'owner': evict[e][1], 'other_instance': other}\n                        continue\n                    if other:\n                        pe = B.parts[e]\n                        ez = zones + other_zones(B, dump, rules, set_by, removable, owners_by_inst, pe['block_type'], pe['instance'])\n                q, dx, dy, tried = find_seat(S, G, e, ez)\n                if q is not None:\n                    S.apply(e, q, dx, dy)\n                    seated[e] = {'dx': dx, 'dy': dy, 'flip': False, 'move_mm': round(math.hypot(dx, dy), 4), 'owner': evict[e][1], 'seats_tried': tried['seats']}\n                    if other:\n                        seated[e]['other_instance'] = True\n                    continue\n                q, dx, dy, tried2 = find_seat(S, G, e, ez, flip=True)\n                if q is not None:\n                    S.apply(e, q, dx, dy, flip=True)\n                    flips[e] = {'dx': dx, 'dy': dy, 'flip': True, 'move_mm': round(math.hypot(dx, dy), 4), 'owner': evict[e][1], 'rejections_on_own_face': tried}\n                    if other:\n                        flips[e]['other_instance'] = True\n                    continue\n",
+     "reason": "DS-337 search_other_instances: a part whose pad lies in a reserve of another instance is seat-searched once, in its own region instance, against the reserves of both instances, unless it was already moved; a part moves at most once per run; off = unsearched as before",
+     "class": "ruled method change"
+    },
+    {
+     "edit": 12,
+     "line": 543,
+     "old": "                               'guard_bound': bool(G.partners.get(e)) or e in G.m3}\n",
+     "new": "                               'guard_bound': bool(G.partners.get(e)) or e in G.m3}\n                if other:\n                    unseated[e]['other_instance'] = True\n",
+     "reason": "DS-337 search_other_instances: a part whose pad lies in a reserve of another instance is seat-searched once, in its own region instance, against the reserves of both instances, unless it was already moved; a part moves at most once per run; off = unsearched as before",
+     "class": "ruled method change"
+    },
+    {
+     "edit": 13,
+     "line": 584,
+     "old": "    if key == 'jr':\n        demand = json.loads",
+     "new": "    if key == 'jr' and not SKIP_LEVEL1:\n        demand = json.loads",
+     "reason": "DS-337: level 1 is not run in this study (its rows are not reported); level 2 starts from the base as before",
+     "class": "ruled method change"
+    },
+    {
+     "edit": 14,
+     "line": 612,
+     "old": "    else:\n        res['levels']['1'] = {'status': 'NOT APPLICABLE'",
+     "new": "    elif key == 'jr':\n        res['levels']['1'] = {'status': 'NOT RUN', 'reason': 'DS-337: level 1 is not run in this study'}\n    else:\n        res['levels']['1'] = {'status': 'NOT APPLICABLE'",
+     "reason": "DS-337: level 1 is not run in this study (its rows are not reported); level 2 starts from the base as before",
+     "class": "ruled method change"
+    }
+   ],
+   "diff_lines": 74
+  },
+  {
+   "file": "pictures.py",
+   "source_sha256": "5f6978f0aff000700d34df93238aed6f91ed4f0e6074accc95e524389767761c",
+   "copied_sha256": "5f6978f0aff000700d34df93238aed6f91ed4f0e6074accc95e524389767761c",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "proof.py",
+   "source_sha256": "d1d0f02a2408bcb361f61c22a9ce7e93d83618dfe97897d876b95a2960be4166",
+   "copied_sha256": "d1d0f02a2408bcb361f61c22a9ce7e93d83618dfe97897d876b95a2960be4166",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "proof_oracle.sh",
+   "source_sha256": "7b34c7c58ba90536dcb831dfdc75c86422b61588a004cd4466afc914b8e04a7f",
+   "copied_sha256": "d48a97b269368f160ce40e9b022c4d86e42ae26f2e26fb18e6572873d6dfceef",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 1,
+    "jr_block_relief": 2
+   },
+   "edits": [],
+   "diff_lines": 10
+  },
+  {
+   "file": "rb_lib.py",
+   "source_sha256": "e74b8135ae345540ac9b8d0ca7d256f2c5470478cb345a4d7d6838a9a3c88126",
+   "copied_sha256": "973296151bc402a7556fb854d99a3b1c377c1e11ae9f0645a239a5ab34882d06",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [
+    {
+     "edit": 0,
+     "line": 14,
+     "old": "import math\nimport re\n",
+     "new": "import math\nimport os\nimport re\n",
+     "reason": "import os for the parameters (no behaviour change)",
+     "class": "correctness"
+    },
+    {
+     "edit": 1,
+     "line": 36,
+     "old": "EPS = 1e-6\n",
+     "new": "EPS = 1e-6\nGUARD_SLACK_MM = float(os.environ.get('JRG_GUARD_SLACK_MM', '0'))  # DS-337 guard_slack_mm\n",
+     "reason": "DS-337 guard_slack_mm: an M1 bypass distance or M2 node-pad distance may exceed its base value by at most JRG_GUARD_SLACK_MM; at 0 the comparison is the original",
+     "class": "ruled method change"
+    },
+    {
+     "edit": 2,
+     "line": 379,
+     "old": "        if y and x['distance_mm'] is not None and y['distance_mm'] is not None and x['distance_mm'] > y['distance_mm'] + 1e-9:\n            fails.append({'guard': 'M1'",
+     "new": "        if y and x['distance_mm'] is not None and y['distance_mm'] is not None and x['distance_mm'] > y['distance_mm'] + GUARD_SLACK_MM + 1e-9:\n            fails.append({'guard': 'M1'",
+     "reason": "DS-337 guard_slack_mm: an M1 bypass distance or M2 node-pad distance may exceed its base value by at most JRG_GUARD_SLACK_MM; at 0 the comparison is the original",
+     "class": "ruled method change"
+    },
+    {
+     "edit": 3,
+     "line": 386,
+     "old": "        if y and x['distance_mm'] > y['distance_mm'] + 1e-9:\n            fails.append({'guard': 'M2'",
+     "new": "        if y and x['distance_mm'] > y['distance_mm'] + GUARD_SLACK_MM + 1e-9:\n            fails.append({'guard': 'M2'",
+     "reason": "DS-337 guard_slack_mm: an M1 bypass distance or M2 node-pad distance may exceed its base value by at most JRG_GUARD_SLACK_MM; at 0 the comparison is the original",
+     "class": "ruled method change"
+    },
+    {
+     "edit": 4,
+     "line": 388,
+     "old": "                          'now_mm': x['distance_mm']})\n    over_a",
+     "new": "                          'now_mm': x['distance_mm']})\n        if y and y['met'] and not x['met']:\n            fails.append({'guard': 'M2 met', 'amp': x['amp'], 'pin': x['pin'], 'pad': f\"{x['part']}.{x['pad']}\"})\n    over_a",
+     "reason": "DS-337 stage 2: guards() gains an M2 met-flag check (Guard.ok already had it); no M2 met flag may be lost at any slack",
+     "class": "ruled method change"
+    }
+   ],
+   "diff_lines": 15
+  },
+  {
+   "file": "relief_geom.py",
+   "source_sha256": "198caea1981da361480d76ed87ffc6d54fff90e5846d2b50499ccca820850c9b",
+   "copied_sha256": "198caea1981da361480d76ed87ffc6d54fff90e5846d2b50499ccca820850c9b",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "relief_oracle.py",
+   "source_sha256": "215660e98189790c57030081412ee02fcc9045beabb469522f8c98ed6215a5ef",
+   "copied_sha256": "215660e98189790c57030081412ee02fcc9045beabb469522f8c98ed6215a5ef",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "run_stage23.sh",
+   "source_sha256": "fe55be6855a09d4dc8ac6c8ee5e1f2b01670d3325e25275dc0a12f39770e638f",
+   "copied_sha256": "7899f90fb6719edfd4c0e3e1835b977b8dd5ce8919d90734202b87433d1fdeb4",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 9,
+    "jr_block_relief": 2
+   },
+   "edits": [],
+   "diff_lines": 21
+  },
+  {
+   "file": "s1_prep_edit.py",
+   "source_sha256": "783b4ecf2f212a53ad88944c590d2ee27a4c7f9ae5d799446ef9643f62e62448",
+   "copied_sha256": "12702925e5a44291886aa175a6deada2fbeffb0198b614090ebfd123376aaee5",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 3,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 10
+  },
+  {
+   "file": "s2_apply.sh",
+   "source_sha256": "2e6ef1905830bea98ae21bd6a1ffb5806c3f22641a65d2874fcc37a8591175f5",
+   "copied_sha256": "a0dc8bdbfe6c39435bda32edeb1df5365059dbac5e798cb8eda268a5ba974b16",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 2,
+    "jr_block_relief": 1
+   },
+   "edits": [],
+   "diff_lines": 8
+  },
+  {
+   "file": "s2_drc.sh",
+   "source_sha256": "a5fcdbb06673030c89c9d76a9debcfbf6fb3f30d89b50338638e15252fd3a86e",
+   "copied_sha256": "00e949ff04d4b61271c18c9a4c42427d82d64a0e0894d6da58f188016e0e209c",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 1,
+    "jr_block_relief": 1
+   },
+   "edits": [],
+   "diff_lines": 8
+  },
+  {
+   "file": "s2_escapes.py",
+   "source_sha256": "51983bd87819b2d57cb6577133aa21200ed623638bb25c30ace8922a353aaac0",
+   "copied_sha256": "51983bd87819b2d57cb6577133aa21200ed623638bb25c30ace8922a353aaac0",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "s2_exact.py",
+   "source_sha256": "cbcfc8c9f421959f0a85f4cb0c3597c8fb88526b8bac538476421e6eb45683c5",
+   "copied_sha256": "cbcfc8c9f421959f0a85f4cb0c3597c8fb88526b8bac538476421e6eb45683c5",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "s2_exactclr.py",
+   "source_sha256": "97ffc8af3ecdbb3b635f2209c839bdb2335fa02617981a23aa4c1675dd1667f6",
+   "copied_sha256": "97ffc8af3ecdbb3b635f2209c839bdb2335fa02617981a23aa4c1675dd1667f6",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "s2_fanout.py",
+   "source_sha256": "ece93204ade03ee86551739701fb7d09fc1478f294001617b14a70d59cdc05ac",
+   "copied_sha256": "ece93204ade03ee86551739701fb7d09fc1478f294001617b14a70d59cdc05ac",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "s2_islands.py",
+   "source_sha256": "6210cca5fe553c9bde04eb6173b666bd9c8560bebefd1af36398eb7c4851ac29",
+   "copied_sha256": "6210cca5fe553c9bde04eb6173b666bd9c8560bebefd1af36398eb7c4851ac29",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "s2_joins.py",
+   "source_sha256": "7bbf75faeb052456b2b7288229213ecb8943f721f1a971e5b80ca49f89620e6c",
+   "copied_sha256": "7bbf75faeb052456b2b7288229213ecb8943f721f1a971e5b80ca49f89620e6c",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "s2_keep.py",
+   "source_sha256": "bcfbdda4411de548730168b9973c2070b8678f0c84cd955bd14ee86df87aca0b",
+   "copied_sha256": "bcfbdda4411de548730168b9973c2070b8678f0c84cd955bd14ee86df87aca0b",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "s2_local.py",
+   "source_sha256": "e944efb49abc3835c6d647a1c9e44c503bb21f31dd4ed2966a2a664e21945078",
+   "copied_sha256": "e944efb49abc3835c6d647a1c9e44c503bb21f31dd4ed2966a2a664e21945078",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "s2_netroute.py",
+   "source_sha256": "197d4a633f360c4c03eb7fa0f31c9e5b9bb30051b03d747002f1e4e451c41e54",
+   "copied_sha256": "e752b2813cd45669c9f21473ac5da2a254a3c528bdb34e93825f78ba755d1225",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 1,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 5
+  },
+  {
+   "file": "s2_route.py",
+   "source_sha256": "bbd2084f862840d31e115b19e5f7ac4a7243465d58be4afe98248421b39f4917",
+   "copied_sha256": "bbd2084f862840d31e115b19e5f7ac4a7243465d58be4afe98248421b39f4917",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "s2_run.sh",
+   "source_sha256": "0e14712d35bc8009df716a9eab1067aec535e7e5bf6745d88dd73971a6d933dc",
+   "copied_sha256": "46e347434e60d9120a495d3d1b0713c50fc8648ebedca034989b8b4fc1ab85de",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 2,
+    "jr_block_relief": 2
+   },
+   "edits": [],
+   "diff_lines": 13
+  },
+  {
+   "file": "s2_vip.py",
+   "source_sha256": "3348657094f26109110248c13b094ccf6eb9c53ce94b3c4cb8b9950416711163",
+   "copied_sha256": "3348657094f26109110248c13b094ccf6eb9c53ce94b3c4cb8b9950416711163",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "s3_poses.py",
+   "source_sha256": "8cc04781fbeb9441bbc2c01a756a76836fa7699712768b82c3cd56ea079fb7eb",
+   "copied_sha256": "8cc04781fbeb9441bbc2c01a756a76836fa7699712768b82c3cd56ea079fb7eb",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "s3b_route.py",
+   "source_sha256": "ec55c8c5bdc246c6005a7011252ebb7c7cf87989577e0e59478d530302320668",
+   "copied_sha256": "ec55c8c5bdc246c6005a7011252ebb7c7cf87989577e0e59478d530302320668",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "s8_make.py",
+   "source_sha256": "94400a600268ff4d88801c4fe68b7a696c1e0dfe5eb4d667046a082807119b33",
+   "copied_sha256": "94400a600268ff4d88801c4fe68b7a696c1e0dfe5eb4d667046a082807119b33",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "s8_ns5.py",
+   "source_sha256": "162e004d96256281d4a438bc807213f3a9b1605f3de266d5d41148d8d91e80df",
+   "copied_sha256": "8d95e7246d77f4679251b7d77e0bb22885a0072f74d4c5ef0a8aa9e9468d8159",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 3,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 10
+  },
+  {
+   "file": "seed.py",
+   "source_sha256": "c5114982f96e9da73f7015d3f3e17c61b1e4175d58fa0597b1016142b1a7570a",
+   "copied_sha256": "3254ca177743484d2cc9c1682bbfe20d632d5718c44cd6095523155b186d2fa6",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 3,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 11
+  },
+  {
+   "file": "stack.py",
+   "source_sha256": "721ce383d449e3cc2acce625e9072b05c2bd4b33e31c4f191760f6cdc5547411",
+   "copied_sha256": "721ce383d449e3cc2acce625e9072b05c2bd4b33e31c4f191760f6cdc5547411",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "stage0.py",
+   "source_sha256": "db3f76176d5a51096efeda5c15049543f75a6b08e0e14ea93827ab351ee3016b",
+   "copied_sha256": "2341705e8dc7e6371a93feba3ee4d1427b56ad15cefef55faae354cbd3c84329",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 2,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 7
+  },
+  {
+   "file": "trial.sh",
+   "source_sha256": "097e25e692a3fbf7bc4c8df5cf0c4533f5486b803b0f3610a53feddc4b765576",
+   "copied_sha256": "6b59aeadf9220929ac28df1387d5c9e465ac1e083c2565b0499d37548f2a3cfa",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 2,
+    "jr_block_relief": 2
+   },
+   "edits": [],
+   "diff_lines": 10
+  },
+  {
+   "file": "trial_st0.py",
+   "source_sha256": "54675fe9007f6d2071d0eb796b75213d45202754e4a75961df450a351dd6a3c7",
+   "copied_sha256": "54675fe9007f6d2071d0eb796b75213d45202754e4a75961df450a351dd6a3c7",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  },
+  {
+   "file": "via_legality.py",
+   "source_sha256": "f06be771cdfa88a829bc51643ff4d7d4f3c8ded6c4551d909b0c23696370844b",
+   "copied_sha256": "f06be771cdfa88a829bc51643ff4d7d4f3c8ded6c4551d909b0c23696370844b",
+   "copy_rule_substitutions": {
+    "jr-relief2-": 0,
+    "jr_block_relief": 0
+   },
+   "edits": [],
+   "diff_lines": 0
+  }
+ ]
+}
