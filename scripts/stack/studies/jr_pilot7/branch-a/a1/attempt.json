@@ -1,0 +1,73 @@
+{
+ "dir": ".circuit-cache/jr-pilot7-a1",
+ "flags": [
+  "--no-fanout",
+  "--max-passes",
+  "3"
+ ],
+ "threads": 2,
+ "time_limit_sec": 14400,
+ "heap_mb": 4096,
+ "nproc": 4,
+ "exit_code": 3,
+ "wall_sec": 14519,
+ "queue_wait_sec": 0,
+ "board_in_sha256": "909bc917f849d8edbde58937f748598c81ea5dced81c0c646c59ed4fd94ed19a",
+ "dsn_sha256": "c9c58b5b79ad0d0095942b6541c6fd51c5254388c57e990168fbe5cb8f430c40",
+ "ses_sha256": "absent",
+ "session": false,
+ "log_sha256": "744aa9cd41a0d51589238eb3650de7c9d5d1684b1f0ed8b393cea1bc55229b16",
+ "routing_pass_lines": [],
+ "routing_pass_count": 0,
+ "fanout_lines_excluded": [],
+ "outside_requests_blocked": [
+  "java.net.UnknownHostException: jdk.internal.util.Exceptions$NonSocketInfo@62379589router: Temporary failure in name resolution",
+  "Caused by: java.net.UnknownHostException: router: Temporary failure in name resolution",
+  "java.net.UnknownHostException: jdk.internal.util.Exceptions$NonSocketInfo@1fa121e2router: Temporary failure in name resolution",
+  "Caused by: java.net.UnknownHostException: router: Temporary failure in name resolution",
+  "java.net.UnknownHostException: jdk.internal.util.Exceptions$NonSocketInfo@5dda768frouter: Temporary failure in name resolution",
+  "Caused by: java.net.UnknownHostException: router: Temporary failure in name resolution",
+  "2026-12-05 14:38:29.447 WARN   Analytics tracking: first delivery failure in this window - /v1/analytics/identify - UnknownHostException: api.freerouting.app. Further failures will be aggregated and reported every 60 minutes. \u2192 Action: DNS resolution failed. Verify that this host has network access and that api.freerouting.app is reachable (try: nslookup api.freerouting.app).",
+  "  \u2022 /v1/analytics/track - UnknownHostException: api.freerouting.app: 4\u00d7",
+  "      \u2192 Action: DNS resolution failed. Verify that this host has network access and that api.freerouting.app is reachable (try: nslookup api.freerouting.app).",
+  "  \u2022 /v1/analytics/identify - UnknownHostException: api.freerouting.app: 1\u00d7",
+  "      \u2192 Action: DNS resolution failed. Verify that this host has network access and that api.freerouting.app is reachable (try: nslookup api.freerouting.app)."
+ ],
+ "route_py": {
+  "status": "TIMEOUT DRAFT",
+  "thread_limit": 2,
+  "heap_mb": 4096,
+  "time_limit_sec": 14400,
+  "router_runtime_sec": 14400.61,
+  "sampled_peak_memory_mb": 1958.91,
+  "routed_net_count": null,
+  "unrouted_net_count": 226,
+  "via_count": 3228,
+  "total_track_length_mm": 26895.6157,
+  "router_exit_code": null,
+  "preexisting_tracks_preserved": 32513,
+  "error": null,
+  "router_skipped": null,
+  "fanout_enabled": false,
+  "max_passes": 3,
+  "runtime_sec": 14512.484,
+  "native_unconnected_edge_count": 282,
+  "native_gate_status": "OPEN EDGES",
+  "before": {
+   "rule_errors": 0,
+   "rule_warnings": 662,
+   "unconnected_items": 282,
+   "schematic_parity_issues": 0
+  },
+  "prepared": {
+   "rule_errors": 0,
+   "rule_warnings": 662,
+   "unconnected_items": 282,
+   "schematic_parity_issues": 0
+  }
+ },
+ "guard_run_sec": 14519,
+ "queued": false,
+ "queue_wait_basis": "wall time minus the guard run time (heavy-guard verdict line)",
+ "wall_minus_router_sec": 118.39
+}

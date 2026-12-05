@@ -1,0 +1,143 @@
+{
+ "osc-jack-right": {
+  "before_report": ".circuit-cache/el8-before/osc-jack-right/drc.json",
+  "after_report": "boards/osc-jack-right/reports/drc.json",
+  "warnings_by_type": {
+   "hole_to_hole": [
+    5,
+    5
+   ],
+   "lib_footprint_issues": [
+    199,
+    0
+   ],
+   "silk_edge_clearance": [
+    13,
+    13
+   ],
+   "silk_over_copper": [
+    199,
+    199
+   ],
+   "silk_overlap": [
+    199,
+    199
+   ],
+   "text_height": [
+    59,
+    59
+   ],
+   "track_dangling": [
+    196,
+    196
+   ],
+   "via_dangling": [
+    16,
+    16
+   ]
+  },
+  "total": [
+   886,
+   687
+  ],
+  "explanation": "The whole drop is lib_footprint_issues 199 -> 0. The before report (before_drc.sh) ran on a git-archive copy of boards/osc-jack-right alone, where KiCad reports \"The footprint library 'zudo-osc-hole-field' is not enabled in the current configuration\" for 199 footprints; the after report ran in the repository's board folder, where the library resolves. Every board-related warning type is equal before and after.",
+  "tracked_report_at_39b23683_predates_the_boards": {
+   "hole_to_hole": 5,
+   "silk_edge_clearance": 13,
+   "silk_over_copper": 199,
+   "silk_overlap": 199,
+   "text_height": 59,
+   "track_dangling": 3
+  }
+ },
+ "osc-jack-left": {
+  "before_report": ".circuit-cache/el8-before/osc-jack-left/drc.json",
+  "after_report": "boards/osc-jack-left/reports/drc.json",
+  "warnings_by_type": {
+   "hole_to_hole": [
+    1,
+    1
+   ],
+   "lib_footprint_issues": [
+    199,
+    0
+   ],
+   "silk_edge_clearance": [
+    8,
+    8
+   ],
+   "silk_over_copper": [
+    199,
+    199
+   ],
+   "silk_overlap": [
+    199,
+    199
+   ],
+   "text_height": [
+    43,
+    43
+   ],
+   "track_dangling": [
+    199,
+    199
+   ],
+   "via_dangling": [
+    34,
+    34
+   ]
+  },
+  "total": [
+   882,
+   683
+  ],
+  "explanation": "The whole drop is lib_footprint_issues 199 -> 0. The before report (before_drc.sh) ran on a git-archive copy of boards/osc-jack-left alone, where KiCad reports \"The footprint library 'zudo-osc-hole-field' is not enabled in the current configuration\" for 199 footprints; the after report ran in the repository's board folder, where the library resolves. Every board-related warning type is equal before and after.",
+  "tracked_report_at_39b23683_predates_the_boards": {
+   "hole_to_hole": 1,
+   "silk_edge_clearance": 8,
+   "silk_over_copper": 199,
+   "silk_overlap": 199,
+   "text_height": 43,
+   "track_dangling": 4
+  }
+ },
+ "osc-core": {
+  "before_report": ".circuit-cache/el8-stage3/k-repair-after-drc.json",
+  "after_report": "boards/osc-core/reports/drc.json",
+  "warnings_by_type": {
+   "hole_to_hole": [
+    80,
+    80
+   ],
+   "silk_edge_clearance": [
+    4,
+    4
+   ],
+   "silk_over_copper": [
+    199,
+    199
+   ],
+   "silk_overlap": [
+    199,
+    199
+   ],
+   "text_height": [
+    4,
+    4
+   ],
+   "track_dangling": [
+    98,
+    98
+   ],
+   "via_dangling": [
+    16,
+    16
+   ]
+  },
+  "total": [
+   600,
+   600
+  ],
+  "explanation": "Equal by type: the before report is the native DRC of the step 1 repaired K in its own project folder (stage3_repair.sh)."
+ }
+}

@@ -1,0 +1,977 @@
+{
+ "schema_version": 1,
+ "status": "STOP at stage 2 class 4 (inverting nodes, M2); unvalidated draft",
+ "brief_stop": "An inverting node cannot be completed under rungs 1 to 3. List every pad with its distance and face.",
+ "nodes_total": 56,
+ "nodes_complete": 47,
+ "nodes_open": 9,
+ "open_pads": 16,
+ "rung_counts_all_nodes": {
+  "0": 0,
+  "1": 66,
+  "2": 11,
+  "3": 79
+ },
+ "open_nodes": [
+  {
+   "amp_pin": "U4148.6",
+   "net": "X5DFD6680674119D1FA3B",
+   "source_net": "/E1/C9f1934_SENSE",
+   "pin_face": "B",
+   "pads": [
+    {
+     "pad": "RB4115.1",
+     "distance_mm": 7.3195,
+     "face": "B",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": true,
+     "method": "exact, via pair, In2.Cu",
+     "rung3_reason": "beyond 5.0 mm",
+     "stacked_rail_pins": []
+    },
+    {
+     "pad": "D4118.2",
+     "distance_mm": 9.8837,
+     "face": "B",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": true,
+     "method": "exact, via pair, In2.Cu",
+     "rung3_reason": "beyond 5.0 mm",
+     "stacked_rail_pins": []
+    },
+    {
+     "pad": "D4120.1",
+     "distance_mm": 10.1908,
+     "face": "B",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": false,
+     "method": null,
+     "rung3_reason": "beyond 5.0 mm",
+     "any_path_diagnostic": {
+      "connected": false,
+      "vias": null,
+      "layers": null,
+      "reason": [
+       "search_exhausted"
+      ]
+     },
+     "finding": "no path on any signal layer with any number of vias (search exhausted): enclosed on this board",
+     "stacked_rail_pins": [
+      "U8402.11"
+     ]
+    }
+   ],
+   "open_pads": 1
+  },
+  {
+   "amp_pin": "U7209.2",
+   "net": "X032DEFAB58B5D6A40DD9",
+   "source_net": "/A02/C6cb7d9_SENSE",
+   "pin_face": "B",
+   "pads": [
+    {
+     "pad": "D7204.2",
+     "distance_mm": 7.3288,
+     "face": "B",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": false,
+     "method": null,
+     "rung3_reason": "beyond 5.0 mm",
+     "any_path_diagnostic": {
+      "connected": true,
+      "vias": 4,
+      "layers": [
+       "B.Cu",
+       "In2.Cu",
+       "In3.Cu"
+      ],
+      "reason": []
+     },
+     "finding": "a path exists only outside rung 3 (4 vias, layers B.Cu, In2.Cu, In3.Cu)",
+     "stacked_rail_pins": []
+    },
+    {
+     "pad": "R7230.1",
+     "distance_mm": 9.0883,
+     "face": "B",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": false,
+     "method": null,
+     "rung3_reason": "beyond 5.0 mm",
+     "any_path_diagnostic": {
+      "connected": true,
+      "vias": 4,
+      "layers": [
+       "B.Cu",
+       "In2.Cu",
+       "In3.Cu"
+      ],
+      "reason": []
+     },
+     "finding": "a path exists only outside rung 3 (4 vias, layers B.Cu, In2.Cu, In3.Cu)",
+     "stacked_rail_pins": []
+    },
+    {
+     "pad": "D7206.1",
+     "distance_mm": 11.8155,
+     "face": "B",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": false,
+     "method": null,
+     "rung3_reason": "beyond 5.0 mm",
+     "any_path_diagnostic": {
+      "connected": true,
+      "vias": 4,
+      "layers": [
+       "B.Cu",
+       "In2.Cu",
+       "In3.Cu"
+      ],
+      "reason": []
+     },
+     "finding": "a path exists only outside rung 3 (4 vias, layers B.Cu, In2.Cu, In3.Cu)",
+     "stacked_rail_pins": []
+    }
+   ],
+   "open_pads": 3
+  },
+  {
+   "amp_pin": "U7209.6",
+   "net": "X7F88F8E065F7A59ABE51",
+   "source_net": "/A02/Cd4fa3b_SENSE",
+   "pin_face": "B",
+   "pads": [
+    {
+     "pad": "D7209.2",
+     "distance_mm": 0.1077,
+     "face": "F",
+     "pin_face": "B",
+     "rung": 2,
+     "ok": true,
+     "method": "exact, one via",
+     "rung3_reason": null,
+     "stacked_rail_pins": []
+    },
+    {
+     "pad": "R7231.1",
+     "distance_mm": 8.1488,
+     "face": "B",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": true,
+     "method": "exact, via pair, In2.Cu",
+     "rung3_reason": "beyond 5.0 mm",
+     "stacked_rail_pins": []
+    },
+    {
+     "pad": "D7211.1",
+     "distance_mm": 9.1973,
+     "face": "B",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": false,
+     "method": null,
+     "rung3_reason": "beyond 5.0 mm",
+     "any_path_diagnostic": {
+      "connected": false,
+      "vias": null,
+      "layers": null,
+      "reason": [
+       "search_exhausted"
+      ]
+     },
+     "finding": "no path on any signal layer with any number of vias (search exhausted): enclosed on this board",
+     "stacked_rail_pins": []
+    }
+   ],
+   "open_pads": 1
+  },
+  {
+   "amp_pin": "U7209.9",
+   "net": "XEDAA78B5B7C8A1AB18D1",
+   "source_net": "/A02/C3c74b6_SENSE",
+   "pin_face": "B",
+   "pads": [
+    {
+     "pad": "R7232.1",
+     "distance_mm": 2.9753,
+     "face": "F",
+     "pin_face": "B",
+     "rung": 2,
+     "ok": true,
+     "method": "exact, one via",
+     "rung3_reason": null,
+     "stacked_rail_pins": []
+    },
+    {
+     "pad": "D7214.2",
+     "distance_mm": 8.9113,
+     "face": "B",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": false,
+     "method": null,
+     "rung3_reason": "beyond 5.0 mm",
+     "any_path_diagnostic": {
+      "connected": false,
+      "vias": null,
+      "layers": null,
+      "reason": [
+       "search_exhausted"
+      ]
+     },
+     "finding": "no path on any signal layer with any number of vias (search exhausted): enclosed on this board",
+     "stacked_rail_pins": []
+    },
+    {
+     "pad": "D7216.1",
+     "distance_mm": 14.3286,
+     "face": "B",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": false,
+     "method": null,
+     "rung3_reason": "beyond 5.0 mm",
+     "any_path_diagnostic": {
+      "connected": false,
+      "vias": null,
+      "layers": null,
+      "reason": [
+       "search_exhausted"
+      ]
+     },
+     "finding": "no path on any signal layer with any number of vias (search exhausted): enclosed on this board",
+     "stacked_rail_pins": []
+    }
+   ],
+   "open_pads": 2
+  },
+  {
+   "amp_pin": "U7306.9",
+   "net": "X6ADD434F9EB62A0584C4",
+   "source_net": "/A03/RESTORE_NODE",
+   "pin_face": "F",
+   "pads": [
+    {
+     "pad": "R7326.2",
+     "distance_mm": 4.0648,
+     "face": "F",
+     "pin_face": "F",
+     "rung": 3,
+     "ok": false,
+     "method": null,
+     "rung3_reason": "no path on the pin face under rung 1",
+     "any_path_diagnostic": {
+      "connected": false,
+      "vias": null,
+      "layers": null,
+      "reason": [
+       "search_exhausted"
+      ]
+     },
+     "finding": "no path on any signal layer with any number of vias (search exhausted): enclosed on this board",
+     "stacked_rail_pins": [
+      "U7309.4"
+     ]
+    },
+    {
+     "pad": "R7325.2",
+     "distance_mm": 7.7384,
+     "face": "F",
+     "pin_face": "F",
+     "rung": 3,
+     "ok": false,
+     "method": null,
+     "rung3_reason": "beyond 5.0 mm",
+     "any_path_diagnostic": {
+      "connected": false,
+      "vias": null,
+      "layers": null,
+      "reason": [
+       "search_exhausted"
+      ]
+     },
+     "finding": "no path on any signal layer with any number of vias (search exhausted): enclosed on this board",
+     "stacked_rail_pins": []
+    }
+   ],
+   "open_pads": 2
+  },
+  {
+   "amp_pin": "U7406.9",
+   "net": "XC8A3BB52F6673CB5AA53",
+   "source_net": "/A04/RESTORE_NODE",
+   "pin_face": "F",
+   "pads": [
+    {
+     "pad": "R7426.2",
+     "distance_mm": 24.3527,
+     "face": "B",
+     "pin_face": "F",
+     "rung": 3,
+     "ok": true,
+     "method": "grid, pad to pin, In2.Cu",
+     "rung3_reason": "beyond 5.0 mm",
+     "stacked_rail_pins": []
+    },
+    {
+     "pad": "R7425.2",
+     "distance_mm": 25.5564,
+     "face": "B",
+     "pin_face": "F",
+     "rung": 3,
+     "ok": false,
+     "method": null,
+     "rung3_reason": "beyond 5.0 mm",
+     "any_path_diagnostic": {
+      "connected": false,
+      "vias": null,
+      "layers": null,
+      "reason": [
+       "search_exhausted"
+      ]
+     },
+     "finding": "no path on any signal layer with any number of vias (search exhausted): enclosed on this board",
+     "stacked_rail_pins": []
+    }
+   ],
+   "open_pads": 1
+  },
+  {
+   "amp_pin": "U7609.6",
+   "net": "X8741F6E803CC71508C5F",
+   "source_net": "/A06/Cd4fa3b_SENSE",
+   "pin_face": "B",
+   "pads": [
+    {
+     "pad": "D7611.1",
+     "distance_mm": 7.3529,
+     "face": "B",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": true,
+     "method": "exact, via pair, In2.Cu",
+     "rung3_reason": "beyond 5.0 mm",
+     "stacked_rail_pins": [
+      "C7513.1"
+     ]
+    },
+    {
+     "pad": "D7609.2",
+     "distance_mm": 19.4251,
+     "face": "F",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": false,
+     "method": null,
+     "rung3_reason": "beyond 5.0 mm",
+     "any_path_diagnostic": {
+      "connected": true,
+      "vias": 4,
+      "layers": [
+       "B.Cu",
+       "F.Cu",
+       "In3.Cu"
+      ],
+      "reason": []
+     },
+     "finding": "a path exists only outside rung 3 (4 vias, layers B.Cu, F.Cu, In3.Cu)",
+     "stacked_rail_pins": []
+    },
+    {
+     "pad": "R7631.1",
+     "distance_mm": 24.0494,
+     "face": "F",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": false,
+     "method": null,
+     "rung3_reason": "beyond 5.0 mm",
+     "any_path_diagnostic": {
+      "connected": true,
+      "vias": 3,
+      "layers": [
+       "B.Cu",
+       "F.Cu",
+       "In2.Cu",
+       "In3.Cu"
+      ],
+      "reason": []
+     },
+     "finding": "a path exists only outside rung 3 (3 vias, layers B.Cu, F.Cu, In2.Cu, In3.Cu)",
+     "stacked_rail_pins": []
+    }
+   ],
+   "open_pads": 2
+  },
+  {
+   "amp_pin": "U8418.6",
+   "net": "X17C90830551FE88A20DB",
+   "source_net": "/M4B/Cf876de_SENSE",
+   "pin_face": "B",
+   "pads": [
+    {
+     "pad": "R8486.1",
+     "distance_mm": 4.0732,
+     "face": "B",
+     "pin_face": "B",
+     "rung": 1,
+     "ok": true,
+     "method": "exact, one bend",
+     "rung3_reason": null,
+     "stacked_rail_pins": [
+      "C8428.1",
+      "U8415.8"
+     ]
+    },
+    {
+     "pad": "D8430.1",
+     "distance_mm": 20.4003,
+     "face": "B",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": false,
+     "method": null,
+     "rung3_reason": "beyond 5.0 mm",
+     "any_path_diagnostic": {
+      "connected": false,
+      "vias": null,
+      "layers": null,
+      "reason": [
+       "search_exhausted"
+      ]
+     },
+     "finding": "no path on any signal layer with any number of vias (search exhausted): enclosed on this board",
+     "stacked_rail_pins": [
+      "C8428.1",
+      "U8415.8"
+     ]
+    },
+    {
+     "pad": "D8428.2",
+     "distance_mm": 29.0006,
+     "face": "B",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": false,
+     "method": null,
+     "rung3_reason": "beyond 5.0 mm",
+     "any_path_diagnostic": {
+      "connected": false,
+      "vias": null,
+      "layers": null,
+      "reason": [
+       "search_exhausted"
+      ]
+     },
+     "finding": "no path on any signal layer with any number of vias (search exhausted): enclosed on this board",
+     "stacked_rail_pins": [
+      "C8428.1",
+      "U8415.8"
+     ]
+    }
+   ],
+   "open_pads": 2
+  },
+  {
+   "amp_pin": "U8418.9",
+   "net": "X55C56052B5DE13AA2445",
+   "source_net": "/M4B/C320656_SENSE",
+   "pin_face": "B",
+   "pads": [
+    {
+     "pad": "R8487.1",
+     "distance_mm": 9.2834,
+     "face": "B",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": true,
+     "method": "exact, via pair, In2.Cu",
+     "rung3_reason": "beyond 5.0 mm",
+     "stacked_rail_pins": []
+    },
+    {
+     "pad": "D8432.2",
+     "distance_mm": 34.9602,
+     "face": "B",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": false,
+     "method": null,
+     "rung3_reason": "beyond 5.0 mm",
+     "any_path_diagnostic": {
+      "connected": true,
+      "vias": 4,
+      "layers": [
+       "B.Cu",
+       "In2.Cu",
+       "In3.Cu"
+      ],
+      "reason": []
+     },
+     "finding": "a path exists only outside rung 3 (4 vias, layers B.Cu, In2.Cu, In3.Cu)",
+     "stacked_rail_pins": []
+    },
+    {
+     "pad": "D8434.1",
+     "distance_mm": 35.0172,
+     "face": "B",
+     "pin_face": "B",
+     "rung": 3,
+     "ok": false,
+     "method": null,
+     "rung3_reason": "beyond 5.0 mm",
+     "any_path_diagnostic": {
+      "connected": true,
+      "vias": 4,
+      "layers": [
+       "B.Cu",
+       "In2.Cu",
+       "In3.Cu"
+      ],
+      "reason": []
+     },
+     "finding": "a path exists only outside rung 3 (4 vias, layers B.Cu, In2.Cu, In3.Cu)",
+     "stacked_rail_pins": []
+    }
+   ],
+   "open_pads": 2
+  }
+ ],
+ "placement_requests_over_10mm": [
+  {
+   "net": "X5DFD6680674119D1FA3B",
+   "amp_pin": "U4148.6",
+   "pads_over_10mm": [
+    {
+     "pad": "D4120.1",
+     "distance_mm": 10.1908,
+     "face": "B"
+    }
+   ]
+  },
+  {
+   "net": "XC461F226A89444B6A743",
+   "amp_pin": "U4548.6",
+   "pads_over_10mm": [
+    {
+     "pad": "RB4515.1",
+     "distance_mm": 15.8873,
+     "face": "F"
+    }
+   ]
+  },
+  {
+   "net": "X4EE3A0E3D3B3218CE46F",
+   "amp_pin": "U4647.13",
+   "pads_over_10mm": [
+    {
+     "pad": "D4610.1",
+     "distance_mm": 17.2218,
+     "face": "F"
+    }
+   ]
+  },
+  {
+   "net": "XEA7C7050656B2E06AA0A",
+   "amp_pin": "U4648.2",
+   "pads_over_10mm": [
+    {
+     "pad": "RB4614.1",
+     "distance_mm": 15.1696,
+     "face": "F"
+    }
+   ]
+  },
+  {
+   "net": "X34683CFE3D709E727518",
+   "amp_pin": "U4648.6",
+   "pads_over_10mm": [
+    {
+     "pad": "D4618.2",
+     "distance_mm": 10.2986,
+     "face": "F"
+    },
+    {
+     "pad": "RB4615.1",
+     "distance_mm": 12.7483,
+     "face": "F"
+    }
+   ]
+  },
+  {
+   "net": "X1DB1078C31A5B472A306",
+   "amp_pin": "U5213.6",
+   "pads_over_10mm": [
+    {
+     "pad": "R5274.1",
+     "distance_mm": 14.423,
+     "face": "F"
+    }
+   ]
+  },
+  {
+   "net": "X2AB98CAA3941A815B33E",
+   "amp_pin": "U5213.9",
+   "pads_over_10mm": [
+    {
+     "pad": "D5227.1",
+     "distance_mm": 10.5332,
+     "face": "B"
+    },
+    {
+     "pad": "R5275.1",
+     "distance_mm": 11.024,
+     "face": "F"
+    }
+   ]
+  },
+  {
+   "net": "X644D5B39CA94D516B1A0",
+   "amp_pin": "U7106.9",
+   "pads_over_10mm": [
+    {
+     "pad": "R7125.2",
+     "distance_mm": 10.2925,
+     "face": "F"
+    }
+   ]
+  },
+  {
+   "net": "X21DC3F2A5B101B15665E",
+   "amp_pin": "U7109.9",
+   "pads_over_10mm": [
+    {
+     "pad": "D7114.2",
+     "distance_mm": 11.9257,
+     "face": "B"
+    }
+   ]
+  },
+  {
+   "net": "X3AFCEC5B2537486E1F80",
+   "amp_pin": "U7206.13",
+   "pads_over_10mm": [
+    {
+     "pad": "R7229.2",
+     "distance_mm": 25.3862,
+     "face": "B"
+    }
+   ]
+  },
+  {
+   "net": "X41EB05739B1DC7B68A3C",
+   "amp_pin": "U7206.9",
+   "pads_over_10mm": [
+    {
+     "pad": "R7226.2",
+     "distance_mm": 25.2885,
+     "face": "B"
+    },
+    {
+     "pad": "R7225.2",
+     "distance_mm": 33.0918,
+     "face": "B"
+    }
+   ]
+  },
+  {
+   "net": "X032DEFAB58B5D6A40DD9",
+   "amp_pin": "U7209.2",
+   "pads_over_10mm": [
+    {
+     "pad": "D7206.1",
+     "distance_mm": 11.8155,
+     "face": "B"
+    }
+   ]
+  },
+  {
+   "net": "XEDAA78B5B7C8A1AB18D1",
+   "amp_pin": "U7209.9",
+   "pads_over_10mm": [
+    {
+     "pad": "D7216.1",
+     "distance_mm": 14.3286,
+     "face": "B"
+    }
+   ]
+  },
+  {
+   "net": "X1C0C703189E5D7F5570E",
+   "amp_pin": "U7309.6",
+   "pads_over_10mm": [
+    {
+     "pad": "D7311.1",
+     "distance_mm": 11.3299,
+     "face": "B"
+    },
+    {
+     "pad": "R7331.1",
+     "distance_mm": 13.0527,
+     "face": "B"
+    }
+   ]
+  },
+  {
+   "net": "X2AD336C5EC760D8657A4",
+   "amp_pin": "U7309.9",
+   "pads_over_10mm": [
+    {
+     "pad": "D7314.2",
+     "distance_mm": 11.1881,
+     "face": "B"
+    }
+   ]
+  },
+  {
+   "net": "XC8A3BB52F6673CB5AA53",
+   "amp_pin": "U7406.9",
+   "pads_over_10mm": [
+    {
+     "pad": "R7426.2",
+     "distance_mm": 24.3527,
+     "face": "B"
+    },
+    {
+     "pad": "R7425.2",
+     "distance_mm": 25.5564,
+     "face": "B"
+    }
+   ]
+  },
+  {
+   "net": "X6CC70ECB51546AB13DE1",
+   "amp_pin": "U7409.2",
+   "pads_over_10mm": [
+    {
+     "pad": "R7430.1",
+     "distance_mm": 13.5615,
+     "face": "F"
+    }
+   ]
+  },
+  {
+   "net": "XE8DD7DCFD030742EDE49",
+   "amp_pin": "U7409.6",
+   "pads_over_10mm": [
+    {
+     "pad": "D7411.1",
+     "distance_mm": 13.2001,
+     "face": "F"
+    },
+    {
+     "pad": "R7431.1",
+     "distance_mm": 14.1158,
+     "face": "F"
+    }
+   ]
+  },
+  {
+   "net": "X11CA0C0A530C9144CB65",
+   "amp_pin": "U7409.9",
+   "pads_over_10mm": [
+    {
+     "pad": "R7432.1",
+     "distance_mm": 10.0995,
+     "face": "F"
+    }
+   ]
+  },
+  {
+   "net": "X3D2FF918A6CB0C220791",
+   "amp_pin": "U7509.6",
+   "pads_over_10mm": [
+    {
+     "pad": "D7509.2",
+     "distance_mm": 15.174,
+     "face": "B"
+    }
+   ]
+  },
+  {
+   "net": "X35E745E28FE360C09868",
+   "amp_pin": "U7509.9",
+   "pads_over_10mm": [
+    {
+     "pad": "D7514.2",
+     "distance_mm": 21.3866,
+     "face": "B"
+    },
+    {
+     "pad": "D7516.1",
+     "distance_mm": 23.9243,
+     "face": "B"
+    }
+   ]
+  },
+  {
+   "net": "XAB04BED8A750EB22FCB7",
+   "amp_pin": "U7606.13",
+   "pads_over_10mm": [
+    {
+     "pad": "R7629.2",
+     "distance_mm": 31.5774,
+     "face": "F"
+    }
+   ]
+  },
+  {
+   "net": "XD1E5F8E97315C9D21364",
+   "amp_pin": "U7609.2",
+   "pads_over_10mm": [
+    {
+     "pad": "D7606.1",
+     "distance_mm": 11.6754,
+     "face": "F"
+    }
+   ]
+  },
+  {
+   "net": "X8741F6E803CC71508C5F",
+   "amp_pin": "U7609.6",
+   "pads_over_10mm": [
+    {
+     "pad": "D7609.2",
+     "distance_mm": 19.4251,
+     "face": "F"
+    },
+    {
+     "pad": "R7631.1",
+     "distance_mm": 24.0494,
+     "face": "F"
+    }
+   ]
+  },
+  {
+   "net": "X23F38E54C87FA8ECD948",
+   "amp_pin": "U7609.9",
+   "pads_over_10mm": [
+    {
+     "pad": "D7616.1",
+     "distance_mm": 24.1093,
+     "face": "F"
+    }
+   ]
+  },
+  {
+   "net": "X0FA7E60F86C2C96AD686",
+   "amp_pin": "U8417.13",
+   "pads_over_10mm": [
+    {
+     "pad": "D8420.2",
+     "distance_mm": 17.6169,
+     "face": "B"
+    }
+   ]
+  },
+  {
+   "net": "XAB28750EBCB09B9B6AD2",
+   "amp_pin": "U8418.13",
+   "pads_over_10mm": [
+    {
+     "pad": "D8436.2",
+     "distance_mm": 34.2809,
+     "face": "B"
+    },
+    {
+     "pad": "D8438.1",
+     "distance_mm": 35.7696,
+     "face": "B"
+    }
+   ]
+  },
+  {
+   "net": "X27432EF04788E29311B3",
+   "amp_pin": "U8418.2",
+   "pads_over_10mm": [
+    {
+     "pad": "D8426.1",
+     "distance_mm": 32.0661,
+     "face": "B"
+    }
+   ]
+  },
+  {
+   "net": "X17C90830551FE88A20DB",
+   "amp_pin": "U8418.6",
+   "pads_over_10mm": [
+    {
+     "pad": "D8430.1",
+     "distance_mm": 20.4003,
+     "face": "B"
+    },
+    {
+     "pad": "D8428.2",
+     "distance_mm": 29.0006,
+     "face": "B"
+    }
+   ]
+  },
+  {
+   "net": "X55C56052B5DE13AA2445",
+   "amp_pin": "U8418.9",
+   "pads_over_10mm": [
+    {
+     "pad": "D8432.2",
+     "distance_mm": 34.9602,
+     "face": "B"
+    },
+    {
+     "pad": "D8434.1",
+     "distance_mm": 35.0172,
+     "face": "B"
+    }
+   ]
+  }
+ ],
+ "minus12v_in3_islands_after_class4": [
+  {
+   "area_mm2": 16358.418,
+   "bbox_mm": [
+    278.0,
+    70.501,
+    413.5,
+    213.5
+   ],
+   "holds_minus12v_items": false,
+   "items": 142
+  },
+  {
+   "area_mm2": 21.533,
+   "bbox_mm": [
+    304.45,
+    94.151,
+    308.25,
+    105.673
+   ],
+   "holds_minus12v_items": true,
+   "items": 1
+  },
+  {
+   "area_mm2": 2.873,
+   "bbox_mm": [
+    303.95,
+    103.9,
+    305.45,
+    106.587
+   ],
+   "holds_minus12v_items": true,
+   "items": 1
+  }
+ ],
+ "not_done_after_stop": [
+  "joining the -12V In3.Cu islands that hold -12V items (M2 term)",
+  "stage 2 replay",
+  "stage 2b",
+  "branch B",
+  "branch A",
+  "result board, pictures, durable copy"
+ ]
+}

@@ -1,0 +1,33 @@
+---
+title: "Instrument 3D preview"
+description: "Interactive 3D preview of the OSC Hole Field stack: panel, front boards, core board K and PD20, as an unvalidated candidate view."
+sidebar_position: 12
+---
+
+[Open the interactive 3D preview](/assets/osc-hole-field/instrument-3d.html). It is a single self-contained page, about 6.7 MB.
+
+**This is a candidate view and an UNVALIDATED DRAFT.** It is not adopted and is not the selected prototype configuration. Owner visual confirmation is PENDING. Routing on K, physical fit, clearances, electrical behaviour and manufacturing are NOT RUN. Nothing on the page is evidence for any of them.
+
+## What it shows
+
+- **Panel.** Drawn from y 8 to 298 mm (290 mm tall) after the 8 mm top trim of DS-256/DS-257. The trim is a preview override; the panel, lock and partition sources are unchanged.
+- **Front boards.** JL, JR, P, EL and the octave adapters are parsed from their `.kicad_pcb` drafts.
+- **Core board K.** The K placement candidate: a placement without copper.
+- **PD20.** Shown as simplified outlines and part boxes in K's corner cut-out. It is turned a quarter turn with USB-C to the back wall, flipped so its cooler faces the case rear (DS-250), and fixed to the case floor (DS-251). Its J6 −12 V terminal position is OPEN (DS-261 to DS-263).
+- **Flat links.** The 62 FH12 links between the front boards and K, drawn from the link study record.
+
+Component heights are illustrative display values. The configuration name and source commit are printed in the page footer.
+
+## Views
+
+![Assembled view](/assets/osc-hole-field/instrument-3d-assembled.png)
+
+![Exploded view](/assets/osc-hole-field/instrument-3d-exploded.png)
+
+## Where it comes from
+
+- **Generator and configuration:** `project/osc-hole-field/instrument-preview/`.
+- **K placement study and records:** `scripts/stack/studies/mc04_k_replace/`.
+- **Decisions:** DS-244 onward in `circuit/orchestration/campaigns/osc-stack-20261114/decisions.md`.
+
+The page is regenerated whenever the K candidate changes, so the image above can lag the interactive page.

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-clt-104-be",
+      "record_ids": [
+        "rec-clt-104-02-l-d-be-k-tr"
+      ],
+      "fact_ids": [
+        "fact-clt-104-be-mating",
+        "fact-clt-104-be-insertion",
+        "fact-clt-104-be-pin-sequence"
+      ],
+      "conditions": "EL-to-P joint (DS-14, DS-28): six EL B.Cu sockets over six P F.Cu TW stackers at 7.2 mm; post passes through the -BE body into 0.86 mm EL holes; coupon pending",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-clt-104-be-pad-trim-ds308",
+      "record_ids": [
+        "rec-clt-104-02-l-d-be-k-tr"
+      ],
+      "fact_ids": [
+        "fact-clt-104-be-land-be",
+        "fact-clt-104-be-be-holes"
+      ],
+      "conditions": "DS-308 (owner decision, option B): project deviation from Samtec layout rev J fig 5. On the EL B.Cu footprint each socket pad is shortened 0.07 mm on the NPTH side: 0.89 x 1.33 mm at 2.295 mm, NPTH-side edge 1.63 mm, outer edge 2.96 mm and outer span 5.92 mm kept, NPTH 0.86 mm at 1.000 mm unchanged, so the pad to its own NPTH is 0.200 mm nominal (0.175 mm with the hole at +0.05 mm) instead of 0.130 mm. The vendor fact (pad 1.40 mm across) is unchanged. Foot flat left on the pad 0.945 mm nominal (raster read, ASSUMED). A scoped hole_clearance rule of 0.20 mm covers only a socket pad against its own footprint NPTH on the EL variant copies",
+      "verdict": "NEEDS BENCH",
+      "project_deviation": {
+        "decision": "DS-308",
+        "statement": "project deviation from Samtec layout rev J fig 5",
+        "vendor_value": {
+          "pad_across": 1.4,
+          "pad_centre": 2.26,
+          "npth_side_edge": 1.56,
+          "pad_to_own_npth": 0.13
+        },
+        "project_value": {
+          "pad_across": 1.33,
+          "pad_centre": 2.295,
+          "npth_side_edge": 1.63,
+          "pad_to_own_npth": 0.2,
+          "npth_side_trim": 0.07
+        },
+        "unit": "mm",
+        "cites": [
+          {
+            "what": "Samtec recommended PCB layout rev J (fig 5)",
+            "source_id": "src-clt-104-be-layout",
+            "path": "circuit-dev-resources:samtec/clt/clt-1xx-02-xx-d-recommended-pcb-layout-rev-j.pdf",
+            "sha256": "55368dafc562d29d1c0aaa02933cdeedc27fee0403cb53c40a9caecc1d05ab9f"
+          },
+          {
+            "what": "Samtec print rev CT",
+            "source_id": "src-clt-104-be-print",
+            "path": "circuit-dev-resources:samtec/clt/clt-1xx-02-xx-d-print-rev-ct.pdf",
+            "sha256": "0f2251dfcf25fb80a1f29209bce3a8cf8170c51c4ab75c6faee32055b343c6ef"
+          },
+          {
+            "what": "retained fabricator capabilities capture (NPTH to track 0.2 mm; no NPTH-to-SMD-pad row)",
+            "path": "circuit-dev-resources:distributor-captures/jlcpcb-web/zudo-led-block-a7-20261122/jlc-pcb-capabilities.html.gz",
+            "sha256": "e968a533fbf4aaadd2ac86f1db320a09eda3b1f86ed8fd20b95a42e81267a2bb"
+          },
+          {
+            "what": "DS-301 (6) pad-to-NPTH record",
+            "path": "scripts/stack/studies/el_joint_parts/result-ds301-clt-npth.json",
+            "sha256": "fcbdc2e37110bd34ab7d754deb54bab572f07e4b6bd1399bbb0253e3cd5855a9"
+          },
+          {
+            "what": "JLCPCB rigid PCB capabilities page, owner browser save 2026-12-01 (published capability observation; not a quote, design review or acceptance); re-reads the fabricator rows for the 0.20 mm socket pad to own NPTH gap",
+            "authoritative_url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+            "path": "circuit-dev-resources:distributor-captures/jlcpcb-web/zudo-osc-hole-field-pcb-capabilities-20261201/jlcpcb-pcb-capabilities-owner-browser-save-20261201.zip",
+            "sha256": "abbf2c1e99547294cbdac0ddf2817495741b7e57c6fbfceff9310c5fa3521f55",
+            "main_html": "PCB Manufacturing & Assembly Capabilities - JLCPCB.html",
+            "main_html_sha256": "dd1c1999962631f40303100913a76e5ce677448083b07609d5e471dafa8d6242",
+            "hash_list": "circuit-dev-resources:distributor-captures/jlcpcb-web/zudo-osc-hole-field-pcb-capabilities-20261201/SHA256SUMS",
+            "hash_list_sha256": "75140a077a1bcefd7cd1b41036683cb5e2b15c16d6a0fd97179984bdc2ac6024",
+            "capture_log": "circuit-dev-resources:distributor-captures/jlcpcb-web/zudo-osc-hole-field-pcb-capabilities-20261201/capture-log.json",
+            "capture_log_sha256": "785c87d52660db97fc3ec02e226804f81704d12bbb73d3014f9bdb69cf2077bb",
+            "retained_at": "circuit-dev-resources commit 17ed358 (branch claude/project-thread-gmj204, PR #11)",
+            "captured": "2026-12-01",
+            "locator": "web page, no page numbers; sections \"Traces\" and \"Soldermask\"",
+            "rows": [
+              "Traces: \"NPTH to Track\" \"0.2mm\"",
+              "Blind Slot: \"Safety distance (S): ≥0.2mm (The distance from NPTH blind slots to pad/traces/copper plane)\"",
+              "Backdrill: \"Safety Distance(S): ≥0.2mm(edge to pad/trace/copper safety distance)\"",
+              "Traces: \"NPTH pad annular ring\" \"≧0.45mm\" \"to allow a 0.2 mm ring of copper to be removed around the hole\""
+            ]
+          }
+        ],
+        "generator": "scripts/libgen/gen_samtec_el_joint.py (npth_side_trim, tool_version 2)",
+        "not_run": [
+          "solder joint strength and wetting on the shortened pad",
+          "foot position against the pad by measurement",
+          "fabricator review and any NPTH-to-SMD-pad figure",
+          "hole position tolerance (+/-0.075 mm in the capture) against the 0.20 mm gap"
+        ],
+        "fabricator_basis": "No row of the 2026-12-01 capture states NPTH to SMD pad. The 0.20 mm socket pad to own NPTH gap (EL: 2 layers, 1 oz) rests only on rows for other features: NPTH to track 0.2 mm, and the 0.2 mm safety distances of NPTH blind slots (to pad, traces, copper plane) and of backdrill. It is a planning basis, not a fabricator figure for this case; the fabricator review stays NOT RUN, and at the hole upper size (+0.05 mm) the gap is 0.175 mm."
+      }
+    }
+  ]
+}

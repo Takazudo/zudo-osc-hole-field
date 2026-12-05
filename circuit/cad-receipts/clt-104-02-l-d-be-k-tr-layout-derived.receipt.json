@@ -1,0 +1,127 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "clt-104-02-l-d-be-k-tr-layout-derived",
+    "record_id": "rec-clt-104-02-l-d-be-k-tr",
+    "manufacturer": "Samtec",
+    "mpn": "CLT-104-02-L-D-BE-K-TR",
+    "package": "Samtec_CLT-104-02-xx-D-BE_2x04_P2.00mm_BottomEntry",
+    "variant_notes": "Exact code; options not ordered (-A, -LC) are left out"
+  },
+  "acquisition": {
+    "provider": "manufacturer prints and recommended layouts retained in circuit-dev-resources",
+    "library_release_tag": null,
+    "source_url": "https://suddendocs.samtec.com/prints/clt-1xx-02-xx-d-xx-x-xx-mkt.pdf",
+    "acquired_on": "2026-11-14",
+    "original_filenames": [
+      "clt-1xx-02-xx-d-print-rev-ct.pdf",
+      "clt-1xx-02-xx-d-recommended-pcb-layout-rev-j.pdf"
+    ],
+    "sha256": {
+      "circuit-dev-resources:samtec/clt/clt-1xx-02-xx-d-print-rev-ct.pdf": "0f2251dfcf25fb80a1f29209bce3a8cf8170c51c4ab75c6faee32055b343c6ef",
+      "circuit-dev-resources:samtec/clt/clt-1xx-02-xx-d-recommended-pcb-layout-rev-j.pdf": "55368dafc562d29d1c0aaa02933cdeedc27fee0403cb53c40a9caecc1d05ab9f"
+    }
+  },
+  "representation": {
+    "files": [
+      "symbols/src/Samtec_CLT-104-02-L-D-BE-K-TR.kicad_sym",
+      "footprints/kicad/zudo-osc-hole-field.pretty/Samtec_CLT-104-02-xx-D-BE_2x04_P2.00mm_BottomEntry.kicad_mod",
+      "footprints/kicad/zudo-osc-hole-field.3dshapes/Samtec_CLT-104-02-xx-D-BE_2x04_P2.00mm_BottomEntry.wrl"
+    ],
+    "formats": [
+      "kicad_sym",
+      "kicad_mod",
+      "wrl"
+    ],
+    "units": "footprint mm; WRL 2.54 mm per unit",
+    "original_paths": [
+      "circuit-dev-resources:samtec/clt/clt-1xx-02-xx-d-print-rev-ct.pdf",
+      "circuit-dev-resources:samtec/clt/clt-1xx-02-xx-d-recommended-pcb-layout-rev-j.pdf"
+    ]
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Pads and NPTH holes from layout J fig 5 (bottom entry) with fig 1 for the unchanged pad width and outer span; body prism from print CT; pin numbering from the 01/02 marks of print CT fig 1 with the Samtec sequence beyond 02 (UNSOURCED). DS-308: project deviation from Samtec layout rev J fig 5, each pad shortened 0.07 mm on the NPTH side (1.33 mm across, edge 1.63 mm, outer edge 2.96 mm kept) so the pad to its own NPTH is 0.20 mm.",
+    "evidence": [
+      "Samtec prints and layouts visually inspected (raster pages) and transcribed in scripts/libgen/gen_samtec_el_joint.py"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "circuit-dev-resources:samtec/clt/clt-1xx-02-xx-d-print-rev-ct.pdf": "0f2251dfcf25fb80a1f29209bce3a8cf8170c51c4ab75c6faee32055b343c6ef",
+      "circuit-dev-resources:samtec/clt/clt-1xx-02-xx-d-recommended-pcb-layout-rev-j.pdf": "55368dafc562d29d1c0aaa02933cdeedc27fee0403cb53c40a9caecc1d05ab9f"
+    },
+    "output_sha256": {
+      "symbols/src/Samtec_CLT-104-02-L-D-BE-K-TR.kicad_sym": "78da9985cb65aa6a41040bdff1ead768eaba2ee38f9b9615803d0ed8116c95eb",
+      "footprints/kicad/zudo-osc-hole-field.pretty/Samtec_CLT-104-02-xx-D-BE_2x04_P2.00mm_BottomEntry.kicad_mod": "2c361ae01156d7eb51ad1d71f854ca9f224c74f6302e4459b0970f5bf3fa0f2e",
+      "footprints/kicad/zudo-osc-hole-field.3dshapes/Samtec_CLT-104-02-xx-D-BE_2x04_P2.00mm_BottomEntry.wrl": "ff22b39874909d4461c05fc91fbd4e568d218780b939c3cf0d6b1c0ed3fec12c"
+    },
+    "tool": "scripts/libgen/gen_samtec_el_joint.py",
+    "tool_version": "2",
+    "parameters": {
+      "figures": [
+        "layout J sheet 5 fig 5",
+        "layout J sheet 1 fig 1",
+        "print CT sheet 1 fig 1 and section A-A"
+      ],
+      "view": "mating face up; placed on EL B.Cu",
+      "pin1": "+x +y",
+      "project_deviation": {
+        "decision": "DS-308",
+        "statement": "project deviation from Samtec layout rev J fig 5 (owner decision, option B)",
+        "vendor_value": {
+          "pad": [
+            0.89,
+            1.4
+          ],
+          "pad_centre": 2.26,
+          "npth_side_edge": 1.56,
+          "outer_span": 5.92
+        },
+        "project_value": {
+          "pad": [
+            0.89,
+            1.33
+          ],
+          "pad_centre": 2.295,
+          "npth_side_edge": 1.63,
+          "outer_span": 5.92,
+          "npth_side_trim": 0.07
+        },
+        "pad_to_own_npth": {
+          "vendor": 0.13,
+          "project": 0.2
+        },
+        "sources": [
+          {
+            "path": "circuit-dev-resources:samtec/clt/clt-1xx-02-xx-d-recommended-pcb-layout-rev-j.pdf",
+            "sha256": "55368dafc562d29d1c0aaa02933cdeedc27fee0403cb53c40a9caecc1d05ab9f"
+          },
+          {
+            "path": "circuit-dev-resources:samtec/clt/clt-1xx-02-xx-d-print-rev-ct.pdf",
+            "sha256": "0f2251dfcf25fb80a1f29209bce3a8cf8170c51c4ab75c6faee32055b343c6ef"
+          }
+        ]
+      }
+    }
+  },
+  "cad_use": {
+    "symbol": "zudo-osc-hole-field:Samtec_CLT-104-02-L-D-BE-K-TR",
+    "footprint": "zudo-osc-hole-field:Samtec_CLT-104-02-xx-D-BE_2x04_P2.00mm_BottomEntry",
+    "model_path": "${KIPRJMOD}/../../footprints/kicad/zudo-osc-hole-field.3dshapes/Samtec_CLT-104-02-xx-D-BE_2x04_P2.00mm_BottomEntry.wrl",
+    "transform": null,
+    "seating_plane": null
+  },
+  "checks": {
+    "performed": [
+      "figure transcription",
+      "courtyard against the stack-candidate.json envelope"
+    ],
+    "remaining_physical_checks": [
+      "top entry of the stacker post through the -BE body",
+      "mated height and numbering on a coupon",
+      "removal of the -K film before mating"
+    ]
+  }
+}

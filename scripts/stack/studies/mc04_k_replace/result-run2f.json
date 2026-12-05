@@ -1,0 +1,354 @@
+{
+ "status": "RUN 2F (DS-262 re-balance pass): NOT ADOPTED, fails spilled passives at most 15; run 2e stands as the K candidate; unvalidated draft; #318 stays HOLD; physical fit NOT RUN",
+ "decision": "DS-262",
+ "switch": "KR_RUN2F=1 with KR_RUN2E (run2c.py reads area-plan-run2f-layout.json); the pipeline is run2f.sh",
+ "area_step": {
+  "file": "scripts/stack/studies/mc04_k_replace/run2f-area-step.json",
+  "chosen": {
+   "F": {
+    "row1_drop_mm": 2.0,
+    "row2_drop_mm": 2.0
+   },
+   "B": {
+    "row1_drop_mm": 8.0,
+    "row2_drop_mm": 8.0
+   }
+  },
+  "band_changes": [
+   {
+    "band": "F-row1-left",
+    "from": [
+     4.5,
+     119.0,
+     116.5,
+     161.0
+    ],
+    "to": [
+     4.5,
+     119.0,
+     116.5,
+     163.0
+    ]
+   },
+   {
+    "band": "F-row1",
+    "from": [
+     116.5,
+     98.5,
+     313.5,
+     161.0
+    ],
+    "to": [
+     116.5,
+     98.5,
+     313.5,
+     163.0
+    ]
+   },
+   {
+    "band": "F-row2",
+    "from": [
+     4.5,
+     161.0,
+     313.5,
+     213.0
+    ],
+    "to": [
+     4.5,
+     163.0,
+     313.5,
+     215.0
+    ]
+   },
+   {
+    "band": "F-row3",
+    "from": [
+     4.5,
+     213.0,
+     257.5,
+     291.5
+    ],
+    "to": [
+     4.5,
+     215.0,
+     257.5,
+     291.5
+    ]
+   },
+   {
+    "band": "F-corner",
+    "from": [
+     257.5,
+     213.0,
+     313.5,
+     245.5
+    ],
+    "to": [
+     257.5,
+     215.0,
+     313.5,
+     245.5
+    ]
+   },
+   {
+    "band": "B-row1-left",
+    "from": [
+     4.5,
+     119.0,
+     116.5,
+     155.0
+    ],
+    "to": [
+     4.5,
+     119.0,
+     116.5,
+     163.0
+    ]
+   },
+   {
+    "band": "B-row1",
+    "from": [
+     116.5,
+     98.5,
+     265.5,
+     155.0
+    ],
+    "to": [
+     116.5,
+     98.5,
+     265.5,
+     163.0
+    ]
+   },
+   {
+    "band": "B-row2",
+    "from": [
+     4.5,
+     155.0,
+     265.5,
+     212.0
+    ],
+    "to": [
+     4.5,
+     163.0,
+     265.5,
+     220.0
+    ]
+   },
+   {
+    "band": "B-row3",
+    "from": [
+     4.5,
+     212.0,
+     179.5,
+     291.5
+    ],
+    "to": [
+     4.5,
+     220.0,
+     179.5,
+     291.5
+    ]
+   }
+  ],
+  "fill": {
+   "F": 0.9659,
+   "B": 0.9325
+  },
+  "fell_below_1": [],
+  "below_1_after": [
+   "A03 F",
+   "F1 F",
+   "F2 B",
+   "F3 B",
+   "F3 F",
+   "H2 F",
+   "M5B F",
+   "O2 B",
+   "O2 F",
+   "O3 B",
+   "O4 B",
+   "O5 B",
+   "O5 F",
+   "W1 B",
+   "W1 F",
+   "W2 B",
+   "W2 F"
+  ],
+  "every_function_at_1_00": false,
+  "why_not_all_at_1_00": "infeasible under DS-262: on the front the F-corner hangs from the row 2 lower edge, so any drop beyond 2 mm takes A04/A05 (and with 4 mm O3) below 1.00, and F-upper (E1, H2) cannot change; on the rear the rows below row 1 together need more than their usable free area, and no allowed edge reaches the surplus in B-upper or B-right"
+ },
+ "acceptance": [
+  {
+   "item": "spilled passives at most 15",
+   "value": 22,
+   "pass": false
+  },
+  {
+   "item": "M2 at least 681",
+   "value": 704,
+   "pass": true
+  },
+  {
+   "item": "M1 at least 620",
+   "value": 620,
+   "pass": true
+  },
+  {
+   "item": "C8 at least 15 mm",
+   "value": 28.28,
+   "pass": true
+  },
+  {
+   "item": "zero K-side link failures",
+   "value": 0,
+   "pass": true
+  },
+  {
+   "item": "lock byte-equal",
+   "value": "297300b067fd6466",
+   "pass": true
+  },
+  {
+   "item": "two byte-identical runs",
+   "value": "NOT RUN: the first run already fails the spill limit, so run 2f cannot replace run 2e",
+   "pass": null
+  }
+ ],
+ "failed": [
+  "spilled passives at most 15"
+ ],
+ "run2f": {
+  "placed": 3669,
+  "unplaced": 0,
+  "courtyard_overlaps": 0,
+  "rounds": [
+   {
+    "round": 1,
+    "returncode": 3,
+    "ics": [
+     "U4505",
+     "U1417",
+     "U216",
+     "U7305"
+    ]
+   },
+   {
+    "round": 2,
+    "returncode": 3,
+    "ics": [
+     "U7305"
+    ]
+   },
+   {
+    "round": 3,
+    "returncode": 3,
+    "ics": [
+     "U7305"
+    ]
+   },
+   {
+    "round": "3 with edge overlap",
+    "returncode": 0,
+    "ics": []
+   }
+  ],
+  "edge_overlaps": [
+   {
+    "ic": "U7305",
+    "function": "A03",
+    "face": "F",
+    "depth_mm": 0.0
+   }
+  ],
+  "spilled_passives": [
+   "C2101",
+   "D2140",
+   "D2142",
+   "Q2102",
+   "R2127",
+   "R2128",
+   "R2129",
+   "R2153",
+   "R301",
+   "RV2107",
+   "RV2108",
+   "RV2111",
+   "RV2113",
+   "RV2207",
+   "RV2209",
+   "RV2310",
+   "RV4206",
+   "RV4506",
+   "RV4507",
+   "RVO1206",
+   "RVO1207",
+   "RVO1410"
+  ],
+  "M1": 620,
+  "M2": 704,
+  "C7_signals_mm": 74356.0,
+  "C8": {
+   "goal_mm": 15.0,
+   "nearest_ds97_package": {
+    "ref": "U2101",
+    "distance_mm": 28.28
+   },
+   "nearest_protected_net_pad": {
+    "ref": "U8208",
+    "net": "XEAF45AF487390AECB855",
+    "distance_mm": 53.78
+   }
+  },
+  "C1": true,
+  "C3": true,
+  "C4": true,
+  "drc_violation_types": {
+   "silk_edge_clearance": 30,
+   "text_height": 4,
+   "silk_overlap": 199,
+   "silk_over_copper": 199
+  },
+  "schematic_parity_items": 0,
+  "oracle": "10.0.6",
+  "links_failing": 38,
+  "k_side_link_failures": 0,
+  "below_1_final_plan": {
+   "F1 F": 0.728,
+   "O2 F": 0.991,
+   "O5 F": 0.952,
+   "F3 F": 0.93,
+   "M5B F": 0.899,
+   "W1 F": 0.965,
+   "W2 F": 0.944,
+   "F2 B": 0.851,
+   "O4 B": 0.917,
+   "O2 B": 0.892,
+   "F3 B": 0.91,
+   "W1 B": 0.914,
+   "O3 B": 0.866,
+   "O5 B": 0.85,
+   "W2 B": 0.868
+  }
+ },
+ "run2e": {
+  "spilled_passives": 43,
+  "M1": 620,
+  "M2": 666,
+  "C7_signals_mm": 75716.6,
+  "C8": {
+   "goal_mm": 15.0,
+   "nearest_ds97_package": {
+    "ref": "U2201",
+    "distance_mm": 20.53
+   },
+   "nearest_protected_net_pad": {
+    "ref": "U8208",
+    "net": "XEAF45AF487390AECB855",
+    "distance_mm": 53.78
+   }
+  }
+ },
+ "compromise": "Run 2e stands (DS-262): it carries 43 spilled passives (limit for a replacement 15), mostly F1 front and F2 rear, and M2 666 of 988 against run 2d's 681. The one allowed re-balance pass lifts M2 to 704 and C8 to 28.28 mm but leaves 22 spilled passives, 12 of them in F1 (U21xx), because F1 front gains only 2 mm before the front corner band takes A04/A05 below 1.00. Recorded as the run 2e shortage for review.",
+ "bulk_outputs": ".circuit-cache/mc04-k-replace/run2f (not kept as a candidate)"
+}

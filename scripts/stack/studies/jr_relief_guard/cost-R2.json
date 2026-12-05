@@ -1,0 +1,358 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "rule": "Usage: cost.py WORK_BASE_DIR LEVELS.json MOVES_L2.json OUT.json   (host python, study venv; JRG_GUARD_SLACK_MM as for the run)\nFrom the level record: parts moved, face changes, parts without a seat as entries and as distinct parts, split into\nsearched with no legal seat, unsearched (pad in another instance's reserve, search off) and already moved once; of the\nsearched parts with no seat, those whose every tried seat on each face tried was rejected by \"guard (pad centres)\" or\n\"guard\"; the courtyard area of the searched parts with no seat (distinct parts) with their count.\nDistance cost: the base model with the level 2 moves applied (rb_lib.State, as levels.py writes them), measured with\nfront_evict/metrics_front.py against the base: every M1 pair and M2 row whose distance grew (base and new), the count,\nmedian and largest growth, the largest absolute M1 and M2 distances after the moves (all rows, and the grown rows),\nmet flags lost (M1 and M2) and M3 met flag changes (front_replace/metrics.py m3), and rb_lib.guards at the run's slack.",
+ "slack_mm": 0.5,
+ "parts_moved": 152,
+ "face_changes": 5,
+ "other_instance_parts_moved": [
+  "C4172",
+  "C4177",
+  "C5223",
+  "D4620",
+  "D5224",
+  "D7411",
+  "D7602",
+  "R4512",
+  "R4608",
+  "R5207",
+  "R5209",
+  "R5212",
+  "R5213",
+  "R5214",
+  "R5215",
+  "R5271",
+  "R5272",
+  "R7406",
+  "R7612",
+  "R8327",
+  "R8405",
+  "R8418",
+  "RB4109",
+  "RB4506",
+  "U4102",
+  "U4502",
+  "U4546",
+  "U4604",
+  "U8402"
+ ],
+ "without_seat": {
+  "entries": 162,
+  "distinct_parts": 150,
+  "searched_no_legal_seat": {
+   "entries": 156,
+   "distinct_parts": 144
+  },
+  "unsearched_other_instance": {
+   "entries": 0,
+   "distinct_parts": 0
+  },
+  "already_moved_still_in_a_reserve": {
+   "entries": 6,
+   "distinct_parts": 6
+  }
+ },
+ "searched_no_seat_guard_only": {
+  "parts": 0,
+  "of": 144,
+  "list": [],
+  "rule": "every tried seat on each face tried rejected by \"guard (pad centres)\" or \"guard\""
+ },
+ "courtyard_area_searched_no_seat_mm2": {
+  "area": 2263.0526,
+  "parts": 144
+ },
+ "distance_cost": {
+  "m1_grown": 18,
+  "m2_grown": 10,
+  "grown_total": 28,
+  "median_growth_mm": 0.179,
+  "largest_growth_mm": 0.483,
+  "largest_m1_mm_all": 9.159,
+  "largest_m2_mm_all": 35.77,
+  "largest_m1_mm_grown": 9.159,
+  "largest_m2_mm_grown": 24.522,
+  "base_largest_m1_mm": 8.987,
+  "base_largest_m2_mm": 35.77,
+  "m1_rows": [
+   {
+    "cap": "C4618",
+    "ic": "U4603",
+    "base_mm": 2.568,
+    "new_mm": 2.917,
+    "growth_mm": 0.349,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "cap": "C4116",
+    "ic": "U4102",
+    "base_mm": 1.837,
+    "new_mm": 2.171,
+    "growth_mm": 0.334,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "cap": "C4472",
+    "ic": "U4446",
+    "base_mm": 2.405,
+    "new_mm": 2.655,
+    "growth_mm": 0.25,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "cap": "C4174",
+    "ic": "U4147",
+    "base_mm": 2.405,
+    "new_mm": 2.597,
+    "growth_mm": 0.192,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "cap": "C4274",
+    "ic": "U4247",
+    "base_mm": 2.405,
+    "new_mm": 2.597,
+    "growth_mm": 0.192,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "cap": "C4474",
+    "ic": "U4447",
+    "base_mm": 2.405,
+    "new_mm": 2.597,
+    "growth_mm": 0.192,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "cap": "C4574",
+    "ic": "U4547",
+    "base_mm": 2.405,
+    "new_mm": 2.597,
+    "growth_mm": 0.192,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "cap": "C4115",
+    "ic": "U4102",
+    "base_mm": 2.321,
+    "new_mm": 2.507,
+    "growth_mm": 0.186,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "cap": "C5223",
+    "ic": "U5203",
+    "base_mm": 8.987,
+    "new_mm": 9.159,
+    "growth_mm": 0.172,
+    "met_base": false,
+    "met_new": false
+   },
+   {
+    "cap": "C8416",
+    "ic": "U8402",
+    "base_mm": 1.571,
+    "new_mm": 1.721,
+    "growth_mm": 0.15,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "cap": "C8417",
+    "ic": "U8402",
+    "base_mm": 1.631,
+    "new_mm": 1.776,
+    "growth_mm": 0.145,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "cap": "C4172",
+    "ic": "U4146",
+    "base_mm": 2.408,
+    "new_mm": 2.542,
+    "growth_mm": 0.134,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "cap": "C4177",
+    "ic": "U4148",
+    "base_mm": 2.305,
+    "new_mm": 2.43,
+    "growth_mm": 0.125,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "cap": "C4619",
+    "ic": "U4604",
+    "base_mm": 1.571,
+    "new_mm": 1.604,
+    "growth_mm": 0.033,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "cap": "C4515",
+    "ic": "U4502",
+    "base_mm": 1.531,
+    "new_mm": 1.563,
+    "growth_mm": 0.032,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "cap": "C4620",
+    "ic": "U4604",
+    "base_mm": 1.631,
+    "new_mm": 1.663,
+    "growth_mm": 0.032,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "cap": "C4573",
+    "ic": "U4546",
+    "base_mm": 2.405,
+    "new_mm": 2.423,
+    "growth_mm": 0.018,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "cap": "C4572",
+    "ic": "U4546",
+    "base_mm": 2.395,
+    "new_mm": 2.407,
+    "growth_mm": 0.012,
+    "met_base": true,
+    "met_new": true
+   }
+  ],
+  "m2_rows": [
+   {
+    "amp": "U7306",
+    "pin": "9",
+    "pad": "R7325.2",
+    "base_mm": 7.738,
+    "new_mm": 8.221,
+    "growth_mm": 0.483,
+    "met_base": false,
+    "met_new": false
+   },
+   {
+    "amp": "U7506",
+    "pin": "9",
+    "pad": "R7526.2",
+    "base_mm": 7.928,
+    "new_mm": 8.39,
+    "growth_mm": 0.462,
+    "met_base": false,
+    "met_new": false
+   },
+   {
+    "amp": "U7609",
+    "pin": "9",
+    "pad": "D7616.1",
+    "base_mm": 24.109,
+    "new_mm": 24.522,
+    "growth_mm": 0.413,
+    "met_base": false,
+    "met_new": false
+   },
+   {
+    "amp": "U7606",
+    "pin": "9",
+    "pad": "R7625.2",
+    "base_mm": 2.752,
+    "new_mm": 2.995,
+    "growth_mm": 0.243,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "amp": "U4648",
+    "pin": "6",
+    "pad": "D4620.1",
+    "base_mm": 4.755,
+    "new_mm": 4.987,
+    "growth_mm": 0.232,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "amp": "U7209",
+    "pin": "2",
+    "pad": "D7204.2",
+    "base_mm": 7.329,
+    "new_mm": 7.522,
+    "growth_mm": 0.193,
+    "met_base": false,
+    "met_new": false
+   },
+   {
+    "amp": "U8417",
+    "pin": "13",
+    "pad": "R8484.1",
+    "base_mm": 2.815,
+    "new_mm": 2.94,
+    "growth_mm": 0.125,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "amp": "U7509",
+    "pin": "6",
+    "pad": "D7511.1",
+    "base_mm": 1.711,
+    "new_mm": 1.823,
+    "growth_mm": 0.112,
+    "met_base": false,
+    "met_new": false
+   },
+   {
+    "amp": "U8417",
+    "pin": "9",
+    "pad": "R8483.1",
+    "base_mm": 4.879,
+    "new_mm": 4.969,
+    "growth_mm": 0.09,
+    "met_base": true,
+    "met_new": true
+   },
+   {
+    "amp": "U4647",
+    "pin": "13",
+    "pad": "D4610.1",
+    "base_mm": 17.222,
+    "new_mm": 17.24,
+    "growth_mm": 0.018,
+    "met_base": false,
+    "met_new": false
+   }
+  ]
+ },
+ "met_flags_lost": [],
+ "m3_changes": [],
+ "guards_at_slack": {
+  "ok": true,
+  "failures": [],
+  "figures": {
+   "M1_met": 189,
+   "M1_pairs": 194,
+   "M2_met": 72,
+   "M2_pads": 156,
+   "M2_over_10mm": 38,
+   "M3_met_movable": 5,
+   "M3_counted_movable": 43
+  }
+ }
+}

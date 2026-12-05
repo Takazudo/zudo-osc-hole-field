@@ -1,0 +1,89 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "fh12-8s-catalogue-derived",
+    "record_id": "rec-fh12-8s",
+    "manufacturer": "Hirose",
+    "mpn": "FH12-8S-0.5SH(55)",
+    "package": "Hirose_FH12-8S-0.5SH_Horizontal",
+    "variant_notes": "Standard (not strengthened FH12S) bottom-contact horizontal SMT, gold plated (55)"
+  },
+  "acquisition": {
+    "provider": "manufacturer-authored catalogue, LCSC-hosted copy retained in circuit-dev-resources",
+    "library_release_tag": null,
+    "source_url": "https://www.hirose.com/en/product/series/FH12",
+    "acquired_on": "2026-11-14",
+    "original_filenames": [
+      "fh12-catalog-pdf-2016-11-19-lcsc-mirror.pdf"
+    ],
+    "sha256": {
+      "circuit-dev-resources:hirose/fh12/fh12-catalog-pdf-2016-11-19-lcsc-mirror.pdf": "9f056f58ff000739633cc3cb7697ba185967083dcf1429b7ab10783b3f55bac5"
+    }
+  },
+  "representation": {
+    "files": [
+      "symbols/src/Hirose_FH12-8S-0.5SH.kicad_sym",
+      "footprints/kicad/zudo-osc-hole-field.pretty/Hirose_FH12-8S-0.5SH_Horizontal.kicad_mod",
+      "footprints/kicad/zudo-osc-hole-field.3dshapes/Hirose_FH12-8S-0.5SH_Horizontal.wrl"
+    ],
+    "formats": [
+      "kicad_sym",
+      "kicad_mod",
+      "wrl"
+    ],
+    "units": "footprint mm; WRL 2.54 mm per unit",
+    "original_paths": [
+      "circuit-dev-resources:hirose/fh12/fh12-catalog-pdf-2016-11-19-lcsc-mirror.pdf"
+    ]
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Lands from catalogue p. 11 and body length/depth/height from p. 4; nominal body prism only. Where the 5.0 mm land chain lies inside the 5.6 mm body depth is not dimensioned (ASSUMED: body from the lead-pad outer end).",
+    "evidence": [
+      "Catalogue pp. 4 and 11 visually inspected (Nov.1.2016 issue)",
+      "Pad positions and sizes equal to the KiCad 10.0.6 library Hirose_FH12 footprints (one-time comparison)"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "circuit-dev-resources:hirose/fh12/fh12-catalog-pdf-2016-11-19-lcsc-mirror.pdf": "9f056f58ff000739633cc3cb7697ba185967083dcf1429b7ab10783b3f55bac5"
+    },
+    "output_sha256": {
+      "symbols/src/Hirose_FH12-8S-0.5SH.kicad_sym": "2abe74feec83c62dfb2f7d308d02775236004d334a9fb96b1784754113d5a343",
+      "footprints/kicad/zudo-osc-hole-field.pretty/Hirose_FH12-8S-0.5SH_Horizontal.kicad_mod": "a809250cd17596c8c06ebbda9f7d3d811af2f8b08ca50d12a2223699be049344",
+      "footprints/kicad/zudo-osc-hole-field.3dshapes/Hirose_FH12-8S-0.5SH_Horizontal.wrl": "5d02d97eb0315767f13466d8204f1fd77ff10703e7ce97065a359333cc5e0ee7"
+    },
+    "tool": "scripts/libgen/gen_fh12_connectors.py",
+    "tool_version": "1",
+    "parameters": {
+      "pages": [
+        4,
+        11,
+        17
+      ],
+      "cable_entry": "+y",
+      "pin1": "-x",
+      "model_scope": "nominal body bounding prism, closed actuator"
+    }
+  },
+  "cad_use": {
+    "symbol": "zudo-osc-hole-field:Hirose_FH12-8S-0.5SH",
+    "footprint": "zudo-osc-hole-field:Hirose_FH12-8S-0.5SH_Horizontal",
+    "model_path": "${KIPRJMOD}/../../footprints/kicad/zudo-osc-hole-field.3dshapes/Hirose_FH12-8S-0.5SH_Horizontal.wrl",
+    "transform": null,
+    "seating_plane": null
+  },
+  "checks": {
+    "performed": [
+      "catalogue figure transcription",
+      "pad comparison against the KiCad 10.0.6 library footprint"
+    ],
+    "remaining_physical_checks": [
+      "open-actuator height and swing",
+      "finger access at the latch lip",
+      "body position over the lands",
+      "FFC retention"
+    ]
+  }
+}

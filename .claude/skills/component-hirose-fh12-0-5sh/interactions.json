@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-fh12-8s",
+      "record_ids": [
+        "rec-fh12-8s"
+      ],
+      "fact_ids": [
+        "fact-fh12-8s-actuator-side",
+        "fact-fh12-8s-mechanical-fit",
+        "fact-fh12-8s-contact-no1",
+        "fact-fh12-8s-mating-ffc"
+      ],
+      "conditions": "flat FFC links between the front boards and K (DS-248, DS-249): cable side carries the actuator; front ends latched before K goes on, K ends from the open rear; no tool access",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-fh12-14s",
+      "record_ids": [
+        "rec-fh12-14s"
+      ],
+      "fact_ids": [
+        "fact-fh12-14s-actuator-side",
+        "fact-fh12-14s-mechanical-fit",
+        "fact-fh12-14s-contact-no1",
+        "fact-fh12-14s-mating-ffc"
+      ],
+      "conditions": "flat FFC links between the front boards and K (DS-248, DS-249): cable side carries the actuator; front ends latched before K goes on, K ends from the open rear; no tool access",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-fh12-26s",
+      "record_ids": [
+        "rec-fh12-26s"
+      ],
+      "fact_ids": [
+        "fact-fh12-26s-actuator-side",
+        "fact-fh12-26s-mechanical-fit",
+        "fact-fh12-26s-mating-ffc",
+        "fact-fh12-26s-contact-no1"
+      ],
+      "conditions": "flat FFC links between the front boards and K (DS-248, DS-249): cable side carries the actuator; front ends latched before K goes on, K ends from the open rear; no tool access",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-fh12-40s",
+      "record_ids": [
+        "rec-fh12-40s"
+      ],
+      "fact_ids": [
+        "fact-fh12-40s-actuator-side",
+        "fact-fh12-40s-mechanical-fit",
+        "fact-fh12-40s-mating-ffc",
+        "fact-fh12-40s-contact-no1"
+      ],
+      "conditions": "flat FFC links between the front boards and K (DS-248, DS-249): cable side carries the actuator; front ends latched before K goes on, K ends from the open rear; no tool access",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-fh12-land-spacing-fabricator",
+      "record_ids": [
+        "rec-fh12-8s",
+        "rec-fh12-14s",
+        "rec-fh12-26s",
+        "rec-fh12-40s"
+      ],
+      "fact_ids": [
+        "fact-fh12-8s-land",
+        "fact-fh12-14s-land",
+        "fact-fh12-26s-land",
+        "fact-fh12-40s-land"
+      ],
+      "conditions": "FH12 signal lands 0.3 mm at 0.5 mm pitch leave 0.20 mm land to land, and with 1:1 mask openings a 0.20 mm mask web; FH12 land rule 1 (same-footprint lands 0.20 mm) and rule 2 (FH12 land to track 0.20 mm), DS-290/DS-291, and the \"0.20 mm against a land\" class term of the JR routing briefs. Against the JLCPCB capability page of 2026-12-01: K, JL, JR (6 layers) and P (4 layers) are 2 oz on all copper (design/boards/*.json stackup): 0.20 >= 0.15 pad to pad and 0.15 multilayer 2 oz spacing (margin 0.05 mm); mask web 0.20 = 2 oz soldermask-bridge minimum 0.20 mm, any colour (margin 0). O1, O3, O5 are 2 layers 1 oz: 0.20 >= 0.15 pad to pad, >= 0.10 pad to track and 1- and 2-layer spacing (margin 0.05 to 0.10 mm); mask web 0.20 >= 0.10 (green, red, yellow, blue, purple) or 0.13 (black, white). Circuit-board mask colour is not fixed by any record (the only colour on record, black, is the panel artwork proposal in design/partition/partition.json); the 1 oz conclusion holds for every listed colour, and the 2 oz one does not depend on colour. A planning basis only",
+      "verdict": "NEEDS BENCH",
+      "fabricator_capability": {
+        "what": "JLCPCB rigid PCB capabilities page, owner browser save 2026-12-01 (published capability observation; not a quote, design review or acceptance)",
+        "authoritative_url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+        "path": "circuit-dev-resources:distributor-captures/jlcpcb-web/zudo-osc-hole-field-pcb-capabilities-20261201/jlcpcb-pcb-capabilities-owner-browser-save-20261201.zip",
+        "sha256": "abbf2c1e99547294cbdac0ddf2817495741b7e57c6fbfceff9310c5fa3521f55",
+        "main_html": "PCB Manufacturing & Assembly Capabilities - JLCPCB.html",
+        "main_html_sha256": "dd1c1999962631f40303100913a76e5ce677448083b07609d5e471dafa8d6242",
+        "hash_list": "circuit-dev-resources:distributor-captures/jlcpcb-web/zudo-osc-hole-field-pcb-capabilities-20261201/SHA256SUMS",
+        "hash_list_sha256": "75140a077a1bcefd7cd1b41036683cb5e2b15c16d6a0fd97179984bdc2ac6024",
+        "capture_log": "circuit-dev-resources:distributor-captures/jlcpcb-web/zudo-osc-hole-field-pcb-capabilities-20261201/capture-log.json",
+        "capture_log_sha256": "785c87d52660db97fc3ec02e226804f81704d12bbb73d3014f9bdb69cf2077bb",
+        "retained_at": "circuit-dev-resources commit 17ed358 (branch claude/project-thread-gmj204, PR #11)",
+        "captured": "2026-12-01",
+        "locator": "web page, no page numbers; sections \"Traces\" and \"Soldermask\"",
+        "rows": [
+          "Traces: \"SMD pad to pad clearance (different nets)\" \"0.15mm\"",
+          "Traces: \"Min. track width and spacing (2 oz)\" \"Multilayer: 0.15 / 0.15 mm (6 / 6 mil)\"",
+          "Traces: \"Min. track width and spacing (1 oz)\" \"1- and 2-layer: 0.10 / 0.10 mm (4 / 4 mil)\" \"Multilayer: 0.09 / 0.09 mm (3.5 / 3.5 mil)\"",
+          "Traces: \"Pad to track clearance (1oz)\" \"0.1mm\" \"Min. 0.1 mm (stay well above if possible)\"",
+          "Soldermask: \"Soldermask bridge\" \"1oz:\" \"Min. pad spacing: 0.10 mm (green, red, yellow, blue, purple)\" \"Min. pad spacing: 0.13 mm (black, white)\" \"2oz:\" \"Min. pad spacing: 0.20 mm (any color)\"",
+          "Soldermask: \"Soldermask Expansion\" \"1:1\" \"LDI equipment upgraded in June 2025. Pad size:soldermask opening can be 1:1\" \"Keep at least 0.09 mm clearance between soldermask openings and neighboring traces.\""
+        ]
+      },
+      "supports": [
+        "0.20 mm FH12 land to land >= 0.15 mm SMD pad to pad (different nets) on every FH12 board",
+        "0.20 mm FH12 land to track (rule 2) >= 0.15 mm 2 oz multilayer spacing (K, JL, JR, P) and >= 0.10 mm 1 oz pad to track (O1, O3, O5)",
+        "0.20 mm mask web: at the 2 oz minimum of 0.20 mm on K, JL, JR, P (zero margin); above the 1 oz minimum (0.10 or 0.13 mm by colour) on O1, O3, O5",
+        "1:1 mask openings are offered (LDI since June 2025), as the footprints use (pad and board mask expansion 0)"
+      ],
+      "does_not_support": [
+        "no review of this design by the fabricator, no quote and no order",
+        "no solder-bridging guarantee between lands in assembly; the mask web is a figure only",
+        "a margin on the 2 oz mask web: it is at the published minimum, so a fabricator tolerance or reading of \"pad spacing\" could put it under",
+        "any board copper weight or mask colour: those come from project records, and the circuit-board mask colour is not fixed"
+      ],
+      "earlier_capture": {
+        "path": "circuit-dev-resources:distributor-captures/jlcpcb-web/zudo-led-block-a7-20261122/jlc-pcb-capabilities.html.gz",
+        "sha256": "e968a533fbf4aaadd2ac86f1db320a09eda3b1f86ed8fd20b95a42e81267a2bb",
+        "note": "the 2026-11-22 capture cited by scripts/stack/studies/fh12_land_clearance; the same rows read here"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9022 @@
+{
+ "schema_version": 1,
+ "decision": "DS-282 (c) step 1, DS-248 (d); revised under DS-284 (EL pass-through through P kept); SUB variant (brief D stage 2, DS-297): L08 positions 26, 27, 29, 30 carry SUB_SEL",
+ "status": "candidate for the SUB variant only; the original allocation candidate stays byte-equal; unvalidated draft",
+ "rule": "DS-282 (c) step 1, DS-248 (d): a candidate net allocation for the flat links from the current netlists, with no\nchange to any connector size, count or site. link-gate.json is read, not rewritten.\n\nNetlists: the schematic netlists of JL, JR, P, K (osc-core), O1, O3 and O5 exported by the pinned oracle (kicad-cli sch\nexport netlist), names read through project_boards' canon. They are cross-checked against the pad nets of the board\nfiles the links meet (JL, JR, P candidates and K run 2h); where a net ends must agree, or the run STOPs.\nA net crosses joint F-K when it is on F and on K (rails and AGND excluded); it crosses JL-P via K when it is on JL and on\nP and not on K. Positions:\n  - a link-gate signal whose net still crosses its joint keeps its position;\n  - a link-gate signal whose net no longer crosses becomes a labelled spare. Its label names where the net now ends: on K\n    only, or on another front board whose own links already hold it (that position is named);\n  - the SUB_SEL_A/B planning placeholders become labelled spares (DS-248 d);\n  - a crossing net with no position takes a free position on its own board's links where the DS-62 order (rule a8)\n    still holds, or the run STOPs.\nJL-P nets are listed as K pass-through pairs: the position on the JL link, the position on the P link, and the distance\nbetween the two K connector centres (re-site record DS-269 where it holds the link, otherwise link-gate.json).\nChecks: each crossing net has exactly one position per joint and no position holds two nets; rule a8 gives no\ndiagnostic that link-gate.json does not already give for that link; the DA-03 c6 coupling ratio of every changed link\nstays at or below 1.0; sizes, counts and sites equal link-gate.json and link-resite-run2e.json.\nDS-284 revision (mode el-pass-through): the EL pass-through through P (DS-14, DS-17, DS-28, DS-39) is kept. The nets on\nboth EL (osc-stage-optical) and K keep their link-gate positions on the P links, marked \"P pass-through, waiting for\nsource\"; only the SUB_SEL placeholders become spares. Each EL pass-through net must hold exactly one P position.\nTheir class is \"on K and on EL, carried through P\": they are checked against the EL and K netlist ends and the\nstack-candidate.json P-K-E1..E6 and EL-P-E1..E6 pin maps, not against P's own netlist (recheck N4).",
+ "provenance": {
+  "generator": "scripts/stack/studies/link_net_alloc/alloc_282.py",
+  "link_gate_sha256": "793b7f1962a1c14855b11a36cba57f7544f20ac7c889b3d2e3135ab96be54c9d",
+  "resite_run2e_sha256": "1bdd7248387c2bc2a4a424bb2ddad0e0b17fbe54b44e3b7b187a16d052269519",
+  "resite_ds269_sha256": "0c9f5e50ba19bf0ea90f24c58afd6b14e2d1f434a6f4ec01a8b578fb78afac3b",
+  "netlists_sha256": {
+   "JL": "641016cc747176b96aac78fa95180bac72f6438248ba7d3a8a4c12fa9076abdf",
+   "JR": "0a0ccccd85ff0fa21965bcccdc55f84ffd1f8f2f59f3435452e2e6075fe908fd",
+   "P": "1b1246cef343ff2be241032b8c27d6b6f820c70a4349880fe398001b40d49faa",
+   "O1": "e8e851effb3bc0fbbdfb6fee8855d58265023a02a446225af9c15135b02e536b",
+   "O3": "c7c22b6bc792b37de1bc1c5dc9f45138674bcb44c0e3c135ddcd855007563002",
+   "O5": "03f1a996a612966e7db99296631b875cbb3d8f61572fbdf567b51fc3d8d1e4af",
+   "K": "007ab1389e60425be1135e710134167daf9237a9901e5f6a31b28a908566f789",
+   "EL": "b9c85a0b0a5c0e64447dabb7aa7b7a136473c2fb6cf54e475e7af94ca707af48"
+  },
+  "stack_candidate_sha256": "22e817eae2af189119ff0a751a8f08099edd735b690954f7c3fbe6e66ff4004d",
+  "board_files_sha256": {
+   "K": "c12c16161c26b7686b1bbc8baa32d5262c3a9cdd795ce68ebf8bf7b015e3f21f",
+   "JL": "b219e11293df9873937517851d8ef90ae6c4da022a1da9cc698d59836c43aa3e",
+   "JR": "ac724e99774e14edee3319235c8cefc42072a7d709497b47d164091522cc2adb",
+   "P": "40c306e1057b0a70e9752b06bfdb7ca84131c05a8ae0c83dc39412b3919d9725"
+  }
+ },
+ "stop": [],
+ "netlist_check": {
+  "rule": "crossing sets from the schematic netlists equal those from the pad nets of the board files",
+  "disagreements": {},
+  "board_file_nets_without_pads": {
+   "JL": 0,
+   "JR": 0,
+   "P": 0
+  }
+ },
+ "summary": {
+  "changed_positions": 22,
+  "spares": 4,
+  "el_pass_through_positions": 18,
+  "added": 0,
+  "crossing_nets": {
+   "JL": 108,
+   "JL-P": 8,
+   "JR": 118,
+   "O1": 7,
+   "O3": 7,
+   "O5": 7,
+   "P": 246
+  },
+  "links": 62,
+  "sizes_equal_gate": true,
+  "a8_new_diagnostics": [],
+  "ratios_above_1": [],
+  "one_position_failures": []
+ },
+ "changes": [
+  {
+   "link": "P-K-P-L01.01.02",
+   "pos": 1,
+   "was": "/E5/ENV_BUFFER",
+   "now": "/E5/ENV_BUFFER: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and JR, EL; carried on JR (JR-K-JR-L06 position 5)"
+  },
+  {
+   "link": "P-K-P-L01.01.02",
+   "pos": 3,
+   "was": "/E5/NOT_FALL",
+   "now": "/E5/NOT_FALL: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
+  },
+  {
+   "link": "P-K-P-L01.01.02",
+   "pos": 5,
+   "was": "/E6/ENV_BUFFER",
+   "now": "/E6/ENV_BUFFER: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and JR, EL; carried on JR (JR-K-JR-L06 position 19)"
+  },
+  {
+   "link": "P-K-P-L01.01.02",
+   "pos": 7,
+   "was": "/E6/NOT_RISE",
+   "now": "/E6/NOT_RISE: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
+  },
+  {
+   "link": "P-K-P-L01.01.02",
+   "pos": 9,
+   "was": "/E6/NOT_FALL",
+   "now": "/E6/NOT_FALL: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
+  },
+  {
+   "link": "P-K-P-L01.01.02",
+   "pos": 11,
+   "was": "/E5/NOT_RISE",
+   "now": "/E5/NOT_RISE: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
+  },
+  {
+   "link": "P-K-P-L01.02.01",
+   "pos": 1,
+   "was": "/E4/ENV_BUFFER",
+   "now": "/E4/ENV_BUFFER: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and JR, EL; carried on JR (JR-K-JR-L03 position 23)"
+  },
+  {
+   "link": "P-K-P-L01.02.01",
+   "pos": 5,
+   "was": "/E4/NOT_FALL",
+   "now": "/E4/NOT_FALL: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
+  },
+  {
+   "link": "P-K-P-L01.02.01",
+   "pos": 14,
+   "was": "/E4/NOT_RISE",
+   "now": "/E4/NOT_RISE: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
+  },
+  {
+   "link": "P-K-P-L03.01",
+   "pos": 1,
+   "was": "/E1/ENV_BUFFER",
+   "now": "/E1/ENV_BUFFER: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and JR, EL; carried on JR (JR-K-JR-L04 position 13)"
+  },
+  {
+   "link": "P-K-P-L03.01",
+   "pos": 5,
+   "was": "/E1/NOT_FALL",
+   "now": "/E1/NOT_FALL: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
+  },
+  {
+   "link": "P-K-P-L03.01",
+   "pos": 7,
+   "was": "/E2/ENV_BUFFER",
+   "now": "/E2/ENV_BUFFER: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and JR, EL; carried on JR (JR-K-JR-L04 position 3)"
+  },
+  {
+   "link": "P-K-P-L03.01",
+   "pos": 9,
+   "was": "/E2/NOT_RISE",
+   "now": "/E2/NOT_RISE: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
+  },
+  {
+   "link": "P-K-P-L03.01",
+   "pos": 11,
+   "was": "/E2/NOT_FALL",
+   "now": "/E2/NOT_FALL: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
+  },
+  {
+   "link": "P-K-P-L03.01",
+   "pos": 13,
+   "was": "/E3/ENV_BUFFER",
+   "now": "/E3/ENV_BUFFER: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and JR, EL; carried on JR (JR-K-JR-L03 position 9)"
+  },
+  {
+   "link": "P-K-P-L03.01",
+   "pos": 15,
+   "was": "/E3/NOT_RISE",
+   "now": "/E3/NOT_RISE: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
+  },
+  {
+   "link": "P-K-P-L03.01",
+   "pos": 17,
+   "was": "/E3/NOT_FALL",
+   "now": "/E3/NOT_FALL: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
+  },
+  {
+   "link": "P-K-P-L03.01",
+   "pos": 26,
+   "was": "/E1/NOT_RISE",
+   "now": "/E1/NOT_RISE: P pass-through (EL to K via P, DS-14), waiting for source",
+   "reason": "EL pass-through through P kept (DS-284); the net ends on K and EL"
+  },
+  {
+   "link": "P-K-P-L08",
+   "pos": 26,
+   "was": "O2:SUB_SEL_A (planning)",
+   "now": "spare: O2:SUB_SEL_A",
+   "reason": "planning placeholder (DS-248 d)"
+  },
+  {
+   "link": "P-K-P-L08",
+   "pos": 27,
+   "was": "O2:SUB_SEL_B (planning)",
+   "now": "spare: O2:SUB_SEL_B",
+   "reason": "planning placeholder (DS-248 d)"
+  },
+  {
+   "link": "P-K-P-L08",
+   "pos": 29,
+   "was": "O4:SUB_SEL_A (planning)",
+   "now": "spare: O4:SUB_SEL_A",
+   "reason": "planning placeholder (DS-248 d)"
+  },
+  {
+   "link": "P-K-P-L08",
+   "pos": 30,
+   "was": "O4:SUB_SEL_B (planning)",
+   "now": "spare: O4:SUB_SEL_B",
+   "reason": "planning placeholder (DS-248 d)"
+  }
+ ],
+ "added": [],
+ "one_position": [
+  {
+   "joint": "JL",
+   "side": "JL",
+   "crossing_nets": 108,
+   "positions_held": 108,
+   "duplicates": [],
+   "not_crossing": [],
+   "missing": []
+  },
+  {
+   "joint": "JR",
+   "side": "JR",
+   "crossing_nets": 118,
+   "positions_held": 118,
+   "duplicates": [],
+   "not_crossing": [],
+   "missing": []
+  },
+  {
+   "joint": "P",
+   "side": "P",
+   "crossing_nets": 246,
+   "positions_held": 264,
+   "duplicates": [],
+   "not_crossing": [],
+   "missing": []
+  },
+  {
+   "joint": "O1",
+   "side": "O1",
+   "crossing_nets": 7,
+   "positions_held": 7,
+   "duplicates": [],
+   "not_crossing": [],
+   "missing": []
+  },
+  {
+   "joint": "O3",
+   "side": "O3",
+   "crossing_nets": 7,
+   "positions_held": 7,
+   "duplicates": [],
+   "not_crossing": [],
+   "missing": []
+  },
+  {
+   "joint": "O5",
+   "side": "O5",
+   "crossing_nets": 7,
+   "positions_held": 7,
+   "duplicates": [],
+   "not_crossing": [],
+   "missing": []
+  },
+  {
+   "joint": "JL-P",
+   "side": "JL",
+   "crossing_nets": 8,
+   "positions_held": 8,
+   "duplicates": [],
+   "not_crossing": [],
+   "missing": []
+  },
+  {
+   "joint": "JL-P",
+   "side": "P",
+   "crossing_nets": 8,
+   "positions_held": 8,
+   "duplicates": [],
+   "not_crossing": [],
+   "missing": []
+  },
+  {
+   "joint": "EL via P",
+   "side": "P",
+   "crossing_nets": 18,
+   "positions_held": 18,
+   "duplicates": [],
+   "not_crossing": [],
+   "missing": []
+  }
+ ],
+ "a8": {
+  "P-K-P-L07": {
+   "link_gate": [
+    "outer signal positions carry ANALOGUE and ANALOGUE, the preference of DS-78 asks for ranks [1, 1]"
+   ],
+   "candidate": [
+    "outer signal positions carry ANALOGUE and ANALOGUE, the preference of DS-78 asks for ranks [1, 1]"
+   ],
+   "new": []
+  },
+  "P-K-P-L08": {
+   "link_gate": [
+    "outer signal positions carry ANALOGUE and ANALOGUE, the preference of DS-78 asks for ranks [1, 1]"
+   ],
+   "candidate": [
+    "outer signal positions carry ANALOGUE and ANALOGUE, the preference of DS-78 asks for ranks [1, 1]"
+   ],
+   "new": []
+  },
+  "P-K-P-L13.01.01.01": {
+   "link_gate": [
+    "outer signal positions carry ANALOGUE and ANALOGUE, the preference of DS-78 asks for ranks [1, 2]"
+   ],
+   "candidate": [
+    "outer signal positions carry ANALOGUE and ANALOGUE, the preference of DS-78 asks for ranks [1, 2]"
+   ],
+   "new": []
+  }
+ },
+ "ratios": {
+  "P-K-P-L01.01.02": {
+   "link_gate": 0.8646735728583544,
+   "candidate": 0.8646735728583544,
+   "pass": true
+  },
+  "P-K-P-L01.02.01": {
+   "link_gate": 0.8657088928631032,
+   "candidate": 0.8657088928631032,
+   "pass": true
+  },
+  "P-K-P-L03.01": {
+   "link_gate": 0.9781012674297564,
+   "candidate": 0.9781012674297564,
+   "pass": true
+  },
+  "P-K-P-L08": {
+   "link_gate": 0.828586732990909,
+   "candidate": 0.8285731592325166,
+   "pass": true
+  }
+ },
+ "pass_through_pairs": [
+  {
+   "net": "/H1/SLEW_BUFFERED",
+   "JL_link": "JL-P-K-JL-L01",
+   "JL_position": 1,
+   "P_link": "JL-P-K-P-L01.01.01.01",
+   "P_position": 1,
+   "K_site_JL": [
+    38.05,
+    138.0
+   ],
+   "K_site_P": [
+    57.0,
+    259.55
+   ],
+   "K_site_distance_mm": 123.018,
+   "status": "waiting for K pass-through source (FH12 source task)"
+  },
+  {
+   "net": "/H2/SLEW_BUFFERED",
+   "JL_link": "JL-P-K-JL-L01",
+   "JL_position": 15,
+   "P_link": "JL-P-K-P-L01.01.01.01",
+   "P_position": 7,
+   "K_site_JL": [
+    38.05,
+    138.0
+   ],
+   "K_site_P": [
+    57.0,
+    259.55
+   ],
+   "K_site_distance_mm": 123.018,
+   "status": "waiting for K pass-through source (FH12 source task)"
+  },
+  {
+   "net": "/X1/A_BUFFER",
+   "JL_link": "JL-P-K-JL-L01",
+   "JL_position": 3,
+   "P_link": "JL-P-K-P-L01.01.01.01",
+   "P_position": 3,
+   "K_site_JL": [
+    38.05,
+    138.0
+   ],
+   "K_site_P": [
+    57.0,
+    259.55
+   ],
+   "K_site_distance_mm": 123.018,
+   "status": "waiting for K pass-through source (FH12 source task)"
+  },
+  {
+   "net": "/X1/B_BUFFER",
+   "JL_link": "JL-P-K-JL-L01",
+   "JL_position": 5,
+   "P_link": "JL-P-K-P-L01.01.01.01",
+   "P_position": 5,
+   "K_site_JL": [
+    38.05,
+    138.0
+   ],
+   "K_site_P": [
+    57.0,
+    259.55
+   ],
+   "K_site_distance_mm": 123.018,
+   "status": "waiting for K pass-through source (FH12 source task)"
+  },
+  {
+   "net": "/X1/SELECTOR_REMOTE",
+   "JL_link": "JL-P-K-JL-L01",
+   "JL_position": 7,
+   "P_link": "JL-P-K-P-L01.01.01.02",
+   "P_position": 1,
+   "K_site_JL": [
+    38.05,
+    138.0
+   ],
+   "K_site_P": [
+    74.0,
+    284.95
+   ],
+   "K_site_distance_mm": 151.284,
+   "status": "waiting for K pass-through source (FH12 source task)"
+  },
+  {
+   "net": "/X2/A_BUFFER",
+   "JL_link": "JL-P-K-JL-L01",
+   "JL_position": 9,
+   "P_link": "JL-P-K-P-L01.01.01.02",
+   "P_position": 7,
+   "K_site_JL": [
+    38.05,
+    138.0
+   ],
+   "K_site_P": [
+    74.0,
+    284.95
+   ],
+   "K_site_distance_mm": 151.284,
+   "status": "waiting for K pass-through source (FH12 source task)"
+  },
+  {
+   "net": "/X2/B_BUFFER",
+   "JL_link": "JL-P-K-JL-L01",
+   "JL_position": 11,
+   "P_link": "JL-P-K-P-L01.01.01.02",
+   "P_position": 3,
+   "K_site_JL": [
+    38.05,
+    138.0
+   ],
+   "K_site_P": [
+    74.0,
+    284.95
+   ],
+   "K_site_distance_mm": 151.284,
+   "status": "waiting for K pass-through source (FH12 source task)"
+  },
+  {
+   "net": "/X2/SELECTOR_REMOTE",
+   "JL_link": "JL-P-K-JL-L01",
+   "JL_position": 13,
+   "P_link": "JL-P-K-P-L01.01.01.02",
+   "P_position": 5,
+   "K_site_JL": [
+    38.05,
+    138.0
+   ],
+   "K_site_P": [
+    74.0,
+    284.95
+   ],
+   "K_site_distance_mm": 151.284,
+   "status": "waiting for K pass-through source (FH12 source task)"
+  }
+ ],
+ "el_pass_through_via_P": [
+  {
+   "net": "/E5/ENV_BUFFER",
+   "link": "P-K-P-L01.01.02",
+   "pos": 1,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E5/NOT_FALL",
+   "link": "P-K-P-L01.01.02",
+   "pos": 3,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E6/ENV_BUFFER",
+   "link": "P-K-P-L01.01.02",
+   "pos": 5,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E6/NOT_RISE",
+   "link": "P-K-P-L01.01.02",
+   "pos": 7,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E6/NOT_FALL",
+   "link": "P-K-P-L01.01.02",
+   "pos": 9,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E5/NOT_RISE",
+   "link": "P-K-P-L01.01.02",
+   "pos": 11,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E4/ENV_BUFFER",
+   "link": "P-K-P-L01.02.01",
+   "pos": 1,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E4/NOT_FALL",
+   "link": "P-K-P-L01.02.01",
+   "pos": 5,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E4/NOT_RISE",
+   "link": "P-K-P-L01.02.01",
+   "pos": 14,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E1/ENV_BUFFER",
+   "link": "P-K-P-L03.01",
+   "pos": 1,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E1/NOT_FALL",
+   "link": "P-K-P-L03.01",
+   "pos": 5,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E2/ENV_BUFFER",
+   "link": "P-K-P-L03.01",
+   "pos": 7,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E2/NOT_RISE",
+   "link": "P-K-P-L03.01",
+   "pos": 9,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E2/NOT_FALL",
+   "link": "P-K-P-L03.01",
+   "pos": 11,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E3/ENV_BUFFER",
+   "link": "P-K-P-L03.01",
+   "pos": 13,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E3/NOT_RISE",
+   "link": "P-K-P-L03.01",
+   "pos": 15,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E3/NOT_FALL",
+   "link": "P-K-P-L03.01",
+   "pos": 17,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  },
+  {
+   "net": "/E1/NOT_RISE",
+   "link": "P-K-P-L03.01",
+   "pos": 26,
+   "status": "P pass-through (EL to K via P, DS-14), waiting for source"
+  }
+ ],
+ "through_P_check": {
+  "class": "on K and on EL, carried through P",
+  "reference": [
+   "design/stack/geometry/stack-candidate.json pairs P-K-E1..E6 and EL-P-E1..E6",
+   "schematic netlists EL and K"
+  ],
+  "sites": 12,
+  "nets_on_EL_and_K_netlists": 18,
+  "nets_on_P_netlist": [],
+  "P_K_pin_map_nets": 18,
+  "EL_P_pin_map_nets": 18,
+  "positions_held_nets": 18,
+  "pin_map_P_K_equal_netlist": true,
+  "pin_map_EL_P_equal_netlist": true,
+  "held_equal_netlist": true,
+  "per_site": {
+   "EL-P-E1": {
+    "pin_map_signals": [
+     "/E1/ENV_BUFFER",
+     "/E1/NOT_RISE",
+     "/E1/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "EL-P-E2": {
+    "pin_map_signals": [
+     "/E2/ENV_BUFFER",
+     "/E2/NOT_RISE",
+     "/E2/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "EL-P-E3": {
+    "pin_map_signals": [
+     "/E3/ENV_BUFFER",
+     "/E3/NOT_RISE",
+     "/E3/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "EL-P-E4": {
+    "pin_map_signals": [
+     "/E4/ENV_BUFFER",
+     "/E4/NOT_RISE",
+     "/E4/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "EL-P-E5": {
+    "pin_map_signals": [
+     "/E5/ENV_BUFFER",
+     "/E5/NOT_RISE",
+     "/E5/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "EL-P-E6": {
+    "pin_map_signals": [
+     "/E6/ENV_BUFFER",
+     "/E6/NOT_RISE",
+     "/E6/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "P-K-E1": {
+    "pin_map_signals": [
+     "/E1/ENV_BUFFER",
+     "/E1/NOT_RISE",
+     "/E1/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "P-K-E2": {
+    "pin_map_signals": [
+     "/E2/ENV_BUFFER",
+     "/E2/NOT_RISE",
+     "/E2/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "P-K-E3": {
+    "pin_map_signals": [
+     "/E3/ENV_BUFFER",
+     "/E3/NOT_RISE",
+     "/E3/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "P-K-E4": {
+    "pin_map_signals": [
+     "/E4/ENV_BUFFER",
+     "/E4/NOT_RISE",
+     "/E4/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "P-K-E5": {
+    "pin_map_signals": [
+     "/E5/ENV_BUFFER",
+     "/E5/NOT_RISE",
+     "/E5/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   },
+   "P-K-E6": {
+    "pin_map_signals": [
+     "/E6/ENV_BUFFER",
+     "/E6/NOT_RISE",
+     "/E6/NOT_FALL"
+    ],
+    "all_on_EL_and_K": true
+   }
+  }
+ },
+ "sites": [
+  {
+   "id": "O-K-O1",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    9.7,
+    199.4,
+    19.3,
+    205.5
+   ],
+   "front_connector": [
+    9.7,
+    180.5,
+    19.3,
+    186.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "O-K-O3",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    28.0,
+    180.2,
+    34.1,
+    189.8
+   ],
+   "front_connector": [
+    46.9,
+    180.2,
+    53.0,
+    189.8
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "O-K-O5",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    77.7,
+    197.4,
+    87.3,
+    203.5
+   ],
+   "front_connector": [
+    77.7,
+    178.5,
+    87.3,
+    184.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "JL-K-JL-L01",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    139.9,
+    29.2,
+    146.0,
+    54.8
+   ],
+   "front_connector": [
+    121.0,
+    29.2,
+    127.1,
+    54.8
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "JL-K-JL-L02",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    127.9,
+    67.2,
+    134.0,
+    92.8
+   ],
+   "front_connector": [
+    105.0,
+    67.2,
+    111.1,
+    92.8
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "JL-K-JL-L03",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    108.02,
+    108.05,
+    114.12,
+    133.65
+   ],
+   "front_connector": [
+    88.62,
+    108.05,
+    94.72,
+    133.65
+   ],
+   "site_from": "link-resite-run2e.json"
+  },
+  {
+   "id": "JL-K-JL-L04",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    19.37,
+    120.2,
+    25.47,
+    145.8
+   ],
+   "front_connector": [
+    38.27,
+    120.2,
+    44.37,
+    145.8
+   ],
+   "site_from": "link-resite-run2e.json"
+  },
+  {
+   "id": "JL-K-JL-L05",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    108.03,
+    31.19,
+    114.13,
+    56.79
+   ],
+   "front_connector": [
+    84.13,
+    31.19,
+    90.23,
+    56.79
+   ],
+   "site_from": "link-resite-run2e.json"
+  },
+  {
+   "id": "JL-K-JL-L06",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    123.4,
+    23.2,
+    129.5,
+    48.8
+   ],
+   "front_connector": [
+    102.0,
+    23.2,
+    108.1,
+    48.8
+   ],
+   "site_from": "link-resite-run2e.json"
+  },
+  {
+   "id": "JL-K-JL-L07",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    51.02,
+    129.61,
+    76.62,
+    135.71
+   ],
+   "front_connector": [
+    51.02,
+    110.71,
+    76.62,
+    116.81
+   ],
+   "site_from": "link-resite-run2e.json"
+  },
+  {
+   "id": "JL-K-JL-L08",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    130.49,
+    96.2,
+    136.59,
+    121.8
+   ],
+   "front_connector": [
+    109.09,
+    96.2,
+    115.19,
+    121.8
+   ],
+   "site_from": "link-resite-run2e.json"
+  },
+  {
+   "id": "JL-K-JL-L09",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    140.0,
+    113.2,
+    146.1,
+    138.8
+   ],
+   "front_connector": [
+    158.9,
+    113.2,
+    165.0,
+    138.8
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "JR-K-JR-L01",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    266.1,
+    26.4,
+    272.2,
+    52.0
+   ],
+   "front_connector": [
+    293.0,
+    26.4,
+    299.1,
+    52.0
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "JR-K-JR-L02",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    212.4,
+    21.6,
+    218.5,
+    47.2
+   ],
+   "front_connector": [
+    189.5,
+    21.6,
+    195.6,
+    47.2
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "JR-K-JR-L03",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    241.0,
+    67.2,
+    247.1,
+    92.8
+   ],
+   "front_connector": [
+    259.9,
+    67.2,
+    266.0,
+    92.8
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "JR-K-JR-L04",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    214.4,
+    67.2,
+    220.5,
+    92.8
+   ],
+   "front_connector": [
+    189.5,
+    67.2,
+    195.6,
+    92.8
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "JR-K-JR-L05",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    293.0,
+    120.4,
+    299.1,
+    146.0
+   ],
+   "front_connector": [
+    274.1,
+    120.4,
+    280.2,
+    146.0
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "JR-K-JR-L06",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    174.1,
+    126.4,
+    180.2,
+    152.0
+   ],
+   "front_connector": [
+    193.0,
+    126.4,
+    199.1,
+    152.0
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "JR-K-JR-L07",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    260.7333,
+    125.8667,
+    266.8333,
+    151.4667
+   ],
+   "front_connector": [
+    239.8333,
+    125.8667,
+    245.9333,
+    151.4667
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L01.01.01",
+   "size": "FH12-N14",
+   "size_equal_gate": true,
+   "K_connector": [
+    301.0333,
+    209.6917,
+    313.6333,
+    215.7917
+   ],
+   "front_connector": [
+    301.0333,
+    186.7917,
+    313.6333,
+    192.8917
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L01.01.02",
+   "size": "FH12-N14",
+   "size_equal_gate": true,
+   "K_connector": [
+    280.7,
+    171.5,
+    293.3,
+    177.6
+   ],
+   "front_connector": [
+    280.7,
+    190.4,
+    293.3,
+    196.5
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L01.02.01",
+   "size": "FH12-N14",
+   "size_equal_gate": true,
+   "K_connector": [
+    246.95,
+    219.8375,
+    259.55,
+    225.9375
+   ],
+   "front_connector": [
+    246.95,
+    200.9375,
+    259.55,
+    207.0375
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L02.01.01",
+   "size": "FH12-N14",
+   "size_equal_gate": true,
+   "K_connector": [
+    280.45,
+    226.0875,
+    293.05,
+    232.1875
+   ],
+   "front_connector": [
+    280.45,
+    201.1875,
+    293.05,
+    207.2875
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L03.01",
+   "size": "FH12-N26",
+   "size_equal_gate": true,
+   "K_connector": [
+    205.3667,
+    179.8333,
+    223.9667,
+    185.9333
+   ],
+   "front_connector": [
+    205.3667,
+    204.7333,
+    223.9667,
+    210.8333
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L03.02.01",
+   "size": "FH12-N14",
+   "size_equal_gate": true,
+   "K_connector": [
+    228.95,
+    219.275,
+    241.55,
+    225.375
+   ],
+   "front_connector": [
+    228.95,
+    200.375,
+    241.55,
+    206.475
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L04.01.01.01",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    213.7,
+    262.4,
+    223.3,
+    268.5
+   ],
+   "front_connector": [
+    213.7,
+    231.5,
+    223.3,
+    237.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L04.01.01.02",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    230.7,
+    262.4,
+    240.3,
+    268.5
+   ],
+   "front_connector": [
+    230.7,
+    231.5,
+    240.3,
+    237.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L04.01.02.01",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    206.0333,
+    246.7333,
+    215.6333,
+    252.8333
+   ],
+   "front_connector": [
+    206.0333,
+    215.8333,
+    215.6333,
+    221.9333
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L04.02.01.01",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    247.7,
+    262.4,
+    257.3,
+    268.5
+   ],
+   "front_connector": [
+    247.7,
+    231.5,
+    257.3,
+    237.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L04.02.01.02",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    239.2,
+    256.0,
+    248.8,
+    262.1
+   ],
+   "front_connector": [
+    239.2,
+    274.9,
+    248.8,
+    281.0
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L05.01.01",
+   "size": "FH12-N14",
+   "size_equal_gate": true,
+   "K_connector": [
+    246.2,
+    206.15,
+    258.8,
+    212.25
+   ],
+   "front_connector": [
+    246.2,
+    187.25,
+    258.8,
+    193.35
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L06.01.01",
+   "size": "FH12-N14",
+   "size_equal_gate": true,
+   "K_connector": [
+    26.4,
+    246.2,
+    39.0,
+    252.3
+   ],
+   "front_connector": [
+    26.4,
+    215.3,
+    39.0,
+    221.4
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L06.01.02.01",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    35.2,
+    281.9,
+    44.8,
+    288.0
+   ],
+   "front_connector": [
+    35.2,
+    257.0,
+    44.8,
+    263.1
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L06.02",
+   "size": "FH12-N26",
+   "size_equal_gate": true,
+   "K_connector": [
+    6.2,
+    233.4,
+    24.8,
+    239.5
+   ],
+   "front_connector": [
+    6.2,
+    214.5,
+    24.8,
+    220.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L06.03.01",
+   "size": "FH12-N14",
+   "size_equal_gate": true,
+   "K_connector": [
+    59.2,
+    248.4,
+    71.8,
+    254.5
+   ],
+   "front_connector": [
+    59.2,
+    217.5,
+    71.8,
+    223.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L07",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    34.575,
+    220.3375,
+    60.175,
+    226.4375
+   ],
+   "front_connector": [
+    34.575,
+    201.4375,
+    60.175,
+    207.5375
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L08",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    60.5889,
+    220.0056,
+    86.1889,
+    226.1056
+   ],
+   "front_connector": [
+    60.5889,
+    201.1056,
+    86.1889,
+    207.2056
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L10.01.01.01",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    85.3333,
+    282.0333,
+    91.4333,
+    291.6333
+   ],
+   "front_connector": [
+    104.2333,
+    282.0333,
+    110.3333,
+    291.6333
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L10.01.02",
+   "size": "FH12-N14",
+   "size_equal_gate": true,
+   "K_connector": [
+    101.45,
+    244.0,
+    114.05,
+    250.1
+   ],
+   "front_connector": [
+    101.45,
+    272.9,
+    114.05,
+    279.0
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L10.02",
+   "size": "FH12-N26",
+   "size_equal_gate": true,
+   "K_connector": [
+    72.2,
+    247.4,
+    90.8,
+    253.5
+   ],
+   "front_connector": [
+    72.2,
+    214.5,
+    90.8,
+    220.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L11.01.01.01",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    86.2,
+    186.0,
+    95.8,
+    192.1
+   ],
+   "front_connector": [
+    86.2,
+    204.9,
+    95.8,
+    211.0
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L11.01.01.02",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    127.2,
+    195.4,
+    136.8,
+    201.5
+   ],
+   "front_connector": [
+    127.2,
+    176.5,
+    136.8,
+    182.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L11.01.02.01",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    145.7,
+    195.4,
+    155.3,
+    201.5
+   ],
+   "front_connector": [
+    145.7,
+    176.5,
+    155.3,
+    182.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L12.01.01.02",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    120.3667,
+    227.4,
+    129.9667,
+    233.5
+   ],
+   "front_connector": [
+    120.3667,
+    200.5,
+    129.9667,
+    206.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L12.01.02.02",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    118.95,
+    243.0,
+    128.55,
+    249.1
+   ],
+   "front_connector": [
+    118.95,
+    273.9,
+    128.55,
+    280.0
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L12.02.01.01",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    137.2,
+    223.75,
+    146.8,
+    229.85
+   ],
+   "front_connector": [
+    137.2,
+    246.65,
+    146.8,
+    252.75
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L12.02.01.02",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    154.2,
+    243.4,
+    163.8,
+    249.5
+   ],
+   "front_connector": [
+    154.2,
+    214.5,
+    163.8,
+    220.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L13.01.01.01",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    196.3667,
+    203.8167,
+    205.9667,
+    209.9167
+   ],
+   "front_connector": [
+    196.3667,
+    176.9167,
+    205.9667,
+    183.0167
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L13.01.01.02",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    171.2,
+    183.75,
+    180.8,
+    189.85
+   ],
+   "front_connector": [
+    171.2,
+    204.65,
+    180.8,
+    210.75
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L13.01.02.01",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    154.2,
+    180.5,
+    163.8,
+    186.6
+   ],
+   "front_connector": [
+    154.2,
+    205.4,
+    163.8,
+    211.5
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L14.01.01.02",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    137.2,
+    283.4,
+    146.8,
+    289.5
+   ],
+   "front_connector": [
+    137.2,
+    256.5,
+    146.8,
+    262.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L14.01.02.01",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    154.2,
+    285.4,
+    163.8,
+    291.5
+   ],
+   "front_connector": [
+    154.2,
+    256.5,
+    163.8,
+    262.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L14.01.02.02",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    171.2,
+    277.4,
+    180.8,
+    283.5
+   ],
+   "front_connector": [
+    171.2,
+    256.5,
+    180.8,
+    262.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L14.02.01.02",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    188.2,
+    277.9,
+    197.8,
+    284.0
+   ],
+   "front_connector": [
+    188.2,
+    257.0,
+    197.8,
+    263.1
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L15.01.01.01",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    205.2,
+    255.8333,
+    214.8,
+    261.9333
+   ],
+   "front_connector": [
+    205.2,
+    274.7333,
+    214.8,
+    280.8333
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L15.01.01.02",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    188.2,
+    247.4,
+    197.8,
+    253.5
+   ],
+   "front_connector": [
+    188.2,
+    228.5,
+    197.8,
+    234.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L15.01.02.01",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    188.2,
+    233.4,
+    197.8,
+    239.5
+   ],
+   "front_connector": [
+    188.2,
+    214.5,
+    197.8,
+    220.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L15.01.02.02",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    171.2,
+    237.9,
+    180.8,
+    244.0
+   ],
+   "front_connector": [
+    171.2,
+    215.0,
+    180.8,
+    221.1
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "P-K-P-L15.02.01.01",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    188.2,
+    219.4,
+    197.8,
+    225.5
+   ],
+   "front_connector": [
+    188.2,
+    200.5,
+    197.8,
+    206.6
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "JL-P-K-JL-L01",
+   "size": "FH12-N40",
+   "size_equal_gate": true,
+   "K_connector": [
+    35.0,
+    125.2,
+    41.1,
+    150.8
+   ],
+   "front_connector": [
+    53.9,
+    125.2,
+    60.0,
+    150.8
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "JL-P-K-P-L01.01.01.01",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    52.2,
+    256.5,
+    61.8,
+    262.6
+   ],
+   "front_connector": [
+    52.2,
+    275.4,
+    61.8,
+    281.5
+   ],
+   "site_from": "link-gate.json"
+  },
+  {
+   "id": "JL-P-K-P-L01.01.01.02",
+   "size": "FH12-N8",
+   "size_equal_gate": true,
+   "K_connector": [
+    69.2,
+    281.9,
+    78.8,
+    288.0
+   ],
+   "front_connector": [
+    69.2,
+    257.0,
+    78.8,
+    263.1
+   ],
+   "site_from": "link-gate.json"
+  }
+ ],
+ "links": [
+  {
+   "id": "O-K-O1",
+   "joint": "O-K",
+   "front_board": "O1",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C81339",
+   "cable_length_mm": 40.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "OSC_OCT0",
+     "class": "STATIC",
+     "site": "K-O1-1"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "OSC_OCT1",
+     "class": "STATIC",
+     "site": "K-O1-1"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "OSC_OCT2",
+     "class": "STATIC",
+     "site": "K-O1-1"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "OSC_OCT3",
+     "class": "STATIC",
+     "site": "K-O1-2"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "OSC_OCT4",
+     "class": "STATIC",
+     "site": "K-O1-2"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "OSC_OCT5",
+     "class": "STATIC",
+     "site": "K-O1-2"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/O1/OCT_SELECTED",
+     "class": "STATIC",
+     "site": "K-O1-1"
+    }
+   ]
+  },
+  {
+   "id": "O-K-O3",
+   "joint": "O-K",
+   "front_board": "O3",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C81339",
+   "cable_length_mm": 40.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "OSC_OCT0",
+     "class": "STATIC",
+     "site": "K-O3-1"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "OSC_OCT1",
+     "class": "STATIC",
+     "site": "K-O3-1"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "OSC_OCT2",
+     "class": "STATIC",
+     "site": "K-O3-1"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "OSC_OCT3",
+     "class": "STATIC",
+     "site": "K-O3-2"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "OSC_OCT4",
+     "class": "STATIC",
+     "site": "K-O3-2"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "OSC_OCT5",
+     "class": "STATIC",
+     "site": "K-O3-2"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/O3/OCT_SELECTED",
+     "class": "STATIC",
+     "site": "K-O3-1"
+    }
+   ]
+  },
+  {
+   "id": "O-K-O5",
+   "joint": "O-K",
+   "front_board": "O5",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C81339",
+   "cable_length_mm": 40.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "OSC_OCT0",
+     "class": "STATIC",
+     "site": "K-O5-1"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "OSC_OCT1",
+     "class": "STATIC",
+     "site": "K-O5-1"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "OSC_OCT2",
+     "class": "STATIC",
+     "site": "K-O5-1"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "OSC_OCT3",
+     "class": "STATIC",
+     "site": "K-O5-2"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "OSC_OCT4",
+     "class": "STATIC",
+     "site": "K-O5-2"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "OSC_OCT5",
+     "class": "STATIC",
+     "site": "K-O5-2"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/O5/OCT_SELECTED",
+     "class": "STATIC",
+     "site": "K-O5-1"
+    }
+   ]
+  },
+  {
+   "id": "JL-K-JL-L01",
+   "joint": "JL-K",
+   "front_board": "JL",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/F3/HP_CORE",
+     "class": "ANALOGUE",
+     "site": "JL-K-6"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/F3/LP_CORE",
+     "class": "ANALOGUE",
+     "site": "JL-K-6"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/F3/RES_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-6"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/H1/IN_BUFFERED",
+     "class": "ANALOGUE",
+     "site": "JL-K-7"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/H1/TRIGGER_BUFFERED",
+     "class": "ANALOGUE",
+     "site": "JL-K-7"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/H2/IN_BUFFERED",
+     "class": "ANALOGUE",
+     "site": "JL-K-7"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/H2/TRIGGER_BUFFERED",
+     "class": "ANALOGUE",
+     "site": "JL-K-7"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/M5A/1_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-8"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/M5A/1_GAIN",
+     "class": "ANALOGUE",
+     "site": "JL-K-8"
+    },
+    {
+     "pos": 18,
+     "kind": "ground"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/M5A/2_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-8"
+    },
+    {
+     "pos": 20,
+     "kind": "ground"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/M5A/2_GAIN",
+     "class": "ANALOGUE",
+     "site": "JL-K-8"
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/M5A/3_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-9"
+    },
+    {
+     "pos": 24,
+     "kind": "ground"
+    },
+    {
+     "pos": 25,
+     "kind": "signal",
+     "net": "/M5A/3_GAIN",
+     "class": "ANALOGUE",
+     "site": "JL-K-9"
+    },
+    {
+     "pos": 26,
+     "kind": "ground"
+    },
+    {
+     "pos": 27,
+     "kind": "signal",
+     "net": "/M5A/4_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-9"
+    },
+    {
+     "pos": 28,
+     "kind": "ground"
+    },
+    {
+     "pos": 29,
+     "kind": "signal",
+     "net": "/M5A/4_GAIN",
+     "class": "ANALOGUE",
+     "site": "JL-K-9"
+    },
+    {
+     "pos": 30,
+     "kind": "ground"
+    },
+    {
+     "pos": 31,
+     "kind": "signal",
+     "net": "/F3/IN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-6"
+    },
+    {
+     "pos": 32,
+     "kind": "unused"
+    },
+    {
+     "pos": 33,
+     "kind": "unused"
+    },
+    {
+     "pos": 34,
+     "kind": "unused"
+    },
+    {
+     "pos": 35,
+     "kind": "unused"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JL-K-JL-L02",
+   "joint": "JL-K",
+   "front_board": "JL",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/O1/FM_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-15"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/O1/1V_BUFFER",
+     "class": "PRECISION",
+     "site": "JL-K-15"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/O1/PWM_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-15"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/O1/SAW_SCALED",
+     "class": "ANALOGUE",
+     "site": "JL-K-16"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/O1/SIN_SCALED",
+     "class": "ANALOGUE",
+     "site": "JL-K-16"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/O1/SYNC_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-16"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/O1/TRI_SCALED",
+     "class": "ANALOGUE",
+     "site": "JL-K-16"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/O2/1V_BUFFER",
+     "class": "PRECISION",
+     "site": "JL-K-17"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/O2/FM_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-17"
+    },
+    {
+     "pos": 18,
+     "kind": "ground"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/O2/PUL_SCALED",
+     "class": "ANALOGUE",
+     "site": "JL-K-17"
+    },
+    {
+     "pos": 20,
+     "kind": "ground"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/O2/PWM_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-17"
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/O2/SAW_SCALED",
+     "class": "ANALOGUE",
+     "site": "JL-K-18"
+    },
+    {
+     "pos": 24,
+     "kind": "ground"
+    },
+    {
+     "pos": 25,
+     "kind": "signal",
+     "net": "/O2/SIN_SCALED",
+     "class": "ANALOGUE",
+     "site": "JL-K-18"
+    },
+    {
+     "pos": 26,
+     "kind": "ground"
+    },
+    {
+     "pos": 27,
+     "kind": "signal",
+     "net": "/O2/SYNC_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-18"
+    },
+    {
+     "pos": 28,
+     "kind": "ground"
+    },
+    {
+     "pos": 29,
+     "kind": "signal",
+     "net": "/O2/TRI_SCALED",
+     "class": "ANALOGUE",
+     "site": "JL-K-18"
+    },
+    {
+     "pos": 30,
+     "kind": "ground"
+    },
+    {
+     "pos": 31,
+     "kind": "signal",
+     "net": "/O1/PUL_SCALED",
+     "class": "ANALOGUE",
+     "site": "JL-K-15"
+    },
+    {
+     "pos": 32,
+     "kind": "unused"
+    },
+    {
+     "pos": 33,
+     "kind": "unused"
+    },
+    {
+     "pos": 34,
+     "kind": "unused"
+    },
+    {
+     "pos": 35,
+     "kind": "unused"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JL-K-JL-L03",
+   "joint": "JL-K",
+   "front_board": "JL",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/O4/Cc66d82_DRIVE",
+     "class": "ANALOGUE",
+     "site": "JL-K-22"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/O4/SYNC_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-22"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/O4/Cec1eaa_DRIVE",
+     "class": "ANALOGUE",
+     "site": "JL-K-22"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/O5/1V_BUFFER",
+     "class": "PRECISION",
+     "site": "JL-K-23"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/O5/FM_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-23"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/O5/PUL_SCALED",
+     "class": "ANALOGUE",
+     "site": "JL-K-23"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/O5/PWM_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-23"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/O5/SAW_SCALED",
+     "class": "ANALOGUE",
+     "site": "JL-K-24"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/O5/SIN_SCALED",
+     "class": "ANALOGUE",
+     "site": "JL-K-24"
+    },
+    {
+     "pos": 18,
+     "kind": "ground"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/O5/SYNC_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-24"
+    },
+    {
+     "pos": 20,
+     "kind": "ground"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/O5/TRI_SCALED",
+     "class": "ANALOGUE",
+     "site": "JL-K-24"
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/W2/BIAS_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-25"
+    },
+    {
+     "pos": 24,
+     "kind": "ground"
+    },
+    {
+     "pos": 25,
+     "kind": "signal",
+     "net": "/W2/FOLD_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-25"
+    },
+    {
+     "pos": 26,
+     "kind": "ground"
+    },
+    {
+     "pos": 27,
+     "kind": "signal",
+     "net": "/W2/IN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-25"
+    },
+    {
+     "pos": 28,
+     "kind": "ground"
+    },
+    {
+     "pos": 29,
+     "kind": "signal",
+     "net": "/W2/LEVEL_OUT",
+     "class": "ANALOGUE",
+     "site": "JL-K-25"
+    },
+    {
+     "pos": 30,
+     "kind": "ground"
+    },
+    {
+     "pos": 31,
+     "kind": "signal",
+     "net": "/O4/SIN_SCALED",
+     "class": "ANALOGUE",
+     "site": "JL-K-22"
+    },
+    {
+     "pos": 32,
+     "kind": "unused"
+    },
+    {
+     "pos": 33,
+     "kind": "unused"
+    },
+    {
+     "pos": 34,
+     "kind": "unused"
+    },
+    {
+     "pos": 35,
+     "kind": "unused"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JL-K-JL-L04",
+   "joint": "JL-K",
+   "front_board": "JL",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/O3/FM_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-19"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/O3/1V_BUFFER",
+     "class": "PRECISION",
+     "site": "JL-K-19"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/O3/PWM_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-19"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/O3/SAW_SCALED",
+     "class": "ANALOGUE",
+     "site": "JL-K-20"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/O3/SIN_SCALED",
+     "class": "ANALOGUE",
+     "site": "JL-K-20"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/O3/SYNC_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-20"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/O3/TRI_SCALED",
+     "class": "ANALOGUE",
+     "site": "JL-K-20"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/O4/1V_BUFFER",
+     "class": "PRECISION",
+     "site": "JL-K-21"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/O4/FM_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-21"
+    },
+    {
+     "pos": 18,
+     "kind": "ground"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/O4/C7b4ed2_DRIVE",
+     "class": "ANALOGUE",
+     "site": "JL-K-21"
+    },
+    {
+     "pos": 20,
+     "kind": "ground"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/O4/PWM_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-21"
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/O3/PUL_SCALED",
+     "class": "ANALOGUE",
+     "site": "JL-K-19"
+    },
+    {
+     "pos": 24,
+     "kind": "unused"
+    },
+    {
+     "pos": 25,
+     "kind": "unused"
+    },
+    {
+     "pos": 26,
+     "kind": "unused"
+    },
+    {
+     "pos": 27,
+     "kind": "unused"
+    },
+    {
+     "pos": 28,
+     "kind": "unused"
+    },
+    {
+     "pos": 29,
+     "kind": "unused"
+    },
+    {
+     "pos": 30,
+     "kind": "unused"
+    },
+    {
+     "pos": 31,
+     "kind": "unused"
+    },
+    {
+     "pos": 32,
+     "kind": "unused"
+    },
+    {
+     "pos": 33,
+     "kind": "unused"
+    },
+    {
+     "pos": 34,
+     "kind": "unused"
+    },
+    {
+     "pos": 35,
+     "kind": "unused"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JL-K-JL-L05",
+   "joint": "JL-K",
+   "front_board": "JL",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/F1/BP_CORE",
+     "class": "ANALOGUE",
+     "site": "JL-K-1"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/F1/FREQ_BUFFER",
+     "class": "PRECISION",
+     "site": "JL-K-1"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/F1/GAIN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-1"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/F1/HP_CORE",
+     "class": "ANALOGUE",
+     "site": "JL-K-2"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/F1/IN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-2"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/F1/LP_CORE",
+     "class": "ANALOGUE",
+     "site": "JL-K-2"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/F1/RES_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-2"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/F2/C29cc99_DRIVE",
+     "class": "ANALOGUE",
+     "site": "JL-K-3"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/F2/C2b02f4_DRIVE",
+     "class": "ANALOGUE",
+     "site": "JL-K-3"
+    },
+    {
+     "pos": 18,
+     "kind": "ground"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/F2/FREQ_BUFFER",
+     "class": "PRECISION",
+     "site": "JL-K-3"
+    },
+    {
+     "pos": 20,
+     "kind": "ground"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/F2/GAIN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-3"
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/F2/C56c9d6_DRIVE",
+     "class": "ANALOGUE",
+     "site": "JL-K-4"
+    },
+    {
+     "pos": 24,
+     "kind": "ground"
+    },
+    {
+     "pos": 25,
+     "kind": "signal",
+     "net": "/F2/IN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-4"
+    },
+    {
+     "pos": 26,
+     "kind": "ground"
+    },
+    {
+     "pos": 27,
+     "kind": "signal",
+     "net": "/F2/C5d31c8_DRIVE",
+     "class": "ANALOGUE",
+     "site": "JL-K-4"
+    },
+    {
+     "pos": 28,
+     "kind": "ground"
+    },
+    {
+     "pos": 29,
+     "kind": "signal",
+     "net": "/F2/RES_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-4"
+    },
+    {
+     "pos": 30,
+     "kind": "ground"
+    },
+    {
+     "pos": 31,
+     "kind": "signal",
+     "net": "/F1/DRY_CORE",
+     "class": "ANALOGUE",
+     "site": "JL-K-1"
+    },
+    {
+     "pos": 32,
+     "kind": "unused"
+    },
+    {
+     "pos": 33,
+     "kind": "unused"
+    },
+    {
+     "pos": 34,
+     "kind": "unused"
+    },
+    {
+     "pos": 35,
+     "kind": "unused"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JL-K-JL-L06",
+   "joint": "JL-K",
+   "front_board": "JL",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/F3/BP_CORE",
+     "class": "ANALOGUE",
+     "site": "JL-K-5"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/F3/FREQ_BUFFER",
+     "class": "PRECISION",
+     "site": "JL-K-5"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/F3/GAIN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-5"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/F3/DRY_CORE",
+     "class": "ANALOGUE",
+     "site": "JL-K-5"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    },
+    {
+     "pos": 9,
+     "kind": "unused"
+    },
+    {
+     "pos": 10,
+     "kind": "unused"
+    },
+    {
+     "pos": 11,
+     "kind": "unused"
+    },
+    {
+     "pos": 12,
+     "kind": "unused"
+    },
+    {
+     "pos": 13,
+     "kind": "unused"
+    },
+    {
+     "pos": 14,
+     "kind": "unused"
+    },
+    {
+     "pos": 15,
+     "kind": "unused"
+    },
+    {
+     "pos": 16,
+     "kind": "unused"
+    },
+    {
+     "pos": 17,
+     "kind": "unused"
+    },
+    {
+     "pos": 18,
+     "kind": "unused"
+    },
+    {
+     "pos": 19,
+     "kind": "unused"
+    },
+    {
+     "pos": 20,
+     "kind": "unused"
+    },
+    {
+     "pos": 21,
+     "kind": "unused"
+    },
+    {
+     "pos": 22,
+     "kind": "unused"
+    },
+    {
+     "pos": 23,
+     "kind": "unused"
+    },
+    {
+     "pos": 24,
+     "kind": "unused"
+    },
+    {
+     "pos": 25,
+     "kind": "unused"
+    },
+    {
+     "pos": 26,
+     "kind": "unused"
+    },
+    {
+     "pos": 27,
+     "kind": "unused"
+    },
+    {
+     "pos": 28,
+     "kind": "unused"
+    },
+    {
+     "pos": 29,
+     "kind": "unused"
+    },
+    {
+     "pos": 30,
+     "kind": "unused"
+    },
+    {
+     "pos": 31,
+     "kind": "unused"
+    },
+    {
+     "pos": 32,
+     "kind": "unused"
+    },
+    {
+     "pos": 33,
+     "kind": "unused"
+    },
+    {
+     "pos": 34,
+     "kind": "unused"
+    },
+    {
+     "pos": 35,
+     "kind": "unused"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JL-K-JL-L07",
+   "joint": "JL-K",
+   "front_board": "JL",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/M5A/5_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-10"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/M5A/REF5",
+     "class": "PRECISION",
+     "site": "JL-K-10"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/M5A/REFN5",
+     "class": "PRECISION",
+     "site": "JL-K-10"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/M5A/SUM_POSTLEVEL",
+     "class": "ANALOGUE",
+     "site": "JL-K-11"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/M5A/SUM_PRELEVEL",
+     "class": "ANALOGUE",
+     "site": "JL-K-11"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/M5B/1_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-11"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/M5B/1_GAIN",
+     "class": "ANALOGUE",
+     "site": "JL-K-11"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/M5B/2_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-12"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/M5B/2_GAIN",
+     "class": "ANALOGUE",
+     "site": "JL-K-12"
+    },
+    {
+     "pos": 18,
+     "kind": "ground"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/M5B/3_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-12"
+    },
+    {
+     "pos": 20,
+     "kind": "ground"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/M5B/3_GAIN",
+     "class": "ANALOGUE",
+     "site": "JL-K-12"
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/M5B/4_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-13"
+    },
+    {
+     "pos": 24,
+     "kind": "ground"
+    },
+    {
+     "pos": 25,
+     "kind": "signal",
+     "net": "/M5B/4_GAIN",
+     "class": "ANALOGUE",
+     "site": "JL-K-13"
+    },
+    {
+     "pos": 26,
+     "kind": "ground"
+    },
+    {
+     "pos": 27,
+     "kind": "signal",
+     "net": "/M5B/5_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-13"
+    },
+    {
+     "pos": 28,
+     "kind": "ground"
+    },
+    {
+     "pos": 29,
+     "kind": "signal",
+     "net": "/M5B/5_GAIN",
+     "class": "ANALOGUE",
+     "site": "JL-K-13"
+    },
+    {
+     "pos": 30,
+     "kind": "ground"
+    },
+    {
+     "pos": 31,
+     "kind": "signal",
+     "net": "/M5A/5_GAIN",
+     "class": "ANALOGUE",
+     "site": "JL-K-10"
+    },
+    {
+     "pos": 32,
+     "kind": "unused"
+    },
+    {
+     "pos": 33,
+     "kind": "unused"
+    },
+    {
+     "pos": 34,
+     "kind": "unused"
+    },
+    {
+     "pos": 35,
+     "kind": "unused"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JL-K-JL-L08",
+   "joint": "JL-K",
+   "front_board": "JL",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/M5B/SUM_POSTLEVEL",
+     "class": "ANALOGUE",
+     "site": "JL-K-14"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/M5B/REF5",
+     "class": "PRECISION",
+     "site": "JL-K-14"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/M5B/REFN5",
+     "class": "PRECISION",
+     "site": "JL-K-14"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/M5B/SUM_PRELEVEL",
+     "class": "ANALOGUE",
+     "site": "JL-K-14"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    },
+    {
+     "pos": 9,
+     "kind": "unused"
+    },
+    {
+     "pos": 10,
+     "kind": "unused"
+    },
+    {
+     "pos": 11,
+     "kind": "unused"
+    },
+    {
+     "pos": 12,
+     "kind": "unused"
+    },
+    {
+     "pos": 13,
+     "kind": "unused"
+    },
+    {
+     "pos": 14,
+     "kind": "unused"
+    },
+    {
+     "pos": 15,
+     "kind": "unused"
+    },
+    {
+     "pos": 16,
+     "kind": "unused"
+    },
+    {
+     "pos": 17,
+     "kind": "unused"
+    },
+    {
+     "pos": 18,
+     "kind": "unused"
+    },
+    {
+     "pos": 19,
+     "kind": "unused"
+    },
+    {
+     "pos": 20,
+     "kind": "unused"
+    },
+    {
+     "pos": 21,
+     "kind": "unused"
+    },
+    {
+     "pos": 22,
+     "kind": "unused"
+    },
+    {
+     "pos": 23,
+     "kind": "unused"
+    },
+    {
+     "pos": 24,
+     "kind": "unused"
+    },
+    {
+     "pos": 25,
+     "kind": "unused"
+    },
+    {
+     "pos": 26,
+     "kind": "unused"
+    },
+    {
+     "pos": 27,
+     "kind": "unused"
+    },
+    {
+     "pos": 28,
+     "kind": "unused"
+    },
+    {
+     "pos": 29,
+     "kind": "unused"
+    },
+    {
+     "pos": 30,
+     "kind": "unused"
+    },
+    {
+     "pos": 31,
+     "kind": "unused"
+    },
+    {
+     "pos": 32,
+     "kind": "unused"
+    },
+    {
+     "pos": 33,
+     "kind": "unused"
+    },
+    {
+     "pos": 34,
+     "kind": "unused"
+    },
+    {
+     "pos": 35,
+     "kind": "unused"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JL-K-JL-L09",
+   "joint": "JL-K",
+   "front_board": "JL",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/F1/C9fcdd2_LED_A",
+     "class": "ANALOGUE",
+     "site": "JL-K-26"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/F1/Cb3d4a2_LED_A",
+     "class": "ANALOGUE",
+     "site": "JL-K-26"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/F1/Cb3d4a2_LED_K",
+     "class": "ANALOGUE",
+     "site": "JL-K-26"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/F1/Cb6d8fd_LED_A",
+     "class": "ANALOGUE",
+     "site": "JL-K-27"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/F1/Cb6d8fd_LED_K",
+     "class": "ANALOGUE",
+     "site": "JL-K-27"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/F1/Cfc4b03_LED_A",
+     "class": "ANALOGUE",
+     "site": "JL-K-27"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/F1/Cfc4b03_LED_K",
+     "class": "ANALOGUE",
+     "site": "JL-K-27"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/F1/C9fcdd2_LED_K",
+     "class": "ANALOGUE",
+     "site": "JL-K-26"
+    },
+    {
+     "pos": 16,
+     "kind": "unused"
+    },
+    {
+     "pos": 17,
+     "kind": "unused"
+    },
+    {
+     "pos": 18,
+     "kind": "unused"
+    },
+    {
+     "pos": 19,
+     "kind": "unused"
+    },
+    {
+     "pos": 20,
+     "kind": "unused"
+    },
+    {
+     "pos": 21,
+     "kind": "unused"
+    },
+    {
+     "pos": 22,
+     "kind": "unused"
+    },
+    {
+     "pos": 23,
+     "kind": "unused"
+    },
+    {
+     "pos": 24,
+     "kind": "unused"
+    },
+    {
+     "pos": 25,
+     "kind": "unused"
+    },
+    {
+     "pos": 26,
+     "kind": "unused"
+    },
+    {
+     "pos": 27,
+     "kind": "unused"
+    },
+    {
+     "pos": 28,
+     "kind": "unused"
+    },
+    {
+     "pos": 29,
+     "kind": "unused"
+    },
+    {
+     "pos": 30,
+     "kind": "unused"
+    },
+    {
+     "pos": 31,
+     "kind": "unused"
+    },
+    {
+     "pos": 32,
+     "kind": "unused"
+    },
+    {
+     "pos": 33,
+     "kind": "unused"
+    },
+    {
+     "pos": 34,
+     "kind": "unused"
+    },
+    {
+     "pos": 35,
+     "kind": "unused"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JR-K-JR-L01",
+   "joint": "JR-K",
+   "front_board": "JR",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/E3/Ce82060_DRIVE",
+     "class": "ANALOGUE",
+     "site": "JR-K-30"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/M4A/C2169e5_LED_K",
+     "class": "ANALOGUE",
+     "site": "JR-K-30"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/M4A/C320656_LED_A",
+     "class": "ANALOGUE",
+     "site": "JR-K-30"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/A03/REF5",
+     "class": "PRECISION",
+     "site": "JR-K-4"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/A03/REFN5",
+     "class": "PRECISION",
+     "site": "JR-K-4"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/A03/SUM_NEG",
+     "class": "ANALOGUE",
+     "site": "JR-K-4"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/A04/IN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-4"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/A04/OFFSET_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-5"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/A04/REF5",
+     "class": "PRECISION",
+     "site": "JR-K-5"
+    },
+    {
+     "pos": 18,
+     "kind": "ground"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/A04/REFN5",
+     "class": "PRECISION",
+     "site": "JR-K-5"
+    },
+    {
+     "pos": 20,
+     "kind": "ground"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/A04/SUM_NEG",
+     "class": "ANALOGUE",
+     "site": "JR-K-5"
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/A05/IN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-6"
+    },
+    {
+     "pos": 24,
+     "kind": "ground"
+    },
+    {
+     "pos": 25,
+     "kind": "signal",
+     "net": "/A05/OFFSET_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-6"
+    },
+    {
+     "pos": 26,
+     "kind": "ground"
+    },
+    {
+     "pos": 27,
+     "kind": "signal",
+     "net": "/A05/REF5",
+     "class": "PRECISION",
+     "site": "JR-K-6"
+    },
+    {
+     "pos": 28,
+     "kind": "ground"
+    },
+    {
+     "pos": 29,
+     "kind": "signal",
+     "net": "/A05/REFN5",
+     "class": "PRECISION",
+     "site": "JR-K-6"
+    },
+    {
+     "pos": 30,
+     "kind": "ground"
+    },
+    {
+     "pos": 31,
+     "kind": "signal",
+     "net": "/A05/SUM_NEG",
+     "class": "ANALOGUE",
+     "site": "JR-K-7"
+    },
+    {
+     "pos": 32,
+     "kind": "ground"
+    },
+    {
+     "pos": 33,
+     "kind": "signal",
+     "net": "/A06/IN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-7"
+    },
+    {
+     "pos": 34,
+     "kind": "ground"
+    },
+    {
+     "pos": 35,
+     "kind": "signal",
+     "net": "/A06/OFFSET_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-7"
+    },
+    {
+     "pos": 36,
+     "kind": "ground"
+    },
+    {
+     "pos": 37,
+     "kind": "signal",
+     "net": "/A06/REF5",
+     "class": "PRECISION",
+     "site": "JR-K-7"
+    },
+    {
+     "pos": 38,
+     "kind": "ground"
+    },
+    {
+     "pos": 39,
+     "kind": "signal",
+     "net": "/M4A/C2169e5_LED_A",
+     "class": "ANALOGUE",
+     "site": "JR-K-30"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JR-K-JR-L02",
+   "joint": "JR-K",
+   "front_board": "JR",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/A01/IN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-1"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/A01/REF5",
+     "class": "PRECISION",
+     "site": "JR-K-1"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/A01/REFN5",
+     "class": "PRECISION",
+     "site": "JR-K-1"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/A01/SUM_NEG",
+     "class": "ANALOGUE",
+     "site": "JR-K-2"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/A02/IN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-2"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/A02/OFFSET_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-2"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/A02/REF5",
+     "class": "PRECISION",
+     "site": "JR-K-2"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/E3/C5dbedd_DRIVE",
+     "class": "ANALOGUE",
+     "site": "JR-K-28"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/E3/C8c002f_LED_A",
+     "class": "ANALOGUE",
+     "site": "JR-K-28"
+    },
+    {
+     "pos": 18,
+     "kind": "ground"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/E3/C8c002f_LED_K",
+     "class": "ANALOGUE",
+     "site": "JR-K-28"
+    },
+    {
+     "pos": 20,
+     "kind": "ground"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/E3/C9f1934_LED_A",
+     "class": "ANALOGUE",
+     "site": "JR-K-28"
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/E3/C9f1934_LED_K",
+     "class": "ANALOGUE",
+     "site": "JR-K-29"
+    },
+    {
+     "pos": 24,
+     "kind": "ground"
+    },
+    {
+     "pos": 25,
+     "kind": "signal",
+     "net": "/E3/Cae74f8_LED_A",
+     "class": "ANALOGUE",
+     "site": "JR-K-29"
+    },
+    {
+     "pos": 26,
+     "kind": "ground"
+    },
+    {
+     "pos": 27,
+     "kind": "signal",
+     "net": "/E3/Cae74f8_LED_K",
+     "class": "ANALOGUE",
+     "site": "JR-K-29"
+    },
+    {
+     "pos": 28,
+     "kind": "ground"
+    },
+    {
+     "pos": 29,
+     "kind": "signal",
+     "net": "/E3/Caf802b_DRIVE",
+     "class": "ANALOGUE",
+     "site": "JR-K-29"
+    },
+    {
+     "pos": 30,
+     "kind": "ground"
+    },
+    {
+     "pos": 31,
+     "kind": "signal",
+     "net": "/A02/REFN5",
+     "class": "PRECISION",
+     "site": "JR-K-3"
+    },
+    {
+     "pos": 32,
+     "kind": "ground"
+    },
+    {
+     "pos": 33,
+     "kind": "signal",
+     "net": "/A02/SUM_NEG",
+     "class": "ANALOGUE",
+     "site": "JR-K-3"
+    },
+    {
+     "pos": 34,
+     "kind": "ground"
+    },
+    {
+     "pos": 35,
+     "kind": "signal",
+     "net": "/A03/IN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-3"
+    },
+    {
+     "pos": 36,
+     "kind": "ground"
+    },
+    {
+     "pos": 37,
+     "kind": "signal",
+     "net": "/A03/OFFSET_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-3"
+    },
+    {
+     "pos": 38,
+     "kind": "ground"
+    },
+    {
+     "pos": 39,
+     "kind": "signal",
+     "net": "/A01/OFFSET_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-1"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JR-K-JR-L03",
+   "joint": "JR-K",
+   "front_board": "JR",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/E2/FALL_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-11"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/E2/SIG_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-11"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/E2/STAGE_HIGH",
+     "class": "ANALOGUE",
+     "site": "JR-K-11"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/M4A/C320656_LED_K",
+     "class": "ANALOGUE",
+     "site": "JR-K-12"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/E3/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-12"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/M4A/Cd59875_LED_A",
+     "class": "ANALOGUE",
+     "site": "JR-K-12"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/E3/FALL_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-12"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/E3/RISE_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-13"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/E3/SIG_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-13"
+    },
+    {
+     "pos": 18,
+     "kind": "ground"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/M4A/Cd59875_LED_K",
+     "class": "ANALOGUE",
+     "site": "JR-K-13"
+    },
+    {
+     "pos": 20,
+     "kind": "ground"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/E4/BIP_CORE",
+     "class": "ANALOGUE",
+     "site": "JR-K-13"
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/E4/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-14"
+    },
+    {
+     "pos": 24,
+     "kind": "ground"
+    },
+    {
+     "pos": 25,
+     "kind": "signal",
+     "net": "/E4/EOC",
+     "class": "ANALOGUE",
+     "site": "JR-K-14"
+    },
+    {
+     "pos": 26,
+     "kind": "ground"
+    },
+    {
+     "pos": 27,
+     "kind": "signal",
+     "net": "/E4/FALL_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-14"
+    },
+    {
+     "pos": 28,
+     "kind": "ground"
+    },
+    {
+     "pos": 29,
+     "kind": "signal",
+     "net": "/E4/RISE_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-14"
+    },
+    {
+     "pos": 30,
+     "kind": "ground"
+    },
+    {
+     "pos": 31,
+     "kind": "signal",
+     "net": "/E2/RISE_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-11"
+    },
+    {
+     "pos": 32,
+     "kind": "unused"
+    },
+    {
+     "pos": 33,
+     "kind": "unused"
+    },
+    {
+     "pos": 34,
+     "kind": "unused"
+    },
+    {
+     "pos": 35,
+     "kind": "unused"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JR-K-JR-L04",
+   "joint": "JR-K",
+   "front_board": "JR",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/E1/STAGE_HIGH",
+     "class": "ANALOGUE",
+     "site": "JR-K-10"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/E2/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-10"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/E2/EOC",
+     "class": "ANALOGUE",
+     "site": "JR-K-10"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/A06/REFN5",
+     "class": "PRECISION",
+     "site": "JR-K-8"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/A06/SUM_NEG",
+     "class": "ANALOGUE",
+     "site": "JR-K-8"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/E1/BIP_CORE",
+     "class": "ANALOGUE",
+     "site": "JR-K-8"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/E1/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-8"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/E1/EOC",
+     "class": "ANALOGUE",
+     "site": "JR-K-9"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/E1/FALL_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-9"
+    },
+    {
+     "pos": 18,
+     "kind": "ground"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/E1/RISE_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-9"
+    },
+    {
+     "pos": 20,
+     "kind": "ground"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/E1/SIG_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-9"
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/E2/BIP_CORE",
+     "class": "ANALOGUE",
+     "site": "JR-K-10"
+    },
+    {
+     "pos": 24,
+     "kind": "unused"
+    },
+    {
+     "pos": 25,
+     "kind": "unused"
+    },
+    {
+     "pos": 26,
+     "kind": "unused"
+    },
+    {
+     "pos": 27,
+     "kind": "unused"
+    },
+    {
+     "pos": 28,
+     "kind": "unused"
+    },
+    {
+     "pos": 29,
+     "kind": "unused"
+    },
+    {
+     "pos": 30,
+     "kind": "unused"
+    },
+    {
+     "pos": 31,
+     "kind": "unused"
+    },
+    {
+     "pos": 32,
+     "kind": "unused"
+    },
+    {
+     "pos": 33,
+     "kind": "unused"
+    },
+    {
+     "pos": 34,
+     "kind": "unused"
+    },
+    {
+     "pos": 35,
+     "kind": "unused"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JR-K-JR-L05",
+   "joint": "JR-K",
+   "front_board": "JR",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/M4A/1_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-19"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/M4A/2_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-19"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/M4A/2_GAIN",
+     "class": "ANALOGUE",
+     "site": "JR-K-19"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/M4A/3_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-20"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/M4A/Cf876de_LED_A",
+     "class": "ANALOGUE",
+     "site": "JR-K-20"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/M4A/4_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-20"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/M4A/Cf876de_LED_K",
+     "class": "ANALOGUE",
+     "site": "JR-K-20"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/M4A/ATTEN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-21"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/M4A/REF5",
+     "class": "PRECISION",
+     "site": "JR-K-21"
+    },
+    {
+     "pos": 18,
+     "kind": "ground"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/M4A/REFN5",
+     "class": "PRECISION",
+     "site": "JR-K-21"
+    },
+    {
+     "pos": 20,
+     "kind": "ground"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/M4A/SUM_POSTVCA",
+     "class": "ANALOGUE",
+     "site": "JR-K-21"
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/N1/PINK_LEVEL",
+     "class": "ANALOGUE",
+     "site": "JR-K-26"
+    },
+    {
+     "pos": 24,
+     "kind": "ground"
+    },
+    {
+     "pos": 25,
+     "kind": "signal",
+     "net": "/N1/WHITE_LEVEL",
+     "class": "ANALOGUE",
+     "site": "JR-K-26"
+    },
+    {
+     "pos": 26,
+     "kind": "ground"
+    },
+    {
+     "pos": 27,
+     "kind": "signal",
+     "net": "/W1/BIAS_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-26"
+    },
+    {
+     "pos": 28,
+     "kind": "ground"
+    },
+    {
+     "pos": 29,
+     "kind": "signal",
+     "net": "/W1/FOLD_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-26"
+    },
+    {
+     "pos": 30,
+     "kind": "ground"
+    },
+    {
+     "pos": 31,
+     "kind": "signal",
+     "net": "/W1/IN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-27"
+    },
+    {
+     "pos": 32,
+     "kind": "ground"
+    },
+    {
+     "pos": 33,
+     "kind": "signal",
+     "net": "/W1/LEVEL_OUT",
+     "class": "ANALOGUE",
+     "site": "JR-K-27"
+    },
+    {
+     "pos": 34,
+     "kind": "ground"
+    },
+    {
+     "pos": 35,
+     "kind": "signal",
+     "net": "/M4A/1_GAIN",
+     "class": "ANALOGUE",
+     "site": "JR-K-19"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JR-K-JR-L06",
+   "joint": "JR-K",
+   "front_board": "JR",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/E4/SIG_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-15"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/E5/BIP_CORE",
+     "class": "ANALOGUE",
+     "site": "JR-K-15"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/E5/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-15"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/E5/EOC",
+     "class": "ANALOGUE",
+     "site": "JR-K-16"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/E5/FALL_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-16"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/E5/RISE_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-16"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/E5/SIG_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-16"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/E5/STAGE_HIGH",
+     "class": "ANALOGUE",
+     "site": "JR-K-17"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/E6/BIP_CORE",
+     "class": "ANALOGUE",
+     "site": "JR-K-17"
+    },
+    {
+     "pos": 18,
+     "kind": "ground"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/E6/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-17"
+    },
+    {
+     "pos": 20,
+     "kind": "ground"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/E6/EOC",
+     "class": "ANALOGUE",
+     "site": "JR-K-17"
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/M4A/SUM_PRELEVEL",
+     "class": "ANALOGUE",
+     "site": "JR-K-22"
+    },
+    {
+     "pos": 24,
+     "kind": "ground"
+    },
+    {
+     "pos": 25,
+     "kind": "signal",
+     "net": "/M4B/1_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-22"
+    },
+    {
+     "pos": 26,
+     "kind": "ground"
+    },
+    {
+     "pos": 27,
+     "kind": "signal",
+     "net": "/M4B/1_GAIN",
+     "class": "ANALOGUE",
+     "site": "JR-K-22"
+    },
+    {
+     "pos": 28,
+     "kind": "ground"
+    },
+    {
+     "pos": 29,
+     "kind": "signal",
+     "net": "/M4B/2_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-22"
+    },
+    {
+     "pos": 30,
+     "kind": "ground"
+    },
+    {
+     "pos": 31,
+     "kind": "signal",
+     "net": "/M4B/2_GAIN",
+     "class": "ANALOGUE",
+     "site": "JR-K-23"
+    },
+    {
+     "pos": 32,
+     "kind": "ground"
+    },
+    {
+     "pos": 33,
+     "kind": "signal",
+     "net": "/M4B/3_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-23"
+    },
+    {
+     "pos": 34,
+     "kind": "ground"
+    },
+    {
+     "pos": 35,
+     "kind": "signal",
+     "net": "/M4B/3_GAIN",
+     "class": "ANALOGUE",
+     "site": "JR-K-23"
+    },
+    {
+     "pos": 36,
+     "kind": "ground"
+    },
+    {
+     "pos": 37,
+     "kind": "signal",
+     "net": "/M4B/4_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-23"
+    },
+    {
+     "pos": 38,
+     "kind": "ground"
+    },
+    {
+     "pos": 39,
+     "kind": "signal",
+     "net": "/E4/STAGE_HIGH",
+     "class": "ANALOGUE",
+     "site": "JR-K-15"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JR-K-JR-L07",
+   "joint": "JR-K",
+   "front_board": "JR",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/E6/FALL_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-18"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/E6/SIG_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-18"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/E6/STAGE_HIGH",
+     "class": "ANALOGUE",
+     "site": "JR-K-18"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/M4B/4_GAIN",
+     "class": "ANALOGUE",
+     "site": "JR-K-24"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/M4B/ATTEN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-24"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/M4B/REF5",
+     "class": "PRECISION",
+     "site": "JR-K-24"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/M4B/REFN5",
+     "class": "PRECISION",
+     "site": "JR-K-24"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/M4B/SUM_POSTVCA",
+     "class": "ANALOGUE",
+     "site": "JR-K-25"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/M4B/SUM_PRELEVEL",
+     "class": "ANALOGUE",
+     "site": "JR-K-25"
+    },
+    {
+     "pos": 18,
+     "kind": "ground"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/N1/BLUE_LEVEL",
+     "class": "ANALOGUE",
+     "site": "JR-K-25"
+    },
+    {
+     "pos": 20,
+     "kind": "ground"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/N1/BROWN_LEVEL",
+     "class": "ANALOGUE",
+     "site": "JR-K-25"
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/E6/RISE_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JR-K-18"
+    },
+    {
+     "pos": 24,
+     "kind": "unused"
+    },
+    {
+     "pos": 25,
+     "kind": "unused"
+    },
+    {
+     "pos": 26,
+     "kind": "unused"
+    },
+    {
+     "pos": 27,
+     "kind": "unused"
+    },
+    {
+     "pos": 28,
+     "kind": "unused"
+    },
+    {
+     "pos": 29,
+     "kind": "unused"
+    },
+    {
+     "pos": 30,
+     "kind": "unused"
+    },
+    {
+     "pos": 31,
+     "kind": "unused"
+    },
+    {
+     "pos": 32,
+     "kind": "unused"
+    },
+    {
+     "pos": 33,
+     "kind": "unused"
+    },
+    {
+     "pos": 34,
+     "kind": "unused"
+    },
+    {
+     "pos": 35,
+     "kind": "unused"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L01.01.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N14",
+   "circuits": 14,
+   "cable": "C68390",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/E3/REF5",
+     "class": "PRECISION",
+     "site": "K-P-26"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/E3/LOOP_RAW",
+     "class": "LOGIC",
+     "site": "K-P-26"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/E4/ASR_RAW",
+     "class": "LOGIC",
+     "site": "K-P-28"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/E4/CURVED",
+     "class": "LOGIC",
+     "site": "K-P-28"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/E4/STAGE_FALL",
+     "class": "LOGIC",
+     "site": "K-P-31"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/E4/TRIG_ACTIVE",
+     "class": "LOGIC",
+     "site": "K-P-31"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/E6/LOOP_RAW",
+     "class": "LOGIC",
+     "site": "K-P-38"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/E6/ASR_RAW",
+     "class": "LOGIC",
+     "site": "K-P-36"
+    },
+    {
+     "pos": 12,
+     "kind": "signal",
+     "net": "/E6/CURVED",
+     "class": "LOGIC",
+     "site": "K-P-36"
+    },
+    {
+     "pos": 13,
+     "kind": "ground"
+    },
+    {
+     "pos": 14,
+     "kind": "signal",
+     "net": "/E6/REF5",
+     "class": "PRECISION",
+     "site": "K-P-38"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L01.01.02",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N14",
+   "circuits": 14,
+   "cable": "C68390",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/E5/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "P-K-E5",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/E5/NOT_FALL",
+     "class": "ANALOGUE",
+     "site": "P-K-E5",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/E6/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "P-K-E6",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/E6/NOT_RISE",
+     "class": "ANALOGUE",
+     "site": "P-K-E6",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/E6/NOT_FALL",
+     "class": "ANALOGUE",
+     "site": "P-K-E6",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/E5/NOT_RISE",
+     "class": "ANALOGUE",
+     "site": "P-K-E5",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    },
+    {
+     "pos": 12,
+     "kind": "unused"
+    },
+    {
+     "pos": 13,
+     "kind": "unused"
+    },
+    {
+     "pos": 14,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L01.02.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N14",
+   "circuits": 14,
+   "cable": "C68390",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/E4/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "P-K-E4",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/E4/REF5",
+     "class": "PRECISION",
+     "site": "K-P-30"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/E4/NOT_FALL",
+     "class": "ANALOGUE",
+     "site": "P-K-E4",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/E3/STAGE_FALL",
+     "class": "LOGIC",
+     "site": "K-P-27"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/E3/TRIG_ACTIVE",
+     "class": "LOGIC",
+     "site": "K-P-27"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/E4/LOOP_RAW",
+     "class": "LOGIC",
+     "site": "K-P-30"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/E5/STAGE_FALL",
+     "class": "LOGIC",
+     "site": "K-P-35"
+    },
+    {
+     "pos": 12,
+     "kind": "signal",
+     "net": "/E5/TRIG_ACTIVE",
+     "class": "LOGIC",
+     "site": "K-P-35"
+    },
+    {
+     "pos": 13,
+     "kind": "ground"
+    },
+    {
+     "pos": 14,
+     "kind": "signal",
+     "net": "/E4/NOT_RISE",
+     "class": "ANALOGUE",
+     "site": "P-K-E4",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L02.01.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N14",
+   "circuits": 14,
+   "cable": "C68390",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/A06/C38cac0_W",
+     "class": "WIPER",
+     "site": "K-P-13"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/A06/Cc045d2_W",
+     "class": "WIPER",
+     "site": "K-P-14"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/E5/Cb80f06_W",
+     "class": "WIPER",
+     "site": "K-P-33"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/E5/Cd69090_W",
+     "class": "WIPER",
+     "site": "K-P-33"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/E6/Cb80f06_W",
+     "class": "WIPER",
+     "site": "K-P-37"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/E6/Cd69090_W",
+     "class": "WIPER",
+     "site": "K-P-37"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/A05/REFN5",
+     "class": "PRECISION",
+     "site": "K-P-13"
+    },
+    {
+     "pos": 9,
+     "kind": "ground"
+    },
+    {
+     "pos": 10,
+     "kind": "signal",
+     "net": "/A06/IN_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-14"
+    },
+    {
+     "pos": 11,
+     "kind": "unused"
+    },
+    {
+     "pos": 12,
+     "kind": "unused"
+    },
+    {
+     "pos": 13,
+     "kind": "unused"
+    },
+    {
+     "pos": 14,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L03.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N26",
+   "circuits": 26,
+   "cable": "C32128",
+   "cable_length_mm": 60.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/E1/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "P-K-E1",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/E1/REF5",
+     "class": "PRECISION",
+     "site": "K-P-18"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/E1/NOT_FALL",
+     "class": "ANALOGUE",
+     "site": "P-K-E1",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/E2/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "P-K-E2",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/E2/NOT_RISE",
+     "class": "ANALOGUE",
+     "site": "P-K-E2",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/E2/NOT_FALL",
+     "class": "ANALOGUE",
+     "site": "P-K-E2",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/E3/ENV_BUFFER",
+     "class": "ANALOGUE",
+     "site": "P-K-E3",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/E3/NOT_RISE",
+     "class": "ANALOGUE",
+     "site": "P-K-E3",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/E3/NOT_FALL",
+     "class": "ANALOGUE",
+     "site": "P-K-E3",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    },
+    {
+     "pos": 18,
+     "kind": "ground"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/E1/ASR_RAW",
+     "class": "LOGIC",
+     "site": "K-P-16"
+    },
+    {
+     "pos": 20,
+     "kind": "signal",
+     "net": "/E1/CURVED",
+     "class": "LOGIC",
+     "site": "K-P-16"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/E1/LOOP_RAW",
+     "class": "LOGIC",
+     "site": "K-P-18"
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/E2/ASR_RAW",
+     "class": "LOGIC",
+     "site": "K-P-20"
+    },
+    {
+     "pos": 24,
+     "kind": "signal",
+     "net": "/E2/CURVED",
+     "class": "LOGIC",
+     "site": "K-P-20"
+    },
+    {
+     "pos": 25,
+     "kind": "ground"
+    },
+    {
+     "pos": 26,
+     "kind": "signal",
+     "net": "/E1/NOT_RISE",
+     "class": "ANALOGUE",
+     "site": "P-K-E1",
+     "pass_through": "P pass-through (EL to K via P, DS-14), waiting for source"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L03.02.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N14",
+   "circuits": 14,
+   "cable": "C68390",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/H1/RAW_HELD",
+     "class": "ANALOGUE",
+     "site": "K-P-55"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/E5/REF5",
+     "class": "PRECISION",
+     "site": "K-P-34"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/E2/LOOP_RAW",
+     "class": "LOGIC",
+     "site": "K-P-22"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/E3/ASR_RAW",
+     "class": "LOGIC",
+     "site": "K-P-24"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/E3/CURVED",
+     "class": "LOGIC",
+     "site": "K-P-24"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/E5/LOOP_RAW",
+     "class": "LOGIC",
+     "site": "K-P-34"
+    },
+    {
+     "pos": 10,
+     "kind": "signal",
+     "net": "/H1/BUTTON_ACTIVE",
+     "class": "LOGIC",
+     "site": "K-P-55"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/E1/STAGE_FALL",
+     "class": "LOGIC",
+     "site": "K-P-19",
+     "rider_from": "P-K-P-L13.01.01.01"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/E2/REF5",
+     "class": "PRECISION",
+     "site": "K-P-22"
+    },
+    {
+     "pos": 14,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L04.01.01.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/A02/C38cac0_W",
+     "class": "WIPER",
+     "site": "K-P-3"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/E4/Cd69090_W",
+     "class": "WIPER",
+     "site": "K-P-29",
+     "rider_from": "P-K-P-L04.01.02.02"
+    },
+    {
+     "pos": 3,
+     "kind": "ground"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/A01/REF5",
+     "class": "PRECISION",
+     "site": "K-P-2"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/A01/REFN5",
+     "class": "PRECISION",
+     "site": "K-P-3"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/A01/IN_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-2"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L04.01.01.02",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/A02/Cc045d2_W",
+     "class": "WIPER",
+     "site": "K-P-4"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/E4/Cb80f06_W",
+     "class": "WIPER",
+     "site": "K-P-29",
+     "rider_from": "P-K-P-L04.01.02.02"
+    },
+    {
+     "pos": 3,
+     "kind": "ground"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/A02/REF5",
+     "class": "PRECISION",
+     "site": "K-P-5"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/A02/REFN5",
+     "class": "PRECISION",
+     "site": "K-P-5"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/A02/IN_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-4"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L04.01.02.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/E1/Cb80f06_W",
+     "class": "WIPER",
+     "site": "K-P-17"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/E1/Cd69090_W",
+     "class": "WIPER",
+     "site": "K-P-17"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/E2/Cb80f06_W",
+     "class": "WIPER",
+     "site": "K-P-21"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/E2/Cd69090_W",
+     "class": "WIPER",
+     "site": "K-P-21"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/E3/Cb80f06_W",
+     "class": "WIPER",
+     "site": "K-P-25"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/E3/Cd69090_W",
+     "class": "WIPER",
+     "site": "K-P-25"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/A03/IN_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-7",
+     "rider_from": "P-K-P-L04.01.02.02"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L04.02.01.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/A03/C38cac0_W",
+     "class": "WIPER",
+     "site": "K-P-6"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/A03/Cc045d2_W",
+     "class": "WIPER",
+     "site": "K-P-6"
+    },
+    {
+     "pos": 3,
+     "kind": "ground"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/A04/REF5",
+     "class": "PRECISION",
+     "site": "K-P-10"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/A03/REF5",
+     "class": "PRECISION",
+     "site": "K-P-7",
+     "rider_from": "P-K-P-L04.01.02.02"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/A04/REFN5",
+     "class": "PRECISION",
+     "site": "K-P-10"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L04.02.01.02",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/A05/IN_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-12"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/A06/REF5",
+     "class": "PRECISION",
+     "site": "K-P-15"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/A06/REFN5",
+     "class": "PRECISION",
+     "site": "K-P-15"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/A05/REF5",
+     "class": "PRECISION",
+     "site": "K-P-12"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L05.01.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N14",
+   "circuits": 14,
+   "cable": "C68390",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "ground"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/E2/STAGE_FALL",
+     "class": "LOGIC",
+     "site": "K-P-23"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/E2/TRIG_ACTIVE",
+     "class": "LOGIC",
+     "site": "K-P-23"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/E5/ASR_RAW",
+     "class": "LOGIC",
+     "site": "K-P-32",
+     "rider_from": "P-K-P-L01.01.01"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/E5/CURVED",
+     "class": "LOGIC",
+     "site": "K-P-32",
+     "rider_from": "P-K-P-L01.01.01"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    },
+    {
+     "pos": 9,
+     "kind": "unused"
+    },
+    {
+     "pos": 10,
+     "kind": "unused"
+    },
+    {
+     "pos": 11,
+     "kind": "unused"
+    },
+    {
+     "pos": 12,
+     "kind": "unused"
+    },
+    {
+     "pos": 13,
+     "kind": "unused"
+    },
+    {
+     "pos": 14,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L06.01.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N14",
+   "circuits": 14,
+   "cable": "C68390",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/O1/C83f36b_W",
+     "class": "WIPER",
+     "site": "K-P-82"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/O1/Ca449b7_W",
+     "class": "WIPER",
+     "site": "K-P-82"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/O1/Ce35646_W",
+     "class": "WIPER",
+     "site": "K-P-83"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/O2/C83f36b_W",
+     "class": "WIPER",
+     "site": "K-P-89"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/O2/Ca449b7_W",
+     "class": "WIPER",
+     "site": "K-P-89"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/O2/Ce35646_W",
+     "class": "WIPER",
+     "site": "K-P-90"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/O2/FM_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-90"
+    },
+    {
+     "pos": 9,
+     "kind": "ground"
+    },
+    {
+     "pos": 10,
+     "kind": "signal",
+     "net": "/O2/LOCAL_REF5",
+     "class": "PRECISION",
+     "site": "K-P-92"
+    },
+    {
+     "pos": 11,
+     "kind": "ground"
+    },
+    {
+     "pos": 12,
+     "kind": "signal",
+     "net": "/O2/LOCAL_REFN5",
+     "class": "PRECISION",
+     "site": "K-P-92"
+    },
+    {
+     "pos": 13,
+     "kind": "ground"
+    },
+    {
+     "pos": 14,
+     "kind": "signal",
+     "net": "/O1/FM_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-83"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L06.01.02.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/O1/C1eb779_W",
+     "class": "WIPER",
+     "site": "K-P-81"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/O1/C42d8cd_W",
+     "class": "WIPER",
+     "site": "K-P-81"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/O2/C1eb779_W",
+     "class": "WIPER",
+     "site": "K-P-88"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/O2/C42d8cd_W",
+     "class": "WIPER",
+     "site": "K-P-88"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/O3/C1eb779_W",
+     "class": "WIPER",
+     "site": "K-P-95"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/O3/C42d8cd_W",
+     "class": "WIPER",
+     "site": "K-P-95"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/O3/C83f36b_W",
+     "class": "WIPER",
+     "site": "K-P-96",
+     "rider_from": "P-K-P-L06.01.02.02"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L06.02",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N26",
+   "circuits": 26,
+   "cable": "C32128",
+   "cable_length_mm": 60.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/O1/LOCAL_REF5",
+     "class": "PRECISION",
+     "site": "K-P-85"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/O3/LOCAL_REF5",
+     "class": "PRECISION",
+     "site": "K-P-99"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/O3/LOCAL_REFN5",
+     "class": "PRECISION",
+     "site": "K-P-99"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/O1/LOCAL_REFN5",
+     "class": "PRECISION",
+     "site": "K-P-85"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    },
+    {
+     "pos": 9,
+     "kind": "unused"
+    },
+    {
+     "pos": 10,
+     "kind": "unused"
+    },
+    {
+     "pos": 11,
+     "kind": "unused"
+    },
+    {
+     "pos": 12,
+     "kind": "unused"
+    },
+    {
+     "pos": 13,
+     "kind": "unused"
+    },
+    {
+     "pos": 14,
+     "kind": "unused"
+    },
+    {
+     "pos": 15,
+     "kind": "unused"
+    },
+    {
+     "pos": 16,
+     "kind": "unused"
+    },
+    {
+     "pos": 17,
+     "kind": "unused"
+    },
+    {
+     "pos": 18,
+     "kind": "unused"
+    },
+    {
+     "pos": 19,
+     "kind": "unused"
+    },
+    {
+     "pos": 20,
+     "kind": "unused"
+    },
+    {
+     "pos": 21,
+     "kind": "unused"
+    },
+    {
+     "pos": 22,
+     "kind": "unused"
+    },
+    {
+     "pos": 23,
+     "kind": "unused"
+    },
+    {
+     "pos": 24,
+     "kind": "unused"
+    },
+    {
+     "pos": 25,
+     "kind": "unused"
+    },
+    {
+     "pos": 26,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L06.03.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N14",
+   "circuits": 14,
+   "cable": "C68390",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/O4/C83f36b_W",
+     "class": "WIPER",
+     "site": "K-P-103"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/O4/Ca449b7_W",
+     "class": "WIPER",
+     "site": "K-P-103"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/O4/Ce35646_W",
+     "class": "WIPER",
+     "site": "K-P-104"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/O3/Ce35646_W",
+     "class": "WIPER",
+     "site": "K-P-97",
+     "rider_from": "P-K-P-L06.01.02.02"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/M5A/C2c2153_W",
+     "class": "WIPER",
+     "site": "K-P-72",
+     "rider_from": "P-K-P-L06.01.02.02"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/M5A/C445167_W",
+     "class": "WIPER",
+     "site": "K-P-72",
+     "rider_from": "P-K-P-L06.01.02.02"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/O3/Ca449b7_W",
+     "class": "WIPER",
+     "site": "K-P-96",
+     "rider_from": "P-K-P-L10.01.01.02"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/O4/FM_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-104"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/O3/FM_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-97",
+     "rider_from": "P-K-P-L06.01.02.02"
+    },
+    {
+     "pos": 12,
+     "kind": "unused"
+    },
+    {
+     "pos": 13,
+     "kind": "unused"
+    },
+    {
+     "pos": 14,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L07",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/O1/PWM_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-86"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/O1/LFO_REF",
+     "class": "PRECISION",
+     "site": "K-P-84"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/O1/RANGE_CV",
+     "class": "PRECISION",
+     "site": "K-P-86"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/O2/LFO_REF",
+     "class": "PRECISION",
+     "site": "K-P-91"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/O2/RANGE_CV",
+     "class": "PRECISION",
+     "site": "K-P-93"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/O3/LFO_REF",
+     "class": "PRECISION",
+     "site": "K-P-98"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/O3/SOFT_DRIVE",
+     "class": "LOGIC",
+     "site": "K-P-101"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/O3/SYNC_GATE",
+     "class": "LOGIC",
+     "site": "K-P-101"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/O1/HARD_DRIVE",
+     "class": "LOGIC",
+     "site": "K-P-84"
+    },
+    {
+     "pos": 18,
+     "kind": "signal",
+     "net": "/O1/SOFT_DRIVE",
+     "class": "LOGIC",
+     "site": "K-P-87"
+    },
+    {
+     "pos": 19,
+     "kind": "ground"
+    },
+    {
+     "pos": 20,
+     "kind": "signal",
+     "net": "/O1/SYNC_GATE",
+     "class": "LOGIC",
+     "site": "K-P-87"
+    },
+    {
+     "pos": 21,
+     "kind": "ground"
+    },
+    {
+     "pos": 22,
+     "kind": "signal",
+     "net": "/O2/HARD_DRIVE",
+     "class": "LOGIC",
+     "site": "K-P-91"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/O2/SOFT_DRIVE",
+     "class": "LOGIC",
+     "site": "K-P-94"
+    },
+    {
+     "pos": 24,
+     "kind": "ground"
+    },
+    {
+     "pos": 25,
+     "kind": "signal",
+     "net": "/O2/SYNC_GATE",
+     "class": "LOGIC",
+     "site": "K-P-94"
+    },
+    {
+     "pos": 26,
+     "kind": "ground"
+    },
+    {
+     "pos": 27,
+     "kind": "signal",
+     "net": "/O3/HARD_DRIVE",
+     "class": "LOGIC",
+     "site": "K-P-98"
+    },
+    {
+     "pos": 28,
+     "kind": "ground"
+    },
+    {
+     "pos": 29,
+     "kind": "signal",
+     "net": "/O2/PWM_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-93"
+    },
+    {
+     "pos": 30,
+     "kind": "unused"
+    },
+    {
+     "pos": 31,
+     "kind": "unused"
+    },
+    {
+     "pos": 32,
+     "kind": "unused"
+    },
+    {
+     "pos": 33,
+     "kind": "unused"
+    },
+    {
+     "pos": 34,
+     "kind": "unused"
+    },
+    {
+     "pos": 35,
+     "kind": "unused"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L08",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/O3/PWM_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-100"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/O3/RANGE_CV",
+     "class": "PRECISION",
+     "site": "K-P-100"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/O4/LFO_REF",
+     "class": "PRECISION",
+     "site": "K-P-105"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/O4/LOCAL_REF5",
+     "class": "PRECISION",
+     "site": "K-P-106"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/O4/LOCAL_REFN5",
+     "class": "PRECISION",
+     "site": "K-P-106"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/O5/LOCAL_REF5",
+     "class": "PRECISION",
+     "site": "K-P-113"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/O5/LOCAL_REFN5",
+     "class": "PRECISION",
+     "site": "K-P-113"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/O5/RANGE_CV",
+     "class": "PRECISION",
+     "site": "K-P-114"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/O4/HARD_DRIVE",
+     "class": "LOGIC",
+     "site": "K-P-105"
+    },
+    {
+     "pos": 18,
+     "kind": "signal",
+     "net": "/O4/SOFT_DRIVE",
+     "class": "LOGIC",
+     "site": "K-P-108"
+    },
+    {
+     "pos": 19,
+     "kind": "ground"
+    },
+    {
+     "pos": 20,
+     "kind": "signal",
+     "net": "/O4/SYNC_GATE",
+     "class": "LOGIC",
+     "site": "K-P-108"
+    },
+    {
+     "pos": 21,
+     "kind": "ground"
+    },
+    {
+     "pos": 22,
+     "kind": "signal",
+     "net": "/O5/SOFT_DRIVE",
+     "class": "LOGIC",
+     "site": "K-P-115"
+    },
+    {
+     "pos": 23,
+     "kind": "ground"
+    },
+    {
+     "pos": 24,
+     "kind": "signal",
+     "net": "/O5/SYNC_GATE",
+     "class": "LOGIC",
+     "site": "K-P-115"
+    },
+    {
+     "pos": 25,
+     "kind": "ground"
+    },
+    {
+     "pos": 26,
+     "kind": "signal",
+     "net": "/O2/SUB_SEL_A",
+     "class": "LOGIC",
+     "site": "SUB toggle O2 (brief D)",
+     "was": "spare: O2:SUB_SEL_A"
+    },
+    {
+     "pos": 27,
+     "kind": "signal",
+     "net": "/O2/SUB_SEL_B",
+     "class": "LOGIC",
+     "site": "SUB toggle O2 (brief D)",
+     "was": "spare: O2:SUB_SEL_B"
+    },
+    {
+     "pos": 28,
+     "kind": "ground"
+    },
+    {
+     "pos": 29,
+     "kind": "signal",
+     "net": "/O4/SUB_SEL_A",
+     "class": "LOGIC",
+     "site": "SUB toggle O4 (brief D)",
+     "was": "spare: O4:SUB_SEL_A"
+    },
+    {
+     "pos": 30,
+     "kind": "signal",
+     "net": "/O4/SUB_SEL_B",
+     "class": "LOGIC",
+     "site": "SUB toggle O4 (brief D)",
+     "was": "spare: O4:SUB_SEL_B"
+    },
+    {
+     "pos": 31,
+     "kind": "ground"
+    },
+    {
+     "pos": 32,
+     "kind": "signal",
+     "net": "/O5/PWM_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-114"
+    },
+    {
+     "pos": 33,
+     "kind": "unused"
+    },
+    {
+     "pos": 34,
+     "kind": "unused"
+    },
+    {
+     "pos": 35,
+     "kind": "unused"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L10.01.01.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/O4/C1eb779_W",
+     "class": "WIPER",
+     "site": "K-P-102"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/O4/C42d8cd_W",
+     "class": "WIPER",
+     "site": "K-P-102"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/O5/C1eb779_W",
+     "class": "WIPER",
+     "site": "K-P-109"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/O5/C42d8cd_W",
+     "class": "WIPER",
+     "site": "K-P-109"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/O4/RANGE_CV",
+     "class": "PRECISION",
+     "site": "K-P-107"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/O4/PWM_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-107"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L10.01.02",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N14",
+   "circuits": 14,
+   "cable": "C68390",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/A01/C38cac0_W",
+     "class": "WIPER",
+     "site": "K-P-1"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/A01/Cc045d2_W",
+     "class": "WIPER",
+     "site": "K-P-1"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/O5/C83f36b_W",
+     "class": "WIPER",
+     "site": "K-P-110"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/O5/Ca449b7_W",
+     "class": "WIPER",
+     "site": "K-P-110"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/F2/Cb3b460_W",
+     "class": "WIPER",
+     "site": "K-P-47"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/F2/Cb5b1dc_W",
+     "class": "WIPER",
+     "site": "K-P-47"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/O5/Ce35646_W",
+     "class": "WIPER",
+     "site": "K-P-111",
+     "rider_from": "P-K-P-L10.01.01.02"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/F1/Cb3b460_W",
+     "class": "WIPER",
+     "site": "K-P-42",
+     "rider_from": "P-K-P-L10.01.01.02"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/F1/Cb5b1dc_W",
+     "class": "WIPER",
+     "site": "K-P-42",
+     "rider_from": "P-K-P-L10.01.01.02"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/F3/FREQ_REMOTE",
+     "class": "PRECISION",
+     "site": "K-P-53"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/F3/GAIN_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-53"
+    },
+    {
+     "pos": 14,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L10.02",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N26",
+   "circuits": 26,
+   "cable": "C32128",
+   "cable_length_mm": 60.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/F1/GAIN_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-43"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/F1/FREQ_REMOTE",
+     "class": "PRECISION",
+     "site": "K-P-43"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/O5/FM_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-111",
+     "rider_from": "P-K-P-L10.01.01.02"
+    },
+    {
+     "pos": 6,
+     "kind": "unused"
+    },
+    {
+     "pos": 7,
+     "kind": "unused"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    },
+    {
+     "pos": 9,
+     "kind": "unused"
+    },
+    {
+     "pos": 10,
+     "kind": "unused"
+    },
+    {
+     "pos": 11,
+     "kind": "unused"
+    },
+    {
+     "pos": 12,
+     "kind": "unused"
+    },
+    {
+     "pos": 13,
+     "kind": "unused"
+    },
+    {
+     "pos": 14,
+     "kind": "unused"
+    },
+    {
+     "pos": 15,
+     "kind": "unused"
+    },
+    {
+     "pos": 16,
+     "kind": "unused"
+    },
+    {
+     "pos": 17,
+     "kind": "unused"
+    },
+    {
+     "pos": 18,
+     "kind": "unused"
+    },
+    {
+     "pos": 19,
+     "kind": "unused"
+    },
+    {
+     "pos": 20,
+     "kind": "unused"
+    },
+    {
+     "pos": 21,
+     "kind": "unused"
+    },
+    {
+     "pos": 22,
+     "kind": "unused"
+    },
+    {
+     "pos": 23,
+     "kind": "unused"
+    },
+    {
+     "pos": 24,
+     "kind": "unused"
+    },
+    {
+     "pos": 25,
+     "kind": "unused"
+    },
+    {
+     "pos": 26,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L11.01.01.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/O5/HARD_DRIVE",
+     "class": "LOGIC",
+     "site": "K-P-112"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/O5/LFO_REF",
+     "class": "PRECISION",
+     "site": "K-P-112"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/F1/REF5",
+     "class": "PRECISION",
+     "site": "K-P-44"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/F1/RES_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-44"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L11.01.01.02",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/H2/BUTTON_ACTIVE",
+     "class": "LOGIC",
+     "site": "K-P-56"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/F2/REF5",
+     "class": "PRECISION",
+     "site": "K-P-49"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/H2/RAW_HELD",
+     "class": "ANALOGUE",
+     "site": "K-P-56"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/F2/RES_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-49"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L11.01.02.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/F3/C2b474d_W",
+     "class": "WIPER",
+     "site": "K-P-50",
+     "rider_from": "P-K-P-L12.01.02.01"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/F1/C8c344f_W",
+     "class": "WIPER",
+     "site": "K-P-41",
+     "rider_from": "P-K-P-L12.01.01.01"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/F1/Ca72ec0_W",
+     "class": "WIPER",
+     "site": "K-P-41",
+     "rider_from": "P-K-P-L12.01.01.01"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/F2/C14689f_W",
+     "class": "WIPER",
+     "site": "K-P-45",
+     "rider_from": "P-K-P-L12.01.01.01"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/M5A/1_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-69"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/M5A/2_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-69"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L12.01.01.02",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/F1/C14689f_W",
+     "class": "WIPER",
+     "site": "K-P-40"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/F1/C2b474d_W",
+     "class": "WIPER",
+     "site": "K-P-40"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/F2/C8c344f_W",
+     "class": "WIPER",
+     "site": "K-P-46"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/F2/Ca72ec0_W",
+     "class": "WIPER",
+     "site": "K-P-46"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/F2/FREQ_REMOTE",
+     "class": "PRECISION",
+     "site": "K-P-48"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/F2/GAIN_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-48"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L12.01.02.02",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/F3/Cb3b460_W",
+     "class": "WIPER",
+     "site": "K-P-52"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/F3/Cb5b1dc_W",
+     "class": "WIPER",
+     "site": "K-P-52"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/M5A/Ca92eeb_W",
+     "class": "WIPER",
+     "site": "K-P-73"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/M5A/Cb103af_W",
+     "class": "WIPER",
+     "site": "K-P-73"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/M5A/C0f3556_W",
+     "class": "WIPER",
+     "site": "K-P-71",
+     "rider_from": "P-K-P-L14.01.01.01"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/M5A/5_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-71",
+     "rider_from": "P-K-P-L14.01.01.01"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L12.02.01.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/M4B/Ca1191c_W",
+     "class": "WIPER",
+     "site": "K-P-68"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/M4B/C38051c_W",
+     "class": "WIPER",
+     "site": "K-P-67",
+     "rider_from": "P-K-P-L12.01.02.01"
+    },
+    {
+     "pos": 3,
+     "kind": "ground"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/M4B/REF5",
+     "class": "PRECISION",
+     "site": "K-P-68"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/M5A/3_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-70"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/M5A/4_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-70"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L12.02.01.02",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/M5A/Ce67982_W",
+     "class": "WIPER",
+     "site": "K-P-74"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/M4B/C75c2e7_W",
+     "class": "WIPER",
+     "site": "K-P-67",
+     "rider_from": "P-K-P-L12.01.02.01"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/M4A/C75c2e7_W",
+     "class": "WIPER",
+     "site": "K-P-61",
+     "rider_from": "P-K-P-L12.01.01.01"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/F3/C14689f_W",
+     "class": "WIPER",
+     "site": "K-P-50",
+     "rider_from": "P-K-P-L12.01.01.01"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/M5A/LEVEL_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-74"
+    },
+    {
+     "pos": 7,
+     "kind": "unused"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L13.01.01.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/M4A/1_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-57"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/E6/STAGE_FALL",
+     "class": "LOGIC",
+     "site": "K-P-39"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/E6/TRIG_ACTIVE",
+     "class": "LOGIC",
+     "site": "K-P-39"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/E1/TRIG_ACTIVE",
+     "class": "LOGIC",
+     "site": "K-P-19"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/M4A/2_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-57"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L13.01.01.02",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/F3/RES_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-54"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/F3/REF5",
+     "class": "PRECISION",
+     "site": "K-P-54"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/M4B/2_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-63",
+     "rider_from": "P-K-P-L03.02.02.01"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/M4B/1_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-63",
+     "rider_from": "P-K-P-L03.02.02.01"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L13.01.02.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/F3/C8c344f_W",
+     "class": "WIPER",
+     "site": "K-P-51",
+     "rider_from": "P-K-P-L12.01.02.01"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/F3/Ca72ec0_W",
+     "class": "WIPER",
+     "site": "K-P-51",
+     "rider_from": "P-K-P-L12.01.02.01"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/F2/C2b474d_W",
+     "class": "WIPER",
+     "site": "K-P-45",
+     "rider_from": "P-K-P-L12.01.01.01"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/M4A/C38051c_W",
+     "class": "WIPER",
+     "site": "K-P-61",
+     "rider_from": "P-K-P-L12.01.01.01"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/M5B/1_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-75"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/M5B/2_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-75"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L14.01.01.02",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/A05/C38cac0_W",
+     "class": "WIPER",
+     "site": "K-P-11"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/A05/Cc045d2_W",
+     "class": "WIPER",
+     "site": "K-P-11"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/W2/C4c1698_W",
+     "class": "WIPER",
+     "site": "K-P-120"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/W2/C629978_W",
+     "class": "WIPER",
+     "site": "K-P-120"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/W2/C75db46_W",
+     "class": "WIPER",
+     "site": "K-P-121"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/W2/Cb36f8a_W",
+     "class": "WIPER",
+     "site": "K-P-121"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/W1/C4c1698_W",
+     "class": "WIPER",
+     "site": "K-P-116",
+     "rider_from": "P-K-P-L14.01.01.01"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L14.01.02.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/W2/FOLD_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-122"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/W2/REF5",
+     "class": "PRECISION",
+     "site": "K-P-123"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/W2/REFN5",
+     "class": "PRECISION",
+     "site": "K-P-123"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/W2/LEVEL_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-122"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L14.01.02.02",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/W1/C629978_W",
+     "class": "WIPER",
+     "site": "K-P-116",
+     "rider_from": "P-K-P-L14.01.01.01"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/M5B/C0f3556_W",
+     "class": "WIPER",
+     "site": "K-P-77",
+     "rider_from": "P-K-P-L14.01.01.01"
+    },
+    {
+     "pos": 3,
+     "kind": "ground"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/W1/LEVEL_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-118"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/M5B/5_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-77",
+     "rider_from": "P-K-P-L14.01.01.01"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/W1/FOLD_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-118"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L14.02.01.02",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/W1/C75db46_W",
+     "class": "WIPER",
+     "site": "K-P-117",
+     "rider_from": "P-K-P-L14.02.01.01"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/W1/Cb36f8a_W",
+     "class": "WIPER",
+     "site": "K-P-117",
+     "rider_from": "P-K-P-L14.02.01.01"
+    },
+    {
+     "pos": 3,
+     "kind": "ground"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/W1/REFN5",
+     "class": "PRECISION",
+     "site": "K-P-119"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/W1/REF5",
+     "class": "PRECISION",
+     "site": "K-P-119"
+    },
+    {
+     "pos": 7,
+     "kind": "unused"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L15.01.01.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/M4B/C1c45d6_W",
+     "class": "WIPER",
+     "site": "K-P-66"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/M4B/C24ce01_W",
+     "class": "WIPER",
+     "site": "K-P-66"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/A04/C38cac0_W",
+     "class": "WIPER",
+     "site": "K-P-8"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/A04/Cc045d2_W",
+     "class": "WIPER",
+     "site": "K-P-9"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/A03/REFN5",
+     "class": "PRECISION",
+     "site": "K-P-8"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/A04/IN_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-9"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L15.01.01.02",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/M4A/C154038_W",
+     "class": "WIPER",
+     "site": "K-P-59"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/M4B/C154038_W",
+     "class": "WIPER",
+     "site": "K-P-65"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/M4A/C1c45d6_W",
+     "class": "WIPER",
+     "site": "K-P-60",
+     "rider_from": "P-K-P-L14.02.01.01"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/M4A/C24ce01_W",
+     "class": "WIPER",
+     "site": "K-P-60",
+     "rider_from": "P-K-P-L14.02.01.01"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/M4A/ATTEN_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-59"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/M4B/ATTEN_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-65"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L15.01.02.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/M4A/3_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-58"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/M4B/3_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-64"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/M4B/4_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-64"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/M4A/4_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-58"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L15.01.02.02",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/M5B/Ce67982_W",
+     "class": "WIPER",
+     "site": "K-P-80",
+     "rider_from": "P-K-P-L14.02.01.01"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/M5B/4_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-76"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/M5B/LEVEL_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-80",
+     "rider_from": "P-K-P-L14.02.01.01"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/M5B/3_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-76"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "P-K-P-L15.02.01.01",
+   "joint": "P-K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/M4A/Ca1191c_W",
+     "class": "WIPER",
+     "site": "K-P-62"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/M5B/C2c2153_W",
+     "class": "WIPER",
+     "site": "K-P-78"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/M5B/C445167_W",
+     "class": "WIPER",
+     "site": "K-P-78"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/M5B/Ca92eeb_W",
+     "class": "WIPER",
+     "site": "K-P-79"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/M5B/Cb103af_W",
+     "class": "WIPER",
+     "site": "K-P-79"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/M4A/REF5",
+     "class": "PRECISION",
+     "site": "K-P-62"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JL-P-K-JL-L01",
+   "joint": "JL-P via K",
+   "front_board": "JL",
+   "size": "FH12-N40",
+   "circuits": 40,
+   "cable": "C26618",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/H1/SLEW_BUFFERED",
+     "class": "ANALOGUE",
+     "site": "JL-K-X1"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/X1/A_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-X2"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/X1/B_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-X2"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/X1/SELECTOR_REMOTE",
+     "class": "ANALOGUE",
+     "site": "JL-K-X3"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/X2/A_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-X3"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/X2/B_BUFFER",
+     "class": "ANALOGUE",
+     "site": "JL-K-X4"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/X2/SELECTOR_REMOTE",
+     "class": "ANALOGUE",
+     "site": "JL-K-X4"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/H2/SLEW_BUFFERED",
+     "class": "ANALOGUE",
+     "site": "JL-K-X1"
+    },
+    {
+     "pos": 16,
+     "kind": "unused"
+    },
+    {
+     "pos": 17,
+     "kind": "unused"
+    },
+    {
+     "pos": 18,
+     "kind": "unused"
+    },
+    {
+     "pos": 19,
+     "kind": "unused"
+    },
+    {
+     "pos": 20,
+     "kind": "unused"
+    },
+    {
+     "pos": 21,
+     "kind": "unused"
+    },
+    {
+     "pos": 22,
+     "kind": "unused"
+    },
+    {
+     "pos": 23,
+     "kind": "unused"
+    },
+    {
+     "pos": 24,
+     "kind": "unused"
+    },
+    {
+     "pos": 25,
+     "kind": "unused"
+    },
+    {
+     "pos": 26,
+     "kind": "unused"
+    },
+    {
+     "pos": 27,
+     "kind": "unused"
+    },
+    {
+     "pos": 28,
+     "kind": "unused"
+    },
+    {
+     "pos": 29,
+     "kind": "unused"
+    },
+    {
+     "pos": 30,
+     "kind": "unused"
+    },
+    {
+     "pos": 31,
+     "kind": "unused"
+    },
+    {
+     "pos": 32,
+     "kind": "unused"
+    },
+    {
+     "pos": 33,
+     "kind": "unused"
+    },
+    {
+     "pos": 34,
+     "kind": "unused"
+    },
+    {
+     "pos": 35,
+     "kind": "unused"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JL-P-K-P-L01.01.01.01",
+   "joint": "JL-P via K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/H1/SLEW_BUFFERED",
+     "class": "ANALOGUE",
+     "site": "P-K-X1"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/X1/A_BUFFER",
+     "class": "ANALOGUE",
+     "site": "P-K-X2"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/X1/B_BUFFER",
+     "class": "ANALOGUE",
+     "site": "P-K-X2"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/H2/SLEW_BUFFERED",
+     "class": "ANALOGUE",
+     "site": "P-K-X1"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JL-P-K-P-L01.01.01.02",
+   "joint": "JL-P via K",
+   "front_board": "P",
+   "size": "FH12-N8",
+   "circuits": 8,
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/X1/SELECTOR_REMOTE",
+     "class": "ANALOGUE",
+     "site": "P-K-X3"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/X2/B_BUFFER",
+     "class": "ANALOGUE",
+     "site": "P-K-X4",
+     "rider_from": "JL-P-K-P-L01.01.02.01"
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/X2/SELECTOR_REMOTE",
+     "class": "ANALOGUE",
+     "site": "P-K-X4",
+     "rider_from": "JL-P-K-P-L01.01.02.01"
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/X2/A_BUFFER",
+     "class": "ANALOGUE",
+     "site": "P-K-X3"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    }
+   ]
+  }
+ ]
+}

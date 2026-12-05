@@ -1,0 +1,224 @@
+"""JR pilot 3 stage 2 classes 7 (link nets) and 9 (remainder) with the study router (brief Revision 1, DS-312).
+Host python.
+
+Usage: s2_netroute.py link|rest DUMP.json STAGE0.json OUT_PROPOSAL.json OUT_RECORD.json PRIOR_PROCESS_SEC [MAX_INDEX]
+
+Connections and the router call are those of jr_pilot2/s3b_route.py (copied here as s3b_route.py; its mst, anchors and
+layers_of are used unchanged): the edges of a minimum spanning tree over each net's islands by the shortest distance
+between anchors; one call of scripts/pcbgen/grid_router.route per connection on that pair of clusters only, raster
+bounded to their box plus 10 mm, a budget of 200,000 expansions per connection (ASSUMED). Widths and vias by net class.
+Terms of this brief:
+  link  the link nets (pilot 2 stage 0 item 7), shortest first, ties by net name, on F.Cu, In2.Cu, In3.Cu and B.Cu;
+        In2.Cu is tried first: the router's layer cost is In2.Cu 1.0, In3.Cu 1.5, F.Cu and B.Cu 3.0 (the router's
+        default is 1.0 for every inner and 3.0 for each outer layer).
+  rest  every other open edge, in blocks: the regions instances in file order (pilot 2 stage 0 item 4 net membership),
+        then nets in no region, shortest first within a block, ties by net name; F.Cu, In2.Cu, In3.Cu and B.Cu. A
+        +12V, -12V or AGND cluster with no via or plated hole may take a plane via. Inverting nodes and rail edges left
+        open by their classes are routed here with no rung limit and no plan keep-out and are reported apart. After the
+        pass, one retry of every connection that ended on "budget", at 1,000,000 expansions, in the same order.
+Every clearance adds 0.01 mm: the grid clearance is the routed net's net-class clearance in the project file plus
+0.01 mm (Default 0.21, Rails and Ground 0.26), and rails and AGND copper on the board is grown 0.05 mm as pilot 2.
+(Fix of 2026-12-01, authorised as a script correctness fix after the class 9 STOP: the first run used 0.21 mm for every
+net, so a new rail track could pass an existing signal track at 0.20 mm against the 0.25 mm Rails clearance.) Causes: budget, no channel, no layer,
+rule (the -12V In3.Cu fill guard), keep-out, safety stop. No decision reads a clock except the safety stop: when
+PRIOR_PROCESS_SEC plus this process's time passes 14,400 s, the connections completed so far are written and the rest
+are open with cause "safety stop"; the completed-connection index is recorded. MAX_INDEX replays to a recorded index.
+Unvalidated draft tooling.
+"""
+import json
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from scripts.pcbgen import grid_router as GR  # noqa: E402
+import s3b_route as B  # noqa: E402
+
+BUDGET, RETRY_BUDGET = 200_000, 1_000_000
+SAFETY_SEC = 14_400
+MARGIN_ADD = 0.01
+
+
+def class_clearance(board_path):
+    """Net name -> net-class clearance + 0.01 mm, from the project file beside the board (exact-name patterns)."""
+    pro = json.loads(Path(board_path).with_suffix('.kicad_pro').read_text())['net_settings']
+    cl = {c['name']: c['clearance'] for c in pro['classes']}
+    pat = {x['pattern']: x['netclass'] for x in pro.get('netclass_patterns') or []}
+    return lambda net: round(cl[pat.get(net, 'Default')] + MARGIN_ADD, 4), {n: round(cl[c] + MARGIN_ADD, 4) for n, c in pat.items()} | {'Default': round(cl['Default'] + MARGIN_ADD, 4)}
+SIGNAL_LAYERS = ['F.Cu', 'In2.Cu', 'In3.Cu', 'B.Cu']
+LINK_COST = {'F.Cu': 3.0, 'In1.Cu': 1.0, 'In2.Cu': 1.0, 'In3.Cu': 1.5, 'In4.Cu': 1.0, 'B.Cu': 3.0}
+
+
+def main(cls, dump_p, st0_p, prop_p, rec_p, prior, max_index=None):
+    prior = float(prior)
+    max_index = int(max_index) if max_index not in (None, '', 'none') else None
+    dump = json.loads(Path(dump_p).read_text())
+    clr, clr_table = class_clearance(ROOT / dump['board'])
+    st0 = json.loads(Path(st0_p).read_text())
+    i7 = st0['item7_critical_nets']
+    link = {n['net'] for n in i7['link_nets']['nets']}
+    m3 = {n['net'] for n in i7['jack_pot_nets_M3']['nets']}
+    block_of = st0['item4_regions']['net_block']
+    m2n = {s_['net'] for s_ in i7['inverting_nodes_M2']['pad_sets']}
+    distn = {'+5V', '+12V', '-12V', 'AGND'} | {n['net'] for n in i7['rails']['local_reference_nets']['nets']}
+    left_of = lambda n: 'M2' if n in m2n else ('distribution' if n in distn else ('link' if n in link else ('M3' if n in m3 else None)))
+    inst = [r['instance'] for r in st0['item4_regions']['instances_in_file_order']]
+    dump['_by'] = {**{p['uuid']: ('pad', p) for p in dump['pads']}, **{t['uuid']: ('track', t) for t in dump['tracks']},
+                   **{v['uuid']: ('via', v) for v in dump['vias']}}
+    nets = sorted(dump['islands'])
+    sel = [n for n in nets if n in link] if cls == 'link' else nets
+    conns = [e for n in sel for e in B.mst(dump, n)]
+    if cls == 'rest':
+        rank = {b: k for k, b in enumerate(inst)}
+        key = lambda e: (rank.get(block_of.get(e[1]), len(inst)), e[0], e[1], e[2], e[3])
+    else:
+        key = lambda e: (e[0], e[1], e[2], e[3])
+    conns.sort(key=key)
+    allowed = SIGNAL_LAYERS
+    lcost = [LINK_COST[l] for l in dump['layers']] if cls == 'link' else None
+    keep = {l: [k for k in dump['keepouts'] if k['tracks'] and l in k['layers']] for l in allowed}
+    groups = {n: [list(g) for g in dump['islands'][n]] for n in sel}
+    parent = {n: list(range(len(groups[n]))) for n in sel}
+
+    def find(n, i):
+        while parent[n][i] != i:
+            parent[n][i] = parent[n][parent[n][i]]
+            i = parent[n][i]
+        return i
+    members = {n: {i: set(g) for i, g in enumerate(groups[n])} for n in sel}
+    rows = []
+    t0 = time.process_time()
+    state = {'stopped': None, 'index': 0}
+
+    def attempt(idx, d, net, i, j, budget, tag):
+        ri, rj = find(net, i), find(net, j)
+        if ri == rj:
+            return {'ok': True, 'how': 'already joined', 'expansions': 0}
+        ga, gb = sorted(members[net][ri]), sorted(members[net][rj])
+        w, vd = B.width_via(net)
+        la, lb = B.layers_of(dump, ga) & set(allowed), B.layers_of(dump, gb) & set(allowed)
+        out = {'ends': [sorted(f"{dump['_by'][u][1]['ref']}.{dump['_by'][u][1]['pad']}" for u in g if dump['_by'][u][0] == 'pad')[:4] for g in (ga, gb)]}
+        plane = B.PLANES.get(net)
+        a_xy, b_xy = B.anchors(dump, ga), B.anchors(dump, gb)
+        pts = a_xy + b_xy
+        bx = (min(p[0] for p in pts) - B.MARGIN_MM, min(p[1] for p in pts) - B.MARGIN_MM, max(p[0] for p in pts) + B.MARGIN_MM, max(p[1] for p in pts) + B.MARGIN_MM)
+        if (not la or not lb) and not (plane and cls == 'rest' and (la or lb)):
+            out.update({'ok': False, 'cause': 'no layer', 'expansions': 0})
+            return out
+        diag = []
+        sub = dict(dump)
+        sub['islands'] = {net: [ga, gb]}
+        planes = None
+        if plane and cls == 'rest':
+            hasv = lambda g: any(dump['_by'][u][0] == 'via' or (dump['_by'][u][0] == 'pad' and dump['_by'][u][1]['drill']) for u in g)
+            if hasv(ga) or hasv(gb):
+                lone = gb if hasv(ga) else ga
+                if not hasv(lone):
+                    sub['islands'] = {net: [lone]}
+                    planes = {net: plane}
+        res, _ = GR.route(sub, nets=[net], clearance=clr(net), rail_nets=[net] if w > 0.2 else [], rail_width=w, signal_width=w,
+                          via_diameter=vd, signal_via_diameter=vd, via_drill=0.3, hole_clearance=0.26, edge_clearance=0.51,
+                          max_expansions=budget, plane_max_expansions=budget, allowed_layers=allowed, planes=planes, grow=B.GROW,
+                          window_mm=8.0, plane_window_mm=3.0, log=lambda m: None, diagnostics=diag, bounds_mm=bx, layer_cost=lcost,
+                          fill_guards={'-12V': 'In3.Cu'} if net != '-12V' else None)
+        exp = sum(a.get('expanded', 0) for e in diag for a in e.get('attempts', []))
+        good = [x for x in res if x['path']]
+        if not good or len(good) != len(res):
+            reason = diag[-1]['reason'] if diag else 'unknown'
+            cause = B.CAUSE.get(reason, 'no channel')
+            if cause == 'no channel' and all(any(B.GR_inside(k, xy) for k in keep[l] for xy in a_xy[:1]) for l in allowed):
+                cause = 'keep-out'
+            out.update({'ok': False, 'cause': cause, 'router_reason': reason, 'expansions': exp})
+            return out
+        cr, _ = GR.copper_rows(good, B.BOARD_ID, tag, via_diameter=vd, via_drill=0.3)
+        rows.extend(cr)
+        for c in cr:
+            if c['kind'] == 'segment':
+                t = {'uuid': c['uuid'], 'net': c['net'], 'a': c['start_nm'], 'b': c['end_nm'], 'width': c['width_nm'], 'layer': c['layer']}
+                dump['tracks'].append(t)
+                dump['_by'][t['uuid']] = ('track', t)
+            else:
+                v = {'uuid': c['uuid'], 'net': c['net'], 'xy': c['at_nm'], 'diameter': c['diameter_nm'], 'drill': c['drill_nm']}
+                dump['vias'].append(v)
+                dump['_by'][v['uuid']] = ('via', v)
+        new = {c['uuid'] for c in cr}
+        parent[net][ri] = rj
+        members[net][rj] |= members[net][ri] | new
+        out.update({'ok': True, 'expansions': exp, 'segments': sum(c['kind'] == 'segment' for c in cr), 'vias': sum(c['kind'] == 'via' for c in cr),
+                    'how': 'plane via' if planes else 'link'})
+        return out
+
+    def run(seq, budget, label, base_idx=0):
+        recs = []
+        for n_, (d, net, i, j) in enumerate(seq):
+            idx = base_idx + n_
+            blk = (block_of.get(net) or 'no region') if cls == 'rest' else None
+            r = {'index': idx, 'net': net, 'length_mm': d, 'pass': label, **({'block': blk} if blk else {}),
+                 **({'left_by_class': left_of(net)} if left_of(net) and cls == 'rest' else {})}
+            if max_index is not None and idx >= max_index:
+                r.update({'ok': False, 'cause': 'replay index reached'})
+                recs.append(r)
+                continue
+            if state['stopped'] is not None or prior + time.process_time() - t0 > SAFETY_SEC:
+                if state['stopped'] is None:
+                    state['stopped'] = idx
+                r.update({'ok': False, 'cause': 'safety stop'})
+                recs.append(r)
+                continue
+            r.update(attempt(idx, d, net, i, j, budget, f'jr-pilot3-{cls}:{label}:{idx}'))
+            if r['ok']:
+                state['index'] = idx + 1
+            recs.append(r)
+        return recs
+
+    first = run(conns, BUDGET, 'first')
+    retry_seq = [(x['length_mm'], x['net'], c[2], c[3]) for x, c in zip(first, conns) if not x['ok'] and x.get('cause') == 'budget'] if cls == 'rest' else []
+    retry = run(retry_seq, RETRY_BUDGET, 'retry', base_idx=len(conns)) if retry_seq else []
+    retried_ok = {(r['net'], r['length_mm']) for r in retry if r['ok']}
+    final = []
+    k = 0
+    for x in first:
+        if not x['ok'] and x.get('cause') == 'budget' and cls == 'rest':
+            rr = retry[k]
+            k += 1
+            final.append({**x, 'retry': {kk: rr[kk] for kk in ('ok', 'cause', 'expansions', 'index') if kk in rr}, 'ok': rr['ok'],
+                          'cause': rr.get('cause') if not rr['ok'] else None})
+        else:
+            final.append(x)
+    sec = round(time.process_time() - t0, 3)
+    for c in rows:
+        assert c['kind'] == 'via' or (c['layer'] in allowed and c['width_nm'] >= 200000), c
+    seen = set()
+    for c in rows:
+        assert c['uuid'] not in seen
+        seen.add(c['uuid'])
+    Path(prop_p).write_text(json.dumps({'status': 'UNCHECKED PROPOSAL; native DRC required', 'board_sha256': dump['board_sha256'],
+                                        'removed_uuids': [], 'copper': rows}, indent=1) + '\n')
+    causes = sorted({x.get('cause') for x in final if not x['ok']}, key=str)
+    blocks = []
+    if cls == 'rest':
+        for b in inst + ['no region']:
+            xs = [x for x in final if x.get('block') == b]
+            blocks.append({'block': b, 'connections': len(xs), 'completed': sum(x['ok'] for x in xs),
+                           'open_by_cause': {c: sum(1 for x in xs if not x['ok'] and x['cause'] == c) for c in causes if any(not x['ok'] and x['cause'] == c for x in xs)}})
+    rec = {'class': cls, 'order': 7 if cls == 'link' else 9, 'name': 'link nets' if cls == 'link' else 'remainder', 'layers': allowed,
+           'layer_cost': LINK_COST if cls == 'link' else 'router default (inner 1.0, outer 3.0)', 'clearance_mm': clr_table,
+           'budget_expansions': BUDGET, 'retry_budget_expansions': RETRY_BUDGET if cls == 'rest' else None, 'budget': 'ASSUMED',
+           'safety_stop_sec': SAFETY_SEC, 'prior_process_sec': prior, 'process_sec': sec,
+           'connections': len(final), 'completed': sum(x['ok'] for x in final),
+           'open_by_cause': {c: sum(1 for x in final if not x['ok'] and x['cause'] == c) for c in causes},
+           'retry': {'tried': len(retry), 'completed': sum(r['ok'] for r in retry)} if cls == 'rest' else None,
+           'safety_stop_index': state['stopped'], 'completed_connection_index': state['index'] if state['stopped'] is not None else None,
+           'replay_max_index': max_index, 'blocks': blocks,
+           'left_by_class': {k_: {'connections': sum(1 for x in final if x.get('left_by_class') == k_), 'completed': sum(1 for x in final if x.get('left_by_class') == k_ and x['ok'])}
+                             for k_ in ('M2', 'distribution', 'link', 'M3')} if cls == 'rest' else None,
+           'segments': sum(c['kind'] == 'segment' for c in rows), 'vias': sum(c['kind'] == 'via' for c in rows),
+           'connections_list': final, 'rule': __doc__.split('\n\n', 2)[2].split('Unvalidated')[0].strip()}
+    Path(rec_p).write_text(json.dumps(rec, indent=1) + '\n')
+    print(json.dumps({k_: rec[k_] for k_ in ('class', 'connections', 'completed', 'open_by_cause', 'retry', 'process_sec', 'safety_stop_index', 'segments', 'vias')}))
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:8])

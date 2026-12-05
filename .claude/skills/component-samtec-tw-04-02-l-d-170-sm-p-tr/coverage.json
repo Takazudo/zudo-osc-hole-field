@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-tw-04-170-identity",
+      "record_id": "rec-tw-04-02-l-d-170-sm-p-tr",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Every option of the exact code is decoded from the manufacturer print; the supplier line is a listing observation only.",
+      "fact_ids": [
+        "fact-tw-04-170-identity",
+        "fact-tw-04-170-manufacturer"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-tw-04-170-land",
+      "record_id": "rec-tw-04-02-l-d-170-sm-p-tr",
+      "domain": "land_pattern",
+      "status": "COVERED",
+      "reason": "Double-row land from layout C figure 2; -A and -LC holes left out.",
+      "fact_ids": [
+        "fact-tw-04-170-land",
+        "fact-tw-04-170-alignment-holes",
+        "fact-tw-04-170-pitch"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-tw-04-170-pinout",
+      "record_id": "rec-tw-04-02-l-d-170-sm-p-tr",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "Pin numbers 01, 02, 99 and 100 are printed on the -D view and 01 to 03 on the layout.",
+      "fact_ids": [
+        "fact-tw-04-170-pin-numbering"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-tw-04-170-mechanical",
+      "record_id": "rec-tw-04-02-l-d-170-sm-p-tr",
+      "domain": "mechanical_fit",
+      "status": "OPEN",
+      "reason": "Body, space option and lead length are sourced; the post-top datum is ASSUMED (DS-297) and the mated stack needs the coupon. Samtec recommends board spacers with gold-plated connectors (layout C note 3); a spacer at the joint is NOT ESTABLISHED (DS-303, coupon and stack-mechanics list).",
+      "fact_ids": [
+        "fact-tw-04-170-body",
+        "fact-tw-04-170-space-option",
+        "fact-tw-04-170-pin-length",
+        "fact-tw-04-170-p-pad",
+        "fact-tw-04-170-cw-body",
+        "fact-tw-04-170-pin-top-datum",
+        "fact-tw-04-170-mating",
+        "fact-tw-04-170-board-spacer-note",
+        "fact-tw-04-170-joint-spacer"
+      ],
+      "blocking_fact_ids": [
+        "fact-tw-04-170-pin-top-datum",
+        "fact-tw-04-170-mating",
+        "fact-tw-04-170-joint-spacer"
+      ]
+    },
+    {
+      "coverage_id": "cov-tw-04-170-electrical",
+      "record_id": "rec-tw-04-02-l-d-170-sm-p-tr",
+      "domain": "electrical_rating",
+      "status": "COVERED",
+      "reason": "Catalogue current and voltage rating per pin, 2 pins powered; the rail current and drop of the joint are NOT RUN (integration).",
+      "fact_ids": [
+        "fact-tw-04-170-rating"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-tw-04-170-orderability",
+      "record_id": "rec-tw-04-02-l-d-170-sm-p-tr",
+      "domain": "orderability",
+      "status": "OPEN",
+      "reason": "Only a distributor listing observation exists (UNSOURCED as identity); orderability is NOT RUN.",
+      "fact_ids": [
+        "fact-tw-04-170-listing-observation"
+      ],
+      "blocking_fact_ids": [
+        "fact-tw-04-170-listing-observation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+ "decision": "DS-265 (1)",
+ "rule": "DS-265 (1) step: nudge the bypass capacitors that miss the 3 mm M1 limit narrowly (C4123/U4106 and any other pair\nwhose rail pad is more than 3.0 and at most 3.2 mm from the IC supply pad). Each capacitor moves at most 0.5 mm, keeps\nits face and angle, keeps its courtyard inside its own function rectangle, and must clear every courtyard (grown by\nGROW, through-hole pads on the opposite face as in hand_fix.py), every reservation and every K connector body, tail\nzone and latch margin (as tail_zone_fix.py). The pose taken is the smallest move that brings the rail pad within\nTARGET_MM of the supply pad; TARGET_MM sits below 3.0 mm so the extracted board, rounded on apply, still meets 3.0 mm.\nA pair with no such pose keeps its pose and is recorded. Every other part keeps its pose.",
+ "limit_mm": 3.0,
+ "band_mm": 3.2,
+ "target_mm": 2.98,
+ "max_move_mm": 0.5,
+ "step_mm": 0.02,
+ "nudges": [
+  {
+   "cap": "C4123",
+   "ic": "U4106",
+   "net": "-12V",
+   "cap_pad": "1",
+   "ic_pad": "4",
+   "function": "E1",
+   "face": "B",
+   "before_mm": 3.018,
+   "pose_before_board": [
+    358.86,
+    116.44,
+    90,
+    true
+   ],
+   "moved": true,
+   "moved_mm": 0.04,
+   "after_mm": 2.978,
+   "pose_after_board": [
+    358.9,
+    116.44,
+    90,
+    true
+   ]
+  },
+  {
+   "cap": "C4127",
+   "ic": "U4108",
+   "net": "-12V",
+   "cap_pad": "1",
+   "ic_pad": "4",
+   "function": "E1",
+   "face": "B",
+   "before_mm": 3.018,
+   "pose_before_board": [
+    358.86,
+    138.54,
+    90,
+    true
+   ],
+   "moved": true,
+   "moved_mm": 0.04,
+   "after_mm": 2.978,
+   "pose_after_board": [
+    358.9,
+    138.54,
+    90,
+    true
+   ]
+  },
+  {
+   "cap": "C4223",
+   "ic": "U4206",
+   "net": "-12V",
+   "cap_pad": "1",
+   "ic_pad": "4",
+   "function": "E2",
+   "face": "F",
+   "before_mm": 3.038,
+   "pose_before_board": [
+    293.44,
+    286.66,
+    180,
+    false
+   ],
+   "moved": false,
+   "reason": "no pose within 0.5 mm on its face inside E2 F clear of every courtyard, reservation and K connector keep-out brings the rail pad within 2.98 mm"
+  },
+  {
+   "cap": "C4227",
+   "ic": "U4208",
+   "net": "-12V",
+   "cap_pad": "1",
+   "ic_pad": "4",
+   "function": "E2",
+   "face": "F",
+   "before_mm": 3.118,
+   "pose_before_board": [
+    292.46,
+    316.44,
+    90,
+    false
+   ],
+   "moved": false,
+   "reason": "no pose within 0.5 mm on its face inside E2 F clear of every courtyard, reservation and K connector keep-out brings the rail pad within 2.98 mm"
+  },
+  {
+   "cap": "C4327",
+   "ic": "U4308",
+   "net": "-12V",
+   "cap_pad": "1",
+   "ic_pad": "4",
+   "function": "E3",
+   "face": "F",
+   "before_mm": 3.038,
+   "pose_before_board": [
+    330.04,
+    109.86,
+    180,
+    false
+   ],
+   "moved": false,
+   "reason": "no pose within 0.5 mm on its face inside E3 F clear of every courtyard, reservation and K connector keep-out brings the rail pad within 2.98 mm"
+  },
+  {
+   "cap": "C4423",
+   "ic": "U4406",
+   "net": "-12V",
+   "cap_pad": "1",
+   "ic_pad": "4",
+   "function": "E4",
+   "face": "F",
+   "before_mm": 3.038,
+   "pose_before_board": [
+    305.74,
+    257.06,
+    180,
+    false
+   ],
+   "moved": false,
+   "reason": "no pose within 0.5 mm on its face inside E4 F clear of every courtyard, reservation and K connector keep-out brings the rail pad within 2.98 mm"
+  },
+  {
+   "cap": "C4427",
+   "ic": "U4408",
+   "net": "-12V",
+   "cap_pad": "1",
+   "ic_pad": "4",
+   "function": "E4",
+   "face": "F",
+   "before_mm": 3.038,
+   "pose_before_board": [
+    314.94,
+    245.96,
+    180,
+    false
+   ],
+   "moved": false,
+   "reason": "no pose within 0.5 mm on its face inside E4 F clear of every courtyard, reservation and K connector keep-out brings the rail pad within 2.98 mm"
+  },
+  {
+   "cap": "C4523",
+   "ic": "U4506",
+   "net": "-12V",
+   "cap_pad": "1",
+   "ic_pad": "4",
+   "function": "E5",
+   "face": "B",
+   "before_mm": 3.118,
+   "pose_before_board": [
+    291.86,
+    180.44,
+    90,
+    true
+   ],
+   "moved": false,
+   "reason": "no pose within 0.5 mm on its face inside E5 B clear of every courtyard, reservation and K connector keep-out brings the rail pad within 2.98 mm"
+  },
+  {
+   "cap": "C4527",
+   "ic": "U4508",
+   "net": "-12V",
+   "cap_pad": "1",
+   "ic_pad": "4",
+   "function": "E5",
+   "face": "F",
+   "before_mm": 3.038,
+   "pose_before_board": [
+    284.44,
+    242.56,
+    180,
+    false
+   ],
+   "moved": true,
+   "moved_mm": 0.06,
+   "after_mm": 2.978,
+   "pose_after_board": [
+    284.5,
+    242.56,
+    180,
+    false
+   ]
+  }
+ ],
+ "note": "distances here are from the placer geometry; the extracted board figures are in result-run2g.json"
+}

@@ -1,0 +1,850 @@
+{
+ "status": "DS-287 FH12 land clearance, stages 0 and 1 (brief Revision 2, DS-289): inventory and DRC breakdown, read only, on unvalidated drafts; no rule written; Limits ASSUMED; nothing adopted; #318 HOLD",
+ "stop": null,
+ "inputs": {
+  "boards_sha256_entries": 175,
+  "copies_differing": [],
+  "drc_reports_differing_from_durable": [],
+  "drc_reports_sha256": {
+   "drc-EL.json": "ae8caeba4e0da4da37de9701764cf3eff7e62929659959c7ceb7aeafc6fc9c4e",
+   "drc-JL.json": "ff79fac9956cdb1b4ef6990559580f285d8b00d10c64ebdd5ba8389d47f7f3ae",
+   "drc-JR.json": "c6eae36cc86b7c6cb9cc0e1386651f95caf6779596c294a8a4c032621a9cb50a",
+   "drc-K.json": "a3c55996181da1764dd6c1b145c4e17b7800a2bb9ffdbb988344c9e8394ceced",
+   "drc-O1.json": "85a8e26be010a7f127e6bb2e144d238f048c520cc44d28f266e3621389cfdc55",
+   "drc-O3.json": "8c742876f5dc9bcef2584ca9c2ceb80d0c082d437deb7c3417a4d40497c56e87",
+   "drc-O5.json": "083432a42526ce18ae965753136d082811025c2f67790b832b027263ebc755d2",
+   "drc-P.json": "074fa2c32690399bbc7e76759e095e4d1d00feae29809dbd7d2d26745d197a0e",
+   "drc-base-EL.json": "54fd588a0518038ba6e365b9149411f641eeaa9b3b6b5a24dd50c716b9ed9424",
+   "drc-base-JL.json": "26b749ac2f366e1a8c9502975e568226d51f6ac9f5a15850ab1da9a35b7757be",
+   "drc-base-JR.json": "cbf808dc4418a4d7aca58fe7d14cde5deb96e7b45d09610d2ba4a4f84e8dd8fe",
+   "drc-base-K.json": "ecefc4717bfae431d8558f3bf38354479c8bf1a02f4355f534a816540b5e07b9",
+   "drc-base-O1.json": "0c2c029a9cf93a0ef6d9f10fdb5bf0cd70e21bf18c702a53980050b151f92f01",
+   "drc-base-O3.json": "71120f5a47aa6f4eb7f22429adccdf3cc6f4558b81fd82237f0d7dad3754aafe",
+   "drc-base-O5.json": "c9056231636131b115cc50ed975680d9a755d03827bf29251048127b06521f0b",
+   "drc-base-P.json": "6fa79d0f47e62e4336a7cb3df51e1b5b27f18ce32b8f3bed40661593b0635a64"
+  }
+ },
+ "stage0": {
+  "rule_files": {
+   "K": {
+    "producer": {
+     "kicad_dru": "scripts/pcbgen/neckdown_areas.py (design/partition/neckdown-areas.json): neck-down rule areas",
+     "kicad_pro_net_classes": "scripts/pcbgen/route.py project_settings() from design/boards/osc-core.json routing"
+    },
+    "source_of_copy": ".circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate",
+    "kicad_pro": {
+     "copy_sha256": "118d3a49c306babe3ec88c0fb2906cbc29792164c76a677f47c670ba9c0136fe",
+     "tracked_boards_file": "boards/osc-core/osc-core.kicad_pro",
+     "equal_to_tracked_boards_file": true,
+     "equal_to_source_of_copy": true
+    },
+    "kicad_dru": {
+     "copy_sha256": "14989a90b6d8bec5967487b7bbc915f4382bab17e7759a30517a00e6c11c27ac",
+     "tracked_boards_file": "boards/osc-core/osc-core.kicad_dru",
+     "equal_to_tracked_boards_file": true,
+     "equal_to_source_of_copy": true
+    },
+    "rules.min_clearance": 0.0,
+    "class_clearance_mm": {
+     "Default": 0.2,
+     "Ground": 0.25,
+     "Rails": 0.25
+    }
+   },
+   "JL": {
+    "producer": {
+     "kicad_dru": "scripts/pcbgen/neckdown_areas.py (design/partition/neckdown-areas.json)",
+     "kicad_pro_net_classes": "scripts/pcbgen/route.py project_settings() from design/boards/osc-jack-left.json"
+    },
+    "source_of_copy": ".circuit-cache/front-replace/run282/JL/board/osc-jack-left",
+    "kicad_pro": {
+     "copy_sha256": "dc632022614d7d985ca97b60ad2546cbc6ddc908c303834ab60abe675191b20b",
+     "tracked_boards_file": "boards/osc-jack-left/osc-jack-left.kicad_pro",
+     "equal_to_tracked_boards_file": true,
+     "equal_to_source_of_copy": true
+    },
+    "kicad_dru": {
+     "copy_sha256": "4f8f95210209c4024c0bde764a6758293e2d294565d9a2d2b6e62ec09910073d",
+     "tracked_boards_file": "boards/osc-jack-left/osc-jack-left.kicad_dru",
+     "equal_to_tracked_boards_file": true,
+     "equal_to_source_of_copy": true
+    },
+    "rules.min_clearance": 0.0,
+    "class_clearance_mm": {
+     "Default": 0.2,
+     "Ground": 0.25,
+     "Rails": 0.25
+    }
+   },
+   "JR": {
+    "producer": {
+     "kicad_dru": "scripts/pcbgen/neckdown_areas.py (design/partition/neckdown-areas.json)",
+     "kicad_pro_net_classes": "scripts/pcbgen/route.py project_settings() from design/boards/osc-jack-right.json"
+    },
+    "source_of_copy": ".circuit-cache/front-replace/run282/JR/board/osc-jack-right",
+    "kicad_pro": {
+     "copy_sha256": "791c33499a051c67c0a8f64f02bcf24af19ac5e1678f96d7619cd2f59fc86b87",
+     "tracked_boards_file": "boards/osc-jack-right/osc-jack-right.kicad_pro",
+     "equal_to_tracked_boards_file": true,
+     "equal_to_source_of_copy": true
+    },
+    "kicad_dru": {
+     "copy_sha256": "f1ae5a9b8f9f11006ae1a7c7f69921a992f104010e181018ae6d9368c0f1836b",
+     "tracked_boards_file": "boards/osc-jack-right/osc-jack-right.kicad_dru",
+     "equal_to_tracked_boards_file": true,
+     "equal_to_source_of_copy": true
+    },
+    "rules.min_clearance": 0.0,
+    "class_clearance_mm": {
+     "Default": 0.2,
+     "Ground": 0.25,
+     "Rails": 0.25
+    }
+   },
+   "P": {
+    "producer": {
+     "kicad_dru": "scripts/pcbgen/generate_control_ground_feasibility.py writes design/partition/control-ground-feasibility/osc-control.kicad_dru (byte-equal to design/partition/control-layout/osc-control.kicad_dru), carried into the routed draft by check_control_layout.py / control_copper_draft.py",
+     "kicad_pro_net_classes": "scripts/pcbgen/control_project_source.py from design/partition/control-layout/osc-control.json, carried by control_copper_draft.py into the routed draft"
+    },
+    "source_of_copy": ".circuit-cache/front-replace/run282/P/board/osc-control-routed-draft",
+    "kicad_pro": {
+     "copy_sha256": "2cc7a673fa45c5231ea309fba63024293ec73e7c76ce57b7518bc56984b6fdfb",
+     "tracked_boards_file": "boards/osc-control/osc-control.kicad_pro",
+     "equal_to_tracked_boards_file": false,
+     "equal_to_source_of_copy": true
+    },
+    "kicad_dru": {
+     "copy_sha256": "7b24d666dbf61b40ed9676ee3ea4c5c73ef147827369df957501182a9202bd97",
+     "tracked_boards_file": null,
+     "equal_to_tracked_boards_file": null,
+     "equal_to_source_of_copy": true,
+     "equal_to_tracked": {
+      "design/partition/control-layout/osc-control.kicad_dru": true
+     }
+    },
+    "rules.min_clearance": 0.0,
+    "class_clearance_mm": {
+     "Default": 0.25,
+     "Ground": 0.25,
+     "Rails": 0.25
+    }
+   },
+   "EL": {
+    "producer": {
+     "kicad_dru": "none: the copy has no .kicad_dru (not generated next to the board)",
+     "kicad_pro_net_classes": "scripts/pcbgen/route.py project_settings() from design/boards/osc-stage-optical.json"
+    },
+    "source_of_copy": "boards/osc-stage-optical/osc-stage-optical",
+    "kicad_pro": {
+     "copy_sha256": "570b1ef6724ade23e064b2830197ac5f6f5afab8f18115fcbfb153f47d0a0b37",
+     "tracked_boards_file": "boards/osc-stage-optical/osc-stage-optical.kicad_pro",
+     "equal_to_tracked_boards_file": true,
+     "equal_to_source_of_copy": true
+    },
+    "kicad_dru": {
+     "copy_sha256": null,
+     "tracked_boards_file": null,
+     "equal_to_tracked_boards_file": null,
+     "equal_to_source_of_copy": null
+    },
+    "rules.min_clearance": 0.0,
+    "class_clearance_mm": {
+     "Default": 0.25,
+     "Ground": 0.25,
+     "Rails": 0.25
+    }
+   },
+   "O1": {
+    "producer": {
+     "kicad_dru": "none: the copy has no .kicad_dru (not generated next to the board)",
+     "kicad_pro_net_classes": "scripts/pcbgen/route.py project_settings() from design/boards/osc-octave-1.json; verified by scripts/pcbgen/octave_project.py"
+    },
+    "source_of_copy": "boards/osc-octave-1/osc-octave-1",
+    "kicad_pro": {
+     "copy_sha256": "f9f89df25bdda1b9d8fe6d7426cc3939fa118daaedbbbceb687643bb4bd37f35",
+     "tracked_boards_file": "boards/osc-octave-1/osc-octave-1.kicad_pro",
+     "equal_to_tracked_boards_file": true,
+     "equal_to_source_of_copy": true
+    },
+    "kicad_dru": {
+     "copy_sha256": null,
+     "tracked_boards_file": null,
+     "equal_to_tracked_boards_file": null,
+     "equal_to_source_of_copy": null
+    },
+    "rules.min_clearance": 0.0,
+    "class_clearance_mm": {
+     "Default": 0.2,
+     "Ground": 0.25
+    }
+   },
+   "O3": {
+    "producer": {
+     "kicad_dru": "none: the copy has no .kicad_dru (not generated next to the board)",
+     "kicad_pro_net_classes": "scripts/pcbgen/route.py project_settings() from design/boards/osc-octave-3.json; verified by scripts/pcbgen/octave_project.py"
+    },
+    "source_of_copy": "boards/osc-octave-3/osc-octave-3",
+    "kicad_pro": {
+     "copy_sha256": "10828bcda07fd3c145c110b52d6c8da1f7b947294754f9935819d5bd4e3cec3e",
+     "tracked_boards_file": "boards/osc-octave-3/osc-octave-3.kicad_pro",
+     "equal_to_tracked_boards_file": true,
+     "equal_to_source_of_copy": true
+    },
+    "kicad_dru": {
+     "copy_sha256": null,
+     "tracked_boards_file": null,
+     "equal_to_tracked_boards_file": null,
+     "equal_to_source_of_copy": null
+    },
+    "rules.min_clearance": 0.0,
+    "class_clearance_mm": {
+     "Default": 0.2,
+     "Ground": 0.25
+    }
+   },
+   "O5": {
+    "producer": {
+     "kicad_dru": "none: the copy has no .kicad_dru (not generated next to the board)",
+     "kicad_pro_net_classes": "scripts/pcbgen/route.py project_settings() from design/boards/osc-octave-5.json; verified by scripts/pcbgen/octave_project.py"
+    },
+    "source_of_copy": "boards/osc-octave-5/osc-octave-5",
+    "kicad_pro": {
+     "copy_sha256": "aa0bfc912053270bc8e0047540330626f4139bdcb09436078a2aee21cd563fb0",
+     "tracked_boards_file": "boards/osc-octave-5/osc-octave-5.kicad_pro",
+     "equal_to_tracked_boards_file": true,
+     "equal_to_source_of_copy": true
+    },
+    "kicad_dru": {
+     "copy_sha256": null,
+     "tracked_boards_file": null,
+     "equal_to_tracked_boards_file": null,
+     "equal_to_source_of_copy": null
+    },
+    "rules.min_clearance": 0.0,
+    "class_clearance_mm": {
+     "Default": 0.2,
+     "Ground": 0.25
+    }
+   }
+  },
+  "fabricator_record": {
+   "path": "circuit-dev-resources/distributor-captures/jlcpcb-web/zudo-led-block-a7-20261122/jlc-pcb-capabilities.html.gz",
+   "sha256": "e968a533fbf4aaadd2ac86f1db320a09eda3b1f86ed8fd20b95a42e81267a2bb",
+   "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "retrieved_at": "2026-11-22T06:17:04Z",
+   "page": "web page capture, no page numbers; section \"Traces\" and section \"Soldermask\"",
+   "stack": {
+    "K, JL, JR": "6 layers, 2 oz on all copper (design/boards/*.json stackup)",
+    "P": "4 layers, 2 oz",
+    "O1, O3, O5, EL": "2 layers, 1 oz"
+   },
+   "figures": {
+    "min_track_width_and_spacing_2oz_multilayer_mm": 0.15,
+    "min_track_width_and_spacing_1oz_multilayer_mm": 0.09,
+    "min_track_width_and_spacing_1oz_1_2_layer_mm": 0.1,
+    "smd_pad_to_pad_clearance_different_nets_mm": 0.15,
+    "pad_to_track_clearance_1oz_mm": 0.1,
+    "soldermask_bridge_min_pad_spacing_2oz_mm": 0.2,
+    "soldermask_bridge_min_pad_spacing_1oz_green_mm": 0.1,
+    "soldermask_bridge_min_pad_spacing_1oz_black_white_mm": 0.13,
+    "soldermask_expansion": "1:1 (pad size to opening)"
+   },
+   "conditions": "finished outer copper; multilayer outer copper 1 oz or 2 oz; inner 0.5 oz by default; the page states no conditions beyond copper weight and layer count for the spacing rows",
+   "standing": "a rigid multilayer capability page retained in circuit-dev-resources (captured for the zudo-led-block A7 factory-capability review, a listing observation, not a quote); the brief review found only the flex page. Whether it counts as the retained record is for the design authority"
+  },
+  "rule_expression_probe": {
+   "board": "scratch copies of the O1 stage 3 copy (one FH12, J702001), .circuit-cache/fh12-land/probe-rule/",
+   "note": "the scratch copies also report 2 lib_footprint_issues (their ${KIPRJMOD}-relative library path does not resolve at that depth); every other type equals the stage 3 report of O1",
+   "probes": [
+    {
+     "condition": "(no rule file)",
+     "types": {
+      "clearance": 14,
+      "hole_clearance": 1,
+      "isolated_copper": 2,
+      "lib_footprint_issues": 2,
+      "shorting_items": 2,
+      "solder_mask_bridge": 11,
+      "track_dangling": 7
+     },
+     "same_footprint_clearance_items": 2
+    },
+    {
+     "condition": "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == B.Reference && A.memberOfFootprint('J7?????')",
+     "types": {
+      "clearance": 12,
+      "hole_clearance": 1,
+      "isolated_copper": 2,
+      "lib_footprint_issues": 2,
+      "shorting_items": 2,
+      "solder_mask_bridge": 11,
+      "track_dangling": 7
+     },
+     "same_footprint_clearance_items": 0
+    },
+    {
+     "condition": "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && A.memberOfFootprint('J7?????')",
+     "types": {
+      "clearance": 12,
+      "hole_clearance": 1,
+      "isolated_copper": 2,
+      "lib_footprint_issues": 2,
+      "shorting_items": 2,
+      "solder_mask_bridge": 11,
+      "track_dangling": 7
+     },
+     "same_footprint_clearance_items": 0
+    },
+    {
+     "condition": "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('J702001') && B.memberOfFootprint('J702001')",
+     "types": {
+      "clearance": 12,
+      "hole_clearance": 1,
+      "isolated_copper": 2,
+      "lib_footprint_issues": 2,
+      "shorting_items": 2,
+      "solder_mask_bridge": 11,
+      "track_dangling": 7
+     },
+     "same_footprint_clearance_items": 0
+    },
+    {
+     "condition": "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == 'J702001' && B.Reference == 'J702001'",
+     "types": {
+      "clearance": 12,
+      "hole_clearance": 1,
+      "isolated_copper": 2,
+      "lib_footprint_issues": 2,
+      "shorting_items": 2,
+      "solder_mask_bridge": 11,
+      "track_dangling": 7
+     },
+     "same_footprint_clearance_items": 0
+    },
+    {
+     "condition": "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == 'J702001' && B.Reference == 'J702002'",
+     "types": {
+      "clearance": 14,
+      "hole_clearance": 1,
+      "isolated_copper": 2,
+      "lib_footprint_issues": 2,
+      "shorting_items": 2,
+      "solder_mask_bridge": 11,
+      "track_dangling": 7
+     },
+     "same_footprint_clearance_items": 2
+    }
+   ]
+  }
+ },
+ "stage2": "NOT RUN: waits for the design authority reading of this stage 0 and 1 report (brief Revision 2)",
+ "summary": {
+  "K": {
+   "class_clearance_mm": {
+    "Default": 0.2,
+    "Ground": 0.25,
+    "Rails": 0.25
+   },
+   "project_min_clearance": 0.0,
+   "fh12_parts": 62,
+   "land_gap_mm": {
+    "min": 0.2,
+    "max": 0.2
+   },
+   "drc_types": {
+    "clearance": 499,
+    "silk_edge_clearance": 23,
+    "silk_over_copper": 199,
+    "silk_overlap": 199,
+    "text_height": 4
+   },
+   "drc_types_unmodified": {
+    "silk_edge_clearance": 23,
+    "silk_over_copper": 199,
+    "silk_overlap": 199,
+    "text_height": 4
+   },
+   "clearance_capped": true,
+   "same_footprint_pairs_own_count": 749,
+   "same_footprint_pairs_by_class_pair": {
+    "Default/Ground": 749
+   },
+   "same_footprint_pairs_listed": 499,
+   "own_count_equals_listed": null,
+   "listed_same_footprint_pairs_all_in_own_count": true,
+   "kinds": {
+    "clearance": {
+     "two pads of one FH12": 499
+    }
+   },
+   "new_items": {
+    "clearance": 499
+   },
+   "void_old_copper_items": {
+    "clearance": 0
+   },
+   "escape": {
+    "positions": 827,
+    "land_to_neighbour_pairs_counted_from_each_side": 1498,
+    "by_class_pair_counted_from_each_side": {
+     "Default/Ground": 1498
+    }
+   },
+   "mask": {
+    "board_mask_expansion_mm": 0.0,
+    "board_min_web_mm": 0.0,
+    "pad_mask_expansion_mm": [
+     0.0
+    ],
+    "web_between_lands_mm": 0.2
+   }
+  },
+  "JL": {
+   "class_clearance_mm": {
+    "Default": 0.2,
+    "Ground": 0.25,
+    "Rails": 0.25
+   },
+   "project_min_clearance": 0.0,
+   "fh12_parts": 10,
+   "land_gap_mm": {
+    "min": 0.2,
+    "max": 0.2
+   },
+   "drc_types": {
+    "clearance": 222,
+    "silk_edge_clearance": 4,
+    "silk_over_copper": 199,
+    "silk_overlap": 199,
+    "text_height": 43
+   },
+   "drc_types_unmodified": {
+    "silk_edge_clearance": 4,
+    "silk_over_copper": 199,
+    "silk_overlap": 199,
+    "text_height": 43
+   },
+   "clearance_capped": false,
+   "same_footprint_pairs_own_count": 222,
+   "same_footprint_pairs_by_class_pair": {
+    "Default/Ground": 222
+   },
+   "same_footprint_pairs_listed": 222,
+   "own_count_equals_listed": true,
+   "listed_same_footprint_pairs_all_in_own_count": true,
+   "kinds": {
+    "clearance": {
+     "two pads of one FH12": 222
+    }
+   },
+   "new_items": {
+    "clearance": 222
+   },
+   "void_old_copper_items": {
+    "clearance": 0
+   },
+   "escape": {
+    "positions": 232,
+    "land_to_neighbour_pairs_counted_from_each_side": 444,
+    "by_class_pair_counted_from_each_side": {
+     "Default/Ground": 444
+    }
+   },
+   "mask": {
+    "board_mask_expansion_mm": 0.0,
+    "board_min_web_mm": 0.0,
+    "pad_mask_expansion_mm": [
+     0.0
+    ],
+    "web_between_lands_mm": 0.2
+   }
+  },
+  "JR": {
+   "class_clearance_mm": {
+    "Default": 0.2,
+    "Ground": 0.25,
+    "Rails": 0.25
+   },
+   "project_min_clearance": 0.0,
+   "fh12_parts": 7,
+   "land_gap_mm": {
+    "min": 0.2,
+    "max": 0.2
+   },
+   "drc_types": {
+    "clearance": 229,
+    "items_not_allowed": 14,
+    "silk_edge_clearance": 5,
+    "silk_over_copper": 199,
+    "silk_overlap": 199,
+    "text_height": 59
+   },
+   "drc_types_unmodified": {
+    "silk_edge_clearance": 8,
+    "silk_over_copper": 199,
+    "silk_overlap": 199,
+    "text_height": 59
+   },
+   "clearance_capped": false,
+   "same_footprint_pairs_own_count": 229,
+   "same_footprint_pairs_by_class_pair": {
+    "Default/Ground": 229
+   },
+   "same_footprint_pairs_listed": 229,
+   "own_count_equals_listed": true,
+   "listed_same_footprint_pairs_all_in_own_count": true,
+   "kinds": {
+    "clearance": {
+     "two pads of one FH12": 229
+    },
+    "items_not_allowed": {
+     "FH12 item in a rule area": 14
+    }
+   },
+   "new_items": {
+    "clearance": 229,
+    "items_not_allowed": 14
+   },
+   "void_old_copper_items": {
+    "clearance": 0,
+    "items_not_allowed": 0
+   },
+   "escape": {
+    "positions": 236,
+    "land_to_neighbour_pairs_counted_from_each_side": 458,
+    "by_class_pair_counted_from_each_side": {
+     "Default/Ground": 458
+    }
+   },
+   "mask": {
+    "board_mask_expansion_mm": 0.0,
+    "board_min_web_mm": 0.0,
+    "pad_mask_expansion_mm": [
+     0.0
+    ],
+    "web_between_lands_mm": 0.2
+   }
+  },
+  "P": {
+   "class_clearance_mm": {
+    "Default": 0.25,
+    "Ground": 0.25,
+    "Rails": 0.25
+   },
+   "project_min_clearance": 0.0,
+   "fh12_parts": 42,
+   "land_gap_mm": {
+    "min": 0.2,
+    "max": 0.2
+   },
+   "drc_types": {
+    "clearance": 499,
+    "hole_clearance": 20,
+    "items_not_allowed": 1,
+    "shorting_items": 77,
+    "silk_edge_clearance": 1,
+    "silk_over_copper": 148,
+    "silk_overlap": 91,
+    "solder_mask_bridge": 199,
+    "track_dangling": 199,
+    "via_dangling": 25
+   },
+   "drc_types_unmodified": {
+    "clearance": 187,
+    "hole_clearance": 8,
+    "isolated_copper": 1,
+    "shorting_items": 27,
+    "silk_over_copper": 53,
+    "silk_overlap": 72,
+    "solder_mask_bridge": 154,
+    "track_dangling": 45,
+    "via_dangling": 27
+   },
+   "clearance_capped": true,
+   "same_footprint_pairs_own_count": 389,
+   "same_footprint_pairs_by_class_pair": {
+    "Default/Default": 97,
+    "Default/Ground": 292
+   },
+   "same_footprint_pairs_listed": 192,
+   "own_count_equals_listed": null,
+   "listed_same_footprint_pairs_all_in_own_count": true,
+   "kinds": {
+    "clearance": {
+     "FH12 pad against a zone": 180,
+     "FH12 pad against an old track or via": 49,
+     "no FH12 item": 78,
+     "two pads of one FH12": 192
+    },
+    "items_not_allowed": {
+     "FH12 item in a rule area": 1
+    },
+    "shorting_items": {
+     "FH12 pad against an old track or via": 55,
+     "no FH12 item": 22
+    }
+   },
+   "new_items": {
+    "clearance": 423,
+    "items_not_allowed": 1,
+    "shorting_items": 58
+   },
+   "void_old_copper_items": {
+    "clearance": 229,
+    "items_not_allowed": 0,
+    "shorting_items": 55
+   },
+   "escape": {
+    "positions": 432,
+    "land_to_neighbour_pairs_counted_from_each_side": 778,
+    "by_class_pair_counted_from_each_side": {
+     "Default/Default": 194,
+     "Default/Ground": 584
+    }
+   },
+   "mask": {
+    "board_mask_expansion_mm": 0.0,
+    "board_min_web_mm": 0.0,
+    "pad_mask_expansion_mm": [
+     0.0
+    ],
+    "web_between_lands_mm": 0.2
+   }
+  },
+  "EL": {
+   "class_clearance_mm": {
+    "Default": 0.25,
+    "Ground": 0.25,
+    "Rails": 0.25
+   },
+   "project_min_clearance": 0.0,
+   "fh12_parts": 0,
+   "land_gap_mm": {
+    "min": null,
+    "max": null
+   },
+   "drc_types": {
+    "silk_edge_clearance": 2,
+    "silk_over_copper": 76,
+    "silk_overlap": 199,
+    "text_height": 12,
+    "track_dangling": 31
+   },
+   "drc_types_unmodified": {
+    "silk_edge_clearance": 2,
+    "silk_over_copper": 76,
+    "silk_overlap": 199,
+    "text_height": 12
+   },
+   "clearance_capped": false,
+   "same_footprint_pairs_own_count": 0,
+   "same_footprint_pairs_by_class_pair": {},
+   "same_footprint_pairs_listed": 0,
+   "own_count_equals_listed": true,
+   "listed_same_footprint_pairs_all_in_own_count": true,
+   "kinds": {
+    "clearance": {}
+   },
+   "new_items": {
+    "clearance": 0
+   },
+   "void_old_copper_items": {
+    "clearance": 0
+   },
+   "escape": {
+    "positions": 0,
+    "land_to_neighbour_pairs_counted_from_each_side": 0,
+    "by_class_pair_counted_from_each_side": {}
+   },
+   "mask": {
+    "board_mask_expansion_mm": 0.0,
+    "board_min_web_mm": 0.0,
+    "pad_mask_expansion_mm": [],
+    "web_between_lands_mm": null
+   }
+  },
+  "O1": {
+   "class_clearance_mm": {
+    "Default": 0.2,
+    "Ground": 0.25
+   },
+   "project_min_clearance": 0.0,
+   "fh12_parts": 1,
+   "land_gap_mm": {
+    "min": 0.2,
+    "max": 0.2
+   },
+   "drc_types": {
+    "clearance": 14,
+    "hole_clearance": 1,
+    "isolated_copper": 2,
+    "shorting_items": 2,
+    "solder_mask_bridge": 11,
+    "track_dangling": 7
+   },
+   "drc_types_unmodified": {},
+   "clearance_capped": false,
+   "same_footprint_pairs_own_count": 2,
+   "same_footprint_pairs_by_class_pair": {
+    "Default/Ground": 2
+   },
+   "same_footprint_pairs_listed": 2,
+   "own_count_equals_listed": true,
+   "listed_same_footprint_pairs_all_in_own_count": true,
+   "kinds": {
+    "clearance": {
+     "FH12 pad against a zone": 9,
+     "FH12 pad against an old track or via": 3,
+     "two pads of one FH12": 2
+    },
+    "shorting_items": {
+     "FH12 pad against an old track or via": 2
+    }
+   },
+   "new_items": {
+    "clearance": 14,
+    "shorting_items": 2
+   },
+   "void_old_copper_items": {
+    "clearance": 12,
+    "shorting_items": 2
+   },
+   "escape": {
+    "positions": 3,
+    "land_to_neighbour_pairs_counted_from_each_side": 4,
+    "by_class_pair_counted_from_each_side": {
+     "Default/Ground": 4
+    }
+   },
+   "mask": {
+    "board_mask_expansion_mm": 0.0,
+    "board_min_web_mm": 0.0,
+    "pad_mask_expansion_mm": [
+     0.0
+    ],
+    "web_between_lands_mm": 0.2
+   }
+  },
+  "O3": {
+   "class_clearance_mm": {
+    "Default": 0.2,
+    "Ground": 0.25
+   },
+   "project_min_clearance": 0.0,
+   "fh12_parts": 1,
+   "land_gap_mm": {
+    "min": 0.2,
+    "max": 0.2
+   },
+   "drc_types": {
+    "clearance": 13,
+    "shorting_items": 1,
+    "solder_mask_bridge": 11,
+    "track_dangling": 7
+   },
+   "drc_types_unmodified": {},
+   "clearance_capped": false,
+   "same_footprint_pairs_own_count": 2,
+   "same_footprint_pairs_by_class_pair": {
+    "Default/Ground": 2
+   },
+   "same_footprint_pairs_listed": 2,
+   "own_count_equals_listed": true,
+   "listed_same_footprint_pairs_all_in_own_count": true,
+   "kinds": {
+    "clearance": {
+     "FH12 pad against a zone": 9,
+     "FH12 pad against an old track or via": 2,
+     "two pads of one FH12": 2
+    },
+    "shorting_items": {
+     "FH12 pad against an old track or via": 1
+    }
+   },
+   "new_items": {
+    "clearance": 13,
+    "shorting_items": 1
+   },
+   "void_old_copper_items": {
+    "clearance": 11,
+    "shorting_items": 1
+   },
+   "escape": {
+    "positions": 3,
+    "land_to_neighbour_pairs_counted_from_each_side": 4,
+    "by_class_pair_counted_from_each_side": {
+     "Default/Ground": 4
+    }
+   },
+   "mask": {
+    "board_mask_expansion_mm": 0.0,
+    "board_min_web_mm": 0.0,
+    "pad_mask_expansion_mm": [
+     0.0
+    ],
+    "web_between_lands_mm": 0.2
+   }
+  },
+  "O5": {
+   "class_clearance_mm": {
+    "Default": 0.2,
+    "Ground": 0.25
+   },
+   "project_min_clearance": 0.0,
+   "fh12_parts": 1,
+   "land_gap_mm": {
+    "min": 0.2,
+    "max": 0.2
+   },
+   "drc_types": {
+    "clearance": 10,
+    "hole_clearance": 1,
+    "isolated_copper": 2,
+    "shorting_items": 5,
+    "solder_mask_bridge": 13,
+    "track_dangling": 5
+   },
+   "drc_types_unmodified": {},
+   "clearance_capped": false,
+   "same_footprint_pairs_own_count": 2,
+   "same_footprint_pairs_by_class_pair": {
+    "Default/Ground": 2
+   },
+   "same_footprint_pairs_listed": 2,
+   "own_count_equals_listed": true,
+   "listed_same_footprint_pairs_all_in_own_count": true,
+   "kinds": {
+    "clearance": {
+     "FH12 pad against a zone": 8,
+     "two pads of one FH12": 2
+    },
+    "shorting_items": {
+     "FH12 pad against an old track or via": 5
+    }
+   },
+   "new_items": {
+    "clearance": 10,
+    "shorting_items": 5
+   },
+   "void_old_copper_items": {
+    "clearance": 8,
+    "shorting_items": 5
+   },
+   "escape": {
+    "positions": 3,
+    "land_to_neighbour_pairs_counted_from_each_side": 4,
+    "by_class_pair_counted_from_each_side": {
+     "Default/Ground": 4
+    }
+   },
+   "mask": {
+    "board_mask_expansion_mm": 0.0,
+    "board_min_web_mm": 0.0,
+    "pad_mask_expansion_mm": [
+     0.0
+    ],
+    "web_between_lands_mm": 0.2
+   }
+  }
+ }
+}

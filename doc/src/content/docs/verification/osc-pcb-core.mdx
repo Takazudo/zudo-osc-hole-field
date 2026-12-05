@@ -1,6 +1,6 @@
 ---
 title: "Core PCB routed draft"
-description: "Six-layer core board after locality placement and rail routing: native routing status and remaining qualification."
+description: "Eight-layer core board after locality placement and rail routing: native routing status and remaining qualification."
 ---
 
 **Routed draft in progress. It is unvalidated, has not been reviewed as hardware, and is not a fabrication release. [Issue #43 remains OPEN](https://github.com/Takazudo/zudo-osc-hole-field/issues/43).** Electrical and physical qualification are **NOT RUN**. No fabrication or order files were generated.
@@ -25,7 +25,7 @@ Through-hole packages block both faces. IC + bypass clusters stay rigid. The #59
 
 RUDY is the bounding-box wire-demand estimate divided by ideal four-signal-layer supply. It is a congestion screen, not a routing result. The core header positions are tied to their partner boards' headers by the straight harnesses, so they stay fixed.
 
-## Stack: six layers
+## Stack: eight layers (DS-316)
 
 `scripts/pcbgen/cut_capacity.py` bounds the first native locality placement. Its worst line is y=177 (board frame), which 853 signal nets must cross.
 
@@ -41,6 +41,21 @@ Four layers fall below the 1.5× margin used for the jack halves, so the core ta
 - In3.Cu also carries the −12 V fill. A signal batch that splits the fill is rejected.
 - In4.Cu is a continuous +12 V plane.
 - +5 V is routed as 0.4 mm tracks.
+
+Owner decision DS-316 (2026-12-02) replaces that stack with eight layers; the list above is the earlier six-layer stack:
+
+| Layer | Role |
+| --- | --- |
+| F.Cu | signals, local AGND fill |
+| In1.Cu | continuous AGND plane |
+| In2.Cu | inner signals |
+| In3.Cu | inner signals (no −12 V fill) |
+| In4.Cu | continuous −12 V plane |
+| In5.Cu | continuous +12 V plane |
+| In6.Cu | inner signals |
+| B.Cu | signals, local AGND fill |
+
+Thickness stays 1.6 mm with 2 oz copper on every layer; dielectric thicknesses are not modelled, because no fabricator eight-layer stackup is retained. The board is an unvalidated draft.
 
 ## Current status: K2226 accepted, routing incomplete
 
@@ -91,7 +106,7 @@ The table below belongs to a different design epoch, before the E15 locality sou
 
 | Native check (KiCad 10.0.6) | Result at 2026-10-10 |
 | --- | --- |
-| Outline / stack | 310 × 284 mm minus the 56 × 46 mm notch; six copper layers, 1.6 mm, 2 oz proposal |
+| Outline / stack | 310 × 284 mm minus the 56 × 46 mm notch; eight copper layers (DS-316), 1.6 mm, 2 oz proposal |
 | Footprints | 3,594 netlisted (8 DNP), 13,406 pads |
 | Native open edges | **1,402**: +12 V 80, −12 V 80, +5 V 0, AGND 213, signals 1,029 |
 | DRC errors / schematic parity | **0 / 0** |

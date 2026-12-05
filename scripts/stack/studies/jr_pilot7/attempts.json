@@ -1,0 +1,61 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "attempts": [
+  {
+   "id": "a0-dsn",
+   "kind": "dev check, not a record run",
+   "folder": ".circuit-cache/jr-pilot7-a0-dsn",
+   "what": "route_kicad.py prepare + DSN check with the neck-down areas kept",
+   "result": "290 structure keep-outs, 114 matched, 176 unmatched (neck-down areas on F/B/In2/In3): DS-331 STOP"
+  },
+  {
+   "id": "a0-nd",
+   "kind": "dev check, not a record run",
+   "folder": ".circuit-cache/jr-pilot7-a0-nd",
+   "what": "the brief's original term: the 44 neck-down areas removed on the copy, prepare, DSN check, prepared DRC",
+   "result": "DSN clean (114, all matched) but prepared DRC 5 clearance errors (0.1902 mm against Default 0.20 at D1508.1, D1207.1, D1103.2, D1104.1, D1105.1; pilot 6 class 6 0.15 mm stubs): route.py would skip the router; DS-331 STOP (term cannot be applied without changing its meaning)"
+  },
+  {
+   "id": "stop-report",
+   "kind": "STOP report to the coordinator",
+   "result": "DS-333 ruling (commit b33199d8, brief addendum 1): keep the areas, filter their 176 DSN entries"
+  },
+  {
+   "id": "bdev",
+   "kind": "dev check, not a record run",
+   "folder": ".circuit-cache/jr-pilot7-bdev",
+   "what": "branch B fan-out on host python before the record run",
+   "result": "142 signal pins, 1 sited with a 0.45/0.20 mm via, 141 not sited; process 27 s plus cause record 78 s"
+  },
+  {
+   "id": "filter-dry",
+   "kind": "dev check",
+   "what": "a_dsnfilter.py on a scratch copy of the a0-dsn DSN",
+   "result": "290 entries, 176 removed, 114 kept; filtered DSN check clean; 352 lines removed, nothing added"
+  },
+  {
+   "id": "b",
+   "kind": "record run",
+   "folder": ".circuit-cache/jr-pilot7-b",
+   "result": "282 -> 282 (fan-out) -> 281 (class 9) -> 275 (swap, safety stop at 14,400 s); every gate 0 errors, parity 0; kept copper unchanged; guard PASS 16,499 s"
+  },
+  {
+   "id": "r1",
+   "kind": "reproducibility (fan-out step only, branch B process time over 3,600 s)",
+   "folder": ".circuit-cache/jr-pilot7-r1",
+   "result": "proposal and board byte-identical; records differ only in timing and path"
+  },
+  {
+   "id": "a1",
+   "kind": "record run, branch A attempt 1",
+   "folder": ".circuit-cache/jr-pilot7-a1",
+   "result": "filter 176 removed / 114 kept; prepared DRC 0 errors; router time-out at 14,400 s, no session, no pass completed; 282 open edges; kept copper unchanged"
+  },
+  {
+   "id": "a2",
+   "kind": "not run",
+   "result": "attempt 1 did not end normally with a session"
+  }
+ ],
+ "monitoring_note": "several background wait loops hit the session's 2 h wait limit and were restarted; none affected a run"
+}

@@ -1,0 +1,266 @@
+{
+ "decision": "DS-285 FH12 source task stage 2",
+ "status": "candidate; unvalidated draft; limits ASSUMED; nothing adopted; #318 HOLD",
+ "stop": null,
+ "fixed_inputs_sha256": {
+  "design/stack/geometry/links/link-gate.json": "793b7f1962a1c14855b11a36cba57f7544f20ac7c889b3d2e3135ab96be54c9d",
+  "design/partition/partition.json": "09a5ae28137297458a9c36a306673b457abd4e80e4952f32914323513dc732d4",
+  "design/stack/geometry/stack-candidate.json": "22e817eae2af189119ff0a751a8f08099edd735b690954f7c3fbe6e66ff4004d",
+  "scripts/stack/studies/link_net_alloc/link-net-allocation-candidate.json": "8c1bee03e6ac22940791830f316821c1a6916f6b09bec6ee3ae263f1c8907afb",
+  "scripts/stack/studies/mc04_k_replace/link-resite-run2e.json": "1bdd7248387c2bc2a4a424bb2ddad0e0b17fbe54b44e3b7b187a16d052269519",
+  "design/reports/board-erc.json": "b1a23e6e9d069cbd36e92631e38676db9a371137d4b298eb41c804b19fd213b8",
+  "design/grid/placements.lock.json": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
+ },
+ "placeholders_in_joint_view_only": {
+  "osc-jack-left": 0,
+  "osc-jack-right": 0,
+  "osc-control": 6,
+  "osc-core": 0,
+  "osc-stage-optical": 6,
+  "osc-octave-1": 0,
+  "osc-octave-3": 0,
+  "osc-octave-5": 0
+ },
+ "verifier": {
+  "status": "PASS - variant links, pass-throughs and joint against the master netlist; only the retired list differs; unvalidated draft",
+  "boards": 8,
+  "physical_components": 6104,
+  "physical_pins": 20978,
+  "retired_components": [
+   "SW201",
+   "SW401"
+  ],
+  "retired_board_net_pairs": 14,
+  "links": 62,
+  "fh12_parts": 124,
+  "joint_sites": 6,
+  "joint_placeholders": 12,
+  "gh_headers": 0,
+  "pass_through_nets": 26,
+  "pass_through_nets_derived_from_netlists": 26,
+  "cross_board_nets": 491
+ },
+ "counts": {
+  "boards": [
+   "JL",
+   "JR",
+   "P",
+   "K",
+   "EL",
+   "O1",
+   "O3",
+   "O5"
+  ],
+  "links": 62,
+  "fh12_parts": 124,
+  "joint_sites": 6,
+  "joint_placeholders": 12,
+  "gh_harnesses": 0,
+  "gh_disposition": {
+   "replaced by a named link": 186,
+   "replaced by the K pass-through links": 4,
+   "retired": 4,
+   "replaced by the P pass-through and the joint": 6
+  },
+  "gh_harnesses_listed": 200
+ },
+ "allocation": {
+  "positions": 1212,
+  "disagreements": [],
+  "two_nets": []
+ },
+ "site_alignment_test": {
+  "test": "FH12 site-alignment test, DS-285 (relabelled DS-287)",
+  "status": "DERIVED on UNSOURCED figures; cable path ASSUMED",
+  "links": 62,
+  "agree": 62,
+  "failures": []
+ },
+ "verifier_mutation_test": {
+  "test": "verify_variant pass-through mutations, DS-285",
+  "expected_pass_throughs": 26,
+  "declared_pass_throughs": 26,
+  "cases": 56,
+  "good": 56,
+  "failures": []
+ },
+ "erc": [
+  {
+   "board_id": "osc-jack-left",
+   "errors": 0,
+   "warnings": 104,
+   "baseline_warnings": 125,
+   "warning_types": {
+    "endpoint_off_grid": 18,
+    "pin_to_pin": 86
+   },
+   "baseline_warning_types": {
+    "endpoint_off_grid": 39,
+    "pin_to_pin": 86
+   },
+   "new_warnings_raw": 18,
+   "gone_warnings_raw": 39,
+   "new_after_interface_relabel": [],
+   "gone_after_interface_relabel": 21
+  },
+  {
+   "board_id": "osc-jack-right",
+   "errors": 0,
+   "warnings": 133,
+   "baseline_warnings": 156,
+   "warning_types": {
+    "endpoint_off_grid": 15,
+    "pin_to_pin": 118
+   },
+   "baseline_warning_types": {
+    "endpoint_off_grid": 38,
+    "pin_to_pin": 118
+   },
+   "new_warnings_raw": 21,
+   "gone_warnings_raw": 44,
+   "new_after_interface_relabel": [],
+   "gone_after_interface_relabel": 23
+  },
+  {
+   "board_id": "osc-control",
+   "errors": 0,
+   "warnings": 58,
+   "baseline_warnings": 137,
+   "warning_types": {
+    "endpoint_off_grid": 58
+   },
+   "baseline_warning_types": {
+    "endpoint_off_grid": 137
+   },
+   "new_warnings_raw": 48,
+   "gone_warnings_raw": 127,
+   "new_after_interface_relabel": [],
+   "gone_after_interface_relabel": 79
+  },
+  {
+   "board_id": "osc-core",
+   "errors": 0,
+   "warnings": 91,
+   "baseline_warnings": 223,
+   "warning_types": {
+    "endpoint_off_grid": 89,
+    "isolated_pin_label": 2
+   },
+   "baseline_warning_types": {
+    "endpoint_off_grid": 223
+   },
+   "new_warnings_raw": 64,
+   "gone_warnings_raw": 196,
+   "new_after_interface_relabel": [
+    {
+     "description": "Label connected to only one pin",
+     "items": [
+      "Global Label '/O4/OCT_SELECTED'"
+     ],
+     "type": "isolated_pin_label"
+    },
+    {
+     "description": "Label connected to only one pin",
+     "items": [
+      "Global Label '/O2/OCT_SELECTED'"
+     ],
+     "type": "isolated_pin_label"
+    }
+   ],
+   "gone_after_interface_relabel": 134
+  },
+  {
+   "board_id": "osc-stage-optical",
+   "errors": 0,
+   "warnings": 32,
+   "baseline_warnings": 32,
+   "warning_types": {
+    "endpoint_off_grid": 8,
+    "pin_to_pin": 24
+   },
+   "baseline_warning_types": {
+    "endpoint_off_grid": 8,
+    "pin_to_pin": 24
+   },
+   "new_warnings_raw": 6,
+   "gone_warnings_raw": 6,
+   "new_after_interface_relabel": [],
+   "gone_after_interface_relabel": 0
+  },
+  {
+   "board_id": "osc-octave-1",
+   "errors": 0,
+   "warnings": 2,
+   "baseline_warnings": 2,
+   "warning_types": {
+    "endpoint_off_grid": 1,
+    "isolated_pin_label": 1
+   },
+   "baseline_warning_types": {
+    "endpoint_off_grid": 2
+   },
+   "new_warnings_raw": 2,
+   "gone_warnings_raw": 2,
+   "new_after_interface_relabel": [
+    {
+     "description": "Label connected to only one pin",
+     "items": [
+      "Global Label 'AGND'"
+     ],
+     "type": "isolated_pin_label"
+    }
+   ],
+   "gone_after_interface_relabel": 1
+  },
+  {
+   "board_id": "osc-octave-3",
+   "errors": 0,
+   "warnings": 2,
+   "baseline_warnings": 2,
+   "warning_types": {
+    "endpoint_off_grid": 1,
+    "isolated_pin_label": 1
+   },
+   "baseline_warning_types": {
+    "endpoint_off_grid": 2
+   },
+   "new_warnings_raw": 2,
+   "gone_warnings_raw": 2,
+   "new_after_interface_relabel": [
+    {
+     "description": "Label connected to only one pin",
+     "items": [
+      "Global Label 'AGND'"
+     ],
+     "type": "isolated_pin_label"
+    }
+   ],
+   "gone_after_interface_relabel": 1
+  },
+  {
+   "board_id": "osc-octave-5",
+   "errors": 0,
+   "warnings": 2,
+   "baseline_warnings": 2,
+   "warning_types": {
+    "endpoint_off_grid": 1,
+    "isolated_pin_label": 1
+   },
+   "baseline_warning_types": {
+    "endpoint_off_grid": 2
+   },
+   "new_warnings_raw": 2,
+   "gone_warnings_raw": 2,
+   "new_after_interface_relabel": [
+    {
+     "description": "Label connected to only one pin",
+     "items": [
+      "Global Label 'AGND'"
+     ],
+     "type": "isolated_pin_label"
+    }
+   ],
+   "gone_after_interface_relabel": 1
+  }
+ ]
+}

@@ -1,0 +1,2397 @@
+{
+ "brief": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-front-replace-brief-20261130.md",
+ "revision": 3,
+ "status": "unvalidated draft study; stops before placer round 1",
+ "inputs": [
+  {
+   "path": "design/grid/placements.lock.json",
+   "sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
+  },
+  {
+   "path": "design/stack/geometry/links/link-gate.json",
+   "sha256": "793b7f1962a1c14855b11a36cba57f7544f20ac7c889b3d2e3135ab96be54c9d"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_k_replace/link-resite-run2e.json",
+   "sha256": "1bdd7248387c2bc2a4a424bb2ddad0e0b17fbe54b44e3b7b187a16d052269519"
+  },
+  {
+   "path": ".circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb",
+   "sha256": "c12c16161c26b7686b1bbc8baa32d5262c3a9cdd795ce68ebf8bf7b015e3f21f"
+  },
+  {
+   "path": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-front-replace-brief-20261130.md",
+   "sha256": "f74ea35c12732ad0ab974598d4348a918047c74004113058e423204ece60347e"
+  },
+  {
+   "path": "design/partition/partition.json",
+   "sha256": "09a5ae28137297458a9c36a306673b457abd4e80e4952f32914323513dc732d4"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_c3_latch_heights/evidence.json",
+   "sha256": "bb07885dc08e3693d7f3853a90bb9967b27fded93dc446fca63da15d8487e285"
+  },
+  {
+   "path": "design/reports/io-partition.json",
+   "sha256": "235277959121d8599cbe1b6c6ae65ed4cd3fd3813cf2a8db05d2951ce5b633ce"
+  },
+  {
+   "path": "boards/osc-jack-left/osc-jack-left.kicad_pcb",
+   "sha256": "35a4b3430dabbd93d83b00e200757c66e878f47f067142d12fdae2d9c5403a10"
+  },
+  {
+   "path": "boards/osc-jack-left/osc-jack-left.kicad_sch",
+   "sha256": "2f6607daf2167115f00d97a6fbe353d3290ec2c367f12dab754fdc81b51a4218"
+  },
+  {
+   "path": "boards/osc-jack-right/osc-jack-right.kicad_pcb",
+   "sha256": "c235cf4f6aa7c13bf1a12e839e0b3cd049b63f1453a6a06981a2a14e4f3cfad7"
+  },
+  {
+   "path": "boards/osc-jack-right/osc-jack-right.kicad_sch",
+   "sha256": "eb5d78b8783d9479d47596a4c5534df4f5c2a20ee388590e14b31a2134f83c73"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_k_replace/extract_k.py",
+   "sha256": "32a2d79021c2916a2247ca4713a885ccaaed5eeafc0a8e287848a4a9a9ca3d70"
+  },
+  {
+   "path": "scripts/stack/studies/front_evict/extract_rule_areas.py",
+   "sha256": "b53d79926e90ea49aac2a4cc2a55e116b1353b7763775eafc48bb640926d3bd8"
+  },
+  {
+   "path": "scripts/stack/studies/front_evict/fe_common.py",
+   "sha256": "47e447e4fd1454391e3dc00849452af648f292537b23b3f9aa0acfa99692678d"
+  },
+  {
+   "path": "scripts/stack/studies/front_evict/metrics_front.py",
+   "sha256": "14e43fdd78649cd580199114e3b94eccf0837776a96d6dc902d46f5d4e49df04"
+  },
+  {
+   "path": ".claude/skills/component-adi-adg5412fbruz/manifest.json",
+   "sha256": "0ccedc5d9c83785d3749feaa945413b0942d71fe08bb0a5ddebf3a2fcde61fae"
+  },
+  {
+   "path": ".claude/skills/component-adi-adg5412fbruz/facts.json",
+   "sha256": "35a75426a2b8d1ae7c56529b436af236be71dc35dec511c1332222f0eb14ae17"
+  },
+  {
+   "path": ".claude/skills/component-alfa-rpar-as3340d/manifest.json",
+   "sha256": "8d6a74f196deb71ed4ce6530ac573773466cc9086971b27650c329e299b6f85b"
+  },
+  {
+   "path": ".claude/skills/component-alfa-rpar-as3340d/facts.json",
+   "sha256": "654460d51a45c06fe514e75b28f521992c96d831f9c76c8c0cbc4eb1e767f74d"
+  },
+  {
+   "path": ".claude/skills/component-alps-alpine-srbv160803/manifest.json",
+   "sha256": "75e5b4b035540b940a88ca968fc35dbf22a524da6dda205fd4a387a48693ea52"
+  },
+  {
+   "path": ".claude/skills/component-alps-alpine-srbv160803/facts.json",
+   "sha256": "08a750da99ebc2d006da3589b69432165f29d123035eebea0245ec70d777fc2e"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b103/manifest.json",
+   "sha256": "4b63ccd8db02ade8b9ece6801e6816dd6a9e6789567d864263095bacaf366f0a"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b103/facts.json",
+   "sha256": "a1f22ca8fbb945fbe577b5eca0cfc841c22148418d5add86c87adcca675a0ee2"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b104/manifest.json",
+   "sha256": "aab6945d968b3c4eb587c1761cd5d8051d5e3efe36765f465c99415bb6130d45"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b104/facts.json",
+   "sha256": "71dc9b31a57a4a66db49aa1465b842616e763063ffb652e2f45b4ce5dd8f0e0d"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b504/manifest.json",
+   "sha256": "ee7547ca5ea4ddfc759250fe2f677cb81413f9ac75912128073b2b994063418e"
+  },
+  {
+   "path": ".claude/skills/component-bourns-ptv09a-4020f-b504/facts.json",
+   "sha256": "bb2f52ccbfefd38a219107a07ef21b897adf9f99c2882dd0ecbc7ae511340229"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-203e/manifest.json",
+   "sha256": "871f718e04026e48341baf501dfe57820f13800ccf6348a876f432dee615c57b"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-203e/facts.json",
+   "sha256": "fa476b906610419e2c68779c13d5bf0cb4c20d762ae50efcb8db6d27a278f835"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-503e/manifest.json",
+   "sha256": "3b4a051f967daf7d83e2376b2170f1f2c8df4cf22fe107a7ee314222d3a48226"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-503e/facts.json",
+   "sha256": "4055d756e448e93c63976782ac13a976e48636efb1fb46819d10d5816c45418b"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-504e/manifest.json",
+   "sha256": "a2b68984cf2cbbb0779ced16404fa6ae89fcfb82123432311454ef0a6a98b846"
+  },
+  {
+   "path": ".claude/skills/component-bourns-tc33x-2-504e/facts.json",
+   "sha256": "fdd49be4dc537b395500fb0eb2a64b0d6c44485fcdcbd184dd8acd5eae694a77"
+  },
+  {
+   "path": ".claude/skills/component-dailywell-2ms1t1b1m2qes-5/manifest.json",
+   "sha256": "151b5f56934f83040ddd3cab3c61537190c7ae6a428a3bc6551ed74dd0180e56"
+  },
+  {
+   "path": ".claude/skills/component-dailywell-2ms1t1b1m2qes-5/facts.json",
+   "sha256": "171dbba80cb943004ec16e55d5f4788f0e50cc6097216dd17031ba077674307f"
+  },
+  {
+   "path": ".claude/skills/component-dailywell-2ms3t1b1m2qes/manifest.json",
+   "sha256": "4611cae5fd59485bfd470792b1e78b2938efc220b5fd5be02732f162956be488"
+  },
+  {
+   "path": ".claude/skills/component-dailywell-2ms3t1b1m2qes/facts.json",
+   "sha256": "234ee9c8bb8266d86372e071b4287659fa5326a99ec853b985651e5ec61c7328"
+  },
+  {
+   "path": ".claude/skills/component-dealon-dw254p-2x8-l0/manifest.json",
+   "sha256": "673fb19a552a6cd117eb25e496c086754d3a01de18b66d8cbe7800b68fc14bbc"
+  },
+  {
+   "path": ".claude/skills/component-dealon-dw254p-2x8-l0/facts.json",
+   "sha256": "747feb6e514b633829e919dd4c39eff440f5fa0efac8558257db9cc87c374397"
+  },
+  {
+   "path": ".claude/skills/component-electric-druid-noise2/manifest.json",
+   "sha256": "f3b36fb0c8716299599eeeccc654b7d783d61f2fffec635880785df7f986659c"
+  },
+  {
+   "path": ".claude/skills/component-electric-druid-noise2/facts.json",
+   "sha256": "105f5fab4bc24afc04bcbfab1ea34f008f5e76a6a0bb22433836898ef0381c76"
+  },
+  {
+   "path": ".claude/skills/component-hirose-fh12-0-5sh/manifest.json",
+   "sha256": "bbb1bf1f66b9541d8ebd820107964bd6a43a0ebcecf384b577880d64b666c231"
+  },
+  {
+   "path": ".claude/skills/component-hirose-fh12-0-5sh/facts.json",
+   "sha256": "a847fdd4ee08bcb0ba4f908b27dc902d674bc45ac8e34a0ab2f6d53199f762aa"
+  },
+  {
+   "path": ".claude/skills/component-jst-gh/manifest.json",
+   "sha256": "154cdbf3eeadccf6353bec6bcb175426143b15a35f7e9fdd51fbe8975b7c7cf8"
+  },
+  {
+   "path": ".claude/skills/component-jst-gh/facts.json",
+   "sha256": "263d2362d430a327b8d7b088bef2f9d9c673e8dd729bbab8b262229081be2341"
+  },
+  {
+   "path": ".claude/skills/component-kemet-c0603c100j5gactu/manifest.json",
+   "sha256": "cc1775f4e3596d3f9feacd4fde410f63b10d0bec854b1718761d1d0afa5d4bee"
+  },
+  {
+   "path": ".claude/skills/component-kemet-c0603c100j5gactu/facts.json",
+   "sha256": "19acf1c85ab795675a507f8a4269e870629a91fd1b166a60f22ed61462d56c5e"
+  },
+  {
+   "path": ".claude/skills/component-kingbright-apg1005sec-e-t/manifest.json",
+   "sha256": "30becbe15c4a2b001c68e58189cce060f2c9c0a902e7fb85a37b4d5a8d5c1c4a"
+  },
+  {
+   "path": ".claude/skills/component-kingbright-apg1005sec-e-t/facts.json",
+   "sha256": "26364c895b3c5662dc059c5f22f66437b0ec518834e372edd6cb2b238b450f9e"
+  },
+  {
+   "path": ".claude/skills/component-kingbright-aphhs1005qwf-d/manifest.json",
+   "sha256": "a51deb5769c14f326ddf0f3d94e23ebff3d34f1215cfea6593d66cdf7e13b151"
+  },
+  {
+   "path": ".claude/skills/component-kingbright-aphhs1005qwf-d/facts.json",
+   "sha256": "02d9e23c47dd99cfdf1c680b0162f8e49fe590d70af464cf019d72f935c779b7"
+  },
+  {
+   "path": ".claude/skills/component-monitor-permit-candidates/manifest.json",
+   "sha256": "54d3975f122a32336ebd1c962422d64191207d470667f6092725799c267ab5ae"
+  },
+  {
+   "path": ".claude/skills/component-monitor-permit-candidates/facts.json",
+   "sha256": "af30bd0c71d2f5b1572657fe4b3e842e8f27f70e953c51796ca7c1eede16dca5"
+  },
+  {
+   "path": ".claude/skills/component-murata-grm1885c1h103ja01d/manifest.json",
+   "sha256": "932178a6b8a287288bfd12f7ede56c557aa3eff48f62e876fcab314521ebf67f"
+  },
+  {
+   "path": ".claude/skills/component-murata-grm1885c1h103ja01d/facts.json",
+   "sha256": "0da2c2b9ac8070f67c0add27d6ea0f3723dc57ae19faf2d9f02b02d0487adc5c"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-2n7002-215/manifest.json",
+   "sha256": "1cb5e364a1383c51c2535521014c19582f5b0d7b54bcecbef282e8077fcbeee8"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-2n7002-215/facts.json",
+   "sha256": "f28faffb4093166644c9514fb601971797466541c9c7253b6c8514ff207ba809"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bas16gw-qx/manifest.json",
+   "sha256": "d52182e3cb91bb8864680e0fdb1c92ebe4ad7706880a8f57b60d49eaf9a70dbb"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bas16gw-qx/facts.json",
+   "sha256": "cae2be4a0392e1ce4311fce90492df24afe39c13dfd017b1df844b56ea567727"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bat54s-215/manifest.json",
+   "sha256": "52d6680c49a2bc2c594e0d6bab37a18eee0d10c2092ce98d7e10617b001d6c4a"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bat54s-215/facts.json",
+   "sha256": "6f7cdedd179a22c633d3fa7594b0353b0f8001ca8f2e18891202a6fbcb6ce258"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bav199-215/manifest.json",
+   "sha256": "3fa3d84df2bad78cff3ec8564ced80919a25b16916bd63b9077651e0a6ee73e7"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bav199-215/facts.json",
+   "sha256": "97f0ebf63c9ba7f151b7827f6599eb11baccd8b2156601358ed90c866ff9750d"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bcm847bs-115/manifest.json",
+   "sha256": "3a74bfecc563a59fd890bdd22fc9d1021741e0b4fc4705ac68eba57ee27b4a18"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-bcm847bs-115/facts.json",
+   "sha256": "68473c134f8e37d3f5171f2acce97b1e16479ded0801551e2ccb53843465431c"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-mmbt3904-215/manifest.json",
+   "sha256": "079f8e3dc0482039938a1bc56680a8b1252b1ead1c45f626684af7ac1cd62a41"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-mmbt3904-215/facts.json",
+   "sha256": "d5e43dbdf5cb4367fa2ab1385b8e44d092590fbbd2ba764e3b71d1e16c8efbbd"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-mmbt3906-215/manifest.json",
+   "sha256": "91c0e8f49ea3ef8a6602f38b30dd096f6582eafeb8e49ce8264151258882121b"
+  },
+  {
+   "path": ".claude/skills/component-nexperia-mmbt3906-215/facts.json",
+   "sha256": "1df1d101a0031b8820c9d022c46124e96e47f9d26f662c030c4da1048f9fc880"
+  },
+  {
+   "path": ".claude/skills/component-omron-b3f-1020/manifest.json",
+   "sha256": "7bce41c014414d5d742f8dec933f4006d9c65e8d3638ac26c09c69dbffc9327c"
+  },
+  {
+   "path": ".claude/skills/component-omron-b3f-1020/facts.json",
+   "sha256": "d438e19feb920ceeb275dfdb89ab0bdc5830746f770e24867acfe9bb2226707e"
+  },
+  {
+   "path": ".claude/skills/component-passives-family/manifest.json",
+   "sha256": "2e585a61339efae18f5d6da3629a851f3e0c36ee8ed50e0f397df579f51dda36"
+  },
+  {
+   "path": ".claude/skills/component-passives-family/facts.json",
+   "sha256": "9357be5ca35fbbcbaa3453ba5680ce54fd1de32b1611f3cf0fc4e3c6d8d9042b"
+  },
+  {
+   "path": ".claude/skills/component-precision-feedback-passives/manifest.json",
+   "sha256": "da0c302601f47076187fa6fbf49fb616b3b04e810f13a262ce37d2e1c2a173a2"
+  },
+  {
+   "path": ".claude/skills/component-precision-feedback-passives/facts.json",
+   "sha256": "47441da79d25abea5edc8d19c05d38538f0be20c70937dfc549e4e73ed7581c8"
+  },
+  {
+   "path": ".claude/skills/component-qingpu-wqp518ma/manifest.json",
+   "sha256": "91bcd02b10e88a2e16ca45310eeb66ba8f2f72ad0f1460c95eb37bb8ce47ed14"
+  },
+  {
+   "path": ".claude/skills/component-qingpu-wqp518ma/facts.json",
+   "sha256": "81d574c8814f6ffa06a5a343884949125250ec355714e78a11dd63da11d9a258"
+  },
+  {
+   "path": ".claude/skills/component-samsung-cl10a105kb8nnnc/manifest.json",
+   "sha256": "dde784ec44abfc8695d7c209661af44402d016e66617f6f656b75b7c500a3f6f"
+  },
+  {
+   "path": ".claude/skills/component-samsung-cl10a105kb8nnnc/facts.json",
+   "sha256": "60907b112dc92b5f870ca1f4032c61b0a41793afcd0dbeddefa9cc0ebb5953c5"
+  },
+  {
+   "path": ".claude/skills/component-ti-cd74hc221m96/manifest.json",
+   "sha256": "adbc40b6e1e5b45e28405e98b6a5c1fad166de20615267b3bece33338f38f5d8"
+  },
+  {
+   "path": ".claude/skills/component-ti-cd74hc221m96/facts.json",
+   "sha256": "48d4d22efc470ea09b07768b845e0d947ead96225839d1e1344f20fa1689db84"
+  },
+  {
+   "path": ".claude/skills/component-ti-lf398m-nopb/manifest.json",
+   "sha256": "bc07b2872cc877568a454401c95029106bbe2c2a3edffdfa327024ebffcd9761"
+  },
+  {
+   "path": ".claude/skills/component-ti-lf398m-nopb/facts.json",
+   "sha256": "323a172c2fd8d13c907d4e5c94c11d1210a19743bb434e2687a4bd208c734fd8"
+  },
+  {
+   "path": ".claude/skills/component-ti-lm13700m-nopb/manifest.json",
+   "sha256": "5ffba7f745d2e2a3fa993c039ad819c03ff315eba8f1d2615af34325ba3be870"
+  },
+  {
+   "path": ".claude/skills/component-ti-lm13700m-nopb/facts.json",
+   "sha256": "b0cfa139ade3af622746599af20269c8af9c4a8c0b0673a1298c1e9750b9da89"
+  },
+  {
+   "path": ".claude/skills/component-ti-lm393bidr/manifest.json",
+   "sha256": "4b562987d1dc3cb35b9aa783179199591cec16805f45cddecc576d87f44779b4"
+  },
+  {
+   "path": ".claude/skills/component-ti-lm393bidr/facts.json",
+   "sha256": "423cf813be582053cc471bb8d78e67878e2d77dfb7a3af21aacbbfbcea433441"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4196idr/manifest.json",
+   "sha256": "6f0c42228eb614b8c6873a26fc9f242db58405c6e24fe661c73f4b3abd65bb80"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4196idr/facts.json",
+   "sha256": "7f297989aafdfec304c75583c41ecf33d2ad1e213add11d86ea7e5ab19a77ba5"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4197idr/manifest.json",
+   "sha256": "b4314a6f096e78240bf3e5e41518bcd4c9636a542620c9db87bda691a2ad9eba"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4197idr/facts.json",
+   "sha256": "68109955d3cb8a64b0b594e1606498004eba1e92cc29d0fe00325e1dbcde6898"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4197ipwr/manifest.json",
+   "sha256": "1305408e36d2a17d844a3b5e91ddf209e6fa156cfc8726184f580948f4e40879"
+  },
+  {
+   "path": ".claude/skills/component-ti-opa4197ipwr/facts.json",
+   "sha256": "9d845f8f6fea78f93dd4b4b95b22f9e5405b218d8186017d650a64329649daf2"
+  },
+  {
+   "path": ".claude/skills/component-ti-ref5050aidr/manifest.json",
+   "sha256": "5811f100018fec5dce9225836cecd59f6c9c3ed2bbd2ff0e7b013af5ccec3231"
+  },
+  {
+   "path": ".claude/skills/component-ti-ref5050aidr/facts.json",
+   "sha256": "e4177af46e9fb78f8df140ddcb063da8e092684e4a6325700a4e0116d0b07a71"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc00dr/manifest.json",
+   "sha256": "ebc5fb3fb0724ef225c7bd019ba6f84ef8ae32483ed4ea251950bfea9d2b4ee2"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc00dr/facts.json",
+   "sha256": "f6d0efa68b3a292885e83377332f38f0e3186454be7179ad0ae853176ee33416"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc14dr/manifest.json",
+   "sha256": "b55946a6c63c0cfdbccdf6d4dda0bc54397206314737dda6edcbd62e7a35cf53"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc14dr/facts.json",
+   "sha256": "3da792fb724c4c6d9028710e57a072e0932013d748259fe47b6d92cfcfa34077"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc74dr/manifest.json",
+   "sha256": "46b83d4af4cca88641303d9e8d5464782e31daf961e946fe30efa824595c3058"
+  },
+  {
+   "path": ".claude/skills/component-ti-sn74hc74dr/facts.json",
+   "sha256": "8c2eacaf583fb3a2a5895ec71fdde729131ee7c30fffd5ad9add63b20de9979a"
+  },
+  {
+   "path": ".claude/skills/component-ti-tlv75533pdbvr/manifest.json",
+   "sha256": "ee03977824914ba7f92bb5faee204b41bdd1690578ddf310782a4a25537a7e76"
+  },
+  {
+   "path": ".claude/skills/component-ti-tlv75533pdbvr/facts.json",
+   "sha256": "26df60ad3ccaae9689a695d3adb490b244e725b42513f1d922e352e4a6992c0e"
+  },
+  {
+   "path": ".claude/skills/component-ti-tmux6112pwr/manifest.json",
+   "sha256": "743ae46beb2e7f5f01f4343684e932cebcb41d8b572a950fcdb325b9322b145e"
+  },
+  {
+   "path": ".claude/skills/component-ti-tmux6112pwr/facts.json",
+   "sha256": "b6fc8453c5035a73a4f1861de44e354bb4f13bab0fcd9b9bd165dba2bb8964bf"
+  },
+  {
+   "path": ".claude/skills/component-ti-tmux7412frrpr/manifest.json",
+   "sha256": "3003d0c21b4991bd3941c217eacef71e67cc4afc888d57aa5d1c465a141d1f19"
+  },
+  {
+   "path": ".claude/skills/component-ti-tmux7412frrpr/facts.json",
+   "sha256": "1d0a31f6db18ff25c97c6b9d822fb30a0c96baee703cd11b2bc37a48ad161c10"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-0710kl/manifest.json",
+   "sha256": "cb23883524347b55115297977f2e64b91bf5862c5011ddca2c7f5ee36e049561"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-0710kl/facts.json",
+   "sha256": "6aebf6b0a7126b153bfa678424ed67d0f61605e2c347fe535d592dc70095d58d"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-0710ml/manifest.json",
+   "sha256": "a060ce8ac863d253e892b56893265bb036795aab53e4241d86584703ec78792a"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-0710ml/facts.json",
+   "sha256": "5c861be006bcff92240699a698ae4f6efe4674067c8e841557fea69ab7b81ffc"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-07150kl/manifest.json",
+   "sha256": "28189699d6bf39c9913071c3529a2b867c25828bcceba933cbca251158871340"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-07150kl/facts.json",
+   "sha256": "fae74691e4a766370db9845367096a417d665939ab9c3cab6faa62983817248e"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-071kl/manifest.json",
+   "sha256": "35232db08d9f96ae485f6052ad7b989140bbbe331107a8412ec41460362d8fac"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-071kl/facts.json",
+   "sha256": "f758192a38d76f8cdfea2264ef059323edaff9e74141cbc3d0c2f48d41c26b07"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-072k2l/manifest.json",
+   "sha256": "eacdd7d187aa87e1b007f31b681f428813e579ca718d679c2bb22ba0ae347881"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rc0603fr-072k2l/facts.json",
+   "sha256": "e9cf687370ca5a56a5a606afc38df965d8690fe84caf7c582995eb5782307760"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rt0603brd0710kl/manifest.json",
+   "sha256": "7f7799e8e6d27d594794c8495235c7fafaaa6a39c4af2bdeba58755a1cde9f29"
+  },
+  {
+   "path": ".claude/skills/component-yageo-rt0603brd0710kl/facts.json",
+   "sha256": "c254200d8921a22c324ef2efd1318fa2d121a29e32b69128e4a9438dbc64c255"
+  }
+ ],
+ "boards": {
+  "JL": {
+   "height_classes": {
+    "A": {
+     "parts": 55,
+     "front_today": 33
+    },
+    "B": {
+     "parts": 75,
+     "front_today": 24
+    },
+    "C": {
+     "parts": 317,
+     "front_today": 96
+    },
+    "C (unregistered)": {
+     "parts": 208,
+     "front_today": 80
+    },
+    "D": {
+     "parts": 242,
+     "front_today": 69
+    }
+   },
+   "identity_unbound": 94,
+   "adoption_gate_parts_on_the_front_today": [
+    "(unbound R0603)",
+    "BAV199,215",
+    "GRM188R71H104KA93D",
+    "LM393BIDR",
+    "OPA4197IPWR",
+    "RC1210FR-07499RL"
+   ],
+   "screen": {
+    "movable_smd_parts": 897,
+    "courtyard_mm2": 11564.4,
+    "need_mm2": 12142.6,
+    "balanced_lower_bound_fill": 0.5533,
+    "cases": {
+     "as_fixed": {
+      "usable_mm2": {
+       "rear": 14818.2,
+       "front": 7128.0
+      },
+      "usable_before_opening_mm2": {
+       "rear": 15037.6,
+       "front": 7484.9
+      },
+      "best_split_by_part": {
+       "need_rear_mm2": 8197.3,
+       "need_front_mm2": 3945.3,
+       "rear_fill": 0.5532,
+       "front_fill": 0.5535,
+       "parts_or_units_to_front": 292
+      },
+      "best_split_by_ic_block": {
+       "need_rear_mm2": 8197.3,
+       "need_front_mm2": 3945.3,
+       "rear_fill": 0.5532,
+       "front_fill": 0.5535,
+       "parts_or_units_to_front": 224
+      },
+      "unknown_heights_to_rear_by_part": {
+       "need_rear_mm2": 8198.0,
+       "need_front_mm2": 3944.6,
+       "rear_fill": 0.5532,
+       "front_fill": 0.5534,
+       "parts_or_units_to_front": 310
+      },
+      "unknown_heights_to_rear_by_ic_block": {
+       "need_rear_mm2": 8200.4,
+       "need_front_mm2": 3942.3,
+       "rear_fill": 0.5534,
+       "front_fill": 0.5531,
+       "parts_or_units_to_front": 220
+      },
+      "usable_without_rule_areas_mm2": {
+       "rear": 14827.1,
+       "front": 7128.0
+      }
+     },
+     "gh_headers_released": {
+      "usable_mm2": {
+       "rear": 16707.8,
+       "front": 7128.0
+      },
+      "usable_before_opening_mm2": {
+       "rear": 16911.6,
+       "front": 7484.9
+      },
+      "best_split_by_part": {
+       "need_rear_mm2": 8514.2,
+       "need_front_mm2": 3628.4,
+       "rear_fill": 0.5096,
+       "front_fill": 0.509,
+       "parts_or_units_to_front": 268
+      },
+      "best_split_by_ic_block": {
+       "need_rear_mm2": 8514.2,
+       "need_front_mm2": 3628.4,
+       "rear_fill": 0.5096,
+       "front_fill": 0.509,
+       "parts_or_units_to_front": 206
+      },
+      "unknown_heights_to_rear_by_part": {
+       "need_rear_mm2": 8510.2,
+       "need_front_mm2": 3632.4,
+       "rear_fill": 0.5094,
+       "front_fill": 0.5096,
+       "parts_or_units_to_front": 281
+      },
+      "unknown_heights_to_rear_by_ic_block": {
+       "need_rear_mm2": 8510.6,
+       "need_front_mm2": 3632.0,
+       "rear_fill": 0.5094,
+       "front_fill": 0.5095,
+       "parts_or_units_to_front": 196
+      }
+     },
+     "future_output_protection_released": {
+      "usable_mm2": {
+       "rear": 15254.8,
+       "front": 7128.0
+      },
+      "usable_before_opening_mm2": {
+       "rear": 15477.8,
+       "front": 7484.9
+      },
+      "best_split_by_part": {
+       "need_rear_mm2": 8279.5,
+       "need_front_mm2": 3863.2,
+       "rear_fill": 0.5427,
+       "front_fill": 0.542,
+       "parts_or_units_to_front": 285
+      },
+      "best_split_by_ic_block": {
+       "need_rear_mm2": 8277.3,
+       "need_front_mm2": 3865.3,
+       "rear_fill": 0.5426,
+       "front_fill": 0.5423,
+       "parts_or_units_to_front": 221
+      },
+      "unknown_heights_to_rear_by_part": {
+       "need_rear_mm2": 8276.2,
+       "need_front_mm2": 3866.4,
+       "rear_fill": 0.5425,
+       "front_fill": 0.5424,
+       "parts_or_units_to_front": 302
+      },
+      "unknown_heights_to_rear_by_ic_block": {
+       "need_rear_mm2": 8276.7,
+       "need_front_mm2": 3865.9,
+       "rear_fill": 0.5426,
+       "front_fill": 0.5424,
+       "parts_or_units_to_front": 214
+      }
+     }
+    },
+    "verdict": "PASS: both faces at or below 0.90 for the best split (a lower bound: bypass parts follow their IC)",
+    "stop": false,
+    "passes_only_with_release": false
+   },
+   "area_plan": {
+    "face_today": {
+     "rear": {
+      "need_mm2": 8629.0,
+      "usable_mm2": 14818.2,
+      "fill": 0.5823
+     },
+     "front": {
+      "need_mm2": 3513.6,
+      "usable_mm2": 7128.0,
+      "fill": 0.4929
+     }
+    },
+    "unplanned": [],
+    "rectangles": [
+     {
+      "function": "M5B",
+      "face": "rear",
+      "parts": 68,
+      "need_mm2": 975.19,
+      "start_xy": [
+       142.169,
+       50.9
+      ],
+      "rect": [
+       130.25,
+       41.25,
+       163.75,
+       74.75
+      ],
+      "centre_offset_from_start_mm": 8.588,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "M5A",
+      "face": "rear",
+      "parts": 56,
+      "need_mm2": 825.85,
+      "start_xy": [
+       144.122,
+       84.11
+      ],
+      "rect": [
+       118.25,
+       83.25,
+       171.75,
+       101.25
+      ],
+      "centre_offset_from_start_mm": 8.187,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "F3",
+      "face": "rear",
+      "parts": 41,
+      "need_mm2": 604.63,
+      "start_xy": [
+       137.034,
+       75.505
+      ],
+      "rect": [
+       70.25,
+       57.25,
+       107.75,
+       76.0
+      ],
+      "centre_offset_from_start_mm": 48.848,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "F2",
+      "face": "rear",
+      "parts": 40,
+      "need_mm2": 566.18,
+      "start_xy": [
+       122.54,
+       72.27
+      ],
+      "rect": [
+       75.25,
+       83.25,
+       106.75,
+       104.0
+      ],
+      "centre_offset_from_start_mm": 38.089,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "O1",
+      "face": "rear",
+      "parts": 37,
+      "need_mm2": 540.66,
+      "start_xy": [
+       18.879,
+       72.05
+      ],
+      "rect": [
+       5.25,
+       57.25,
+       36.0,
+       77.5
+      ],
+      "centre_offset_from_start_mm": 4.99,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "O3",
+      "face": "rear",
+      "parts": 33,
+      "need_mm2": 539.14,
+      "start_xy": [
+       59.479,
+       79.632
+      ],
+      "rect": [
+       37.25,
+       82.25,
+       72.5,
+       100.0
+      ],
+      "centre_offset_from_start_mm": 12.381,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "O2",
+      "face": "rear",
+      "parts": 37,
+      "need_mm2": 520.42,
+      "start_xy": [
+       42.945,
+       71.049
+      ],
+      "rect": [
+       38.25,
+       53.25,
+       62.75,
+       77.75
+      ],
+      "centre_offset_from_start_mm": 9.374,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "H1",
+      "face": "rear",
+      "parts": 31,
+      "need_mm2": 510.47,
+      "start_xy": [
+       95.537,
+       135.524
+      ],
+      "rect": [
+       73.25,
+       132.25,
+       115.25,
+       146.25
+      ],
+      "centre_offset_from_start_mm": 3.942,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "W2",
+      "face": "rear",
+      "parts": 32,
+      "need_mm2": 455.91,
+      "start_xy": [
+       130.595,
+       112.998
+      ],
+      "rect": [
+       17.25,
+       125.25,
+       29.75,
+       161.75
+      ],
+      "centre_offset_from_start_mm": 111.354,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "O5",
+      "face": "rear",
+      "parts": 30,
+      "need_mm2": 442.68,
+      "start_xy": [
+       89.273,
+       85.337
+      ],
+      "rect": [
+       19.25,
+       102.25,
+       51.25,
+       118.25
+      ],
+      "centre_offset_from_start_mm": 59.491,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "M5A",
+      "face": "front",
+      "parts": 37,
+      "need_mm2": 434.16,
+      "start_xy": [
+       147.523,
+       57.782
+      ],
+      "rect": [
+       138.25,
+       34.25,
+       161.75,
+       80.5
+      ],
+      "centre_offset_from_start_mm": 2.51,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "F1",
+      "face": "rear",
+      "parts": 29,
+      "need_mm2": 430.25,
+      "start_xy": [
+       102.946,
+       65.276
+      ],
+      "rect": [
+       52.25,
+       21.25,
+       91.0,
+       34.25
+      ],
+      "centre_offset_from_start_mm": 48.88,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "H2",
+      "face": "rear",
+      "parts": 29,
+      "need_mm2": 429.66,
+      "start_xy": [
+       114.892,
+       143.843
+      ],
+      "rect": [
+       117.25,
+       126.25,
+       144.5,
+       144.5
+      ],
+      "centre_offset_from_start_mm": 18.088,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "B1",
+      "face": "rear",
+      "parts": 28,
+      "need_mm2": 406.6,
+      "start_xy": [
+       28.073,
+       141.16
+      ],
+      "rect": [
+       4.25,
+       84.25,
+       35.0,
+       99.5
+      ],
+      "centre_offset_from_start_mm": 50.004,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "B2",
+      "face": "rear",
+      "parts": 26,
+      "need_mm2": 384.5,
+      "start_xy": [
+       61.635,
+       138.055
+      ],
+      "rect": [
+       10.25,
+       23.25,
+       46.75,
+       35.5
+      ],
+      "centre_offset_from_start_mm": 113.619,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "O4",
+      "face": "rear",
+      "parts": 31,
+      "need_mm2": 364.54,
+      "start_xy": [
+       68.49,
+       71.158
+      ],
+      "rect": [
+       128.25,
+       21.25,
+       163.75,
+       33.25
+      ],
+      "centre_offset_from_start_mm": 89.083,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "X1",
+      "face": "rear",
+      "parts": 25,
+      "need_mm2": 338.31,
+      "start_xy": [
+       150.968,
+       137.733
+      ],
+      "rect": [
+       125.25,
+       103.25,
+       149.5,
+       119.5
+      ],
+      "centre_offset_from_start_mm": 29.657,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "F3",
+      "face": "front",
+      "parts": 28,
+      "need_mm2": 327.66,
+      "start_xy": [
+       141.647,
+       74.657
+      ],
+      "rect": [
+       106.25,
+       57.25,
+       129.75,
+       92.25
+      ],
+      "centre_offset_from_start_mm": 23.647,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "X2",
+      "face": "rear",
+      "parts": 22,
+      "need_mm2": 294.01,
+      "start_xy": [
+       132.99,
+       114.397
+      ],
+      "rect": [
+       50.25,
+       40.25,
+       82.25,
+       51.0
+      ],
+      "centre_offset_from_start_mm": 95.832,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "M5B",
+      "face": "front",
+      "parts": 25,
+      "need_mm2": 284.83,
+      "start_xy": [
+       150.505,
+       93.175
+      ],
+      "rect": [
+       139.25,
+       83.25,
+       161.25,
+       115.75
+      ],
+      "centre_offset_from_start_mm": 6.33,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "F2",
+      "face": "front",
+      "parts": 26,
+      "need_mm2": 278.06,
+      "start_xy": [
+       124.713,
+       65.02
+      ],
+      "rect": [
+       106.25,
+       23.25,
+       128.0,
+       55.25
+      ],
+      "centre_offset_from_start_mm": 26.864,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "O5",
+      "face": "front",
+      "parts": 20,
+      "need_mm2": 244.5,
+      "start_xy": [
+       86.381,
+       69.458
+      ],
+      "rect": [
+       72.25,
+       57.25,
+       97.0,
+       82.0
+      ],
+      "centre_offset_from_start_mm": 1.764,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "X2",
+      "face": "front",
+      "parts": 19,
+      "need_mm2": 230.49,
+      "start_xy": [
+       150.488,
+       135.395
+      ],
+      "rect": [
+       138.25,
+       123.25,
+       162.5,
+       147.25
+      ],
+      "centre_offset_from_start_mm": 0.184,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "O4",
+      "face": "front",
+      "parts": 16,
+      "need_mm2": 208.2,
+      "start_xy": [
+       73.585,
+       78.017
+      ],
+      "rect": [
+       54.25,
+       58.25,
+       67.5,
+       97.75
+      ],
+      "centre_offset_from_start_mm": 12.71,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "H2",
+      "face": "front",
+      "parts": 16,
+      "need_mm2": 197.56,
+      "start_xy": [
+       107.918,
+       149.053
+      ],
+      "rect": [
+       105.25,
+       135.25,
+       127.5,
+       157.5
+      ],
+      "centre_offset_from_start_mm": 8.871,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "X1",
+      "face": "front",
+      "parts": 16,
+      "need_mm2": 186.18,
+      "start_xy": [
+       150.38,
+       135.02
+      ],
+      "rect": [
+       122.25,
+       95.25,
+       134.75,
+       132.5
+      ],
+      "centre_offset_from_start_mm": 30.428,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "F1",
+      "face": "front",
+      "parts": 17,
+      "need_mm2": 180.6,
+      "start_xy": [
+       107.68,
+       72.645
+      ],
+      "rect": [
+       88.25,
+       84.25,
+       99.25,
+       117.25
+      ],
+      "centre_offset_from_start_mm": 31.368,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "O3",
+      "face": "front",
+      "parts": 17,
+      "need_mm2": 174.44,
+      "start_xy": [
+       56.427,
+       68.237
+      ],
+      "rect": [
+       37.25,
+       52.25,
+       48.0,
+       84.75
+      ],
+      "centre_offset_from_start_mm": 13.805,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "O1",
+      "face": "front",
+      "parts": 13,
+      "need_mm2": 172.92,
+      "start_xy": [
+       22.58,
+       84.315
+      ],
+      "rect": [
+       17.25,
+       68.25,
+       28.0,
+       100.5
+      ],
+      "centre_offset_from_start_mm": 0.075,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "O2",
+      "face": "front",
+      "parts": 13,
+      "need_mm2": 166.76,
+      "start_xy": [
+       34.047,
+       73.613
+      ],
+      "rect": [
+       20.25,
+       34.25,
+       30.75,
+       66.25
+      ],
+      "centre_offset_from_start_mm": 24.877,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "W2",
+      "face": "front",
+      "parts": 15,
+      "need_mm2": 160.28,
+      "start_xy": [
+       158.98,
+       118.47
+      ],
+      "rect": [
+       105.25,
+       102.25,
+       115.75,
+       133.0
+      ],
+      "centre_offset_from_start_mm": 48.487,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "H1",
+      "face": "front",
+      "parts": 14,
+      "need_mm2": 143.14,
+      "start_xy": [
+       107.78,
+       135.67
+      ],
+      "rect": [
+       71.25,
+       122.25,
+       80.5,
+       149.5
+      ],
+      "centre_offset_from_start_mm": 31.906,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "B2",
+      "face": "front",
+      "parts": 6,
+      "need_mm2": 72.97,
+      "start_xy": [
+       59.408,
+       144.913
+      ],
+      "rect": [
+       54.25,
+       142.25,
+       59.25,
+       157.0
+      ],
+      "centre_offset_from_start_mm": 5.41,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "B1",
+      "face": "front",
+      "parts": 4,
+      "need_mm2": 50.87,
+      "start_xy": [
+       26.64,
+       145.984
+      ],
+      "rect": [
+       20.25,
+       143.25,
+       25.5,
+       153.0
+      ],
+      "centre_offset_from_start_mm": 4.331,
+      "channel_mm": 2.0
+     }
+    ]
+   },
+   "baseline": {
+    "M1": {
+     "pairs": 208,
+     "met": 208,
+     "missed": []
+    },
+    "M2": {
+     "pads": 131,
+     "met": 1,
+     "fraction": 0.0076
+    },
+    "M3": {
+     "counted_movable": 55,
+     "met_movable": 13,
+     "fraction_movable": 0.2364,
+     "counted_fixed": 0,
+     "met_fixed": 0,
+     "fraction_all": 0.2364,
+     "goal": 0.5,
+     "threshold_mm": 10.0,
+     "jacks": 100,
+     "jack_signal_nets": 100,
+     "excluded_jack_nets": [
+      "AGND",
+      "unconnected-(J1001-Tip-normal-PadTN)",
+      "unconnected-(J1002-Tip-normal-PadTN)",
+      "unconnected-(J1003-Tip-normal-PadTN)",
+      "unconnected-(J1004-Tip-normal-PadTN)",
+      "unconnected-(J1005-Tip-normal-PadTN)",
+      "unconnected-(J1006-Tip-normal-PadTN)",
+      "unconnected-(J1007-Tip-normal-PadTN)",
+      "unconnected-(J1008-Tip-normal-PadTN)",
+      "unconnected-(J1009-Tip-normal-PadTN)",
+      "unconnected-(J101-Tip-normal-PadTN)",
+      "unconnected-(J1010-Tip-normal-PadTN)",
+      "unconnected-(J102-Tip-normal-PadTN)",
+      "unconnected-(J103-Tip-normal-PadTN)",
+      "unconnected-(J104-Tip-normal-PadTN)",
+      "unconnected-(J105-Tip-normal-PadTN)",
+      "unconnected-(J106-Tip-normal-PadTN)",
+      "unconnected-(J107-Tip-normal-PadTN)",
+      "unconnected-(J108-Tip-normal-PadTN)",
+      "unconnected-(J109-Tip-normal-PadTN)",
+      "unconnected-(J110-Tip-normal-PadTN)",
+      "unconnected-(J201-Tip-normal-PadTN)",
+      "unconnected-(J202-Tip-normal-PadTN)",
+      "unconnected-(J203-Tip-normal-PadTN)",
+      "unconnected-(J204-Tip-normal-PadTN)",
+      "unconnected-(J205-Tip-normal-PadTN)",
+      "unconnected-(J206-Tip-normal-PadTN)",
+      "unconnected-(J207-Tip-normal-PadTN)",
+      "unconnected-(J208-Tip-normal-PadTN)",
+      "unconnected-(J209-Tip-normal-PadTN)",
+      "unconnected-(J210-Tip-normal-PadTN)",
+      "unconnected-(J301-Tip-normal-PadTN)",
+      "unconnected-(J302-Tip-normal-PadTN)",
+      "unconnected-(J303-Tip-normal-PadTN)",
+      "unconnected-(J304-Tip-normal-PadTN)",
+      "unconnected-(J305-Tip-normal-PadTN)",
+      "unconnected-(J306-Tip-normal-PadTN)",
+      "unconnected-(J307-Tip-normal-PadTN)",
+      "unconnected-(J308-Tip-normal-PadTN)",
+      "unconnected-(J309-Tip-normal-PadTN)",
+      "unconnected-(J310-Tip-normal-PadTN)",
+      "unconnected-(J401-Tip-normal-PadTN)",
+      "unconnected-(J402-Tip-normal-PadTN)",
+      "unconnected-(J403-Tip-normal-PadTN)",
+      "unconnected-(J404-Tip-normal-PadTN)",
+      "unconnected-(J405-Tip-normal-PadTN)",
+      "unconnected-(J406-Tip-normal-PadTN)",
+      "unconnected-(J407-Tip-normal-PadTN)",
+      "unconnected-(J408-Tip-normal-PadTN)",
+      "unconnected-(J409-Tip-normal-PadTN)",
+      "unconnected-(J410-Tip-normal-PadTN)",
+      "unconnected-(J501-Tip-normal-PadTN)",
+      "unconnected-(J502-Tip-normal-PadTN)",
+      "unconnected-(J503-Tip-normal-PadTN)",
+      "unconnected-(J504-Tip-normal-PadTN)",
+      "unconnected-(J505-Tip-normal-PadTN)",
+      "unconnected-(J506-Tip-normal-PadTN)",
+      "unconnected-(J507-Tip-normal-PadTN)",
+      "unconnected-(J508-Tip-normal-PadTN)",
+      "unconnected-(J509-Tip-normal-PadTN)",
+      "unconnected-(J510-Tip-normal-PadTN)",
+      "unconnected-(J601-Tip-normal-PadTN)",
+      "unconnected-(J602-Tip-normal-PadTN)",
+      "unconnected-(J603-Tip-normal-PadTN)",
+      "unconnected-(J604-Tip-normal-PadTN)",
+      "unconnected-(J605-Tip-normal-PadTN)",
+      "unconnected-(J606-Tip-normal-PadTN)",
+      "unconnected-(J607-Tip-normal-PadTN)",
+      "unconnected-(J608-Tip-normal-PadTN)",
+      "unconnected-(J609-Tip-normal-PadTN)",
+      "unconnected-(J610-Tip-normal-PadTN)",
+      "unconnected-(J701-Tip-normal-PadTN)",
+      "unconnected-(J702-Tip-normal-PadTN)",
+      "unconnected-(J703-Tip-normal-PadTN)",
+      "unconnected-(J704-Tip-normal-PadTN)",
+      "unconnected-(J705-Tip-normal-PadTN)",
+      "unconnected-(J706-Tip-normal-PadTN)",
+      "unconnected-(J707-Tip-normal-PadTN)",
+      "unconnected-(J708-Tip-normal-PadTN)",
+      "unconnected-(J709-Tip-normal-PadTN)",
+      "unconnected-(J710-Tip-normal-PadTN)",
+      "unconnected-(J801-Tip-normal-PadTN)",
+      "unconnected-(J802-Tip-normal-PadTN)",
+      "unconnected-(J803-Tip-normal-PadTN)",
+      "unconnected-(J804-Tip-normal-PadTN)",
+      "unconnected-(J805-Tip-normal-PadTN)",
+      "unconnected-(J806-Tip-normal-PadTN)",
+      "unconnected-(J807-Tip-normal-PadTN)",
+      "unconnected-(J808-Tip-normal-PadTN)",
+      "unconnected-(J809-Tip-normal-PadTN)",
+      "unconnected-(J810-Tip-normal-PadTN)",
+      "unconnected-(J901-Tip-normal-PadTN)",
+      "unconnected-(J902-Tip-normal-PadTN)",
+      "unconnected-(J903-Tip-normal-PadTN)",
+      "unconnected-(J904-Tip-normal-PadTN)",
+      "unconnected-(J905-Tip-normal-PadTN)",
+      "unconnected-(J906-Tip-normal-PadTN)",
+      "unconnected-(J907-Tip-normal-PadTN)",
+      "unconnected-(J908-Tip-normal-PadTN)",
+      "unconnected-(J909-Tip-normal-PadTN)",
+      "unconnected-(J910-Tip-normal-PadTN)"
+     ],
+     "excluded_net_rule": {
+      "ground": [
+       "AGND",
+       "GND",
+       "DGND"
+      ],
+      "supply": [
+       "+12V",
+       "-12V",
+       "+5V",
+       "+3V3",
+       "+3.3V",
+       "+5VA",
+       "+10V"
+      ],
+      "also": "nets named unconnected-..."
+     }
+    },
+    "ratsnest": {
+     "signals_mm": 24762.9,
+     "rails_and_ground_mm": 6261.9
+    }
+   }
+  },
+  "JR": {
+   "height_classes": {
+    "A": {
+     "parts": 43,
+     "front_today": 24
+    },
+    "B": {
+     "parts": 55,
+     "front_today": 24
+    },
+    "C": {
+     "parts": 333,
+     "front_today": 115
+    },
+    "C (unregistered)": {
+     "parts": 194,
+     "front_today": 72
+    },
+    "D": {
+     "parts": 223,
+     "front_today": 88
+    }
+   },
+   "identity_unbound": 95,
+   "adoption_gate_parts_on_the_front_today": [
+    "(unbound R0603)",
+    "GRM188R71H104KA93D",
+    "LM393BIDR",
+    "OPA4197IPWR",
+    "RC1210FR-07499RL"
+   ],
+   "screen": {
+    "movable_smd_parts": 848,
+    "courtyard_mm2": 10866.0,
+    "need_mm2": 11409.3,
+    "balanced_lower_bound_fill": 0.7208,
+    "cases": {
+     "as_fixed": {
+      "usable_mm2": {
+       "rear": 10481.8,
+       "front": 5346.6
+      },
+      "usable_before_opening_mm2": {
+       "rear": 10759.2,
+       "front": 5513.9
+      },
+      "best_split_by_part": {
+       "need_rear_mm2": 7554.3,
+       "need_front_mm2": 3855.0,
+       "rear_fill": 0.7207,
+       "front_fill": 0.721,
+       "parts_or_units_to_front": 287
+      },
+      "best_split_by_ic_block": {
+       "need_rear_mm2": 7554.3,
+       "need_front_mm2": 3855.0,
+       "rear_fill": 0.7207,
+       "front_fill": 0.721,
+       "parts_or_units_to_front": 221
+      },
+      "unknown_heights_to_rear_by_part": {
+       "need_rear_mm2": 7558.9,
+       "need_front_mm2": 3850.4,
+       "rear_fill": 0.7211,
+       "front_fill": 0.7202,
+       "parts_or_units_to_front": 312
+      },
+      "unknown_heights_to_rear_by_ic_block": {
+       "need_rear_mm2": 7556.8,
+       "need_front_mm2": 3852.4,
+       "rear_fill": 0.7209,
+       "front_fill": 0.7205,
+       "parts_or_units_to_front": 236
+      },
+      "usable_without_rule_areas_mm2": {
+       "rear": 10490.4,
+       "front": 5346.6
+      }
+     },
+     "gh_headers_released": {
+      "usable_mm2": {
+       "rear": 12196.9,
+       "front": 5346.6
+      },
+      "usable_before_opening_mm2": {
+       "rear": 12439.8,
+       "front": 5513.9
+      },
+      "best_split_by_part": {
+       "need_rear_mm2": 7930.4,
+       "need_front_mm2": 3478.8,
+       "rear_fill": 0.6502,
+       "front_fill": 0.6507,
+       "parts_or_units_to_front": 259
+      },
+      "best_split_by_ic_block": {
+       "need_rear_mm2": 7936.5,
+       "need_front_mm2": 3472.8,
+       "rear_fill": 0.6507,
+       "front_fill": 0.6495,
+       "parts_or_units_to_front": 199
+      },
+      "unknown_heights_to_rear_by_part": {
+       "need_rear_mm2": 7935.6,
+       "need_front_mm2": 3473.7,
+       "rear_fill": 0.6506,
+       "front_fill": 0.6497,
+       "parts_or_units_to_front": 277
+      },
+      "unknown_heights_to_rear_by_ic_block": {
+       "need_rear_mm2": 7933.3,
+       "need_front_mm2": 3476.0,
+       "rear_fill": 0.6504,
+       "front_fill": 0.6501,
+       "parts_or_units_to_front": 204
+      }
+     },
+     "future_output_protection_released": {
+      "usable_mm2": {
+       "rear": 11216.1,
+       "front": 5346.6
+      },
+      "usable_before_opening_mm2": {
+       "rear": 11524.4,
+       "front": 5513.9
+      },
+      "best_split_by_part": {
+       "need_rear_mm2": 7727.6,
+       "need_front_mm2": 3681.6,
+       "rear_fill": 0.689,
+       "front_fill": 0.6886,
+       "parts_or_units_to_front": 274
+      },
+      "best_split_by_ic_block": {
+       "need_rear_mm2": 7729.6,
+       "need_front_mm2": 3679.6,
+       "rear_fill": 0.6892,
+       "front_fill": 0.6882,
+       "parts_or_units_to_front": 211
+      },
+      "unknown_heights_to_rear_by_part": {
+       "need_rear_mm2": 7728.0,
+       "need_front_mm2": 3681.2,
+       "rear_fill": 0.689,
+       "front_fill": 0.6885,
+       "parts_or_units_to_front": 296
+      },
+      "unknown_heights_to_rear_by_ic_block": {
+       "need_rear_mm2": 7725.6,
+       "need_front_mm2": 3683.7,
+       "rear_fill": 0.6888,
+       "front_fill": 0.689,
+       "parts_or_units_to_front": 222
+      }
+     }
+    },
+    "verdict": "PASS: both faces at or below 0.90 for the best split (a lower bound: bypass parts follow their IC)",
+    "stop": false,
+    "passes_only_with_release": false
+   },
+   "area_plan": {
+    "face_today": {
+     "rear": {
+      "need_mm2": 7602.1,
+      "usable_mm2": 10481.8,
+      "fill": 0.7253
+     },
+     "front": {
+      "need_mm2": 3807.1,
+      "usable_mm2": 5346.6,
+      "fill": 0.7121
+     }
+    },
+    "unplanned": [],
+    "rectangles": [
+     {
+      "function": "M4B",
+      "face": "rear",
+      "parts": 61,
+      "need_mm2": 845.95,
+      "start_xy": [
+       207.981,
+       68.039
+      ],
+      "rect": [
+       184.75,
+       49.25,
+       239.0,
+       67.25
+      ],
+      "centre_offset_from_start_mm": 10.535,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "E1",
+      "face": "rear",
+      "parts": 43,
+      "need_mm2": 645.79,
+      "start_xy": [
+       222.229,
+       64.312
+      ],
+      "rect": [
+       201.75,
+       83.25,
+       249.0,
+       99.0
+      ],
+      "centre_offset_from_start_mm": 26.997,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "E5",
+      "face": "rear",
+      "parts": 39,
+      "need_mm2": 599.43,
+      "start_xy": [
+       289.899,
+       63.02
+      ],
+      "rect": [
+       273.75,
+       52.25,
+       306.0,
+       73.75
+      ],
+      "centre_offset_from_start_mm": 0.031,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "E2",
+      "face": "rear",
+      "parts": 38,
+      "need_mm2": 598.7,
+      "start_xy": [
+       242.159,
+       68.52
+      ],
+      "rect": [
+       241.75,
+       42.25,
+       268.0,
+       68.5
+      ],
+      "centre_offset_from_start_mm": 18.289,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "E6",
+      "face": "rear",
+      "parts": 36,
+      "need_mm2": 579.42,
+      "start_xy": [
+       294.704,
+       64.817
+      ],
+      "rect": [
+       268.75,
+       83.25,
+       313.5,
+       98.25
+      ],
+      "centre_offset_from_start_mm": 26.179,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "E4",
+      "face": "rear",
+      "parts": 38,
+      "need_mm2": 554.35,
+      "start_xy": [
+       276.159,
+       68.52
+      ],
+      "rect": [
+       254.75,
+       100.25,
+       298.5,
+       115.0
+      ],
+      "centre_offset_from_start_mm": 39.108,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "M4A",
+      "face": "rear",
+      "parts": 40,
+      "need_mm2": 551.72,
+      "start_xy": [
+       191.242,
+       64.461
+      ],
+      "rect": [
+       181.75,
+       101.25,
+       225.5,
+       116.0
+      ],
+      "centre_offset_from_start_mm": 45.867,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "A06",
+      "face": "rear",
+      "parts": 33,
+      "need_mm2": 476.73,
+      "start_xy": [
+       306.095,
+       113.289
+      ],
+      "rect": [
+       206.75,
+       125.25,
+       240.0,
+       141.75
+      ],
+      "centre_offset_from_start_mm": 85.153,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "A02",
+      "face": "rear",
+      "parts": 34,
+      "need_mm2": 463.94,
+      "start_xy": [
+       245.588,
+       127.764
+      ],
+      "rect": [
+       232.75,
+       21.25,
+       273.0,
+       34.75
+      ],
+      "centre_offset_from_start_mm": 100.03,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "W1",
+      "face": "rear",
+      "parts": 31,
+      "need_mm2": 460.86,
+      "start_xy": [
+       200.82,
+       120.898
+      ],
+      "rect": [
+       284.75,
+       117.25,
+       311.25,
+       143.5
+      ],
+      "centre_offset_from_start_mm": 97.641,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "A03",
+      "face": "rear",
+      "parts": 30,
+      "need_mm2": 409.56,
+      "start_xy": [
+       263.185,
+       122.651
+      ],
+      "rect": [
+       180.75,
+       22.25,
+       230.5,
+       47.0
+      ],
+      "centre_offset_from_start_mm": 105.175,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "M4B",
+      "face": "front",
+      "parts": 32,
+      "need_mm2": 387.67,
+      "start_xy": [
+       218.148,
+       66.423
+      ],
+      "rect": [
+       205.75,
+       47.25,
+       231.25,
+       85.5
+      ],
+      "centre_offset_from_start_mm": 0.355,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "M4A",
+      "face": "front",
+      "parts": 30,
+      "need_mm2": 360.46,
+      "start_xy": [
+       196.102,
+       56.834
+      ],
+      "rect": [
+       190.75,
+       88.25,
+       212.0,
+       130.75
+      ],
+      "centre_offset_from_start_mm": 52.929,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "A01",
+      "face": "rear",
+      "parts": 25,
+      "need_mm2": 357.35,
+      "start_xy": [
+       220.877,
+       135.292
+      ],
+      "rect": [
+       227.75,
+       102.25,
+       252.75,
+       118.75
+      ],
+      "centre_offset_from_start_mm": 31.464,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "A05",
+      "face": "rear",
+      "parts": 26,
+      "need_mm2": 348.39,
+      "start_xy": [
+       284.273,
+       117.973
+      ],
+      "rect": [
+       275.75,
+       25.25,
+       312.0,
+       49.5
+      ],
+      "centre_offset_from_start_mm": 81.168,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "A04",
+      "face": "rear",
+      "parts": 25,
+      "need_mm2": 345.09,
+      "start_xy": [
+       281.94,
+       124.775
+      ],
+      "rect": [
+       255.75,
+       117.25,
+       278.75,
+       162.5
+      ],
+      "centre_offset_from_start_mm": 21.067,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "A04",
+      "face": "front",
+      "parts": 27,
+      "need_mm2": 328.27,
+      "start_xy": [
+       277.72,
+       125.973
+      ],
+      "rect": [
+       258.75,
+       108.25,
+       282.25,
+       143.25
+      ],
+      "centre_offset_from_start_mm": 7.223,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "A05",
+      "face": "front",
+      "parts": 26,
+      "need_mm2": 324.96,
+      "start_xy": [
+       294.72,
+       125.973
+      ],
+      "rect": [
+       292.75,
+       97.25,
+       313.0,
+       137.5
+      ],
+      "centre_offset_from_start_mm": 11.85,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "A01",
+      "face": "front",
+      "parts": 27,
+      "need_mm2": 316.0,
+      "start_xy": [
+       215.652,
+       139.747
+      ],
+      "rect": [
+       189.75,
+       133.25,
+       229.5,
+       153.25
+      ],
+      "centre_offset_from_start_mm": 6.971,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "A03",
+      "face": "front",
+      "parts": 22,
+      "need_mm2": 263.79,
+      "start_xy": [
+       260.79,
+       133.825
+      ],
+      "rect": [
+       223.75,
+       105.25,
+       249.5,
+       131.0
+      ],
+      "centre_offset_from_start_mm": 28.817,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "E3",
+      "face": "rear",
+      "parts": 22,
+      "need_mm2": 261.54,
+      "start_xy": [
+       259.175,
+       61.647
+      ],
+      "rect": [
+       206.25,
+       68.25,
+       240.75,
+       79.75
+      ],
+      "centre_offset_from_start_mm": 37.753,
+      "channel_mm": 1.0,
+      "narrowed_channel": true
+     },
+     {
+      "function": "E4",
+      "face": "front",
+      "parts": 18,
+      "need_mm2": 241.42,
+      "start_xy": [
+       277.68,
+       57.045
+      ],
+      "rect": [
+       258.75,
+       45.25,
+       283.5,
+       69.75
+      ],
+      "centre_offset_from_start_mm": 6.571,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "E6",
+      "face": "front",
+      "parts": 20,
+      "need_mm2": 216.35,
+      "start_xy": [
+       294.98,
+       77.22
+      ],
+      "rect": [
+       257.75,
+       72.25,
+       298.25,
+       85.75
+      ],
+      "centre_offset_from_start_mm": 17.073,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "A02",
+      "face": "front",
+      "parts": 18,
+      "need_mm2": 209.41,
+      "start_xy": [
+       243.887,
+       133.745
+      ],
+      "rect": [
+       223.75,
+       89.25,
+       263.5,
+       102.5
+      ],
+      "centre_offset_from_start_mm": 37.871,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "E2",
+      "face": "front",
+      "parts": 18,
+      "need_mm2": 197.07,
+      "start_xy": [
+       243.68,
+       57.045
+      ],
+      "rect": [
+       236.75,
+       43.25,
+       249.75,
+       81.25
+      ],
+      "centre_offset_from_start_mm": 5.223,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "A06",
+      "face": "front",
+      "parts": 19,
+      "need_mm2": 196.63,
+      "start_xy": [
+       294.98,
+       95.71
+      ],
+      "rect": [
+       288.75,
+       31.25,
+       301.5,
+       70.0
+      ],
+      "centre_offset_from_start_mm": 45.085,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "E5",
+      "face": "front",
+      "parts": 17,
+      "need_mm2": 196.34,
+      "start_xy": [
+       294.68,
+       57.045
+      ],
+      "rect": [
+       258.75,
+       20.25,
+       281.0,
+       42.5
+      ],
+      "centre_offset_from_start_mm": 35.696,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "E3",
+      "face": "front",
+      "parts": 13,
+      "need_mm2": 156.69,
+      "start_xy": [
+       260.68,
+       57.045
+      ],
+      "rect": [
+       223.75,
+       24.25,
+       248.0,
+       40.5
+      ],
+      "centre_offset_from_start_mm": 34.984,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "W1",
+      "face": "front",
+      "parts": 16,
+      "need_mm2": 155.33,
+      "start_xy": [
+       192.98,
+       118.97
+      ],
+      "rect": [
+       186.75,
+       52.25,
+       198.25,
+       86.25
+      ],
+      "centre_offset_from_start_mm": 49.722,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "E1",
+      "face": "front",
+      "parts": 13,
+      "need_mm2": 149.98,
+      "start_xy": [
+       226.58,
+       64.02
+      ],
+      "rect": [
+       189.75,
+       29.25,
+       213.5,
+       45.25
+      ],
+      "centre_offset_from_start_mm": 36.598,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "N1",
+      "face": "front",
+      "parts": 7,
+      "need_mm2": 106.78,
+      "start_xy": [
+       197.679,
+       136.434
+      ],
+      "rect": [
+       238.75,
+       133.25,
+       246.75,
+       156.75
+      ],
+      "centre_offset_from_start_mm": 45.878,
+      "channel_mm": 2.0
+     },
+     {
+      "function": "N1",
+      "face": "rear",
+      "parts": 4,
+      "need_mm2": 103.3,
+      "start_xy": [
+       192.97,
+       137.415
+      ],
+      "rect": [
+       305.75,
+       100.25,
+       313.0,
+       114.5
+      ],
+      "centre_offset_from_start_mm": 120.219,
+      "channel_mm": 2.0
+     }
+    ]
+   },
+   "baseline": {
+    "M1": {
+     "pairs": 194,
+     "met": 194,
+     "missed": []
+    },
+    "M2": {
+     "pads": 156,
+     "met": 4,
+     "fraction": 0.0256
+    },
+    "M3": {
+     "counted_movable": 43,
+     "met_movable": 4,
+     "fraction_movable": 0.093,
+     "counted_fixed": 0,
+     "met_fixed": 0,
+     "fraction_all": 0.093,
+     "goal": 0.5,
+     "threshold_mm": 10.0,
+     "jacks": 80,
+     "jack_signal_nets": 80,
+     "excluded_jack_nets": [
+      "AGND",
+      "unconnected-(J1101-Tip-normal-PadTN)",
+      "unconnected-(J1102-Tip-normal-PadTN)",
+      "unconnected-(J1103-Tip-normal-PadTN)",
+      "unconnected-(J1104-Tip-normal-PadTN)",
+      "unconnected-(J1105-Tip-normal-PadTN)",
+      "unconnected-(J1106-Tip-normal-PadTN)",
+      "unconnected-(J1107-Tip-normal-PadTN)",
+      "unconnected-(J1108-Tip-normal-PadTN)",
+      "unconnected-(J1109-Tip-normal-PadTN)",
+      "unconnected-(J1110-Tip-normal-PadTN)",
+      "unconnected-(J1201-Tip-normal-PadTN)",
+      "unconnected-(J1202-Tip-normal-PadTN)",
+      "unconnected-(J1203-Tip-normal-PadTN)",
+      "unconnected-(J1204-Tip-normal-PadTN)",
+      "unconnected-(J1205-Tip-normal-PadTN)",
+      "unconnected-(J1206-Tip-normal-PadTN)",
+      "unconnected-(J1207-Tip-normal-PadTN)",
+      "unconnected-(J1208-Tip-normal-PadTN)",
+      "unconnected-(J1209-Tip-normal-PadTN)",
+      "unconnected-(J1210-Tip-normal-PadTN)",
+      "unconnected-(J1301-Tip-normal-PadTN)",
+      "unconnected-(J1302-Tip-normal-PadTN)",
+      "unconnected-(J1303-Tip-normal-PadTN)",
+      "unconnected-(J1304-Tip-normal-PadTN)",
+      "unconnected-(J1305-Tip-normal-PadTN)",
+      "unconnected-(J1306-Tip-normal-PadTN)",
+      "unconnected-(J1307-Tip-normal-PadTN)",
+      "unconnected-(J1308-Tip-normal-PadTN)",
+      "unconnected-(J1309-Tip-normal-PadTN)",
+      "unconnected-(J1310-Tip-normal-PadTN)",
+      "unconnected-(J1401-Tip-normal-PadTN)",
+      "unconnected-(J1402-Tip-normal-PadTN)",
+      "unconnected-(J1403-Tip-normal-PadTN)",
+      "unconnected-(J1404-Tip-normal-PadTN)",
+      "unconnected-(J1405-Tip-normal-PadTN)",
+      "unconnected-(J1406-Tip-normal-PadTN)",
+      "unconnected-(J1407-Tip-normal-PadTN)",
+      "unconnected-(J1408-Tip-normal-PadTN)",
+      "unconnected-(J1409-Tip-normal-PadTN)",
+      "unconnected-(J1410-Tip-normal-PadTN)",
+      "unconnected-(J1501-Tip-normal-PadTN)",
+      "unconnected-(J1502-Tip-normal-PadTN)",
+      "unconnected-(J1503-Tip-normal-PadTN)",
+      "unconnected-(J1504-Tip-normal-PadTN)",
+      "unconnected-(J1505-Tip-normal-PadTN)",
+      "unconnected-(J1506-Tip-normal-PadTN)",
+      "unconnected-(J1507-Tip-normal-PadTN)",
+      "unconnected-(J1508-Tip-normal-PadTN)",
+      "unconnected-(J1509-Tip-normal-PadTN)",
+      "unconnected-(J1510-Tip-normal-PadTN)",
+      "unconnected-(J1601-Tip-normal-PadTN)",
+      "unconnected-(J1602-Tip-normal-PadTN)",
+      "unconnected-(J1603-Tip-normal-PadTN)",
+      "unconnected-(J1604-Tip-normal-PadTN)",
+      "unconnected-(J1605-Tip-normal-PadTN)",
+      "unconnected-(J1606-Tip-normal-PadTN)",
+      "unconnected-(J1607-Tip-normal-PadTN)",
+      "unconnected-(J1608-Tip-normal-PadTN)",
+      "unconnected-(J1609-Tip-normal-PadTN)",
+      "unconnected-(J1610-Tip-normal-PadTN)",
+      "unconnected-(J1701-Tip-normal-PadTN)",
+      "unconnected-(J1702-Tip-normal-PadTN)",
+      "unconnected-(J1703-Tip-normal-PadTN)",
+      "unconnected-(J1704-Tip-normal-PadTN)",
+      "unconnected-(J1705-Tip-normal-PadTN)",
+      "unconnected-(J1706-Tip-normal-PadTN)",
+      "unconnected-(J1707-Tip-normal-PadTN)",
+      "unconnected-(J1708-Tip-normal-PadTN)",
+      "unconnected-(J1709-Tip-normal-PadTN)",
+      "unconnected-(J1710-Tip-normal-PadTN)",
+      "unconnected-(J1801-Tip-normal-PadTN)",
+      "unconnected-(J1802-Tip-normal-PadTN)",
+      "unconnected-(J1803-Tip-normal-PadTN)",
+      "unconnected-(J1804-Tip-normal-PadTN)",
+      "unconnected-(J1805-Tip-normal-PadTN)",
+      "unconnected-(J1806-Tip-normal-PadTN)",
+      "unconnected-(J1807-Tip-normal-PadTN)",
+      "unconnected-(J1808-Tip-normal-PadTN)",
+      "unconnected-(J1809-Tip-normal-PadTN)",
+      "unconnected-(J1810-Tip-normal-PadTN)"
+     ],
+     "excluded_net_rule": {
+      "ground": [
+       "AGND",
+       "GND",
+       "DGND"
+      ],
+      "supply": [
+       "+12V",
+       "-12V",
+       "+5V",
+       "+3V3",
+       "+3.3V",
+       "+5VA",
+       "+10V"
+      ],
+      "also": "nets named unconnected-..."
+     }
+    },
+    "ratsnest": {
+     "signals_mm": 24068.2,
+     "rails_and_ground_mm": 5658.0
+    }
+   }
+  }
+ },
+ "run_files": [
+  {
+   "path": "JL/extract.json",
+   "sha256": "2022bcdedaeef0d672cf5d82f22107378ed5b8130af6e84d60d06758a2c26f23"
+  },
+  {
+   "path": "JL/heights.json",
+   "sha256": "20f28e7ab26ed3a8d608518e68865d4337095a7988a042b4b07cf1f1804adc20"
+  },
+  {
+   "path": "JL/mask-front.png",
+   "sha256": "e77709f4bf382e5c1bd20eb88eba83e6a9ab71c3c065011b687e52c58f45507e"
+  },
+  {
+   "path": "JL/mask-rear.png",
+   "sha256": "4f8926d764d8460b8c50f85a849eba34a61848bd9cb2a18afb09f0cfcc94abc9"
+  },
+  {
+   "path": "JL/metrics.json",
+   "sha256": "c0418450f7e40ef4ccb2a9c3d345d074ec33efd5ba50f13f093a37728c6f4271"
+  },
+  {
+   "path": "JL/plan.json",
+   "sha256": "ec5810da9e9210864cb042a0b636d04437b9a3f8bac5c161bcccbc5e493d6375"
+  },
+  {
+   "path": "JL/plan.png",
+   "sha256": "cbd30f3cf436f0adf7bc34025ae3855d9502d90c76695795e7692f2766e8c18e"
+  },
+  {
+   "path": "JL/rule-areas.json",
+   "sha256": "a280ac2f2c31ec9133221d609af95c9d8f2ffde755b0a0b5cab910cbae771359"
+  },
+  {
+   "path": "JL/screen.json",
+   "sha256": "d3a076be4ef355b75bfc6cf86c39e4aa047697c0aecc6af74c193cece5f5babe"
+  },
+  {
+   "path": "JL/usable.png",
+   "sha256": "fe5172453a5012c96791b853f44c10eb5e29e20c8edac7c2555307281fe395f1"
+  },
+  {
+   "path": "JR/extract.json",
+   "sha256": "f274368b4de7ee92c45223801305d5f9a27b4c81b2930a9a465a71de3867bbd4"
+  },
+  {
+   "path": "JR/heights.json",
+   "sha256": "f87ded3e7f526125b3f44c5595084acc9a2686551ad1f4db383cd75e50e49052"
+  },
+  {
+   "path": "JR/mask-front.png",
+   "sha256": "eab0fdb987d06a78ef4e2434ff1502013ef8d5f40b7480f534e756c8ebe934c0"
+  },
+  {
+   "path": "JR/mask-rear.png",
+   "sha256": "b5fe9d980fe0391eda7a2d032db093eb4746e25edad379f51eed9ee22bdd7875"
+  },
+  {
+   "path": "JR/metrics.json",
+   "sha256": "e62d812d86418726f782a0f17a0dd3320c2e1e525de402ee3a5fc51ab6783d76"
+  },
+  {
+   "path": "JR/plan.json",
+   "sha256": "7238a6facc07457d8c64f2df779f23e13dddf67c9aae63114a35f8768f037748"
+  },
+  {
+   "path": "JR/plan.png",
+   "sha256": "12ef37404409da58e5d404f1a1794c0d8c7f2c0d90fe3ffc9e2a62115656e403"
+  },
+  {
+   "path": "JR/rule-areas.json",
+   "sha256": "1ab08bff4b986da9013c3e4ec142f0552a3325acee3021053ca7b5a03aeb190e"
+  },
+  {
+   "path": "JR/screen.json",
+   "sha256": "56bba92c988bea5d25263a088636bf39cf1fc74c255061bbec6d82d90928c702"
+  },
+  {
+   "path": "JR/usable.png",
+   "sha256": "a5d93f10eaa4fbf99fdd9f9dc70f902240519ef136931ee2a572c7b59a975f9a"
+  },
+  {
+   "path": "inputs.json",
+   "sha256": "58dbc5fe45c8d7fc45f704997c7e03f874b6c423ec1de04e40929ff2ae33a8c6"
+  }
+ ]
+}

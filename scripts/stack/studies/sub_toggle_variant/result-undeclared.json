@@ -1,0 +1,226 @@
+{
+ "test": "DS-301 (4) undeclared parts against the variant before task D; DS-302 symbol level and field picks",
+ "declared_refs": [
+  "C1254",
+  "C1255",
+  "C1256",
+  "C1257",
+  "C1258",
+  "C1454",
+  "C1455",
+  "C1456",
+  "C1457",
+  "C1458",
+  "R1235",
+  "R1435",
+  "RB1235",
+  "RB1236",
+  "RB1237",
+  "RB1238",
+  "RB1239",
+  "RB1240",
+  "RB1241",
+  "RB1242",
+  "RB1243",
+  "RB1435",
+  "RB1436",
+  "RB1437",
+  "RB1438",
+  "RB1439",
+  "RB1440",
+  "RB1441",
+  "RB1442",
+  "RB1443",
+  "SW201",
+  "SW401",
+  "U1207",
+  "U1208",
+  "U1214",
+  "U1219",
+  "U1220",
+  "U1221",
+  "U1407",
+  "U1408",
+  "U1414",
+  "U1419",
+  "U1420",
+  "U1421"
+ ],
+ "declared_l08_pins": [
+  "J704001.26",
+  "J704001.27",
+  "J704001.29",
+  "J704001.30",
+  "J704002.11",
+  "J704002.12",
+  "J704002.14",
+  "J704002.15"
+ ],
+ "specification_level": {
+  "parts_differing": [],
+  "ok": true
+ },
+ "netlist_level": {
+  "parts_differing": [
+   {
+    "board": "osc-core",
+    "ref": "U1412",
+    "differs": [
+     [
+      "field LogicalCellKey",
+      "bipolar_attenuverter_C_O1_FM__FM__A.1",
+      "remote_buffer_J_O1_1V_PWM__A.1"
+     ],
+     [
+      "field Role",
+      "bipolar_attenuverter:A",
+      "remote_buffer:A"
+     ]
+    ]
+   }
+  ],
+  "ok": false
+ },
+ "symbol_level": {
+  "blocks_compared": 8566,
+  "blocks_differing": [],
+  "ok": true
+ },
+ "netlist_field_picks": {
+  "packages": [
+   {
+    "board": "osc-core",
+    "ref": "U1412",
+    "differs": [
+     [
+      "field LogicalCellKey",
+      "bipolar_attenuverter_C_O1_FM__FM__A.1",
+      "remote_buffer_J_O1_1V_PWM__A.1"
+     ],
+     [
+      "field Role",
+      "bipolar_attenuverter:A",
+      "remote_buffer:A"
+     ]
+    ],
+    "units": [
+     {
+      "unit": "1",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "remote_buffer:A",
+      "LogicalCellKey": "remote_buffer_J_O1_1V_FM__A.1"
+     },
+     {
+      "unit": "2",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "bipolar_attenuverter:A",
+      "LogicalCellKey": "bipolar_attenuverter_C_O1_FM__FM__A.1"
+     },
+     {
+      "unit": "3",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "remote_buffer:A",
+      "LogicalCellKey": "remote_buffer_J_O1_1V_PWM__A.1"
+     },
+     {
+      "unit": "4",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "bipolar_attenuverter:A",
+      "LogicalCellKey": "bipolar_attenuverter_C_O1_PWM__PWM__A.1"
+     },
+     {
+      "unit": "5",
+      "sheet": "oscillator_O4_K.kicad_sch",
+      "Role": "oscillator:package supply",
+      "LogicalCellKey": null
+     }
+    ]
+   }
+  ],
+  "differences_not_field_picks": [],
+  "ok": true
+ },
+ "row_ok_revision_7": true,
+ "stop": null,
+ "stop_DS301": "DS-301 (4) STOP: the U1412 Role/LogicalCellKey change in the osc-core board netlist is forced. The five units of package PACK_OPA4196IDR_0 (U1412) are equal before and after transform() in every attribute, and their symbol blocks in oscillator_O4_K.kicad_sch are byte-identical (same UUIDs, positions, units). KiCad exports one Role and one LogicalCellKey per multi-unit package, taken from one of its units; which unit is picked changes with other content of the same sheet (the declared pin changes of U1407, U1408, U1414 and R1435 sit on that sheet).",
+ "closed_DS302": "DS-302 (1): the U1412 STOP is closed. Specification parts and all symbol blocks are equal; the changed Role and LogicalCellKey are KiCad's field pick for a multi-unit package with mixed roles. Adoption finding: tools must not key on these two netlist fields for such packages.",
+ "U1412_unit_list": [
+  {
+   "key": "PACK_OPA4196IDR_0.1",
+   "unit": 1,
+   "value": "OPA4196IDR",
+   "footprint": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "Role": "remote_buffer:A",
+   "LogicalCellKey": "remote_buffer_J_O1_1V_FM__A.1",
+   "pins": {
+    "1": "C953c1a_DRIVE",
+    "2": "C953c1a_FB",
+    "3": "FM_BUFFER"
+   }
+  },
+  {
+   "key": "PACK_OPA4196IDR_0.2",
+   "unit": 2,
+   "value": "OPA4196IDR",
+   "footprint": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "Role": "bipolar_attenuverter:A",
+   "LogicalCellKey": "bipolar_attenuverter_C_O1_FM__FM__A.1",
+   "pins": {
+    "7": "FM_DEPTH",
+    "6": "C1eb779_SUM",
+    "5": "C1eb779_W_SENSE"
+   }
+  },
+  {
+   "key": "PACK_OPA4196IDR_0.3",
+   "unit": 3,
+   "value": "OPA4196IDR",
+   "footprint": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "Role": "remote_buffer:A",
+   "LogicalCellKey": "remote_buffer_J_O1_1V_PWM__A.1",
+   "pins": {
+    "8": "C461f80_DRIVE",
+    "9": "C461f80_FB",
+    "10": "PWM_BUFFER"
+   }
+  },
+  {
+   "key": "PACK_OPA4196IDR_0.4",
+   "unit": 4,
+   "value": "OPA4196IDR",
+   "footprint": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "Role": "bipolar_attenuverter:A",
+   "LogicalCellKey": "bipolar_attenuverter_C_O1_PWM__PWM__A.1",
+   "pins": {
+    "14": "PWM_DEPTH",
+    "13": "C42d8cd_SUM",
+    "12": "C42d8cd_W_SENSE"
+   }
+  },
+  {
+   "key": "PACK_OPA4196IDR_0.5",
+   "unit": 5,
+   "value": "OPA4196IDR",
+   "footprint": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "Role": "oscillator:package supply",
+   "LogicalCellKey": null,
+   "pins": {
+    "4": "+12V",
+    "11": "-12V"
+   }
+  }
+ ],
+ "evidence": {
+  "tracked_master_netlist_U1412": "remote_buffer:A / remote_buffer_J_O1_1V_FM__A.1 (unit 1)",
+  "el_joint_board_netlist_U1412": "bipolar_attenuverter:A / bipolar_attenuverter_C_O1_FM__FM__A.1 (unit 2)",
+  "sub_board_netlist_U1412": "remote_buffer:A / remote_buffer_J_O1_1V_PWM__A.1 (unit 3)",
+  "el_joint_board_netlist_U1214": "Role oscillator:package supply (unit 5) with LogicalCellKey PUL_SCALE.1 (unit 4): fields of one package from two units already before task D",
+  "experiments_kicad_cli_sch_export_netlist": {
+   "el-joint schematic re-exported": "U1412 bipolar_attenuverter:A (reproduces the stored export)",
+   "SUB schematic with the 29 added symbol blocks removed from oscillator_O4_K": "U1412 remote_buffer:A (not restored)",
+   "el-joint schematic with the SUB oscillator_O2_K and board_interfaces_K-p2 sheets": "U1412 bipolar_attenuverter:A (unchanged)",
+   "el-joint schematic with only the SUB oscillator_O4_K sheet": "U1412 remote_buffer:A / remote_buffer_J_O1_1V_PWM__A.1 (flips)"
+  },
+  "scratch": ".circuit-cache/sub-toggle/u1412-exp (a, b, c, d)"
+ }
+}

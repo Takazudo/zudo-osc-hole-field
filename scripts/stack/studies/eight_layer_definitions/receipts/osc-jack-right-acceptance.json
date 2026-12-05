@@ -1,0 +1,132 @@
+{
+ "board": "osc-jack-right",
+ "copper": {
+  "identical": true,
+  "items": 37949,
+  "pass": true,
+  "per_layer_after": {
+   "segment B.Cu": 5209,
+   "segment F.Cu": 5676,
+   "segment In1.Cu": 15,
+   "segment In2.Cu": 16390,
+   "segment In3.Cu": 8081,
+   "via F.Cu B.Cu": 2578
+  },
+  "per_layer_before": {
+   "segment B.Cu": 5209,
+   "segment F.Cu": 5676,
+   "segment In1.Cu": 15,
+   "segment In2.Cu": 16390,
+   "segment In3.Cu": 8081,
+   "via F.Cu B.Cu": 2578
+  },
+  "zones_after": {
+   "+12V|In5.Cu|pour": 1,
+   "-12V|In4.Cu|pour": 1,
+   "AGND|B.Cu|pour": 1,
+   "AGND|F.Cu|pour": 1,
+   "AGND|In1.Cu|pour": 1,
+   "None|B.Cu|rule": 77,
+   "None|F.Cu B.Cu In2.Cu In3.Cu|rule": 44,
+   "None|F.Cu|rule": 33
+  },
+  "zones_before": {
+   "+12V|In4.Cu|pour": 1,
+   "-12V|In3.Cu|pour": 1,
+   "AGND|B.Cu|pour": 1,
+   "AGND|F.Cu|pour": 1,
+   "AGND|In1.Cu|pour": 1,
+   "None|B.Cu|rule": 77,
+   "None|F.Cu B.Cu In2.Cu In3.Cu|rule": 44,
+   "None|F.Cu|rule": 33
+  }
+ },
+ "drc": {
+  "after": {
+   "errors_by_type": {},
+   "parity": 0,
+   "unconnected_items": 358,
+   "warnings": 687
+  },
+  "before": {
+   "errors_by_type": {},
+   "parity": 0,
+   "unconnected_items": 358,
+   "warnings": 886,
+   "warnings_note": "199 of these are lib_footprint_issues from the git-archive basis of the before run (library not enabled); every other type equals after; see drc-warnings-by-type.json"
+  },
+  "new_error_types_or_counts": {},
+  "parity_equal": true
+ },
+ "layer_table": {
+  "after": [
+   "F.Cu",
+   "In1.Cu",
+   "In2.Cu",
+   "In3.Cu",
+   "In4.Cu",
+   "In5.Cu",
+   "In6.Cu",
+   "B.Cu"
+  ],
+  "before": [
+   "F.Cu",
+   "In1.Cu",
+   "In2.Cu",
+   "In3.Cu",
+   "In4.Cu",
+   "B.Cu"
+  ],
+  "pass": true
+ },
+ "placement": {
+  "added": [],
+  "footprints": 1027,
+  "moved_rotated_or_flipped": [],
+  "pass": true,
+  "removed": []
+ },
+ "planes": {
+  "+12V": {
+   "area_mm2": 15798.807,
+   "extra_islands": [],
+   "islands": 1,
+   "layer": "In5.Cu",
+   "zones": 1
+  },
+  "-12V": {
+   "area_mm2": 15782.413,
+   "extra_islands": [],
+   "islands": 1,
+   "layer": "In4.Cu",
+   "zones": 1
+  },
+  "AGND": {
+   "area_mm2": 16074.01,
+   "extra_islands": [],
+   "islands": 1,
+   "layer": "In1.Cu",
+   "zones": 1
+  },
+  "minus12V_fill_on_In3": [],
+  "pass": true
+ },
+ "rails": {
+  "higher": {},
+  "open_edges_after": {
+   "+12V": 17,
+   "-12V": 16,
+   "AGND": 8
+  },
+  "open_edges_before": {
+   "+12V": 17,
+   "-12V": 16,
+   "AGND": 8
+  },
+  "open_edges_total_after": 41,
+  "open_edges_total_before": 41,
+  "pass": true,
+  "rail_vias": 431,
+  "rail_vias_outside_their_plane": []
+ }
+}

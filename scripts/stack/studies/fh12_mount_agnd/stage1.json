@@ -1,0 +1,283 @@
+{
+ "test": "DS-304 stage 1 (FH12 mounting pads to AGND in the variant source)",
+ "status": "unvalidated draft; nothing adopted",
+ "runs": {
+  "AGND": [
+   ".circuit-cache/mount-agnd/run",
+   "subm-"
+  ],
+  "none": [
+   ".circuit-cache/mount-agnd/none",
+   "subn-"
+  ],
+  "D_stage2": [
+   ".circuit-cache/sub-toggle/run",
+   "subv-"
+  ]
+ },
+ "source_AGND": {
+  "per_board": {
+   "osc-core": {
+    "mounting_pins": 124,
+    "on_AGND": 124,
+    "before_unconnected": 124
+   },
+   "osc-jack-left": {
+    "mounting_pins": 20,
+    "on_AGND": 20,
+    "before_unconnected": 20
+   },
+   "osc-jack-right": {
+    "mounting_pins": 14,
+    "on_AGND": 14,
+    "before_unconnected": 14
+   },
+   "osc-control": {
+    "mounting_pins": 84,
+    "on_AGND": 84,
+    "before_unconnected": 84
+   },
+   "osc-stage-optical": {
+    "mounting_pins": 0,
+    "on_AGND": 0,
+    "before_unconnected": 0
+   },
+   "osc-octave-1": {
+    "mounting_pins": 2,
+    "on_AGND": 2,
+    "before_unconnected": 2
+   },
+   "osc-octave-3": {
+    "mounting_pins": 2,
+    "on_AGND": 2,
+    "before_unconnected": 2
+   },
+   "osc-octave-5": {
+    "mounting_pins": 2,
+    "on_AGND": 2,
+    "before_unconnected": 2
+   }
+  },
+  "mounting_pins": 248,
+  "on_AGND": 248,
+  "elsewhere": 0,
+  "nets": {
+   "AGND": 248
+  },
+  "boards_with_another_pin_changed": [],
+  "ok": true
+ },
+ "source_none": {
+  "tree_files": 194,
+  "tree_files_before": 194,
+  "differing_files": [],
+  "tree_sha256_entries": 194,
+  "tree_sha256_differing_less_prefix": [],
+  "records_equal": {
+   "variant-partition.json": true,
+   "link-gate-variant.json": true,
+   "floorplan-overlay.json": true,
+   "board-net-tokens.json": true,
+   "link-net-allocation-candidate-sub.json": true
+  },
+  "netlists_equal_less_date_and_prefix": {
+   "osc-core": true,
+   "osc-jack-left": true,
+   "osc-jack-right": true,
+   "osc-control": true,
+   "osc-stage-optical": true,
+   "osc-octave-1": true,
+   "osc-octave-3": true,
+   "osc-octave-5": true
+  },
+  "result_keys_equal": {
+   "sub_master": true,
+   "allocation": true,
+   "stop": true,
+   "check2": true,
+   "fixed_inputs_unchanged": true,
+   "erc": true,
+   "retired": true,
+   "status": true,
+   "pins": true,
+   "failed_rows": true,
+   "frozen_studies": true,
+   "rails": true,
+   "model": true,
+   "counts": true,
+   "links": true,
+   "fixed_inputs_sha256": true,
+   "designators": true,
+   "decision": true,
+   "check1": true,
+   "identity": true,
+   "sensitive_nets": true,
+   "oct_selected_warnings": true
+  },
+  "result_differences_explained": {
+   "fixed_inputs_sha256": "master.net raw only (regen-all.sh export); master.net less date equal",
+   "check1": "field_picks only (added by DS-303 (2) after D stage 2); every other check1 field equal"
+  },
+  "ok": true
+ },
+ "nets": {
+  "check2": {
+   "status": "PASS - variant links, pass-throughs and joint against the master netlist; only the retired list differs; unvalidated draft",
+   "boards": 8,
+   "physical_components": 6140,
+   "physical_pins": 21124,
+   "retired_components": [],
+   "retired_board_net_pairs": 0,
+   "links": 62,
+   "fh12_parts": 124,
+   "joint_sites": 6,
+   "joint_placeholders": 0,
+   "gh_headers": 0,
+   "pass_through_nets": 26,
+   "pass_through_nets_derived_from_netlists": 26,
+   "cross_board_nets": 495,
+   "joint_parts": 12
+  },
+  "check2_equal_to_D_stage2": {
+   "status": true,
+   "boards": true,
+   "physical_components": true,
+   "physical_pins": true,
+   "retired_components": true,
+   "retired_board_net_pairs": true,
+   "links": true,
+   "fh12_parts": true,
+   "joint_sites": true,
+   "joint_placeholders": true,
+   "gh_headers": true,
+   "pass_through_nets": true,
+   "pass_through_nets_derived_from_netlists": true,
+   "cross_board_nets": true,
+   "joint_parts": true
+  },
+  "allocation_positions": 1212,
+  "allocation_disagreements": [],
+  "retired_equal": true,
+  "stop": null,
+  "failed_rows": [],
+  "ok": true
+ },
+ "erc": {
+  "boards": {
+   "osc-core": {
+    "errors": 0,
+    "warnings": 89,
+    "warnings_D_stage2": 89,
+    "new_warning_classes": [],
+    "added": [],
+    "removed": []
+   },
+   "osc-jack-left": {
+    "errors": 0,
+    "warnings": 104,
+    "warnings_D_stage2": 104,
+    "new_warning_classes": [],
+    "added": [],
+    "removed": []
+   },
+   "osc-jack-right": {
+    "errors": 0,
+    "warnings": 133,
+    "warnings_D_stage2": 133,
+    "new_warning_classes": [],
+    "added": [],
+    "removed": []
+   },
+   "osc-control": {
+    "errors": 0,
+    "warnings": 58,
+    "warnings_D_stage2": 58,
+    "new_warning_classes": [],
+    "added": [],
+    "removed": []
+   },
+   "osc-stage-optical": {
+    "errors": 0,
+    "warnings": 32,
+    "warnings_D_stage2": 32,
+    "new_warning_classes": [],
+    "added": [],
+    "removed": []
+   },
+   "osc-octave-1": {
+    "errors": 0,
+    "warnings": 1,
+    "warnings_D_stage2": 2,
+    "new_warning_classes": [],
+    "added": [],
+    "removed": [
+     {
+      "description": "Label connected to only one pin",
+      "items": [
+       "Global Label 'AGND'"
+      ],
+      "severity": "warning",
+      "type": "isolated_pin_label"
+     }
+    ]
+   },
+   "osc-octave-3": {
+    "errors": 0,
+    "warnings": 1,
+    "warnings_D_stage2": 2,
+    "new_warning_classes": [],
+    "added": [],
+    "removed": [
+     {
+      "description": "Label connected to only one pin",
+      "items": [
+       "Global Label 'AGND'"
+      ],
+      "severity": "warning",
+      "type": "isolated_pin_label"
+     }
+    ]
+   },
+   "osc-octave-5": {
+    "errors": 0,
+    "warnings": 1,
+    "warnings_D_stage2": 2,
+    "new_warning_classes": [],
+    "added": [],
+    "removed": [
+     {
+      "description": "Label connected to only one pin",
+      "items": [
+       "Global Label 'AGND'"
+      ],
+      "severity": "warning",
+      "type": "isolated_pin_label"
+     }
+    ]
+   }
+  },
+  "ok": true
+ },
+ "check_py_none_mode": {
+  "link-check-stage3.json": {
+   "reproduced": "5ebaafc2acab1b7ce2cf090ae08db613e802abce381a40e9a896a4366d883aa6",
+   "tracked": "5ebaafc2acab1b7ce2cf090ae08db613e802abce381a40e9a896a4366d883aa6"
+  },
+  "mutations.json": {
+   "reproduced": "540863601544812fb703544a86ed1f3881ef775ac8e6cf807516f45b063a3557",
+   "tracked": "540863601544812fb703544a86ed1f3881ef775ac8e6cf807516f45b063a3557"
+  },
+  "check_py": {
+   "working": "030d86972b4b9508894e562740dd4386256f73eb8771656f1d2fabc40fa1e15d",
+   "copied_into_scratch": "030d86972b4b9508894e562740dd4386256f73eb8771656f1d2fabc40fa1e15d"
+  },
+  "ok": true
+ },
+ "rows": {
+  "Source": true,
+  "check.py none mode reproduces the stage 3 record": true,
+  "ERC": true,
+  "Nets": true
+ },
+ "ok": true
+}

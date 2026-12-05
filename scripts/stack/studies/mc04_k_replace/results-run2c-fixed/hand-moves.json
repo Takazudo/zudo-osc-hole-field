@@ -1,0 +1,536 @@
+{
+ "rule": "DS-247 adoption step: hand-fix the far feedback passives of run 2c without re-running the placer.\nEach R/C part with an inverting-input pad more than 10 mm from its amplifier pin moves to the free spot nearest that\npin, on its own face, with its courtyard inside its own function rectangle (area-plan-run2c-r3), using the placer's\noccupancy rule (courtyards grown by GROW on both sides, through-hole pads plus TH_GROW on the opposite face, reservations\nand fixed parts from setup). Locked parts and decoupling capacitors (M1) are not moved.",
+ "limit_mm": 10.0,
+ "moves": [
+  {
+   "ref": "R1614",
+   "function": "OCTAVE_REF",
+   "face": "B",
+   "serves": [
+    "U1604 pin 13"
+   ],
+   "before_mm": 40.99,
+   "pose_before_board": [
+    168.31,
+    279.14,
+    90,
+    true
+   ],
+   "moved": false,
+   "reason": "no free spot or swap partner in its own area nearer the pin than today; the amplifier pin stands outside OCTAVE_REF B, 38.3 mm from its edge",
+   "nearest_free_in_area_mm": null,
+   "summing_node": [
+    {
+     "amp_pin": "U1604 pin 13",
+     "parts_on_net": 2,
+     "on_net_within_5mm": [],
+     "occupying_5mm_circle_same_face": [
+      {
+       "ref": "R1615",
+       "why_kept": "locked"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "R2395",
+   "function": "F3",
+   "face": "B",
+   "serves": [
+    "U2314 pin 13"
+   ],
+   "before_mm": 21.967,
+   "pose_before_board": [
+    294.44,
+    247.61,
+    180,
+    true
+   ],
+   "moved": true,
+   "how": "free spot",
+   "after_mm": 6.728,
+   "pose_after_board": [
+    320.17,
+    259.42,
+    0.0,
+    true
+   ],
+   "met_5mm": false
+  },
+  {
+   "ref": "R2394",
+   "function": "F3",
+   "face": "B",
+   "serves": [
+    "U2314 pin 13"
+   ],
+   "before_mm": 21.458,
+   "pose_before_board": [
+    294.44,
+    250.01,
+    0,
+    true
+   ],
+   "moved": false,
+   "reason": "no free spot or swap partner in its own area nearer the pin than today",
+   "nearest_free_in_area_mm": null,
+   "summing_node": [
+    {
+     "amp_pin": "U2314 pin 13",
+     "parts_on_net": 2,
+     "on_net_within_5mm": [],
+     "occupying_5mm_circle_same_face": [
+      {
+       "ref": "C2342",
+       "why_kept": "M1 decoupling"
+      },
+      {
+       "ref": "R2386",
+       "why_kept": "inverting-input net"
+      },
+      {
+       "ref": "R2387",
+       "why_kept": "inverting-input net"
+      },
+      {
+       "ref": "R2391",
+       "why_kept": "inverting-input net"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "R2393",
+   "function": "F3",
+   "face": "B",
+   "serves": [
+    "U2314 pin 9"
+   ],
+   "before_mm": 14.593,
+   "pose_before_board": [
+    303.44,
+    240.31,
+    0,
+    true
+   ],
+   "moved": true,
+   "how": "free spot",
+   "after_mm": 11.225,
+   "pose_after_board": [
+    316.37,
+    259.54,
+    0.0,
+    true
+   ],
+   "met_5mm": false
+  },
+  {
+   "ref": "R8159",
+   "function": "M5A",
+   "face": "B",
+   "serves": [
+    "U8110 pin 9"
+   ],
+   "before_mm": 14.389,
+   "pose_before_board": [
+    234.84,
+    168.01,
+    0,
+    true
+   ],
+   "moved": false,
+   "reason": "no free spot or swap partner in its own area nearer the pin than today",
+   "nearest_free_in_area_mm": 14.506,
+   "summing_node": [
+    {
+     "amp_pin": "U8110 pin 9",
+     "parts_on_net": 6,
+     "on_net_within_5mm": [],
+     "occupying_5mm_circle_same_face": [
+      {
+       "ref": "C8136",
+       "why_kept": "M1 decoupling"
+      },
+      {
+       "ref": "R8153",
+       "why_kept": "inverting-input net"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "R2392",
+   "function": "F3",
+   "face": "B",
+   "serves": [
+    "U2314 pin 9"
+   ],
+   "before_mm": 13.465,
+   "pose_before_board": [
+    303.44,
+    242.61,
+    0,
+    true
+   ],
+   "moved": false,
+   "reason": "no free spot or swap partner in its own area nearer the pin than today",
+   "nearest_free_in_area_mm": 13.449,
+   "summing_node": [
+    {
+     "amp_pin": "U2314 pin 9",
+     "parts_on_net": 3,
+     "on_net_within_5mm": [],
+     "occupying_5mm_circle_same_face": [
+      {
+       "ref": "C2342",
+       "why_kept": "M1 decoupling"
+      },
+      {
+       "ref": "R2388",
+       "why_kept": "inverting-input net"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "R1610",
+   "function": "OCTAVE_REF",
+   "face": "B",
+   "serves": [
+    "U1604 pin 6"
+   ],
+   "before_mm": 12.609,
+   "pose_before_board": [
+    121.91,
+    260.39,
+    90.0,
+    true
+   ],
+   "moved": false,
+   "reason": "locked with its amplifier as fixed hardware (lock file); not moved"
+  },
+  {
+   "ref": "R8160",
+   "function": "M5A",
+   "face": "B",
+   "serves": [
+    "U8110 pin 9"
+   ],
+   "before_mm": 12.318,
+   "pose_before_board": [
+    253.44,
+    154.71,
+    0,
+    true
+   ],
+   "moved": false,
+   "reason": "no free spot or swap partner in its own area nearer the pin than today",
+   "nearest_free_in_area_mm": 12.257,
+   "summing_node": [
+    {
+     "amp_pin": "U8110 pin 9",
+     "parts_on_net": 6,
+     "on_net_within_5mm": [],
+     "occupying_5mm_circle_same_face": [
+      {
+       "ref": "C8136",
+       "why_kept": "M1 decoupling"
+      },
+      {
+       "ref": "R8153",
+       "why_kept": "inverting-input net"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "R8158",
+   "function": "M5A",
+   "face": "B",
+   "serves": [
+    "U8110 pin 9"
+   ],
+   "before_mm": 12.244,
+   "pose_before_board": [
+    234.84,
+    165.71,
+    180,
+    true
+   ],
+   "moved": false,
+   "reason": "no free spot or swap partner in its own area nearer the pin than today",
+   "nearest_free_in_area_mm": 12.922,
+   "summing_node": [
+    {
+     "amp_pin": "U8110 pin 9",
+     "parts_on_net": 6,
+     "on_net_within_5mm": [],
+     "occupying_5mm_circle_same_face": [
+      {
+       "ref": "C8136",
+       "why_kept": "M1 decoupling"
+      },
+      {
+       "ref": "R8153",
+       "why_kept": "inverting-input net"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "R8157",
+   "function": "M5A",
+   "face": "B",
+   "serves": [
+    "U8110 pin 9"
+   ],
+   "before_mm": 11.539,
+   "pose_before_board": [
+    237.81,
+    166.44,
+    90,
+    true
+   ],
+   "moved": false,
+   "reason": "no free spot or swap partner in its own area nearer the pin than today",
+   "nearest_free_in_area_mm": null,
+   "summing_node": [
+    {
+     "amp_pin": "U8110 pin 9",
+     "parts_on_net": 6,
+     "on_net_within_5mm": [],
+     "occupying_5mm_circle_same_face": [
+      {
+       "ref": "C8136",
+       "why_kept": "M1 decoupling"
+      },
+      {
+       "ref": "R8153",
+       "why_kept": "inverting-input net"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "RB2117",
+   "function": "F1",
+   "face": "F",
+   "serves": [
+    "U2119 pin 13"
+   ],
+   "before_mm": 11.483,
+   "pose_before_board": [
+    180.24,
+    191.91,
+    180,
+    false
+   ],
+   "moved": false,
+   "reason": "no free spot or swap partner in its own area nearer the pin than today",
+   "nearest_free_in_area_mm": null,
+   "summing_node": [
+    {
+     "amp_pin": "U2119 pin 13",
+     "parts_on_net": 3,
+     "on_net_within_5mm": [],
+     "occupying_5mm_circle_same_face": [
+      {
+       "ref": "C2152",
+       "why_kept": "M1 decoupling"
+      },
+      {
+       "ref": "D2128",
+       "why_kept": "inverting-input net"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "R8162",
+   "function": "M5A",
+   "face": "B",
+   "serves": [
+    "U8110 pin 13"
+   ],
+   "before_mm": 11.072,
+   "pose_before_board": [
+    237.14,
+    170.31,
+    180,
+    true
+   ],
+   "moved": false,
+   "reason": "no free spot or swap partner in its own area nearer the pin than today",
+   "nearest_free_in_area_mm": null,
+   "summing_node": [
+    {
+     "amp_pin": "U8110 pin 13",
+     "parts_on_net": 2,
+     "on_net_within_5mm": [
+      "C8113"
+     ],
+     "occupying_5mm_circle_same_face": [
+      {
+       "ref": "C8136",
+       "why_kept": "M1 decoupling"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "R8388",
+   "function": "M4A",
+   "face": "F",
+   "serves": [
+    "U8318 pin 13"
+   ],
+   "before_mm": 10.581,
+   "pose_before_board": [
+    239.81,
+    91.54,
+    90,
+    false
+   ],
+   "moved": false,
+   "reason": "no free spot or swap partner in its own area nearer the pin than today",
+   "nearest_free_in_area_mm": 10.868,
+   "summing_node": [
+    {
+     "amp_pin": "U8318 pin 13",
+     "parts_on_net": 3,
+     "on_net_within_5mm": [
+      "D8336"
+     ],
+     "occupying_5mm_circle_same_face": [
+      {
+       "ref": "C8349",
+       "why_kept": "M1 decoupling"
+      },
+      {
+       "ref": "R8387",
+       "why_kept": "inverting-input net"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "R7124",
+   "function": "A01",
+   "face": "F",
+   "serves": [
+    "U7105 pin 9"
+   ],
+   "before_mm": 10.48,
+   "pose_before_board": [
+    250.51,
+    168.04,
+    90,
+    false
+   ],
+   "moved": false,
+   "reason": "no free spot or swap partner in its own area nearer the pin than today",
+   "nearest_free_in_area_mm": 10.403,
+   "summing_node": [
+    {
+     "amp_pin": "U7105 pin 9",
+     "parts_on_net": 4,
+     "on_net_within_5mm": [
+      "R7121"
+     ],
+     "occupying_5mm_circle_same_face": [
+      {
+       "ref": "C7119",
+       "why_kept": "M1 decoupling"
+      },
+      {
+       "ref": "R7121",
+       "why_kept": "inverting-input net"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "R5151",
+   "function": "W2",
+   "face": "F",
+   "serves": [
+    "U5109 pin 13"
+   ],
+   "before_mm": 10.383,
+   "pose_before_board": [
+    192.01,
+    331.94,
+    270,
+    false
+   ],
+   "moved": false,
+   "reason": "no free spot or swap partner in its own area nearer the pin than today",
+   "nearest_free_in_area_mm": 12.118,
+   "summing_node": [
+    {
+     "amp_pin": "U5109 pin 13",
+     "parts_on_net": 2,
+     "on_net_within_5mm": [],
+     "occupying_5mm_circle_same_face": [
+      {
+       "ref": "C5135",
+       "why_kept": "M1 decoupling"
+      },
+      {
+       "ref": "R5147",
+       "why_kept": "inverting-input net"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "R2299",
+   "function": "F2",
+   "face": "B",
+   "serves": [
+    "U2215 pin 9"
+   ],
+   "before_mm": 10.335,
+   "pose_before_board": [
+    173.61,
+    183.04,
+    90,
+    true
+   ],
+   "moved": false,
+   "reason": "no free spot or swap partner in its own area nearer the pin than today",
+   "nearest_free_in_area_mm": 10.411,
+   "summing_node": [
+    {
+     "amp_pin": "U2215 pin 9",
+     "parts_on_net": 4,
+     "on_net_within_5mm": [
+      "C2215"
+     ],
+     "occupying_5mm_circle_same_face": [
+      {
+       "ref": "C2215",
+       "why_kept": "inverting-input net"
+      },
+      {
+       "ref": "C2244",
+       "why_kept": "M1 decoupling"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

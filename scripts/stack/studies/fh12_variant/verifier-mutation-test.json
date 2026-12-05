@@ -1,0 +1,402 @@
+{
+ "test": "verify_variant pass-through mutations, DS-285",
+ "expected_pass_throughs": 26,
+ "declared_pass_throughs": 26,
+ "cases": 56,
+ "good": 56,
+ "failures": [],
+ "rows": [
+  {
+   "mutation": "none",
+   "expect": "pass",
+   "passes": true,
+   "error": null,
+   "good": true
+  },
+  {
+   "mutation": "none, no expected set",
+   "expect": "pass",
+   "passes": true,
+   "error": null,
+   "good": true
+  },
+  {
+   "mutation": "K /H1/SLEW_BUFFERED removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('K', '/H1/SLEW_BUFFERED')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "K /H1/SLEW_BUFFERED removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('K', '/H1/SLEW_BUFFERED')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "K /H2/SLEW_BUFFERED removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('K', '/H2/SLEW_BUFFERED')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "K /H2/SLEW_BUFFERED removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('K', '/H2/SLEW_BUFFERED')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "K /X1/A_BUFFER removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('K', '/X1/A_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "K /X1/A_BUFFER removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('K', '/X1/A_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "K /X1/B_BUFFER removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('K', '/X1/B_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "K /X1/B_BUFFER removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('K', '/X1/B_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "K /X1/SELECTOR_REMOTE removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('K', '/X1/SELECTOR_REMOTE')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "K /X1/SELECTOR_REMOTE removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('K', '/X1/SELECTOR_REMOTE')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "K /X2/A_BUFFER removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('K', '/X2/A_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "K /X2/A_BUFFER removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('K', '/X2/A_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "K /X2/B_BUFFER removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('K', '/X2/B_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "K /X2/B_BUFFER removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('K', '/X2/B_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "K /X2/SELECTOR_REMOTE removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('K', '/X2/SELECTOR_REMOTE')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "K /X2/SELECTOR_REMOTE removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('K', '/X2/SELECTOR_REMOTE')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E5/ENV_BUFFER removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E5/ENV_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E5/ENV_BUFFER removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E5/ENV_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E5/NOT_FALL removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E5/NOT_FALL')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E5/NOT_FALL removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E5/NOT_FALL')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E6/ENV_BUFFER removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E6/ENV_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E6/ENV_BUFFER removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E6/ENV_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E6/NOT_RISE removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E6/NOT_RISE')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E6/NOT_RISE removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E6/NOT_RISE')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E6/NOT_FALL removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E6/NOT_FALL')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E6/NOT_FALL removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E6/NOT_FALL')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E5/NOT_RISE removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E5/NOT_RISE')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E5/NOT_RISE removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E5/NOT_RISE')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E4/ENV_BUFFER removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E4/ENV_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E4/ENV_BUFFER removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E4/ENV_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E4/NOT_FALL removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E4/NOT_FALL')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E4/NOT_FALL removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E4/NOT_FALL')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E4/NOT_RISE removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E4/NOT_RISE')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E4/NOT_RISE removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E4/NOT_RISE')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E1/ENV_BUFFER removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E1/ENV_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E1/ENV_BUFFER removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E1/ENV_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E1/NOT_FALL removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E1/NOT_FALL')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E1/NOT_FALL removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E1/NOT_FALL')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E2/ENV_BUFFER removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E2/ENV_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E2/ENV_BUFFER removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E2/ENV_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E2/NOT_RISE removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E2/NOT_RISE')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E2/NOT_RISE removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E2/NOT_RISE')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E2/NOT_FALL removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E2/NOT_FALL')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E2/NOT_FALL removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E2/NOT_FALL')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E3/ENV_BUFFER removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E3/ENV_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E3/ENV_BUFFER removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E3/ENV_BUFFER')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E3/NOT_RISE removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E3/NOT_RISE')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E3/NOT_RISE removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E3/NOT_RISE')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E3/NOT_FALL removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E3/NOT_FALL')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E3/NOT_FALL removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E3/NOT_FALL')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E1/NOT_RISE removed from the declaration, with expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E1/NOT_RISE')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "P /E1/NOT_RISE removed from the declaration, netlist check only",
+   "expect": "fail",
+   "passes": false,
+   "error": "pass-throughs in the netlists differ from the declaration: undeclared=[('P', '/E1/NOT_RISE')] not found=[]",
+   "good": true
+  },
+  {
+   "mutation": "('K', '/H1/SLEW_BUFFERED') removed from the expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "declared pass-throughs differ from the expected set: missing=[] extra=[('K', '/H1/SLEW_BUFFERED')]",
+   "good": true
+  },
+  {
+   "mutation": "('K', '/H2/SLEW_BUFFERED') removed from the expected set",
+   "expect": "fail",
+   "passes": false,
+   "error": "declared pass-throughs differ from the expected set: missing=[] extra=[('K', '/H2/SLEW_BUFFERED')]",
+   "good": true
+  }
+ ]
+}

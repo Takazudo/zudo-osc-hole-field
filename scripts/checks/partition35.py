@@ -181,9 +181,14 @@ def build():
         if b=='K':holes +=[{'id':'K-SERVICE-'+str(i+1),'center':a['center_mm'],'diameter_mm':a['diameter_mm']} for i,a in enumerate(ports['K_service_apertures'])]
         layernames=['F.Cu',*(f'In{i}.Cu' for i in range(1,s['layers']-1)),'B.Cu']
         # Owner decision 2026-10-03 (#38): six-layer jack halves are signal/AGND/signal/signal+-12V fill/+12V/signal.
+        # Owner decision DS-316 (2026-12-02): eight layers give -12V its own In4 plane and +12V moves to In5.
         roles={4:{'In1.Cu':'continuous AGND','In2.Cu':'split regulated power planes'},
-               6:{'In1.Cu':'continuous AGND','In2.Cu':'inner signals','In3.Cu':'inner signals with -12V plane fill','In4.Cu':'continuous +12V plane'}}.get(s['layers'],{})
+               6:{'In1.Cu':'continuous AGND','In2.Cu':'inner signals','In3.Cu':'inner signals with -12V plane fill','In4.Cu':'continuous +12V plane'},
+               8:{'In1.Cu':'continuous AGND','In2.Cu':'inner signals','In3.Cu':'inner signals','In4.Cu':'continuous -12V plane','In5.Cu':'continuous +12V plane','In6.Cu':'inner signals'}}.get(s['layers'],{})
         stack=[{'layer':n,'role':roles.get(n,'signals / local AGND fill'),'copper_oz':s['copper_oz']} for n in layernames]
+        if s['layers']==8:
+            # DS-318: dielectric thicknesses are not modelled; the note rides in the existing stackup `material` field.
+            for row in stack:row['material']='not modelled; no fabricator 8-layer stackup is retained'
         regions=[]
         for instance in sorted({p['instance'] for p in selected if not p['panel_uid']}):
             for side in ('F.Cu','B.Cu'):
@@ -221,16 +226,16 @@ def build():
         if b=='EL':
             # Draft routing classes and AGND pours only; no qualification implied.
             definition['routing']=read('design/partition/stage-optical-routing.json')
-        if b in JACK_BOARDS or (b=='K' and s['layers']==6):
+        if b in JACK_BOARDS or (b=='K' and s['layers'] in (6,8)):
             definition['routing']={'min_track_width_mm':.1,'net_classes':[
                 {'name':'Default','nets':[],'track_width_mm':.2,'clearance_mm':.2,'via_diameter_mm':.6,'via_drill_mm':.3},
                 {'name':'Rails','nets':['+12V','-12V','+5V'],'track_width_mm':.4,'clearance_mm':.25,'via_diameter_mm':.7,'via_drill_mm':.3},
                 {'name':'Ground','nets':['AGND'],'track_width_mm':.5,'clearance_mm':.25,'via_diameter_mm':.7,'via_drill_mm':.3}],
                 'zones':[{'name':'agnd_plane','net':'AGND','layers':['In1.Cu'],'clearance_mm':.25,'min_thickness_mm':.15,'pad_connection':'full'},
                     {'name':'agnd_surface','net':'AGND','layers':['F.Cu','B.Cu'],'clearance_mm':.25,'min_thickness_mm':.15,'pad_connection':'full'}]+([
-                    {'name':'-12V_plane','net':'-12V','layers':['In3.Cu'],'clearance_mm':.25,'min_thickness_mm':.15,'pad_connection':'full'},
-                    {'name':'+12V_plane','net':'+12V','layers':['In4.Cu'],'clearance_mm':.25,'min_thickness_mm':.15,'pad_connection':'full'}]
-                    if s['layers']==6 else [
+                    {'name':'-12V_plane','net':'-12V','layers':[{6:'In3.Cu',8:'In4.Cu'}[s['layers']]],'clearance_mm':.25,'min_thickness_mm':.15,'pad_connection':'full'},
+                    {'name':'+12V_plane','net':'+12V','layers':[{6:'In4.Cu',8:'In5.Cu'}[s['layers']]],'clearance_mm':.25,'min_thickness_mm':.15,'pad_connection':'full'}]
+                    if s['layers'] in (6,8) else [
                     {'name':rail+'_plane','net':rail,'layers':['In2.Cu'],'polygon':polygon,'clearance_mm':.25,'min_thickness_mm':.15,'pad_connection':'full'}
                     for rail,polygon in jack_rail_polygons(s,d,b).items()])}
             if 'jack_terminal_transfer' in d:
@@ -239,7 +244,7 @@ def build():
         boards.append({**s,'board_key':b,'role':{'JL':'left jack interfaces, whole local islands','JR':'right jack interfaces, whole local islands','P':'all pots/toggles/buttons and complete slew/control circuits','K':'distinct rear signal core and conditional load-side power star','EL':'complete stage-indicator circuits'}.get(b,'one selected stepped octave adapter'),
                        'facing_panel':'F.Cu','status':'PROPOSAL','supply_domain':'EXT','physical_package_count':len(selected),'fitted_package_count':sum(not p['dnp'] for p in selected),'definition':'design/boards/'+s['id']+'.json',
                        'single_board_assembly': 'Standard PCBA eligible size envelope' if b in (*JACK_BOARDS,'P','K','EL') else 'PROPOSAL one adapter per 70x70 mm factory handling panel, below250x250mm delivery cap; exact tabs/tooling #39, no order files',
-                       'layer_reason':'Six layers (owner decision 2026-10-03, #38): F/In2/In3/B signals, In1 AGND, -12V fill on In3 and +12V plane on In4; four layers failed the cut-line routing bound' if s['layers']==6 and b in JACK_BOARDS else 'Six layers (#43, same stack as the jack halves): F/In2/In3/B signals, In1 AGND, -12V fill on In3 and +12V plane on In4; four layers failed the cut-line routing bound after locality placement' if s['layers']==6 else 'Four layers: inner AGND plus rail planes; 2 oz plane-resistance requirement' if s['layers']==4 else 'EL 0.4 mm two-layer exception: complete sparse local LED loops, rear AGND fill and quiet signal returns' if b=='EL' else 'Passive selector adapter; two layers with local return fill; no sensitive storage circuit',
+                       'layer_reason':'Eight layers (owner decision DS-316, 2026-12-02): F/In2/In3/In6/B signals, In1 AGND, -12V plane on In4 and +12V plane on In5; six layers left 435 open edges and 21 open -12V edges on JR (DS-317); dielectric stack not modelled' if s['layers']==8 else 'Six layers (owner decision 2026-10-03, #38): F/In2/In3/B signals, In1 AGND, -12V fill on In3 and +12V plane on In4; four layers failed the cut-line routing bound' if s['layers']==6 and b in JACK_BOARDS else 'Six layers (#43, same stack as the jack halves): F/In2/In3/B signals, In1 AGND, -12V fill on In3 and +12V plane on In4; four layers failed the cut-line routing bound after locality placement' if s['layers']==6 else 'Four layers: inner AGND plus rail planes; 2 oz plane-resistance requirement' if s['layers']==4 else 'EL 0.4 mm two-layer exception: complete sparse local LED loops, rear AGND fill and quiet signal returns' if b=='EL' else 'Passive selector adapter; two layers with local return fill; no sensitive storage circuit',
                        'field_status':{'id':'DERIVED','physical_package_count':'DERIVED','fitted_package_count':'DERIVED','outline':'PROPOSAL','face_z_mm':'PROPOSAL','thickness_mm':'PROPOSAL','layers':'PROPOSAL','copper_oz':'PROPOSAL'}})
         for h in holes:
             if '-SERVICE-' in h['id'] or '-PASSAGE-' in h['id']:continue

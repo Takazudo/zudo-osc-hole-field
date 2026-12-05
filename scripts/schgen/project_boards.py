@@ -37,12 +37,19 @@ def load_partition():
     return json.loads((ROOT / 'design/partition/partition.json').read_text())
 
 
-def project(partition=None):
+def project(partition=None, retired_refs=frozenset(), transform=None, floorplan_overlay=None):
+    """retired_refs: master packages left out on purpose (a variant's retired boards); empty for the tracked boards.
+    transform(families, instances) -> (families, instances): a variant's change to the finished specification;
+    floorplan_overlay {ref: placement}: entries a variant adds or replaces in memory. Both None for the tracked boards."""
     partition = partition or load_partition()
     source_families, source_instances = specification()
+    if transform is not None:
+        source_families, source_instances = transform(source_families, source_instances)
     family_by_name = {f.name: f for f in source_families}
     assignment = {x['ref']: x for x in partition['assignment']['components']}
     floorplan = {x['ref']: x for x in json.loads((ROOT/'design/partition/floorplan-candidate.json').read_text())['placements']}
+    floorplan.update(floorplan_overlay or {})
+    floorplan = {r: x for r, x in floorplan.items() if r not in retired_refs}
     if set(floorplan) != set(assignment): raise ValueError('floorplan/assignment reference mismatch')
     if len(assignment) != len(partition['assignment']['components']):
         raise ValueError('duplicate assigned package')
@@ -64,6 +71,8 @@ def project(partition=None):
             if part.symbol.rsplit(':', 1)[-1] in {'PWR_FLAG', 'GND', 'VCC'}:
                 continue
             item = assignment.get(ref)
+            if item is None and ref in retired_refs:
+                continue
             if item is None:
                 raise ValueError(f'physical package missing board assignment: {ref}')
             board = item['board']
@@ -104,7 +113,17 @@ def project(partition=None):
     return partition, source_families, source_instances, short_to_id, families, instances, canon
 
 
-def interface_family(board, partition, canon):
+def gh_header_style(c):
+    """Symbol, footprint and fields of a declared JST GH interface header (the tracked boards)."""
+    count = c['contacts']
+    return {'symbol': f'zudo-osc-hole-field:JST_GH{count}_BM', 'footprint': f'zudo-osc-hole-field:JST_GH{count}_BM_TopEntry',
+            'value': c['header_mpn'], 'in_bom': True, 'on_board': True,
+            'attributes': {'MPN': c['header_mpn'], 'Manufacturer': 'JST', 'BoardSide': c['side'],
+                           'KiCadOrientationDeg': str(c['kicad_orientation_deg']),
+                           'FootprintOriginMm': ','.join(map(str, c['footprint_origin_mm']))}}
+
+
+def interface_family(board, partition, canon, connector_style=gh_header_style):
     parts = []
     contacts = [c for c in partition['connectors'] if c['board'] == board]
     terminals = [t for t in partition['load_side_terminals'] if t['board'] == board]
@@ -114,13 +133,11 @@ def interface_family(board, partition, canon):
             if v not in (None, 'NC'):
                 canon.setdefault(net_token(v), v)
         pins.update({x: None for x in c['mechanical_pads']})
-        count = c['contacts']
-        parts.append(Part(key=c['pcb_reference'], symbol=f'zudo-osc-hole-field:JST_GH{count}_BM', prefix='J', ordinal=1,
+        style = connector_style(c)
+        parts.append(Part(key=c['pcb_reference'], symbol=style['symbol'], prefix='J', ordinal=1,
             unit=0, x=35 + (n % 3) * 65, y=40 + ((n // 3) % 8) * 30, page=1 + n // 24,
-            pins=pins, panel_ref=c['pcb_reference'], footprint=f'zudo-osc-hole-field:JST_GH{count}_BM_TopEntry',
-            value=c['header_mpn'], attributes={'MPN': c['header_mpn'], 'Manufacturer': 'JST',
-            'BoardSide': c['side'], 'KiCadOrientationDeg': str(c['kicad_orientation_deg']),
-            'FootprintOriginMm': ','.join(map(str, c['footprint_origin_mm']))}))
+            pins=pins, panel_ref=c['pcb_reference'], footprint=style['footprint'],
+            value=style['value'], attributes=style['attributes'], in_bom=style['in_bom'], on_board=style['on_board']))
     start_page = 1 + (len(contacts) + 23) // 24
     for n, t in enumerate(terminals):
         net = t['net']; canon.setdefault(net_token(net), net)
@@ -175,9 +192,21 @@ def write_footprint():
     (ROOT/'circuit/cad-receipts/footprint-load-wire-terminal-4x4mm.receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
 
 
-def main():
-    partition, _, _, short_to_id, families, instances, canon = project()
-    write_footprint()
+INTERFACE_SYMBOLS = ('JST_GH3_BM', 'JST_GH7_BM', 'JST_GH8_BM', 'TestPoint')
+
+
+def main(partition=None, *, retired_refs=frozenset(), output_root=None, connector_style=gh_header_style, board_dir=None,
+         interface_symbols=INTERFACE_SYMBOLS, extra_symbols=None, extra_sym_libs=(), write_shared=True, token_report=None,
+         transform=None, floorplan_overlay=None):
+    """Defaults regenerate the tracked boards. A variant passes its in-memory partition, its retired packages, an
+    ignored output root, a board directory name so that each board sits at the depth of boards/<id>/, and its
+    connector style; write_shared=False leaves the shared
+    footprint and receipt untouched, and token_report moves the net-token report off design/reports; transform and
+    floorplan_overlay are passed to project()."""
+    partition, _, _, short_to_id, families, instances, canon = project(partition, retired_refs, transform, floorplan_overlay)
+    output_root = output_root or ROOT/'boards'
+    if write_shared:
+        write_footprint()
     symbols = {}
     for fs in families.values():
         for f in fs:
@@ -186,11 +215,12 @@ def main():
                 key = p.symbol.split(':', 1)[1]
                 symbols[p.symbol] = (LibrarySymbol.from_fixture(p.symbol, ROOT/'scripts/schgen/fixtures'/f'{key}.kicad_sympart')
                     if key in FIXTURES else load_symbol(key))
-    for key in ('JST_GH3_BM', 'JST_GH7_BM', 'JST_GH8_BM', 'TestPoint'):
+    for key in interface_symbols:
         symbols[f'zudo-osc-hole-field:{key}'] = load_symbol(key)
+    symbols.update(extra_symbols or {})
     symbols['Fixture:PWR_FLAG'] = LibrarySymbol.from_fixture('Fixture:PWR_FLAG', ROOT/'scripts/schgen/fixtures/PWR_FLAG.kicad_sympart')
     for short, board_id in short_to_id.items():
-        fs = [*families[board_id], interface_family(short, partition, canon)]
+        fs = [*families[board_id], interface_family(short, partition, canon, connector_style)]
         ins = [*instances[board_id], Instance(fs[-1].name, f'INTERFACES_{short}', 999)]
         power_nets = set()
         for family in fs:
@@ -207,7 +237,7 @@ def main():
             fs.append(ff)
             ins.append(Instance(ff.name, f'POWER_FLAGS_{short}', 998))
         generated = render(tuple(fs), tuple(ins), symbols, board_id)
-        output = ROOT/'boards'/board_id
+        output = output_root/(board_dir(board_id) if board_dir else board_id)
         for stale in (output/'sheets').glob('*.kicad_sch'):
             if f'sheets/{stale.name}' not in generated and '(generator "zudo_schgen")' in stale.read_text():
                 stale.unlink()
@@ -216,9 +246,9 @@ def main():
         project_path=output/f'{board_id}.kicad_pro'
         if not project_path.exists():
             project_path.write_text(json.dumps({'meta': {'filename': f'{board_id}.kicad_pro', 'version': 1}, 'sheets': [], 'text_variables': {}}, indent=2)+'\n')
-        (output/'sym-lib-table').write_text('(sym_lib_table\n  (version 7)\n  (lib (name "zudo-osc-hole-field") (type "KiCad") (uri "${KIPRJMOD}/../../symbols/zudo-osc-hole-field.kicad_sym") (options "") (descr ""))\n  (lib (name "Fixture") (type "KiCad") (uri "${KIPRJMOD}/../../scripts/schgen/fixtures/fixture.kicad_sym") (options "") (descr ""))\n)\n')
+        (output/'sym-lib-table').write_text('(sym_lib_table\n  (version 7)\n  (lib (name "zudo-osc-hole-field") (type "KiCad") (uri "${KIPRJMOD}/../../symbols/zudo-osc-hole-field.kicad_sym") (options "") (descr ""))\n  (lib (name "Fixture") (type "KiCad") (uri "${KIPRJMOD}/../../scripts/schgen/fixtures/fixture.kicad_sym") (options "") (descr ""))\n' + ''.join(extra_sym_libs) + ')\n')
         (output/'fp-lib-table').write_text('(fp_lib_table\n  (version 7)\n  (lib (name "zudo-osc-hole-field") (type "KiCad") (uri "${KIPRJMOD}/../../footprints/kicad/zudo-osc-hole-field.pretty") (options "") (descr ""))\n)\n')
-    report = ROOT/'design/reports/board-net-tokens.json'
+    report = token_report or ROOT/'design/reports/board-net-tokens.json'
     report.write_text(json.dumps(canon, indent=2, sort_keys=True)+'\n')
     print(f'Generated {len(short_to_id)} draft board schematics, {len(partition["connectors"])} headers, {len(partition["load_side_terminals"])} terminals')
 

@@ -1,0 +1,1179 @@
+{
+ "status": "PROBE, not adopted: run 2d with N1 against the cut-out in B-upper and the face move fixed to H1 (KR_PROBE_MOVES, outside the run 2c method); unvalidated draft; #318 stays HOLD; physical fit NOT RUN",
+ "decisions": [
+  "DS-245",
+  "DS-246",
+  "DS-247",
+  "DS-248",
+  "DS-249",
+  "DS-250"
+ ],
+ "stop": null,
+ "switch": "KR_RUN2D=1 (k_rows.py, run2c.py); without it runs 2, 2b and 2c are unchanged",
+ "reproducibility": {
+  "run2c": "k_rows.py with the run 2c env (KR_RUN2C, KR_MOVE=M5B, KR_OVERLAP, KR_HAND U219/U218) on run2c/area-plan-r3.json: poses.json, plan-draft.json and meta.json byte-identical to run2c/final after the change"
+ },
+ "inputs": {
+  "cut_out": [
+   4.0,
+   8.0,
+   98.0,
+   110.5
+  ],
+  "outline": [
+   [
+    98,
+    8
+   ],
+   [
+    314,
+    8
+   ],
+   [
+    314,
+    246
+   ],
+   [
+    258,
+    246
+   ],
+   [
+    258,
+    292
+   ],
+   [
+    4,
+    292
+   ],
+   [
+    4,
+    110.5
+   ],
+   [
+    98,
+    110.5
+   ]
+  ],
+  "resite": "scripts/stack/studies/mc04_k_replace/link-resite-run2d.json",
+  "layout": "scripts/stack/studies/mc04_k_replace/area-plan-run2d-probe-n1-layout.json",
+  "study": "scripts/stack/studies/mc04_k_replace/pd20-rotate-study.json"
+ },
+ "replan": {
+  "scope": "only the four bands that border the cut-out (F-upper, B-upper start at x 98.5; F-row1-left, B-row1-left start at y 111); every other band as run 2; the function rectangles inside all bands are re-cut by the run 2c driver from measured need, as in run 2c",
+  "bands": [
+   {
+    "band": "F-upper",
+    "from": [
+     116.5,
+     8.5,
+     313.5,
+     97.5
+    ],
+    "to": [
+     98.5,
+     8.5,
+     313.5,
+     97.5
+    ]
+   },
+   {
+    "band": "F-row1-left",
+    "from": [
+     4.5,
+     105.5,
+     116.5,
+     161.0
+    ],
+    "to": [
+     4.5,
+     111.0,
+     116.5,
+     161.0
+    ]
+   },
+   {
+    "band": "B-upper",
+    "from": [
+     116.5,
+     8.5,
+     313.5,
+     97.5
+    ],
+    "to": [
+     98.5,
+     8.5,
+     313.5,
+     97.5
+    ]
+   },
+   {
+    "band": "B-row1-left",
+    "from": [
+     4.5,
+     105.5,
+     116.5,
+     155.0
+    ],
+    "to": [
+     4.5,
+     111.0,
+     116.5,
+     155.0
+    ]
+   }
+  ],
+  "unassigned_strip": [
+   98.5,
+   98.5,
+   116.5,
+   111.0
+  ]
+ },
+ "driver": {
+  "face_moves": [
+   "H1"
+  ],
+  "fill_before_moves": {
+   "F": 0.9176,
+   "B": 0.9786
+  },
+  "fill_after_moves": {
+   "F": 0.9434,
+   "B": 0.9416
+  },
+  "rounds": [
+   {
+    "round": 1,
+    "returncode": 3,
+    "ics_without_room": [
+     "U4644 E6 F",
+     "U4505 E5 B",
+     "U1207 O2 B",
+     "U1417 O4 F",
+     "U216 H2 F",
+     "U7305 A03 F"
+    ]
+   },
+   {
+    "round": 2,
+    "returncode": 3,
+    "ics_without_room": [
+     "U4643 E6 F",
+     "U4644 E6 F",
+     "U4538 E5 B",
+     "U4505 E5 B",
+     "U1417 O4 F",
+     "U7305 A03 F"
+    ]
+   },
+   {
+    "round": 3,
+    "returncode": 3,
+    "ics_without_room": [
+     "U7105 A01 F"
+    ]
+   },
+   {
+    "round": "3 with edge overlap",
+    "returncode": 0,
+    "ics_without_room": []
+   }
+  ],
+  "channels_narrowed": [
+   {
+    "band": "F-row1-left",
+    "face": "F",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "A03 short of room in round 2"
+   },
+   {
+    "band": "B-row1",
+    "face": "B",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "E5 short of room in round 2"
+   },
+   {
+    "band": "F-row1",
+    "face": "F",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "E6 short of room in round 2"
+   },
+   {
+    "band": "F-row3",
+    "face": "F",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "O4 short of room in round 2"
+   }
+  ],
+  "result_dir": ".circuit-cache/mc04-k-replace/probe-b/round3-overlap"
+ },
+ "hand_placements": [
+  {
+   "ref": "U6101",
+   "pose": [
+    278.0,
+    24.5,
+    0.0
+   ],
+   "decision": "DS-245 (1)",
+   "note": "as run 2c"
+  }
+ ],
+ "hand_placements_not_needed": [
+  "U219",
+  "U218 (DS-246): the round 3 overlap pass completed without them"
+ ],
+ "placed": {
+  "parts": 3669,
+  "unplaced": 0,
+  "locked_kept": 50,
+  "unlocked": 11,
+  "placement_how": {
+   "fixed (locked)": 50,
+   "fixed by hand (DS-245)": 1,
+   "in its row (shelf)": 387,
+   "in its area (rows full)": 40,
+   "in its area, crossing its edge into the channel (DS-245 (4))": 1,
+   "beside its IC": 1517,
+   "in its IC cell": 1003,
+   "in its area": 583,
+   "loose parts row, in its area": 31,
+   "near its connected part (no area), outside its area": 6,
+   "face-kept, beside its owner block": 43,
+   "face-kept, beside its owner block (spill)": 7
+  }
+ },
+ "courtyard_overlaps": [],
+ "pth_inside_courtyard": 0,
+ "ics_outside_their_area": [],
+ "ics_over_their_edge_ds245_4": [
+  {
+   "ic": "U7105",
+   "function": "A01",
+   "face": "F",
+   "depth_mm": 0.56
+  }
+ ],
+ "M1": {
+  "pairs": 629,
+  "met": 619
+ },
+ "M2": {
+  "pads": 988,
+  "met": 681,
+  "unmet_by_class": {
+   "0603 passives": {
+    "count": 202,
+    "other_face": 1,
+    "examples": [
+     "RB1121.2 to U1111.6 5.01 mm",
+     "R4169.2 to U4144.6 7.485 mm",
+     "R4170.2 to U4144.6 7.836 mm",
+     "R4168.2 to U4144.6 5.428 mm",
+     "R4172.2 to U4144.9 6.318 mm",
+     "R4171.2 to U4144.9 5.554 mm",
+     "R7318.2 to U7305.2 5.309 mm",
+     "R4552.2 to U4543.6 5.554 mm"
+    ]
+   },
+   "trimmers": {
+    "count": 78,
+    "other_face": 46,
+    "examples": [
+     "RV6104.2 to U6104.2 6.847 mm",
+     "RV6104.3 to U6104.2 5.849 mm",
+     "RV2308.2 to U2309.2 6.081 mm",
+     "RV2308.3 to U2309.2 8.604 mm",
+     "RV4602.2 to U4640.9 11.663 mm",
+     "RV4602.3 to U4640.9 9.268 mm",
+     "RV4603.2 to U4640.13 11.427 mm",
+     "RV4603.3 to U4640.13 8.894 mm"
+    ]
+   },
+   "diodes and transistors": {
+    "count": 17,
+    "other_face": 0,
+    "examples": [
+     "Q2105.2 to U2114.6 5.551 mm",
+     "D2143.1 to U2119.13 6.655 mm",
+     "Q4101.6 to U4140.13 5.111 mm",
+     "D4310.1 to U4347.13 5.724 mm",
+     "D8334.1 to U8318.9 5.673 mm",
+     "D8338.1 to U8318.13 10.981 mm",
+     "Q2306.2 to U2315.9 7.373 mm",
+     "D2324.2 to U2315.13 9.159 mm"
+    ]
+   },
+   "IC-to-IC pads": {
+    "count": 10,
+    "other_face": 3,
+    "examples": [
+     "U5105.5 to U5109.6 72.934 mm",
+     "U2307.5 to U2315.13 48.736 mm",
+     "U2307.12 to U2316.2 35.235 mm",
+     "U2207.12 to U2216.2 61.756 mm",
+     "U2107.12 to U2116.2 20.674 mm",
+     "U5205.5 to U5209.6 19.352 mm",
+     "U8307.5 to U8313.6 7.687 mm",
+     "U2107.5 to U2115.13 12.704 mm"
+    ]
+   }
+  }
+ },
+ "spilled_passives": [
+  "RV4506",
+  "RVO1206",
+  "RVO1207",
+  "RVO1110",
+  "RV2111",
+  "RV2113",
+  "RV4206"
+ ],
+ "ratsnest_per_rail": {
+  "before": {
+   "signals_mm": 73800.1,
+   "AGND_mm": 7191.4,
+   "rails_mm": {
+    "+12V": 3629.3,
+    "-12V": 2722.9,
+    "+5V": 2925.4
+   },
+   "signal_nets": 2954
+  },
+  "after": {
+   "signals_mm": 74850.7,
+   "AGND_mm": 7590.1,
+   "rails_mm": {
+    "+12V": 3746.0,
+    "-12V": 3035.6,
+    "+5V": 3342.7
+   },
+   "signal_nets": 2954
+  },
+  "rule": "sum over nets of the minimum spanning tree of pad centres; GH header pads left out on both sides; rails and AGND apart"
+ },
+ "channels": {
+  "narrowed": [
+   {
+    "band": "F-row1-left",
+    "face": "F",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "A03 short of room in round 2"
+   },
+   {
+    "band": "B-row1",
+    "face": "B",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "E5 short of room in round 2"
+   },
+   {
+    "band": "F-row1",
+    "face": "F",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "E6 short of room in round 2"
+   },
+   {
+    "band": "F-row3",
+    "face": "F",
+    "from_mm": 3.0,
+    "to_mm": 2.0,
+    "why": "O4 short of room in round 2"
+   }
+  ],
+  "pairs_under_3mm": 48,
+  "pairs_under_3mm_outside_reported_narrowed_bands": []
+ },
+ "hand_moves_ds247": {
+  "rule": "DS-247 adoption step: hand-fix the far feedback passives of run 2c without re-running the placer.\nEach R/C part with an inverting-input pad more than 10 mm from its amplifier pin moves to the free spot nearest that\npin, on its own face, with its courtyard inside its own function rectangle (area-plan-run2c-r3), using the placer's\noccupancy rule (courtyards grown by GROW on both sides, through-hole pads plus TH_GROW on the opposite face, reservations\nand fixed parts from setup). Locked parts and decoupling capacitors (M1) are not moved.",
+  "moved": [
+   {
+    "ref": "R2395",
+    "function": "F3",
+    "face": "B",
+    "serves": [
+     "U2314 pin 13"
+    ],
+    "before_mm": 21.967,
+    "pose_before_board": [
+     294.44,
+     247.61,
+     180,
+     true
+    ],
+    "moved": true,
+    "how": "free spot",
+    "after_mm": 6.728,
+    "pose_after_board": [
+     320.17,
+     259.42,
+     0.0,
+     true
+    ],
+    "met_5mm": false
+   },
+   {
+    "ref": "R2393",
+    "function": "F3",
+    "face": "B",
+    "serves": [
+     "U2314 pin 9"
+    ],
+    "before_mm": 14.593,
+    "pose_before_board": [
+     303.44,
+     240.31,
+     0,
+     true
+    ],
+    "moved": true,
+    "how": "free spot",
+    "after_mm": 11.225,
+    "pose_after_board": [
+     316.37,
+     259.54,
+     0.0,
+     true
+    ],
+    "met_5mm": false
+   },
+   {
+    "ref": "RB2117",
+    "function": "F1",
+    "face": "F",
+    "serves": [
+     "U2119 pin 13"
+    ],
+    "before_mm": 12.049,
+    "pose_before_board": [
+     191.01,
+     176.64,
+     90,
+     false
+    ],
+    "moved": true,
+    "how": "free spot",
+    "after_mm": 7.471,
+    "pose_after_board": [
+     193.58,
+     182.01,
+     90.0,
+     false
+    ],
+    "met_5mm": false
+   }
+  ],
+  "not_moved": 11
+ },
+ "drc_native": {
+  "kicad": "10.0.6",
+  "violation_types": {
+   "silk_edge_clearance": 28,
+   "text_height": 4,
+   "silk_overlap": 199,
+   "silk_over_copper": 199
+  },
+  "unconnected_items": 499,
+  "schematic_parity_items": 0,
+  "note": "no copper (Ruling 4), so unconnected items are expected"
+ },
+ "checks": {
+  "C1": {
+   "expected_components": 3669,
+   "on_board": 3669,
+   "missing": [],
+   "duplicates": [],
+   "outside_outline_or_in_cut_out": [],
+   "extra_on_board": [],
+   "pass": true,
+   "dropped_headers": 196
+  },
+  "C3": {
+   "hits": [],
+   "in_cut_out": [],
+   "k_connector_strip_entries": [
+    {
+     "ref": "R1612",
+     "id": "O-K-O3"
+    },
+    {
+     "ref": "R1601",
+     "id": "P-K-P-L07"
+    },
+    {
+     "ref": "C1607",
+     "id": "P-K-P-L07"
+    }
+   ],
+   "independent_hits": [],
+   "pass": true
+  },
+  "C4_parity": {
+   "netlist_components": 3865,
+   "only_dropped_headers": true,
+   "pads_compared": 12598,
+   "pad_partition_differences": [],
+   "pad_partition_difference_count": 0,
+   "netlist_pads_absent_on_board": 0,
+   "todays_board": {
+    "pads_compared": 12598,
+    "differences": 0,
+    "absent": 0
+   },
+   "rule": "each board net maps to exactly one netlist net and back, over every pad of every non-header part",
+   "pass": true
+  },
+  "pose_verify": {
+   "pads_compared": 12598,
+   "worst_mm": 0.0,
+   "mismatches": 0,
+   "pass": true
+  }
+ },
+ "pd20": {
+  "goal_mm": 15.0,
+  "nearest_ds97_package": {
+   "ref": "U2101",
+   "distance_mm": 21.78
+  },
+  "nearest_protected_net_pad": {
+   "ref": "U8208",
+   "net": "XEAF45AF487390AECB855",
+   "distance_mm": 51.57
+  }
+ },
+ "fixings": [
+  {
+   "id": "SLV-U1",
+   "record_K": [
+    74.0,
+    28.0
+   ],
+   "new_K": [
+    120.5,
+    60.0
+   ],
+   "moved_mm": 56.4469,
+   "r_K": 4.05,
+   "r_front": 3.75,
+   "boards": [
+    "K",
+    "JL"
+   ],
+   "note": "sleeve between K and JL: the site must lie under JL as well",
+   "run2_site_kept": false
+  },
+  {
+   "id": "K-SUP-1",
+   "record": [
+    6.5,
+    10.5
+   ],
+   "run2": [
+    25.5,
+    107.5
+   ],
+   "new": [
+    15.5,
+    113.0
+   ],
+   "moved_from_run2_mm": 11.4127,
+   "moved_from_record_mm": 102.8944,
+   "hole_mm": 2.2,
+   "collar_mm": [
+    13.9,
+    111.4,
+    17.1,
+    114.6
+   ],
+   "note": "run 2 site (25.5, 107.5) lies in the strip K loses (y 105 to 110.5); nearest spot with the 3.2 mm collar 0.9 mm inside the edge, off the cut-out and clear of every reservation"
+  }
+ ],
+ "power_entry": [
+  {
+   "id": "PE-J67",
+   "rect": [
+    98.3,
+    78.0,
+    108.3,
+    98.0
+   ],
+   "faces": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "size_mm": [
+    10.0,
+    20.0
+   ],
+   "edge": "inner x edge of the cut-out (x = 98)",
+   "moved_from_target_mm": 0.0,
+   "status": "PROVISIONAL: faces the J6/J7 wire entries of the zudo-pd P1 proposal at panel (89.5, 81.5) and (89.5, 94.5) (pd20-rotate-study.json); zudo-pd is finalising the positions; 10 x 20 mm ASSUMED as H7-Y"
+  }
+ ],
+ "power_entry_released": [
+  {
+   "id": "H7-Y",
+   "rect": [
+    80.2,
+    105.3,
+    100.2,
+    115.3
+   ],
+   "reason": "J6/J7 turned with PD20 (DS-250); no longer faces either terminal"
+  }
+ ],
+ "pd20_fixing_on_K": "none reserved on K (owner choice pending; case floor recommended)",
+ "rail_protection_reserve": {
+  "id": "future-rail-and-octave-protection",
+  "rect": [
+   180,
+   220,
+   256,
+   290
+  ],
+  "moved": false,
+  "note": "no free 76 x 70 site beside the cut-out; kept on record"
+ },
+ "link_resites": [
+  {
+   "id": "JL-K-JL-L03",
+   "direction": "+x",
+   "record_direction": "+x",
+   "front_connector_moved_mm": 1.0,
+   "front_connector_shift_along_long_axis_only": false,
+   "cable": "C26618",
+   "cable_needed_mm": 41.3398,
+   "loop_mm": 8.6602,
+   "tail_offset_mm": 0.0,
+   "members_beyond_class_distance": 0,
+   "over_pd20": true,
+   "K_connector": [
+    108.02,
+    100.19,
+    114.12,
+    125.79
+   ],
+   "slot": [
+    99.87,
+    102.24,
+    101.37,
+    123.74
+   ],
+   "front_connector": [
+    87.12,
+    100.19,
+    93.22,
+    125.79
+   ],
+   "ds248_c": "31 circuits needed (16 signals) do not fit a 26-circuit connector, so L03 keeps FH12-N40 with the 50 mm C26618 (the run 2 site paired it with the 26-circuit C32128, a cable mismatch)"
+  },
+  {
+   "id": "JL-K-JL-L04",
+   "direction": "-x",
+   "record_direction": "-x",
+   "front_connector_moved_mm": 5.0,
+   "front_connector_shift_along_long_axis_only": false,
+   "cable": "C26618",
+   "cable_needed_mm": 39.3398,
+   "loop_mm": 10.6602,
+   "tail_offset_mm": 0.0,
+   "members_beyond_class_distance": 0,
+   "over_pd20": false,
+   "K_connector": [
+    19.38,
+    112.2,
+    25.48,
+    137.8
+   ],
+   "slot": [
+    31.13,
+    114.25,
+    32.63,
+    135.75
+   ],
+   "front_connector": [
+    38.28,
+    112.2,
+    44.38,
+    137.8
+   ],
+   "ds248_c": null
+  },
+  {
+   "id": "JL-K-JL-L05",
+   "direction": "+x",
+   "record_direction": "+x",
+   "front_connector_moved_mm": 48.5,
+   "front_connector_shift_along_long_axis_only": false,
+   "cable": "C26618",
+   "cable_needed_mm": 44.3398,
+   "loop_mm": 5.6602,
+   "tail_offset_mm": 0.0,
+   "members_beyond_class_distance": 2,
+   "over_pd20": true,
+   "K_connector": [
+    108.03,
+    31.19,
+    114.13,
+    56.79
+   ],
+   "slot": [
+    98.38,
+    33.24,
+    99.88,
+    54.74
+   ],
+   "front_connector": [
+    84.13,
+    31.19,
+    90.23,
+    56.79
+   ],
+   "ds248_c": null
+  },
+  {
+   "id": "JL-K-JL-L06",
+   "direction": "+x",
+   "record_direction": "+x",
+   "front_connector_moved_mm": 17.5,
+   "front_connector_shift_along_long_axis_only": true,
+   "cable": "C26618",
+   "cable_needed_mm": 41.8398,
+   "loop_mm": 8.1602,
+   "tail_offset_mm": 0.0,
+   "members_beyond_class_distance": 0,
+   "over_pd20": false,
+   "K_connector": [
+    123.4,
+    23.2,
+    129.5,
+    48.8
+   ],
+   "slot": [
+    116.25,
+    25.25,
+    117.75,
+    46.75
+   ],
+   "front_connector": [
+    102.0,
+    23.2,
+    108.1,
+    48.8
+   ],
+   "ds248_c": null
+  },
+  {
+   "id": "JL-K-JL-L07",
+   "direction": "+y",
+   "record_direction": "+x",
+   "front_connector_moved_mm": 35.0,
+   "front_connector_shift_along_long_axis_only": false,
+   "cable": "C26618",
+   "cable_needed_mm": 44.3398,
+   "loop_mm": 5.6602,
+   "tail_offset_mm": 0.0,
+   "members_beyond_class_distance": 1,
+   "over_pd20": true,
+   "K_connector": [
+    53.66,
+    120.62,
+    79.26,
+    126.72
+   ],
+   "slot": [
+    55.71,
+    110.97,
+    77.21,
+    112.47
+   ],
+   "front_connector": [
+    53.66,
+    96.72,
+    79.26,
+    102.82
+   ],
+   "ds248_c": "tails on one line (offset 0) and cable need under 48 mm, no fold"
+  },
+  {
+   "id": "JL-K-JL-L08",
+   "direction": "+x",
+   "record_direction": "+x",
+   "front_connector_moved_mm": 49.5,
+   "front_connector_shift_along_long_axis_only": false,
+   "cable": "C26618",
+   "cable_needed_mm": 41.8398,
+   "loop_mm": 8.1602,
+   "tail_offset_mm": 0.0,
+   "members_beyond_class_distance": 0,
+   "over_pd20": false,
+   "K_connector": [
+    130.49,
+    96.2,
+    136.59,
+    121.8
+   ],
+   "slot": [
+    123.34,
+    98.25,
+    124.84,
+    119.75
+   ],
+   "front_connector": [
+    109.09,
+    96.2,
+    115.19,
+    121.8
+   ],
+   "ds248_c": "tails on one line (offset 0) and cable need under 48 mm, no fold"
+  }
+ ],
+ "link_resite_limits": "DS-248 (b) shifts (at most 5 mm along the long axis, at most 10 links) apply to front-board re-placement; these six are DS-248 step 4 hand re-sites with JL connector moves proposed only (no JL file written)",
+ "cables_over_pd20": [
+  {
+   "link": "JL-K-JL-L03",
+   "cable_plane_z_mm": -13.6,
+   "highest_pd20_item_under_it": "B20 front face",
+   "item_top_z_mm": -33.4,
+   "clearance_mm": 19.8,
+   "b20_parts_under": [],
+   "against_7_8_mm_gap": "7.8 mm is JL rear to P's tallest back part; the cable plane takes 2.0 mm of it",
+   "over_board_p": false,
+   "slot_outside_cut_out": true
+  },
+  {
+   "link": "JL-K-JL-L05",
+   "cable_plane_z_mm": -13.6,
+   "highest_pd20_item_under_it": "B20 C44 (1.80 mm)",
+   "item_top_z_mm": -31.6,
+   "clearance_mm": 18.0,
+   "b20_parts_under": [
+    "B20 C44 (1.80 mm)",
+    "B20 C45 (1.30 mm)",
+    "B20 D4 (1.22 mm)",
+    "B20 D5 (1.22 mm)",
+    "B20 Q13 (1.15 mm)",
+    "B20 Q55 (0.90 mm)",
+    "B20 Q8 (0.85 mm)",
+    "B20 Q9 (1.15 mm)",
+    "B20 RAEN2 (0.45 mm)",
+    "B20 RJ12 (0.45 mm)",
+    "B20 RSQ1 (0.45 mm)",
+    "B20 RSQ2 (0.45 mm)",
+    "B20 RSQ3 (0.45 mm)",
+    "B20 RSQ4 (0.45 mm)",
+    "B20 RXN2 (0.89 mm)",
+    "B20 RXN3 (0.89 mm)"
+   ],
+   "against_7_8_mm_gap": "7.8 mm is JL rear to P's tallest back part; the cable plane takes 2.0 mm of it",
+   "over_board_p": false,
+   "slot_outside_cut_out": true
+  },
+  {
+   "link": "JL-K-JL-L07",
+   "cable_plane_z_mm": -13.6,
+   "highest_pd20_item_under_it": "B20 U10 (1.75 mm)",
+   "item_top_z_mm": -31.65,
+   "clearance_mm": 18.05,
+   "b20_parts_under": [
+    "B20 C17 (0.80 mm)",
+    "B20 C18 (1.30 mm)",
+    "B20 R22 (0.45 mm)",
+    "B20 R23 (0.45 mm)",
+    "B20 R24 (0.45 mm)",
+    "B20 R25 (0.45 mm)",
+    "B20 R26 (0.45 mm)",
+    "B20 RLM1 (0.45 mm)",
+    "B20 RLV2 (0.45 mm)",
+    "B20 RMA1 (0.45 mm)",
+    "B20 RVU2 (0.45 mm)",
+    "B20 RVX1 (0.45 mm)",
+    "B20 RVX2 (0.45 mm)",
+    "B20 U10 (1.75 mm)",
+    "B20 U4 (1.10 mm)"
+   ],
+   "against_7_8_mm_gap": "7.8 mm is JL rear to P's tallest back part; the cable plane takes 2.0 mm of it",
+   "over_board_p": false,
+   "slot_outside_cut_out": true
+  }
+ ],
+ "link_check_ds249": {
+  "links": 62,
+  "links_failing": 40,
+  "links_passing": [
+   "O-K-O1",
+   "O-K-O3",
+   "O-K-O5",
+   "P-K-P-L01.01.01",
+   "P-K-P-L04.02.01.02",
+   "P-K-P-L06.01.02.01",
+   "P-K-P-L06.02",
+   "P-K-P-L10.02",
+   "P-K-P-L11.01.01.01",
+   "P-K-P-L11.01.02.01",
+   "P-K-P-L12.01.01.02",
+   "P-K-P-L12.02.01.01",
+   "P-K-P-L12.02.01.02",
+   "P-K-P-L13.01.01.01",
+   "P-K-P-L14.01.02.01",
+   "P-K-P-L14.01.02.02",
+   "P-K-P-L14.02.01.02",
+   "P-K-P-L15.01.01.01",
+   "P-K-P-L15.01.01.02",
+   "P-K-P-L15.01.02.01",
+   "P-K-P-L15.01.02.02",
+   "P-K-P-L15.02.01.01"
+  ],
+  "cable_mismatch": [],
+  "loop_under_2mm": [
+   "P-K-P-L04.01.01.01",
+   "P-K-P-L04.01.01.02",
+   "P-K-P-L04.01.02.01",
+   "P-K-P-L04.02.01.01",
+   "P-K-P-L06.01.01",
+   "P-K-P-L06.03.01",
+   "P-K-P-L12.01.02.02"
+  ],
+  "tail_offset": [],
+  "front_body": [
+   "JL-K-JL-L01",
+   "JL-K-JL-L02",
+   "JL-K-JL-L03",
+   "JL-K-JL-L04",
+   "JL-K-JL-L05",
+   "JL-K-JL-L06",
+   "JL-K-JL-L07",
+   "JL-K-JL-L08",
+   "JL-K-JL-L09",
+   "JR-K-JR-L01",
+   "JR-K-JR-L02",
+   "JR-K-JR-L03",
+   "JR-K-JR-L04",
+   "JR-K-JR-L05",
+   "JR-K-JR-L06",
+   "JR-K-JR-L07",
+   "P-K-P-L03.02.01",
+   "P-K-P-L04.01.01.01",
+   "P-K-P-L04.01.01.02",
+   "P-K-P-L04.02.01.01",
+   "P-K-P-L05.01.01",
+   "P-K-P-L10.01.01.01",
+   "P-K-P-L10.01.02",
+   "P-K-P-L11.01.01.02",
+   "P-K-P-L12.01.02.02",
+   "P-K-P-L14.01.01.02",
+   "JL-P-K-JL-L01"
+  ],
+  "front_latch_margin": [
+   "JL-K-JL-L01",
+   "JL-K-JL-L03",
+   "JL-K-JL-L06",
+   "JL-K-JL-L07",
+   "JR-K-JR-L01",
+   "JR-K-JR-L04",
+   "P-K-P-L04.01.01.02",
+   "P-K-P-L04.02.01.01",
+   "P-K-P-L10.01.01.01"
+  ],
+  "front_tail_zone": [
+   "JL-K-JL-L01",
+   "JL-K-JL-L02",
+   "JL-K-JL-L03",
+   "JL-K-JL-L04",
+   "JL-K-JL-L05",
+   "JL-K-JL-L06",
+   "JL-K-JL-L07",
+   "JL-K-JL-L08",
+   "JL-K-JL-L09",
+   "JR-K-JR-L01",
+   "JR-K-JR-L02",
+   "JR-K-JR-L03",
+   "JR-K-JR-L04",
+   "JR-K-JR-L05",
+   "JR-K-JR-L06",
+   "JR-K-JR-L07",
+   "P-K-P-L01.02.01",
+   "P-K-P-L02.01.01",
+   "P-K-P-L04.02.01.01",
+   "P-K-P-L05.01.01",
+   "P-K-P-L10.01.01.01",
+   "P-K-P-L10.01.02",
+   "P-K-P-L12.01.02.02",
+   "P-K-P-L13.01.01.02",
+   "P-K-P-L13.01.02.01",
+   "P-K-P-L14.01.01.02",
+   "JL-P-K-JL-L01"
+  ],
+  "K_body": [],
+  "K_latch_margin": [],
+  "K_tail_zone": [
+   "P-K-P-L07"
+  ],
+  "K_tail_zone_in_cut_out": [],
+  "K_front_over_slot": [],
+  "nets": [
+   "P-K-P-L01.01.02",
+   "P-K-P-L01.02.01",
+   "P-K-P-L03.01",
+   "P-K-P-L08",
+   "JL-P-K-JL-L01",
+   "JL-P-K-P-L01.01.01.01",
+   "JL-P-K-P-L01.01.01.02"
+  ],
+  "front_board_failures_by_board": {
+   "JL": 10,
+   "JR": 7,
+   "P": 14
+  },
+  "goal_misses": {
+   "front_beyond_slot": 24,
+   "front_short_ends": 44,
+   "K_beyond_slot": 0,
+   "K_short_ends": 16
+  },
+  "physical_fit": "NOT RUN"
+ },
+ "final_before_hand_moves": {
+  "M1": 619,
+  "M2_met": 681
+ },
+ "pictures": [
+  "scripts/stack/studies/mc04_k_replace/pictures/run2d/probe-n1/fixed-k-candidate-front.png",
+  "scripts/stack/studies/mc04_k_replace/pictures/run2d/probe-n1/fixed-k-candidate-rear.png",
+  "scripts/stack/studies/mc04_k_replace/pictures/run2d/probe-n1/plan-r3.F.png",
+  "scripts/stack/studies/mc04_k_replace/pictures/run2d/probe-n1/plan-r3.B.png"
+ ],
+ "durable_copies": "/mnt/project-files/osc-k-replace/run2d/probe-n1/",
+ "not_run": [
+  "routing",
+  "ERC",
+  "connected-copper evidence",
+  "physical fit",
+  "JL re-placement for the proposed JL connector sites"
+ ],
+ "assumed": "5 %, 0.95, 1.5 mm, 15, 10 mm tail zone, 2.0 mm loop, 1.0 mm spacing, the 10 x 20 mm power-entry reserve and the cable plane 2.0 mm under JL are ASSUMED",
+ "f_upper_order": {
+  "first_pass": [
+   {
+    "split": "y",
+    "functions": [
+     "H1",
+     "M4A",
+     "H2"
+    ],
+    "weight": 1.08,
+    "weights": {
+     "H1": 1.3,
+     "M4A": 0.85
+    }
+   },
+   "E1",
+   "E3"
+  ],
+  "now": [
+   "E1",
+   {
+    "split": "y",
+    "functions": [
+     "H1",
+     "M4A",
+     "H2"
+    ],
+    "weight": 1.08,
+    "weights": {
+     "H1": 1.13,
+     "M4A": 1.25
+    }
+   },
+   "E3"
+  ],
+  "why": "E1 has no DS-97 package on the front face (its REF5050, U4101, is on the rear), and its front rectangle is wider than the 15 mm PD20 goal, so it takes the cut-out edge; H1 (U101 REF5050, U115 LF398) and the M4A/H2 column move inboard past it. M4A F and H2 F also carry no DS-97 package but share the column with H1, which does. E3 F carries U4301 (REF5050). Coordinator instruction after run 2d first pass (U101 at 2.28 mm).",
+  "second_pass": [
+   "E1",
+   {
+    "split": "y",
+    "functions": [
+     "H1",
+     "M4A",
+     "H2"
+    ],
+    "weight": 1.08,
+    "weights": {
+     "H1": 1.3,
+     "M4A": 0.85
+    }
+   },
+   "E3"
+  ],
+  "third_pass_why": "Coordinator instruction after the second pass: M4A F had 0.74 of its measured need (six diodes spilled). The column weights are re-set from H1 1.3 / M4A 0.85 to H1 1.13 / M4A 1.25 (H2 and the column weight unchanged) so M4A F gets at least its measured need plus 5 % (DS-245); a trial area plan on the second-pass round-3 layout gave M4A 1.17 and H1 1.17. E1 stays against the cut-out and the column keeps its x position, so the front 15 mm result is not touched."
+ },
+ "b_upper_order": {
+  "second_pass": [
+   {
+    "split": "y",
+    "functions": [
+     "H1",
+     "H2",
+     "M5B"
+    ]
+   },
+   "E1",
+   "N1",
+   "M4A"
+  ],
+  "why": "N1 has no DS-97 package on the rear face, so it takes the cut-out edge; the H2/M5B column (U201 REF5050 in H2, U8201 REF5050 in M5B, 12.28 mm in the second pass) moves inboard past it. Only N1 moves; the rest keep their order and weights. Coordinator instruction after the second pass.",
+  "tried_third_pass": [
+   "N1",
+   {
+    "split": "y",
+    "functions": [
+     "H1",
+     "H2",
+     "M5B"
+    ]
+   },
+   "E1",
+   "M4A"
+  ],
+  "now": [
+   {
+    "split": "y",
+    "functions": [
+     "H1",
+     "H2",
+     "M5B"
+    ]
+   },
+   "E1",
+   "N1",
+   "M4A"
+  ],
+  "why_not_kept": "Under the unchanged run 2c method the N1 reorder lowers the rear fill before moves from 0.9803 to 0.9786; the face-move rule then prefers M5A (higher face fill 0.9419) over H1 (0.9433), and with H1 left on the rear the driver STOPs after round 3 and the edge-overlap pass: U118 (H1 B), U219 (H2 B) and U2207 (F2 F, shortfall 397.8 mm2) without room. The F-upper re-weight alone does not change the move (H1 0.9434 against M5A 0.9436). So the B-upper order stays as in the second pass. A probe with the N1 reorder and the face move fixed to H1 (KR_PROBE_MOVES, not the method) completes: see area-plan-run2d-probe-n1-layout.json and result-run2d.json probe_n1_h1."
+ },
+ "ds97_within_20mm_of_cut_out": [],
+ "pd20_goal": {
+  "goal_mm": 15.0,
+  "every_ds97_package_meets_goal": true,
+  "every_protected_net_pad_meets_goal": true
+ },
+ "m4a_front_area": {
+  "rect": [
+   148.6,
+   59.3,
+   202.9,
+   79.0
+  ],
+  "need_mm2": 919.0,
+  "free_mm2": 1077.1,
+  "free_over_need": 1.172,
+  "short_side_mm": 19.7,
+  "ds245_need_plus_5pct_met": true
+ }
+}

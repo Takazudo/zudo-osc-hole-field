@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# DS-274 re-planned area plan for JL and JR (brief Revision 3), on copies, behind the same switch as run_all.sh
+# (FR_RUN=1; off by default). Records and checks the inputs, extracts each board (oracle), re-plans the area plan,
+# draws it, runs the alone-siting diagnostic and applies the round-1 gate. Placer rounds start only when the gate
+# passes on the board; this script does not run them.
+# Usage: FR_RUN=1 run_274.sh [OUT_DIR]   (default .circuit-cache/front-replace/run274)
+set -euo pipefail
+if [ "${FR_RUN:-0}" != 1 ]; then echo "front_replace: switch FR_RUN is off; nothing run"; exit 0; fi
+cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
+S=scripts/stack/studies/front_replace
+O=${1:-.circuit-cache/front-replace/run274}
+PY=/home/user/venv312/bin/python
+export PYTHONDONTWRITEBYTECODE=1
+unset FR274_LAMBDA
+mkdir -p "$O"
+$PY $S/inputs.py "$O/inputs.json"
+for B in JL JR; do
+  case $B in JL) PCB=boards/osc-jack-left/osc-jack-left.kicad_pcb ;; JR) PCB=boards/osc-jack-right/osc-jack-right.kicad_pcb ;; esac
+  mkdir -p "$O/$B"
+  bash scripts/kicad/run.sh python3 scripts/stack/studies/mc04_k_replace/extract_k.py $PCB "$O/$B/extract.json" | tail -1
+  bash scripts/kicad/run.sh python3 scripts/stack/studies/front_evict/extract_rule_areas.py $PCB "$O/$B/rule-areas.json" | tail -1
+done
+pids=()
+for B in JL JR; do
+  ( $PY $S/area_plan_274.py $B "$O/$B/extract.json" "$O/$B/rule-areas.json" "$O/$B/plan.json" "$O/$B/mask" > "$O/$B/plan.log"
+    python3 $S/draw_plan.py "$O/$B/plan.json" "$O/$B/mask" "$O/$B/plan.png" > /dev/null
+    $PY $S/diag_274.py $B "$O/$B/extract.json" "$O/$B/rule-areas.json" "$O/$B/diag.json" >> "$O/$B/plan.log" ) &
+  pids+=($!)
+done
+for p in "${pids[@]}"; do wait $p; done
+for B in JL JR; do
+  cat "$O/$B/plan.log"
+  $PY -c "import json,sys; g=json.load(open(sys.argv[1]))['gate']; print(sys.argv[2], 'round-1 gate', 'PASS' if g['pass'] else 'FAIL: stop, the plan returns to the design authority')" "$O/$B/plan.json" $B
+done
+echo "done $O"

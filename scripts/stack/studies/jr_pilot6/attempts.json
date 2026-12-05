@@ -1,0 +1,32 @@
+[
+ {
+  "what": "First run of stages 0 and 1 (wrappers/run01.sh 39b23683)",
+  "detail": "stage 0 passed; stage 1 stopped in s1_prep_edit.py, whose pilot 2 assertion required the neck-down areas to have been removed as text first. The assertion was changed to require the 44 areas to be present (they are kept in this pilot) and the step rerun from the start in the same folders, which the runner recreates (no partial output reused). Log overwritten by the rerun; no record kept.",
+  "cost": "34 s of wall time (heavy-guard)"
+ },
+ {
+  "what": "Second run of stages 0 and 1 (wrappers/run01.sh 39b23683)",
+  "detail": "stages 0 and 1 passed and the 8L copy was made and checked; the s8_run.sh check then read the stage 1 open-edge count from prep.json, which pilot 5 wrote before the 8L copy and pilot 6 writes after it (its record compares the 8L copy too). s8_run.sh now reads it from stage1/ratsnest.json; the whole step was rerun, its runner recreating every folder.",
+  "cost": "58 s of wall time (heavy-guard)"
+ },
+ {
+  "what": "First sort of the board after class 9 (s3_sort.py inside wrappers/run3.sh after9)",
+  "detail": "stage 3 itself passed (heavy-guard PASS, 285 s); the sort wrote open-edges-after-9.json, then stopped in its picture step with a NameError: the new stage 3 folder name was used in the picture label but not passed to the picture function. The name is now passed; the sort was rerun by hand with the same arguments (host python, no guard), rewriting open-edges-after-9.json and writing copper-use-after-9.json and the open-edge picture. Stage 3 was not rerun.",
+  "cost": "about 4 s of process time for the failed sort; 4 s wall for the rerun"
+ },
+ {
+  "what": "First swap pass (wrappers/swap.sh on .circuit-cache/jr-pilot6-8l), stopped by a container restart",
+  "detail": "started at 2026-12-03 00:15:28 UTC right after stage 3 of the board after class 9; the container restarted at about 00:23 UTC (uptime 0 min at 00:23:34), which stopped the run and dockerd. It had written only its header line (log swap.log, kept); no swap proposal, record, DRC or board was written, and the working board of that folder was only a copy of the board after class 9. dockerd was restarted by hand (the pinned KiCad image was still present). Kept from before the restart, each checked again: the class 1 to 9 outputs against stage2/files.sha256 (written when class 9 ended; heavy-guard PASS) with the board after class 9 equal to board-stage2.kicad_pcb, stage 3 of that board against stage3-after9/files.sha256 (heavy-guard PASS), and the class 6 replay (heavy-guard PASS). The swap pass was rerun from the board after class 9 in the fresh folder .circuit-cache/jr-pilot6-swap/ (wrappers/swap.sh now builds it after checking the hash list), log swap-2.log; the final stage 3 runs there.",
+  "cost": "about 8 min of wall time (00:15:28 to the restart); process time not recorded"
+ },
+ {
+  "what": "Waiting chain after the swap pass: final stage 3 and the swap replay, the first chained without the replay's trial count",
+  "detail": "the chain (swap pass, then run3.sh final, then repro.sh swap) was stopped by hand once the swap pass ended at its safety stop (trial 5087): a replay without the record run's trial count would stop on the clock at a different trial. Before the replay started, s2b_swap.py gained the replay path (MAX_TRIAL ends the pass at the recorded count and turns off the safety stop; the record run is unaffected) and repro.sh passes the count. No output of the chain was used.",
+  "cost": "none beyond queue time (the replay had not started)"
+ },
+ {
+  "what": "Swap replay (wrappers/repro.sh swap, .circuit-cache/jr-pilot6-rswap) and final stage 3 (wrappers/run3.sh final), stopped by a second container stop",
+  "detail": "the replay held the heavy-guard slot from 2026-12-03 05:33 UTC and final stage 3 was queued behind it; the session then stopped on a usage limit and the container restarted (log writes end at 09:03 UTC on 2026-12-03; uptime 0 min at 2026-12-04 07:04 UTC). The replay had written no proposal, record or board; final stage 3 had not started (no stage3 folder). dockerd was restarted by hand. Kept, each checked again: the swap record run in .circuit-cache/jr-pilot6-swap/ against stage2/files-swap.sha256 (heavy-guard PASS, its DRC, keep and open-edge gates passed), and everything kept after the first restart. Both steps were rerun from their recorded inputs: final stage 3 recreates its output folder, and the replay folder is recreated by repro.sh.",
+  "cost": "about 3.5 h of wall time of the replay (05:33 to about 09:03 UTC, process time not recorded); final stage 3 none"
+ }
+]

@@ -1,0 +1,197 @@
+{
+ "status": "STOP record of the authorised run 2d third pass (N1 against the cut-out in B-upper plus the F-upper H1/M4A/H2 re-weight), run 2c method unchanged; not adopted",
+ "layout": "scripts/stack/studies/mc04_k_replace/area-plan-run2d-probe-n1-layout.json (the same hand layout)",
+ "fill_before_moves": {
+  "F": 0.9176,
+  "B": 0.9786
+ },
+ "face_moves": [
+  {
+   "function": "M5A",
+   "fill_after": {
+    "F": 0.9422,
+    "B": 0.9419
+   }
+  }
+ ],
+ "moves": [
+  "M5A"
+ ],
+ "fill_after_moves": {
+  "F": 0.9422,
+  "B": 0.9419
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "returncode": 3,
+   "ics_without_room": [
+    "U4619 E6 F",
+    "U4621 E6 F",
+    "U4615 E6 F",
+    "U4629 E6 F",
+    "U4624 E6 F",
+    "U4643 E6 F",
+    "U4644 E6 F",
+    "U1207 O2 B",
+    "U117 H1 B",
+    "U219 H2 B",
+    "U2201 F2 F",
+    "U1417 O4 F",
+    "U7305 A03 F",
+    "U119 H1 F"
+   ]
+  },
+  {
+   "round": 2,
+   "returncode": 3,
+   "ics_without_room": [
+    "U4644 E6 F",
+    "U4143 E1 B",
+    "U117 H1 B",
+    "U219 H2 B",
+    "U2207 F2 F",
+    "U2201 F2 F",
+    "U1417 O4 F",
+    "U7305 A03 F"
+   ]
+  },
+  {
+   "round": 3,
+   "returncode": 3,
+   "ics_without_room": [
+    "U4643 E6 F",
+    "U4644 E6 F",
+    "U4112 E1 B",
+    "U4143 E1 B",
+    "U118 H1 B",
+    "U219 H2 B",
+    "U2207 F2 F",
+    "U2201 F2 F"
+   ]
+  },
+  {
+   "round": "3 with edge overlap",
+   "returncode": 3,
+   "ics_without_room": [
+    "U118 H1 B",
+    "U219 H2 B",
+    "U2207 F2 F"
+   ]
+  }
+ ],
+ "channels_narrowed": [
+  {
+   "band": "F-row1-left",
+   "face": "F",
+   "from_mm": 3.0,
+   "to_mm": 2.0,
+   "why": "A03 short of room in round 2"
+  },
+  {
+   "band": "B-upper",
+   "face": "B",
+   "from_mm": 3.0,
+   "to_mm": 2.0,
+   "why": "E1 short of room in round 2"
+  },
+  {
+   "band": "F-row1",
+   "face": "F",
+   "from_mm": 3.0,
+   "to_mm": 2.0,
+   "why": "E6 short of room in round 2"
+  },
+  {
+   "band": "F-row3",
+   "face": "F",
+   "from_mm": 3.0,
+   "to_mm": 2.0,
+   "why": "O4 short of room in round 2"
+  }
+ ],
+ "stop": {
+  "reason": "a part unplaced after three plan rounds and the edge-overlap allowance (DS-245)",
+  "per_function": {
+   "H1 B": {
+    "ics": [
+     "U118"
+    ],
+    "need_with_bands_mm2": 1554.3,
+    "usable_free_mm2": 1788.9,
+    "shortfall_mm2": 0.0
+   },
+   "H2 B": {
+    "ics": [
+     "U219"
+    ],
+    "need_with_bands_mm2": 1418.6,
+    "usable_free_mm2": 1572.4,
+    "shortfall_mm2": 0.0
+   },
+   "F2 F": {
+    "ics": [
+     "U2207"
+    ],
+    "need_with_bands_mm2": 1313.2,
+    "usable_free_mm2": 915.4,
+    "shortfall_mm2": 397.8
+   }
+  },
+  "per_face_fill": {
+   "F": 0.9422,
+   "B": 0.9419
+  },
+  "per_face_need_mm2": {
+   "F": 60698.0,
+   "B": 42091.6
+  },
+  "per_face_usable_free_mm2": {
+   "F": 64419.7,
+   "B": 44687.29999999999
+  }
+ },
+ "why": "the N1 reorder lowers the rear fill before moves from 0.9803 to 0.9786; with it the face-move rule (take the move that lowers the higher face fill most) prefers M5A (F 0.9421, B 0.9419) over H1 (F 0.9433, B 0.9416); H1 then stays on the rear and three ICs have no room. Without the N1 reorder H1 still wins (0.9434 against 0.9436).",
+ "selection_test": {
+  "second_pass_layout": {
+   "H1": {
+    "F": 0.9433,
+    "B": 0.9419
+   },
+   "M5A": {
+    "F": 0.9421,
+    "B": 0.9436
+   }
+  },
+  "N1_reorder_only": {
+   "H1": {
+    "F": 0.9433,
+    "B": 0.9416
+   },
+   "M5A": {
+    "F": 0.9421,
+    "B": 0.9419
+   }
+  },
+  "F_reweight_only": {
+   "H1": {
+    "F": 0.9434,
+    "B": 0.9419
+   },
+   "M5A": {
+    "F": 0.9422,
+    "B": 0.9436
+   }
+  },
+  "both": {
+   "H1": {
+    "F": 0.9434,
+    "B": 0.9416
+   },
+   "M5A": {
+    "F": 0.9422,
+    "B": 0.9419
+   }
+  }
+ }
+}

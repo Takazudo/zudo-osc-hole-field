@@ -1,0 +1,88 @@
+{
+ "test": "Usage: s2_exactclr_test.py PRO STOP_DUMP STOP_PROP P4_DIR_6L P4_DIR_8L OUT.json SHAPES_6L.json SHAPES_8L.json\n  The pad shapes (s2_padshapes.py) of each branch's board after class 5; parts never move, so they hold for pilot 4 too.\n  1. The STOP case: the copper of pilot 5's first 6L class 9 proposal (STOP_PROP), in order, on the dump after class 8a\n     (STOP_DUMP); the AGND track 56836089 beside U8402 pad 15 must be rejected. Every rejected row is listed.\n  2. Pilot 4: every class 7, 8, 8a and 9 copper row of each branch (P4_DIR/prop-*.json, pilot 4's durable copies) against\n     the dump of pilot 4's final board of that branch (P4_DIR/dump-final.json, grid_dump.py through the KiCad oracle);\n     each row that would fail is listed with the item, the required and the exact clearance.",
+ "max_arc_error_mm": 0.005,
+ "stop_case": {
+  "dump": ".circuit-cache/jr-pilot5-6l/stage2/dump-8a.json",
+  "dump_sha256": "0402efa1e5da319d908ca272fa57c883cef40a8ce2252382fdb9ab6fdc667f50",
+  "proposal": ".circuit-cache/jr-pilot5-6l/stage2/prop-9-rest.json",
+  "proposal_sha256": "53ed8e019034293e736cc2575051f1fba96ec0bd8c85668abcb0f6b1493bc98a",
+  "rows": 11963,
+  "rejected_rows": 1,
+  "stop_track_rejected": true,
+  "rejected": [
+   {
+    "uuid": "56836089-015d-5cb3-ac3b-e8dc40ba177d",
+    "net": "AGND",
+    "kind": "segment",
+    "failures": [
+     {
+      "item": "pad U8402.15",
+      "net": "X1797BCAB44E8DAA4DE00",
+      "required_mm": 0.25,
+      "exact_mm": 0.249477,
+      "new": "LINESTRING (325000000 126900000, 325000000 126800000)",
+      "layers": [
+       "F.Cu"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "pilot4": {
+  "6l": {
+   "final_dump_sha256": "f463ebb3c779883b5c61533479956d4aecc1216bc83d5d711ead821ca5146aef",
+   "classes": {
+    "7-link": {
+     "proposal_sha256": "57e3dfa5c4799b1704ad7a6d8f42f4ef311e4eb557a1472dfacac36e694943ae",
+     "rows": 6159,
+     "would_fail": 0,
+     "rows_that_would_fail": []
+    },
+    "8-dist": {
+     "proposal_sha256": "de5305b4fe0ed95b7600e0345134400d3eafbdf9b3aa8537c6dcb65d5687f2d0",
+     "rows": 1791,
+     "would_fail": 0,
+     "rows_that_would_fail": []
+    },
+    "8a-m12": {
+     "proposal_sha256": "d4742d1e704af67efc06d9077770249e1aeffd64f8c6e8d1e5549fc89faa67ae",
+     "rows": 1618,
+     "would_fail": 0,
+     "rows_that_would_fail": []
+    },
+    "9-rest": {
+     "proposal_sha256": "e6e7184705be0adcddc25aac6ed749fe224493ed5900058ce923b43cc1e6f96b",
+     "rows": 10813,
+     "would_fail": 0,
+     "rows_that_would_fail": []
+    }
+   }
+  },
+  "8l": {
+   "final_dump_sha256": "89b280f91723ba8067162484dd45f132e12ea690e6d42dd22e48f62ee268a4f4",
+   "classes": {
+    "7-link": {
+     "proposal_sha256": "e1b0c6eb424558e2f7e043311d23351899301ece5e4b8d042124014c2c29de9e",
+     "rows": 4824,
+     "would_fail": 0,
+     "rows_that_would_fail": []
+    },
+    "8-dist": {
+     "proposal_sha256": "f6ce001fbaf27f3f8f77b550695fc5347ccc57f22e765f606566cc59ab4708f6",
+     "rows": 2731,
+     "would_fail": 0,
+     "rows_that_would_fail": []
+    },
+    "9-rest": {
+     "proposal_sha256": "3b1edc515a621eb82c4cb66075453420977157eec9fe5c22577d5f96841a47b6",
+     "rows": 17436,
+     "would_fail": 0,
+     "rows_that_would_fail": []
+    }
+   }
+  }
+ },
+ "pads_on_polygon_fallback": {},
+ "pass": true
+}

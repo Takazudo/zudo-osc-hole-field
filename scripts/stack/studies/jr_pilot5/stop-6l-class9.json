@@ -1,0 +1,172 @@
+{
+ "status": "STOP (brief: any other class ends with a DRC error-severity item). Unvalidated draft study; nothing was widened, removed or changed to pass.",
+ "branch": "6l",
+ "class": "9 rest",
+ "router": "scripts/pcbgen/grid_router.route through s2_netroute.py, unchanged from pilot 4 apart from paths",
+ "item": {
+  "type": "clearance",
+  "severity": "error",
+  "rule": "netclass 'Ground' clearance 0.2500 mm",
+  "measured_mm": 0.2495,
+  "short_by_mm": 0.0005,
+  "track": {
+   "uuid": "56836089-015d-5cb3-ac3b-e8dc40ba177d",
+   "net": "AGND",
+   "layer": "F.Cu",
+   "width_mm": 0.5,
+   "from_mm": [
+    325.0,
+    126.9
+   ],
+   "to_mm": [
+    325.0,
+    126.8
+   ],
+   "length_mm": 0.1,
+   "placed_by": "class 9 (prop-9-rest.json)"
+  },
+  "pad": {
+   "uuid": "c8a9d5d2-162e-53f2-a49b-c1947b47e0e9",
+   "ref": "U8402",
+   "pad": "15",
+   "net": "X1797BCAB44E8DAA4DE00",
+   "layer": "F.Cu",
+   "centre_mm": [
+    324.68,
+    127.545
+   ],
+   "shape": "rounded rectangle 0.60 x 0.30 mm, corner radius 0.05 mm"
+  },
+  "geometry_note": "the track end cap (radius 0.25 mm) to the pad corner arc (centre 324.93, 127.445, radius 0.05): sqrt(0.07^2 + 0.545^2) - 0.30 = 0.2495 mm; the router tests 0.26 mm (0.25 + 0.01) on its 0.1 mm grid, so its margin was lost in rasterising this corner (inference, not traced in the router)"
+ },
+ "other_items_after_class_9": {
+  "clearance/error": 1,
+  "copper_sliver/warning": 1,
+  "silk_edge_clearance/warning": 5,
+  "silk_over_copper/warning": 199,
+  "silk_overlap/warning": 199,
+  "text_height/warning": 59,
+  "track_dangling/warning": 1,
+  "via_dangling/warning": 199
+ },
+ "earlier_copper": "unchanged after classes 6 to 8a (log); the class 9 check stopped at the DRC item",
+ "class_figures": {
+  "6-fanout": {
+   "connections": 2128,
+   "completed": 1868,
+   "open_by_cause": {
+    "no via site": 260
+   },
+   "process_sec": 95.509,
+   "cause_record_process_sec": 419.84,
+   "segments": 1926,
+   "vias": 1662,
+   "rail_and_ground": {
+    "pins": 945,
+    "by_rung": {
+     "a": 603,
+     "b": 99,
+     "c": 206,
+     "d": 7
+    },
+    "rung_c_joined_not_connected": 2,
+    "no_legal_rung": 28
+   },
+   "signal": {
+    "pins": 1183,
+    "sited": 953
+   },
+   "drc": {
+    "copper_sliver/warning": 1,
+    "silk_edge_clearance/warning": 5,
+    "silk_over_copper/warning": 199,
+    "silk_overlap/warning": 199,
+    "text_height/warning": 59,
+    "via_dangling/warning": 199
+   }
+  },
+  "7-link": {
+   "connections": 182,
+   "completed": 137,
+   "open_by_cause": {
+    "budget": 23,
+    "no channel": 22
+   },
+   "process_sec": 275.163,
+   "segments": 6212,
+   "vias": 329,
+   "drc": {
+    "copper_sliver/warning": 1,
+    "silk_edge_clearance/warning": 5,
+    "silk_over_copper/warning": 199,
+    "silk_overlap/warning": 199,
+    "text_height/warning": 59,
+    "via_dangling/warning": 199
+   }
+  },
+  "8-dist": {
+   "process_sec": 2082.637,
+   "segments": 1502,
+   "vias": 102,
+   "drc": {
+    "copper_sliver/warning": 1,
+    "silk_edge_clearance/warning": 5,
+    "silk_over_copper/warning": 199,
+    "silk_overlap/warning": 199,
+    "text_height/warning": 59,
+    "via_dangling/warning": 199
+   }
+  },
+  "8a-m12": {
+   "connections": 138,
+   "completed": 98,
+   "open_by_cause": {
+    "no channel": 40
+   },
+   "process_sec": 147.982,
+   "segments": 1370,
+   "vias": 33,
+   "drc": {
+    "copper_sliver/warning": 1,
+    "silk_edge_clearance/warning": 5,
+    "silk_over_copper/warning": 199,
+    "silk_overlap/warning": 199,
+    "text_height/warning": 59,
+    "via_dangling/warning": 199
+   }
+  },
+  "9-rest": {
+   "connections": 1662,
+   "completed": 980,
+   "open_by_cause": {
+    "no channel": 682
+   },
+   "process_sec": 2368.326,
+   "segments": 11379,
+   "vias": 584,
+   "retry": {
+    "tried": 10,
+    "completed": 4
+   },
+   "drc": {
+    "clearance/error": 1,
+    "copper_sliver/warning": 1,
+    "silk_edge_clearance/warning": 5,
+    "silk_over_copper/warning": 199,
+    "silk_overlap/warning": 199,
+    "text_height/warning": 59,
+    "track_dangling/warning": 1,
+    "via_dangling/warning": 199
+   }
+  }
+ },
+ "wall_sec_classes_6_to_9": 5824,
+ "drc_9_summary_sha256": "f5b492b7ca0eb7f93a1ee6848359a0f7729d56697768afb7bcb81bdbc57bf3f8",
+ "prop_9_sha256": "53ed8e019034293e736cc2575051f1fba96ec0bd8c85668abcb0f6b1493bc98a",
+ "not_run_after_stop": [
+  "6L stage 3 (final refill and DRC, open-edge sort, pictures)",
+  "8L classes 6 to 9 and stage 3",
+  "class 6 replays on both branches",
+  "result.json, README, durable copy"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "one_attempt_per_run": true,
+ "attempts": [
+  {
+   "run": "R0",
+   "attempt": 1,
+   "guard_slack_mm": 0.0,
+   "search_other_instances": false,
+   "outcome": "complete",
+   "run_time_sec": 1713,
+   "wait_sec": 300,
+   "notes": {}
+  },
+  {
+   "run": "R1",
+   "attempt": 1,
+   "guard_slack_mm": 0.0,
+   "search_other_instances": true,
+   "outcome": "stopped (owner chose option 0): stage 1 level search and scratch board done; stages 2 and 3 NOT RUN",
+   "run_time_sec": 296,
+   "wait_sec": 0,
+   "notes": {},
+   "wait_sec_note": "R1 waited at least 2,641 s in the heavy queue behind the JL check before the stop; its oracle never started"
+  },
+  {
+   "run": "R2",
+   "attempt": 1,
+   "guard_slack_mm": 0.5,
+   "search_other_instances": true,
+   "outcome": "stopped (owner chose option 0): stage 1 level search and scratch board done; stages 2 and 3 NOT RUN",
+   "run_time_sec": 291,
+   "wait_sec": 0,
+   "notes": {},
+   "wait_sec_note": "never queued"
+  },
+  {
+   "run": "R3",
+   "attempt": 1,
+   "guard_slack_mm": 1.0,
+   "search_other_instances": true,
+   "outcome": "stopped (owner chose option 0): stage 1 level search and scratch board done; stages 2 and 3 NOT RUN",
+   "run_time_sec": 250,
+   "wait_sec": 0,
+   "notes": {},
+   "wait_sec_note": "never queued"
+  },
+  {
+   "run": "R4",
+   "attempt": 1,
+   "guard_slack_mm": 2.0,
+   "search_other_instances": true,
+   "outcome": "stopped (owner chose option 0): stage 1 level search and scratch board done; stages 2 and 3 NOT RUN",
+   "run_time_sec": 257,
+   "wait_sec": 0,
+   "notes": {},
+   "wait_sec_note": "never queued"
+  }
+ ],
+ "study_state": "STOPPED: the owner chose option 0 (\"Route the rest by hand\") on the DS-336 card; under DS-337's reverse clause the study stopped at the stage boundary after stage 1 of R1 to R4. No further heavy step was run."
+}

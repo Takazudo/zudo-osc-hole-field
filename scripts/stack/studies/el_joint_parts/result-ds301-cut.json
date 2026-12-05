@@ -1,0 +1,187 @@
+{
+ "test": "EL joint parts, DS-301 (1): EL reserve keep-outs cut to the DS-31 edge on a copy",
+ "status": "PASS",
+ "acceptance": {
+  "items_not_allowed_0": true,
+  "other_drc_counts_parity_unconnected_equal_to_stage4": true,
+  "only_the_two_keepout_zones_changed": true,
+  "no_footprint_moved": true,
+  "cut_at_ds31_edge": true,
+  "tracked_EL_board_and_inputs_unchanged": true,
+  "uuids_unique": true,
+  "reproducibility_DS287": true
+ },
+ "frame": "board frame = panel frame + (100, 50) mm: DS-31 panel x <= 214.5 reads board x <= 314.5; DS-31 reserve_overrides.EL (panel) {'UNSELECTED-BULK-2': [210.5, 169, 214.5, 172], 'UNSELECTED-BULK-3': [210.5, 173, 214.5, 176]}",
+ "zones": [
+  {
+   "name": "pcbgen:osc-stage-optical:keepout:UNSELECTED-BULK-2:F.Cu",
+   "layers": [
+    "F.Cu"
+   ],
+   "area_before_mm2": 15.0,
+   "area_after_mm2": 12.0,
+   "rect_before_board": [
+    310.5,
+    219.0,
+    315.5,
+    222.0
+   ],
+   "rect_after_board": [
+    310.5,
+    219.0,
+    314.5,
+    222.0
+   ],
+   "rect_after_panel": [
+    210.5,
+    169.0,
+    214.5,
+    172.0
+   ],
+   "J60101_courtyard_into_reserve_x_mm": 0.395,
+   "J60101_courtyard_layer": "B",
+   "J60101_npth_clear_of_reserve_mm": 0.57,
+   "J60101_pad_clear_of_reserve_x_mm": 0.555
+  },
+  {
+   "name": "pcbgen:osc-stage-optical:keepout:UNSELECTED-BULK-3:F.Cu",
+   "layers": [
+    "F.Cu"
+   ],
+   "area_before_mm2": 15.0,
+   "area_after_mm2": 12.0,
+   "rect_before_board": [
+    310.5,
+    223.0,
+    315.5,
+    226.0
+   ],
+   "rect_after_board": [
+    310.5,
+    223.0,
+    314.5,
+    226.0
+   ],
+   "rect_after_panel": [
+    210.5,
+    173.0,
+    214.5,
+    176.0
+   ],
+   "J60101_courtyard_into_reserve_x_mm": 0.395,
+   "J60101_courtyard_layer": "B",
+   "J60101_npth_clear_of_reserve_mm": 0.57,
+   "J60101_pad_clear_of_reserve_x_mm": 0.555
+  }
+ ],
+ "drc_counts_stage4_vs_cut": {
+  "clearance": [
+   51,
+   51
+  ],
+  "hole_clearance": [
+   199,
+   199
+  ],
+  "hole_to_hole": [
+   12,
+   12
+  ],
+  "items_not_allowed": [
+   2,
+   0
+  ],
+  "shorting_items": [
+   14,
+   14
+  ],
+  "silk_edge_clearance": [
+   2,
+   2
+  ],
+  "silk_over_copper": [
+   76,
+   76
+  ],
+  "silk_overlap": [
+   199,
+   199
+  ],
+  "solder_mask_bridge": [
+   64,
+   64
+  ],
+  "text_height": [
+   12,
+   12
+  ],
+  "track_dangling": [
+   21,
+   21
+  ]
+ },
+ "reproducibility": {
+  "non_drc_files_differing": [],
+  "drc_reports": [
+   {
+    "file": "drc-EL.json",
+    "byte_identical_less_date": false,
+    "parity_items_equal": true,
+    "courtyard_items_equal": true,
+    "unconnected_equal": true,
+    "types": {
+     "clearance": "equal",
+     "hole_clearance": "equal",
+     "hole_to_hole": "equal",
+     "shorting_items": "equal",
+     "silk_edge_clearance": "equal",
+     "silk_over_copper": "equal",
+     "silk_overlap": "equal",
+     "solder_mask_bridge": "equal",
+     "text_height": "equal",
+     "track_dangling": "equal"
+    },
+    "ok": true
+   }
+  ],
+  "ok": true
+ },
+ "zones_changed": [
+  "pcbgen:osc-stage-optical:keepout:UNSELECTED-BULK-2:F.Cu",
+  "pcbgen:osc-stage-optical:keepout:UNSELECTED-BULK-3:F.Cu"
+ ],
+ "note": "the cut in the tracked EL source is an adoption item (DS-301); unvalidated draft; #318 HOLD",
+ "drc_caps_DS303": {
+  "cap_rule": "KiCad JSON DRC report: at most 199 items per type, 499 for clearance and for unconnected items; a count equal to its cap is a lower bound, and a row that says no new item of that type rests on the listed sample",
+  "capped_counts": [
+   [
+    "/drc_counts_stage4_vs_cut/hole_clearance",
+    [
+     199,
+     199
+    ]
+   ],
+   [
+    "/drc_counts_stage4_vs_cut/silk_overlap",
+    [
+     199,
+     199
+    ]
+   ]
+  ],
+  "socket_pad_to_own_npth": {
+   "by_geometry": 48,
+   "listed_by_capped_report": 28,
+   "sockets": [
+    "J60101",
+    "J60201",
+    "J60301",
+    "J60401",
+    "J60501",
+    "J60601"
+   ],
+   "basis": "pad to its own NPTH edge under 0.25 mm on every Samtec_CLT-104-02-xx-D-BE_2x04_P2.00mm_BottomEntry of .circuit-cache/eljcut-osc-stage-optical/osc-stage-optical.kicad_pcb; the hole_clearance type stops at 199, so the report lists 28 of them",
+   "statement": "the socket pad-to-own-NPTH count is 48 by geometry; 28 are listed by the capped report"
+  }
+ }
+}
