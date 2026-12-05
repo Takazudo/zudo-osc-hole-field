@@ -140,3 +140,42 @@ pin freed by the smaller via; open edges at the end; one branch failing while th
 ## Revision log
 
 - Revision 1: first brief, DS-331, after the JR block relief study.
+
+## Addendum 1: neck-down areas filtered from the DSN only (DS-333)
+
+Applies to branch A of the DS-331 brief. Everything not named here stands.
+
+### Replaced term
+
+The sentence "if they are, they are removed on the copy, as the earlier pilots did" is withdrawn. The
+neck-down areas are never removed from the board.
+
+### DSN filter
+
+- After the DSN is exported and before the router starts, remove from the DSN the structure keep-out entries
+  that correspond to the board's neck-down areas, and only those. An entry corresponds when its layer and its
+  polygon equal a neck-down area's, within the DSN's coordinate rounding.
+- Expected: 176 entries removed, 114 kept. The kept entries must equal the board's other rule areas, with the
+  wire keep-outs on In1.Cu, In4.Cu and In5.Cu among them. Any other count is a STOP.
+- `scripts/pcbgen/` is not edited. If `route.py` offers no way to insert the step, a copy of `route.py` in the
+  study folder gets that one step; its diff against the original is recorded and holds nothing else. The
+  router image, flags, heap, threads, limits and import are unchanged.
+- The filtered and unfiltered DSN are both kept, with their hashes and the list of removed entries.
+
+### Checks
+
+- The prepared DRC on the board, with its areas, shows 0 error-severity items before the run.
+- The router's log lines about existing wires that break its own clearance are quoted in `branch-a.json`.
+- After the import, the native DRC runs on the board with its areas. Kept copper present and unchanged, or the
+  attempt is rejected, as before.
+- New router copper inside a neck-down area is counted by width and by clearance to Default-class copper.
+
+### Added STOP
+
+- The filter cannot be applied without editing `scripts/pcbgen/` and a study copy of `route.py` is not
+  feasible. Branch A is then recorded as stopped, with the 290, 114 and 176 counts and the five clearance
+  items, and the pilot goes on with branch B alone.
+
+### Added NOT RUN
+
+- Routing by Freerouting under the neck-down term: the router works at 0.20/0.20 mm inside the areas.
