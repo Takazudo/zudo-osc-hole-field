@@ -1,6 +1,6 @@
 ---
 title: "JL/JR PCB routed draft"
-description: "Six-layer jack halves after locality re-placement: native routing status and remaining qualification."
+description: "Eight-layer jack halves after locality re-placement: native routing status and remaining qualification."
 ---
 
 **Routed draft in progress — unvalidated, not reviewed as hardware, not a fabrication release. [Issue #38 remains OPEN](https://github.com/Takazudo/zudo-osc-hole-field/issues/38).** Electrical and physical qualification are **NOT RUN**. No fabrication or order files were generated.
@@ -10,7 +10,7 @@ description: "Six-layer jack halves after locality re-placement: native routing 
 A cut-line bound (`scripts/pcbgen/cut_capacity.py`) showed that the four-layer halves could not carry their signal nets with intact ground and power planes. About 400 nets had to cross single jack-pin columns whose front/back capacity was only 0.80–0.86 of that demand. The owner chose both remedies: six copper layers and locality re-placement of the free surface-mount packages. Panel hardware, LEDs and headers do not move.
 
 - **Placement:** `scripts/checks/jack_locality.py` replaces the connectivity-blind first-fit J placement. Each free package is pulled toward the fixed jacks, LEDs and headers on its signal nets and toward its own module's fixed hardware, then legalized onto the nearest free courtyard cells. IC/bypass clusters are placed first and keep their supply-pad alignment (worst 2.8875 mm against the 3 mm proposal). After legalization, packages with the same footprint trade slots (side and rotation travel with the slot, so every swap stays legal) to cut span-weighted wire length, with a quadratic penalty above 60 mm. This cuts the estimated wire length from 25.5 to 18.1 m on JL (nets longer than 60 mm 79 → 21) and from 25.1 to 18.0 m on JR (53 → 13). The output is byte-stable across hash seeds.
-- **Stack:** F.Cu, In2.Cu, In3.Cu and B.Cu carry signals; In1.Cu is a continuous AGND plane; In3.Cu also carries the −12 V fill; In4.Cu is a continuous +12 V plane. +5 V is routed as 0.4 mm tracks. Signals on In3.Cu are accepted only if the −12 V fill stays connected, and native checks reject any batch that splits it.
+- **Stack:** F.Cu, In2.Cu, In3.Cu and B.Cu carry signals; In1.Cu is a continuous AGND plane; In3.Cu also carries the −12 V fill; In4.Cu is a continuous +12 V plane. +5 V is routed as 0.4 mm tracks. Signals on In3.Cu are accepted only if the −12 V fill stays connected, and native checks reject any batch that splits it. Owner decision DS-316 (2026-12-02) replaces this with eight layers: F.Cu, In2.Cu, In3.Cu, In6.Cu and B.Cu signals, In1.Cu AGND, an In4.Cu −12 V plane and an In5.Cu +12 V plane, with no −12 V fill on In3.Cu. Thickness stays 1.6 mm and 2 oz; dielectric thicknesses are not modelled. Unvalidated draft.
 - **Neck-down at IC pin rows:** `scripts/pcbgen/neckdown_areas.py` draws a rule area (nothing disallowed) over every IC whose pins carried an open signal net on the routed drafts, covering its pads plus 2 mm, from `design/partition/neckdown-areas.json`. Each half's `.kicad_dru` lets Default-class signal copper inside these areas use 0.15 mm track width and 0.15 mm signal-to-signal clearance (0.2 mm / 0.2 mm elsewhere). This is common practice and within standard six-layer fabrication capability; it gives the router room to escape the quad op-amp pin rows. Rails and AGND keep their 0.25 mm net-class clearance, and the grid router applies the same rule per region.
 - **Evidence chain:** `scripts/checks/jack_locality.py` proves the partition changed only in jack package faces, jack bypass distances and the jack layer stack, and chains onto the earlier connector-locality transition. Superseded four-layer stage reports were removed; git history keeps them.
 
@@ -69,7 +69,7 @@ The earlier field-solver ground/current extraction is parked and is not a routin
 | Item | Historical rejected result |
 | --- | --- |
 | Board | `osc-jack`, panel frame x4–314, y20–164 mm (310 × 144 mm) |
-| Stack | Four copper layers, 1.6 mm, proposed 2 oz; F.Cu faces the panel at proposed z = −10 mm |
+| Stack | Eight copper layers (DS-316), 1.6 mm, proposed 2 oz; F.Cu faces the panel at proposed z = −10 mm |
 | Population | 2,091 assigned master packages: 180 fixed jacks, 102 fixed compact LEDs, and 1,809 free local circuit packages; 56 rear JST GH headers and six factory load-side lands; eight Ø2.2 mm M2 support holes |
 | Placement | All 2,153 netlisted footprints retain the #35 per-reference origin, KiCad angle, and F/B face; eight board-only supports retain their source coordinates. KiCad courtyard placement passed. |
 | Rule DRC / schematic parity | Zero rule errors and zero schematic-parity issues before routing. Warnings concern silkscreen/text and isolated copper. |

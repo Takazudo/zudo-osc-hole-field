@@ -378,3 +378,41 @@ class SplitCulpritTests(unittest.TestCase):
 
 if __name__=='__main__':
     unittest.main()
+
+
+class LayerPlanTests(unittest.TestCase):
+    """The router's layer tables come from the board definition (DS-316 eight-layer JR, JL and K)."""
+
+    @staticmethod
+    def six_layer_definition():
+        roles={'In1.Cu':'continuous AGND','In2.Cu':'inner signals','In3.Cu':'inner signals with -12V plane fill','In4.Cu':'continuous +12V plane'}
+        layers=['F.Cu','In1.Cu','In2.Cu','In3.Cu','In4.Cu','B.Cu']
+        return {'board_id':'fixture','stackup':[{'layer':n,'role':roles.get(n,'signals / local AGND fill')} for n in layers],
+                'routing':{'zones':[{'net':'AGND','layers':['In1.Cu']},{'net':'-12V','layers':['In3.Cu']},{'net':'+12V','layers':['In4.Cu']}]}}
+
+    def test_six_layer_definition_gives_the_module_defaults(self):
+        plan=driver.layer_plan(self.six_layer_definition())
+        self.assertEqual(plan,{'planes':{'+12V':'In4.Cu','-12V':'In3.Cu'},'signal_layers':['F.Cu','In2.Cu','In3.Cu','B.Cu'],
+                               'layer_cost':[3.0,1.0,1.0,1.5,1.0,3.0]})
+        self.assertEqual(plan['planes'],driver.PLANES);self.assertEqual(plan['signal_layers'],driver.SIGNAL_LAYERS)
+        self.assertEqual(plan['layer_cost'],driver.LAYER_COST)
+
+    def test_jack_and_core_definitions_are_eight_layer(self):
+        saved=(dict(driver.PLANES),list(driver.SIGNAL_LAYERS),list(driver.LAYER_COST))
+        try:
+            for board_id in ('osc-jack-left','osc-jack-right','osc-core'):
+                definition=json.loads((driver.ROOT/'design/boards'/f'{board_id}.json').read_text())
+                self.assertEqual(definition['layers'],8)
+                plan=driver.use_definition(definition)
+                self.assertEqual(plan['planes'],{'+12V':'In5.Cu','-12V':'In4.Cu'},board_id)
+                self.assertEqual(plan['signal_layers'],['F.Cu','In2.Cu','In3.Cu','In6.Cu','B.Cu'],board_id)
+                self.assertEqual(plan['layer_cost'],[3.0,1.0,1.0,1.0,1.0,1.0,1.0,3.0],board_id)
+                self.assertEqual(driver.stage_fill_guards({}),{'-12V':'In4.Cu'})
+                self.assertIs(driver.COMMON['layers'],driver.SIGNAL_LAYERS)
+                self.assertEqual(next(s for s in driver.STAGES if s['name']=='rail-fanout')['planes'],{'+12V':'In5.Cu','-12V':'In4.Cu'})
+        finally:
+            driver.PLANES.clear();driver.PLANES.update(saved[0]);driver.SIGNAL_LAYERS[:]=saved[1];driver.LAYER_COST[:]=saved[2]
+
+    def test_a_definition_without_one_rail_plane_is_rejected(self):
+        definition=self.six_layer_definition();definition['routing']['zones']=definition['routing']['zones'][:2]
+        with self.assertRaises(ValueError):driver.layer_plan(definition)

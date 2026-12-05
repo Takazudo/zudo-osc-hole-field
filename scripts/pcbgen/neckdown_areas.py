@@ -10,16 +10,23 @@ Source: design/partition/neckdown-areas.json ("rule" and per-board IC lists).
 Runs inside the KiCad image (scripts/kicad/run.sh). Unvalidated draft tooling.
 """
 from __future__ import annotations
-import argparse,json,sys
+import argparse,json,re,sys,tempfile
 from pathlib import Path
 import pcbnew
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from scripts.pcbgen.uuid_tools import stable_uuid
+from scripts.pcbgen.uuid_tools import stable_uuid,top_level_spans
 from scripts.pcbgen.grid_dump import dump
+from scripts.pcbgen.definition import load_definition
 
 ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/'design/partition/neckdown-areas.json'
-SIGNAL_LAYERS=('F.Cu','In2.Cu','In3.Cu','B.Cu')
+
+
+def signal_layers(definition):
+    """Copper layers whose stackup role carries signals, in stack order (F, In2, In3, In6, B on eight layers)."""
+    layers=tuple(r['layer'] for r in definition.stackup if r['layer'].endswith('.Cu') and 'signals' in r.get('role',''))
+    if not layers:raise ValueError(f'{definition.board_id}: no signal layer in the stackup')
+    return layers
 
 
 def dru_text(area,rule):
@@ -50,13 +57,22 @@ def main():
         SOURCE.write_text(json.dumps(src,indent=1)+'\n')
         print(f"{a.board_id}: {len(src['boards'][a.board_id])} ICs with open-net pads recorded in {SOURCE.relative_to(ROOT)}");return
     refs=src['boards'][a.board_id];area=f'pcbgen:{a.board_id}:neckdown'
-    for z in list(board.Zones()):
-        if z.GetIsRuleArea() and z.GetZoneName()==area:board.Remove(z)
+    # Drop the previous areas from the serialization before loading: removing zone objects through
+    # KiCad 10 SWIG corrupts later footprint wrappers (see source_zones.py), so a rerun failed.
+    text=path.read_text()
+    for start,end in reversed(list(top_level_spans(text))):
+        block=text[start:end]
+        if block.startswith('(zone') and re.search(r'\(name\s+"'+re.escape(area)+r'"\)',block):text=text[:start]+text[end:]
+    with tempfile.TemporaryDirectory(prefix='neckdown-',dir=path.parent) as temporary:
+        source=Path(temporary)/'input.kicad_pcb';source.write_text(text)
+        if path.with_suffix('.kicad_pro').exists():source.with_suffix('.kicad_pro').write_bytes(path.with_suffix('.kicad_pro').read_bytes())
+        board=pcbnew.LoadBoard(str(source))
+    board.SetFileName(str(path))
     fps={f.GetReference():f for f in board.GetFootprints()}
     missing=[r for r in refs if r not in fps]
     if missing:raise ValueError(f'neck-down refs not on {a.board_id}: {missing}')
     m=pcbnew.FromMM(rule['margin_mm']);lset=pcbnew.LSET()
-    for name in SIGNAL_LAYERS:lset.AddLayer(board.GetLayerID(name))
+    for name in signal_layers(load_definition(ROOT/'design/boards'/f'{a.board_id}.json')):lset.AddLayer(board.GetLayerID(name))
     for ref in refs:
         box=None
         for pad in fps[ref].Pads():

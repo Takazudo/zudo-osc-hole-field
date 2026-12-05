@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Staged grid routing of a six-layer jack half (owner decision 2026-10-03, #38) or the core (#43).
+"""Staged grid routing of a jack half or the core, on the layer roles of its board definition (#38, #43, DS-316).
 
 Host driver: KiCad steps run through scripts/kicad/run.sh and routing runs on
 the host (numerical-requirements.txt). Starting from the synced, placed and
@@ -39,7 +39,8 @@ RUN={'deadline':None,'workers':None,'res':None,'iterations':None,'shard':None}  
 # Rip-up probes on the jack halves need 5-20 victim nets (JL CI run 37580806638: all 109 skipped at 4),
 # so later rounds rip more; every round runs even when the previous one adopted nothing.
 RRR_BUDGETS=[{'rrr_max_rip':4,'window_mm':12.0},{'rrr_max_rip':8,'window_mm':16.0},{'rrr_max_rip':12,'window_mm':20.0},{'rrr_max_rip':20,'window_mm':24.0}]
-# In3 carries signals as well as the -12V fill (owner stack: four signal layers); In2 is preferred.
+# Six-layer defaults (owner stack #38): In3 carries signals as well as the -12V fill; In2 is preferred.
+# main() replaces them in place from the board definition (layer_plan), so stage tables see the same objects.
 SIGNAL_LAYERS=['F.Cu','In2.Cu','In3.Cu','B.Cu']
 LAYER_COST=[3.0,1.0,1.0,1.5,1.0,3.0]
 RAILS=['+12V','-12V','+5V']
@@ -369,12 +370,35 @@ def hotspot_regions(dump,eps_mm):
     return sorted(regions,key=lambda r:(-r[2],tuple(r[0])))
 
 
+def layer_plan(definition):
+    """Rail planes, signal layers and per-layer router cost read from a board definition.
+
+    Signal layers are the copper rows whose role names signals; outer layers cost 3.0, an inner
+    signal layer that also carries a plane fill 1.5, every other inner layer 1.0 (the six-layer
+    table above is what this gives for the six-layer definitions).
+    """
+    copper=[r for r in definition['stackup'] if r['layer'].endswith('.Cu')]
+    signal=[r['layer'] for r in copper if 'signals' in r.get('role','')]
+    zones={z['net']:z['layers'] for z in (definition.get('routing') or {}).get('zones',[])}
+    if any(len(zones.get(n,()))!=1 for n in ('+12V','-12V')):raise ValueError(definition['board_id']+': one +12V and one -12V plane layer required')
+    planes={'+12V':zones['+12V'][0],'-12V':zones['-12V'][0]}
+    cost=[3.0 if r['layer'] in ('F.Cu','B.Cu') else 1.5 if 'fill' in r.get('role','') else 1.0 for r in copper]
+    return {'planes':planes,'signal_layers':signal,'layer_cost':cost}
+
+
+def use_definition(definition):
+    """Point the module's layer tables at one board definition, in place."""
+    plan=layer_plan(definition)
+    PLANES.clear();PLANES.update(plan['planes']);SIGNAL_LAYERS[:]=plan['signal_layers'];LAYER_COST[:]=plan['layer_cost']
+    return plan
+
+
 def stage_fill_guards(spec,routes_agnd=False):
     """Plane fills a stage's new signal copper must not split; AGND pours too when the stage guards AGND.
 
     A repair that routes AGND itself never guards the AGND fill against its own net.
     """
-    return {'-12V':'In3.Cu',**({'AGND':AGND_POUR_LAYERS} if spec.get('agnd_guard') and not routes_agnd else {})}
+    return {'-12V':PLANES['-12V'],**({'AGND':AGND_POUR_LAYERS} if spec.get('agnd_guard') and not routes_agnd else {})}
 
 
 def stage(board_id,current,spec,definition,log):
@@ -756,7 +780,8 @@ def main():
     a=p.parse_args()
     RUN.update(workers=a.workers,res=a.res,iterations=a.iterations,deadline=time.time()+a.max_minutes*60 if a.max_minutes else None)
     board=ROOT/'boards'/a.board_id/f'{a.board_id}.kicad_pcb';definition=json.loads((ROOT/'design/boards'/f'{a.board_id}.json').read_text())
-    if definition['layers']!=6:raise ValueError('six-layer board definition required')
+    if definition['layers'] not in (6,8):raise ValueError('six- or eight-layer board definition required')
+    use_definition(definition)
     reports=board.parent/'reports'/'grid-routing';reports.mkdir(parents=True,exist_ok=True)
     work=workspace(a.board_id,'start');current=work/board.name;shutil.copyfile(board,current);drc,start_dump=check(current)
     errors=collections.Counter(v['type'] for v in drc['violations'] if v['severity']=='error')

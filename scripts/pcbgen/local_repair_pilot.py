@@ -39,7 +39,7 @@ def coupled_candidate(board_id,base,before,plan,definition):
             raise driver.StageRejected('isolated replay changed original -12V connectivity')
         rail={**next(s for s in driver.STAGES if s['name']==rail_method),
               'name':plan['name']+'-rail','nets':['-12V'],'res':.05,'window_mm':6}
-        if rail_method=='rail-fanout':rail['planes']={'-12V':'In3.Cu'}
+        if rail_method=='rail-fanout':rail['planes']={'-12V':driver.PLANES['-12V']}  # set from the definition by use_definition
         restored,receipt=driver.run_stage(board_id,candidate,rail,definition,print)
         phases['rail']=receipt
         if restored is None:raise driver.StageRejected('bounded -12V restoration failed')
@@ -87,6 +87,7 @@ def main():
         if any(v['severity']=='error' for v in before_drc['violations']) or before_drc['schematic_parity']:
             raise driver.StageRejected('native baseline is not clean')
         definition=json.loads((ROOT/'design/boards'/f'{board_id}.json').read_text())
+        driver.use_definition(definition)
         if args.coupled:candidate,stage=coupled_candidate(board_id,base,before,plan,definition)
         else:candidate,stage=driver.run_stage(board_id,base,plan['stage'],definition,print)
         receipt.update(stage=stage,open_edges_before=before['open_edges'])

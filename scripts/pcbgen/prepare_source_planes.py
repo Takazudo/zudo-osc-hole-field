@@ -6,7 +6,7 @@ import pcbnew
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from scripts.pcbgen.route_kicad import apply_classes,ensure_zones
 from scripts.pcbgen.definition import load_definition
-from scripts.pcbgen.uuid_tools import normalize_file,stable_uuid,top_level_spans,UUID_RE
+from scripts.pcbgen.uuid_tools import normalize_file,replace_spans,stable_uuid,top_level_spans,UUID_RE
 from scripts.pcbgen.verify_local_links import blocks
 from scripts.pcbgen.source_zones import retire
 from scripts.pcbgen.source_copper import retire_vias
@@ -37,7 +37,7 @@ def prepare(board_id,source,output,receipt,definition_path=None,retired_vias_pat
             key=UUID_RE.search(block)[1]
             if key not in original[kind[1]]:raise ValueError('plane regeneration unexpectedly introduced copper')
             replacements.append((start,end,original[kind[1]][key]))
-    for start,end,block in reversed(replacements):text=text[:start]+block+text[end:]
+    text=replace_spans(text,replacements)
     output.write_text(text);candidate=blocks(output)
     for kind in ('footprint','segment','via','arc'):
         expected={k:v for k,v in original[kind].items() if kind!='via' or k not in retired_via_ids}
