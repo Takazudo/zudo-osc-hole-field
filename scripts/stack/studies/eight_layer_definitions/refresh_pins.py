@@ -11,7 +11,7 @@ unaffected. There is no mode that refreshes every pin of a record. For each entr
 - replaces only that hash string (and that locator string), each of which must occur once in the record.
 --check reports what would change and writes nothing. Unvalidated draft tooling.
 """
-import hashlib,json,subprocess,sys
+import hashlib,json,re,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[4]
 
@@ -47,10 +47,23 @@ def apply(entry,check):
     if edits and not check:path.write_text(text)
 
 
+PLACEHOLDERS={'todo','tbd','n/a','na','none','refresh','refreshed','update','updated','unchanged','same','ok','-'}
+
+
+def reason_error(entry):
+    """A reason must say what changed in the source: not a placeholder, and naming the source file or a commit."""
+    r=(entry.get('reason') or '').strip()
+    if not r:return 'every pin needs a reason'
+    if r.lower().rstrip('.') in PLACEHOLDERS or len(r)<40:return f'reason {r!r} is a placeholder, not the source change'
+    if Path(entry['source']).name not in r and not re.search(r'\b[0-9a-f]{7,40}\b',r):
+        return f"reason must name the source change ({Path(entry['source']).name} or the commit that changed it)"
+    return None
+
+
 def main(argv):
     if not argv or argv[0].startswith('-'):raise SystemExit(__doc__)
     for entry in json.loads((ROOT/argv[0]).read_text())['pins']:
-        if not entry.get('reason'):raise SystemExit(f"{entry['pin']}: every pin needs a reason")
+        if (err:=reason_error(entry)):raise SystemExit(f"{entry['pin']}: {err}")
         apply(entry,'--check' in argv)
 
 

@@ -27,18 +27,24 @@ BASE=bc604c46 BOARDS=osc-core NECKDOWN=0 bash $study/stage2_boards.sh
 git reset -q
 bash scripts/checks/regen-all.sh
 P=/home/user/venv312/bin/python
+codes="";failed=0
 for s in scripts/stack/geometry/generate.py scripts/stack/geometry/check.py scripts/stack/geometry/links.py \
          scripts/stack/geometry/links_gate.py scripts/stack/geometry/link_net_allocation.py scripts/stack/fixings/fixings.py \
          scripts/stack/fixings/procedure.py scripts/stack/trimmers/generate.py \
          "scripts/stack/mechanics/stack_mechanics.py --refresh-geometry" scripts/stack/thermal/extract_inputs.py \
          scripts/stack/thermal/thermal_readme.py; do
-  $P $s >/dev/null 2>&1 || true
+  rc=0; $P $s >/dev/null 2>"$root/.circuit-cache/el8-repro-stderr.txt" || rc=$?
+  tb=$(grep -c Traceback "$root/.circuit-cache/el8-repro-stderr.txt" || true)
+  codes+="$s=$rc=$tb"$'\n'
+  # check.py exits 1 by design after writing a report that lists errors (112 at the base); any other non-zero exit
+  # or any traceback is a generator failure.
+  if [ "$tb" != 0 ] || { [ "$rc" != 0 ] && ! { [ "$s" = scripts/stack/geometry/check.py ] && [ "$rc" = 1 ]; }; }; then failed=1; fi
 done
 python3 $study/refresh_pins.py $study/pins.json --check
 python3 scripts/checks/instrument_readiness.py >/dev/null
-python3 - "$commit" "$out" "$study/receipts" <<'EOF'
+python3 - "$commit" "$out" "$study/receipts" "$codes" <<'EOF'
 import hashlib,json,subprocess,sys
-commit,out,receipts=sys.argv[1:]
+commit,out,receipts,codes=sys.argv[1:]
 files=subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
 files=[f for f in files if f and not f.startswith(receipts+'/')]
 def committed(f):return hashlib.sha256(subprocess.check_output(['git','cat-file','blob',f'{commit}:{f}'])).hexdigest()
@@ -52,10 +58,12 @@ outputs=[f for f in files if f.startswith(('boards/osc-core/','boards/osc-jack-l
 rows={f:{'regenerated':current(f),'committed':committed(f)} for f in outputs}
 for f in changed:rows.setdefault(f,{'regenerated':current(f),'committed':committed(f)})
 for r in rows.values():r['equal']=r['regenerated']==r['committed']
-report={'commit':commit,'compare':'sha256 of each file in the regenerated tree against git cat-file blob <commit>:<path>; git diff --name-only <commit> after git reset',
+gens={l.rsplit('=',2)[0]:{'exit':int(l.rsplit('=',2)[1]),'traceback':l.rsplit('=',2)[2]!='0'} for l in codes.splitlines() if l}
+report={'commit':commit,'generator_exit_codes':gens,'compare':'sha256 of each file in the regenerated tree against git cat-file blob <commit>:<path>; git diff --name-only <commit> after git reset',
         'tracked_files_compared':len(files),'differing':sorted(changed),'untracked_new':sorted(untracked),
         'outputs_checked':len(rows),'outputs_differing':sorted(f for f,r in rows.items() if not r['equal']),'sha256':rows}
 open(out,'w').write(json.dumps(report,indent=1,sort_keys=True)+'\n')
 print('differing:',report['differing'] or 'none');print('untracked:',report['untracked_new'] or 'none')
 EOF
+[ "$failed" = 0 ] || { echo "== a stack generator failed (see generator_exit_codes)"; exit 1; }
 echo "== done"
