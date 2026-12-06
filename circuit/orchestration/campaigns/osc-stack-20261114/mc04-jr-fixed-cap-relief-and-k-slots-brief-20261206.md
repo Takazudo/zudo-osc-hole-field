@@ -55,3 +55,49 @@ README headings state the verdict; end with a NOT RUN list with reasons.
 | Rev | Date | Change |
 | --- | --- | --- |
 | 1 | 2026-12-06 | First issue (DS-339) |
+
+## Addendum 1 (DS-340, 2026-12-06): cap rows after A0, and K slot preparation
+
+All other terms of Revision 1 stand. Every board stays an unvalidated draft; nothing is adopted; #318 stays HOLD.
+
+### Part A: rule file and restart
+
+`placement-distance-rule.json` holds one limit per row:
+
+| Row group | Limit | Face |
+| --- | --- | --- |
+| C1, base at or under 3.0 mm (189) | 3.0 mm | same face |
+| C1, base over 3.0 mm (5) | base distance | as on base |
+| C2, base at or under 5.0 mm (71) | 5.0 mm | same face |
+| C2, base over 5.0 mm, same face (45) | base + 1.0 mm (ASSUMED) | same face |
+| C2, base over 5.0 mm, other face (40) | base + 1.0 mm (ASSUMED) | either |
+| C3 (41) | none; reported | free |
+
+- A1 is accepted. Resume at A2 with this file. Steps A2 to A7 and gates A (150) and B (140) are unchanged.
+- A2 also reports seats rejected by each row group, and parts without a seat with the courtyard area and count.
+- A3 also reports every C3 row's distance before and after, and unassigned area used against 770 mm² (F) and
+  1,142 mm² (B).
+- STOP if a row count differs from the table; report the count found.
+
+### Part B: slot preparation (wt-b, unmerged; no heavy run)
+
+| # | Step | Stop rule |
+| --- | --- | --- |
+| B3 | Slot geometry: 62 slots with full round ends r 0.75 mm (ASSUMED). Check straight length against cable width + 1.0 mm (ASSUMED); lengthen where short and recheck web (2.0 mm) and copper. `JL-K-JL-L05` becomes a notch into the DS-256 cut-out. | A lengthened slot under 2.0 mm web or meeting a part returns for a ruling |
+| B4 | Add a slot field to the definition format, checks in `scripts/pcbgen/definition.py` (outline, web, holes, keep-outs with a listed-exception term) and drawing in `sync.py`. Existing definitions must load and regenerate byte-identical. | Any tracked generated output changes: STOP |
+| B5 | Test on a scratch copy of `osc-core.json` carrying the DS-256 cut-out, the candidate's hole set and the 62 slots, with the nine keep-out cuts as listed exceptions. Report reserved keep-out area lost in mm². | Check failures are listed, not waived |
+| B6 | Apply the slots to a scratch copy of the K candidate; native DRC on the oracle; report K area lost and Edge.Cuts loops (62 less the notch). | DRC error is a listed result |
+
+- Tracked `design/boards/osc-core.json`, tracked K boards and the preview are not changed here. They change with
+  the DS-256 adoption, by a separate brief.
+- Add to the owner's fabricator question list: router tool diameter for inside corners and slot ends.
+
+### NOT RUN by design
+
+- K routing, K placement changes, link re-siting.
+- Merge of the slot format into wt-a.
+- C3 list for K.
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 1 | 2026-12-06 | DS-340: C3 report-only; over-cap limits; slot geometry and preparation steps B3 to B6 |
