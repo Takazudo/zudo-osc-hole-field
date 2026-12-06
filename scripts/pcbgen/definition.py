@@ -3,6 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 import json
 from pathlib import Path
+import math
+from scripts.pcbgen.geometry import OPEN_SIDES,cutout_parts,cutout_distance,cutout_edge_distance,cutout_point_distance,cutout_polygon_distance,notch_edge,point_in_polygon
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -22,6 +24,7 @@ class BoardDefinition:
     schematic: str
     regions: tuple[dict, ...] = ()
     routing: dict | None = None
+    slots: dict | None = None
 
 
 def _point(raw, name):
@@ -33,7 +36,7 @@ def _point(raw, name):
 def load_definition(path: Path) -> BoardDefinition:
     data=json.loads(path.read_text())
     required={'schema_version','board_id','outline','corner_radius_mm','layers','thickness_mm','stackup','mounting_holes','keepouts','domains','placement_uids','netlist','schematic'}
-    if not required.issubset(data) or set(data)-required-{'regions','routing'} or data['schema_version']!=1:raise ValueError('board definition keys/version mismatch')
+    if not required.issubset(data) or set(data)-required-{'regions','routing','slots'} or data['schema_version']!=1:raise ValueError('board definition keys/version mismatch')
     board_id=data['board_id']
     if not isinstance(board_id,str) or not board_id or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in board_id):raise ValueError('invalid board_id')
     if path.stem!=board_id:raise ValueError('board_id must match filename')
@@ -115,7 +118,78 @@ def load_definition(path: Path) -> BoardDefinition:
             if 'polygon' in zone and (not isinstance(zone['polygon'],list) or len(zone['polygon'])<3 or len({_point(p,'routing zone polygon') for p in zone['polygon']})!=len(zone['polygon'])):raise ValueError('invalid routing zone polygon')
             for key in ('clearance_mm','min_thickness_mm'):
                 if isinstance(zone[key],bool) or not isinstance(zone[key],(int,float)) or zone[key]<=0:raise ValueError('invalid zone '+key)
-    return BoardDefinition(board_id,outline,float(radius),layers,float(thick),tuple(stack),tuple(data['mounting_holes']),tuple(data['keepouts']),tuple(data['domains']),tuple(data['placement_uids']),data['netlist'],data['schematic'],tuple(regions),routing)
+    slots=data.get('slots')
+    if slots is not None:
+        validate_slots(slots)
+        findings=slot_findings(slots,outline,data['mounting_holes'],data['keepouts'])
+        if findings:raise ValueError('slot checks failed: '+'; '.join(findings))
+    return BoardDefinition(board_id,outline,float(radius),layers,float(thick),tuple(stack),tuple(data['mounting_holes']),tuple(data['keepouts']),tuple(data['domains']),tuple(data['placement_uids']),data['netlist'],data['schematic'],tuple(regions),routing,slots)
+
+
+def _num(v,name,positive=True):
+    if isinstance(v,bool) or not isinstance(v,(int,float)) or (positive and v<=0):raise ValueError('invalid '+name)
+    return float(v)
+
+
+def validate_slots(slots):
+    """Structure of the optional `slots` field: inner cut-outs through the board (DS-340). Each item is a slot with
+    full round ends (its width is twice end_radius_mm) around the straight core start-end, or a notch, which also opens
+    onto the outline edge on its open side. keepout_exceptions lists the keep-outs the item may cut."""
+    if not isinstance(slots,dict) or set(slots)!={'end_radius_mm','min_web_mm','straight_over_cable_mm','items'}:raise ValueError('invalid slots keys')
+    r=_num(slots['end_radius_mm'],'slot end radius');_num(slots['min_web_mm'],'slot web');_num(slots['straight_over_cable_mm'],'slot straight margin',False)
+    if not isinstance(slots['items'],list) or not slots['items']:raise ValueError('slots need items')
+    seen=set()
+    for item in slots['items']:
+        if not isinstance(item,dict) or not {'id','kind','start','end','width_mm','cable_width_mm'}<=set(item) or set(item)-{'id','kind','start','end','width_mm','cable_width_mm','open_side','keepout_exceptions'}:raise ValueError('invalid slot item keys')
+        if not isinstance(item['id'],str) or not item['id'] or item['id'] in seen:raise ValueError('duplicate/blank slot id')
+        seen.add(item['id'])
+        if item['kind'] not in ('slot','notch'):raise ValueError('invalid slot kind')
+        if (item['kind']=='notch')!=('open_side' in item) or ('open_side' in item and item['open_side'] not in OPEN_SIDES):raise ValueError('a notch, and only a notch, names its open side')
+        a=_point(item['start'],'slot start');b=_point(item['end'],'slot end')
+        if a==b:raise ValueError('slot core has zero length')
+        if abs(_num(item['width_mm'],'slot width')-2*r)>1e-9:raise ValueError('slot width must be twice the end radius (full round ends)')
+        _num(item['cable_width_mm'],'slot cable width')
+        ex=item.get('keepout_exceptions',[])
+        if not isinstance(ex,list) or any(not isinstance(k,str) or not k for k in ex) or len(set(ex))!=len(ex):raise ValueError('invalid keepout exceptions')
+
+
+def slot_findings(slots,outline,mounting_holes,keepouts):
+    """Every failed slot check, as text (an empty list passes): straight length against cable width plus the margin; the
+    item inside the outline with the minimum web to every outline edge (a notch: except the edge it opens onto, which
+    must span it); the minimum web to every other item and to every mounting hole; and no keep-out met unless listed in
+    keepout_exceptions (an exception that meets nothing is also reported)."""
+    r=float(slots['end_radius_mm']);web=float(slots['min_web_mm']);margin=float(slots['straight_over_cable_mm'])
+    pts=[tuple(p) for p in outline];out=[];parts={}
+    for item in slots['items']:
+        i=item['id'];a=tuple(item['start']);b=tuple(item['end'])
+        straight=math.dist(a,b)
+        if straight<item['cable_width_mm']+margin-1e-9:out.append(f'{i}: straight {straight:.4f} mm under cable width + {margin} mm ({item["cable_width_mm"]+margin:.4f} mm)')
+        skip=None
+        try:
+            if item['kind']=='notch':skip=notch_edge(item,r,pts)
+            parts[i]=cutout_parts(item,r,pts)
+        except ValueError as error:
+            out.append(f'{i}: {error}');continue
+        if not (point_in_polygon(a,pts) and point_in_polygon(b,pts)):out.append(f'{i}: core outside the outline')
+        d=cutout_edge_distance(parts[i],pts,skip)
+        if d<web-1e-9:out.append(f'{i}: web {d:.4f} mm to the outline')
+    ids=list(parts)
+    for k,i in enumerate(ids):
+        for j in ids[k+1:]:
+            d=cutout_distance(parts[i],parts[j])
+            if d<web-1e-9:out.append(f'{i}: web {d:.4f} mm to {j}')
+    for i,ps in parts.items():
+        for h in mounting_holes:
+            d=cutout_point_distance(ps,tuple(h['center']))-h['diameter_mm']/2
+            if d<web-1e-9:out.append(f"{i}: web {d:.4f} mm to mounting hole {h['id']}")
+    for item in slots['items']:
+        if item['id'] not in parts:continue
+        ex=set(item.get('keepout_exceptions',[]));met=set()
+        for k in keepouts:
+            if cutout_polygon_distance(parts[item['id']],k['polygon'])<=1e-9:met.add(k['id'])
+        for k in sorted(met-ex):out.append(f"{item['id']}: cuts keep-out {k}, not a listed exception")
+        for k in sorted(ex-met):out.append(f"{item['id']}: listed exception {k} is not cut")
+    return out
 
 
 def load_lock(path: Path):

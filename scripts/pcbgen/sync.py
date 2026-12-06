@@ -16,7 +16,7 @@ from scripts.geometry.panel_frame import to_kicad
 from scripts.pcbgen.definition import load_definition,load_lock,selected_hardware
 from scripts.pcbgen.netlist import TOKEN,many,one,parse,read_netlist
 from scripts.pcbgen.uuid_tools import stable_uuid,normalize_file
-from scripts.pcbgen.geometry import outline_segments,staging_position
+from scripts.pcbgen.geometry import edge_segments,slot_segments,staging_position
 from scripts.pcbgen.footprint_attributes import source_attribute_bits
 from scripts.pcbgen.pose import source_pose
 from scripts.pcbgen.octave_labels import place_default_reference
@@ -48,8 +48,42 @@ def fp_dir(library):
     if not path.is_dir():raise FileNotFoundError(f'footprint library not found: {library}')
     return path
 
-def sync(board_id:str,output:Path|None=None,netlist:Path|None=None):
-    definition=load_definition(ROOT/'design/boards'/f'{board_id}.json')
+def draw_edges(board,board_id,definition,new_ids):
+    """Generator-owned Edge.Cuts: the outline loop (with any notch spliced in) and one closed loop per slot."""
+    # Keep existing generator-owned Edge.Cuts segments in place and only edit them.
+    slots=definition.slots or {'items':[],'end_radius_mm':0.0}
+    outlines=edge_segments(definition.outline,definition.corner_radius_mm,slots['items'],slots['end_radius_mm'])
+    existing={item_uuid(x):x for x in board.GetDrawings()}
+    managed_outline_ids={stable_uuid(board_id,'outline',str(i)) for i in range(1024)}
+    def put(stable,segment):
+        shape=existing.pop(stable,None)
+        if shape is None:
+            shape=pcbnew.PCB_SHAPE(board);shape.SetLayer(pcbnew.Edge_Cuts);shape.SetWidth(pcbnew.FromMM(0.05));board.Add(shape)
+            new_ids[item_uuid(shape)]=stable
+        if segment[0]=='line':
+            shape.SetShape(pcbnew.SHAPE_T_SEGMENT)
+            shape.SetStart(vec(*to_kicad(*segment[1])))
+            shape.SetEnd(vec(*to_kicad(*segment[2])))
+        else:
+            shape.SetShape(pcbnew.SHAPE_T_ARC)
+            shape.SetArcGeometry(*(vec(*to_kicad(*p)) for p in segment[1:]))
+    for i,segment in enumerate(outlines):
+        put(stable_uuid(board_id,'outline',str(i)),segment)
+    for uid,shape in existing.items():
+        if uid in managed_outline_ids:board.Remove(shape)
+    # Slot loops (DS-340): stable ids by running segment index; stale generator slot ids are removed.
+    loops=[seg for item in slots['items'] if item['kind']=='slot' for seg in slot_segments(item,slots['end_radius_mm'])]
+    managed_slot_ids={stable_uuid(board_id,'slot',str(i)) for i in range(4096)}
+    if len(loops)>len(managed_slot_ids):raise ValueError('too many slot segments')
+    for i,segment in enumerate(loops):
+        put(stable_uuid(board_id,'slot',str(i)),segment)
+    for uid,shape in existing.items():
+        if uid in managed_slot_ids and uid not in {stable_uuid(board_id,'slot',str(i)) for i in range(len(loops))}:board.Remove(shape)
+    return len(outlines),len(loops)
+
+def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_path:Path|None=None):
+    definition=load_definition(definition_path or ROOT/'design/boards'/f'{board_id}.json')
+    if definition.board_id!=board_id:raise ValueError('definition describes a different board')
     lock=load_lock(ROOT/'design/grid/placements.lock.json')
     hardware=selected_hardware(definition,lock)
     by_ref={p['ref']:p for p in hardware}
@@ -196,24 +230,7 @@ def sync(board_id:str,output:Path|None=None,netlist:Path|None=None):
         fp.SetAttributes(fp.GetAttributes()|pcbnew.FP_EXCLUDE_FROM_BOM|pcbnew.FP_EXCLUDE_FROM_POS_FILES)
         fp.Reference().SetVisible(False)
         owned_refs.add(ref)
-    # Keep existing generator-owned Edge.Cuts segments in place and only edit them.
-    outlines=outline_segments(definition.outline,definition.corner_radius_mm)
-    existing={item_uuid(x):x for x in board.GetDrawings()}
-    managed_outline_ids={stable_uuid(board_id,'outline',str(i)) for i in range(1024)}
-    for i,segment in enumerate(outlines):
-        stable=stable_uuid(board_id,'outline',str(i));shape=existing.pop(stable,None)
-        if shape is None:
-            shape=pcbnew.PCB_SHAPE(board);shape.SetLayer(pcbnew.Edge_Cuts);shape.SetWidth(pcbnew.FromMM(0.05));board.Add(shape)
-            new_ids[item_uuid(shape)]=stable
-        if segment[0]=='line':
-            shape.SetShape(pcbnew.SHAPE_T_SEGMENT)
-            shape.SetStart(vec(*to_kicad(*segment[1])))
-            shape.SetEnd(vec(*to_kicad(*segment[2])))
-        else:
-            shape.SetShape(pcbnew.SHAPE_T_ARC)
-            shape.SetArcGeometry(*(vec(*to_kicad(*p)) for p in segment[1:]))
-    for uid,shape in existing.items():
-        if uid in managed_outline_ids:board.Remove(shape)
+    n_outline,n_slot=draw_edges(board,board_id,definition,new_ids)
     # Copper keepouts are rule-area zones. Names and UUIDs establish ownership;
     # all other zones, including hand-filled planes, are left untouched.
     keepout_prefix=f'pcbgen:{board_id}:keepout:'
@@ -249,10 +266,11 @@ def sync(board_id:str,output:Path|None=None,netlist:Path|None=None):
     pcbnew.SaveBoard(str(path),board)
     owned_zone_ids.update(item_uuid(z) for z in board.Zones() if z.GetZoneName().startswith(f'pcbgen:{board_id}:'))
     normalize_file(path,board_id,owned_refs,new_ids,created,owned_zone_ids)
-    print(f'{board_id}: {len(components)} footprints, {len(outlines)} outline edges; unowned board items retained; unvalidated draft')
+    print(f'{board_id}: {len(components)} footprints, {n_outline} outline edges'+(f', {n_slot} slot edges' if n_slot else '')+'; unowned board items retained; unvalidated draft')
     return path
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('board_id');p.add_argument('--output',type=Path);p.add_argument('--netlist',type=Path)
-    a=p.parse_args();sync(a.board_id,a.output,a.netlist)
+    p.add_argument('--definition',type=Path,help='a scratch definition file named <board_id>.json instead of design/boards')
+    a=p.parse_args();sync(a.board_id,a.output,a.netlist,a.definition)
 if __name__=='__main__':main()
