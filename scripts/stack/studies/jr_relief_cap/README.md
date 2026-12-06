@@ -6,6 +6,87 @@ This is an unvalidated draft study. Every board here is a scratch relief, not a 
 - Decision: `decisions.md` row DS-339.
 - Start commit: `0b87387d`; run C from `41d80b57` (DS-340, brief Addendum 1).
 - Scratch folder: `.circuit-cache/jr-relief-cap/`.
+- Run D and C1 to C5 from `78f81557` (DS-341, brief Addendum 2).
+
+## Gate A failed again: the better board (run D with the in-pad rung) leaves 161 unsited signal pins (gate 150), so Addendum 2 ends at C5
+
+C1 to C4 passed every stop rule. Gate A did not. C6 was not run.
+
+| Step | Result |
+| --- | --- |
+| C1 desk census | base: 46 of 229 unsited signal pins take a legal 0.6/0.3 mm in-pad via, 77 take a 0.45/0.20 mm one; run C: 50 and 83 of 212 |
+| C2 base, classes 1 to 6 with the in-pad rung | 183 unsited signal pins against 229; 46 in-pad vias; 0 DRC errors and parity 0 after every class |
+| C3 run D, windowless search | 180 parts moved, 2 face changes; 0 fixed parts moved; 0 entries into other-only region area; 0 new DRC errors; every capped row within its limit; 127 parts without a seat; 257 s |
+| C4 run D, classes 1 to 6 with the in-pad rung | 161 unsited signal pins; 49 in-pad vias; 0 DRC errors and parity 0 after every class |
+| C5 gate A (at most 150, better of C2 and C4) | FAILED: 161 (C4) |
+| C6 | NOT RUN: Addendum 2 ends at gate A |
+
+### The in-pad rung removes 46 unsited pins, and placement without the window removes 22 more
+
+| Measure | Unsited signal pins | Change |
+| --- | --- | --- |
+| Base, no in-pad rung (DS-338 record) | 229 | |
+| C2: base with the in-pad rung | 183 | in-pad gain −46 |
+| C4: run D with the in-pad rung | 161 | placement gain −22 against C2 |
+| Run C without the in-pad rung (for reference) | 212 | |
+
+The class 6 signal pin count is 1,183 on C2 and 1,219 on C4, because earlier classes leave a different set of open pins on the moved board. `c2-c4-inpad.json` (rule `inpad_summary.py`) lists every in-pad via with its pin, pad size and site.
+
+| Part type | C1 base legal at 0.6/0.3 | C2 in-pad vias | C4 in-pad vias |
+| --- | --- | --- | --- |
+| SOIC-14 3.9 × 8.7 mm | 32 | 32 | 33 |
+| SOIC-8 3.9 × 4.9 mm | 7 | 7 | 9 |
+| R0603 | 4 | 4 | 1 |
+| SOD-123 | 2 | 2 | 4 |
+| R1210 | 1 | 1 | 2 |
+| Total | 46 | 46 | 49 |
+
+C2 placed a via at every pin the C1 census found legal; the census and the rung use the same checks.
+
+### At 0.45/0.20 mm another 31 base pins would take an in-pad via (counted only, not routed)
+
+`c1-census.json` (rule `c1_census.py`) tests each unsited pin on the dump after class 6. It reports the hole wholly inside the pin's own pad, every clearance on every layer and the exact filter.
+
+| Part type (base) | Unsited signal pins | Legal at 0.6/0.3 | Legal at 0.45/0.20 |
+| --- | --- | --- | --- |
+| TI_RRP0016A | 72 | 0 | 18 |
+| SOIC-14 | 58 | 32 | 37 |
+| TSSOP-14 | 29 | 0 | 7 |
+| R0603 | 18 | 4 | 4 |
+| SOIC-8 | 14 | 7 | 7 |
+| SOD-123 | 10 | 2 | 3 |
+| LED0402 white and red (locked hardware) | 23 | excluded | excluded |
+| Other | 5 | 1 | 1 |
+
+There are 26 excluded pins in all: 23 LED0402 pins in the placement lock and 3 load-wire terminal pins, which are through-hole. The pad-size breakdown is in the JSON. On run C the totals are 50 and 83 of 212.
+
+### Without the window, run D moves 5 parts differently from run C and uses 3.6 mm² of unassigned area
+
+- **Search bound:** no search bound was needed, so no ASSUMED item applies. Each part's seat search covers the union of its instance's regions and the unassigned area of each face.
+- **Speed change:** the seat search was vectorised to keep the run time down (class "correctness"). Replaying run C with the vectorised search (run Cv) gave byte-equal moves and `levels.json`, in 192 s against 547 s.
+- **Moves:** 33 moves are longer than 10 mm; the largest is D7405 at 32.7 mm. All are listed in `run-d/a2-check.json`. Only D5224, R5213, R5214, R5215 and R5272 differ from run C.
+- **Shared region area:** 6 parts entered region area shared with their own region; they are listed apart.
+- **Unassigned area added:** F 1.65 mm² of 770.1 and B 1.95 mm² of 1,142.0.
+- **Pour:** AGND B.Cu lost 5.6 mm² and AGND F.Cu gained 10.6 mm², with no island added. The planes and M3 (5 of 43) are unchanged.
+- **Unseated parts:** the 127 parts without a seat are the same set as in run C.
+
+| Row group | Seats rejected by pad-centre test | Seats rejected by exact test |
+| --- | --- | --- |
+| C1 at or under cap | 284,655,054 | 340 |
+| C1 over cap | 2,522,738 | 0 |
+| C2 at or under cap | 22,603,927 | 689 |
+| C2 over cap, same face | 9,989,200 | 2,450 |
+| C2 over cap, other face | 2,455,504 | 0 |
+
+### Method changes for Addendum 2 (`apply_changes.py`, 36 edits; "other" empty)
+
+| Change | Class | What it does |
+| --- | --- | --- |
+| `JRD_NO_WINDOW=1` | ruled method change (DS-341) | removes the 5.0 mm reach |
+| `JRD_INPAD=1` | ruled method change (DS-341) | adds the in-pad rung, last in the class 6 ladder |
+| `seat_offsets` and `find_seat` vectorised | correctness | the Cv replay shows the result is unchanged |
+
+The in-pad rung applies to Default signal pins with no other site. It places one 0.6/0.3 mm via with the hole wholly inside the own pad (ASSUMED term) and the copper disk clear of the FH12 rows. The via passes `s2_exact.inpad_via_ok`, which applies every `via_ok` test with only the own pad excepted. The rung skips FH12 lands, through-hole pads and parts in the placement lock.
 
 ## Gate A failed: run C leaves 212 unsited signal pins against 229 (gate 150), so part A ends at A5
 
@@ -175,3 +256,7 @@ The pinned KiCad oracle could not start at R0 step 2 because the Docker daemon w
 | R0 trial in this study (named pins) | not rerun; the DS-338 record is quoted |
 | Loop area, stability, crosstalk, Freerouting, layer changes, hand copper | outside the brief |
 | Any order, quote or fabrication file | never |
+| C6 classes 7 to 9, the swap pass and gate B (Addendum 2) | gate A failed at C5 (161 > 150) |
+| Routing with the 0.45/0.20 mm via | Addendum 2 counts it in C1 only |
+| Via-in-pad cost or quote, fabricator contact, assembly effects (solder wicking, filling or capping) | NOT RUN by design (DS-341) |
+| JL, K, generator changes, tracked boards | outside Addendum 2 |

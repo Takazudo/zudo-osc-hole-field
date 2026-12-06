@@ -35,6 +35,8 @@ one instance rejects the level for the family, whose moves are then left out of 
 the base, not from level 1. Unvalidated draft tooling.
 """
 import itertools
+
+import numpy as np
 import json
 import math
 import os
@@ -68,6 +70,7 @@ RINGS = [round(1.0 + 0.25 * i, 2) for i in range(9)]
 RESERVE_EXTRA = 0.56
 SEARCH_OTHER = os.environ.get('JRG_SEARCH_OTHER_INSTANCES') == '1'  # DS-337 search_other_instances
 SKIP_LEVEL1 = os.environ.get('JRG_SKIP_LEVEL1') == '1'  # DS-337: level 1 not run
+NO_WINDOW = os.environ.get('JRD_NO_WINDOW') == '1'  # DS-341: seats anywhere in the allowed area (no region box + reach)
 NAMES = {'jr': ('osc-jack-right', 'jr-relief-cap/jr'), 'k': ('osc-core', 'jr-relief-cap/k')}
 
 
@@ -155,7 +158,26 @@ class Guard:
                     self.last_fast = _
                     return False
             return True
+        f.cons = cons
         return f
+
+    def fast_labels(self, ref, q0, DX, DY):
+        """fast() for arrays of offsets: per offset the index in names of the first constraint it fails, or -1."""
+        cons = self.fast(ref, q0).cons
+        lab = np.full(len(DX), -1, dtype=np.int32)
+        alive = np.ones(len(DX), dtype=bool)
+        names = []
+        for gname, pairs, dmax in cons:
+            ok = np.zeros(len(DX), dtype=bool)
+            for a, b in pairs:
+                ok |= np.hypot(a[0] + DX - b[0], a[1] + DY - b[1]) <= dmax + L.GUARD_SLACK_MM + 0.0015
+            fail = alive & ~ok
+            if fail.any():
+                if gname not in names:
+                    names.append(gname)
+                lab[fail] = names.index(gname)
+            alive &= ok
+        return lab, names
 
     def con(self, rr, pairs, row):
         """A pad-centre constraint: the base distance (relief guard), or the DS-340 row limit (run C; none for no limit)."""
@@ -217,13 +239,21 @@ def seat_offsets(B, ref, p):
     gs = [g for g in reg.values() if g is not None and not g.is_empty]
     if not gs:
         return []
-    x0, y0, x1, y1 = unary_union(gs).buffer(L.UNASSIGNED_REACH_MM, join_style=2).bounds if L.RULE_P else unary_union(gs).bounds
+    if L.RULE_P and NO_WINDOW:
+        # DS-341: every grid seat whose box meets the allowed area (own regions, shared area and unassigned area, both faces)
+        x0, y0, x1, y1 = unary_union(gs + [B.unassigned[s] for s in ('F.Cu', 'B.Cu')]).bounds
+    else:
+        x0, y0, x1, y1 = unary_union(gs).buffer(L.UNASSIGNED_REACH_MM, join_style=2).bounds if L.RULE_P else unary_union(gs).bounds
     px, py = p['xy']
     i0, i1 = int(math.floor((x0 - px) / GRID)), int(math.ceil((x1 - px) / GRID))
     j0, j1 = int(math.floor((y0 - py) / GRID)), int(math.ceil((y1 - py) / GRID))
-    offs = [(i * GRID, j * GRID) for i in range(i0, i1 + 1) for j in range(j0, j1 + 1) if (i, j) != (0, 0)]
-    offs.sort(key=lambda d: (round(math.hypot(*d), 6), d[1], d[0]))
-    return offs
+    ii, jj = np.meshgrid(np.arange(i0, i1 + 1), np.arange(j0, j1 + 1), indexing='ij')
+    ii, jj = ii.ravel(), jj.ravel()
+    keep = (ii != 0) | (jj != 0)
+    ii, jj = ii[keep], jj[keep]
+    # order (distance, dy, dx): on the 0.125 mm grid equal rounded distances are equal i*i + j*j, so the integer key is exact
+    o = np.lexsort((ii, jj, ii * ii + jj * jj))
+    return ii[o] * GRID, jj[o] * GRID
 
 
 def prefilter(S, ref, base, zones):
@@ -265,27 +295,51 @@ def find_seat(S, G, ref, zones, flip=False):
     p = S.cur[ref]
     base = L.moved_part(p, 0.0, 0.0, flip=True) if flip else p
     fast = prefilter(S, ref, base, zones)
-    gfast = G.fast(ref, base)
-    tried = Counter()
-    for dx, dy in ([(0.0, 0.0)] if flip else []) + seat_offsets(S.B, ref, p):
-        tried['seats'] += 1
-        if not gfast(dx, dy):
-            tried['guard (pad centres)' if G.rule is None else f'rule (pad centres): {G.last_fast}'] += 1
-            continue
+    so = seat_offsets(S.B, ref, p)
+    DX, DY = (np.asarray(so[0], dtype=float), np.asarray(so[1], dtype=float)) if len(so) else (np.zeros(0), np.zeros(0))
+    if flip:
+        DX, DY = np.concatenate(([0.0], DX)), np.concatenate(([0.0], DY))
+    lab, names = G.fast_labels(ref, base, DX, DY)
+    keys = ['guard (pad centres)' if G.rule is None else f'rule (pad centres): {n}' for n in names]
+    events = []   # (offset index, key) of the per-seat tests, to rebuild the counter in first-seen order
+
+    def counts(end):
+        """The Counter of the sequential search over offsets 0 .. end - 1, keys in first-seen order."""
+        first = {}
+        n = Counter()
+        if end:
+            first['seats'] = 0
+            n['seats'] = end
+            part = lab[:end]
+            for k, key in enumerate(keys):
+                w = np.flatnonzero(part == k)
+                if len(w):
+                    first.setdefault(key, int(w[0]))
+                    n[key] += len(w)
+        for i, key in events:
+            first.setdefault(key, i)
+            n[key] += 1
+        tried = Counter()
+        for key in sorted(first, key=lambda k: (first[k], k != 'seats')):
+            tried[key] = n[key]
+        return tried
+    for idx in np.flatnonzero(lab < 0).tolist():
+        dx, dy = float(DX[idx]), float(DY[idx])
+        tried = None
         if not fast(dx, dy):
-            tried['courtyard, region or reserve'] += 1
+            events.append((idx, 'courtyard, region or reserve'))
             continue
         q = L.moved_part(base, dx, dy) if (dx or dy) else base
         ok, why = S.legal(ref, q, zones=zones)
         if not ok:
-            tried['legality: ' + ' '.join(why.split(' ')[:2])] += 1
+            events.append((idx, 'legality: ' + ' '.join(why.split(' ')[:2])))
             continue
         ok, why = G.ok(ref, q)
         if not ok:
-            tried['guard' if G.rule is None else f'rule: {why}'] += 1
+            events.append((idx, 'guard' if G.rule is None else f'rule: {why}'))
             continue
-        return q, dx, dy, dict(tried)
-    return None, None, None, dict(tried)
+        return q, dx, dy, dict(counts(idx + 1))
+    return None, None, None, dict(counts(len(DX)))
 
 
 # ------------------------------------------------------------------------------------------------- level 1

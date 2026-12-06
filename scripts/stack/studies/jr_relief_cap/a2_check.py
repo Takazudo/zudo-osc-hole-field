@@ -86,6 +86,8 @@ def main(run, out):
                                            - unary_union([rg[s] for rg in B.regions.values() if rg.get(s) is not None]).area, 1) for s in ('F.Cu', 'B.Cu')},
            'moves': len(mv), 'face_changes': sum(1 for m in mv.values() if m['flip']), 'seated_entries': seated, 'flip_entries': flips,
            'other_instance_moves': others,
+           'moves_over_10mm': sorted(({'part': r, 'instance': m.get('instance'), 'move_mm': round((m['dx'] ** 2 + m['dy'] ** 2) ** 0.5, 3), 'flip': m['flip']}
+                                      for r, m in mv.items() if (m['dx'] ** 2 + m['dy'] ** 2) ** 0.5 > 10.0), key=lambda x: -x['move_mm']),
            'seats_rejected_by_row_group': dict(sorted(rej.items())),
            'unseated_parts_with_a_rejection_of_group': dict(sorted(last.items())),
            'unseated': {'parts': len(unseat), 'courtyard_mm2': round(sum(u['courtyard_mm2'] or 0.0 for u in unseat.values()), 3),
@@ -97,7 +99,7 @@ def main(run, out):
            'guards_written': lv['levels']['2']['guards_written']}
     Path(out).write_text(json.dumps(res, indent=1) + '\n')
     print(json.dumps({k: res[k] for k in ('stop', 'moves', 'face_changes', 'other_instance_moves', 'seats_rejected_by_row_group')}
-                     | {'fixed': len(fixed), 'entered': len(entered), 'entered_shared': len(shared), 'unseated': res['unseated']['parts'], 'unseated_mm2': res['unseated']['courtyard_mm2'],
+                     | {'fixed': len(fixed), 'entered': len(entered), 'entered_shared': len(shared), 'over_10mm': len(res['moves_over_10mm']), 'unseated': res['unseated']['parts'], 'unseated_mm2': res['unseated']['courtyard_mm2'],
                         'unassigned_added': {s: v['added'] for s, v in res['unassigned_area_used_mm2'].items()}}))
     sys.exit(1 if res['stop'] else 0)
 

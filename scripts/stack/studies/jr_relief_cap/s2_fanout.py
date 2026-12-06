@@ -72,6 +72,8 @@ TURNS = [0, 90, -90, 45, -45, 135, -135, 180]
 ONE_PAD_DIRS = [0, 45, 90, 135, 180, 225, 270, 315]
 RAIL = {'+12V': ('Rails', S.P12_TARGET), '-12V': ('Rails', S.M12_TARGET), 'AGND': ('Ground', 'In1.Cu plane')}
 TP_VIA_IN_PAD = ('TP990013', 'TP990015', 'TP990017')
+INPAD = __import__('os').environ.get('JRD_INPAD') == '1'  # DS-341: in-pad rung last for a Default signal pin
+INPAD_VIA = (0.6, 0.3)   # DS-341: one standard via, hole wholly inside the pin's own pad (ASSUMED term)
 REASONS = ('via keep-out, pad or clearance', 'FH12 land row', f'-12V via outside the {S.M12_TARGET}', 'stub at class width',
            'rail stub over inverting-node copper')
 NECK_MIN, NECK_MAX, JOIN_MAX, EP_INSET = 0.20, 1.5, 1.5, 0.25   # brief Revision 1; NECK_MAX and JOIN_MAX ASSUMED
@@ -80,6 +82,25 @@ FILL_TILE = 5.0   # the surface fill is cut into 5 mm tiles for the rung c searc
 B_REASONS = ('no neck: the pad reaches past 1.5 mm', "no neck: the pad sits at its part's centre (no away direction)", 'neck sides', 'neck end cap', 'neck over inverting-node copper',
              'via at the neck end', 'second segment', 'via after the second segment')
 C_REASONS = ('no same-net copper within 1.5 mm', 'join track', 'join over inverting-node copper')
+
+
+def _lock_refs():
+    out = set()
+
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k in ('ref', 'reference', 'refdes') and isinstance(v, str):
+                    out.add(v)
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(json.loads((Path(__file__).resolve().parents[4] / 'design/grid/placements.lock.json').read_text()))
+    return out
+
+
+LOCK_REFS = _lock_refs()   # DS-341: no in-pad via on locked hardware
 
 
 def natural(s):
@@ -592,6 +613,25 @@ def main(dump_p, st0_p, isl_p, prop_p, rec_p):
                                 'target': RAIL[net][1] if rail else 'stub-end via'})
                     recs.append(row)
                     continue
+            if INPAD and not rail and k == 'Default' and ref not in LOCK_REFS:
+                assert (vd, dr) == INPAD_VIA, (vd, dr)
+                ip = None
+                for vc in [p['c']] + X.via_sites(p['c'], 1.0, step=0.05):
+                    if not p['g'].contains(Point(vc).buffer(dr / 2)):
+                        continue
+                    if not Point(vc).buffer(vd / 2).intersects(fh12_rows) and X.inpad_via_ok(ex, vc, net, vd, dr, p):
+                        ip = vc
+                        break
+                if ip is not None:
+                    place(name, net, layer, [], ip, vd, dr, own)
+                    row.update({'sited': True, 'rung': 'in-pad', 'how': 'via in the own pad (DS-341)', 'reach_mm': None, 'turn_deg': None,
+                                'via': list(ip), 'width_mm': None, 'length_mm': 0.0, 'via_mm': [vd, dr],
+                                'via_offset_from_pad_centre_mm': round(math.dist(ip, p['c']), 4),
+                                'pad_size_mm': [round(p['g'].bounds[2] - p['g'].bounds[0], 4), round(p['g'].bounds[3] - p['g'].bounds[1], 4)],
+                                'target': 'via in pad', 'rung_a_rejections': why})
+                    recs.append(row)
+                    continue
+                row['in_pad'] = 'no legal site'
             row['rung_a_rejections'] = why
             if rail:
                 whyb = dict.fromkeys(B_REASONS, 0)
@@ -679,6 +719,7 @@ def main(dump_p, st0_p, isl_p, prop_p, rec_p):
            'sited_by_reach': {str(r): sum(x.get('reach_mm') == r for x in sited if x['rung'] == 'a') for r in REACHES},
            'sited_cumulative': {str(r): sum(1 for x in sited if x['rung'] == 'a' and x.get('reach_mm') is not None and x['reach_mm'] <= r) for r in REACHES},
            'via_in_pad': [x['pin'] for x in sited if x.get('how') == 'via in the pad'],
+           'in_pad_rung': {'on': INPAD, 'via_mm': list(INPAD_VIA), 'pins': [x['pin'] for x in sited if x.get('rung') == 'in-pad']},
            'one_pad_parts': {'pins': sum(x['one_pad_part'] for x in handled), 'sited': sum(x['one_pad_part'] for x in sited)},
            'by_target': {t: sum(x.get('target') == t for x in sited) for t in sorted({x.get('target') for x in sited if x.get('target')})},
            'not_sited_by_reason': {r: sum(x['reason'] == r for x in miss) for r in sorted({x['reason'] for x in miss})},

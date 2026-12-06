@@ -20,12 +20,17 @@ SOURCE = '739e6255'
 SRC = 'scripts/stack/studies/jr_relief_guard'
 CLASSES = {'board data': 'a value from the board data', 'correctness': 'output byte-identical with the edit alone',
            'defect fix (DS-339)': 'DS-339: the seat-search touch-tolerance defect is fixed first',
-           'ruled method change (DS-339)': 'DS-339 (brief mc04-jr-fixed-cap-relief-and-k-slots-brief-20261206.md Revision 1)'}
+           'ruled method change (DS-339)': 'DS-339 (brief mc04-jr-fixed-cap-relief-and-k-slots-brief-20261206.md Revision 1)',
+           'ruled method change (DS-341)': 'DS-341 (brief Addendum 2: seat window removed; in-pad rung)'}
 COPY_RULE = [('jr-relief-guard', 'jr-relief-cap'), ('jr_relief_guard', 'jr_relief_cap')]
 # study records and study-specific runners of the source folder are not copied
 SKIP = {'apply_changes.py', 'result.py', 'durable.sh', 'resume_ds338.sh', 'README.md'}
 FIX = 'defect fix (DS-339)'
 RULE = 'ruled method change (DS-339)'
+RULE341 = 'ruled method change (DS-341)'
+R_VEC = 'seat search vectorised (numpy) for the windowless search; run C replays byte-equal (levels and moves)'
+R_WIN = 'DS-341: the seat window (region box + 5.0 mm) is removed; seats anywhere in the own regions, shared area and unassigned area'
+R_PAD = 'DS-341: in-pad rung, last in class 6 for a Default signal pin with no other site: one 0.6/0.3 mm via, hole wholly inside the own pad, every clearance test'
 R_RULE = ('DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard '
           '(C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in '
           'unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box')
@@ -152,6 +157,213 @@ EDITS = [
     ('named_pins.py', "RUNS = {'base': G / 'base/trial', 'R0': G / 'trial/R0/jr-L2', 'R1': G / 'trial/R1/jr-L2', 'R3': G / 'trial/R3/jr-L2'}\n",
      "RUNS = {'base': G / 'base/trial', 'R0': G / 'trial/R0/jr-L2', 'C': G / 'trial/C/jr-L2'}  # DS-339 A4: run C beside the base and R0\n",
      'DS-339 A4 names the hand trial QFN pad 15/16 and SOIC pins for run C; R1 and R3 are not runs of this study', RULE),
+    # DS-341: the seat search vectorised (correctness: run C replays byte-equal), the seat window removed (JRD_NO_WINDOW),
+    # and the in-pad rung last in class 6 for a Default signal pin (JRD_INPAD)
+    ('levels.py', "import itertools\n", "import itertools\n\nimport numpy as np\n", R_VEC, 'correctness'),
+    ('levels.py', "SKIP_LEVEL1 = os.environ.get('JRG_SKIP_LEVEL1') == '1'  # DS-337: level 1 not run\n",
+     "SKIP_LEVEL1 = os.environ.get('JRG_SKIP_LEVEL1') == '1'  # DS-337: level 1 not run\n"
+     "NO_WINDOW = os.environ.get('JRD_NO_WINDOW') == '1'  # DS-341: seats anywhere in the allowed area (no region box + reach)\n",
+     R_WIN, RULE341),
+    ('levels.py',
+     "    x0, y0, x1, y1 = unary_union(gs).buffer(L.UNASSIGNED_REACH_MM, join_style=2).bounds if L.RULE_P else unary_union(gs).bounds\n"
+     "    px, py = p['xy']\n"
+     "    i0, i1 = int(math.floor((x0 - px) / GRID)), int(math.ceil((x1 - px) / GRID))\n"
+     "    j0, j1 = int(math.floor((y0 - py) / GRID)), int(math.ceil((y1 - py) / GRID))\n"
+     "    offs = [(i * GRID, j * GRID) for i in range(i0, i1 + 1) for j in range(j0, j1 + 1) if (i, j) != (0, 0)]\n"
+     "    offs.sort(key=lambda d: (round(math.hypot(*d), 6), d[1], d[0]))\n"
+     "    return offs\n",
+     "    if L.RULE_P and NO_WINDOW:\n"
+     "        # DS-341: every grid seat whose box meets the allowed area (own regions, shared area and unassigned area, both faces)\n"
+     "        x0, y0, x1, y1 = unary_union(gs + [B.unassigned[s] for s in ('F.Cu', 'B.Cu')]).bounds\n"
+     "    else:\n"
+     "        x0, y0, x1, y1 = unary_union(gs).buffer(L.UNASSIGNED_REACH_MM, join_style=2).bounds if L.RULE_P else unary_union(gs).bounds\n"
+     "    px, py = p['xy']\n"
+     "    i0, i1 = int(math.floor((x0 - px) / GRID)), int(math.ceil((x1 - px) / GRID))\n"
+     "    j0, j1 = int(math.floor((y0 - py) / GRID)), int(math.ceil((y1 - py) / GRID))\n"
+     "    ii, jj = np.meshgrid(np.arange(i0, i1 + 1), np.arange(j0, j1 + 1), indexing='ij')\n"
+     "    ii, jj = ii.ravel(), jj.ravel()\n"
+     "    keep = (ii != 0) | (jj != 0)\n"
+     "    ii, jj = ii[keep], jj[keep]\n"
+     "    # order (distance, dy, dx): on the 0.125 mm grid equal rounded distances are equal i*i + j*j, so the integer key is exact\n"
+     "    o = np.lexsort((ii, jj, ii * ii + jj * jj))\n"
+     "    return ii[o] * GRID, jj[o] * GRID\n",
+     R_VEC, 'correctness'),
+    ('levels.py', "    def con(self, rr, pairs, row):\n",
+     "    def fast_labels(self, ref, q0, DX, DY):\n"
+     "        \"\"\"fast() for arrays of offsets: per offset the index in names of the first constraint it fails, or -1.\"\"\"\n"
+     "        cons = self.fast(ref, q0).cons\n"
+     "        lab = np.full(len(DX), -1, dtype=np.int32)\n"
+     "        alive = np.ones(len(DX), dtype=bool)\n"
+     "        names = []\n"
+     "        for gname, pairs, dmax in cons:\n"
+     "            ok = np.zeros(len(DX), dtype=bool)\n"
+     "            for a, b in pairs:\n"
+     "                ok |= np.hypot(a[0] + DX - b[0], a[1] + DY - b[1]) <= dmax + L.GUARD_SLACK_MM + 0.0015\n"
+     "            fail = alive & ~ok\n"
+     "            if fail.any():\n"
+     "                if gname not in names:\n"
+     "                    names.append(gname)\n"
+     "                lab[fail] = names.index(gname)\n"
+     "            alive &= ok\n"
+     "        return lab, names\n\n"
+     "    def con(self, rr, pairs, row):\n",
+     R_VEC, 'correctness'),
+    ('levels.py', "            return True\n        return f\n",
+     "            return True\n        f.cons = cons\n        return f\n", R_VEC, 'correctness'),
+    ('levels.py',
+     "    gfast = G.fast(ref, base)\n"
+     "    tried = Counter()\n"
+     "    for dx, dy in ([(0.0, 0.0)] if flip else []) + seat_offsets(S.B, ref, p):\n"
+     "        tried['seats'] += 1\n"
+     "        if not gfast(dx, dy):\n"
+     "            tried['guard (pad centres)' if G.rule is None else f'rule (pad centres): {G.last_fast}'] += 1\n"
+     "            continue\n",
+     "    so = seat_offsets(S.B, ref, p)\n"
+     "    DX, DY = (np.asarray(so[0], dtype=float), np.asarray(so[1], dtype=float)) if len(so) else (np.zeros(0), np.zeros(0))\n"
+     "    if flip:\n"
+     "        DX, DY = np.concatenate(([0.0], DX)), np.concatenate(([0.0], DY))\n"
+     "    lab, names = G.fast_labels(ref, base, DX, DY)\n"
+     "    keys = ['guard (pad centres)' if G.rule is None else f'rule (pad centres): {n}' for n in names]\n"
+     "    events = []   # (offset index, key) of the per-seat tests, to rebuild the counter in first-seen order\n\n"
+     "    def counts(end):\n"
+     "        \"\"\"The Counter of the sequential search over offsets 0 .. end - 1, keys in first-seen order.\"\"\"\n"
+     "        first = {}\n"
+     "        n = Counter()\n"
+     "        if end:\n"
+     "            first['seats'] = 0\n"
+     "            n['seats'] = end\n"
+     "            part = lab[:end]\n"
+     "            for k, key in enumerate(keys):\n"
+     "                w = np.flatnonzero(part == k)\n"
+     "                if len(w):\n"
+     "                    first.setdefault(key, int(w[0]))\n"
+     "                    n[key] += len(w)\n"
+     "        for i, key in events:\n"
+     "            first.setdefault(key, i)\n"
+     "            n[key] += 1\n"
+     "        tried = Counter()\n"
+     "        for key in sorted(first, key=lambda k: (first[k], k != 'seats')):\n"
+     "            tried[key] = n[key]\n"
+     "        return tried\n"
+     "    for idx in np.flatnonzero(lab < 0).tolist():\n"
+     "        dx, dy = float(DX[idx]), float(DY[idx])\n"
+     "        tried = None\n",
+     R_VEC, 'correctness'),
+    ('levels.py',
+     "        if not fast(dx, dy):\n"
+     "            tried['courtyard, region or reserve'] += 1\n"
+     "            continue\n"
+     "        q = L.moved_part(base, dx, dy) if (dx or dy) else base\n"
+     "        ok, why = S.legal(ref, q, zones=zones)\n"
+     "        if not ok:\n"
+     "            tried['legality: ' + ' '.join(why.split(' ')[:2])] += 1\n"
+     "            continue\n"
+     "        ok, why = G.ok(ref, q)\n"
+     "        if not ok:\n"
+     "            tried['guard' if G.rule is None else f'rule: {why}'] += 1\n"
+     "            continue\n"
+     "        return q, dx, dy, dict(tried)\n"
+     "    return None, None, None, dict(tried)\n",
+     "        if not fast(dx, dy):\n"
+     "            events.append((idx, 'courtyard, region or reserve'))\n"
+     "            continue\n"
+     "        q = L.moved_part(base, dx, dy) if (dx or dy) else base\n"
+     "        ok, why = S.legal(ref, q, zones=zones)\n"
+     "        if not ok:\n"
+     "            events.append((idx, 'legality: ' + ' '.join(why.split(' ')[:2])))\n"
+     "            continue\n"
+     "        ok, why = G.ok(ref, q)\n"
+     "        if not ok:\n"
+     "            events.append((idx, 'guard' if G.rule is None else f'rule: {why}'))\n"
+     "            continue\n"
+     "        return q, dx, dy, dict(counts(idx + 1))\n"
+     "    return None, None, None, dict(counts(len(DX)))\n",
+     R_VEC, 'correctness'),
+    # DS-341 in-pad rung
+    ('s2_exact.py', "def via_sites(c, r_max, step=0.1):\n",
+     "def inpad_via_ok(ex, c, net, d, dr, pad):\n"
+     "    \"\"\"DS-341 in-pad rung: a via (diameter d, drill dr) whose hole lies wholly inside pad, the pin's own SMD pad (not an\n"
+     "    FH12 land, not a through-hole pad, not a locked footprint), with every via_ok test against all other copper, holes,\n"
+     "    rule areas and the outline (own pad excepted; the drill dr in place of VIA_DRILL).\"\"\"\n"
+     "    g = Point(c).buffer(d / 2)\n"
+     "    drill = Point(c).buffer(dr / 2)\n"
+     "    if is_fh12(pad['ref']) or pad['d'] or pad.get('locked') or not pad['g'].contains(drill):\n"
+     "        return False\n"
+     "    for i in ex.pad_tree.query(g.buffer(0.3)):\n"
+     "        p = ex.cu_pads[i]\n"
+     "        if p is pad:\n"
+     "            continue\n"
+     "        if not p['d'] and g.intersects(p['g']):\n"
+     "            return False\n"
+     "        if p['net'] != net and g.distance(p['g']) < cl(net, p['net']) + ex.margin:\n"
+     "            return False\n"
+     "    for q, qnet, ql, qd in ex.near(g):\n"
+     "        if qnet != net and g.distance(q) < cl(net, qnet) + ex.margin:\n"
+     "            return False\n"
+     "        if qd is not None and drill.distance(qd) < HOLE_CL + ex.margin:\n"
+     "            return False\n"
+     "    if ex.hole_tree is not None:\n"
+     "        for i in ex.hole_tree.query(drill.buffer(HOLE_CL + 0.01)):\n"
+     "            if drill.distance(ex.holes[i][0]) < HOLE_CL + ex.margin:\n"
+     "                return False\n"
+     "        for i in ex.hole_tree.query(g.buffer(HOLE_CL + 0.01)):\n"
+     "            h, hnet, npth = ex.holes[i]\n"
+     "            if (npth or hnet != net) and g.distance(h) < HOLE_CL + ex.margin:\n"
+     "                return False\n"
+     "    if any(k.intersects(g) for k in ex.keep_via):\n"
+     "        return False\n"
+     "    return ex.edge_ok(g)\n\n\n"
+     "def via_sites(c, r_max, step=0.1):\n",
+     R_PAD, RULE341),
+    ('s2_fanout.py', "TP_VIA_IN_PAD = ('TP990013', 'TP990015', 'TP990017')\n",
+     "TP_VIA_IN_PAD = ('TP990013', 'TP990015', 'TP990017')\n"
+     "INPAD = __import__('os').environ.get('JRD_INPAD') == '1'  # DS-341: in-pad rung last for a Default signal pin\n"
+     "INPAD_VIA = (0.6, 0.3)   # DS-341: one standard via, hole wholly inside the pin's own pad (ASSUMED term)\n",
+     R_PAD, RULE341),
+    ('s2_fanout.py', "            row['rung_a_rejections'] = why\n            if rail:\n",
+     "            if INPAD and not rail and k == 'Default' and ref not in LOCK_REFS:\n"
+     "                assert (vd, dr) == INPAD_VIA, (vd, dr)\n"
+     "                ip = None\n"
+     "                for vc in [p['c']] + X.via_sites(p['c'], 1.0, step=0.05):\n"
+     "                    if not p['g'].contains(Point(vc).buffer(dr / 2)):\n"
+     "                        continue\n"
+     "                    if not Point(vc).buffer(vd / 2).intersects(fh12_rows) and X.inpad_via_ok(ex, vc, net, vd, dr, p):\n"
+     "                        ip = vc\n"
+     "                        break\n"
+     "                if ip is not None:\n"
+     "                    place(name, net, layer, [], ip, vd, dr, own)\n"
+     "                    row.update({'sited': True, 'rung': 'in-pad', 'how': 'via in the own pad (DS-341)', 'reach_mm': None, 'turn_deg': None,\n"
+     "                                'via': list(ip), 'width_mm': None, 'length_mm': 0.0, 'via_mm': [vd, dr],\n"
+     "                                'via_offset_from_pad_centre_mm': round(math.dist(ip, p['c']), 4),\n"
+     "                                'pad_size_mm': [round(p['g'].bounds[2] - p['g'].bounds[0], 4), round(p['g'].bounds[3] - p['g'].bounds[1], 4)],\n"
+     "                                'target': 'via in pad', 'rung_a_rejections': why})\n"
+     "                    recs.append(row)\n"
+     "                    continue\n"
+     "                row['in_pad'] = 'no legal site'\n"
+     "            row['rung_a_rejections'] = why\n"
+     "            if rail:\n",
+     R_PAD, RULE341),
+    ('s2_fanout.py', "           'via_in_pad': [x['pin'] for x in sited if x.get('how') == 'via in the pad'],\n",
+     "           'via_in_pad': [x['pin'] for x in sited if x.get('how') == 'via in the pad'],\n"
+     "           'in_pad_rung': {'on': INPAD, 'via_mm': list(INPAD_VIA), 'pins': [x['pin'] for x in sited if x.get('rung') == 'in-pad']},\n",
+     R_PAD, RULE341),
+    ('s2_fanout.py', "def natural(s):\n",
+     "def _lock_refs():\n"
+     "    out = set()\n\n"
+     "    def walk(o):\n"
+     "        if isinstance(o, dict):\n"
+     "            for k, v in o.items():\n"
+     "                if k in ('ref', 'reference', 'refdes') and isinstance(v, str):\n"
+     "                    out.add(v)\n"
+     "                walk(v)\n"
+     "        elif isinstance(o, list):\n"
+     "            for v in o:\n"
+     "                walk(v)\n"
+     "    walk(json.loads((Path(__file__).resolve().parents[4] / 'design/grid/placements.lock.json').read_text()))\n"
+     "    return out\n\n\n"
+     "LOCK_REFS = _lock_refs()   # DS-341: no in-pad via on locked hardware\n\n\n"
+     "def natural(s):\n",
+     R_PAD, RULE341),
 ]
 
 

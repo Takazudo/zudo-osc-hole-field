@@ -277,6 +277,40 @@ def link(ex, pa, pb, layer, net, widths, rows):
     return None, None, None
 
 
+def inpad_via_ok(ex, c, net, d, dr, pad):
+    """DS-341 in-pad rung: a via (diameter d, drill dr) whose hole lies wholly inside pad, the pin's own SMD pad (not an
+    FH12 land, not a through-hole pad, not a locked footprint), with every via_ok test against all other copper, holes,
+    rule areas and the outline (own pad excepted; the drill dr in place of VIA_DRILL)."""
+    g = Point(c).buffer(d / 2)
+    drill = Point(c).buffer(dr / 2)
+    if is_fh12(pad['ref']) or pad['d'] or pad.get('locked') or not pad['g'].contains(drill):
+        return False
+    for i in ex.pad_tree.query(g.buffer(0.3)):
+        p = ex.cu_pads[i]
+        if p is pad:
+            continue
+        if not p['d'] and g.intersects(p['g']):
+            return False
+        if p['net'] != net and g.distance(p['g']) < cl(net, p['net']) + ex.margin:
+            return False
+    for q, qnet, ql, qd in ex.near(g):
+        if qnet != net and g.distance(q) < cl(net, qnet) + ex.margin:
+            return False
+        if qd is not None and drill.distance(qd) < HOLE_CL + ex.margin:
+            return False
+    if ex.hole_tree is not None:
+        for i in ex.hole_tree.query(drill.buffer(HOLE_CL + 0.01)):
+            if drill.distance(ex.holes[i][0]) < HOLE_CL + ex.margin:
+                return False
+        for i in ex.hole_tree.query(g.buffer(HOLE_CL + 0.01)):
+            h, hnet, npth = ex.holes[i]
+            if (npth or hnet != net) and g.distance(h) < HOLE_CL + ex.margin:
+                return False
+    if any(k.intersects(g) for k in ex.keep_via):
+        return False
+    return ex.edge_ok(g)
+
+
 def via_sites(c, r_max, step=0.1):
     n = int(round(r_max / step))
     s = [(i * step, j * step) for i in range(-n, n + 1) for j in range(-n, n + 1) if 0 < (i * i + j * j) * step * step <= r_max * r_max + 1e-9]
