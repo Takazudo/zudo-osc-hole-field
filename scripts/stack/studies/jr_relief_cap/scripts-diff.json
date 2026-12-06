@@ -1,0 +1,273 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "source_commit": "739e6255",
+ "source_folder": "scripts/stack/studies/jr_relief_guard",
+ "copy_rule": [
+  [
+   "jr-relief-guard",
+   "jr-relief-cap"
+  ],
+  [
+   "jr_relief_guard",
+   "jr_relief_cap"
+  ]
+ ],
+ "skipped_files": [
+  "README.md",
+  "apply_changes.py",
+  "durable.sh",
+  "result.py",
+  "resume_ds338.sh"
+ ],
+ "classes": {
+  "board data": "a value from the board data",
+  "correctness": "output byte-identical with the edit alone",
+  "defect fix (DS-339)": "DS-339: the seat-search touch-tolerance defect is fixed first",
+  "ruled method change (DS-339)": "DS-339 (brief mc04-jr-fixed-cap-relief-and-k-slots-brief-20261206.md Revision 1)"
+ },
+ "class_counts": {
+  "board data": 0,
+  "correctness": 1,
+  "defect fix (DS-339)": 5,
+  "ruled method change (DS-339)": 0
+ },
+ "other": [],
+ "files": {
+  "apply_moves.py": {
+   "sha256": "8cf0688c01935811adfd1fd753f2a26ec4940f6ce9de52bfc8711c083f192bf7",
+   "edited": false
+  },
+  "blocks.py": {
+   "sha256": "0ecbfe5da725a0e1d43021ff42a3b8a6640d9f23607b2929f66b92d3daf5faaa",
+   "edited": false
+  },
+  "census.py": {
+   "sha256": "c801294f9a9c1664f5e048e2bb0dfffd0918366ee9f11e2c73fa271b0faffcc5",
+   "edited": false
+  },
+  "census_oracle.py": {
+   "sha256": "43538bd16e9dcff6b8872af0e3a29b010ad3bfaf76ce5e3a0cac97598bcbfe66",
+   "edited": false
+  },
+  "compare_r0.py": {
+   "sha256": "a15d7c8019477c41b6538c34bfa691458c21a2e4f92152a2d3ba43a892a9611a",
+   "edited": false
+  },
+  "cost.py": {
+   "sha256": "88ab7c9d4132ae098afee4f0fec64f5fac01cff6e8b6b034bc845421f7d4182a",
+   "edited": false
+  },
+  "demand.py": {
+   "sha256": "57e0b74c5bf90f84ba568dc943c8518a5c43e88dc44da872c41a35af3f0278f2",
+   "edited": false
+  },
+  "fanout_trace.py": {
+   "sha256": "9635108db047d27c0aa91efad980eaaf8f4824b74e7477b37195d7c05d29ef69",
+   "edited": false
+  },
+  "levels.py": {
+   "sha256": "cf5a48e7a66ba2fdc217dd058c7d957a64528f8f142200bd9b96bae717bdf0b1",
+   "edited": true
+  },
+  "named_pins.py": {
+   "sha256": "3edca442bf132ff31c2da560b4307d2a4e0658e6b523a7fb29b1158d76d7dd0c",
+   "edited": false
+  },
+  "pictures.py": {
+   "sha256": "5f6978f0aff000700d34df93238aed6f91ed4f0e6074accc95e524389767761c",
+   "edited": false
+  },
+  "proof.py": {
+   "sha256": "d1d0f02a2408bcb361f61c22a9ce7e93d83618dfe97897d876b95a2960be4166",
+   "edited": false
+  },
+  "proof_oracle.sh": {
+   "sha256": "175390729084a9adde7f2b231848df193f4cd2605453ae49123c5a04a813e300",
+   "edited": false
+  },
+  "rb_lib.py": {
+   "sha256": "a746e783d0d4460f34c498f716a572ee0ad2dbd63dfa081aa3ddcf1f1d073ad4",
+   "edited": true
+  },
+  "relief_geom.py": {
+   "sha256": "198caea1981da361480d76ed87ffc6d54fff90e5846d2b50499ccca820850c9b",
+   "edited": false
+  },
+  "relief_oracle.py": {
+   "sha256": "215660e98189790c57030081412ee02fcc9045beabb469522f8c98ed6215a5ef",
+   "edited": false
+  },
+  "run_one.sh": {
+   "sha256": "8ec599da500ed8804e0800113de303b228443ad2c6ad7cec4b2e55c96f86f089",
+   "edited": false
+  },
+  "run_picture.py": {
+   "sha256": "10fca7eaab0f7c7e23cac28d104ff0b729c2a70b6b9e11c87dc29c1af6eac168",
+   "edited": false
+  },
+  "run_stage23.sh": {
+   "sha256": "bc8a4ccc663404b8cd279621627d6517f14c077d72b5d378fa945d533e8fdc52",
+   "edited": false
+  },
+  "s1_prep_edit.py": {
+   "sha256": "7b13271539e7152558754dbefce278ed8d8f6c65a776b9b2191621988dbecab0",
+   "edited": false
+  },
+  "s2_apply.sh": {
+   "sha256": "9a4a38adadaf41e7a210273d5ee3e8d242455f6470db9b9e3489d014e676daec",
+   "edited": false
+  },
+  "s2_drc.sh": {
+   "sha256": "35b4e6b180b273eb53141cc8db7fb9a51e3baf5fb34958e0836eada8b79d4ff9",
+   "edited": false
+  },
+  "s2_escapes.py": {
+   "sha256": "51983bd87819b2d57cb6577133aa21200ed623638bb25c30ace8922a353aaac0",
+   "edited": false
+  },
+  "s2_exact.py": {
+   "sha256": "cbcfc8c9f421959f0a85f4cb0c3597c8fb88526b8bac538476421e6eb45683c5",
+   "edited": false
+  },
+  "s2_exactclr.py": {
+   "sha256": "97ffc8af3ecdbb3b635f2209c839bdb2335fa02617981a23aa4c1675dd1667f6",
+   "edited": false
+  },
+  "s2_fanout.py": {
+   "sha256": "ece93204ade03ee86551739701fb7d09fc1478f294001617b14a70d59cdc05ac",
+   "edited": false
+  },
+  "s2_islands.py": {
+   "sha256": "6210cca5fe553c9bde04eb6173b666bd9c8560bebefd1af36398eb7c4851ac29",
+   "edited": false
+  },
+  "s2_joins.py": {
+   "sha256": "7bbf75faeb052456b2b7288229213ecb8943f721f1a971e5b80ca49f89620e6c",
+   "edited": false
+  },
+  "s2_keep.py": {
+   "sha256": "bcfbdda4411de548730168b9973c2070b8678f0c84cd955bd14ee86df87aca0b",
+   "edited": false
+  },
+  "s2_local.py": {
+   "sha256": "e944efb49abc3835c6d647a1c9e44c503bb21f31dd4ed2966a2a664e21945078",
+   "edited": false
+  },
+  "s2_netroute.py": {
+   "sha256": "e8c9ca21ec6a0e4542cf233da93c5f45520ec8746db8b4170a545fb964482fc0",
+   "edited": false
+  },
+  "s2_route.py": {
+   "sha256": "bbd2084f862840d31e115b19e5f7ac4a7243465d58be4afe98248421b39f4917",
+   "edited": false
+  },
+  "s2_run.sh": {
+   "sha256": "f0515543564dddf5292e8fa2fc777d4cae1e8274587ea67cde17b9af5c85da6b",
+   "edited": false
+  },
+  "s2_vip.py": {
+   "sha256": "3348657094f26109110248c13b094ccf6eb9c53ce94b3c4cb8b9950416711163",
+   "edited": false
+  },
+  "s3_poses.py": {
+   "sha256": "8cc04781fbeb9441bbc2c01a756a76836fa7699712768b82c3cd56ea079fb7eb",
+   "edited": false
+  },
+  "s3b_route.py": {
+   "sha256": "ec55c8c5bdc246c6005a7011252ebb7c7cf87989577e0e59478d530302320668",
+   "edited": false
+  },
+  "s8_make.py": {
+   "sha256": "94400a600268ff4d88801c4fe68b7a696c1e0dfe5eb4d667046a082807119b33",
+   "edited": false
+  },
+  "s8_ns5.py": {
+   "sha256": "ff9482b020d093fbd841a2a2447ced6256704329df1315250cc865e8583286e9",
+   "edited": false
+  },
+  "seed.py": {
+   "sha256": "5b1ecaeef9d1be068571b2baa1c42d841e72e728cdfb540752e9ab088e3e8c7c",
+   "edited": false
+  },
+  "stack.py": {
+   "sha256": "721ce383d449e3cc2acce625e9072b05c2bd4b33e31c4f191760f6cdc5547411",
+   "edited": false
+  },
+  "stage0.py": {
+   "sha256": "ec0f3afba89aff1ac0634f64a0fdf93056a48df38b1b0acb283cb7cacbe7adbb",
+   "edited": false
+  },
+  "trial.sh": {
+   "sha256": "feb3d25414e9b03353de528011d75326f9de9ff4f67c24138250abcf314777c5",
+   "edited": false
+  },
+  "trial_st0.py": {
+   "sha256": "54675fe9007f6d2071d0eb796b75213d45202754e4a75961df450a351dd6a3c7",
+   "edited": false
+  },
+  "via_legality.py": {
+   "sha256": "f06be771cdfa88a829bc51643ff4d7d4f3c8ded6c4551d909b0c23696370844b",
+   "edited": false
+  }
+ },
+ "edits": [
+  {
+   "file": "rb_lib.py",
+   "line": 36,
+   "occurrences": 1,
+   "old": "EPS = 1e-6\n",
+   "new": "EPS = 1e-6\nTOUCH_MM = 1e-4  # touch() tolerance; courtyard STRtree queries are widened by it (DS-339 defect fix)\n",
+   "reason": "DS-339 defect fix: touch() counts a courtyard gap up to 1e-4 mm as an overlap, but the STRtree query that selects the parts to test used the bare envelope, so envelopes 2e-14 mm apart were never tested (R8405/U8402 in R1 and R3 of jr_relief_guard). The query envelope is widened by TOUCH_MM",
+   "class": "defect fix (DS-339)"
+  },
+  {
+   "file": "rb_lib.py",
+   "line": 61,
+   "occurrences": 1,
+   "old": "    return a.distance(b) <= 1e-4\n",
+   "new": "    return a.distance(b) <= TOUCH_MM\n",
+   "reason": "one constant for the tolerance",
+   "class": "correctness"
+  },
+  {
+   "file": "rb_lib.py",
+   "line": 210,
+   "occurrences": 1,
+   "old": "                for o in self.cy_tree[side].query(g):\n",
+   "new": "                for o in self.cy_tree[side].query(g.buffer(TOUCH_MM)):\n",
+   "reason": "DS-339 defect fix: touch() counts a courtyard gap up to 1e-4 mm as an overlap, but the STRtree query that selects the parts to test used the bare envelope, so envelopes 2e-14 mm apart were never tested (R8405/U8402 in R1 and R3 of jr_relief_guard). The query envelope is widened by TOUCH_MM",
+   "class": "defect fix (DS-339)"
+  },
+  {
+   "file": "rb_lib.py",
+   "line": 273,
+   "occurrences": 1,
+   "old": "            for o in self.cy_tree[side].query(g):\n",
+   "new": "            for o in self.cy_tree[side].query(g.buffer(TOUCH_MM)):\n",
+   "reason": "DS-339 defect fix: touch() counts a courtyard gap up to 1e-4 mm as an overlap, but the STRtree query that selects the parts to test used the bare envelope, so envelopes 2e-14 mm apart were never tested (R8405/U8402 in R1 and R3 of jr_relief_guard). The query envelope is widened by TOUCH_MM",
+   "class": "defect fix (DS-339)"
+  },
+  {
+   "file": "rb_lib.py",
+   "line": 293,
+   "occurrences": 1,
+   "old": "                for o in self.cy_tree[side].query(hg):\n",
+   "new": "                for o in self.cy_tree[side].query(hg.buffer(TOUCH_MM)):\n",
+   "reason": "DS-339 defect fix: touch() counts a courtyard gap up to 1e-4 mm as an overlap, but the STRtree query that selects the parts to test used the bare envelope, so envelopes 2e-14 mm apart were never tested (R8405/U8402 in R1 and R3 of jr_relief_guard). The query envelope is widened by TOUCH_MM",
+   "class": "defect fix (DS-339)"
+  },
+  {
+   "file": "levels.py",
+   "line": 232,
+   "occurrences": 1,
+   "old": "            for o in S.cy_tree[side].query(h):\n",
+   "new": "            for o in S.cy_tree[side].query(h.buffer(L.TOUCH_MM)):\n",
+   "reason": "DS-339 defect fix: touch() counts a courtyard gap up to 1e-4 mm as an overlap, but the STRtree query that selects the parts to test used the bare envelope, so envelopes 2e-14 mm apart were never tested (R8405/U8402 in R1 and R3 of jr_relief_guard). The query envelope is widened by TOUCH_MM",
+   "class": "defect fix (DS-339)"
+  }
+ ],
+ "diff": {
+  "levels.py": "--- levels.py\n+++ levels.py\n@@ -229,7 +229,7 @@\n                 pr = prep_reg.get(side)\n                 if pr is None or not pr.contains(h):\n                     return False\n-            for o in S.cy_tree[side].query(h):\n+            for o in S.cy_tree[side].query(h.buffer(L.TOUCH_MM)):\n                 rr = S.cy_refs[side][o]\n                 if rr == ref:\n                     continue\n",
+  "rb_lib.py": "--- rb_lib.py\n+++ rb_lib.py\n@@ -34,6 +34,7 @@\n FAMILIES = ('envelope', 'offset', 'mix4_vca', 'wavefolder', 'noise')\n FINE_PITCH_MM = 0.65\n EPS = 1e-6\n+TOUCH_MM = 1e-4  # touch() tolerance; courtyard STRtree queries are widened by it (DS-339 defect fix)\n GUARD_SLACK_MM = float(os.environ.get('JRG_GUARD_SLACK_MM', '0'))  # DS-337 guard_slack_mm\n BOARD_KEY = {'osc-jack-right': ('jr', 'JR'), 'osc-core': ('k', 'K')}\n \n@@ -57,7 +58,7 @@\n \n def touch(a, b):\n     \"\"\"Courtyards that touch or overlap: KiCad's courtyard test counts a shared edge as an overlap.\"\"\"\n-    return a.distance(b) <= 1e-4\n+    return a.distance(b) <= TOUCH_MM\n \n \n def other_face(side):\n@@ -206,7 +207,7 @@\n                 g = p['cy'].get(side)\n                 if g is None:\n                     continue\n-                for o in self.cy_tree[side].query(g):\n+                for o in self.cy_tree[side].query(g.buffer(TOUCH_MM)):\n                     rr = self.cy_refs[side][o]\n                     if rr != r and touch(g, B.parts[rr]['cy'][side]):\n                         self.base_overlap[(side, r, rr)] = g.intersection(B.parts[rr]['cy'][side]).area\n@@ -269,7 +270,7 @@\n         \"\"\"(ok, reason) for part ref at geometry q: no courtyard overlap beyond the base, region term not worse than the\n         base, no pad in a pad keep-out of its layer, no pad inside a reserve zone (zones: [(owner, polygon)]).\"\"\"\n         for side, g in q['cy'].items():\n-            for o in self.cy_tree[side].query(g):\n+            for o in self.cy_tree[side].query(g.buffer(TOUCH_MM)):\n                 rr = self.cy_refs[side][o]\n                 if rr == ref or rr in ignore:\n                     continue\n@@ -289,7 +290,7 @@\n             if hg is None:\n                 continue\n             for side in ('F.Cu', 'B.Cu'):\n-                for o in self.cy_tree[side].query(hg):\n+                for o in self.cy_tree[side].query(hg.buffer(TOUCH_MM)):\n                     rr = self.cy_refs[side][o]\n                     if rr != ref and rr not in ignore and self.cur[rr]['cy'][side].intersects(hg):\n                         return False, f'hole inside the courtyard of {rr}'\n"
+ }
+}
