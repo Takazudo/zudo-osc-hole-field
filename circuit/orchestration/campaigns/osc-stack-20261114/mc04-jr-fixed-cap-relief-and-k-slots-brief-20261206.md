@@ -101,3 +101,42 @@ All other terms of Revision 1 stand. Every board stays an unvalidated draft; not
 | Rev | Date | Change |
 | --- | --- | --- |
 | Addendum 1 | 2026-12-06 | DS-340: C3 report-only; over-cap limits; slot geometry and preparation steps B3 to B6 |
+
+## Addendum 2 (DS-341, 2026-12-06): no seat window; via-in-pad measurement
+
+All other terms of Revision 1 and addendum 1 stand. Cloud only. Every board is a scratch draft; nothing is
+adopted; #318 stays HOLD.
+
+### Rule changes
+
+- Remove the seat window (region box + 5.0 mm). Seats: any region of the part's instance, shared area included,
+  and unassigned area. Report each move over 10 mm.
+- Keep C1, C2 and C3 as in addendum 1. Other-face under-cap rows count as over-cap, other face.
+- New in-pad rung (class "ruled method change", DS-341), last in the class 6 ladder for a Default signal pin with
+  no other site: one standard 0.6/0.3 mm via with its hole wholly inside the pin's own pad (ASSUMED term). The via
+  must pass every clearance check on every layer, the exact filter included. Not on FH12 lands, through-hole pads
+  or locked hardware.
+
+### Steps
+
+| # | Step | Stop rule or gate |
+| --- | --- | --- |
+| C1 | Desk census on the base and run C boards: for each unsited pin, whether an in-pad via is legal at 0.6/0.3 mm and at 0.45/0.20 mm, by part type and pad size. | Listed result |
+| C2 | Base board, classes 1 to 6 with the in-pad rung. Report unsited signal pins against 229 and in-pad vias by part type. | DRC error or parity after a class is a STOP |
+| C3 | Run D: level search without the window, then A3 checks. Report unassigned area used against 770 / 1,142 mm² and seats rejected per row group. | New DRC error, fixed part moved: STOP |
+| C4 | Run D board, classes 1 to 6 with the in-pad rung. | As C2 |
+| C5 | Gate A on the better of C2 and C4: at most 150 unsited signal pins. | Over the gate: report and end |
+| C6 | Classes 7 to 9 and the swap pass, 6 h budget; gate B: at most 140 open edges against 282. | DRC error or parity is a STOP |
+
+- The 0.45/0.20 mm via is counted in C1 only. It is not routed.
+- The README separates the gain of the in-pad rung (C2 against 229) from the gain of placement (C4 against C2).
+
+### NOT RUN by design
+
+- Cost or quote for via-in-pad; any fabricator contact.
+- Assembly effect of vias in pads (solder, fill and cap quality).
+- JL, K, generator changes, tracked boards.
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 2 | 2026-12-06 | DS-341: window removed; in-pad rung; steps C1 to C6 |
