@@ -4,10 +4,112 @@ This is an unvalidated draft study. Every board here is a scratch relief, not a 
 
 - Brief: `circuit/orchestration/campaigns/osc-stack-20261114/mc04-jr-fixed-cap-relief-and-k-slots-brief-20261206.md`, Revision 1.
 - Decision: `decisions.md` row DS-339.
-- Start commit: `0b87387d`.
+- Start commit: `0b87387d`; run C from `41d80b57` (DS-340, brief Addendum 1).
 - Scratch folder: `.circuit-cache/jr-relief-cap/`.
 
-## Stopped at A0 for a ruling: the C3 list built from the specification contradicts the assumed classes
+## Gate A failed: run C leaves 212 unsited signal pins against 229 (gate 150), so part A ends at A5
+
+Run C used the DS-340 rule file. A2 to A4 passed every stop rule; gate A did not.
+
+| Step | Result |
+| --- | --- |
+| Rule file | 6 row groups; every count equals the Addendum 1 table (189, 5, 71, 45, 40, 41) |
+| A2 level search | 180 parts moved, 2 face changes, 29 moves of parts of another instance; 0 fixed parts moved; 0 parts entered another instance's own-only region area; 127 parts without a seat (2,112.8 mm² of courtyard); 547 s |
+| A3 geometry | 0 new DRC errors (14 on base, 14 now, all FH12 keep-out items), parity 0, courtyard overlaps 0; every capped row within its limit |
+| A4 trial classes 1 to 6 | 0 DRC errors and parity 0 after every class; 212 unsited signal pins against 229 (R0: 222) |
+| A5 gate A (at most 150) | FAILED: 212 |
+| A6, A7 | NOT RUN: part A ends at gate A |
+
+### The C1 row group (3.0 mm, same face) holds most parts that found no seat
+
+That is the DS-340 reverse clause, "one row group rejecting most seats", so C1 goes back for a ruling.
+
+- **Who is unseated:** of the 127 parts without a seat, 88 are C1 bypass capacitors, 27 are C1 ICs, 14 are C2 parts, and 5 carry no capped row. Some parts fall in more than one class.
+- **Which group dominates:** C1 at or under cap rejects the most seats for 113 of the 127 parts on both faces.
+- **Share of the pad-centre filter:** C1 at or under cap makes 70.6 M of the 80.7 M rule rejections; C2 at or under cap makes 6.4 M.
+- **Full rule checks:**
+
+  | Group | Rejections |
+  | --- | --- |
+  | C2 over cap, same face | 2,450 |
+  | C2 at or under cap | 689 |
+  | C1 at or under cap | 340 |
+
+- **Other blockers:** 23 parts were blocked by the rule alone on their other face. The other parts also met courtyard, region or reserve rejections.
+
+### Shared region area was read as the part's own region; no part entered another instance's region outside its own
+
+The definition's instance regions overlap: their sum is 37,006 mm² against a union of 16,719 mm² on F.Cu, and 48,884 against 18,445 on B.Cu.
+
+- **How the check reads it:** the A2 check counts entry into area that belongs to other instances and not to the part's own instance. That count is 0.
+- **Entries into shared area:** 7 parts entered area shared by their own and another instance's region. They are listed in `run-c/a2-check.json`: C8344, D7203, D7204, D7411, R5213, R5272, RB4407.
+- **Long moves:** R5272 moved 25.5 mm, D7411 21.3 mm and RB4407 16.8 mm.
+
+### A3 figures
+
+| Item | Base | Run C |
+| --- | --- | --- |
+| C1 rows within limit (189 + 5) | 194 | 194 (46 rows changed, largest growth 1.311 mm) |
+| C2 rows within limit (71 + 45 + 40) | 156 | 156 (19 rows changed) |
+| M1 met / M2 met | 189 / 71 | 189 / 72 |
+| M3 met / counted movable (reported) | 5 / 43 | 5 / 43 |
+| AGND F.Cu fill | 16,535.1 mm², 1 island | 16,545.8 mm², 1 island (+10.7) |
+| AGND B.Cu fill | 14,425.5 mm², 4 islands | 14,419.9 mm², 4 islands (−5.6 lost) |
+| Planes In1, In4, In5 | unchanged | unchanged, 1 island each |
+| Stitching vias | 0 (the base copy has none) | 0 removed |
+| Unassigned area used by moved parts | F 770.1 free, B 1,142.0 free | F +1.6 mm², B +1.9 mm² |
+
+**C3 rows (reported, not capped).** 5 of 41 grew and 0 shrank; no face changed.
+
+| Row | Base | Run C |
+| --- | --- | --- |
+| U7308.3 to R7334.1 | 12.736 mm | 29.534 mm |
+| U7209.12 to R7226.1 | 8.972 mm | 14.225 mm |
+| U7107.2 to R7134.1 | 14.151 mm | 14.692 mm |
+| U7408.3 to R7433.2 | 14.476 mm | 14.655 mm |
+| U7606.8 to R7626.1 | 3.596 mm | 4.221 mm |
+
+**The proof's old region term flags 5 parts.** C4617, R7605, R7606, R7610 and R7631 moved partly out of their region into unassigned area, which DS-339 allows. The proof's level 2 geometry therefore reads `pass: false` on a term that DS-339 withdrew.
+
+### A4: the named hand-trial pins (`named-pins-c.json`, rule `named_pins.py`)
+
+Of 41 QFN pad 15/16 and SOIC pins:
+
+| Run | Sited | Unsited | Other |
+| --- | --- | --- | --- |
+| Run C | 5: U4204.16, U4402.16, U7302.16, U8302.16, U8314.3 | 33 | 2 not in the class 6 pin list (U4447.2, U7609.12); 1 skipped (U7609.10, already touching its net's copper) |
+| Base | 0 | 40 | – |
+| R0 (DS-338 record) | 6 | 33 | – |
+
+**Causes of the 240 unsited pins.**
+
+| Cause | Run C | Base (259 unsited) |
+| --- | --- | --- |
+| The part's own same-face pads | 132 | 145 |
+| Earlier copper | 68 | 74 |
+| Opposite-face pad | 20 | 20 |
+| Keep-out | 14 | 15 |
+| Inverting-node copper | 5 | 5 |
+| Board edge | 1 | – |
+
+Records:
+
+- `a2_rule.py` (rule file groups);
+- `a2_check.py`, `run-c/a2-check.json`;
+- `a3_report.py`, `run-c/a3-report.json`;
+- `run-c/levels.json`, `run-c/moves-L2.json`, `run-c/cost.json`.
+
+The proof record `proof-jr.json` (2.1 MB) is in the durable copy only.
+
+### Method changes for run C (`apply_changes.py`, class "ruled method change (DS-339)", 18 edits; "other" empty)
+
+- **Rule file:** with `JRC_RULE` set, the rule file's rows replace the relief guard in the seat search, the pad-centre prefilter and the family guards. M3 is reported, not guarded. Without `JRC_RULE`, R0's code path is unchanged.
+- **Where a part may lie:** in its own instance regions, or in unassigned area (outline less every instance region of that face). The region term compares the area outside that allowed area with the base.
+- **Search window (ASSUMED search bound, not ruled):** the region box grown by 5.0 mm (`JRC_UNASSIGNED_REACH_MM`). The unassigned area used stayed small (3.5 mm²), so a part could seat farther away only with a wider window.
+- **Other-instance search:** on (as R1 and R3 of DS-338). Rings as before. Slack 0.
+- **`named_pins.py`:** lists run C beside the base and R0.
+
+## A0 stopped for a ruling on C3, resolved by DS-340 (C3 reported, not capped)
 
 C3 can be built from the specification.
 
@@ -16,7 +118,7 @@ C3 can be built from the specification.
 - **Contradiction:** the nets hold 35 parts, none of them capacitors. JR carries no timing, hold, OTA bias or reference capacitor. Those nets and parts sit on K, for example `ENV_STORAGE`, `EOC_C` and `HOLD_CAP`.
 - **Value:** no owner bundle gives a distance figure. The seven bundles read are listed in `placement-distance-rule.json`. The 5.0 mm cap stays ASSUMED.
 
-DS-339 sends this case back for a ruling. A2 to A7 were not started.
+DS-339 sent this case back for a ruling; DS-340 made C3 a reported list and set the row-group limits (rule file above).
 
 | Class | Rule | Rows | Over cap on the base | Of those, other face |
 | --- | --- | --- | --- | --- |
@@ -66,12 +168,10 @@ The pinned KiCad oracle could not start at R0 step 2 because the Docker daemon w
 
 | Step | Reason |
 | --- | --- |
-| A1 class 6 proposal rerun | input board byte-equal to the durable jr-L2 board; see above |
-| A2 run C with the new rule | stopped at A0: the C3 contradiction returns for a ruling (DS-339) |
-| A3 geometry and native DRC with zones refilled | follows A2 |
-| A4 trial classes 1 to 6, unsited pins against 229, QFN pad 15/16 and SOIC pins | follows A2 |
-| A5 gate A (at most 150 unsited signal pins) | follows A4 |
-| A6 classes 7 to 9 and the swap pass | follows A5 |
+| A1 class 6 proposal rerun | the input board is byte-equal to the durable jr-L2 board; see A1 |
+| A6 classes 7 to 9 and the swap pass | gate A failed (212 > 150); the brief ends part A there |
 | A7 gate B (at most 140 open edges) | follows A6 |
+| Second run under the DS-287 terms | the brief allows it only if the budget allows; part A ended at gate A |
+| R0 trial in this study (named pins) | not rerun; the DS-338 record is quoted |
 | Loop area, stability, crosstalk, Freerouting, layer changes, hand copper | outside the brief |
 | Any order, quote or fabrication file | never |

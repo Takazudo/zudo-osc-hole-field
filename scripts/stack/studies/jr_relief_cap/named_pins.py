@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 G = ROOT / '.circuit-cache/jr-relief-cap'
-RUNS = {'base': G / 'base/trial', 'R0': G / 'trial/R0/jr-L2', 'R1': G / 'trial/R1/jr-L2', 'R3': G / 'trial/R3/jr-L2'}
+RUNS = {'base': G / 'base/trial', 'R0': G / 'trial/R0/jr-L2', 'C': G / 'trial/C/jr-L2'}  # DS-339 A4: run C beside the base and R0
 
 
 def main(results_p, out_p):

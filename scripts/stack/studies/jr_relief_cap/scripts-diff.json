@@ -29,7 +29,7 @@
   "board data": 0,
   "correctness": 1,
   "defect fix (DS-339)": 5,
-  "ruled method change (DS-339)": 0
+  "ruled method change (DS-339)": 18
  },
  "other": [],
  "files": {
@@ -66,12 +66,12 @@
    "edited": false
   },
   "levels.py": {
-   "sha256": "cf5a48e7a66ba2fdc217dd058c7d957a64528f8f142200bd9b96bae717bdf0b1",
+   "sha256": "2deeea8768880ada164a315a04ed30cfd4e0eccbe2949429263d88186a5743ee",
    "edited": true
   },
   "named_pins.py": {
-   "sha256": "3edca442bf132ff31c2da560b4307d2a4e0658e6b523a7fb29b1158d76d7dd0c",
-   "edited": false
+   "sha256": "3a1fc5cae9efb9be6b9d5bada6450a9fa30f4316d3712d637d0c462d7b13a470",
+   "edited": true
   },
   "pictures.py": {
    "sha256": "5f6978f0aff000700d34df93238aed6f91ed4f0e6074accc95e524389767761c",
@@ -86,7 +86,7 @@
    "edited": false
   },
   "rb_lib.py": {
-   "sha256": "a746e783d0d4460f34c498f716a572ee0ad2dbd63dfa081aa3ddcf1f1d073ad4",
+   "sha256": "7e788e9514d09b5fe4fb20f4a5d2cde660cef96a38263325ffc81bc99b3e42fd",
    "edited": true
   },
   "relief_geom.py": {
@@ -264,10 +264,173 @@
    "new": "            for o in S.cy_tree[side].query(h.buffer(L.TOUCH_MM)):\n",
    "reason": "DS-339 defect fix: touch() counts a courtyard gap up to 1e-4 mm as an overlap, but the STRtree query that selects the parts to test used the bare envelope, so envelopes 2e-14 mm apart were never tested (R8405/U8402 in R1 and R3 of jr_relief_guard). The query envelope is widened by TOUCH_MM",
    "class": "defect fix (DS-339)"
+  },
+  {
+   "file": "rb_lib.py",
+   "line": 38,
+   "occurrences": 1,
+   "old": "GUARD_SLACK_MM = float(os.environ.get('JRG_GUARD_SLACK_MM', '0'))  # DS-337 guard_slack_mm\n",
+   "new": "GUARD_SLACK_MM = float(os.environ.get('JRG_GUARD_SLACK_MM', '0'))  # DS-337 guard_slack_mm\nRULE_P = os.environ.get('JRC_RULE')  # DS-339/DS-340 run C: placement-distance-rule.json; unset keeps the relief guard\nUNASSIGNED_REACH_MM = float(os.environ.get('JRC_UNASSIGNED_REACH_MM', '5.0'))  # run C seat window beyond the region box\n",
+   "reason": "DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard (C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box",
+   "class": "ruled method change (DS-339)"
+  },
+  {
+   "file": "rb_lib.py",
+   "line": 114,
+   "occurrences": 1,
+   "old": "        self.pad_keepouts = defaultdict(list)\n",
+   "new": "        # DS-339: unassigned board area per face (outline less every instance region of that face)\n        self.unassigned = {s: self.outline.difference(unary_union([rg[s] for rg in self.regions.values() if rg.get(s) is not None]))\n                           for s in ('F.Cu', 'B.Cu')}\n        self.pad_keepouts = defaultdict(list)\n",
+   "reason": "DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard (C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box",
+   "class": "ruled method change (DS-339)"
+  },
+  {
+   "file": "rb_lib.py",
+   "line": 206,
+   "occurrences": 1,
+   "old": "        self.base_outside = {}\n",
+   "new": "        self.base_outside = {}\n        self._allowed = {}\n",
+   "reason": "DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard (C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box",
+   "class": "ruled method change (DS-339)"
+  },
+  {
+   "file": "rb_lib.py",
+   "line": 272,
+   "occurrences": 1,
+   "old": "            tot += g.area if r is None else g.difference(r).area\n        return tot\n",
+   "new": "            if RULE_P:\n                r = self.allowed(inst, side)\n            tot += g.area if r is None else g.difference(r).area\n        return tot\n\n    def allowed(self, inst, side):\n        \"\"\"DS-339 run C: where a part of instance inst may lie on a face: its own regions and the unassigned area.\"\"\"\n        k = (inst, side)\n        if k not in self._allowed:\n            r = self.B.regions.get(inst, {}).get(side)\n            u = self.B.unassigned[side]\n            self._allowed[k] = u if r is None else r.union(u)\n        return self._allowed[k]\n",
+   "reason": "DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard (C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box",
+   "class": "ruled method change (DS-339)"
+  },
+  {
+   "file": "rb_lib.py",
+   "line": 385,
+   "occurrences": 1,
+   "old": "def guards(base_ex, view_ex, io, measure, m3fn):\n",
+   "new": "def load_rule():\n    \"\"\"DS-340 rows of the rule file: C1 by capacitor, C2 by (amplifier, pin, part, pad); C3 carries no limit.\"\"\"\n    rows = jload(Path(RULE_P))['rows']\n    r1 = {r['part']: r for r in rows if r['class'] == 'C1'}\n    r2 = {(*r['anchor'].split('.', 1), r['part'], r['pad']): r for r in rows if r['class'] == 'C2'}\n    return r1, r2\n\n\ndef rule_row_ok(row, dist, same):\n    if row is None or row['limit_mm'] is None or dist is None:\n        return True\n    if dist > row['limit_mm'] + 1e-9:\n        return False\n    return row['face'] == 'either' or (same if row['face'] == 'same face' else same == row['base_same_face'])\n\n\ndef rule_fails(m1, m2, back, rule):\n    \"\"\"Rows of measure() output outside their DS-340 limit; back: ref -> on the back face.\"\"\"\n    r1, r2 = rule\n    out = []\n    for x in m1:\n        row = r1.get(x['cap'])\n        if not rule_row_ok(row, x['distance_mm'], back.get(x['cap']) == back.get(x['ic'])):\n            out.append({'guard': row['group'], 'cap': x['cap'], 'ic': x['ic'], 'limit_mm': row['limit_mm'], 'now_mm': x['distance_mm']})\n    for x in m2:\n        row = r2.get((x['amp'], x['pin'], x['part'], x['pad']))\n        if not rule_row_ok(row, x['distance_mm'], back.get(x['part']) == back.get(x['amp'])):\n            out.append({'guard': row['group'], 'amp': x['amp'], 'pin': x['pin'], 'pad': f\"{x['part']}.{x['pad']}\",\n                        'limit_mm': row['limit_mm'], 'now_mm': x['distance_mm']})\n    return out\n\n\ndef guards(base_ex, view_ex, io, measure, m3fn):\n",
+   "reason": "DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard (C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box",
+   "class": "ruled method change (DS-339)"
+  },
+  {
+   "file": "rb_lib.py",
+   "line": 452,
+   "occurrences": 1,
+   "old": "    return not fails, fails, fig\n",
+   "new": "    if RULE_P:\n        # DS-339/DS-340: the rule rows replace the M1/M2 not-farther, over-10 mm and M3 guards (M3 is reported only)\n        fails = rule_fails(m1b, m2b, {f['ref']: f['back'] for f in fv}, load_rule())\n    return not fails, fails, fig\n",
+   "reason": "DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard (C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box",
+   "class": "ruled method change (DS-339)"
+  },
+  {
+   "file": "levels.py",
+   "line": 98,
+   "occurrences": 1,
+   "old": "        self.views = {}\n",
+   "new": "        self.views = {}\n        self.rule = L.load_rule() if L.RULE_P else None\n        self.last_fast = None\n        if L.RULE_P:\n            self.m3 = {}   # DS-339: M3 reported, not guarded\n",
+   "reason": "DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard (C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box",
+   "class": "ruled method change (DS-339)"
+  },
+  {
+   "file": "levels.py",
+   "line": 136,
+   "occurrences": 1,
+   "old": "                cons.append(('any', pairs, row['distance_mm']))\n",
+   "new": "                cons.append(self.con(self.rule[0].get(cap) if self.rule else None, pairs, row))\n",
+   "reason": "DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard (C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box",
+   "class": "ruled method change (DS-339)"
+  },
+  {
+   "file": "levels.py",
+   "line": 148,
+   "occurrences": 1,
+   "old": "                    cons.append(('any', [(a, b) for a in src for b in tgt], row['distance_mm']))\n",
+   "new": "                    cons.append(self.con(self.rule[1].get((amp, pin, part, pad)) if self.rule else None, [(a, b) for a in src for b in tgt], row))\n",
+   "reason": "DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard (C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box",
+   "class": "ruled method change (DS-339)"
+  },
+  {
+   "file": "levels.py",
+   "line": 150,
+   "occurrences": 1,
+   "old": "                    cons.append(('any', [(a, b) for a in tgt for b in src], row['distance_mm']))\n",
+   "new": "                    cons.append(self.con(self.rule[1].get((amp, pin, part, pad)) if self.rule else None, [(a, b) for a in tgt for b in src], row))\n",
+   "reason": "DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard (C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box",
+   "class": "ruled method change (DS-339)"
+  },
+  {
+   "file": "levels.py",
+   "line": 154,
+   "occurrences": 1,
+   "old": "                if not any(math.hypot(a[0] + dx - b[0], a[1] + dy - b[1]) <= dmax + L.GUARD_SLACK_MM + 0.0015 for a, b in pairs):\n                    return False\n",
+   "new": "                if not any(math.hypot(a[0] + dx - b[0], a[1] + dy - b[1]) <= dmax + L.GUARD_SLACK_MM + 0.0015 for a, b in pairs):\n                    self.last_fast = _\n                    return False\n",
+   "reason": "DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard (C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box",
+   "class": "ruled method change (DS-339)"
+  },
+  {
+   "file": "levels.py",
+   "line": 160,
+   "occurrences": 1,
+   "old": "    def ok(self, ref, q):\n",
+   "new": "    def con(self, rr, pairs, row):\n        \"\"\"A pad-centre constraint: the base distance (relief guard), or the DS-340 row limit (run C; none for no limit).\"\"\"\n        if self.rule is None:\n            return ('any', pairs, row['distance_mm'])\n        if rr is None or rr['limit_mm'] is None:\n            return (None, [((0.0, 0.0), (0.0, 0.0))], math.inf)\n        return (rr['group'], pairs, rr['limit_mm'])\n\n    def ok(self, ref, q):\n",
+   "reason": "DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard (C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box",
+   "class": "ruled method change (DS-339)"
+  },
+  {
+   "file": "levels.py",
+   "line": 173,
+   "occurrences": 1,
+   "old": "        m1, m2, _, _ = MF.measure(fps, self.io)\n",
+   "new": "        m1, m2, _, _ = MF.measure(fps, self.io)\n        if self.rule is not None:\n            fails = L.rule_fails(m1, m2, {f['ref']: f['back'] for f in fps}, self.rule)\n            return (False, fails[0]['guard']) if fails else (True, None)\n",
+   "reason": "DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard (C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box",
+   "class": "ruled method change (DS-339)"
+  },
+  {
+   "file": "levels.py",
+   "line": 272,
+   "occurrences": 1,
+   "old": "            tried['guard (pad centres)'] += 1\n",
+   "new": "            tried['guard (pad centres)' if G.rule is None else f'rule (pad centres): {G.last_fast}'] += 1\n",
+   "reason": "DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard (C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box",
+   "class": "ruled method change (DS-339)"
+  },
+  {
+   "file": "levels.py",
+   "line": 284,
+   "occurrences": 1,
+   "old": "            tried['guard'] += 1\n",
+   "new": "            tried['guard' if G.rule is None else f'rule: {why}'] += 1\n",
+   "reason": "DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard (C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box",
+   "class": "ruled method change (DS-339)"
+  },
+  {
+   "file": "levels.py",
+   "line": 235,
+   "occurrences": 1,
+   "old": "    prep_reg = {s: prep(g) for s, g in reg.items() if g is not None}\n",
+   "new": "    prep_reg = {s: prep(S.allowed(base['instance'], s)) for s in ('F.Cu', 'B.Cu')} if L.RULE_P else \\\n        {s: prep(g) for s, g in reg.items() if g is not None}\n",
+   "reason": "DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard (C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box",
+   "class": "ruled method change (DS-339)"
+  },
+  {
+   "file": "levels.py",
+   "line": 220,
+   "occurrences": 1,
+   "old": "    x0, y0, x1, y1 = unary_union(gs).bounds\n",
+   "new": "    x0, y0, x1, y1 = unary_union(gs).buffer(L.UNASSIGNED_REACH_MM, join_style=2).bounds if L.RULE_P else unary_union(gs).bounds\n",
+   "reason": "DS-339 with DS-340 (brief Addendum 1): the capped rows of placement-distance-rule.json replace the relief guard (C1/C2 limits and face terms per row group, C3 none, M3 reported); other parts may lie in their own regions or in unassigned board area; the seat window reaches UNASSIGNED_REACH_MM beyond the region box",
+   "class": "ruled method change (DS-339)"
+  },
+  {
+   "file": "named_pins.py",
+   "line": 17,
+   "occurrences": 1,
+   "old": "RUNS = {'base': G / 'base/trial', 'R0': G / 'trial/R0/jr-L2', 'R1': G / 'trial/R1/jr-L2', 'R3': G / 'trial/R3/jr-L2'}\n",
+   "new": "RUNS = {'base': G / 'base/trial', 'R0': G / 'trial/R0/jr-L2', 'C': G / 'trial/C/jr-L2'}  # DS-339 A4: run C beside the base and R0\n",
+   "reason": "DS-339 A4 names the hand trial QFN pad 15/16 and SOIC pins for run C; R1 and R3 are not runs of this study",
+   "class": "ruled method change (DS-339)"
   }
  ],
  "diff": {
-  "levels.py": "--- levels.py\n+++ levels.py\n@@ -229,7 +229,7 @@\n                 pr = prep_reg.get(side)\n                 if pr is None or not pr.contains(h):\n                     return False\n-            for o in S.cy_tree[side].query(h):\n+            for o in S.cy_tree[side].query(h.buffer(L.TOUCH_MM)):\n                 rr = S.cy_refs[side][o]\n                 if rr == ref:\n                     continue\n",
-  "rb_lib.py": "--- rb_lib.py\n+++ rb_lib.py\n@@ -34,6 +34,7 @@\n FAMILIES = ('envelope', 'offset', 'mix4_vca', 'wavefolder', 'noise')\n FINE_PITCH_MM = 0.65\n EPS = 1e-6\n+TOUCH_MM = 1e-4  # touch() tolerance; courtyard STRtree queries are widened by it (DS-339 defect fix)\n GUARD_SLACK_MM = float(os.environ.get('JRG_GUARD_SLACK_MM', '0'))  # DS-337 guard_slack_mm\n BOARD_KEY = {'osc-jack-right': ('jr', 'JR'), 'osc-core': ('k', 'K')}\n \n@@ -57,7 +58,7 @@\n \n def touch(a, b):\n     \"\"\"Courtyards that touch or overlap: KiCad's courtyard test counts a shared edge as an overlap.\"\"\"\n-    return a.distance(b) <= 1e-4\n+    return a.distance(b) <= TOUCH_MM\n \n \n def other_face(side):\n@@ -206,7 +207,7 @@\n                 g = p['cy'].get(side)\n                 if g is None:\n                     continue\n-                for o in self.cy_tree[side].query(g):\n+                for o in self.cy_tree[side].query(g.buffer(TOUCH_MM)):\n                     rr = self.cy_refs[side][o]\n                     if rr != r and touch(g, B.parts[rr]['cy'][side]):\n                         self.base_overlap[(side, r, rr)] = g.intersection(B.parts[rr]['cy'][side]).area\n@@ -269,7 +270,7 @@\n         \"\"\"(ok, reason) for part ref at geometry q: no courtyard overlap beyond the base, region term not worse than the\n         base, no pad in a pad keep-out of its layer, no pad inside a reserve zone (zones: [(owner, polygon)]).\"\"\"\n         for side, g in q['cy'].items():\n-            for o in self.cy_tree[side].query(g):\n+            for o in self.cy_tree[side].query(g.buffer(TOUCH_MM)):\n                 rr = self.cy_refs[side][o]\n                 if rr == ref or rr in ignore:\n                     continue\n@@ -289,7 +290,7 @@\n             if hg is None:\n                 continue\n             for side in ('F.Cu', 'B.Cu'):\n-                for o in self.cy_tree[side].query(hg):\n+                for o in self.cy_tree[side].query(hg.buffer(TOUCH_MM)):\n                     rr = self.cy_refs[side][o]\n                     if rr != ref and rr not in ignore and self.cur[rr]['cy'][side].intersects(hg):\n                         return False, f'hole inside the courtyard of {rr}'\n"
+  "levels.py": "--- levels.py\n+++ levels.py\n@@ -96,6 +96,10 @@\n         self.jacks = [f for f in fb if FRM.C.pkg(f).startswith('Jack_')]\n         self.m3 = {x['ref']: x['met'] for x in FRM.m3(fb)['parts']}\n         self.views = {}\n+        self.rule = L.load_rule() if L.RULE_P else None\n+        self.last_fast = None\n+        if L.RULE_P:\n+            self.m3 = {}   # DS-339: M3 reported, not guarded\n \n     def view(self, ref, q=None):\n         q = q if q is not None else self.S.cur[ref]\n@@ -129,7 +133,7 @@\n             pairs = [(c, oc) for n, _, c in mine if n and n not in FE.GROUND for on, _, oc in pads_of(other) if on == n] if ref == cap else \\\n                 [(c, oc) for n, _, c in mine for on, _, oc in pads_of(other) if on == n and on and on not in FE.GROUND]\n             if pairs:\n-                cons.append(('any', pairs, row['distance_mm']))\n+                cons.append(self.con(self.rule[0].get(cap) if self.rule else None, pairs, row))\n         for (amp, pin, part, pad), row in self.m2.items():\n             if ref == part and part != amp:\n                 tgt = [oc for _, n, oc in pads_of(amp) if n == pin]\n@@ -141,16 +145,25 @@\n                 continue\n             if tgt and src:\n                 if ref == part:\n-                    cons.append(('any', [(a, b) for a in src for b in tgt], row['distance_mm']))\n+                    cons.append(self.con(self.rule[1].get((amp, pin, part, pad)) if self.rule else None, [(a, b) for a in src for b in tgt], row))\n                 else:\n-                    cons.append(('any', [(a, b) for a in tgt for b in src], row['distance_mm']))\n+                    cons.append(self.con(self.rule[1].get((amp, pin, part, pad)) if self.rule else None, [(a, b) for a in tgt for b in src], row))\n \n         def f(dx, dy):\n             for _, pairs, dmax in cons:\n                 if not any(math.hypot(a[0] + dx - b[0], a[1] + dy - b[1]) <= dmax + L.GUARD_SLACK_MM + 0.0015 for a, b in pairs):\n+                    self.last_fast = _\n                     return False\n             return True\n         return f\n+\n+    def con(self, rr, pairs, row):\n+        \"\"\"A pad-centre constraint: the base distance (relief guard), or the DS-340 row limit (run C; none for no limit).\"\"\"\n+        if self.rule is None:\n+            return ('any', pairs, row['distance_mm'])\n+        if rr is None or rr['limit_mm'] is None:\n+            return (None, [((0.0, 0.0), (0.0, 0.0))], math.inf)\n+        return (rr['group'], pairs, rr['limit_mm'])\n \n     def ok(self, ref, q):\n         if ref not in self.base:\n@@ -158,6 +171,9 @@\n         refs = sorted({ref} | self.partners.get(ref, set()))\n         fps = [self.view(r, q if r == ref else None) for r in refs if r in self.base]\n         m1, m2, _, _ = MF.measure(fps, self.io)\n+        if self.rule is not None:\n+            fails = L.rule_fails(m1, m2, {f['ref']: f['back'] for f in fps}, self.rule)\n+            return (False, fails[0]['guard']) if fails else (True, None)\n         for x in m1:\n             y = self.m1.get(x['cap'])\n             if y is None:\n@@ -201,7 +217,7 @@\n     gs = [g for g in reg.values() if g is not None and not g.is_empty]\n     if not gs:\n         return []\n-    x0, y0, x1, y1 = unary_union(gs).bounds\n+    x0, y0, x1, y1 = unary_union(gs).buffer(L.UNASSIGNED_REACH_MM, join_style=2).bounds if L.RULE_P else unary_union(gs).bounds\n     px, py = p['xy']\n     i0, i1 = int(math.floor((x0 - px) / GRID)), int(math.ceil((x1 - px) / GRID))\n     j0, j1 = int(math.floor((y0 - py) / GRID)), int(math.ceil((y1 - py) / GRID))\n@@ -216,7 +232,8 @@\n     the reserves. Returns a function (dx, dy) -> bool.\"\"\"\n     reg = S.B.regions.get(base['instance'], {})\n     inside = S.base_outside[ref] <= L.EPS\n-    prep_reg = {s: prep(g) for s, g in reg.items() if g is not None}\n+    prep_reg = {s: prep(S.allowed(base['instance'], s)) for s in ('F.Cu', 'B.Cu')} if L.RULE_P else \\\n+        {s: prep(g) for s, g in reg.items() if g is not None}\n     cys = sorted(base['cy'].items())\n     pu = unary_union([q['g'] for q in base['pads'] if q['g'] is not None])\n     zs = [(o, z) for o, z in zones if o != ref]\n@@ -229,7 +246,7 @@\n                 pr = prep_reg.get(side)\n                 if pr is None or not pr.contains(h):\n                     return False\n-            for o in S.cy_tree[side].query(h):\n+            for o in S.cy_tree[side].query(h.buffer(L.TOUCH_MM)):\n                 rr = S.cy_refs[side][o]\n                 if rr == ref:\n                     continue\n@@ -253,7 +270,7 @@\n     for dx, dy in ([(0.0, 0.0)] if flip else []) + seat_offsets(S.B, ref, p):\n         tried['seats'] += 1\n         if not gfast(dx, dy):\n-            tried['guard (pad centres)'] += 1\n+            tried['guard (pad centres)' if G.rule is None else f'rule (pad centres): {G.last_fast}'] += 1\n             continue\n         if not fast(dx, dy):\n             tried['courtyard, region or reserve'] += 1\n@@ -265,7 +282,7 @@\n             continue\n         ok, why = G.ok(ref, q)\n         if not ok:\n-            tried['guard'] += 1\n+            tried['guard' if G.rule is None else f'rule: {why}'] += 1\n             continue\n         return q, dx, dy, dict(tried)\n     return None, None, None, dict(tried)\n",
+  "named_pins.py": "--- named_pins.py\n+++ named_pins.py\n@@ -14,7 +14,7 @@\n \n ROOT = Path(__file__).resolve().parents[4]\n G = ROOT / '.circuit-cache/jr-relief-cap'\n-RUNS = {'base': G / 'base/trial', 'R0': G / 'trial/R0/jr-L2', 'R1': G / 'trial/R1/jr-L2', 'R3': G / 'trial/R3/jr-L2'}\n+RUNS = {'base': G / 'base/trial', 'R0': G / 'trial/R0/jr-L2', 'C': G / 'trial/C/jr-L2'}  # DS-339 A4: run C beside the base and R0\n \n \n def main(results_p, out_p):\n",
+  "rb_lib.py": "--- rb_lib.py\n+++ rb_lib.py\n@@ -34,7 +34,10 @@\n FAMILIES = ('envelope', 'offset', 'mix4_vca', 'wavefolder', 'noise')\n FINE_PITCH_MM = 0.65\n EPS = 1e-6\n+TOUCH_MM = 1e-4  # touch() tolerance; courtyard STRtree queries are widened by it (DS-339 defect fix)\n GUARD_SLACK_MM = float(os.environ.get('JRG_GUARD_SLACK_MM', '0'))  # DS-337 guard_slack_mm\n+RULE_P = os.environ.get('JRC_RULE')  # DS-339/DS-340 run C: placement-distance-rule.json; unset keeps the relief guard\n+UNASSIGNED_REACH_MM = float(os.environ.get('JRC_UNASSIGNED_REACH_MM', '5.0'))  # run C seat window beyond the region box\n BOARD_KEY = {'osc-jack-right': ('jr', 'JR'), 'osc-core': ('k', 'K')}\n \n \n@@ -57,7 +60,7 @@\n \n def touch(a, b):\n     \"\"\"Courtyards that touch or overlap: KiCad's courtyard test counts a shared edge as an overlap.\"\"\"\n-    return a.distance(b) <= 1e-4\n+    return a.distance(b) <= TOUCH_MM\n \n \n def other_face(side):\n@@ -108,6 +111,9 @@\n         for inst in self.regions:\n             for side in list(self.regions[inst]):\n                 self.regions[inst][side] = self.regions[inst][side].intersection(self.outline)\n+        # DS-339: unassigned board area per face (outline less every instance region of that face)\n+        self.unassigned = {s: self.outline.difference(unary_union([rg[s] for rg in self.regions.values() if rg.get(s) is not None]))\n+                           for s in ('F.Cu', 'B.Cu')}\n         self.pad_keepouts = defaultdict(list)\n         for k in orc['keepouts']:\n             if k.get('pads') and len(k['poly']) >= 3:\n@@ -198,6 +204,7 @@\n         self.moves = {}\n         self.base_overlap = {}\n         self.base_outside = {}\n+        self._allowed = {}\n         self._index()\n         for r, p in B.parts.items():\n             self.base_outside[r] = self.outside_area(p)\n@@ -206,7 +213,7 @@\n                 g = p['cy'].get(side)\n                 if g is None:\n                     continue\n-                for o in self.cy_tree[side].query(g):\n+                for o in self.cy_tree[side].query(g.buffer(TOUCH_MM)):\n                     rr = self.cy_refs[side][o]\n                     if rr != r and touch(g, B.parts[rr]['cy'][side]):\n                         self.base_overlap[(side, r, rr)] = g.intersection(B.parts[rr]['cy'][side]).area\n@@ -262,14 +269,25 @@\n         tot = 0.0\n         for side, g in p['cy'].items():\n             r = reg.get(side)\n+            if RULE_P:\n+                r = self.allowed(inst, side)\n             tot += g.area if r is None else g.difference(r).area\n         return tot\n+\n+    def allowed(self, inst, side):\n+        \"\"\"DS-339 run C: where a part of instance inst may lie on a face: its own regions and the unassigned area.\"\"\"\n+        k = (inst, side)\n+        if k not in self._allowed:\n+            r = self.B.regions.get(inst, {}).get(side)\n+            u = self.B.unassigned[side]\n+            self._allowed[k] = u if r is None else r.union(u)\n+        return self._allowed[k]\n \n     def legal(self, ref, q, zones=(), ignore=()):\n         \"\"\"(ok, reason) for part ref at geometry q: no courtyard overlap beyond the base, region term not worse than the\n         base, no pad in a pad keep-out of its layer, no pad inside a reserve zone (zones: [(owner, polygon)]).\"\"\"\n         for side, g in q['cy'].items():\n-            for o in self.cy_tree[side].query(g):\n+            for o in self.cy_tree[side].query(g.buffer(TOUCH_MM)):\n                 rr = self.cy_refs[side][o]\n                 if rr == ref or rr in ignore:\n                     continue\n@@ -289,7 +307,7 @@\n             if hg is None:\n                 continue\n             for side in ('F.Cu', 'B.Cu'):\n-                for o in self.cy_tree[side].query(hg):\n+                for o in self.cy_tree[side].query(hg.buffer(TOUCH_MM)):\n                     rr = self.cy_refs[side][o]\n                     if rr != ref and rr not in ignore and self.cur[rr]['cy'][side].intersects(hg):\n                         return False, f'hole inside the courtyard of {rr}'\n@@ -364,6 +382,38 @@\n         return ex\n \n \n+def load_rule():\n+    \"\"\"DS-340 rows of the rule file: C1 by capacitor, C2 by (amplifier, pin, part, pad); C3 carries no limit.\"\"\"\n+    rows = jload(Path(RULE_P))['rows']\n+    r1 = {r['part']: r for r in rows if r['class'] == 'C1'}\n+    r2 = {(*r['anchor'].split('.', 1), r['part'], r['pad']): r for r in rows if r['class'] == 'C2'}\n+    return r1, r2\n+\n+\n+def rule_row_ok(row, dist, same):\n+    if row is None or row['limit_mm'] is None or dist is None:\n+        return True\n+    if dist > row['limit_mm'] + 1e-9:\n+        return False\n+    return row['face'] == 'either' or (same if row['face'] == 'same face' else same == row['base_same_face'])\n+\n+\n+def rule_fails(m1, m2, back, rule):\n+    \"\"\"Rows of measure() output outside their DS-340 limit; back: ref -> on the back face.\"\"\"\n+    r1, r2 = rule\n+    out = []\n+    for x in m1:\n+        row = r1.get(x['cap'])\n+        if not rule_row_ok(row, x['distance_mm'], back.get(x['cap']) == back.get(x['ic'])):\n+            out.append({'guard': row['group'], 'cap': x['cap'], 'ic': x['ic'], 'limit_mm': row['limit_mm'], 'now_mm': x['distance_mm']})\n+    for x in m2:\n+        row = r2.get((x['amp'], x['pin'], x['part'], x['pad']))\n+        if not rule_row_ok(row, x['distance_mm'], back.get(x['part']) == back.get(x['amp'])):\n+            out.append({'guard': row['group'], 'amp': x['amp'], 'pin': x['pin'], 'pad': f\"{x['part']}.{x['pad']}\",\n+                        'limit_mm': row['limit_mm'], 'now_mm': x['distance_mm']})\n+    return out\n+\n+\n def guards(base_ex, view_ex, io, measure, m3fn):\n     \"\"\"The circuit guards of stage 3 item 2 between the base and a view: M1 and M2 rows not farther, node pads over\n     10 mm not more, M3 met flags unchanged. Returns (ok, failures, figures).\"\"\"\n@@ -399,4 +449,7 @@\n             fails.append({'guard': 'M3', 'part': x['ref'], 'base_met': ma[x['ref']], 'now_met': x['met']})\n     fig = {'M1_met': sum(x['met'] for x in m1b), 'M1_pairs': len(m1b), 'M2_met': sum(x['met'] for x in m2b), 'M2_pads': len(m2b),\n            'M2_over_10mm': over_b, 'M3_met_movable': m3b['met_movable'], 'M3_counted_movable': m3b['counted_movable']}\n+    if RULE_P:\n+        # DS-339/DS-340: the rule rows replace the M1/M2 not-farther, over-10 mm and M3 guards (M3 is reported only)\n+        fails = rule_fails(m1b, m2b, {f['ref']: f['back'] for f in fv}, load_rule())\n     return not fails, fails, fig\n"
  }
 }

@@ -36,6 +36,8 @@ FINE_PITCH_MM = 0.65
 EPS = 1e-6
 TOUCH_MM = 1e-4  # touch() tolerance; courtyard STRtree queries are widened by it (DS-339 defect fix)
 GUARD_SLACK_MM = float(os.environ.get('JRG_GUARD_SLACK_MM', '0'))  # DS-337 guard_slack_mm
+RULE_P = os.environ.get('JRC_RULE')  # DS-339/DS-340 run C: placement-distance-rule.json; unset keeps the relief guard
+UNASSIGNED_REACH_MM = float(os.environ.get('JRC_UNASSIGNED_REACH_MM', '5.0'))  # run C seat window beyond the region box
 BOARD_KEY = {'osc-jack-right': ('jr', 'JR'), 'osc-core': ('k', 'K')}
 
 
@@ -109,6 +111,9 @@ class Board:
         for inst in self.regions:
             for side in list(self.regions[inst]):
                 self.regions[inst][side] = self.regions[inst][side].intersection(self.outline)
+        # DS-339: unassigned board area per face (outline less every instance region of that face)
+        self.unassigned = {s: self.outline.difference(unary_union([rg[s] for rg in self.regions.values() if rg.get(s) is not None]))
+                           for s in ('F.Cu', 'B.Cu')}
         self.pad_keepouts = defaultdict(list)
         for k in orc['keepouts']:
             if k.get('pads') and len(k['poly']) >= 3:
@@ -199,6 +204,7 @@ class State:
         self.moves = {}
         self.base_overlap = {}
         self.base_outside = {}
+        self._allowed = {}
         self._index()
         for r, p in B.parts.items():
             self.base_outside[r] = self.outside_area(p)
@@ -263,8 +269,19 @@ class State:
         tot = 0.0
         for side, g in p['cy'].items():
             r = reg.get(side)
+            if RULE_P:
+                r = self.allowed(inst, side)
             tot += g.area if r is None else g.difference(r).area
         return tot
+
+    def allowed(self, inst, side):
+        """DS-339 run C: where a part of instance inst may lie on a face: its own regions and the unassigned area."""
+        k = (inst, side)
+        if k not in self._allowed:
+            r = self.B.regions.get(inst, {}).get(side)
+            u = self.B.unassigned[side]
+            self._allowed[k] = u if r is None else r.union(u)
+        return self._allowed[k]
 
     def legal(self, ref, q, zones=(), ignore=()):
         """(ok, reason) for part ref at geometry q: no courtyard overlap beyond the base, region term not worse than the
@@ -365,6 +382,38 @@ class State:
         return ex
 
 
+def load_rule():
+    """DS-340 rows of the rule file: C1 by capacitor, C2 by (amplifier, pin, part, pad); C3 carries no limit."""
+    rows = jload(Path(RULE_P))['rows']
+    r1 = {r['part']: r for r in rows if r['class'] == 'C1'}
+    r2 = {(*r['anchor'].split('.', 1), r['part'], r['pad']): r for r in rows if r['class'] == 'C2'}
+    return r1, r2
+
+
+def rule_row_ok(row, dist, same):
+    if row is None or row['limit_mm'] is None or dist is None:
+        return True
+    if dist > row['limit_mm'] + 1e-9:
+        return False
+    return row['face'] == 'either' or (same if row['face'] == 'same face' else same == row['base_same_face'])
+
+
+def rule_fails(m1, m2, back, rule):
+    """Rows of measure() output outside their DS-340 limit; back: ref -> on the back face."""
+    r1, r2 = rule
+    out = []
+    for x in m1:
+        row = r1.get(x['cap'])
+        if not rule_row_ok(row, x['distance_mm'], back.get(x['cap']) == back.get(x['ic'])):
+            out.append({'guard': row['group'], 'cap': x['cap'], 'ic': x['ic'], 'limit_mm': row['limit_mm'], 'now_mm': x['distance_mm']})
+    for x in m2:
+        row = r2.get((x['amp'], x['pin'], x['part'], x['pad']))
+        if not rule_row_ok(row, x['distance_mm'], back.get(x['part']) == back.get(x['amp'])):
+            out.append({'guard': row['group'], 'amp': x['amp'], 'pin': x['pin'], 'pad': f"{x['part']}.{x['pad']}",
+                        'limit_mm': row['limit_mm'], 'now_mm': x['distance_mm']})
+    return out
+
+
 def guards(base_ex, view_ex, io, measure, m3fn):
     """The circuit guards of stage 3 item 2 between the base and a view: M1 and M2 rows not farther, node pads over
     10 mm not more, M3 met flags unchanged. Returns (ok, failures, figures)."""
@@ -400,4 +449,7 @@ def guards(base_ex, view_ex, io, measure, m3fn):
             fails.append({'guard': 'M3', 'part': x['ref'], 'base_met': ma[x['ref']], 'now_met': x['met']})
     fig = {'M1_met': sum(x['met'] for x in m1b), 'M1_pairs': len(m1b), 'M2_met': sum(x['met'] for x in m2b), 'M2_pads': len(m2b),
            'M2_over_10mm': over_b, 'M3_met_movable': m3b['met_movable'], 'M3_counted_movable': m3b['counted_movable']}
+    if RULE_P:
+        # DS-339/DS-340: the rule rows replace the M1/M2 not-farther, over-10 mm and M3 guards (M3 is reported only)
+        fails = rule_fails(m1b, m2b, {f['ref']: f['back'] for f in fv}, load_rule())
     return not fails, fails, fig

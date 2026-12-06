@@ -96,6 +96,10 @@ class Guard:
         self.jacks = [f for f in fb if FRM.C.pkg(f).startswith('Jack_')]
         self.m3 = {x['ref']: x['met'] for x in FRM.m3(fb)['parts']}
         self.views = {}
+        self.rule = L.load_rule() if L.RULE_P else None
+        self.last_fast = None
+        if L.RULE_P:
+            self.m3 = {}   # DS-339: M3 reported, not guarded
 
     def view(self, ref, q=None):
         q = q if q is not None else self.S.cur[ref]
@@ -129,7 +133,7 @@ class Guard:
             pairs = [(c, oc) for n, _, c in mine if n and n not in FE.GROUND for on, _, oc in pads_of(other) if on == n] if ref == cap else \
                 [(c, oc) for n, _, c in mine for on, _, oc in pads_of(other) if on == n and on and on not in FE.GROUND]
             if pairs:
-                cons.append(('any', pairs, row['distance_mm']))
+                cons.append(self.con(self.rule[0].get(cap) if self.rule else None, pairs, row))
         for (amp, pin, part, pad), row in self.m2.items():
             if ref == part and part != amp:
                 tgt = [oc for _, n, oc in pads_of(amp) if n == pin]
@@ -141,16 +145,25 @@ class Guard:
                 continue
             if tgt and src:
                 if ref == part:
-                    cons.append(('any', [(a, b) for a in src for b in tgt], row['distance_mm']))
+                    cons.append(self.con(self.rule[1].get((amp, pin, part, pad)) if self.rule else None, [(a, b) for a in src for b in tgt], row))
                 else:
-                    cons.append(('any', [(a, b) for a in tgt for b in src], row['distance_mm']))
+                    cons.append(self.con(self.rule[1].get((amp, pin, part, pad)) if self.rule else None, [(a, b) for a in tgt for b in src], row))
 
         def f(dx, dy):
             for _, pairs, dmax in cons:
                 if not any(math.hypot(a[0] + dx - b[0], a[1] + dy - b[1]) <= dmax + L.GUARD_SLACK_MM + 0.0015 for a, b in pairs):
+                    self.last_fast = _
                     return False
             return True
         return f
+
+    def con(self, rr, pairs, row):
+        """A pad-centre constraint: the base distance (relief guard), or the DS-340 row limit (run C; none for no limit)."""
+        if self.rule is None:
+            return ('any', pairs, row['distance_mm'])
+        if rr is None or rr['limit_mm'] is None:
+            return (None, [((0.0, 0.0), (0.0, 0.0))], math.inf)
+        return (rr['group'], pairs, rr['limit_mm'])
 
     def ok(self, ref, q):
         if ref not in self.base:
@@ -158,6 +171,9 @@ class Guard:
         refs = sorted({ref} | self.partners.get(ref, set()))
         fps = [self.view(r, q if r == ref else None) for r in refs if r in self.base]
         m1, m2, _, _ = MF.measure(fps, self.io)
+        if self.rule is not None:
+            fails = L.rule_fails(m1, m2, {f['ref']: f['back'] for f in fps}, self.rule)
+            return (False, fails[0]['guard']) if fails else (True, None)
         for x in m1:
             y = self.m1.get(x['cap'])
             if y is None:
@@ -201,7 +217,7 @@ def seat_offsets(B, ref, p):
     gs = [g for g in reg.values() if g is not None and not g.is_empty]
     if not gs:
         return []
-    x0, y0, x1, y1 = unary_union(gs).bounds
+    x0, y0, x1, y1 = unary_union(gs).buffer(L.UNASSIGNED_REACH_MM, join_style=2).bounds if L.RULE_P else unary_union(gs).bounds
     px, py = p['xy']
     i0, i1 = int(math.floor((x0 - px) / GRID)), int(math.ceil((x1 - px) / GRID))
     j0, j1 = int(math.floor((y0 - py) / GRID)), int(math.ceil((y1 - py) / GRID))
@@ -216,7 +232,8 @@ def prefilter(S, ref, base, zones):
     the reserves. Returns a function (dx, dy) -> bool."""
     reg = S.B.regions.get(base['instance'], {})
     inside = S.base_outside[ref] <= L.EPS
-    prep_reg = {s: prep(g) for s, g in reg.items() if g is not None}
+    prep_reg = {s: prep(S.allowed(base['instance'], s)) for s in ('F.Cu', 'B.Cu')} if L.RULE_P else \
+        {s: prep(g) for s, g in reg.items() if g is not None}
     cys = sorted(base['cy'].items())
     pu = unary_union([q['g'] for q in base['pads'] if q['g'] is not None])
     zs = [(o, z) for o, z in zones if o != ref]
@@ -253,7 +270,7 @@ def find_seat(S, G, ref, zones, flip=False):
     for dx, dy in ([(0.0, 0.0)] if flip else []) + seat_offsets(S.B, ref, p):
         tried['seats'] += 1
         if not gfast(dx, dy):
-            tried['guard (pad centres)'] += 1
+            tried['guard (pad centres)' if G.rule is None else f'rule (pad centres): {G.last_fast}'] += 1
             continue
         if not fast(dx, dy):
             tried['courtyard, region or reserve'] += 1
@@ -265,7 +282,7 @@ def find_seat(S, G, ref, zones, flip=False):
             continue
         ok, why = G.ok(ref, q)
         if not ok:
-            tried['guard'] += 1
+            tried['guard' if G.rule is None else f'rule: {why}'] += 1
             continue
         return q, dx, dy, dict(tried)
     return None, None, None, dict(tried)
