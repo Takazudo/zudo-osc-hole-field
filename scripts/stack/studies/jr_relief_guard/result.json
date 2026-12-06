@@ -518,5 +518,17 @@
   }
  ],
  "study_state": "STOPPED: the owner chose option 0 (\"Route the rest by hand\") on the DS-336 card; under DS-337's reverse clause the study stopped at the stage boundary after stage 1 of R1 to R4. No further heavy step was run.",
- "owner_sentence_note": "No relaxed run reached its trial, so the owner sentence cannot be written: unsited signal pins for R1 to R4 are NOT RUN."
+ "owner_sentence_note": "No relaxed run reached its trial, so the owner sentence cannot be written: unsited signal pins for R1 to R4 are NOT RUN.",
+ "ds338_resume": {
+  "R1": "stopped at stage 2 (DS-338 stop rule: new DRC error); not repaired; stage 3 NOT RUN",
+  "R3": "stopped at stage 2 (DS-338 stop rule: new DRC error); not repaired; stage 3 NOT RUN",
+  "cause": "R8405 (M4B) moved by (5.375, 8.375) mm lands with its F.Cu courtyard touching U8402's (gap 2.8e-14 mm in the search model, 0 on the board). rb_lib.touch counts a gap up to 1e-4 mm as an overlap, but the seat test only checks parts returned by the courtyard STRtree query, whose envelopes miss by 2e-14 mm (129.66500000000002 against 129.665), so the touch was never tested. The same R8405 seat is chosen in R1 and R3. Not repaired (DS-338).",
+  "unsited_signal_pins_after_class6": {
+   "R1": "NOT RUN (stopped at stage 2)",
+   "R3": "NOT RUN (stopped at stage 2)",
+   "R0": 222,
+   "base": 229
+  },
+  "named_pins": "named-pins-ds338.json"
+ }
 }

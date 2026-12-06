@@ -57,5 +57,81 @@
    "wait_sec_note": "never queued"
   }
  ],
- "study_state": "STOPPED: the owner chose option 0 (\"Route the rest by hand\") on the DS-336 card; under DS-337's reverse clause the study stopped at the stage boundary after stage 1 of R1 to R4. No further heavy step was run."
+ "study_state": "STOPPED: the owner chose option 0 (\"Route the rest by hand\") on the DS-336 card; under DS-337's reverse clause the study stopped at the stage boundary after stage 1 of R1 to R4. No further heavy step was run.",
+ "ds338_resume": {
+  "decision": "DS-338 steps 2 and 3: resume stage 2 and 3 for R1 and R3 only",
+  "head": "962c3be3",
+  "runs": {
+   "R1": {
+    "outcome": "stopped at stage 2 (DS-338 stop rule: new DRC error); not repaired; stage 3 NOT RUN",
+    "new_drc_errors": [
+     [
+      "courtyards_overlap",
+      "Courtyards overlap",
+      [
+       "Footprint R8405",
+       "Footprint U8402"
+      ]
+     ]
+    ],
+    "new_courtyard_overlaps": [
+     {
+      "face": "F.Cu",
+      "a": "R8405",
+      "b": "U8402",
+      "area_mm2": 0.0
+     }
+    ],
+    "gate": {
+     "fixed_parts_in_move_list": true,
+     "unmoved_parts_changed": true,
+     "fh12_identical_to_base": true,
+     "new_courtyard_overlaps": false,
+     "moved_parts_region_worse": true,
+     "guards_pass_at_slack": true,
+     "met_flags_lost": true,
+     "m3_changes": true,
+     "drc_new_errors_vs_base": false,
+     "drc_parity_0": true
+    },
+    "oracle_heavy_run_sec": 84
+   },
+   "R3": {
+    "outcome": "stopped at stage 2 (DS-338 stop rule: new DRC error); not repaired; stage 3 NOT RUN",
+    "new_drc_errors": [
+     [
+      "courtyards_overlap",
+      "Courtyards overlap",
+      [
+       "Footprint R8405",
+       "Footprint U8402"
+      ]
+     ]
+    ],
+    "new_courtyard_overlaps": [
+     {
+      "face": "F.Cu",
+      "a": "R8405",
+      "b": "U8402",
+      "area_mm2": 0.0
+     }
+    ],
+    "gate": {
+     "fixed_parts_in_move_list": true,
+     "unmoved_parts_changed": true,
+     "fh12_identical_to_base": true,
+     "new_courtyard_overlaps": false,
+     "moved_parts_region_worse": true,
+     "guards_pass_at_slack": true,
+     "met_flags_lost": true,
+     "m3_changes": true,
+     "drc_new_errors_vs_base": false,
+     "drc_parity_0": true
+    },
+    "oracle_heavy_run_sec": 77
+   }
+  },
+  "cause": "R8405 (M4B) moved by (5.375, 8.375) mm lands with its F.Cu courtyard touching U8402's (gap 2.8e-14 mm in the search model, 0 on the board). rb_lib.touch counts a gap up to 1e-4 mm as an overlap, but the seat test only checks parts returned by the courtyard STRtree query, whose envelopes miss by 2e-14 mm (129.66500000000002 against 129.665), so the touch was never tested. The same R8405 seat is chosen in R1 and R3. Not repaired (DS-338).",
+  "R2_R4": "not in DS-338 scope; stage 1 only"
+ }
 }
