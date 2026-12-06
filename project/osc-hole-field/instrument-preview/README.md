@@ -30,13 +30,29 @@ Excluded: `boards/osc-jack/` (historical single jack board), `boards/fixture-jac
 
 The committed snapshot is the **canonical baseline** (`canonical-baseline-690366aa`): main's board drafts in the cable-partition stack, K F.Cu at z = −100 mm. It is **not** the selected E20 prototype configuration, it has no manufacturing package (#318 HOLD), and owner confirmation is PENDING (#369). The proposed FFC link candidate (K rear z = −32.2 mm) is a different configuration and face datum; it is not shown until it is source-bound as its own configuration. Returned S10 overlays are never part of an accepted view.
 
-## Current configuration: K run 2c with flat links and PD20
+## Current configuration: current state with the JR hand-routing trial board (DS-338)
 
-`configuration.json` (`k-run2c-links-fad1e9fc`) shows an **unvalidated draft candidate**, not adopted (#318 HOLD, owner confirmation PENDING). It keeps the 40 mm case and the stack planes of `design/stack/geometry/stack-candidate.json`, with three changes:
+`configuration.json` (`current-hand-trial-ds338`, source `739e6255`) shows the current state for owner confirmation. It is an **unvalidated draft candidate view**: nothing is adopted, #318 is HOLD and owner confirmation is PENDING. K, the flat links, PD20, the panel trim and the 40 mm case are unchanged from `k-run2h-ds266`. Two boards change:
 
-- **K** is the run 2c fixed placement candidate, `.circuit-cache/mc04-k-replace/run2c/fixed/board/k-candidate.kicad_pcb`. The file lives in an ignored folder, so its SHA-256 is pinned in `board_files`, and `extract.py --check` needs the file present. It has no copper, so routing is NOT RUN and no K copper layer is drawn. Its outline carries the PD20 cut-out (panel x 4 to 116, y 8 to 105). Moved footprints keep their old `FootprintOriginMm`, so the panel offset is declared as (100, 50). The extractor checks it against the common offset of the unmoved footprints.
-- **Flat links** replace the stacker blocks. The 62 placed links and 124 FH12 connectors come from `design/stack/geometry/links/link-gate.json`, with the five re-sites of `scripts/stack/studies/mc04_k_replace/link-resite-run2.json`. Connectors are 2 mm blocks and cables are thin ribbons along their tails and down their slots. These are display heights (ASSUMED).
-- **PD20** sits in the cut-out. It shows B20 and P r3 from zudo-pd `b74a6292`, read with `git show` (read-only, hashes in `external_inputs`). They are simplified: real outlines and courtyard boxes, no copper. The transform is the one run 2 used. The depth is ASSUMED: the B20 back face is at −20.4 mm, and P r3 sits 11.1 mm behind B20's component face. The cooler plate is not drawn because the owner decision is pending.
+- **JR** is the hand-routing trial batch 9 board, `.circuit-cache/hand-trial-oracle/b9/osc-jack-right.kicad_pcb` (`b7c9d1f0…1f26`).
+  - The file is in an ignored folder, so its hash is pinned in `board_files`, as K's is.
+  - It is labelled "hand-routing trial, study evidence only (DS-338), 247 open edges, not the tracked JR board".
+  - Footprints that the earlier JR studies re-placed keep their old `FootprintOriginMm`. The panel offset (100, 50) is therefore declared, and the extractor checks it against the common offset of the other footprints.
+- **JL** is the tracked eight-layer board at `739e6255`.
+
+**Routing records.** A `board_files` entry may now carry a `routing_record`: the open-edge figure, its source and the meter trail for the file actually drawn. These replace the checkpoint figures for that board.
+
+- **JR:** 282 open edges after the routers (pilot 6b) and 247 after the hand trial, both from pinned-oracle DRC (`scripts/stack/studies/jr_hand_trial/oracle-drc.json`).
+- **JL:** no total open-edge count is recorded for the eight-layer board. The checkpoint's JL184 belongs to an earlier six-layer revision. The card shows no figure ("—") and names the records that do exist.
+
+**Changes made for this build**, the minimum needed:
+
+- `extract.py` applies `routing_record` and an optional configuration `status_note`.
+- `viewer.js` uses a per-board meter caption (`trail_note`). The tour no longer hard-codes "six layers" for JL and JR; it reads the layer count.
+- `test_extract.py` accepts a `board_files` entry without a file (label and record only). It maps the JR candidate to its native board, and checks a stated routing record in place of the checkpoint figure.
+- No eight-layer change to the parser was needed.
+
+`render_views.mjs` renders the owner-review views (overview, exploded, JR copper close-up) at deviceScaleFactor 2.
 
 ## Coordinates
 

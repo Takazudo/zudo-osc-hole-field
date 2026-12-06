@@ -432,7 +432,7 @@ function meterHtml(st) {
   if (!st.trail || !st.trail.length) return '';
   const max = Math.max(...st.trail.map(t => t.open_edges));
   return `<div class="meter"><div class="bars">${st.trail.map((t, i) => `<div class="${i === st.trail.length - 1 ? 'cur' : ''}" style="height:${(t.open_edges / max * 100).toFixed(1)}%"><span>${fmt(t.open_edges)}</span></div>`).join('')}</div><div class="cap">${st.trail.map(t => `<span>${esc(t.recorded.slice(5))}</span>`).join('')}</div></div>
-  <div style="color:var(--faint);font-size:10.5px">Open edges (unrouted connections) recorded at each checkpoint epoch of the current design. No total is recorded, so no percentage is shown.</div>`;
+  <div style="color:var(--faint);font-size:10.5px">${st.trail_note ? esc(st.trail_note) : 'Open edges (unrouted connections) recorded at each checkpoint epoch of the current design. No total is recorded, so no percentage is shown.'}</div>`;
 }
 function showBoard(R) {
   const b = R.b, st = b.status, sides = [0, 0]; b.parts.forEach(p => sides[p[C.side]]++);
@@ -609,7 +609,7 @@ const TOUR = [
     go: () => { state.mode = 'assembled'; state.explode = 0; state.focus = null; apply(); return flyTo(new THREE.Vector3(-40, -70, 470), new THREE.Vector3(0, 0, -10), 1800); }},
   {cap: 'Stage optical board · EL', text: `EL sits at ${byKey('EL').face_z_mm} mm, just ${+(-byKey('EL').face_z_mm - P.thickness_mm).toFixed(1)} mm behind the panel's rear face: a 0.4 mm two-layer board carrying the twelve stage indicators and their drivers.`,
     go: () => { state.mode = 'exploded'; state.explode = .55; apply(); return flyTo(new THREE.Vector3(330, -10, 150), new THREE.Vector3(105, 30, 0), 1800); }},
-  {cap: 'Jack halves and control board · JL, JR, P', text: `JL and JR at ${byKey('JL').face_z_mm} mm (six layers) carry all 180 jacks and their circuits; P at ${byKey('P').face_z_mm} mm (four layers) carries every pot, toggle and button.`,
+  {cap: 'Jack halves and control board · JL, JR, P', text: `JL and JR at ${byKey('JL').face_z_mm} mm (${byKey('JL').layers.length} layers) carry all 180 jacks and their circuits; P at ${byKey('P').face_z_mm} mm (four layers) carries every pot, toggle and button.`,
     go: () => { state.explode = .55; apply(); return flyTo(new THREE.Vector3(-260, -230, 230), new THREE.Vector3(-10, 10, -14), 1800); }},
   {cap: `Octave adapters · ${octKeys}`, text: D.stack ? `${OCT.length} small two-layer adapters (${octKeys}) at ${octZ[0]} mm hold the rotary octave selectors. The stack candidate retires O2 and O4.` : `Five small two-layer adapters hold the rotary octave selectors, alternating between −16 mm and −29 mm so neighbouring selectors clear each other.`,
     go: () => { state.explode = .2; apply(); return flyTo(new THREE.Vector3(-210, -10, 40), new THREE.Vector3(-110, -36, -24), 1800); }},

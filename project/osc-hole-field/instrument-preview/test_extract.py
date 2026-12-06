@@ -24,8 +24,8 @@ STACK = VIEW.get('stack')
 HIDDEN = {b['id']: set(b.get('stack_hidden_refs', [])) for b in VIEW['boards']}
 CONF = VIEW['configuration']
 # a placement candidate drawn in place of a board (configuration board_files); its native board is the one it replaces
-CANDIDATE_OF = {o['file']: bid for bid, o in CONF.get('board_files', {}).items()}
-NATIVE = {'osc-core': 'boards/osc-core/osc-core.kicad_pcb'}
+CANDIDATE_OF = {o['file']: bid for bid, o in CONF.get('board_files', {}).items() if 'file' in o}
+NATIVE = {'osc-core': 'boards/osc-core/osc-core.kicad_pcb', 'osc-jack-right': 'boards/osc-jack-right/osc-jack-right.kicad_pcb'}
 
 
 def sha256(path):
@@ -76,6 +76,15 @@ class InputsAndCounts(unittest.TestCase):
     def test_board_hashes_match_status_records(self):
         cp = json.loads((ROOT / 'circuit/routing/osc-pcb-current-checkpoint.json').read_text())
         for bid, rec in cp['boards'].items():
+            stated = CONF.get('board_files', {}).get(bid, {}).get('routing_record')
+            if stated:
+                # the configuration states the routing record of the drawn file; the checkpoint figure is not reused
+                with self.subTest(board=bid, record='configuration'):
+                    self.assertEqual(BOARDS[bid]['status']['open_edges'], stated.get('open_edges'))
+                    self.assertEqual(BOARDS[bid]['status']['open_edges_source'], stated['source'])
+                    if BOARDS[bid]['sha256'] != rec['metadata_successor']['successor_board_sha256']:
+                        self.assertNotEqual(BOARDS[bid]['status']['open_edges'], rec['connectivity']['open_edges'])
+                continue
             if BOARDS[bid].get('candidate'):
                 # a placement candidate is not the checkpoint board: its counts must be marked stale, not reused
                 self.assertTrue(BOARDS[bid]['status'].get('open_edges_stale'))

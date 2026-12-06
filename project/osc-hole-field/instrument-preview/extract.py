@@ -578,6 +578,13 @@ def extract(base_commit: str | None):
             label = override.get('label', label)
             status['open_edges'] = None
             status['open_edges_stale'] = True
+        rec = override.get('routing_record')
+        if rec:
+            # a configuration may state the routing record that applies to the drawn file (its own study record)
+            status.update({'open_edges': rec.get('open_edges'), 'open_edges_source': rec['source'], 'trail': rec.get('trail', []),
+                           'trail_note': rec.get('trail_note', ''), 'open_edges_stale': rec.get('open_edges') is None})
+            for k in ('rail_open_edges', 'agnd_open_edges', 'signal_open_edges'):
+                status.pop(k, None)
         totals['footprints'] += len(b.footprints)
         totals['segments'] += b.counts['segment']
         totals['vias'] += b.counts['via']
@@ -624,6 +631,7 @@ def extract(base_commit: str | None):
                    if configuration.get('board_files', {}).get('osc-core', {}).get('copper') is False else 'Routing incomplete on K, JL and JR. ')
                    + ('Flat links are drawn from the link study record and PD20 as simplified outlines and part boxes at an assumed depth. '
                       if links or pd20 else '')
+                   + (configuration['status_note'] + ' ' if configuration.get('status_note') else '')
                    + 'Component heights are illustrative display values. Not a native KiCad render: this viewer draws boards parsed from the '
                    '.kicad_pcb text; native KiCad renders of the K candidate are in the study pictures. Nothing here is fit, clearance, electrical or '
                    'manufacturing evidence.'),
