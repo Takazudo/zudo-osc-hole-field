@@ -20,7 +20,7 @@ from scripts.pcbgen.geometry import outline_segments,staging_position
 from scripts.pcbgen.footprint_attributes import source_attribute_bits
 from scripts.pcbgen.pose import source_pose
 from scripts.pcbgen.octave_labels import place_default_reference
-from scripts.pcbgen.pose_file import load_pose_file,check_pose_refs,check_pose_side
+from scripts.pcbgen.pose_file import load_pose_file,check_pose_refs,check_pose_side,check_pose_orientation
 
 LIB='zudo-osc-hole-field'
 # Multi-unit packages here carry per-unit Role/LogicalCellKey/Island values;
@@ -87,7 +87,8 @@ def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,poses:Path|No
             raise ValueError(f'cannot take over unowned footprint {ref}')
     # DS-346: optional generated poses for footprints already on the board; none when the file is absent.
     pose_rows=load_pose_file(poses,board_id,required=poses is not None)
-    check_pose_refs(pose_rows,refs,set(by_ref),set(old_managed))
+    # An explicit --poses file is strict; the default file skips footprints not yet on this board.
+    pose_rows=check_pose_refs(pose_rows,refs,set(by_ref),set(old_managed),strict=poses is not None)
     nets={}
     for name in sorted(set(pin_nets.values())):
         current=board.FindNet(name)
@@ -171,6 +172,7 @@ def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,poses:Path|No
         moved=pose_rows.get(c.ref)
         if moved is not None:
             check_pose_side(c.ref,moved,pose.side)
+            check_pose_orientation(c.ref,moved,pose.orientation)
             fp.SetPosition(vec(*to_kicad(moved['x_mm'],moved['y_mm'])))
         side=moved['side'] if moved is not None else pose.side
         if side:

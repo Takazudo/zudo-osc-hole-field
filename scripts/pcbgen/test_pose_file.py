@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.pcbgen.pose_file import check_pose_refs, check_pose_side, default_path, load_pose_file
+from scripts.pcbgen.pose_file import (check_pose_orientation, check_pose_refs, check_pose_side, default_path,
+                                      load_pose_file)
 
 
 def write(d, body):
@@ -60,6 +61,28 @@ class PoseFile(unittest.TestCase):
         check_pose_side('R1', {'side': 'B.Cu'}, 'B.Cu')
         with self.assertRaises(ValueError):
             check_pose_side('R1', {'side': 'B.Cu'}, 'F.Cu')
+
+
+class ReviewFindings(unittest.TestCase):
+    """Code review of step 5a: findings 3 and 4."""
+
+    def test_default_file_skips_refs_not_yet_on_the_board(self):
+        rows = {'R1': GOOD['poses']['R1'], 'R2': GOOD['poses']['R1']}
+        kept = check_pose_refs(rows, {'R1', 'R2'}, set(), {'R1'}, strict=False)
+        self.assertEqual(set(kept), {'R1'})
+        with self.assertRaises(ValueError):
+            check_pose_refs(rows, {'R1', 'R2'}, set(), {'R1'}, strict=True)
+        for comps, fixed in (({'R1'}, set()), ({'R1', 'R2'}, {'R2'})):
+            with self.assertRaises(ValueError):
+                check_pose_refs(rows, comps, fixed, {'R1', 'R2'}, strict=False)
+
+    def test_pose_orientation_must_agree_with_a_set_source_orientation(self):
+        check_pose_orientation('R1', {'kicad_orientation_deg': 90.0}, None)
+        check_pose_orientation('R1', {'kicad_orientation_deg': None}, 180.0)
+        check_pose_orientation('R1', {'kicad_orientation_deg': 450.0}, 90.0)
+        check_pose_orientation('R1', {'kicad_orientation_deg': -90.0}, 270.0)
+        with self.assertRaises(ValueError):
+            check_pose_orientation('R1', {'kicad_orientation_deg': 90.0}, 0.0)
 
 
 if __name__ == '__main__':

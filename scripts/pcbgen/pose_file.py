@@ -53,17 +53,30 @@ def load_pose_file(path: Path | None, board_id: str, *, required: bool = False) 
     return out
 
 
-def check_pose_refs(poses: dict, component_refs: set, fixed_refs: set, existing_refs: set):
-    """A pose names a netlisted, free footprint that is already on the board."""
+def check_pose_refs(poses: dict, component_refs: set, fixed_refs: set, existing_refs: set, *, strict: bool = True) -> dict:
+    """The poses that apply. A pose must name a netlisted, free footprint. With strict (an explicit --poses file) it
+    must also already be on the board; otherwise (the default file) a footprint not yet on the board, as on a fresh
+    board or a new --output, is skipped and takes its source origin."""
     for ref in sorted(poses):
         if ref not in component_refs:
             raise ValueError(f'pose file {ref}: not in the board netlist')
         if ref in fixed_refs:
             raise ValueError(f'pose file {ref}: fixed hardware keeps its lockfile pose')
-        if ref not in existing_refs:
+        if strict and ref not in existing_refs:
             raise ValueError(f'pose file {ref}: not yet on the board; a new footprint takes its source origin')
+    return {ref: pose for ref, pose in poses.items() if ref in existing_refs}
 
 
 def check_pose_side(ref: str, pose: dict, source_side: str | None):
     if source_side and pose['side'] != source_side:
         raise ValueError(f"pose file {ref}: side {pose['side']} differs from source BoardSide {source_side}")
+
+
+def check_pose_orientation(ref: str, pose: dict, source_orientation: float | None):
+    """A pose angle may only restate a set source KiCadOrientationDeg (modulo 360)."""
+    angle = pose.get('kicad_orientation_deg')
+    if angle is None or source_orientation is None:
+        return
+    delta = (angle - source_orientation) % 360
+    if not (math.isclose(delta, 0.0, abs_tol=1e-9) or math.isclose(delta, 360.0, abs_tol=1e-9)):
+        raise ValueError(f'pose file {ref}: angle {angle} differs from source KiCadOrientationDeg {source_orientation}')
