@@ -176,3 +176,67 @@ applied by a generator (DS-338).
 | Rev | Date | Change |
 | --- | --- | --- |
 | Addendum 2 | 2026-12-07 | DS-344: owner chose the S3 move; source path, order, tie review, gates J1 and K1 to K3 |
+
+## Addendum 3 (DS-345, 2026-12-07): K slot geometry, conflicts, L08 and step 5 slot gates
+
+This fills step 3 of Addendum 2. Cloud only. Every board is an unvalidated draft; nothing is adopted; #318 stays
+HOLD. `design/grid/placements.lock.json` stays byte-equal (297300b0…8dbe8). KiCad 10.0.6 through
+`scripts/kicad/run.sh` only. `pnpm circuit:check` before and after. No force push, no amend. Pushes by the
+manager.
+
+### S1: slot form (wt-b, on `local/k-link-slots-prep-20261206`)
+
+1. Follow-up commit to the slot field: add a corner-fillet form (rectangle with four fillets of radius r, slot
+   inside the recorded rectangle) beside the full-round form. Notch far-wall corners use the same r.
+2. `straight-over-cable` check becomes: recorded length at least cable width + 1.0 mm, and end flat
+   (width − 2 r) at least cable thickness + 0.2 mm (ASSUMED). Cable width and thickness from the FH12 owner
+   bundle; if thickness is not there, use 0.3 mm and mark it ASSUMED.
+3. Existing definitions load equal and regenerate byte-identical, as in B4.
+4. STOP if any tracked generated output changes.
+
+### S2: rerun B3, B5 and B6 with r 0.5 mm and the recorded rectangles
+
+Report: slots meeting a courtyard or a pad, webs, definition findings, `copper_edge_clearance` errors at the
+0.5 mm board rule with the parts named, K area lost, keep-out area lost.
+
+- Expected from B1 and B3: 0 courtyard conflicts, webs of 2.0 mm or more. A difference is listed, not waived.
+- A conflict with a fixed item (connector, hole, outline, another slot) returns for a ruling.
+- A conflict with a movable part is listed for the step 5 placer.
+
+### S3: review and merge of the slot field
+
+One focused code review of `1fedea04` plus the follow-up commit. Fix or explain the failing
+`test_foil_collar_geometry` before step 5. Merge by the manager after the review.
+
+### S4: L08 (after the owner's answer on the LED nets)
+
+- If L08 is not needed, no slot is added and this step closes.
+- Otherwise search JR rear-face sites for J702001 and K sites for its connector and slot together. Fixed on K:
+  the 62 slots (2.0 mm web), all K link connectors, holes, outline, keep-outs. Movable K parts in the way are
+  listed for the placer. Report the pair with the fewest moved parts, its JR lands and courtyard check, and the
+  distance to the LED pads it serves.
+- The pair returns for a one-line ruling before step 5.
+
+### Step 5 slot gates
+
+| Gate | Condition |
+| --- | --- |
+| G1 definition | `osc-core.json` carries the DS-256 outline, the hole set, 61 slots, the notch and L08 if ruled; `load_definition` returns 0 findings; `COLLAR-K-SUP-1` removed |
+| G2 exceptions | every keep-out cut is a listed exception; lost keep-out area reported |
+| G3 placement | each slot is a placer keep-out grown by 0.5 mm; no part or pad inside it |
+| G4 DRC | regenerated K: 0 `copper_edge_clearance` errors at 0.5 mm, 0 errors in all; silk-to-edge warnings counted |
+| G5 regeneration | second run reproducible under the DS-287 terms; the other definitions regenerate byte-identical |
+| G6 area | K area lost and free area per face reported beside `k_capacity_s3` |
+
+These add to gates K1 to K3 of Addendum 2. `k_capacity_s3`'s fit is a courtyard fit only; guards and fan-out
+reserves are measured under K1 and K2.
+
+### NOT RUN by design
+
+- Router tool diameter and slot tolerance from the fabricator: owner question, no contact.
+- Cable bend and insertion check through a filleted slot on hardware.
+- K routing; P-side and JL-side connector sites.
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 3 | 2026-12-07 | DS-345: recorded rectangles with r 0.5 mm fillets; conflicts by re-seating; L08 after the owner's answer; slot field merge terms; gates G1 to G6 |
