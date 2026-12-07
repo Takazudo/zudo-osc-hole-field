@@ -53,6 +53,27 @@ def components(netlist):
     return result
 
 
+def panel_tie_nets(partition):
+    """Harness nets whose crossing kind is a DS-346 panel tie (io_partition60.PANEL_TIE_KINDS)."""
+    from scripts.checks.io_partition60 import PANEL_TIE_KINDS
+    return {s['net'] for h in partition.get('harnesses', []) for s in h['signals'] if s.get('kind') in PANEL_TIE_KINDS}
+
+
+def interface_net_error(net, sensitive, ties):
+    """Why `net` may not cross a board interface, or None. Matches io_partition60.crossing_kind: a raw `_TIP` net is
+    refused unless the partition admitted it as a panel tie; storage and summing nets always are."""
+    if net in sensitive:
+        return f'Sensitive net on interface: {net}'
+    if not net:
+        return None
+    upper = net.upper()
+    if any(x in upper for x in ('RAW_TIP', 'SLEW_STORAGE', 'HOLD_CAP', 'SUMMING')):
+        return f'raw/storage/summing net on interface: {net}'
+    if upper.endswith('_TIP') and net not in ties:
+        return f'raw/storage/summing net on interface: {net}'
+    return None
+
+
 def assert_partition(partition, assignment):
     connectors = {c['id']: c for c in partition['connectors']}
     if len(connectors) != len(partition['connectors']): raise ValueError('duplicate connector id')
@@ -84,11 +105,10 @@ def assert_partition(partition, assignment):
     if Counter(used_terminals)!=Counter(terminals.keys()):raise ValueError('every load terminal must appear in exactly one wire')
     audit=json.loads((ROOT/'design/reports/master-audit.json').read_text())
     sensitive={x['net'] for x in audit['sensitive_nets']}
-    def check_interface_net(label,net):
-        if net in sensitive:raise ValueError(f'{label}: Sensitive net on interface: {net}')
-        # Match the captured raw-TIP naming rule in io_partition60.crossing_kind().
-        if net and (net.upper().endswith('_TIP') or any(x in net.upper() for x in ('RAW_TIP','SLEW_STORAGE','HOLD_CAP','SUMMING'))):
-            raise ValueError(f'{label}: raw/storage/summing net on interface: {net}')
+    ties=panel_tie_nets(partition)
+    def check_interface_net(label,net,ties=ties):
+        error=interface_net_error(net,sensitive,ties)
+        if error:raise ValueError(f'{label}: {error}')
     for c in connectors.values():
         for net in c['pin_map'].values():check_interface_net(c['id'],net)
     # The independent source contract defines these as regulated main-power
@@ -100,7 +120,7 @@ def assert_partition(partition, assignment):
     allowed_load_nets=set(net_order)
     for terminal in terminals.values():
         net=terminal['net']
-        check_interface_net(terminal['reference'],net)
+        check_interface_net(terminal['reference'],net,ties=frozenset())
         if net not in allowed_load_nets:
             raise ValueError(f'{terminal["reference"]}: net outside source load-distribution rails: {net}')
     islands=audit['islands']
