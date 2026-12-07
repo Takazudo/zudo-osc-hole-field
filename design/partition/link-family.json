@@ -394,8 +394,9 @@
    "path": "design/partition/partition.json",
    "pointer": "/power/GH_normal_return_bounds",
    "analysis": "partition35.py: GH return derating (worst single GH return contact per jack branch against 0.5 A)",
-   "flat_link_record": "NOT RUN for flat links",
-   "decision": "DS-359: superseded; partition.json stays byte-equal (FA8); step 4c gives the flat-link counterpart",
+   "flat_link_record": "design/stack/link-electrical/fa-contact-bounds.json",
+   "flat_link_check": "scripts/stack/link_electrical/test_fa_contact_bounds.py (step 4c: branch return on FA ground counts, all links open, all posts open, O-K links and EL-P joints; none over its limit)",
+   "decision": "DS-359, DS-360: superseded; partition.json stays byte-equal (FA8); step 4c gives the flat-link counterpart",
    "readers": [
     {
      "path": "scripts/checks/partition35.py",
