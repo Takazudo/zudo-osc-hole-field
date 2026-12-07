@@ -398,3 +398,76 @@ All other terms of Addenda 2 to 4 stand. Cloud only. Every board is an unvalidat
 | Rev | Date | Change |
 | --- | --- | --- |
 | Addendum 5 | 2026-12-07 | DS-348: way B recorded; standard note and bench item; reclass of 14 nets; L08 by allocator runs A7 and A8; 5b released |
+
+## Addendum 6 (DS-349, 2026-12-07): FH12 adoption step FA before 5b to 5e
+
+Steps 5b to 5e of Addenda 4 and 5 wait for FA. Cloud only. Every board is an unvalidated draft; "adoption" here
+means the tracked draft sources, not validation; #318 stays HOLD. `design/grid/placements.lock.json` stays
+byte-equal (297300b0…8dbe8). KiCad 10.0.6 through `scripts/kicad/run.sh` only. Start with
+`bash scripts/checks/regen-all.sh`. `pnpm circuit:check` before and after. No force push, no amend. FA runs on a
+new branch in wt-b; the manager merges only after the owner's yes and one focused review.
+
+### Runs now
+
+- 5a: continues unchanged.
+- 5c run A7: dry run of the allocation with L01 to L07 under T1 to T4, outputs to scratch, nothing committed.
+  Report as in Addendum 5. If it needs K part seats, STOP and say so.
+- FA stage 0.
+
+### FA stage 0: source map (desk, no source edit)
+
+For every difference between the tracked instrument and the durable FH12 candidates (K run 2h
+`c12c1616…` and its eight-layer copy `2d6ddeaa…`; JR and JL `v8r2`; P `40c306e1…`; O1, O3, O5; EL):
+
+| Field | Content |
+| --- | --- |
+| Item | GH headers, service apertures, FH12 connectors and lands, mounting pads on AGND, joint parts, K cut-out and holes, placements, rules |
+| Owner | the tracked file and generator that would produce it |
+| Variant source today | the script of the variant chain that makes it (`run_variant.sh`, `rules_s3.py`, `run_sub_s3.sh`, `run_mount.sh`, replacement studies) |
+| Placement route | 1 promoted scripts that reproduce the candidate, or 2 tracked import of poses pinned by hash |
+| Outputs | generated files that change, inside and outside `regen-all.sh` |
+| Hand-kept | test expectations and records that change |
+
+Also state whether the SUB toggle can be left out of FA, and list every consumer that hashes a board.
+
+STOP items are listed as in step 4. The map returns for a ruling before stage 1.
+
+### FA stage 1: sources and generators
+
+- The link family becomes a declared source value; GH harness generation for the affected joints and the K
+  service apertures leave through their sources.
+- Placement route 1 or 2 per board, as ruled after stage 0. Under route 2 the import script, the candidate's
+  path and its SHA-256 are tracked, and the README states "retained placement".
+- No routed copper is imported.
+
+### FA stage 2: regenerate and compare
+
+| Gate | Condition |
+| --- | --- |
+| FA1 identity | each regenerated board equals its durable candidate in footprint set, poses, pad nets and outline, item for item; differences listed with cause |
+| FA2 K | 0 GH headers and 0 service apertures on K; DS-256 cut-out and hole set present; `COLLAR-K-SUP-1` gone |
+| FA3 links | link re-check 62 of 62; 248 mounting pins on AGND |
+| FA4 checks | native DRC per-type counts equal to the candidate's as multisets; parity 0 on every board; ERC 0 errors |
+| FA5 regeneration | second run reproducible under the DS-287 terms; lock byte-equal |
+| FA6 records | test expectations updated with old value, new value and reason; stale consumers marked, not refreshed |
+
+STOP on any FA1 difference without a cause, or a parity item.
+
+### FA stage 3: review, owner answer, merge
+
+One focused review. The merge into wt-a needs the owner's yes on the FA card.
+
+### After FA
+
+5b (slots, where the cut-out and holes are then already in the sources), 5c, 5d and 5e as written, on the FA
+branch or after its merge.
+
+### NOT RUN by design
+
+- Routing of any board; the order package (#318); fabrication files.
+- The wire-harness design after FA: it remains in Git history only.
+- Bench items of the FH12 bundle and the joint coupon.
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 6 | 2026-12-07 | DS-349: FH12 adoption step FA before 5b to 5e; stage 0 map; gates FA1 to FA6; A7 dry run |
