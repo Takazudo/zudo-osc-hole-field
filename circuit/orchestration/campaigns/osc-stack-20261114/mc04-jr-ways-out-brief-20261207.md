@@ -699,3 +699,56 @@ study. Every board is an unvalidated draft; nothing is adopted; #318 stays HOLD.
 | Rev | Date | Change |
 | --- | --- | --- |
 | Addendum 10 | 2026-12-07 | DS-357: rerun accepted; both clip pairs on L07; DS-78 preference extended; TN exception and release gate; high-impedance source limit recorded |
+
+## FA brief amendment (DS-359, 2026-12-07): the link family switches at board projection
+
+This amends Addendum 7 (FA stage 1b). All other terms stand. Every board is an unvalidated draft; nothing is
+adopted; #318 stays HOLD.
+
+### Replaced wording
+
+Addendum 7, stage 1b, first bullet is replaced by:
+
+- The link family is declared in `design/partition/link-family.json` (`family`: `fh12_flat_link`, decision
+  DS-353). `project_boards.interface_family` and the board-definition writer of `partition35.py` read it and
+  build links with `scripts/partition/flat_links.build()`. GH headers, GH reserves, the 196 K service
+  apertures and their collars are not emitted for the affected joints.
+- `partition.json` is not changed by FA. Its `harnesses` list is the crossing-net demand. No key is renamed.
+- `connector_packing35.py` and the wire-harness analyses of `partition35.py` are not rewritten.
+
+### Step 4b: register and status
+
+1. `link-family.json` also holds `superseded_outputs`: one row per wire-harness output with `path`,
+   `analysis`, `flat_link_record` (a tracked path) or `"NOT RUN for flat links"`, and `decision`.
+   The list is built from the stage 0 consumer map and checked against a search for readers of the harness
+   reports; a reader not in the list is a STOP.
+2. Generators of `instrument-readiness.json`, the schematic status and the generated connector and board
+   pages read the register. A registered result prints as:
+   "SUPERSEDED (wire-harness family, DS-353): not a check of the current design", followed by the flat-link
+   record or "NOT RUN for flat links".
+3. Test: no status record reports a pass, a count or a margin taken from a registered output.
+4. The registered report files keep their bytes. Their pinned hashes are not refreshed.
+
+### Step 4c: flat-link counterpart of the gating check
+
+- Rerun the link-electrical ground-current and contact-rating checks on FA's link record and cite the outputs
+  in the register rows for return derating.
+- STOP if they do not answer the question for every joint, or a result exceeds its limit.
+
+### Gates added to stage 2
+
+| Gate | Condition |
+| --- | --- |
+| FA8 demand | `partition.json` byte-equal to its pre-FA state |
+| FA9 register | every wire-harness output is registered; no unregistered reader; test of item 3 passes |
+| FA10 readiness | no pass rests on a registered output; each such item shows superseded with its counterpart or NOT RUN |
+| FA11 return current | step 4c results within limits and cited |
+
+### NOT RUN by design
+
+- Flat-link replacements for the loom, mechanical and drawing analyses.
+- Renaming `harnesses` or retiring the wire-harness generators (later cleanup under its own ruling).
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Amendment | 2026-12-07 | DS-359: switch at board projection; register of superseded outputs; status generators read it; gates FA8 to FA11 |
