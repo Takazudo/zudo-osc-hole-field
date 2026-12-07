@@ -589,3 +589,56 @@ STOP: baseline ratios that no longer reproduce; counts that differ from A7 witho
 | Rev | Date | Change |
 | --- | --- | --- |
 | Addendum 8 | 2026-12-07 | DS-351: tie class pair terms; L08 dropped provisionally; OPA4197 pairs within way B; `panel_tie_kind` fix in 5c |
+
+## Addendum 9 (DS-352, 2026-12-07): jack input fix, clip nets and gate check 4
+
+All other terms of Addenda 4 to 8 stand. 5c still waits for FA and now also for the owner's answer on the input
+fix. Every board is an unvalidated draft; nothing is adopted; #318 stays HOLD.
+
+### Desk step now (no source edit)
+
+For each of the 22 S3 jack inputs, from the schematic specification and the jack owner bundle:
+
+| Field | Content |
+| --- | --- |
+| Cell variant | `summing_node_input` or `high_impedance_input`; what the input feeds and at what gain |
+| TN today | the net on pad TN, or unconnected |
+| TN evidence | what the bundle and any retained drawing say about the tip-normal contact; UNSOURCED if nothing |
+| Standard | whether `no_inter_module_normals` or any other rule bears on a ground normal |
+| Other jacks | how many other jack inputs in the instrument have the same open TN (count only) |
+
+STOP if a TN pad already carries a signal net on any of the 22.
+
+### Gate check 4 rerun on scratch (wt-c study)
+
+- Victim cases for TIE_INPUT: unpatched with TN to AGND (source taken as the contact resistance, ASSUMED
+  0.05 Ω unless the bundle gives a figure); patched at 1 kΩ (gate); patched at 10 kΩ and 25 kΩ (reported).
+- TIE_INPUT as aggressor is unchanged.
+- Apply the L06 clip pair move to L07 and term T5.
+- Report per link the worst ratio per case, and the 0.1 µs CLIP sensitivity.
+- Gate: every pair at or under 1.0 for the unpatched and 1 kΩ cases at the nominal CLIP edge.
+
+### 5c changes, on the owner's yes to the fix
+
+1. Jack input cell: TN to AGND for the 22 S3 inputs, through the cell definition and its owner, with the
+   decision cited. Whether it applies to all jack inputs is a separate question and is not done here.
+2. Jack owner bundle: the TN mapping stays UNSOURCED; add a bench item "TN is a normally-closed tip contact;
+   continuity with no plug, open with a plug".
+3. `inputs.json`: TIE_INPUT victim cases as above, status ASSUMED. Add T5 to `tie_classes.terms` and to
+   `allocation_errors`.
+4. Standard: add the bench item "LM393 output edge on a clip LED net" to `clip_detector`.
+5. JR routing note: each TN pad needs an AGND connection; count them in gate J1's class 1 report.
+
+### On the owner's choice of the alternative
+
+5c stops. A desk step lists the parts that stay on JR per input, including the added buffer on mixer inputs,
+and stage 3 is rerun on the reduced set against gate C before anything else.
+
+### NOT RUN by design
+
+- Bench check of the TN contact, of LED and clip edges, and of crosstalk on a flat link.
+- Extension of the TN change to jacks outside S3.
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 9 | 2026-12-07 | DS-352: 100 kΩ term stands; TN to AGND proposed for the owner; clip pair to L07 and term T5; CLIP edge assumed with a bench item |
