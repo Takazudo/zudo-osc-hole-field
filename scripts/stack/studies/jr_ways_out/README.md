@@ -198,7 +198,26 @@ The board after class 9 survived: `.circuit-cache/jr-ways-out/l10/route/stage2/b
 
 Each relaunch recreates its folders.
 
-## Stage 3 is running: the S3-removed board starts with 0 DRC errors and 0 scratch-netlist parity items
+## Stage 3 stopped at class 1: one tie land, J701901 position 24, has no escape (319 of 320 lands)
+
+The base rule "classes 1 or 2 incomplete" is a STOP, so the run ends at class 1 and waits for a ruling. Records: `s3m/rec-1-escapes.json`, `s3m/drc-1-summary.json`, `s3m/parity-1.json`, `s3m/s3m-run-1.log`.
+
+| Item | Result |
+| --- | --- |
+| Lands escaped | 319 of 320: signal 143 of 144, AGND 176 of 176; stub-end vias 143 |
+| The failed land | J701901.24: the M4B magnitude LED anode tie (`/M4B/C320656_LED_A`), an unused AGND position on C4 |
+| Why it failed | inward: the escapes of its neighbours block it; outward: pad D7113.2 (an A01 part, not moved by the re-placement) blocks the track at 1.15 mm |
+| J702001 | all 40 lands escaped |
+| DRC after class 1 | 0 errors; scratch-netlist parity 0 (native 279, all planned) |
+| Wall time | 2,837 s; class 1 took 47 min against about 12 min on C4 |
+
+### Three ways on, for a ruling
+
+- **Move that tie:** re-allocate the one LED pair to positions whose outward escape is free, with the same desk rule plus that check. This changes stage 1d's allocation.
+- **Accept 319 of 320:** continue with the one tie left for class 7. This changes the class 1 completeness rule for this run.
+- **Stop stage 3 here:** gate C is not measured.
+
+## Stage 3 preparation: the S3-removed board starts with 0 DRC errors and 0 scratch-netlist parity items
 
 `s3m_prep.sh` made the start board; `s3m_run.sh` runs detached on the heavy slot, resumable per class after the restart. Records are in `s3m/prep/`.
 
@@ -238,11 +257,11 @@ They were applied after stage 2 was closed.
 | Item | Reason |
 | --- | --- |
 | Stage 2 swap pass and final stage 3 | killed by the 08:58 UTC container restart; not re-run (manager decision) |
-| Stage 3 classes, swap pass and sort | running detached and resumable per class (`.circuit-cache/s3m.log`) |
-| S2 after S3 | only if S3 ends at or under 100 open edges (ASSUMED) and the budget allows |
+| Stage 3 classes 2 to 9, swap pass, sort, gate C and `s3m_report.py` | STOP at class 1 (one tie land without an escape); waits for a ruling. The run resumes from class 1's marker-free state |
+| S2 after S3 | not eligible to judge: S3 has no open-edge count |
 | Signal level, crosstalk, noise and cable effects of ties; LED current return paths on K | NOT RUN by design (Addendum 1) |
 | K placement of the 357 moved parts and K's routing load | NOT RUN by design (Addendum 1) |
-| Stage 4, the comparison table | follows stages 2 and 3 |
+| Stage 4, the comparison table | needs a stage 3 count |
 | Routing on K, K placement, K outline or slot edits, JL, P, a new board | NOT RUN by design (DS-342) |
 | Partition input, definitions, generated boards and pages | NOT RUN by design |
 | Electrical effect of moved nets and panel ties on flat links; 10-layer impedance or thermal figures | NOT RUN by design |

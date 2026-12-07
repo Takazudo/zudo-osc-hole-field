@@ -1,0 +1,7099 @@
+{
+ "rule": "Rule, per land of the seven FH12-40S on B.Cu (row of 0.3 x 1.3 mm lands at 0.5 mm pitch):\n- a signal land (it carries a link net) escapes as in pilot 1: a straight B.Cu track of 0.25 mm outward, away from\n  the connector body, ending 0.5 mm beyond the land end; inward to a via, or one bend away from an AGND neighbour, when\n  outward is blocked. Changed term: after every land of every connector has escaped, each signal stub without a via\n  gets its own Default-class via (0.6/0.3 mm) beyond its free end in its own lane (see the stub-end pass below), so\n  vias of adjacent lanes stagger along the escape axis;\n- an AGND land (ground or unused position) gets a straight 0.25 mm B.Cu track from the land centre inward, under the\n  body, to the nearest legal Ground-class via (0.7/0.3 mm) on that line: the shortest via to the In1 plane. When the\n  preceding land in the row is AGND with its via at the first site, this one starts the search 1.1 mm further in, so\n  neighbouring vias do not collide. An AGND land with no escape of its own is joined by track to the nearest AGND escape\n  via (within 3.0 mm) or to an adjacent escaped AGND land (see the AGND join below);\nClearances are checked exactly with shapely at the net-class clearance (Default 0.20 mm; Rails and Ground 0.25 mm; the\nlarger of the two nets), 0.20 mm from a track to an FH12 land (rule 2), holes 0.25 mm, outline 0.5 mm, and every rule area that forbids tracks (B.Cu) or vias.\nNo via sits in a land. Unvalidated draft tooling.",
+ "lands": [
+  {
+   "ref": "J701301",
+   "land": 1,
+   "net": "X9BB483C1B35D5D9C1D65",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    98.95
+   ],
+   "via": [
+    399.35,
+    98.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 3,
+   "net": "XC89A7749C254CCD82B34",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    97.95
+   ],
+   "via": [
+    399.35,
+    97.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 5,
+   "net": "X3D7CF082942698C676AF",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    96.95
+   ],
+   "via": [
+    399.35,
+    96.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 7,
+   "net": "XE2B9B937D5CAF54AD63F",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    95.95
+   ],
+   "via": [
+    399.35,
+    95.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 9,
+   "net": "X05736A904C0279F1CE63",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    94.95
+   ],
+   "via": [
+    399.35,
+    94.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 11,
+   "net": "XBA90FAD9780242414663",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    93.95
+   ],
+   "via": [
+    399.35,
+    93.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 13,
+   "net": "XCD7957368B0652402848",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    92.95
+   ],
+   "via": [
+    399.35,
+    92.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 15,
+   "net": "XF19CF8B5CE37D561D88A",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    91.95
+   ],
+   "via": [
+    399.35,
+    91.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 17,
+   "net": "X6C227D1A4FFD615CE3B4",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    90.95
+   ],
+   "via": [
+    399.35,
+    90.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 19,
+   "net": "XED9D669DEDB8C275FBBC",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    89.95
+   ],
+   "via": [
+    399.35,
+    89.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 21,
+   "net": "X90CB51F278945C8C5062",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    88.95
+   ],
+   "via": [
+    399.35,
+    88.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 23,
+   "net": "XB94B6FA28DE6E550608C",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    87.95
+   ],
+   "via": [
+    399.35,
+    87.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 25,
+   "net": "X8C35A836AF988046FF6E",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    86.95
+   ],
+   "via": [
+    399.35,
+    86.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 27,
+   "net": "X965884E569C2BD8409A5",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    85.95
+   ],
+   "via": [
+    399.35,
+    85.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 29,
+   "net": "XC6A7664726BAFEE0BCFA",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    84.95
+   ],
+   "via": [
+    399.35,
+    84.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 31,
+   "net": "X7233565AE71A94755195",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    83.95
+   ],
+   "via": [
+    399.35,
+    83.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 33,
+   "net": "X265FED80190F5E11B071",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    82.95
+   ],
+   "via": [
+    399.35,
+    82.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 35,
+   "net": "XC504154F084880E31BD0",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    81.95
+   ],
+   "via": [
+    399.35,
+    81.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 37,
+   "net": "X45AEDA7EA8DE3AE9B3ED",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    80.95
+   ],
+   "via": [
+    399.35,
+    80.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 39,
+   "net": "XC2784A0CCE9E3E86FB35",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    399.35,
+    79.95
+   ],
+   "via": [
+    399.35,
+    79.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701301",
+   "land": 2,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    98.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 4,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    97.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 6,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    96.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 8,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    95.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 10,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    94.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 12,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    93.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 14,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    92.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 16,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    91.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 18,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    90.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 20,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    89.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 22,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    88.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 24,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    87.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 26,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    86.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 28,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    85.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 30,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    84.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 32,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    83.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 34,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    82.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 36,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    81.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 38,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    80.45
+   ]
+  },
+  {
+   "ref": "J701301",
+   "land": 40,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    396.95,
+    79.45
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 1,
+   "net": "X1C4D2385F806310840A0",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    74.65
+   ],
+   "via": [
+    289.25,
+    74.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 3,
+   "net": "X5BDE0CC9A020C6F2E113",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    75.65
+   ],
+   "via": [
+    289.25,
+    75.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 5,
+   "net": "XD2D99513A5A51F131C78",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    76.65
+   ],
+   "via": [
+    289.25,
+    76.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 7,
+   "net": "X4B8C26BB8E9C320C2F28",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    77.65
+   ],
+   "via": [
+    289.25,
+    77.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 9,
+   "net": "X34E6E1A14D764B3D5363",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    78.65
+   ],
+   "via": [
+    289.25,
+    78.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 11,
+   "net": "X5742FC5A6BE2F0A1E4D2",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    79.65
+   ],
+   "via": [
+    289.25,
+    79.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 13,
+   "net": "XD724017984C2562351FC",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    80.65
+   ],
+   "via": [
+    289.25,
+    80.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 15,
+   "net": "X1995E4938E1D61389DBB",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    81.65
+   ],
+   "via": [
+    289.25,
+    81.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 17,
+   "net": "XFC73C6974CEF7BE10A19",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    82.65
+   ],
+   "via": [
+    289.25,
+    82.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 19,
+   "net": "X9A11CAC236698B8432E0",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    83.65
+   ],
+   "via": [
+    289.25,
+    83.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 21,
+   "net": "X19EA6A994AC253A3351F",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    84.65
+   ],
+   "via": [
+    289.25,
+    84.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 23,
+   "net": "X1DCE0EF1999CB70B9A05",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    85.65
+   ],
+   "via": [
+    289.25,
+    85.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 25,
+   "net": "X5CF8BF33365FA1F3709C",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    86.65
+   ],
+   "via": [
+    289.25,
+    86.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 27,
+   "net": "XD82409CFD5FB5AACBAB2",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    87.65
+   ],
+   "via": [
+    289.25,
+    87.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 29,
+   "net": "X4B9915C1321E67959B43",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    88.65
+   ],
+   "via": [
+    289.25,
+    88.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 31,
+   "net": "X47A1F716E3FE17CD7494",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    89.65
+   ],
+   "via": [
+    289.25,
+    89.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 33,
+   "net": "XA504C9B1F853C30BEAC2",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    90.65
+   ],
+   "via": [
+    289.25,
+    90.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 35,
+   "net": "X1E1299B7B09613B0B0D3",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    91.65
+   ],
+   "via": [
+    289.25,
+    91.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 37,
+   "net": "X73B2519EBEC246C65607",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    92.65
+   ],
+   "via": [
+    289.25,
+    92.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 39,
+   "net": "XB84D06156CC830BD8E3A",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    93.65
+   ],
+   "via": [
+    289.25,
+    93.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701401",
+   "land": 2,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    75.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 4,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    76.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 6,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    77.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 8,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    78.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 10,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.65,
+   "straight_beyond_land_mm": 1.0,
+   "via": [
+    292.05,
+    79.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 12,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    80.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 14,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    81.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 16,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    82.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 18,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    83.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 20,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    84.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 22,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    85.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 24,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    86.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 26,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    87.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 28,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    88.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 30,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    89.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 32,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    90.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 34,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    91.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 36,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    92.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 38,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.65,
+   "straight_beyond_land_mm": 1.0,
+   "via": [
+    292.05,
+    93.15
+   ]
+  },
+  {
+   "ref": "J701401",
+   "land": 40,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    94.15
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 1,
+   "net": "XAFB594C53DCECA3A3AD4",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    139.75
+   ],
+   "via": [
+    366.25,
+    139.75
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 3,
+   "net": "X498DE6D8563260D00A21",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    138.75
+   ],
+   "via": [
+    366.3,
+    138.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": -0.2,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 9,
+   "net": "XCF2401730EC3C97312FA",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    135.75
+   ],
+   "via": [
+    366.3,
+    135.55
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": 0.2,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 13,
+   "net": "XDBF357245A220030C0E4",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    133.75
+   ],
+   "via": [
+    366.25,
+    133.75
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 15,
+   "net": "XE8D12079973B82EE984E",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    132.75
+   ],
+   "via": [
+    366.25,
+    132.75
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 17,
+   "net": "X3F46AC77F9918D83949D",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    131.75
+   ],
+   "via": [
+    366.25,
+    131.75
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 19,
+   "net": "XA2634CA2C850584C6E04",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    130.75
+   ],
+   "via": [
+    366.25,
+    130.75
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 21,
+   "net": "X862B85B7365A480D1EC4",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    129.75
+   ],
+   "via": [
+    366.25,
+    129.75
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 23,
+   "net": "X95E38523BB35DF833AE9",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    128.75
+   ],
+   "via": [
+    366.25,
+    128.75
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 25,
+   "net": "X9D53207805B8DB8B6983",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    127.75
+   ],
+   "via": [
+    366.25,
+    127.75
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 27,
+   "net": "X88D1A44E36A22B77BEFF",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    126.75
+   ],
+   "via": [
+    366.25,
+    126.75
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 29,
+   "net": "X12779E488E24F1864CD0",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    125.75
+   ],
+   "via": [
+    366.25,
+    125.75
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 31,
+   "net": "X43FA9082F43CAA3CD5CC",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    124.75
+   ],
+   "via": [
+    366.25,
+    124.75
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 33,
+   "net": "X5979BA38AAA684147397",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    123.75
+   ],
+   "via": [
+    366.3,
+    123.9
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": -0.15,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 34,
+   "net": "X9E2AA2C7F2AF81B87D78",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    123.25
+   ],
+   "via": [
+    366.3,
+    123.1
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": 0.15,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 36,
+   "net": "X20E951D88768ADB0E6E8",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    122.25
+   ],
+   "via": [
+    366.55,
+    122.3
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.3,
+   "stub_end_via_lateral_mm": -0.05,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 37,
+   "net": "X69513A592205C9BBD9D1",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    121.75
+   ],
+   "via": [
+    366.3,
+    121.5
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": 0.25,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 39,
+   "net": "X709B2897E7BF763D05B2",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    366.25,
+    120.75
+   ],
+   "via": [
+    366.25,
+    120.7
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.05,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701501",
+   "land": 5,
+   "net": "XD2CD8F2DD019093785A4",
+   "kind": "signal",
+   "ok": true,
+   "escape": "inward track, bend away from an AGND neighbour, via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.6,
+   "straight_beyond_land_mm": 0.5,
+   "bend_to_via_mm": 0.3162,
+   "via": [
+    363.85,
+    138.05
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 7,
+   "net": "XAF49C00B62D27EE84678",
+   "kind": "signal",
+   "ok": true,
+   "escape": "inward track, bend away from an AGND neighbour, via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.6,
+   "straight_beyond_land_mm": 0.5,
+   "bend_to_via_mm": 0.3162,
+   "via": [
+    363.85,
+    136.45
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 11,
+   "net": "XDC243BA4733C27D50F5F",
+   "kind": "signal",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.6,
+   "via_offset_from_land_centre_mm": 1.65,
+   "straight_beyond_land_mm": 1.0,
+   "via": [
+    363.45,
+    134.75
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 2,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 2.7,
+   "straight_beyond_land_mm": 2.05,
+   "via": [
+    362.4,
+    139.25
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 4,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "outward track, bend, via",
+   "width_mm": 0.2,
+   "via_diameter_mm": 0.7,
+   "straight_beyond_land_mm": 0.5,
+   "bend_to_via_mm": 1.044,
+   "via": [
+    367.25,
+    138.55
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 6,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.7,
+   "straight_beyond_land_mm": 1.05,
+   "via": [
+    363.4,
+    137.25
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 8,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "outward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 2.3,
+   "straight_beyond_land_mm": 1.65,
+   "via": [
+    367.4,
+    136.25
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 10,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track, bend, via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "straight_beyond_land_mm": 0.5,
+   "bend_to_via_mm": 0.7211,
+   "via": [
+    363.35,
+    135.65
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 12,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track, bend, via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "straight_beyond_land_mm": 0.5,
+   "bend_to_via_mm": 0.4123,
+   "via": [
+    363.85,
+    133.85
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 14,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    363.85,
+    133.25
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 16,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    363.85,
+    132.25
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 18,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    363.85,
+    131.25
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 20,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    363.85,
+    130.25
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 22,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    363.85,
+    129.25
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 24,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    363.85,
+    128.25
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 26,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    363.85,
+    127.25
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 28,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    363.85,
+    126.25
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 30,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    363.85,
+    125.25
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 32,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    363.85,
+    124.25
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 35,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    363.85,
+    122.75
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 38,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 2.45,
+   "straight_beyond_land_mm": 1.8,
+   "via": [
+    362.65,
+    121.25
+   ]
+  },
+  {
+   "ref": "J701501",
+   "land": 40,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 2.45,
+   "straight_beyond_land_mm": 1.8,
+   "via": [
+    362.65,
+    120.25
+   ]
+  },
+  {
+   "ref": "J701601",
+   "land": 1,
+   "net": "X21865D5691F958DB8F2D",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    120.25
+   ],
+   "via": [
+    289.25,
+    120.25
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 3,
+   "net": "X10852B4E217E1D395843",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    121.25
+   ],
+   "via": [
+    289.25,
+    121.25
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 5,
+   "net": "X78BDC6ABACC4E8D7872D",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    122.25
+   ],
+   "via": [
+    289.25,
+    122.25
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 7,
+   "net": "X2D597327EED2D1A7509E",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    123.25
+   ],
+   "via": [
+    289.25,
+    123.25
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 9,
+   "net": "XEE83BB852CD6F6752923",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    124.25
+   ],
+   "via": [
+    289.25,
+    124.25
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 11,
+   "net": "X6989F0D5C243DDFAAD15",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    125.25
+   ],
+   "via": [
+    289.25,
+    125.25
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 13,
+   "net": "XB7C2F315B2A72C7196F7",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    126.25
+   ],
+   "via": [
+    289.25,
+    126.25
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 15,
+   "net": "XC960027B02DECF254F85",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    127.25
+   ],
+   "via": [
+    289.25,
+    127.25
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 17,
+   "net": "XB66E196D7399A865DFDB",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    128.25
+   ],
+   "via": [
+    289.25,
+    128.25
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 19,
+   "net": "X058BE71DAF00A5A01CA2",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    129.25
+   ],
+   "via": [
+    289.25,
+    129.25
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 21,
+   "net": "XCD1B35E26F74529DDE12",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    130.25
+   ],
+   "via": [
+    289.25,
+    130.25
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 23,
+   "net": "XFD6D3BC4F6CA8CDDDA78",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    131.25
+   ],
+   "via": [
+    289.25,
+    131.25
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 25,
+   "net": "X43ED86A6B8C18B0E9FC5",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    132.25
+   ],
+   "via": [
+    289.2,
+    132.1
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": -0.15,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 26,
+   "net": "XBDFFB6CE9C3ACD34BE65",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    132.75
+   ],
+   "via": [
+    289.2,
+    132.9
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": 0.15,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 28,
+   "net": "X7869E410BCFBF31274F7",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    133.75
+   ],
+   "via": [
+    288.95,
+    133.7
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.3,
+   "stub_end_via_lateral_mm": -0.05,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 29,
+   "net": "XD2E43FF270EBF7BED537",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    134.25
+   ],
+   "via": [
+    289.2,
+    134.5
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": 0.25,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 31,
+   "net": "X11F822EAE879AFAE3ED8",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    135.25
+   ],
+   "via": [
+    288.85,
+    135.25
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.4,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 32,
+   "net": "XD886B3CFF2D95770A365",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    135.75
+   ],
+   "via": [
+    289.2,
+    136.0
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": 0.25,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 34,
+   "net": "X4C2AE9574585096FF635",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    136.75
+   ],
+   "via": [
+    288.85,
+    136.75
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.4,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 35,
+   "net": "XDEB8884D6EB1167C263D",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    137.25
+   ],
+   "via": [
+    289.2,
+    137.5
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": 0.25,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 37,
+   "net": "X051EE90A8E9FA28DD365",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    138.25
+   ],
+   "via": [
+    288.85,
+    138.25
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.4,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 38,
+   "net": "XB73928ACF46629267BE1",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    138.75
+   ],
+   "via": [
+    289.2,
+    139.0
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": 0.25,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 40,
+   "net": "XD842DF22AB53A4248331",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    289.25,
+    139.75
+   ],
+   "via": [
+    289.25,
+    139.8
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.05,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701601",
+   "land": 2,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.65,
+   "straight_beyond_land_mm": 1.0,
+   "via": [
+    292.05,
+    120.75
+   ]
+  },
+  {
+   "ref": "J701601",
+   "land": 4,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.4,
+   "straight_beyond_land_mm": 0.75,
+   "via": [
+    291.8,
+    121.75
+   ]
+  },
+  {
+   "ref": "J701601",
+   "land": 6,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    122.75
+   ]
+  },
+  {
+   "ref": "J701601",
+   "land": 8,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    123.75
+   ]
+  },
+  {
+   "ref": "J701601",
+   "land": 10,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    124.75
+   ]
+  },
+  {
+   "ref": "J701601",
+   "land": 12,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    125.75
+   ]
+  },
+  {
+   "ref": "J701601",
+   "land": 14,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    126.75
+   ]
+  },
+  {
+   "ref": "J701601",
+   "land": 16,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    127.75
+   ]
+  },
+  {
+   "ref": "J701601",
+   "land": 18,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    128.75
+   ]
+  },
+  {
+   "ref": "J701601",
+   "land": 20,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    129.75
+   ]
+  },
+  {
+   "ref": "J701601",
+   "land": 22,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    130.75
+   ]
+  },
+  {
+   "ref": "J701601",
+   "land": 24,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    131.75
+   ]
+  },
+  {
+   "ref": "J701601",
+   "land": 27,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    133.25
+   ]
+  },
+  {
+   "ref": "J701601",
+   "land": 30,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.65,
+   "straight_beyond_land_mm": 1.0,
+   "via": [
+    292.05,
+    134.75
+   ]
+  },
+  {
+   "ref": "J701601",
+   "land": 33,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    136.25
+   ]
+  },
+  {
+   "ref": "J701601",
+   "land": 36,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    137.75
+   ]
+  },
+  {
+   "ref": "J701601",
+   "land": 39,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    291.65,
+    139.25
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 1,
+   "net": "X0A5FFD2BC327CC3B87ED",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    373.85,
+    173.45
+   ],
+   "via": [
+    373.85,
+    173.2
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": -0.25,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701701",
+   "land": 3,
+   "net": "X9317FC4CD3F615874A59",
+   "kind": "signal",
+   "ok": true,
+   "escape": "inward track, bend, via (outward stub had no via site)",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.6,
+   "straight_beyond_land_mm": 0.5,
+   "bend_to_via_mm": 1.6,
+   "via": [
+    376.15,
+    172.85
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 5,
+   "net": "XE6FE62C90150392F4041",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    373.85,
+    175.45
+   ],
+   "via": [
+    373.8,
+    175.7
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": 0.25,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701701",
+   "land": 7,
+   "net": "XFD120F047C85D15988DA",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    373.85,
+    176.45
+   ],
+   "via": [
+    373.85,
+    176.5
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.05,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701701",
+   "land": 9,
+   "net": "XF5B1F529D58D65D4CFCF",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    373.85,
+    177.45
+   ],
+   "via": [
+    373.85,
+    177.45
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701701",
+   "land": 11,
+   "net": "X3465EF35289769A01E0F",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    373.85,
+    178.45
+   ],
+   "via": [
+    373.85,
+    178.45
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701701",
+   "land": 13,
+   "net": "X336C61AF6CF1D910255B",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    373.85,
+    179.45
+   ],
+   "via": [
+    373.85,
+    179.45
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701701",
+   "land": 15,
+   "net": "X5B974DFCB8CB897C1607",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    373.85,
+    180.45
+   ],
+   "via": [
+    373.85,
+    180.45
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701701",
+   "land": 17,
+   "net": "XD204E90DA7A75792A8FA",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    373.85,
+    181.45
+   ],
+   "via": [
+    373.85,
+    181.45
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701701",
+   "land": 19,
+   "net": "X336517393BDCD70FFEC2",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    373.85,
+    182.45
+   ],
+   "via": [
+    373.85,
+    182.45
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701701",
+   "land": 21,
+   "net": "XF749B39BA761FB5838C7",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    373.85,
+    183.45
+   ],
+   "via": [
+    373.85,
+    183.45
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701701",
+   "land": 23,
+   "net": "XECCA0B06CABC23AB233D",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    373.85,
+    184.45
+   ],
+   "via": [
+    373.85,
+    184.45
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701701",
+   "land": 25,
+   "net": "XCE107A8A443162AB8037",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    373.85,
+    185.45
+   ],
+   "via": [
+    373.85,
+    185.45
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701701",
+   "land": 27,
+   "net": "XFB1C524E8467A32E15F2",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    373.85,
+    186.45
+   ],
+   "via": [
+    372.8,
+    186.2
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 1.05,
+   "stub_end_via_lateral_mm": -0.25,
+   "stub_end_via_jog": true
+  },
+  {
+   "ref": "J701701",
+   "land": 29,
+   "net": "X22AC9BD76097EF7D8CF0",
+   "kind": "signal",
+   "ok": true,
+   "escape": "inward track to via (outward stub had no via site)",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.6,
+   "via_offset_from_land_centre_mm": 3.2,
+   "straight_beyond_land_mm": 2.55,
+   "via": [
+    378.2,
+    187.45
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 36,
+   "net": "XB7D47A04B28561009D3D",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.2,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    373.85,
+    190.95
+   ],
+   "via": [
+    372.5,
+    191.2
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 1.35,
+   "stub_end_via_lateral_mm": 0.25,
+   "stub_end_via_jog": true
+  },
+  {
+   "ref": "J701701",
+   "land": 38,
+   "net": "XF2235768EEA3C2184564",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    373.85,
+    191.95
+   ],
+   "via": [
+    373.8,
+    191.8
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": -0.15,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701701",
+   "land": 39,
+   "net": "XFDE44650B67AFFF33B56",
+   "kind": "signal",
+   "ok": true,
+   "escape": "inward track, bend, via (outward stub had no via site)",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.6,
+   "straight_beyond_land_mm": 0.5,
+   "bend_to_via_mm": 1.8,
+   "via": [
+    376.15,
+    194.25
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 31,
+   "net": "X5E5537346832039393D3",
+   "kind": "signal",
+   "ok": true,
+   "escape": "inward track, bend away from an AGND neighbour, via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.6,
+   "straight_beyond_land_mm": 0.5,
+   "bend_to_via_mm": 0.3162,
+   "via": [
+    376.25,
+    188.15
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 33,
+   "net": "X745E1AA11C336F800B2C",
+   "kind": "signal",
+   "ok": true,
+   "escape": "inward track, bend away from an AGND neighbour, via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.6,
+   "straight_beyond_land_mm": 0.5,
+   "bend_to_via_mm": 0.3162,
+   "via": [
+    376.25,
+    189.15
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 35,
+   "net": "X74C0381D4DE8DB6939B8",
+   "kind": "signal",
+   "ok": true,
+   "escape": "inward track, bend away from an AGND neighbour, via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.6,
+   "straight_beyond_land_mm": 0.5,
+   "bend_to_via_mm": 0.8544,
+   "via": [
+    376.95,
+    190.75
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 2,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "outward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.7,
+   "straight_beyond_land_mm": 1.05,
+   "via": [
+    373.3,
+    173.95
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 4,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "outward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.7,
+   "straight_beyond_land_mm": 1.05,
+   "via": [
+    373.3,
+    174.95
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 6,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    376.25,
+    175.95
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 8,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 2.05,
+   "straight_beyond_land_mm": 1.4,
+   "via": [
+    377.05,
+    176.95
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 10,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    376.25,
+    177.95
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 12,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.3,
+   "straight_beyond_land_mm": 0.65,
+   "via": [
+    376.3,
+    178.95
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 14,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    376.25,
+    179.95
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 16,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.3,
+   "straight_beyond_land_mm": 0.65,
+   "via": [
+    376.3,
+    180.95
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 18,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.3,
+   "straight_beyond_land_mm": 0.65,
+   "via": [
+    376.3,
+    181.95
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 20,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    376.25,
+    182.95
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 22,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 3.3,
+   "straight_beyond_land_mm": 2.65,
+   "via": [
+    378.3,
+    183.95
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 24,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    376.25,
+    184.95
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 26,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    376.25,
+    185.95
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 28,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "outward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.7,
+   "straight_beyond_land_mm": 1.05,
+   "via": [
+    373.3,
+    186.95
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 30,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "outward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.7,
+   "straight_beyond_land_mm": 1.05,
+   "via": [
+    373.3,
+    187.95
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 32,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "outward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.15,
+   "straight_beyond_land_mm": 0.5,
+   "via": [
+    373.85,
+    188.95
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 34,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 2.8,
+   "straight_beyond_land_mm": 2.15,
+   "via": [
+    377.8,
+    189.95
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 37,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 4.05,
+   "straight_beyond_land_mm": 3.4,
+   "via": [
+    379.05,
+    191.45
+   ]
+  },
+  {
+   "ref": "J701701",
+   "land": 40,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "outward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.7,
+   "straight_beyond_land_mm": 1.05,
+   "via": [
+    373.3,
+    192.95
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 1,
+   "net": "XA485A04AF81D21F345C4",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    299.35,
+    198.95
+   ],
+   "via": [
+    299.35,
+    198.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701801",
+   "land": 3,
+   "net": "X7CECDABD050C672FAF40",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    299.35,
+    197.95
+   ],
+   "via": [
+    299.35,
+    197.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701801",
+   "land": 5,
+   "net": "X7EE2820E2822FFAFE1A3",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    299.35,
+    196.95
+   ],
+   "via": [
+    299.35,
+    196.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701801",
+   "land": 7,
+   "net": "XA32952F233C8BCB330E9",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    299.35,
+    195.95
+   ],
+   "via": [
+    299.35,
+    195.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701801",
+   "land": 9,
+   "net": "X3C1FF3AAD7EF81B742F9",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    299.35,
+    194.95
+   ],
+   "via": [
+    299.35,
+    194.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701801",
+   "land": 11,
+   "net": "X51A58A2381EA3AB1D3E3",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    299.35,
+    193.95
+   ],
+   "via": [
+    299.35,
+    193.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701801",
+   "land": 13,
+   "net": "X70415F850B3BCE44F653",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    299.35,
+    192.95
+   ],
+   "via": [
+    299.35,
+    192.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701801",
+   "land": 15,
+   "net": "X2BB477A7089E009B0CB5",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    299.35,
+    191.95
+   ],
+   "via": [
+    299.35,
+    191.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701801",
+   "land": 17,
+   "net": "X4AFA8923BD853FA3B38E",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    299.35,
+    190.95
+   ],
+   "via": [
+    299.35,
+    190.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701801",
+   "land": 19,
+   "net": "X6210DA653178A2C35903",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    299.35,
+    189.95
+   ],
+   "via": [
+    299.35,
+    189.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701801",
+   "land": 21,
+   "net": "X83C713ED16F08FA363B8",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    299.35,
+    188.95
+   ],
+   "via": [
+    299.35,
+    188.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701801",
+   "land": 23,
+   "net": "X00E50F2E23DDAACC6C34",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    299.35,
+    187.95
+   ],
+   "via": [
+    299.35,
+    187.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701801",
+   "land": 25,
+   "net": "X8C9128AFCFC4010A7724",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    299.35,
+    186.95
+   ],
+   "via": [
+    299.35,
+    186.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701801",
+   "land": 27,
+   "net": "X96F34FE90141A242DEBA",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    299.35,
+    185.95
+   ],
+   "via": [
+    299.35,
+    185.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701801",
+   "land": 29,
+   "net": "XE5A598B8E9D641365A4B",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    299.35,
+    184.95
+   ],
+   "via": [
+    299.35,
+    184.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701801",
+   "land": 31,
+   "net": "XB802BB1AFD8AA50C92C0",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    299.35,
+    183.95
+   ],
+   "via": [
+    299.35,
+    183.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701801",
+   "land": 39,
+   "net": "XB1755A15F87901219DD1",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    299.35,
+    179.95
+   ],
+   "via": [
+    299.35,
+    179.95
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701801",
+   "land": 2,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    198.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 4,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    197.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 6,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    196.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 8,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    195.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 10,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    194.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 12,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    193.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 14,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    192.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 16,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    191.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 18,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    190.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 20,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    189.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 22,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    188.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 24,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    187.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 26,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    186.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 28,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    185.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 30,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    184.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 32,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    183.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 33,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    296.7,
+    182.95
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 34,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    182.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 35,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "outward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.15,
+   "straight_beyond_land_mm": 0.5,
+   "via": [
+    299.35,
+    181.95
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 36,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    181.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 37,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    296.7,
+    180.95
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 38,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    180.45
+   ]
+  },
+  {
+   "ref": "J701801",
+   "land": 40,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    296.95,
+    179.45
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 19,
+   "net": "XE429289AAEFEAA3661F7",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    339.5833,
+    187.9167
+   ],
+   "via": [
+    339.5833,
+    187.9167
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701901",
+   "land": 21,
+   "net": "XA97921AE972567EF91DF",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    339.5833,
+    188.9167
+   ],
+   "via": [
+    339.5833,
+    188.9167
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701901",
+   "land": 26,
+   "net": "X6F1C7D017419A25C479B",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    339.5833,
+    191.4167
+   ],
+   "via": [
+    339.2833,
+    191.3667
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.3,
+   "stub_end_via_lateral_mm": -0.05,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701901",
+   "land": 27,
+   "net": "XFD6B00F2EB219AFF7144",
+   "kind": "signal",
+   "ok": true,
+   "escape": "inward track, bend, via (outward stub had no via site)",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.6,
+   "straight_beyond_land_mm": 0.5,
+   "bend_to_via_mm": 0.8246,
+   "via": [
+    342.6833,
+    191.7167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 29,
+   "net": "X0B57DBB2B7D7D9BDB772",
+   "kind": "signal",
+   "ok": true,
+   "escape": "inward track, bend, via (outward stub had no via site)",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.6,
+   "straight_beyond_land_mm": 0.5,
+   "bend_to_via_mm": 1.4765,
+   "via": [
+    342.5833,
+    194.2167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 30,
+   "net": "X48FC475AAE14A24EF72C",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    339.5833,
+    193.4167
+   ],
+   "via": [
+    339.5833,
+    193.1667
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": -0.25,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701901",
+   "land": 33,
+   "net": "XAAB82EC8CB3015741D7F",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    339.5833,
+    194.9167
+   ],
+   "via": [
+    339.5833,
+    194.9167
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.0,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701901",
+   "land": 35,
+   "net": "X3C8A0F3641BAD8AAF6F6",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    339.5833,
+    195.9167
+   ],
+   "via": [
+    339.5333,
+    195.7667
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": -0.15,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701901",
+   "land": 36,
+   "net": "X64F6B47643FAC29AB9DF",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    339.5833,
+    196.4167
+   ],
+   "via": [
+    339.5333,
+    196.5667
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": 0.15,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701901",
+   "land": 38,
+   "net": "X31EC9A560A1ADFB8E758",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    339.5833,
+    197.4167
+   ],
+   "via": [
+    339.2833,
+    197.3667
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.3,
+   "stub_end_via_lateral_mm": -0.05,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J701901",
+   "land": 39,
+   "net": "X7975C2D0C4701A52E856",
+   "kind": "signal",
+   "ok": true,
+   "escape": "inward track, bend, via (outward stub had no via site)",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.6,
+   "straight_beyond_land_mm": 0.5,
+   "bend_to_via_mm": 1.0296,
+   "via": [
+    342.7833,
+    197.4167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 23,
+   "net": "X824A8048267990E6DA94",
+   "kind": "signal",
+   "ok": true,
+   "escape": "inward track, bend away from an AGND neighbour, via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.6,
+   "straight_beyond_land_mm": 0.5,
+   "bend_to_via_mm": 0.3,
+   "via": [
+    341.8833,
+    190.2167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 24,
+   "net": "XCB21A3213E45AB3A3136",
+   "kind": "signal",
+   "ok": false,
+   "first_blocks": [
+    {
+     "escape": "bent",
+     "side": "inward",
+     "width_mm": 0.25,
+     "straight": "new copper"
+    },
+    {
+     "escape": "bent",
+     "side": "inward",
+     "width_mm": 0.2,
+     "straight": "new copper"
+    },
+    {
+     "escape": "inward track to via",
+     "width_mm": 0.25,
+     "offset_mm": 1.65,
+     "track": "new copper",
+     "via": null
+    },
+    {
+     "escape": "inward track to via",
+     "width_mm": 0.2,
+     "offset_mm": 1.65,
+     "track": "new copper",
+     "via": null
+    },
+    {
+     "escape": "outward track to via",
+     "width_mm": 0.25,
+     "offset_mm": 1.15,
+     "track": "pad D7113.2",
+     "via": null
+    },
+    {
+     "escape": "outward track to via",
+     "width_mm": 0.2,
+     "offset_mm": 1.15,
+     "track": "pad D7113.2",
+     "via": null
+    }
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 32,
+   "net": "XA5373E509DF27CC30764",
+   "kind": "signal",
+   "ok": true,
+   "escape": "inward track, bend away from an AGND neighbour, via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.6,
+   "straight_beyond_land_mm": 0.5,
+   "bend_to_via_mm": 0.3,
+   "via": [
+    341.8833,
+    194.7167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 1,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    341.9833,
+    178.9167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 2,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    342.2333,
+    179.4167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 3,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    341.9833,
+    179.9167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 4,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    342.2333,
+    180.4167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 5,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 3.65,
+   "straight_beyond_land_mm": 3.0,
+   "via": [
+    344.3833,
+    180.9167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 6,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.55,
+   "straight_beyond_land_mm": 0.9,
+   "via": [
+    342.2833,
+    181.4167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 7,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.8,
+   "straight_beyond_land_mm": 1.15,
+   "via": [
+    342.5333,
+    181.9167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 8,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 5.05,
+   "straight_beyond_land_mm": 4.4,
+   "via": [
+    345.7833,
+    182.4167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 9,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "outward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.15,
+   "straight_beyond_land_mm": 0.5,
+   "via": [
+    339.5833,
+    182.9167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 10,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 5.05,
+   "straight_beyond_land_mm": 4.4,
+   "via": [
+    345.7833,
+    183.4167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 11,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.3,
+   "straight_beyond_land_mm": 0.65,
+   "via": [
+    342.0333,
+    183.9167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 12,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.55,
+   "straight_beyond_land_mm": 0.9,
+   "via": [
+    342.2833,
+    184.4167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 13,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    341.9833,
+    184.9167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 14,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    342.2333,
+    185.4167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 15,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    341.9833,
+    185.9167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 16,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    342.2333,
+    186.4167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 17,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 3.45,
+   "straight_beyond_land_mm": 2.8,
+   "via": [
+    344.1833,
+    186.9167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 18,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.6,
+   "straight_beyond_land_mm": 0.95,
+   "via": [
+    342.3333,
+    187.4167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 20,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.6,
+   "straight_beyond_land_mm": 0.95,
+   "via": [
+    342.3333,
+    188.4167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 22,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.7,
+   "straight_beyond_land_mm": 1.05,
+   "via": [
+    342.4333,
+    189.4167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 25,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 4.35,
+   "straight_beyond_land_mm": 3.7,
+   "via": [
+    345.0833,
+    190.9167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 28,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "outward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.7,
+   "straight_beyond_land_mm": 1.05,
+   "via": [
+    339.0333,
+    192.4167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 31,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "outward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.7,
+   "straight_beyond_land_mm": 1.05,
+   "via": [
+    339.0333,
+    193.9167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 34,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.75,
+   "straight_beyond_land_mm": 1.1,
+   "via": [
+    342.4833,
+    195.4167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 37,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    341.9833,
+    196.9167
+   ]
+  },
+  {
+   "ref": "J701901",
+   "land": 40,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "outward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.7,
+   "straight_beyond_land_mm": 1.05,
+   "via": [
+    339.0333,
+    198.4167
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 2,
+   "net": "X30F80CB6FDA544E31346",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    411.0,
+    96.5
+   ],
+   "via": [
+    411.05,
+    96.65
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": -0.15,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J702001",
+   "land": 3,
+   "net": "X92E9A0C71FE82C475D94",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    411.0,
+    96.0
+   ],
+   "via": [
+    411.05,
+    95.85
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": 0.15,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J702001",
+   "land": 5,
+   "net": "X21CFD26DCF739FC63810",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    411.0,
+    95.0
+   ],
+   "via": [
+    411.3,
+    95.05
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.3,
+   "stub_end_via_lateral_mm": -0.05,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J702001",
+   "land": 6,
+   "net": "XA5D3D741C49883F74C6B",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    411.0,
+    94.5
+   ],
+   "via": [
+    411.05,
+    94.25
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": 0.25,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J702001",
+   "land": 8,
+   "net": "XA687383F634885E4FAFD",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    411.0,
+    93.5
+   ],
+   "via": [
+    411.4,
+    93.5
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.4,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J702001",
+   "land": 9,
+   "net": "XEAE35C0E4B1AE2519A8C",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    411.0,
+    93.0
+   ],
+   "via": [
+    411.05,
+    92.75
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": 0.25,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J702001",
+   "land": 11,
+   "net": "X7002CE1A010912D73885",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    411.0,
+    92.0
+   ],
+   "via": [
+    411.4,
+    92.0
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.4,
+   "stub_end_via_lateral_mm": 0.0,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J702001",
+   "land": 12,
+   "net": "X8FF683ED77D0A641C6B6",
+   "kind": "signal",
+   "ok": true,
+   "escape": "outward track, stub-end via",
+   "width_mm": 0.25,
+   "straight_beyond_land_mm": 0.5,
+   "end": [
+    411.0,
+    91.5
+   ],
+   "via": [
+    411.05,
+    91.25
+   ],
+   "via_diameter_mm": 0.6,
+   "stub_end_via_beyond_end_mm": 0.05,
+   "stub_end_via_lateral_mm": 0.25,
+   "stub_end_via_jog": false
+  },
+  {
+   "ref": "J702001",
+   "land": 1,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    408.6,
+    97.0
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 4,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    408.6,
+    95.5
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 7,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    408.6,
+    94.0
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 10,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.55,
+   "straight_beyond_land_mm": 0.9,
+   "via": [
+    408.3,
+    92.5
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 13,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    408.6,
+    91.0
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 14,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    408.35,
+    90.5
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 15,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    408.6,
+    90.0
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 16,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    408.35,
+    89.5
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 17,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    408.6,
+    89.0
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 18,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    408.35,
+    88.5
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 19,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    408.6,
+    88.0
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 20,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    408.35,
+    87.5
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 21,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    408.6,
+    87.0
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 22,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    408.35,
+    86.5
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 23,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    408.6,
+    86.0
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 24,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    408.35,
+    85.5
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 25,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    408.6,
+    85.0
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 26,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    408.35,
+    84.5
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 27,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    408.6,
+    84.0
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 28,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    408.35,
+    83.5
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 29,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    408.6,
+    83.0
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 30,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    408.35,
+    82.5
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 31,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    408.6,
+    82.0
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 32,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    408.35,
+    81.5
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 33,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    408.6,
+    81.0
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 34,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    408.35,
+    80.5
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 35,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    408.6,
+    80.0
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 36,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.55,
+   "straight_beyond_land_mm": 0.9,
+   "via": [
+    408.3,
+    79.5
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 37,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.8,
+   "straight_beyond_land_mm": 1.15,
+   "via": [
+    408.05,
+    79.0
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 38,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.55,
+   "straight_beyond_land_mm": 0.9,
+   "via": [
+    408.3,
+    78.5
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 39,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.25,
+   "straight_beyond_land_mm": 0.6,
+   "via": [
+    408.6,
+    78.0
+   ]
+  },
+  {
+   "ref": "J702001",
+   "land": 40,
+   "net": "AGND",
+   "kind": "ground",
+   "ok": true,
+   "escape": "inward track to via",
+   "width_mm": 0.25,
+   "via_diameter_mm": 0.7,
+   "via_offset_from_land_centre_mm": 1.5,
+   "straight_beyond_land_mm": 0.85,
+   "via": [
+    408.35,
+    77.5
+   ]
+  }
+ ],
+ "failed": [
+  {
+   "ref": "J701901",
+   "land": 24,
+   "net": "XCB21A3213E45AB3A3136",
+   "kind": "signal",
+   "ok": false,
+   "first_blocks": [
+    {
+     "escape": "bent",
+     "side": "inward",
+     "width_mm": 0.25,
+     "straight": "new copper"
+    },
+    {
+     "escape": "bent",
+     "side": "inward",
+     "width_mm": 0.2,
+     "straight": "new copper"
+    },
+    {
+     "escape": "inward track to via",
+     "width_mm": 0.25,
+     "offset_mm": 1.65,
+     "track": "new copper",
+     "via": null
+    },
+    {
+     "escape": "inward track to via",
+     "width_mm": 0.2,
+     "offset_mm": 1.65,
+     "track": "new copper",
+     "via": null
+    },
+    {
+     "escape": "outward track to via",
+     "width_mm": 0.25,
+     "offset_mm": 1.15,
+     "track": "pad D7113.2",
+     "via": null
+    },
+    {
+     "escape": "outward track to via",
+     "width_mm": 0.2,
+     "offset_mm": 1.15,
+     "track": "pad D7113.2",
+     "via": null
+    }
+   ]
+  }
+ ],
+ "segments": 373,
+ "vias": 319,
+ "link_stub_end_vias": 143,
+ "stub_end_pass": {
+  "passes": 1,
+  "priority_lands": []
+ },
+ "m1_corridors": [],
+ "forced_inward": [
+  [
+   "J701501",
+   11
+  ],
+  [
+   "J701701",
+   31
+  ],
+  [
+   "J701701",
+   33
+  ],
+  [
+   "J701901",
+   24
+  ],
+  [
+   "J701901",
+   32
+  ]
+ ],
+ "forced_inward_rule": "a signal land whose outward stub found no via site on an earlier run of this script escapes inward first (before the AGND lands); at most three runs",
+ "stagger": {
+  "rule": "vias of adjacent lanes (0.5 mm apart) on the same side of the row; axial step = sqrt(centre distance^2 - 0.5^2)",
+  "pairs": [
+   {
+    "ref": "J701501",
+    "lands": [
+     3,
+     4
+    ],
+    "kinds": [
+     "signal",
+     "ground"
+    ],
+    "centre_distance_mm": 1.0308,
+    "axial_step_mm": 0.9014
+   },
+   {
+    "ref": "J701501",
+    "lands": [
+     5,
+     6
+    ],
+    "kinds": [
+     "signal",
+     "ground"
+    ],
+    "centre_distance_mm": 0.9179,
+    "axial_step_mm": 0.7697
+   },
+   {
+    "ref": "J701501",
+    "lands": [
+     6,
+     7
+    ],
+    "kinds": [
+     "ground",
+     "signal"
+    ],
+    "centre_distance_mm": 0.9179,
+    "axial_step_mm": 0.7697
+   },
+   {
+    "ref": "J701501",
+    "lands": [
+     8,
+     9
+    ],
+    "kinds": [
+     "ground",
+     "signal"
+    ],
+    "centre_distance_mm": 1.3038,
+    "axial_step_mm": 1.2042
+   },
+   {
+    "ref": "J701501",
+    "lands": [
+     10,
+     11
+    ],
+    "kinds": [
+     "ground",
+     "signal"
+    ],
+    "centre_distance_mm": 0.9055,
+    "axial_step_mm": 0.755
+   },
+   {
+    "ref": "J701501",
+    "lands": [
+     11,
+     12
+    ],
+    "kinds": [
+     "signal",
+     "ground"
+    ],
+    "centre_distance_mm": 0.9849,
+    "axial_step_mm": 0.8485
+   },
+   {
+    "ref": "J701501",
+    "lands": [
+     33,
+     34
+    ],
+    "kinds": [
+     "signal",
+     "signal"
+    ],
+    "centre_distance_mm": 0.8,
+    "axial_step_mm": 0.6245
+   },
+   {
+    "ref": "J701501",
+    "lands": [
+     36,
+     37
+    ],
+    "kinds": [
+     "signal",
+     "signal"
+    ],
+    "centre_distance_mm": 0.8382,
+    "axial_step_mm": 0.6727
+   },
+   {
+    "ref": "J701601",
+    "lands": [
+     25,
+     26
+    ],
+    "kinds": [
+     "signal",
+     "signal"
+    ],
+    "centre_distance_mm": 0.8,
+    "axial_step_mm": 0.6245
+   },
+   {
+    "ref": "J701601",
+    "lands": [
+     28,
+     29
+    ],
+    "kinds": [
+     "signal",
+     "signal"
+    ],
+    "centre_distance_mm": 0.8382,
+    "axial_step_mm": 0.6727
+   },
+   {
+    "ref": "J701601",
+    "lands": [
+     31,
+     32
+    ],
+    "kinds": [
+     "signal",
+     "signal"
+    ],
+    "centre_distance_mm": 0.8276,
+    "axial_step_mm": 0.6595
+   },
+   {
+    "ref": "J701601",
+    "lands": [
+     34,
+     35
+    ],
+    "kinds": [
+     "signal",
+     "signal"
+    ],
+    "centre_distance_mm": 0.8276,
+    "axial_step_mm": 0.6595
+   },
+   {
+    "ref": "J701601",
+    "lands": [
+     37,
+     38
+    ],
+    "kinds": [
+     "signal",
+     "signal"
+    ],
+    "centre_distance_mm": 0.8276,
+    "axial_step_mm": 0.6595
+   },
+   {
+    "ref": "J701701",
+    "lands": [
+     1,
+     2
+    ],
+    "kinds": [
+     "signal",
+     "ground"
+    ],
+    "centre_distance_mm": 0.9301,
+    "axial_step_mm": 0.7842
+   },
+   {
+    "ref": "J701701",
+    "lands": [
+     2,
+     3
+    ],
+    "kinds": [
+     "ground",
+     "signal"
+    ],
+    "centre_distance_mm": 3.0549,
+    "axial_step_mm": 3.0137
+   },
+   {
+    "ref": "J701701",
+    "lands": [
+     3,
+     4
+    ],
+    "kinds": [
+     "signal",
+     "ground"
+    ],
+    "centre_distance_mm": 3.5401,
+    "axial_step_mm": 3.5046
+   },
+   {
+    "ref": "J701701",
+    "lands": [
+     4,
+     5
+    ],
+    "kinds": [
+     "ground",
+     "signal"
+    ],
+    "centre_distance_mm": 0.9014,
+    "axial_step_mm": 0.75
+   },
+   {
+    "ref": "J701701",
+    "lands": [
+     27,
+     28
+    ],
+    "kinds": [
+     "signal",
+     "ground"
+    ],
+    "centre_distance_mm": 0.9014,
+    "axial_step_mm": 0.75
+   },
+   {
+    "ref": "J701701",
+    "lands": [
+     28,
+     29
+    ],
+    "kinds": [
+     "ground",
+     "signal"
+    ],
+    "centre_distance_mm": 4.9254,
+    "axial_step_mm": 4.9
+   },
+   {
+    "ref": "J701701",
+    "lands": [
+     29,
+     30
+    ],
+    "kinds": [
+     "signal",
+     "ground"
+    ],
+    "centre_distance_mm": 4.9254,
+    "axial_step_mm": 4.9
+   },
+   {
+    "ref": "J701701",
+    "lands": [
+     33,
+     34
+    ],
+    "kinds": [
+     "signal",
+     "ground"
+    ],
+    "centre_distance_mm": 1.7443,
+    "axial_step_mm": 1.6711
+   },
+   {
+    "ref": "J701701",
+    "lands": [
+     34,
+     35
+    ],
+    "kinds": [
+     "ground",
+     "signal"
+    ],
+    "centre_distance_mm": 1.1673,
+    "axial_step_mm": 1.0548
+   },
+   {
+    "ref": "J701701",
+    "lands": [
+     38,
+     39
+    ],
+    "kinds": [
+     "signal",
+     "signal"
+    ],
+    "centre_distance_mm": 3.3948,
+    "axial_step_mm": 3.3578
+   },
+   {
+    "ref": "J701701",
+    "lands": [
+     39,
+     40
+    ],
+    "kinds": [
+     "signal",
+     "ground"
+    ],
+    "centre_distance_mm": 3.1325,
+    "axial_step_mm": 3.0923
+   },
+   {
+    "ref": "J701801",
+    "lands": [
+     32,
+     33
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J701801",
+    "lands": [
+     33,
+     34
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J701801",
+    "lands": [
+     36,
+     37
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J701801",
+    "lands": [
+     37,
+     38
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     1,
+     2
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     2,
+     3
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     3,
+     4
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     4,
+     5
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 2.2074,
+    "axial_step_mm": 2.15
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     5,
+     6
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 2.1587,
+    "axial_step_mm": 2.1
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     6,
+     7
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     7,
+     8
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 3.2882,
+    "axial_step_mm": 3.25
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     10,
+     11
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 3.7832,
+    "axial_step_mm": 3.75
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     11,
+     12
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     12,
+     13
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.5831,
+    "axial_step_mm": 0.3
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     13,
+     14
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     14,
+     15
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     15,
+     16
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     16,
+     17
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 2.0131,
+    "axial_step_mm": 1.95
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     17,
+     18
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 1.9164,
+    "axial_step_mm": 1.85
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     22,
+     23
+    ],
+    "kinds": [
+     "ground",
+     "signal"
+    ],
+    "centre_distance_mm": 0.9708,
+    "axial_step_mm": 0.8322
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     26,
+     27
+    ],
+    "kinds": [
+     "signal",
+     "signal"
+    ],
+    "centre_distance_mm": 3.418,
+    "axial_step_mm": 3.3812
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     27,
+     28
+    ],
+    "kinds": [
+     "signal",
+     "ground"
+    ],
+    "centre_distance_mm": 3.7165,
+    "axial_step_mm": 3.6827
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     28,
+     29
+    ],
+    "kinds": [
+     "ground",
+     "signal"
+    ],
+    "centre_distance_mm": 3.9803,
+    "axial_step_mm": 3.9487
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     29,
+     30
+    ],
+    "kinds": [
+     "signal",
+     "signal"
+    ],
+    "centre_distance_mm": 3.1784,
+    "axial_step_mm": 3.1389
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     30,
+     31
+    ],
+    "kinds": [
+     "signal",
+     "ground"
+    ],
+    "centre_distance_mm": 0.9301,
+    "axial_step_mm": 0.7842
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     35,
+     36
+    ],
+    "kinds": [
+     "signal",
+     "signal"
+    ],
+    "centre_distance_mm": 0.8,
+    "axial_step_mm": 0.6245
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     38,
+     39
+    ],
+    "kinds": [
+     "signal",
+     "signal"
+    ],
+    "centre_distance_mm": 3.5004,
+    "axial_step_mm": 3.4645
+   },
+   {
+    "ref": "J701901",
+    "lands": [
+     39,
+     40
+    ],
+    "kinds": [
+     "signal",
+     "ground"
+    ],
+    "centre_distance_mm": 3.881,
+    "axial_step_mm": 3.8487
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     2,
+     3
+    ],
+    "kinds": [
+     "signal",
+     "signal"
+    ],
+    "centre_distance_mm": 0.8,
+    "axial_step_mm": 0.6245
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     5,
+     6
+    ],
+    "kinds": [
+     "signal",
+     "signal"
+    ],
+    "centre_distance_mm": 0.8382,
+    "axial_step_mm": 0.6727
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     8,
+     9
+    ],
+    "kinds": [
+     "signal",
+     "signal"
+    ],
+    "centre_distance_mm": 0.8276,
+    "axial_step_mm": 0.6595
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     11,
+     12
+    ],
+    "kinds": [
+     "signal",
+     "signal"
+    ],
+    "centre_distance_mm": 0.8276,
+    "axial_step_mm": 0.6595
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     13,
+     14
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     14,
+     15
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     15,
+     16
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     16,
+     17
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     17,
+     18
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     18,
+     19
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     19,
+     20
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     20,
+     21
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     21,
+     22
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     22,
+     23
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     23,
+     24
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     24,
+     25
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     25,
+     26
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     26,
+     27
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     27,
+     28
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     28,
+     29
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     29,
+     30
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     30,
+     31
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     31,
+     32
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     32,
+     33
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     33,
+     34
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     34,
+     35
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     35,
+     36
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.5831,
+    "axial_step_mm": 0.3
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     36,
+     37
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     37,
+     38
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     38,
+     39
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.5831,
+    "axial_step_mm": 0.3
+   },
+   {
+    "ref": "J702001",
+    "lands": [
+     39,
+     40
+    ],
+    "kinds": [
+     "ground",
+     "ground"
+    ],
+    "centre_distance_mm": 0.559,
+    "axial_step_mm": 0.25
+   }
+  ],
+  "min_axial_step_mm": 0.25
+ }
+}
