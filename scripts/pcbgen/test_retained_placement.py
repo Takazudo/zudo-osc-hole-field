@@ -148,6 +148,9 @@ class Applier(unittest.TestCase):
         self.assertLess(text.index('owned_refs.add(c.ref)'), hook)
         self.assertLess(hook, text.index('# Drawing-defined NPTH mounting holes'))
         self.assertIn('retained_placement.check_refs(retained,refs,set(by_ref))', text)
+        guard = text.index('if retained and (poses is not None or pose_rows):')
+        self.assertLess(text.index('pose_rows=check_pose_refs('), guard)
+        self.assertLess(guard, text.index('owned_refs.add(c.ref)'))
 
 
 BOARD = '''(kicad_pcb

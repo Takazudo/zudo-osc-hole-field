@@ -36,19 +36,35 @@ LOUD = ('ANALOGUE', 'PRECISION')
 
 # ---------------------------------------------------------------- inputs
 
+CANDIDATE_FILE = 'design/stack/geometry/stack-candidate.json'
+LINK_OPTIONS_FILE = 'design/stack/geometry/links/link-options.json'
+GATE_OPTIONS_FILE = 'design/stack/geometry/links/link-gate-options.json'
+LINK_ELECTRICAL_FILE = 'design/stack/link-electrical/inputs.json'
+
+
+def input_board_files():
+    return {k: sg.BOARD_FILES[k] for k in ('K',) + FRONTS + ADAPTERS}
+
+
+def load_input_files():
+    """Every file load_inputs() reads, so that a caller can refuse a missing one before reading anything."""
+    return list(dict.fromkeys([*sg.JSON_FILES.values(), *input_board_files().values(), CANDIDATE_FILE,
+                               LINK_OPTIONS_FILE, GATE_OPTIONS_FILE, LINK_ELECTRICAL_FILE, FIXING_FILE, COMPLIANCE_FILE]))
+
+
 def load_inputs(root=sg.ROOT):
     raw = sg.load_raw(root)
-    boards = sg.load_boards(raw, root, files={k: sg.BOARD_FILES[k] for k in ('K',) + FRONTS + ADAPTERS})
+    boards = sg.load_boards(raw, root, files=input_board_files())
     ci = sg.canonical_inputs(raw, boards)
     root = Path(root)
-    cand = json.loads((root / 'design/stack/geometry/stack-candidate.json').read_text())['candidate']
-    opts = json.loads((root / 'design/stack/geometry/links/link-options.json').read_text())
-    gopts = json.loads((root / 'design/stack/geometry/links/link-gate-options.json').read_text())
-    le = json.loads((root / 'design/stack/link-electrical/inputs.json').read_text())
+    cand = json.loads((root / CANDIDATE_FILE).read_text())['candidate']
+    opts = json.loads((root / LINK_OPTIONS_FILE).read_text())
+    gopts = json.loads((root / GATE_OPTIONS_FILE).read_text())
+    le = json.loads((root / LINK_ELECTRICAL_FILE).read_text())
     part = json.loads((root / sg.JSON_FILES['partition']).read_text())
     fl = json.loads((root / FIXING_FILE).read_text())
     cmap = json.loads((root / COMPLIANCE_FILE).read_text())
-    return {'raw': raw, 'ci': ci, 'cand': cand, 'opts': opts, 'gopts': gopts, 'class_rules': le['classes'],
+    return {'raw': raw, 'ci': ci, 'cand': cand, 'opts': opts, 'gopts': gopts, 'class_rules': le['classes'], 'tie_classes': le.get('tie_classes'),
             'partition': part, 'root': root, 'fixing_list': fl, 'compliance': cmap}
 
 
@@ -61,6 +77,8 @@ def input_hashes(inp):
     out = {p: sg.sha256_file(root / p) for p in sorted(paths)}
     # the class rules object only, so that the link-electrical results (which read this study) are not an input
     out['design/stack/link-electrical/inputs.json#classes'] = pinned_object(inp['class_rules'])
+    if inp.get('tie_classes') is not None:
+        out['design/stack/link-electrical/inputs.json#tie_classes'] = pinned_object(inp['tie_classes'])
     # the fixing list and the compliance map by the objects read, not the files (DS-89 scope a8 items 1 and 3)
     out[FIXING_FILE + '#fixings'] = pinned_object(inp['fixing_list']['fixings'])
     out[FIXING_FILE + '#access_holes'] = pinned_object(inp['fixing_list']['access_holes'])
@@ -144,6 +162,12 @@ def partition_kinds(part):
     return kinds
 
 
+def class_rule_list(inp):
+    """The DS-346 tie class rules (inputs.json tie_classes), then the class rules of inputs.json classes."""
+    tie = inp.get('tie_classes') or {}
+    return list(tie.get('rules', [])) + list(inp['class_rules']['rules'])
+
+
 def classify(net, kinds, rules):
     """The class rules of design/stack/link-electrical/inputs.json, first match wins (same reading as that study)."""
     ks = kinds.get(net, set())
@@ -171,7 +195,7 @@ def gate_sites(inp, rule='a8'):
     """Every site of the gate: the 191 link sites of the study and the six adapter pairs, each signal with its class.
     The adapter lines are STATIC under 'a8' (DS-79, from the schematic specification) and ANALOGUE under 'a7'."""
     kinds = partition_kinds(inp['partition'])
-    rules = inp['class_rules']['rules']
+    rules = class_rule_list(inp)
     sites = links.link_sites(inp['cand'])
     for s in sites:
         s['classes'] = [classify(n, kinds, rules) for n in s['signals']]
@@ -193,6 +217,16 @@ def circuits_needed(classes, rule='a8'):
     side by side, one ground)."""
     if 'LOGIC' in classes and 'WIPER' in classes:
         return None
+    if rule == 'a8' and any(c in TIE_CLASSES for c in classes):
+        # DS-346: count the positions of the tie-aware allocation; LED and CLIP lines pair in their listed order
+        sig, pair = [], 0
+        for i, c in enumerate(classes):
+            extra = {}
+            if c in LED_CLASSES:
+                extra = {'led': 'pair%d' % (pair // 2)}
+                pair += 1
+            sig.append(('n%d' % i, c, 'x', extra))
+        return sum(1 for p in allocation(sig, 10 ** 6, rule) if p['kind'] != 'unused')
     if rule == 'a8' and classes and all(c == 'STATIC' for c in classes):
         return len(classes) + 1
     a = sum(1 for c in classes if c in LOUD)
@@ -203,7 +237,9 @@ def circuits_needed(classes, rule='a8'):
 
 
 # DS-78: preference for the outer signal positions; a run of two or more LOGIC lines is never outer by choice (DS-77)
-OUTER_RANK = {'WIPER': 0, 'LOGIC': 1, 'ANALOGUE': 2, 'PRECISION': 3}
+OUTER_RANK = {'WIPER': 0, 'LOGIC': 1, 'ANALOGUE': 2, 'PRECISION': 3,
+              # DS-346: tie classes never take an outer signal unit by choice (rank after a LOGIC run)
+              'TIE_INPUT': 5, 'TIE_OUTPUT': 5, 'LED': 5, 'CLIP': 5}
 LOGIC_RUN_RANK = 4
 
 
@@ -217,16 +253,37 @@ def adapter_order_key(net, order):
     return order.index(net.split('/')[-1])
 
 
+def tie_sequence(tie):
+    """DS-346: tie signals in the order TIE_OUTPUT, LED/CLIP pairs (by their 'led'), TIE_INPUT, as a list of signals
+    and None (ground); two grounds between a TIE_INPUT and any other line (T1), one elsewhere. No outer ground."""
+    extra = lambda s: s[3] if len(s) > 3 else {}  # noqa: E731
+    units = [[s] for s in tie if s[1] == 'TIE_OUTPUT']
+    pairs = {}
+    for s in tie:
+        if s[1] in LED_CLASSES:
+            pairs.setdefault(extra(s).get('led') or ('?', s[0]), []).append(s)
+    units += list(pairs.values())
+    units += [[s] for s in tie if s[1] == 'TIE_INPUT']
+    seq = []
+    for u in units:
+        if seq:
+            seq += [None] * (1 if (seq[-1][1] == 'TIE_INPUT') == (u[0][1] == 'TIE_INPUT') else 2)
+        seq += u
+    return seq
+
+
 def allocation(signals, n, rule='a8', adapter_order=None):
     """Positions 1..n: each a signal (net, class, site), a ground or unused. 'a7': DS-62 as in attempt a7. 'a8': DS-62
     with DS-77 to DS-79 (rule text in link-gate-options.json allocation)."""
     static = rule == 'a8' and signals and all(s[1] == 'STATIC' for s in signals)
-    bad = [s for s in signals if s[1] not in LOUD + QUIET] if not static else []
+    allowed = LOUD + QUIET + (TIE_CLASSES if rule == 'a8' else ())
+    bad = [s for s in signals if s[1] not in allowed] if not static else []
     if bad:
         # review finding 9 of part 1: a class outside DS-62 (or STATIC beside other classes) is refused, not dropped
         raise ValueError('allocation: class %s of %s is not allowed on this link' % (bad[0][1], bad[0][0]))
     loud = [s for s in signals if s[1] in LOUD]
     quiet = [s for s in signals if s[1] in QUIET]
+    tie = tie_sequence([s for s in signals if s[1] in TIE_CLASSES]) if not static else []
     if static:
         by = sorted(signals, key=lambda s: adapter_order_key(s[0], adapter_order))
         seq = []
@@ -245,7 +302,16 @@ def allocation(signals, n, rule='a8', adapter_order=None):
         for i, u in enumerate(units):
             if i:
                 seq.append(None)
+                if tie and i == 1 and tie[-1][1] == 'TIE_INPUT':
+                    seq.append(None)
             seq += u
+            if tie and i == 0:
+                # DS-346: the tie part sits inside the link, after the first unit, so DS-78 still picks the outer units
+                seq += [None] * (2 if tie[0][1] == 'TIE_INPUT' else 1) + tie
+        if tie and not units:
+            seq = [None] + tie + [None]
+        elif tie and len(units) == 1:
+            seq.append(None)
         if rule == 'a8' and units:
             if unit_rank([x[1] for x in units[0]]) == LOGIC_RUN_RANK:
                 seq.insert(0, None)
@@ -260,7 +326,8 @@ def allocation(signals, n, rule='a8', adapter_order=None):
         if i < len(seq):
             x = seq[i]
             out.append({'pos': i + 1, 'kind': 'ground'} if x is None else
-                       {'pos': i + 1, 'kind': 'signal', 'net': x[0], 'class': x[1], 'site': x[2]})
+                       {'pos': i + 1, 'kind': 'signal', 'net': x[0], 'class': x[1], 'site': x[2],
+                        **(x[3] if len(x) > 3 else {})})
         else:
             out.append({'pos': i + 1, 'kind': 'unused'})
     return out
@@ -276,6 +343,64 @@ def signal_units(positions):
             out.append((cur[0]['pos'], cur[-1]['pos'], [x['class'] for x in cur]))
             cur = []
     return out
+
+
+# DS-346 (Addendum 4, 5c): panel-tie classes and the DS-343 / tie-review position terms T1 to T4. They apply only to
+# a link that carries a tie class; until the relocation file marks panel-tie blocks no net has one.
+TIE_CLASSES = ('TIE_INPUT', 'TIE_OUTPUT', 'LED', 'CLIP')
+LED_CLASSES = ('LED', 'CLIP')
+LED_KEEP_CLEAR = ('TIE_INPUT', 'PRECISION', 'ANALOGUE')
+
+
+def same_led(a, b):
+    """The two nets of one panel LED (T2): both LED or CLIP lines that name the same LED in their 'led' field."""
+    return a['class'] in LED_CLASSES and b['class'] in LED_CLASSES and bool(a.get('led')) and a.get('led') == b.get('led')
+
+
+def tie_term_errors(positions):
+    """T1 to T4 of DS-346 on one link. 'Within two positions' reads |i - j| <= 2 and 'at least two positions from'
+    reads |i - j| >= 2 (ASSUMED readings). An LED line names its LED in 'led'; a gate output carries 'gate': true,
+    taken from the specification role by the allocation step."""
+    errs = []
+    n = len(positions)
+    at = {p['pos']: p for p in positions}
+
+    def cls(i):
+        p = at.get(i)
+        return p['class'] if p is not None and p['kind'] == 'signal' else None
+
+    def clear(i):
+        p = at.get(i)
+        return p is None or p['kind'] in ('ground', 'unused', 'spare')
+
+    for p in positions:
+        if p['kind'] != 'signal' or p['class'] not in TIE_CLASSES:
+            continue
+        i, c = p['pos'], p['class']
+        if i in (1, n):
+            errs.append('T%d: %s (%s) takes outer position %d' % ({'TIE_INPUT': 1, 'TIE_OUTPUT': 4}.get(c, 2), p['net'], c, i))
+        if c == 'TIE_INPUT':
+            for j in (i - 2, i - 1, i + 1, i + 2):
+                if 1 <= j <= n and not clear(j) and cls(j) != 'TIE_INPUT':
+                    errs.append('T1: %s (TIE_INPUT) has %s (%s) within two positions' % (p['net'], at[j]['net'], cls(j)))
+        elif c in LED_CLASSES:
+            mates = [q for q in positions if q is not p and q['kind'] == 'signal' and same_led(p, q)]
+            if not p.get('led'):
+                errs.append('T2: %s (%s) names no LED' % (p['net'], c))
+            elif len(mates) != 1 or abs(mates[0]['pos'] - i) != 1:
+                errs.append('T2: %s (%s) is not adjacent to the other net of LED %s' % (p['net'], c, p['led']))
+            else:
+                outer = i - 1 if mates[0]['pos'] > i else i + 1
+                if 1 <= outer <= n and not clear(outer):
+                    errs.append('T2: %s (%s) has %s (%s) on its outer side' % (p['net'], c, at[outer]['net'], cls(outer)))
+            for j in (i - 1, i + 1):
+                if cls(j) in LED_KEEP_CLEAR:
+                    errs.append('T3: %s (%s) is beside %s (%s)' % (p['net'], c, at[j]['net'], cls(j)))
+        elif c == 'TIE_OUTPUT' and p.get('gate'):
+            for j in (i - 1, i + 1):
+                if cls(j) == 'TIE_INPUT':
+                    errs.append('T4: gate output %s is beside %s (TIE_INPUT)' % (p['net'], at[j]['net']))
+    return errs
 
 
 def allocation_errors(positions, rule='a8', adapter_order=None):
@@ -298,11 +423,14 @@ def allocation_errors(positions, rule='a8', adapter_order=None):
         if p['kind'] in gnd:
             prev = None
         elif p['kind'] == 'signal':
-            if prev is not None and not (prev['class'] == p['class'] and p['class'] in QUIET + (('STATIC',) if static else ())):
+            if prev is not None and not (prev['class'] == p['class'] and p['class'] in QUIET + (('STATIC',) if static else ())) \
+                    and not same_led(prev, p):
                 errs.append('%s (%s) beside %s (%s) without a ground' % (prev['net'], prev['class'], p['net'], p['class']))
             prev = p
     if rule != 'a8':
         return errs
+    if classes & set(TIE_CLASSES):
+        errs.extend(tie_term_errors(positions))
     if static:
         want = [x for x in adapter_order]
         got = []

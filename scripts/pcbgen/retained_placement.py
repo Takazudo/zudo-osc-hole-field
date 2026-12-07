@@ -7,7 +7,8 @@ three differences:
   `KiCadOrientationDeg`;
 - a pose also applies to a footprint that the same sync run creates;
 - every pose is required, and the file records its source board path and SHA-256.
-A board takes poses from one mechanism only: having both files is an error. Pure Python; the apply step takes
+A board takes poses from one mechanism only: both files, or a retained file with an explicit `--poses`, is an
+error (`load()` and the guard in `sync.py`). Pure Python; the apply step takes
 pcbnew and the frame transform as arguments, so the checks run without KiCad.
 """
 from __future__ import annotations
@@ -28,8 +29,9 @@ def default_path(board_id: str, root: Path = ROOT) -> Path:
 
 
 def pose_file_path(board_id: str, root: Path = ROOT) -> Path:
-    """The DS-346 pose file of the same board (scripts/pcbgen/pose_file.py)."""
-    return root / 'design/poses' / f'{board_id}.json'
+    """The DS-346 pose file of the same board."""
+    from scripts.pcbgen.pose_file import default_path as pose_file_default
+    return pose_file_default(board_id, root)
 
 
 def _number(value, what):

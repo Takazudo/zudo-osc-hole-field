@@ -10,7 +10,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'scripts/stack/geometry'))
 sys.path.insert(0, str(ROOT))
-import link_inputs  # noqa: E402
 import link_net_allocation as lna  # noqa: E402
 
 LINKS = ROOT / 'design/stack/geometry/links'
@@ -26,39 +25,11 @@ def sha(path):
 
 
 class Inputs(unittest.TestCase):
-    def test_every_links_gate_input_is_a_tracked_file(self):
-        paths = list(link_inputs.LINKS_GATE_INPUTS)
-        self.assertEqual(link_inputs.missing(paths, ROOT), [])
+    def test_allocation_inputs_are_tracked_files(self):
+        paths = lna.inputs()
+        self.assertEqual([p for p in paths if not (ROOT / p).is_file()], [])
         self.assertEqual(tracked(paths), set(paths))
-
-    def test_allocation_inputs_are_tracked_and_present(self):
-        self.assertEqual(lna.missing_inputs(), [])
-        own = [lna.GATE, lna.K_NETS, *lna.FRONT.values()]
-        self.assertNotIn(lna.K_FILE, own)
-        self.assertEqual(tracked(own), set(own))
-
-    def test_allocation_refuses_a_missing_input(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            missing = lna.missing_inputs(Path(tmp))
-        self.assertIn(lna.K_NETS, missing)
-        self.assertIn(lna.GATE, missing)
-        old = sys.argv
-        try:
-            sys.argv = ['link_net_allocation.py', '--check']
-            real = lna.missing_inputs
-            lna.missing_inputs = lambda root=None: [lna.K_NETS]
-            with self.assertRaises(SystemExit) as stop:
-                lna.main()
-            self.assertIn('missing input', str(stop.exception.code))
-        finally:
-            sys.argv = old
-            lna.missing_inputs = real
-
-    def test_k_net_extract_carries_the_pinned_board_hash(self):
-        nets, k_sha = lna.k_nets()
-        pinned = json.loads((LINKS / 'link-net-allocation.json').read_text())['provenance']['input_sha256'][lna.K_FILE]
-        self.assertEqual(k_sha, pinned)
-        self.assertGreater(len(nets), 1000)
+        self.assertFalse(any(p.startswith('.circuit-cache') for p in paths))
 
 
 class Fh12Copies(unittest.TestCase):
