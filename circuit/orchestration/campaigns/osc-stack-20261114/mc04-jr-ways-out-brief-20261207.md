@@ -118,3 +118,61 @@ pot end, pot wiper, other), what drives it, and the parts on the net that stay o
 | Rev | Date | Change |
 | --- | --- | --- |
 | Addendum 1 | 2026-12-07 | DS-343: stop rule corrected; tie census and link terms; S3 trial with the added link |
+
+## Addendum 2 (DS-344, 2026-12-07): path from the owner's choice to tracked sources
+
+The study part of this brief is closed at `c9192e94`. Cloud only. Every board is an unvalidated draft; a
+regenerated board is a candidate only after review; nothing is called validated. #318 stays HOLD.
+`design/grid/placements.lock.json` stays byte-equal (297300b0…8dbe8). KiCad 10.0.6 through
+`scripts/kicad/run.sh` only. Start each task with `bash scripts/checks/regen-all.sh` and commit tracked
+regeneration before task edits. `pnpm circuit:check` before and after. No outward actions. Pushes by the
+manager. Each step below gets its own bounded brief; this addendum sets order and gates.
+
+### Order
+
+| # | Step | Where | Gate or stop |
+| --- | --- | --- | --- |
+| 1 | Tie electrical review (desk) | review agent, read only | per-tie verdict; a "not acceptable" tie changes step 4 |
+| 2 | `k_capacity` (running) | wt-a scratch | report as measured; no change to its 3 h budget |
+| 3 | K slot ruling (DS-345) from `k_capacity` and the slot records | design authority | slot set, L08 slot site, cut-out and hole set fixed on paper |
+| 4 | Source change, stage 0: name every file that owns instance-to-board assignment, link allocation, definitions, regions and placement; list expected regenerated outputs | wt-b, desk | STOP if an owner file cannot be named or an output is hand-kept |
+| 5 | Source change: partition input (S3 to K, hardware on JR), link allocation (L08, 75 ties, DS-343 terms), `placement-distance-rule.json` under `design/`, K slots and DS-256 outline per DS-345; regenerate | wt-b | regeneration reproducible on a second run (DS-287 terms); lock byte-equal; `pnpm circuit:check` passes |
+| 6 | JR: placement by the generator, then the routing chain of stage 3 | wt-b, heavy slot | gate J1: at most 150 open edges (ASSUMED); DRC 0 errors, parity 0 against the real netlist |
+| 7 | K: gate K1, then K2 | wt-b, heavy slot | below |
+| 8 | Review, then merge to wt-a by the manager | – | no adoption before the review |
+
+Steps 1 and 2 run now. Step 4 may start now. Steps 5 to 7 wait for step 3.
+
+### Step 1: tie review scope
+
+- Inputs: stage 1d tie table, `link-gate.json` position classes, the schematic specification, component owner
+  bundles, `circuit-spec-integration`.
+- Per tie: kind, driver and load impedance, level, bandwidth, neighbours in the link, cable length, verdict.
+- LED nets: current where the specification gives it, return path on K and in the link.
+- Crosstalk: neighbour pairs ranked by aggressor edge rate and victim impedance; no number is invented.
+- Output: `reviews/mc04-s3-tie-review-20261207.md`. A paper review; simulation and measurement stay NOT RUN.
+
+### Gates for K
+
+| Gate | Condition |
+| --- | --- |
+| K1 capacity | slots, cut-out and holes applied; S3 parts seated; courtyard DRC clean; C1 and C2 caps met; unseated parts listed (target 0) |
+| K2 fan-out | classes 1 to 6: FH12 lands and bypass pairs complete, each shortfall a named blocking item (at most 3 to continue); unsited signal pins per 100 pins beside JR's |
+| K3 remainder | first measured open-edge figure for K; ruled when seen |
+
+### JR remainder after gate J1
+
+In order, each under its own ruling: the two named shortfalls; a 10-layer trial on the regenerated JR (owner
+decision before any definition change); a hand work list. Hand copper enters only as a committed source
+applied by a generator (DS-338).
+
+### NOT RUN by design
+
+- Routing of K beyond classes 1 to 6; JL beyond its fan-out check; P and EL.
+- Electrical simulation or measurement of ties; thermal effect of 357 more parts on K.
+- Carrier and clip geometry (#65); any 10-layer definition.
+- Any quote, order or fabrication file.
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 2 | 2026-12-07 | DS-344: owner chose the S3 move; source path, order, tie review, gates J1 and K1 to K3 |
