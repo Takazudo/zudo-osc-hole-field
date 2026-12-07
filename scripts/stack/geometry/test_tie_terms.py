@@ -139,3 +139,47 @@ class TieClassRules(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ReviewFixes(unittest.TestCase):
+    """Review of the merged 5a code (2026-12-07): LED pairing, the counting path and LED identity."""
+
+    def test_count_and_allocation_agree_when_no_led_is_named(self):
+        classes = ['ANALOGUE', 'LED', 'LED', 'CLIP', 'CLIP', 'TIE_OUTPUT']
+        sig = [(str(i), c, 's') for i, c in enumerate(classes)]
+        need = lg.circuits_needed(classes)
+        out = lg.allocation(sig, need)
+        self.assertEqual(sum(1 for p in out if p['kind'] != 'unused'), need)
+
+    def test_count_and_allocation_agree_with_named_leds_and_t2_holds(self):
+        classes = ['ANALOGUE', 'LED', 'LED', 'CLIP', 'CLIP', 'TIE_OUTPUT']
+        leds = [None, 'D1', 'D1', 'D2', 'D2', None]
+        sig = [(str(i), c, 's', lg.led_field(c, l)) for i, (c, l) in enumerate(zip(classes, leds))]
+        need = lg.circuits_needed(classes, leds=leds)
+        out = lg.allocation(sig, need)
+        self.assertEqual(sum(1 for p in out if p['kind'] != 'unused'), need)
+        self.assertEqual([e for e in lg.allocation_errors(out) if e.startswith('T2')], [])
+        self.assertLess(need, lg.circuits_needed(classes))
+
+    def test_link_record_carries_the_led_of_each_line(self):
+        class Ctx:
+            rule, adapter_order = 'a8', None
+        site = {'signals': ['A', 'LA', 'LK'], 'classes': ['ANALOGUE', 'LED', 'LED'], 'leds': [None, 'D7', 'D7']}
+        size = {'id': 's40', 'circuits': 40, 'connector': 'c', 'cable': 'k', 'cable_length_mm': 50}
+        rec = lg.link_record(Ctx(), 'T-L01', 'JR-K', 'JR', ['S1'], {'S1': site}, size)
+        self.assertEqual(rec['circuits_needed'], sum(1 for p in rec['positions'] if p['kind'] != 'unused'))
+        self.assertEqual({p.get('led') for p in rec['positions'] if p.get('class') == 'LED'}, {'D7'})
+        self.assertEqual(lg.allocation_errors(rec['positions']), [])
+
+    def test_counting_does_not_build_a_padded_allocation(self):
+        orig = lg.allocation
+        lg.allocation = lambda *a, **k: (_ for _ in ()).throw(AssertionError('allocation called'))
+        try:
+            self.assertGreater(lg.circuits_needed(['TIE_INPUT', 'ANALOGUE', 'LED', 'LED']), 0)
+        finally:
+            lg.allocation = orig
+
+    def test_led_identity_names_one_led_per_net(self):
+        spec = {'/X/LA': [{'ref': 'D1', 'role': 'magnitude_indicator:LED'}, {'ref': 'R1', 'role': 'x:R'}],
+                '/X/LB': [{'ref': 'D1', 'role': 'a:LED'}, {'ref': 'D2', 'role': 'b:LED'}], '/X/N': []}
+        self.assertEqual(lg.led_identity(['/X/LA', '/X/LB', '/X/N'], spec), {'/X/LA': 'D1'})

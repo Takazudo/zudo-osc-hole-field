@@ -199,6 +199,13 @@ def gate_sites(inp, rule='a8'):
     sites = links.link_sites(inp['cand'])
     for s in sites:
         s['classes'] = [classify(n, kinds, rules) for n in s['signals']]
+    led_nets = sorted({n for s in sites for n, c in zip(s['signals'], s['classes']) if c in LED_CLASSES})
+    if led_nets:
+        # DS-346 T2: the panel LED of each LED or CLIP line, from the specification (read only when such a line exists)
+        ident = led_identity(led_nets)
+        for s in sites:
+            if any(c in LED_CLASSES for c in s['classes']):
+                s['leds'] = [ident.get(n) if c in LED_CLASSES else None for n, c in zip(s['signals'], s['classes'])]
     ad_class = inp['gopts']['adapters']['class_of_signals'][rule]
     for key, pairs in adapter_sites(inp['cand']).items():
         for p in pairs:
@@ -211,22 +218,17 @@ def gate_sites(inp, rule='a8'):
     return sites
 
 
-def circuits_needed(classes, rule='a8'):
+def circuits_needed(classes, rule='a8', leds=None):
     """Circuits a link needs, or None when LOGIC and WIPER would share it. 'a7': DS-62. 'a8': DS-62 with DS-77 (a run
     of two or more LOGIC lines takes a ground on each side and no outer position) and DS-79 (static adapter lines
-    side by side, one ground)."""
+    side by side, one ground). `leds`, parallel to classes, names the panel LED of each LED or CLIP line (None
+    elsewhere); allocation() pairs the lines by the same names, so the count and the allocation agree."""
     if 'LOGIC' in classes and 'WIPER' in classes:
         return None
     if rule == 'a8' and any(c in TIE_CLASSES for c in classes):
-        # DS-346: count the positions of the tie-aware allocation; LED and CLIP lines pair in their listed order
-        sig, pair = [], 0
-        for i, c in enumerate(classes):
-            extra = {}
-            if c in LED_CLASSES:
-                extra = {'led': 'pair%d' % (pair // 2)}
-                pair += 1
-            sig.append(('n%d' % i, c, 'x', extra))
-        return sum(1 for p in allocation(sig, 10 ** 6, rule) if p['kind'] != 'unused')
+        # DS-346: the length of the tie-aware allocation sequence
+        leds = leds or [None] * len(classes)
+        return len(sequence([('n%d' % i, c, 'x', led_field(c, leds[i])) for i, c in enumerate(classes)], rule))
     if rule == 'a8' and classes and all(c == 'STATIC' for c in classes):
         return len(classes) + 1
     a = sum(1 for c in classes if c in LOUD)
@@ -272,9 +274,51 @@ def tie_sequence(tie):
     return seq
 
 
+def led_field(cls, led):
+    """The extra field of an LED or CLIP signal tuple: its panel LED, when known."""
+    return {'led': led} if cls in LED_CLASSES and led else {}
+
+
+def site_leds(site):
+    """The panel LED of each signal of a site (None for other classes or when unknown)."""
+    return site.get('leds') or [None] * len(site['classes'])
+
+
+def led_identity(names, spec_nets=None):
+    """{net: panel LED ref} for each net with exactly one LED member in the specification (role ending ':LED');
+    the specification is read only when called."""
+    if spec_nets is None:
+        sys.path.insert(0, str(sg.ROOT / 'scripts/checks'))
+        import io_partition60 as ip
+        spec_nets = ip.source_data()[1]
+    out = {}
+    for n in names:
+        leds = sorted({m['ref'] for m in spec_nets.get(n, ()) if m['role'].endswith(':LED')})
+        if len(leds) == 1:
+            out[n] = leds[0]
+    return out
+
+
 def allocation(signals, n, rule='a8', adapter_order=None):
-    """Positions 1..n: each a signal (net, class, site), a ground or unused. 'a7': DS-62 as in attempt a7. 'a8': DS-62
-    with DS-77 to DS-79 (rule text in link-gate-options.json allocation)."""
+    """Positions 1..n: each a signal (net, class, site[, fields]), a ground or unused. 'a7': DS-62 as in attempt a7.
+    'a8': DS-62 with DS-77 to DS-79 (rule text in link-gate-options.json allocation)."""
+    seq = sequence(signals, rule, adapter_order)
+    if len(seq) > n:
+        raise ValueError('allocation needs %d positions, link has %d' % (len(seq), n))
+    out = []
+    for i in range(n):
+        if i < len(seq):
+            x = seq[i]
+            out.append({'pos': i + 1, 'kind': 'ground'} if x is None else
+                       {'pos': i + 1, 'kind': 'signal', 'net': x[0], 'class': x[1], 'site': x[2],
+                        **(x[3] if len(x) > 3 else {})})
+        else:
+            out.append({'pos': i + 1, 'kind': 'unused'})
+    return out
+
+
+def sequence(signals, rule='a8', adapter_order=None):
+    """The ordered signals and grounds (None) of allocation(), without the unused tail."""
     static = rule == 'a8' and signals and all(s[1] == 'STATIC' for s in signals)
     allowed = LOUD + QUIET + (TIE_CLASSES if rule == 'a8' else ())
     bad = [s for s in signals if s[1] not in allowed] if not static else []
@@ -319,18 +363,7 @@ def allocation(signals, n, rule='a8', adapter_order=None):
                 seq.append(None)
         if not any(x is None for x in seq):
             seq.append(None)
-    if len(seq) > n:
-        raise ValueError('allocation needs %d positions, link has %d' % (len(seq), n))
-    out = []
-    for i in range(n):
-        if i < len(seq):
-            x = seq[i]
-            out.append({'pos': i + 1, 'kind': 'ground'} if x is None else
-                       {'pos': i + 1, 'kind': 'signal', 'net': x[0], 'class': x[1], 'site': x[2],
-                        **(x[3] if len(x) > 3 else {})})
-        else:
-            out.append({'pos': i + 1, 'kind': 'unused'})
-    return out
+    return seq
 
 
 def signal_units(positions):
@@ -468,13 +501,13 @@ def gate_cluster(sites, n, join_radius, prefix, rule='a8'):
         seed = min(rem, key=lambda s: (-round(math.hypot(s['xy'][0] - cx, s['xy'][1] - cy), 6), s['id']))
         members = [seed]
         rem.remove(seed)
-        need0 = circuits_needed(seed['classes'], rule)
+        need0 = circuits_needed(seed['classes'], rule, site_leds(seed))
         if need0 is None or need0 > n:
             k += 1
             out.append({'id': '%s%02d' % (prefix, k), 'centre': [r4(seed['xy'][0]), r4(seed['xy'][1])],
                         'members': [seed['id']], 'site_distances_mm': [0.0], 'oversize': need0})
             continue
-        cls = list(seed['classes'])
+        cls, lds = list(seed['classes']), list(site_leds(seed))
         while True:
             mx, my = links._centroid(members)
             cands = []
@@ -482,7 +515,7 @@ def gate_cluster(sites, n, join_radius, prefix, rule='a8'):
                 d = round(math.hypot(s['xy'][0] - mx, s['xy'][1] - my), 6)
                 if d > join_radius:
                     continue
-                need = circuits_needed(cls + s['classes'], rule)
+                need = circuits_needed(cls + s['classes'], rule, lds + site_leds(s))
                 if need is not None and need <= n:
                     cands.append((d, s['id'], s))
             if not cands:
@@ -491,6 +524,7 @@ def gate_cluster(sites, n, join_radius, prefix, rule='a8'):
             members.append(s)
             rem.remove(s)
             cls += s['classes']
+            lds += site_leds(s)
         k += 1
         mx, my = links._centroid(members)
         out.append({'id': '%s%02d' % (prefix, k), 'centre': [r4(mx), r4(my)], 'members': sorted(s['id'] for s in members),
@@ -534,7 +568,8 @@ def stable_clusters(sites, base, n, join_radius, prefix, rule='a8'):
             d = round(math.hypot(s['xy'][0] - cx, s['xy'][1] - cy), 6)
             if d > join_radius:
                 continue
-            need = circuits_needed([k for m in ms for k in m['classes']] + list(s['classes']), rule)
+            need = circuits_needed([k for m in ms for k in m['classes']] + list(s['classes']), rule,
+                                   [k for m in ms for k in site_leds(m)] + site_leds(s))
             if need is None or need > n:
                 continue
             if best is None or (d, cid) < best[0]:
@@ -545,7 +580,7 @@ def stable_clusters(sites, base, n, join_radius, prefix, rule='a8'):
     out = []
     for cid, ms in kept:
         c = _finish_cluster(cid, ms)
-        need = circuits_needed([k for m in ms for k in m['classes']], rule)
+        need = circuits_needed([k for m in ms for k in m['classes']], rule, [k for m in ms for k in site_leds(m)])
         if need is None or need > n:
             if len(ms) > 1:
                 raise ValueError('baseline link %s no longer fits %d circuits' % (cid, n))
@@ -1146,10 +1181,11 @@ def smallest_miss(tally):
 # ---------------------------------------------------------------- placement of the gate option
 
 def link_record(ctx, lid, joint, front, members, site_by, size):
-    sig = [(n, c, m) for m in members for n, c in zip(site_by[m]['signals'], site_by[m]['classes'])]
-    classes = [c for _, c, _ in sig]
+    sig = [(n, c, m, led_field(c, led)) for m in members
+           for n, c, led in zip(site_by[m]['signals'], site_by[m]['classes'], site_leds(site_by[m]))]
+    classes = [x[1] for x in sig]
     n = size['circuits']
-    need = circuits_needed(classes, ctx.rule)
+    need = circuits_needed(classes, ctx.rule, [x[3].get('led') for x in sig])
     pos = allocation(sig, n, ctx.rule, ctx.adapter_order) if need is not None and need <= n else []
     return {'id': lid, 'joint': joint, 'front_board': front, 'members': list(members),
             'signals': len(sig), 'grounds': sum(1 for p in pos if p['kind'] == 'ground'),
@@ -1928,6 +1964,7 @@ def check(doc, inp, sites=None):
     flags = dict(RECORD, **doc.get('flags', {}))
     sites = sites or gate_sites(inp, flags['allocation'])
     site_by = {s['id']: s for s in sites}
+    led_of = {n: led for s in sites for n, led in zip(s['signals'], site_leds(s)) if led}
     model = cached_model(inp, sites, flags)
     ctx = Ctx(inp, model, flags)
     gopts = inp['gopts']
@@ -1974,7 +2011,7 @@ def check(doc, inp, sites=None):
                 errs.append('%s: gone (%s) but still carries signals or a place' % (tag, r['gone']))
             continue
         classes = [x[1] for x in want]
-        need = circuits_needed(classes, ctx.rule) if want else None
+        need = circuits_needed(classes, ctx.rule, [led_of.get(x[0]) for x in want]) if want else None
         recorded_need = r.get('c6_circuits_needed', r['circuits_needed']) if c6_valid else r['circuits_needed']
         if want and need != recorded_need:
             errs.append('%s: records %s circuits needed, the rule gives %s' %

@@ -47,7 +47,9 @@ CLASSES = 'design/stack/link-electrical/inputs.json'
 
 
 def inputs():
-    """The files this generator reads directly, then every file links_gate.load_inputs() reads."""
+    """The files this generator reads directly, then every file links_gate.load_inputs() reads. Not listed: the
+    schematic specification (spec modules, symbols and footprints) that spec_source() reads through
+    io_partition60.source_data() when a target net has a tie class."""
     return list(dict.fromkeys([GATE, K_FILE, *FRONT.values(), PARTITION, GATE_OPTIONS, CLASSES, *lg.load_input_files()]))
 
 
@@ -102,7 +104,10 @@ def spec_fields(net, c, packages, spec_nets, units):
 
 def place_nets(pos, todo, cls, fields, order):
     """Place each net of todo on a free position of one link where rule a8 holds. Both nets of one LED (same
-    'led') form one unit and take two adjacent positions together, so T2 can hold. Returns (pos, added, missing)."""
+    'led') form one unit and take two adjacent positions together, so T2 can hold. When one net of an LED is
+    already held on a link, the new one takes a free position next to it; failing that, the held net is freed and
+    both are placed together (its entry in `added` names where it came from). An LED named by more than two nets is
+    refused with a reason. Returns (pos, added, missing)."""
     units, pairs = [], {}
     for n in sorted(todo, key=lambda n: (cls(n), n)):
         led = fields.get(n, {}).get('led')
@@ -113,26 +118,69 @@ def place_nets(pos, todo, cls, fields, order):
             pairs[led].append(n)
         else:
             units.append([n])
+    held_by_led = {}
+    for lid, ps in pos.items():
+        for p in ps:
+            if p['kind'] == 'signal' and p.get('class') in lg.LED_CLASSES and p.get('led'):
+                held_by_led.setdefault(p['led'], []).append((lid, p['pos'], p['net']))
+
+    def signal(s, n):
+        return {'pos': s, 'kind': 'signal', 'net': n, 'class': cls(n), 'site': 'netlist', **fields.get(n, {})}
+
+    def fits(lid, slots, unit):
+        ps = pos[lid]
+        if any(s < 1 or s > len(ps) or ps[s - 1]['kind'] != 'unused' for s in slots):
+            return None
+        trial = [dict(q) for q in ps]
+        for s, n in zip(slots, unit):
+            trial[s - 1] = signal(s, n)
+        if all(cls(n) != 'UNCLASSIFIED' for n in unit) and not lg.allocation_errors(trial, adapter_order=order):
+            return trial
+        return None
+
+    def anywhere(unit):
+        for lid in sorted(pos, key=lambda i: -sum(1 for p in pos[i] if p['kind'] == 'unused')):
+            for p in pos[lid]:
+                slots = [p['pos'] + k for k in range(len(unit))]
+                trial = fits(lid, slots, unit)
+                if trial is not None:
+                    pos[lid] = trial
+                    return lid, slots
+        return None
+
     added, missing = [], []
     for unit in units:
-        placed = None
-        for lid in sorted(pos, key=lambda i: -sum(1 for p in pos[i] if p['kind'] == 'unused')):
-            ps = pos[lid]
-            for p in ps:
-                slots = [p['pos'] + k for k in range(len(unit))]
-                if any(s > len(ps) or ps[s - 1]['kind'] != 'unused' for s in slots):
-                    continue
-                trial = [dict(q) for q in ps]
-                for s, n in zip(slots, unit):
-                    trial[s - 1] = {'pos': s, 'kind': 'signal', 'net': n, 'class': cls(n), 'site': 'netlist', **fields.get(n, {})}
-                if all(cls(n) != 'UNCLASSIFIED' for n in unit) and not lg.allocation_errors(trial, adapter_order=order):
+        led = fields.get(unit[0], {}).get('led') if cls(unit[0]) in lg.LED_CLASSES else None
+        held = held_by_led.get(led, []) if led else []
+        if led and len(unit) + len(held) > 2:
+            why = 'LED %s is named by %d nets; one LED pairs two' % (led, len(unit) + len(held))
+            missing += [{'net': n, 'class': cls(n), 'reason': why} for n in unit]
+            continue
+        placed, moved = None, None
+        if held:
+            lid, hp, hn = held[0]
+            for s in (hp + 1, hp - 1):
+                trial = fits(lid, [s], unit)
+                if trial is not None:
                     pos[lid] = trial
-                    placed = (lid, slots)
+                    placed = (lid, [s])
                     break
-            if placed:
-                break
+            if placed is None:
+                saved = pos[lid][hp - 1]
+                pos[lid][hp - 1] = {'pos': hp, 'kind': 'unused'}
+                unit = sorted(unit + [hn], key=lambda n: (cls(n), n))
+                placed = anywhere(unit)
+                if placed is None:
+                    pos[lid][hp - 1] = saved
+                    unit = [n for n in unit if n != hn]
+                else:
+                    moved = (hn, {'link': lid, 'pos': hp})
+        else:
+            placed = anywhere(unit)
         if placed:
-            added += [{'link': placed[0], 'pos': s, 'net': n, 'class': cls(n), **fields.get(n, {})} for s, n in zip(placed[1], unit)]
+            added += [{'link': placed[0], 'pos': s, 'net': n, 'class': cls(n), **fields.get(n, {}),
+                       **({'moved_from': moved[1]} if moved and n == moved[0] else {})}
+                      for s, n in zip(placed[1], unit)]
         else:
             missing += [{'net': n, 'class': cls(n)} for n in unit]
     return pos, added, missing

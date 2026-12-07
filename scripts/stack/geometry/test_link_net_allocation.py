@@ -65,4 +65,39 @@ class ReviewFindings(unittest.TestCase):
         self.assertEqual(lna.spec_fields('/X/LED_A','CLIP',{},nets,[]),{'led':'D7'})
 
 
+
+class LedMates(unittest.TestCase):
+    """Review of the merged 5a code (2026-12-07), nit 4: LED mates split between held and new nets."""
+    cls={'/X/LED_A':'LED','/X/LED_K':'LED','/X/LED_B':'LED'}.get
+
+    def test_a_held_mate_with_no_free_neighbour_moves_and_both_land_together(self):
+        ps=unused(12)
+        ps[0]={'pos':1,'kind':'ground'};ps[2]={'pos':3,'kind':'ground'}
+        ps[1]={'pos':2,'kind':'signal','net':'/X/LED_A','class':'LED','site':'s','led':'D1'}
+        fields={'/X/LED_A':{'led':'D1'},'/X/LED_K':{'led':'D1'}}
+        pos,added,missing=lna.place_nets({'L1':ps},{'/X/LED_K'},self.cls,fields,[])
+        self.assertEqual(missing,[])
+        at={q['net']:q for q in pos['L1'] if q['kind']=='signal'}
+        self.assertEqual(abs(at['/X/LED_A']['pos']-at['/X/LED_K']['pos']),1)
+        self.assertEqual(pos['L1'][1]['kind'],'unused')
+        self.assertEqual([a['moved_from'] for a in added if a['net']=='/X/LED_A'],[{'link':'L1','pos':2}])
+        self.assertEqual(lna.lg.allocation_errors(pos['L1']),[])
+
+    def test_a_held_mate_with_a_free_neighbour_keeps_its_place(self):
+        ps=unused(12)
+        ps[2]={'pos':3,'kind':'signal','net':'/X/LED_A','class':'LED','site':'s','led':'D1'}
+        fields={'/X/LED_A':{'led':'D1'},'/X/LED_K':{'led':'D1'}}
+        pos,added,missing=lna.place_nets({'L1':ps},{'/X/LED_K'},self.cls,fields,[])
+        self.assertEqual(missing,[])
+        self.assertEqual(pos['L1'][2]['net'],'/X/LED_A')
+        self.assertIn(added[0]['pos'],(2,4))
+
+    def test_an_led_named_by_three_nets_is_refused_with_a_reason(self):
+        fields={n:{'led':'D1'} for n in ('/X/LED_A','/X/LED_K','/X/LED_B')}
+        pos,added,missing=lna.place_nets({'L1':unused(12)},set(fields),self.cls,fields,[])
+        self.assertEqual(added,[])
+        self.assertEqual(len(missing),3)
+        self.assertTrue(all('names' in m.get('reason','') or 'named by 3 nets' in m.get('reason','') for m in missing))
+
+
 if __name__=='__main__':unittest.main()
