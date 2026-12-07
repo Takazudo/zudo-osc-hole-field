@@ -1,0 +1,187 @@
+{
+  "test": "FA stage 0 source map (DS-349, Addendum 6 of mc04-jr-ways-out-brief-20261207.md)",
+  "base_commit": "6c23dd1f",
+  "branch": "local/fh12-adopt-20261207",
+  "status": "desk map; no source edited, nothing regenerated, no KiCad run; every board is an unvalidated draft; #318 HOLD",
+  "lock_sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+  "durable_root": "/mnt/project-files/osc-fh12-variant",
+  "candidates": {
+    "K": {
+      "named_in_brief": ["c12c16161c26b7686b1bbc8baa32d5262c3a9cdd795ce68ebf8bf7b015e3f21f", "2d6ddeaacd1d6c048613113638b78172d5ddea625810867702c25d2828ab87b2"],
+      "fa1_target": {"path": "eight-layer/boards/v8-osc-core/osc-core.kicad_pcb", "sha256": "2d6ddeaacd1d6c048613113638b78172d5ddea625810867702c25d2828ab87b2"},
+      "placement_source": {"path": "stage3-sources/K-run2h/k-candidate.kicad_pcb", "sha256": "c12c16161c26b7686b1bbc8baa32d5262c3a9cdd795ce68ebf8bf7b015e3f21f"},
+      "chain": ["mc04_k_replace run2h", "fh12_variant place_s3 (fh12s3)", "fh12_variant rules_s3 (fh12s3r)", "sub_toggle_variant run_sub_s3 (subs3)", "fh12_mount_agnd run_mount (mnta 68e34bd5)", "variant_rebuild_8l v8_make (v8)"]
+    },
+    "JL": {
+      "fa1_target": {"path": "eight-layer/boards/v8r2-osc-jack-left/osc-jack-left.kicad_pcb", "sha256": "4035ce51dee7b0137509ad2d0c3f570afffc549dcfdbc552926b2748c3b108c4"},
+      "placement_source": {"path": "stage3-sources/JL-run282/osc-jack-left.kicad_pcb", "sha256": "b219e11293df9873937517851d8ef90ae6c4da022a1da9cc698d59836c43aa3e"},
+      "chain": ["front_replace run282", "place_s3", "rules_s3", "run_mount (mnta 0e33056e)", "v8_make (v8 07675863)", "reidentify_planes (v8r2)"]
+    },
+    "JR": {
+      "fa1_target": {"path": "eight-layer/boards/v8r2-osc-jack-right/osc-jack-right.kicad_pcb", "sha256": "fb58d7d5d05d87c6286114aeb667807220865bb4b60c125a2d45002287c7dcb6"},
+      "placement_source": {"path": "stage3-sources/JR-run282/osc-jack-right.kicad_pcb", "sha256": "ac724e99774e14edee3319235c8cefc42072a7d709497b47d164091522cc2adb"},
+      "chain": ["front_replace run282", "place_s3", "rules_s3", "run_mount (mnta f739e8ac)", "v8_make (v8 10239aee)", "reidentify_planes (v8r2)"]
+    },
+    "P": {
+      "named_in_brief": ["40c306e1057b0a70e9752b06bfdb7ca84131c05a8ae0c83dc39412b3919d9725"],
+      "fa1_target_proposed": {"path": "mount-agnd/boards/mnta-osc-control/osc-control.kicad_pcb", "sha256": "e1a075ebaf4e478bc39c00c0c5543ab093145e484edba86c5ab96f9e973cc5e9", "ruling_needed": "STOP-2"},
+      "placement_source": {"path": "stage3-sources/P-run282/osc-control-routed-draft.kicad_pcb", "sha256": "40c306e1057b0a70e9752b06bfdb7ca84131c05a8ae0c83dc39412b3919d9725"},
+      "chain": ["front_replace run270 + tidy_p_282 (run282)", "place_s3 (fh12s3 3f8a343a)", "rules_s3", "el_joint_parts place_joint + tab_outline (eljs4, = cltpt4 82dd8be3)", "run_sub_s3 (subs3)", "run_mount (mntb 2525ef71 base, mnta e1a075eb)"]
+    },
+    "EL": {
+      "fa1_target_proposed": {"path": "clt-pad-trim/boards/cltptm-osc-stage-optical/osc-stage-optical.kicad_pcb", "sha256": "d0f450b0da5062de581b5641cf6de2f1277a17adec68ec87cd41f158fd978577", "ruling_needed": "STOP-2"},
+      "placement_source": {"path": "boards/osc-stage-optical/osc-stage-optical.kicad_pcb (tracked)", "sha256": "7e0d9a25c13a5108439d391815409ddd60cc837db0563d45adb5f5a137fa2d61"},
+      "chain": ["place_s3 (GH removed)", "el_joint_parts place_joint (eljs4) + cut_reserve (eljcut)", "run_mount (mntp, no FH12 on EL)", "clt_pad_trim rules_trim + rebuild (cltptm = cltptcut)"]
+    },
+    "O1": {"fa1_target": {"path": "mount-agnd/boards/mnta-osc-octave-1/osc-octave-1.kicad_pcb", "sha256": "22dc0ca733ff0374a48ce8af97be83c3394480af0f5841ae1322c02f419175e6"}, "placement_source": {"path": "boards/osc-octave-1/osc-octave-1.kicad_pcb (tracked)", "sha256": "be549b6f8ec4a64e35b22391705284b2da6929d4efe269c58291c3ed8c4c52e5"}},
+    "O3": {"fa1_target": {"path": "mount-agnd/boards/mnta-osc-octave-3/osc-octave-3.kicad_pcb", "sha256": "2fbd970314a1db3cc6f2c864acb8c53d143510e7a15ad39efeb9308dfca7fad2"}, "placement_source": {"path": "boards/osc-octave-3/osc-octave-3.kicad_pcb (tracked)", "sha256": "f9e8be0e5f6d352667dd4b66f529cadb84660baec6dddd47903e2cb91eb90eb2"}},
+    "O5": {"fa1_target": {"path": "mount-agnd/boards/mnta-osc-octave-5/osc-octave-5.kicad_pcb", "sha256": "38fa9699969cfbc0e6c7052cb3a6b1288826d82e443d4a0c6526fece8bfbd30e"}, "placement_source": {"path": "boards/osc-octave-5/osc-octave-5.kicad_pcb (tracked)", "sha256": "5004d00f5fb85dbe47e7fd98ceda07c9a861e728bc08269e8b750e7fc4b860e1"}}
+  },
+  "tracked_boards": {
+    "K": {"path": "boards/osc-core/osc-core.kicad_pcb", "sha256": "e866406a65645fb0cc3a126b63c55172b0a8e5a1af2808132dd7665f1f1aa2f1"},
+    "JL": {"path": "boards/osc-jack-left/osc-jack-left.kicad_pcb", "sha256": "94d79e3d0b5db1ea7209eb4034c9e6206f8f96d5fe2afc73c92802adffc3e53b"},
+    "JR": {"path": "boards/osc-jack-right/osc-jack-right.kicad_pcb", "sha256": "1dc550996816da9f03815230de811fb47dea5b1f3a615f49a75637c5ee0bb423"},
+    "P": {"path": "boards/osc-control/osc-control-routed-draft.kicad_pcb", "sha256": "111c5af77fa5fff3ebe96de988197fac36f37eb54d332c66b36477fa3b6e7f44", "second_board": {"path": "boards/osc-control/osc-control-layout.kicad_pcb", "sha256": "24face0c33510e2920e3549bd3e287b900500a35630f9ce60942fde46d826087"}},
+    "EL": {"path": "boards/osc-stage-optical/osc-stage-optical.kicad_pcb", "sha256": "7e0d9a25c13a5108439d391815409ddd60cc837db0563d45adb5f5a137fa2d61"},
+    "O1": {"path": "boards/osc-octave-1/osc-octave-1.kicad_pcb", "sha256": "be549b6f8ec4a64e35b22391705284b2da6929d4efe269c58291c3ed8c4c52e5"},
+    "O3": {"path": "boards/osc-octave-3/osc-octave-3.kicad_pcb", "sha256": "f9e8be0e5f6d352667dd4b66f529cadb84660baec6dddd47903e2cb91eb90eb2"},
+    "O5": {"path": "boards/osc-octave-5/osc-octave-5.kicad_pcb", "sha256": "5004d00f5fb85dbe47e7fd98ceda07c9a861e728bc08269e8b750e7fc4b860e1"}
+  },
+  "text_diff_method": "host Python text read of footprint blocks (Reference property, first at, first layer) and Edge.Cuts graphics without UUIDs; not the oracle; pad nets not compared",
+  "text_diff": {
+    "K":  {"refs_tracked": 3865, "refs_candidate": 3765, "common": 3669, "only_tracked": {"JST_GH3": 123, "JST_GH8": 63, "JST_GH7": 10}, "only_candidate": {"FH12": 62, "SUB R0603": 18, "SUB C0603": 10, "SUB SOIC-14": 6}, "common_pose_differs": 3624, "common_face_differs": 1429, "candidate_vs_placement_source_pose_differs": 0, "outline_equal": false, "edge_items": [6, 8]},
+    "JL": {"refs_tracked": 1077, "refs_candidate": 1056, "common": 1046, "only_tracked": {"JST_GH8": 27, "JST_GH3": 4}, "only_candidate": {"FH12": 10}, "common_pose_differs": 839, "common_face_differs": 50, "candidate_vs_placement_source_pose_differs": 0, "outline_equal": true},
+    "JR": {"refs_tracked": 1023, "refs_candidate": 1000, "common": 993, "only_tracked": {"JST_GH8": 30}, "only_candidate": {"FH12": 7}, "common_pose_differs": 782, "common_face_differs": 29, "candidate_vs_placement_source_pose_differs": 0, "outline_equal": true},
+    "P":  {"refs_tracked": 418, "refs_candidate": 341, "common": 291, "only_tracked": {"JST_GH3": 127}, "only_candidate": {"FH12": 42, "TW-04 joint": 6, "SUB toggle 2MS": 2}, "common_pose_differs": 56, "common_face_differs": 0, "candidate_vs_placement_source_pose_differs": 0, "outline_equal": false, "edge_items": [10, 30]},
+    "EL": {"refs_tracked": 144, "refs_candidate": 144, "common": 138, "only_tracked": {"JST_GH8": 6}, "only_candidate": {"CLT-104 joint": 6}, "common_pose_differs": 0, "outline_equal": true},
+    "O1": {"refs_tracked": 1, "only_tracked": {"JST_GH7": 2}, "only_candidate": {"FH12": 1}, "common_pose_differs": 0, "outline_equal": true},
+    "O3": {"only_tracked": {"JST_GH7": 2}, "only_candidate": {"FH12": 1}, "common_pose_differs": 0, "outline_equal": true},
+    "O5": {"only_tracked": {"JST_GH7": 2}, "only_candidate": {"FH12": 1}, "common_pose_differs": 0, "outline_equal": true}
+  },
+  "items": [
+    {
+      "item": "GH headers (K 196, JL 31, JR 30, P 127, EL 6, O1/O3/O5 2 each; 400 footprints)",
+      "owner": ["scripts/schgen/project_boards.py interface_family(connector_style=gh_header_style)", "scripts/checks/connector_packing35.py -> design/partition/connector-packing-candidate.json (GH sites)", "scripts/checks/partition35.py -> design/boards/<id>.json", "scripts/pcbgen/sync.py (board, outside regen-all)"],
+      "variant_source": "fh12_variant/variant.py --variant (run_variant.sh): connector_style=FH12 style, gh-disposition.json (200 GH harness dispositions), retired_refs; place_s3.py removes GH footprints on the board copies",
+      "outputs_in_regen_all": ["boards/*/*.kicad_sch and sheets/", "design/partition/connector-packing-candidate.json", "design/partition/partition.json", "design/partition/floorplan-candidate.json", "design/boards/<id>.json", "design/reports/board-net-tokens.json", "design/reports/board-erc.json", "master netlist export", "design/reports/instrument-readiness.json", "board docs (build_board_docs)"],
+      "outputs_outside": ["boards/*/*.kicad_pcb via sync.py"],
+      "hand_kept": ["scripts/checks/test_connector_packing35.py (JACK_SITES JL 27, JR 30; GH slot errors)", "scripts/checks/test_partition35.py ('GH return derating exceeded P/JL')", "scripts/checks/test_partition35_loom.py (GH_normal_return_bounds JL < .482)"]
+    },
+    {
+      "item": "K service apertures (196, K-SERVICE holes)",
+      "owner": ["scripts/checks/connector_packing35.py (K_service_apertures)", "scripts/checks/partition35.py (K-SERVICE holes and COLLAR keep-outs)", "scripts/checks/partition35_loom.py (K service depths)"],
+      "variant_source": "none: the variant boards inherit no service apertures because run2h is a board copy; there is no source-level switch today",
+      "outputs_in_regen_all": ["design/partition/connector-packing-candidate.json", "design/boards/osc-core.json holes/keepouts", "partition35 loom/mechanical/drawing reports"],
+      "outputs_outside": ["boards/osc-core/osc-core.kicad_pcb"],
+      "hand_kept": ["scripts/checks/test_partition35_loom.py lines 80 and 95 (hook_sweep (86.5,90); K_service_depths support [94,116] hook [86.5,90])"]
+    },
+    {
+      "item": "FH12 connectors and lands (124 parts J7nnn01/J7nnn02 on B.Cu; K 62, P 42, JL 10, JR 7, O1/O3/O5 1)",
+      "owner": ["scripts/libgen/gen_fh12_connectors.py (footprints and symbols: tracked, unchanged by FA)", "scripts/schgen/project_boards.py (connector_style)", "design/stack/geometry/links/link-gate.json via scripts/stack/geometry/links_gate.py (sites)", "scripts/stack/geometry/link_net_allocation.py -> link-net-allocation.json"],
+      "variant_source": "variant.py (symbols/nets, link-net-allocation-candidate.json, pin_order.py), place_s3.py (seat at site box: DS-269 record, else mc04_k_replace/link-resite-run2e.json, else link-gate.json; cable entry from link-gate-variant.json), rules_s3.py (two FH12 rules)",
+      "outputs_in_regen_all": ["schematics and netlists", "design/reports/board-erc.json", "instrument-readiness.json"],
+      "outputs_outside": ["boards/*/*.kicad_pcb", "boards/*/*.kicad_dru (FH12 rules; no tracked generator writes these files)", "design/stack/geometry/links/link-gate.json and link-net-allocation.json (stack generators, outside regen-all)"],
+      "hand_kept": ["36 Block fields of rail test points change with the variant pagination (place_s3 fields_synced)"]
+    },
+    {
+      "item": "Mounting pads on AGND (248 MP pins)",
+      "owner": ["symbols MP1/MP2 MOUNT pins (tracked)", "scripts/schgen/project_boards.py interface_family net assignment"],
+      "variant_source": "variant.py --mount-net AGND (also via variant_joint.py, variant_sub.py, run_sub.sh); board re-net by fh12_mount_agnd/renet_mount.py (run_mount.sh)",
+      "outputs_in_regen_all": ["schematics, netlists, board-erc.json (3 AGND single-pin warnings on O1/O3/O5 disappear)"],
+      "outputs_outside": ["boards/*/*.kicad_pcb pad nets"],
+      "hand_kept": ["owner bundle tab net field stays UNASSIGNED until adoption (fh12_mount_agnd NOT RUN list)"]
+    },
+    {
+      "item": "Joint parts (6 CLT-104 on EL J60101..J60601, 6 TW-04 on P J60102..J60602), P tabs (5 rectangles), EL reserve cut, CLT pad trim",
+      "owner": ["scripts/libgen/gen_samtec_el_joint.py (tracked, includes DS-308 trim)", "design/stack/geometry/stack-candidate.json EL-P-E1..E6 pin maps and candidate.tabs", "scripts/checks/partition35.py + partition-input.json (outline, UNSELECTED-BULK-2/3 keep-outs)"],
+      "variant_source": "el_joint_parts/variant_joint.py, place_joint.py, tab_outline.py, cut_reserve.py (run_joint.sh, run_s4.sh, run_cut.sh); clt_pad_trim/rules_trim.py (EL .kicad_dru, scoped 0.20 mm hole rule)",
+      "outputs_in_regen_all": ["EL and P schematics, netlists, board-erc.json", "design/boards/osc-control.json outline, design/boards/osc-stage-optical.json keep-outs"],
+      "outputs_outside": ["boards/osc-control/*.kicad_pcb", "boards/osc-stage-optical/osc-stage-optical.kicad_pcb", "boards/osc-stage-optical/osc-stage-optical.kicad_dru (new file)"],
+      "hand_kept": ["scripts/checks/test_partition35.py line 109 (UNSELECTED-BULK count on JR = 3; EL equivalent to be checked)", "link_recheck/check.py conditional pass-through rule (DS-302)"]
+    },
+    {
+      "item": "SUB toggle (K: 34 parts on O2/O4 SUB cores; P: SW201, SW401 2MS3 toggles; L08 SUB_SEL positions)",
+      "owner": ["design/spec/modules/oscillator.py finish()", "design/spec/modules/io_partition.py refine()/split_tssop_instances()", "design/spec/instrument.py specification()", "design/stack/sub-toggle/spec.json"],
+      "variant_source": "sub_toggle_variant/variant_sub.py transform after finish() (DS-297 (4) option (a)), place_sub.py, run_sub.sh, run_sub_s3.sh; link_net_alloc/link-net-allocation-candidate-sub.json",
+      "outputs_in_regen_all": ["K and P schematics, netlists, board-erc.json, instrument-readiness.json (pins oscillator.py, instrument.py, io_partition.py hashes)"],
+      "outputs_outside": ["boards/osc-core, boards/osc-control"],
+      "hand_kept": ["records pinning oscillator.py/instrument.py/io_partition.py by sha256 if the transform moves into design/spec: mc02_passive_options/source-pins.json, design/power/protection58-audit.json, design/stack/sub-toggle/spec.json, stage37/stage38 records, mc04_s13 result.json, spice envelope/wavefolder"]
+    },
+    {
+      "item": "K cut-out and holes (DS-256 cut-out; K-SUP set; COLLAR-K-SUP-1)",
+      "owner": ["design/partition/partition-input.json boards.K (outline, supports_mm)", "scripts/checks/partition35.py (K-SUP holes, COLLAR-<hole>)"],
+      "variant_source": "mc04_k_replace run2h board outline (copied through the chain); no source-level owner today",
+      "outputs_in_regen_all": ["design/boards/osc-core.json", "partition35 drawing/mechanical/floorplan reports", "fixings consumers through partition.json"],
+      "outputs_outside": ["boards/osc-core/osc-core.kicad_pcb Edge.Cuts (tracked 6 items, candidate 8)"],
+      "hand_kept": ["scripts/checks/test_partition35_loom.py support_mm [94,116]", "scripts/checks/test_partition35.py, test_partition35_mechanical.py (to be re-read at stage 1)"]
+    },
+    {
+      "item": "Placements (poses of all existing parts)",
+      "owner": ["board files are retained state: scripts/pcbgen/sync.py keeps prior poses of existing footprints and seats new ones at FootprintOriginMm x,y only (no rotation or face)", "design/partition/floorplan-candidate.json (partition35_floorplan) + scripts/partition/k_block_poses.py (73 relocated K block parts)"],
+      "variant_source": "mc04_k_replace (run2c..run2h, KR_RUN2H), front_replace (DS-270..DS-282, FR_RUN), place_s3, place_joint, place_sub",
+      "outputs_in_regen_all": ["FootprintOriginMm fields in schematics if the floorplan changes"],
+      "outputs_outside": ["boards/*/*.kicad_pcb"],
+      "hand_kept": ["scripts/checks/test_io_partition60.py block-move counts (moved == members)", "scripts/pcbgen/test_copper_identity.py pins K e866406a"]
+    },
+    {
+      "item": "Rules (FH12 land rules on 7 boards; EL CLT scoped hole rule)",
+      "owner": ["boards/<id>/<id>.kicad_dru: kept files; no tracked generator writes them (sync.py does not)"],
+      "variant_source": "fh12_variant/rules_s3.py (rules 1 and 2, pattern J7?????), clt_pad_trim/rules_trim.py",
+      "outputs_in_regen_all": [],
+      "outputs_outside": ["boards/{osc-core,osc-jack-left,osc-jack-right,osc-control}/*.kicad_dru appended", "boards/osc-octave-{1,3,5}/*.kicad_dru new", "boards/osc-stage-optical/*.kicad_dru new"],
+      "hand_kept": []
+    }
+  ],
+  "routes": {
+    "K": {"route": 2, "route_1_feasible": false, "why": "run2h is the end of eight study runs with hand decisions (H1 face move, U6101 DS-264 pose, DS-247 moves) behind KR_RUN2H, reading untracked cache boards; 3624 of 3669 common parts move and 1429 change face; place_s3 and place_sub add 96 more"},
+    "JL": {"route": 2, "route_1_feasible": false, "why": "front_replace DS-271..DS-282 with hand_281 hand rule and tidy_282; byte-identical only at the recorded path (DS-282 finding 7); 839 moves, 50 face changes"},
+    "JR": {"route": 2, "route_1_feasible": false, "why": "same chain as JL plus the R7328 hand pose; 782 moves, 29 face changes"},
+    "P": {"route": 2, "route_1_feasible": false, "why": "DS-270 candidate + apply270 + tidy_p_282, then place_s3, place_joint (tabs, TW), place_sub (toggles at lock xy, rotation 0); 56 moves, outline changes"},
+    "EL": {"route": 1, "route_1_feasible": true, "why": "no existing part moves; 6 CLT parts seated by place_joint from tracked stack-candidate.json sites; route 2 equally possible"},
+    "O1": {"route": "1 or 2", "route_1_feasible": true, "why": "no existing part moves; 1 FH12 seated by the place_s3 site rule, whose inputs are study files (STOP-4)"},
+    "O3": {"route": "1 or 2", "route_1_feasible": true, "why": "as O1"},
+    "O5": {"route": "1 or 2", "route_1_feasible": true, "why": "as O1"}
+  },
+  "sub_toggle_can_be_left_out": {
+    "answer": "not without a ruling",
+    "why": "the K and P candidates carry it: v8 K has 3773 footprints = run2h 3677 + 62 FH12 + 34 SUB; mnta P has SW201/SW401; the L08 SUB_SEL positions use the -sub allocation. Leaving it out makes FA1 differ by 34 K parts, 2 P parts and the L08 pad nets, and leaves /O2/OCT_SELECTED and /O4/OCT_SELECTED open on K. A SUB-free candidate would need a new chain run (mount and v8 on the fh12s3r bases) that is not durable today."
+  },
+  "board_hash_consumers": {
+    "inside_regen_all": ["design/reports/instrument-readiness.json (scripts/checks/instrument_readiness.py; pins all 8 tracked boards and design/boards/*.json)"],
+    "outside_regen_all_generated": [
+      "design/stack/geometry/stack-candidate.json (scripts/stack/geometry/generate.py)",
+      "design/stack/geometry/links/link-gate.json (scripts/stack/geometry/links_gate.py)",
+      "design/stack/geometry/links/link-candidate.json, link-candidate-p-small.json (scripts/stack/geometry/links.py)",
+      "design/stack/geometry/links/link-net-allocation.json (scripts/stack/geometry/link_net_allocation.py)",
+      "design/stack/geometry/links/link-gate-c6-source.json (scripts/stack/link_electrical/c6_report.py)",
+      "design/stack/fixings/fixing-sites.json and README.md (scripts/stack/fixings/fixings.py, fixings_readme.py)",
+      "design/stack/mechanics/stackups.json (scripts/stack/mechanics/stack_mechanics*.py)",
+      "design/stack/trimmers/relocation-plan.json (scripts/stack/trimmers/generate.py; pins K)",
+      "design/stack/power-posts/envelopes.json (scripts/stack/power_posts/measure_envelopes.py; pins P)",
+      "project/osc-hole-field/instrument-preview/configuration.json, view-data.json and doc/public/assets/osc-hole-field/instrument-3d.html (project/osc-hole-field/instrument-preview/build.py, extract.py)",
+      "scripts/checks/mc02_connector_mapping/manifest.json (scripts/checks/mc02_connector_mapping/mapping.py)",
+      "boards/osc-octave-{1,3,5}/reports/{ratsnest,routing,source-parity}.json (scripts/pcbgen/check_octave.py, route.py)",
+      "boards/osc-stage-optical/reports/ratsnest.json",
+      "design/partition/control-copper/{copper,ratsnest,views}.json (scripts/pcbgen/check_control_copper.py; P layout and routed draft)",
+      "circuit/reviews/metadata-successors/osc-control-routed-draft-parts439.json, osc-stage-optical-parts439.json (scripts/checks/protection_study_parts439.py)"
+    ],
+    "hand_kept_tests": ["scripts/pcbgen/test_copper_identity.py (K e866406a)"],
+    "frozen_records": [
+      "circuit/routing/issue189/input-hashes.json, jr-source-adoption/rejected-worker-result.json (O1/O3/O5)",
+      "circuit/orchestration/campaigns/osc-stack-20261114/reviews/mc04-eight-layer-definitions-*-review-*.md (K, JL, JR)",
+      "scripts/stack/studies/*: 11 to 24 files per board pin the tracked hashes"
+    ],
+    "definition_hash_consumers": ["design/partition/control-layout/osc-control.receipt.json, reference-positions.json (osc-control.json)", "design/partition/peripheral-source-epoch-20261003-stage-optical-layout.json (osc-stage-optical.json)", "partition.json is pinned by instrument-readiness, fixings, link-candidate*, link-gate, stack-candidate, stackups, joint-design, relocation-plan, instrument-preview"]
+  },
+  "stop_items": [
+    {"id": "STOP-1", "item": "SUB toggle scope", "why": "K and P candidates include SUB; leaving it out breaks FA1 on K and P; keeping it moves the DS-297 option (a) transform into tracked spec code, whose files are pinned by hash in at least 9 records, and carries 3 UNRESOLVED series-line resistors and the UNRESOLVED/SOURCE UNAVAILABLE 2MS3 toggle into the tracked inventory"},
+    {"id": "STOP-2", "item": "FA1 target boards for P and EL", "why": "the brief names P 40c306e1, the run282 placement source, which has 127 GH and no FH12, tabs, joint or SUB parts; the full-chain P is mnta e1a075eb. EL has no named hash; the latest is cltptm d0f450b0 (= cltptcut). A ruling must name both FA1 targets"},
+    {"id": "STOP-3", "item": "Tracked P has two boards", "why": "osc-control-layout.kicad_pcb (24face0c) and osc-control-routed-draft.kicad_pcb (111c5af7); the candidate descends from the routed draft. FA must say which file it regenerates and what happens to the other"},
+    {"id": "STOP-4", "item": "Link site and allocation sources are study files", "why": "place_s3 reads mc04_k_replace/link-resite-run2e.json and the DS-269 record (durable link-resite-ds269.json; tracked front_evict/result-ds269.json); variant.py reads link_net_alloc/link-net-allocation-candidate(-sub).json; link-net-allocation.json's tracked generator reads an untracked cache K (s3_source_map STOP-3). The declared link family needs these as tracked sources"},
+    {"id": "STOP-5", "item": "Retired O2 and O4", "why": "the variant leaves out SW201/SW401 selectors and the K-O2/K-O4 harnesses, but boards/osc-octave-2 and -4 and design/boards/osc-octave-{2,4}.json stay tracked; FA must say whether they are retired, kept or marked stale"},
+    {"id": "STOP-6", "item": "Rule files have no tracked generator", "why": "FH12 rules (rules_s3) and the EL CLT rule (rules_trim) land in boards/<id>/<id>.kicad_dru, which no tracked generator writes; a tracked owner must be chosen"},
+    {"id": "STOP-7", "item": "Route 2 needs a pose applier", "why": "sync.py keeps prior poses and seats new parts at x,y only; under route 2 an import step must set x, y, rotation and face from the pinned candidate for about 5,500 footprints. FA1 then compares the import with its own source, so FA1 is a check of the import, not of a generator"},
+    {"id": "STOP-8", "item": "Toggle rotation against the lock", "why": "SW201/SW401 sit at the lock xy with rotation 0 against the lock row 180 (accepted deviation DS-300 (3)); the lock stays byte-equal, so the tracked generator needs a recorded exception"}
+  ],
+  "not_run": ["oracle load, DRC, ERC, parity, netlist compare: desk map only", "pad-net comparison of common parts", "regen-all.sh: not required for a desk map with no source edit (no tracked change)"]
+}
