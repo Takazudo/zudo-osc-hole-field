@@ -120,6 +120,8 @@ def load_definition(path: Path) -> BoardDefinition:
                 if isinstance(zone[key],bool) or not isinstance(zone[key],(int,float)) or zone[key]<=0:raise ValueError('invalid zone '+key)
     slots=data.get('slots')
     if slots is not None:
+        # octave_geometry.verify_geometry admits only a sharp gr_line outline on the octave adapters.
+        if board_id.startswith('osc-octave-'):raise ValueError('octave adapter boards carry no slots')
         validate_slots(slots)
         findings=slot_findings(slots,outline,data['mounting_holes'],data['keepouts'],float(radius))
         if findings:raise ValueError('slot checks failed: '+'; '.join(findings))

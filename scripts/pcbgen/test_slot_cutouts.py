@@ -56,6 +56,12 @@ class LoaderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'notch .*sharp corners'):
             self.load(fixture(corner_radius_mm=2.0, slots=slots(NOTCH)))
 
+    def test_octave_adapter_definitions_refuse_slots(self):
+        # octave_geometry.verify_geometry compares a sharp outline of gr_line edges only.
+        with self.assertRaisesRegex(ValueError, 'octave adapter'):
+            self.load(fixture(board_id='osc-octave-9', slots=slots(slot('s', (50, 60), (50, 65.5)))))
+        self.assertIsNone(self.load(fixture(board_id='osc-octave-9')).slots)
+
     def test_web_to_a_rounded_corner_is_not_taken_from_the_sharp_polygon(self):
         # 2.0 mm from both sharp edges at the (5, 17) corner, but 1.79 mm from its r 3 fillet.
         near = slot('c', (7.75, 19.0), (7.75, 24.5))
@@ -129,6 +135,25 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(len(out['cutouts_mm']), 1)
         self.assertAlmostEqual(shoelace(out['cutouts_mm'][0]), 1.5*5.5-corner, delta=1e-3)
         self.assertEqual(min(x for x, _ in out['cutouts_mm'][0]), 149.25)
+
+
+
+class RoutingHashTests(unittest.TestCase):
+    def test_slots_and_corner_radius_make_stored_routing_stale(self):
+        import hashlib
+        from scripts.pcbgen import route
+        defs = {}
+        for name, changes in (('plain', {}), ('slot', {'slots': slots(slot('s', (50, 60), (50, 65.5)))}),
+                              ('other slot', {'slots': slots(slot('s', (50, 70), (50, 75.5)))}), ('rounded', {'corner_radius_mm': 2.0})):
+            tmp, path = write(fixture(**changes))
+            with tmp:
+                defs[name] = load_definition(path)
+        hashes = {name: route.routing_spec_hash(d) for name, d in defs.items()}
+        self.assertEqual(len(set(hashes.values())), 4)
+        plain = defs['plain']
+        legacy = hashlib.sha256(json.dumps({'routing': plain.routing, 'outline': plain.outline, 'layers': plain.layers},
+                                           sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        self.assertEqual(hashes['plain'], legacy)
 
 
 if __name__ == '__main__':
