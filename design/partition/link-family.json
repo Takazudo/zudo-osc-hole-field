@@ -410,6 +410,18 @@
      "role": "frozen record (not refreshed; FA7)"
     },
     {
+     "path": "scripts/pcbgen/solve_ground_interfaces.py",
+     "role": "report only; not in regen-all; writes no board, definition or gate: superseded (DS-360)"
+    },
+    {
+     "path": "design/stack/power-posts/joint-design.json",
+     "role": "design input; rerun on flat-link return bounds (DS-360 (b))"
+    },
+    {
+     "path": "scripts/stack/power_posts/test_power_posts.py",
+     "role": "design input test; rerun with the joint design (DS-360 (b))"
+    },
+    {
      "path": "design/partition/model-history/pre-two-layer/sources/9a795b7cb3d99fcd6a9e85a667770ed3723417cf99e7d48e99bca7dd737975f1.py",
      "role": "frozen record (not refreshed; FA7)"
     }
@@ -479,6 +491,30 @@
      "role": "consumer of the loom analysis, outside regen-all; not rewritten (DS-359); stale (FA7)"
     },
     {
+     "path": "scripts/checks/partition35_orientation.py",
+     "role": "generator of design/partition/orientation-oracle.json (row GH header orientation)"
+    },
+    {
+     "path": "scripts/pcbgen/core_full_ground_inventory.py",
+     "role": "report only; not in regen-all; writes no board, definition or gate: superseded (DS-360)"
+    },
+    {
+     "path": "scripts/pcbgen/core_full_ground_inventory_retained_regression.py",
+     "role": "frozen record (not refreshed; FA7)"
+    },
+    {
+     "path": "scripts/pcbgen/foil_collar_geometry.py",
+     "role": "GH foil collar geometry; registered, decided in step 5e (DS-360)"
+    },
+    {
+     "path": "scripts/pcbgen/test_peripheral_ground_source.py",
+     "role": "frozen record (not refreshed; FA7)"
+    },
+    {
+     "path": "scripts/pcbgen/audit_control_replan.py",
+     "role": "report only; not in regen-all; writes no board, definition or gate: superseded (DS-360)"
+    },
+    {
      "path": "scripts/architecture278/extract.py",
      "role": "frozen record (not refreshed; FA7)"
     },
@@ -518,6 +554,10 @@
     {
      "path": "scripts/schgen/build_board_docs.py",
      "role": "generator of this output; not rewritten (DS-359); its page reads this register"
+    },
+    {
+     "path": "scripts/pcbgen/solve_ground_interfaces.py",
+     "role": "report only; not in regen-all; writes no board, definition or gate: superseded (DS-360)"
     },
     {
      "path": "scripts/architecture278/ledger.py",
@@ -576,55 +616,93 @@
      "role": "wire-harness analysis consuming this output; not rewritten or restamped (DS-359)"
     }
    ]
+  },
+  {
+   "path": "design/partition/orientation-oracle.json",
+   "analysis": "partition35_orientation.py: GH header orientation cases of the pinned KiCad courtyard and pin oracle",
+   "flat_link_record": "design/stack/geometry/links/link-gate.json",
+   "flat_link_check": "scripts/stack/studies/link_recheck/link-check-stage3.json (link re-check 62 of 62)",
+   "decision": "DS-360 (a), DS-359: superseded; the board-definition writer of partition35.py does not use it",
+   "readers": [
+    {
+     "path": "scripts/checks/partition35_orientation.py",
+     "role": "generator of this output; not rewritten (DS-359)"
+    },
+    {
+     "path": "scripts/checks/partition35.py",
+     "role": "cites the path as a string in partition.json checks; does not read it"
+    },
+    {
+     "path": "design/partition/partition.json",
+     "role": "registered output (cites this path)"
+    },
+    {
+     "path": "circuit/candidates/opa4197idr-rexact-20261031/receipts/application-receipt.json",
+     "role": "frozen record (not refreshed; FA7)"
+    },
+    {
+     "path": "circuit/candidates/s2b-tmux-20261101/receipts/application-receipt.json",
+     "role": "frozen record (not refreshed; FA7)"
+    },
+    {
+     "path": "circuit/routing/issue189/jr-source-adoption/rejected-source.patch",
+     "role": "frozen record (not refreshed; FA7)"
+    },
+    {
+     "path": "circuit/routing/issue189/jr-source-adoption/rejected-worker-result.json",
+     "role": "frozen record (not refreshed; FA7)"
+    }
+   ]
   }
  ],
- "unregistered_readers_stop": {
-  "status": "STOP (DS-359 step 4b item 1): readers outside the stage 0 consumer map and the README candidate list; no row or role is invented for them; each returns for a ruling",
+ "reader_rulings": {
+  "decision": "DS-360",
+  "rule": "a reader whose output reaches a board file, a board definition or a gating check is re-pointed to the flat-link connectors in step 4b.2; one whose output is only a report is registered as superseded",
   "readers": [
    {
     "path": "scripts/checks/partition35_orientation.py",
-    "reads": "design/partition/partition.json /connectors",
-    "why": "inside regen-all; a GH header orientation analysis whose output design/partition/orientation-oracle.json is read by partition35.py and is not in the candidate list"
-   },
-   {
-    "path": "design/stack/power-posts/joint-design.json",
-    "reads": "design/partition/partition.json /power/GH_normal_return_bounds",
-    "why": "the power-post joint design cites the GH return contract as an input of a current-design record"
-   },
-   {
-    "path": "scripts/stack/power_posts/test_power_posts.py",
-    "reads": "design/partition/partition.json /power/GH_normal_return_bounds",
-    "why": "test that ties the power-post record to the GH return bounds"
+    "ruling": "new row: GH header orientation",
+    "evidence": "writes design/partition/orientation-oracle.json; partition35.py cites that path as a string in partition.json checks.native_footprint_transform_oracle and does not read it; the board-definition writer does not use it"
    },
    {
     "path": "scripts/pcbgen/solve_ground_interfaces.py",
-    "reads": "design/reports/connectors.json and design/partition/partition.json /power/GH_normal_return_bounds",
-    "why": "pcbgen jack ground solver takes GH header references and the GH return contract"
+    "ruling": "report only: superseded",
+    "evidence": "CLI that writes a numerical ground screen to the output path given; not in regen-all; cited only by design/partition/ground-extraction-handoff.json, foil-edge-bubble-probe.json and model-history records; writes no board, definition or gate"
    },
    {
     "path": "scripts/pcbgen/core_full_ground_inventory.py",
-    "reads": "design/partition/partition.json /connectors",
-    "why": "K ground inventory takes GH header pads as ground sources"
+    "ruling": "report only: superseded",
+    "evidence": "writes a fresh K full-basis inventory report (open x); read by assemble_nominal_ground_network.py, core_model_entry.py, preflight_core_full_ground.py and solve_conductor_volume.py, which write ground-model reports; none is in regen-all or writes a board or definition"
    },
    {
     "path": "scripts/pcbgen/core_full_ground_inventory_retained_regression.py",
-    "reads": "design/partition/partition.json /connectors",
-    "why": "regression of the K ground inventory on GH headers"
-   },
-   {
-    "path": "scripts/pcbgen/foil_collar_geometry.py",
-    "reads": "design/partition/partition.json /connectors",
-    "why": "GH foil collar geometry"
+    "ruling": "frozen regression: registered",
+    "evidence": "listed in scripts/pcbgen/TEST-BOUNDARY.md as a retained regression; not in regen-all"
    },
    {
     "path": "scripts/pcbgen/test_peripheral_ground_source.py",
-    "reads": "design/partition/partition.json /connectors",
-    "why": "peripheral ground source test on GH headers"
+    "ruling": "frozen study test: registered",
+    "evidence": "listed in scripts/checks/frozen-studies.json"
    },
    {
     "path": "scripts/pcbgen/audit_control_replan.py",
-    "reads": "design/partition/partition.json /connectors",
-    "why": "P control replan audit takes the P GH headers"
+    "ruling": "report only: superseded",
+    "evidence": "writes an audit JSON to the output path given; no caller in the repository; not in regen-all"
+   },
+   {
+    "path": "scripts/pcbgen/foil_collar_geometry.py",
+    "ruling": "registered; decided in step 5e",
+    "evidence": "read by reconstruct_foil_collar.py and its frozen tests (scripts/checks/frozen-studies.json); not in regen-all"
+   },
+   {
+    "path": "design/stack/power-posts/joint-design.json",
+    "ruling": "design input: rerun on flat-link return bounds before the merge (DS-360 (b))",
+    "evidence": "the power-post joint design reads partition.json power.GH_normal_return_bounds; see the step 4c record"
+   },
+   {
+    "path": "scripts/stack/power_posts/test_power_posts.py",
+    "ruling": "design input test: rerun with the joint design (DS-360 (b))",
+    "evidence": "ties the power-post record to GH_normal_return_bounds"
    }
   ]
  }

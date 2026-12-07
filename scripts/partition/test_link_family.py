@@ -59,14 +59,12 @@ class LinkFamily(unittest.TestCase):
             self.assertTrue(row['flat_link_record'] == NOT_RUN or row['flat_link_record'] in tracked, row['flat_link_record'])
             self.assertIn('DS-359', row['decision'])
 
-    def test_every_reader_is_registered_or_a_recorded_stop(self):
+    def test_every_reader_is_registered(self):
         reg = register()
-        stop = {r['path']: r['reads'] for r in reg['unregistered_readers_stop']['readers']}
         for row in reg['superseded_outputs']:
             found = readers_found(row)
             listed = {r['path'] for r in row['readers']}
-            stopped = {p for p, reads in stop.items() if row['path'] in reads and (row.get('pointer') or '') in reads}
-            self.assertEqual(found - listed, stopped & found, f'{row["path"]}{row.get("pointer", "")}: unregistered readers')
+            self.assertEqual(found - listed, set(), f'{row["path"]}{row.get("pointer", "")}: unregistered readers')
             readers = {r['path'] for r in row['readers'] if not r['role'].startswith('generator')}
             self.assertFalse(readers - found, f'{row["path"]}: registered readers that no longer read it')
 
@@ -75,9 +73,16 @@ class LinkFamily(unittest.TestCase):
         known = set(reg['demand_readers']['readers']) | {r['path'] for r in reg['harness_readers']['readers']}
         self.assertEqual(partition_readers(HARNESSES) - known, set())
 
-    def test_stop_list_is_open(self):
-        stop = register()['unregistered_readers_stop']
-        self.assertTrue(stop['status'].startswith('STOP'))
+    def test_ds360_rulings_carry_evidence(self):
+        reg = register()
+        self.assertNotIn('unregistered_readers_stop', reg)
+        rulings = reg['reader_rulings']
+        self.assertEqual(rulings['decision'], 'DS-360')
+        self.assertEqual(len(rulings['readers']), 9)
+        listed = {r['path'] for row in reg['superseded_outputs'] for r in row['readers']}
+        for r in rulings['readers']:
+            self.assertTrue(r['evidence'] and r['ruling'], r['path'])
+            self.assertIn(r['path'], listed)
 
 
 if __name__ == '__main__':
