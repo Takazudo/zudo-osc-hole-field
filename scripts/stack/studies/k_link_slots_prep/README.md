@@ -227,6 +227,28 @@ The 3 DRC errors are the 3 desk-predicted pads.
 - Schematic parity (no schematic in scratch).
 - K routing.
 
+## DS-347: end-flat check against the upper-tolerance thickness + 0.1 mm passes on all 62 (0.5 mm against 0.45 mm)
+
+- **Check:** the corner-fillet form now takes `cable_thickness_tolerance_mm`. The end flat (width − 2 r) must be at least cable thickness + tolerance + `end_flat_over_thickness_mm`. Here that is 0.3 + 0.05 + 0.1 (ASSUMED) = 0.45 mm, against a 0.5 mm flat.
+- **S2 rerun:** the S2 scratch definition still loads with 0 findings. The geometry, DRC (3 `copper_edge_clearance`) and areas above are unchanged, because the check does not change the drawing.
+- **Checks:** `s1_form_check.py` passes, including 0.36 mm giving 62 findings, 0.35 mm giving none, and a missing tolerance being refused. 21 of 21 definitions load equal, and the 10-board sync regression is byte-identical.
+
+### No part-specific FFC drawing exists for C26618, C81339 or C29534 in circuit-dev-resources
+
+The resource repository holds only the LX 0.5 mm same-side generic family drawing (customer code, count and length blank). Its inventory row links it to C26618 and C32128.
+- **Path:** `lx/ffc-0.5mm-same-side/lx-ffc-0.5mm-same-side-generic-drawing-a1-2023-04-12-lcsc-mirror.pdf`
+- **sha256:** `1866c1e6ca5591efe2aa1d1ccfcf58a3384c620ee7db50b9019a2974d30d62a8`
+- **Figures:** terminal thickness T 0.3 ± 0.05 mm; insulation ST 0.121 ± 0.05 mm; total width W 0.5 × (N + 1) ± 0.08 mm.
+
+The other files are a 40P opposite-side drawing (C31030) and a 1.0 mm drawing. Part-specific drawings for the three cables go on the owner's list.
+
+### test_foil_collar_geometry is failing (recorded, not skipped)
+
+`python3 -m unittest scripts.pcbgen.test_foil_collar_geometry` gives FAILED (failures=26, errors=2). All failures come from `source file hash drift: design/partition/partition.json`, which appears 54 times in the output.
+- **Origin:** `22380b91` (2026-11-01). That is the first commit whose `partition.json` differs from the hash `d84b710e…` that `design/partition/gh-foil-collar-proposal.json` recorded at `dd6c5ff6`.
+- **History:** the test passes at `dd6c5ff6`. It fails identically at the branch base `41d80b57` and on this branch (`records/s2/foil-collar-drift.txt`).
+- **Status:** the test is left in place, unchanged and failing. Updating the proposal's recorded hash is a tracked design change outside this study.
+
 ## Files
 
 - `k_extract.py`: oracle extract of outline loops, area, holes, courtyards and pads.

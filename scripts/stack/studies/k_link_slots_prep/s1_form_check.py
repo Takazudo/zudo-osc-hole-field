@@ -6,8 +6,8 @@ Host python with shapely (reference geometry only). Read only. Usage: s1_form_ch
 - Drawn loops (slot_segments, edge_segments with a notch) are closed, and their areas equal the shapely rounded
   rectangle (inner rectangle inset by r, buffered by r) and the exact formula.
 - Point, slot-to-slot and edge distances equal shapely.
-- The S2 scratch definition gives 0 findings; a cable thickness of 0.35 mm (upper tolerance) gives one end-flat
-  finding per item; a slot shortened by 0.1 mm gives a length finding; a full-round definition carrying the fillet keys,
+- The S2 scratch definition gives 0 findings (end flat 0.5 mm against upper-tolerance thickness 0.35 + 0.1 mm, DS-347);
+  a cable thickness of 0.36 mm (need 0.51 mm) gives one end-flat finding per item, and 0.35 mm none; a slot shortened by 0.1 mm gives a length finding; a full-round definition carrying the fillet keys,
   an unknown form, and a filleted width under 2 r are refused.
 - The B5 full-round scratch definition still gives its two edge-web findings.
 """
@@ -94,15 +94,19 @@ def main(s2_p, b5_p):
     validate_slots(s2['slots'])
     f0 = slot_findings(s2['slots'], *args)
     expect(f0 == [], f'S2 scratch definition: {len(f0)} findings')
-    thick = copy.deepcopy(s2['slots']); thick['cable_thickness_mm'] = 0.35
+    expect(s2['slots']['cable_thickness_tolerance_mm'] == 0.05 and s2['slots']['end_flat_over_thickness_mm'] == 0.1, 'S2 terms: tolerance 0.05, margin 0.1')
+    thick = copy.deepcopy(s2['slots']); thick['cable_thickness_mm'] = 0.36
     f1 = slot_findings(thick, *args)
-    expect(len(f1) == len(thick['items']) and all('end flat 0.5000 mm under' in f for f in f1), f'cable thickness 0.35 mm: {len(f1)} end-flat findings')
+    expect(len(f1) == len(thick['items']) and all('end flat 0.5000 mm under' in f for f in f1), f'cable thickness 0.36 mm: {len(f1)} end-flat findings')
+    thick['cable_thickness_mm'] = 0.35
+    expect(slot_findings(thick, *args) == [], 'cable thickness 0.35 mm (need 0.50 mm): 0 findings')
     short = copy.deepcopy(s2['slots']); it = short['items'][0]
     k = 0 if it['start'][0] != it['end'][0] else 1
     it['end'][k] = round(it['end'][k] - 0.1, 4)
     f2 = slot_findings(short, *args)
     expect(any(f.startswith(it['id'] + ': length') for f in f2), 'shortened slot: length finding')
     for name, mutate in (('full_round with fillet keys', lambda s: s.pop('form')),
+                         ('corner_fillet without a tolerance', lambda s: s.pop('cable_thickness_tolerance_mm')),
                          ('unknown form', lambda s: s.update(form='square')),
                          ('filleted width under 2 r', lambda s: s['items'][0].update(width_mm=0.9))):
         bad = copy.deepcopy(s2['slots']); mutate(bad)

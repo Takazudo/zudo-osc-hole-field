@@ -10,8 +10,8 @@ re-sites, panel frame; cable width + 1.0 mm long, 1.5 mm wide) and their K conne
 Terms (DS-345; values ASSUMED as ruled):
 - no lengthening (the DS-340 term is withdrawn): each slot is its recorded rectangle with four corner fillets r 0.5 mm
   inside it;
-- recorded length at least cable width + 1.0 mm; end flat (width - 2 r) at least cable thickness + 0.2 mm, with the cable
-  end thickness 0.3 +/- 0.05 mm of the FH12 owner bundle (fact-fh12-*-ffc, verdict UNSOURCED); the cable width
+- recorded length at least cable width + 1.0 mm; end flat (width - 2 r) at least the upper-tolerance cable thickness
+  + 0.1 mm (DS-347; DS-345 had nominal + 0.2 mm), with the cable end thickness 0.3 +/- 0.05 mm of the FH12 owner bundle (fact-fh12-*-ffc, verdict UNSOURCED); the cable width
   (n + 1) x 0.5 mm is the link-gate tail width (the bundle gives no FFC width);
 - web at least 2.0 mm to every other slot, to the board edge and to every hole; JL-K-JL-L05 is a notch into the DS-256
   cut-out (its open half reaches the edge x = 98 mm; its far corners keep r 0.5 mm);
@@ -32,7 +32,7 @@ from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parents[4]
 R, WIDTH, LEN_MARGIN, MIN_WEB, EDGE_RULE, GROW = 0.5, 1.5, 1.0, 2.0, 0.5, 0.5
-THICK, THICK_TOL, FLAT_MARGIN = 0.3, 0.05, 0.2
+THICK, THICK_TOL, FLAT_MARGIN = 0.3, 0.05, 0.1
 NOTCH = 'JL-K-JL-L05'
 CUTOUT_EDGE_X = 98.0
 
@@ -141,8 +141,7 @@ def main(extract_p, out_p, def_p):
         'slots': len(slots) - sum(t['kind'] == 'notch' for t in slots), 'notches': sum(t['kind'] == 'notch' for t in slots),
         'lengthened': 0,
         'length_short': sum(t['length_mm'] < t['length_needed_mm'] - 1e-9 for t in slots),
-        'end_flat_mm': flat, 'end_flat_needed_nominal_mm': round(THICK + FLAT_MARGIN, 4),
-        'end_flat_needed_upper_tolerance_mm': round(THICK + THICK_TOL + FLAT_MARGIN, 4),
+        'end_flat_mm': flat, 'end_flat_needed_mm': round(THICK + THICK_TOL + FLAT_MARGIN, 4),
         'min_web_mm': min(t['web_mm'] for t in slots), 'min_edge_mm': min(t['edge_mm'] for t in slots),
         'min_hole_web_mm': min(t['hole_web_mm'] for t in slots), 'min_own_connector_mm': min(t['own_connector_mm'] for t in slots),
         'connectors_met': sum(bool(t['connectors_met']) for t in slots),
@@ -164,8 +163,8 @@ def main(extract_p, out_p, def_p):
                       'extract': str(extract_p), 'definition_keepouts': 'design/boards/osc-core.json',
                       'cable_thickness': '.claude/skills/component-hirose-fh12-0-5sh/facts.json fact-fh12-*-ffc (0.3 +/- 0.05 mm, UNSOURCED)'},
            'terms': {'fillet_radius_mm': R, 'width_mm': WIDTH, 'length_over_cable_mm': LEN_MARGIN, 'cable_thickness_mm': THICK,
-                     'end_flat_over_thickness_mm': FLAT_MARGIN, 'min_web_mm': MIN_WEB, 'copper_edge_rule_mm': EDGE_RULE,
-                     'placer_keepout_growth_mm': GROW, 'status': 'ASSUMED (DS-345)'},
+                     'cable_thickness_tolerance_mm': THICK_TOL, 'end_flat_over_thickness_mm': FLAT_MARGIN, 'min_web_mm': MIN_WEB, 'copper_edge_rule_mm': EDGE_RULE,
+                     'placer_keepout_growth_mm': GROW, 'status': 'ASSUMED (DS-345, DS-347)'},
            'candidate_area_mm2': round(board.area, 4), 'summary': summary,
            'slots': [{k: v for k, v in t.items() if not k.startswith('_')} for t in slots]}
     Path(out_p).write_text(json.dumps(rec, indent=1) + '\n')
@@ -180,6 +179,7 @@ def main(extract_p, out_p, def_p):
         items.append(it)
     Path(def_p).write_text(json.dumps({'form': 'corner_fillet', 'end_radius_mm': R, 'min_web_mm': MIN_WEB,
                                        'straight_over_cable_mm': LEN_MARGIN, 'cable_thickness_mm': THICK,
+                                       'cable_thickness_tolerance_mm': THICK_TOL,
                                        'end_flat_over_thickness_mm': FLAT_MARGIN, 'items': items}, indent=1) + '\n')
     print(json.dumps({k: v for k, v in summary.items() if k not in ('placer_g3_parts',)}, indent=1))
 

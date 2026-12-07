@@ -1,6 +1,6 @@
 {
  "status": "UNVALIDATED DRAFT; desk geometry, nothing drawn on a board",
- "rule": "Host python with shapely. Read only, except OUT.json and OUT_DEF_SLOTS.json.\nUsage: s2_slots.py EXTRACT.json OUT.json OUT_DEF_SLOTS.json   (repository root)\n\nInputs: the 62 recorded slot rectangles of scripts/stack/studies/k_link_slots/b0-slots.json (link-gate.json with the run 2e\nre-sites, panel frame; cable width + 1.0 mm long, 1.5 mm wide) and their K connector boxes; the K candidate's oracle extract\n(k_extract.py: outline, courtyards, pads, holes); design/boards/osc-core.json keep-outs.\n\nTerms (DS-345; values ASSUMED as ruled):\n- no lengthening (the DS-340 term is withdrawn): each slot is its recorded rectangle with four corner fillets r 0.5 mm\n  inside it;\n- recorded length at least cable width + 1.0 mm; end flat (width - 2 r) at least cable thickness + 0.2 mm, with the cable\n  end thickness 0.3 +/- 0.05 mm of the FH12 owner bundle (fact-fh12-*-ffc, verdict UNSOURCED); the cable width\n  (n + 1) x 0.5 mm is the link-gate tail width (the bundle gives no FFC width);\n- web at least 2.0 mm to every other slot, to the board edge and to every hole; JL-K-JL-L05 is a notch into the DS-256\n  cut-out (its open half reaches the edge x = 98 mm; its far corners keep r 0.5 mm);\n- fixed items: the outline, holes, other slots and every K link connector box (b0); a slot meeting one returns for a\n  ruling. Every candidate part is movable (none is in placements.lock): a courtyard met, a pad within the 0.5 mm board\n  copper-to-edge rule, or a courtyard or pad inside the slot grown by 0.5 mm (the step 5 placer keep-out, gate G3) is\n  listed for the placer;\n- the nine keep-out cuts are listed exceptions (DS-340, DS-345).\nUnvalidated draft tooling.",
+ "rule": "Host python with shapely. Read only, except OUT.json and OUT_DEF_SLOTS.json.\nUsage: s2_slots.py EXTRACT.json OUT.json OUT_DEF_SLOTS.json   (repository root)\n\nInputs: the 62 recorded slot rectangles of scripts/stack/studies/k_link_slots/b0-slots.json (link-gate.json with the run 2e\nre-sites, panel frame; cable width + 1.0 mm long, 1.5 mm wide) and their K connector boxes; the K candidate's oracle extract\n(k_extract.py: outline, courtyards, pads, holes); design/boards/osc-core.json keep-outs.\n\nTerms (DS-345; values ASSUMED as ruled):\n- no lengthening (the DS-340 term is withdrawn): each slot is its recorded rectangle with four corner fillets r 0.5 mm\n  inside it;\n- recorded length at least cable width + 1.0 mm; end flat (width - 2 r) at least the upper-tolerance cable thickness\n  + 0.1 mm (DS-347; DS-345 had nominal + 0.2 mm), with the cable end thickness 0.3 +/- 0.05 mm of the FH12 owner bundle (fact-fh12-*-ffc, verdict UNSOURCED); the cable width\n  (n + 1) x 0.5 mm is the link-gate tail width (the bundle gives no FFC width);\n- web at least 2.0 mm to every other slot, to the board edge and to every hole; JL-K-JL-L05 is a notch into the DS-256\n  cut-out (its open half reaches the edge x = 98 mm; its far corners keep r 0.5 mm);\n- fixed items: the outline, holes, other slots and every K link connector box (b0); a slot meeting one returns for a\n  ruling. Every candidate part is movable (none is in placements.lock): a courtyard met, a pad within the 0.5 mm board\n  copper-to-edge rule, or a courtyard or pad inside the slot grown by 0.5 mm (the step 5 placer keep-out, gate G3) is\n  listed for the placer;\n- the nine keep-out cuts are listed exceptions (DS-340, DS-345).\nUnvalidated draft tooling.",
  "inputs": {
   "b0": "scripts/stack/studies/k_link_slots/b0-slots.json",
   "link_gate": "design/stack/geometry/links/link-gate.json",
@@ -13,11 +13,12 @@
   "width_mm": 1.5,
   "length_over_cable_mm": 1.0,
   "cable_thickness_mm": 0.3,
-  "end_flat_over_thickness_mm": 0.2,
+  "cable_thickness_tolerance_mm": 0.05,
+  "end_flat_over_thickness_mm": 0.1,
   "min_web_mm": 2.0,
   "copper_edge_rule_mm": 0.5,
   "placer_keepout_growth_mm": 0.5,
-  "status": "ASSUMED (DS-345)"
+  "status": "ASSUMED (DS-345, DS-347)"
  },
  "candidate_area_mm2": 75077.0,
  "summary": {
@@ -26,8 +27,7 @@
   "lengthened": 0,
   "length_short": 0,
   "end_flat_mm": 0.5,
-  "end_flat_needed_nominal_mm": 0.5,
-  "end_flat_needed_upper_tolerance_mm": 0.55,
+  "end_flat_needed_mm": 0.45,
   "min_web_mm": 4.3151,
   "min_edge_mm": 2.37,
   "min_hole_web_mm": 14.3099,

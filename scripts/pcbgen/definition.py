@@ -136,14 +136,15 @@ def validate_slots(slots):
     a notch, which also opens onto the outline edge on its open side; keepout_exceptions lists the keep-outs it may cut.
     form full_round (the default): start-end is the straight core, the width is twice end_radius_mm (round ends).
     form corner_fillet: start-end spans the recorded rectangle, width_mm across, corners filleted to end_radius_mm;
-    it also needs cable_thickness_mm and end_flat_over_thickness_mm for the end-flat check."""
-    base={'end_radius_mm','min_web_mm','straight_over_cable_mm','items'};fillet={'cable_thickness_mm','end_flat_over_thickness_mm'}
+    it also needs cable_thickness_mm, cable_thickness_tolerance_mm and end_flat_over_thickness_mm: the end flat
+    (width - 2 r) must be at least the upper-tolerance cable thickness plus the margin (DS-347)."""
+    base={'end_radius_mm','min_web_mm','straight_over_cable_mm','items'};fillet={'cable_thickness_mm','cable_thickness_tolerance_mm','end_flat_over_thickness_mm'}
     if not isinstance(slots,dict) or not base<=set(slots):raise ValueError('invalid slots keys')
     form=slots.get('form','full_round')
     if form not in FORMS:raise ValueError('invalid slot form')
     if set(slots)-base-{'form'}!=(fillet if form=='corner_fillet' else set()):raise ValueError('invalid slots keys')
     r=_num(slots['end_radius_mm'],'slot end radius');_num(slots['min_web_mm'],'slot web');_num(slots['straight_over_cable_mm'],'slot straight margin',False)
-    if form=='corner_fillet':_num(slots['cable_thickness_mm'],'cable thickness');_num(slots['end_flat_over_thickness_mm'],'slot end flat margin',False)
+    if form=='corner_fillet':_num(slots['cable_thickness_mm'],'cable thickness');_num(slots['cable_thickness_tolerance_mm'],'cable thickness tolerance',False);_num(slots['end_flat_over_thickness_mm'],'slot end flat margin',False)
     if not isinstance(slots['items'],list) or not slots['items']:raise ValueError('slots need items')
     seen=set()
     for item in slots['items']:
@@ -164,8 +165,8 @@ def validate_slots(slots):
 
 def slot_findings(slots,outline,mounting_holes,keepouts):
     """Every failed slot check, as text (an empty list passes): full_round, straight length against cable width plus the
-    margin; corner_fillet, recorded length against cable width plus the margin and end flat (width - 2 r) against cable
-    thickness plus its margin; the
+    margin; corner_fillet, recorded length against cable width plus the margin and end flat (width - 2 r) against the
+    upper-tolerance cable thickness plus its margin; the
     item inside the outline with the minimum web to every outline edge (a notch: except the edge it opens onto, which
     must span it); the minimum web to every other item and to every mounting hole; and no keep-out met unless listed in
     keepout_exceptions (an exception that meets nothing is also reported)."""
@@ -177,8 +178,9 @@ def slot_findings(slots,outline,mounting_holes,keepouts):
         straight=math.dist(a,b);what='straight' if form=='full_round' else 'length'
         if straight<item['cable_width_mm']+margin-1e-9:out.append(f'{i}: {what} {straight:.4f} mm under cable width + {margin} mm ({item["cable_width_mm"]+margin:.4f} mm)')
         if form=='corner_fillet':
-            flat=item['width_mm']-2*r;need=slots['cable_thickness_mm']+slots['end_flat_over_thickness_mm']
-            if flat<need-1e-9:out.append(f'{i}: end flat {flat:.4f} mm under cable thickness + {slots["end_flat_over_thickness_mm"]} mm ({need:.4f} mm)')
+            thick=slots['cable_thickness_mm']+slots['cable_thickness_tolerance_mm'];need=thick+slots['end_flat_over_thickness_mm']
+            flat=item['width_mm']-2*r
+            if flat<need-1e-9:out.append(f'{i}: end flat {flat:.4f} mm under upper-tolerance cable thickness {thick:.4f} + {slots["end_flat_over_thickness_mm"]} mm ({need:.4f} mm)')
         skip=None
         try:
             if item['kind']=='notch':skip=notch_edge(item,r,pts,form)
