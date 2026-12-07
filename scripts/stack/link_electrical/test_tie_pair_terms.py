@@ -60,16 +60,30 @@ class TiePairTerms(unittest.TestCase):
     def test_lower_input_impedance_lowers_the_coupled_level(self):
         x = copy.deepcopy(self.inp)
         lk = link('G', ('a', 'LED', 'D1'), 'G', ('i', 'TIE_INPUT'), 'G', 'G', 'G', 'G')
+        r = x['victims']['TIE_INPUT']['source_ohm']
+        x['victims']['TIE_INPUT']['nominal_index'] = r.index(max(r))
         hi = lr.link_pairs(x, lk, BASE)[0][0]['bound_V']
-        x['victims']['TIE_INPUT']['nominal_index'] = 1
+        x['victims']['TIE_INPUT']['nominal_index'] = r.index(min(r))
         lo = lr.link_pairs(x, lk, BASE)[0][0]['bound_V']
         self.assertLess(lo, hi)
 
-    def test_tie_aggressor_on_an_existing_victim_reports_the_harness_information_column(self):
+    def test_tie_aggressor_on_an_existing_victim_uses_the_harness_analogue_reference(self):
+        """Review finding 1: scored as an ANALOGUE aggressor would be, with the limit ratio beside it."""
         rows, _ = lr.link_pairs(self.inp, link('G', ('a', 'LED', 'D1'), 'G', ('v', 'ANALOGUE'), 'G', 'G', 'G', 'G'), BASE)
         led = [x for x in rows if x['pair'] == 'LED>ANALOGUE'][0]
-        self.assertEqual(led['limit_V'], self.inp['victims']['ANALOGUE']['limit_V'])
-        self.assertAlmostEqual(led['ratio_vs_harness_analogue'], led['bound_V'] / 1e-3)
+        self.assertEqual(led['harness_min_V'], 1e-3)
+        self.assertNotIn('limit_V', led)
+        self.assertAlmostEqual(led['ratio'], led['bound_V'] / 1e-3)
+        self.assertAlmostEqual(led['ratio_vs_limit'], led['bound_V'] / self.inp['victims']['ANALOGUE']['limit_V'])
+        self.assertEqual(led['reference'], 'harness ANALOGUE>ANALOGUE')
+
+    def test_clip_on_an_existing_victim_and_any_tie_victim_use_the_limit(self):
+        rows, _ = lr.link_pairs(self.inp, link('G', ('c', 'CLIP', 'D2'), 'G', ('v', 'ANALOGUE'), 'G', ('i', 'TIE_INPUT'),
+                                               'G', 'G'), BASE)
+        for r in rows:
+            if r['pair'] in ('CLIP>ANALOGUE', 'ANALOGUE>TIE_INPUT', 'CLIP>TIE_INPUT'):
+                self.assertIn('limit_V', r, r['pair'])
+                self.assertAlmostEqual(r['ratio'], r['bound_V'] / r['limit_V'])
 
     def test_an_led_aggressor_with_analogue_terms_equals_an_analogue_aggressor(self):
         x = copy.deepcopy(self.inp)

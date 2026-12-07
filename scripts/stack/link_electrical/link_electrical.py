@@ -280,7 +280,7 @@ def sensitivity(inp, pitch=SENSITIVITY_CASE[0], length=None):
     for rule, pair in (('A', 'adjacent'), ('A', 'across_ground'), ('B', 'across_ground')):
         par = pair_parameters(inp, pitch, length, e, rule, pair)
         for agg in AGGRESSORS:
-            n_e = len(inp['aggressors'][agg]['edge_s' if agg == 'LOGIC' else 'slew_V_per_s'])
+            n_e = len(inp['aggressors'][agg]['edge_s' if 'edge_s' in inp['aggressors'][agg] else 'slew_V_per_s'])
             for vic in VICTIMS:
                 n_r = len(inp['victims'][vic]['source_ohm'])
                 grid = [[victim_peak(par, agg, vic, inp, ie, ir)['edge_V'] for ir in range(n_r)] for ie in range(n_e)]
