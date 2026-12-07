@@ -1,0 +1,71 @@
+"""DS-355: the recorded lock exceptions, without KiCad."""
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from scripts.pcbgen import lock_exceptions as le  # noqa: E402
+from scripts.pcbgen.definition import load_definition, load_lock, selected_hardware  # noqa: E402
+
+LOCK_SHA = '297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8'
+
+
+class LockExceptions(unittest.TestCase):
+    def test_tracked_list_is_sw201_sw401_rotation_only(self):
+        rows = le.load()
+        self.assertEqual(sorted((e['ref'], e['field'], e['lock_value'], e['value'], e['decision'], e['board_id']) for e in rows),
+                         [('SW201', 'rot_deg', 180, 0, 'DS-355', 'osc-control'), ('SW401', 'rot_deg', 180, 0, 'DS-355', 'osc-control')])
+
+    def test_lock_is_byte_equal(self):
+        self.assertEqual(hashlib.sha256(le.LOCK.read_bytes()).hexdigest(), LOCK_SHA)
+
+    def write(self, d, mutate):
+        data = json.loads(le.PATH.read_text())
+        mutate(data)
+        p = Path(d) / 'x.json'
+        p.write_text(json.dumps(data))
+        return p
+
+    def test_rejects_other_reference_field_or_stale_lock(self):
+        cases = [lambda d: d['exceptions'][0].update(ref='SW202'),
+                 lambda d: d['exceptions'][0].update(field='x_mm'),
+                 lambda d: d['exceptions'][0].update(lock_value=90),
+                 lambda d: d['exceptions'][0].update(decision='DS-300'),
+                 lambda d: d['exceptions'].append(dict(d['exceptions'][0])),
+                 lambda d: d.update(lock_sha256='0' * 64)]
+        for mutate in cases:
+            with tempfile.TemporaryDirectory() as d, self.assertRaises(ValueError):
+                le.load(self.write(d, mutate))
+
+    def test_apply_only_on_the_named_board(self):
+        rows = [{'uid': 'C:O2.OCT', 'ref': 'SW201', 'rot_deg': 180, 'x_mm': 31.5}, {'uid': 'C:X', 'ref': 'R1', 'rot_deg': 180}]
+        ex = le.load()
+        got = le.apply('osc-control', rows, ex)
+        self.assertEqual(got[0]['rot_deg'], 0)
+        self.assertEqual(got[0]['x_mm'], 31.5)
+        self.assertEqual(got[0]['lock_exception'], ['DS-355'])
+        self.assertEqual(got[1], rows[1])
+        self.assertEqual(le.apply('osc-octave-2', rows, ex), rows)
+        self.assertEqual(rows[0]['rot_deg'], 180)
+
+    def test_tracked_boards_select_unchanged_rows_today(self):
+        lock = load_lock(le.LOCK)
+        for path in sorted((ROOT / 'design/boards').glob('*.json')):
+            try:
+                d = load_definition(path)
+            except Exception:
+                continue
+            for row in selected_hardware(d, lock):
+                if 'lock_exception' in row:
+                    self.assertEqual(d.board_id, 'osc-control')
+                    self.assertIn(row['ref'], ('SW201', 'SW401'))
+                else:
+                    self.assertEqual(row, lock[row['uid']])
+
+
+if __name__ == '__main__':
+    unittest.main()

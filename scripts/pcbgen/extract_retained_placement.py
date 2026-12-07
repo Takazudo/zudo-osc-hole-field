@@ -97,7 +97,7 @@ def extract(board_id: str, entry: dict, durable_root: Path, root: Path = ROOT) -
                           'lock': [lock['x_mm'], lock['y_mm'], 'F.Cu', lock['rot_deg']],
                           'xy_equal': abs(cand['x_mm'] - lock['x_mm']) < 1e-6 and abs(cand['y_mm'] - lock['y_mm']) < 1e-6,
                           'rotation_equal': cand['kicad_orientation_deg'] % 360 == lock['rot_deg'] % 360,
-                          'face_equal': cand['side'] == 'F.Cu'})
+                          'face_equal': cand['side'] == 'F.Cu', 'lock_exception': lock.get('lock_exception', [])})
     doc = {'schema_version': 1, 'kind': KIND, 'board_id': board_id,
            'source': {'path': entry['target']['path'], 'sha256': entry['target']['sha256'],
                       'durable_root': str(durable_root)},

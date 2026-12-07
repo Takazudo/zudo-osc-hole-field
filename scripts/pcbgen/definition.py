@@ -271,4 +271,6 @@ def selected_hardware(definition: BoardDefinition, lock: dict):
         p=lock[uid]
         if p['domain'] not in definition.domains:raise ValueError(f'{uid}: domain not on board')
         selected.append(p)
-    return selected
+    # DS-355: recorded lock exceptions (design/grid/lock-exceptions.json) for this board only; the lock is not edited.
+    from scripts.pcbgen import lock_exceptions
+    return lock_exceptions.apply(definition.board_id,selected,lock_exceptions.load())
