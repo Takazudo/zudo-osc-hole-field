@@ -1,0 +1,139 @@
+{
+  "schema": "s3-source-map-1",
+  "status": "DESK MAP (DS-344 Addendum 2 step 4, source change stage 0); nothing run, nothing edited outside this folder; unvalidated drafts",
+  "base_commit": "33afa1eb",
+  "set": ["M4A", "M4B", "E5", "E6", "E3", "W1"],
+  "change": "non-panel parts of the S3 set move from JR to K; panel hardware (jacks, LEDs; panel_uid parts) stays on JR; 75 ties cross JR-K; one added 40-way link JR-K-JR-L08 if ruled",
+  "items": [
+    {
+      "id": "assignment",
+      "verdict": "owner named; the edit enters through k-block-relocation.json, not partition-input.json",
+      "owners": [
+        {"file": "design/partition/partition-input.json", "key": "jack_split.right_instances", "role": "whole-instance JL/JR ownership of jack-region parts; must keep the S3 names, because the panel parts stay jack-region on JR", "kind": "hand-kept source"},
+        {"file": "scripts/partition/model.py", "symbol": "jack_board(instance)", "role": "reads jack_split; raises on a missing instance (also used by scripts/geometry/panel_frame.py)", "kind": "code"},
+        {"file": "scripts/checks/connector_packing35.py", "symbol": "board_for(part)", "role": "region -> board: jack -> jack_board, core -> K, control -> P, stage_optical -> EL", "kind": "code"},
+        {"file": "design/partition/k-block-relocation.json", "key": "blocks[].{instance,family,ic,package_key,members,from_board}", "role": "per-instance list of parts moved to the core region (MC04-S7 precedent); hand-kept blocks", "kind": "hand-kept source"},
+        {"file": "design/spec/modules/io_partition.py", "symbol": "relocate_instances, relocated_part, validate_relocation, K_RELOCATION", "role": "sets BoardRegion core and Island IO_CORE / FILTER_LEDS_K on the named members; one block per IC package with its bypass", "kind": "code"},
+        {"file": "design/spec/instrument.py", "symbol": "specification()", "role": "applies relocate_instances after the TSSOP split", "kind": "code"},
+        {"file": "scripts/checks/partition35.py", "symbol": "build(): assignment, validate_assignment, lock-domain check", "role": "writes the DERIVED assignment; checks lock domain against board_for for panel_uid parts", "kind": "generator"}
+      ]
+    },
+    {
+      "id": "crossing_rule",
+      "verdict": "owner named; the current rule rejects at least 39 of the 75 ties",
+      "owners": [
+        {"file": "scripts/checks/io_partition60.py", "symbol": "crossing_kind, indicator_bridge_one_span, build().source_cut_accepted", "role": "a net whose name ends _TIP is forbidden ('raw/exposed jack TIP'); LED nets pass only as a complete one-span OPA4196 four-diode bridge; regen.sh runs it with --require-cut, which exits 1 on any forbidden crossing", "kind": "generator + rule"}
+      ],
+      "tie_reading": {"jack input _TIP": 22, "jack output _TIP": 15, "LED_A": 19, "LED_K": 17, "CLIP_N": 2, "forbidden_by_name_or_role_at_least": 39, "magnitude_LED_nets_depend_on_bridge_test": 36, "source": "scripts/stack/studies/jr_ways_out/s1d-ties.json rows[].source"}
+    },
+    {
+      "id": "link_allocation",
+      "verdict": "owners named; one input is an untracked cache file",
+      "owners": [
+        {"file": "scripts/checks/connector_packing35.py", "symbol": "main / site constants (JR_REVISION4_SITES and the JR site grid)", "role": "packs allowed_crossings into GH harness headers -> connector-packing-candidate.json", "kind": "generator with hand-kept site constants"},
+        {"file": "scripts/stack/geometry/generate.py", "symbol": "candidate pairs", "role": "stack-candidate.json pairs (front/back sites, pin_map) from board files and partition", "kind": "generator, outside regen-all"},
+        {"file": "scripts/stack/geometry/links.py", "symbol": "link_sites, load_inputs", "role": "link sites from stack-candidate pairs", "kind": "code"},
+        {"file": "scripts/stack/geometry/links_gate.py", "symbol": "gate_sites, classify, stable_clusters, gate_cluster, allocation_errors(rule a8), check, main", "role": "clusters sites into links (ids kept from the baseline; a new cluster is numbered after the highest baseline id, so a new JR-K cluster becomes JR-K-JR-L08), allocates positions, writes link-gate.json and link-gate.md", "kind": "generator, outside regen-all"},
+        {"file": "design/stack/geometry/links/link-cluster-baseline.json", "key": "clusters", "role": "retained cluster ids (generator scripts/stack/geometry/link_cluster_baseline.py at 93197a3e)", "kind": "retained source input"},
+        {"file": "design/stack/geometry/links/link-gate-options.json", "key": "allocation, ground_rule, joints, slot_holds, ways_out", "role": "ruled allocation text and slot holds by link id; an L08 site would be declared as a slot hold here", "kind": "hand-kept source"},
+        {"file": "design/stack/link-electrical/inputs.json", "key": "classes.rules", "role": "net -> class (LOGIC, WIPER, PRECISION, NC, ANALOGUE), first match; status ASSUMED", "kind": "hand-kept source"},
+        {"file": "scripts/stack/geometry/link_net_allocation.py", "symbol": "main, K_FILE", "role": "net allocation per link position -> link-net-allocation.json; reads K from .circuit-cache/mc04-k-replace/run2c/fixed/board/k-candidate.kicad_pcb (untracked)", "kind": "generator with an untracked input"}
+      ],
+      "ties": "Not declared by hand. With the parts moved, the 75 ties become JR-K crossing nets in io-partition.json allowed_crossings (once the crossing rule admits them), then GH harness signals in connector-packing-candidate.json, stack-candidate pairs, link sites and link positions in link-gate.json. Their class comes from link-electrical/inputs.json; with today's rules they fall to ANALOGUE (kind '*'). L08 is a new cluster id from stable_clusters plus a slot hold in link-gate-options.json.",
+      "ds343_terms_tracked": false,
+      "ds343_terms_where": ["circuit/orchestration/campaigns/osc-stack-20261114/decisions.md DS-343 (prose)", "scripts/stack/studies/jr_ways_out/s1d_ties.py and s3m_*.py (study code)"],
+      "ds343_terms_gap": "allocation_errors encodes DS-62 and DS-77 to DS-79 only: no LED or tie class, no ground-on-both-sides term for a high-impedance tie, no LED-next-to-ground and not-next-to-audio/CV term, no LED pair positions 2 to 39, no jack input away from 1 and 40"
+    },
+    {
+      "id": "definitions",
+      "verdict": "owner named for outline and holes; no tracked source for the K slot set",
+      "owners": [
+        {"file": "design/partition/partition-input.json", "key": "boards.K.{outline,supports_mm,reserves,layers,thickness_mm,service_access}", "role": "DS-256 outline and hole set enter here", "kind": "hand-kept source"},
+        {"file": "scripts/checks/partition35.py", "symbol": "build(): definition dict, COLLAR-<hole> keep-outs, K-SERVICE holes, routing", "role": "writes design/boards/<id>.json; the definition dict has no slots key; COLLAR-K-SUP-1 comes from supports_mm[0]", "kind": "generator"},
+        {"file": "scripts/pcbgen/definition.py", "symbol": "load_definition (slots field on local/k-link-slots-prep-20261206, 1fedea04, not merged)", "role": "validates definitions", "kind": "code"}
+      ]
+    },
+    {
+      "id": "regions",
+      "verdict": "generated; no hand edit needed",
+      "owners": [
+        {"file": "scripts/checks/partition35.py", "symbol": "build(): regions", "role": "per board, instance and side: floorplan courtyard bounding box +/-0.30 mm", "kind": "generator"},
+        {"file": "design/spec/modules/io_partition.py", "symbol": "region(part, family)", "role": "source region per part from PanelUid and Role (jack/control/core); relocated_part overrides to core", "kind": "code"}
+      ]
+    },
+    {
+      "id": "placement",
+      "verdict": "K seats are generated; JR re-seating has no tracked generator",
+      "owners": [
+        {"file": "scripts/partition/k_block_poses.py", "symbol": "main", "role": "writes k_poses into k-block-relocation.json: IC nearest its front pin, bypass cluster, others nearest the IC; obstacles do not include link slots", "kind": "generator"},
+        {"file": "scripts/checks/partition35_floorplan.py", "symbol": "RELOCATION handling (moved blocks placed from k_poses), Grid", "role": "floorplan-candidate.json placements", "kind": "generator"},
+        {"file": "scripts/schgen/project_boards.py", "symbol": "project(): FootprintOriginMm, BoardSide, KiCadOrientationDeg", "role": "copies floorplan poses into board schematics", "kind": "generator"},
+        {"file": "scripts/pcbgen/sync.py", "symbol": "new footprint at FootprintOriginMm; existing free footprint keeps its pose", "role": "board file footprints; tracks, vias and existing poses are retained board state", "kind": "generator, outside regen-all"}
+      ]
+    },
+    {
+      "id": "placement_distance_rule",
+      "verdict": "owner of the data named; no tracked consumer",
+      "owners": [
+        {"file": "scripts/stack/studies/jr_relief_cap/placement-distance-rule.json", "key": "classes C1-C3, rows[] (JR refs), other_parts seat window", "role": "DS-339/DS-340 rule; basis is an untracked extract (.circuit-cache/jr-relief-cap/work/base/extract-jr.json)", "kind": "study record"},
+        {"file": "scripts/stack/studies/jr_relief_cap/a0_rule.py, a2_rule.py", "symbol": "rule builders", "role": "produce the rows", "kind": "study code"},
+        {"file": "scripts/stack/studies/jr_relief_cap/rb_lib.py", "symbol": "RULE_P (env JRC_RULE)", "role": "only consumer; study code", "kind": "study code"}
+      ]
+    }
+  ],
+  "outputs": [
+    {"path": "design/partition/k-block-relocation.json", "producer": "blocks hand-kept; k_poses by scripts/partition/k_block_poses.py", "kind": "hand-kept source + generated field", "in_regen_all": true},
+    {"path": "schematic/zudo-osc-hole-field.kicad_sch and sheets", "producer": "scripts/schgen/regen.sh", "kind": "generated; change by BoardRegion/Island attributes and _kmove clone families NOT RUN", "in_regen_all": true},
+    {"path": "design/reports/io-partition.json", "producer": "scripts/checks/io_partition60.py", "kind": "generated", "in_regen_all": true},
+    {"path": "design/partition/connector-packing-candidate.json", "producer": "scripts/checks/connector_packing35.py", "kind": "generated", "in_regen_all": true},
+    {"path": "design/partition/reflow-pins.json", "producer": "scripts/partition/reflow_pins.py", "kind": "generated", "in_regen_all": true},
+    {"path": "design/partition/floorplan-candidate.json", "producer": "scripts/checks/partition35_floorplan.py", "kind": "generated", "in_regen_all": true},
+    {"path": "design/partition/loom-candidate.json", "producer": "scripts/checks/partition35_loom.py", "kind": "generated", "in_regen_all": true},
+    {"path": "design/partition/mechanical-candidate.json", "producer": "scripts/checks/partition35_mechanical.py", "kind": "generated", "in_regen_all": true},
+    {"path": "design/partition/partition.json", "producer": "scripts/checks/partition35.py", "kind": "generated", "in_regen_all": true},
+    {"path": "design/boards/osc-core.json", "producer": "scripts/checks/partition35.py", "kind": "generated", "in_regen_all": true},
+    {"path": "design/boards/osc-jack-right.json", "producer": "scripts/checks/partition35.py", "kind": "generated", "in_regen_all": true},
+    {"path": "design/partition/board-stack-candidate.svg", "producer": "scripts/checks/partition35_drawing.py", "kind": "generated", "in_regen_all": true},
+    {"path": "design/partition/orientation-oracle.json", "producer": "scripts/checks/partition35_orientation.py (KiCad)", "kind": "generated", "in_regen_all": true},
+    {"path": "boards/osc-core/sheets/*_K.kicad_sch (incl. envelope_E3/E5/E6, mix4_vca_M4A/M4B, wavefolder_W1)", "producer": "scripts/schgen/project_boards.py", "kind": "generated", "in_regen_all": true},
+    {"path": "boards/osc-jack-right/sheets/*_JR.kicad_sch (same six instances)", "producer": "scripts/schgen/project_boards.py", "kind": "generated", "in_regen_all": true},
+    {"path": "boards/osc-core/osc-core.kicad_sch, boards/osc-jack-right/osc-jack-right.kicad_sch", "producer": "scripts/schgen/project_boards.py", "kind": "generated", "in_regen_all": true},
+    {"path": "schematic/boards/osc-core.net, schematic/boards/osc-jack-right.net", "producer": "scripts/schgen/verify_cross_board.py --export", "kind": "generated", "in_regen_all": true},
+    {"path": "design/reports/board-side-map.json, design/reports/connectors.json, doc/src/content/docs/architecture/osc-connectors.mdx", "producer": "scripts/schgen/build_board_docs.py", "kind": "generated", "in_regen_all": true},
+    {"path": "design/reports/board-erc.json", "producer": "scripts/schgen/check_board_erc.py", "kind": "generated", "in_regen_all": true},
+    {"path": "design/reports/instrument-readiness.json", "producer": "scripts/checks/instrument_readiness.py", "kind": "generated", "in_regen_all": true},
+    {"path": "boards/osc-core/osc-core.kicad_pcb", "producer": "scripts/pcbgen/sync.py osc-core (footprints, nets, outline, keep-outs, slots once merged)", "kind": "partly generated; tracks, vias and existing poses are retained board state", "in_regen_all": false},
+    {"path": "boards/osc-jack-right/osc-jack-right.kicad_pcb", "producer": "scripts/pcbgen/sync.py osc-jack-right; copper to removed parts by the stage 3 chain (scripts/stack/studies/jr_ways_out/s3m_*)", "kind": "partly generated; retained copper and poses are board state", "in_regen_all": false},
+    {"path": "boards/osc-core/reports/*, boards/osc-jack-right/reports/*", "producer": "scripts/pcbgen/check.sh", "kind": "generated", "in_regen_all": false},
+    {"path": "design/stack/geometry/stack-candidate.json, check-report.json", "producer": "scripts/stack/geometry/generate.py, check.py", "kind": "generated", "in_regen_all": false},
+    {"path": "design/stack/geometry/links/link-gate.json, link-gate.md", "producer": "scripts/stack/geometry/links_gate.py", "kind": "generated", "in_regen_all": false},
+    {"path": "design/stack/geometry/links/link-net-allocation.json", "producer": "scripts/stack/geometry/link_net_allocation.py", "kind": "generated from an untracked K file", "in_regen_all": false},
+    {"path": "design/partition/placement-distance-rule.json (target under design/, name ASSUMED)", "producer": "none tracked", "kind": "hand-kept unless a generator is added", "in_regen_all": false}
+  ],
+  "hand_kept_expectations": [
+    {"file": "scripts/checks/test_partition35.py", "what": "MC04-S7 moved-package counts (29 JL, 44 JR to K)"},
+    {"file": "scripts/checks/test_io_partition60.py", "what": "K_RELOCATION block tests and region expectations"},
+    {"file": "scripts/checks/partition35.py", "what": "len(lock)==438 and 33 blocks (unchanged by this move)"}
+  ],
+  "stops": [
+    {"id": "STOP-1", "item": "K slot set source", "reason": "no tracked file declares the 61 slots, the notch or L08 for design/boards/osc-core.json; that file is a partition35.py output and its definition dict has no slots input; slot data is only in link-gate.json geometry and study records on the unmerged branch"},
+    {"id": "STOP-2", "item": "JR re-seating and the placement distance rule", "reason": "no tracked generator moves existing JR footprints (sync keeps their poses; floorplan poses apply only to new footprints) and no tracked generator reads placement-distance-rule.json; its only consumer is study code"},
+    {"id": "STOP-3", "item": "link-net-allocation.json", "reason": "its generator reads K from an untracked .circuit-cache file; the output cannot be reproduced from tracked sources"},
+    {"id": "STOP-4", "item": "placement-distance-rule.json under design/", "reason": "hand-kept record keyed to JR refs with an untracked basis file; no K rows; moving it creates a hand-kept design input"},
+    {"id": "STOP-5", "item": "retained board copper", "reason": "routed tracks and vias in both board files are retained state, not regenerated; JR copper removal and step 6 routing rely on study scripts under scripts/stack/studies/jr_ways_out"}
+  ],
+  "blocking_rule_changes": [
+    {"file": "scripts/checks/io_partition60.py", "symbol": "crossing_kind", "need": "admit the S3 _TIP and LED tie crossings on the DS-343 terms; today --require-cut fails (MC04-S7 rev 3, 651badb1, is the precedent for a narrow admission)"},
+    {"file": "scripts/stack/geometry/links_gate.py + design/stack/link-electrical/inputs.json", "symbol": "allocation_errors, classify rules", "need": "encode the DS-343 terms and the tie review's allocation changes"},
+    {"file": "scripts/partition/k_block_poses.py", "symbol": "obstacles", "need": "slot keep-outs grown by 0.5 mm (DS-345, gate G3)"},
+    {"file": "design/partition/partition-input.json + scripts/checks/partition35.py", "symbol": "boards.K.outline/supports_mm; COLLAR keep-outs", "need": "DS-256 outline, hole set, COLLAR-K-SUP-1 removed (gate G1)"}
+  ],
+  "not_run": [
+    {"check": "regen-all.sh and any generator", "reason": "desk task; no source edit to regenerate"},
+    {"check": "io_partition60.py on the moved set", "reason": "needs the step 5 source edit; the 39-tie figure is a reading of names and roles"},
+    {"check": "relocate_instances block validation for 357 parts", "reason": "blocks not written; whether every passive fits a per-IC block is unknown"},
+    {"check": "connector_packing35 capacity for the added JR-K signals", "reason": "needs io-partition output"},
+    {"check": "KiCad sync, DRC, ERC, parity", "reason": "no board change in this task"},
+    {"check": "downstream hash consumers of the board files (thermal, link-electrical, trimmers, mc02 checks)", "reason": "listed by search only, not surveyed"}
+  ]
+}
