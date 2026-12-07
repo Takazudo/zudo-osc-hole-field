@@ -245,10 +245,11 @@ def panel_ties(path=RELOCATION_FILE):
     kinds = frozenset(data.get('panel_tie_kinds', ()))
     if kinds - set(PANEL_TIE_KINDS):
         raise ValueError(f'unknown panel_tie_kinds: {sorted(kinds - set(PANEL_TIE_KINDS))}')
-    marks = [b.get('panel_tie', False) for b in data['blocks']]
+    blocks = data.get('blocks', [])
+    marks = [b.get('panel_tie', False) for b in blocks]
     if any(not isinstance(m, bool) for m in marks):
         raise ValueError('panel_tie must be true or false')
-    return {'kinds': kinds, 'instances': frozenset(b['instance'] for b in data['blocks'] if b.get('panel_tie'))}
+    return {'kinds': kinds, 'instances': frozenset(b['instance'] for b in blocks if b.get('panel_tie'))}
 
 
 def _tie_sides(members, regions, ties, instance_of):
@@ -308,12 +309,13 @@ def panel_tie_kind(name, members, nets, regions, mpn, ties, instance_of):
     return None
 
 
-PANEL_TIES = panel_ties()
-
 def crossing_kind(name, members, sensitive, nets=None, regions=None, mpn=None, ties=None, instance_of=None):
     if name in sensitive:return None,'sensitive storage, summing or feedback node'
     if ties and regions is not None and mpn is not None:
-        tie=panel_tie_kind(name,members,nets,regions,mpn,ties,instance_of)
+        # A net the existing one-span indicator bridge rule admits keeps that kind (review of 5a, nit 7).
+        bridge=(nets is not None and any(m['role']=='magnitude_indicator:LED' for m in members)
+                and indicator_bridge_one_span(name,members,nets,regions,mpn) is None)
+        tie=None if bridge else panel_tie_kind(name,members,nets,regions,mpn,ties,instance_of)
         if tie:return tie,None
     if name.endswith('_TIP'):return None,'raw/exposed jack TIP'
     if name in RAILS:return 'power/return',None
@@ -354,12 +356,15 @@ def crossing_kind(name, members, sensitive, nets=None, regions=None, mpn=None, t
     return None,'no supported buffered/conditioned crossing source'
 
 
-def build(families=None, instances=None, assignments=None, capacities=None, *, supply_contract=None, supply_report=None):
+def build(families=None, instances=None, assignments=None, capacities=None, *, supply_contract=None, supply_report=None,
+          ties=None):
     if supply_contract is None:
         supply_contract = json.loads((ROOT/'design/power/supply-architecture-input.json').read_text())
     if supply_report is None:
         supply_report = json.loads((ROOT/'design/power/supply-architecture.json').read_text())
     power = power_requirements(supply_contract, supply_report)
+    if ties is None:
+        ties = panel_ties()
     packages,nets,sensitive,units=source_data(families,instances)
     if assignments is None:assignments=[{'ref':r,'region':p['regions'][0]} for r,p in sorted(packages.items())]
     errors=assignment_errors(packages,assignments)
@@ -378,7 +383,7 @@ def build(families=None, instances=None, assignments=None, capacities=None, *, s
             if name in sensitive or name.endswith('_TIP'):local.append({'net':name,'region':boards[0],'refs':sorted({m['ref'] for m in members})})
             continue
         kind,reason=crossing_kind(name,members,sensitive,nets,regions,{r:p['mpn'] for r,p in packages.items()},
-                                  ties=PANEL_TIES,instance_of={r:p['instance'] for r,p in packages.items()})
+                                  ties=ties,instance_of={r:p['instance'] for r,p in packages.items()})
         row={'net':name,'regions':boards,'kind':kind,'members':members}
         if reason:
             row['reason']=reason;forbidden.append(row)

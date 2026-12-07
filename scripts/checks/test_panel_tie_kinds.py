@@ -114,5 +114,25 @@ class RelocationFlags(unittest.TestCase):
                 io.panel_ties(path)
 
 
+class ReviewFindings(unittest.TestCase):
+    """Code review of step 5a: findings 6 and 7."""
+
+    def test_ties_load_lazily_in_build(self):
+        import inspect
+        self.assertFalse(hasattr(io, 'PANEL_TIES'), 'panel ties must not be read at import time')
+        self.assertIn('ties', inspect.signature(io.build).parameters)
+
+    def test_relocation_file_without_blocks_reads_as_no_ties(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'r.json'
+            path.write_text(json.dumps({'panel_tie_kinds': []}))
+            self.assertEqual(io.panel_ties(path), {'kinds': frozenset(), 'instances': frozenset()})
+
+    def test_an_existing_indicator_bridge_keeps_its_kind(self):
+        nets, mpn = bridge(amp_mpn=io.INDICATOR_BRIDGE_MPN)
+        self.assertEqual(kind('/M4A/I_LED_A', nets, mpn), (io.INDICATOR_BRIDGE_KIND, None))
+        self.assertEqual(kind('/M4A/I_LED_K', nets, mpn), (io.INDICATOR_BRIDGE_KIND, None))
+
+
 if __name__ == '__main__':
     unittest.main()
