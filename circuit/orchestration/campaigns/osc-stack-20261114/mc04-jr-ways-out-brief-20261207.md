@@ -471,3 +471,88 @@ branch or after its merge.
 | Rev | Date | Change |
 | --- | --- | --- |
 | Addendum 6 | 2026-12-07 | DS-349: FH12 adoption step FA before 5b to 5e; stage 0 map; gates FA1 to FA6; A7 dry run |
+
+## Addendum 7 (DS-350, 2026-12-07): FA stage 1 scope, STOP rulings and checks
+
+This fills FA stages 1 and 2 of Addendum 6. Branch `local/fh12-adopt-20261207` in wt-b. Cloud only. Every board
+is an unvalidated draft; #318 stays HOLD. `design/grid/placements.lock.json` stays byte-equal (297300b0…8dbe8).
+KiCad 10.0.6 through `scripts/kicad/run.sh` only. Start with `bash scripts/checks/regen-all.sh`.
+`pnpm circuit:check` before and after. No force push, no amend. No merge into wt-a before the owner's answers
+on FA, SUB scope and the toggle rotation, and one focused review.
+
+### Targets and routes
+
+| Board | Target (durable) | Route |
+| --- | --- | --- |
+| K | `v8-osc-core` 2d6ddeaa… | 2, poses from run2h c12c1616… |
+| JL | `v8r2-osc-jack-left` 4035ce51… | 2, poses from run282 b219e112… |
+| JR | `v8r2-osc-jack-right` fb58d7d5… | 2, poses from run282 ac724e99… |
+| P | `mnta-osc-control` e1a075eb… | 2, poses from 40c306e1… plus joint, tab and toggle sites |
+| EL | `cltptm-osc-stage-optical` d0f450b0… | 1 |
+| O1, O3, O5 | `mnta-osc-octave-{1,3,5}` | 1 |
+
+### Stage 1a: tools, with every tracked output unchanged
+
+- Pose applier: a tracked step that sets x, y, rotation and face from `design/partition/retained-placement/
+  <board>.json`. With no pose file it does nothing.
+- Pose extractor: writes each pose file from its durable source board, recording path and SHA-256.
+- Rule generator: writes a marked block in `boards/<id>/<id>.kicad_dru` from a tracked rule list (FH12 rules
+  1 and 2, the CLT hole clearance rule). With an empty list the files stay byte-identical.
+- Link inputs: the site record and allocation inputs copied to `design/stack/geometry/links/` with hashes;
+  `links_gate.py` and `link_net_allocation.py` read only tracked inputs and exit non-zero on a missing one.
+- Gate: `regen-all.sh --check` passes and all boards regenerate byte-identical.
+
+### Stage 1b: sources
+
+- Link family declared as a source value; GH headers and their harness leave through
+  `project_boards.interface_family`, `connector_packing35.py` and `partition35.py`.
+- K: service apertures, DS-256 cut-out and hole set through `partition-input.json` `boards.K`;
+  `COLLAR-K-SUP-1` removed through its source. Panel height sources are not changed.
+- FH12 parts, mounting pads on AGND, joint parts, P tabs and the EL reserve cut through their tracked owners.
+- SUB toggle (on the recommended option): through `oscillator.py`, `io_partition.py`, `instrument.py` and
+  `design/stack/sub-toggle/spec.json`. Parts without an identity enter the inventory as UNRESOLVED lines by the
+  component audit's new-component workflow. Records that pin the changed spec files are listed and marked
+  stale.
+- Toggle rotation (on the recommended option): a tracked exception list names SW201 and SW401 with rotation 0
+  and the decision; the lock check reads it. The lock file is not edited.
+- The P routed draft `111c5af7…` is labelled superseded in its README and left out of regeneration.
+- O2 and O4 are listed as retired and left as they are.
+
+### Stage 1c: placement
+
+Apply the pose files to K, JL, JR and P; seat EL and the O boards by route 1. No routed copper is imported.
+Retained copper of the wire-harness era is removed by a tracked step and counted.
+
+### Stage 2: gates (replace FA1 to FA6 where they differ)
+
+| Gate | Condition |
+| --- | --- |
+| FA1 structure | footprint set, pad nets, outline, layer table and rule files equal the target, item for item; differences listed with cause |
+| FA1p pads | oracle extract: every pad centre, angle and layer equals the target's |
+| FA1m mutation | ten altered poses in an import file make FA1p or FA4 fail |
+| FA2 K | 0 GH headers, 0 service apertures; cut-out and hole set present |
+| FA3 links | link re-check 62 of 62; 248 mounting pins on AGND |
+| FA4 checks | native DRC per-type counts, courtyard items and unconnected counts equal the target's durable report as multisets; parity 0; ERC 0 errors |
+| FA5 lock | every locked part equals the lock, except the listed exceptions; lock byte-equal |
+| FA6 regeneration | second run reproducible under the DS-287 terms |
+| FA7 records | `test_copper_identity`, `test_partition35*`, `test_io_partition60` updated with old value, new value and reason; the 15 outside consumers and frozen records marked stale, not refreshed |
+
+STOP on an FA1 or FA1p difference without a cause, a parity item, or a lock difference outside the exception
+list.
+
+### If the owner answers otherwise
+
+- SUB not in FA: stage 1b stops for SUB; a SUB-free K and P candidate chain is needed first and returns for a
+  ruling.
+- No rotation exception: SW201 and SW401 return for a ruling with the pin map and fit at 180.
+
+### NOT RUN by design
+
+- Routing; the order package; fabrication files.
+- Part selection for UNRESOLVED lines; the bench and coupon items of the bundles.
+- Panel height change of DS-256.
+- Refresh of stale consumers (each is its own task).
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 7 | 2026-12-07 | DS-350: targets and routes; STOP rulings; stages 1a to 1c; independent checks of the pose import; owner branches |
