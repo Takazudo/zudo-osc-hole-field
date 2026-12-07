@@ -126,6 +126,24 @@ No tracked generator reads them before stage 1b.
 
 These were already stale from earlier `sync.py` changes on this line. They are not refreshed.
 
+## After the cloud-engineering merge (82e7827e)
+
+**Merge.** `link_net_allocation.py` takes 5a's tracked-K read; `k-allocation-nets.json` and `link_inputs.py` are removed. `sync.py` keeps both pose sources, guarded so a board takes poses from one source only.
+
+**Patch applied (0708d021).** `links_gate-input-check.patch` adds `REQUIRED_INPUTS` and exit 2 on a missing input. Regenerating `link-gate.json` and its four pinned files changed only the generator hash, the pin and `view-data.json` `base_commit`.
+
+**A/B, `sync_ab.sh ad315524`.** Record: `records/sync-ab-merged.txt`.
+- 11 files are byte-identical, with the same hashes as the first run. `osc-jack` exits 1 on both sides because it has no definition.
+- Both `osc-control` files went from exit 139 to exit 0.
+
+**P sync exit 139: a KiCad 10.0.6 binding quirk, worked around in pcbgen.**
+- `BOARD.Remove()` sets `thisown=1`. Freeing that wrapper breaks later item wrapping: `Zones()` and `GetFootprints()` yield bare `SwigPyObject`, and the process segfaults at exit.
+- It happens for zones, footprints and tracks on any project board: `records/kicad_remove_repro.py <copy.kicad_pcb> zone|fp|track [delete]`. `BOARD.Delete()` does not trigger it.
+- P was the only board to hit it, because its synced outline drops from 10 managed edges to 6, so `draw_edges` removed 4 stale ones.
+- `sync.py` now frees removed items through `discard()` (`BOARD.Delete`). Test: `test_sync_discard`.
+- Other pcbgen tools that call `BOARD.Remove()` are unchanged.
+- The P sync output differs from the committed P files: about 52.6k diff lines on `routed-draft`, mostly uuid, net and track lines, and 847 lines on `layout`. It is not reviewed here; that is stage 1c.
+
 ## NOT RUN
 
 - DRC, ERC and parity: no board changed.

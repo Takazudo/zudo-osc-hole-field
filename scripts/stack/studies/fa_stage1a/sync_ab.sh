@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# FA stage 1a: the same input board through the base (1c2c0073) sync and the working-tree sync; outputs must be byte-identical.
+# FA stage 1a: the same input board through a base sync and the working-tree sync; outputs must be byte-identical.
+# Usage: sync_ab.sh [base-ref] (default ad315524, the merged cloud-engineering tip; the first run used 1c2c0073).
 # Run from the repository root under the heavy slot. Scratch: .circuit-cache/fa1a/ab/. Prints one line per board file.
 set -u
+BASE=${1:-ad315524}
 OUT=.circuit-cache/fa1a/ab; mkdir -p "$OUT"
-git show 1c2c0073:scripts/pcbgen/sync.py > .circuit-cache/fa1a/sync_base.py
+git show "$BASE":scripts/pcbgen/sync.py > .circuit-cache/fa1a/sync_base.py
 run() { # board_id source_board tag
   local id=$1 src=$2 tag=$3
   cp "$src" "$OUT/$tag.old.kicad_pcb"; cp "$src" "$OUT/$tag.new.kicad_pcb"

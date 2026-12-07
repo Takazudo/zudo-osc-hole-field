@@ -43,6 +43,10 @@ def read_native_fields(path:Path):
 
 def vec(x,y):return pcbnew.VECTOR2I(pcbnew.FromMM(x),pcbnew.FromMM(y))
 def item_uuid(item):return item.m_Uuid.AsString()
+def discard(board,item):
+    # KiCad 10.0.6 SWIG quirk: BOARD.Remove() hands the item to Python, and freeing that wrapper breaks later item wrapping
+    # (Zones() yields SwigPyObject, then exit 139). Delete() frees it in C++. Reproducer: scripts/stack/studies/fa_stage1a/records.
+    board.Delete(item)
 def fp_dir(library):
     if library==LIB:return ROOT/'footprints/kicad'/f'{LIB}.pretty'
     path=Path('/usr/share/kicad/footprints')/f'{library}.pretty'
@@ -72,7 +76,7 @@ def draw_edges(board,board_id,definition,new_ids):
     for i,segment in enumerate(outlines):
         put(stable_uuid(board_id,'outline',str(i)),segment)
     for uid,shape in existing.items():
-        if uid in managed_outline_ids:board.Remove(shape)
+        if uid in managed_outline_ids:discard(board,shape)
     # Slot loops (DS-340, DS-345): stable ids by running segment index. put() pops every current id from existing, so
     # a managed slot id still left there is stale and removed.
     loops=[seg for item in slots['items'] if item['kind']=='slot' for seg in slot_segments(item,slots['end_radius_mm'],form)]
@@ -81,7 +85,7 @@ def draw_edges(board,board_id,definition,new_ids):
     for i,segment in enumerate(loops):
         put(stable_uuid(board_id,'slot',str(i)),segment)
     for uid,shape in existing.items():
-        if uid in managed_slot_ids:board.Remove(shape)
+        if uid in managed_slot_ids:discard(board,shape)
     return len(outlines),len(loops)
 
 def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_path:Path|None=None,poses:Path|None=None):
@@ -117,7 +121,7 @@ def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_pa
         by_current_ref[ref]=fp
         if item_uuid(fp)==stable_uuid(board_id,'footprint:'+ref,'root'):
             if ref in desired_refs:old_managed[ref]=fp
-            else:board.Remove(fp)
+            else:discard(board,fp)
     for ref in desired_refs:
         if ref in by_current_ref and ref not in old_managed:
             raise ValueError(f'cannot take over unowned footprint {ref}')
@@ -174,7 +178,7 @@ def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_pa
         elif str(fp.GetFPID().GetLibItemName())!=name or str(fp.GetFPID().GetLibNickname())!=library:
             prior_position=fp.GetPosition();prior_orientation=fp.GetOrientationDegrees()
             prior_layer=fp.GetLayer();prior_locked=fp.IsLocked()
-            board.Remove(fp)
+            discard(board,fp)
             src=cache.get(c.footprint)
             if src is None:
                 src=pcbnew.FootprintLoad(str(fp_dir(library)),name)
@@ -286,7 +290,7 @@ def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_pa
                 px,py=to_kicad(x,y);poly.Append(vec(px,py),index)
             stable=stable_uuid(board_id,'keepout',key)
             owned_zone_ids.add(stable)
-    for zone in existing_keepouts.values():board.Remove(zone)
+    for zone in existing_keepouts.values():discard(board,zone)
     pcbnew.SaveBoard(str(path),board)
     owned_zone_ids.update(item_uuid(z) for z in board.Zones() if z.GetZoneName().startswith(f'pcbgen:{board_id}:'))
     normalize_file(path,board_id,owned_refs,new_ids,created,owned_zone_ids)
