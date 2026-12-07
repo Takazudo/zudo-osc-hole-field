@@ -19,6 +19,9 @@ class InterfaceNet(unittest.TestCase):
         self.assertIsNone(interface_net_error('/F1/BP_CORE', set(), set()))
         self.assertIsNone(interface_net_error(None, set(), set()))
 
+    def test_a_harness_without_signals_has_no_ties(self):
+        self.assertEqual(panel_tie_nets({'harnesses': [{'id': 'JBBB'}]}), set())
+
 
 if __name__ == '__main__':
     unittest.main()

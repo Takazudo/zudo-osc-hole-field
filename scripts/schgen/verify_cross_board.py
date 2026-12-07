@@ -56,7 +56,7 @@ def components(netlist):
 def panel_tie_nets(partition):
     """Harness nets whose crossing kind is a DS-346 panel tie (io_partition60.PANEL_TIE_KINDS)."""
     from scripts.checks.io_partition60 import PANEL_TIE_KINDS
-    return {s['net'] for h in partition.get('harnesses', []) for s in h['signals'] if s.get('kind') in PANEL_TIE_KINDS}
+    return {s['net'] for h in partition.get('harnesses', []) for s in h.get('signals', []) if s.get('kind') in PANEL_TIE_KINDS}
 
 
 def interface_net_error(net, sensitive, ties):
