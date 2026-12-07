@@ -1,0 +1,154 @@
+# JR ways out: circuit-move census and 10-layer scratch run (DS-342)
+
+This is an unvalidated draft study. Scratch boards are not candidates, and nothing is adopted. #318 stays HOLD.
+
+- **Brief:** `circuit/orchestration/campaigns/osc-stack-20261114/mc04-jr-ways-out-brief-20261207.md`, Revision 1.
+- **Decision:** `decisions.md` row DS-342.
+- **Start commit:** `caa549e9`.
+- **Scratch folder:** `.circuit-cache/jr-ways-out/`.
+- **Durable copies:** `/mnt/project-files/osc-fh12-variant/jr-ways-out/`.
+
+## Stage 1 stopped for a ruling: every candidate instance holds locked panel hardware
+
+The brief's stop rule applies: "a candidate instance holds locked parts". Every JR instance, and so every candidate, holds jacks and LEDs that are in the placement lock: M4B 13, M4A 13, E5 10, E6 10, E3 10 and W1 7.
+
+The census reads them the way stage 3 step 1 does: the panel hardware stays on JR and its nets cross JR-K ("panel ties"). Two questions need a ruling:
+
+- Is that reading meant?
+- Does a panel tie (jack tip, LED anode) count as an acceptable link signal?
+
+No C2 inverting-node net crosses in any set, so the second stop rule does not apply.
+
+### S3 is the only set whose held open edges exceed the 153 that gate C needs
+
+To meet gate C (at most 140, ASSUMED) from C6's 293, 153 open edges must go.
+
+The JR-K links today are 7 FH12-N40 links with 118 signals, 111 grounds and 51 unused positions. At the fullest present pattern of 20 signals per link, there is room for 22 more signals.
+
+| Set | Instances | Parts moved | Locked parts left on JR | Courtyard F / B mm² | Fine pitch | Panel ties | Link nets local to K | Added link signals | Added grounds | Positions needed (of 51) | Added 40-way links | C6 open edges held (no via site / no channel) | 6b open edges held | C2/C3 rows crossing |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S1 | M4A, M4B | 163 | 26 | 770 / 1,329 | 12 | 32 | 24 | 8 | 8 | 16 | 0 | 67 (34 / 33) | 60 | 0 |
+| S2 | S1 + E5, E6 | 275 | 46 | 1,182 / 2,473 | 18 | 58 | 38 | 20 | 19 | 39 | 0 | 117 (46 / 71) | 105 | 0 |
+| S3 | S2 + E3, W1 | 357 | 63 | 1,558 / 3,109 | 25 | 75 | 49 | 26 | 25 | 51 | 1 | 157 (63 / 94) | 134 | 0 |
+
+- **No other ties:** no moved net ties to another instance or to the interface parts. Every new crossing is a panel tie.
+- **K area:** K's free area on the run 2h candidate, with the 62 DS-339 slots counted, is 42,052 mm² on F and 51,906 mm² on B. That is a gross figure: the outline less the union of courtyards and slots, with no packing. S3 needs 3.7 % of it on F and 6.0 % on B.
+- **How S3 was chosen:** it adds the two instances with the most C6 open edges per added link signal when added to S2. Using two is ASSUMED.
+
+  | Candidate | C6 open edges | Added link signals | Edges per signal |
+  | --- | --- | --- | --- |
+  | E3 | 15 | 0 | 15 |
+  | W1 | 25 | 6 | 4.2 |
+  | A04 (next) | 23 | 6 | 3.8 |
+
+- **Held edges are not a forecast:** moving a set removes its held edges from JR only if nothing else changes. The figure says nothing about routing on K, which is NOT RUN.
+
+### Per instance
+
+Each instance is counted alone. "Parts" excludes locked parts and FH12 lands.
+
+| Instance | Parts | Locked | Courtyard F / B mm² | Fine pitch | Panel ties | Link nets local to K | Added link signals | 6b open edges | C6 open edges |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A01 | 52 | 7 | 304 / 355 | 3 | 11 | 5 | 6 | 11 | 9 |
+| A02 | 52 | 7 | 240 / 419 | 3 | 11 | 5 | 6 | 12 | 12 |
+| A03 | 52 | 7 | 265 / 394 | 3 | 11 | 5 | 6 | 19 | 15 |
+| A04 | 52 | 7 | 330 / 329 | 3 | 11 | 5 | 6 | 19 | 23 |
+| A05 | 52 | 7 | 312 / 347 | 3 | 11 | 5 | 6 | 12 | 9 |
+| A06 | 52 | 7 | 193 / 466 | 3 | 11 | 5 | 6 | 14 | 16 |
+| E1 | 56 | 10 | 139 / 638 | 3 | 13 | 7 | 6 | 14 | 9 |
+| E2 | 56 | 10 | 202 / 575 | 3 | 13 | 7 | 6 | 16 | 17 |
+| E3 | 35 | 10 | 169 / 241 | 4 | 7 | 7 | 0 | 13 | 15 |
+| E4 | 56 | 10 | 209 / 569 | 3 | 13 | 7 | 6 | 18 | 12 |
+| E5 | 56 | 10 | 193 / 585 | 3 | 13 | 7 | 6 | 19 | 21 |
+| E6 | 56 | 10 | 219 / 559 | 3 | 13 | 7 | 6 | 26 | 29 |
+| M4A | 70 | 13 | 353 / 539 | 6 | 12 | 11 | 1 | 22 | 26 |
+| M4B | 93 | 13 | 417 / 790 | 6 | 20 | 13 | 7 | 38 | 41 |
+| N1 | 11 | 4 | 118 / 87 | 0 | 4 | 4 | 0 | 1 | 0 |
+| W1 | 47 | 7 | 208 / 395 | 3 | 10 | 4 | 6 | 16 | 25 |
+
+The brief counts 17 instances. The record holds 16 circuit sheets (`jack_split.right_instances`); the interface sheets and the 7 FH12 lands make up the rest and always stay.
+
+The rule is in `s1a_census.py`, with records in `s1a-census.json`; that file lists every tie and every freed net by source name.
+
+### Option 2 can gain up to about 4,390 mm² of gross area, all of it conditional on PROPOSAL carrier and clip geometry (#65)
+
+JR today is 136.5 × 144 mm, or 19,656 mm².
+
+| Edge | What lies beyond (distance) | Gain |
+| --- | --- | --- |
+| Left (x 177.5) | JL in the same plane at 1.0 mm (seam gap); the carrier lip and cradle overlap the edge | none |
+| Right (x 314) | Clip border at 1.0 mm; P and EL edges at x 317 (3.0 mm); panel edge at 4.0 mm; enclosure wall at 6.0 mm; supports at x 311.5 stay | 144 mm² inside the clip border; 432 mm² to x 317 |
+| Top (y 20) | Rear cross member at y 17 to 19, against the B face; clip border at y 3 (17 mm); panel edge at 20 mm; no board or panel hardware in the plane | up to 2,320.5 mm²; the 2 mm strip over the cross member takes no B-side part |
+| Bottom (y 164) | Cross member at y 165 to 167, against the B face; EL in front from y 164 over x 210 to 317 (F-side parts at most 5.4 mm tall); P from y 176 (0.2 mm behind the JR plane); P hardware row at y 185 | up to 1,638 mm²; the bodies of P hardware near y 176 are NOT RUN |
+
+The rule is in `s1b_edges.py`, with records in `s1b-edges.json`.
+
+### The capture allows 10 layers and 2 oz copper on outer and inner layers, but states no 10-layer stack-up or minimum thickness
+
+`s1c_capture.py` quotes the rows from the owner's capture: archive `abbf2c1e…` and page `dd1c1999…`, both hashes checked. Records are in `s1c-capture.json`.
+
+**Stated:**
+
+- **Layers:** 1 to 32.
+- **FR4 thickness:** 0.4, 0.6, 0.8, 1.0, 1.2, 1.6 or 2.0 mm, with 2.5 mm and up only for 12 layers and more; tolerance ±10 %.
+- **Copper:** multilayer outer 1 or 2 oz; inner 0.5, 1 or 2 oz, with 0.5 oz the default.
+- **Track and space at 2 oz, multilayer:** 0.15 / 0.15 mm.
+- **Holes and vias:**
+  - minimum via 0.15/0.25 mm (preferred minimum hole 0.2 mm);
+  - PTH annular ring at 2 oz 0.254 mm;
+  - inner via hole to copper 0.2 mm, and inner PTH hole to copper 0.3 mm.
+- **Soldermask bridge at 2 oz:** 0.20 mm pad spacing.
+- **Via-in-pad fill:** the default for 6 layers and above.
+- **FAQ:** stack-up review is recommended above 10 layers.
+
+**Not stated (owner questions):**
+
+- a 10-layer stack-up, and whether it is built at 1.6 mm with 2 oz on outer and inner layers;
+- the smallest finished thickness for 10 layers, and for 10 layers with 2 oz inner copper;
+- the drill aspect-ratio limit;
+- whether 0.15/0.15 mm at 2 oz holds on inner layers;
+- the 10-layer price and lead time;
+- the effect of the default via-in-pad fill on 0.6/0.3 mm vias.
+
+## Stage 2 is running
+
+Stage 2 is a 10-layer scratch run on the C4 board, launched detached with `l10_run.sh`.
+
+- `s10_make.py` made the 10-layer copy. It passed: footprints, pads, nets, outline, tracks and zones are unchanged. The thickness entry stays 1.6 mm and is not modelled.
+- The start DRC shows 0 errors and parity 0.
+- Classes 1 to 9, the swap pass and stage 3 follow within a 6 h budget. The result section follows when the run ends.
+
+### Method (`apply_changes.py`, 10 edits, all "ruled method change (DS-342)"; "other" empty)
+
+- **Copied scripts:** the scripts of `jr_relief_cap` at `b6ee8b42`, under the copy rule `jr-relief-cap` to `jr-ways-out`.
+- **10l branch:**
+  - signals on F.Cu, In2.Cu, In3.Cu, In6.Cu, In7.Cu, In8.Cu and B.Cu;
+  - the AGND (In1.Cu), −12V (In4.Cu) and +12V (In5.Cu) planes are kept;
+  - the link cost of In7.Cu and In8.Cu equals In6.Cu's (2.0, ASSUMED).
+- **Layer-count lookups:** these now cover 10 layers.
+- **Pictures:** they cover the two new layers.
+- **Neck-down areas:** they stay on F.Cu, B.Cu, In2.Cu and In3.Cu, as In6.Cu did on 8 layers.
+- **In-pad rung:** on (`JRD_INPAD=1`).
+- **Rule file:** the placement is run D's, made under the DS-341 rule.
+
+### Launches before this run
+
+| Launch | Result | Cost | Log |
+| --- | --- | --- | --- |
+| First | The Docker daemon was down. The pinned image was still present; `dockerd` was restarted. | 4 s | `logs/l10-docker-down.log` |
+| Second | Stopped at the project-file check: `pcbnew` saved the copy without the net classes, because the input lay outside the project folder. The input now sits beside a copy of its project file, as `s2_apply.sh` does. | 27 s | `logs/l10-project-file.log` |
+
+Each relaunch recreates its folders.
+
+## NOT RUN
+
+| Item | Reason |
+| --- | --- |
+| Stage 3, the scratch move | waits for the manager's go on a set, and for the ruling on locked parts |
+| Stage 4, the comparison table | follows stages 2 and 3 |
+| Routing on K, K placement, K outline or slot edits, JL, P, a new board | NOT RUN by design (DS-342) |
+| Partition input, definitions, generated boards and pages | NOT RUN by design |
+| Electrical effect of moved nets and panel ties on flat links; 10-layer impedance or thermal figures | NOT RUN by design |
+| Packing of moved parts into K's free area | the area comparison is gross |
+| Bodies of P hardware near the bottom edge; installed carrier and clip fit | #65, not in the records |
+| Any quote, order, fabricator contact or fabrication file | never |

@@ -1,0 +1,157 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "rule": "JR ways out (DS-342) stage 1b: option 2 (a larger JR), what lies beyond each JR edge. Host python, desk only.\n\nUsage: s1b_edges.py OUT.json   (repository root)\nReads design/partition/partition-input.json (board outlines and planes, JR reserves, jack split carrier and cross members,\nenclosure), design/panel/panel-params.json (panel size, front clip border) and the placement lock (panel hardware centres).\nPanel frame, mm, y down. JR occupies z -10 (F face) to -11.6 (B face). For each edge it lists the neighbours that the\nrecords state: boards (with their planes), carrier members, panel edge and clip border, enclosure wall, supports and panel\nhardware centres within 20 mm. The gain is the strip from the edge to the first stated in-plane obstruction, over the edge\nlength (gross, no routing or assembly figure); a strip limited only by PROPOSAL items is stated as conditional.\nUnvalidated draft tooling.\n",
+ "jr_outline": [
+  [
+   177.5,
+   20
+  ],
+  [
+   314,
+   20
+  ],
+  [
+   314,
+   164
+  ],
+  [
+   177.5,
+   164
+  ]
+ ],
+ "jr_plane_z_mm": [
+  -10,
+  -11.6
+ ],
+ "inputs": {
+  "design/partition/partition-input.json": "2ab8bdbfc9bc3b58c882c7cf4e2ce853a9706caf250bd8b38a65fa250f6f4c55",
+  "design/panel/panel-params.json": "e69cbba6370d6d1f7dc6afdd04f31d7704fa40af012e4ee457fe5c7e999a6148",
+  "design/grid/placements.lock.json": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
+ },
+ "edges": {
+  "left (x 177.5)": {
+   "neighbours": [
+    {
+     "item": "JL board (same plane, z -10)",
+     "distance_mm": 1.0
+    },
+    {
+     "item": "jack split carrier front lip x 175.2 to 178.8, z -10 to -9.5 (PROPOSAL #65)",
+     "distance_mm": 0.0,
+     "overlaps_edge": true
+    },
+    {
+     "item": "jack split carrier rear cradle x 172 to 182, z -13.6 to -11.6 (PROPOSAL #65)",
+     "distance_mm": 0.0,
+     "overlaps_edge": true
+    },
+    {
+     "item": "JR reserves seam-rear-carrier and seam-front-lip on the edge",
+     "distance_mm": 0.0
+    }
+   ],
+   "gain_mm2": 0,
+   "statement": "none: JL lies 1.0 mm beyond the edge in the same plane (seam gap of the jack split)"
+  },
+  "right (x 314)": {
+   "neighbours": [
+    {
+     "item": "panel front clip border (perimeter 0 to 3 mm, PROPOSAL #65)",
+     "distance_mm": 1.0
+    },
+    {
+     "item": "panel edge",
+     "distance_mm": 4
+    },
+    {
+     "item": "enclosure internal wall (PROPOSAL, no selected case)",
+     "distance_mm": 6
+    },
+    {
+     "item": "P and EL right edges (other planes) at x 317",
+     "distance_mm": 3
+    },
+    {
+     "item": "JR M2 supports at x 311.5 (stay inside)",
+     "distance_mm": -2.5
+    }
+   ],
+   "panel_hardware_within_20mm": [],
+   "gain_mm2": {
+    "to_clip_border": 144.0,
+    "to_x_317_as_P_and_EL": 432
+   },
+   "statement": "1.0 mm x 144 mm (144 mm2) inside the clip border; 3.0 mm (432 mm2) to x 317 as P and EL, conditional on the clip layout (#65)"
+  },
+  "top (y 20)": {
+   "neighbours": [
+    {
+     "item": "carrier rear cross member y 17 to 19, z -13.6 to -11.6, behind the B face (PROPOSAL #65)",
+     "distance_mm": 1
+    },
+    {
+     "item": "panel front clip border (y 0 to 3, PROPOSAL #65)",
+     "distance_mm": 17.0
+    },
+    {
+     "item": "panel edge",
+     "distance_mm": 20
+    },
+    {
+     "item": "enclosure internal wall (PROPOSAL)",
+     "distance_mm": 22
+    },
+    {
+     "item": "K (z -100, not in this plane) spans y 8 up",
+     "distance_mm": null
+    }
+   ],
+   "panel_hardware_within_20mm": [],
+   "no_board_in_plane": "none",
+   "gain_mm2": {
+    "to_clip_border_y_3": 2320.5,
+    "B_face_parts_excluded_over_cross_member_y_17_19": 273.0
+   },
+   "statement": "no stated in-plane obstruction between y 3 and y 20: up to 17 mm x 136.5 mm (2,320.5 mm2) gross; the carrier cross member at y 17 to 19 lies against the B face, so that 2 mm strip takes no B-side part; conditional on the carrier and clip layout (#65), which are PROPOSALs"
+  },
+  "bottom (y 164)": {
+   "neighbours": [
+    {
+     "item": "carrier rear cross member y 165 to 167, z -13.6 to -11.6, behind the B face (PROPOSAL #65)",
+     "distance_mm": 1.0
+    },
+    {
+     "item": "EL x 210 to 317 from y 164, z -4.2 to -4.6 (in front of the F face, 5.4 mm clear)",
+     "distance_mm": 0
+    },
+    {
+     "item": "P from y 176 (z -11.8 to -13.4; its F face 0.2 mm behind the JR B face)",
+     "distance_mm": 12
+    },
+    {
+     "item": "panel hardware row at y 185 (pots and switches on P)",
+     "distance_mm": 21
+    }
+   ],
+   "jr_reserves_at_edge": [
+    "future-output-protection",
+    "seam-rear-carrier",
+    "seam-front-lip",
+    "POWER-JR-1",
+    "POWER-JR-2",
+    "POWER-JR-3",
+    "POWER-JR-4",
+    "POWER-JR-5",
+    "POWER-JR-6"
+   ],
+   "panel_hardware_within_20mm": [],
+   "gain_mm2": {
+    "to_y_176": 1638.0,
+    "B_face_parts_excluded_over_cross_member_y_165_167": 273.0
+   },
+   "statement": "up to 12 mm x 136.5 mm (1,638 mm2) gross to P's edge at y 176; P sits 0.2 mm behind the JR plane, so no overlap; EL covers x 210 to 314 in front (F-side parts at most 5.4 mm tall there); the cross member at y 165 to 167 takes the B side of a 2 mm strip; P hardware bodies near y 176 are NOT RUN; conditional on #65"
+  }
+ },
+ "total_gross_mm2_if_every_conditional_strip_holds": 4390.5,
+ "jr_area_now_mm2": 19656.0
+}
