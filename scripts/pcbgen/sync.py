@@ -20,6 +20,7 @@ from scripts.pcbgen.geometry import edge_segments,slot_segments,staging_position
 from scripts.pcbgen.footprint_attributes import source_attribute_bits
 from scripts.pcbgen.pose import source_pose
 from scripts.pcbgen.octave_labels import place_default_reference
+from scripts.pcbgen.pose_file import load_pose_file,check_pose_refs,check_pose_side,check_pose_orientation
 
 LIB='zudo-osc-hole-field'
 # Multi-unit packages here carry per-unit Role/LogicalCellKey/Island values;
@@ -83,7 +84,7 @@ def draw_edges(board,board_id,definition,new_ids):
         if uid in managed_slot_ids:board.Remove(shape)
     return len(outlines),len(loops)
 
-def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_path:Path|None=None):
+def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_path:Path|None=None,poses:Path|None=None):
     definition=load_definition(definition_path or ROOT/'design/boards'/f'{board_id}.json')
     if definition.board_id!=board_id:raise ValueError('definition describes a different board')
     lock=load_lock(ROOT/'design/grid/placements.lock.json')
@@ -120,6 +121,10 @@ def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_pa
     for ref in desired_refs:
         if ref in by_current_ref and ref not in old_managed:
             raise ValueError(f'cannot take over unowned footprint {ref}')
+    # DS-346: optional generated poses for footprints already on the board; none when the file is absent.
+    pose_rows=load_pose_file(poses,board_id,required=poses is not None)
+    # An explicit --poses file is strict; the default file skips footprints not yet on this board.
+    pose_rows=check_pose_refs(pose_rows,refs,set(by_ref),set(old_managed),strict=poses is not None)
     nets={}
     for name in sorted(set(pin_nets.values())):
         current=board.FindNet(name)
@@ -200,11 +205,18 @@ def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_pa
         if c.ref in by_ref:
             p=by_ref[c.ref]
             fp.SetPosition(vec(*to_kicad(p['x_mm'],p['y_mm'])))
-        if pose.side:
-            target_layer=pcbnew.F_Cu if pose.side=='F.Cu' else pcbnew.B_Cu
+        moved=pose_rows.get(c.ref)
+        if moved is not None:
+            check_pose_side(c.ref,moved,pose.side)
+            check_pose_orientation(c.ref,moved,pose.orientation)
+            fp.SetPosition(vec(*to_kicad(moved['x_mm'],moved['y_mm'])))
+        side=moved['side'] if moved is not None else pose.side
+        if side:
+            target_layer=pcbnew.F_Cu if side=='F.Cu' else pcbnew.B_Cu
             if fp.GetLayer()!=target_layer:fp.Flip(fp.GetPosition(),False)
         # Flipping changes native orientation; apply the source/lock angle last.
         if pose.orientation is not None:fp.SetOrientationDegrees(pose.orientation)
+        if moved is not None and moved['kicad_orientation_deg'] is not None:fp.SetOrientationDegrees(moved['kicad_orientation_deg'])
         if pose.force_lock:fp.SetLocked(True)
         if board_id in {f"osc-octave-{n}" for n in range(1,6)} and c.ref in by_ref:
             place_default_reference(fp, by_ref[c.ref])
@@ -274,5 +286,6 @@ def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_pa
 def main():
     p=argparse.ArgumentParser();p.add_argument('board_id');p.add_argument('--output',type=Path);p.add_argument('--netlist',type=Path)
     p.add_argument('--definition',type=Path,help='a scratch definition file named <board_id>.json instead of design/boards')
-    a=p.parse_args();sync(a.board_id,a.output,a.netlist,a.definition)
+    p.add_argument('--poses',type=Path,help='pose file for existing footprints (default design/poses/<board-id>.json when present)')
+    a=p.parse_args();sync(a.board_id,a.output,a.netlist,definition_path=a.definition,poses=a.poses)
 if __name__=='__main__':main()
