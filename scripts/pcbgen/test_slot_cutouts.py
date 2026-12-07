@@ -72,12 +72,23 @@ class LoaderTests(unittest.TestCase):
         self.assertEqual(len(self.load(fixture(corner_radius_mm=3.0, slots=slots(clear))).slots['items']), 1)
 
 
-class _StubKiCad(types.ModuleType):
-    """Module-level KiCad constants resolve to 0; nothing that needs KiCad is called by these tests."""
+class _Inert:
+    """Any call or attribute of a stub KiCad object returns another inert object."""
+    def __call__(self, *args, **kwargs):
+        return _Inert()
+
     def __getattr__(self, name):
         if name.startswith('__'):
             raise AttributeError(name)
-        return 0
+        return _Inert()
+
+
+class _StubKiCad(types.ModuleType):
+    """Module-level KiCad names resolve to inert objects; no KiCad behaviour is exercised by these tests."""
+    def __getattr__(self, name):
+        if name.startswith('__'):
+            raise AttributeError(name)
+        return _Inert()
 
 
 def import_without_kicad(name):
@@ -154,6 +165,39 @@ class RoutingHashTests(unittest.TestCase):
         legacy = hashlib.sha256(json.dumps({'routing': plain.routing, 'outline': plain.outline, 'layers': plain.layers},
                                            sort_keys=True, separators=(',', ':')).encode()).hexdigest()
         self.assertEqual(hashes['plain'], legacy)
+
+
+
+class SyncEdgeTests(unittest.TestCase):
+    def test_draw_edges_removes_stale_slot_loops_without_a_per_drawing_id_rebuild(self):
+        from unittest.mock import patch
+        sync = import_without_kicad('scripts.pcbgen.sync')
+        from scripts.pcbgen.uuid_tools import stable_uuid
+        tmp, path = write(fixture(slots=slots(slot('s', (50, 60), (50, 65.5)), slot('t', (30, 90), (30, 95.5)))))
+        with tmp:
+            definition = load_definition(path)
+        bid = definition.board_id
+
+        class Shape(_Inert):
+            def __init__(self, uid):
+                self.m_Uuid = types.SimpleNamespace(AsString=lambda: uid)
+
+        current = [stable_uuid(bid, 'outline', str(i)) for i in range(4)] + [stable_uuid(bid, 'slot', str(i)) for i in range(16)]
+        stale = [stable_uuid(bid, 'slot', str(i)) for i in range(16, 40)]
+        foreign = [f'foreign-{i}' for i in range(200)]
+        shapes = [Shape(u) for u in current + stale + foreign]
+        removed = []
+        board = types.SimpleNamespace(GetDrawings=lambda: shapes, Remove=removed.append, Add=lambda s: None)
+        calls = []
+
+        def counted(*args):
+            calls.append(args)
+            return stable_uuid(*args)
+        with patch.object(sync, 'stable_uuid', counted):
+            self.assertEqual(sync.draw_edges(board, bid, definition, {}), (4, 16))
+        self.assertEqual(sorted(s.m_Uuid.AsString() for s in removed), sorted(stale))
+        # 1024 managed outline ids, 4096 managed slot ids and one per drawn segment; nothing per retained drawing.
+        self.assertLessEqual(len(calls), 1024+4096+4+16)
 
 
 if __name__ == '__main__':

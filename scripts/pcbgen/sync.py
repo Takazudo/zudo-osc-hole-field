@@ -72,14 +72,15 @@ def draw_edges(board,board_id,definition,new_ids):
         put(stable_uuid(board_id,'outline',str(i)),segment)
     for uid,shape in existing.items():
         if uid in managed_outline_ids:board.Remove(shape)
-    # Slot loops (DS-340, DS-345): stable ids by running segment index; stale generator slot ids are removed.
+    # Slot loops (DS-340, DS-345): stable ids by running segment index. put() pops every current id from existing, so
+    # a managed slot id still left there is stale and removed.
     loops=[seg for item in slots['items'] if item['kind']=='slot' for seg in slot_segments(item,slots['end_radius_mm'],form)]
     managed_slot_ids={stable_uuid(board_id,'slot',str(i)) for i in range(4096)}
     if len(loops)>len(managed_slot_ids):raise ValueError('too many slot segments')
     for i,segment in enumerate(loops):
         put(stable_uuid(board_id,'slot',str(i)),segment)
     for uid,shape in existing.items():
-        if uid in managed_slot_ids and uid not in {stable_uuid(board_id,'slot',str(i)) for i in range(len(loops))}:board.Remove(shape)
+        if uid in managed_slot_ids:board.Remove(shape)
     return len(outlines),len(loops)
 
 def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_path:Path|None=None):
