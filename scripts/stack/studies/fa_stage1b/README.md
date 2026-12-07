@@ -61,3 +61,17 @@ Between steps, `regen-all.sh` regenerates and the variant chain trees in `.circu
 - **Equality with the study.** `test_flat_links` shows its output equals the study build, except for the allocation path string. The output has 62 links, 124 FH12 parts, 6 joint sites and 200 GH dispositions.
 - **The L08 in the `-sub` allocation is `P-K-P-L08`, a P-K FH12-N40 link.** It is not the JR-K L08 that DS-357 keeps dropped. Positions 26, 27, 29 and 30 carry `/O2/SUB_SEL_A`, `/O2/SUB_SEL_B`, `/O4/SUB_SEL_A` and `/O4/SUB_SEL_B`. That allocation holds no JR-K L08 (tested), and `JL-K-JL-L08` is unchanged.
 - **Accepted by DS-358.** The SUB-contact crossing kind, the OSC_OCT removal on O2/O4 and the counts (0 references for O2/O4; 30 to 18 receivers).
+
+## Step 4b under DS-359: the build side is ready, and the switch and register are not started
+
+- **The `flat_links` build now carries the EL-P joint.** `build_with_joint()` is a port of `variant_joint.build()`. The six CLT-104 sockets on EL and the six TW-04 stackers on P come from `design/connectors/samtec-el-joint.json` and the stack-candidate relief holes.
+  - The module also provides the verifier helpers: `expected_pass_throughs` (26 nets), `joint_identity`, `joint_pairs` and `interface_symbols`.
+  - Tests show the output equals the study build.
+- **Remaining for step 4b, in order:**
+  1. `design/partition/link-family.json`, with `family` and the `superseded_outputs` register.
+     - Wire-harness outputs to register: `connector-packing-candidate.json`, `loom-candidate.json`, `mechanical-candidate.json`, `board-stack-candidate.svg`, the partition35 harness and return analyses, `design/reports/connectors.json` with `osc-connectors.mdx`, and the GH baseline.
+     - Each row is checked against a reader search.
+  2. A `board_partition()` in `project_boards` that returns the flat-link partition when the family is `fh12_flat_link`. `project_boards.main`, `verify_cross_board` (`verify_variant` with the helpers), `check_board_erc` (FH12/joint header pattern) and `build_board_docs` use it.
+  3. The definition writer in `partition35` drops the GH reserves, the K service apertures and their collars.
+  4. The status generators print SUPERSEDED rows, with the no-pass-from-registered-output test.
+  5. Step 4c: the link-electrical ground-current and contact-rating checks.

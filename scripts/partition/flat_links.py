@@ -29,6 +29,11 @@ JOINT_VALUE = 'joint placeholder; parts per DS-14 and DS-28; no footprint'
 WAITING_SUB = 'waiting for the SUB toggle source task'
 MOUNT_PADS = ('MP1', 'MP2')
 MOUNT_NET = 'AGND'   # DS-304: the FH12 mounting tabs take AGND
+JOINT_RECORD = 'design/connectors/samtec-el-joint.json'
+RECORD = JOINT_RECORD
+LIB = 'zudo-osc-hole-field'
+TABLE_STATUS = 'DERIVED from SOURCED prints with an ASSUMED mating orientation, until the coupon'
+FH12_SYMBOLS = tuple(f'Hirose_FH12-{n}S-0.5SH' for n in (8, 14, 26, 40))
 
 
 class Stop(ValueError):
@@ -205,3 +210,121 @@ def build(alloc_path=ALLOC):
                                                                       'K': opposite(direction[x['id']])}}
                         for x in links]}
     return variant, disposition, gate_v
+
+
+def fh12_style(c):
+    if c['kind'] == 'fh12':
+        return {'symbol': c['symbol'], 'footprint': c['footprint'], 'value': c['mpn'], 'in_bom': True, 'on_board': True,
+                'attributes': {'MPN': c['mpn'], 'Manufacturer': 'Hirose', 'LCSC': c['lcsc'], 'BoardSide': c['side'],
+                               'LinkId': c['link_id'], 'LinkEnd': c['link_end'], 'CableEntry': c['cable_entry'],
+                               'Cable': c['cable'], 'PinOrder': STATUS}}
+    return {'symbol': JOINT_SYMBOL, 'footprint': '', 'value': JOINT_VALUE, 'in_bom': False, 'on_board': False,
+            'attributes': {'JointSite': c['site'], 'BoardSide': c['side'], 'Role': JOINT_VALUE}}
+
+
+def parts():
+    rec = {p['role'].split()[0]: p for p in read(RECORD)['parts']}
+    sock, stk = rec['socket'], rec['stacker']
+    line = sock['npth']['centres'][0][1] and abs(sock['npth']['centres'][0][1])
+    socket_contacts = {int(p): (x, line if y > 0 else -line) for p, (x, y) in sock['pads'].items()}
+    stacker_contacts = {int(p): tuple(v) for p, v in stk['post_centres'].items()}
+    return sock, stk, socket_contacts, stacker_contacts
+
+
+def place(contact, centre, back):
+    """Board position of a footprint-local point at rotation 0; a B.Cu footprint is mirrored left-right (KiCad flip)."""
+    x, y = contact
+    return (round(centre[0] + (-x if back else x), 4), round(centre[1] + y, 4))
+
+
+def anchor_tables():
+    sock, stk, sc, tc = parts()
+    tables = {}
+    for q in read(STACK)['candidate']['pairs']:
+        if not q['id'].startswith('EL-P-E'):
+            continue
+        front, back = q['sites']['front'], q['sites']['back']
+        if front['side'] != 'B.Cu' or back['side'] != 'F.Cu' or not front['long_axis_x'] or not back['long_axis_x']:
+            raise Stop(f'{q["id"]}: site faces or axis differ from the joint record')
+        s_at = {place(v, front['center'], True): p for p, v in sc.items()}
+        t_at = {place(v, back['center'], False): p for p, v in tc.items()}
+        rows = []
+        for n, h in enumerate(q['relief_holes'], 1):
+            if h['pin'] != n:
+                raise Stop(f'{q["id"]}: relief holes out of order')
+            c = (round(h['center'][0], 4), round(h['center'][1], 4))
+            if c not in s_at or c not in t_at:
+                raise Stop(f'{q["id"]}: hole {n} at {c} has no socket or stacker contact')
+            rows.append({'hole': n, 'center': list(c), 'socket_pin': s_at[c], 'stacker_pin': t_at[c], 'net': q['pin_map'][n - 1]})
+        if sorted(r['socket_pin'] for r in rows) != list(range(1, 9)) or sorted(r['stacker_pin'] for r in rows) != list(range(1, 9)):
+            raise Stop(f'{q["id"]}: the table does not use each pin once')
+        tables[q['id']] = {'site': q['id'], 'center': front['center'], 'status': TABLE_STATUS, 'rows': rows,
+                           'socket': {'mpn': sock['mpn'], 'board': 'EL', 'side': 'B.Cu',
+                                      'rotation': 'KiCad 180 on B.Cu: the left-right flip of the footprint, a mirror in x'},
+                           'stacker': {'mpn': stk['mpn'], 'board': 'P', 'side': 'F.Cu', 'rotation': 0}}
+    if len(tables) != 6:
+        raise Stop(f'{len(tables)} EL-P sites in stack-candidate.json, 6 expected')
+    return tables
+
+
+def build_with_joint(alloc_path=ALLOC):
+    """build() with the six EL-P joint sites as Samtec CLT-104 sockets (EL) and TW-04 stackers (P) (brief C, DS-297)."""
+    variant, disposition, gate_v = build(alloc_path)
+    sock, stk, _, _ = parts()
+    tables = anchor_tables()
+    pmap = {}
+    for site in variant['joint']:
+        t = tables[site['id']]
+        el = {str(r['socket_pin']): r['net'] for r in sorted(t['rows'], key=lambda r: r['socket_pin'])}
+        p = {str(r['stacker_pin']): r['net'] for r in sorted(t['rows'], key=lambda r: r['stacker_pin'])}
+        pmap[site['EL_ref']], pmap[site['P_ref']] = el, p
+        site['pin_table'] = [{k: r[k] for k in ('hole', 'socket_pin', 'stacker_pin', 'net')} for r in t['rows']]
+        site['pin_map'] = {str(r['hole']): r['net'] for r in t['rows']}
+        site['parts'] = {'EL': sock['mpn'], 'P': stk['mpn']}
+    for c in variant['connectors']:
+        if c['kind'] != 'joint':
+            continue
+        c['pin_map'] = pmap[c['pcb_reference']]
+        rec = sock if c['board'] == 'EL' else stk
+        c.update({'value': rec['mpn'], 'mpn': rec['mpn'], 'symbol': f'{LIB}:{rec["symbol"]}', 'footprint': f'{LIB}:{rec["footprint"]}'})
+    p_pin = {(c['pcb_reference'], n): pin for c in variant['connectors'] if c['kind'] == 'joint' and c['board'] == 'P'
+             for pin, n in c['pin_map'].items() if n not in RAILS}
+    p_ref = {n: r for (r, n) in p_pin}
+    for pt in variant['pass_throughs']:
+        if pt['board'] == 'P':
+            link_pin = [x for x in pt['pins'] if not x[0].startswith('J6')]
+            pt['pins'] = sorted(link_pin + [[p_ref[pt['net']], p_pin[(p_ref[pt['net']], pt['net'])]]])
+    variant['variant'] = 'FH12 flat links (DS-285) with the EL joint parts (brief C, DS-297)'
+    return variant, disposition, gate_v, tables
+
+
+def style(c):
+    if c['kind'] == 'fh12':
+        return fh12_style(c)
+    return {'symbol': c['symbol'], 'footprint': c['footprint'], 'value': c['mpn'], 'in_bom': True, 'on_board': True,
+            'attributes': {'MPN': c['mpn'], 'Manufacturer': 'Samtec', 'LCSC': '', 'BoardSide': c['side'],
+                           'JointSite': c['site'], 'PinTable': TABLE_STATUS}}
+
+
+def expected_pass_throughs(alloc_path=ALLOC):
+    """The pass-through set from the allocation: the K nets (JL to P) and the P nets (EL to K)."""
+    alloc = read(alloc_path)
+    return {('K', pr['net']) for pr in alloc['pass_through_pairs']} | {('P', e['net']) for e in alloc['el_pass_through_via_P']}
+
+
+def joint_identity(c, node):
+    """A regenerated joint part carries its Samtec identity and footprint, and is not DNP."""
+    fields = dict(node.fields)
+    return (node.value == c['mpn'] and fields.get('MPN') == c['mpn'] and fields.get('Manufacturer') == 'Samtec'
+            and node.footprint == c['footprint'] and 'dnp' not in fields)
+
+
+def joint_pairs(tables):
+    """Socket pin to stacker pin at each joint hole, per site."""
+    return {s: [(r['socket_pin'], r['stacker_pin']) for r in t['rows']] for s, t in tables.items()}
+
+
+def interface_symbols():
+    """The symbols the flat-link boards draw at their interfaces."""
+    sock, stk, _, _ = parts()
+    return FH12_SYMBOLS + (sock['symbol'], stk['symbol'], 'TestPoint')

@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'scripts/stack/studies/fh12_variant'))
+sys.path.insert(0, str(ROOT / 'scripts/stack/studies/el_joint_parts'))
 from scripts.partition import flat_links as fl  # noqa: E402
 
 INPUTS = ROOT / 'design/stack/geometry/links/fh12-inputs.json'
@@ -30,6 +31,27 @@ class FlatLinks(unittest.TestCase):
         b = study.build()
         a[2]['source'].pop('allocation'); b[2]['source'].pop('allocation')
         self.assertEqual(json.dumps(a, sort_keys=True), json.dumps(b, sort_keys=True))
+
+    def test_joint_build_equals_study_build(self):
+        import variant_joint as study
+        a = fl.build_with_joint()
+        b = study.build()
+        a[2]['source'].pop('allocation'); b[2]['source'].pop('allocation')
+        self.assertEqual(json.dumps(a, sort_keys=True), json.dumps(b, sort_keys=True))
+        joint = [c for c in a[0]['connectors'] if c['kind'] == 'joint']
+        self.assertEqual(sorted({(c['board'], c['mpn']) for c in joint}),
+                         [('EL', 'CLT-104-02-L-D-BE-K-TR'), ('P', 'TW-04-02-L-D-170-SM-P-TR')])
+        self.assertEqual(len(joint), 12)
+
+    def test_helpers_equal_study(self):
+        import variant as study
+        self.assertEqual(fl.expected_pass_throughs(), study.expected_pass_throughs())
+        self.assertEqual(len(fl.expected_pass_throughs()), 26)
+        _, _, _, tables = fl.build_with_joint()
+        pairs = fl.joint_pairs(tables)
+        self.assertEqual(len(pairs), 6)
+        self.assertTrue(all(sorted(a for a, _ in v) == list(range(1, 9)) for v in pairs.values()))
+        self.assertEqual(fl.interface_symbols()[:4], fl.FH12_SYMBOLS)
 
     def test_counts(self):
         variant, disposition, gate_v = fl.build()
