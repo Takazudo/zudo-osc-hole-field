@@ -642,3 +642,60 @@ and stage 3 is rerun on the reduced set against gate C before anything else.
 | Rev | Date | Change |
 | --- | --- | --- |
 | Addendum 9 | 2026-12-07 | DS-352: 100 kΩ term stands; TN to AGND proposed for the owner; clip pair to L07 and term T5; CLIP edge assumed with a bench item |
+
+## Addendum 10 (DS-357, 2026-12-07): gate check 4 result, clip pairs on L07, standard exception for TN
+
+All other terms of Addenda 4 to 9 stand. 5c waits for the FA branch and for the review and merge of the gate-4
+study. Every board is an unvalidated draft; nothing is adopted; #318 stays HOLD.
+
+### 5c: allocation
+
+- Encode T5 and the extended DS-78 preference in `links_gate.py`:
+  outermost signal on a link with tie classes goes to LED or CLIP first, then wiper, single logic line,
+  analogue, precision last. A miss is listed, not an error.
+- The allocator must produce a JR-K order by rule that passes T1 to T5 and gate check 4 at or under 1.0 for the
+  unpatched (TN grounded) and 1 kΩ cases, at CLIP edges of 0.3 µs and 0.1 µs. The scratch scenario (both clip
+  pairs on L07) is the reference; a different passing order is accepted and its differences are listed.
+- No position is entered by hand. STOP if no rule-made order passes.
+- L08 is not created.
+
+### 5c: standard and bundles
+
+1. `electrical-standard.json` `signals`: keep `jack_switch_contacts` "unused"; add an exception list with the
+   22 S3 jack inputs, "TN to AGND", DS-356. If `check_standard.py` needs a schema change for the list, make it
+   in the same commit with a test.
+2. `high_impedance_input` notes, for the listed inputs: "Jack line crosses a flat link to K. Unpatched: held at
+   AGND by TN. Patched from a source above about 1 kΩ: coupling exceeds the paper limit (10 kΩ 6.1, 25 kΩ 15.2
+   on ASSUMED terms). Known limit; bench item open."
+3. `release_gates`: add "WQP518MA tip-normal contact verified as normally closed to tip, from the part's own
+   drawing or on a physical part, before any order".
+4. Jack owner bundle: TN mapping stays UNSOURCED. The PJ398SM drawing may be named only as a related family.
+   Search circuit-dev-resources for a WQP518MA drawing; if absent it goes on the owner's list.
+5. `inputs.json`: TIE_INPUT victim cases (grounded 0.05 Ω ASSUMED, 1 kΩ gate, 10 kΩ and 25 kΩ reported), the
+   retained OPA4197 and OPA4196 slew figures with their sources, CLIP edges ASSUMED.
+6. Regenerate the standard's dependants and list every generated page that changes.
+
+### 5c: schematic
+
+- The jack cell of the 22 inputs gains TN to AGND through its specification owner. ERC 0 errors; the other
+  158 jacks unchanged.
+
+### Step 6 note
+
+- Class 1 report counts the 22 TN pads connected to AGND on JR and names any that are not.
+
+### For the owner (status, no card)
+
+- The added cable L08 is no longer needed.
+- Unused inputs are grounded and pass the check. An input fed from a high-impedance source, such as a passive
+  attenuator, can pick up signals from neighbouring cable lines; this is recorded as a known limit.
+- The jack's spare contact must be confirmed on a real part before anything is ordered.
+
+### NOT RUN by design
+
+- Bench checks: TN contact, LED and clip edges, crosstalk with a high-impedance source.
+- TN change on jacks outside the 22.
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 10 | 2026-12-07 | DS-357: rerun accepted; both clip pairs on L07; DS-78 preference extended; TN exception and release gate; high-impedance source limit recorded |
