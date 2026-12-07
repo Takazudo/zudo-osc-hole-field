@@ -82,7 +82,7 @@ paper bounds on ASSUMED terms; nothing is measured. The tracked `inputs.json` an
 ## The 62 recorded baseline ratios reproduce and the relocated route matches A7, so neither STOP fires
 
 - **Baseline:** with the override, every recorded link of `link-gate.json` gives its `link-ratios.json` ratio again
-  (`math.isclose`, abs 5e-7).
+  (`round(r, 6)` against the 6 recorded decimals).
 - **Relocated route:** it gives 22, 15, 4, 30 + 4 and 14, net for net, as in the first run.
 - **STOP handling:** a mismatch in either now exits 2.
 

@@ -8,7 +8,8 @@ Usage: python3 scripts/stack/studies/s3_gate4/gate4.py OUT_DIR   (repository roo
 2. Baseline: every recorded link of link-gate.json through link_ratios.link_row with the override; each ratio must
    equal the recorded link-ratios.json value. A mismatch is a STOP: the record is written and the exit status is 2.
 3. Gate check 4 on the seven JR-K links of the A7 order (scripts/stack/studies/s3_a7_dryrun/records/a7-dryrun.json)
-   after the DS-352 clip move (L06 clip pair to L07; then L04's as well if T5 still fails), per TIE_INPUT victim case
+   after the DS-352 clip move (L06 clip pair to L07; then L04's as well if T5 still fails; a move that finds no
+   place is a STOP, exit status 2), per TIE_INPUT victim case
    of tie-terms-ds351.json (0.05 Ohm unpatched with TN to AGND, 1 kOhm gate, 10 and 25 kOhm reported, 100 kOhm open
    TN for reference), at the nominal 0.3 us CLIP edge and at 0.1 us. T1 to T4 (links_gate.allocation_errors) and T5
    (this study's reading, not in links_gate) per link. Gate: every pair <= 1.0 in cases 0 and 1 at 0.3 us.
@@ -20,7 +21,6 @@ Paper bounds on ASSUMED terms; nothing is measured. Unvalidated draft tooling.
 import collections
 import copy
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -109,6 +109,7 @@ def spacing_trial(inp, link, base):
 
 
 T5_GAP = 3
+CLEAR = ('ground', 'unused', 'spare')  # as links_gate.tie_term_errors counts clear spacing
 DS78 = 'the preference of DS-78'  # links_gate.allocation_errors wording for the outer-position preference
 
 
@@ -124,7 +125,7 @@ def t5_errors(positions):
             if o['kind'] != 'signal' or o['class'] in ('LED', 'CLIP'):
                 continue
             lo, hi = sorted((i, j))
-            gap = sum(p['kind'] in ('ground', 'unused') for p in pos[lo + 1:hi])
+            gap = sum(p['kind'] in CLEAR for p in pos[lo + 1:hi])
             if gap < T5_GAP:
                 errs.append('T5: %s (CLIP) has %d ground or unused positions to %s (%s)' % (c['net'], gap, o['net'], o['class']))
     return errs
@@ -174,7 +175,7 @@ def move_clip_pairs(links, src, dst):
 
 
 def order_string(link):
-    return ''.join({'signal': 'S', 'ground': '_', 'unused': '.'}[p['kind']] for p in lr.ordered(link))
+    return ''.join({'signal': 'S', 'ground': '_', 'unused': '.', 'spare': ','}[p['kind']] for p in lr.ordered(link))
 
 
 def relocated_route():
@@ -210,6 +211,11 @@ def scored(inp, links, base, cases, clip_index):
     return {c: {lid: worst(with_tie_input(x, int(c)), links[lid], base) for lid in LINKS} for c in cases}
 
 
+def max_ratio(rows):
+    """Largest worst-pair ratio over links; a link without a scored pair (ratio None) is left out."""
+    return max((w['ratio'] for w in rows.values() if w['ratio'] is not None), default=None)
+
+
 def main(out_dir):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -224,7 +230,7 @@ def main(out_dir):
         # link-ratios.json keeps 6 decimals
         repro[lid] = {'ratio': r, 'recorded': rec,
                       'equal': (r is None and rec is None) or (r is not None and rec is not None
-                                                               and math.isclose(r, rec, rel_tol=0, abs_tol=5e-7))}
+                                                               and round(r, 6) == rec)}
     a7 = json.loads(A7.read_text())
     a7_links = {l['id']: dict(gate[l['id']], positions=l['positions']) for l in a7['links']}
     cases = inp['victims']['TIE_INPUT']['cases']
@@ -232,10 +238,15 @@ def main(out_dir):
     scenarios = {}
     links = dict(a7_links)
     moves, prefs = [], []
+    stops = []
     for src in ('JR-K-JR-L06', 'JR-K-JR-L04'):
         if src != 'JR-K-JR-L06' and not any(e.startswith('T5') for e in t5_errors(links[src]['positions'])):
             continue
-        links[src], links['JR-K-JR-L07'], pref = move_clip_pairs(links, src, 'JR-K-JR-L07')
+        try:
+            links[src], links['JR-K-JR-L07'], pref = move_clip_pairs(links, src, 'JR-K-JR-L07')
+        except ValueError as e:
+            stops.append(f'clip move failed: {e}')
+            break
         moves.append(src)
         prefs.extend(pref)
         rules = {lid: rule_errors(links[lid]['positions']) for lid in LINKS}
@@ -253,14 +264,15 @@ def main(out_dir):
         lk = sc.pop('links')
         sc['gate4_clip_0.3us'] = scored(inp, lk, base, list(cases), CLIP_NOMINAL)
         sc['gate4_clip_0.1us'] = scored(inp, lk, base, GATE_CASES, CLIP_FAST)
-        sc['max_ratio_clip_0.3us'] = {c: max(w['ratio'] for w in r.values()) for c, r in sc['gate4_clip_0.3us'].items()}
-        sc['max_ratio_clip_0.1us'] = {c: max(w['ratio'] for w in r.values()) for c, r in sc['gate4_clip_0.1us'].items()}
-        sc['gate_pass'] = all(sc['max_ratio_clip_0.3us'][c] <= 1.0 for c in GATE_CASES)
+        sc['max_ratio_clip_0.3us'] = {c: max_ratio(r) for c, r in sc['gate4_clip_0.3us'].items()}
+        sc['max_ratio_clip_0.1us'] = {c: max_ratio(r) for c, r in sc['gate4_clip_0.1us'].items()}
+        sc['gate_pass'] = all(sc['max_ratio_clip_0.3us'][c] is None or sc['max_ratio_clip_0.3us'][c] <= 1.0
+                              for c in GATE_CASES)
         sc['spacing'] = {c: {lid: spacing_trial(with_tie_input(inp, int(c)), lk[lid], base)
-                             for lid, w in sc['gate4_clip_0.3us'][c].items() if w['ratio'] > 1.0} for c in GATE_CASES}
-    final = list(scenarios)[-1]
+                             for lid, w in sc['gate4_clip_0.3us'][c].items() if (w['ratio'] or 0.0) > 1.0}
+                         for c in GATE_CASES}
+    final = list(scenarios)[-1] if scenarios else None
     route = relocated_route()
-    stops = []
     if not all(v['equal'] for v in repro.values()):
         stops.append('baseline ratios do not reproduce')
     if not (route['same_counts_as_a7'] and route['same_nets_as_a7']):
@@ -274,7 +286,7 @@ def main(out_dir):
            'baseline_reproduces': all(v['equal'] for v in repro.values()), 'baseline_links': len(repro),
            'baseline_not_equal': {k: v for k, v in repro.items() if not v['equal']},
            'rule_errors_a7_order': {lid: e for lid, e in rules_a7.items() if e},
-           'scenarios': scenarios, 'final_scenario': final, 'gate_pass': scenarios[final]['gate_pass'],
+           'scenarios': scenarios, 'final_scenario': final, 'gate_pass': bool(final) and not stops and scenarios[final]['gate_pass'],
            'relocated_route': route, 'stop': stops}
     (out_dir / 'gate4.json').write_text(json.dumps(res, indent=1) + '\n')
     for name, sc in scenarios.items():
@@ -284,6 +296,9 @@ def main(out_dir):
             for c, r in sc[tag].items():
                 for lid, w in r.items():
                     p = w['pair']
+                    if p is None:
+                        print(tag, c, lid, 'no scored pair')
+                        continue
                     print(tag, c, lid, round(w['ratio'], 4), w['above_1'], p['pair'], p['aggressor'], '->', p['victim'], p['lies'])
     print('relocated', route['jr_k_crossings_by_kind'], route['same_counts_as_a7'], route['same_nets_as_a7'])
     if stops:

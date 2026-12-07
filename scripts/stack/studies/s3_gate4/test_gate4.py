@@ -8,11 +8,11 @@ import gate4 as g  # noqa: E402
 
 
 def link(lid, *items):
-    """'G' ground, 'U' unused, or (net, class[, led])."""
+    """'G' ground, 'U' unused, 'P' spare, or (net, class[, led])."""
     pos = []
     for i, x in enumerate(items, 1):
-        if x in ('G', 'U'):
-            pos.append({'pos': i, 'kind': 'ground' if x == 'G' else 'unused'})
+        if x in ('G', 'U', 'P'):
+            pos.append({'pos': i, 'kind': {'G': 'ground', 'U': 'unused', 'P': 'spare'}[x]})
         else:
             p = {'pos': i, 'kind': 'signal', 'net': x[0], 'class': x[1], 'site': 's'}
             if len(x) > 2:
@@ -40,9 +40,20 @@ class T5(unittest.TestCase):
         self.assertEqual(g.t5_errors(ok['positions']), [])
         self.assertEqual(len(g.t5_errors(bad['positions'])), 1)
 
+    def test_a_spare_position_counts_as_clear_spacing_and_has_its_own_mark(self):
+        lk = link('x', ('c', 'CLIP', 'D1'), 'G', 'P', 'U', ('a', 'ANALOGUE'))
+        self.assertEqual(g.t5_errors(lk['positions']), [])
+        self.assertEqual(g.order_string(lk), 'S_,.S')
+
     def test_led_lines_are_exempt_and_do_not_count_as_spacing(self):
         lk = link('x', ('c', 'CLIP', 'D1'), 'G', ('l', 'LED', 'D2'), 'G', ('a', 'ANALOGUE'))
         self.assertEqual(len(g.t5_errors(lk['positions'])), 1)
+
+
+class MaxRatio(unittest.TestCase):
+    def test_links_without_a_scored_pair_are_left_out(self):
+        self.assertEqual(g.max_ratio({'a': {'ratio': None}, 'b': {'ratio': 0.5}}), 0.5)
+        self.assertIsNone(g.max_ratio({'a': {'ratio': None}}))
 
 
 class MoveClipPairs(unittest.TestCase):

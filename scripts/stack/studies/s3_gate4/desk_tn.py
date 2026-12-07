@@ -20,6 +20,8 @@ A7 = ROOT / 'scripts/stack/studies/s3_a7_dryrun/records/a7-dryrun.json'
 BUNDLE = ROOT / '.claude/skills/component-qingpu-wqp518ma'
 STANDARD = ROOT / 'design/standard/electrical-standard.json'
 GROUND_NETS = ('AGND', 'GND')
+# TMUX7412F channel 1: source S1 pad 1 faces the jack, drain D1 pad 16 the local circuit (cell input_fault_switch)
+S_TO_D = {'1': '16'}
 
 
 def cell_of(role):
@@ -37,6 +39,13 @@ def main(out):
     unit_of = collections.defaultdict(list)
     for u in units:
         unit_of[u['ref']].append(u)
+
+    def other_end(ref, net):
+        """The net on the other terminal of a two-terminal part with one terminal on net."""
+        ends = [n for u in unit_of[ref] for n in u['pins'].values()]
+        if len(ends) != 2 or net not in ends:
+            raise ValueError(f'{ref}: expected two terminals, one on {net}; got {ends}')
+        return ends[1] if ends[0] == net else ends[0]
 
     def members(net, skip=()):
         return [{'ref': x['ref'], 'pin': x['pin'], 'role': x['role'], 'value': value.get(x['ref'])}
@@ -58,25 +67,27 @@ def main(out):
             stop.append(f"{j['ref']} TN carries {tn}")
         sw = fault_switch(net)
         sw_unit = next(u for u in unit_of[sw['ref']] if u['unit'] == sw['unit'])
-        protected = sw_unit['pins']['16']  # TMUX7412F D1 pad 16 faces the local circuit (cell input_fault_switch)
+        if sw['pin'] not in S_TO_D:
+            raise ValueError(f"{sw['ref']}: the tip {net} is on pad {sw['pin']}, not on S1 (cell input_fault_switch)")
+        protected = sw_unit['pins'][S_TO_D[sw['pin']]]
         cell = sorted({cell_of(x['role']) for x in nets[protected] if x['ref'] != sw['ref']})
         row = {'net': net, 'jack': j['ref'], 'jack_role': ju['role'], 'tn_net': tn or 'unconnected',
                'fault_switch': sw['ref'], 'protected_net': protected, 'cell': cell}
         if cell == ['high_impedance_input']:
             lim = next(x for x in nets[protected] if x['role'].endswith('high_impedance_input:R_LIMIT'))
-            sense = next(u for u in unit_of[lim['ref']])['pins']['2']
+            sense = other_end(lim['ref'], protected)
             clamp = next((x for x in nets[sense] if x['role'].endswith('high_impedance_input:D')), None)
             amp = next(x for x in nets[sense] if x['role'].endswith('high_impedance_input:A'))
             au = next(u for u in unit_of[amp['ref']] if u['unit'] == amp['unit'])
             buffered = next(n for k, n in au['pins'].items() if n not in (sense, '+12V', '-12V', 'AGND', None))
-            row.update({'variant': 'precision' if clamp and value.get(clamp['ref'], '').startswith('BAV199') else 'base',
+            row.update({'variant': 'precision' if clamp and (value.get(clamp['ref']) or '').startswith('BAV199') else 'base',
                         'sense_net': sense, 'clamp': clamp and value.get(clamp['ref']),
                         'follower': {'ref': amp['ref'], 'mpn': value.get(amp['ref']), 'gain': 1.0,
                                      'output': buffered},
                         'feeds': [m for m in members(buffered, skip=(amp['ref'],))]})
         elif cell == ['summing_node_input']:
             r_in = next(x for x in nets[protected] if x['role'].endswith('summing_node_input:R_IN'))
-            s = next(u for u in unit_of[r_in['ref']])['pins']['2']
+            s = other_end(r_in['ref'], protected)
             row.update({'variant': 'base', 'sum_net': s, 'r_in': value.get(r_in['ref']), 'feeds': members(s, skip=(r_in['ref'],))})
         rows.append(row)
 

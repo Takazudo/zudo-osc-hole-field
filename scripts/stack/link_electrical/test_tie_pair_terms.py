@@ -80,8 +80,10 @@ class TiePairTerms(unittest.TestCase):
     def test_clip_on_an_existing_victim_and_any_tie_victim_use_the_limit(self):
         rows, _ = lr.link_pairs(self.inp, link('G', ('c', 'CLIP', 'D2'), 'G', ('v', 'ANALOGUE'), 'G', ('i', 'TIE_INPUT'),
                                                'G', 'G'), BASE)
+        want = ('CLIP>ANALOGUE', 'ANALOGUE>TIE_INPUT', 'CLIP>TIE_INPUT')
+        self.assertTrue(set(want) <= {r['pair'] for r in rows}, sorted({r['pair'] for r in rows}))
         for r in rows:
-            if r['pair'] in ('CLIP>ANALOGUE', 'ANALOGUE>TIE_INPUT', 'CLIP>TIE_INPUT'):
+            if r['pair'] in want:
                 self.assertIn('limit_V', r, r['pair'])
                 self.assertAlmostEqual(r['ratio'], r['bound_V'] / r['limit_V'])
 
