@@ -154,13 +154,19 @@ The rule is in `s1b_edges.py`, with records in `s1b-edges.json`.
 - the 10-layer price and lead time;
 - the effect of the default via-in-pad fill on 0.6/0.3 mm vias.
 
-## Stage 2 is running
+## Stage 2 after class 9: 211 refilled open edges on 10 layers against C6's 305 after class 9; the swap pass is running
 
-Stage 2 is a 10-layer scratch run on the C4 board, launched detached with `l10_run.sh`.
+`l10_run.sh` ran detached on the C4 board, copied to 10 layers. The final figures, after the swap pass and stage 3, follow when the run ends. Gate L (at most 140, ASSUMED) is judged on the final count.
 
-- `s10_make.py` made the 10-layer copy. It passed: footprints, pads, nets, outline, tracks and zones are unchanged. The thickness entry stays 1.6 mm and is not modelled.
-- The start DRC shows 0 errors and parity 0.
-- Classes 1 to 9, the swap pass and stage 3 follow within a 6 h budget. The result section follows when the run ends.
+| Step | Result |
+| --- | --- |
+| Ten-layer copy (`s10_make.py`) | PASS: footprints, pads, nets, outline, tracks and zones unchanged; thickness entry 1.6 mm, not modelled |
+| Start DRC | 0 errors, parity 0 |
+| Classes 1 to 9 | 0 DRC errors, parity 0 and FH12 clearance 0 after every class; earlier copper unchanged; 8,143 s wall |
+| Native open edges after class 9 (board as saved) | 339 |
+| Refilled open edges after class 9 | 211 (no via site 128, no channel 83); C6 on 8 layers: 305 (135, 170) |
+| Worst regions after class 9 | M4A 25, M4B 22, E6 19, A04 18, no region 17 |
+| Swap pass | running; its safety stop is 11,373 s of process time |
 
 ### Method (`apply_changes.py`, 10 edits, all "ruled method change (DS-342)"; "other" empty)
 
@@ -223,7 +229,8 @@ They apply when stage 2 ends: the launcher runs `apply_changes.py`, because stag
 
 | Item | Reason |
 | --- | --- |
-| Stage 3 classes, swap pass and sort | queued behind stage 2 on the heavy slot |
+| Stage 2 swap pass, final stage 3 and gate L | running detached (`.circuit-cache/l10.log`) |
+| Stage 3 classes, swap pass and sort | queued behind stage 2 on the heavy slot (`.circuit-cache/s3m.log`) |
 | S2 after S3 | only if S3 ends at or under 100 open edges (ASSUMED) and the budget allows |
 | Signal level, crosstalk, noise and cable effects of ties; LED current return paths on K | NOT RUN by design (Addendum 1) |
 | K placement of the 357 moved parts and K's routing load | NOT RUN by design (Addendum 1) |
