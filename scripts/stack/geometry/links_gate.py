@@ -36,15 +36,31 @@ LOUD = ('ANALOGUE', 'PRECISION')
 
 # ---------------------------------------------------------------- inputs
 
+CANDIDATE_FILE = 'design/stack/geometry/stack-candidate.json'
+LINK_OPTIONS_FILE = 'design/stack/geometry/links/link-options.json'
+GATE_OPTIONS_FILE = 'design/stack/geometry/links/link-gate-options.json'
+LINK_ELECTRICAL_FILE = 'design/stack/link-electrical/inputs.json'
+
+
+def input_board_files():
+    return {k: sg.BOARD_FILES[k] for k in ('K',) + FRONTS + ADAPTERS}
+
+
+def load_input_files():
+    """Every file load_inputs() reads, so that a caller can refuse a missing one before reading anything."""
+    return list(dict.fromkeys([*sg.JSON_FILES.values(), *input_board_files().values(), CANDIDATE_FILE,
+                               LINK_OPTIONS_FILE, GATE_OPTIONS_FILE, LINK_ELECTRICAL_FILE, FIXING_FILE, COMPLIANCE_FILE]))
+
+
 def load_inputs(root=sg.ROOT):
     raw = sg.load_raw(root)
-    boards = sg.load_boards(raw, root, files={k: sg.BOARD_FILES[k] for k in ('K',) + FRONTS + ADAPTERS})
+    boards = sg.load_boards(raw, root, files=input_board_files())
     ci = sg.canonical_inputs(raw, boards)
     root = Path(root)
-    cand = json.loads((root / 'design/stack/geometry/stack-candidate.json').read_text())['candidate']
-    opts = json.loads((root / 'design/stack/geometry/links/link-options.json').read_text())
-    gopts = json.loads((root / 'design/stack/geometry/links/link-gate-options.json').read_text())
-    le = json.loads((root / 'design/stack/link-electrical/inputs.json').read_text())
+    cand = json.loads((root / CANDIDATE_FILE).read_text())['candidate']
+    opts = json.loads((root / LINK_OPTIONS_FILE).read_text())
+    gopts = json.loads((root / GATE_OPTIONS_FILE).read_text())
+    le = json.loads((root / LINK_ELECTRICAL_FILE).read_text())
     part = json.loads((root / sg.JSON_FILES['partition']).read_text())
     fl = json.loads((root / FIXING_FILE).read_text())
     cmap = json.loads((root / COMPLIANCE_FILE).read_text())

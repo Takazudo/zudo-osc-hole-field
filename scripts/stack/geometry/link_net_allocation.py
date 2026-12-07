@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'scripts/stack/geometry'))
 sys.path.insert(0, str(ROOT))
 import links_gate as lg  # noqa: E402
+from design.spec.modules.io_partition import AMP_MAPS  # noqa: E402
 from scripts.schgen.project_boards import project, interface_family  # noqa: E402
 
 GATE = 'design/stack/geometry/links/link-gate.json'
@@ -46,7 +47,95 @@ CLASSES = 'design/stack/link-electrical/inputs.json'
 
 
 def inputs():
-    return [GATE, K_FILE, *FRONT.values(), PARTITION, GATE_OPTIONS, CLASSES]
+    """The files this generator reads directly, then every file links_gate.load_inputs() reads."""
+    return list(dict.fromkeys([GATE, K_FILE, *FRONT.values(), PARTITION, GATE_OPTIONS, CLASSES, *lg.load_input_files()]))
+
+
+# exact logic MPNs of the specification; a tie output whose op-amp follows one of them is a gate output (T4)
+LOGIC_MPNS = {'CD74HC221M96', 'SN74HC00DR', 'SN74HC14DR', 'SN74HC74DR'}
+
+
+def spec_source():
+    """(packages, nets, units) of the specification, read only when a target net has a tie class."""
+    sys.path.insert(0, str(ROOT / 'scripts/checks'))
+    import io_partition60 as ip
+    packages, spec_nets, _sensitive, units = ip.source_data()
+    return packages, spec_nets, units
+
+
+def gate_output(net, packages, spec_nets, units):
+    """The tie output's R_ISO_B, R_ISO_A and output op-amp lead to the plus input; a logic output there is a gate."""
+    pins = {}
+    for u in units:
+        pins.setdefault((u['ref'], u['unit']), {}).update(u['pins'])
+    flat = {}
+    for (ref, _unit), ps in pins.items():
+        flat.setdefault(ref, {}).update(ps)
+
+    def far(m):
+        return [n for p, n in flat.get(m['ref'], {}).items() if p != m['pin'] and n]
+
+    for b in (m for m in spec_nets.get(net, ()) if m['role'] == 'general_output:R_ISO_B'):
+        for mid in far(b):
+            for a in (m for m in spec_nets.get(mid, ()) if m['role'] == 'general_output:R_ISO_A'):
+                for drive in far(a):
+                    for o in (m for m in spec_nets.get(drive, ()) if m['role'] == 'general_output:A'):
+                        for out, _minus, plus in AMP_MAPS:
+                            if o['pin'] != out:
+                                continue
+                            plus_net = pins.get((o['ref'], o.get('unit', 1)), {}).get(plus)
+                            return any(m['type'] == 'output' and packages.get(m['ref'], {}).get('mpn') in LOGIC_MPNS
+                                       for m in spec_nets.get(plus_net, ()))
+    return False
+
+
+def spec_fields(net, c, packages, spec_nets, units):
+    """DS-346 T2/T4 fields from the specification roles: 'led' names the one panel LED on an LED or CLIP net,
+    'gate' marks a TIE_OUTPUT driven from a logic output. An LED net with no single LED gets no field (T2 then fails)."""
+    if c in lg.LED_CLASSES:
+        leds = sorted({m['ref'] for m in spec_nets.get(net, ()) if m['role'].endswith(':LED')})
+        return {'led': leds[0]} if len(leds) == 1 else {}
+    if c == 'TIE_OUTPUT':
+        return {'gate': gate_output(net, packages, spec_nets, units)}
+    return {}
+
+
+def place_nets(pos, todo, cls, fields, order):
+    """Place each net of todo on a free position of one link where rule a8 holds. Both nets of one LED (same
+    'led') form one unit and take two adjacent positions together, so T2 can hold. Returns (pos, added, missing)."""
+    units, pairs = [], {}
+    for n in sorted(todo, key=lambda n: (cls(n), n)):
+        led = fields.get(n, {}).get('led')
+        if cls(n) in lg.LED_CLASSES and led:
+            if led not in pairs:
+                pairs[led] = []
+                units.append(pairs[led])
+            pairs[led].append(n)
+        else:
+            units.append([n])
+    added, missing = [], []
+    for unit in units:
+        placed = None
+        for lid in sorted(pos, key=lambda i: -sum(1 for p in pos[i] if p['kind'] == 'unused')):
+            ps = pos[lid]
+            for p in ps:
+                slots = [p['pos'] + k for k in range(len(unit))]
+                if any(s > len(ps) or ps[s - 1]['kind'] != 'unused' for s in slots):
+                    continue
+                trial = [dict(q) for q in ps]
+                for s, n in zip(slots, unit):
+                    trial[s - 1] = {'pos': s, 'kind': 'signal', 'net': n, 'class': cls(n), 'site': 'netlist', **fields.get(n, {})}
+                if all(cls(n) != 'UNCLASSIFIED' for n in unit) and not lg.allocation_errors(trial, adapter_order=order):
+                    pos[lid] = trial
+                    placed = (lid, slots)
+                    break
+            if placed:
+                break
+        if placed:
+            added += [{'link': placed[0], 'pos': s, 'net': n, 'class': cls(n), **fields.get(n, {})} for s, n in zip(placed[1], unit)]
+        else:
+            missing += [{'net': n, 'class': cls(n)} for n in unit]
+    return pos, added, missing
 
 
 def main():
@@ -81,6 +170,11 @@ def main():
             continue
         key = 'JL-P' if l['joint'] == 'JL-P via K' else l['front_board']
         groups.setdefault(key, []).append(l)
+    tie_nets = sorted({n for v in target.values() for n in v if cls(n) in lg.TIE_CLASSES})
+    fields = {}
+    if tie_nets:
+        source = spec_source()
+        fields = {n: f for n in tie_nets if (f := spec_fields(n, cls(n), *source))}
     out_links, boards, stop = [], {}, []
     for key in ('JL', 'JR', 'P', 'O1', 'O3', 'O5', 'JL-P'):
         T = set(target[key])
@@ -102,29 +196,15 @@ def main():
                         ps[p['pos'] - 1] = {'pos': p['pos'], 'kind': 'spare', 'label': p['net'].replace(' (planning)', '')}
                     elif p['net'] in T:
                         rep['kept'].append(p['net']); held.add(p['net'])
+                        p.update(fields.get(p['net'], {}))
                     else:
                         rep['freed'].append({'link': lid, 'pos': p['pos'], 'net': p['net']})
                         ps[p['pos'] - 1] = {'pos': p['pos'], 'kind': 'unused'}
-            for n in sorted(T - held, key=lambda n: (cls(n), n)):
-                c = cls(n)
-                placed = False
-                for lid in sorted(pos, key=lambda i: -sum(1 for p in pos[i] if p['kind'] == 'unused')):
-                    ps = pos[lid]
-                    for p in ps:
-                        if p['kind'] != 'unused':
-                            continue
-                        trial = [dict(q) for q in ps]
-                        trial[p['pos'] - 1] = {'pos': p['pos'], 'kind': 'signal', 'net': n, 'class': c, 'site': 'netlist'}
-                        if c != 'UNCLASSIFIED' and not lg.allocation_errors(trial, adapter_order=order):
-                            pos[lid] = trial
-                            rep['added'].append({'link': lid, 'pos': p['pos'], 'net': n, 'class': c})
-                            placed = True
-                            break
-                    if placed:
-                        break
-                if not placed:
-                    rep['no_free_position'].append({'net': n, 'class': c, 'board': side})
-                    stop.append(f'{n} ({c}) has no free position on the {side} links')
+            pos, added, missing = place_nets(pos, T - held, cls, fields, order)
+            rep['added'] += added
+            for x in missing:
+                rep['no_free_position'].append({**x, 'board': side})
+                stop.append(f"{x['net']} ({x['class']}) has no free position on the {side} links")
             for l in sl:
                 ps = pos[l['id']]
                 errs = lg.allocation_errors([p if p['kind'] != 'spare' else {'pos': p['pos'], 'kind': 'unused'} for p in ps], adapter_order=order)
