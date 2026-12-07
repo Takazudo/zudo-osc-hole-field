@@ -1,4 +1,4 @@
-# JR ways out: circuit-move census and 10-layer scratch run (DS-342)
+# JR ways out: circuit-move census, 10-layer scratch run and S3 move (DS-342, DS-343)
 
 This is an unvalidated draft study. Scratch boards are not candidates, and nothing is adopted. #318 stays HOLD.
 
@@ -184,11 +184,49 @@ Stage 2 is a 10-layer scratch run on the C4 board, launched detached with `l10_r
 
 Each relaunch recreates its folders.
 
+## Stage 3 is prepared and queued behind stage 2: the S3-removed board starts with 0 DRC errors and 0 scratch-netlist parity items
+
+`s3m_prep.sh` made the start board; `s3m_run.sh` waits for stage 2 to end, then runs detached on the heavy slot. Records are in `s3m/prep/`.
+
+| Step | Result |
+| --- | --- |
+| Plan (`s3m_plan.py`) | 357 parts removed, 63 locked parts kept, 75 ties each on one land, 79 lands of the present links change net |
+| Removal and added link (`s3m_make.py`) | PASS: every other footprint keeps its pose, only planned lands change net, J702001 is the only new footprint, zones and outline unchanged |
+| Removed base DRC | 14 errors, the base's 14 FH12 keep-out items (item nets left out of the comparison); 0 new |
+| Re-placement (level 2, run D's settings) | 95 parts moved, 2 face changes; 62 parts without a seat (envelope 19, offset 43); 0 new DRC errors; 116 s |
+| Start board (`s1_prep_edit.py`, `s8_ns5.py`) | 0 DRC errors; scratch-netlist parity 0 |
+| Stage 0 (`s3m_st0.py`) | 320 lands, 144 signal lands (all link nets, ties included), 110 M1 pairs, 39 M2 sets, 10 instances |
+
+### J702001 sits at (408.0, 87.25) on B.Cu, the legal site nearest the eight LED pads its ties reach
+
+- **What it is:** a copy of J701301 (FH12-40S-0.5SH, B.Cu, the same orientation), moved only. It carries link JR-K-JR-L08.
+- **Why there:** among legal sites on a 0.25 mm grid, it has the smallest sum of land-to-pad distances to D1703, D1801, D1802 and D1803: 103.9 mm. The farthest land is 20.6 mm away.
+- **Legal means:** courtyard inside the outline, pads 0.5 mm inside it, no courtyard overlap, no pad within 0.25 mm of another pad, no other pad in its courtyard, and no keep-out on B.Cu.
+- **K side:** the mating K connector and its slot are listed, not placed.
+
+### Parity is against a scratch netlist with the set removed
+
+- **Why:** the DRC compares the board with the unchanged JR schematic, which still holds S3.
+- **The gate:** `s3m_parity.py` passes a parity item only when it is a planned difference: a removed part's "missing footprint", a planned land's "net conflict" on its planned net, or J702001's "extra footprint". Every other item stops the run, as does a planned difference that is missing.
+- **The report's limit:** the native report lists at most 199 items of a type, so 158 of the 357 "missing footprint" items are not listed. The make record's board comparison covers them: every other footprint and pad net is unchanged against the base, whose parity is 0.
+
+### Method changes for stage 3 (`apply_changes.py`, 6 edits, all "ruled method change (DS-343)")
+
+They apply when stage 2 ends: the launcher runs `apply_changes.py`, because stage 2 still reads these files.
+
+- **Gate:** with `JRW_PARITY_PLAN` set, the parity half of the class gate (`s2_run.sh`, `s2b_run.sh`) is `s3m_parity.py`. DRC errors must still be 0. Unset, the gate is unchanged.
+- **Completeness counts:** classes 1 and 2 read their counts (lands, signal vias, M1 pairs) from the stage 0 record. On an unchanged board these are 280, 118 and 194, as before.
+- **Ties:** the 75 ties are link nets in stage 0, so class 7 routes them. No script change was needed for that.
+- **In-pad rung:** on, as C4.
+
 ## NOT RUN
 
 | Item | Reason |
 | --- | --- |
-| Stage 3, the scratch move | waits for the manager's go on a set, and for the ruling on locked parts |
+| Stage 3 classes, swap pass and sort | queued behind stage 2 on the heavy slot |
+| S2 after S3 | only if S3 ends at or under 100 open edges (ASSUMED) and the budget allows |
+| Signal level, crosstalk, noise and cable effects of ties; LED current return paths on K | NOT RUN by design (Addendum 1) |
+| K placement of the 357 moved parts and K's routing load | NOT RUN by design (Addendum 1) |
 | Stage 4, the comparison table | follows stages 2 and 3 |
 | Routing on K, K placement, K outline or slot edits, JL, P, a new board | NOT RUN by design (DS-342) |
 | Partition input, definitions, generated boards and pages | NOT RUN by design |

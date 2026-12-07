@@ -3,7 +3,7 @@ table, then write scripts-diff.json. Host python; writes only into this folder.
 
 Copy rule: 'jr-relief-cap' -> 'jr-ways-out' (scratch under .circuit-cache/jr-ways-out/) and 'jr_relief_cap' ->
 'jr_ways_out' (script folder). Nothing else is substituted. Each edit has file, old and new text, reason and class, and
-must apply at least once (every occurrence is replaced). Classes: 'adaptation', 'ruled method change (DS-342)'.
+must apply at least once (every occurrence is replaced). Classes: 'adaptation', 'ruled method change (DS-342)', 'ruled method change (DS-343)'.
 Exit 1 when an edit does not apply or a change has another class ('other').
 Usage: apply_changes.py   (any directory). Unvalidated draft tooling.
 """
@@ -19,13 +19,24 @@ ROOT = HERE.parents[3]
 SOURCE = 'b6ee8b42'
 SRC = 'scripts/stack/studies/jr_relief_cap'
 CLASSES = {'adaptation': 'a folder name or a layer-count lookup; no routing or check decision changes on 6 or 8 layers',
-           'ruled method change (DS-342)': 'DS-342 (brief mc04-jr-ways-out-brief-20261207.md Revision 1, stage 2: 10 layers)'}
+           'ruled method change (DS-342)': 'DS-342 (brief mc04-jr-ways-out-brief-20261207.md Revision 1, stage 2: 10 layers)',
+           'ruled method change (DS-343)': 'DS-343 (brief Addendum 1, stage 3: S3 removed; parity against a scratch netlist with '
+                                           'the set removed; link land counts from the stage 0 record)'}
 COPY_RULE = [('jr-relief-cap', 'jr-ways-out'), ('jr_relief_cap', 'jr_ways_out')]
 SKIP = {'apply_changes.py', 'README.md'}
+# files of this study with no source in jr_relief_cap are not touched: s3m_*.py, s1*_*.py, s10_make.py, l10_run.sh, s3m_run.sh
 ADAPT = 'adaptation'
 L10 = 'ruled method change (DS-342)'
 R10 = ('DS-342 stage 2: the 10-layer branch (10l): signals F.Cu, In2.Cu, In3.Cu, In6.Cu, In7.Cu, In8.Cu, B.Cu; AGND In1.Cu, '
        '-12V In4.Cu and +12V In5.Cu planes kept; link layer cost of In7.Cu and In8.Cu as In6.Cu (2.0, ASSUMED)')
+M3 = 'ruled method change (DS-343)'
+R3P = ('DS-343 stage 3: with JRW_PARITY_PLAN set, the parity half of the gate is s3m_parity.py (parity against a scratch '
+       'netlist with the set removed); DRC errors still must be 0; unset, the gate is unchanged')
+R3C = ('DS-343 stage 3: the class 1 and 2 completeness counts (280 lands, 118 signal vias, 194 M1 pairs) read from the '
+       'stage 0 record; on an unchanged board they are the same numbers')
+OLDG = "python3 -c \"import json,sys; s=json.load(open('$S/drc-{L}/drc-summary.json')); sys.exit(1 if s['rule_errors'] or s['schematic_parity_issues'] else 0)\""
+NEWG = ("{{ if [[ -n ${{JRW_PARITY_PLAN:-}} ]]; then python3 -c \"import json,sys; sys.exit(1 if json.load(open('$S/drc-{L}/drc-summary.json'))['rule_errors'] else 0)\" "
+        "&& python3 $D/s3m_parity.py \"$S/drc-{L}/drc-summary.json\" \"$JRW_PARITY_PLAN\" \"$S/parity-{L}.json\" | tail -3; else " + OLDG + "; fi; }}")
 ROLE = "S.roles({6: '6l', 8: '8l', 10: '10l'}[b.GetCopperLayerCount()])"
 
 EDITS = [
@@ -52,6 +63,16 @@ EDITS = [
     ('s3_pictures.sh', '[[ ${JR4_STACK:-6l} == 8l ]] && LAYERS="F.Cu In1.Cu In2.Cu In3.Cu In4.Cu In5.Cu In6.Cu B.Cu"',
      '[[ ${JR4_STACK:-6l} == 8l ]] && LAYERS="F.Cu In1.Cu In2.Cu In3.Cu In4.Cu In5.Cu In6.Cu B.Cu"\n'
      '[[ ${JR4_STACK:-6l} == 10l ]] && LAYERS="F.Cu In1.Cu In2.Cu In3.Cu In4.Cu In5.Cu In6.Cu In7.Cu In8.Cu B.Cu"', R10, L10),
+    ('s2_run.sh', OLDG.format(L='$1'), NEWG.format(L='$1'), R3P, M3),
+    ('s2b_run.sh', OLDG.format(L='s'), NEWG.format(L='s'), R3P, M3),
+    ('s2_run.sh', 'python3 - "$S/rec-$n-$c.json" "$c" <<\'PY\'', 'python3 - "$S/rec-$n-$c.json" "$c" "$ST0" <<\'PY\'', R3C, M3),
+    ('s2_run.sh', "r = json.load(open(sys.argv[1]))\n",
+     "r = json.load(open(sys.argv[1]))\nst = json.load(open(sys.argv[3]))\n"
+     "NL = sum(c['lands'] for c in st['item6_fh12']['connectors']); NS = sum(c['signal_lands'] for c in st['item6_fh12']['connectors'])\n"
+     "NP = len(st['item7_critical_nets']['bypass_pairs_M1']['pairs'])\n", R3C, M3),
+    ('s2_run.sh', "len(r['lands']) == 280 and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == 118",
+     "len(r['lands']) == NL and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == NS", R3C, M3),
+    ('s2_run.sh', "len(r['pairs']) == 194", "len(r['pairs']) == NP", R3C, M3),
 ]
 
 
