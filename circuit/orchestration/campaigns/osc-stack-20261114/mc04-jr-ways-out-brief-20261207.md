@@ -240,3 +240,111 @@ reserves are measured under K1 and K2.
 | Rev | Date | Change |
 | --- | --- | --- |
 | Addendum 3 | 2026-12-07 | DS-345: recorded rectangles with r 0.5 mm fillets; conflicts by re-seating; L08 after the owner's answer; slot field merge terms; gates G1 to G6 |
+
+## Addendum 4 (DS-346, 2026-12-07): step 5 in five parts, STOP resolutions and rule changes
+
+This replaces step 5 of Addendum 2 and corrects its source path. Worktree wt-b. Cloud only. Every board is an
+unvalidated draft; nothing is adopted; #318 stays HOLD. `design/grid/placements.lock.json` stays byte-equal
+(297300b0…8dbe8). KiCad 10.0.6 through `scripts/kicad/run.sh` only. Start with `bash scripts/checks/regen-all.sh`
+and commit tracked regeneration first. `pnpm circuit:check` before and after. No force push, no amend. Pushes
+by the manager. Each part is its own commit series and ends with a second regeneration that is reproducible
+under the DS-287 terms.
+
+### Source path (correction)
+
+The move is declared as blocks in `design/partition/k-block-relocation.json`, one block per IC package with its
+bypass parts, applied by `io_partition.relocate_instances`. `jack_split.right_instances` keeps the six names.
+
+### 5a: tools, with no change to any tracked output
+
+| Item | Change | Gate |
+| --- | --- | --- |
+| Slot field | merge per DS-345 S3 (fillet form, code review) | all definitions load equal; boards regenerate byte-identical |
+| `sync.py` | optional pose source for existing footprints; unused when no poses file exists | byte-identical |
+| Allocation generator | reads the tracked K board; records input hashes; exits non-zero on a missing input | output equal to the tracked file, or every difference listed with its cause |
+| Rule code | new crossing kinds and allocation terms present but matching nothing yet | `io-partition.json` and `link-gate.json` byte-identical |
+| Failing test | `test_foil_collar_geometry` fixed or explained | test suite state recorded |
+
+STOP if a tracked output changes without a listed cause.
+
+### 5b: K outline and slots (no parts move)
+
+1. `partition-input.json` `boards.K`: DS-256 outline and hole set; `COLLAR-K-SUP-1` removed through its source.
+2. `links_gate.py` writes the K slot list (recorded rectangles, fillet r 0.5 mm ASSUMED, notch for
+   `JL-K-JL-L05`, keep-out exceptions). `partition35.py` reads it into `osc-core.json`.
+3. `k_block_poses.py`: slots grown by 0.5 mm are obstacles; parts in the way are re-seated.
+4. Gates G1 to G6 of Addendum 3. In addition, a second full pass leaves the slot list and the definitions
+   unchanged (fixed point). STOP if it does not.
+
+### 5c: crossing rule, blocks, ties and allocation
+
+Starts only after the owner's answer on the LED nets and the L08 ruling.
+
+- `io_partition60.crossing_kind`, new kinds, each limited to instances marked as panel-tie blocks in the
+  relocation file and to hardware on a front board:
+
+| Kind | Admitted when |
+| --- | --- |
+| `panel_tie_input` | the net joins a jack tip only to a TMUX7412 S1 on K |
+| `panel_tie_output` | the net joins a jack tip only to the last 499 Ω resistor of an output cell on K |
+| `panel_tie_clip_pair` | both nets of one clip LED, with the comparator and anode resistor on K |
+| `panel_tie_led_pair` (way B only) | both nets of one magnitude LED, with the complete bridge on K |
+
+- Every other `_TIP` net stays forbidden. `--require-cut` must exit 0 with exactly the ruled ties admitted;
+  the count per kind is reported beside 22, 15, 4 and 34.
+- `inputs.json`: classes `TIE_INPUT`, `TIE_OUTPUT`, `LED`, `CLIP`, assigned by crossing kind. Under way B the
+  14 existing JR-K LED nets are reclassed from ANALOGUE to `LED`.
+- `links_gate.allocation_errors`, new terms, errors on links that carry a tie class and listed elsewhere:
+
+| Term | Rule |
+| --- | --- |
+| T1 | a `TIE_INPUT` has only grounds, unused positions or `TIE_INPUT` within two positions, and is never at the first or last position |
+| T2 | `LED` and `CLIP` nets of one LED are adjacent, with a ground or unused position on each outer side, never at the first or last position |
+| T3 | `LED` and `CLIP` nets are at least two positions from `TIE_INPUT`, PRECISION and non-LED ANALOGUE lines |
+| T4 | a `TIE_OUTPUT` is never at the first or last position; one that is a gate (role from the specification) is at least two positions from a `TIE_INPUT` |
+
+- Existing terms (DS-62, DS-77 to DS-79, DS-120) and baseline link ids stay. Gate check 4 is recomputed for
+  every changed link.
+- Trace the drivers of `E3/BIP_TIP`, `E3/STG_TIP` and `E3/EOC_TIP` before they are admitted.
+- Way B: amend the `magnitude_indicator` note in `design/standard/electrical-standard.json` through its owner,
+  citing the decision, and add a bench item for LED-edge crosstalk.
+- Way A: the indicator sections are not in the blocks. A desk step first settles shared packages; then stage 3
+  of the study is rerun on the reduced set and gate C applies again. 5c does not start before that result.
+
+STOP: a tie rejected by the cut rule that the ruling admits, or admitted that it does not; an allocation that
+needs more than the ruled links; a baseline link id that changes.
+
+### 5d: poses
+
+- K: `k_block_poses.py` seats the moved blocks with the class rule (C1 3.0 mm, C2 5.0 mm, same face) and the
+  slot obstacles. Gate K1 of Addendum 2.
+- JR: the promoted re-seat script reads the class rule and the generated rows, writes the JR poses file, and
+  `sync.py` applies it. Its result is compared with the stage 3 scratch placement: parts moved, rows over cap,
+  unassigned area used.
+- Distance rule: class rule under `design/standard/` (hand-kept, no part references). Rows per board are
+  generated from the netlist; the base distance of an over-cap row comes from a snapshot extracted from a named
+  commit of the tracked board, recorded with its hash.
+- Retained copper on nets of moved or re-seated parts is removed by a tracked step; counts before and after are
+  reported. No routed copper is added.
+- Gates: native DRC 0 errors on both boards; parity 0 against the regenerated netlists; lock byte-equal.
+
+### 5e: hand-kept expectations
+
+`test_partition35.py`, `test_io_partition60.py` and any consumer that hashes the two boards are updated, each
+with the reason and the old and new value. A consumer survey (thermal, link-electrical, trimmers, mc02 checks)
+lists what goes stale; stale records are marked, not silently refreshed.
+
+### After step 5
+
+Step 6 (JR routing against gate J1) and step 7 (K gates K2, K3) use the study routing chain on the regenerated
+boards. Their copper stays in study folders.
+
+### NOT RUN by design
+
+- Promotion of the routing chain to tracked scripts.
+- Bench check of LED-edge crosstalk and ground offset on the flat links.
+- JL, P and EL changes; any order or fabrication file.
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 4 | 2026-12-07 | DS-346: source path corrected; STOP items resolved by tracked generators; four rule changes; parts 5a to 5e; LED way A and way B branches |
