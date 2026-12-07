@@ -75,3 +75,17 @@ Between steps, `regen-all.sh` regenerates and the variant chain trees in `.circu
   3. The definition writer in `partition35` drops the GH reserves, the K service apertures and their collars.
   4. The status generators print SUPERSEDED rows, with the no-pass-from-registered-output test.
   5. Step 4c: the link-electrical ground-current and contact-rating checks.
+
+## Step 4b item 1: the register is in, and its reader search stops on 9 readers outside the stage 0 map
+
+- **Register.** `design/partition/link-family.json` declares `family: fh12_flat_link` (DS-353), the projection terms of DS-359 (builder `flat_links.build_with_joint()`, the non-SUB allocation for now, O2 and O4 retired, lock exceptions DS-355) and `superseded_outputs`.
+  - 8 rows: `connector-packing-candidate.json`, `loom-candidate.json`, `mechanical-candidate.json`, `board-stack-candidate.svg`, `partition.json` `/power/GH_normal_return_bounds`, `partition.json` `/connectors` (with the GH counts), `design/reports/connectors.json` (page `osc-connectors.mdx`) and `gh-baseline-6093081c.json`.
+  - Each row has `path`, `analysis`, `flat_link_record` (`link-gate.json`) or "NOT RUN for flat links", `decision` and the readers found by the search, each with a role.
+  - The return-derating row says "NOT RUN for flat links" until step 4c cites its output.
+- **Reader search.** `scripts/partition/test_link_family.py` runs `git grep` for every registered output (by file name; for the two `partition.json` pointers, by key) and for readers of `partition.json` `harnesses`. Study folders and campaign prose are excluded and listed as such. Any new reader fails the test.
+- **STOP (9 readers).** These read a registered output but are neither in the stage 0 consumer map nor in a DS-359 category, so no row or role was invented for them. They are listed under `unregistered_readers_stop` and return for a ruling:
+  - `scripts/checks/partition35_orientation.py` (inside `regen-all`): a GH header orientation analysis whose output `orientation-oracle.json` is read by `partition35.py` and is not a candidate row;
+  - `design/stack/power-posts/joint-design.json` and `scripts/stack/power_posts/test_power_posts.py`: the power-post joint design takes the GH return contract;
+  - `scripts/pcbgen/solve_ground_interfaces.py`: `connectors.json` and the GH return contract;
+  - `scripts/pcbgen/core_full_ground_inventory.py`, `core_full_ground_inventory_retained_regression.py`, `foil_collar_geometry.py`, `test_peripheral_ground_source.py` and `audit_control_replan.py`: GH headers from `partition.json` `connectors`.
+- Steps 4b items 2 to 5 and steps 2, 3, 5 and 6 are not started.
