@@ -95,8 +95,8 @@ def spec_fields(net, c, packages, spec_nets, units):
     """DS-346 T2/T4 fields from the specification roles: 'led' names the one panel LED on an LED or CLIP net,
     'gate' marks a TIE_OUTPUT driven from a logic output. An LED net with no single LED gets no field (T2 then fails)."""
     if c in lg.LED_CLASSES:
-        leds = sorted({m['ref'] for m in spec_nets.get(net, ()) if m['role'].endswith(':LED')})
-        return {'led': leds[0]} if len(leds) == 1 else {}
+        led = lg.led_identity([net], spec_nets).get(net)
+        return {'led': led} if led else {}
     if c == 'TIE_OUTPUT':
         return {'gate': gate_output(net, packages, spec_nets, units)}
     return {}
@@ -186,6 +186,12 @@ def place_nets(pos, todo, cls, fields, order):
     return pos, added, missing
 
 
+def kept_after_moves(kept, added):
+    """A held LED net moved to sit with its new mate is reported once, in added (with moved_from), not as kept."""
+    moved = {x['net'] for x in added if 'moved_from' in x}
+    return [n for n in kept if n not in moved]
+
+
 def main():
     missing = [p for p in inputs() if not (ROOT / p).is_file()]
     if missing:
@@ -249,6 +255,7 @@ def main():
                         rep['freed'].append({'link': lid, 'pos': p['pos'], 'net': p['net']})
                         ps[p['pos'] - 1] = {'pos': p['pos'], 'kind': 'unused'}
             pos, added, missing = place_nets(pos, T - held, cls, fields, order)
+            rep['kept'] = kept_after_moves(rep['kept'], added)
             rep['added'] += added
             for x in missing:
                 rep['no_free_position'].append({**x, 'board': side})

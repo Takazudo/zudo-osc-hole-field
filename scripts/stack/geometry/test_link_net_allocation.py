@@ -100,4 +100,19 @@ class LedMates(unittest.TestCase):
         self.assertTrue(all('names' in m.get('reason','') or 'named by 3 nets' in m.get('reason','') for m in missing))
 
 
+    def test_a_moved_mate_is_not_also_kept(self):
+        added=[{'net':'/X/LED_A','moved_from':{'link':'L1','pos':2}},{'net':'/X/LED_K'}]
+        self.assertEqual(lna.kept_after_moves(['/X/LED_A','/X/B'],added),['/X/B'])
+
+    def test_spec_fields_uses_the_shared_led_rule(self):
+        calls=[]
+        saved=lna.lg.led_identity
+        lna.lg.led_identity=lambda names,spec_nets=None,root=None:(calls.append(names),{names[0]:'D3'})[1]
+        try:
+            self.assertEqual(lna.spec_fields('/X/L','LED',{},{},[]),{'led':'D3'})
+        finally:
+            lna.lg.led_identity=saved
+        self.assertEqual(calls,[['/X/L']])
+
+
 if __name__=='__main__':unittest.main()

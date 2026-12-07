@@ -68,6 +68,9 @@ def load_inputs(root=sg.ROOT):
             'partition': part, 'root': root, 'fixing_list': fl, 'compliance': cmap}
 
 
+LED_IDENTITY_KEY = 'design/spec (io_partition60.source_data)#led_identity'
+
+
 def input_hashes(inp):
     root = inp['root']
     paths = ['design/stack/geometry/stack-candidate.json', 'design/stack/geometry/links/link-options.json',
@@ -84,6 +87,9 @@ def input_hashes(inp):
     out[FIXING_FILE + '#access_holes'] = pinned_object(inp['fixing_list']['access_holes'])
     out[COMPLIANCE_FILE + '#inputs_sha256'] = inp['compliance']['inputs_sha256']
     out[COMPLIANCE_FILE + '#nodes'] = pinned_object(inp['compliance']['nodes'])
+    if inp.get('led_identity') is not None:
+        # DS-346 T2: the LED identity read from the specification, by the object read (gate_sites sets it)
+        out[LED_IDENTITY_KEY] = pinned_object(inp['led_identity'])
     out.update(a7_input(root))
     return out
 
@@ -202,7 +208,8 @@ def gate_sites(inp, rule='a8'):
     led_nets = sorted({n for s in sites for n, c in zip(s['signals'], s['classes']) if c in LED_CLASSES})
     if led_nets:
         # DS-346 T2: the panel LED of each LED or CLIP line, from the specification (read only when such a line exists)
-        ident = led_identity(led_nets)
+        ident = led_identity(led_nets, root=inp.get('root', sg.ROOT))
+        inp['led_identity'] = {n: ident.get(n) for n in led_nets}
         for s in sites:
             if any(c in LED_CLASSES for c in s['classes']):
                 s['leds'] = [ident.get(n) if c in LED_CLASSES else None for n, c in zip(s['signals'], s['classes'])]
@@ -284,12 +291,15 @@ def site_leds(site):
     return site.get('leds') or [None] * len(site['classes'])
 
 
-def led_identity(names, spec_nets=None):
+def led_identity(names, spec_nets=None, root=sg.ROOT):
     """{net: panel LED ref} for each net with exactly one LED member in the specification (role ending ':LED');
-    the specification is read only when called."""
+    the specification is read only when called, through io_partition60.source_data(), which reads the tree it lives
+    in: another root is refused rather than read from the wrong tree."""
     if spec_nets is None:
         sys.path.insert(0, str(sg.ROOT / 'scripts/checks'))
         import io_partition60 as ip
+        if Path(root).resolve() != ip.ROOT.resolve():
+            raise ValueError('led_identity: the specification is read from %s, not from %s' % (ip.ROOT, root))
         spec_nets = ip.source_data()[1]
     out = {}
     for n in names:
@@ -1953,6 +1963,13 @@ def cached_model(inp, sites, flags):
     return _MODELS[key][2]
 
 
+def led_field_errors(tag, positions, led_of):
+    """An LED or CLIP position whose recorded 'led' is not the specification's LED for its net."""
+    return ['%s: %s records LED %s, the specification gives %s' % (tag, p['net'], p.get('led'), led_of.get(p['net']))
+            for p in positions
+            if p['kind'] == 'signal' and p['class'] in LED_CLASSES and p.get('led') != led_of.get(p['net'])]
+
+
 def check(doc, inp, sites=None):
     """Errors of the gate file. Nothing recorded is trusted: the run's inputs come from the recorded flags; joint, front
     board and size are checked against the sites and the ladder; tail extensions against the step and the spare;
@@ -2028,6 +2045,7 @@ def check(doc, inp, sites=None):
         got = sorted((p['net'], p['class'], p['site']) for p in pos if p['kind'] == 'signal')
         if got != want:
             errs.append('%s: the order does not carry exactly the signals of its sites with their classes' % tag)
+        errs += led_field_errors(tag, pos, led_of)
         for p in pos:
             if p['kind'] == 'signal':
                 k = (p['site'], p['net'])
