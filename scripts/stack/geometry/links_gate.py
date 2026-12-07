@@ -201,6 +201,16 @@ def circuits_needed(classes, rule='a8'):
     side by side, one ground)."""
     if 'LOGIC' in classes and 'WIPER' in classes:
         return None
+    if rule == 'a8' and any(c in TIE_CLASSES for c in classes):
+        # DS-346: count the positions of the tie-aware allocation; LED and CLIP lines pair in their listed order
+        sig, pair = [], 0
+        for i, c in enumerate(classes):
+            extra = {}
+            if c in LED_CLASSES:
+                extra = {'led': 'pair%d' % (pair // 2)}
+                pair += 1
+            sig.append(('n%d' % i, c, 'x', extra))
+        return sum(1 for p in allocation(sig, 10 ** 6, rule) if p['kind'] != 'unused')
     if rule == 'a8' and classes and all(c == 'STATIC' for c in classes):
         return len(classes) + 1
     a = sum(1 for c in classes if c in LOUD)
@@ -211,7 +221,9 @@ def circuits_needed(classes, rule='a8'):
 
 
 # DS-78: preference for the outer signal positions; a run of two or more LOGIC lines is never outer by choice (DS-77)
-OUTER_RANK = {'WIPER': 0, 'LOGIC': 1, 'ANALOGUE': 2, 'PRECISION': 3}
+OUTER_RANK = {'WIPER': 0, 'LOGIC': 1, 'ANALOGUE': 2, 'PRECISION': 3,
+              # DS-346: tie classes never take an outer signal unit by choice (rank after a LOGIC run)
+              'TIE_INPUT': 5, 'TIE_OUTPUT': 5, 'LED': 5, 'CLIP': 5}
 LOGIC_RUN_RANK = 4
 
 
@@ -225,16 +237,37 @@ def adapter_order_key(net, order):
     return order.index(net.split('/')[-1])
 
 
+def tie_sequence(tie):
+    """DS-346: tie signals in the order TIE_OUTPUT, LED/CLIP pairs (by their 'led'), TIE_INPUT, as a list of signals
+    and None (ground); two grounds between a TIE_INPUT and any other line (T1), one elsewhere. No outer ground."""
+    extra = lambda s: s[3] if len(s) > 3 else {}  # noqa: E731
+    units = [[s] for s in tie if s[1] == 'TIE_OUTPUT']
+    pairs = {}
+    for s in tie:
+        if s[1] in LED_CLASSES:
+            pairs.setdefault(extra(s).get('led') or ('?', s[0]), []).append(s)
+    units += list(pairs.values())
+    units += [[s] for s in tie if s[1] == 'TIE_INPUT']
+    seq = []
+    for u in units:
+        if seq:
+            seq += [None] * (1 if (seq[-1][1] == 'TIE_INPUT') == (u[0][1] == 'TIE_INPUT') else 2)
+        seq += u
+    return seq
+
+
 def allocation(signals, n, rule='a8', adapter_order=None):
     """Positions 1..n: each a signal (net, class, site), a ground or unused. 'a7': DS-62 as in attempt a7. 'a8': DS-62
     with DS-77 to DS-79 (rule text in link-gate-options.json allocation)."""
     static = rule == 'a8' and signals and all(s[1] == 'STATIC' for s in signals)
-    bad = [s for s in signals if s[1] not in LOUD + QUIET] if not static else []
+    allowed = LOUD + QUIET + (TIE_CLASSES if rule == 'a8' else ())
+    bad = [s for s in signals if s[1] not in allowed] if not static else []
     if bad:
         # review finding 9 of part 1: a class outside DS-62 (or STATIC beside other classes) is refused, not dropped
         raise ValueError('allocation: class %s of %s is not allowed on this link' % (bad[0][1], bad[0][0]))
     loud = [s for s in signals if s[1] in LOUD]
     quiet = [s for s in signals if s[1] in QUIET]
+    tie = tie_sequence([s for s in signals if s[1] in TIE_CLASSES]) if not static else []
     if static:
         by = sorted(signals, key=lambda s: adapter_order_key(s[0], adapter_order))
         seq = []
@@ -253,7 +286,16 @@ def allocation(signals, n, rule='a8', adapter_order=None):
         for i, u in enumerate(units):
             if i:
                 seq.append(None)
+                if tie and i == 1 and tie[-1][1] == 'TIE_INPUT':
+                    seq.append(None)
             seq += u
+            if tie and i == 0:
+                # DS-346: the tie part sits inside the link, after the first unit, so DS-78 still picks the outer units
+                seq += [None] * (2 if tie[0][1] == 'TIE_INPUT' else 1) + tie
+        if tie and not units:
+            seq = [None] + tie + [None]
+        elif tie and len(units) == 1:
+            seq.append(None)
         if rule == 'a8' and units:
             if unit_rank([x[1] for x in units[0]]) == LOGIC_RUN_RANK:
                 seq.insert(0, None)
@@ -268,7 +310,8 @@ def allocation(signals, n, rule='a8', adapter_order=None):
         if i < len(seq):
             x = seq[i]
             out.append({'pos': i + 1, 'kind': 'ground'} if x is None else
-                       {'pos': i + 1, 'kind': 'signal', 'net': x[0], 'class': x[1], 'site': x[2]})
+                       {'pos': i + 1, 'kind': 'signal', 'net': x[0], 'class': x[1], 'site': x[2],
+                        **(x[3] if len(x) > 3 else {})})
         else:
             out.append({'pos': i + 1, 'kind': 'unused'})
     return out
@@ -325,11 +368,10 @@ def tie_term_errors(positions):
                 if 1 <= j <= n and not clear(j) and cls(j) != 'TIE_INPUT':
                     errs.append('T1: %s (TIE_INPUT) has %s (%s) within two positions' % (p['net'], at[j]['net'], cls(j)))
         elif c in LED_CLASSES:
+            mates = [q for q in positions if q is not p and q['kind'] == 'signal' and same_led(p, q)]
             if not p.get('led'):
                 errs.append('T2: %s (%s) names no LED' % (p['net'], c))
-                continue
-            mates = [q for q in positions if q is not p and q['kind'] == 'signal' and same_led(p, q)]
-            if len(mates) != 1 or abs(mates[0]['pos'] - i) != 1:
+            elif len(mates) != 1 or abs(mates[0]['pos'] - i) != 1:
                 errs.append('T2: %s (%s) is not adjacent to the other net of LED %s' % (p['net'], c, p['led']))
             else:
                 outer = i - 1 if mates[0]['pos'] > i else i + 1

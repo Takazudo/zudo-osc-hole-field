@@ -76,6 +76,52 @@ class TieTerms(unittest.TestCase):
         self.assertEqual(terms(lg.allocation_errors(plain), 'T4'), [])
 
 
+class ReviewFindings(unittest.TestCase):
+    """Code review of step 5a: findings 2 and 8."""
+
+    def allocate(self, signals, n=40):
+        out = lg.allocation(signals, n)
+        self.assertEqual(lg.allocation_errors(out), [], out)
+        return out
+
+    def test_allocation_places_tie_classes_without_rule_errors(self):
+        led, clip = {'led': 'D1'}, {'led': 'D9'}
+        cases = [
+            [('I1', 'TIE_INPUT', 's'), ('I2', 'TIE_INPUT', 's')],
+            [('O1', 'TIE_OUTPUT', 's', {'gate': True}), ('I1', 'TIE_INPUT', 's')],
+            [('LA', 'LED', 's', led), ('LK', 'LED', 's', led), ('CN', 'CLIP', 's', clip), ('CA', 'CLIP', 's', clip)],
+            [('A', 'ANALOGUE', 's'), ('P', 'PRECISION', 's'), ('W', 'WIPER', 's'), ('O1', 'TIE_OUTPUT', 's'),
+             ('LA', 'LED', 's', led), ('LK', 'LED', 's', led), ('I1', 'TIE_INPUT', 's'), ('I2', 'TIE_INPUT', 's')],
+            [('L1', 'LOGIC', 's'), ('L2', 'LOGIC', 's'), ('I1', 'TIE_INPUT', 's'), ('A', 'ANALOGUE', 's')],
+        ]
+        for signals in cases:
+            out = self.allocate(signals)
+            placed = {p['net']: p for p in out if p['kind'] == 'signal'}
+            self.assertEqual(set(placed), {s[0] for s in signals})
+            for s in signals:
+                for k, v in (s[3] if len(s) > 3 else {}).items():
+                    self.assertEqual(placed[s[0]][k], v)
+
+    def test_tie_classes_have_an_outer_rank_and_a_circuit_count(self):
+        for c in lg.TIE_CLASSES:
+            self.assertIn(c, lg.OUTER_RANK)
+        classes = ['TIE_INPUT', 'TIE_INPUT', 'ANALOGUE']
+        need = lg.circuits_needed(classes)
+        self.assertEqual(need, len(lg.allocation([(str(i), c, 's') for i, c in enumerate(classes)], 40)
+                                   ) - sum(1 for p in lg.allocation([(str(i), c, 's') for i, c in enumerate(classes)], 40)
+                                           if p['kind'] == 'unused'))
+
+    def test_too_short_link_still_refuses(self):
+        with self.assertRaises(ValueError):
+            lg.allocation([('I1', 'TIE_INPUT', 's'), ('A', 'ANALOGUE', 's')], 4)
+
+    def test_t3_runs_when_the_led_name_is_missing(self):
+        ps = link('G', ('A', 'ANALOGUE'), ('LA', 'LED'), 'G', 'G')
+        errs = lg.allocation_errors(ps)
+        self.assertTrue(terms(errs, 'T2'))
+        self.assertTrue(terms(errs, 'T3'), errs)
+
+
 class TieClassRules(unittest.TestCase):
     def test_tie_classes_follow_crossing_kind_and_match_no_current_kind(self):
         le = json.loads((ROOT / 'design/stack/link-electrical/inputs.json').read_text())
