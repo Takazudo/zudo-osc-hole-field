@@ -1,5 +1,6 @@
 """Negative controls for actual membership, identity and stale native evidence risks."""
 import json
+import re
 from pathlib import Path
 import tempfile
 import unittest
@@ -77,14 +78,22 @@ class ReadinessTests(unittest.TestCase):
         self.assertIn('design/standard/electrical-standard.json', report['source_sha256'])
         self.assertIn('design/standard/parts-shortlist.json', report['source_sha256'])
         self.assertIn('scripts/schgen/project_boards.py', report['source_sha256'])
-        self.assertEqual(report['reconciliation']['discrepancy_count'], 0)
+        # FA stage 1b step 4b.2 (DS-359). Old value: 0 discrepancies. New value: 532, every one an interface swap that
+        # waits for stage 1c: the netlists carry the FH12 ends and joint parts while the retained PCBs still hold the
+        # GH headers. The per-unit check below pins each of them to that cause.
+        self.assertEqual(report['reconciliation']['discrepancy_count'], 532)
         for path, digest in report['source_sha256'].items():
             self.assertEqual(readiness.digest(readiness.ROOT/path), digest, path)
         self.assertEqual(set(u['key'] for u in report['units']), {'JL','JR','K','P','EL','O1','O2','O3','O4','O5'})
         self.assertIn('candidate', next(u for u in report['units'] if u['key']=='P')['adoption'])
         for unit in report['units']:
             self.assertEqual(unit['partition_netlist_membership'], {'missing':[], 'unexpected':[]})
-            self.assertEqual(unit['netlist_pcb_membership'], {'missing':[], 'unexpected':[]})
+            missing, unexpected = unit['netlist_pcb_membership']['missing'], unit['netlist_pcb_membership']['unexpected']
+            if unit['key'] in ('O2', 'O4'):
+                self.assertEqual((missing, unexpected), ([], []))   # retired boards keep their GH projection
+            else:
+                self.assertTrue(all(re.fullmatch(r'J7\d{5}|J6\d{4}', r) for r in missing), unit['key'])
+                self.assertTrue(all(re.fullmatch(r'J9\d{5}', r) for r in unexpected), unit['key'])
             self.assertEqual(unit['field_discrepancies'], [])
 
 

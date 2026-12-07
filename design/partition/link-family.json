@@ -428,6 +428,10 @@
      "role": "report only; not in regen-all; writes no board, definition or gate: superseded (DS-360)"
     },
     {
+     "path": "scripts/checks/test_status_superseded.py",
+     "role": "status test: forbids this result key in every status record"
+    },
+    {
      "path": "design/stack/power-posts/joint-design.json",
      "role": "design input; rerun on flat-link return bounds (DS-360 (b))"
     },
@@ -572,6 +576,10 @@
     {
      "path": "scripts/schgen/build_board_docs.py",
      "role": "generator of this output; not rewritten (DS-359); its page reads this register"
+    },
+    {
+     "path": "scripts/checks/test_status_superseded.py",
+     "role": "status test: uses this path in its negative case"
     },
     {
      "path": "scripts/pcbgen/solve_ground_interfaces.py",
