@@ -134,5 +134,24 @@ class ReviewFindings(unittest.TestCase):
         self.assertEqual(kind('/M4A/I_LED_K', nets, mpn), (io.INDICATOR_BRIDGE_KIND, None))
 
 
+class RelocatedRoute(unittest.TestCase):
+    """DS-351 item 4: a bridge moved to K by assignment classifies as when the source rows already say core."""
+
+    def test_relocated_bridge_classifies_as_in_the_emulated_case(self):
+        emulated, mpn = bridge()
+        relocated, _ = bridge()
+        for rows in relocated.values():
+            for x in rows:
+                if x['region'] == 'core':
+                    x['region'] = 'jack'  # source rows still on the front board; only the assignment moves them
+        regions = regions_of(emulated)
+        inst = {x['ref']: 'M4A' for rows in relocated.values() for x in rows}
+        for name in ('/M4A/I_LED_A', '/M4A/I_LED_K'):
+            members = [{**x, 'region': regions[x['ref']]} for x in relocated[name]]
+            got = io.crossing_kind(name, members, set(), relocated, regions, mpn, ties=TIES, instance_of=inst)
+            self.assertEqual(got, kind(name, emulated, mpn))
+            self.assertEqual(got, ('panel_tie_led_pair', None))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -303,7 +303,9 @@ def panel_tie_kind(name, members, nets, regions, mpn, ties, instance_of):
         if sorted(_clip_net_role(n, led['ref'], nets, regions, mpn) or '' for n in led_nets) == ['anode', 'cathode']:
             return 'panel_tie_clip_pair'
     if 'panel_tie_led_pair' in kinds and led['role'] == 'magnitude_indicator:LED' and len(led_nets) == 2:
-        if all(indicator_bridge_one_span(n, nets[n], nets, regions, mpn, require_mpn=False) is None
+        # the bridge check reads each member's region: pass the assigned region, not the source row's (DS-351 item 4)
+        assigned = {n: [{**m, 'region': regions.get(m['ref'], 'MISSING')} for m in nets[n]] for n in led_nets}
+        if all(indicator_bridge_one_span(n, assigned[n], nets, regions, mpn, require_mpn=False) is None
                and all(regions.get(m['ref']) == 'core' for m in nets[n] if m['ref'] != led['ref']) for n in led_nets):
             return 'panel_tie_led_pair'
     return None
