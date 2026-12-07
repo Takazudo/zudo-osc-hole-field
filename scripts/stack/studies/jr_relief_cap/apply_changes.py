@@ -21,8 +21,23 @@ SRC = 'scripts/stack/studies/jr_relief_guard'
 CLASSES = {'board data': 'a value from the board data', 'correctness': 'output byte-identical with the edit alone',
            'defect fix (DS-339)': 'DS-339: the seat-search touch-tolerance defect is fixed first',
            'ruled method change (DS-339)': 'DS-339 (brief mc04-jr-fixed-cap-relief-and-k-slots-brief-20261206.md Revision 1)',
-           'ruled method change (DS-341)': 'DS-341 (brief Addendum 2: seat window removed; in-pad rung)'}
+           'ruled method change (DS-341)': 'DS-341 (brief Addendum 2: seat window removed; in-pad rung)',
+           'adaptation (C6)': 'a folder name or start-board path of an imported script; no routing or check decision changes',
+           'ruled method change (C6)': 'manager decision 2026-12-06: step C6 on the C4 board within a 6 h budget'}
 COPY_RULE = [('jr-relief-guard', 'jr-relief-cap'), ('jr_relief_guard', 'jr_relief_cap')]
+# C6 (classes 7 to 9 and the swap pass): scripts absent from jr_relief_guard, imported unchanged from the pilots that
+# ran them, under their own copy rule; (commit, folder, files, copy rule)
+IMPORTS = [
+    ('3d613e7a', 'scripts/stack/studies/jr_pilot6', ['s2_padshapes.py'], []),
+    ('d23e1bc1', 'scripts/stack/studies/jr_pilot6b',
+     ['s2b_run.sh', 's2b_swap.py', 's6b_clusters.py', 's0_edges.py', 's3_run.sh', 's3_sort.py', 's3_ends.py', 's3_figures.py',
+      's3_dangling.py', 's3_pictures.sh'],
+     [('jr-pilot6b', 'jr-relief-cap'), ('jr_pilot6b', 'jr_relief_cap')]),
+]
+ADAPT = 'adaptation (C6)'
+RULEC6 = 'ruled method change (C6)'
+R_C6 = ('manager decision 2026-12-06 (step C6 on the C4 board, 6 h budget, standard vias): the swap safety stop is '
+        'set by the C6 runner from the time left in the budget')
 # study records and study-specific runners of the source folder are not copied
 SKIP = {'apply_changes.py', 'result.py', 'durable.sh', 'resume_ds338.sh', 'README.md'}
 FIX = 'defect fix (DS-339)'
@@ -364,6 +379,16 @@ EDITS = [
      "LOCK_REFS = _lock_refs()   # DS-341: no in-pad via on locked hardware\n\n\n"
      "def natural(s):\n",
      R_PAD, RULE341),
+    # C6 imports
+    ('s2b_run.sh', '.circuit-cache/jr-relief-cap-* ]]', '.circuit-cache/jr-relief-cap/* ]]', 'the study scratch folder', ADAPT),
+    ('s3_run.sh', '.circuit-cache/jr-relief-cap-* ]]', '.circuit-cache/jr-relief-cap/* ]]', 'the study scratch folder', ADAPT),
+    ('s3_run.sh', 'k $D/s0_edges.py "$PREP/stage1/board-stage1.kicad_pcb"',
+     'k $D/s0_edges.py "${S3_START_BOARD:-$PREP/stage1/board-stage1.kicad_pcb}"',
+     'the trial start board stands for the stage 1 board (trial.sh has no stage 1 folder)', ADAPT),
+    ('s2b_swap.py', 'SAFETY_SEC = 14_400\n',
+     "SAFETY_SEC = int(os.environ.get('JRC_SWAP_SAFETY_SEC', '14400'))  # C6: set from the 6 h budget by the runner\n",
+     R_C6, RULEC6),
+    ('s2b_swap.py', 'import math\n', 'import math\nimport os\n', R_C6, RULEC6),
 ]
 
 
@@ -382,6 +407,13 @@ def main():
         for a, z in COPY_RULE:
             t = t.replace(a, z)
         files[b] = t
+    for commit, folder, names_, rule in IMPORTS:
+        for b in names_:
+            t = subprocess.run(['git', 'show', f'{commit}:{folder}/{b}'], cwd=ROOT, capture_output=True, check=True).stdout.decode()
+            for a, z in rule:
+                t = t.replace(a, z)
+            assert b not in files, b
+            files[b] = t
     orig = dict(files)
     rows, bad = [], []
     for f, old, new, why, cls in EDITS:
@@ -402,7 +434,7 @@ def main():
         if b.endswith('.sh'):
             (HERE / b).chmod(0o755)
     diff = {b: ''.join(difflib.unified_diff(orig[b].splitlines(True), files[b].splitlines(True), b, b)) for b in files if orig[b] != files[b]}
-    out = {'status': 'UNVALIDATED DRAFT', 'source_commit': SOURCE, 'source_folder': SRC, 'copy_rule': COPY_RULE, 'skipped_files': sorted(SKIP),
+    out = {'status': 'UNVALIDATED DRAFT', 'source_commit': SOURCE, 'source_folder': SRC, 'copy_rule': COPY_RULE, 'imports': IMPORTS, 'skipped_files': sorted(SKIP),
            'classes': CLASSES, 'class_counts': {c: sum(1 for r in rows if r['class'] == c) for c in CLASSES}, 'other': other,
            'files': {b: {'sha256': hashlib.sha256(files[b].encode()).hexdigest(), 'edited': b in diff} for b in sorted(files)},
            'edits': rows, 'diff': diff}

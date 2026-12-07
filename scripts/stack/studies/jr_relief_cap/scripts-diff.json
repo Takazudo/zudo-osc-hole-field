@@ -12,6 +12,42 @@
    "jr_relief_cap"
   ]
  ],
+ "imports": [
+  [
+   "3d613e7a",
+   "scripts/stack/studies/jr_pilot6",
+   [
+    "s2_padshapes.py"
+   ],
+   []
+  ],
+  [
+   "d23e1bc1",
+   "scripts/stack/studies/jr_pilot6b",
+   [
+    "s2b_run.sh",
+    "s2b_swap.py",
+    "s6b_clusters.py",
+    "s0_edges.py",
+    "s3_run.sh",
+    "s3_sort.py",
+    "s3_ends.py",
+    "s3_figures.py",
+    "s3_dangling.py",
+    "s3_pictures.sh"
+   ],
+   [
+    [
+     "jr-pilot6b",
+     "jr-relief-cap"
+    ],
+    [
+     "jr_pilot6b",
+     "jr_relief_cap"
+    ]
+   ]
+  ]
+ ],
  "skipped_files": [
   "README.md",
   "apply_changes.py",
@@ -24,14 +60,18 @@
   "correctness": "output byte-identical with the edit alone",
   "defect fix (DS-339)": "DS-339: the seat-search touch-tolerance defect is fixed first",
   "ruled method change (DS-339)": "DS-339 (brief mc04-jr-fixed-cap-relief-and-k-slots-brief-20261206.md Revision 1)",
-  "ruled method change (DS-341)": "DS-341 (brief Addendum 2: seat window removed; in-pad rung)"
+  "ruled method change (DS-341)": "DS-341 (brief Addendum 2: seat window removed; in-pad rung)",
+  "adaptation (C6)": "a folder name or start-board path of an imported script; no routing or check decision changes",
+  "ruled method change (C6)": "manager decision 2026-12-06: step C6 on the C4 board within a 6 h budget"
  },
  "class_counts": {
   "board data": 0,
   "correctness": 7,
   "defect fix (DS-339)": 5,
   "ruled method change (DS-339)": 18,
-  "ruled method change (DS-341)": 6
+  "ruled method change (DS-341)": 6,
+  "adaptation (C6)": 3,
+  "ruled method change (C6)": 2
  },
  "other": [],
  "files": {
@@ -111,6 +151,10 @@
    "sha256": "bc8a4ccc663404b8cd279621627d6517f14c077d72b5d378fa945d533e8fdc52",
    "edited": false
   },
+  "s0_edges.py": {
+   "sha256": "8f05311430df5c21fe017689bb0cb1c5ef8d2d938e4796f60225495619a06d8e",
+   "edited": false
+  },
   "s1_prep_edit.py": {
    "sha256": "7b13271539e7152558754dbefce278ed8d8f6c65a776b9b2191621988dbecab0",
    "edited": false
@@ -159,6 +203,10 @@
    "sha256": "e8c9ca21ec6a0e4542cf233da93c5f45520ec8746db8b4170a545fb964482fc0",
    "edited": false
   },
+  "s2_padshapes.py": {
+   "sha256": "598c9de23d4698a3f789858da63b788b5b2a77e7fa9640b0d5ba27aa88ba6704",
+   "edited": false
+  },
   "s2_route.py": {
    "sha256": "bbd2084f862840d31e115b19e5f7ac4a7243465d58be4afe98248421b39f4917",
    "edited": false
@@ -171,12 +219,48 @@
    "sha256": "3348657094f26109110248c13b094ccf6eb9c53ce94b3c4cb8b9950416711163",
    "edited": false
   },
+  "s2b_run.sh": {
+   "sha256": "1670070834510c8cfb238faf62e4afd4c95d23a3064aea8244ebe46543350747",
+   "edited": true
+  },
+  "s2b_swap.py": {
+   "sha256": "92f4a509833692a089320e1717a05c929330943053801f14c88e02b4698d5c79",
+   "edited": true
+  },
+  "s3_dangling.py": {
+   "sha256": "f3870e206e6a9ea5acbad38328f87c17763e7337dc30649b8d32db3f4bcd204b",
+   "edited": false
+  },
+  "s3_ends.py": {
+   "sha256": "c5be49099ea38c8a8590ce944473cb1509fe8164f21c0b25ce2b1cc8eeb439b7",
+   "edited": false
+  },
+  "s3_figures.py": {
+   "sha256": "9e10f8c543286b6b2e4d0b68639e58b0fd8152481e27a89e69be5f9a650760a4",
+   "edited": false
+  },
+  "s3_pictures.sh": {
+   "sha256": "befaf88d8c46558a911b43ad1b3612ae791412c21ec38ce8bdddfdbfecb88442",
+   "edited": false
+  },
   "s3_poses.py": {
    "sha256": "8cc04781fbeb9441bbc2c01a756a76836fa7699712768b82c3cd56ea079fb7eb",
    "edited": false
   },
+  "s3_run.sh": {
+   "sha256": "84dc52c23979c9396a5c2e9f5b7fb948c17b0fe9c04521e72478b545335c211c",
+   "edited": true
+  },
+  "s3_sort.py": {
+   "sha256": "c2ff66d9dd8579e27417700a3cf0450f4b38b6c0cfef0a59e5c96e916f3b0ae5",
+   "edited": false
+  },
   "s3b_route.py": {
    "sha256": "ec55c8c5bdc246c6005a7011252ebb7c7cf87989577e0e59478d530302320668",
+   "edited": false
+  },
+  "s6b_clusters.py": {
+   "sha256": "b87499b0aa8bce05239ce0371ecb3e4a50a46842fc107be2086ebd3973653693",
    "edited": false
   },
   "s8_make.py": {
@@ -536,6 +620,51 @@
    "new": "def _lock_refs():\n    out = set()\n\n    def walk(o):\n        if isinstance(o, dict):\n            for k, v in o.items():\n                if k in ('ref', 'reference', 'refdes') and isinstance(v, str):\n                    out.add(v)\n                walk(v)\n        elif isinstance(o, list):\n            for v in o:\n                walk(v)\n    walk(json.loads((Path(__file__).resolve().parents[4] / 'design/grid/placements.lock.json').read_text()))\n    return out\n\n\nLOCK_REFS = _lock_refs()   # DS-341: no in-pad via on locked hardware\n\n\ndef natural(s):\n",
    "reason": "DS-341: in-pad rung, last in class 6 for a Default signal pin with no other site: one 0.6/0.3 mm via, hole wholly inside the own pad, every clearance test",
    "class": "ruled method change (DS-341)"
+  },
+  {
+   "file": "s2b_run.sh",
+   "line": 17,
+   "occurrences": 1,
+   "old": ".circuit-cache/jr-relief-cap-* ]]",
+   "new": ".circuit-cache/jr-relief-cap/* ]]",
+   "reason": "the study scratch folder",
+   "class": "adaptation (C6)"
+  },
+  {
+   "file": "s3_run.sh",
+   "line": 17,
+   "occurrences": 1,
+   "old": ".circuit-cache/jr-relief-cap-* ]]",
+   "new": ".circuit-cache/jr-relief-cap/* ]]",
+   "reason": "the study scratch folder",
+   "class": "adaptation (C6)"
+  },
+  {
+   "file": "s3_run.sh",
+   "line": 27,
+   "occurrences": 1,
+   "old": "k $D/s0_edges.py \"$PREP/stage1/board-stage1.kicad_pcb\"",
+   "new": "k $D/s0_edges.py \"${S3_START_BOARD:-$PREP/stage1/board-stage1.kicad_pcb}\"",
+   "reason": "the trial start board stands for the stage 1 board (trial.sh has no stage 1 folder)",
+   "class": "adaptation (C6)"
+  },
+  {
+   "file": "s2b_swap.py",
+   "line": 57,
+   "occurrences": 1,
+   "old": "SAFETY_SEC = 14_400\n",
+   "new": "SAFETY_SEC = int(os.environ.get('JRC_SWAP_SAFETY_SEC', '14400'))  # C6: set from the 6 h budget by the runner\n",
+   "reason": "manager decision 2026-12-06 (step C6 on the C4 board, 6 h budget, standard vias): the swap safety stop is set by the C6 runner from the time left in the budget",
+   "class": "ruled method change (C6)"
+  },
+  {
+   "file": "s2b_swap.py",
+   "line": 37,
+   "occurrences": 1,
+   "old": "import math\n",
+   "new": "import math\nimport os\n",
+   "reason": "manager decision 2026-12-06 (step C6 on the C4 board, 6 h budget, standard vias): the swap safety stop is set by the C6 runner from the time left in the budget",
+   "class": "ruled method change (C6)"
   }
  ],
  "diff": {
@@ -543,6 +672,9 @@
   "named_pins.py": "--- named_pins.py\n+++ named_pins.py\n@@ -14,7 +14,7 @@\n \n ROOT = Path(__file__).resolve().parents[4]\n G = ROOT / '.circuit-cache/jr-relief-cap'\n-RUNS = {'base': G / 'base/trial', 'R0': G / 'trial/R0/jr-L2', 'R1': G / 'trial/R1/jr-L2', 'R3': G / 'trial/R3/jr-L2'}\n+RUNS = {'base': G / 'base/trial', 'R0': G / 'trial/R0/jr-L2', 'C': G / 'trial/C/jr-L2'}  # DS-339 A4: run C beside the base and R0\n \n \n def main(results_p, out_p):\n",
   "rb_lib.py": "--- rb_lib.py\n+++ rb_lib.py\n@@ -34,7 +34,10 @@\n FAMILIES = ('envelope', 'offset', 'mix4_vca', 'wavefolder', 'noise')\n FINE_PITCH_MM = 0.65\n EPS = 1e-6\n+TOUCH_MM = 1e-4  # touch() tolerance; courtyard STRtree queries are widened by it (DS-339 defect fix)\n GUARD_SLACK_MM = float(os.environ.get('JRG_GUARD_SLACK_MM', '0'))  # DS-337 guard_slack_mm\n+RULE_P = os.environ.get('JRC_RULE')  # DS-339/DS-340 run C: placement-distance-rule.json; unset keeps the relief guard\n+UNASSIGNED_REACH_MM = float(os.environ.get('JRC_UNASSIGNED_REACH_MM', '5.0'))  # run C seat window beyond the region box\n BOARD_KEY = {'osc-jack-right': ('jr', 'JR'), 'osc-core': ('k', 'K')}\n \n \n@@ -57,7 +60,7 @@\n \n def touch(a, b):\n     \"\"\"Courtyards that touch or overlap: KiCad's courtyard test counts a shared edge as an overlap.\"\"\"\n-    return a.distance(b) <= 1e-4\n+    return a.distance(b) <= TOUCH_MM\n \n \n def other_face(side):\n@@ -108,6 +111,9 @@\n         for inst in self.regions:\n             for side in list(self.regions[inst]):\n                 self.regions[inst][side] = self.regions[inst][side].intersection(self.outline)\n+        # DS-339: unassigned board area per face (outline less every instance region of that face)\n+        self.unassigned = {s: self.outline.difference(unary_union([rg[s] for rg in self.regions.values() if rg.get(s) is not None]))\n+                           for s in ('F.Cu', 'B.Cu')}\n         self.pad_keepouts = defaultdict(list)\n         for k in orc['keepouts']:\n             if k.get('pads') and len(k['poly']) >= 3:\n@@ -198,6 +204,7 @@\n         self.moves = {}\n         self.base_overlap = {}\n         self.base_outside = {}\n+        self._allowed = {}\n         self._index()\n         for r, p in B.parts.items():\n             self.base_outside[r] = self.outside_area(p)\n@@ -206,7 +213,7 @@\n                 g = p['cy'].get(side)\n                 if g is None:\n                     continue\n-                for o in self.cy_tree[side].query(g):\n+                for o in self.cy_tree[side].query(g.buffer(TOUCH_MM)):\n                     rr = self.cy_refs[side][o]\n                     if rr != r and touch(g, B.parts[rr]['cy'][side]):\n                         self.base_overlap[(side, r, rr)] = g.intersection(B.parts[rr]['cy'][side]).area\n@@ -262,14 +269,25 @@\n         tot = 0.0\n         for side, g in p['cy'].items():\n             r = reg.get(side)\n+            if RULE_P:\n+                r = self.allowed(inst, side)\n             tot += g.area if r is None else g.difference(r).area\n         return tot\n+\n+    def allowed(self, inst, side):\n+        \"\"\"DS-339 run C: where a part of instance inst may lie on a face: its own regions and the unassigned area.\"\"\"\n+        k = (inst, side)\n+        if k not in self._allowed:\n+            r = self.B.regions.get(inst, {}).get(side)\n+            u = self.B.unassigned[side]\n+            self._allowed[k] = u if r is None else r.union(u)\n+        return self._allowed[k]\n \n     def legal(self, ref, q, zones=(), ignore=()):\n         \"\"\"(ok, reason) for part ref at geometry q: no courtyard overlap beyond the base, region term not worse than the\n         base, no pad in a pad keep-out of its layer, no pad inside a reserve zone (zones: [(owner, polygon)]).\"\"\"\n         for side, g in q['cy'].items():\n-            for o in self.cy_tree[side].query(g):\n+            for o in self.cy_tree[side].query(g.buffer(TOUCH_MM)):\n                 rr = self.cy_refs[side][o]\n                 if rr == ref or rr in ignore:\n                     continue\n@@ -289,7 +307,7 @@\n             if hg is None:\n                 continue\n             for side in ('F.Cu', 'B.Cu'):\n-                for o in self.cy_tree[side].query(hg):\n+                for o in self.cy_tree[side].query(hg.buffer(TOUCH_MM)):\n                     rr = self.cy_refs[side][o]\n                     if rr != ref and rr not in ignore and self.cur[rr]['cy'][side].intersects(hg):\n                         return False, f'hole inside the courtyard of {rr}'\n@@ -364,6 +382,38 @@\n         return ex\n \n \n+def load_rule():\n+    \"\"\"DS-340 rows of the rule file: C1 by capacitor, C2 by (amplifier, pin, part, pad); C3 carries no limit.\"\"\"\n+    rows = jload(Path(RULE_P))['rows']\n+    r1 = {r['part']: r for r in rows if r['class'] == 'C1'}\n+    r2 = {(*r['anchor'].split('.', 1), r['part'], r['pad']): r for r in rows if r['class'] == 'C2'}\n+    return r1, r2\n+\n+\n+def rule_row_ok(row, dist, same):\n+    if row is None or row['limit_mm'] is None or dist is None:\n+        return True\n+    if dist > row['limit_mm'] + 1e-9:\n+        return False\n+    return row['face'] == 'either' or (same if row['face'] == 'same face' else same == row['base_same_face'])\n+\n+\n+def rule_fails(m1, m2, back, rule):\n+    \"\"\"Rows of measure() output outside their DS-340 limit; back: ref -> on the back face.\"\"\"\n+    r1, r2 = rule\n+    out = []\n+    for x in m1:\n+        row = r1.get(x['cap'])\n+        if not rule_row_ok(row, x['distance_mm'], back.get(x['cap']) == back.get(x['ic'])):\n+            out.append({'guard': row['group'], 'cap': x['cap'], 'ic': x['ic'], 'limit_mm': row['limit_mm'], 'now_mm': x['distance_mm']})\n+    for x in m2:\n+        row = r2.get((x['amp'], x['pin'], x['part'], x['pad']))\n+        if not rule_row_ok(row, x['distance_mm'], back.get(x['part']) == back.get(x['amp'])):\n+            out.append({'guard': row['group'], 'amp': x['amp'], 'pin': x['pin'], 'pad': f\"{x['part']}.{x['pad']}\",\n+                        'limit_mm': row['limit_mm'], 'now_mm': x['distance_mm']})\n+    return out\n+\n+\n def guards(base_ex, view_ex, io, measure, m3fn):\n     \"\"\"The circuit guards of stage 3 item 2 between the base and a view: M1 and M2 rows not farther, node pads over\n     10 mm not more, M3 met flags unchanged. Returns (ok, failures, figures).\"\"\"\n@@ -399,4 +449,7 @@\n             fails.append({'guard': 'M3', 'part': x['ref'], 'base_met': ma[x['ref']], 'now_met': x['met']})\n     fig = {'M1_met': sum(x['met'] for x in m1b), 'M1_pairs': len(m1b), 'M2_met': sum(x['met'] for x in m2b), 'M2_pads': len(m2b),\n            'M2_over_10mm': over_b, 'M3_met_movable': m3b['met_movable'], 'M3_counted_movable': m3b['counted_movable']}\n+    if RULE_P:\n+        # DS-339/DS-340: the rule rows replace the M1/M2 not-farther, over-10 mm and M3 guards (M3 is reported only)\n+        fails = rule_fails(m1b, m2b, {f['ref']: f['back'] for f in fv}, load_rule())\n     return not fails, fails, fig\n",
   "s2_exact.py": "--- s2_exact.py\n+++ s2_exact.py\n@@ -275,6 +275,40 @@\n                     ex.place_track(pts, layer, net, w, rows)\n                     return w, pts, shape\n     return None, None, None\n+\n+\n+def inpad_via_ok(ex, c, net, d, dr, pad):\n+    \"\"\"DS-341 in-pad rung: a via (diameter d, drill dr) whose hole lies wholly inside pad, the pin's own SMD pad (not an\n+    FH12 land, not a through-hole pad, not a locked footprint), with every via_ok test against all other copper, holes,\n+    rule areas and the outline (own pad excepted; the drill dr in place of VIA_DRILL).\"\"\"\n+    g = Point(c).buffer(d / 2)\n+    drill = Point(c).buffer(dr / 2)\n+    if is_fh12(pad['ref']) or pad['d'] or pad.get('locked') or not pad['g'].contains(drill):\n+        return False\n+    for i in ex.pad_tree.query(g.buffer(0.3)):\n+        p = ex.cu_pads[i]\n+        if p is pad:\n+            continue\n+        if not p['d'] and g.intersects(p['g']):\n+            return False\n+        if p['net'] != net and g.distance(p['g']) < cl(net, p['net']) + ex.margin:\n+            return False\n+    for q, qnet, ql, qd in ex.near(g):\n+        if qnet != net and g.distance(q) < cl(net, qnet) + ex.margin:\n+            return False\n+        if qd is not None and drill.distance(qd) < HOLE_CL + ex.margin:\n+            return False\n+    if ex.hole_tree is not None:\n+        for i in ex.hole_tree.query(drill.buffer(HOLE_CL + 0.01)):\n+            if drill.distance(ex.holes[i][0]) < HOLE_CL + ex.margin:\n+                return False\n+        for i in ex.hole_tree.query(g.buffer(HOLE_CL + 0.01)):\n+            h, hnet, npth = ex.holes[i]\n+            if (npth or hnet != net) and g.distance(h) < HOLE_CL + ex.margin:\n+                return False\n+    if any(k.intersects(g) for k in ex.keep_via):\n+        return False\n+    return ex.edge_ok(g)\n \n \n def via_sites(c, r_max, step=0.1):\n",
-  "s2_fanout.py": "--- s2_fanout.py\n+++ s2_fanout.py\n@@ -72,6 +72,8 @@\n ONE_PAD_DIRS = [0, 45, 90, 135, 180, 225, 270, 315]\n RAIL = {'+12V': ('Rails', S.P12_TARGET), '-12V': ('Rails', S.M12_TARGET), 'AGND': ('Ground', 'In1.Cu plane')}\n TP_VIA_IN_PAD = ('TP990013', 'TP990015', 'TP990017')\n+INPAD = __import__('os').environ.get('JRD_INPAD') == '1'  # DS-341: in-pad rung last for a Default signal pin\n+INPAD_VIA = (0.6, 0.3)   # DS-341: one standard via, hole wholly inside the pin's own pad (ASSUMED term)\n REASONS = ('via keep-out, pad or clearance', 'FH12 land row', f'-12V via outside the {S.M12_TARGET}', 'stub at class width',\n            'rail stub over inverting-node copper')\n NECK_MIN, NECK_MAX, JOIN_MAX, EP_INSET = 0.20, 1.5, 1.5, 0.25   # brief Revision 1; NECK_MAX and JOIN_MAX ASSUMED\n@@ -80,6 +82,25 @@\n B_REASONS = ('no neck: the pad reaches past 1.5 mm', \"no neck: the pad sits at its part's centre (no away direction)\", 'neck sides', 'neck end cap', 'neck over inverting-node copper',\n              'via at the neck end', 'second segment', 'via after the second segment')\n C_REASONS = ('no same-net copper within 1.5 mm', 'join track', 'join over inverting-node copper')\n+\n+\n+def _lock_refs():\n+    out = set()\n+\n+    def walk(o):\n+        if isinstance(o, dict):\n+            for k, v in o.items():\n+                if k in ('ref', 'reference', 'refdes') and isinstance(v, str):\n+                    out.add(v)\n+                walk(v)\n+        elif isinstance(o, list):\n+            for v in o:\n+                walk(v)\n+    walk(json.loads((Path(__file__).resolve().parents[4] / 'design/grid/placements.lock.json').read_text()))\n+    return out\n+\n+\n+LOCK_REFS = _lock_refs()   # DS-341: no in-pad via on locked hardware\n \n \n def natural(s):\n@@ -592,6 +613,25 @@\n                                 'target': RAIL[net][1] if rail else 'stub-end via'})\n                     recs.append(row)\n                     continue\n+            if INPAD and not rail and k == 'Default' and ref not in LOCK_REFS:\n+                assert (vd, dr) == INPAD_VIA, (vd, dr)\n+                ip = None\n+                for vc in [p['c']] + X.via_sites(p['c'], 1.0, step=0.05):\n+                    if not p['g'].contains(Point(vc).buffer(dr / 2)):\n+                        continue\n+                    if not Point(vc).buffer(vd / 2).intersects(fh12_rows) and X.inpad_via_ok(ex, vc, net, vd, dr, p):\n+                        ip = vc\n+                        break\n+                if ip is not None:\n+                    place(name, net, layer, [], ip, vd, dr, own)\n+                    row.update({'sited': True, 'rung': 'in-pad', 'how': 'via in the own pad (DS-341)', 'reach_mm': None, 'turn_deg': None,\n+                                'via': list(ip), 'width_mm': None, 'length_mm': 0.0, 'via_mm': [vd, dr],\n+                                'via_offset_from_pad_centre_mm': round(math.dist(ip, p['c']), 4),\n+                                'pad_size_mm': [round(p['g'].bounds[2] - p['g'].bounds[0], 4), round(p['g'].bounds[3] - p['g'].bounds[1], 4)],\n+                                'target': 'via in pad', 'rung_a_rejections': why})\n+                    recs.append(row)\n+                    continue\n+                row['in_pad'] = 'no legal site'\n             row['rung_a_rejections'] = why\n             if rail:\n                 whyb = dict.fromkeys(B_REASONS, 0)\n@@ -679,6 +719,7 @@\n            'sited_by_reach': {str(r): sum(x.get('reach_mm') == r for x in sited if x['rung'] == 'a') for r in REACHES},\n            'sited_cumulative': {str(r): sum(1 for x in sited if x['rung'] == 'a' and x.get('reach_mm') is not None and x['reach_mm'] <= r) for r in REACHES},\n            'via_in_pad': [x['pin'] for x in sited if x.get('how') == 'via in the pad'],\n+           'in_pad_rung': {'on': INPAD, 'via_mm': list(INPAD_VIA), 'pins': [x['pin'] for x in sited if x.get('rung') == 'in-pad']},\n            'one_pad_parts': {'pins': sum(x['one_pad_part'] for x in handled), 'sited': sum(x['one_pad_part'] for x in sited)},\n            'by_target': {t: sum(x.get('target') == t for x in sited) for t in sorted({x.get('target') for x in sited if x.get('target')})},\n            'not_sited_by_reason': {r: sum(x['reason'] == r for x in miss) for r in sorted({x['reason'] for x in miss})},\n"
+  "s2_fanout.py": "--- s2_fanout.py\n+++ s2_fanout.py\n@@ -72,6 +72,8 @@\n ONE_PAD_DIRS = [0, 45, 90, 135, 180, 225, 270, 315]\n RAIL = {'+12V': ('Rails', S.P12_TARGET), '-12V': ('Rails', S.M12_TARGET), 'AGND': ('Ground', 'In1.Cu plane')}\n TP_VIA_IN_PAD = ('TP990013', 'TP990015', 'TP990017')\n+INPAD = __import__('os').environ.get('JRD_INPAD') == '1'  # DS-341: in-pad rung last for a Default signal pin\n+INPAD_VIA = (0.6, 0.3)   # DS-341: one standard via, hole wholly inside the pin's own pad (ASSUMED term)\n REASONS = ('via keep-out, pad or clearance', 'FH12 land row', f'-12V via outside the {S.M12_TARGET}', 'stub at class width',\n            'rail stub over inverting-node copper')\n NECK_MIN, NECK_MAX, JOIN_MAX, EP_INSET = 0.20, 1.5, 1.5, 0.25   # brief Revision 1; NECK_MAX and JOIN_MAX ASSUMED\n@@ -80,6 +82,25 @@\n B_REASONS = ('no neck: the pad reaches past 1.5 mm', \"no neck: the pad sits at its part's centre (no away direction)\", 'neck sides', 'neck end cap', 'neck over inverting-node copper',\n              'via at the neck end', 'second segment', 'via after the second segment')\n C_REASONS = ('no same-net copper within 1.5 mm', 'join track', 'join over inverting-node copper')\n+\n+\n+def _lock_refs():\n+    out = set()\n+\n+    def walk(o):\n+        if isinstance(o, dict):\n+            for k, v in o.items():\n+                if k in ('ref', 'reference', 'refdes') and isinstance(v, str):\n+                    out.add(v)\n+                walk(v)\n+        elif isinstance(o, list):\n+            for v in o:\n+                walk(v)\n+    walk(json.loads((Path(__file__).resolve().parents[4] / 'design/grid/placements.lock.json').read_text()))\n+    return out\n+\n+\n+LOCK_REFS = _lock_refs()   # DS-341: no in-pad via on locked hardware\n \n \n def natural(s):\n@@ -592,6 +613,25 @@\n                                 'target': RAIL[net][1] if rail else 'stub-end via'})\n                     recs.append(row)\n                     continue\n+            if INPAD and not rail and k == 'Default' and ref not in LOCK_REFS:\n+                assert (vd, dr) == INPAD_VIA, (vd, dr)\n+                ip = None\n+                for vc in [p['c']] + X.via_sites(p['c'], 1.0, step=0.05):\n+                    if not p['g'].contains(Point(vc).buffer(dr / 2)):\n+                        continue\n+                    if not Point(vc).buffer(vd / 2).intersects(fh12_rows) and X.inpad_via_ok(ex, vc, net, vd, dr, p):\n+                        ip = vc\n+                        break\n+                if ip is not None:\n+                    place(name, net, layer, [], ip, vd, dr, own)\n+                    row.update({'sited': True, 'rung': 'in-pad', 'how': 'via in the own pad (DS-341)', 'reach_mm': None, 'turn_deg': None,\n+                                'via': list(ip), 'width_mm': None, 'length_mm': 0.0, 'via_mm': [vd, dr],\n+                                'via_offset_from_pad_centre_mm': round(math.dist(ip, p['c']), 4),\n+                                'pad_size_mm': [round(p['g'].bounds[2] - p['g'].bounds[0], 4), round(p['g'].bounds[3] - p['g'].bounds[1], 4)],\n+                                'target': 'via in pad', 'rung_a_rejections': why})\n+                    recs.append(row)\n+                    continue\n+                row['in_pad'] = 'no legal site'\n             row['rung_a_rejections'] = why\n             if rail:\n                 whyb = dict.fromkeys(B_REASONS, 0)\n@@ -679,6 +719,7 @@\n            'sited_by_reach': {str(r): sum(x.get('reach_mm') == r for x in sited if x['rung'] == 'a') for r in REACHES},\n            'sited_cumulative': {str(r): sum(1 for x in sited if x['rung'] == 'a' and x.get('reach_mm') is not None and x['reach_mm'] <= r) for r in REACHES},\n            'via_in_pad': [x['pin'] for x in sited if x.get('how') == 'via in the pad'],\n+           'in_pad_rung': {'on': INPAD, 'via_mm': list(INPAD_VIA), 'pins': [x['pin'] for x in sited if x.get('rung') == 'in-pad']},\n            'one_pad_parts': {'pins': sum(x['one_pad_part'] for x in handled), 'sited': sum(x['one_pad_part'] for x in sited)},\n            'by_target': {t: sum(x.get('target') == t for x in sited) for t in sorted({x.get('target') for x in sited if x.get('target')})},\n            'not_sited_by_reason': {r: sum(x['reason'] == r for x in miss) for r in sorted({x['reason'] for x in miss})},\n",
+  "s2b_run.sh": "--- s2b_run.sh\n+++ s2b_run.sh\n@@ -14,7 +14,7 @@\n set -euo pipefail\n cd \"$(dirname \"$0\")/../../../..\"\n DIR=${1:?route dir}; BASE=${2:?base dir}; ST0=${3:?stage0}; P6OPEN=${4:?pilot 6 open edges}; MAXE=${5:-none}\n-for x in \"$DIR\" \"$BASE\"; do [[ $x == .circuit-cache/jr-relief-cap-* ]] || { echo \"refusing $x\" >&2; exit 2; }; done\n+for x in \"$DIR\" \"$BASE\"; do [[ $x == .circuit-cache/jr-relief-cap/* ]] || { echo \"refusing $x\" >&2; exit 2; }; done\n D=scripts/stack/studies/jr_relief_cap; PY=${PY:-/home/user/venv312/bin/python}\n S=$DIR/stage2; PCB=$DIR/osc-jack-right.kicad_pcb\n export JR4_STACK=8l\n",
+  "s2b_swap.py": "--- s2b_swap.py\n+++ s2b_swap.py\n@@ -35,6 +35,7 @@\n \"\"\"\n import json\n import math\n+import os\n import sys\n import time\n from pathlib import Path\n@@ -54,7 +55,7 @@\n MAX_CANDIDATES = 8   # ASSUMED (brief DS-321)\n REPLAY_EDGES = 50   # brief: the second run covers the first 50 queued edges when the first took over 3,600 s\n MAX_LIFTS = 2\n-SAFETY_SEC = 14_400\n+SAFETY_SEC = int(os.environ.get('JRC_SWAP_SAFETY_SEC', '14400'))  # C6: set from the 6 h budget by the runner\n \n \n def seg_len_mm(c):\n",
+  "s3_run.sh": "--- s3_run.sh\n+++ s3_run.sh\n@@ -14,7 +14,7 @@\n set -euo pipefail\n cd \"$(dirname \"$0\")/../../../..\"\n PREP=${1:?prep}; DIR=${2:?route dir}; BRD=${3:?board}; ON=${4:?out}; POSEB=${5:?pose base board}\n-for x in \"$PREP\" \"$DIR\"; do [[ $x == .circuit-cache/jr-relief-cap-* ]] || { echo \"refusing $x\" >&2; exit 2; }; done\n+for x in \"$PREP\" \"$DIR\"; do [[ $x == .circuit-cache/jr-relief-cap/* ]] || { echo \"refusing $x\" >&2; exit 2; }; done\n D=scripts/stack/studies/jr_relief_cap\n PCB=$DIR/osc-jack-right.kicad_pcb; O=$DIR/$ON\n cp -p \"$DIR/$BRD\" \"$PCB\"\n@@ -24,7 +24,7 @@\n bash $D/s2_drc.sh \"$DIR\" \"$O/final\" | tail -2\n k scripts/pcbgen/ratsnest.py \"$PCB\" \"$O/ratsnest.json\"\n k $D/s0_edges.py \"$PCB\" \"$O/edges.json\" refill\n-k $D/s0_edges.py \"$PREP/stage1/board-stage1.kicad_pcb\" \"$O/edges-stage1.json\" refill\n+k $D/s0_edges.py \"${S3_START_BOARD:-$PREP/stage1/board-stage1.kicad_pcb}\" \"$O/edges-stage1.json\" refill\n k $D/s3_ends.py \"$PCB\" \"$O/ends.json\"\n k $D/s2_islands.py \"$PCB\" \"$O/islands.json\"\n k $D/s3_figures.py \"$PCB\" \"$O/figures.json\"\n"
  }
 }

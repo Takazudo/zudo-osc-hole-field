@@ -6,11 +6,54 @@ This is an unvalidated draft study. Every board here is a scratch relief, not a 
 - Decision: `decisions.md` row DS-339.
 - Start commit: `0b87387d`; run C from `41d80b57` (DS-340, brief Addendum 1).
 - Scratch folder: `.circuit-cache/jr-relief-cap/`.
-- Run D and C1 to C5 from `78f81557` (DS-341, brief Addendum 2).
+- Run D and C1 to C5 from `78f81557` (DS-341, brief Addendum 2); C6 from `c36dad2f`.
+
+## Gate B failed: C6 on the C4 board ends at 293 refilled open edges against 282 (gate 140)
+
+C6 ran under a manager decision dated 2026-12-06. That decision treats gate A as an ASSUMED threshold and runs C6 as a measurement while the owner card is open. C6 ran on the C4 board (run D with the in-pad rung, `b100543f…`). It used classes 7 to 9 and the swap pass, standard vias only, within a 6 h budget. The 0.45/0.20 mm via was not routed; it waits for the owner's answer. Gate B (at most 140) is also ASSUMED.
+
+The runner is `c6_run.sh`, with records in `c6/`. It ran in a fresh copy of the C4 trial folder, after checking that folder's hash list and its board hash.
+
+| Step | Result |
+| --- | --- |
+| Class 7, link | 139 of 183 completed (budget 34, no channel 10); 555 s process |
+| Class 8, dist | 19 connections failed (17 AGND, +5V, one signal); 2,134 s process |
+| Class 9, rest | 1,218 of 1,786 completed (no channel 568; 9 of 45 retries completed); 4,395 s process |
+| DRC after each class | 0 errors, parity 0, FH12 clearance 0; earlier copper unchanged |
+| Refilled open edges after class 9 | 305 (no via site 135, no channel 170) |
+| Swap pass | 12 swaps kept in pass 1 (10 no channel, 2 no via site), all closing one edge; safety stop in pass 2 at queue position 13 |
+| Swap checks | classes 1 to 6 and 8 unchanged (8,529 items); class 7 and 9 copper not lifted unchanged (22,876); queue equal to the after-class-9 list |
+| Final refill DRC | 0 errors, parity 0; footprints: 0 moved, missing or added against the start board |
+| Final refilled open edges | 293 (no via site 132, no channel 161); worst regions M4B 41, E6 29, M4A 26 |
+| Gate B (at most 140, ASSUMED) | FAILED: 293 |
+| Wall time | 20,384 s of the 21,600 s budget |
+
+The swap pass's safety stop was 12,114 s of process time: the time left in the budget less a 1,800 s reserve for the final stage 3 (ASSUMED split).
+
+### Fewer unsited pins did not lower the open edges: the no-channel count rose
+
+| Measure | Pilot 6 / 6b (base placement) | C6 (run D, in-pad rung) |
+| --- | --- | --- |
+| Unsited signal pins after class 6 | 229 | 161 |
+| Refilled open edges after class 9 | 293 (no via site 177, no channel 116) | 305 (no via site 135, no channel 170) |
+| Final refilled open edges after the swap pass | 282 (175, 107) | 293 (132, 161) |
+
+The in-pad rung and the placement change cut 42 edges with no via site. Edges with no channel rose by 54, to 161. More pins now reach a site, but their nets find no route.
+
+### Method additions for C6 (`apply_changes.py`, 41 edits; "other" empty)
+
+- **Imported scripts:**
+  - `s2_padshapes.py` from `jr_pilot6` at `3d613e7a`.
+  - The swap and stage 3 tools of `jr_pilot6b` at `d23e1bc1`: `s2b_run.sh`, `s2b_swap.py`, `s6b_clusters.py`, `s0_edges.py`, `s3_run.sh`, `s3_sort.py`, `s3_ends.py`, `s3_figures.py`, `s3_dangling.py` and `s3_pictures.sh`.
+  - Copy rule: `jr-pilot6b` to `jr-relief-cap`.
+- **Class "adaptation (C6)":** 3 edits. Two change the scratch-folder guards. One lets `S3_START_BOARD` stand in for the stage 1 board, because `trial.sh` has no stage 1 folder.
+- **Class "ruled method change (C6)":** 2 edits. These set the swap safety stop from `JRC_SWAP_SAFETY_SEC`.
+- **Swap queue sorts:** taken from this board's own after-class-9 list (`c6/open-edges-after-9.json`), not from pilot 6's.
+- **First launch:** this attempt was killed after 3 s, when the session-bound background job was stopped; it had read only the pad shapes. The runner recreates its folder, so no partial output was reused. That log is kept as `logs/C6-aborted-launch.log`.
 
 ## Gate A failed again: the better board (run D with the in-pad rung) leaves 161 unsited signal pins (gate 150), so Addendum 2 ends at C5
 
-C1 to C4 passed every stop rule. Gate A did not. C6 was not run.
+C1 to C4 passed every stop rule. Gate A did not.
 
 | Step | Result |
 | --- | --- |
@@ -19,7 +62,7 @@ C1 to C4 passed every stop rule. Gate A did not. C6 was not run.
 | C3 run D, windowless search | 180 parts moved, 2 face changes; 0 fixed parts moved; 0 entries into other-only region area; 0 new DRC errors; every capped row within its limit; 127 parts without a seat; 257 s |
 | C4 run D, classes 1 to 6 with the in-pad rung | 161 unsited signal pins; 49 in-pad vias; 0 DRC errors and parity 0 after every class |
 | C5 gate A (at most 150, better of C2 and C4) | FAILED: 161 (C4) |
-| C6 | NOT RUN: Addendum 2 ends at gate A |
+| C6 | Run later under the manager decision of 2026-12-06; see the gate B section above |
 
 ### The in-pad rung removes 46 unsited pins, and placement without the window removes 22 more
 
@@ -256,7 +299,7 @@ The pinned KiCad oracle could not start at R0 step 2 because the Docker daemon w
 | R0 trial in this study (named pins) | not rerun; the DS-338 record is quoted |
 | Loop area, stability, crosstalk, Freerouting, layer changes, hand copper | outside the brief |
 | Any order, quote or fabrication file | never |
-| C6 classes 7 to 9, the swap pass and gate B (Addendum 2) | gate A failed at C5 (161 > 150) |
+| Swap pass 2 beyond queue position 13 | the safety stop set from the 6 h budget |
 | Routing with the 0.45/0.20 mm via | Addendum 2 counts it in C1 only |
 | Via-in-pad cost or quote, fabricator contact, assembly effects (solder wicking, filling or capping) | NOT RUN by design (DS-341) |
 | JL, K, generator changes, tracked boards | outside Addendum 2 |

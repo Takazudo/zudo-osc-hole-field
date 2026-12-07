@@ -1,0 +1,218 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "rule": "c6_run.sh records: classes 7 to 9 records (summary) and the swap pass record (summary) of .circuit-cache/jr-relief-cap/trial/D6",
+ "classes": {
+  "link": {
+   "connections": 183,
+   "completed": 139,
+   "open_by_cause": {
+    "budget": 34,
+    "no channel": 10
+   },
+   "retry": null,
+   "process_sec": 555.198,
+   "safety_stop_index": null,
+   "segments": 5758,
+   "vias": 242
+  },
+  "dist": {
+   "process_sec": 2133.527,
+   "segments": 2100,
+   "vias": 63,
+   "failed": [
+    "AGND-70",
+    "AGND-87",
+    "AGND-88",
+    "AGND-136",
+    "AGND-146",
+    "AGND-208",
+    "AGND-236",
+    "AGND-299",
+    "AGND-339",
+    "AGND-345",
+    "AGND-404",
+    "AGND-417",
+    "AGND-497",
+    "AGND-562",
+    "AGND-717",
+    "AGND-762",
+    "AGND-763",
+    "+5V",
+    "X2D597327EED2D1A7509E"
+   ]
+  },
+  "rest": {
+   "connections": 1786,
+   "completed": 1218,
+   "open_by_cause": {
+    "no channel": 568
+   },
+   "retry": {
+    "tried": 45,
+    "completed": 9
+   },
+   "process_sec": 4394.837,
+   "safety_stop_index": null,
+   "segments": 16877,
+   "vias": 616
+  }
+ },
+ "swap": {
+  "safety_stop_sec": 12114,
+  "process_sec": 12116.936,
+  "passes": {
+   "1": {
+    "swaps_kept": 12
+   },
+   "2": {
+    "swaps_kept": 0
+   }
+  },
+  "safety_stop_trial": 2498,
+  "safety_stop_queue_position": [
+   2,
+   13
+  ],
+  "outcomes_by_pass": {
+   "1: edge never completed": 216,
+   "1: lifted connection could not be rerouted": 77,
+   "1: swap kept": 12,
+   "2: edge never completed": 9,
+   "2: lifted connection could not be rerouted": 4,
+   "2: not reached": 279,
+   "2: safety stop": 1
+  },
+  "queue_check": {
+   "clusters_board_sha256": "705776785506275a4e04be6979c3f0fa3af075cf6992c1030e00ef1b64b9c89a",
+   "refilled_open_edges": 305,
+   "pilot6_open_edges": 305,
+   "equal": true,
+   "queued_edges_with_both_clusters_on_the_plane": 0,
+   "plane_join_test": "an edge of AGND, -12V or +12V whose two clusters both hold a via or plated hole (each plane is one area)",
+   "cluster_items_not_in_the_dump": 0
+  },
+  "kept_by_sort": {
+   "no channel": 10,
+   "no via site": 2
+  },
+  "swaps": [
+   {
+    "edge": {
+     "index": 5,
+     "net": "XBB3240BF5737C395A5A8",
+     "sort": "no channel",
+     "length_mm": 6.6732
+    },
+    "lifted_net": "XCC96E2237DD9C3D024A0"
+   },
+   {
+    "edge": {
+     "index": 16,
+     "net": "X10FE5A0AC43C9D437B83",
+     "sort": "no channel",
+     "length_mm": 10.5232
+    },
+    "lifted_net": "X6A41CB366F009D32C578"
+   },
+   {
+    "edge": {
+     "index": 22,
+     "net": "X70415F850B3BCE44F653",
+     "sort": "no channel",
+     "length_mm": 11.9012
+    },
+    "lifted_net": "X9B24D85652D0E6A4A818"
+   },
+   {
+    "edge": {
+     "index": 24,
+     "net": "XBBD59402DD97868CDFB7",
+     "sort": "no channel",
+     "length_mm": 13.0779
+    },
+    "lifted_net": "X9A11CAC236698B8432E0"
+   },
+   {
+    "edge": {
+     "index": 31,
+     "net": "XAE4C6BE08048E73F2F30",
+     "sort": "no channel",
+     "length_mm": 14.5255
+    },
+    "lifted_net": "X1B0FB2F94AED81E3B1A4"
+   },
+   {
+    "edge": {
+     "index": 44,
+     "net": "X4BF78DA3D5FDD7481F11",
+     "sort": "no channel",
+     "length_mm": 17.6976
+    },
+    "lifted_net": "X7F36BD27DD544C4481DB"
+   },
+   {
+    "edge": {
+     "index": 46,
+     "net": "X18CA79980F0772E24B14",
+     "sort": "no channel",
+     "length_mm": 18.1939
+    },
+    "lifted_net": "X058BE71DAF00A5A01CA2"
+   },
+   {
+    "edge": {
+     "index": 55,
+     "net": "XF2235768EEA3C2184564",
+     "sort": "no channel",
+     "length_mm": 19.9606
+    },
+    "lifted_net": "XAF49C00B62D27EE84678"
+   },
+   {
+    "edge": {
+     "index": 57,
+     "net": "X6B94F03147BF61AD9BBA",
+     "sort": "no channel",
+     "length_mm": 21.1366
+    },
+    "lifted_net": "X228239A7CA2CB53FE2FD"
+   },
+   {
+    "edge": {
+     "index": 78,
+     "net": "X32E6DB100FA02FFB3E61",
+     "sort": "no channel",
+     "length_mm": 27.0449
+    },
+    "lifted_net": "XBA90FAD9780242414663"
+   },
+   {
+    "edge": {
+     "index": 199,
+     "net": "XCD8991ED02385833E992",
+     "sort": "no via site",
+     "length_mm": 5.8773
+    },
+    "lifted_net": "X8A939B676B6F87E5F9A3"
+   },
+   {
+    "edge": {
+     "index": 243,
+     "net": "X6B33772BC30314E16C07",
+     "sort": "no via site",
+     "length_mm": 12.503
+    },
+    "lifted_net": "XCF01D69A128CCFC4DF2B"
+   }
+  ],
+  "rec_sha256": "69e6e18f0cbbdeb5439fa230216fd5c0194521792afd67e6121d6e425ad33409"
+ },
+ "keep": {
+  "keep-s.json": true,
+  "keep-s-79.json": true
+ },
+ "boards": {
+  "after_9": "705776785506275a4e04be6979c3f0fa3af075cf6992c1030e00ef1b64b9c89a",
+  "after_swap": "fcf519a260db884285456405ad0be2b6e4c2afd72358a03987c1327e858dcd09"
+ }
+}
