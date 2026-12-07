@@ -1,0 +1,1335 @@
+{
+ "status": "UNVALIDATED DRAFT; scratch census, not a proposal",
+ "rule": "Usage: kc_census.py K_EXTRACT.json K_RULEAREAS.json S3_EXTRACT.json OUT.json   (repository root)\nInputs: the run 2h K candidate (c12c1616..., the board the K link slot preparation used; kc_extract.py), the footprint\nkeep-outs of the tracked K board (kc_extract.py on boards/osc-core/osc-core.kicad_pcb; the candidate carries no rule\nareas), the 357 S3 parts at their JR base seats (kc_extract.py), the S3 plan (.circuit-cache/jr-ways-out/s3m/plan.json),\nthe C4 trial's class 6 pin record and stage 0 record, k_link_slots/b0-slots.json (the 62 slots as K has them now, panel\nframe) and the K link slot preparation's b3-slots.json (lengthened: straight part = cable width + 1.0 mm, round ends\nr 0.75 mm, the JL-K-JL-L05 notch), both shifted by (100, 50) to the KiCad frame.\n1 Free placement area per face: the K outline less every courtyard on that face, every through-hole pad (both faces),\n  every footprint keep-out of that face, the 62 K-side link connectors (B.Cu boxes from b0-slots.json; the candidate does\n  not carry them), and the slots; for the slots as now and as lengthened. The locked hardware's\n  courtyard area is given apart (it is part of the courtyards).\n2 Need: the 357 parts' courtyard area per block and face; pins per kind; via sites: the C4 trial's class 6 fan-out\n  pins of these parts (sited and not) and the M1 pairs of these parts (one plane via each).\n4 The JR-K-JR-L08 slot: J702001 is a copy of J701301 (rotation 90), so its cable leaves towards -x as L01's does; the\n  slot centre is J702001's centre less d in x, same y, and the K connector (6.1 x 25.6 mm box, B.Cu) 9.45 mm beyond the\n  slot, as on all seven links. d runs from 9.75 mm (the smallest on the seven links) in 0.25 mm steps to 45 mm (the C26618 cable is 50 mm); the\n  candidate is the smallest d whose lengthened slot and K connector box meet no courtyard, pad, keep-out, slot or the\n  outline (2.0 mm web, ASSUMED as B3); conflicts are listed for d = 9.75 and for the candidate.",
+ "k_board": ".circuit-cache/k-capacity/k/osc-core.kicad_pcb",
+ "k_outline_mm2": 75077.0,
+ "k_footprints": 3677,
+ "free_area": {
+  "slots_now": {
+   "F.Cu": {
+    "free_mm2": 42834.9,
+    "courtyards_mm2": 31105.4,
+    "locked_hardware_courtyards_mm2": 441.7,
+    "keepouts_mm2": 71.7,
+    "slots_mm2": 1048.5,
+    "k_link_connectors_mm2": 0.0,
+    "through_hole_pads_mm2": 16.485,
+    "largest_free_piece_mm2": 42834.9,
+    "pieces_over_25_mm2": 1
+   },
+   "B.Cu": {
+    "free_mm2": 42091.3,
+    "courtyards_mm2": 21484.9,
+    "locked_hardware_courtyards_mm2": 255.0,
+    "keepouts_mm2": 5432.3,
+    "slots_mm2": 1048.5,
+    "k_link_connectors_mm2": 5814.5,
+    "through_hole_pads_mm2": 16.485,
+    "largest_free_piece_mm2": 42091.3,
+    "pieces_over_25_mm2": 1
+   }
+  },
+  "slots_lengthened": {
+   "F.Cu": {
+    "free_mm2": 42728.1,
+    "courtyards_mm2": 31105.4,
+    "locked_hardware_courtyards_mm2": 441.7,
+    "keepouts_mm2": 71.7,
+    "slots_mm2": 1166.1,
+    "k_link_connectors_mm2": 0.0,
+    "through_hole_pads_mm2": 16.485,
+    "largest_free_piece_mm2": 42728.1,
+    "pieces_over_25_mm2": 1
+   },
+   "B.Cu": {
+    "free_mm2": 41989.6,
+    "courtyards_mm2": 21484.9,
+    "locked_hardware_courtyards_mm2": 255.0,
+    "keepouts_mm2": 5432.3,
+    "slots_mm2": 1166.1,
+    "k_link_connectors_mm2": 5814.5,
+    "through_hole_pads_mm2": 16.485,
+    "largest_free_piece_mm2": 41989.6,
+    "pieces_over_25_mm2": 1
+   }
+  }
+ },
+ "need": {
+  "per_block": {
+   "E3": {
+    "parts": 35,
+    "courtyard_mm2": {
+     "F.Cu": 162.8,
+     "B.Cu": 233.2
+    },
+    "pins": {
+     "smd ground": 47,
+     "smd no net": 15,
+     "smd rail": 25,
+     "smd signal": 55
+    },
+    "via_sites_C4": {
+     "M1 plane via": 8,
+     "rail or ground not sited": 7,
+     "rail or ground sited": 53,
+     "signal not sited": 8,
+     "signal sited": 44
+    }
+   },
+   "E5": {
+    "parts": 56,
+    "courtyard_mm2": {
+     "F.Cu": 185.9,
+     "B.Cu": 568.1
+    },
+    "pins": {
+     "smd ground": 56,
+     "smd no net": 15,
+     "smd rail": 33,
+     "smd signal": 104
+    },
+    "via_sites_C4": {
+     "M1 plane via": 12,
+     "rail or ground not sited": 7,
+     "rail or ground sited": 59,
+     "signal not sited": 12,
+     "signal sited": 63
+    }
+   },
+   "E6": {
+    "parts": 56,
+    "courtyard_mm2": {
+     "F.Cu": 211.0,
+     "B.Cu": 542.9
+    },
+    "pins": {
+     "smd ground": 56,
+     "smd no net": 15,
+     "smd rail": 33,
+     "smd signal": 104
+    },
+    "via_sites_C4": {
+     "M1 plane via": 12,
+     "rail or ground not sited": 5,
+     "rail or ground sited": 62,
+     "signal not sited": 11,
+     "signal sited": 63
+    }
+   },
+   "M4A": {
+    "parts": 70,
+    "courtyard_mm2": {
+     "F.Cu": 341.4,
+     "B.Cu": 522.7
+    },
+    "pins": {
+     "smd ground": 93,
+     "smd no net": 27,
+     "smd rail": 58,
+     "smd signal": 110
+    },
+    "via_sites_C4": {
+     "M1 plane via": 20,
+     "rail or ground not sited": 21,
+     "rail or ground sited": 96,
+     "signal not sited": 17,
+     "signal sited": 73
+    }
+   },
+   "M4B": {
+    "parts": 93,
+    "courtyard_mm2": {
+     "F.Cu": 403.5,
+     "B.Cu": 765.1
+    },
+    "pins": {
+     "smd ground": 99,
+     "smd no net": 27,
+     "smd rail": 62,
+     "smd signal": 158
+    },
+    "via_sites_C4": {
+     "M1 plane via": 22,
+     "rail or ground not sited": 15,
+     "rail or ground sited": 107,
+     "signal not sited": 23,
+     "signal sited": 104
+    }
+   },
+   "W1": {
+    "parts": 47,
+    "courtyard_mm2": {
+     "F.Cu": 200.0,
+     "B.Cu": 383.7
+    },
+    "pins": {
+     "smd ground": 53,
+     "smd no net": 15,
+     "smd rail": 29,
+     "smd signal": 81
+    },
+    "via_sites_C4": {
+     "M1 plane via": 10,
+     "rail or ground not sited": 8,
+     "rail or ground sited": 58,
+     "signal not sited": 7,
+     "signal sited": 59
+    }
+   }
+  },
+  "total": {
+   "parts": 357,
+   "courtyard_mm2": {
+    "F.Cu": 1504.6,
+    "B.Cu": 3015.7
+   },
+   "via_sites_C4": {
+    "M1 plane via": 84,
+    "rail or ground not sited": 63,
+    "rail or ground sited": 435,
+    "signal not sited": 78,
+    "signal sited": 406
+   }
+  }
+ },
+ "need_against_free": {
+  "slots_now": {
+   "F.Cu": 0.035,
+   "B.Cu": 0.072
+  },
+  "slots_lengthened": {
+   "F.Cu": 0.035,
+   "B.Cu": 0.072
+  }
+ },
+ "l08_slot": {
+  "at_d_9_75": {
+   "d_mm": 9.75,
+   "web_to_nearest_slot_mm": 18.15,
+   "slot_centre": [
+    398.25,
+    87.25
+   ],
+   "slot_core": [
+    [
+     398.25,
+     76.5
+    ],
+    [
+     398.25,
+     98.0
+    ]
+   ],
+   "k_connector_box": [
+    385.75,
+    74.45,
+    391.85,
+    100.05
+   ],
+   "conflicts": [
+    "K connector box meets B courtyard R8319",
+    "K connector box meets B courtyard R8346",
+    "K connector box meets B courtyard R8347",
+    "K connector box meets B courtyard R8349",
+    "K connector box meets B courtyard R8360",
+    "K connector box meets B courtyard R8375",
+    "K connector box meets B courtyard RV4308",
+    "K connector box meets B courtyard U8311",
+    "slot meets B courtyard C8327",
+    "slot meets B courtyard R8376",
+    "slot meets B courtyard R8377",
+    "slot meets B courtyard R8378",
+    "slot meets F courtyard C4310",
+    "slot meets F courtyard C4359",
+    "slot meets F courtyard D4305",
+    "slot meets F courtyard R4334",
+    "slot meets F courtyard R4335",
+    "slot meets F courtyard R4361",
+    "slot within 0.2 mm of pad C4310.1",
+    "slot within 0.2 mm of pad C4310.2",
+    "slot within 0.2 mm of pad C4359.2",
+    "slot within 0.2 mm of pad C8327.1",
+    "slot within 0.2 mm of pad C8327.2",
+    "slot within 0.2 mm of pad D4305.1",
+    "slot within 0.2 mm of pad R4334.1",
+    "slot within 0.2 mm of pad R4335.1",
+    "slot within 0.2 mm of pad R4361.1",
+    "slot within 0.2 mm of pad R8376.1",
+    "slot within 0.2 mm of pad R8376.2",
+    "slot within 0.2 mm of pad R8377.1",
+    "slot within 0.2 mm of pad R8377.2",
+    "slot within 0.2 mm of pad R8378.1"
+   ]
+  },
+  "clear_candidate": null,
+  "fewest_conflicts": {
+   "d_mm": 27.5,
+   "web_to_nearest_slot_mm": 0.4,
+   "slot_centre": [
+    380.5,
+    87.25
+   ],
+   "slot_core": [
+    [
+     380.5,
+     76.5
+    ],
+    [
+     380.5,
+     98.0
+    ]
+   ],
+   "k_connector_box": [
+    368.0,
+    74.45,
+    374.1,
+    100.05
+   ],
+   "conflicts": [
+    "K connector box meets the K connector of JR-K-JR-L01",
+    "web under 2.0 mm to slot JR-K-JR-L01"
+   ]
+  },
+  "fewest_conflicts_clear_of_other_links": {
+   "d_mm": 43.0,
+   "web_to_nearest_slot_mm": 12.1,
+   "slot_centre": [
+    365.0,
+    87.25
+   ],
+   "slot_core": [
+    [
+     365.0,
+     76.5
+    ],
+    [
+     365.0,
+     98.0
+    ]
+   ],
+   "k_connector_box": [
+    352.5,
+    74.45,
+    358.6,
+    100.05
+   ],
+   "conflicts": [
+    "K connector box meets B courtyard C4137",
+    "K connector box meets B courtyard U4121",
+    "K connector box meets B courtyard U4129",
+    "slot meets B courtyard RV4302",
+    "slot meets F courtyard R4338",
+    "slot meets F courtyard R4383",
+    "slot meets F courtyard U4340",
+    "slot within 0.2 mm of pad R4338.1",
+    "slot within 0.2 mm of pad R4338.2",
+    "slot within 0.2 mm of pad R4383.1",
+    "slot within 0.2 mm of pad R4383.2",
+    "slot within 0.2 mm of pad RV4302.1",
+    "slot within 0.2 mm of pad U4340.1",
+    "slot within 0.2 mm of pad U4340.2",
+    "slot within 0.2 mm of pad U4340.3",
+    "slot within 0.2 mm of pad U4340.4",
+    "slot within 0.2 mm of pad U4340.5",
+    "slot within 0.2 mm of pad U4340.6"
+   ]
+  },
+  "scan": [
+   {
+    "d_mm": 9.75,
+    "conflicts": 32,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 32,
+    "outline": 0
+   },
+   {
+    "d_mm": 10.0,
+    "conflicts": 30,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 30,
+    "outline": 0
+   },
+   {
+    "d_mm": 10.25,
+    "conflicts": 30,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 30,
+    "outline": 0
+   },
+   {
+    "d_mm": 10.5,
+    "conflicts": 35,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 35,
+    "outline": 0
+   },
+   {
+    "d_mm": 10.75,
+    "conflicts": 37,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 37,
+    "outline": 0
+   },
+   {
+    "d_mm": 11.0,
+    "conflicts": 30,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 30,
+    "outline": 0
+   },
+   {
+    "d_mm": 11.25,
+    "conflicts": 27,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 27,
+    "outline": 0
+   },
+   {
+    "d_mm": 11.5,
+    "conflicts": 25,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 25,
+    "outline": 0
+   },
+   {
+    "d_mm": 11.75,
+    "conflicts": 23,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 23,
+    "outline": 0
+   },
+   {
+    "d_mm": 12.0,
+    "conflicts": 25,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 25,
+    "outline": 0
+   },
+   {
+    "d_mm": 12.25,
+    "conflicts": 26,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 26,
+    "outline": 0
+   },
+   {
+    "d_mm": 12.5,
+    "conflicts": 33,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 33,
+    "outline": 0
+   },
+   {
+    "d_mm": 12.75,
+    "conflicts": 32,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 32,
+    "outline": 0
+   },
+   {
+    "d_mm": 13.0,
+    "conflicts": 32,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 32,
+    "outline": 0
+   },
+   {
+    "d_mm": 13.25,
+    "conflicts": 27,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 27,
+    "outline": 0
+   },
+   {
+    "d_mm": 13.5,
+    "conflicts": 22,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 22,
+    "outline": 0
+   },
+   {
+    "d_mm": 13.75,
+    "conflicts": 30,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 30,
+    "outline": 0
+   },
+   {
+    "d_mm": 14.0,
+    "conflicts": 31,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 31,
+    "outline": 0
+   },
+   {
+    "d_mm": 14.25,
+    "conflicts": 31,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 31,
+    "outline": 0
+   },
+   {
+    "d_mm": 14.5,
+    "conflicts": 34,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 34,
+    "outline": 0
+   },
+   {
+    "d_mm": 14.75,
+    "conflicts": 35,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 35,
+    "outline": 0
+   },
+   {
+    "d_mm": 15.0,
+    "conflicts": 35,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 35,
+    "outline": 0
+   },
+   {
+    "d_mm": 15.25,
+    "conflicts": 36,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 36,
+    "outline": 0
+   },
+   {
+    "d_mm": 15.5,
+    "conflicts": 35,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 35,
+    "outline": 0
+   },
+   {
+    "d_mm": 15.75,
+    "conflicts": 34,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 34,
+    "outline": 0
+   },
+   {
+    "d_mm": 16.0,
+    "conflicts": 32,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 32,
+    "outline": 0
+   },
+   {
+    "d_mm": 16.25,
+    "conflicts": 31,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 30,
+    "outline": 0
+   },
+   {
+    "d_mm": 16.5,
+    "conflicts": 27,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 26,
+    "outline": 0
+   },
+   {
+    "d_mm": 16.75,
+    "conflicts": 28,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 27,
+    "outline": 0
+   },
+   {
+    "d_mm": 17.0,
+    "conflicts": 28,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 27,
+    "outline": 0
+   },
+   {
+    "d_mm": 17.25,
+    "conflicts": 28,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 27,
+    "outline": 0
+   },
+   {
+    "d_mm": 17.5,
+    "conflicts": 28,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 27,
+    "outline": 0
+   },
+   {
+    "d_mm": 17.75,
+    "conflicts": 29,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 28,
+    "outline": 0
+   },
+   {
+    "d_mm": 18.0,
+    "conflicts": 27,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 26,
+    "outline": 0
+   },
+   {
+    "d_mm": 18.25,
+    "conflicts": 24,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 23,
+    "outline": 0
+   },
+   {
+    "d_mm": 18.5,
+    "conflicts": 19,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 18,
+    "outline": 0
+   },
+   {
+    "d_mm": 18.75,
+    "conflicts": 25,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 24,
+    "outline": 0
+   },
+   {
+    "d_mm": 19.0,
+    "conflicts": 25,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 24,
+    "outline": 0
+   },
+   {
+    "d_mm": 19.25,
+    "conflicts": 27,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 26,
+    "outline": 0
+   },
+   {
+    "d_mm": 19.5,
+    "conflicts": 27,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 26,
+    "outline": 0
+   },
+   {
+    "d_mm": 19.75,
+    "conflicts": 28,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 27,
+    "outline": 0
+   },
+   {
+    "d_mm": 20.0,
+    "conflicts": 27,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 26,
+    "outline": 0
+   },
+   {
+    "d_mm": 20.25,
+    "conflicts": 32,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 31,
+    "outline": 0
+   },
+   {
+    "d_mm": 20.5,
+    "conflicts": 33,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 32,
+    "outline": 0
+   },
+   {
+    "d_mm": 20.75,
+    "conflicts": 35,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 34,
+    "outline": 0
+   },
+   {
+    "d_mm": 21.0,
+    "conflicts": 35,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 34,
+    "outline": 0
+   },
+   {
+    "d_mm": 21.25,
+    "conflicts": 29,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 28,
+    "outline": 0
+   },
+   {
+    "d_mm": 21.5,
+    "conflicts": 30,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 29,
+    "outline": 0
+   },
+   {
+    "d_mm": 21.75,
+    "conflicts": 30,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 29,
+    "outline": 0
+   },
+   {
+    "d_mm": 22.0,
+    "conflicts": 28,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 27,
+    "outline": 0
+   },
+   {
+    "d_mm": 22.25,
+    "conflicts": 31,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 30,
+    "outline": 0
+   },
+   {
+    "d_mm": 22.5,
+    "conflicts": 27,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 26,
+    "outline": 0
+   },
+   {
+    "d_mm": 22.75,
+    "conflicts": 28,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 27,
+    "outline": 0
+   },
+   {
+    "d_mm": 23.0,
+    "conflicts": 24,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 23,
+    "outline": 0
+   },
+   {
+    "d_mm": 23.25,
+    "conflicts": 22,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 21,
+    "outline": 0
+   },
+   {
+    "d_mm": 23.5,
+    "conflicts": 18,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 16,
+    "outline": 0
+   },
+   {
+    "d_mm": 23.75,
+    "conflicts": 18,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 16,
+    "outline": 0
+   },
+   {
+    "d_mm": 24.0,
+    "conflicts": 16,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 15,
+    "outline": 0
+   },
+   {
+    "d_mm": 24.25,
+    "conflicts": 18,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 17,
+    "outline": 0
+   },
+   {
+    "d_mm": 24.5,
+    "conflicts": 22,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 21,
+    "outline": 0
+   },
+   {
+    "d_mm": 24.75,
+    "conflicts": 20,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 19,
+    "outline": 0
+   },
+   {
+    "d_mm": 25.0,
+    "conflicts": 18,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 17,
+    "outline": 0
+   },
+   {
+    "d_mm": 25.25,
+    "conflicts": 13,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 12,
+    "outline": 0
+   },
+   {
+    "d_mm": 25.5,
+    "conflicts": 10,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 9,
+    "outline": 0
+   },
+   {
+    "d_mm": 25.75,
+    "conflicts": 9,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 8,
+    "outline": 0
+   },
+   {
+    "d_mm": 26.0,
+    "conflicts": 9,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 7,
+    "outline": 0
+   },
+   {
+    "d_mm": 26.25,
+    "conflicts": 8,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 6,
+    "outline": 0
+   },
+   {
+    "d_mm": 26.5,
+    "conflicts": 8,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 6,
+    "outline": 0
+   },
+   {
+    "d_mm": 26.75,
+    "conflicts": 8,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 6,
+    "outline": 0
+   },
+   {
+    "d_mm": 27.0,
+    "conflicts": 8,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 6,
+    "outline": 0
+   },
+   {
+    "d_mm": 27.25,
+    "conflicts": 4,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 2,
+    "outline": 0
+   },
+   {
+    "d_mm": 27.5,
+    "conflicts": 2,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 0,
+    "outline": 0
+   },
+   {
+    "d_mm": 27.75,
+    "conflicts": 2,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 0,
+    "outline": 0
+   },
+   {
+    "d_mm": 28.0,
+    "conflicts": 2,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 0,
+    "outline": 0
+   },
+   {
+    "d_mm": 28.25,
+    "conflicts": 2,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 0,
+    "outline": 0
+   },
+   {
+    "d_mm": 28.5,
+    "conflicts": 2,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 0,
+    "outline": 0
+   },
+   {
+    "d_mm": 28.75,
+    "conflicts": 2,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 0,
+    "outline": 0
+   },
+   {
+    "d_mm": 29.0,
+    "conflicts": 2,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 0,
+    "outline": 0
+   },
+   {
+    "d_mm": 29.25,
+    "conflicts": 2,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 0,
+    "outline": 0
+   },
+   {
+    "d_mm": 29.5,
+    "conflicts": 2,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 0,
+    "outline": 0
+   },
+   {
+    "d_mm": 29.75,
+    "conflicts": 10,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 8,
+    "outline": 0
+   },
+   {
+    "d_mm": 30.0,
+    "conflicts": 10,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 8,
+    "outline": 0
+   },
+   {
+    "d_mm": 30.25,
+    "conflicts": 10,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 8,
+    "outline": 0
+   },
+   {
+    "d_mm": 30.5,
+    "conflicts": 10,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 8,
+    "outline": 0
+   },
+   {
+    "d_mm": 30.75,
+    "conflicts": 12,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 10,
+    "outline": 0
+   },
+   {
+    "d_mm": 31.0,
+    "conflicts": 12,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 10,
+    "outline": 0
+   },
+   {
+    "d_mm": 31.25,
+    "conflicts": 15,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 13,
+    "outline": 0
+   },
+   {
+    "d_mm": 31.5,
+    "conflicts": 16,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 14,
+    "outline": 0
+   },
+   {
+    "d_mm": 31.75,
+    "conflicts": 16,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 14,
+    "outline": 0
+   },
+   {
+    "d_mm": 32.0,
+    "conflicts": 16,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 14,
+    "outline": 0
+   },
+   {
+    "d_mm": 32.25,
+    "conflicts": 16,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 14,
+    "outline": 0
+   },
+   {
+    "d_mm": 32.5,
+    "conflicts": 16,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 14,
+    "outline": 0
+   },
+   {
+    "d_mm": 32.75,
+    "conflicts": 16,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 14,
+    "outline": 0
+   },
+   {
+    "d_mm": 33.0,
+    "conflicts": 18,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 17,
+    "outline": 0
+   },
+   {
+    "d_mm": 33.25,
+    "conflicts": 22,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 21,
+    "outline": 0
+   },
+   {
+    "d_mm": 33.5,
+    "conflicts": 24,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 23,
+    "outline": 0
+   },
+   {
+    "d_mm": 33.75,
+    "conflicts": 18,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 17,
+    "outline": 0
+   },
+   {
+    "d_mm": 34.0,
+    "conflicts": 17,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 16,
+    "outline": 0
+   },
+   {
+    "d_mm": 34.25,
+    "conflicts": 15,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 14,
+    "outline": 0
+   },
+   {
+    "d_mm": 34.5,
+    "conflicts": 15,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 14,
+    "outline": 0
+   },
+   {
+    "d_mm": 34.75,
+    "conflicts": 23,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 22,
+    "outline": 0
+   },
+   {
+    "d_mm": 35.0,
+    "conflicts": 28,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 27,
+    "outline": 0
+   },
+   {
+    "d_mm": 35.25,
+    "conflicts": 31,
+    "with_other_links": 2,
+    "with_parts_or_keepouts": 29,
+    "outline": 0
+   },
+   {
+    "d_mm": 35.5,
+    "conflicts": 30,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 29,
+    "outline": 0
+   },
+   {
+    "d_mm": 35.75,
+    "conflicts": 29,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 28,
+    "outline": 0
+   },
+   {
+    "d_mm": 36.0,
+    "conflicts": 27,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 26,
+    "outline": 0
+   },
+   {
+    "d_mm": 36.25,
+    "conflicts": 24,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 23,
+    "outline": 0
+   },
+   {
+    "d_mm": 36.5,
+    "conflicts": 24,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 23,
+    "outline": 0
+   },
+   {
+    "d_mm": 36.75,
+    "conflicts": 24,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 23,
+    "outline": 0
+   },
+   {
+    "d_mm": 37.0,
+    "conflicts": 31,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 30,
+    "outline": 0
+   },
+   {
+    "d_mm": 37.25,
+    "conflicts": 31,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 30,
+    "outline": 0
+   },
+   {
+    "d_mm": 37.5,
+    "conflicts": 29,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 28,
+    "outline": 0
+   },
+   {
+    "d_mm": 37.75,
+    "conflicts": 24,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 23,
+    "outline": 0
+   },
+   {
+    "d_mm": 38.0,
+    "conflicts": 23,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 22,
+    "outline": 0
+   },
+   {
+    "d_mm": 38.25,
+    "conflicts": 22,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 21,
+    "outline": 0
+   },
+   {
+    "d_mm": 38.5,
+    "conflicts": 22,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 21,
+    "outline": 0
+   },
+   {
+    "d_mm": 38.75,
+    "conflicts": 15,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 14,
+    "outline": 0
+   },
+   {
+    "d_mm": 39.0,
+    "conflicts": 15,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 14,
+    "outline": 0
+   },
+   {
+    "d_mm": 39.25,
+    "conflicts": 15,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 14,
+    "outline": 0
+   },
+   {
+    "d_mm": 39.5,
+    "conflicts": 15,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 14,
+    "outline": 0
+   },
+   {
+    "d_mm": 39.75,
+    "conflicts": 15,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 14,
+    "outline": 0
+   },
+   {
+    "d_mm": 40.0,
+    "conflicts": 16,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 15,
+    "outline": 0
+   },
+   {
+    "d_mm": 40.25,
+    "conflicts": 16,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 15,
+    "outline": 0
+   },
+   {
+    "d_mm": 40.5,
+    "conflicts": 16,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 15,
+    "outline": 0
+   },
+   {
+    "d_mm": 40.75,
+    "conflicts": 9,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 8,
+    "outline": 0
+   },
+   {
+    "d_mm": 41.0,
+    "conflicts": 8,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 7,
+    "outline": 0
+   },
+   {
+    "d_mm": 41.25,
+    "conflicts": 8,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 7,
+    "outline": 0
+   },
+   {
+    "d_mm": 41.5,
+    "conflicts": 8,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 7,
+    "outline": 0
+   },
+   {
+    "d_mm": 41.75,
+    "conflicts": 13,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 12,
+    "outline": 0
+   },
+   {
+    "d_mm": 42.0,
+    "conflicts": 14,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 13,
+    "outline": 0
+   },
+   {
+    "d_mm": 42.25,
+    "conflicts": 16,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 15,
+    "outline": 0
+   },
+   {
+    "d_mm": 42.5,
+    "conflicts": 20,
+    "with_other_links": 1,
+    "with_parts_or_keepouts": 19,
+    "outline": 0
+   },
+   {
+    "d_mm": 42.75,
+    "conflicts": 20,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 20,
+    "outline": 0
+   },
+   {
+    "d_mm": 43.0,
+    "conflicts": 18,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 18,
+    "outline": 0
+   },
+   {
+    "d_mm": 43.25,
+    "conflicts": 18,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 18,
+    "outline": 0
+   },
+   {
+    "d_mm": 43.5,
+    "conflicts": 19,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 19,
+    "outline": 0
+   },
+   {
+    "d_mm": 43.75,
+    "conflicts": 19,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 19,
+    "outline": 0
+   },
+   {
+    "d_mm": 44.0,
+    "conflicts": 20,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 20,
+    "outline": 0
+   },
+   {
+    "d_mm": 44.25,
+    "conflicts": 19,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 19,
+    "outline": 0
+   },
+   {
+    "d_mm": 44.5,
+    "conflicts": 19,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 19,
+    "outline": 0
+   },
+   {
+    "d_mm": 44.75,
+    "conflicts": 24,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 24,
+    "outline": 0
+   },
+   {
+    "d_mm": 45.0,
+    "conflicts": 24,
+    "with_other_links": 0,
+    "with_parts_or_keepouts": 24,
+    "outline": 0
+   }
+  ],
+  "note": "K panel frame = KiCad frame - (100, 50); the K connector is listed, not placed"
+ }
+}
