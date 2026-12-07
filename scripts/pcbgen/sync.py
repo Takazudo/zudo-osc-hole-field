@@ -52,7 +52,8 @@ def draw_edges(board,board_id,definition,new_ids):
     """Generator-owned Edge.Cuts: the outline loop (with any notch spliced in) and one closed loop per slot."""
     # Keep existing generator-owned Edge.Cuts segments in place and only edit them.
     slots=definition.slots or {'items':[],'end_radius_mm':0.0}
-    outlines=edge_segments(definition.outline,definition.corner_radius_mm,slots['items'],slots['end_radius_mm'])
+    form=slots.get('form','full_round')
+    outlines=edge_segments(definition.outline,definition.corner_radius_mm,slots['items'],slots['end_radius_mm'],form)
     existing={item_uuid(x):x for x in board.GetDrawings()}
     managed_outline_ids={stable_uuid(board_id,'outline',str(i)) for i in range(1024)}
     def put(stable,segment):
@@ -71,8 +72,8 @@ def draw_edges(board,board_id,definition,new_ids):
         put(stable_uuid(board_id,'outline',str(i)),segment)
     for uid,shape in existing.items():
         if uid in managed_outline_ids:board.Remove(shape)
-    # Slot loops (DS-340): stable ids by running segment index; stale generator slot ids are removed.
-    loops=[seg for item in slots['items'] if item['kind']=='slot' for seg in slot_segments(item,slots['end_radius_mm'])]
+    # Slot loops (DS-340, DS-345): stable ids by running segment index; stale generator slot ids are removed.
+    loops=[seg for item in slots['items'] if item['kind']=='slot' for seg in slot_segments(item,slots['end_radius_mm'],form)]
     managed_slot_ids={stable_uuid(board_id,'slot',str(i)) for i in range(4096)}
     if len(loops)>len(managed_slot_ids):raise ValueError('too many slot segments')
     for i,segment in enumerate(loops):

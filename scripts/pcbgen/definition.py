@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import json
 from pathlib import Path
 import math
-from scripts.pcbgen.geometry import OPEN_SIDES,cutout_parts,cutout_distance,cutout_edge_distance,cutout_point_distance,cutout_polygon_distance,notch_edge,point_in_polygon
+from scripts.pcbgen.geometry import FORMS,OPEN_SIDES,cutout_parts,cutout_distance,cutout_edge_distance,cutout_point_distance,cutout_polygon_distance,notch_edge,point_in_polygon
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -132,11 +132,18 @@ def _num(v,name,positive=True):
 
 
 def validate_slots(slots):
-    """Structure of the optional `slots` field: inner cut-outs through the board (DS-340). Each item is a slot with
-    full round ends (its width is twice end_radius_mm) around the straight core start-end, or a notch, which also opens
-    onto the outline edge on its open side. keepout_exceptions lists the keep-outs the item may cut."""
-    if not isinstance(slots,dict) or set(slots)!={'end_radius_mm','min_web_mm','straight_over_cable_mm','items'}:raise ValueError('invalid slots keys')
+    """Structure of the optional `slots` field: inner cut-outs through the board (DS-340, DS-345). Each item is a slot or
+    a notch, which also opens onto the outline edge on its open side; keepout_exceptions lists the keep-outs it may cut.
+    form full_round (the default): start-end is the straight core, the width is twice end_radius_mm (round ends).
+    form corner_fillet: start-end spans the recorded rectangle, width_mm across, corners filleted to end_radius_mm;
+    it also needs cable_thickness_mm and end_flat_over_thickness_mm for the end-flat check."""
+    base={'end_radius_mm','min_web_mm','straight_over_cable_mm','items'};fillet={'cable_thickness_mm','end_flat_over_thickness_mm'}
+    if not isinstance(slots,dict) or not base<=set(slots):raise ValueError('invalid slots keys')
+    form=slots.get('form','full_round')
+    if form not in FORMS:raise ValueError('invalid slot form')
+    if set(slots)-base-{'form'}!=(fillet if form=='corner_fillet' else set()):raise ValueError('invalid slots keys')
     r=_num(slots['end_radius_mm'],'slot end radius');_num(slots['min_web_mm'],'slot web');_num(slots['straight_over_cable_mm'],'slot straight margin',False)
+    if form=='corner_fillet':_num(slots['cable_thickness_mm'],'cable thickness');_num(slots['end_flat_over_thickness_mm'],'slot end flat margin',False)
     if not isinstance(slots['items'],list) or not slots['items']:raise ValueError('slots need items')
     seen=set()
     for item in slots['items']:
@@ -147,27 +154,35 @@ def validate_slots(slots):
         if (item['kind']=='notch')!=('open_side' in item) or ('open_side' in item and item['open_side'] not in OPEN_SIDES):raise ValueError('a notch, and only a notch, names its open side')
         a=_point(item['start'],'slot start');b=_point(item['end'],'slot end')
         if a==b:raise ValueError('slot core has zero length')
-        if abs(_num(item['width_mm'],'slot width')-2*r)>1e-9:raise ValueError('slot width must be twice the end radius (full round ends)')
+        width=_num(item['width_mm'],'slot width')
+        if form=='full_round' and abs(width-2*r)>1e-9:raise ValueError('slot width must be twice the end radius (full round ends)')
+        if form=='corner_fillet' and (width<2*r-1e-9 or math.dist(a,b)<=2*r):raise ValueError('a filleted slot needs width and length of at least twice the fillet radius')
         _num(item['cable_width_mm'],'slot cable width')
         ex=item.get('keepout_exceptions',[])
         if not isinstance(ex,list) or any(not isinstance(k,str) or not k for k in ex) or len(set(ex))!=len(ex):raise ValueError('invalid keepout exceptions')
 
 
 def slot_findings(slots,outline,mounting_holes,keepouts):
-    """Every failed slot check, as text (an empty list passes): straight length against cable width plus the margin; the
+    """Every failed slot check, as text (an empty list passes): full_round, straight length against cable width plus the
+    margin; corner_fillet, recorded length against cable width plus the margin and end flat (width - 2 r) against cable
+    thickness plus its margin; the
     item inside the outline with the minimum web to every outline edge (a notch: except the edge it opens onto, which
     must span it); the minimum web to every other item and to every mounting hole; and no keep-out met unless listed in
     keepout_exceptions (an exception that meets nothing is also reported)."""
     r=float(slots['end_radius_mm']);web=float(slots['min_web_mm']);margin=float(slots['straight_over_cable_mm'])
+    form=slots.get('form','full_round')
     pts=[tuple(p) for p in outline];out=[];parts={}
     for item in slots['items']:
         i=item['id'];a=tuple(item['start']);b=tuple(item['end'])
-        straight=math.dist(a,b)
-        if straight<item['cable_width_mm']+margin-1e-9:out.append(f'{i}: straight {straight:.4f} mm under cable width + {margin} mm ({item["cable_width_mm"]+margin:.4f} mm)')
+        straight=math.dist(a,b);what='straight' if form=='full_round' else 'length'
+        if straight<item['cable_width_mm']+margin-1e-9:out.append(f'{i}: {what} {straight:.4f} mm under cable width + {margin} mm ({item["cable_width_mm"]+margin:.4f} mm)')
+        if form=='corner_fillet':
+            flat=item['width_mm']-2*r;need=slots['cable_thickness_mm']+slots['end_flat_over_thickness_mm']
+            if flat<need-1e-9:out.append(f'{i}: end flat {flat:.4f} mm under cable thickness + {slots["end_flat_over_thickness_mm"]} mm ({need:.4f} mm)')
         skip=None
         try:
-            if item['kind']=='notch':skip=notch_edge(item,r,pts)
-            parts[i]=cutout_parts(item,r,pts)
+            if item['kind']=='notch':skip=notch_edge(item,r,pts,form)
+            parts[i]=cutout_parts(item,r,pts,form)
         except ValueError as error:
             out.append(f'{i}: {error}');continue
         if not (point_in_polygon(a,pts) and point_in_polygon(b,pts)):out.append(f'{i}: core outside the outline')
