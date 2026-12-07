@@ -348,3 +348,53 @@ boards. Their copper stays in study folders.
 | Rev | Date | Change |
 | --- | --- | --- |
 | Addendum 4 | 2026-12-07 | DS-346: source path corrected; STOP items resolved by tracked generators; four rule changes; parts 5a to 5e; LED way A and way B branches |
+
+## Addendum 5 (DS-348, 2026-12-07): LED way B, L08 decision and the start of 5b
+
+All other terms of Addenda 2 to 4 stand. Cloud only. Every board is an unvalidated draft; nothing is adopted;
+#318 stays HOLD.
+
+### 5b starts now (wt-b, from `d5bd128a`)
+
+- First: look for the FFC drawings (C26618, C81339, C29534) in circuit-dev-resources. Record path and hash, or
+  "not retained" for the owner's list. Thickness and width stay UNSOURCED until then.
+- Edit `links_gate.py` only for the slot list. Allocation code is 5a's.
+- Gates G1 to G6 and the fixed-point gate of Addendum 4.
+
+### 5c under way B
+
+1. `crossing_kind`: admit `panel_tie_led_pair` and `panel_tie_clip_pair` as defined in Addendum 4.
+2. `inputs.json`: class `LED` by crossing kind, including the 14 existing JR-K LED nets; class `CLIP` for the
+   2 clip pairs.
+3. Standard: amend the `magnitude_indicator` note. Keep "Driver stays with LED on its board; only buffered
+   MONITOR plus adjacent analog return cross a connector" as the default and add: "Exception (DS-348, owner
+   decision 2026-12-07): both LED nets may cross a flat link when the complete bridge is on the other board
+   and the pair is allocated under link terms T2 and T3. Unvalidated; see the bench item." Add to the cell's
+   verification list: "Bench: LED-edge crosstalk on a flat link, at an unpatched jack input and at a mixer
+   output, indicators driven at audio rate. OPEN."
+4. Regenerate the standard's dependants; list every generated page that changes.
+
+### 5c allocation: L08 decision
+
+| Run | Links | Outcome |
+| --- | --- | --- |
+| A7 | L01 to L07 | 0 allocation errors under T1 to T4 and the existing terms, and gate check 4 holds on every changed link: L08 is dropped |
+| A8 | L01 to L07 plus one new cluster | run only if A7 fails; report which term failed in A7 and by how many positions |
+
+- Report for the chosen run: nets moved between links, positions per class per link, LED pairs per link, and
+  the longest added JR distance from a part to its connector (straight line) against the stage 1d order.
+- Baseline ids of L01 to L07 do not change.
+- A8 siting: `link-gate-options.json` `slot_holds` for the new cluster. Fixed on K: slots with a 2.0 mm web,
+  link connectors, holes, outline, keep-outs. Fixed on JR: locked hardware, the seven FH12 connectors, regions
+  of the remaining instances. Movable parts in the way are listed for 5d. Return the pair with the fewest moved
+  parts for a ruling before 5d.
+- STOP if A8 also fails; report the shortfall.
+
+### NOT RUN by design
+
+- The bench item (no hardware).
+- Any crosstalk simulation.
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 5 | 2026-12-07 | DS-348: way B recorded; standard note and bench item; reclass of 14 nets; L08 by allocator runs A7 and A8; 5b released |
