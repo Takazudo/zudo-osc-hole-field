@@ -348,3 +348,211 @@ boards. Their copper stays in study folders.
 | Rev | Date | Change |
 | --- | --- | --- |
 | Addendum 4 | 2026-12-07 | DS-346: source path corrected; STOP items resolved by tracked generators; four rule changes; parts 5a to 5e; LED way A and way B branches |
+
+## Addendum 5 (DS-348, 2026-12-07): LED way B, L08 decision and the start of 5b
+
+All other terms of Addenda 2 to 4 stand. Cloud only. Every board is an unvalidated draft; nothing is adopted;
+#318 stays HOLD.
+
+### 5b starts now (wt-b, from `d5bd128a`)
+
+- First: look for the FFC drawings (C26618, C81339, C29534) in circuit-dev-resources. Record path and hash, or
+  "not retained" for the owner's list. Thickness and width stay UNSOURCED until then.
+- Edit `links_gate.py` only for the slot list. Allocation code is 5a's.
+- Gates G1 to G6 and the fixed-point gate of Addendum 4.
+
+### 5c under way B
+
+1. `crossing_kind`: admit `panel_tie_led_pair` and `panel_tie_clip_pair` as defined in Addendum 4.
+2. `inputs.json`: class `LED` by crossing kind, including the 14 existing JR-K LED nets; class `CLIP` for the
+   2 clip pairs.
+3. Standard: amend the `magnitude_indicator` note. Keep "Driver stays with LED on its board; only buffered
+   MONITOR plus adjacent analog return cross a connector" as the default and add: "Exception (DS-348, owner
+   decision 2026-12-07): both LED nets may cross a flat link when the complete bridge is on the other board
+   and the pair is allocated under link terms T2 and T3. Unvalidated; see the bench item." Add to the cell's
+   verification list: "Bench: LED-edge crosstalk on a flat link, at an unpatched jack input and at a mixer
+   output, indicators driven at audio rate. OPEN."
+4. Regenerate the standard's dependants; list every generated page that changes.
+
+### 5c allocation: L08 decision
+
+| Run | Links | Outcome |
+| --- | --- | --- |
+| A7 | L01 to L07 | 0 allocation errors under T1 to T4 and the existing terms, and gate check 4 holds on every changed link: L08 is dropped |
+| A8 | L01 to L07 plus one new cluster | run only if A7 fails; report which term failed in A7 and by how many positions |
+
+- Report for the chosen run: nets moved between links, positions per class per link, LED pairs per link, and
+  the longest added JR distance from a part to its connector (straight line) against the stage 1d order.
+- Baseline ids of L01 to L07 do not change.
+- A8 siting: `link-gate-options.json` `slot_holds` for the new cluster. Fixed on K: slots with a 2.0 mm web,
+  link connectors, holes, outline, keep-outs. Fixed on JR: locked hardware, the seven FH12 connectors, regions
+  of the remaining instances. Movable parts in the way are listed for 5d. Return the pair with the fewest moved
+  parts for a ruling before 5d.
+- STOP if A8 also fails; report the shortfall.
+
+### NOT RUN by design
+
+- The bench item (no hardware).
+- Any crosstalk simulation.
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 5 | 2026-12-07 | DS-348: way B recorded; standard note and bench item; reclass of 14 nets; L08 by allocator runs A7 and A8; 5b released |
+
+## Addendum 6 (DS-349, 2026-12-07): FH12 adoption step FA before 5b to 5e
+
+Steps 5b to 5e of Addenda 4 and 5 wait for FA. Cloud only. Every board is an unvalidated draft; "adoption" here
+means the tracked draft sources, not validation; #318 stays HOLD. `design/grid/placements.lock.json` stays
+byte-equal (297300b0…8dbe8). KiCad 10.0.6 through `scripts/kicad/run.sh` only. Start with
+`bash scripts/checks/regen-all.sh`. `pnpm circuit:check` before and after. No force push, no amend. FA runs on a
+new branch in wt-b; the manager merges only after the owner's yes and one focused review.
+
+### Runs now
+
+- 5a: continues unchanged.
+- 5c run A7: dry run of the allocation with L01 to L07 under T1 to T4, outputs to scratch, nothing committed.
+  Report as in Addendum 5. If it needs K part seats, STOP and say so.
+- FA stage 0.
+
+### FA stage 0: source map (desk, no source edit)
+
+For every difference between the tracked instrument and the durable FH12 candidates (K run 2h
+`c12c1616…` and its eight-layer copy `2d6ddeaa…`; JR and JL `v8r2`; P `40c306e1…`; O1, O3, O5; EL):
+
+| Field | Content |
+| --- | --- |
+| Item | GH headers, service apertures, FH12 connectors and lands, mounting pads on AGND, joint parts, K cut-out and holes, placements, rules |
+| Owner | the tracked file and generator that would produce it |
+| Variant source today | the script of the variant chain that makes it (`run_variant.sh`, `rules_s3.py`, `run_sub_s3.sh`, `run_mount.sh`, replacement studies) |
+| Placement route | 1 promoted scripts that reproduce the candidate, or 2 tracked import of poses pinned by hash |
+| Outputs | generated files that change, inside and outside `regen-all.sh` |
+| Hand-kept | test expectations and records that change |
+
+Also state whether the SUB toggle can be left out of FA, and list every consumer that hashes a board.
+
+STOP items are listed as in step 4. The map returns for a ruling before stage 1.
+
+### FA stage 1: sources and generators
+
+- The link family becomes a declared source value; GH harness generation for the affected joints and the K
+  service apertures leave through their sources.
+- Placement route 1 or 2 per board, as ruled after stage 0. Under route 2 the import script, the candidate's
+  path and its SHA-256 are tracked, and the README states "retained placement".
+- No routed copper is imported.
+
+### FA stage 2: regenerate and compare
+
+| Gate | Condition |
+| --- | --- |
+| FA1 identity | each regenerated board equals its durable candidate in footprint set, poses, pad nets and outline, item for item; differences listed with cause |
+| FA2 K | 0 GH headers and 0 service apertures on K; DS-256 cut-out and hole set present; `COLLAR-K-SUP-1` gone |
+| FA3 links | link re-check 62 of 62; 248 mounting pins on AGND |
+| FA4 checks | native DRC per-type counts equal to the candidate's as multisets; parity 0 on every board; ERC 0 errors |
+| FA5 regeneration | second run reproducible under the DS-287 terms; lock byte-equal |
+| FA6 records | test expectations updated with old value, new value and reason; stale consumers marked, not refreshed |
+
+STOP on any FA1 difference without a cause, or a parity item.
+
+### FA stage 3: review, owner answer, merge
+
+One focused review. The merge into wt-a needs the owner's yes on the FA card.
+
+### After FA
+
+5b (slots, where the cut-out and holes are then already in the sources), 5c, 5d and 5e as written, on the FA
+branch or after its merge.
+
+### NOT RUN by design
+
+- Routing of any board; the order package (#318); fabrication files.
+- The wire-harness design after FA: it remains in Git history only.
+- Bench items of the FH12 bundle and the joint coupon.
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 6 | 2026-12-07 | DS-349: FH12 adoption step FA before 5b to 5e; stage 0 map; gates FA1 to FA6; A7 dry run |
+
+## Addendum 7 (DS-350, 2026-12-07): FA stage 1 scope, STOP rulings and checks
+
+This fills FA stages 1 and 2 of Addendum 6. Branch `local/fh12-adopt-20261207` in wt-b. Cloud only. Every board
+is an unvalidated draft; #318 stays HOLD. `design/grid/placements.lock.json` stays byte-equal (297300b0…8dbe8).
+KiCad 10.0.6 through `scripts/kicad/run.sh` only. Start with `bash scripts/checks/regen-all.sh`.
+`pnpm circuit:check` before and after. No force push, no amend. No merge into wt-a before the owner's answers
+on FA, SUB scope and the toggle rotation, and one focused review.
+
+### Targets and routes
+
+| Board | Target (durable) | Route |
+| --- | --- | --- |
+| K | `v8-osc-core` 2d6ddeaa… | 2, poses from run2h c12c1616… |
+| JL | `v8r2-osc-jack-left` 4035ce51… | 2, poses from run282 b219e112… |
+| JR | `v8r2-osc-jack-right` fb58d7d5… | 2, poses from run282 ac724e99… |
+| P | `mnta-osc-control` e1a075eb… | 2, poses from 40c306e1… plus joint, tab and toggle sites |
+| EL | `cltptm-osc-stage-optical` d0f450b0… | 1 |
+| O1, O3, O5 | `mnta-osc-octave-{1,3,5}` | 1 |
+
+### Stage 1a: tools, with every tracked output unchanged
+
+- Pose applier: a tracked step that sets x, y, rotation and face from `design/partition/retained-placement/
+  <board>.json`. With no pose file it does nothing.
+- Pose extractor: writes each pose file from its durable source board, recording path and SHA-256.
+- Rule generator: writes a marked block in `boards/<id>/<id>.kicad_dru` from a tracked rule list (FH12 rules
+  1 and 2, the CLT hole clearance rule). With an empty list the files stay byte-identical.
+- Link inputs: the site record and allocation inputs copied to `design/stack/geometry/links/` with hashes;
+  `links_gate.py` and `link_net_allocation.py` read only tracked inputs and exit non-zero on a missing one.
+- Gate: `regen-all.sh --check` passes and all boards regenerate byte-identical.
+
+### Stage 1b: sources
+
+- Link family declared as a source value; GH headers and their harness leave through
+  `project_boards.interface_family`, `connector_packing35.py` and `partition35.py`.
+- K: service apertures, DS-256 cut-out and hole set through `partition-input.json` `boards.K`;
+  `COLLAR-K-SUP-1` removed through its source. Panel height sources are not changed.
+- FH12 parts, mounting pads on AGND, joint parts, P tabs and the EL reserve cut through their tracked owners.
+- SUB toggle (on the recommended option): through `oscillator.py`, `io_partition.py`, `instrument.py` and
+  `design/stack/sub-toggle/spec.json`. Parts without an identity enter the inventory as UNRESOLVED lines by the
+  component audit's new-component workflow. Records that pin the changed spec files are listed and marked
+  stale.
+- Toggle rotation (on the recommended option): a tracked exception list names SW201 and SW401 with rotation 0
+  and the decision; the lock check reads it. The lock file is not edited.
+- The P routed draft `111c5af7…` is labelled superseded in its README and left out of regeneration.
+- O2 and O4 are listed as retired and left as they are.
+
+### Stage 1c: placement
+
+Apply the pose files to K, JL, JR and P; seat EL and the O boards by route 1. No routed copper is imported.
+Retained copper of the wire-harness era is removed by a tracked step and counted.
+
+### Stage 2: gates (replace FA1 to FA6 where they differ)
+
+| Gate | Condition |
+| --- | --- |
+| FA1 structure | footprint set, pad nets, outline, layer table and rule files equal the target, item for item; differences listed with cause |
+| FA1p pads | oracle extract: every pad centre, angle and layer equals the target's |
+| FA1m mutation | ten altered poses in an import file make FA1p or FA4 fail |
+| FA2 K | 0 GH headers, 0 service apertures; cut-out and hole set present |
+| FA3 links | link re-check 62 of 62; 248 mounting pins on AGND |
+| FA4 checks | native DRC per-type counts, courtyard items and unconnected counts equal the target's durable report as multisets; parity 0; ERC 0 errors |
+| FA5 lock | every locked part equals the lock, except the listed exceptions; lock byte-equal |
+| FA6 regeneration | second run reproducible under the DS-287 terms |
+| FA7 records | `test_copper_identity`, `test_partition35*`, `test_io_partition60` updated with old value, new value and reason; the 15 outside consumers and frozen records marked stale, not refreshed |
+
+STOP on an FA1 or FA1p difference without a cause, a parity item, or a lock difference outside the exception
+list.
+
+### If the owner answers otherwise
+
+- SUB not in FA: stage 1b stops for SUB; a SUB-free K and P candidate chain is needed first and returns for a
+  ruling.
+- No rotation exception: SW201 and SW401 return for a ruling with the pin map and fit at 180.
+
+### NOT RUN by design
+
+- Routing; the order package; fabrication files.
+- Part selection for UNRESOLVED lines; the bench and coupon items of the bundles.
+- Panel height change of DS-256.
+- Refresh of stale consumers (each is its own task).
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 7 | 2026-12-07 | DS-350: targets and routes; STOP rulings; stages 1a to 1c; independent checks of the pose import; owner branches |

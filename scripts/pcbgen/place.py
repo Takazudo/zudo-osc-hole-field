@@ -13,7 +13,8 @@ sys.dont_write_bytecode=True
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 from scripts.geometry.panel_frame import to_kicad
-from scripts.pcbgen.definition import load_definition,load_lock,selected_hardware
+from scripts.pcbgen.definition import load_definition,load_lock,selected_hardware,slot_cutouts
+from scripts.pcbgen.geometry import cutout_rect_distance
 from scripts.pcbgen.netlist import read_netlist
 from scripts.pcbgen.uuid_tools import stable_uuid,normalize_file
 from scripts.pcbgen.placement_geometry import Box,inside_outline,placement_side_matches
@@ -86,6 +87,11 @@ def obstacles(board,eligible):
 def is_clear(box,side,region,definition,obs):
  if not (box.x0>=region.rect.x0+region.edge-1e-6 and box.x1<=region.rect.x1-region.edge+1e-6 and box.y0>=region.rect.y0+region.edge-1e-6 and box.y1<=region.rect.y1-region.edge+1e-6):return False
  if not inside_outline(box,list(definition.outline),region.edge):return False
+ # Slots and notches are board edge too: the same edge clearance, and contact is rejected as for the outline.
+ for (x0,y0,x1,y1),parts in slot_cutouts(definition):
+  if box.intersects(Box(x0,y0,x1,y1),region.edge+1e-6):
+   d=cutout_rect_distance(parts,box.x0,box.y0,box.x1,box.y1)
+   if d<=0 or d<region.edge-1e-6:return False
  for hole in definition.mounting_holes:
   x,y=hole['center'];r=hole['diameter_mm']/2+region.mounting
   if box.intersects(Box(x-r,y-r,x+r,y+r)):return False
