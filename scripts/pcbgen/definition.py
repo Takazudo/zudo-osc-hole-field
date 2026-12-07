@@ -121,7 +121,7 @@ def load_definition(path: Path) -> BoardDefinition:
     slots=data.get('slots')
     if slots is not None:
         validate_slots(slots)
-        findings=slot_findings(slots,outline,data['mounting_holes'],data['keepouts'])
+        findings=slot_findings(slots,outline,data['mounting_holes'],data['keepouts'],float(radius))
         if findings:raise ValueError('slot checks failed: '+'; '.join(findings))
     return BoardDefinition(board_id,outline,float(radius),layers,float(thick),tuple(stack),tuple(data['mounting_holes']),tuple(data['keepouts']),tuple(data['domains']),tuple(data['placement_uids']),data['netlist'],data['schematic'],tuple(regions),routing,slots)
 
@@ -163,13 +163,14 @@ def validate_slots(slots):
         if not isinstance(ex,list) or any(not isinstance(k,str) or not k for k in ex) or len(set(ex))!=len(ex):raise ValueError('invalid keepout exceptions')
 
 
-def slot_findings(slots,outline,mounting_holes,keepouts):
+def slot_findings(slots,outline,mounting_holes,keepouts,corner_radius=0.0):
     """Every failed slot check, as text (an empty list passes): full_round, straight length against cable width plus the
     margin; corner_fillet, recorded length against cable width plus the margin and end flat (width - 2 r) against the
     upper-tolerance cable thickness plus its margin; the
     item inside the outline with the minimum web to every outline edge (a notch: except the edge it opens onto, which
     must span it); the minimum web to every other item and to every mounting hole; and no keep-out met unless listed in
-    keepout_exceptions (an exception that meets nothing is also reported)."""
+    keepout_exceptions (an exception that meets nothing is also reported). A notch needs an outline with sharp corners
+    (corner_radius 0), since sync splices it into a sharp edge."""
     r=float(slots['end_radius_mm']);web=float(slots['min_web_mm']);margin=float(slots['straight_over_cable_mm'])
     form=slots.get('form','full_round')
     pts=[tuple(p) for p in outline];out=[];parts={}
@@ -182,6 +183,8 @@ def slot_findings(slots,outline,mounting_holes,keepouts):
             flat=item['width_mm']-2*r
             if flat<need-1e-9:out.append(f'{i}: end flat {flat:.4f} mm under upper-tolerance cable thickness {thick:.4f} + {slots["end_flat_over_thickness_mm"]} mm ({need:.4f} mm)')
         skip=None
+        if item['kind']=='notch' and corner_radius!=0:
+            out.append(f'{i}: notch needs an outline with sharp corners (corner radius {corner_radius} mm)');continue
         try:
             if item['kind']=='notch':skip=notch_edge(item,r,pts,form)
             parts[i]=cutout_parts(item,r,pts,form)
