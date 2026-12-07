@@ -556,3 +556,36 @@ list.
 | Rev | Date | Change |
 | --- | --- | --- |
 | Addendum 7 | 2026-12-07 | DS-350: targets and routes; STOP rulings; stages 1a to 1c; independent checks of the pose import; owner branches |
+
+## Addendum 8 (DS-351, 2026-12-07): gate check 4 terms for tie classes, L08, and the 5c fix
+
+All other terms of Addenda 4 to 7 stand. 5c still waits for FA. Every board is an unvalidated draft; nothing is
+adopted; #318 stays HOLD.
+
+### 5c additions
+
+1. `inputs.json`: add aggressor and victim entries for TIE_INPUT, TIE_OUTPUT, LED and CLIP as in DS-351, each
+   with status ASSUMED and its reason. `tie_classes.rules` maps `indicator_led_bridge_one_span` and
+   `panel_tie_led_pair` to LED.
+2. Before using the CLIP edge, read the LM393B owner bundle; before using the ANALOGUE slew for LED and
+   TIE_OUTPUT, read the OPA4196 and OPA4197 bundles. A retained figure replaces the assumed one and is cited.
+3. `link_ratios`: pair terms for the four classes. LED and CLIP are aggressors only. The two nets of one LED
+   are not a pair. Existing class terms and the recorded baseline ratios stay unchanged; show that they
+   reproduce.
+4. Gate check 4 on every JR-K link of the A7 order, with TIE_INPUT at 100 kΩ. Report the worst ratio per link,
+   the pair, and the same with TIE_INPUT at 1 kΩ.
+5. A pair above 1.0: add spacing from unused positions and rerun. L08 is added only if a pair stays above 1.0;
+   that returns for a ruling with the figures.
+6. `panel_tie_kind`: pass the relocated assignment, not the raw spec row, to the bridge check. Add a test in
+   which a relocated bridge classifies as it does in the emulated case, and confirm the real route reproduces
+   22, 15, 4, 30 + 4 and 14.
+
+STOP: baseline ratios that no longer reproduce; counts that differ from A7 without a listed cause.
+
+### NOT RUN by design
+
+- Any measurement of coupling on the flat links; the ratios are a paper bound on assumed terms.
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 8 | 2026-12-07 | DS-351: tie class pair terms; L08 dropped provisionally; OPA4197 pairs within way B; `panel_tie_kind` fix in 5c |
