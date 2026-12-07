@@ -278,6 +278,65 @@ def signal_units(positions):
     return out
 
 
+# DS-346 (Addendum 4, 5c): panel-tie classes and the DS-343 / tie-review position terms T1 to T4. They apply only to
+# a link that carries a tie class; until the relocation file marks panel-tie blocks no net has one.
+TIE_CLASSES = ('TIE_INPUT', 'TIE_OUTPUT', 'LED', 'CLIP')
+LED_CLASSES = ('LED', 'CLIP')
+LED_KEEP_CLEAR = ('TIE_INPUT', 'PRECISION', 'ANALOGUE')
+
+
+def same_led(a, b):
+    """The two nets of one panel LED (T2): both LED or CLIP lines that name the same LED in their 'led' field."""
+    return a['class'] in LED_CLASSES and b['class'] in LED_CLASSES and bool(a.get('led')) and a.get('led') == b.get('led')
+
+
+def tie_term_errors(positions):
+    """T1 to T4 of DS-346 on one link. 'Within two positions' reads |i - j| <= 2 and 'at least two positions from'
+    reads |i - j| >= 2 (ASSUMED readings). An LED line names its LED in 'led'; a gate output carries 'gate': true,
+    taken from the specification role by the allocation step."""
+    errs = []
+    n = len(positions)
+    at = {p['pos']: p for p in positions}
+
+    def cls(i):
+        p = at.get(i)
+        return p['class'] if p is not None and p['kind'] == 'signal' else None
+
+    def clear(i):
+        p = at.get(i)
+        return p is None or p['kind'] in ('ground', 'unused', 'spare')
+
+    for p in positions:
+        if p['kind'] != 'signal' or p['class'] not in TIE_CLASSES:
+            continue
+        i, c = p['pos'], p['class']
+        if i in (1, n):
+            errs.append('T%d: %s (%s) takes outer position %d' % ({'TIE_INPUT': 1, 'TIE_OUTPUT': 4}.get(c, 2), p['net'], c, i))
+        if c == 'TIE_INPUT':
+            for j in (i - 2, i - 1, i + 1, i + 2):
+                if 1 <= j <= n and not clear(j) and cls(j) != 'TIE_INPUT':
+                    errs.append('T1: %s (TIE_INPUT) has %s (%s) within two positions' % (p['net'], at[j]['net'], cls(j)))
+        elif c in LED_CLASSES:
+            if not p.get('led'):
+                errs.append('T2: %s (%s) names no LED' % (p['net'], c))
+                continue
+            mates = [q for q in positions if q is not p and q['kind'] == 'signal' and same_led(p, q)]
+            if len(mates) != 1 or abs(mates[0]['pos'] - i) != 1:
+                errs.append('T2: %s (%s) is not adjacent to the other net of LED %s' % (p['net'], c, p['led']))
+            else:
+                outer = i - 1 if mates[0]['pos'] > i else i + 1
+                if 1 <= outer <= n and not clear(outer):
+                    errs.append('T2: %s (%s) has %s (%s) on its outer side' % (p['net'], c, at[outer]['net'], cls(outer)))
+            for j in (i - 1, i + 1):
+                if cls(j) in LED_KEEP_CLEAR:
+                    errs.append('T3: %s (%s) is beside %s (%s)' % (p['net'], c, at[j]['net'], cls(j)))
+        elif c == 'TIE_OUTPUT' and p.get('gate'):
+            for j in (i - 1, i + 1):
+                if cls(j) == 'TIE_INPUT':
+                    errs.append('T4: gate output %s is beside %s (TIE_INPUT)' % (p['net'], at[j]['net']))
+    return errs
+
+
 def allocation_errors(positions, rule='a8', adapter_order=None):
     """Rule violations of one link's recorded order. 'a7': DS-62, unused positions are not grounds. 'a8': DS-62 with
     DS-77 to DS-79; an unused position is tied to AGND on both boards and counts as a ground (DS-77)."""
@@ -298,11 +357,14 @@ def allocation_errors(positions, rule='a8', adapter_order=None):
         if p['kind'] in gnd:
             prev = None
         elif p['kind'] == 'signal':
-            if prev is not None and not (prev['class'] == p['class'] and p['class'] in QUIET + (('STATIC',) if static else ())):
+            if prev is not None and not (prev['class'] == p['class'] and p['class'] in QUIET + (('STATIC',) if static else ())) \
+                    and not same_led(prev, p):
                 errs.append('%s (%s) beside %s (%s) without a ground' % (prev['net'], prev['class'], p['net'], p['class']))
             prev = p
     if rule != 'a8':
         return errs
+    if classes & set(TIE_CLASSES):
+        errs.extend(tie_term_errors(positions))
     if static:
         want = [x for x in adapter_order]
         got = []

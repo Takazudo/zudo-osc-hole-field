@@ -184,8 +184,9 @@ def _ref_pins(nets):
     return out
 
 
-def indicator_bridge_one_span(name, members, nets, regions, mpn):
-    """None when `name` is a qualifying one-span OPA4196 indicator LED bridge net, else the failed condition."""
+def indicator_bridge_one_span(name, members, nets, regions, mpn, require_mpn=True):
+    """None when `name` is a qualifying one-span OPA4196 indicator LED bridge net, else the failed condition.
+    require_mpn=False drops the OPA4196 condition, for the panel-tie LED pair of DS-346 only."""
     led = [m for m in members if m['role'] == 'magnitude_indicator:LED']
     diodes = [m for m in members if m['role'].startswith('magnitude_indicator:D')]
     if len({m['ref'] for m in led}) != 1 or not diodes or len(led) + len(diodes) != len(members):
@@ -209,7 +210,7 @@ def indicator_bridge_one_span(name, members, nets, regions, mpn):
     sense = {m['ref'] for n in unit_nets for m in nets[n] if m['role'] == 'magnitude_indicator:R_SENSE'}
     if len(bridge) != 4 or len(sense) != 1:
         return 'not a complete four-diode bridge with one R_SENSE'
-    if mpn.get(amp_ref) != INDICATOR_BRIDGE_MPN:
+    if require_mpn and mpn.get(amp_ref) != INDICATOR_BRIDGE_MPN:
         return f'indicator op-amp {amp_ref} is {mpn.get(amp_ref)}, not {INDICATOR_BRIDGE_MPN}'
     side = {regions.get(r) for r in bridge | sense | {amp_ref}}
     if len(side) != 1:
@@ -222,8 +223,98 @@ def indicator_bridge_one_span(name, members, nets, regions, mpn):
     return None
 
 
-def crossing_kind(name, members, sensitive, nets=None, regions=None, mpn=None):
+# DS-346 (brief Addendum 4, 5c): panel-tie crossings of the S3 move. A kind is admitted only when it is listed in
+# `panel_tie_kinds` of design/partition/k-block-relocation.json and every member belongs to an instance whose blocks
+# are marked `panel_tie`; the panel part stays on a front board and the rest of the net is on K (core). Nothing is
+# listed or marked yet, so these kinds match no net. Every other `_TIP` net stays forbidden.
+PANEL_TIE_KINDS = ('panel_tie_input', 'panel_tie_output', 'panel_tie_clip_pair', 'panel_tie_led_pair')
+# pin 1 of TMUX7412FRRPR is S1 (symbols/src/TMUX7412FRRPR.kicad_sym)
+TIE_INPUT_SWITCH = {'TMUX7412FRRPR': {'1'}}
+# the last 499 ohm isolation resistor of an output cell, jack-side pin
+TIE_OUTPUT_RESISTOR = {('general_output:R_ISO_B', '2'): {'RC1210FR-07499RL'}}
+CLIP_COMPARATOR = {'clip_detector:UN', 'clip_detector:UP'}
+CLIP_COMPARATOR_MPN = 'LM393BIDR'
+RELOCATION_FILE = ROOT/'design/partition/k-block-relocation.json'
+
+
+def panel_ties(path=RELOCATION_FILE):
+    """{'kinds': admitted kinds, 'instances': instances with panel-tie blocks} from the relocation file."""
+    if not Path(path).exists():
+        return {'kinds': frozenset(), 'instances': frozenset()}
+    data = json.loads(Path(path).read_text())
+    kinds = frozenset(data.get('panel_tie_kinds', ()))
+    if kinds - set(PANEL_TIE_KINDS):
+        raise ValueError(f'unknown panel_tie_kinds: {sorted(kinds - set(PANEL_TIE_KINDS))}')
+    marks = [b.get('panel_tie', False) for b in data['blocks']]
+    if any(not isinstance(m, bool) for m in marks):
+        raise ValueError('panel_tie must be true or false')
+    return {'kinds': kinds, 'instances': frozenset(b['instance'] for b in data['blocks'] if b.get('panel_tie'))}
+
+
+def _tie_sides(members, regions, ties, instance_of):
+    """(panel members on a front board, core members), or None when the net is not a panel-tie candidate."""
+    if not ties or not ties['kinds'] or instance_of is None:
+        return None
+    if any(instance_of.get(m['ref']) not in ties['instances'] for m in members):
+        return None
+    panel = [m for m in members if m.get('uid') and regions.get(m['ref']) not in (None, 'core', 'MISSING')]
+    core = [m for m in members if regions.get(m['ref']) == 'core']
+    if not panel or len(panel) + len(core) != len(members) or not core:
+        return None
+    return panel, core
+
+
+def _clip_net_role(net, led_ref, nets, regions, mpn):
+    """'cathode' (LED + comparator outputs on K), 'anode' (LED + anode resistor on K) or None."""
+    rows = nets.get(net, ())
+    others = [m for m in rows if m['ref'] != led_ref]
+    if not others or any(regions.get(m['ref']) != 'core' for m in others):
+        return None
+    if all(m['role'] in CLIP_COMPARATOR and mpn.get(m['ref']) == CLIP_COMPARATOR_MPN for m in others):
+        return 'cathode'
+    if len(others) == 1 and others[0]['role'] == 'clip_detector:R_LED':
+        return 'anode'
+    return None
+
+
+def panel_tie_kind(name, members, nets, regions, mpn, ties, instance_of):
+    """The admitted panel-tie kind of one crossing net, or None."""
+    sides = _tie_sides(members, regions, ties, instance_of)
+    if sides is None:
+        return None
+    panel, core = sides
+    kinds = ties['kinds']
+    if name.endswith('_TIP'):
+        if len(panel) != 1 or panel[0]['pin'] != 'T' or len(core) != 1:
+            return None
+        c = core[0]
+        if 'panel_tie_input' in kinds and c['pin'] in TIE_INPUT_SWITCH.get(mpn.get(c['ref']), ()):
+            return 'panel_tie_input'
+        if 'panel_tie_output' in kinds and mpn.get(c['ref']) in TIE_OUTPUT_RESISTOR.get((c['role'], c['pin']), ()):
+            return 'panel_tie_output'
+        return None
+    if len(panel) != 1 or nets is None:
+        return None
+    led = panel[0]
+    pins = _ref_pins(nets)
+    led_nets = set(pins[led['ref']].values())
+    if 'panel_tie_clip_pair' in kinds and led['role'] == 'clip_detector:LED' and len(led_nets) == 2:
+        if sorted(_clip_net_role(n, led['ref'], nets, regions, mpn) or '' for n in led_nets) == ['anode', 'cathode']:
+            return 'panel_tie_clip_pair'
+    if 'panel_tie_led_pair' in kinds and led['role'] == 'magnitude_indicator:LED' and len(led_nets) == 2:
+        if all(indicator_bridge_one_span(n, nets[n], nets, regions, mpn, require_mpn=False) is None
+               and all(regions.get(m['ref']) == 'core' for m in nets[n] if m['ref'] != led['ref']) for n in led_nets):
+            return 'panel_tie_led_pair'
+    return None
+
+
+PANEL_TIES = panel_ties()
+
+def crossing_kind(name, members, sensitive, nets=None, regions=None, mpn=None, ties=None, instance_of=None):
     if name in sensitive:return None,'sensitive storage, summing or feedback node'
+    if ties and regions is not None and mpn is not None:
+        tie=panel_tie_kind(name,members,nets,regions,mpn,ties,instance_of)
+        if tie:return tie,None
     if name.endswith('_TIP'):return None,'raw/exposed jack TIP'
     if name in RAILS:return 'power/return',None
     # Only real driven outputs qualify; passive output symbol types on jacks and
@@ -286,7 +377,8 @@ def build(families=None, instances=None, assignments=None, capacities=None, *, s
         if len(boards)<2:
             if name in sensitive or name.endswith('_TIP'):local.append({'net':name,'region':boards[0],'refs':sorted({m['ref'] for m in members})})
             continue
-        kind,reason=crossing_kind(name,members,sensitive,nets,regions,{r:p['mpn'] for r,p in packages.items()})
+        kind,reason=crossing_kind(name,members,sensitive,nets,regions,{r:p['mpn'] for r,p in packages.items()},
+                                  ties=PANEL_TIES,instance_of={r:p['instance'] for r,p in packages.items()})
         row={'net':name,'regions':boards,'kind':kind,'members':members}
         if reason:
             row['reason']=reason;forbidden.append(row)
@@ -296,6 +388,9 @@ def build(families=None, instances=None, assignments=None, capacities=None, *, s
                 driver_members=[m for m in members if (m['role']=='remote_buffer:R_ISO' or m['role']=='internal_selector_buffer:R_ISO_B' or m['role'] in ('oscillator:R_LOCAL_REF5_ISO','oscillator:R_LOCAL_REFN5_ISO')) and m['pin']=='2'
                                 or m['uid'].startswith('C:') and (m['pin']=='2' or m['role']=='oscillator:OCT_SELECTOR' and m['pin'] in ('1','10')
                                 or m['role']=='oscillator:SYNC_SELECT' and m['pin'] in ('1','3'))]
+            if not driver_members and kind in PANEL_TIE_KINDS:
+                # input: the jack drives K; output, clip and LED pairs: the parts on K drive the panel part
+                driver_members=[m for m in members if (regions.get(m['ref'])=='core')==(kind!='panel_tie_input')]
             if not driver_members and kind==INDICATOR_BRIDGE_KIND:
                 # the bridge end (op-amp, diodes, R_SENSE) sources the LED current; its diodes are the source nodes
                 driver_members=[m for m in members if m['role'].startswith('magnitude_indicator:D')]
