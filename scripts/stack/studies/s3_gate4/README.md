@@ -1,81 +1,90 @@
-# Gate check 4 with the DS-351 tie-class terms (Addendum 8 items 1 to 6, scratch ahead of 5c)
+# Gate check 4 with the jack inputs grounded (DS-352, Addendum 9; first run DS-351, Addendum 8)
 
 This is a scratch study ahead of 5c. Every board stays an unvalidated draft, and nothing is adopted. The ratios are
 paper bounds on ASSUMED terms; nothing is measured. The tracked `inputs.json` and all tracked outputs are unchanged.
 
-- **How it runs:** `gate4.py OUT_DIR` from the repository root.
-- **The override:** the DS-351 terms in `tie-terms-ds351.json` are merged into a copy of `inputs.json`. The run3 copy
-  (`.circuit-cache/g4/run3/inputs-override.json`) has sha256 `c879cd32…`.
-- **The record:** `records/gate4.json`.
+- **How it runs:** `gate4.py OUT_DIR` and `desk_tn.py OUT_JSON` from the repository root.
+- **The override:** the terms in `tie-terms-ds351.json` are merged into a copy of `inputs.json`. The run4 copy
+  (`.circuit-cache/g4/run4/inputs-override.json`) has sha256 `dca42b48…`.
+- **The records:** `records/gate4.json` (rerun) and `records/desk-tn.json` (desk step).
+- **TIE_INPUT victim cases:** 0 unpatched with TN to AGND (0.05 Ω, ASSUMED); 1 patched at 1 kΩ (gate);
+  2 and 3 patched at 10 and 25 kΩ (reported); 4 unpatched with TN open at 100 kΩ (the DS-351 run, for reference).
 
-## Gate check 4 fails at 100 kΩ on five of seven links (worst 43.2), and spacing cannot fix it
+## Desk step: all 22 S3 inputs are `high_impedance_input` with TN unconnected, so no STOP
 
-- An unpatched TIE_INPUT at 100 kΩ picks up 42 to 69 times its 10 mV limit from any neighbour one ground away:
-  TIE_INPUT, ANALOGUE, LED, TIE_OUTPUT or CLIP.
-- Below is the ratio against the number of grounds between the two lines, on the L06 cable (C26618, 50 mm):
-
-| Grounds between | 1 | 2 | 4 | 8 | 12 |
-| --- | --- | --- | --- | --- | --- |
-| TIE_INPUT → TIE_INPUT | 46.5 | 21.2 | 8.56 | 3.32 | 1.95 |
-| ANALOGUE, LED or TIE_OUTPUT → TIE_INPUT | 42.1 | 19.2 | 7.75 | 3.01 | 1.77 |
-| CLIP → TIE_INPUT | 69.4 | 31.6 | 12.8 | 4.95 | 2.91 |
-
-- At 12 grounds every pair is still above 1.0, so no 40-way order meets the check with two lines of any kind.
-- L08 would not change this either. Under DS-351 that returns for a ruling on the 100 kΩ victim term.
-
-| Link | Worst ratio at 100 kΩ | Pair (aggressor → victim, one ground between) | Pairs above 1.0 |
+| Inputs | Cell behind the TMUX7412F switch | Follower (gain 1) | Buffered input feeds |
 | --- | --- | --- | --- |
-| L01 | 42.16 | TIE_INPUT `/E3/SIG_TIP` → TIE_INPUT `/E3/RISE_TIP` | 95 |
-| L02 | 42.03 | TIE_INPUT `/M4B/1_TIP` → TIE_INPUT `/M4B/2_TIP` | 64 |
-| L03 | 42.02 | TIE_INPUT `/E3/FALL_TIP` → TIE_INPUT `/E6/SIG_TIP` | 32 |
-| L04 | 42.07 | TIE_INPUT `/M4A/4_TIP` → TIE_INPUT `/M4A/3_TIP` | 95 |
-| L05 | 0.898 | ANALOGUE `/N1/PINK_LEVEL` → TIE_OUTPUT `/E3/BIP_TIP` | 0 |
-| L06 | 43.20 | TIE_INPUT `/W1/FOLD_TIP` → TIE_INPUT `/W1/IN_TIP` | 37 |
-| L07 | 0.898 | ANALOGUE `/N1/BLUE_LEVEL` → TIE_OUTPUT `/M4B/SUM_TIP` | 0 |
+| M4A/M4B 1 to 4 (8) | `high_impedance_input`, base variant (BAT54S clamp) | OPA4197IPWR (M4A) or OPA4196IDR (M4B) | `bipolar_attenuverter` R_IN 100 kΩ and a `remote_buffer` |
+| M4A/M4B ATTEN (2) | same | OPA4196IDR or OPA4197IPWR | the same, plus `magnitude_indicator` |
+| E3/E5/E6 SIG (3) | same | OPA4197IPWR (E3) or OPA4196IDR | `gate_trigger_input` R_SHIFT_IN 100 kΩ, `magnitude_indicator` |
+| E3/E5/E6 RISE, FALL (6) | same | OPA4197IPWR (E3) or OPA4196IDR | `envelope` R_RISE_CV / R_FALL_CV 200 kΩ, `magnitude_indicator` |
+| W1 IN (1) | same | OPA4196IDR | `wavefolder` R_INPUT_ATTEN_TOP 100 kΩ, `magnitude_indicator` |
+| W1 FOLD (1) | same | OPA4196IDR | `bipolar_attenuverter` R_IN 100 kΩ, `remote_buffer`, `magnitude_indicator` |
+| W1 BIAS (1) | same | OPA4196IDR | `wavefolder` R_DRIVE_BIAS_BUFFER 1 MΩ, `magnitude_indicator` |
 
-## At 1 kΩ only L06 fails (CLIP → TIE_OUTPUT, 2.515), and moving its clip pair to L07 clears it
+- **TN today:** unconnected on all 22; per-input rows with refs and nets are in `records/desk-tn.json`.
+- **No summing inputs:** none of the 22 is `summing_node_input`.
+- **TN evidence is UNSOURCED for the exact part:**
+  - `pinmap-wqp518ma` labels pad TN "tip-normal label in family CAD; exact terminal mapping unverified";
+  - `fact-wqp-pinout` has the verdict UNSOURCED.
+- **The retained family drawing:** `circuit/sources/jack/Thonkiconn_Jack_Datasheet-new.jpg` (sha256 `fae736d9…`) is
+  the PJ398SM family, not the exact part.
+  - It shows a switched tip and gives a contact resistance of ≤ 0.03 Ω.
+  - Nothing maps it to the WQP518MA pads, so the 0.05 Ω case stays ASSUMED. That is the more conservative value.
+- **`no_inter_module_normals` (true) does not bear:** it forbids normalling from another module. A TN to AGND is a
+  local ground normal.
+- **`signals.jack_switch_contacts` (`"unused"`) does bear:** the fix uses the switch contact. 5c needs the standard
+  owner to change this field or record an exception.
+- **The other cells do not object:**
+  - `input_fault_switch` gets S1 grounded with no plug; no rule was found against that.
+  - `high_impedance_input` keeps R_PD, so the unpatched input still reads 0 V on paper.
+- **Other jack inputs:** all 76 other jack inputs (98 in total) have the same open TN. All 180 WQP518MA in the
+  specification have TN unconnected.
 
-| Link | Worst ratio at 1 kΩ | Pair |
-| --- | --- | --- |
-| L01 | 0.606 | ANALOGUE `/A06/OFFSET_BUFFER` → ANALOGUE `/A04/IN_BUFFER` |
-| L02 | 0.829 | ANALOGUE `/A03/OFFSET_BUFFER` → ANALOGUE `/A01/OFFSET_BUFFER` |
-| L03 | 0.606 | ANALOGUE `/E4/RISE_BUFFER` → ANALOGUE `/E2/RISE_BUFFER` |
-| L04 | 0.829 | ANALOGUE `/E2/EOC` → ANALOGUE `/E1/BIP_CORE` |
-| L05 | 0.898 | ANALOGUE `/N1/PINK_LEVEL` → TIE_OUTPUT `/E3/BIP_TIP` |
-| L06 | 2.515 | CLIP `/M4B/C8321d8_CLIP_N` → TIE_OUTPUT `/M4A/SUM_TIP` (2 pairs above 1.0) |
-| L07 | 0.898 | ANALOGUE `/N1/BLUE_LEVEL` → TIE_OUTPUT `/M4B/SUM_TIP` |
+## Gate check 4 passes with inputs grounded: worst 0.898 for cases 0 and 1 at 0.3 µs, after both clip moves
 
-- **No spacing on L06 itself:** L06 has 0 unused positions, so spacing cannot be added there.
-- **How much spacing the pair needs:** CLIP → TIE_OUTPUT falls below 1.0 with 3 grounds between: 2.65, then 1.21,
-  then 0.72.
-- **The move trial:** the L06 CLIP pair goes to L07's unused tail with a ground on each side, and its L06 places
-  become grounds. After the move both links read 0.898 at most.
-- **Edge sensitivity:** the result depends on the CLIP edge. The worst CLIP pair reads 7.63 at 0.1 µs on L06 and
-  1.31 on L04; at 1.0 µs the L06 value is 0.75.
+- **Clip moves:** the L06 clip pair goes to L07 positions 11–12, and its L06 places become grounds.
+- **L04's clip pair also moves:** T5 still failed on L04 (one ground to `/A06/SUM_NEG`), so its pair goes to L07
+  positions 14–15.
+- **Final scenario `clip_to_L07_from_L06_L04`:** T1 to T5 are clear on all seven links. The one exception is a
+  DS-78 preference on L07 (see the open item below).
 
-## The 62 recorded baseline ratios reproduce, and the tracked link-electrical outputs are byte-identical
+| Link | Case 0 (0.05 Ω) | Case 1 (1 kΩ) | Worst TIE_INPUT victim, case 0 / case 1 | Case 2 (10 kΩ) | Case 3 (25 kΩ) | Case 4 (100 kΩ) |
+| --- | --- | --- | --- | --- | --- | --- |
+| L01 | 0.838 | 0.838 | 0.0013 / 0.600 | 5.99 | 14.87 | 42.16 |
+| L02 | 0.838 | 0.838 | 0.0013 / 0.599 | 5.98 | 14.82 | 42.03 |
+| L03 | 0.838 | 0.838 | 0.0012 / 0.599 | 5.97 | 14.82 | 42.02 |
+| L04 | 0.829 | 0.829 | 0.0013 / 0.599 | 5.98 | 14.84 | 42.07 |
+| L05 | 0.898 | 0.898 | none on the link | 0.898 | 0.898 | 0.898 |
+| L06 | 0.898 | 0.898 | 0.0015 / 0.615 | 6.14 | 15.23 | 43.20 |
+| L07 | 0.898 | 0.898 | none on the link | 0.898 | 0.898 | 0.898 |
 
-- With the override, every recorded link of `link-gate.json` gives its `link-ratios.json` ratio again, to 6 digits.
-- `test_link_electrical.Retained` regenerates the five tracked link-electrical files and finds them equal.
-- The link_electrical tests show the same single failure as base (`test_mom_matches_conformal_map`).
+- **What sets the case 0 and 1 worst:** existing pairs, at 0.898 (ANALOGUE → TIE_OUTPUT) and 0.838
+  (LED → ANALOGUE, harness ANALOGUE reference).
+- **The 10 and 25 kΩ cases** read 6 to 15 (TIE_INPUT → TIE_INPUT across one ground). They are reported, not gated.
+- **Spacing:** nothing is above 1.0 in a gate case, so no spacing was tried.
 
-## The relocated route reproduces 22, 15, 4, 30 + 4 and 14, net for net
+## The 0.1 µs CLIP edge passes only with both moves (0.851 on L07); with the L06 move alone, L04 reads 1.311
 
-- The route is `io_partition60.build` with the S3 parts assigned to core and the source rows left unchanged.
-- It gives the same JR-K nets and kinds as the source-emulated A7 route:
+- **Both moves:** the worst CLIP pair at 0.1 µs is CLIP → TIE_OUTPUT `/W1/OUT_TIP` on L07 at 0.851. Every link is
+  ≤ 0.898.
+- **L06 move alone:** L04's in-place pair gives CLIP → ANALOGUE `/A06/SUM_NEG` 1.311 at 0.1 µs, and 0.387 at 0.3 µs.
 
-| Kind | Nets |
-| --- | --- |
-| `panel_tie_input` | 22 |
-| `panel_tie_output` | 15 |
-| `panel_tie_clip_pair` | 4 |
-| `indicator_led_bridge_one_span` | 44 (14 existing and 30 new) |
-| `panel_tie_led_pair` | 4 |
+## Open: the L07 clip pairs take the last signal position, against the DS-78 outer-position preference
 
-- **Errors in the assignment route:** 357 "split/swapped package region" errors (the assignment differs from the
-  source) and the same 7 split-island errors as A7. Both are expected: the relocation file has not been edited.
-- **The fix:** `panel_tie_kind` now gives the bridge check the assigned region.
-- **The test:** `test_panel_tie_kinds.RelocatedRoute` failed before the fix and passes after it.
+- **The message:** `links_gate.allocation_errors` reports "outer signal positions carry ANALOGUE and CLIP, the
+  preference of DS-78 asks for ranks [2, 2]".
+- **Why no placement avoids it:** every L07 signal sits at positions 1–7, so any unused run that meets T5 puts the
+  clip pairs after them.
+- **Left for a ruling:** a reorder of L07 (an ANALOGUE after the clips) was not tried. It would go beyond the DS-352
+  move.
+
+## The 62 recorded baseline ratios reproduce and the relocated route matches A7, so neither STOP fires
+
+- **Baseline:** with the override, every recorded link of `link-gate.json` gives its `link-ratios.json` ratio again
+  (`math.isclose`, abs 5e-7).
+- **Relocated route:** it gives 22, 15, 4, 30 + 4 and 14, net for net, as in the first run.
+- **STOP handling:** a mismatch in either now exits 2.
 
 ## Retained slew figures set the TIE_OUTPUT and LED nominal; no retained figure gives the CLIP edge
 
@@ -93,16 +102,21 @@ paper bounds on ASSUMED terms; nothing is measured. The tracked `inputs.json` an
 - The three datasheets were read from local copies whose hashes match the bundle sources. None of these figures is
   yet a fact in its owner bundle.
 
-## A tie pair is measured against the victim limit; the harness-relative column stays at 0.838 or below
+## A tie aggressor on an existing victim is scored against the harness ANALOGUE reference
 
-- **Why the limit:** the harness carried no tie line, so it gives no reference. A pair with a tie class uses the
-  victim's `limit_V` (ASSUMED reading).
-- **Information column:** a tie aggressor driven like ANALOGUE (LED, TIE_OUTPUT, TIE_INPUT) is also compared against
-  the harness ANALOGUE reference. Its worst is 0.838 (LED → ANALOGUE).
-- **Pairs left out:** LED and CLIP are not victims, and the two nets of one LED are not counted against each other.
+- **The rule:** a TIE_INPUT, TIE_OUTPUT or LED aggressor on an existing class is scored against the harness
+  `ANALOGUE>victim` minimum. The ratio against the victim limit is also reported (`ratio_vs_limit`).
+- **CLIP and tie victims** use the victim `limit_V` (DS-351, ASSUMED).
+- **Pairs left out:** LED and CLIP are not victims.
 
 ## NOT RUN
 
-- Any measurement of coupling; the LED crosstalk bench item.
-- An A7 order with the CLIP move applied, checked under T1 to T4. Only the ratio trial was run.
-- 5c on tracked files: the `inputs.json` terms and the `tie_classes` rule wait for FA.
+- **Measurements:** any coupling measurement; the bench checks of the TN contact (normally-closed tip contact),
+  of LED and clip edges, and of crosstalk on a flat link. These are not available on paper.
+- **Gain past each follower:** the gain from each buffered input to its module output was not traced. The desk step
+  names the first element only.
+- **JR distance of the moved clip nets:** not computed in this rerun.
+- **An L07 reorder for the DS-78 preference:** not tried; it needs a ruling.
+- **5c on tracked files:** the `inputs.json` cases, T5 in `tie_classes` and `allocation_errors`, the jack cell TN
+  change and `jack_switch_contacts` wait for FA and the 5c instruction.
+- **The TN change for jacks outside S3:** out of scope by design.
