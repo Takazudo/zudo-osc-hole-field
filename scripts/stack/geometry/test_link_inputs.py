@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'scripts/stack/geometry'))
 sys.path.insert(0, str(ROOT))
 import link_net_allocation as lna  # noqa: E402
+import links_gate as lg  # noqa: E402
 
 LINKS = ROOT / 'design/stack/geometry/links'
 
@@ -30,6 +31,25 @@ class Inputs(unittest.TestCase):
         self.assertEqual([p for p in paths if not (ROOT / p).is_file()], [])
         self.assertEqual(tracked(paths), set(paths))
         self.assertFalse(any(p.startswith('.circuit-cache') for p in paths))
+
+
+    def test_links_gate_inputs_are_tracked_files(self):
+        paths = list(lg.REQUIRED_INPUTS)
+        self.assertEqual(lg.missing_inputs(), [])
+        self.assertEqual(tracked(paths), set(paths))
+        self.assertTrue(set(lg.load_input_files()) <= set(paths))
+
+    def test_links_gate_refuses_a_missing_input_before_writing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(len(lg.missing_inputs(tmp)), len(lg.REQUIRED_INPUTS))
+        before = lg.LINK_GATE.read_bytes()
+        real = lg.missing_inputs
+        try:
+            lg.missing_inputs = lambda root=None: [lg.A7_INPUT]
+            self.assertEqual(lg.main([]), 2)
+        finally:
+            lg.missing_inputs = real
+        self.assertEqual(lg.LINK_GATE.read_bytes(), before)
 
 
 class Fh12Copies(unittest.TestCase):
