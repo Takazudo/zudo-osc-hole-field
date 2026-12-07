@@ -1,0 +1,233 @@
+"""FA stage 1a (DS-350): retained-placement loader, applier and extractor, without KiCad."""
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from scripts.pcbgen import retained_placement as rp  # noqa: E402
+from scripts.pcbgen import extract_retained_placement as ex  # noqa: E402
+
+
+class FakePcbnew:
+    F_Cu, B_Cu = 0, 31
+
+
+class FakeFootprint:
+    def __init__(self, ref, x, y, layer, angle):
+        self.ref, self.pos, self.layer, self.angle = ref, (x, y), layer, angle
+
+    def GetReference(self): return self.ref
+    def GetPosition(self): return self.pos
+    def SetPosition(self, v): self.pos = v
+    def GetLayer(self): return self.layer
+    def GetOrientationDegrees(self): return self.angle
+    def SetOrientationDegrees(self, a): self.angle = a
+
+    def Flip(self, _centre, _leftright):
+        self.layer = FakePcbnew.B_Cu if self.layer == FakePcbnew.F_Cu else FakePcbnew.F_Cu
+        self.angle = (180 - self.angle) % 360
+
+
+class FakeBoard:
+    def __init__(self, fps): self.fps = fps
+    def GetFootprints(self): return list(self.fps)
+
+
+def vec(x, y): return (round(x, 6), round(y, 6))
+def to_kicad(x, y): return (x + 100.0, y + 50.0)
+
+
+def pose_doc(board_id='osc-test', poses=None, **over):
+    doc = {'schema_version': 1, 'kind': rp.KIND, 'board_id': board_id,
+           'source': {'path': 'x/board.kicad_pcb', 'sha256': '0' * 64},
+           'poses': poses if poses is not None else
+           {'R1': {'x_mm': 1.0, 'y_mm': 2.0, 'side': 'B.Cu', 'kicad_orientation_deg': 90.0}}}
+    doc.update(over)
+    return doc
+
+
+class Loader(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, doc, board_id='osc-test'):
+        path = rp.default_path(board_id, self.root)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(doc))
+        return path
+
+    def test_no_file_means_no_poses(self):
+        self.assertEqual(rp.load('osc-test', root=self.root), {})
+
+    def test_tracked_tree_has_no_pose_file_yet(self):
+        self.assertFalse((ROOT / 'design/partition/retained-placement').exists())
+
+    def test_reads_a_valid_file(self):
+        self.write(pose_doc())
+        self.assertEqual(rp.load('osc-test', root=self.root),
+                         {'R1': {'x_mm': 1.0, 'y_mm': 2.0, 'side': 'B.Cu', 'kicad_orientation_deg': 90.0}})
+
+    def test_refuses_bad_files(self):
+        bad = [pose_doc(schema_version=2), pose_doc(kind='poses'), pose_doc(board_id='osc-other'),
+               pose_doc(source={'path': 'x'}), pose_doc(poses={}),
+               pose_doc(poses={'R1': {'x_mm': 1.0, 'y_mm': 2.0, 'side': 'In1.Cu', 'kicad_orientation_deg': 0}}),
+               pose_doc(poses={'R1': {'x_mm': 1.0, 'y_mm': 2.0, 'side': 'F.Cu'}}),
+               pose_doc(poses={'R1': {'x_mm': float('nan'), 'y_mm': 2.0, 'side': 'F.Cu', 'kicad_orientation_deg': 0}}),
+               pose_doc(poses={'R1': {'x_mm': True, 'y_mm': 2.0, 'side': 'F.Cu', 'kicad_orientation_deg': 0}})]
+        for doc in bad:
+            self.write(doc, 'osc-test')
+            with self.assertRaises(ValueError, msg=json.dumps(doc)[:120]):
+                rp.load('osc-test', root=self.root)
+
+    def test_one_pose_source_per_board(self):
+        self.write(pose_doc())
+        other = rp.pose_file_path('osc-test', self.root)
+        other.parent.mkdir(parents=True)
+        other.write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'one pose source per board'):
+            rp.load('osc-test', root=self.root)
+
+    def test_refs_must_be_netlisted_and_free(self):
+        poses = {'R1': {}, 'J1': {}}
+        rp.check_refs(poses, {'R1', 'J1'}, set())
+        with self.assertRaisesRegex(ValueError, 'not in the board netlist'):
+            rp.check_refs(poses, {'R1'}, set())
+        with self.assertRaisesRegex(ValueError, 'fixed hardware'):
+            rp.check_refs(poses, {'R1', 'J1'}, {'J1'})
+
+
+class Applier(unittest.TestCase):
+    def board(self):
+        return FakeBoard([FakeFootprint('R1', 100.0, 50.0, FakePcbnew.F_Cu, 0.0),
+                          FakeFootprint('R2', 110.0, 60.0, FakePcbnew.F_Cu, 90.0)])
+
+    def state(self, board):
+        return {fp.ref: (fp.pos, fp.layer, fp.angle) for fp in board.fps}
+
+    POSES = {'R1': {'x_mm': 5.0, 'y_mm': 6.0, 'side': 'B.Cu', 'kicad_orientation_deg': 270.0},
+             'R2': {'x_mm': 10.0, 'y_mm': 10.0, 'side': 'F.Cu', 'kicad_orientation_deg': 90.0}}
+
+    def test_sets_face_position_and_angle(self):
+        b = self.board()
+        changed = rp.apply(b, self.POSES, FakePcbnew, vec, to_kicad)
+        self.assertEqual(self.state(b)['R1'], ((105.0, 56.0), FakePcbnew.B_Cu, 270.0))
+        self.assertEqual(changed, ['R1'])
+
+    def test_angle_is_set_after_the_flip(self):
+        b = self.board()
+        rp.apply(b, {'R1': {'x_mm': 0.0, 'y_mm': 0.0, 'side': 'B.Cu', 'kicad_orientation_deg': 0.0}}, FakePcbnew, vec, to_kicad)
+        self.assertEqual(self.state(b)['R1'][2], 0.0)
+
+    def test_mutation_an_altered_pose_changes_the_output(self):
+        base = self.board()
+        rp.apply(base, self.POSES, FakePcbnew, vec, to_kicad)
+        for field, value in (('x_mm', 5.5), ('y_mm', 6.25), ('side', 'F.Cu'), ('kicad_orientation_deg', 180.0)):
+            poses = json.loads(json.dumps(self.POSES))
+            poses['R1'][field] = value
+            b = self.board()
+            rp.apply(b, poses, FakePcbnew, vec, to_kicad)
+            self.assertNotEqual(self.state(b)['R1'], self.state(base)['R1'], field)
+            self.assertEqual(self.state(b)['R2'], self.state(base)['R2'], field)
+
+    def test_a_pose_for_an_absent_footprint_stops(self):
+        with self.assertRaisesRegex(ValueError, 'not on the board'):
+            rp.apply(self.board(), {'R9': self.POSES['R1']}, FakePcbnew, vec, to_kicad)
+
+    def test_sync_hook_runs_after_the_component_loop_and_before_the_holes(self):
+        text = (ROOT / 'scripts/pcbgen/sync.py').read_text()
+        hook = text.index('retained_placement.apply(board,retained,pcbnew,vec,to_kicad)')
+        self.assertLess(text.index('owned_refs.add(c.ref)'), hook)
+        self.assertLess(hook, text.index('# Drawing-defined NPTH mounting holes'))
+        self.assertIn('retained_placement.check_refs(retained,refs,set(by_ref))', text)
+
+
+BOARD = '''(kicad_pcb
+\t(footprint "Lib:R0603"
+\t\t(layer "B.Cu")
+\t\t(uuid "a")
+\t\t(at 110.5 60.25 270)
+\t\t(property "Reference" "R1"
+\t\t)
+\t)
+\t(footprint "Lib:SW"
+\t\t(layer "F.Cu")
+\t\t(at 131.5 235)
+\t\t(property "Reference" "SW1"
+\t\t)
+\t)
+\t(footprint ""
+\t\t(locked yes)
+\t\t(layer "F.Cu")
+\t\t(at 115.5 171)
+\t\t(property "Reference" "MH_K-SUP-1"
+\t\t)
+\t)
+)
+'''
+
+
+class Extractor(unittest.TestCase):
+    def test_reads_poses_in_the_panel_frame_including_unnamed_footprints(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / 'b.kicad_pcb'
+            p.write_text(BOARD)
+            poses = ex.read_poses(p)
+        self.assertEqual(poses['R1'], {'x_mm': 10.5, 'y_mm': 10.25, 'side': 'B.Cu', 'kicad_orientation_deg': 270.0,
+                                       'footprint': 'Lib:R0603'})
+        self.assertEqual(poses['SW1']['kicad_orientation_deg'], 0.0)
+        self.assertIn('MH_K-SUP-1', poses)
+
+    def test_extract_checks_hashes_and_leaves_out_holes_and_fixed_hardware(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / 'target.kicad_pcb').write_text(BOARD)
+            (tmp / 'source.kicad_pcb').write_text(BOARD.replace('110.5 60.25 270', '111.5 60.25 270'))
+            h = lambda n: hashlib.sha256((tmp / n).read_bytes()).hexdigest()  # noqa: E731
+            entry = {'target': {'path': 'target.kicad_pcb', 'sha256': h('target.kicad_pcb')},
+                     'placement_source': {'path': 'source.kicad_pcb', 'sha256': h('source.kicad_pcb')}}
+            fixed = {'SW1': {'ref': 'SW1', 'x_mm': 31.5, 'y_mm': 185.0, 'rot_deg': 180}}
+            with mock.patch.object(ex, 'fixed_hardware', return_value=fixed):
+                doc, record = ex.extract('osc-test', entry, tmp)
+                self.assertEqual(sorted(doc['poses']), ['R1'])
+                self.assertEqual(record['holes_left_out'], ['MH_K-SUP-1'])
+                row = record['fixed_left_out'][0]
+                self.assertEqual((row['ref'], row['xy_equal'], row['rotation_equal']), ('SW1', True, False))
+                self.assertEqual(record['common_pose_differs'], ['R1'])
+                entry['target']['sha256'] = '1' * 64
+                with self.assertRaisesRegex(ValueError, 'SHA-256'):
+                    ex.extract('osc-test', entry, tmp)
+
+    def test_written_file_loads_with_the_applier_schema(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / 't.kicad_pcb').write_text(BOARD)
+            h = hashlib.sha256((tmp / 't.kicad_pcb').read_bytes()).hexdigest()
+            entry = {'target': {'path': 't.kicad_pcb', 'sha256': h}, 'placement_source': {'path': 't.kicad_pcb', 'sha256': h}}
+            with mock.patch.object(ex, 'fixed_hardware', return_value={}):
+                doc, _ = ex.extract('osc-test', entry, tmp)
+            path = rp.default_path('osc-test', tmp)
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(doc))
+            self.assertEqual(set(rp.load('osc-test', root=tmp)), {'R1', 'SW1'})
+
+    def test_sources_name_the_ds350_targets(self):
+        spec = json.loads(ex.SOURCES.read_text())
+        self.assertEqual({k: v['target']['sha256'][:8] for k, v in spec['boards'].items()},
+                         {'osc-core': '2d6ddeaa', 'osc-jack-left': '4035ce51', 'osc-jack-right': 'fb58d7d5',
+                          'osc-control': 'e1a075eb'})
+        self.assertEqual({k: v['placement_source']['sha256'][:8] for k, v in spec['boards'].items()},
+                         {'osc-core': 'c12c1616', 'osc-jack-left': 'b219e112', 'osc-jack-right': 'ac724e99',
+                          'osc-control': '40c306e1'})
+
+
+if __name__ == '__main__':
+    unittest.main()

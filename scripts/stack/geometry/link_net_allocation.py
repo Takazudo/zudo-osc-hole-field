@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'scripts/stack/geometry'))
 sys.path.insert(0, str(ROOT))
 import links_gate as lg  # noqa: E402
+import link_inputs  # noqa: E402
 from scripts.schgen.project_boards import project, interface_family  # noqa: E402
 
 GATE = 'design/stack/geometry/links/link-gate.json'
@@ -37,8 +38,37 @@ def nets(path):
     return {n for n in re.findall(r'\(net "([^"]+)"\)', (ROOT / path).read_text()) if not n.startswith('unconnected-')}
 
 
+# FA stage 1a (DS-350): the K nets are read from a tracked extract of K_FILE, pinned by that board's SHA-256.
+K_NETS = 'design/stack/geometry/links/k-allocation-nets.json'
+
+
+def k_nets():
+    """(nets, sha256) of K_FILE as recorded in K_NETS."""
+    doc = json.loads((ROOT / K_NETS).read_text())
+    if doc.get('source', {}).get('path') != K_FILE:
+        raise SystemExit(f'{K_NETS} is not an extract of {K_FILE}')
+    return set(doc['nets']), doc['source']['sha256']
+
+
+def write_k_nets(board):
+    """Write K_NETS from a copy of K_FILE whose SHA-256 the caller has in hand."""
+    doc = {'schema_version': 1, 'status': 'net names of the K allocation board (FA stage 1a, DS-350); unvalidated draft',
+           'source': {'path': K_FILE, 'sha256': hashlib.sha256(Path(board).read_bytes()).hexdigest()},
+           'nets': sorted({n for n in re.findall(r'\(net "([^"]+)"\)', Path(board).read_text()) if not n.startswith('unconnected-')})}
+    (ROOT / K_NETS).write_text(json.dumps(doc, indent=1) + '\n')
+
+
+def missing_inputs(root=None):
+    return link_inputs.missing([GATE, K_NETS, *FRONT.values(), *link_inputs.LINKS_GATE_INPUTS], root or ROOT)
+
+
 def main():
-    if not (ROOT / K_FILE).exists(): raise SystemExit(f'{K_FILE} is absent; seed that K candidate (the tracked K board is not the allocation source)')
+    if sys.argv[1:2] == ['--extract-k-nets']:
+        return write_k_nets(sys.argv[2])
+    missing = missing_inputs()
+    if missing:
+        raise SystemExit('link net allocation: missing input ' + ', '.join(missing)
+                         + (f' ({K_NETS} is the tracked net extract of {K_FILE})' if K_NETS in missing else ''))
     check = sys.argv[1:] == ['--check']
     gate = json.loads((ROOT / GATE).read_text())
     k_path = K_FILE
@@ -57,7 +87,7 @@ def main():
         except ValueError:
             return 'UNCLASSIFIED'
 
-    K = nets(k_path)
+    K, k_sha = k_nets()
     F = {b: nets(p) for b, p in FRONT.items()}
     target = {b: sorted(name(t) for t in (F[b] & K) - RAILS) for b in FRONT}
     target['JL-P'] = sorted(name(t) for t in (F['JL'] & F['P']) - RAILS - K)
@@ -122,7 +152,7 @@ def main():
     res = {
         'schema_version': 1,
         'status': 'DERIVED net allocation for the flat links from the current board netlists (DS-248 d); link sites and sizes from link-gate.json unchanged; unvalidated drafts; K pass-through nets for JL-P are not yet in K\'s schematic source (FH12 source task)',
-        'provenance': {'generator': 'scripts/stack/geometry/link_net_allocation.py', 'input_sha256': {p: sha(p) for p in [GATE, k_path, *FRONT.values()]},
+        'provenance': {'generator': 'scripts/stack/geometry/link_net_allocation.py', 'input_sha256': {p: k_sha if p == k_path else sha(p) for p in [GATE, k_path, *FRONT.values()]},
                        'K_netlist': k_path, 'names': 'project_boards.net_token canon (board files store hashed tokens)'},
         'rules': {'carry': 'nets on both the front board and K, rails and AGND excluded; JL-P: nets on both JL and P and not on K',
                   'order': 'DS-62 with DS-77 to DS-79 (links_gate.allocation_errors rule a8); unused positions count as grounds',

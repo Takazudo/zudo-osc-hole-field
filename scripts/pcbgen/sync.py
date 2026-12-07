@@ -214,6 +214,12 @@ def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_pa
             if net_name is None:pad.SetNetCode(0)
             else:pad.SetNet(nets[net_name])
         owned_refs.add(c.ref)
+    # FA stage 1a (DS-350): a retained-placement file, when present, sets x, y, face and angle last; none, no change.
+    from scripts.pcbgen import retained_placement
+    retained=retained_placement.load(board_id)
+    if retained:
+        retained_placement.check_refs(retained,refs,set(by_ref))
+        retained_placement.apply(board,retained,pcbnew,vec,to_kicad)
     # Drawing-defined NPTH mounting holes are generator-owned footprints.
     for hole in definition.mounting_holes:
         ref=f"MH_{hole['id']}";fp=old_managed.get(ref)

@@ -1,0 +1,124 @@
+"""FA stage 1a (DS-350): the generated block of the board rule files."""
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from scripts.pcbgen import board_rules as br  # noqa: E402
+
+SETS = {'a': {'comment': '# rule set a', 'rules': ['(rule "a1" (constraint clearance (min 0.2mm)))']},
+        'b': {'comment': '# rule set b', 'rules': ['(rule "b1" (constraint clearance (min 0.3mm)))',
+                                                   '(rule "b2" (constraint clearance (min 0.4mm)))']}}
+
+
+def rules_file(tmp, assignments, sets=SETS):
+    path = Path(tmp) / 'rules.json'
+    path.write_text(json.dumps({'schema_version': 1, 'rule_sets': sets, 'assignments': assignments}))
+    return path
+
+
+class TrackedList(unittest.TestCase):
+    def test_tracked_list_assigns_nothing_and_every_rule_file_is_unchanged(self):
+        sets, assignments = br.load_rules(br.RULES)
+        self.assertEqual(assignments, {})
+        self.assertEqual(sorted(sets), ['clt-socket-npth', 'fh12-lands'])
+        plan = br.plan(ROOT / 'boards', sets, assignments)
+        self.assertTrue(plan)
+        for path, (current, new) in plan.items():
+            self.assertEqual(new, current, path)
+        self.assertEqual(br.main(['--check']), 0)
+
+    def test_tracked_rule_texts_equal_the_study_texts(self):
+        sets, _ = br.load_rules(br.RULES)
+        self.assertEqual(len(sets['fh12-lands']['rules']), 2)
+        self.assertIn("memberOfFootprint('J7?????')", sets['fh12-lands']['rules'][0])
+        self.assertIn("memberOfFootprint('J60?01')", sets['clt-socket-npth']['rules'][0])
+
+
+class Generator(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.boards = Path(self.tmp.name) / 'boards'
+        for b in ('osc-x', 'osc-y'):
+            (self.boards / b).mkdir(parents=True)
+        self.head = '(version 1)\n(rule "own" (constraint clearance (min 0.1mm)))\n'
+        (self.boards / 'osc-x' / 'osc-x.kicad_dru').write_text(self.head)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_rules(self, assignments, *extra):
+        return br.main(['--rules', str(rules_file(self.tmp.name, assignments)), '--boards-dir', str(self.boards), *extra])
+
+    def dru(self, b):
+        p = self.boards / b / f'{b}.kicad_dru'
+        return p.read_text() if p.exists() else None
+
+    def test_empty_list_is_byte_identical(self):
+        before = (self.boards / 'osc-x' / 'osc-x.kicad_dru').read_bytes()
+        self.assertEqual(self.run_rules({}), 0)
+        self.assertEqual((self.boards / 'osc-x' / 'osc-x.kicad_dru').read_bytes(), before)
+        self.assertIsNone(self.dru('osc-y'))
+
+    def test_block_is_appended_and_hand_text_kept(self):
+        self.run_rules({'osc-x': ['a', 'b']})
+        text = self.dru('osc-x')
+        self.assertTrue(text.startswith(self.head))
+        self.assertEqual(text[len(self.head):].splitlines(),
+                         [br.BEGIN, '# rule set a', SETS['a']['rules'][0], '# rule set b', *SETS['b']['rules'], br.END])
+
+    def test_rerun_is_idempotent_and_reassignment_replaces_the_block(self):
+        self.run_rules({'osc-x': ['a', 'b']})
+        once = self.dru('osc-x')
+        self.run_rules({'osc-x': ['a', 'b']})
+        self.assertEqual(self.dru('osc-x'), once)
+        self.assertEqual(self.run_rules({'osc-x': ['a', 'b']}, '--check'), 0)
+        self.run_rules({'osc-x': ['b']})
+        self.assertNotIn('# rule set a', self.dru('osc-x'))
+        self.assertEqual(self.dru('osc-x').count(br.BEGIN), 1)
+
+    def test_removing_the_assignment_restores_the_original_bytes(self):
+        self.run_rules({'osc-x': ['a']})
+        self.assertEqual(self.run_rules({}, '--check'), 1)
+        self.run_rules({})
+        self.assertEqual(self.dru('osc-x'), self.head)
+
+    def test_a_board_without_a_rule_file_gets_one(self):
+        self.run_rules({'osc-y': ['a']})
+        self.assertEqual(self.dru('osc-y'), '(version 1)\n' + '\n'.join([br.BEGIN, '# rule set a', SETS['a']['rules'][0], br.END]) + '\n')
+
+    def test_check_reports_drift_without_writing(self):
+        self.assertEqual(self.run_rules({'osc-x': ['a']}, '--check'), 1)
+        self.assertEqual(self.dru('osc-x'), self.head)
+
+    def test_refusals(self):
+        with self.assertRaises(ValueError):
+            self.run_rules({'osc-x': ['zzz']})
+        with self.assertRaises(FileNotFoundError):
+            self.run_rules({'osc-none': ['a']})
+        (self.boards / 'osc-x' / 'osc-x.kicad_dru').write_text(self.head + br.BEGIN + '\n')
+        with self.assertRaisesRegex(ValueError, 'malformed'):
+            self.run_rules({})
+        bad = dict(SETS, c={'comment': 'no hash', 'rules': ['(rule "c")']})
+        with self.assertRaises(ValueError):
+            br.load_rules(rules_file(self.tmp.name, {}, bad))
+
+    def test_fa_assignment_reproduces_the_candidate_rule_items(self):
+        """With the FA assignment the K file equals the eight-layer K candidate's file, less the two marker lines."""
+        target = Path('/mnt/project-files/osc-fh12-variant/eight-layer/boards/v8-osc-core/osc-core.kicad_dru')
+        if not target.exists():
+            self.skipTest('durable candidate not mounted')
+        shutil.copy(ROOT / 'boards/osc-core/osc-core.kicad_dru', self.boards / 'osc-x' / 'osc-x.kicad_dru')
+        sets, _ = br.load_rules(br.RULES)
+        rules = rules_file(self.tmp.name, {'osc-x': ['fh12-lands']}, sets)
+        br.main(['--rules', str(rules), '--boards-dir', str(self.boards)])
+        got = [l for l in self.dru('osc-x').splitlines() if l not in (br.BEGIN, br.END)]
+        self.assertEqual(got, target.read_text().splitlines())
+
+
+if __name__ == '__main__':
+    unittest.main()
