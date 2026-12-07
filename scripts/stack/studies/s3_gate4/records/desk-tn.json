@@ -1,0 +1,826 @@
+{
+ "status": "DESK STEP (DS-352, Addendum 9); read only; specification as generated; unvalidated draft",
+ "inputs": 22,
+ "stop": [],
+ "cells": {
+  "high_impedance_input/base": 22
+ },
+ "rows": [
+  {
+   "net": "/E3/FALL_TIP",
+   "jack": "J1503",
+   "jack_role": "envelope:J_FALL",
+   "tn_net": "unconnected",
+   "fault_switch": "U4304",
+   "protected_net": "/E3/FALL_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/E3/C7b4897_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U4346",
+    "mpn": "OPA4197IPWR",
+    "gain": 1.0,
+    "output": "/E3/FALL_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R4369",
+     "pin": "1",
+     "role": "envelope:R_FALL_CV",
+     "value": "200 kΩ"
+    },
+    {
+     "ref": "U4348",
+     "pin": "5",
+     "role": "magnitude_indicator:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/E3/RISE_TIP",
+   "jack": "J1502",
+   "jack_role": "envelope:J_RISE",
+   "tn_net": "unconnected",
+   "fault_switch": "U4303",
+   "protected_net": "/E3/RISE_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/E3/C2882f4_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U4346",
+    "mpn": "OPA4197IPWR",
+    "gain": 1.0,
+    "output": "/E3/RISE_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R4352",
+     "pin": "1",
+     "role": "envelope:R_RISE_CV",
+     "value": "200 kΩ"
+    },
+    {
+     "ref": "U4348",
+     "pin": "3",
+     "role": "magnitude_indicator:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/E3/SIG_TIP",
+   "jack": "J1501",
+   "jack_role": "envelope:J_SIG",
+   "tn_net": "unconnected",
+   "fault_switch": "U4302",
+   "protected_net": "/E3/SIG_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/E3/C33e306_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U4346",
+    "mpn": "OPA4197IPWR",
+    "gain": 1.0,
+    "output": "/E3/SIG_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R4317",
+     "pin": "1",
+     "role": "gate_trigger_input:R_SHIFT_IN",
+     "value": "100000 Ω"
+    },
+    {
+     "ref": "U4347",
+     "pin": "12",
+     "role": "magnitude_indicator:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/E5/FALL_TIP",
+   "jack": "J1703",
+   "jack_role": "envelope:J_FALL",
+   "tn_net": "unconnected",
+   "fault_switch": "U4504",
+   "protected_net": "/E5/FALL_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/E5/C7b4897_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U4546",
+    "mpn": "OPA4196IDR",
+    "gain": 1.0,
+    "output": "/E5/FALL_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R4569",
+     "pin": "1",
+     "role": "envelope:R_FALL_CV",
+     "value": "200 kΩ"
+    },
+    {
+     "ref": "U4548",
+     "pin": "5",
+     "role": "magnitude_indicator:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/E5/RISE_TIP",
+   "jack": "J1702",
+   "jack_role": "envelope:J_RISE",
+   "tn_net": "unconnected",
+   "fault_switch": "U4503",
+   "protected_net": "/E5/RISE_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/E5/C2882f4_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U4546",
+    "mpn": "OPA4196IDR",
+    "gain": 1.0,
+    "output": "/E5/RISE_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R4552",
+     "pin": "1",
+     "role": "envelope:R_RISE_CV",
+     "value": "200 kΩ"
+    },
+    {
+     "ref": "U4548",
+     "pin": "3",
+     "role": "magnitude_indicator:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/E5/SIG_TIP",
+   "jack": "J1701",
+   "jack_role": "envelope:J_SIG",
+   "tn_net": "unconnected",
+   "fault_switch": "U4502",
+   "protected_net": "/E5/SIG_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/E5/C33e306_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U4546",
+    "mpn": "OPA4196IDR",
+    "gain": 1.0,
+    "output": "/E5/SIG_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R4517",
+     "pin": "1",
+     "role": "gate_trigger_input:R_SHIFT_IN",
+     "value": "100000 Ω"
+    },
+    {
+     "ref": "U4547",
+     "pin": "12",
+     "role": "magnitude_indicator:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/E6/FALL_TIP",
+   "jack": "J1803",
+   "jack_role": "envelope:J_FALL",
+   "tn_net": "unconnected",
+   "fault_switch": "U4604",
+   "protected_net": "/E6/FALL_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/E6/C7b4897_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U4646",
+    "mpn": "OPA4196IDR",
+    "gain": 1.0,
+    "output": "/E6/FALL_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R4669",
+     "pin": "1",
+     "role": "envelope:R_FALL_CV",
+     "value": "200 kΩ"
+    },
+    {
+     "ref": "U4648",
+     "pin": "5",
+     "role": "magnitude_indicator:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/E6/RISE_TIP",
+   "jack": "J1802",
+   "jack_role": "envelope:J_RISE",
+   "tn_net": "unconnected",
+   "fault_switch": "U4603",
+   "protected_net": "/E6/RISE_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/E6/C2882f4_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U4646",
+    "mpn": "OPA4196IDR",
+    "gain": 1.0,
+    "output": "/E6/RISE_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R4652",
+     "pin": "1",
+     "role": "envelope:R_RISE_CV",
+     "value": "200 kΩ"
+    },
+    {
+     "ref": "U4648",
+     "pin": "3",
+     "role": "magnitude_indicator:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/E6/SIG_TIP",
+   "jack": "J1801",
+   "jack_role": "envelope:J_SIG",
+   "tn_net": "unconnected",
+   "fault_switch": "U4602",
+   "protected_net": "/E6/SIG_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/E6/C33e306_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U4646",
+    "mpn": "OPA4196IDR",
+    "gain": 1.0,
+    "output": "/E6/SIG_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R4617",
+     "pin": "1",
+     "role": "gate_trigger_input:R_SHIFT_IN",
+     "value": "100000 Ω"
+    },
+    {
+     "ref": "U4647",
+     "pin": "12",
+     "role": "magnitude_indicator:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/M4A/1_TIP",
+   "jack": "J1101",
+   "jack_role": "mix4_vca:J_1",
+   "tn_net": "unconnected",
+   "fault_switch": "U8302",
+   "protected_net": "/M4A/1_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/M4A/Caeced9_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U8314",
+    "mpn": "OPA4197IPWR",
+    "gain": 1.0,
+    "output": "/M4A/1_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R8313",
+     "pin": "1",
+     "role": "bipolar_attenuverter:R_IN",
+     "value": "100000 Ω"
+    },
+    {
+     "ref": "U8309",
+     "pin": "3",
+     "role": "remote_buffer:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/M4A/2_TIP",
+   "jack": "J1102",
+   "jack_role": "mix4_vca:J_2",
+   "tn_net": "unconnected",
+   "fault_switch": "U8303",
+   "protected_net": "/M4A/2_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/M4A/C5eb398_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U8314",
+    "mpn": "OPA4197IPWR",
+    "gain": 1.0,
+    "output": "/M4A/2_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R8323",
+     "pin": "1",
+     "role": "bipolar_attenuverter:R_IN",
+     "value": "100000 Ω"
+    },
+    {
+     "ref": "U8309",
+     "pin": "10",
+     "role": "remote_buffer:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/M4A/3_TIP",
+   "jack": "J1103",
+   "jack_role": "mix4_vca:J_3",
+   "tn_net": "unconnected",
+   "fault_switch": "U8304",
+   "protected_net": "/M4A/3_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/M4A/C7750d4_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U8314",
+    "mpn": "OPA4197IPWR",
+    "gain": 1.0,
+    "output": "/M4A/3_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R8333",
+     "pin": "1",
+     "role": "bipolar_attenuverter:R_IN",
+     "value": "100000 Ω"
+    },
+    {
+     "ref": "U8310",
+     "pin": "3",
+     "role": "remote_buffer:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/M4A/4_TIP",
+   "jack": "J1104",
+   "jack_role": "mix4_vca:J_4",
+   "tn_net": "unconnected",
+   "fault_switch": "U8305",
+   "protected_net": "/M4A/4_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/M4A/C2be340_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U8314",
+    "mpn": "OPA4197IPWR",
+    "gain": 1.0,
+    "output": "/M4A/4_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R8343",
+     "pin": "1",
+     "role": "bipolar_attenuverter:R_IN",
+     "value": "100000 Ω"
+    },
+    {
+     "ref": "U8310",
+     "pin": "10",
+     "role": "remote_buffer:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/M4A/ATTEN_TIP",
+   "jack": "J1105",
+   "jack_role": "mix4_vca:J_ATTEN",
+   "tn_net": "unconnected",
+   "fault_switch": "U8306",
+   "protected_net": "/M4A/ATTEN_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/M4A/Cb5ae41_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U8317",
+    "mpn": "OPA4196IDR",
+    "gain": 1.0,
+    "output": "/M4A/ATTEN_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R8358",
+     "pin": "1",
+     "role": "bipolar_attenuverter:R_IN",
+     "value": "100000 Ω"
+    },
+    {
+     "ref": "U8311",
+     "pin": "5",
+     "role": "remote_buffer:A",
+     "value": "OPA4196IDR"
+    },
+    {
+     "ref": "U8318",
+     "pin": "10",
+     "role": "magnitude_indicator:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/M4B/1_TIP",
+   "jack": "J1201",
+   "jack_role": "mix4_vca:J_1",
+   "tn_net": "unconnected",
+   "fault_switch": "U8402",
+   "protected_net": "/M4B/1_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/M4B/Caeced9_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U8414",
+    "mpn": "OPA4196IDR",
+    "gain": 1.0,
+    "output": "/M4B/1_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R8413",
+     "pin": "1",
+     "role": "bipolar_attenuverter:R_IN",
+     "value": "100000 Ω"
+    },
+    {
+     "ref": "U8409",
+     "pin": "3",
+     "role": "remote_buffer:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/M4B/2_TIP",
+   "jack": "J1202",
+   "jack_role": "mix4_vca:J_2",
+   "tn_net": "unconnected",
+   "fault_switch": "U8403",
+   "protected_net": "/M4B/2_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/M4B/C5eb398_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U8414",
+    "mpn": "OPA4196IDR",
+    "gain": 1.0,
+    "output": "/M4B/2_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R8423",
+     "pin": "1",
+     "role": "bipolar_attenuverter:R_IN",
+     "value": "100000 Ω"
+    },
+    {
+     "ref": "U8409",
+     "pin": "10",
+     "role": "remote_buffer:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/M4B/3_TIP",
+   "jack": "J1203",
+   "jack_role": "mix4_vca:J_3",
+   "tn_net": "unconnected",
+   "fault_switch": "U8404",
+   "protected_net": "/M4B/3_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/M4B/C7750d4_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U8414",
+    "mpn": "OPA4196IDR",
+    "gain": 1.0,
+    "output": "/M4B/3_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R8433",
+     "pin": "1",
+     "role": "bipolar_attenuverter:R_IN",
+     "value": "100000 Ω"
+    },
+    {
+     "ref": "U8410",
+     "pin": "3",
+     "role": "remote_buffer:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/M4B/4_TIP",
+   "jack": "J1204",
+   "jack_role": "mix4_vca:J_4",
+   "tn_net": "unconnected",
+   "fault_switch": "U8405",
+   "protected_net": "/M4B/4_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/M4B/C2be340_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U8414",
+    "mpn": "OPA4196IDR",
+    "gain": 1.0,
+    "output": "/M4B/4_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R8443",
+     "pin": "1",
+     "role": "bipolar_attenuverter:R_IN",
+     "value": "100000 Ω"
+    },
+    {
+     "ref": "U8410",
+     "pin": "10",
+     "role": "remote_buffer:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/M4B/ATTEN_TIP",
+   "jack": "J1205",
+   "jack_role": "mix4_vca:J_ATTEN",
+   "tn_net": "unconnected",
+   "fault_switch": "U8406",
+   "protected_net": "/M4B/ATTEN_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/M4B/Cb5ae41_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U8417",
+    "mpn": "OPA4197IPWR",
+    "gain": 1.0,
+    "output": "/M4B/ATTEN_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R8458",
+     "pin": "1",
+     "role": "bipolar_attenuverter:R_IN",
+     "value": "100000 Ω"
+    },
+    {
+     "ref": "U8411",
+     "pin": "5",
+     "role": "remote_buffer:A",
+     "value": "OPA4196IDR"
+    },
+    {
+     "ref": "U8418",
+     "pin": "10",
+     "role": "magnitude_indicator:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/W1/BIAS_TIP",
+   "jack": "J1108",
+   "jack_role": "wavefolder:J_BIAS",
+   "tn_net": "unconnected",
+   "fault_switch": "U5204",
+   "protected_net": "/W1/BIAS_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/W1/C554ad0_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U5212",
+    "mpn": "OPA4196IDR",
+    "gain": 1.0,
+    "output": "/W1/BIAS_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R5248",
+     "pin": "1",
+     "role": "wavefolder:R_DRIVE_BIAS_BUFFER",
+     "value": "1 MΩ"
+    },
+    {
+     "ref": "U5213",
+     "pin": "10",
+     "role": "magnitude_indicator:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/W1/FOLD_TIP",
+   "jack": "J1207",
+   "jack_role": "wavefolder:J_FOLD",
+   "tn_net": "unconnected",
+   "fault_switch": "U5203",
+   "protected_net": "/W1/FOLD_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/W1/C74d1de_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U5212",
+    "mpn": "OPA4196IDR",
+    "gain": 1.0,
+    "output": "/W1/FOLD_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R5225",
+     "pin": "1",
+     "role": "bipolar_attenuverter:R_IN",
+     "value": "100000 Ω"
+    },
+    {
+     "ref": "U5207",
+     "pin": "10",
+     "role": "remote_buffer:A",
+     "value": "OPA4196IDR"
+    },
+    {
+     "ref": "U5213",
+     "pin": "5",
+     "role": "magnitude_indicator:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  },
+  {
+   "net": "/W1/IN_TIP",
+   "jack": "J1107",
+   "jack_role": "wavefolder:J_IN",
+   "tn_net": "unconnected",
+   "fault_switch": "U5202",
+   "protected_net": "/W1/IN_PROTECTED",
+   "cell": [
+    "high_impedance_input"
+   ],
+   "variant": "base",
+   "sense_net": "/W1/C8df94f_SENSE",
+   "clamp": "BAT54S,215",
+   "follower": {
+    "ref": "U5212",
+    "mpn": "OPA4196IDR",
+    "gain": 1.0,
+    "output": "/W1/IN_BUFFER"
+   },
+   "feeds": [
+    {
+     "ref": "R5240",
+     "pin": "1",
+     "role": "wavefolder:R_INPUT_ATTEN_TOP",
+     "value": "100 kΩ"
+    },
+    {
+     "ref": "U5213",
+     "pin": "3",
+     "role": "magnitude_indicator:A",
+     "value": "OPA4196IDR"
+    }
+   ]
+  }
+ ],
+ "tn_evidence": {
+  "verdict": "UNSOURCED",
+  "bundle_pin_map": {
+   "pin_map_id": "pinmap-wqp518ma",
+   "TN": {
+    "symbol_pin": "TN",
+    "name": "TIP_NORMAL",
+    "footprint_pad": "TN",
+    "function": "tip-normal label in family CAD; exact terminal mapping unverified",
+    "net": "UNASSIGNED"
+   },
+   "reviewed_by": "Pin labels audited against the existing CAD asset; exact WQP518MA terminal mapping remains UNSOURCED; nets are unassigned."
+  },
+  "bundle_fact": {
+   "fact_id": "fact-wqp-pinout",
+   "value": "The project CAD representation labels T as tip, TN as tip-normal, and S as sleeve; exact WQP518MA terminal mapping remains unconfirmed.",
+   "verdict": "UNSOURCED",
+   "provenance": "UNVERIFIED",
+   "locator": "Figure in retained image: Retained PJ398SM-family drawing and cad-qingpu-wqp518ma receipt; source does not confirm exact WQP drills or terminals."
+  },
+  "family_drawing": {
+   "source_id": "src-wqp-family-drawing",
+   "sha256": "fae736d9826acd87360abe74ec0cffc51388e491647030139d2479617b482413",
+   "retained_path": "circuit/sources/jack/Thonkiconn_Jack_Datasheet-new.jpg",
+   "reads": "PJ398SM family drawing (Thonkiconn, not the exact WQP518MA): SCHEMATIC shows a switched tip with terminals 1, 2, 3; SPECIFICATION 2 contact resistance <= 0.03 Ohm. Family only; the bundle does not map these terminals to the WQP518MA pads, so neither the TN function nor the figure is adopted for the exact part"
+  },
+  "contact_resistance_for_the_victim_case": "0.05 Ohm ASSUMED (no exact-part figure; above the family 0.03 Ohm, which gives the larger capacitive term)"
+ },
+ "standard": {
+  "no_inter_module_normals": {
+   "value": true,
+   "bears": "no: it forbids normalling one module from another; a TN to AGND is a local ground normal and carries no other module signal"
+  },
+  "jack_switch_contacts": {
+   "value": "unused",
+   "bears": "yes: the standard declares jack switch contacts unused; TN to AGND uses the switch contact, so the fix needs this rule changed or an exception through the standard owner"
+  },
+  "input_fault_switch": "TN to AGND grounds the jack side (S1) of the fault switch with no plug; the cell notes say GND must stay connected with patch sleeves; no rule found against a grounded S1",
+  "high_impedance_input": "R_PD 100 kOhm to AGND at PROTECTED stays; with TN to AGND the unpatched input reads 0 V as today (through the switch on resistance), so the cell function is unchanged on paper"
+ },
+ "other_jack_inputs": {
+  "input_jacks_total": 98,
+  "others": 76,
+  "others_by_tn": {
+   "open": 76
+  }
+ },
+ "all_wqp518ma_tn": {
+  "open": 180
+ }
+}
