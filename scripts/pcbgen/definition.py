@@ -163,6 +163,10 @@ def validate_slots(slots):
         if not isinstance(ex,list) or any(not isinstance(k,str) or not k for k in ex) or len(set(ex))!=len(ex):raise ValueError('invalid keepout exceptions')
 
 
+def _unit_between(p,q):
+    n=math.dist(p,q);return ((q[0]-p[0])/n,(q[1]-p[1])/n)
+
+
 def slot_findings(slots,outline,mounting_holes,keepouts,corner_radius=0.0):
     """Every failed slot check, as text (an empty list passes): full_round, straight length against cable width plus the
     margin; corner_fillet, recorded length against cable width plus the margin and end flat (width - 2 r) against the
@@ -170,7 +174,8 @@ def slot_findings(slots,outline,mounting_holes,keepouts,corner_radius=0.0):
     item inside the outline with the minimum web to every outline edge (a notch: except the edge it opens onto, which
     must span it); the minimum web to every other item and to every mounting hole; and no keep-out met unless listed in
     keepout_exceptions (an exception that meets nothing is also reported). A notch needs an outline with sharp corners
-    (corner_radius 0), since sync splices it into a sharp edge."""
+    (corner_radius 0), since sync splices it into a sharp edge. On a rounded outline every cut-out also stays at least
+    the fillet's tangent length + min_web from each corner vertex."""
     r=float(slots['end_radius_mm']);web=float(slots['min_web_mm']);margin=float(slots['straight_over_cable_mm'])
     form=slots.get('form','full_round')
     pts=[tuple(p) for p in outline];out=[];parts={}
@@ -193,6 +198,14 @@ def slot_findings(slots,outline,mounting_holes,keepouts,corner_radius=0.0):
         if not (point_in_polygon(a,pts) and point_in_polygon(b,pts)):out.append(f'{i}: core outside the outline')
         d=cutout_edge_distance(parts[i],pts,skip)
         if d<web-1e-9:out.append(f'{i}: web {d:.4f} mm to the outline')
+        if corner_radius:
+            # The fillet arc lies within its tangent length t of the sharp vertex, so a cut-out at least t + web from
+            # the vertex keeps the web to the arc; the straight edges are measured above.
+            for k,p in enumerate(pts):
+                u=_unit_between(p,pts[k-1]);v=_unit_between(p,pts[(k+1)%len(pts)])
+                t=corner_radius/math.tan(math.acos(max(-1.0,min(1.0,u[0]*v[0]+u[1]*v[1])))/2)
+                dv=cutout_point_distance(parts[i],p)
+                if dv<t+web-1e-9:out.append(f'{i}: {dv:.4f} mm from rounded corner {list(p)}, under tangent {t:.4f} + web {web} mm')
     ids=list(parts)
     for k,i in enumerate(ids):
         for j in ids[k+1:]:

@@ -53,6 +53,15 @@ class LoaderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'notch .*sharp corners'):
             self.load(fixture(corner_radius_mm=2.0, slots=slots(NOTCH)))
 
+    def test_web_to_a_rounded_corner_is_not_taken_from_the_sharp_polygon(self):
+        # 2.0 mm from both sharp edges at the (5, 17) corner, but 1.79 mm from its r 3 fillet.
+        near = slot('c', (7.75, 19.0), (7.75, 24.5))
+        self.assertEqual(self.load(fixture(slots=slots(near))).slots['items'][0]['id'], 'c')
+        with self.assertRaisesRegex(ValueError, 'c: .*rounded corner'):
+            self.load(fixture(corner_radius_mm=3.0, slots=slots(near)))
+        clear = slot('d', (10.75, 22.0), (10.75, 27.5))
+        self.assertEqual(len(self.load(fixture(corner_radius_mm=3.0, slots=slots(clear))).slots['items']), 1)
+
 
 if __name__ == '__main__':
     unittest.main()
