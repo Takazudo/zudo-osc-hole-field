@@ -75,3 +75,46 @@ README headings state the verdict; end with a NOT RUN list with reasons.
 | Rev | Date | Change |
 | --- | --- | --- |
 | 1 | 2026-12-07 | First issue (DS-342) |
+
+## Addendum 1 (DS-343, 2026-12-07): panel ties, link terms and the stage 3 set
+
+All other terms of Revision 1 stand. Cloud only. Every board is a scratch draft; nothing is adopted; #318 stays HOLD.
+
+### Stage 1 correction
+
+- The stop "a candidate instance holds locked parts" is withdrawn. Locked hardware stays on JR; its nets are
+  panel ties that cross JR-K. STOP only if a set would require a locked part to move.
+
+### Stage 1d: tie census for S3 (desk, before stage 3)
+
+Per panel tie (75): net, hardware part and pin, kind (jack input, jack output, switch contact of a jack, LED,
+pot end, pot wiper, other), what drives it, and the parts on the net that stay on JR or move to K.
+
+- Confirm for each jack input that its input resistor and protection parts move to K. A tie that is the node
+  side of an input is a STOP.
+- Assign link positions: a wiper or other high-impedance tie has a ground position on both sides; an LED net has
+  a ground position beside it and no audio or CV tie beside it. Existing position classes of `link-gate.json`
+  are kept.
+- Recount positions and added links under these terms. STOP if more than one added 40-way link is needed.
+- List LED currents where the specification gives them, else "NOT AVAILABLE".
+
+### Stage 3: set and terms
+
+- Trial S3: M4A, M4B, E5, E6, E3, W1.
+- Place the added FH12 40-way connector on the JR scratch board (rear face, as the others), with its lands and
+  courtyard, at a site reported with its reason. Its K side and slot are listed, not placed.
+- Route each tie as a link net in class 7. Report ties completed of 75, beside the earlier link nets.
+- Report open edges by kind and instance beside 293 and beside stage 2, and separately: edges of removed
+  instances that are gone, edges of ties that are new, and the change on the remaining 11 instances.
+- Gate C: at most 140 open edges (ASSUMED).
+- S2 is run after S3 only if S3 ends at or under 100 open edges (ASSUMED) and the budget allows.
+
+### NOT RUN by design (added)
+
+- Signal level, crosstalk, noise and cable-length effects of panel ties on the flat links.
+- LED current return paths on K.
+- K placement of the 357 moved parts and K's routing load.
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 1 | 2026-12-07 | DS-343: stop rule corrected; tie census and link terms; S3 trial with the added link |
