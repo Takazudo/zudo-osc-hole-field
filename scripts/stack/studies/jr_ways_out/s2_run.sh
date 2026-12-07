@@ -105,13 +105,18 @@ for n in $(seq "$FROM" "$LAST"); do
   APPLIED+=("$S/prop-$n-$c.json")
   if [[ $n -le 2 ]]; then
     python3 - "$S/rec-$n-$c.json" "$c" "$ST0" <<'PY' || { echo "STOP: class $n incomplete" >&2; exit 1; }
-import json, sys
+import json, os, sys
 r = json.load(open(sys.argv[1]))
 st = json.load(open(sys.argv[3]))
 NL = sum(c['lands'] for c in st['item6_fh12']['connectors']); NS = sum(c['signal_lands'] for c in st['item6_fh12']['connectors'])
 NP = len(st['item7_critical_nets']['bypass_pairs_M1']['pairs'])
 if sys.argv[2] == 'escapes':
-    ok = not r['failed'] and len(r['lands']) == NL and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == NS
+    # JRW_C1_ALLOW (manager ruling, stage 3 measurement run): named lands may stay without escape; unset, unchanged
+    allow = set(filter(None, os.environ.get('JRW_C1_ALLOW', '').split(',')))
+    failed = {f"{f['ref']}.{f['land']}" for f in r['failed']}
+    ok = failed <= allow and len(r['lands']) == NL and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == NS - len(failed)
+    if failed:
+        print('lands without escape allowed by ruling', sorted(failed))
 else:
     ok = not r['link_failed'] and not r['via_failed'] and len(r['pairs']) == NP
 print('class complete' if ok else 'class INCOMPLETE')

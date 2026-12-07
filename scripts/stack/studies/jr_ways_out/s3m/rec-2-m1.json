@@ -1,0 +1,2384 @@
+{
+ "class": "m1",
+ "segments": 253,
+ "vias": 112,
+ "router": "scripts/pcbgen/grid_router.route, unchanged",
+ "params": {
+  "res": 0.1,
+  "via_drill": 0.3,
+  "hole_clearance": 0.25,
+  "edge_clearance": 0.5,
+  "window_mm": 8.0,
+  "plane_window_mm": 3.0,
+  "max_expansions": 2000000,
+  "plane_max_expansions": 300000,
+  "grow": {
+   "+12V": 0.05,
+   "-12V": 0.05,
+   "+5V": 0.05,
+   "AGND": 0.05
+  },
+  "signal_layers": [
+   "F.Cu",
+   "In2.Cu",
+   "In3.Cu",
+   "In6.Cu",
+   "B.Cu"
+  ]
+ },
+ "pairs": [
+  {
+   "pair": "C6117-U6105",
+   "net": "+12V",
+   "faces": "opposite",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact",
+   "link_vias": 1,
+   "via_to_supply_pad_mm": [
+    1.3601
+   ],
+   "via_within_2mm": true,
+   "link_copper": [
+    "eb87feb9-375e-5494-b0b8-41c4f9a09d23",
+    "adc6e069-9fd6-56b6-a241-7f9db328019c",
+    "e3221b86-e076-5afd-98a0-8bb0e8f4e87a"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 1.36,
+   "via_copper": [
+    "f883f5ed-c192-50dd-b86f-efca2c7cc52a",
+    "8366a299-ed2c-5adb-ba37-2de96e83f7b6"
+   ]
+  },
+  {
+   "pair": "C6118-U6105",
+   "net": "-12V",
+   "faces": "opposite",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact",
+   "link_vias": 1,
+   "via_to_supply_pad_mm": [
+    1.3601
+   ],
+   "via_within_2mm": true,
+   "link_copper": [
+    "3f4810a6-2eaf-5683-9ad8-d205093321cb",
+    "102358ee-169c-5ccb-a321-3986d78427a3",
+    "68539dbf-706b-5688-bb3f-b0764c3159dd"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 1.36,
+   "via_copper": [
+    "c6af8e06-93e3-57c7-9e3e-e09247a5a559",
+    "ec1ac612-a554-5cb5-84b6-fd71b7d498aa"
+   ]
+  },
+  {
+   "pair": "C7309-U7302",
+   "net": "-12V",
+   "faces": "opposite",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact",
+   "link_vias": 1,
+   "via_to_supply_pad_mm": [
+    0.7
+   ],
+   "via_within_2mm": true,
+   "link_copper": [
+    "2db495ad-6c35-5d45-8816-81512ef70358",
+    "7948b364-4c6b-5f0a-9092-2fbb32464847",
+    "1897a315-6f85-5d18-a4e3-7f031901634e"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 1.3,
+   "via_copper": [
+    "426aafa7-852d-5ef4-ab69-d362e7352b43",
+    "9b84b811-9107-5f12-b9bc-30f3d903b42b"
+   ]
+  },
+  {
+   "pair": "C7111-U7103",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.511,
+   "link_copper": [
+    "3112174f-4c17-547f-81af-d3058474b983"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "eb662a57-4b2d-582d-8e4b-6b1f2cd60366",
+    "a8ee08e0-42cb-57dd-a751-632e9e5c87e2"
+   ]
+  },
+  {
+   "pair": "C4416-U4402",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.52,
+   "link_copper": [
+    "b47ca2bf-56e7-5d1d-82e8-b9c7ffdac93e"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "12d90cdc-9cb6-59ae-a700-69379e7168cb",
+    "5acf5c79-83a9-5cd9-b8d6-f856c3538643"
+   ]
+  },
+  {
+   "pair": "C7209-U7202",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.521,
+   "link_copper": [
+    "a65549be-f7d8-594c-80d6-fba6e8be019d"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "824cdd93-38c5-5615-9139-570c698e982f",
+    "f43e3028-8668-5b7a-8043-5869dc796b6a"
+   ]
+  },
+  {
+   "pair": "C7510-U7503",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.53,
+   "link_copper": [
+    "d0fedaf6-5542-539e-a904-1a66fa1cc185"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "c56577f3-b128-5784-b6fd-d2c35da52df6",
+    "c7f5ecbb-631d-54ee-8bfa-631924b4c004"
+   ]
+  },
+  {
+   "pair": "C4415-U4402",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.531,
+   "link_copper": [
+    "0f2f8a62-164c-5e55-ac18-f1d02a2abc1d"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "dcdac03c-5d8b-5c64-b680-620d630ba961",
+    "7e62e00a-8a00-5a9d-a2ed-65c7cb8ddfc4"
+   ]
+  },
+  {
+   "pair": "C4419-U4404",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.531,
+   "link_copper": [
+    "647e24f2-e429-5990-adb4-15ef359df739"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "a11b310d-5dc7-5489-b144-870def1c32fb",
+    "aaa8dc35-b152-5e52-8567-ce26dfb4377f"
+   ]
+  },
+  {
+   "pair": "C7108-U7102",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.543,
+   "link_copper": [
+    "97526bb0-d726-598b-8a8f-17f81153ddb6"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "ef00266a-a9b7-58e3-8d20-25b579e738ba",
+    "312fe7f5-5d13-5c4d-8932-6a1be59f6afc"
+   ]
+  },
+  {
+   "pair": "C4218-U4203",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.581,
+   "link_copper": [
+    "800bbd24-192f-5c30-a54f-233b848e6c6c"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "f58e2a88-6744-584f-97dd-f4d842930f41",
+    "027fdee0-54a6-5789-bc1d-540c8866d909"
+   ]
+  },
+  {
+   "pair": "C4418-U4403",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.581,
+   "link_copper": [
+    "372cfc6c-49d0-5818-a7b9-e7145b89f66c"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "488058ee-e16d-5f84-8cd5-ee82dae112ac",
+    "aa7435c1-2fa0-5433-a326-16d949ccf0a3"
+   ]
+  },
+  {
+   "pair": "C4117-U4103",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.621,
+   "link_copper": [
+    "b9520112-579e-538c-844d-a6f92e13d1a4"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 1.921,
+   "via_copper": [
+    "baf2de04-aeb7-52e6-9c43-845f3e40bfce",
+    "6d68ffe4-ba7d-5672-a023-2118c6a44451"
+   ]
+  },
+  {
+   "pair": "C4217-U4203",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.621,
+   "link_copper": [
+    "21e4a142-77c8-55ee-81b9-382ac92c0dbb"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 1.921,
+   "via_copper": [
+    "dca6e865-63b8-5502-acf6-1db7d25d58c9",
+    "7d190ad2-b48c-5b02-a0ab-8eee866c8ff2"
+   ]
+  },
+  {
+   "pair": "C4417-U4403",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.621,
+   "link_copper": [
+    "ead600e1-e965-5c6e-b96e-8d80eedf8c72"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 1.921,
+   "via_copper": [
+    "74e3b94e-9b80-5238-97b3-a305b0c30130",
+    "abe874ae-a36c-5e11-9b31-b7ebe2433b9a"
+   ]
+  },
+  {
+   "pair": "C7411-U7403",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.621,
+   "link_copper": [
+    "0275e9f6-68af-5747-ad94-177eff225c78"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 1.204,
+   "via_copper": [
+    "01bbfb02-7050-56f8-bbb2-9249ace9b69f",
+    "d30e8538-d9fd-5d62-b9a2-c7fbf7c32f2a"
+   ]
+  },
+  {
+   "pair": "C7509-U7502",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.621,
+   "link_copper": [
+    "47b22f2e-53d8-5235-a4ba-86b43c58306e"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "35b96071-7069-5d7e-95f2-da073cfb4119",
+    "991c4b8c-e467-58af-8073-4abe5fd35bc8"
+   ]
+  },
+  {
+   "pair": "C7109-U7102",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.66,
+   "link_copper": [
+    "9dea19c0-f200-50ae-b9b5-064dd1df2461"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 1.36,
+   "via_copper": [
+    "091d2ad5-3426-5f02-a95f-12978000ea7f",
+    "f340ce83-bf99-5048-a782-c9912fbed4a7"
+   ]
+  },
+  {
+   "pair": "C4220-U4204",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.671,
+   "link_copper": [
+    "f1544378-2655-5608-9e3d-18494d24fa5a"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.806,
+   "via_copper": [
+    "3b453d10-ac04-5544-8b18-1628b7dbe296",
+    "a9e87772-cac0-51d9-8ae1-3a67ab260e25"
+   ]
+  },
+  {
+   "pair": "C4420-U4404",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.671,
+   "link_copper": [
+    "a5e53bd7-088e-541c-836e-8fd0a35259de"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.806,
+   "via_copper": [
+    "612cd970-14da-59b3-98dc-b85c254e194c",
+    "9d9513ab-eb14-5886-b161-f220eea54cb7"
+   ]
+  },
+  {
+   "pair": "C7208-U7202",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.681,
+   "link_copper": [
+    "6d56bcde-1449-5d0c-a9b5-022327b2364f"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "a7efe639-a9f3-5cc3-8f69-b94d4c68027b",
+    "6fb10905-0e14-5066-b284-e271b1952a29"
+   ]
+  },
+  {
+   "pair": "C7110-U7103",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.691,
+   "link_copper": [
+    "df84f25a-70cd-56e0-8054-8e58c6ddeae5"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "e3f9c11d-7f00-5364-8ea7-80d059b34c85",
+    "c3e78428-0bb3-52d2-80e5-aaaa2bad9a61"
+   ]
+  },
+  {
+   "pair": "C7311-U7303",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.706,
+   "link_copper": [
+    "ad98d8a7-a63d-5066-8f9b-d749fe501af1"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "f586d332-95d1-5a59-83cb-9a26e75a69fa",
+    "7d4d51aa-ba31-5a1e-b3cb-7eb10166fe06"
+   ]
+  },
+  {
+   "pair": "C7610-U7603",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.715,
+   "link_copper": [
+    "83f443cb-bfbc-58b7-ba4e-4dde1724e900"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "3cc1372c-eb8d-5576-a071-99d77ddfc01f",
+    "77f05435-1ba0-5812-ae62-42395c43f6e1"
+   ]
+  },
+  {
+   "pair": "C7308-U7302",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.723,
+   "link_copper": [
+    "88d65281-57cc-5dd2-a28b-395eeac62b9b"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "8e0ed709-5b7f-5e30-b6a6-0068ad731e6a",
+    "667909a5-c89b-57e7-b293-e0adec51ae5b"
+   ]
+  },
+  {
+   "pair": "C4118-U4103",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.731,
+   "link_copper": [
+    "beef2009-f069-5246-91f1-a16deb7ceb0a"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "e6e147f2-4941-5a2b-acfc-5be3ea8a1e06",
+    "ff2a0af6-7872-53a6-9227-fb074d852ec6"
+   ]
+  },
+  {
+   "pair": "C4219-U4204",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.731,
+   "link_copper": [
+    "cf1ad1e0-8331-56f5-a3ca-b4d94f9dbba8"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "dbeeb47d-6f56-53cd-8851-a587bc120da7",
+    "5e831c02-4859-5f5d-925b-928a8449b0d2"
+   ]
+  },
+  {
+   "pair": "C4116-U4102",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.86,
+   "link_copper": [
+    "d91d0eb1-c274-5bb2-ba33-d5df121ace50",
+    "c2fe9a8a-4927-5b56-b411-b8e55cd1fa24"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.894,
+   "via_copper": [
+    "a990d68c-8d6d-5caf-9b58-bed7b8c623fc",
+    "e1f3c753-ced3-56d8-b9a4-438b0a4339fb"
+   ]
+  },
+  {
+   "pair": "C7315-U7308",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.895,
+   "link_copper": [
+    "89b29f7e-5b49-5556-a0f1-d12b0f2cc2a4"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.806,
+   "via_copper": [
+    "20b65357-8242-5723-8dd5-b5cd90d3f37a",
+    "03957b1f-7f4b-5a4b-84a2-7424ed3ad66f"
+   ]
+  },
+  {
+   "pair": "C7313-U7307",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.915,
+   "link_copper": [
+    "05e9b9d0-2136-5d0d-84fb-8e6f1707c924"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "a8bd769e-1028-5d1c-8bc1-64b1c6738eae",
+    "84a70a4c-e2c8-5ce3-9f4a-41b8fb5cb71d"
+   ]
+  },
+  {
+   "pair": "C7121-U7106",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.96,
+   "link_copper": [
+    "45c84ce9-3d1e-55e3-9985-fdaaecd754f8",
+    "99713156-6529-54b3-9604-f35c3b9c6c88"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "c4c6c3f1-f67a-57a0-ac1c-02c9e5c28491",
+    "4a678db1-4810-509c-8952-4f499aa6fc38"
+   ]
+  },
+  {
+   "pair": "C7221-U7206",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.96,
+   "link_copper": [
+    "87a6292a-f1dc-53c1-973d-cd70b7ab3b7c",
+    "a4a0e644-c063-5168-8064-a71c1f9c2571"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "8554cbe8-a075-59e0-a78b-a75e703629a3",
+    "dd36c9e0-c0b2-511d-9279-af61d393ebc7"
+   ]
+  },
+  {
+   "pair": "C7321-U7306",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.96,
+   "link_copper": [
+    "5f0a1b63-924a-53e6-b74e-28750a3de0f6",
+    "6eb1c100-8517-5a22-94da-76c42c2b7984"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "05d95de6-c456-584f-894b-841fef0de81f",
+    "ff139ebc-d0c3-593d-bb0a-781416f0f4b0"
+   ]
+  },
+  {
+   "pair": "C7421-U7406",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.96,
+   "link_copper": [
+    "2587f752-16a3-59bc-a29b-7bac750ed423",
+    "13c76b41-13ae-5225-91b4-37f7b116ac32"
+   ],
+   "plane_via_ok": false,
+   "plane_via_width_mm": null,
+   "plane_via_method": null,
+   "plane_via_track_mm": null,
+   "via_copper": []
+  },
+  {
+   "pair": "C7521-U7506",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.96,
+   "link_copper": [
+    "d302e9b6-ca7a-56a3-a116-18dd39aec278",
+    "1abb69b8-9d83-52c6-8bed-474d3dd16abf"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "3d38e1d0-4659-557a-9375-d1102fb4fa53",
+    "192f20b5-8303-51ca-91e1-bdecb5ebf04a"
+   ]
+  },
+  {
+   "pair": "C7621-U7606",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 1.972,
+   "link_copper": [
+    "213158ef-7d67-56b4-8356-df423a64c2e1",
+    "0ef39a1b-dadf-5b2e-913e-365f8fcd8cd0"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.806,
+   "via_copper": [
+    "2e082040-d7f4-5647-ade3-2c08e8847f17",
+    "7923017a-3ef8-56fb-894a-3b2e47190d81"
+   ]
+  },
+  {
+   "pair": "C7120-U7106",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.069,
+   "link_copper": [
+    "0386c702-a422-5789-8d6a-a7fcc7339d78",
+    "52544582-cccf-5791-815f-51264f805304"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "f807d152-6528-547f-b871-57b3cada6aff",
+    "60dff947-28cf-5764-a259-d4672eb3fe0c"
+   ]
+  },
+  {
+   "pair": "C7220-U7206",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.069,
+   "link_copper": [
+    "4062f53e-c22f-5f2e-97a4-e7708ea3fdde",
+    "758a25fc-77e6-5fab-bfa4-5d24ea7ab573"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 1.105,
+   "via_copper": [
+    "f8c5c188-4506-59cf-96a3-b2048884a192",
+    "5d16dc3c-c23d-53cf-8499-d8b3eb1e08c0"
+   ]
+  },
+  {
+   "pair": "C7520-U7506",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.069,
+   "link_copper": [
+    "6ac71d26-7bcb-5680-91d5-c0f51d829cf1",
+    "f04d75cb-049b-52a0-b638-75e7a2a9ead4"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 4.215,
+   "via_copper": [
+    "5a3ec3c4-580e-580e-a003-624f3768b9d7",
+    "caf63cfb-da05-53a8-a19e-00deadee8cb9"
+   ]
+  },
+  {
+   "pair": "C7320-U7306",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.169,
+   "link_copper": [
+    "1bb7bd44-0ff2-5226-9610-c7420e6b35e2",
+    "c05c7484-7aa1-5635-843a-b35897db0046"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "d7198611-e970-5afa-909b-a4ccedd13128",
+    "cb320479-04db-5130-9810-07a72cbd2580"
+   ]
+  },
+  {
+   "pair": "C7420-U7406",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.169,
+   "link_copper": [
+    "e7f25fea-4090-52ec-bed1-c43ae567eeec",
+    "b73cdc2e-cc06-574a-9ca0-c2f5e010e0f5"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "c7198869-5105-59d5-9f4f-9a7e45f35be5",
+    "b5d57151-1c8a-5c7e-8f9f-377730cc39bb"
+   ]
+  },
+  {
+   "pair": "C7514-U7508",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.19,
+   "link_copper": [
+    "47668124-c36a-5239-82b4-e3c2e7a2d451"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.894,
+   "via_copper": [
+    "071a7786-48b7-5614-832c-6f07e3cb1410",
+    "9db3f4cf-3b46-5311-b1ea-826349ebd4e9"
+   ]
+  },
+  {
+   "pair": "C7414-U7408",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.218,
+   "link_copper": [
+    "91f6cd2f-610c-50c2-a020-10b3cc80092e"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "28ece06d-af3a-5f5d-a304-332c0b7dd56e",
+    "6f654851-9d03-5942-b342-135396082535"
+   ]
+  },
+  {
+   "pair": "C4276-U4248",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.245,
+   "link_copper": [
+    "eb13a918-cacd-5aab-88c6-59a19a248ad1"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "83cbb953-be94-5c15-8ce4-fe1f12d77001",
+    "67d077b8-c167-568d-8651-06df860742e7"
+   ]
+  },
+  {
+   "pair": "C4476-U4448",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.245,
+   "link_copper": [
+    "891da3da-9227-51ec-a8ec-6661e1a3e84d"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "40f3b46e-3f55-501d-8946-e65c2316844d",
+    "26a2ef62-b861-5379-9f22-26e793d24da2"
+   ]
+  },
+  {
+   "pair": "C7612-U7607",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.246,
+   "link_copper": [
+    "fb0064f8-0710-51b5-b94c-cf347f1fffaf"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "a2753827-b01f-58ef-83d4-48a88c0fb65f",
+    "03ab7f89-76c6-5e50-b41d-bde590a4dd66"
+   ]
+  },
+  {
+   "pair": "C7114-U7108",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.26,
+   "link_copper": [
+    "739c9c41-d0e6-5f53-b892-6220c981669c"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "322a2d9a-dce4-5479-86be-9f65a7ff57f0",
+    "1606798f-28de-54d1-99af-f35dc251c1ec"
+   ]
+  },
+  {
+   "pair": "C7312-U7307",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.275,
+   "link_copper": [
+    "212587f3-32a9-5a51-8d64-e833c4dd8a6b"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.854,
+   "via_copper": [
+    "c0f0fb58-7206-5dac-a6a7-b0757b90f11b",
+    "ea903223-e10c-5db1-ba61-b9dc9836167a"
+   ]
+  },
+  {
+   "pair": "C7413-U7407",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.275,
+   "link_copper": [
+    "5bc324f2-238c-557d-b89b-83010f5ba39d"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.806,
+   "via_copper": [
+    "b0a7c74e-2ef6-5e88-a844-432f25f24443",
+    "5de3265d-449f-57be-a376-5e42e3ddca20"
+   ]
+  },
+  {
+   "pair": "C7423-U7409",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.276,
+   "link_copper": [
+    "e31ac1bf-4cd6-5c9f-b5d0-5502ddb71f18"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "fad11c24-6260-58f1-97f8-6d6b3b57cc3a",
+    "dc4a1031-128d-5110-9c3e-4b8de3fe0ab9"
+   ]
+  },
+  {
+   "pair": "C7213-U7207",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.277,
+   "link_copper": [
+    "fb1bd0c1-eac2-5749-8705-3a1529d48fe4"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "737d66fa-992e-520a-9943-25b6e5ccf60b",
+    "b8553e30-b190-5710-85c2-a36c4d1ff86c"
+   ]
+  },
+  {
+   "pair": "C7422-U7409",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.278,
+   "link_copper": [
+    "3146e3d4-c0a4-5d4f-9911-e356c3badb17"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "c58bfef8-9b20-595a-988a-e00e4b4bab2e",
+    "6e02c975-1287-5047-b5b4-8aef4d5410fe"
+   ]
+  },
+  {
+   "pair": "C7215-U7208",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.287,
+   "link_copper": [
+    "35f6f9aa-62c0-55ba-86ce-f8c819211eb7"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "95cd25b4-e590-538c-bd08-8439e01ce8e3",
+    "99a3c889-0dc9-53f8-9fdf-2302eeb40088"
+   ]
+  },
+  {
+   "pair": "C7212-U7207",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.295,
+   "link_copper": [
+    "2e77c1e5-6636-5974-811a-b628170550ac"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "5b003efb-07e9-5dfe-becd-3ae7a7e934a5",
+    "8cd4b5c6-4858-535c-abae-dbf1ecf5e678"
+   ]
+  },
+  {
+   "pair": "C7214-U7208",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.295,
+   "link_copper": [
+    "67829b59-81f5-5125-9c34-3c6e1d7b6fce"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "839a647b-4705-58b5-88b9-720388b5c1fd",
+    "edc68b2f-91d1-597f-9f0c-b6b0d9107fad"
+   ]
+  },
+  {
+   "pair": "C7314-U7308",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.85,
+   "link_copper": [
+    "84554c6e-e168-5267-a580-c881e199a5c5",
+    "0220580a-3f49-5bbc-b47f-38bad066ab83",
+    "3333e996-3889-5b08-b212-0fc8b4cd3d01"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.943,
+   "via_copper": [
+    "f39336e3-855a-58e4-8155-93dd1ae6dc92",
+    "6984e4bf-84c8-5440-ba5d-1e05b1fd92ae"
+   ]
+  },
+  {
+   "pair": "C7115-U7108",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.296,
+   "link_copper": [
+    "80ad3378-7081-52db-822b-3450c4efdb66"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.906,
+   "via_copper": [
+    "01dd0b77-2ea7-58d3-8b34-c1f6d75af967",
+    "0452e595-1164-55a5-8ad3-3b9014ced836"
+   ]
+  },
+  {
+   "pair": "C7122-U7109",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.305,
+   "link_copper": [
+    "76deec71-5a2e-5429-81cb-c67716e84d97"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.806,
+   "via_copper": [
+    "31bb6a16-3944-5ae8-b3d7-a192bf925933",
+    "484404e4-f11e-591c-aac0-8c082cda5d98"
+   ]
+  },
+  {
+   "pair": "C4177-U4148",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.305,
+   "link_copper": [
+    "a75fa383-6890-5908-8e0d-daa61ba5f2b7"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "e8c9be21-4aa6-5773-9484-37f1a2d74207",
+    "b3116de5-79f4-5f02-b57c-3472b313e898"
+   ]
+  },
+  {
+   "pair": "C7522-U7509",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.307,
+   "link_copper": [
+    "4cb0ba5c-c66e-5a21-a9d1-380f72708f52"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "66b710ff-ca31-5eb6-b1f0-b203358366a1",
+    "4069da12-91f6-5208-906c-5c63154f95b2"
+   ]
+  },
+  {
+   "pair": "C7608-U7602",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.317,
+   "link_copper": [
+    "fafaf4e6-3bcc-5f6d-afd8-7cb4f0cb25ad"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "b6c28a38-0f41-58d8-baca-68823bd849e3",
+    "75b3ede0-20ee-5f56-9fd2-4a4a74a67681"
+   ]
+  },
+  {
+   "pair": "C7112-U7107",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.32,
+   "link_copper": [
+    "66bae740-7765-5bdf-b982-0a712918d84b"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.9,
+   "via_copper": [
+    "91ebce8b-f88b-5d74-97dd-aec9ca85b809",
+    "6cbf66ec-af6b-5033-bf3c-c381b45d90ad"
+   ]
+  },
+  {
+   "pair": "C4216-U4202",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.321,
+   "link_copper": [
+    "ba523943-1785-5d55-b883-6c0d0af8e4b4"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "cdf6b51b-9681-57ab-b702-0c8b15e8c289",
+    "0766ed6f-b221-55dd-9bef-26310b5b5c02"
+   ]
+  },
+  {
+   "pair": "C7408-U7402",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.322,
+   "link_copper": [
+    "185e8bf8-79f6-5b6f-aac1-ee5cd0232d6b"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "03150955-1e3e-500e-a977-6851dd628b18",
+    "d702ac9b-f02c-5fee-96de-1d39e4b89456"
+   ]
+  },
+  {
+   "pair": "C4119-U4104",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.323,
+   "link_copper": [
+    "b063e406-5c21-5bee-8abc-b22d472508e8"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "97a6dc19-0e5b-519a-87fd-57c0e9414f29",
+    "758c30e0-e933-5330-8dfb-7139a034351e"
+   ]
+  },
+  {
+   "pair": "C7310-U7303",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.325,
+   "link_copper": [
+    "08365c91-5c92-554c-b2b1-d17f7abaeea0"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "f22cc370-0599-5759-80ab-f05cb4a932de",
+    "5f394102-ec93-5a60-a56e-dc9944c688cf"
+   ]
+  },
+  {
+   "pair": "C7614-U7608",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.332,
+   "link_copper": [
+    "1b16a70c-7c13-5da5-9b8a-0647bd537376"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 1.118,
+   "via_copper": [
+    "b178f926-f0ec-5755-8b2b-752c421313af",
+    "4ae8b3ae-89ca-5142-afa1-679eda9f08b9"
+   ]
+  },
+  {
+   "pair": "C4215-U4202",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.334,
+   "link_copper": [
+    "3ba13b78-1096-586e-9653-8c94aa325d7f"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "472c8461-cb66-52a1-8071-6b5cc33d95c1",
+    "15193f7e-68b0-584c-a664-f04b873e5673"
+   ]
+  },
+  {
+   "pair": "C7609-U7602",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.336,
+   "link_copper": [
+    "420cb8c0-27f8-5bd5-b96e-b0494407516b"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "1ae98bf3-b8d7-5321-a086-514446af505d",
+    "d97f0db9-1248-5598-92a1-82765d6485be"
+   ]
+  },
+  {
+   "pair": "C7611-U7603",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.337,
+   "link_copper": [
+    "278f2d52-5323-52e1-b01e-c985ca88a421"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "4bdd4c98-4ade-54eb-bac3-2347d6f1ef73",
+    "53548f71-1b28-5f7c-8c8c-f7f82e49cf16"
+   ]
+  },
+  {
+   "pair": "C7210-U7203",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.35,
+   "link_copper": [
+    "8aa1103a-22c9-58a7-aef7-b74d83201ef0"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 1.077,
+   "via_copper": [
+    "183b9de9-9c33-53b3-81b2-38e452dc9bb5",
+    "a5a2df37-a259-570d-a96b-278c405d156c"
+   ]
+  },
+  {
+   "pair": "C7113-U7107",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.353,
+   "link_copper": [
+    "ebb85a1d-8736-547d-b47a-4d5c8ba0ee80"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "25eb7657-f5f1-58e2-9f3a-e3541d178a76",
+    "62215392-c23f-5e9e-b843-59e26d2738f6"
+   ]
+  },
+  {
+   "pair": "C7508-U7502",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.356,
+   "link_copper": [
+    "29713c8c-4be6-53c5-a328-30fc980e3ca8"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 2.193,
+   "via_copper": [
+    "921207f0-0215-5750-bfb0-afe762213e62",
+    "e9d0ade6-913f-51ef-9e9f-0849f23c867d"
+   ]
+  },
+  {
+   "pair": "C7623-U7609",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.371,
+   "link_copper": [
+    "e8803cf0-98e4-5cf5-8cb7-665a39875527"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.806,
+   "via_copper": [
+    "b3721ea4-225a-517c-8ef8-2a353f2c6902",
+    "309df99f-cc03-566a-b3ff-cb0b29304d1a"
+   ]
+  },
+  {
+   "pair": "C4173-U4146",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.395,
+   "link_copper": [
+    "a88ab90c-efdc-5d92-b010-430682a63978"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "01f88804-df14-51eb-a098-3068b36bb528",
+    "64280e6f-c089-53b5-b961-35758ee66b8c"
+   ]
+  },
+  {
+   "pair": "C4273-U4246",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.395,
+   "link_copper": [
+    "b1a8b134-c357-59a1-9589-1979d0d74ff6"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "1fa9351f-9673-5ce8-8355-589614aec524",
+    "b71286f2-6d52-5bba-a765-7ae4b72ce39e"
+   ]
+  },
+  {
+   "pair": "C4473-U4446",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.395,
+   "link_copper": [
+    "020239fb-524c-5e49-b66e-8c41a374fd73"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "6d54deaa-a270-51cb-9a3a-074bc7ebdc00",
+    "fa9b7f2f-ed8d-5d52-916a-710d588207e8"
+   ]
+  },
+  {
+   "pair": "C4175-U4147",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.395,
+   "link_copper": [
+    "874a7b88-4ef7-5fa6-bac8-1021a6073c34"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.825,
+   "via_copper": [
+    "86344077-be9e-53f8-9e68-8176fc1d0805",
+    "f88143e3-91ee-5acb-8395-14441ea26eda"
+   ]
+  },
+  {
+   "pair": "C4275-U4247",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.395,
+   "link_copper": [
+    "163e994a-82ed-51ba-afca-bdcaee3cfc32"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.825,
+   "via_copper": [
+    "237b39b4-9db0-5417-8f46-143c4df4abab",
+    "eca89543-c9ec-5c70-b7c9-24ae71ff352b"
+   ]
+  },
+  {
+   "pair": "C4475-U4447",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.395,
+   "link_copper": [
+    "bdb89b55-901e-5ece-90f0-a637c769a878"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.825,
+   "via_copper": [
+    "cc6f337d-e328-5dcd-8d55-0d8ef8d830a7",
+    "678baa09-29da-54f0-bcc8-e63ebe1fb2e6"
+   ]
+  },
+  {
+   "pair": "C7123-U7109",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.398,
+   "link_copper": [
+    "ab1d495a-1db6-52b0-adf5-62ec85688023"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "125acfee-2b5f-5321-9713-6dbf817e8511",
+    "abe633b0-521b-5737-8a36-09927fe51c34"
+   ]
+  },
+  {
+   "pair": "C7523-U7509",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.398,
+   "link_copper": [
+    "ea137f9a-1576-5a22-9f0c-819b73f73b53"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "4d9780cf-e33a-5335-87e5-03531712a547",
+    "5cff716b-bb88-5a91-8601-a579150116f9"
+   ]
+  },
+  {
+   "pair": "C7412-U7407",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.4,
+   "link_copper": [
+    "d21a490e-0dc1-50e1-ad62-0f4b1cd3293f"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "fbbb4214-9af4-589b-b672-cba2b1492203",
+    "be8fa408-9ecf-5fe8-992f-c1f3b9496216"
+   ]
+  },
+  {
+   "pair": "C7223-U7209",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.401,
+   "link_copper": [
+    "5c638c39-61da-5b50-a511-2f1fe65a0118"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "b903fd4c-71a3-5700-933b-3c2cf43c6e80",
+    "76f6bcec-4867-529c-977b-796a2ad03188"
+   ]
+  },
+  {
+   "pair": "C7322-U7309",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.401,
+   "link_copper": [
+    "825a81d3-0b92-531d-a3fd-33a3a9ea8f46"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.985,
+   "via_copper": [
+    "eabec3e1-7842-5bc8-a672-9c9b2cb4caf6",
+    "e8316653-cbad-5152-8226-839edabd2376"
+   ]
+  },
+  {
+   "pair": "C7415-U7408",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.405,
+   "link_copper": [
+    "a7ae408e-1d72-51ae-a6e9-182228b13429"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.854,
+   "via_copper": [
+    "57729d53-ee04-5414-bfde-51f3f6ba1a74",
+    "7070342c-1f6f-5ea1-a111-337513d2a827"
+   ]
+  },
+  {
+   "pair": "C7513-U7507",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.551,
+   "link_copper": [
+    "d14184de-245f-51f9-8035-f6837d5bb083",
+    "8a71642b-356c-54ad-a9b8-b68d90bcdb5d",
+    "71aa9f5a-c9de-5adb-860c-519bfe6044c3"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "92928735-75b0-5716-beb5-ffec4d66d655",
+    "156a125c-57c7-5e89-ab62-9f1839762f5d"
+   ]
+  },
+  {
+   "pair": "C7615-U7608",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.405,
+   "link_copper": [
+    "4ed59769-387d-5221-9173-8c48f8c0c40f"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "96d1d4b6-e03e-5194-9f6a-f8b346815c30",
+    "13be71f6-7d6c-5dac-b1e5-2eb33df98caf"
+   ]
+  },
+  {
+   "pair": "C7515-U7508",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.405,
+   "link_copper": [
+    "7f66f45e-c1e6-5914-b682-943d23eb085f"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "7522b00b-52fd-5e0f-b2fd-ed702d116e68",
+    "f49d14f8-bd97-5582-a911-16b355f9c81f"
+   ]
+  },
+  {
+   "pair": "C4277-U4248",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.405,
+   "link_copper": [
+    "8a3468c8-9d50-53a8-9255-8ec461f1c5b1"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "6934e6a4-7316-54b1-86cb-4006dca5f09f",
+    "61df8560-0ad1-57b3-b880-0fe0264e2e5f"
+   ]
+  },
+  {
+   "pair": "C4477-U4448",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.405,
+   "link_copper": [
+    "d545eda6-c176-5a0c-a489-90c03206f948"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "081e3435-8fc8-502a-bc55-72d335cf346b",
+    "9237a87d-089b-5bc6-bf8e-6df9e2a0fc84"
+   ]
+  },
+  {
+   "pair": "C7613-U7607",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.405,
+   "link_copper": [
+    "9e16a409-39be-517c-9656-3318a9d31b45"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "2848eb7c-2a7f-556d-9b79-894b23c97da8",
+    "eb703ffe-50db-5962-ab32-d98424451caf"
+   ]
+  },
+  {
+   "pair": "C4172-U4146",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.408,
+   "link_copper": [
+    "54c52cf2-82ec-5daf-9169-4639dc59d022"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "24e9cc86-fbcc-577e-ab1a-32975dfa0376",
+    "74fc4c36-a461-59c4-a74f-d8e48c4ac343"
+   ]
+  },
+  {
+   "pair": "C7512-U7507",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.416,
+   "link_copper": [
+    "4da8569e-b8c6-5bb6-82f9-cb886226f6ff"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.854,
+   "via_copper": [
+    "cb3b204f-c816-5a46-9b6a-91f0b3139e5c",
+    "f99a7715-2a6e-511f-a971-913836891e05"
+   ]
+  },
+  {
+   "pair": "C4115-U4102",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.449,
+   "link_copper": [
+    "3c195c85-490b-54b2-a14d-51c91f1abfc5",
+    "4a431b92-d407-56c5-b2b4-ea16dfcbba6e"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "abfe6b35-3252-5bc8-8bed-e3009c426fc8",
+    "d1ef681a-65e8-539d-9aae-b46faf9ce250"
+   ]
+  },
+  {
+   "pair": "C4272-U4246",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.481,
+   "link_copper": [
+    "4d254d89-feb6-5a5a-9457-c2007a1443c1"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "b944cb09-36b1-59bd-a713-fb33c0f40593",
+    "8f17eeff-65b9-5405-9f4d-6529cab150a0"
+   ]
+  },
+  {
+   "pair": "C7622-U7609",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.62,
+   "link_copper": [
+    "de1ae795-77a9-55f7-925f-c627b0ddc8af",
+    "dd96bc3f-547c-566f-9731-a75f27d7a256"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "138b2794-d3f8-5d7b-808c-bce676d0c359",
+    "f4cf65f9-6297-5f5e-8730-b409881a74e7"
+   ]
+  },
+  {
+   "pair": "C4174-U4147",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.597,
+   "link_copper": [
+    "cd62c9ee-a2da-55e0-8980-e728a36b6d1a"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "23a09973-4259-5e1b-a6cc-4c6416250e11",
+    "fac9f23b-e65d-522b-983c-39e09dc6a9cc"
+   ]
+  },
+  {
+   "pair": "C4274-U4247",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.597,
+   "link_copper": [
+    "8fd77f0a-3511-5f38-afe5-1e80ac6cc063"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "6d0ffa07-15a6-55c6-ab31-e543dff0c426",
+    "a63c5103-37d5-515e-9c8f-e4f727b6d364"
+   ]
+  },
+  {
+   "pair": "C4474-U4447",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.597,
+   "link_copper": [
+    "5adf48bb-a0d7-55d7-966a-50274fbe1f6f"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "58c8b1c6-e1d5-55aa-88e3-a4a7576b322c",
+    "6fcb26ad-4fe3-5a6c-9d8a-4ded17e23392"
+   ]
+  },
+  {
+   "pair": "C7410-U7403",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.606,
+   "link_copper": [
+    "aad58394-0aa6-54ed-82fa-d4badd54a87c"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "86a0ce3e-6e35-5d81-b3ef-41e02d7357f8",
+    "ac836a3a-f6f5-5608-b32f-3fbd4ce32979"
+   ]
+  },
+  {
+   "pair": "C4472-U4446",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.655,
+   "link_copper": [
+    "a6af4ebc-18bd-5a13-a953-50dbeb4d8f21"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "4433e55a-9e9f-5162-810f-1af9c55dd8b1",
+    "16f069e7-caed-5e57-af23-7d3bc38799f9"
+   ]
+  },
+  {
+   "pair": "C4176-U4148",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 3.464,
+   "link_copper": [
+    "ba8dbe1c-c6c0-5de3-8f00-35e01f875d14",
+    "845db2cf-205d-58a1-814f-3e822af78c88",
+    "5ab859db-71ed-5d76-be7c-87ea48780c48"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "c7226c12-92dc-583c-87cd-2b42cd90f3cb",
+    "f4bde03b-938a-5926-934a-4f4051b1db9a"
+   ]
+  },
+  {
+   "pair": "C7323-U7309",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.89,
+   "link_copper": [
+    "a02c9177-22a3-5728-9f98-e431c310f423",
+    "2937cb1f-2c26-536e-b45f-da2491c5ad7f"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "8d1375fd-be5a-5db8-a976-a8e6690448d6",
+    "8c945f9b-a0d4-5a6d-b391-e9485fc1b40e"
+   ]
+  },
+  {
+   "pair": "C7620-U7606",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.784,
+   "link_copper": [
+    "4d933269-ae4c-531b-ba9d-1778c5799d2a",
+    "0444e5a1-40c6-5ffc-bc01-81dfa7fabdbe"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "c80417e8-2813-50b4-a90e-0eb686f90d6d",
+    "75d4de4d-f0f9-50b7-8556-41c72d618be2"
+   ]
+  },
+  {
+   "pair": "C7211-U7203",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 3.14,
+   "link_copper": [
+    "e9f55d97-4bf8-530e-bdad-0753e2353be7",
+    "4b76d14d-0698-571d-9b57-340b487c1d90"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "2c82f1e9-4ee9-59e5-ae3b-7f4395dbb866",
+    "99f368e5-2f50-5300-a0e5-451f93389a49"
+   ]
+  },
+  {
+   "pair": "C7409-U7402",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 2.879,
+   "link_copper": [
+    "1e7eba81-5e5c-53a0-bd73-79f650daa0db",
+    "decfb80b-46d8-5f2e-96ad-19fdda4f3f91"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "64532a74-7941-574f-9dd9-3cfc1c43ffbd",
+    "ec3a165b-a56f-5003-8c05-1295a9adf67d"
+   ]
+  },
+  {
+   "pair": "C7222-U7209",
+   "net": "+12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 3.079,
+   "link_copper": [
+    "40623225-dabb-5334-ba64-cdb717d18037",
+    "b18824c2-4a57-586a-aeeb-61704cdf3494",
+    "e7f83bf9-0ef0-5a6f-9699-da8246694bc2"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "accf0e4b-08b2-584d-82b8-72768d6d5a57",
+    "9198d8d8-9cf6-5a0a-8b23-1fdfc7d0d965"
+   ]
+  },
+  {
+   "pair": "C4120-U4104",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.3,
+   "link_method": "exact, detour",
+   "link_length_mm": 4.33,
+   "link_copper": [
+    "5a8384ef-2a59-5a4a-a443-e82b8f96ca4c",
+    "ae7e968a-bb30-53e2-bb95-5ce51a899e45",
+    "883de214-1380-5b73-8478-1834a9dc8d0e",
+    "6962983f-653b-511d-860c-2b312c6a6e69"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "d444f2a0-0df3-5c2c-ab77-c4e2cb6010e8",
+    "f8b5b955-ad80-5879-a880-de53f5b23586"
+   ]
+  },
+  {
+   "pair": "C7511-U7503",
+   "net": "-12V",
+   "faces": "same",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact, one bend",
+   "link_length_mm": 3.25,
+   "link_copper": [
+    "334ee536-dfb3-5f59-861e-7866d610acd6",
+    "9593a0a7-8886-518c-b2ae-868f6bbd1789",
+    "450db62b-3e55-5b60-ae58-f48a24493caa"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 0.8,
+   "via_copper": [
+    "16d23f40-1efa-5844-a957-ef8f892e0ea3",
+    "7da58a4c-5e01-5a21-8029-b314ca0158f1"
+   ]
+  }
+ ],
+ "link_failed": [],
+ "via_failed": [
+  "C7421-U7406"
+ ],
+ "link_widths": {
+  "0.4": 109,
+  "0.3": 1,
+  "0.25": 0,
+  "0.2": 0,
+  "None": 0
+ },
+ "methods": {
+  "exact": 3,
+  "exact, detour": 1,
+  "exact, one bend": 106
+ },
+ "via_methods": {
+  "None": 1,
+  "exact, track from pad": 109
+ },
+ "opposite_face": [
+  {
+   "pair": "C6117-U6105",
+   "net": "+12V",
+   "faces": "opposite",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact",
+   "link_vias": 1,
+   "via_to_supply_pad_mm": [
+    1.3601
+   ],
+   "via_within_2mm": true,
+   "link_copper": [
+    "eb87feb9-375e-5494-b0b8-41c4f9a09d23",
+    "adc6e069-9fd6-56b6-a241-7f9db328019c",
+    "e3221b86-e076-5afd-98a0-8bb0e8f4e87a"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 1.36,
+   "via_copper": [
+    "f883f5ed-c192-50dd-b86f-efca2c7cc52a",
+    "8366a299-ed2c-5adb-ba37-2de96e83f7b6"
+   ]
+  },
+  {
+   "pair": "C6118-U6105",
+   "net": "-12V",
+   "faces": "opposite",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact",
+   "link_vias": 1,
+   "via_to_supply_pad_mm": [
+    1.3601
+   ],
+   "via_within_2mm": true,
+   "link_copper": [
+    "3f4810a6-2eaf-5683-9ad8-d205093321cb",
+    "102358ee-169c-5ccb-a321-3986d78427a3",
+    "68539dbf-706b-5688-bb3f-b0764c3159dd"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 1.36,
+   "via_copper": [
+    "c6af8e06-93e3-57c7-9e3e-e09247a5a559",
+    "ec1ac612-a554-5cb5-84b6-fd71b7d498aa"
+   ]
+  },
+  {
+   "pair": "C7309-U7302",
+   "net": "-12V",
+   "faces": "opposite",
+   "link_ok": true,
+   "link_width_mm": 0.4,
+   "link_method": "exact",
+   "link_vias": 1,
+   "via_to_supply_pad_mm": [
+    0.7
+   ],
+   "via_within_2mm": true,
+   "link_copper": [
+    "2db495ad-6c35-5d45-8816-81512ef70358",
+    "7948b364-4c6b-5f0a-9092-2fbb32464847",
+    "1897a315-6f85-5d18-a4e3-7f031901634e"
+   ],
+   "plane_via_ok": true,
+   "plane_via_width_mm": 0.4,
+   "plane_via_method": "exact, track from pad",
+   "plane_via_track_mm": 1.3,
+   "via_copper": [
+    "426aafa7-852d-5ef4-ab69-d362e7352b43",
+    "9b84b811-9107-5f12-b9bc-30f3d903b42b"
+   ]
+  }
+ ],
+ "process_sec": 39.889,
+ "log_tail": [
+  "NOPATH -12V#C7421-U7406 ['C7421.1'] plane fanout",
+  "NOPATH -12V#C7421-U7406 ['C7421.1'] plane fanout",
+  "NOPATH -12V#C7421-U7406 ['C7421.1'] plane fanout",
+  "NOPATH -12V#C7421-U7406 ['C7421.1'] plane fanout"
+ ]
+}

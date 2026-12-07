@@ -3,7 +3,7 @@ table, then write scripts-diff.json. Host python; writes only into this folder.
 
 Copy rule: 'jr-relief-cap' -> 'jr-ways-out' (scratch under .circuit-cache/jr-ways-out/) and 'jr_relief_cap' ->
 'jr_ways_out' (script folder). Nothing else is substituted. Each edit has file, old and new text, reason and class, and
-must apply at least once (every occurrence is replaced). Classes: 'adaptation', 'ruled method change (DS-342)', 'ruled method change (DS-343)'.
+must apply at least once (every occurrence is replaced). Classes: 'adaptation', 'ruled method change (DS-342)', 'ruled method change (DS-343)', 'manager ruling (stage 3 measurement run)'.
 Exit 1 when an edit does not apply or a change has another class ('other').
 Usage: apply_changes.py   (any directory). Unvalidated draft tooling.
 """
@@ -21,7 +21,9 @@ SRC = 'scripts/stack/studies/jr_relief_cap'
 CLASSES = {'adaptation': 'a folder name or a layer-count lookup; no routing or check decision changes on 6 or 8 layers',
            'ruled method change (DS-342)': 'DS-342 (brief mc04-jr-ways-out-brief-20261207.md Revision 1, stage 2: 10 layers)',
            'ruled method change (DS-343)': 'DS-343 (brief Addendum 1, stage 3: S3 removed; parity against a scratch netlist with '
-                                           'the set removed; link land counts from the stage 0 record)'}
+                                           'the set removed; link land counts from the stage 0 record)',
+           'manager ruling (stage 3 measurement run)': 'manager ruling for the stage 3 measurement run (not a DS row): class 1 '
+                                                       'completeness relaxed for one tie land, J701901.24'}
 COPY_RULE = [('jr-relief-cap', 'jr-ways-out'), ('jr_relief_cap', 'jr_ways_out')]
 SKIP = {'apply_changes.py', 'README.md'}
 # files of this study with no source in jr_relief_cap are not touched: s3m_*.py, s1*_*.py, s10_make.py, l10_run.sh, s3m_run.sh
@@ -73,6 +75,16 @@ EDITS = [
     ('s2_run.sh', "len(r['lands']) == 280 and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == 118",
      "len(r['lands']) == NL and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == NS", R3C, M3),
     ('s2_run.sh', "len(r['pairs']) == 194", "len(r['pairs']) == NP", R3C, M3),
+    ('s2_run.sh', "    ok = not r['failed'] and len(r['lands']) == NL and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == NS\n",
+     "    # JRW_C1_ALLOW (manager ruling, stage 3 measurement run): named lands may stay without escape; unset, unchanged\n"
+     "    allow = set(filter(None, os.environ.get('JRW_C1_ALLOW', '').split(',')))\n"
+     "    failed = {f\"{f['ref']}.{f['land']}\" for f in r['failed']}\n"
+     "    ok = failed <= allow and len(r['lands']) == NL and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == NS - len(failed)\n"
+     "    if failed:\n        print('lands without escape allowed by ruling', sorted(failed))\n",
+     'manager ruling for the stage 3 measurement run (not a DS row): class 1 completeness relaxed for one tie land, J701901.24; '
+     'the bare land is left for class 7', 'manager ruling (stage 3 measurement run)'),
+    ('s2_run.sh', "import json, sys\nr = json.load(open(sys.argv[1]))\nst = ", "import json, os, sys\nr = json.load(open(sys.argv[1]))\nst = ",
+     'manager ruling for the stage 3 measurement run: os for JRW_C1_ALLOW', 'manager ruling (stage 3 measurement run)'),
 ]
 
 

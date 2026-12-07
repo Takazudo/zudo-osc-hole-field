@@ -198,7 +198,21 @@ The board after class 9 survived: `.circuit-cache/jr-ways-out/l10/route/stage2/b
 
 Each relaunch recreates its folders.
 
-## Stage 3 stopped at class 1: one tie land, J701901 position 24, has no escape (319 of 320 lands)
+## Stage 3 stopped again at class 2: one M1 plane via, C7421-U7406 (−12V, A04), has no site
+
+The relaunch under the ruling below passed class 1 (319 of 320 lands, J701901.24 allowed). Class 2 then routed all 110 M1 links but placed 109 of 110 plane vias. The base rule "class 1 or 2 incomplete" is a STOP. Records: `s3m/rec-2-m1.json`, `s3m/drc-2-summary.json`, `s3m/parity-2.json`, `s3m/s3m-run-2.log`.
+
+| Item | Result |
+| --- | --- |
+| Class 1 (relaunch) | 319 of 320 lands, as before; 0 DRC errors; scratch-netlist parity 0; 2,711 s |
+| Class 2 | 110 of 110 links; 109 of 110 plane vias; 0 DRC errors; scratch-netlist parity 0; 55 s |
+| The failed via | C7421.1 to the −12V plane: no path for the plane fan-out. C7421 and U7406 are unmoved and their pair is the same as on C4. |
+| What differs from C4 | R7427 (A04) moved −0.25 mm in y in run D's re-placement. With S3 removed, this run's re-placement left R7427 at its base seat, 0.25 mm closer to C7421.1. |
+| Wall time | 2,766 s of the 6 h budget |
+
+Possible rulings: accept 109 of 110 plane vias for this run, or pin R7427 to run D's seat and re-place.
+
+### Class 1 stopped first: one tie land, J701901 position 24, has no escape (319 of 320 lands)
 
 The base rule "classes 1 or 2 incomplete" is a STOP, so the run ends at class 1 and waits for a ruling. Records: `s3m/rec-1-escapes.json`, `s3m/drc-1-summary.json`, `s3m/parity-1.json`, `s3m/s3m-run-1.log`.
 
@@ -211,11 +225,12 @@ The base rule "classes 1 or 2 incomplete" is a STOP, so the run ends at class 1 
 | DRC after class 1 | 0 errors; scratch-netlist parity 0 (native 279, all planned) |
 | Wall time | 2,837 s; class 1 took 47 min against about 12 min on C4 |
 
-### Three ways on, for a ruling
+### Manager ruling for the stage 3 measurement run (not a DS row): class 1 completeness relaxed for one tie land, J701901.24
 
-- **Move that tie:** re-allocate the one LED pair to positions whose outward escape is free, with the same desk rule plus that check. This changes stage 1d's allocation.
-- **Accept 319 of 320:** continue with the one tie left for class 7. This changes the class 1 completeness rule for this run.
-- **Stop stage 3 here:** gate C is not measured.
+- **What it allows:** J701901.24 stays a bare land, and class 7 tries to route the tie from it. In the final count, an open edge at that land is tagged "tie land without escape".
+- **How it applies:** two `apply_changes.py` edits of class "manager ruling (stage 3 measurement run)". `s3m_run.sh` sets `JRW_C1_ALLOW=J701901.24`; when unset, the check is unchanged. Every other stop rule is unchanged.
+- **Real allocation:** this LED pair would move to positions with a free outward escape.
+- **Budget:** the relaunch runs class 1 again from the start board. The 2,837 s of the stopped launch are not counted in the 6 h budget.
 
 ## Stage 3 preparation: the S3-removed board starts with 0 DRC errors and 0 scratch-netlist parity items
 
@@ -257,7 +272,7 @@ They were applied after stage 2 was closed.
 | Item | Reason |
 | --- | --- |
 | Stage 2 swap pass and final stage 3 | killed by the 08:58 UTC container restart; not re-run (manager decision) |
-| Stage 3 classes 2 to 9, swap pass, sort, gate C and `s3m_report.py` | STOP at class 1 (one tie land without an escape); waits for a ruling. The run resumes from class 1's marker-free state |
+| Stage 3 classes 2 to 9, swap pass, sort, gate C and `s3m_report.py` | STOP at class 2 (one M1 plane via without a site); waits for a ruling. Class 1 is marked done, so a relaunch resumes at class 2 |
 | S2 after S3 | not eligible to judge: S3 has no open-edge count |
 | Signal level, crosstalk, noise and cable effects of ties; LED current return paths on K | NOT RUN by design (Addendum 1) |
 | K placement of the 357 moved parts and K's routing load | NOT RUN by design (Addendum 1) |
