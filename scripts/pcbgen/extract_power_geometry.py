@@ -17,7 +17,7 @@ import pcbnew
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from scripts.pcbgen.definition import load_definition
+from scripts.pcbgen.definition import load_definition,outline_export
 from scripts.pcbgen.foil_stack import require_native_layers,validate_export_stack
 
 RAILS = ('+12V', '-12V', '+5V')
@@ -196,7 +196,7 @@ def extract(board_id, source, output, definition_path=None, ground_reference=Non
         'kicad_version': pcbnew.GetBuildVersion(),
         'coordinate_frame': {'name': 'native KiCad millimetres',
                              'source_to_native_translation_mm': [100, 50]},
-        'outline_mm': [[x + 100, y + 50] for x, y in definition.outline],
+        **outline_export(definition),
         'routing': definition.routing, 'stackup': definition.stackup,
         'thickness_mm':definition.thickness_mm,
         'native_thickness_mm':native_thickness,

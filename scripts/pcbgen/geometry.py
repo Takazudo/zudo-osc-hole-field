@@ -144,6 +144,18 @@ def cutout_polygon_distance(parts,polygon):
 def cutout_point_distance(parts,point):
     return min(_shape_distance(_prim_shape(x),[point,point])-_prim_pad(x) for x in parts)
 
+def cutout_rect_distance(parts,x0,y0,x1,y1):
+    """Distance from a cut-out to an axis-aligned rectangle; 0 or less when they overlap."""
+    rect=[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]
+    return min(_shape_distance(_prim_shape(x),rect)-_prim_pad(x) for x in parts)
+
+def cutout_bounds(parts):
+    xs=[];ys=[]
+    for x in parts:
+        pad=_prim_pad(x)
+        for p in _prim_shape(x):xs+=[p[0]-pad,p[0]+pad];ys+=[p[1]-pad,p[1]+pad]
+    return min(xs),min(ys),max(xs),max(ys)
+
 def cutout_edge_distance(parts,outline,skip=None):
     """Distance from a cut-out to the outline edges, except the edge `skip` a notch opens onto."""
     best=None
@@ -170,6 +182,22 @@ def slot_segments(item,radius,form='full_round'):
     ca,cb,cc,cd=_add(a,n,h),_add(b,n,h),_add(b,n,-h),_add(a,n,-h)
     return [('line',_add(ca,n,r),_add(cb,n,r)),_quarter(cb,r,n,u),('line',_add(cb,u,r),_add(cc,u,r)),_quarter(cc,r,u,mn),
             ('line',_add(cc,mn,r),_add(cd,mn,r)),_quarter(cd,r,mn,mu),('line',_add(cd,mu,r),_add(ca,mu,r)),_quarter(ca,r,mu,n)]
+
+def segments_polyline(segments,arc_steps=16):
+    """Closed loop of points from line/arc segments; each arc (start, mid, end) becomes arc_steps chords."""
+    out=[]
+    for s in segments:
+        out.append(s[1])
+        if s[0]!='arc':continue
+        (ax,ay),(bx,by),(cx,cy)=s[1:]
+        d=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by))
+        ux=((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/d
+        uy=((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/d
+        r=math.hypot(ax-ux,ay-uy);t0,tm,t1=(math.atan2(y-uy,x-ux) for x,y in ((ax,ay),(bx,by),(cx,cy)))
+        sweep=(t1-t0)%(2*math.pi)
+        if (tm-t0)%(2*math.pi)>sweep:sweep-=2*math.pi
+        out+=[(ux+r*math.cos(t0+sweep*k/arc_steps),uy+r*math.sin(t0+sweep*k/arc_steps)) for k in range(1,arc_steps)]
+    return out
 
 def edge_segments(points,radius,items=(),end_radius=0.0,form='full_round'):
     """The outline loop with each notch spliced into the edge it opens onto; equal to outline_segments without notches."""

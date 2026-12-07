@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import json
 from pathlib import Path
 import math
-from scripts.pcbgen.geometry import FORMS,OPEN_SIDES,cutout_parts,cutout_distance,cutout_edge_distance,cutout_point_distance,cutout_polygon_distance,notch_edge,point_in_polygon
+from scripts.pcbgen.geometry import FORMS,OPEN_SIDES,cutout_bounds,cutout_parts,edge_segments,segments_polyline,slot_segments,cutout_distance,cutout_edge_distance,cutout_point_distance,cutout_polygon_distance,notch_edge,point_in_polygon
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -161,6 +161,35 @@ def validate_slots(slots):
         _num(item['cable_width_mm'],'slot cable width')
         ex=item.get('keepout_exceptions',[])
         if not isinstance(ex,list) or any(not isinstance(k,str) or not k for k in ex) or len(set(ex))!=len(ex):raise ValueError('invalid keepout exceptions')
+
+
+_CUTOUTS={}
+
+def slot_cutouts(definition):
+    """(bounds, parts) of each slot and notch of a loaded definition, for placement and export; cached per slots field."""
+    slots=definition.slots
+    if not slots:return []
+    hit=_CUTOUTS.get(id(slots))
+    if hit is None or hit[0] is not slots:
+        form=slots.get('form','full_round');r=float(slots['end_radius_mm']);pts=[tuple(p) for p in definition.outline]
+        parts=[cutout_parts(item,r,pts,form) for item in slots['items']]
+        hit=_CUTOUTS[id(slots)]=(slots,[(cutout_bounds(p),p) for p in parts])
+    return hit[1]
+
+
+def outline_export(definition,arc_steps=16):
+    """Native-frame (panel + (100, 50)) outline for geometry exports. Without slots it is the definition's sharp
+    polygon, as before. With slots, a notch is spliced into outline_mm and each slot loop is listed in cutouts_mm,
+    arcs as arc_steps chords."""
+    native=lambda pts:[[x+100,y+50] for x,y in pts]
+    out={'outline_mm':native(definition.outline)}
+    slots=definition.slots
+    if not slots:return out
+    form=slots.get('form','full_round');r=float(slots['end_radius_mm']);items=slots['items']
+    if any(i['kind']=='notch' for i in items):
+        out['outline_mm']=native(segments_polyline(edge_segments(definition.outline,definition.corner_radius_mm,items,r,form),arc_steps))
+    out['cutouts_mm']=[native(segments_polyline(slot_segments(i,r,form),arc_steps)) for i in items if i['kind']=='slot']
+    return out
 
 
 def _unit_between(p,q):

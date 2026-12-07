@@ -1,7 +1,10 @@
 """Slot and notch cut-outs (DS-340, DS-345): loader, placer, routing hash, export and adapter checks."""
 import copy
+import importlib
 import json
+import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 
@@ -61,6 +64,71 @@ class LoaderTests(unittest.TestCase):
             self.load(fixture(corner_radius_mm=3.0, slots=slots(near)))
         clear = slot('d', (10.75, 22.0), (10.75, 27.5))
         self.assertEqual(len(self.load(fixture(corner_radius_mm=3.0, slots=slots(clear))).slots['items']), 1)
+
+
+class _StubKiCad(types.ModuleType):
+    """Module-level KiCad constants resolve to 0; nothing that needs KiCad is called by these tests."""
+    def __getattr__(self, name):
+        if name.startswith('__'):
+            raise AttributeError(name)
+        return 0
+
+
+def import_without_kicad(name):
+    """Import a pcbnew-using module for its pure functions; a stub pcbnew is used only when KiCad is absent."""
+    try:
+        import pcbnew  # noqa: F401
+        return importlib.import_module(name)
+    except ImportError:
+        sys.modules['pcbnew'] = _StubKiCad('pcbnew')
+        try:
+            return importlib.import_module(name)
+        finally:
+            del sys.modules['pcbnew']
+
+
+class PlacerTests(unittest.TestCase):
+    def test_is_clear_keeps_courtyards_off_slots_and_notches_by_the_region_edge(self):
+        place = import_without_kicad('scripts.pcbgen.place')
+        from scripts.pcbgen.placement_geometry import Box
+        tmp, path = write(fixture(slots=slots(NOTCH, slot('s', (50, 60), (50, 65.5)))))
+        with tmp:
+            definition = load_definition(path)
+        region = place.Region('i', 'f', Box(5, 17, 96, 169), 'F.Cu', .5, .5)
+        cases = {'across the slot': (Box(48, 61, 52, 63), False),
+                 'inside the slot edge clearance': (Box(50.8, 61, 53, 63), False),
+                 'beside the slot': (Box(51.3, 61, 53, 63), True),
+                 'across the notch': (Box(5.6, 41, 8, 43), False),
+                 'beside the notch': (Box(7.4, 41, 9, 43), True)}
+        for name, (box, clear) in cases.items():
+            with self.subTest(name):
+                self.assertIs(place.is_clear(box, 'F.Cu', region, definition, []), clear)
+
+
+
+def shoelace(ring):
+    return abs(sum(ring[i][0]*ring[(i+1) % len(ring)][1]-ring[(i+1) % len(ring)][0]*ring[i][1] for i in range(len(ring))))/2
+
+
+class ExportTests(unittest.TestCase):
+    def test_power_geometry_export_carries_the_cut_outs(self):
+        epg = import_without_kicad('scripts.pcbgen.extract_power_geometry')
+        from scripts.pcbgen.definition import outline_export
+        self.assertIs(epg.outline_export, outline_export)
+        tmp, path = write(fixture())
+        with tmp:
+            plain = load_definition(path)
+        self.assertEqual(outline_export(plain), {'outline_mm': [[x+100, y+50] for x, y in plain.outline]})
+        tmp, path = write(fixture(slots=slots(NOTCH, slot('s', (50, 60), (50, 65.5)))))
+        with tmp:
+            cut = load_definition(path)
+        out = outline_export(cut, arc_steps=64)
+        corner = (4-3.141592653589793)*.25
+        notch = 1.88*5.5-corner/2
+        self.assertAlmostEqual(shoelace(out['outline_mm']), 91*152-notch, delta=1e-3)
+        self.assertEqual(len(out['cutouts_mm']), 1)
+        self.assertAlmostEqual(shoelace(out['cutouts_mm'][0]), 1.5*5.5-corner, delta=1e-3)
+        self.assertEqual(min(x for x, _ in out['cutouts_mm'][0]), 149.25)
 
 
 if __name__ == '__main__':
