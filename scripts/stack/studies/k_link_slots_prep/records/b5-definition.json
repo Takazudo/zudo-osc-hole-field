@@ -1,0 +1,111 @@
+{
+ "status": "UNVALIDATED DRAFT; scratch definition only, tracked osc-core.json unchanged",
+ "rule": "Host python (the loader is dependency-free; the keep-out areas use shapely). Tracked design/boards/osc-core.json is read,\nnever written.\nUsage: b5_definition.py EXTRACT.json B3_DEF_SLOTS.json B3.json OUT_DIR   (repository root)\nThe scratch copy OUT_DIR/osc-core.json carries:\n- the DS-256 cut-out: the K candidate's outline (its Edge.Cuts, one loop);\n- the candidate's hole set (its MH_* footprints: K-SERVICE dropped, K-SUP-1 re-sited);\n- the 62 cut-outs of B3 (61 slots and the JL-K-JL-L05 notch), with the nine cuts through keep-out\n  future-rail-and-octave-protection as listed exceptions.\nEvery check failure of scripts/pcbgen/definition.py slot_findings is listed, not waived; load_definition is then run and\nits outcome recorded. Writes OUT_DIR/b5-definition.json. Unvalidated draft tooling.",
+ "scratch_definition": ".circuit-cache/k-slots-prep/b5/osc-core.json",
+ "source_definition_sha256": "9f874ffbf4450b3c53882efbf043f10441c9bf5ec709969f53f24d0149cdacef",
+ "outline": [
+  [
+   314.0,
+   246.0
+  ],
+  [
+   258.0,
+   246.0
+  ],
+  [
+   258.0,
+   292.0
+  ],
+  [
+   4.0,
+   292.0
+  ],
+  [
+   4.0,
+   118.5
+  ],
+  [
+   98.0,
+   118.5
+  ],
+  [
+   98.0,
+   8.0
+  ],
+  [
+   314.0,
+   8.0
+  ]
+ ],
+ "mounting_holes": [
+  "K-SUP-1",
+  "K-SUP-2",
+  "K-SUP-3",
+  "K-SUP-4",
+  "K-SUP-5",
+  "K-SUP-6",
+  "K-SUP-7",
+  "K-SUP-8"
+ ],
+ "items": 62,
+ "notches": 1,
+ "listed_exceptions": [
+  {
+   "item": "P-K-P-L04.01.01.01",
+   "keepout": "future-rail-and-octave-protection"
+  },
+  {
+   "item": "P-K-P-L04.01.01.02",
+   "keepout": "future-rail-and-octave-protection"
+  },
+  {
+   "item": "P-K-P-L04.01.02.01",
+   "keepout": "future-rail-and-octave-protection"
+  },
+  {
+   "item": "P-K-P-L04.02.01.01",
+   "keepout": "future-rail-and-octave-protection"
+  },
+  {
+   "item": "P-K-P-L04.02.01.02",
+   "keepout": "future-rail-and-octave-protection"
+  },
+  {
+   "item": "P-K-P-L14.02.01.02",
+   "keepout": "future-rail-and-octave-protection"
+  },
+  {
+   "item": "P-K-P-L15.01.01.01",
+   "keepout": "future-rail-and-octave-protection"
+  },
+  {
+   "item": "P-K-P-L15.01.01.02",
+   "keepout": "future-rail-and-octave-protection"
+  },
+  {
+   "item": "P-K-P-L15.01.02.01",
+   "keepout": "future-rail-and-octave-protection"
+  }
+ ],
+ "keepout_area_lost_mm2": {
+  "future-rail-and-octave-protection": 90.153
+ },
+ "keepout_area_lost_by_item_mm2": {
+  "P-K-P-L04.01.01.01": 10.017,
+  "P-K-P-L04.01.01.02": 10.017,
+  "P-K-P-L04.01.02.01": 10.017,
+  "P-K-P-L04.02.01.01": 10.017,
+  "P-K-P-L04.02.01.02": 10.017,
+  "P-K-P-L14.02.01.02": 10.017,
+  "P-K-P-L15.01.01.01": 10.017,
+  "P-K-P-L15.01.01.02": 10.017,
+  "P-K-P-L15.01.02.01": 10.017
+ },
+ "findings": [
+  "P-K-P-L01.01.01: web 1.6667 mm to the outline",
+  "P-K-P-L10.01.01.01: web 1.6667 mm to the outline"
+ ],
+ "findings_count": 2,
+ "load_definition": "refused: slot checks failed: P-K-P-L01.01.01: web 1.6667 mm to the outline; P-K-P-L10.01.01.01: web 1.6667 mm to the outline",
+ "note_collar": "keep-out COLLAR-K-SUP-1 stays at the old K-SUP-1 site, inside the DS-256 cut-out; not cut by any slot"
+}
