@@ -1,12 +1,14 @@
 """DS-248 (d): regenerate the flat-link net allocation from the current board netlists.
 
-For each front board F the nets to carry are the nets present on both F and the K candidate (rails and AGND excluded);
+For each front board F the nets to carry are the nets present on both F and the tracked K board (rails and AGND excluded;
+DS-346);
 the JL-P pass-through links carry the nets present on both JL and P. Positions of nets that still cross on that board
 stay; positions of nets that no longer cross on that board are freed; the SUB_SEL_A/B planning positions become
 labelled spares; each newly crossing net takes a free position on one of its own board's links where the DS-62 order
 (rule a8, links_gate.allocation_errors) still holds. A net with no such position is listed under no_free_position.
 The link sites, sizes and geometry of link-gate.json are unchanged; this writes a separate allocation record.
-Run from the repository root: python3 scripts/stack/geometry/link_net_allocation.py [--check]"""
+Run from the repository root: python3 scripts/stack/geometry/link_net_allocation.py [--check]
+Every input must exist, or the run exits non-zero before reading anything."""
 import hashlib
 import json
 import re
@@ -21,7 +23,8 @@ from scripts.schgen.project_boards import project, interface_family  # noqa: E40
 
 GATE = 'design/stack/geometry/links/link-gate.json'
 OUT = 'design/stack/geometry/links/link-net-allocation.json'
-K_FILE = '.circuit-cache/mc04-k-replace/run2c/fixed/board/k-candidate.kicad_pcb'
+# DS-346 (STOP item 3): the tracked K board is the allocation source; an untracked candidate is no longer read.
+K_FILE = 'boards/osc-core/osc-core.kicad_pcb'
 FRONT = {'JL': 'boards/osc-jack-left/osc-jack-left.kicad_pcb', 'JR': 'boards/osc-jack-right/osc-jack-right.kicad_pcb',
          'P': 'boards/osc-control/osc-control-routed-draft.kicad_pcb', 'O1': 'boards/osc-octave-1/osc-octave-1.kicad_pcb',
          'O3': 'boards/osc-octave-3/osc-octave-3.kicad_pcb', 'O5': 'boards/osc-octave-5/osc-octave-5.kicad_pcb'}
@@ -37,8 +40,19 @@ def nets(path):
     return {n for n in re.findall(r'\(net "([^"]+)"\)', (ROOT / path).read_text()) if not n.startswith('unconnected-')}
 
 
+PARTITION = 'design/partition/partition.json'
+GATE_OPTIONS = 'design/stack/geometry/links/link-gate-options.json'
+CLASSES = 'design/stack/link-electrical/inputs.json'
+
+
+def inputs():
+    return [GATE, K_FILE, *FRONT.values(), PARTITION, GATE_OPTIONS, CLASSES]
+
+
 def main():
-    if not (ROOT / K_FILE).exists(): raise SystemExit(f'{K_FILE} is absent; seed that K candidate (the tracked K board is not the allocation source)')
+    missing = [p for p in inputs() if not (ROOT / p).is_file()]
+    if missing:
+        raise SystemExit('link net allocation: missing input ' + ', '.join(missing))
     check = sys.argv[1:] == ['--check']
     gate = json.loads((ROOT / GATE).read_text())
     k_path = K_FILE
@@ -122,7 +136,8 @@ def main():
     res = {
         'schema_version': 1,
         'status': 'DERIVED net allocation for the flat links from the current board netlists (DS-248 d); link sites and sizes from link-gate.json unchanged; unvalidated drafts; K pass-through nets for JL-P are not yet in K\'s schematic source (FH12 source task)',
-        'provenance': {'generator': 'scripts/stack/geometry/link_net_allocation.py', 'input_sha256': {p: sha(p) for p in [GATE, k_path, *FRONT.values()]},
+        'provenance': {'generator': 'scripts/stack/geometry/link_net_allocation.py', 'input_sha256': {**{p: sha(p) for p in [GATE, k_path, *FRONT.values(), PARTITION, GATE_OPTIONS]},
+                                                       CLASSES + '#classes': lg.pinned_object(inp['class_rules'])},
                        'K_netlist': k_path, 'names': 'project_boards.net_token canon (board files store hashed tokens)'},
         'rules': {'carry': 'nets on both the front board and K, rails and AGND excluded; JL-P: nets on both JL and P and not on K',
                   'order': 'DS-62 with DS-77 to DS-79 (links_gate.allocation_errors rule a8); unused positions count as grounds',
