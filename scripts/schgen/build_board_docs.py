@@ -3,22 +3,28 @@
 from collections import defaultdict
 import json
 from pathlib import Path
-from scripts.schgen.project_boards import load_partition
+from scripts.schgen.project_boards import load_partition, board_partition
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 def main():
     p = load_partition()
-    assignment = p['assignment']['components']
+    chosen = board_partition()
+    projected = chosen['partition']
+    assignment = projected['assignment']['components']
     floorplan = {x['ref']: x for x in json.loads((ROOT/'design/partition/floorplan-candidate.json').read_text())['placements']}
     face = {x['ref']: {'board': x['board'], 'BoardSide': x['side'], 'fitted': x['fitted'],
                        'kicad_orientation_deg': floorplan[x['ref']]['kicad_orientation_deg'],
                        'footprint_origin_mm': [floorplan[x['ref']]['x_mm'], floorplan[x['ref']]['y_mm']]} for x in assignment}
-    for c in p['connectors']:
-        face[c['pcb_reference']] = {'board': c['board'], 'BoardSide': c['side'], 'kicad_orientation_deg': c['kicad_orientation_deg'],
-                                    'footprint_origin_mm': c['footprint_origin_mm'], 'fitted': True}
-    for t in p['load_side_terminals']:
+    for c in projected['connectors']:
+        if chosen['family'] == 'gh_wire_harness':
+            face[c['pcb_reference']] = {'board': c['board'], 'BoardSide': c['side'], 'kicad_orientation_deg': c['kicad_orientation_deg'],
+                                        'footprint_origin_mm': c['footprint_origin_mm'], 'fitted': True}
+        else:
+            # FH12 ends and joint parts take their poses from retained placement (FA stage 1c), not from a source pose.
+            face[c['pcb_reference']] = {'board': c['board'], 'BoardSide': c['side'], 'fitted': True, 'link_family': chosen['family']}
+    for t in projected['load_side_terminals']:
         face[t['reference']] = {'board': t['board'], 'BoardSide': t['side'], 'center_mm': t['center_mm'], 'fitted': True}
     (ROOT/'design/reports/board-side-map.json').write_text(json.dumps(face, indent=2, sort_keys=True)+'\n')
     items = []

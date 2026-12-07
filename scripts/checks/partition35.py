@@ -122,6 +122,7 @@ def jack_rail_polygons(board,distribution,board_key):
 
 
 def build():
+    flat=read('design/partition/link-family.json')['family']=='fh12_flat_link'
     source=read('design/partition/partition-input.json');io=read('design/reports/io-partition.json');lock=read('design/grid/placements.lock.json')['placements']
     floor=read('design/partition/floorplan-candidate.json');ports=read('design/partition/connector-packing-candidate.json');loom=read('design/partition/loom-candidate.json');optical=read('design/partition/stage-optical-candidate.json');gh=read('design/connectors/jst-gh.json')
     parts=io['physical_packages'];byref={p['ref']:p for p in parts};loc={p['ref']:p for p in floor['placements']}
@@ -178,7 +179,8 @@ def build():
             for i,post in enumerate(optical['support_posts']):
                 if b=='P' and post['center_mm'][1]<176:continue
                 holes.append({'id':b+'-OPT-'+str(i+1),'center':post['center_mm'],'diameter_mm':post['hole_mm']})
-        if b=='K':holes +=[{'id':'K-SERVICE-'+str(i+1),'center':a['center_mm'],'diameter_mm':a['diameter_mm']} for i,a in enumerate(ports['K_service_apertures'])]
+        # DS-359: under the FH12 flat-link family the definitions carry no K service apertures (FA stage 1b step 4b.3).
+        if b=='K' and not flat:holes +=[{'id':'K-SERVICE-'+str(i+1),'center':a['center_mm'],'diameter_mm':a['diameter_mm']} for i,a in enumerate(ports['K_service_apertures'])]
         layernames=['F.Cu',*(f'In{i}.Cu' for i in range(1,s['layers']-1)),'B.Cu']
         # Owner decision 2026-10-03 (#38): six-layer jack halves are signal/AGND/signal/signal+-12V fill/+12V/signal.
         # Owner decision DS-316 (2026-12-02): eight layers give -12V its own In4 plane and +12V moves to In5.

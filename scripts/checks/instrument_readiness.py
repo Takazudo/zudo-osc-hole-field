@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.pcbgen.netlist import TOKEN, parse, many, read_netlist
 from scripts.pcbgen.uuid_tools import top_level_spans
 from scripts.schgen.core import designator
-from scripts.schgen.project_boards import interface_family
+from scripts.schgen.project_boards import interface_family, board_partition, gh_header_style
 from design.spec.instrument import specification
 from scripts.checks.metadata_successor import successor_for, receipts as successor_receipts
 
@@ -142,6 +142,10 @@ def build(root=ROOT):
     inputs.update(str(p.relative_to(root)) for p in (root / 'design/standard').rglob('*.json'))
     inputs.add('design/connectors/jst-gh.json')
     inputs.add('scripts/schgen/project_boards.py')
+    # DS-359: boards are projected in the declared link family; retired boards keep their tracked GH projection.
+    chosen = board_partition()
+    inputs.update(['design/partition/link-family.json', 'scripts/partition/flat_links.py'])
+    retired_keys = set(chosen['partition'].get('retired', {}).get('boards', []))
     inputs.add('scripts/libgen/build_symbol_lib.py')
     inputs.update(str(p.relative_to(root)) for p in (root / 'symbols/src').glob('*.kicad_sym'))
     checkpoint = json.loads((root / 'circuit/routing/osc-pcb-current-checkpoint.json').read_text())
@@ -170,14 +174,16 @@ def build(root=ROOT):
         inputs.update(str(p.relative_to(root)) for p in folder.glob('*.kicad_dru'))
         components, _ = read_netlist(root / netlist, include_abstract=True)
         expected_parts = dict(packages)
-        for part in interface_family(key, partition, {}).parts:
+        unit_partition, unit_style = ((partition, gh_header_style) if key in retired_keys or chosen['family'] == 'gh_wire_harness'
+                                      else (chosen['partition'], chosen['connector_style']))
+        for part in interface_family(key, unit_partition, {}, unit_style).parts:
             expected_parts[part.panel_ref] = {
                 'mpn': part.attributes.get('MPN', ''), 'manufacturer': part.attributes.get('Manufacturer', ''),
                 'dnp': part.dnp, 'in_bom': part.in_bom, 'value': part.value,
                 'footprint': part.footprint, 'supplier_code': part.attributes.get('LCSC', '')}
         expected = {r for r, a in assignment.items() if a['board'] == key}
-        expected |= {r['pcb_reference'] for r in partition['connectors'] if r['board'] == key}
-        expected |= {r['reference'] for r in partition['load_side_terminals'] if r['board'] == key}
+        expected |= {r['pcb_reference'] for r in unit_partition['connectors'] if r['board'] == key}
+        expected |= {r['reference'] for r in unit_partition['load_side_terminals'] if r['board'] == key}
         native = footprints((root / board).read_text())
         groups = defaultdict(list)
         discrepancies = []

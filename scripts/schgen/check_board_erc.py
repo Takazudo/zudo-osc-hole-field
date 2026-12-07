@@ -76,6 +76,8 @@ def inspect(board, directory=None, cache_dir=None):
 
 
 HEADER_REF=re.compile(r'^J9\d{5}$')
+# FH12 ends J7nnn01/J7nnn02 and the EL-P joint parts J6nn01/J6nn02 (scripts/partition/flat_links.py, DS-359).
+FLAT_LINK_REF=re.compile(r'^(J7\d{5}|J6\d{4})$')
 
 
 def item_ref(item):
@@ -118,23 +120,33 @@ def main(argv=None, *, target=None, header_ref=HEADER_REF):
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args(argv)
-    manifest = json.loads((ROOT/'design/partition/partition.json').read_text())
+    from scripts.schgen.project_boards import board_partition
+    chosen = board_partition()
+    manifest = chosen['partition']
+    if chosen['family'] == 'fh12_flat_link' and header_ref is HEADER_REF:
+        header_ref = FLAT_LINK_REF
     with ThreadPoolExecutor(max_workers=2) as pool:
         rows = list(pool.map(inspect, manifest['boards']))
     errors = sum(len(r['errors']) for r in rows)
     baseline=json.loads((ROOT/'design/reports/master-erc-warning-baseline.json').read_text())
     identity=lambda w:json.dumps({k:w[k] for k in ('type','description','items')},sort_keys=True)
     board_of={c['ref']:c['board'] for c in manifest['assignment']['components']}
+    retired=set(chosen['retired_refs'])
+    # Master warnings on a retired package (O2, O4; DS-359) have no projected board: counted, not compared.
+    retired_warnings=[w for w in baseline['warnings'] if any(item_ref(i) in retired for i in w['items'])]
     actual,expected,split=projected_identities([w for r in rows for w in r['warnings'] if w['type']=='pin_to_pin'],
-                                               baseline['warnings'],board_of,identity,header_ref)
+                                               [w for w in baseline['warnings'] if w not in retired_warnings],
+                                               board_of,identity,header_ref)
     if actual!=expected:raise SystemExit('projected pin-to-pin warnings differ from master baseline identities')
 
     report = {'schema_version': 1, 'status': 'FAIL' if errors else 'PASS - native ERC errors zero; warnings retained; unvalidated drafts',
               'oracle': 'Pinned KiCad 10.0.6 via scripts/kicad/run.sh', 'boards': rows,
               'pin_to_pin_master_identity_parity':'PASS;%d original warning identities preserved, sheet paths projected; '
-                                                  '%d of them split across boards, where the off-board pin is a GH header pin'
+                                                  '%d of them split across boards, where the off-board pin is an interface pin'
                                                   %(sum(expected.values()),split),
               'errors': errors, 'warnings': sum(r['warning_count'] for r in rows),
+              **({'link_family': chosen['family'], 'master_warnings_on_retired_packages': len(retired_warnings)}
+                 if chosen['family'] != 'gh_wire_harness' else {}),
               'scope': 'Active manifest schematics only. No routed PCB or physical qualification.'}
     target = target or ROOT/'design/reports/board-erc.json'
     text = dumps(report)+'\n'
