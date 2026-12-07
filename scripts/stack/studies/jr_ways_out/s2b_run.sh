@@ -27,7 +27,7 @@ CK=; [[ $MAXE == none ]] && CK="$S/prop-s-swap-at-50.json"
 $PY $D/s2b_swap.py "$S" $ST0 "$S/clusters-9.json" $P6OPEN "$S/prop-s-swap.json" "$S/rec-s-swap.json" "$MAXE" $CK
 bash $D/s2_apply.sh "$DIR" "$S/prop-s-swap.json" "$S/dump-s.json" "$BASE" 2>&1 | q
 bash $D/s2_drc.sh "$DIR" "$S/drc-s" | tail -2
-python3 -c "import json,sys; s=json.load(open('$S/drc-s/drc-summary.json')); sys.exit(1 if s['rule_errors'] or s['schematic_parity_issues'] else 0)" \
+{ if [[ -n ${JRW_PARITY_PLAN:-} ]]; then python3 -c "import json,sys; sys.exit(1 if json.load(open('$S/drc-s/drc-summary.json'))['rule_errors'] else 0)" && python3 $D/s3m_parity.py "$S/drc-s/drc-summary.json" "$JRW_PARITY_PLAN" "$S/parity-s.json" | tail -3; else python3 -c "import json,sys; s=json.load(open('$S/drc-s/drc-summary.json')); sys.exit(1 if s['rule_errors'] or s['schematic_parity_issues'] else 0)"; fi; } \
   || { echo "STOP: after the swap pass: DRC error or parity items" >&2; exit 1; }
 python3 - "$S" <<'PY'
 import json, sys

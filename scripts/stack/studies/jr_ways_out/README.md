@@ -154,9 +154,9 @@ The rule is in `s1b_edges.py`, with records in `s1b-edges.json`.
 - the 10-layer price and lead time;
 - the effect of the default via-in-pad fill on 0.6/0.3 mm vias.
 
-## Stage 2 after class 9: 211 refilled open edges on 10 layers against C6's 305 after class 9; the swap pass is running
+## Gate L failed: stage 2 ends at 211 refilled open edges after class 9 (gate 140); the swap pass is NOT RUN
 
-`l10_run.sh` ran detached on the C4 board, copied to 10 layers. The final figures, after the swap pass and stage 3, follow when the run ends. Gate L (at most 140, ASSUMED) is judged on the final count.
+A container restart at about 08:58 UTC killed the run during the swap pass. By manager decision, stage 2 closes at the class 9 figure and the swap pass is not re-run. In C6 the swap pass took 305 to 293.
 
 | Step | Result |
 | --- | --- |
@@ -164,9 +164,17 @@ The rule is in `s1b_edges.py`, with records in `s1b-edges.json`.
 | Start DRC | 0 errors, parity 0 |
 | Classes 1 to 9 | 0 DRC errors, parity 0 and FH12 clearance 0 after every class; earlier copper unchanged; 8,143 s wall |
 | Native open edges after class 9 (board as saved) | 339 |
-| Refilled open edges after class 9 | 211 (no via site 128, no channel 83); C6 on 8 layers: 305 (135, 170) |
-| Worst regions after class 9 | M4A 25, M4B 22, E6 19, A04 18, no region 17 |
-| Swap pass | running; its safety stop is 11,373 s of process time |
+| Refilled open edges after class 9 (final count) | 211 (no via site 128, no channel 83); C6 on 8 layers: 305 (135, 170) after class 9, 293 final |
+| Worst regions | M4A 25, M4B 22, E6 19, A04 18, no region 17 |
+| Swap pass and final stage 3 | NOT RUN: killed by the container restart; not re-run by manager decision |
+| Gate L (at most 140, ASSUMED) | FAILED: 211 |
+
+The board after class 9 survived: `.circuit-cache/jr-ways-out/l10/route/stage2/board-after-9.kicad_pcb`, sha256 `1189e8c7…534bb9`. It equals `board-stage2.kicad_pcb` in the run's hash list.
+
+### Ten layers cut no-channel edges by half; no-via-site edges barely moved
+
+- **No channel:** 83 against 170 after class 9 on 8 layers.
+- **No via site:** 128 against 135. Two added signal layers do not give a pin a via site.
 
 ### Method (`apply_changes.py`, 10 edits, all "ruled method change (DS-342)"; "other" empty)
 
@@ -190,9 +198,9 @@ The rule is in `s1b_edges.py`, with records in `s1b-edges.json`.
 
 Each relaunch recreates its folders.
 
-## Stage 3 is prepared and queued behind stage 2: the S3-removed board starts with 0 DRC errors and 0 scratch-netlist parity items
+## Stage 3 is running: the S3-removed board starts with 0 DRC errors and 0 scratch-netlist parity items
 
-`s3m_prep.sh` made the start board; `s3m_run.sh` waits for stage 2 to end, then runs detached on the heavy slot. Records are in `s3m/prep/`.
+`s3m_prep.sh` made the start board; `s3m_run.sh` runs detached on the heavy slot, resumable per class after the restart. Records are in `s3m/prep/`.
 
 | Step | Result |
 | --- | --- |
@@ -218,7 +226,7 @@ Each relaunch recreates its folders.
 
 ### Method changes for stage 3 (`apply_changes.py`, 6 edits, all "ruled method change (DS-343)")
 
-They apply when stage 2 ends: the launcher runs `apply_changes.py`, because stage 2 still reads these files.
+They were applied after stage 2 was closed.
 
 - **Gate:** with `JRW_PARITY_PLAN` set, the parity half of the class gate (`s2_run.sh`, `s2b_run.sh`) is `s3m_parity.py`. DRC errors must still be 0. Unset, the gate is unchanged.
 - **Completeness counts:** classes 1 and 2 read their counts (lands, signal vias, M1 pairs) from the stage 0 record. On an unchanged board these are 280, 118 and 194, as before.
@@ -229,8 +237,8 @@ They apply when stage 2 ends: the launcher runs `apply_changes.py`, because stag
 
 | Item | Reason |
 | --- | --- |
-| Stage 2 swap pass, final stage 3 and gate L | running detached (`.circuit-cache/l10.log`) |
-| Stage 3 classes, swap pass and sort | queued behind stage 2 on the heavy slot (`.circuit-cache/s3m.log`) |
+| Stage 2 swap pass and final stage 3 | killed by the 08:58 UTC container restart; not re-run (manager decision) |
+| Stage 3 classes, swap pass and sort | running detached and resumable per class (`.circuit-cache/s3m.log`) |
 | S2 after S3 | only if S3 ends at or under 100 open edges (ASSUMED) and the budget allows |
 | Signal level, crosstalk, noise and cable effects of ties; LED current return paths on K | NOT RUN by design (Addendum 1) |
 | K placement of the 357 moved parts and K's routing load | NOT RUN by design (Addendum 1) |

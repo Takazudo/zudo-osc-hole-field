@@ -42,7 +42,7 @@ export JR3_S2=$S
 q() { grep -v 'Debug:' | tail -${1:-1}; }
 gate() {   # $1 label
   bash $D/s2_drc.sh "$DIR" "$S/drc-$1" | tail -2
-  python3 -c "import json,sys; s=json.load(open('$S/drc-$1/drc-summary.json')); sys.exit(1 if s['rule_errors'] or s['schematic_parity_issues'] else 0)" \
+  { if [[ -n ${JRW_PARITY_PLAN:-} ]]; then python3 -c "import json,sys; sys.exit(1 if json.load(open('$S/drc-$1/drc-summary.json'))['rule_errors'] else 0)" && python3 $D/s3m_parity.py "$S/drc-$1/drc-summary.json" "$JRW_PARITY_PLAN" "$S/parity-$1.json" | tail -3; else python3 -c "import json,sys; s=json.load(open('$S/drc-$1/drc-summary.json')); sys.exit(1 if s['rule_errors'] or s['schematic_parity_issues'] else 0)"; fi; } \
     || { echo "STOP: after $1: DRC error or parity items" >&2; exit 1; }
 }
 keep() {   # $1 label, $2 dump; earlier proposals are every prop-* applied before this label
@@ -104,13 +104,16 @@ for n in $(seq "$FROM" "$LAST"); do
   keep "$n" "$S/dump-$n.json"
   APPLIED+=("$S/prop-$n-$c.json")
   if [[ $n -le 2 ]]; then
-    python3 - "$S/rec-$n-$c.json" "$c" <<'PY' || { echo "STOP: class $n incomplete" >&2; exit 1; }
+    python3 - "$S/rec-$n-$c.json" "$c" "$ST0" <<'PY' || { echo "STOP: class $n incomplete" >&2; exit 1; }
 import json, sys
 r = json.load(open(sys.argv[1]))
+st = json.load(open(sys.argv[3]))
+NL = sum(c['lands'] for c in st['item6_fh12']['connectors']); NS = sum(c['signal_lands'] for c in st['item6_fh12']['connectors'])
+NP = len(st['item7_critical_nets']['bypass_pairs_M1']['pairs'])
 if sys.argv[2] == 'escapes':
-    ok = not r['failed'] and len(r['lands']) == 280 and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == 118
+    ok = not r['failed'] and len(r['lands']) == NL and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == NS
 else:
-    ok = not r['link_failed'] and not r['via_failed'] and len(r['pairs']) == 194
+    ok = not r['link_failed'] and not r['via_failed'] and len(r['pairs']) == NP
 print('class complete' if ok else 'class INCOMPLETE')
 sys.exit(0 if ok else 1)
 PY

@@ -18,11 +18,13 @@
  ],
  "classes": {
   "adaptation": "a folder name or a layer-count lookup; no routing or check decision changes on 6 or 8 layers",
-  "ruled method change (DS-342)": "DS-342 (brief mc04-jr-ways-out-brief-20261207.md Revision 1, stage 2: 10 layers)"
+  "ruled method change (DS-342)": "DS-342 (brief mc04-jr-ways-out-brief-20261207.md Revision 1, stage 2: 10 layers)",
+  "ruled method change (DS-343)": "DS-343 (brief Addendum 1, stage 3: S3 removed; parity against a scratch netlist with the set removed; link land counts from the stage 0 record)"
  },
  "class_counts": {
   "adaptation": 0,
-  "ruled method change (DS-342)": 10
+  "ruled method change (DS-342)": 10,
+  "ruled method change (DS-343)": 6
  },
  "other": [],
  "files": {
@@ -191,7 +193,7 @@
    "edited": false
   },
   "s2_run.sh": {
-   "sha256": "fb32ee728826d56eef0f8448d9174ab1540a8a4b250b3fe97fcdb28da2cbe9a7",
+   "sha256": "772e7e458293b7625346e63a0cf08d855d48c7bd2e1838236e21355156392106",
    "edited": true
   },
   "s2_vip.py": {
@@ -199,7 +201,7 @@
    "edited": false
   },
   "s2b_run.sh": {
-   "sha256": "9afaf9a79b4ac917ba644ee81de9f386423c52ee213eb25a6656e305bc6df6ba",
+   "sha256": "1df5e362003b9eb08c3221058feaa2d7c3d91bd7ae2a8d02ede4cf9ea7339d91",
    "edited": true
   },
   "s2b_swap.py": {
@@ -365,13 +367,67 @@
    "new": "[[ ${JR4_STACK:-6l} == 8l ]] && LAYERS=\"F.Cu In1.Cu In2.Cu In3.Cu In4.Cu In5.Cu In6.Cu B.Cu\"\n[[ ${JR4_STACK:-6l} == 10l ]] && LAYERS=\"F.Cu In1.Cu In2.Cu In3.Cu In4.Cu In5.Cu In6.Cu In7.Cu In8.Cu B.Cu\"",
    "reason": "DS-342 stage 2: the 10-layer branch (10l): signals F.Cu, In2.Cu, In3.Cu, In6.Cu, In7.Cu, In8.Cu, B.Cu; AGND In1.Cu, -12V In4.Cu and +12V In5.Cu planes kept; link layer cost of In7.Cu and In8.Cu as In6.Cu (2.0, ASSUMED)",
    "class": "ruled method change (DS-342)"
+  },
+  {
+   "file": "s2_run.sh",
+   "line": 45,
+   "occurrences": 1,
+   "old": "python3 -c \"import json,sys; s=json.load(open('$S/drc-$1/drc-summary.json')); sys.exit(1 if s['rule_errors'] or s['schematic_parity_issues'] else 0)\"",
+   "new": "{ if [[ -n ${JRW_PARITY_PLAN:-} ]]; then python3 -c \"import json,sys; sys.exit(1 if json.load(open('$S/drc-$1/drc-summary.json'))['rule_errors'] else 0)\" && python3 $D/s3m_parity.py \"$S/drc-$1/drc-summary.json\" \"$JRW_PARITY_PLAN\" \"$S/parity-$1.json\" | tail -3; else python3 -c \"import json,sys; s=json.load(open('$S/drc-$1/drc-summary.json')); sys.exit(1 if s['rule_errors'] or s['schematic_parity_issues'] else 0)\"; fi; }",
+   "reason": "DS-343 stage 3: with JRW_PARITY_PLAN set, the parity half of the gate is s3m_parity.py (parity against a scratch netlist with the set removed); DRC errors still must be 0; unset, the gate is unchanged",
+   "class": "ruled method change (DS-343)"
+  },
+  {
+   "file": "s2b_run.sh",
+   "line": 30,
+   "occurrences": 1,
+   "old": "python3 -c \"import json,sys; s=json.load(open('$S/drc-s/drc-summary.json')); sys.exit(1 if s['rule_errors'] or s['schematic_parity_issues'] else 0)\"",
+   "new": "{ if [[ -n ${JRW_PARITY_PLAN:-} ]]; then python3 -c \"import json,sys; sys.exit(1 if json.load(open('$S/drc-s/drc-summary.json'))['rule_errors'] else 0)\" && python3 $D/s3m_parity.py \"$S/drc-s/drc-summary.json\" \"$JRW_PARITY_PLAN\" \"$S/parity-s.json\" | tail -3; else python3 -c \"import json,sys; s=json.load(open('$S/drc-s/drc-summary.json')); sys.exit(1 if s['rule_errors'] or s['schematic_parity_issues'] else 0)\"; fi; }",
+   "reason": "DS-343 stage 3: with JRW_PARITY_PLAN set, the parity half of the gate is s3m_parity.py (parity against a scratch netlist with the set removed); DRC errors still must be 0; unset, the gate is unchanged",
+   "class": "ruled method change (DS-343)"
+  },
+  {
+   "file": "s2_run.sh",
+   "line": 107,
+   "occurrences": 1,
+   "old": "python3 - \"$S/rec-$n-$c.json\" \"$c\" <<'PY'",
+   "new": "python3 - \"$S/rec-$n-$c.json\" \"$c\" \"$ST0\" <<'PY'",
+   "reason": "DS-343 stage 3: the class 1 and 2 completeness counts (280 lands, 118 signal vias, 194 M1 pairs) read from the stage 0 record; on an unchanged board they are the same numbers",
+   "class": "ruled method change (DS-343)"
+  },
+  {
+   "file": "s2_run.sh",
+   "line": 109,
+   "occurrences": 1,
+   "old": "r = json.load(open(sys.argv[1]))\n",
+   "new": "r = json.load(open(sys.argv[1]))\nst = json.load(open(sys.argv[3]))\nNL = sum(c['lands'] for c in st['item6_fh12']['connectors']); NS = sum(c['signal_lands'] for c in st['item6_fh12']['connectors'])\nNP = len(st['item7_critical_nets']['bypass_pairs_M1']['pairs'])\n",
+   "reason": "DS-343 stage 3: the class 1 and 2 completeness counts (280 lands, 118 signal vias, 194 M1 pairs) read from the stage 0 record; on an unchanged board they are the same numbers",
+   "class": "ruled method change (DS-343)"
+  },
+  {
+   "file": "s2_run.sh",
+   "line": 114,
+   "occurrences": 1,
+   "old": "len(r['lands']) == 280 and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == 118",
+   "new": "len(r['lands']) == NL and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == NS",
+   "reason": "DS-343 stage 3: the class 1 and 2 completeness counts (280 lands, 118 signal vias, 194 M1 pairs) read from the stage 0 record; on an unchanged board they are the same numbers",
+   "class": "ruled method change (DS-343)"
+  },
+  {
+   "file": "s2_run.sh",
+   "line": 116,
+   "occurrences": 1,
+   "old": "len(r['pairs']) == 194",
+   "new": "len(r['pairs']) == NP",
+   "reason": "DS-343 stage 3: the class 1 and 2 completeness counts (280 lands, 118 signal vias, 194 M1 pairs) read from the stage 0 record; on an unchanged board they are the same numbers",
+   "class": "ruled method change (DS-343)"
   }
  ],
  "diff": {
   "s2_islands.py": "--- s2_islands.py\n+++ s2_islands.py\n@@ -22,7 +22,7 @@\n \n def main(board_p, out_p):\n     b = pcbnew.LoadBoard(board_p)\n-    ROLE = S.roles('8l' if b.GetCopperLayerCount() == 8 else '6l')   # the oracle does not see JR4_STACK\n+    ROLE = S.roles({6: '6l', 8: '8l', 10: '10l'}[b.GetCopperLayerCount()])   # the oracle does not see JR4_STACK\n     LAYER = b.GetLayerID(ROLE['M12_LAYER'])\n     if not pcbnew.ZONE_FILLER(b).Fill(b.Zones()):\n         raise SystemExit('refill failed')\n@@ -87,7 +87,7 @@\n                                 'agnd_vias_or_plated_holes_inside': sum(1 for c in gpts if polys.Contains(c, i)),\n                                 'rings': {'outline': ring(o), 'holes': [ring(polys.Hole(i, h)) for h in range(polys.HoleCount(i))]}})\n     surface.sort(key=lambda x: (x['layer'], -x['area_mm2']))\n-    Path(out_p).write_text(json.dumps({'stack': '8l' if b.GetCopperLayerCount() == 8 else '6l', 'minus12v_layer': ROLE['M12_LAYER'], 'planes': planes, 'islands': out, 'count': len(out), 'needing_join': [{k: v for k, v in x.items() if k != 'rings'} for x in out if x['needs_join']], 'surface': surface}) + '\\n')\n+    Path(out_p).write_text(json.dumps({'stack': {6: '6l', 8: '8l', 10: '10l'}[b.GetCopperLayerCount()], 'minus12v_layer': ROLE['M12_LAYER'], 'planes': planes, 'islands': out, 'count': len(out), 'needing_join': [{k: v for k, v in x.items() if k != 'rings'} for x in out if x['needs_join']], 'surface': surface}) + '\\n')\n     print(ROLE['M12_LAYER'], '-12V islands', len(out), 'needing join', sum(x['needs_join'] for x in out), [x['area_mm2'] for x in out][:6])\n \n \n",
   "s2_joins.py": "--- s2_joins.py\n+++ s2_joins.py\n@@ -19,7 +19,7 @@\n \n def main(board_p, rec_p, out_p):\n     b = pcbnew.LoadBoard(board_p)\n-    stack = '8l' if b.GetCopperLayerCount() == 8 else '6l'\n+    stack = {6: '6l', 8: '8l', 10: '10l'}[b.GetCopperLayerCount()]\n     plane = S.roles(stack)['PLANE']\n     if not pcbnew.ZONE_FILLER(b).Fill(b.Zones()):\n         raise SystemExit('refill failed')\n",
-  "s2_run.sh": "--- s2_run.sh\n+++ s2_run.sh\n@@ -29,9 +29,9 @@\n S=$DIR/stage2; PCB=$DIR/osc-jack-right.kicad_pcb\n export JR4_STACK=${JR4_STACK:-6l}\n START=${JR4_START_BOARD:-$PREP/stage1/board-stage1.kicad_pcb}\n-[[ $JR4_STACK == 6l || $JR4_STACK == 8l ]] || { echo \"bad JR4_STACK\" >&2; exit 2; }\n+[[ $JR4_STACK == 6l || $JR4_STACK == 8l || $JR4_STACK == 10l ]] || { echo \"bad JR4_STACK\" >&2; exit 2; }\n [[ $JR4_STACK == 6l && $START != \"$PREP/stage1/board-stage1.kicad_pcb\" ]] && { echo \"6l starts from the stage 1 board\" >&2; exit 2; }\n-[[ $JR4_STACK == 8l ]] || { echo \"JR pilot 6 runs on eight layers only\" >&2; exit 2; }\n+[[ $JR4_STACK == 8l || $JR4_STACK == 10l ]] || { echo \"runs on eight or ten layers only\" >&2; exit 2; }\n if [[ $FROM == 1 ]]; then\n rm -rf \"$DIR\"; mkdir -p \"$DIR/stage2\"\n for f in fp-lib-table sym-lib-table osc-jack-right.kicad_dru osc-jack-right.kicad_pro osc-jack-right.kicad_sch; do cp -p \"$PREP/$f\" \"$DIR/\"; done\n",
-  "s2b_run.sh": "--- s2b_run.sh\n+++ s2b_run.sh\n@@ -17,7 +17,7 @@\n for x in \"$DIR\" \"$BASE\"; do [[ $x == .circuit-cache/jr-ways-out/* ]] || { echo \"refusing $x\" >&2; exit 2; }; done\n D=scripts/stack/studies/jr_ways_out; PY=${PY:-/home/user/venv312/bin/python}\n S=$DIR/stage2; PCB=$DIR/osc-jack-right.kicad_pcb\n-export JR4_STACK=8l\n+export JR4_STACK=${JR4_STACK:-8l}\n q() { grep -v 'Debug:' | tail -${1:-1}; }\n cp -p \"$S/board-after-9.kicad_pcb\" \"$PCB\"\n echo \"== refilled clusters of the board after class 9\"\n",
+  "s2_run.sh": "--- s2_run.sh\n+++ s2_run.sh\n@@ -29,9 +29,9 @@\n S=$DIR/stage2; PCB=$DIR/osc-jack-right.kicad_pcb\n export JR4_STACK=${JR4_STACK:-6l}\n START=${JR4_START_BOARD:-$PREP/stage1/board-stage1.kicad_pcb}\n-[[ $JR4_STACK == 6l || $JR4_STACK == 8l ]] || { echo \"bad JR4_STACK\" >&2; exit 2; }\n+[[ $JR4_STACK == 6l || $JR4_STACK == 8l || $JR4_STACK == 10l ]] || { echo \"bad JR4_STACK\" >&2; exit 2; }\n [[ $JR4_STACK == 6l && $START != \"$PREP/stage1/board-stage1.kicad_pcb\" ]] && { echo \"6l starts from the stage 1 board\" >&2; exit 2; }\n-[[ $JR4_STACK == 8l ]] || { echo \"JR pilot 6 runs on eight layers only\" >&2; exit 2; }\n+[[ $JR4_STACK == 8l || $JR4_STACK == 10l ]] || { echo \"runs on eight or ten layers only\" >&2; exit 2; }\n if [[ $FROM == 1 ]]; then\n rm -rf \"$DIR\"; mkdir -p \"$DIR/stage2\"\n for f in fp-lib-table sym-lib-table osc-jack-right.kicad_dru osc-jack-right.kicad_pro osc-jack-right.kicad_sch; do cp -p \"$PREP/$f\" \"$DIR/\"; done\n@@ -42,7 +42,7 @@\n q() { grep -v 'Debug:' | tail -${1:-1}; }\n gate() {   # $1 label\n   bash $D/s2_drc.sh \"$DIR\" \"$S/drc-$1\" | tail -2\n-  python3 -c \"import json,sys; s=json.load(open('$S/drc-$1/drc-summary.json')); sys.exit(1 if s['rule_errors'] or s['schematic_parity_issues'] else 0)\" \\\n+  { if [[ -n ${JRW_PARITY_PLAN:-} ]]; then python3 -c \"import json,sys; sys.exit(1 if json.load(open('$S/drc-$1/drc-summary.json'))['rule_errors'] else 0)\" && python3 $D/s3m_parity.py \"$S/drc-$1/drc-summary.json\" \"$JRW_PARITY_PLAN\" \"$S/parity-$1.json\" | tail -3; else python3 -c \"import json,sys; s=json.load(open('$S/drc-$1/drc-summary.json')); sys.exit(1 if s['rule_errors'] or s['schematic_parity_issues'] else 0)\"; fi; } \\\n     || { echo \"STOP: after $1: DRC error or parity items\" >&2; exit 1; }\n }\n keep() {   # $1 label, $2 dump; earlier proposals are every prop-* applied before this label\n@@ -104,13 +104,16 @@\n   keep \"$n\" \"$S/dump-$n.json\"\n   APPLIED+=(\"$S/prop-$n-$c.json\")\n   if [[ $n -le 2 ]]; then\n-    python3 - \"$S/rec-$n-$c.json\" \"$c\" <<'PY' || { echo \"STOP: class $n incomplete\" >&2; exit 1; }\n+    python3 - \"$S/rec-$n-$c.json\" \"$c\" \"$ST0\" <<'PY' || { echo \"STOP: class $n incomplete\" >&2; exit 1; }\n import json, sys\n r = json.load(open(sys.argv[1]))\n+st = json.load(open(sys.argv[3]))\n+NL = sum(c['lands'] for c in st['item6_fh12']['connectors']); NS = sum(c['signal_lands'] for c in st['item6_fh12']['connectors'])\n+NP = len(st['item7_critical_nets']['bypass_pairs_M1']['pairs'])\n if sys.argv[2] == 'escapes':\n-    ok = not r['failed'] and len(r['lands']) == 280 and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == 118\n+    ok = not r['failed'] and len(r['lands']) == NL and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == NS\n else:\n-    ok = not r['link_failed'] and not r['via_failed'] and len(r['pairs']) == 194\n+    ok = not r['link_failed'] and not r['via_failed'] and len(r['pairs']) == NP\n print('class complete' if ok else 'class INCOMPLETE')\n sys.exit(0 if ok else 1)\n PY\n",
+  "s2b_run.sh": "--- s2b_run.sh\n+++ s2b_run.sh\n@@ -17,7 +17,7 @@\n for x in \"$DIR\" \"$BASE\"; do [[ $x == .circuit-cache/jr-ways-out/* ]] || { echo \"refusing $x\" >&2; exit 2; }; done\n D=scripts/stack/studies/jr_ways_out; PY=${PY:-/home/user/venv312/bin/python}\n S=$DIR/stage2; PCB=$DIR/osc-jack-right.kicad_pcb\n-export JR4_STACK=8l\n+export JR4_STACK=${JR4_STACK:-8l}\n q() { grep -v 'Debug:' | tail -${1:-1}; }\n cp -p \"$S/board-after-9.kicad_pcb\" \"$PCB\"\n echo \"== refilled clusters of the board after class 9\"\n@@ -27,7 +27,7 @@\n $PY $D/s2b_swap.py \"$S\" $ST0 \"$S/clusters-9.json\" $P6OPEN \"$S/prop-s-swap.json\" \"$S/rec-s-swap.json\" \"$MAXE\" $CK\n bash $D/s2_apply.sh \"$DIR\" \"$S/prop-s-swap.json\" \"$S/dump-s.json\" \"$BASE\" 2>&1 | q\n bash $D/s2_drc.sh \"$DIR\" \"$S/drc-s\" | tail -2\n-python3 -c \"import json,sys; s=json.load(open('$S/drc-s/drc-summary.json')); sys.exit(1 if s['rule_errors'] or s['schematic_parity_issues'] else 0)\" \\\n+{ if [[ -n ${JRW_PARITY_PLAN:-} ]]; then python3 -c \"import json,sys; sys.exit(1 if json.load(open('$S/drc-s/drc-summary.json'))['rule_errors'] else 0)\" && python3 $D/s3m_parity.py \"$S/drc-s/drc-summary.json\" \"$JRW_PARITY_PLAN\" \"$S/parity-s.json\" | tail -3; else python3 -c \"import json,sys; s=json.load(open('$S/drc-s/drc-summary.json')); sys.exit(1 if s['rule_errors'] or s['schematic_parity_issues'] else 0)\"; fi; } \\\n   || { echo \"STOP: after the swap pass: DRC error or parity items\" >&2; exit 1; }\n python3 - \"$S\" <<'PY'\n import json, sys\n",
   "s3_figures.py": "--- s3_figures.py\n+++ s3_figures.py\n@@ -51,7 +51,7 @@\n         by_class[cls] = round(by_class.get(cls, 0.0) + ln, 3)\n         if t.GetWidth() < pcbnew.FromMM(0.2):\n             narrow.append(t.m_Uuid.AsString())\n-        if lname in S.roles('8l' if board.GetCopperLayerCount() == 8 else '6l')['PLANE_LAYERS']:\n+        if lname in S.roles({6: '6l', 8: '8l', 10: '10l'}[board.GetCopperLayerCount()])['PLANE_LAYERS']:\n             inner_signal.append({'uuid': t.m_Uuid.AsString(), 'net': t.GetNetname(), 'layer': lname})\n     rec['copper'] = {'vias': vias, 'track_length_mm_by_layer': dict(sorted(by_layer.items())), 'track_length_mm_by_class': dict(sorted(by_class.items())),\n                      'segments_under_0_20_mm': narrow, 'tracks_on_In1_In4': inner_signal}\n",
   "s3_pictures.sh": "--- s3_pictures.sh\n+++ s3_pictures.sh\n@@ -10,6 +10,7 @@\n cp -p \"$SRC\" \"$B\"; cp -p \"${SRC%.kicad_pcb}.kicad_pro\" \"${B%.kicad_pcb}.kicad_pro\"\n bash scripts/kicad/run.sh python3 -c \"import pcbnew,sys; b=pcbnew.LoadBoard(sys.argv[1]); assert pcbnew.ZONE_FILLER(b).Fill(b.Zones()); b.Save(sys.argv[1])\" \"$B\" >/dev/null 2>&1\n LAYERS=\"F.Cu In1.Cu In2.Cu In3.Cu In4.Cu B.Cu\"; [[ ${JR4_STACK:-6l} == 8l ]] && LAYERS=\"F.Cu In1.Cu In2.Cu In3.Cu In4.Cu In5.Cu In6.Cu B.Cu\"\n+[[ ${JR4_STACK:-6l} == 10l ]] && LAYERS=\"F.Cu In1.Cu In2.Cu In3.Cu In4.Cu In5.Cu In6.Cu In7.Cu In8.Cu B.Cu\"\n for L in $LAYERS; do\n   m=(); [[ $L == B.Cu ]] && m=(--mirror)\n   bash scripts/kicad/run.sh kicad-cli pcb export svg --mode-single --page-size-mode 2 --exclude-drawing-sheet --drill-shape-opt 1 \\\n",
   "stack.py": "--- stack.py\n+++ stack.py\n@@ -11,7 +11,7 @@\n \n def roles(stack):\n     \"\"\"The layer roles of one branch, as a dict (oracle scripts pick the branch from the board's copper count).\"\"\"\n-    assert stack in ('6l', '8l'), stack\n+    assert stack in ('6l', '8l', '10l'), stack\n     if stack == '6l':\n         CU = ['F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'B.Cu']\n         SIGNAL_LAYERS = ['F.Cu', 'In2.Cu', 'In3.Cu', 'B.Cu']\n@@ -36,6 +36,11 @@\n         FILL_GUARD = None\n         M12_TARGET = 'In4.Cu plane'\n         P12_TARGET = 'In5.Cu plane'\n+    if stack == '10l':   # DS-342: two signal layers added after In6.Cu; planes as 8l\n+        CU = ['F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'B.Cu']\n+        SIGNAL_LAYERS = ['F.Cu', 'In2.Cu', 'In3.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'B.Cu']\n+        INNER = ['In2.Cu', 'In3.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu']\n+        LINK_COST = {**LINK_COST, 'In7.Cu': 2.0, 'In8.Cu': 2.0}\n     return {k: v for k, v in locals().items() if k.isupper()}\n \n \n"
