@@ -203,6 +203,14 @@ def finalize_native_gate(board,report,result,exit_code):
         result['native_gate_status']='ZERO OPEN EDGES'
     return exit_code
 
+def routing_spec_hash(definition):
+    """Hash of the routing-relevant definition fields; a stored routing with another hash is stale. Corner radius and
+    slots enter only when set, so the hashes of sharp boards without slots keep their stored values."""
+    payload={'routing':definition.routing,'outline':definition.outline,'layers':definition.layers}
+    if definition.corner_radius_mm:payload['corner_radius_mm']=definition.corner_radius_mm
+    if definition.slots is not None:payload['slots']=definition.slots
+    return hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
 def setup_failure_report(board_id,board,report,previous_bytes,started,exc):
     """Replace stale success only after retaining its exact diagnostic bytes."""
     result={'schema_version':1,'board_id':board_id,'board':repo_relative(board),
@@ -277,7 +285,7 @@ def main():
             heap=args.heap_mb if args.heap_mb is not None else env_heap
             timeout=args.timeout_sec if args.timeout_sec is not None else env_timeout
             if threads<1 or threads>max(1,(os.cpu_count() or 1)//2) or heap<256 or heap>4096 or timeout<1:raise ValueError('invalid resource bounds')
-            routing_hash=hashlib.sha256(json.dumps({'routing':definition.routing,'outline':definition.outline,'layers':definition.layers},sort_keys=True,separators=(',',':')).encode()).hexdigest()
+            routing_hash=routing_spec_hash(definition)
     except Exception as exc:
         return setup_failure_report(args.board_id,board,report,previous_bytes,started,exc)
     if args.refresh_ratsnest_only:
