@@ -33,6 +33,24 @@ P remains a geometry candidate. The panel is a separate board-only unit. Experim
 - Owner-confirmed ENV G07 semantics require implementation and timing verification; any provisional D4233/SEL acceptance remains separate. Manufacturing readiness requires the current decision register.
 - No manufacturing exports are authorized by this manifest alone; all applicable pre-order gates and exact revision review must pass.
 
+## Wire-harness results (link family fh12_flat_link)
+
+- `design/partition/connector-packing-candidate.json`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: design/stack/geometry/links/link-gate.json.
+- `design/partition/loom-candidate.json`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: NOT RUN for flat links.
+- `design/partition/mechanical-candidate.json`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: NOT RUN for flat links.
+- `design/partition/board-stack-candidate.svg`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: NOT RUN for flat links.
+- `design/partition/partition.json /power/GH_normal_return_bounds`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: design/stack/link-electrical/fa-contact-bounds.json.
+- `design/partition/partition.json /connectors`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: design/stack/geometry/links/link-gate.json.
+- `design/reports/connectors.json`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: design/stack/geometry/links/link-gate.json.
+- `design/partition/gh-baseline-6093081c.json`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: design/stack/geometry/links/link-gate.json.
+- `design/partition/orientation-oracle.json`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: design/stack/geometry/links/link-gate.json.
+
+## Open release gates of the flat links
+
+- all-contacts derating of the joint part is not retained in its bundle; temperature rise with every contact powered is a bench item before any order
+- NOT RUN for flat links: coupled share at field positions (not required, DS-360)
+- NOT RUN for flat links: flat-link loom, mechanical and drawing analyses (DS-359)
+
 ## Assembly responsibility
 
 - All electrical soldering and required programming must be completed externally before delivery; no owner soldering is assumed.

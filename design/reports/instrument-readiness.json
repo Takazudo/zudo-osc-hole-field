@@ -462,7 +462,7 @@
     "design/panel/panel-params.json": "e69cbba6370d6d1f7dc6afdd04f31d7704fa40af012e4ee457fe5c7e999a6148",
     "design/partition/control-copper/ratsnest.json": "e7174948902f0f2be9903dae7f5451eb5a05a4c697e3b4a33b5e7d2ce7068240",
     "design/partition/control-layout/osc-control.json": "767ca7ba8685c693d1c70e5de8d9f0bdcbb342f34d86adc1ebdc830a5ac34776",
-    "design/partition/link-family.json": "c9b37a1c8add435f21eda0e0b7fece83db712c9f8c1c2c5ac8863ac991ea93d5",
+    "design/partition/link-family.json": "7c4a8e44ceb9454dd7e62e4365561a8498e44c87994da4f763a5b5874f18fc14",
     "design/partition/partition-input.json": "2ab8bdbfc9bc3b58c882c7cf4e2ce853a9706caf250bd8b38a65fa250f6f4c55",
     "design/partition/partition.json": "fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa",
     "design/reports/io-partition.json": "235277959121d8599cbe1b6c6ae65ed4cd3fd3813cf2a8db05d2951ce5b633ce",
@@ -562,6 +562,7 @@
     "design/spec/modules/test_wavefolder_model_pins.py": "43c5f1dce402f27bd700ad05389de3ef96bf4e194c8646d517a215f2714af5f3",
     "design/spec/modules/wavefolder.py": "e3a850e841a0f597571d6550e372d337c404fe4155ede3af7372be03ace37a93",
     "design/spec/test_model_contracts.py": "b0dfa045636df0163c50bbeaf8172c1247cd32329eb69832df8fe21acb2d4ed2",
+    "design/stack/link-electrical/fa-contact-bounds.json": "a76e9f8cdc4fe16a9d317b83d05fff985d88ff2e2baca9d7a5ade82779042f0c",
     "design/standard/catalogue-publication.json": "2514b195f6c43061d385e96c667babc512ea6f919350889faf59fb8a34ad37f8",
     "design/standard/electrical-standard.json": "0cdef30d4848414c794b7561c07bef6c5cf63a19f7f79a0fd21866412e0e40fe",
     "design/standard/ic-library-capture.json": "989b2f83e43f52201bf23e8fb298d574a7884cca69735857346a3c0d5dc8acac",
@@ -631,7 +632,7 @@
     "schematic/boards/osc-octave-4.net": "82079ff9426ddbe232fb6f4f4c6bec0a82d5827fef3662b530f882d0af36575b",
     "schematic/boards/osc-octave-5.net": "7afc8fea36a69d128d201ba90dfb0e53a5aca288dc6d8dad6c0f8c854d22d8f8",
     "schematic/boards/osc-stage-optical.net": "9b766767f5851e08414bfdfd3a56d2c0ff30306b7bf7f5773889e783fdbf3764",
-    "scripts/checks/instrument_readiness.py": "3ecd99c144b2df1043c7a1101d6be6ca94590554a25ca4c02ce681988498b04d",
+    "scripts/checks/instrument_readiness.py": "e6da8db573fa081fd8aaa72991bdd30ba2f6b903838bc43149d595d9f0f45252",
     "scripts/checks/metadata_successor.py": "629660cd07f617ab27f532d4215664b4968bdc6838cc2ab4d7a6fa9632b00a83",
     "scripts/libgen/build_symbol_lib.py": "fc919ce666a6fec4af423193e55c3d1400e544a43a48cb86af0dfa402811da76",
     "scripts/partition/flat_links.py": "a8d71bb3c6cdf807e9a14deb0acbbd4c45accaf6226c36e52fa6e5a9bfd3abe0",
@@ -9872,6 +9873,72 @@
     "Supplier availability and assembly acceptance are UNKNOWN; declared supplier codes are not stock evidence.",
     "Harnesses, mates, contacts, wire, supports, knobs, carriers, enclosure and programming/calibration are separate assembly obligations; PCB population coverage is not the complete purchased assembly BOM.",
     "DNP parts and non-procured copper/support geometry are excluded from fitted procurement counts."
+  ],
+  "link_family": "fh12_flat_link",
+  "superseded_outputs": [
+    {
+      "path": "design/partition/connector-packing-candidate.json",
+      "analysis": "connector_packing35.py: GH header sites and slots, harness packing, K service apertures",
+      "status": "SUPERSEDED (wire-harness family, DS-353): not a check of the current design",
+      "flat_link_record": "design/stack/geometry/links/link-gate.json"
+    },
+    {
+      "path": "design/partition/loom-candidate.json",
+      "analysis": "partition35_loom.py: wire routes, cut lengths, K service depths and GH return path lengths",
+      "status": "SUPERSEDED (wire-harness family, DS-353): not a check of the current design",
+      "flat_link_record": "NOT RUN for flat links"
+    },
+    {
+      "path": "design/partition/mechanical-candidate.json",
+      "analysis": "partition35_mechanical.py: harness datum table, bend and clearance of the wire family",
+      "status": "SUPERSEDED (wire-harness family, DS-353): not a check of the current design",
+      "flat_link_record": "NOT RUN for flat links"
+    },
+    {
+      "path": "design/partition/board-stack-candidate.svg",
+      "analysis": "partition35_drawing.py: board stack drawing with GH headers, harness routes and K service apertures",
+      "status": "SUPERSEDED (wire-harness family, DS-353): not a check of the current design",
+      "flat_link_record": "NOT RUN for flat links"
+    },
+    {
+      "path": "design/partition/partition.json",
+      "pointer": "/power/GH_normal_return_bounds",
+      "analysis": "partition35.py: GH return derating (worst single GH return contact per jack branch against 0.5 A)",
+      "status": "SUPERSEDED (wire-harness family, DS-353): not a check of the current design",
+      "flat_link_record": "design/stack/link-electrical/fa-contact-bounds.json",
+      "flat_link_check": "scripts/stack/link_electrical/test_fa_contact_bounds.py (step 4c: branch return on FA ground counts, all links open, all posts open, O-K links and EL-P joints; none over its limit)"
+    },
+    {
+      "path": "design/partition/partition.json",
+      "pointer": "/connectors",
+      "analysis": "partition35.py: the 400 GH header records with pin envelopes and current bounds, and the counts headers, header_contacts, wired_signal_conductors, wired_return_conductors, rail_conductors_GH",
+      "status": "SUPERSEDED (wire-harness family, DS-353): not a check of the current design",
+      "flat_link_record": "design/stack/geometry/links/link-gate.json"
+    },
+    {
+      "path": "design/reports/connectors.json",
+      "analysis": "build_board_docs.py: GH header contacts, crimps and 500 mA planning contact bounds",
+      "status": "SUPERSEDED (wire-harness family, DS-353): not a check of the current design",
+      "flat_link_record": "design/stack/geometry/links/link-gate.json"
+    },
+    {
+      "path": "design/partition/gh-baseline-6093081c.json",
+      "analysis": "gh_baseline.py: site-stable GH reference designators (MC04-S7 Revision 9)",
+      "status": "SUPERSEDED (wire-harness family, DS-353): not a check of the current design",
+      "flat_link_record": "design/stack/geometry/links/link-gate.json"
+    },
+    {
+      "path": "design/partition/orientation-oracle.json",
+      "analysis": "partition35_orientation.py: GH header orientation cases of the pinned KiCad courtyard and pin oracle",
+      "status": "SUPERSEDED (wire-harness family, DS-353): not a check of the current design",
+      "flat_link_record": "design/stack/geometry/links/link-gate.json",
+      "flat_link_check": "scripts/stack/studies/link_recheck/link-check-stage3.json (link re-check 62 of 62)"
+    }
+  ],
+  "release_gates_open": [
+    "all-contacts derating of the joint part is not retained in its bundle; temperature rise with every contact powered is a bench item before any order",
+    "NOT RUN for flat links: coupled share at field positions (not required, DS-360)",
+    "NOT RUN for flat links: flat-link loom, mechanical and drawing analyses (DS-359)"
   ],
   "unresolved": [
     "#311/#43: complete K routing, then fresh exact-byte native adoption evidence; JL/JR residual routing remains.",

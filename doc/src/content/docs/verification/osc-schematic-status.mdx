@@ -79,6 +79,24 @@ Current worksheet subtotals, rounded to 0.001 mA. The shared octave reference is
 
 {/* schematic-family-current:end */}
 
+## Board interfaces
+
+{/* schematic-link-family:start */}
+
+Board schematics are projected in the `fh12_flat_link` link family (DS-353; projection DS-359); `design/reports/board-projection.json` and `design/reports/board-erc.json` hold the current native checks. Every board is an unvalidated draft.
+
+- `design/partition/connector-packing-candidate.json`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: design/stack/geometry/links/link-gate.json.
+- `design/partition/loom-candidate.json`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: NOT RUN for flat links.
+- `design/partition/mechanical-candidate.json`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: NOT RUN for flat links.
+- `design/partition/board-stack-candidate.svg`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: NOT RUN for flat links.
+- `design/partition/partition.json /power/GH_normal_return_bounds`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: design/stack/link-electrical/fa-contact-bounds.json.
+- `design/partition/partition.json /connectors`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: design/stack/geometry/links/link-gate.json.
+- `design/reports/connectors.json`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: design/stack/geometry/links/link-gate.json.
+- `design/partition/gh-baseline-6093081c.json`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: design/stack/geometry/links/link-gate.json.
+- `design/partition/orientation-oracle.json`: SUPERSEDED (wire-harness family, DS-353): not a check of the current design. Flat-link record: design/stack/geometry/links/link-gate.json.
+
+{/* schematic-link-family:end */}
+
 ## Reproduction and limits
 
 `bash scripts/schgen/regen-master-reports.sh` regenerates the schematic and produces the netlist statistics, full sensitive/island audit and rail budget. Its `--check` mode rejects drift. Canonical regeneration also refreshes these marked current tables; `python3 scripts/schgen/build_schematic_status.py --check` checks their correspondence to the master budget. `bash scripts/schgen/smoke.sh` checks the pinned KiCad ERC warning map, netlist parity and a deliberately corrupted hold-node fixture. `bash scripts/schgen/export-master.sh` regenerates the PDF/SVG exports. `pnpm circuit:check`, `pnpm check`, and the guarded site build are documentation gates. Their success does not establish analog behavior, installed power capacity, physical fit, safe faults or thermal margin.

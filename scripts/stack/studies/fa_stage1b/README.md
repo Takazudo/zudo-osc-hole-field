@@ -84,4 +84,19 @@ Between steps, `regen-all.sh` regenerates and the variant chain trees in `.circu
   - The return-derating row says "NOT RUN for flat links" until step 4c cites its output.
 - **Reader search.** `scripts/partition/test_link_family.py` runs `git grep` for every registered output (by file name; for the two `partition.json` pointers, by key) and for readers of `partition.json` `harnesses`. Study folders and campaign prose are excluded and listed as such. Any new reader fails the test.
 - **DS-360 rulings on the 9 readers (done).** A new row registers `orientation-oracle.json` (GH header orientation; flat-link answer `link-gate.json` and the link re-check 62 of 62). None of the eight others reaches a board file, a board definition or a gate in regen-all. The four report-only scripts are superseded, the frozen regression and frozen study test are registered, and `foil_collar_geometry.py` is registered for step 5e. The power-post joint design and its test are rerun on flat-link return bounds in step 4c. `reader_rulings` records the consumer evidence for each.
-- Steps 4b items 2 to 5 and steps 2, 3, 5 and 6 are not started.
+
+## Steps 4b.2 to 4c are done; steps 2, 3, 5 and 6 stop on FA8
+
+- **4c (84facb6f).** `fa_contact_bounds.py` writes `design/stack/link-electrical/fa-contact-bounds.json`. None of the bounds is over its limit:
+  - branch return on FA ground counts: worst 0.1222 A (JR, all posts open), against FH12 0.5 A × 70 %;
+  - all links open: one AGND post at 4.6 A, 1.86 mV and 8.6 mW; no post current rating exists (#65);
+  - O-K links 0.014 A; EL-P joints 0.17 A against CLT 4.2 A and TW 3.9 A, which hold for two pins powered only. The all-contacts derating stays a release gate.
+- **4b.2 and 4b.3 (396998c3).** `project_boards.board_partition()` projects the declared family. `verify_cross_board` passes (8 boards, 124 FH12, 12 joint parts, 0 GH, 26 pass-throughs). Board ERC: 0 errors, 228 master identities preserved. The K definition has no K-SERVICE holes.
+  - JL and JR reserve cut-outs stay, because they equal the FA1 targets.
+  - Against `eljv-` the only differences are the 248 FH12 mounting pins (no-connect there, AGND here; DS-304).
+  - `partition.json` and `connectors.json` keep their bytes.
+- **4b.4.** Readiness, the schematic status page and the connector page read the register and print each row as SUPERSEDED with its flat-link record or NOT RUN. `test_status_superseded.py` enforces it. Readiness lists the open release gates.
+- **STOP for steps 2, 3, 5 and 6 (FA8).** `partition.json` embeds the assignment, the board outlines, `supports_mm`, the reserves and the supports. Each of these steps changes it through its named source:
+  - the SUB port adds 34 K parts and moves SW201 and SW401 from O2 and O4 to P (assignment);
+  - P tabs, the EL cut and the K cut-out and holes go through `partition-input.json` `boards`.
+  - The SUB probe also fails in `connector_packing35.py` (GH slots for the SUB nets), which DS-359 says is not rewritten.

@@ -8,6 +8,37 @@ from scripts.schgen.project_boards import load_partition, board_partition
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def flat_link_page(chosen):
+    """DS-359 step 4b.4: under the flat-link family the page reports the registered wire-harness result as superseded,
+    and counts only the projected flat-link interfaces."""
+    register = json.loads((ROOT/'design/partition/link-family.json').read_text())
+    row = next(r for r in register['superseded_outputs'] if r['path'] == 'design/reports/connectors.json')
+    v = chosen['partition']
+    kinds = defaultdict(int)
+    for c in v['connectors']:
+        kinds[c['kind']] += 1
+    lines = ['---', 'title: Board connector projection', 'description: Declared board-to-board interfaces of the flat-link draft.', '---', '',
+             'This is an unvalidated draft. Every board and schematic is an unvalidated draft; nothing is adopted or released.', '',
+             f'Link family: `{chosen["family"]}` (DS-353; projection DS-359). The boards draw {len(v["links"])} FH12 flat links '
+             f'({kinds["fh12"]} FH12 ends, mounting tabs on AGND) and {len(v["joint"])} EL-to-P joint sites ({kinds["joint"]} Samtec parts). '
+             f'O2 and O4 are retired.', '',
+             '## Wire-harness connector report', '',
+             f'`{Path(row["path"]).name}`: {register["superseded_line"]}. Flat-link record: `{row["flat_link_record"]}`.', '',
+             'Contact current bounds of the flat links are in `design/stack/link-electrical/fa-contact-bounds.json` (paper bounds; '
+             'bench items open).', '',
+             '| Board | FH12 ends | Joint parts |', '| --- | ---: | ---: |']
+    per = defaultdict(lambda: [0, 0])
+    for c in v['connectors']:
+        per[c['board']][0 if c['kind'] == 'fh12' else 1] += 1
+    for board, (f, j) in sorted(per.items()):
+        lines.append(f'| {board} | {f} | {j} |')
+    lines += ['', '## Factory load-side wires', '', '| Wire | Net | PCB terminals | Max cut (mm) |', '| --- | --- | --- | ---: |']
+    for w in v['load_side_wires']:
+        lines.append(f'| {w["id"]} | `{w["net"]}` | {" / ".join(w["terminal_refs"])} | {w["maximum_length_mm"]} |')
+    lines += ['', 'The source inlet and exact future protection/bulk parts remain unselected.', '']
+    return lines
+
+
 def main():
     p = load_partition()
     chosen = board_partition()
@@ -77,6 +108,8 @@ def main():
     for w in p['load_side_wires']:
         lines.append(f'| {w["id"]} | `{w["net"]}` | {" / ".join(w["terminal_refs"])} | {w["maximum_length_mm"]} |')
     lines += ['', 'The source inlet and exact future protection/bulk parts remain unselected. Every PCB and schematic is an unvalidated draft.', '']
+    if chosen['family'] != 'gh_wire_harness':
+        lines = flat_link_page(chosen)
     path = ROOT/'doc/src/content/docs/architecture/osc-connectors.mdx'
     path.write_text('\n'.join(lines))
     print(f'Generated connector report: {len(items)} headers, {report["external_assembly"]["fitted_crimps"]} fitted crimps')

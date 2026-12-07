@@ -102,11 +102,23 @@ def oscillator_current(report):
     return '\n'.join(lines)
 
 
+def link_family_section():
+    """DS-359 step 4b.4: the declared link family and each registered wire-harness result as superseded."""
+    register = json.loads((ROOT / 'design/partition/link-family.json').read_text())
+    lines = [f"Board schematics are projected in the `{register['family']}` link family ({register['decision']}; projection "
+             f"{register['projection']['decision']}); `design/reports/board-projection.json` and `design/reports/board-erc.json` "
+             'hold the current native checks. Every board is an unvalidated draft.', '']
+    for r in register['superseded_outputs']:
+        where = r['path'] + (' ' + r['pointer'] if r.get('pointer') else '')
+        lines.append(f"- `{where}`: {register['superseded_line']}. Flat-link record: {r['flat_link_record']}.")
+    return '\n'.join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    targets = ((PAGE, sections(json.loads(REPORT.read_text()))),
+    targets = ((PAGE, {**sections(json.loads(REPORT.read_text())), 'schematic-link-family': link_family_section()}),
                (OSCILLATOR_PAGE, {'oscillator-current': oscillator_current(json.loads(OSCILLATOR_REPORT.read_text()))}))
     for path, bodies in targets:
         old = path.read_text()

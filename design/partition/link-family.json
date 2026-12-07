@@ -17,6 +17,15 @@
  },
  "status": "unvalidated draft; nothing adopted, validated or released; #318 HOLD",
  "superseded_line": "SUPERSEDED (wire-harness family, DS-353): not a check of the current design",
+ "status_records": {
+  "note": "generated status records that read this register and print each row as superseded (DS-359 step 4b.4; scripts/checks/test_status_superseded.py)",
+  "records": [
+   "design/reports/instrument-readiness.json",
+   "design/reports/instrument-readiness.md",
+   "doc/src/content/docs/verification/osc-schematic-status.mdx",
+   "doc/src/content/docs/architecture/osc-connectors.mdx"
+  ]
+ },
  "reader_search": {
   "method": "git grep -l -F <registered path>, plus the readers of partition.json harnesses",
   "excluded": [
@@ -66,6 +75,10 @@
    {
     "path": "scripts/schgen/build_board_docs.py",
     "role": "status generator; reads this register (DS-359 step 4b item 2)"
+   },
+   {
+    "path": "scripts/schgen/test_link_family_projection.py",
+    "role": "test that partition.json stays the 200-harness demand (FA8)"
    },
    {
     "path": "scripts/pcbgen/ground_network_incidence.py",
@@ -462,6 +475,10 @@
     {
      "path": "scripts/checks/test_gh_stable.py",
      "role": "hand-kept test of a wire-harness analysis or of the floorplan; not weakened"
+    },
+    {
+     "path": "scripts/schgen/test_link_family_projection.py",
+     "role": "test that partition.json keeps its 400 GH header records (FA8)"
     },
     {
      "path": "scripts/partition/gh_baseline.py",

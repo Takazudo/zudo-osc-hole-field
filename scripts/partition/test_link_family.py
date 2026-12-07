@@ -61,8 +61,9 @@ class LinkFamily(unittest.TestCase):
 
     def test_every_reader_is_registered(self):
         reg = register()
+        status = set(reg['status_records']['records'])
         for row in reg['superseded_outputs']:
-            found = readers_found(row)
+            found = readers_found(row) - status
             listed = {r['path'] for r in row['readers']}
             self.assertEqual(found - listed, set(), f'{row["path"]}{row.get("pointer", "")}: unregistered readers')
             readers = {r['path'] for r in row['readers'] if not r['role'].startswith('generator')}

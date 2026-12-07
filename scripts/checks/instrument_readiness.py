@@ -146,6 +146,8 @@ def build(root=ROOT):
     chosen = board_partition()
     inputs.update(['design/partition/link-family.json', 'scripts/partition/flat_links.py'])
     retired_keys = set(chosen['partition'].get('retired', {}).get('boards', []))
+    superseded_rows, gates = superseded(root)
+    inputs.add('design/stack/link-electrical/fa-contact-bounds.json')
     inputs.add('scripts/libgen/build_symbol_lib.py')
     inputs.update(str(p.relative_to(root)) for p in (root / 'symbols/src').glob('*.kicad_sym'))
     checkpoint = json.loads((root / 'circuit/routing/osc-pcb-current-checkpoint.json').read_text())
@@ -268,7 +270,22 @@ def build(root=ROOT):
             'panel': {**panel, 'board_sha256': digest(root / panel['board']),
                       'retained_board_binding': 'MATCHED BOARD BYTES' if panel_bound == digest(root / panel['board']) else 'STALE'},
             'excluded_board_files': excluded_pcbs, 'assembly': config['assembly'],
+            'link_family': chosen['family'], 'superseded_outputs': superseded_rows, 'release_gates_open': gates,
             'unresolved': config['unresolved']}
+
+
+def superseded(root=ROOT):
+    """DS-359 step 4b.4: each registered wire-harness result shows as superseded with its flat-link record or NOT RUN."""
+    register = json.loads((root / 'design/partition/link-family.json').read_text())
+    rows = [{'path': r['path'], **({'pointer': r['pointer']} if r.get('pointer') else {}), 'analysis': r['analysis'],
+             'status': register['superseded_line'], 'flat_link_record': r['flat_link_record'],
+             **({'flat_link_check': r['flat_link_check']} if r.get('flat_link_check') else {})}
+            for r in register['superseded_outputs']]
+    bounds = json.loads((root / 'design/stack/link-electrical/fa-contact-bounds.json').read_text())
+    gates = sorted({c['release_gate'] for c in bounds['single_contact'] if c.get('release_gate')})
+    gates += ['NOT RUN for flat links: ' + n for n in bounds['not_run']]
+    gates += [c['id'] + ': ' + c['status'] for c in bounds['single_contact'] if c['status'].startswith('NOT RUN')]
+    return rows, gates
 
 
 def markdown(report):
@@ -284,6 +301,11 @@ def markdown(report):
               'P remains a geometry candidate. The panel is a separate board-only unit. Experimental, historical single-jack and alternative control files are excluded explicitly.', '',
               '## Open requirements', '']
     lines += ['- ' + row for row in report['unresolved']]
+    lines += ['', '## Wire-harness results (link family ' + report['link_family'] + ')', '']
+    for r in report['superseded_outputs']:
+        where = r['path'] + (' ' + r['pointer'] if r.get('pointer') else '')
+        lines.append(f"- `{where}`: {r['status']}. Flat-link record: {r['flat_link_record']}.")
+    lines += ['', '## Open release gates of the flat links', '', *['- ' + g for g in report['release_gates_open']]]
     lines += ['', '## Assembly responsibility', '', *['- ' + row for row in report['assembly']], '']
     return '\n'.join(lines)
 
