@@ -54,3 +54,10 @@ Between steps, `regen-all.sh` regenerates and the variant chain trees in `.circu
 - adds an io_partition60 crossing kind, `SUB toggle contact to pull-up`. It is traced like `SYNC_SELECT`: the throw (pin 1 or 3) with its common on AGND, plus exactly the K `R_SUB_*_PULL` (to +5 V) and `R_SUB_*_SER`. The pull-up is the source node.
 
 **Where regeneration stops** (`records/step2-probe-regen.txt`): `connector_packing35.py` reports `GH header slots run short for /O2/SUB_SEL_A`. The four SUB contact nets cross P to K. In the FH12 design they ride L08 positions 26, 27, 29 and 30 (`fh12-allocation-candidate-sub.json`), but the GH packing has no slot for them. So step 2 cannot be green before step 4. The order should be: step 4 with the non-SUB allocation, then steps 2 and 3 with the `-sub` allocation, or steps 2 to 4 in one commit.
+
+## Step 4, part a: the tracked FH12 link-family build is in; nothing consumes it yet
+
+- **Module.** `scripts/partition/flat_links.py` is a tracked port of the DS-285 `variant.py` `build()` and `pin_order.py`. It reads only tracked inputs: the FA stage 1a copies, `link-gate.json`, `stack-candidate.json`, `partition.json` and the FH12 bundle. FH12 mounting tabs are on AGND (DS-304).
+- **Equality with the study.** `test_flat_links` shows its output equals the study build, except for the allocation path string. The output has 62 links, 124 FH12 parts, 6 joint sites and 200 GH dispositions.
+- **The L08 in the `-sub` allocation is `P-K-P-L08`, a P-K FH12-N40 link.** It is not the JR-K L08 that DS-357 keeps dropped. Positions 26, 27, 29 and 30 carry `/O2/SUB_SEL_A`, `/O2/SUB_SEL_B`, `/O4/SUB_SEL_A` and `/O4/SUB_SEL_B`. That allocation holds no JR-K L08 (tested), and `JL-K-JL-L08` is unchanged.
+- **Accepted by DS-358.** The SUB-contact crossing kind, the OSC_OCT removal on O2/O4 and the counts (0 references for O2/O4; 30 to 18 receivers).
