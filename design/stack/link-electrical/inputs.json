@@ -249,22 +249,6 @@
   "reason": "mapping of the partition's signal kinds and net names to coupling classes; no retained source states impedance or edge rate per net",
   "rules": [
    {
-    "class": "TIE_INPUT",
-    "kind": "panel_tie_input"
-   },
-   {
-    "class": "TIE_OUTPUT",
-    "kind": "panel_tie_output"
-   },
-   {
-    "class": "CLIP",
-    "kind": "panel_tie_clip_pair"
-   },
-   {
-    "class": "LED",
-    "kind": "panel_tie_led_pair"
-   },
-   {
     "class": "LOGIC",
     "kind": "conditioned logic"
    },
@@ -292,19 +276,38 @@
     "class": "ANALOGUE",
     "kind": "*"
    }
-  ],
-  "tie_classes": {
-   "decision": "DS-346 (brief Addendum 4, 5c); DS-343 terms and the tie review (reviews/mc04-s3-tie-review-20261207.md)",
-   "assignment": "by crossing kind of scripts/checks/io_partition60.crossing_kind; no net carries these kinds until k-block-relocation.json marks panel-tie blocks",
-   "terms": {
-    "T1": "a TIE_INPUT has only grounds, unused positions or TIE_INPUT within two positions, and is never at the first or last position",
-    "T2": "LED and CLIP nets of one LED are adjacent, with a ground or unused position on each outer side, never at the first or last position",
-    "T3": "LED and CLIP nets are at least two positions from TIE_INPUT, PRECISION and non-LED ANALOGUE lines",
-    "T4": "a TIE_OUTPUT is never at the first or last position; one that is a gate (role from the specification) is at least two positions from a TIE_INPUT"
+  ]
+ },
+ "tie_classes": {
+  "rules": [
+   {
+    "class": "TIE_INPUT",
+    "kind": "panel_tie_input"
    },
-   "enforced_by": "scripts/stack/geometry/links_gate.py tie_term_errors, on links that carry a tie class",
-   "status": "ASSUMED readings: within two positions is |i-j| <= 2; at least two positions from is |i-j| >= 2"
-  }
+   {
+    "class": "TIE_OUTPUT",
+    "kind": "panel_tie_output"
+   },
+   {
+    "class": "CLIP",
+    "kind": "panel_tie_clip_pair"
+   },
+   {
+    "class": "LED",
+    "kind": "panel_tie_led_pair"
+   }
+  ],
+  "decision": "DS-346 (brief Addendum 4, 5c); DS-343 terms and the tie review (reviews/mc04-s3-tie-review-20261207.md)",
+  "assignment": "by crossing kind of scripts/checks/io_partition60.crossing_kind; no net carries these kinds until k-block-relocation.json marks panel-tie blocks",
+  "terms": {
+   "T1": "a TIE_INPUT has only grounds, unused positions or TIE_INPUT within two positions, and is never at the first or last position",
+   "T2": "LED and CLIP nets of one LED are adjacent, with a ground or unused position on each outer side, never at the first or last position",
+   "T3": "LED and CLIP nets are at least two positions from TIE_INPUT, PRECISION and non-LED ANALOGUE lines",
+   "T4": "a TIE_OUTPUT is never at the first or last position; one that is a gate (role from the specification) is at least two positions from a TIE_INPUT"
+  },
+  "enforced_by": "scripts/stack/geometry/links_gate.py tie_term_errors, on links that carry a tie class",
+  "status": "ASSUMED readings: within two positions is |i-j| <= 2; at least two positions from is |i-j| >= 2",
+  "placement": "kept outside classes so the attempt a3 class rules stay byte-identical (test_link_electrical); links_gate.class_rules applies these first"
  },
  "ground_rules": {
   "A": {

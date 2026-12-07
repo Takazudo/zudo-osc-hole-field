@@ -78,7 +78,10 @@ class TieTerms(unittest.TestCase):
 
 class TieClassRules(unittest.TestCase):
     def test_tie_classes_follow_crossing_kind_and_match_no_current_kind(self):
-        rules = json.loads((ROOT / 'design/stack/link-electrical/inputs.json').read_text())['classes']['rules']
+        le = json.loads((ROOT / 'design/stack/link-electrical/inputs.json').read_text())
+        rules = lg.class_rule_list({'class_rules': le['classes'], 'tie_classes': le['tie_classes']})
+        self.assertFalse(any(r.get('kind', '').startswith('panel_tie') for r in le['classes']['rules']),
+                         'tie rules belong in tie_classes; classes stays the attempt a3 rule list')
         want = {'panel_tie_input': 'TIE_INPUT', 'panel_tie_output': 'TIE_OUTPUT',
                 'panel_tie_clip_pair': 'CLIP', 'panel_tie_led_pair': 'LED'}
         for kind, cls in want.items():

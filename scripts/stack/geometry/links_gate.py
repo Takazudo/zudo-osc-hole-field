@@ -48,7 +48,7 @@ def load_inputs(root=sg.ROOT):
     part = json.loads((root / sg.JSON_FILES['partition']).read_text())
     fl = json.loads((root / FIXING_FILE).read_text())
     cmap = json.loads((root / COMPLIANCE_FILE).read_text())
-    return {'raw': raw, 'ci': ci, 'cand': cand, 'opts': opts, 'gopts': gopts, 'class_rules': le['classes'],
+    return {'raw': raw, 'ci': ci, 'cand': cand, 'opts': opts, 'gopts': gopts, 'class_rules': le['classes'], 'tie_classes': le.get('tie_classes'),
             'partition': part, 'root': root, 'fixing_list': fl, 'compliance': cmap}
 
 
@@ -61,6 +61,8 @@ def input_hashes(inp):
     out = {p: sg.sha256_file(root / p) for p in sorted(paths)}
     # the class rules object only, so that the link-electrical results (which read this study) are not an input
     out['design/stack/link-electrical/inputs.json#classes'] = pinned_object(inp['class_rules'])
+    if inp.get('tie_classes') is not None:
+        out['design/stack/link-electrical/inputs.json#tie_classes'] = pinned_object(inp['tie_classes'])
     # the fixing list and the compliance map by the objects read, not the files (DS-89 scope a8 items 1 and 3)
     out[FIXING_FILE + '#fixings'] = pinned_object(inp['fixing_list']['fixings'])
     out[FIXING_FILE + '#access_holes'] = pinned_object(inp['fixing_list']['access_holes'])
@@ -144,6 +146,12 @@ def partition_kinds(part):
     return kinds
 
 
+def class_rule_list(inp):
+    """The DS-346 tie class rules (inputs.json tie_classes), then the class rules of inputs.json classes."""
+    tie = inp.get('tie_classes') or {}
+    return list(tie.get('rules', [])) + list(inp['class_rules']['rules'])
+
+
 def classify(net, kinds, rules):
     """The class rules of design/stack/link-electrical/inputs.json, first match wins (same reading as that study)."""
     ks = kinds.get(net, set())
@@ -171,7 +179,7 @@ def gate_sites(inp, rule='a8'):
     """Every site of the gate: the 191 link sites of the study and the six adapter pairs, each signal with its class.
     The adapter lines are STATIC under 'a8' (DS-79, from the schematic specification) and ANALOGUE under 'a7'."""
     kinds = partition_kinds(inp['partition'])
-    rules = inp['class_rules']['rules']
+    rules = class_rule_list(inp)
     sites = links.link_sites(inp['cand'])
     for s in sites:
         s['classes'] = [classify(n, kinds, rules) for n in s['signals']]

@@ -61,7 +61,7 @@ def main():
         interface_family(b, part, canon)
     name = lambda t: canon.get(t, t)  # noqa: E731
     inp = lg.load_inputs()
-    rules = inp['class_rules']['rules'] if isinstance(inp['class_rules'], dict) else inp['class_rules']
+    rules = lg.class_rule_list(inp)
     kinds = lg.partition_kinds(inp['partition'])
     order = list(inp['gopts']['adapters']['order'])
 
@@ -137,7 +137,8 @@ def main():
         'schema_version': 1,
         'status': 'DERIVED net allocation for the flat links from the current board netlists (DS-248 d); link sites and sizes from link-gate.json unchanged; unvalidated drafts; K pass-through nets for JL-P are not yet in K\'s schematic source (FH12 source task)',
         'provenance': {'generator': 'scripts/stack/geometry/link_net_allocation.py', 'input_sha256': {**{p: sha(p) for p in [GATE, k_path, *FRONT.values(), PARTITION, GATE_OPTIONS]},
-                                                       CLASSES + '#classes': lg.pinned_object(inp['class_rules'])},
+                                                       CLASSES + '#classes': lg.pinned_object(inp['class_rules']),
+                                                       CLASSES + '#tie_classes': lg.pinned_object(inp['tie_classes'])},
                        'K_netlist': k_path, 'names': 'project_boards.net_token canon (board files store hashed tokens)'},
         'rules': {'carry': 'nets on both the front board and K, rails and AGND excluded; JL-P: nets on both JL and P and not on K',
                   'order': 'DS-62 with DS-77 to DS-79 (links_gate.allocation_errors rule a8); unused positions count as grounds',
