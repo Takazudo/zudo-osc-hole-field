@@ -1,0 +1,431 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "rule": "Usage: s3m_report.py PLAN.json ROUTE_STAGE2_DIR S3M_FINAL.json OUT.json [L10_FINAL.json]   (repository root)\nC6 is jr_relief_cap/c6/open-edges-final.json (the C4 board, 8 layers, 293 refilled open edges). Kinds are the sort's\n(\"no via site\", \"no channel\", \"other\"). A tie edge is an open edge on one of the plan's 75 tie nets; the sort gives such\nan edge the region of its net (no S3 instance is in stage 0 item 4 after the move), so ties are counted apart from the\nremaining regions; any other open edge whose region is an S3 instance (locked hardware left on JR) is counted apart.\nTies completed: a tie net with no open edge on the final refilled ratsnest; class 7 alone: every class 7\nconnection of the net completed. Earlier link nets: the same two counts for the link nets that were link nets before the\nmove. Gate C: at most 140 open edges (ASSUMED).",
+ "basis": "refilled open edges after the swap pass (s3_sort.py); parity against a scratch netlist with the set removed",
+ "totals": {
+  "C6": 293,
+  "stage2_10l": 211,
+  "stage3_S3": 139
+ },
+ "kinds": {
+  "C6": {
+   "no via site": 132,
+   "no channel": 161,
+   "other": 0
+  },
+  "stage2_10l": {
+   "no via site": 128,
+   "no channel": 83,
+   "other": 0
+  },
+  "stage3_S3": {
+   "no via site": 68,
+   "no channel": 71,
+   "other": 0
+  }
+ },
+ "removed_instances_edges_gone": {
+  "total": 157,
+  "kinds": {
+   "no via site": 63,
+   "no channel": 94,
+   "other": 0
+  },
+  "per_instance": {
+   "E3": {
+    "open_edges": 15,
+    "no via site": 8,
+    "no channel": 7
+   },
+   "E5": {
+    "open_edges": 21,
+    "no via site": 7,
+    "no channel": 14
+   },
+   "E6": {
+    "open_edges": 29,
+    "no channel": 24,
+    "no via site": 5
+   },
+   "M4A": {
+    "open_edges": 26,
+    "no via site": 15,
+    "no channel": 11
+   },
+   "M4B": {
+    "open_edges": 41,
+    "no channel": 22,
+    "no via site": 19
+   },
+   "W1": {
+    "open_edges": 25,
+    "no via site": 9,
+    "no channel": 16
+   }
+  }
+ },
+ "ruled_shortfalls": [
+  {
+   "class": "escapes",
+   "item": "J701901.24",
+   "tag": "tie land without escape",
+   "open_edges_final": 1,
+   "note": null
+  },
+  {
+   "class": "m1",
+   "item": "plane via C7421-U7406",
+   "tag": "plane via without site",
+   "open_edges_final": 1,
+   "note": null
+  }
+ ],
+ "tie_land_without_escape_class7": {
+  "XCB21A3213E45AB3A3136": {
+   "connections": 1,
+   "completed": 0
+  }
+ },
+ "tie_edges_new": {
+  "total": 26,
+  "kinds": {
+   "no channel": 23,
+   "no via site": 3
+  }
+ },
+ "non_tie_edges_on_removed_instance_hardware": {
+  "total": 3,
+  "note": "open edges after the move, not on a tie net, whose first pad end is locked hardware of an S3 instance"
+ },
+ "remaining_regions": {
+  "count": 11,
+  "C6": 136,
+  "stage3_S3": 110,
+  "change": -26
+ },
+ "ties_completed": {
+  "nets": 75,
+  "no_open_edge_final": 49,
+  "class7_all_connections_completed": 43,
+  "class7_connections": 75,
+  "class7_connections_completed": 43
+ },
+ "earlier_link_nets": {
+  "nets": 69,
+  "no_open_edge_final": 50,
+  "class7_all_connections_completed": 42,
+  "class7_connections": 107,
+  "class7_connections_completed": 79
+ },
+ "class7": {
+  "connections": 182,
+  "completed": 122,
+  "open_by_cause": {
+   "budget": 55,
+   "no channel": 5
+  },
+  "process_sec": 501.346
+ },
+ "gate_C": {
+  "threshold": 140,
+  "assumed": true,
+  "value": 139,
+  "passed": true
+ },
+ "run_S2_after": {
+  "threshold": 100,
+  "assumed": true,
+  "eligible": false
+ },
+ "regions": [
+  {
+   "region": "A01",
+   "C6": 9,
+   "stage2_10l": 10,
+   "stage3_S3": 10,
+   "removed": false,
+   "C6_kinds": {
+    "no via site": 7,
+    "no channel": 2,
+    "other": 0
+   },
+   "stage3_kinds": {
+    "no via site": 7,
+    "no channel": 3,
+    "other": 0
+   }
+  },
+  {
+   "region": "A02",
+   "C6": 12,
+   "stage2_10l": 9,
+   "stage3_S3": 11,
+   "removed": false,
+   "C6_kinds": {
+    "no via site": 7,
+    "no channel": 5,
+    "other": 0
+   },
+   "stage3_kinds": {
+    "no via site": 7,
+    "no channel": 4,
+    "other": 0
+   }
+  },
+  {
+   "region": "A03",
+   "C6": 15,
+   "stage2_10l": 11,
+   "stage3_S3": 13,
+   "removed": false,
+   "C6_kinds": {
+    "no via site": 9,
+    "no channel": 6,
+    "other": 0
+   },
+   "stage3_kinds": {
+    "no via site": 9,
+    "no channel": 4,
+    "other": 0
+   }
+  },
+  {
+   "region": "A04",
+   "C6": 23,
+   "stage2_10l": 18,
+   "stage3_S3": 22,
+   "removed": false,
+   "C6_kinds": {
+    "no via site": 18,
+    "no channel": 5,
+    "other": 0
+   },
+   "stage3_kinds": {
+    "no via site": 17,
+    "no channel": 5,
+    "other": 0
+   }
+  },
+  {
+   "region": "A05",
+   "C6": 9,
+   "stage2_10l": 5,
+   "stage3_S3": 8,
+   "removed": false,
+   "C6_kinds": {
+    "no via site": 4,
+    "no channel": 5,
+    "other": 0
+   },
+   "stage3_kinds": {
+    "no via site": 4,
+    "no channel": 4,
+    "other": 0
+   }
+  },
+  {
+   "region": "A06",
+   "C6": 16,
+   "stage2_10l": 9,
+   "stage3_S3": 14,
+   "removed": false,
+   "C6_kinds": {
+    "no via site": 7,
+    "no channel": 9,
+    "other": 0
+   },
+   "stage3_kinds": {
+    "no via site": 5,
+    "no channel": 9,
+    "other": 0
+   }
+  },
+  {
+   "region": "E1",
+   "C6": 9,
+   "stage2_10l": 8,
+   "stage3_S3": 4,
+   "removed": false,
+   "C6_kinds": {
+    "no via site": 6,
+    "no channel": 3,
+    "other": 0
+   },
+   "stage3_kinds": {
+    "no via site": 4,
+    "no channel": 0,
+    "other": 0
+   }
+  },
+  {
+   "region": "E2",
+   "C6": 17,
+   "stage2_10l": 8,
+   "stage3_S3": 10,
+   "removed": false,
+   "C6_kinds": {
+    "no via site": 7,
+    "no channel": 10,
+    "other": 0
+   },
+   "stage3_kinds": {
+    "no via site": 7,
+    "no channel": 3,
+    "other": 0
+   }
+  },
+  {
+   "region": "E3",
+   "C6": 15,
+   "stage2_10l": 14,
+   "stage3_S3": 0,
+   "removed": true,
+   "C6_kinds": {
+    "no via site": 8,
+    "no channel": 7,
+    "other": 0
+   },
+   "stage3_kinds": {
+    "no via site": 0,
+    "no channel": 0,
+    "other": 0
+   }
+  },
+  {
+   "region": "E4",
+   "C6": 12,
+   "stage2_10l": 10,
+   "stage3_S3": 8,
+   "removed": false,
+   "C6_kinds": {
+    "no via site": 4,
+    "no channel": 8,
+    "other": 0
+   },
+   "stage3_kinds": {
+    "no via site": 4,
+    "no channel": 4,
+    "other": 0
+   }
+  },
+  {
+   "region": "E5",
+   "C6": 21,
+   "stage2_10l": 13,
+   "stage3_S3": 0,
+   "removed": true,
+   "C6_kinds": {
+    "no via site": 7,
+    "no channel": 14,
+    "other": 0
+   },
+   "stage3_kinds": {
+    "no via site": 0,
+    "no channel": 0,
+    "other": 0
+   }
+  },
+  {
+   "region": "E6",
+   "C6": 29,
+   "stage2_10l": 19,
+   "stage3_S3": 0,
+   "removed": true,
+   "C6_kinds": {
+    "no via site": 5,
+    "no channel": 24,
+    "other": 0
+   },
+   "stage3_kinds": {
+    "no via site": 0,
+    "no channel": 0,
+    "other": 0
+   }
+  },
+  {
+   "region": "M4A",
+   "C6": 26,
+   "stage2_10l": 25,
+   "stage3_S3": 3,
+   "removed": true,
+   "C6_kinds": {
+    "no via site": 15,
+    "no channel": 11,
+    "other": 0
+   },
+   "stage3_kinds": {
+    "no via site": 1,
+    "no channel": 2,
+    "other": 0
+   }
+  },
+  {
+   "region": "M4B",
+   "C6": 41,
+   "stage2_10l": 22,
+   "stage3_S3": 0,
+   "removed": true,
+   "C6_kinds": {
+    "no via site": 19,
+    "no channel": 22,
+    "other": 0
+   },
+   "stage3_kinds": {
+    "no via site": 0,
+    "no channel": 0,
+    "other": 0
+   }
+  },
+  {
+   "region": "W1",
+   "C6": 25,
+   "stage2_10l": 11,
+   "stage3_S3": 0,
+   "removed": true,
+   "C6_kinds": {
+    "no via site": 9,
+    "no channel": 16,
+    "other": 0
+   },
+   "stage3_kinds": {
+    "no via site": 0,
+    "no channel": 0,
+    "other": 0
+   }
+  },
+  {
+   "region": "interfaces",
+   "C6": 1,
+   "stage2_10l": 1,
+   "stage3_S3": 1,
+   "removed": false,
+   "C6_kinds": {
+    "no via site": 0,
+    "no channel": 1,
+    "other": 0
+   },
+   "stage3_kinds": {
+    "no via site": 0,
+    "no channel": 1,
+    "other": 0
+   }
+  },
+  {
+   "region": "no region",
+   "C6": 13,
+   "stage2_10l": 17,
+   "stage3_S3": 9,
+   "removed": false,
+   "C6_kinds": {
+    "no via site": 0,
+    "no channel": 13,
+    "other": 0
+   },
+   "stage3_kinds": {
+    "no via site": 0,
+    "no channel": 9,
+    "other": 0
+   }
+  }
+ ]
+}

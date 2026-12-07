@@ -23,8 +23,8 @@ cd "$(dirname "$0")/../../../.."
 D=scripts/stack/studies/jr_ways_out; PY=${PY:-/home/user/venv312/bin/python}; G=.circuit-cache/jr-ways-out; M=$G/s3m
 T=$M/trial; OUT=$D/s3m; BUDGET=21600; RESERVE=1800
 export PYTHONDONTWRITEBYTECODE=1 JR4_STACK=8l JRD_INPAD=1 JRW_PARITY_PLAN=$M/plan.json
-# manager ruling for the stage 3 measurement run (not a DS row): class 1 completeness relaxed for one tie land
-export JRW_C1_ALLOW=J701901.24
+# manager rulings for the stage 3 measurement run (not DS rows): a class 1 or 2 shortfall of at most 3 items is accepted
+export JRW_SHORT_MAX=3
 HG() { bash $HOME/.claude/scripts/heavy-guard.sh --max-run "$1" -- "${@:2}"; }
 el() { echo $(( used0 + $(date +%s) - t0 )); }
 stop() { echo "STOP: $*"; echo "S3M END stop wall $(el)"; exit 1; }

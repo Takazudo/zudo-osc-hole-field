@@ -63,19 +63,34 @@ def main(plan_p, s2_p, fin_p, out_p, l10_p=None):
                       'class7_connections': sum(len(by_net.get(n, [])) for n in ns),
                       'class7_connections_completed': sum(sum(by_net.get(n, [])) for n in ns)}
     tie_edges = [e for e in fin['edges'] if e['net'] in ties]
-    bare = 'J701901.24'   # manager ruling for the stage 3 measurement run: class 1 left this tie land without escape
-    for e in fin['edges']:
-        if bare in (e['a']['item'], e['b']['item']):
-            e['tag'] = 'tie land without escape'
+    # manager rulings for the stage 3 measurement run: class 1 and 2 shortfalls (shortfall-N.json) are tagged and counted
+    st0 = json.loads((Path(s2_p).parents[1] / 'stage0.json').read_text())
+    pairs = {f"{p['cap']}-{p['ic']}": p for p in st0['item7_critical_nets']['bypass_pairs_M1']['pairs']}
+    short = []
+    for f in sorted(Path(s2_p).glob('shortfall-*.json')):
+        sf = json.loads(f.read_text())
+        for it in sf['items']:
+            if sf['class'] == 'escapes':
+                ends = {it}
+                tag = 'tie land without escape' if any(it in v for v in plan['tie_lands'].values()) else 'land without escape'
+            else:
+                kind, pr = it.split(' ', 1) if it.startswith('link') else ('plane via', it.split(' ', 2)[2])
+                p = pairs[pr]
+                ends, tag = {f"{p['cap']}.{p['cap_pad']}", f"{p['ic']}.{p['ic_pad']}"}, ('plane via without site' if kind == 'plane via' else 'M1 link without route')
+            hit = [e for e in fin['edges'] if e['a']['item'] in ends or e['b']['item'] in ends]
+            for e in hit:
+                e['tag'] = tag
+            short.append({'class': sf['class'], 'item': it, 'tag': tag, 'open_edges_final': len(hit),
+                          'note': None if hit else 'no open edge at these pads on the final refilled ratsnest (routed later or joined)'})
     out = {'status': 'UNVALIDATED DRAFT', 'rule': __doc__.split('\n\n', 1)[1].split('Unvalidated')[0].strip(),
            'basis': 'refilled open edges after the swap pass (s3_sort.py); parity against a scratch netlist with the set removed',
            'totals': {'C6': c6['open_edges'], 'stage2_10l': l10['open_edges'] if l10 else None, 'stage3_S3': fin['open_edges']},
            'kinds': {'C6': c6['sort_counts'], 'stage2_10l': l10['sort_counts'] if l10 else None, 'stage3_S3': fin['sort_counts']},
            'removed_instances_edges_gone': {'total': sum(v['open_edges'] for v in gone.values()),
                                             'kinds': {k: sum(v.get(k, 0) for v in gone.values()) for k in KINDS}, 'per_instance': gone},
-           'tie_land_without_escape': {'land': bare, 'open_edges': sum(1 for e in fin['edges'] if e.get('tag')),
-                                       'class7_routed': bool(by_net.get(plan['connectors']['J701901']['pads']['24']))
-                                       and all(by_net[plan['connectors']['J701901']['pads']['24']])},
+           'ruled_shortfalls': short,
+           'tie_land_without_escape_class7': {n: {'connections': len(by_net.get(n, [])), 'completed': sum(by_net.get(n, []))}
+                                              for n in [plan['connectors']['J701901']['pads']['24']]},
            'tie_edges_new': {'total': len(tie_edges), 'kinds': dict(Counter(e['sort'] for e in tie_edges))},
            'non_tie_edges_on_removed_instance_hardware': {'total': sum(x['stage3_S3'] for x in rows if x['removed']),
                                                           'note': 'open edges after the move, not on a tie net, whose first pad end is locked hardware of an S3 instance'},
@@ -86,7 +101,7 @@ def main(plan_p, s2_p, fin_p, out_p, l10_p=None):
            'run_S2_after': {'threshold': 100, 'assumed': True, 'eligible': fin['open_edges'] <= 100},
            'regions': rows}
     Path(out_p).write_text(json.dumps(out, indent=1) + '\n')
-    print(json.dumps({k: out[k] for k in ('totals', 'kinds', 'removed_instances_edges_gone', 'tie_land_without_escape', 'tie_edges_new', 'remaining_regions', 'ties_completed', 'earlier_link_nets', 'gate_C')}, indent=0)[:3000])
+    print(json.dumps({k: out[k] for k in ('totals', 'kinds', 'removed_instances_edges_gone', 'ruled_shortfalls', 'tie_land_without_escape_class7', 'tie_edges_new', 'remaining_regions', 'ties_completed', 'earlier_link_nets', 'gate_C')}, indent=0)[:3000])
 
 
 if __name__ == '__main__':

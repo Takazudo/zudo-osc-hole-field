@@ -110,15 +110,18 @@ r = json.load(open(sys.argv[1]))
 st = json.load(open(sys.argv[3]))
 NL = sum(c['lands'] for c in st['item6_fh12']['connectors']); NS = sum(c['signal_lands'] for c in st['item6_fh12']['connectors'])
 NP = len(st['item7_critical_nets']['bypass_pairs_M1']['pairs'])
+MAXS = int(os.environ.get('JRW_SHORT_MAX', '0'))
 if sys.argv[2] == 'escapes':
-    # JRW_C1_ALLOW (manager ruling, stage 3 measurement run): named lands may stay without escape; unset, unchanged
-    allow = set(filter(None, os.environ.get('JRW_C1_ALLOW', '').split(',')))
-    failed = {f"{f['ref']}.{f['land']}" for f in r['failed']}
-    ok = failed <= allow and len(r['lands']) == NL and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == NS - len(failed)
-    if failed:
-        print('lands without escape allowed by ruling', sorted(failed))
+    # JRW_SHORT_MAX (manager rulings, stage 3 measurement run): up to that many items may fall short; unset, unchanged
+    short = [f"{f['ref']}.{f['land']}" for f in r['failed']]
+    sig = sum(1 for f in r['failed'] if f['kind'] == 'signal')
+    ok = len(short) <= MAXS and len(r['lands']) == NL and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == NS - sig
 else:
-    ok = not r['link_failed'] and not r['via_failed'] and len(r['pairs']) == NP
+    short = [f'link {x}' for x in r['link_failed']] + [f'plane via {x}' for x in r['via_failed']]
+    ok = len(short) <= MAXS and len(r['pairs']) == NP
+if short:
+    print('shortfall', len(short), 'accepted' if ok else 'over the ruling', short)
+    json.dump({'class': sys.argv[2], 'max': MAXS, 'items': short, 'accepted': ok}, open(sys.argv[1].replace('/rec-', '/shortfall-'), 'w'))
 print('class complete' if ok else 'class INCOMPLETE')
 sys.exit(0 if ok else 1)
 PY

@@ -198,7 +198,54 @@ The board after class 9 survived: `.circuit-cache/jr-ways-out/l10/route/stage2/b
 
 Each relaunch recreates its folders.
 
-## Stage 3 stopped again at class 2: one M1 plane via, C7421-U7406 (−12V, A04), has no site
+## Gate C passed narrowly: stage 3 (S3 moved to K) ends at 139 refilled open edges (gate 140, ASSUMED); S2 does not follow (139 > 100)
+
+Parity is against a scratch netlist with the set removed. Two class 1 and 2 shortfalls are accepted under manager rulings for this measurement run, which are not DS rows (below). Records are in `s3m/`; the figures come from `s3m/s3m-report.json`.
+
+| Step | Result |
+| --- | --- |
+| Classes 1 to 9 | 0 DRC errors and scratch-netlist parity 0 after every class; earlier copper unchanged |
+| Class 1 | 319 of 320 lands (J701901.24 accepted) |
+| Class 2 | 110 links; 109 of 110 plane vias (C7421-U7406 accepted) |
+| Class 6 | 659 of 749 signal pins sited: 90 unsited, against 161 on C4 |
+| Class 7 | 122 of 182 connections completed (budget 55, no channel 5) |
+| Class 9 | 918 of 1,155 completed (budget 29, no channel 208) |
+| Refilled open edges after class 9 | 144 (no via site 69, no channel 75) |
+| Swap pass | 5 swaps kept, each closing one edge; 144 to 139; no safety stop |
+| Final refill DRC | 0 errors; scratch-netlist parity 0; 0 footprints moved, missing or added; 0 locked or FH12 parts moved |
+| Final refilled open edges | 139 (no via site 68, no channel 71) |
+| Wall time | 19,814 s of the 21,600 s budget (the stopped first launch is not counted) |
+
+The final board is `.circuit-cache/jr-ways-out/s3m/trial/swap/stage2/board-after-swap.kicad_pcb`, sha256 `6a9ccb11…`.
+
+### 157 edges went with the moved instances; the ties add 26; the remaining 11 regions fell from 136 to 110
+
+| Part of the count | Edges |
+| --- | --- |
+| Edges of the removed instances on C6 (gone) | 157 (no via site 63, no channel 94): M4B 41, E6 29, M4A 26, W1 25, E5 21, E3 15 |
+| New tie edges | 26 (no channel 23, no via site 3) |
+| Edges on locked S3 hardware, not on a tie net | 3 (M4A) |
+| Remaining 11 regions | 110 against 136 on C6 (−26) |
+
+- **Ties completed:** 49 of 75 tie nets end with no open edge; class 7 completed 43 of 75. For the earlier link nets kept as links: 50 of 69 with no open edge, and class 7 completed 79 of 107 connections.
+- **Tagged edges:**
+  - "tie land without escape" (J701901.24): 1 open edge; class 7 did not route it.
+  - "plane via without site" (C7421.1): 1 open edge, in A04.
+- **Margin:** gate C passed by 1 edge, and the gate is ASSUMED.
+
+## Stage 4: S3 moved to K comes out lowest of the three runs, but only with 6 instances on K, and on an assumed gate
+
+| Run | Layers | Placement | Refilled open edges after class 9 | Final | No via site | No channel | Gate (140, ASSUMED) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| C6 | 8 | C4 (run D, in-pad rung) | 305 | 293 | 132 | 161 | B failed |
+| Stage 2 | 10 | C4 | 211 | 211 (swap NOT RUN) | 128 | 83 | L failed |
+| Stage 3 | 8 | S3 removed, level 2 re-placed | 144 | 139 | 68 | 71 | C passed |
+
+- **Ten layers:** cut no-channel edges (170 to 83 after class 9) but left no-via-site edges nearly unchanged (135 to 128).
+- **S3 move:** cut both kinds. Most of the gain is the 157 edges that left with the instances. The remaining regions fell by 26, and the ties added 26 back.
+- **Not counted here:** K's placement and routing load of the 357 moved parts is NOT RUN by design, so the S3 figure leaves out K's side.
+
+## Stage 3 stopped at class 2 before the shortfall ruling: one M1 plane via, C7421-U7406 (−12V, A04), had no site
 
 The relaunch under the ruling below passed class 1 (319 of 320 lands, J701901.24 allowed). Class 2 then routed all 110 M1 links but placed 109 of 110 plane vias. The base rule "class 1 or 2 incomplete" is a STOP. Records: `s3m/rec-2-m1.json`, `s3m/drc-2-summary.json`, `s3m/parity-2.json`, `s3m/s3m-run-2.log`.
 
@@ -210,7 +257,13 @@ The relaunch under the ruling below passed class 1 (319 of 320 lands, J701901.24
 | What differs from C4 | R7427 (A04) moved −0.25 mm in y in run D's re-placement. With S3 removed, this run's re-placement left R7427 at its base seat, 0.25 mm closer to C7421.1. |
 | Wall time | 2,766 s of the 6 h budget |
 
-Possible rulings: accept 109 of 110 plane vias for this run, or pin R7427 to run D's seat and re-place.
+### Manager ruling for the stage 3 measurement run (not a DS row): 109 of 110 plane vias accepted; class 1 or 2 shortfalls of 3 items or fewer accepted
+
+- **This via:** C7421.1 to the −12V plane is accepted as missing. Its connection counts as an open edge tagged "plane via without site".
+- **Likely cause:** the R7427 seat difference against run D.
+- **Later shortfalls:** a class 1 or 2 shortfall of 3 items or fewer is accepted, and each item is tagged and counted the same way. A shortfall of more than 3 is still a STOP. This covers the J701901.24 ruling below.
+- **How it applies:** `JRW_SHORT_MAX=3` (five `apply_changes.py` edits of class "manager ruling (stage 3 measurement run)"; unset, the check is unchanged). Each shortfall is listed in `shortfall-N-<class>.json`, and `s3m_report.py` tags the final open edges at its pads.
+- **Budget:** the run resumes at class 2. The class 1 re-run and the stopped class 2 count; the first stopped launch does not.
 
 ### Class 1 stopped first: one tie land, J701901 position 24, has no escape (319 of 320 lands)
 
@@ -228,7 +281,7 @@ The base rule "classes 1 or 2 incomplete" is a STOP, so the run ends at class 1 
 ### Manager ruling for the stage 3 measurement run (not a DS row): class 1 completeness relaxed for one tie land, J701901.24
 
 - **What it allows:** J701901.24 stays a bare land, and class 7 tries to route the tie from it. In the final count, an open edge at that land is tagged "tie land without escape".
-- **How it applies:** two `apply_changes.py` edits of class "manager ruling (stage 3 measurement run)". `s3m_run.sh` sets `JRW_C1_ALLOW=J701901.24`; when unset, the check is unchanged. Every other stop rule is unchanged.
+- **How it applies:** first `JRW_C1_ALLOW=J701901.24`; this was replaced by the general shortfall rule above, which covers it. Every other stop rule is unchanged.
 - **Real allocation:** this LED pair would move to positions with a free outward escape.
 - **Budget:** the relaunch runs class 1 again from the start board. The 2,837 s of the stopped launch are not counted in the 6 h budget.
 
@@ -272,11 +325,9 @@ They were applied after stage 2 was closed.
 | Item | Reason |
 | --- | --- |
 | Stage 2 swap pass and final stage 3 | killed by the 08:58 UTC container restart; not re-run (manager decision) |
-| Stage 3 classes 2 to 9, swap pass, sort, gate C and `s3m_report.py` | STOP at class 2 (one M1 plane via without a site); waits for a ruling. Class 1 is marked done, so a relaunch resumes at class 2 |
-| S2 after S3 | not eligible to judge: S3 has no open-edge count |
+| S2 after S3 | not eligible: S3 ends at 139, above 100 (ASSUMED) |
 | Signal level, crosstalk, noise and cable effects of ties; LED current return paths on K | NOT RUN by design (Addendum 1) |
 | K placement of the 357 moved parts and K's routing load | NOT RUN by design (Addendum 1) |
-| Stage 4, the comparison table | needs a stage 3 count |
 | Routing on K, K placement, K outline or slot edits, JL, P, a new board | NOT RUN by design (DS-342) |
 | Partition input, definitions, generated boards and pages | NOT RUN by design |
 | Electrical effect of moved nets and panel ties on flat links; 10-layer impedance or thermal figures | NOT RUN by design |

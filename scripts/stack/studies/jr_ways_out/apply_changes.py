@@ -23,7 +23,7 @@ CLASSES = {'adaptation': 'a folder name or a layer-count lookup; no routing or c
            'ruled method change (DS-343)': 'DS-343 (brief Addendum 1, stage 3: S3 removed; parity against a scratch netlist with '
                                            'the set removed; link land counts from the stage 0 record)',
            'manager ruling (stage 3 measurement run)': 'manager ruling for the stage 3 measurement run (not a DS row): class 1 '
-                                                       'completeness relaxed for one tie land, J701901.24'}
+                                                       'completeness relaxed for one tie land, J701901.24; then any class 1 or 2 shortfall of 3 items or fewer'}
 COPY_RULE = [('jr-relief-cap', 'jr-ways-out'), ('jr_relief_cap', 'jr_ways_out')]
 SKIP = {'apply_changes.py', 'README.md'}
 # files of this study with no source in jr_relief_cap are not touched: s3m_*.py, s1*_*.py, s10_make.py, l10_run.sh, s3m_run.sh
@@ -32,6 +32,9 @@ L10 = 'ruled method change (DS-342)'
 R10 = ('DS-342 stage 2: the 10-layer branch (10l): signals F.Cu, In2.Cu, In3.Cu, In6.Cu, In7.Cu, In8.Cu, B.Cu; AGND In1.Cu, '
        '-12V In4.Cu and +12V In5.Cu planes kept; link layer cost of In7.Cu and In8.Cu as In6.Cu (2.0, ASSUMED)')
 M3 = 'ruled method change (DS-343)'
+RUL = 'manager ruling (stage 3 measurement run)'
+RULING = ('manager rulings for the stage 3 measurement run (not DS rows): a class 1 or 2 shortfall of at most JRW_SHORT_MAX '
+          'items (3) is accepted and listed in shortfall-N.json; more is a STOP')
 R3P = ('DS-343 stage 3: with JRW_PARITY_PLAN set, the parity half of the gate is s3m_parity.py (parity against a scratch '
        'netlist with the set removed); DRC errors still must be 0; unset, the gate is unchanged')
 R3C = ('DS-343 stage 3: the class 1 and 2 completeness counts (280 lands, 118 signal vias, 194 M1 pairs) read from the '
@@ -76,15 +79,22 @@ EDITS = [
      "len(r['lands']) == NL and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == NS", R3C, M3),
     ('s2_run.sh', "len(r['pairs']) == 194", "len(r['pairs']) == NP", R3C, M3),
     ('s2_run.sh', "    ok = not r['failed'] and len(r['lands']) == NL and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == NS\n",
-     "    # JRW_C1_ALLOW (manager ruling, stage 3 measurement run): named lands may stay without escape; unset, unchanged\n"
-     "    allow = set(filter(None, os.environ.get('JRW_C1_ALLOW', '').split(',')))\n"
-     "    failed = {f\"{f['ref']}.{f['land']}\" for f in r['failed']}\n"
-     "    ok = failed <= allow and len(r['lands']) == NL and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == NS - len(failed)\n"
-     "    if failed:\n        print('lands without escape allowed by ruling', sorted(failed))\n",
-     'manager ruling for the stage 3 measurement run (not a DS row): class 1 completeness relaxed for one tie land, J701901.24; '
-     'the bare land is left for class 7', 'manager ruling (stage 3 measurement run)'),
+     "    # JRW_SHORT_MAX (manager rulings, stage 3 measurement run): up to that many items may fall short; unset, unchanged\n"
+     "    short = [f\"{f['ref']}.{f['land']}\" for f in r['failed']]\n"
+     "    sig = sum(1 for f in r['failed'] if f['kind'] == 'signal')\n"
+     "    ok = len(short) <= MAXS and len(r['lands']) == NL and sum(1 for l in r['lands'] if l['kind'] == 'signal' and l.get('via')) == NS - sig\n",
+     RULING, RUL),
+    ('s2_run.sh', "    ok = not r['link_failed'] and not r['via_failed'] and len(r['pairs']) == NP\n",
+     "    short = [f'link {x}' for x in r['link_failed']] + [f'plane via {x}' for x in r['via_failed']]\n"
+     "    ok = len(short) <= MAXS and len(r['pairs']) == NP\n", RULING, RUL),
+    ('s2_run.sh', "print('class complete' if ok else 'class INCOMPLETE')\n",
+     "if short:\n    print('shortfall', len(short), 'accepted' if ok else 'over the ruling', short)\n"
+     "    json.dump({'class': sys.argv[2], 'max': MAXS, 'items': short, 'accepted': ok}, open(sys.argv[1].replace('/rec-', '/shortfall-'), 'w'))\n"
+     "print('class complete' if ok else 'class INCOMPLETE')\n", RULING, RUL),
     ('s2_run.sh', "import json, sys\nr = json.load(open(sys.argv[1]))\nst = ", "import json, os, sys\nr = json.load(open(sys.argv[1]))\nst = ",
-     'manager ruling for the stage 3 measurement run: os for JRW_C1_ALLOW', 'manager ruling (stage 3 measurement run)'),
+     'manager ruling for the stage 3 measurement run: os for JRW_SHORT_MAX', RUL),
+    ('s2_run.sh', "NP = len(st['item7_critical_nets']['bypass_pairs_M1']['pairs'])\n",
+     "NP = len(st['item7_critical_nets']['bypass_pairs_M1']['pairs'])\nMAXS = int(os.environ.get('JRW_SHORT_MAX', '0'))\n", RULING, RUL),
 ]
 
 
