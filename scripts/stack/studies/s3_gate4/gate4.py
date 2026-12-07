@@ -1,23 +1,26 @@
-"""DS-351 (brief Addendum 8 items 1 to 6) as a scratch study ahead of 5c. Host python; writes scratch output only.
+"""DS-352 (brief Addendum 9) gate check 4 rerun as a scratch study ahead of 5c; first run under DS-351 (Addendum 8).
+Host python; writes scratch output only.
 
 Usage: python3 scripts/stack/studies/s3_gate4/gate4.py OUT_DIR   (repository root; OUT_DIR under .circuit-cache/)
 
-1. Override: a copy of design/stack/link-electrical/inputs.json with the DS-351 tie-class terms of
-   tie-terms-ds351.json merged in (aggressors, victims and one tie_classes rule), written to OUT_DIR. The tracked
-   inputs.json is not changed.
+1. Override: a copy of design/stack/link-electrical/inputs.json with the tie-class terms of tie-terms-ds351.json
+   merged in, written to OUT_DIR. The tracked inputs.json is not changed.
 2. Baseline: every recorded link of link-gate.json through link_ratios.link_row with the override; each ratio must
-   equal the recorded link-ratios.json value (STOP otherwise).
-3. Gate check 4 on the seven JR-K links in the A7 order (scripts/stack/studies/s3_a7_dryrun/records/a7-dryrun.json),
-   with the TIE_INPUT victim at 100 kOhm and again at 1 kOhm; worst pair per link. A CLIP edge sweep is reported
-   beside it.
-4. Spacing: a link with a pair above 1.0 gets grounds from its unused positions between that pair (paper trial).
-5. Relocated route (item 6): io_partition60.build with the S3 parts assigned to core (source rows unchanged), against
-   the source-emulated route of the A7 study; per-net kinds must match and reproduce 22, 15, 4, 30 + 4 and 14.
+   equal the recorded link-ratios.json value. A mismatch is a STOP: the record is written and the exit status is 2.
+3. Gate check 4 on the seven JR-K links of the A7 order (scripts/stack/studies/s3_a7_dryrun/records/a7-dryrun.json)
+   after the DS-352 clip move (L06 clip pair to L07; then L04's as well if T5 still fails), per TIE_INPUT victim case
+   of tie-terms-ds351.json (0.05 Ohm unpatched with TN to AGND, 1 kOhm gate, 10 and 25 kOhm reported, 100 kOhm open
+   TN for reference), at the nominal 0.3 us CLIP edge and at 0.1 us. T1 to T4 (links_gate.allocation_errors) and T5
+   (this study's reading, not in links_gate) per link. Gate: every pair <= 1.0 in cases 0 and 1 at 0.3 us.
+4. Spacing on paper for any link still above 1.0 in a gate case.
+5. Relocated route: io_partition60.build with the S3 parts assigned to core; per-net kinds must match the A7 route
+   (22, 15, 4, 30 + 4 and 14). A mismatch is a STOP (exit status 2).
 Paper bounds on ASSUMED terms; nothing is measured. Unvalidated draft tooling.
 """
 import collections
 import copy
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -30,6 +33,7 @@ sys.path.insert(0, str(ROOT / 'scripts/stack/link_electrical'))
 import link_electrical as le  # noqa: E402
 import ds62_table  # noqa: E402
 import link_ratios as lr  # noqa: E402
+import links_gate as lg  # noqa: E402
 
 A7 = ROOT / 'scripts/stack/studies/s3_a7_dryrun/records/a7-dryrun.json'
 LINKS = ['JR-K-JR-L0%d' % i for i in range(1, 8)]
@@ -60,16 +64,20 @@ def with_clip_edge(inp, index):
 
 def worst(inp, link, base):
     rows, missing = lr.link_pairs(inp, link, base)
-    w = max(rows, key=lambda r: r['ratio'])
-    keep = ('pair', 'aggressor', 'aggressor_pos', 'victim', 'victim_pos', 'lies', 'bound_V', 'ratio')
-    info = [r for r in rows if 'ratio_vs_harness_analogue' in r]
-    wi = max(info, key=lambda r: r['ratio_vs_harness_analogue']) if info else None
-    return {'ratio': w['ratio'], 'pair': {k: w[k] for k in keep if k in w},
+    keep = ('pair', 'aggressor', 'aggressor_pos', 'victim', 'victim_pos', 'lies', 'bound_V', 'ratio', 'reference')
+    w = max(rows, key=lambda r: r['ratio'], default=None)
+    wt = max((r for r in rows if 'limit_V' in r), key=lambda r: r['ratio'], default=None)
+    wl = max((r for r in rows if 'ratio_vs_limit' in r), key=lambda r: r['ratio_vs_limit'], default=None)
+    wi = max((r for r in rows if r['pair'].endswith('>TIE_INPUT')), key=lambda r: r['ratio'], default=None)
+    wc = max((r for r in rows if r['pair'].startswith('CLIP>')), key=lambda r: r['ratio'], default=None)
+    return {'ratio': w and w['ratio'], 'pair': w and {k: w[k] for k in keep if k in w},
             'pairs': len(rows), 'above_1': sum(r['ratio'] > 1.0 for r in rows), 'missing': missing,
-            'worst_tie_pair': (lambda t: t and {k: t[k] for k in keep + ('limit_V',)})(
-                max((r for r in rows if 'limit_V' in r), key=lambda r: r['ratio'], default=None)),
-            'info_vs_harness_analogue': wi and {'pair': wi['pair'], 'aggressor': wi['aggressor'], 'victim': wi['victim'],
-                                                'lies': wi['lies'], 'ratio': wi['ratio_vs_harness_analogue']}}
+            'worst_tie_input_victim_pair': wi and {k: wi[k] for k in keep if k in wi},
+            'worst_clip_aggressor_pair': wc and {k: wc[k] for k in keep if k in wc},
+            'worst_limit_scored_pair': wt and {k: wt[k] for k in keep + ('limit_V',) if k in wt},
+            'info_tie_aggressor_vs_victim_limit': wl and {'pair': wl['pair'], 'aggressor': wl['aggressor'],
+                                                          'victim': wl['victim'], 'lies': wl['lies'],
+                                                          'ratio_vs_limit': wl['ratio_vs_limit']}}
 
 
 def spaced(link, a_pos, v_pos):
@@ -78,9 +86,11 @@ def spaced(link, a_pos, v_pos):
     unused = [i for i, p in enumerate(pos) if p['kind'] == 'unused']
     if not unused:
         return None
-    del pos[unused[-1]]
+    u = unused[-1]
+    del pos[u]
     lo = min(a_pos, v_pos)
-    pos.insert(lo, {'kind': 'ground'})
+    # insert after the lower signal of the pair; it moved up one index when the deleted position was before it
+    pos.insert(lo - 1 if u < lo - 1 else lo, {'kind': 'ground'})
     for n, p in enumerate(pos, 1):
         p['pos'] = n
     return dict(link, positions=pos)
@@ -90,7 +100,7 @@ def spacing_trial(inp, link, base):
     trial, steps = link, 0
     while True:
         w = worst(inp, trial, base)
-        if w['ratio'] <= 1.0 or steps > 40:
+        if w['ratio'] is None or w['ratio'] <= 1.0 or steps > 40:
             return {'grounds_added': steps, 'ratio_after': w['ratio'], 'pair_after': w['pair']}
         nxt = spaced(trial, w['pair']['aggressor_pos'], w['pair']['victim_pos'])
         if nxt is None:
@@ -98,49 +108,73 @@ def spacing_trial(inp, link, base):
         trial, steps = nxt, steps + 1
 
 
-def separation(inp, base, gate_link, pairs, max_grounds=12):
-    """Ratio of one directed pair on a link of this cable with k grounds between them and grounds everywhere else."""
-    out = {}
-    n = gate_link['circuits']
-    for ag, vic in pairs:
-        row = {}
-        for k in range(1, max_grounds + 1):
-            a = 2
-            v = a + k + 1
-            if v >= n:
-                break
-            pos = [{'pos': i, 'kind': 'ground'} for i in range(1, n + 1)]
-            pos[a - 1] = {'pos': a, 'kind': 'signal', 'net': 'agg', 'class': ag, 'site': 's'}
-            pos[v - 1] = {'pos': v, 'kind': 'signal', 'net': 'vic', 'class': vic, 'site': 's'}
-            rows, _ = lr.link_pairs(inp, dict(gate_link, positions=pos), base)
-            row[k] = max(r['ratio'] for r in rows if r['aggressor'] == 'agg')
-        out[f'{ag}>{vic}'] = row
-    return out
+T5_GAP = 3
+DS78 = 'the preference of DS-78'  # links_gate.allocation_errors wording for the outer-position preference
+
+
+def t5_errors(positions):
+    """DS-352 term T5 (study reading): a CLIP net has at least three ground or unused positions between it and any
+    signal that is neither LED nor CLIP."""
+    pos = sorted(positions, key=lambda p: p['pos'])
+    errs = []
+    for i, c in enumerate(pos):
+        if c.get('class') != 'CLIP':
+            continue
+        for j, o in enumerate(pos):
+            if o['kind'] != 'signal' or o['class'] in ('LED', 'CLIP'):
+                continue
+            lo, hi = sorted((i, j))
+            gap = sum(p['kind'] in ('ground', 'unused') for p in pos[lo + 1:hi])
+            if gap < T5_GAP:
+                errs.append('T5: %s (CLIP) has %d ground or unused positions to %s (%s)' % (c['net'], gap, o['net'], o['class']))
+    return errs
+
+
+def rule_errors(positions):
+    return lg.allocation_errors(positions) + t5_errors(positions)
 
 
 def move_clip_pairs(links, src, dst):
-    """Paper trial: the CLIP nets of src move to the unused tail of dst as one ground-flanked block; their places on
-    src become grounds. Returns (src', dst') or None when dst has too few unused positions."""
+    """Paper trial: the CLIP nets of src move into one contiguous unused run of dst; their places on src become
+    grounds. The first place where dst gains no rule error (T1 to T4 and the rest of links_gate.allocation_errors)
+    and meets T5 is taken; failing that, the first place whose only new error is the DS-78 outer-position
+    preference, which is then returned for the report. Raises ValueError when no contiguous unused run of dst can
+    take them. Returns (src', dst', new DS-78 preference errors)."""
     s = [dict(p) for p in lr.ordered(links[src])]
     d = [dict(p) for p in lr.ordered(links[dst])]
     clip = [dict(p) for p in s if p.get('class') == 'CLIP']
-    tail = [i for i, p in enumerate(d) if p['kind'] == 'unused']
-    need = len(clip) + 2
-    if not clip or len(tail) < need + 1:
-        return None
+    if not clip:
+        raise ValueError(f'{src}: no CLIP nets to move')
+    before = set(lg.allocation_errors(d))
+    k = len(clip)
+    preference_only = None
+    for start in range(len(d) - k + 1):
+        if not all(d[start + i]['kind'] == 'unused' for i in range(k)):
+            continue
+        trial = [dict(p) for p in d]
+        for i, c in enumerate(clip):
+            trial[start + i] = dict(c, pos=start + i + 1)
+        if t5_errors(trial):
+            continue
+        new = sorted(set(lg.allocation_errors(trial)) - before)
+        if not new:
+            preference_only = (trial, [])
+            break
+        if preference_only is None and all(DS78 in e for e in new):
+            preference_only = (trial, new)
+    if preference_only is None:
+        raise ValueError(f'{dst}: no contiguous run of {k} unused positions meets T1 to T5 for the CLIP nets of {src}')
     for p in s:
         if p.get('class') == 'CLIP':
-            for k in [k for k in p if k not in ('pos',)]:
-                del p[k]
+            for key in [key for key in p if key != 'pos']:
+                del p[key]
             p['kind'] = 'ground'
-    start = tail[1]
-    block = [{'kind': 'ground'}] + [dict(c) for c in clip] + [{'kind': 'ground'}]
-    for i, b in enumerate(block):
-        d[start + i] = b
-    for lst in (s, d):
-        for n, p in enumerate(lst, 1):
-            p['pos'] = n
-    return dict(links[src], positions=s), dict(links[dst], positions=d)
+    trial, new = preference_only
+    return dict(links[src], positions=s), dict(links[dst], positions=trial), new
+
+
+def order_string(link):
+    return ''.join({'signal': 'S', 'ground': '_', 'unused': '.'}[p['kind']] for p in lr.ordered(link))
 
 
 def relocated_route():
@@ -167,6 +201,15 @@ def relocated_route():
             'same_nets_as_a7': sorted(jr) == sorted(p['net'] for l in a7['links'] for p in l['positions'] if p['kind'] == 'signal')}
 
 
+GATE_CASES = ('0', '1')
+CLIP_NOMINAL, CLIP_FAST = 1, 0
+
+
+def scored(inp, links, base, cases, clip_index):
+    x = with_clip_edge(inp, clip_index)
+    return {c: {lid: worst(with_tie_input(x, int(c)), links[lid], base) for lid in LINKS} for c in cases}
+
+
 def main(out_dir):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -177,55 +220,75 @@ def main(out_dir):
     recorded = {l['id']: l['ratio'] for l in json.loads((ROOT / 'design/stack/link-electrical/link-ratios.json').read_text())['links']}
     repro = {}
     for lid, l in sorted(gate.items()):
-        r = lr.link_row(inp, l, base)['ratio']
-        repro[lid] = {'ratio': r, 'recorded': recorded.get(lid),
-                      'equal': (r is None and recorded.get(lid) is None) or (r is not None and recorded.get(lid) is not None
-                                                                              and round(r, 6) == round(recorded[lid], 6))}
+        r, rec = lr.link_row(inp, l, base)['ratio'], recorded.get(lid)
+        # link-ratios.json keeps 6 decimals
+        repro[lid] = {'ratio': r, 'recorded': rec,
+                      'equal': (r is None and rec is None) or (r is not None and rec is not None
+                                                               and math.isclose(r, rec, rel_tol=0, abs_tol=5e-7))}
     a7 = json.loads(A7.read_text())
-    links = {l['id']: dict(gate[l['id']], positions=l['positions']) for l in a7['links']}
-    runs = {}
-    for name, idx in (('TIE_INPUT_100k', 0), ('TIE_INPUT_1k', 1)):
-        x = with_tie_input(inp, idx)
-        runs[name] = {lid: worst(x, links[lid], base) for lid in LINKS}
-    def clip_worst(x, lid):
-        rows, _ = lr.link_pairs(x, links[lid], base)
-        rows = [r for r in rows if r['pair'].startswith('CLIP>')]
-        return max((r['ratio'] for r in rows), default=None)
-    clip = {f'edge_{e * 1e6:g}us': {lid: clip_worst(with_clip_edge(with_tie_input(inp, 1), i), lid) for lid in LINKS}
-            for i, e in enumerate(inp['aggressors']['CLIP']['edge_s'])}
-    sep = {'TIE_INPUT_100k': separation(with_tie_input(inp, 0), base, links['JR-K-JR-L06'],
-                                        [('TIE_INPUT', 'TIE_INPUT'), ('ANALOGUE', 'TIE_INPUT'), ('LED', 'TIE_INPUT'),
-                                         ('TIE_OUTPUT', 'TIE_INPUT'), ('CLIP', 'TIE_INPUT')]),
-           'TIE_INPUT_1k': separation(with_tie_input(inp, 1), base, links['JR-K-JR-L06'],
-                                      [('TIE_INPUT', 'TIE_INPUT'), ('CLIP', 'TIE_OUTPUT'), ('CLIP', 'TIE_INPUT'),
-                                       ('ANALOGUE', 'TIE_OUTPUT')])}
-    moved = move_clip_pairs(links, 'JR-K-JR-L06', 'JR-K-JR-L07')
-    clip_move = None
-    if moved:
-        x = with_tie_input(inp, 1)
-        clip_move = {'trial': 'CLIP nets of L06 to the unused tail of L07, ground-flanked; their L06 places become grounds',
-                     'TIE_INPUT_1k': {'JR-K-JR-L06': worst(x, moved[0], base), 'JR-K-JR-L07': worst(x, moved[1], base)},
-                     'L07_order': ''.join('S' if p['kind'] == 'signal' else 'G' if p['kind'] == 'ground' else '.' for p in moved[1]['positions'])}
-    spacing = {}
-    for name, rows in runs.items():
-        x = with_tie_input(inp, 0 if name.endswith('100k') else 1)
-        for lid, w in rows.items():
-            if w['ratio'] > 1.0:
-                spacing.setdefault(name, {})[lid] = spacing_trial(x, links[lid], base)
-    res = {'status': 'SCRATCH STUDY (DS-351, Addendum 8); paper bounds on ASSUMED terms; nothing measured; unvalidated',
+    a7_links = {l['id']: dict(gate[l['id']], positions=l['positions']) for l in a7['links']}
+    cases = inp['victims']['TIE_INPUT']['cases']
+    rules_a7 = {lid: rule_errors(a7_links[lid]['positions']) for lid in LINKS}
+    scenarios = {}
+    links = dict(a7_links)
+    moves, prefs = [], []
+    for src in ('JR-K-JR-L06', 'JR-K-JR-L04'):
+        if src != 'JR-K-JR-L06' and not any(e.startswith('T5') for e in t5_errors(links[src]['positions'])):
+            continue
+        links[src], links['JR-K-JR-L07'], pref = move_clip_pairs(links, src, 'JR-K-JR-L07')
+        moves.append(src)
+        prefs.extend(pref)
+        rules = {lid: rule_errors(links[lid]['positions']) for lid in LINKS}
+        scenarios['clip_to_L07_from_' + '_'.join(m[-3:] for m in moves)] = {
+            'moves': [f'CLIP nets of {m} to L07; their {m} places become grounds' for m in moves],
+            'orders': {lid: order_string(links[lid]) for lid in ('JR-K-JR-L04', 'JR-K-JR-L06', 'JR-K-JR-L07')},
+            'clip_positions_L07': [p['pos'] for p in lr.ordered(links['JR-K-JR-L07']) if p.get('class') == 'CLIP'],
+            'ds78_preference_not_met_by_the_move': sorted(set(prefs)),
+            'rule_errors': {lid: e for lid, e in rules.items() if e},
+            'new_rule_errors_vs_a7': {lid: sorted(set(rules[lid]) - set(rules_a7[lid])) for lid in LINKS
+                                      if set(rules[lid]) - set(rules_a7[lid])},
+            't5_clear': not any(e.startswith('T5') for v in rules.values() for e in v),
+            'links': dict(links)}
+    for sc in scenarios.values():
+        lk = sc.pop('links')
+        sc['gate4_clip_0.3us'] = scored(inp, lk, base, list(cases), CLIP_NOMINAL)
+        sc['gate4_clip_0.1us'] = scored(inp, lk, base, GATE_CASES, CLIP_FAST)
+        sc['max_ratio_clip_0.3us'] = {c: max(w['ratio'] for w in r.values()) for c, r in sc['gate4_clip_0.3us'].items()}
+        sc['max_ratio_clip_0.1us'] = {c: max(w['ratio'] for w in r.values()) for c, r in sc['gate4_clip_0.1us'].items()}
+        sc['gate_pass'] = all(sc['max_ratio_clip_0.3us'][c] <= 1.0 for c in GATE_CASES)
+        sc['spacing'] = {c: {lid: spacing_trial(with_tie_input(inp, int(c)), lk[lid], base)
+                             for lid, w in sc['gate4_clip_0.3us'][c].items() if w['ratio'] > 1.0} for c in GATE_CASES}
+    final = list(scenarios)[-1]
+    route = relocated_route()
+    stops = []
+    if not all(v['equal'] for v in repro.values()):
+        stops.append('baseline ratios do not reproduce')
+    if not (route['same_counts_as_a7'] and route['same_nets_as_a7']):
+        stops.append('relocated route differs from the A7 route')
+    res = {'status': 'SCRATCH STUDY (DS-352, Addendum 9; first run DS-351, Addendum 8); paper bounds on ASSUMED terms; '
+                     'nothing measured; unvalidated',
            'override': 'inputs-override.json (this directory)',
+           'tie_input_victim_cases': {c: {'source_ohm': inp['victims']['TIE_INPUT']['source_ohm'][int(c)], 'case': t}
+                                      for c, t in cases.items()},
+           'gate': 'every pair <= 1.0 in cases %s at the nominal CLIP edge (0.3 us), on the final scenario' % ', '.join(GATE_CASES),
            'baseline_reproduces': all(v['equal'] for v in repro.values()), 'baseline_links': len(repro),
            'baseline_not_equal': {k: v for k, v in repro.items() if not v['equal']},
-           'gate4': runs, 'clip_worst_by_edge_TIE_INPUT_1k': clip, 'separation_on_L06_cable': sep, 'clip_move_trial': clip_move,
-           'max_ratio': {n: max(v['ratio'] for v in r.values()) for n, r in runs.items()},
-           'spacing': spacing, 'relocated_route': relocated_route()}
+           'rule_errors_a7_order': {lid: e for lid, e in rules_a7.items() if e},
+           'scenarios': scenarios, 'final_scenario': final, 'gate_pass': scenarios[final]['gate_pass'],
+           'relocated_route': route, 'stop': stops}
     (out_dir / 'gate4.json').write_text(json.dumps(res, indent=1) + '\n')
-    print(json.dumps({k: res[k] for k in ('baseline_reproduces', 'baseline_links', 'max_ratio', 'spacing')}, indent=1))
-    for n, r in runs.items():
-        for lid, w in r.items():
-            p = w['pair']
-            print(n, lid, round(w['ratio'], 4), p['pair'], p['aggressor'], '->', p['victim'], p['lies'])
-    print(json.dumps(res['relocated_route'], indent=1))
+    for name, sc in scenarios.items():
+        print(name, 'T5 clear', sc['t5_clear'], 'gate', sc['gate_pass'], sc['orders'])
+        print(' new rule errors', sc['new_rule_errors_vs_a7'])
+        for tag in ('gate4_clip_0.3us', 'gate4_clip_0.1us'):
+            for c, r in sc[tag].items():
+                for lid, w in r.items():
+                    p = w['pair']
+                    print(tag, c, lid, round(w['ratio'], 4), w['above_1'], p['pair'], p['aggressor'], '->', p['victim'], p['lies'])
+    print('relocated', route['jr_k_crossings_by_kind'], route['same_counts_as_a7'], route['same_nets_as_a7'])
+    if stops:
+        print('STOP:', '; '.join(stops), file=sys.stderr)
+        sys.exit(2)
 
 
 if __name__ == '__main__':
