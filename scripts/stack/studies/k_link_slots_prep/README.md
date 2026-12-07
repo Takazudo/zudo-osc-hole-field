@@ -142,8 +142,94 @@ No tracked question-list file exists, so the question is recorded here.
 - Schematic parity in the B6 DRC: the scratch board has no schematic beside it.
 - Physical fit, routing tolerance and fabricator acceptance of the slots: no fabricator answer, and nothing built.
 
+## S1 and S2 (DS-345, Addendum 3)
+
+DS-345 withdraws the DS-340 lengthening. The slots are the 62 recorded rectangles (cable width + 1.0 mm long, 1.5 mm wide) with corner fillets r 0.5 mm (ASSUMED) inside each rectangle. The B3 to B6 records above are superseded results, kept for the record. S2 records are in `records/s2/`.
+
+### S1 passed: the corner-fillet form is added, and existing definitions load equal and regenerate byte-identical
+
+**Code changes** (`geometry.py`, `definition.py`, `sync.py`):
+- The slot field gains `form: corner_fillet` beside the unchanged default `full_round`.
+  - `start`–`end` spans the recorded rectangle, with `width_mm` across.
+  - The corners are filleted to `end_radius_mm`.
+  - Notch far-wall corners use the same r.
+- The corner-fillet form needs `cable_thickness_mm` and `end_flat_over_thickness_mm`. It checks:
+  - recorded length ≥ cable width + `straight_over_cable_mm`;
+  - end flat (width − 2 r) ≥ cable thickness + margin.
+
+**Inputs from the FH12 owner bundle:**
+- Cable thickness is the FFC end thickness 0.3 ± 0.05 mm (`fact-fh12-*-ffc`, verdict UNSOURCED).
+- The bundle gives no FFC width. The cable width stays the link-gate tail width, (n + 1) × 0.5 mm.
+
+**Checks:**
+- `s1_form_check.py` passes 25 of 25. Drawn loops are closed, and their areas and distances equal shapely and the exact formula. The fillet keys are refused on the full-round form, unknown forms are refused, and a width under 2 r is refused. The B5 full-round findings are unchanged.
+- `b4_loader_equal.py`: 21 of 21 definitions load equal.
+- `b4_regress.sh` into `s1-b4`: 10 of 10 boards are byte-identical against `41d80b57` (`records/s2/s1-sync-result.tsv`).
+- `regen-all.sh --check` passes. The pcbgen unit suites pass.
+
+### S2: 0 conflicts with fixed items and 0 courtyards met; 3 pads within the 0.5 mm board rule are listed for the placer
+
+`s2_slots.py` writes `records/s2/s2-slots.json`.
+
+**Geometry:**
+- 61 slots and 1 notch. None lengthened, none short.
+- Webs: at least 4.315 mm between slots, 2.37 mm to the edge (the notch's far edges: 25.24 mm) and 14.31 mm to holes.
+- 5.65 mm or more to the slot's own K connector box. 0 K connector boxes are met.
+- 0 courtyards met.
+
+**End flat:** 0.5 mm against 0.5 mm needed with the nominal 0.3 mm thickness, which passes at equality. At the upper tolerance of 0.35 mm it needs 0.55 mm, which fails by 0.05 mm on every slot. This is listed for a ruling on the cable-thickness basis. It is not waived.
+
+**For the step 5 placer:**
+- Pads within the 0.5 mm board copper-to-edge rule (movable parts):
+
+  | Link | Pad | Distance |
+  | --- | --- | --- |
+  | JL-K-JL-L07 | Q2106.3 | 0.495 mm |
+  | P-K-P-L12.01.02.02 | Q8401.2 | 0.495 mm |
+  | P-K-P-L15.01.01.01 | D4236.1 | 0.4726 mm |
+
+- G3 placer keep-out (slot grown by 0.5 mm): 46 slots meet a courtyard or pad, covering 130 parts. They are listed per slot (`for_placer_g3`).
+
+**Definition (B5 rerun):** the scratch definition (`records/s2/s2-scratch-osc-core.json`) loads with 0 findings. The nine keep-out cuts are listed exceptions.
+
+**DRC (B6 rerun, KiCad 10.0.6):**
+
+| | Base | Slotted |
+| --- | --- | --- |
+| Edge.Cuts loops | 1 | 1 outer + 61 inner |
+| DRC errors | 0 | 3 `copper_edge_clearance` at 0.5 mm: Q8401 pad 2 0.495 mm, Q2106 pad 3 0.495 mm (segments), D4236 pad 1 0.4724 mm (arc) |
+| `silk_edge_clearance` warnings | 23 | 134 |
+| Unconnected (report cap) | 499 | 499 |
+| Schematic parity | NOT RUN (no schematic) | NOT RUN (no schematic) |
+
+The 3 DRC errors are the 3 desk-predicted pads.
+
+**Areas:**
+- K area lost: 1043.37 mm² native (desk 1043.466, of which the notch is 40.313).
+- Keep-out area lost: 72.318 mm² of `future-rail-and-octave-protection`.
+
+### The test_foil_collar_geometry failure predates the branch
+
+`records/s2/foil-collar-drift.txt` holds the evidence:
+- `design/partition/gh-foil-collar-proposal.json` binds `partition.json` at `d84b710e…`, recorded at `dd6c5ff6` (2026-10-05).
+- `partition.json` first differs at `22380b91` (2026-11-01).
+- The test passes at `dd6c5ff6`. It fails identically at the branch base `41d80b57` and on this branch: 26 failures, 2 errors, all on `source file hash drift`.
+- The fix is a rebinding of the proposal, which is a tracked design change outside this task.
+
+### NOT RUN in S1/S2
+
+- Code review of the slot field (S3).
+- The foil-collar rebinding.
+- Placement moves for the 3 pads and the G3 list (step 5).
+- L08 (S4).
+- Router tool diameter and slot tolerance (owner's fabricator question).
+- Cable bend and insertion through a filleted slot on hardware.
+- Schematic parity (no schematic in scratch).
+- K routing.
+
 ## Files
 
 - `k_extract.py`: oracle extract of outline loops, area, holes, courtyards and pads.
 - `b3_slots.py`, `b4_loader_equal.py`, `b4_regress.sh`, `b5_definition.py`, `b6_apply.py`, `b6_run.sh`, `b6_summary.py`.
-- `records/`: B3 to B6 results.
+- `s1_form_check.py` and `s2_slots.py` for S1 and S2.
+- `records/`: B3 to B6 results. `records/s2/`: S1 and S2 results.

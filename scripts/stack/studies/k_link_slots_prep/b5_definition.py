@@ -3,6 +3,7 @@
 Host python (the loader is dependency-free; the keep-out areas use shapely). Tracked design/boards/osc-core.json is read,
 never written.
 Usage: b5_definition.py EXTRACT.json B3_DEF_SLOTS.json B3.json OUT_DIR   (repository root)
+S2 (DS-345) runs it with s2-def-slots.json and s2-slots.json in place of the B3 files (corner-fillet form).
 The scratch copy OUT_DIR/osc-core.json carries:
 - the DS-256 cut-out: the K candidate's outline (its Edge.Cuts, one loop);
 - the candidate's hole set (its MH_* footprints: K-SERVICE dropped, K-SUP-1 re-sited);

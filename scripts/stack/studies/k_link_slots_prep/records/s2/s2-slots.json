@@ -1,0 +1,3835 @@
+{
+ "status": "UNVALIDATED DRAFT; desk geometry, nothing drawn on a board",
+ "rule": "Host python with shapely. Read only, except OUT.json and OUT_DEF_SLOTS.json.\nUsage: s2_slots.py EXTRACT.json OUT.json OUT_DEF_SLOTS.json   (repository root)\n\nInputs: the 62 recorded slot rectangles of scripts/stack/studies/k_link_slots/b0-slots.json (link-gate.json with the run 2e\nre-sites, panel frame; cable width + 1.0 mm long, 1.5 mm wide) and their K connector boxes; the K candidate's oracle extract\n(k_extract.py: outline, courtyards, pads, holes); design/boards/osc-core.json keep-outs.\n\nTerms (DS-345; values ASSUMED as ruled):\n- no lengthening (the DS-340 term is withdrawn): each slot is its recorded rectangle with four corner fillets r 0.5 mm\n  inside it;\n- recorded length at least cable width + 1.0 mm; end flat (width - 2 r) at least cable thickness + 0.2 mm, with the cable\n  end thickness 0.3 +/- 0.05 mm of the FH12 owner bundle (fact-fh12-*-ffc, verdict UNSOURCED); the cable width\n  (n + 1) x 0.5 mm is the link-gate tail width (the bundle gives no FFC width);\n- web at least 2.0 mm to every other slot, to the board edge and to every hole; JL-K-JL-L05 is a notch into the DS-256\n  cut-out (its open half reaches the edge x = 98 mm; its far corners keep r 0.5 mm);\n- fixed items: the outline, holes, other slots and every K link connector box (b0); a slot meeting one returns for a\n  ruling. Every candidate part is movable (none is in placements.lock): a courtyard met, a pad within the 0.5 mm board\n  copper-to-edge rule, or a courtyard or pad inside the slot grown by 0.5 mm (the step 5 placer keep-out, gate G3) is\n  listed for the placer;\n- the nine keep-out cuts are listed exceptions (DS-340, DS-345).\nUnvalidated draft tooling.",
+ "inputs": {
+  "b0": "scripts/stack/studies/k_link_slots/b0-slots.json",
+  "link_gate": "design/stack/geometry/links/link-gate.json",
+  "extract": ".circuit-cache/k-slots-prep/k-candidate-extract.json",
+  "definition_keepouts": "design/boards/osc-core.json",
+  "cable_thickness": ".claude/skills/component-hirose-fh12-0-5sh/facts.json fact-fh12-*-ffc (0.3 +/- 0.05 mm, UNSOURCED)"
+ },
+ "terms": {
+  "fillet_radius_mm": 0.5,
+  "width_mm": 1.5,
+  "length_over_cable_mm": 1.0,
+  "cable_thickness_mm": 0.3,
+  "end_flat_over_thickness_mm": 0.2,
+  "min_web_mm": 2.0,
+  "copper_edge_rule_mm": 0.5,
+  "placer_keepout_growth_mm": 0.5,
+  "status": "ASSUMED (DS-345)"
+ },
+ "candidate_area_mm2": 75077.0,
+ "summary": {
+  "slots": 61,
+  "notches": 1,
+  "lengthened": 0,
+  "length_short": 0,
+  "end_flat_mm": 0.5,
+  "end_flat_needed_nominal_mm": 0.5,
+  "end_flat_needed_upper_tolerance_mm": 0.55,
+  "min_web_mm": 4.3151,
+  "min_edge_mm": 2.37,
+  "min_hole_web_mm": 14.3099,
+  "min_own_connector_mm": 5.65,
+  "connectors_met": 0,
+  "nearest_pad_mm": 0.4726,
+  "with_courtyard": 0,
+  "with_pad_within_0p5": 3,
+  "placer_g3_slots": 46,
+  "placer_g3_parts": [
+   "C1520",
+   "C4148",
+   "C4230",
+   "C4257",
+   "C4301",
+   "C4557",
+   "C4602",
+   "C5201",
+   "C5213",
+   "C5214",
+   "C5215",
+   "C5216",
+   "C7516",
+   "C8401",
+   "D2106",
+   "D2120",
+   "D2136",
+   "D2138",
+   "D2141",
+   "D2143",
+   "D4230",
+   "D4233",
+   "D4234",
+   "D4236",
+   "D4434",
+   "D8414",
+   "Q2105",
+   "Q2106",
+   "Q4102",
+   "Q4103",
+   "Q4503",
+   "Q8401",
+   "R1137",
+   "R1195",
+   "R1196",
+   "R1255",
+   "R1263",
+   "R1448",
+   "R2184",
+   "R2193",
+   "R2196",
+   "R2198",
+   "R2199",
+   "R2256",
+   "R2257",
+   "R2262",
+   "R2266",
+   "R2270",
+   "R2353",
+   "R4163",
+   "R4164",
+   "R4165",
+   "R4175",
+   "R4176",
+   "R4180",
+   "R4266",
+   "R4276",
+   "R4293",
+   "R4295",
+   "R4297",
+   "R4299",
+   "R4461",
+   "R4538",
+   "R4565",
+   "R4574",
+   "R4587",
+   "R4598",
+   "R4620",
+   "R4621",
+   "R4645",
+   "R4684",
+   "R7304",
+   "R7318",
+   "R7324",
+   "R7503",
+   "R8229",
+   "RB1114",
+   "RB1115",
+   "RB1518",
+   "RB1521",
+   "RB2101",
+   "RB2103",
+   "RB2114",
+   "RB2115",
+   "RB2116",
+   "RB2117",
+   "RB4128",
+   "RB4234",
+   "RB4604",
+   "RB4631",
+   "RV4404",
+   "RV5105",
+   "RVO1406",
+   "U1110",
+   "U1409",
+   "U1511",
+   "U2101",
+   "U2109",
+   "U2113",
+   "U2115",
+   "U2301",
+   "U2309",
+   "U4107",
+   "U4109",
+   "U4126",
+   "U4127",
+   "U4141",
+   "U4201",
+   "U4206",
+   "U4208",
+   "U4209",
+   "U4217",
+   "U4225",
+   "U4230",
+   "U4232",
+   "U4235",
+   "U4313",
+   "U4317",
+   "U4327",
+   "U4329",
+   "U4408",
+   "U4507",
+   "U4523",
+   "U4531",
+   "U4543",
+   "U4601",
+   "U4609",
+   "U4616",
+   "U4625",
+   "U8401"
+  ],
+  "keepout_cuts": {
+   "future-rail-and-octave-protection": 9
+  },
+  "keepout_area_lost_mm2": {
+   "future-rail-and-octave-protection": 72.3177
+  },
+  "k_area_lost_mm2": 1043.466,
+  "k_area_lost_notch_mm2": 40.313,
+  "returns_for_ruling": [],
+  "for_placer": [
+   {
+    "link": "JL-K-JL-L07",
+    "why": [
+     "pads within 0.5 mm: Q2106.3 (F.Cu) 0.495"
+    ]
+   },
+   {
+    "link": "P-K-P-L12.01.02.02",
+    "why": [
+     "pads within 0.5 mm: Q8401.2 (F.Cu) 0.495"
+    ]
+   },
+   {
+    "link": "P-K-P-L15.01.01.01",
+    "why": [
+     "pads within 0.5 mm: D4236.1 (F.Cu) 0.4726"
+    ]
+   }
+  ]
+ },
+ "slots": [
+  {
+   "link": "O-K-O1",
+   "joint": "O-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    11.75,
+    192.25,
+    17.25,
+    193.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     11.75,
+     193.0
+    ],
+    [
+     17.25,
+     193.0
+    ]
+   ],
+   "nearest_slot": "O-K-O3",
+   "web_mm": 23.1351,
+   "edge_mm": 7.75,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-3",
+   "hole_web_mm": 31.6509,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "O-K-O3",
+    "mm": 11.1304
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 1.035,
+   "placer_keepout_courtyards": [],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": []
+  },
+  {
+   "link": "O-K-O3",
+   "joint": "O-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    39.75,
+    182.25,
+    41.25,
+    187.75
+   ],
+   "axis": "y",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     40.5,
+     182.25
+    ],
+    [
+     40.5,
+     187.75
+    ]
+   ],
+   "nearest_slot": "O-K-O1",
+   "web_mm": 23.1351,
+   "edge_mm": 35.75,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-3",
+   "hole_web_mm": 39.1017,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "O-K-O1",
+    "mm": 23.7183
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.6046,
+   "placer_keepout_courtyards": [
+    "R1137 (F)",
+    "RVO1406 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "R1137",
+    "RVO1406"
+   ]
+  },
+  {
+   "link": "O-K-O5",
+   "joint": "O-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    79.75,
+    190.25,
+    85.25,
+    191.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     79.75,
+     191.0
+    ],
+    [
+     85.25,
+     191.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L11.01.01.01",
+   "web_mm": 7.0623,
+   "edge_mm": 71.75,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-3",
+   "hole_web_mm": 78.3039,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L11.01.01.01",
+    "mm": 0.95
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.735,
+   "placer_keepout_courtyards": [
+    "RB1114 (F)",
+    "RB1115 (F)",
+    "U1110 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "RB1114",
+    "RB1115",
+    "U1110"
+   ]
+  },
+  {
+   "link": "JL-K-JL-L01",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    132.75,
+    31.25,
+    134.25,
+    52.75
+   ],
+   "axis": "y",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     133.5,
+     31.25
+    ],
+    [
+     133.5,
+     52.75
+    ]
+   ],
+   "nearest_slot": "JL-K-JL-L06",
+   "web_mm": 15.0,
+   "edge_mm": 23.25,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-1",
+   "hole_web_mm": 134.7512,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "JL-K-JL-L06",
+    "mm": 3.25
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.545,
+   "placer_keepout_courtyards": [
+    "Q4102 (F)",
+    "Q4103 (F)",
+    "R4163 (F)",
+    "R4164 (F)",
+    "R4165 (F)",
+    "R4175 (F)",
+    "R4176 (F)",
+    "R4180 (F)",
+    "U4107 (F)",
+    "U4141 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "Q4102",
+    "Q4103",
+    "R4163",
+    "R4164",
+    "R4165",
+    "R4175",
+    "R4176",
+    "R4180",
+    "U4107",
+    "U4141"
+   ]
+  },
+  {
+   "link": "JL-K-JL-L02",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    120.75,
+    69.25,
+    122.25,
+    90.75
+   ],
+   "axis": "y",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     121.5,
+     69.25
+    ],
+    [
+     121.5,
+     90.75
+    ]
+   ],
+   "nearest_slot": "JL-K-JL-L08",
+   "web_mm": 7.7532,
+   "edge_mm": 22.75,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-1",
+   "hole_web_mm": 108.5301,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "JL-K-JL-L08",
+    "mm": 10.0731
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.5,
+   "placer_keepout_courtyards": [
+    "U4109 (F)",
+    "U4126 (F)",
+    "U4127 (F)"
+   ],
+   "placer_keepout_pads": [
+    "U4126.1",
+    "U4126.2",
+    "U4126.3",
+    "U4126.4",
+    "U4127.1",
+    "U4127.2",
+    "U4127.3",
+    "U4127.4",
+    "U4127.5",
+    "U4127.6",
+    "U4127.7"
+   ],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "U4109",
+    "U4126",
+    "U4127"
+   ]
+  },
+  {
+   "link": "JL-K-JL-L03",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    100.37,
+    110.1,
+    101.87,
+    131.6
+   ],
+   "axis": "y",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     101.12,
+     110.1
+    ],
+    [
+     101.12,
+     131.6
+    ]
+   ],
+   "nearest_slot": "JL-K-JL-L08",
+   "web_mm": 21.47,
+   "edge_mm": 2.37,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-1",
+   "hole_web_mm": 83.77,
+   "own_connector_mm": 6.15,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "JL-K-JL-L07",
+    "mm": 23.75
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.68,
+   "placer_keepout_courtyards": [
+    "R7304 (F)",
+    "R7318 (F)",
+    "R7324 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "R7304",
+    "R7318",
+    "R7324"
+   ]
+  },
+  {
+   "link": "JL-K-JL-L04",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    31.12,
+    122.25,
+    32.62,
+    143.75
+   ],
+   "axis": "y",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     31.87,
+     122.25
+    ],
+    [
+     31.87,
+     143.75
+    ]
+   ],
+   "nearest_slot": "JL-P-K-JL-L01",
+   "web_mm": 14.13,
+   "edge_mm": 3.75,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-1",
+   "hole_web_mm": 14.6148,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "JL-P-K-JL-L01",
+    "mm": 2.38
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.725,
+   "placer_keepout_courtyards": [
+    "D2106 (F)",
+    "Q2105 (F)",
+    "R2184 (F)",
+    "RB2114 (F)",
+    "U2109 (F)",
+    "U2113 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "D2106",
+    "Q2105",
+    "R2184",
+    "RB2114",
+    "U2109",
+    "U2113"
+   ]
+  },
+  {
+   "link": "JL-K-JL-L05",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "kind": "notch",
+   "rect": [
+    98.38,
+    33.24,
+    99.88,
+    54.74
+   ],
+   "axis": "y",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     99.13,
+     33.24
+    ],
+    [
+     99.13,
+     54.74
+    ]
+   ],
+   "nearest_slot": "JL-K-JL-L06",
+   "web_mm": 16.37,
+   "edge_mm": 25.24,
+   "opens_onto": "DS-256 cut-out edge x = 98.0 mm, y 8.0 to 118.5",
+   "inside_board": true,
+   "nearest_hole": "K-SUP-1",
+   "hole_web_mm": 104.7142,
+   "own_connector_mm": 8.15,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "JL-K-JL-L06",
+    "mm": 23.52
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.96,
+   "placer_keepout_courtyards": [
+    "C4148 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 40.3127,
+   "board_area_lost_mm2": 40.3127,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "C4148"
+   ]
+  },
+  {
+   "link": "JL-K-JL-L06",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    116.25,
+    25.25,
+    117.75,
+    46.75
+   ],
+   "axis": "y",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     117.0,
+     25.25
+    ],
+    [
+     117.0,
+     46.75
+    ]
+   ],
+   "nearest_slot": "JL-K-JL-L01",
+   "web_mm": 15.0,
+   "edge_mm": 17.25,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-1",
+   "hole_web_mm": 124.2536,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "JL-K-JL-L05",
+    "mm": 2.12
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.855,
+   "placer_keepout_courtyards": [
+    "RB4128 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "RB4128"
+   ]
+  },
+  {
+   "link": "JL-K-JL-L07",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    53.07,
+    122.46,
+    74.57,
+    123.96
+   ],
+   "axis": "x",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     53.07,
+     123.21
+    ],
+    [
+     74.57,
+     123.21
+    ]
+   ],
+   "nearest_slot": "JL-P-K-JL-L01",
+   "web_mm": 6.2303,
+   "edge_mm": 3.96,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-1",
+   "hole_web_mm": 36.5204,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "JL-P-K-JL-L01",
+    "mm": 12.0908
+   },
+   "courtyards": [],
+   "pads_within_0p5": [
+    "Q2106.3 (F.Cu) 0.495"
+   ],
+   "nearest_pad_mm": 0.495,
+   "placer_keepout_courtyards": [
+    "D2120 (F)",
+    "Q2106 (F)",
+    "R2196 (F)",
+    "R2198 (F)",
+    "R2199 (F)",
+    "RB2101 (F)",
+    "RB2103 (F)",
+    "U2115 (F)"
+   ],
+   "placer_keepout_pads": [
+    "Q2106.3"
+   ],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [
+    "pads within 0.5 mm: Q2106.3 (F.Cu) 0.495"
+   ],
+   "for_placer_g3": [
+    "D2120",
+    "Q2106",
+    "R2196",
+    "R2198",
+    "R2199",
+    "RB2101",
+    "RB2103",
+    "U2115"
+   ]
+  },
+  {
+   "link": "JL-K-JL-L08",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    123.34,
+    98.25,
+    124.84,
+    119.75
+   ],
+   "axis": "y",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     124.09,
+     98.25
+    ],
+    [
+     124.09,
+     119.75
+    ]
+   ],
+   "nearest_slot": "JL-K-JL-L02",
+   "web_mm": 7.7532,
+   "edge_mm": 25.34,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-1",
+   "hole_web_mm": 106.7542,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "JL-K-JL-L02",
+    "mm": 6.4337
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.745,
+   "placer_keepout_courtyards": [
+    "R2256 (F)",
+    "R2257 (F)",
+    "R2262 (F)",
+    "R2266 (F)",
+    "R2270 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "R2256",
+    "R2257",
+    "R2262",
+    "R2266",
+    "R2270"
+   ]
+  },
+  {
+   "link": "JL-K-JL-L09",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    151.75,
+    115.25,
+    153.25,
+    136.75
+   ],
+   "axis": "y",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     152.5,
+     115.25
+    ],
+    [
+     152.5,
+     136.75
+    ]
+   ],
+   "nearest_slot": "JL-K-JL-L08",
+   "web_mm": 26.91,
+   "edge_mm": 53.75,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-1",
+   "hole_web_mm": 135.15,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "JL-K-JL-L08",
+    "mm": 15.16
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 1.03,
+   "placer_keepout_courtyards": [],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": []
+  },
+  {
+   "link": "JR-K-JR-L01",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    277.85,
+    28.45,
+    279.35,
+    49.95
+   ],
+   "axis": "y",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     278.6,
+     28.45
+    ],
+    [
+     278.6,
+     49.95
+    ]
+   ],
+   "nearest_slot": "JR-K-JR-L03",
+   "web_mm": 30.8944,
+   "edge_mm": 20.45,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-2",
+   "hole_web_mm": 35.9023,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "JR-K-JR-L03",
+    "mm": 35.4392
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.5,
+   "placer_keepout_courtyards": [
+    "U4327 (F)"
+   ],
+   "placer_keepout_pads": [
+    "U4327.1",
+    "U4327.2",
+    "U4327.3",
+    "U4327.4",
+    "U4327.5",
+    "U4327.6"
+   ],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "U4327"
+   ]
+  },
+  {
+   "link": "JR-K-JR-L02",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    205.25,
+    23.65,
+    206.75,
+    45.15
+   ],
+   "axis": "y",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     206.0,
+     23.65
+    ],
+    [
+     206.0,
+     45.15
+    ]
+   ],
+   "nearest_slot": "JR-K-JR-L04",
+   "web_mm": 24.1448,
+   "edge_mm": 15.65,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-2",
+   "hole_web_mm": 104.5315,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "JR-K-JR-L04",
+    "mm": 23.4776
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 1.9,
+   "placer_keepout_courtyards": [],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": []
+  },
+  {
+   "link": "JR-K-JR-L03",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    252.75,
+    69.25,
+    254.25,
+    90.75
+   ],
+   "axis": "y",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     253.5,
+     69.25
+    ],
+    [
+     253.5,
+     90.75
+    ]
+   ],
+   "nearest_slot": "JR-K-JR-L01",
+   "web_mm": 30.8944,
+   "edge_mm": 59.75,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-2",
+   "hole_web_mm": 81.1384,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "JR-K-JR-L01",
+    "mm": 21.1237
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.5,
+   "placer_keepout_courtyards": [
+    "U4317 (F)",
+    "U4329 (F)"
+   ],
+   "placer_keepout_pads": [
+    "U4317.1",
+    "U4317.2",
+    "U4317.3",
+    "U4317.4",
+    "U4317.5",
+    "U4317.6",
+    "U4317.7",
+    "U4329.3",
+    "U4329.4",
+    "U4329.5",
+    "U4329.6",
+    "U4329.7"
+   ],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "U4317",
+    "U4329"
+   ]
+  },
+  {
+   "link": "JR-K-JR-L04",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    207.25,
+    69.25,
+    208.75,
+    90.75
+   ],
+   "axis": "y",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     208.0,
+     69.25
+    ],
+    [
+     208.0,
+     90.75
+    ]
+   ],
+   "nearest_slot": "JR-K-JR-L02",
+   "web_mm": 24.1448,
+   "edge_mm": 61.25,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-2",
+   "hole_web_mm": 117.4426,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "JR-K-JR-L02",
+    "mm": 22.4287
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.6,
+   "placer_keepout_courtyards": [
+    "C4301 (F)",
+    "U4313 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "C4301",
+    "U4313"
+   ]
+  },
+  {
+   "link": "JR-K-JR-L05",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    285.85,
+    122.45,
+    287.35,
+    143.95
+   ],
+   "axis": "y",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     286.6,
+     122.45
+    ],
+    [
+     286.6,
+     143.95
+    ]
+   ],
+   "nearest_slot": "JR-K-JR-L07",
+   "web_mm": 30.7667,
+   "edge_mm": 26.65,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-4",
+   "hole_web_mm": 28.0905,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "JR-K-JR-L07",
+    "mm": 19.0167
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.5,
+   "placer_keepout_courtyards": [
+    "R4620 (F)",
+    "R4621 (F)",
+    "U4609 (F)"
+   ],
+   "placer_keepout_pads": [
+    "U4609.1",
+    "U4609.2",
+    "U4609.3",
+    "U4609.4"
+   ],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "R4620",
+    "R4621",
+    "U4609"
+   ]
+  },
+  {
+   "link": "JR-K-JR-L06",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    185.85,
+    128.45,
+    187.35,
+    149.95
+   ],
+   "axis": "y",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     186.6,
+     128.45
+    ],
+    [
+     186.6,
+     149.95
+    ]
+   ],
+   "nearest_slot": "JL-K-JL-L09",
+   "web_mm": 32.6,
+   "edge_mm": 88.4659,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-4",
+   "hole_web_mm": 123.4958,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L13.01.01.02",
+    "mm": 34.2461
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.5,
+   "placer_keepout_courtyards": [
+    "R4645 (F)",
+    "R4684 (F)",
+    "RB4604 (F)",
+    "U4616 (F)"
+   ],
+   "placer_keepout_pads": [
+    "U4616.1",
+    "U4616.2",
+    "U4616.3",
+    "U4616.4",
+    "U4616.5",
+    "U4616.6",
+    "U4616.7"
+   ],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "R4645",
+    "R4684",
+    "RB4604",
+    "U4616"
+   ]
+  },
+  {
+   "link": "JR-K-JR-L07",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    253.5833,
+    127.9167,
+    255.0833,
+    149.4167
+   ],
+   "axis": "y",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     254.3333,
+     127.9167
+    ],
+    [
+     254.3333,
+     149.4167
+    ]
+   ],
+   "nearest_slot": "JR-K-JR-L05",
+   "web_mm": 30.7667,
+   "edge_mm": 58.9167,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-4",
+   "hole_web_mm": 56.3858,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L01.01.02",
+    "mm": 34.0266
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.5333,
+   "placer_keepout_courtyards": [
+    "C4602 (F)",
+    "RB4631 (F)",
+    "U4601 (F)",
+    "U4625 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "C4602",
+    "RB4631",
+    "U4601",
+    "U4625"
+   ]
+  },
+  {
+   "link": "P-K-P-L01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "kind": "slot",
+   "rect": [
+    303.0833,
+    202.5417,
+    311.5833,
+    204.0417
+   ],
+   "axis": "x",
+   "cable_width_mm": 7.5,
+   "length_mm": 8.5,
+   "length_needed_mm": 8.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     303.0833,
+     203.2917
+    ],
+    [
+     311.5833,
+     203.2917
+    ]
+   ],
+   "nearest_slot": "P-K-P-L02.01.01",
+   "web_mm": 19.5876,
+   "edge_mm": 2.4167,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-6",
+   "hole_web_mm": 37.8606,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L02.01.01",
+    "mm": 24.385
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 2.1433,
+   "placer_keepout_courtyards": [],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 12.5353,
+   "board_area_lost_mm2": 12.5353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": []
+  },
+  {
+   "link": "P-K-P-L01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "kind": "slot",
+   "rect": [
+    282.75,
+    183.25,
+    291.25,
+    184.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 7.5,
+   "length_mm": 8.5,
+   "length_needed_mm": 8.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     282.75,
+     184.0
+    ],
+    [
+     291.25,
+     184.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L01.01.01",
+   "web_mm": 21.7557,
+   "edge_mm": 22.75,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-4",
+   "hole_web_mm": 29.9377,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L01.01.01",
+    "mm": 26.9413
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 1.2116,
+   "placer_keepout_courtyards": [],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 12.5353,
+   "board_area_lost_mm2": 12.5353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": []
+  },
+  {
+   "link": "P-K-P-L01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "kind": "slot",
+   "rect": [
+    249.0,
+    212.6875,
+    257.5,
+    214.1875
+   ],
+   "axis": "x",
+   "cable_width_mm": 7.5,
+   "length_mm": 8.5,
+   "length_needed_mm": 8.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     249.0,
+     213.4375
+    ],
+    [
+     257.5,
+     213.4375
+    ]
+   ],
+   "nearest_slot": "P-K-P-L03.02.01",
+   "web_mm": 9.5002,
+   "edge_mm": 31.828,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-6",
+   "hole_web_mm": 60.2827,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L05.01.01",
+    "mm": 0.4375
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 1.2275,
+   "placer_keepout_courtyards": [],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 12.5353,
+   "board_area_lost_mm2": 12.5353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": []
+  },
+  {
+   "link": "P-K-P-L02.01.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "kind": "slot",
+   "rect": [
+    282.5,
+    218.9375,
+    291.0,
+    220.4375
+   ],
+   "axis": "x",
+   "cable_width_mm": 7.5,
+   "length_mm": 8.5,
+   "length_needed_mm": 8.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     282.5,
+     219.6875
+    ],
+    [
+     291.0,
+     219.6875
+    ]
+   ],
+   "nearest_slot": "P-K-P-L01.01.01",
+   "web_mm": 19.5876,
+   "edge_mm": 23.0,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-6",
+   "hole_web_mm": 29.591,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L01.01.01",
+    "mm": 10.6464
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.8975,
+   "placer_keepout_courtyards": [
+    "C7516 (F)",
+    "R7503 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 12.5353,
+   "board_area_lost_mm2": 12.5353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "C7516",
+    "R7503"
+   ]
+  },
+  {
+   "link": "P-K-P-L03.01",
+   "joint": "P-K",
+   "size": "FH12-N26",
+   "kind": "slot",
+   "rect": [
+    207.4167,
+    191.5833,
+    221.9167,
+    193.0833
+   ],
+   "axis": "x",
+   "cable_width_mm": 13.5,
+   "length_mm": 14.5,
+   "length_needed_mm": 14.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     207.4167,
+     192.3333
+    ],
+    [
+     221.9167,
+     192.3333
+    ]
+   ],
+   "nearest_slot": "P-K-P-L13.01.01.01",
+   "web_mm": 5.4233,
+   "edge_mm": 64.2432,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-4",
+   "hole_web_mm": 94.026,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L13.01.01.01",
+    "mm": 10.9014
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.5383,
+   "placer_keepout_courtyards": [
+    "D4434 (F)",
+    "R4461 (F)",
+    "RV4404 (F)",
+    "U4408 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 21.5353,
+   "board_area_lost_mm2": 21.5353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "D4434",
+    "R4461",
+    "RV4404",
+    "U4408"
+   ]
+  },
+  {
+   "link": "P-K-P-L03.02.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "kind": "slot",
+   "rect": [
+    231.0,
+    212.125,
+    239.5,
+    213.625
+   ],
+   "axis": "x",
+   "cable_width_mm": 7.5,
+   "length_mm": 8.5,
+   "length_needed_mm": 8.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     231.0,
+     212.875
+    ],
+    [
+     239.5,
+     212.875
+    ]
+   ],
+   "nearest_slot": "P-K-P-L01.02.01",
+   "web_mm": 9.5002,
+   "edge_mm": 37.4706,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 76.5371,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L05.01.01",
+    "mm": 6.7098
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 1.82,
+   "placer_keepout_courtyards": [],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 12.5353,
+   "board_area_lost_mm2": 12.5353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": []
+  },
+  {
+   "link": "P-K-P-L04.01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    215.75,
+    255.25,
+    221.25,
+    256.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     215.75,
+     256.0
+    ],
+    [
+     221.25,
+     256.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L15.01.01.01",
+   "web_mm": 11.4911,
+   "edge_mm": 35.25,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 46.495,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L15.01.01.01",
+    "mm": 0.95
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.9,
+   "placer_keepout_courtyards": [
+    "R4266 (F)",
+    "U4209 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [
+    {
+     "id": "future-rail-and-octave-protection",
+     "area_mm2": 8.0353
+    }
+   ],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "R4266",
+    "U4209"
+   ]
+  },
+  {
+   "link": "P-K-P-L04.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    232.75,
+    255.25,
+    238.25,
+    256.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     232.75,
+     256.0
+    ],
+    [
+     238.25,
+     256.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L04.01.01.01",
+   "web_mm": 11.5,
+   "edge_mm": 19.75,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 36.0912,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L04.02.01.02",
+    "mm": 0.95
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 1.01,
+   "placer_keepout_courtyards": [],
+   "placer_keepout_pads": [],
+   "keepouts": [
+    {
+     "id": "future-rail-and-octave-protection",
+     "area_mm2": 8.0353
+    }
+   ],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": []
+  },
+  {
+   "link": "P-K-P-L04.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    208.0833,
+    239.5833,
+    213.5833,
+    241.0833
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     208.0833,
+     240.3333
+    ],
+    [
+     213.5833,
+     240.3333
+    ]
+   ],
+   "nearest_slot": "P-K-P-L15.01.01.02",
+   "web_mm": 12.3344,
+   "edge_mm": 44.7421,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 63.1458,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L15.01.02.01",
+    "mm": 10.2991
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.7767,
+   "placer_keepout_courtyards": [
+    "D4230 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [
+    {
+     "id": "future-rail-and-octave-protection",
+     "area_mm2": 8.0353
+    }
+   ],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "D4230"
+   ]
+  },
+  {
+   "link": "P-K-P-L04.02.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    249.75,
+    255.25,
+    255.25,
+    256.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     249.75,
+     256.0
+    ],
+    [
+     255.25,
+     256.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L04.01.01.02",
+   "web_mm": 11.5,
+   "edge_mm": 2.75,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 31.6585,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L04.02.01.02",
+    "mm": 0.95
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 1.1,
+   "placer_keepout_courtyards": [],
+   "placer_keepout_pads": [],
+   "keepouts": [
+    {
+     "id": "future-rail-and-octave-protection",
+     "area_mm2": 8.0353
+    }
+   ],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": []
+  },
+  {
+   "link": "P-K-P-L04.02.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    241.25,
+    267.75,
+    246.75,
+    269.25
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     241.25,
+     268.5
+    ],
+    [
+     246.75,
+     268.5
+    ]
+   ],
+   "nearest_slot": "P-K-P-L04.01.01.02",
+   "web_mm": 11.6491,
+   "edge_mm": 11.25,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 21.1184,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L04.01.01.02",
+    "mm": 0.95
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.5,
+   "placer_keepout_courtyards": [
+    "C4257 (F)",
+    "U4230 (F)",
+    "U4232 (F)"
+   ],
+   "placer_keepout_pads": [
+    "U4232.13"
+   ],
+   "keepouts": [
+    {
+     "id": "future-rail-and-octave-protection",
+     "area_mm2": 8.0353
+    }
+   ],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "C4257",
+    "U4230",
+    "U4232"
+   ]
+  },
+  {
+   "link": "P-K-P-L05.01.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "kind": "slot",
+   "rect": [
+    248.25,
+    199.0,
+    256.75,
+    200.5
+   ],
+   "axis": "x",
+   "cable_width_mm": 7.5,
+   "length_mm": 8.5,
+   "length_needed_mm": 8.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     248.25,
+     199.75
+    ],
+    [
+     256.75,
+     199.75
+    ]
+   ],
+   "nearest_slot": "P-K-P-L01.02.01",
+   "web_mm": 12.1875,
+   "edge_mm": 45.5333,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-4",
+   "hole_web_mm": 66.3177,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L01.02.01",
+    "mm": 19.3375
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 1.06,
+   "placer_keepout_courtyards": [],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 12.5353,
+   "board_area_lost_mm2": 12.5353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": []
+  },
+  {
+   "link": "P-K-P-L06.01.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "kind": "slot",
+   "rect": [
+    28.45,
+    239.05,
+    36.95,
+    240.55
+   ],
+   "axis": "x",
+   "cable_width_mm": 7.5,
+   "length_mm": 8.5,
+   "length_needed_mm": 8.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     28.45,
+     239.8
+    ],
+    [
+     36.95,
+     239.8
+    ]
+   ],
+   "nearest_slot": "P-K-P-L06.02",
+   "web_mm": 13.0065,
+   "edge_mm": 24.45,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-5",
+   "hole_web_mm": 21.043,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L06.02",
+    "mm": 3.6503
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 1.81,
+   "placer_keepout_courtyards": [],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 12.5353,
+   "board_area_lost_mm2": 12.5353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": []
+  },
+  {
+   "link": "P-K-P-L06.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    37.25,
+    274.75,
+    42.75,
+    276.25
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     37.25,
+     275.5
+    ],
+    [
+     42.75,
+     275.5
+    ]
+   ],
+   "nearest_slot": "JL-P-K-P-L01.01.01.01",
+   "web_mm": 12.8654,
+   "edge_mm": 15.75,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-7",
+   "hole_web_mm": 32.5413,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "JL-P-K-P-L01.01.01.01",
+    "mm": 15.5943
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.73,
+   "placer_keepout_courtyards": [
+    "C1520 (F)",
+    "RB1518 (F)",
+    "RB1521 (F)",
+    "U1511 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "C1520",
+    "RB1518",
+    "RB1521",
+    "U1511"
+   ]
+  },
+  {
+   "link": "P-K-P-L06.02",
+   "joint": "P-K",
+   "size": "FH12-N26",
+   "kind": "slot",
+   "rect": [
+    8.25,
+    226.25,
+    22.75,
+    227.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 13.5,
+   "length_mm": 14.5,
+   "length_needed_mm": 14.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     8.25,
+     227.0
+    ],
+    [
+     22.75,
+     227.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L06.01.01",
+   "web_mm": 13.0065,
+   "edge_mm": 4.25,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-5",
+   "hole_web_mm": 14.3099,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L07",
+    "mm": 11.829
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.81,
+   "placer_keepout_courtyards": [
+    "R1448 (F)",
+    "U1409 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 21.5353,
+   "board_area_lost_mm2": 21.5353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "R1448",
+    "U1409"
+   ]
+  },
+  {
+   "link": "P-K-P-L06.03.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "kind": "slot",
+   "rect": [
+    61.25,
+    241.25,
+    69.75,
+    242.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 7.5,
+   "length_mm": 8.5,
+   "length_needed_mm": 8.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     61.25,
+     242.0
+    ],
+    [
+     69.75,
+     242.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L10.02",
+   "web_mm": 4.5227,
+   "edge_mm": 49.25,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-5",
+   "hole_web_mm": 53.6552,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L10.02",
+    "mm": 5.4351
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.83,
+   "placer_keepout_courtyards": [
+    "R2353 (F)",
+    "U2301 (F)",
+    "U2309 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 12.5353,
+   "board_area_lost_mm2": 12.5353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "R2353",
+    "U2301",
+    "U2309"
+   ]
+  },
+  {
+   "link": "P-K-P-L07",
+   "joint": "P-K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    36.625,
+    213.1875,
+    58.125,
+    214.6875
+   ],
+   "axis": "x",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     36.625,
+     213.9375
+    ],
+    [
+     58.125,
+     213.9375
+    ]
+   ],
+   "nearest_slot": "P-K-P-L08",
+   "web_mm": 4.5139,
+   "edge_mm": 32.625,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-5",
+   "hole_web_mm": 40.4482,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L08",
+    "mm": 6.0296
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.9475,
+   "placer_keepout_courtyards": [
+    "R1195 (F)",
+    "R1196 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "R1195",
+    "R1196"
+   ]
+  },
+  {
+   "link": "P-K-P-L08",
+   "joint": "P-K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    62.6389,
+    212.8556,
+    84.1389,
+    214.3556
+   ],
+   "axis": "x",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     62.6389,
+     213.6056
+    ],
+    [
+     84.1389,
+     213.6056
+    ]
+   ],
+   "nearest_slot": "P-K-P-L07",
+   "web_mm": 4.5139,
+   "edge_mm": 58.6389,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-5",
+   "hole_web_mm": 62.0975,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L07",
+    "mm": 6.6274
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 1.1606,
+   "placer_keepout_courtyards": [],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": []
+  },
+  {
+   "link": "P-K-P-L10.01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    97.0833,
+    284.0833,
+    98.5833,
+    289.5833
+   ],
+   "axis": "y",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     97.8333,
+     284.0833
+    ],
+    [
+     97.8333,
+     289.5833
+    ]
+   ],
+   "nearest_slot": "JL-P-K-P-L01.01.01.02",
+   "web_mm": 22.0898,
+   "edge_mm": 2.4167,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-7",
+   "hole_web_mm": 89.4843,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "JL-P-K-P-L01.01.01.02",
+    "mm": 18.2833
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.7267,
+   "placer_keepout_courtyards": [
+    "C8401 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "C8401"
+   ]
+  },
+  {
+   "link": "P-K-P-L10.01.02",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "kind": "slot",
+   "rect": [
+    103.5,
+    255.75,
+    112.0,
+    257.25
+   ],
+   "axis": "x",
+   "cable_width_mm": 7.5,
+   "length_mm": 8.5,
+   "length_needed_mm": 8.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     103.5,
+     256.5
+    ],
+    [
+     112.0,
+     256.5
+    ]
+   ],
+   "nearest_slot": "P-K-P-L12.01.02.02",
+   "web_mm": 9.0125,
+   "edge_mm": 34.75,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-5",
+   "hole_web_mm": 96.7963,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L12.01.02.02",
+    "mm": 9.8259
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 1.095,
+   "placer_keepout_courtyards": [
+    "U8401 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 12.5353,
+   "board_area_lost_mm2": 12.5353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "U8401"
+   ]
+  },
+  {
+   "link": "P-K-P-L10.02",
+   "joint": "P-K",
+   "size": "FH12-N26",
+   "kind": "slot",
+   "rect": [
+    74.25,
+    240.25,
+    88.75,
+    241.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 13.5,
+   "length_mm": 14.5,
+   "length_needed_mm": 14.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     74.25,
+     241.0
+    ],
+    [
+     88.75,
+     241.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L06.03.01",
+   "web_mm": 4.5227,
+   "edge_mm": 50.25,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-5",
+   "hole_web_mm": 66.6724,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L06.03.01",
+    "mm": 7.2347
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.745,
+   "placer_keepout_courtyards": [
+    "C5201 (F)",
+    "C5213 (F)",
+    "C5214 (F)",
+    "C5215 (F)",
+    "C5216 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 21.5353,
+   "board_area_lost_mm2": 21.5353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "C5201",
+    "C5213",
+    "C5214",
+    "C5215",
+    "C5216"
+   ]
+  },
+  {
+   "link": "P-K-P-L11.01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    88.25,
+    197.75,
+    93.75,
+    199.25
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     88.25,
+     198.5
+    ],
+    [
+     93.75,
+     198.5
+    ]
+   ],
+   "nearest_slot": "O-K-O5",
+   "web_mm": 7.0623,
+   "edge_mm": 79.25,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-3",
+   "hole_web_mm": 89.109,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "O-K-O5",
+    "mm": 0.95
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.73,
+   "placer_keepout_courtyards": [
+    "R1255 (F)",
+    "R1263 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "R1255",
+    "R1263"
+   ]
+  },
+  {
+   "link": "P-K-P-L11.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    129.25,
+    188.25,
+    134.75,
+    189.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     129.25,
+     189.0
+    ],
+    [
+     134.75,
+     189.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L11.01.02.01",
+   "web_mm": 13.0,
+   "edge_mm": 76.5917,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-3",
+   "hole_web_mm": 124.9588,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L11.01.02.01",
+    "mm": 12.4971
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.89,
+   "placer_keepout_courtyards": [
+    "R4538 (F)",
+    "U4543 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "R4538",
+    "U4543"
+   ]
+  },
+  {
+   "link": "P-K-P-L11.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    147.75,
+    188.25,
+    153.25,
+    189.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     147.75,
+     189.0
+    ],
+    [
+     153.25,
+     189.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L13.01.02.01",
+   "web_mm": 4.3151,
+   "edge_mm": 85.872,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 141.9537,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L13.01.02.01",
+    "mm": 2.0933
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.5,
+   "placer_keepout_courtyards": [
+    "Q4503 (F)",
+    "R4565 (F)",
+    "U4507 (F)",
+    "U4523 (F)"
+   ],
+   "placer_keepout_pads": [
+    "U4523.6"
+   ],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "Q4503",
+    "R4565",
+    "U4507",
+    "U4523"
+   ]
+  },
+  {
+   "link": "P-K-P-L12.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    122.4167,
+    220.25,
+    127.9167,
+    221.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     122.4167,
+     221.0
+    ],
+    [
+     127.9167,
+     221.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L12.02.01.01",
+   "web_mm": 18.2269,
+   "edge_mm": 70.25,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-5",
+   "hole_web_mm": 116.8311,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L12.02.01.01",
+    "mm": 9.5977
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 3.9179,
+   "placer_keepout_courtyards": [],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": []
+  },
+  {
+   "link": "P-K-P-L12.01.02.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    121.0,
+    254.75,
+    126.5,
+    256.25
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     121.0,
+     255.5
+    ],
+    [
+     126.5,
+     255.5
+    ]
+   ],
+   "nearest_slot": "P-K-P-L10.01.02",
+   "web_mm": 9.0125,
+   "edge_mm": 35.75,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-5",
+   "hole_web_mm": 114.0507,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L10.01.02",
+    "mm": 8.5568
+   },
+   "courtyards": [],
+   "pads_within_0p5": [
+    "Q8401.2 (F.Cu) 0.495"
+   ],
+   "nearest_pad_mm": 0.495,
+   "placer_keepout_courtyards": [
+    "D8414 (F)",
+    "Q8401 (F)"
+   ],
+   "placer_keepout_pads": [
+    "Q8401.2"
+   ],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [
+    "pads within 0.5 mm: Q8401.2 (F.Cu) 0.495"
+   ],
+   "for_placer_g3": [
+    "D8414",
+    "Q8401"
+   ]
+  },
+  {
+   "link": "P-K-P-L12.02.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    139.25,
+    235.5,
+    144.75,
+    237.0
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     139.25,
+     236.25
+    ],
+    [
+     144.75,
+     236.25
+    ]
+   ],
+   "nearest_slot": "P-K-P-L12.02.01.02",
+   "web_mm": 11.5025,
+   "edge_mm": 55.0,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 121.6297,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L12.01.01.02",
+    "mm": 9.5977
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.805,
+   "placer_keepout_courtyards": [
+    "R4276 (F)",
+    "R4299 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "R4276",
+    "R4299"
+   ]
+  },
+  {
+   "link": "P-K-P-L12.02.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    156.25,
+    236.25,
+    161.75,
+    237.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     156.25,
+     237.0
+    ],
+    [
+     161.75,
+     237.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L12.02.01.01",
+   "web_mm": 11.5025,
+   "edge_mm": 54.25,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 106.1643,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L15.01.02.02",
+    "mm": 9.4712
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.755,
+   "placer_keepout_courtyards": [
+    "R4295 (F)",
+    "R4297 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "R4295",
+    "R4297"
+   ]
+  },
+  {
+   "link": "P-K-P-L13.01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    198.4167,
+    196.6667,
+    203.9167,
+    198.1667
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     198.4167,
+     197.4167
+    ],
+    [
+     203.9167,
+     197.4167
+    ]
+   ],
+   "nearest_slot": "P-K-P-L03.01",
+   "web_mm": 5.4233,
+   "edge_mm": 72.4071,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 103.9747,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L03.01",
+    "mm": 10.9014
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 2.8683,
+   "placer_keepout_courtyards": [],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": []
+  },
+  {
+   "link": "P-K-P-L13.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    173.25,
+    195.5,
+    178.75,
+    197.0
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     173.25,
+     196.25
+    ],
+    [
+     178.75,
+     196.25
+    ]
+   ],
+   "nearest_slot": "P-K-P-L13.01.02.01",
+   "web_mm": 11.7989,
+   "edge_mm": 93.3633,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 119.299,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L13.01.02.01",
+    "mm": 13.188
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.805,
+   "placer_keepout_courtyards": [
+    "C4557 (F)",
+    "R4587 (F)",
+    "R4598 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "C4557",
+    "R4587",
+    "R4598"
+   ]
+  },
+  {
+   "link": "P-K-P-L13.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    156.25,
+    192.25,
+    161.75,
+    193.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     156.25,
+     193.0
+    ],
+    [
+     161.75,
+     193.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L11.01.02.01",
+   "web_mm": 4.3151,
+   "edge_mm": 94.1817,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 133.1114,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L11.01.02.01",
+    "mm": 2.0933
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.83,
+   "placer_keepout_courtyards": [
+    "R4574 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "R4574"
+   ]
+  },
+  {
+   "link": "P-K-P-L14.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    139.25,
+    276.25,
+    144.75,
+    277.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     139.25,
+     277.0
+    ],
+    [
+     144.75,
+     277.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L14.01.02.01",
+   "web_mm": 11.5897,
+   "edge_mm": 14.25,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 110.3225,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L14.01.02.01",
+    "mm": 12.3618
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.82,
+   "placer_keepout_courtyards": [
+    "U4217 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "U4217"
+   ]
+  },
+  {
+   "link": "P-K-P-L14.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    156.25,
+    278.25,
+    161.75,
+    279.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     156.25,
+     279.0
+    ],
+    [
+     161.75,
+     279.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L14.01.01.02",
+   "web_mm": 11.5897,
+   "edge_mm": 12.25,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 93.2058,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L14.01.02.02",
+    "mm": 9.45
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 2.11,
+   "placer_keepout_courtyards": [],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": []
+  },
+  {
+   "link": "P-K-P-L14.01.02.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    173.25,
+    270.25,
+    178.75,
+    271.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     173.25,
+     271.0
+    ],
+    [
+     178.75,
+     271.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L14.02.01.02",
+   "web_mm": 11.5,
+   "edge_mm": 20.25,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 77.7766,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L14.02.01.02",
+    "mm": 11.4677
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.84,
+   "placer_keepout_courtyards": [
+    "C4230 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "C4230"
+   ]
+  },
+  {
+   "link": "P-K-P-L14.02.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    190.25,
+    270.75,
+    195.75,
+    272.25
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     190.25,
+     271.5
+    ],
+    [
+     195.75,
+     271.5
+    ]
+   ],
+   "nearest_slot": "P-K-P-L14.01.02.02",
+   "web_mm": 11.5,
+   "edge_mm": 19.75,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 61.2103,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L14.01.02.02",
+    "mm": 10.9422
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.505,
+   "placer_keepout_courtyards": [
+    "D4234 (F)",
+    "U4208 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [
+    {
+     "id": "future-rail-and-octave-protection",
+     "area_mm2": 8.0353
+    }
+   ],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "D4234",
+    "U4208"
+   ]
+  },
+  {
+   "link": "P-K-P-L15.01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    207.25,
+    267.5833,
+    212.75,
+    269.0833
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     207.25,
+     268.3333
+    ],
+    [
+     212.75,
+     268.3333
+    ]
+   ],
+   "nearest_slot": "P-K-P-L04.01.01.01",
+   "web_mm": 11.4911,
+   "edge_mm": 22.9167,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 46.4424,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L04.01.01.01",
+    "mm": 0.95
+   },
+   "courtyards": [],
+   "pads_within_0p5": [
+    "D4236.1 (F.Cu) 0.4726"
+   ],
+   "nearest_pad_mm": 0.4726,
+   "placer_keepout_courtyards": [
+    "D4236 (F)",
+    "U4225 (F)"
+   ],
+   "placer_keepout_pads": [
+    "D4236.1"
+   ],
+   "keepouts": [
+    {
+     "id": "future-rail-and-octave-protection",
+     "area_mm2": 8.0353
+    }
+   ],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [
+    "pads within 0.5 mm: D4236.1 (F.Cu) 0.4726"
+   ],
+   "for_placer_g3": [
+    "D4236",
+    "U4225"
+   ]
+  },
+  {
+   "link": "P-K-P-L15.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    190.25,
+    240.25,
+    195.75,
+    241.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     190.25,
+     241.0
+    ],
+    [
+     195.75,
+     241.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L04.01.02.01",
+   "web_mm": 12.3344,
+   "edge_mm": 50.25,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 75.589,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L15.01.02.01",
+    "mm": 0.75
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.81,
+   "placer_keepout_courtyards": [
+    "D4233 (F)",
+    "R4293 (F)",
+    "RB4234 (F)",
+    "U4201 (F)",
+    "U4206 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [
+    {
+     "id": "future-rail-and-octave-protection",
+     "area_mm2": 8.0353
+    }
+   ],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "D4233",
+    "R4293",
+    "RB4234",
+    "U4201",
+    "U4206"
+   ]
+  },
+  {
+   "link": "P-K-P-L15.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    190.25,
+    226.25,
+    195.75,
+    227.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     190.25,
+     227.0
+    ],
+    [
+     195.75,
+     227.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L15.01.02.02",
+   "web_mm": 12.1245,
+   "edge_mm": 64.25,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 85.0322,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L15.02.01.01",
+    "mm": 0.75
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.5218,
+   "placer_keepout_courtyards": [
+    "U4235 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [
+    {
+     "id": "future-rail-and-octave-protection",
+     "area_mm2": 8.0353
+    }
+   ],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "U4235"
+   ]
+  },
+  {
+   "link": "P-K-P-L15.01.02.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    173.25,
+    230.75,
+    178.75,
+    232.25
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     173.25,
+     231.5
+    ],
+    [
+     178.75,
+     231.5
+    ]
+   ],
+   "nearest_slot": "P-K-P-L15.01.02.01",
+   "web_mm": 12.1245,
+   "edge_mm": 59.75,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 94.8501,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L15.01.02.01",
+    "mm": 9.5859
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 1.3216,
+   "placer_keepout_courtyards": [],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": []
+  },
+  {
+   "link": "P-K-P-L15.02.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    190.25,
+    212.25,
+    195.75,
+    213.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     190.25,
+     213.0
+    ],
+    [
+     195.75,
+     213.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L15.01.02.01",
+   "web_mm": 12.5,
+   "edge_mm": 70.2823,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-8",
+   "hole_web_mm": 95.5809,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L13.01.01.01",
+    "mm": 2.5454
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.89,
+   "placer_keepout_courtyards": [
+    "U4531 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "U4531"
+   ]
+  },
+  {
+   "link": "JL-P-K-JL-L01",
+   "joint": "JL-P via K",
+   "size": "FH12-N40",
+   "kind": "slot",
+   "rect": [
+    46.75,
+    127.25,
+    48.25,
+    148.75
+   ],
+   "axis": "y",
+   "cable_width_mm": 20.5,
+   "length_mm": 21.5,
+   "length_needed_mm": 21.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     47.5,
+     127.25
+    ],
+    [
+     47.5,
+     148.75
+    ]
+   ],
+   "nearest_slot": "JL-K-JL-L07",
+   "web_mm": 6.2303,
+   "edge_mm": 8.75,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-1",
+   "hole_web_mm": 30.8597,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "JL-K-JL-L07",
+    "mm": 2.77
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.5,
+   "placer_keepout_courtyards": [
+    "D2136 (F)",
+    "D2138 (F)",
+    "D2141 (F)",
+    "D2143 (F)",
+    "R2193 (F)",
+    "RB2115 (F)",
+    "RB2116 (F)",
+    "RB2117 (F)",
+    "U2101 (F)"
+   ],
+   "placer_keepout_pads": [
+    "D2136.2",
+    "D2141.2",
+    "U2101.5"
+   ],
+   "keepouts": [],
+   "area_mm2": 32.0353,
+   "board_area_lost_mm2": 32.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "D2136",
+    "D2138",
+    "D2141",
+    "D2143",
+    "R2193",
+    "RB2115",
+    "RB2116",
+    "RB2117",
+    "U2101"
+   ]
+  },
+  {
+   "link": "JL-P-K-P-L01.01.01.01",
+   "joint": "JL-P via K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    54.25,
+    268.25,
+    59.75,
+    269.75
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     54.25,
+     269.0
+    ],
+    [
+     59.75,
+     269.0
+    ]
+   ],
+   "nearest_slot": "P-K-P-L06.01.02.01",
+   "web_mm": 12.8654,
+   "edge_mm": 22.25,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-7",
+   "hole_web_mm": 50.7271,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L06.03.01",
+    "mm": 13.75
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.935,
+   "placer_keepout_courtyards": [
+    "R8229 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "R8229"
+   ]
+  },
+  {
+   "link": "JL-P-K-P-L01.01.01.02",
+   "joint": "JL-P via K",
+   "size": "FH12-N8",
+   "kind": "slot",
+   "rect": [
+    71.25,
+    274.75,
+    76.75,
+    276.25
+   ],
+   "axis": "x",
+   "cable_width_mm": 4.5,
+   "length_mm": 5.5,
+   "length_needed_mm": 5.5,
+   "width_mm": 1.5,
+   "end_flat_mm": 0.5,
+   "centre_line": [
+    [
+     71.25,
+     275.5
+    ],
+    [
+     76.75,
+     275.5
+    ]
+   ],
+   "nearest_slot": "JL-P-K-P-L01.01.01.01",
+   "web_mm": 12.8654,
+   "edge_mm": 15.75,
+   "inside_board": true,
+   "nearest_hole": "K-SUP-7",
+   "hole_web_mm": 65.0831,
+   "own_connector_mm": 5.65,
+   "connectors_met": [],
+   "nearest_other_connector": {
+    "link": "P-K-P-L10.01.01.01",
+    "mm": 10.5448
+   },
+   "courtyards": [],
+   "pads_within_0p5": [],
+   "nearest_pad_mm": 0.6,
+   "placer_keepout_courtyards": [
+    "RV5105 (F)"
+   ],
+   "placer_keepout_pads": [],
+   "keepouts": [],
+   "area_mm2": 8.0353,
+   "board_area_lost_mm2": 8.0353,
+   "returns_for_ruling": [],
+   "for_placer": [],
+   "for_placer_g3": [
+    "RV5105"
+   ]
+  }
+ ]
+}
