@@ -1,0 +1,20 @@
+{
+ "status": "SCRATCH OVERRIDE for the gate-check-4 study (DS-351, brief Addendum 8 items 1 to 4); merged into a copy of design/stack/link-electrical/inputs.json; the tracked inputs.json is not changed on this branch (5c applies these after FA)",
+ "aggressors": {
+  "TIE_INPUT": {"swing_V": 24.0, "slew_V_per_s": [10000000.0, 20000000.0, 40000000.0], "nominal_index": 1, "load_ohm": 10000.0, "load_F": 1e-10, "sine_Hz": 20000.0, "sine_peak_V": 12.0,
+   "status": "ASSUMED", "reason": "DS-351: an external signal patched into the jack, read as an ANALOGUE aggressor with a 24 V swing (+/-12 V); its source slew is unknown, so the ANALOGUE sweep and nominal stay"},
+  "TIE_OUTPUT": {"swing_V": 20.0, "slew_V_per_s": [10000000.0, 20000000.0, 40000000.0], "nominal_index": 1, "load_ohm": 10000.0, "load_F": 1e-10, "sine_Hz": 20000.0, "sine_peak_V": 10.0,
+   "status": "ASSUMED", "reason": "DS-351: an ANALOGUE aggressor. The 15 outputs are driven by OPA4196IDR (13) and OPA4197IPWR (2). Nominal 20 V/us is the larger retained typical slew: OPA4197 SR 20 V/us typ (src-op-precision-datasheet sha256 27653a7d..., PDF page index 7, printed page 8, Electrical Characteristics VS = +/-4 V to +/-18 V (continued), FREQUENCY RESPONSE, SR row, VS = +/-18 V, G = 1, 10-V step); OPA4196 SR 7.5 V/us rising and 5.5 V/us falling typ (src-op-audio-datasheet sha256 d89dd600..., same page and row). Typical values, not bounds, so 40 V/us stays as the upper sweep point"},
+  "LED": {"swing_V": 20.0, "slew_V_per_s": [10000000.0, 20000000.0, 40000000.0], "nominal_index": 1, "load_ohm": 10000.0, "load_F": 1e-10, "sine_Hz": 20000.0, "sine_peak_V": 10.0,
+   "status": "ASSUMED", "reason": "DS-351: an ANALOGUE aggressor, not a victim. The 48 LED nets sit on bridges driven by OPA4196IDR (44) and OPA4197IPWR (4); nominal slew as TIE_OUTPUT from the same retained OPA4197 and OPA4196 SR rows. The LED node swing is taken as the ANALOGUE 20 V"},
+  "CLIP": {"swing_V": 24.0, "edge_s": [1e-07, 3e-07, 1e-06], "nominal_index": 1, "load_ohm": 22100.0, "load_F": 1e-10,
+   "status": "ASSUMED", "reason": "DS-351: 24 V edge, not a victim. The retained LM393B datasheet (src-comparator-datasheet sha256 f28830c2..., PDF page index 6, printed page 7, section 5.7 Switching Characteristics LM393B) gives only propagation delays (300 ns TTL input, 1000 ns 5 mV overdrive, typ, CL 15 pF, RL 5.1 kOhm), no output transition time, so the assumed 0.1 / 0.3 / 1.0 us edges stay. Load: the 22.1 kOhm anode resistor (stage 1d census) and the ANALOGUE 100 pF"}
+ },
+ "victims": {
+  "TIE_INPUT": {"source_ohm": [100000.0, 1000.0], "nominal_index": 0, "input_F": 5e-12, "limit_V": 0.01,
+   "status": "ASSUMED", "reason": "DS-351: an unpatched jack input seen through its TMUX7412 S1 and input network, 100 kOhm; 1 kOhm (patched) reported beside it; 5 pF; 10 mV as ANALOGUE"},
+  "TIE_OUTPUT": {"source_ohm": [998.0], "nominal_index": 0, "input_F": 5e-12, "limit_V": 0.01,
+   "status": "ASSUMED", "reason": "DS-351: the two 499 Ohm output isolation resistors in series, 998 Ohm; 5 pF; 10 mV as ANALOGUE"}
+ },
+ "tie_class_rules_first": [{"class": "LED", "kind": "indicator_led_bridge_one_span"}]
+}

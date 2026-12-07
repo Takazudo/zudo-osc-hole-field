@@ -18,6 +18,14 @@ import harness_baseline as hb
 import link_electrical as le
 
 RECORD = 'design/stack/geometry/links/link-gate.json'
+CLASSES = ('LOGIC', 'ANALOGUE', 'PRECISION', 'WIPER', 'STATIC')
+# DS-351: the panel-tie classes have their own aggressor and victim entries in inputs.json (all ASSUMED); LED and CLIP
+# are aggressors only, the two nets of one LED are not a pair, and a tie pair is measured against the victim's limit,
+# because the harness carried no tie line and so gives no reference.
+TIE_CLASSES = ('TIE_INPUT', 'TIE_OUTPUT', 'LED', 'CLIP')
+TIE_VICTIMS = ('TIE_INPUT', 'TIE_OUTPUT')
+# a tie aggressor driven like an ANALOGUE line, for the information column against the harness ANALOGUE reference
+TIE_LIKE_ANALOGUE = ('TIE_INPUT', 'TIE_OUTPUT', 'LED')
 SIDE_BY_SIDE_OK = ('LOGIC', 'WIPER', 'STATIC')
 ADAPTER_ORDER = d62.ADAPTER_ORDERS['ds79']['order']
 
@@ -94,6 +102,31 @@ def lies(window, a, v):
     return 'farther, with a signal between'
 
 
+def tie_terms(inp, cls, role):
+    """The inputs.json entry name of a tie class as aggressor or victim; the DS-351 terms must be present."""
+    table = inp['aggressors'] if role == 'aggressor' else inp['victims']
+    if cls not in table:
+        raise ValueError(f'no {role} terms for tie class {cls!r} in inputs.json (DS-351)')
+    return cls
+
+
+def same_led(p, q):
+    return bool(p.get('led')) and p.get('led') == q.get('led')
+
+
+def tie_pair(inp, par, ag, vic, base):
+    """Level and ratio of a directed pair with a tie class on either end (DS-351)."""
+    agg = tie_terms(inp, ag, 'aggressor') if ag in TIE_CLASSES else hb.aggressor_of(ag)
+    vterm = tie_terms(inp, vic, 'victim') if vic in TIE_CLASSES else d62.victim_terms(vic)
+    lv = hb.level(par, agg, vterm, inp)[0]
+    limit = inp['victims'][vterm]['limit_V']
+    out = {'bound_V': lv, 'limit_V': limit, 'ratio': lv / limit, 'reference': 'victim limit (DS-351)'}
+    ref = base.get('ANALOGUE>' + vic) if ag in TIE_LIKE_ANALOGUE and vic not in TIE_CLASSES else None
+    if ref is not None:
+        out['ratio_vs_harness_analogue'] = lv / ref['min_V']
+    return out
+
+
 def link_pairs(inp, link, base, without=()):
     """Every directed pair of signals of the link whose aggressor class has an aggressor term."""
     pos = ordered(link)
@@ -103,29 +136,36 @@ def link_pairs(inp, link, base, without=()):
     rows, missing = [], set()
     for a in sig:
         ag = pos[a]['class']
-        if ag not in ('LOGIC', 'ANALOGUE', 'PRECISION', 'WIPER', 'STATIC'):
+        if ag not in CLASSES + TIE_CLASSES:
             raise ValueError(f"{link['id']}: unknown signal class {ag!r}")
-        if hb.aggressor_of(ag) is None:
+        if ag not in TIE_CLASSES and hb.aggressor_of(ag) is None:
             continue
         for v in sig:
             if v == a:
                 continue
             vic = pos[v]['class']
-            if vic not in ('LOGIC', 'ANALOGUE', 'PRECISION', 'WIPER', 'STATIC'):
+            if vic not in CLASSES + TIE_CLASSES:
                 raise ValueError(f"{link['id']}: unknown signal class {vic!r}")
             key = f'{ag}>{vic}'
-            if key not in base:
+            tie = ag in TIE_CLASSES or vic in TIE_CLASSES
+            if tie and (vic not in TIE_VICTIMS + CLASSES or same_led(pos[a], pos[v])):
+                continue
+            if not tie and key not in base:
                 missing.add(key)
                 continue
             m, _ = le.effective_mutual(L, window, a, v)
             par = {'Cm_F': float(-C[a, v]), 'Cv_total_F': float(C[v, v]), 'M_eff_H': m}
-            lv = d62.pair_level(par, ag, vic, inp)
-            ref = base[key]['min_V']
+            if tie:
+                t = tie_pair(inp, par, ag, vic, base)
+                lv, ref, extra = t['bound_V'], t['limit_V'], {k: t[k] for k in t if k.startswith('ratio_vs')}
+            else:
+                lv = d62.pair_level(par, ag, vic, inp)
+                ref, extra = base[key]['min_V'], {}
             if not math.isfinite(lv) or not math.isfinite(ref) or ref <= 0:
                 raise ValueError(f"{link['id']}: invalid pair evidence for {key}")
             rows.append({'pair': key, 'aggressor': pos[a]['net'], 'aggressor_pos': a + 1, 'victim': pos[v]['net'],
                          'victim_pos': v + 1, 'lies': lies(window, a, v), 'bound_V': lv,
-                         'harness_min_V': ref, 'ratio': lv / ref,
+                         **({'limit_V': ref} if tie else {'harness_min_V': ref}), 'ratio': lv / ref, **extra,
                          'riders': {pos[i]['net']: pos[i]['rider_from'] for i in (a, v) if pos[i].get('rider_from')}})
     return rows, sorted(missing)
 
