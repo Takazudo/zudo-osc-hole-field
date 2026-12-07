@@ -8,7 +8,51 @@ This is an unvalidated draft study. Scratch boards are not candidates, and nothi
 - **Scratch folder:** `.circuit-cache/jr-ways-out/`.
 - **Durable copies:** `/mnt/project-files/osc-fh12-variant/jr-ways-out/`.
 
-## Stage 1 stopped for a ruling: every candidate instance holds locked panel hardware
+## Stage 1d passed: S3's 75 ties need one added 40-way link; no tie is the node side of an input
+
+DS-343 confirmed that locked hardware stays on JR and that its nets cross JR-K. The locked-part stop is withdrawn.
+
+`s1d_ties.py` writes `s1d-ties.json`, which has one row per tie: net, hardware pin, kind, what drives it, and the parts that stay on JR or move to K.
+
+| Instance | Jack inputs | Jack outputs | LED nets |
+| --- | --- | --- | --- |
+| M4A | 5 | 1 | 6 |
+| M4B | 5 | 1 | 14 |
+| E5 | 3 | 4 | 6 |
+| E6 | 3 | 4 | 6 |
+| E3 | 3 | 4 | 0 |
+| W1 | 3 | 1 | 6 |
+| Total (75) | 22 | 15 | 38 (19 LEDs) |
+
+- **Jack inputs (22):** each tip goes only to a TMUX7412FRRPR S1 pin, the jack-input fault isolation switch. Its D1 leads to the input resistors, and the switch and resistors all move to K. None of the 22 is the node side of an input.
+- **Jack outputs (15):** each tip goes to a 499 Ω series resistor, which moves. For 12 of them the driving amplifier pin is reached within three parts.
+- **LEDs (19):**
+  - 17 magnitude LEDs, white and diode-steered by BAS16 to an amplifier pin;
+  - 2 red pre-level clip LEDs: a 22.1 kΩ anode resistor, and an LM393 open-collector cathode.
+- **No switch contacts or pots:** JR has none.
+- **Not traced:** five drivers were not reached within three parts: the two clip LED anodes (22.1 kΩ from a rail) and three E3 outputs. They are named in the JSON.
+
+### Positions: 75 ties placed; 136 signals on the present 7 links and 8 on one added link
+
+The placement follows these terms:
+
+- the 49 freed link nets leave their positions unused;
+- existing signals and classes stay;
+- unused positions count as AGND (DS-77);
+- a jack input (high impedance) has a ground on both sides and is never at position 1 or 40;
+- each LED's two nets sit together, with a ground on each outer side and no audio or CV tie beside them, never at position 1 or 40;
+- a jack output follows the present pattern: no signal beside it.
+
+The neighbour audit finds no breach. The added link `JR-K-JR-L08` holds 8 LED nets; its K side and slot are not placed. One added link does not trigger the "more than one" stop.
+
+### LED currents come from the current reports; no LED's measured current is known
+
+| LED | Typical (mA) | Planning (mA) | Worst (mA) | Source |
+| --- | --- | --- | --- | --- |
+| Magnitude, white | 0.25 | 1.25 | 4.762 | `envelope.json`, `mix4_vca.json` and `wavefolder.json`; `compact-led-61.json` (worst) |
+| Clip, red | 0.25 | 1.1 | — | `mix4_vca.json`: 24 V across 22.1 kΩ plus the LED |
+
+## Stage 1 stopped for a ruling (withdrawn by DS-343): every candidate instance holds locked panel hardware
 
 The brief's stop rule applies: "a candidate instance holds locked parts". Every JR instance, and so every candidate, holds jacks and LEDs that are in the placement lock: M4B 13, M4A 13, E5 10, E6 10, E3 10 and W1 7.
 
