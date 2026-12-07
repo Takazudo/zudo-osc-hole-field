@@ -37,3 +37,20 @@ This is DS-350, Addendum 7, stage 1b, with DS-353 (FA approved), DS-354 (SUB in 
 6. K service apertures, the cut-out and the hole set, through `partition-input.json` `boards.K`, with `COLLAR-K-SUP-1` removed.
 
 Between steps, `regen-all.sh` regenerates and the variant chain trees in `.circuit-cache` (`fh12v-`, `eljv-`, `subv-`) are the reference for each step.
+
+## Step 1 is done (5afc4369); step 2 needs the FH12 link family (step 4) first
+
+**Step 1 (5afc4369).** The worksheet rows for the SUB packages are in, with `regen-all --check` green.
+- SN74HC74DR uses `fact-flipflop-quiescent-table-max` and SN74HC14DR uses `fact-schmitt-quiescent-table-max`: quiescent ICC maxima from the owner bundles.
+- SN74HC00DR, the switching currents and the SUB pull-up currents stay in `unquantified` as UNRESOLVED. The SN74HC00DR bundle holds no ICC figure.
+
+**Step 2 work so far.** It is kept as `records/step2-sub-spec-wip.patch` against 5afc4369 and is not applied. The probe ran in a scratch worktree, since removed. It does five things:
+- adds `design/spec/modules/sub_toggle.py`, the tracked port of `sub_core.py`, which `io_partition.split_tssop_instances()` applies;
+- drops the global nets that the transformed family no longer uses, so O2 and O4 stop declaring OSC_OCT0..5 (`spec.json` `octave_input.reference_effect`);
+- moves the SUB worksheet rows after the existing ones, so the existing load ids (instance:index) keep their meaning, and allocates O2:9, O2:10, O4:9 and O4:10 to feed A / EXT on +5 V;
+- updates two hand-kept checks:
+  - `protection58`: 0 OSC_OCT references for a SUB oscillator, 6 for the others;
+  - `build_supply_architecture`: 18 reference receivers instead of 30, because 12 O2/O4 selector receivers are removed by DS-354;
+- adds an io_partition60 crossing kind, `SUB toggle contact to pull-up`. It is traced like `SYNC_SELECT`: the throw (pin 1 or 3) with its common on AGND, plus exactly the K `R_SUB_*_PULL` (to +5 V) and `R_SUB_*_SER`. The pull-up is the source node.
+
+**Where regeneration stops** (`records/step2-probe-regen.txt`): `connector_packing35.py` reports `GH header slots run short for /O2/SUB_SEL_A`. The four SUB contact nets cross P to K. In the FH12 design they ride L08 positions 26, 27, 29 and 30 (`fh12-allocation-candidate-sub.json`), but the GH packing has no slot for them. So step 2 cannot be green before step 4. The order should be: step 4 with the non-SUB allocation, then steps 2 and 3 with the `-sub` allocation, or steps 2 to 4 in one commit.
