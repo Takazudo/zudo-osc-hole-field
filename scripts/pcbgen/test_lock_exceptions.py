@@ -66,6 +66,31 @@ class LockExceptions(unittest.TestCase):
                 else:
                     self.assertEqual(row, lock[row['uid']])
 
+    def test_board_exceptions_use_the_given_lock_and_spare_other_boards(self):
+        lock = load_lock(le.LOCK)
+        with tempfile.TemporaryDirectory() as d:
+            stale = self.write(d, lambda x: x.update(lock_sha256='0' * 64))
+            self.assertEqual(le.for_board('osc-octave-1', lock, stale), [])
+            with self.assertRaises(ValueError):
+                le.for_board('osc-control', lock, stale)
+        self.assertEqual(len(le.for_board('osc-control', lock)), 2)
+        uid = next(e['uid'] for e in le.load() if e['ref'] == 'SW201')
+        other = {**lock, uid: {**lock[uid], 'rot_deg': 90}}
+        with self.assertRaises(ValueError):
+            le.for_board('osc-control', other)
+        with tempfile.TemporaryDirectory() as d:
+            stale = self.write(d, lambda x: x.update(lock_sha256='0' * 64))
+            for path in sorted((ROOT / 'design/boards').glob('*.json')):
+                try:
+                    defin = load_definition(path)
+                except Exception:
+                    continue
+                if defin.board_id == 'osc-control':
+                    with self.assertRaises(ValueError):
+                        selected_hardware(defin, lock, stale)
+                else:
+                    self.assertEqual(selected_hardware(defin, lock, stale), selected_hardware(defin, lock))
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -264,7 +264,7 @@ def load_lock(path: Path):
     return by_uid
 
 
-def selected_hardware(definition: BoardDefinition, lock: dict):
+def selected_hardware(definition: BoardDefinition, lock: dict, exceptions_path: Path | None = None, lock_path: Path | None = None):
     selected=[]
     for uid in definition.placement_uids:
         if uid not in lock:raise ValueError(f'unknown placement UID {uid}')
@@ -273,4 +273,5 @@ def selected_hardware(definition: BoardDefinition, lock: dict):
         selected.append(p)
     # DS-355: recorded lock exceptions (design/grid/lock-exceptions.json) for this board only; the lock is not edited.
     from scripts.pcbgen import lock_exceptions
-    return lock_exceptions.apply(definition.board_id,selected,lock_exceptions.load())
+    exceptions=lock_exceptions.for_board(definition.board_id,lock,exceptions_path or lock_exceptions.PATH,lock_path or lock_exceptions.LOCK)
+    return lock_exceptions.apply(definition.board_id,selected,exceptions)

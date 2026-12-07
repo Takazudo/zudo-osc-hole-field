@@ -213,13 +213,13 @@ def build(alloc_path=ALLOC):
 
 
 def fh12_style(c):
-    if c['kind'] == 'fh12':
-        return {'symbol': c['symbol'], 'footprint': c['footprint'], 'value': c['mpn'], 'in_bom': True, 'on_board': True,
-                'attributes': {'MPN': c['mpn'], 'Manufacturer': 'Hirose', 'LCSC': c['lcsc'], 'BoardSide': c['side'],
-                               'LinkId': c['link_id'], 'LinkEnd': c['link_end'], 'CableEntry': c['cable_entry'],
-                               'Cable': c['cable'], 'PinOrder': STATUS}}
-    return {'symbol': JOINT_SYMBOL, 'footprint': '', 'value': JOINT_VALUE, 'in_bom': False, 'on_board': False,
-            'attributes': {'JointSite': c['site'], 'BoardSide': c['side'], 'Role': JOINT_VALUE}}
+    """Symbol, footprint and fields of one FH12 end. The tracked projection draws no joint placeholder (DS-297)."""
+    if c['kind'] != 'fh12':
+        raise Stop(f'{c["id"]}: fh12_style takes an FH12 end, not a {c["kind"]} connector')
+    return {'symbol': c['symbol'], 'footprint': c['footprint'], 'value': c['mpn'], 'in_bom': True, 'on_board': True,
+            'attributes': {'MPN': c['mpn'], 'Manufacturer': 'Hirose', 'LCSC': c['lcsc'], 'BoardSide': c['side'],
+                           'LinkId': c['link_id'], 'LinkEnd': c['link_end'], 'CableEntry': c['cable_entry'],
+                           'Cable': c['cable'], 'PinOrder': STATUS}}
 
 
 def parts():
@@ -299,8 +299,12 @@ def build_with_joint(alloc_path=ALLOC):
 
 
 def style(c):
+    """Style of a build_with_joint() connector. A joint without its Samtec identity is a build() placeholder, which the
+    tracked projection does not draw."""
     if c['kind'] == 'fh12':
         return fh12_style(c)
+    if c['kind'] != 'joint' or 'mpn' not in c:
+        raise Stop(f'{c["id"]}: style takes build_with_joint() output only; this connector has no joint part identity')
     return {'symbol': c['symbol'], 'footprint': c['footprint'], 'value': c['mpn'], 'in_bom': True, 'on_board': True,
             'attributes': {'MPN': c['mpn'], 'Manufacturer': 'Samtec', 'LCSC': '', 'BoardSide': c['side'],
                            'JointSite': c['site'], 'PinTable': TABLE_STATUS}}

@@ -15,7 +15,9 @@ SUB_UNRESOLVED={'SN74HC00DR':('ti-sn74hc00dr','fact-nand-electrical-limits')}
 
 def bundle_fact(component,fact_id):
     facts=json.loads((ROOT/'.claude/skills'/f'component-{component}'/'facts.json').read_text())['facts']
-    return next(x for x in facts if x['fact_id']==fact_id)
+    fact=next((x for x in facts if x['fact_id']==fact_id),None)
+    if fact is None:raise ValueError(f'{component}: {fact_id} not retained')
+    return fact
 
 
 def sub_rows(f,typ,upper,rows):

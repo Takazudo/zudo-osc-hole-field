@@ -74,6 +74,19 @@ class FlatLinks(unittest.TestCase):
         self.assertEqual((sub['P-K-P-L08']['front_board'], sub['P-K-P-L08']['joint']), ('P', 'P-K'))
         self.assertFalse(any(l['id'].startswith('JR-K') and l['id'].endswith('L08') for l in sub.values()))
 
+    def test_style_takes_joint_build_output_only(self):
+        variant = fl.build()[0]
+        joint = next(c for c in variant['connectors'] if c['kind'] == 'joint')
+        with self.assertRaises(fl.Stop):
+            fl.style(joint)
+        with self.assertRaises(fl.Stop):
+            fl.fh12_style(joint)
+        full = fl.build_with_joint()[0]
+        styles = [fl.style(c) for c in full['connectors']]
+        self.assertEqual(sum(s['attributes']['Manufacturer'] == 'Samtec' for s in styles), 12)
+        self.assertEqual(sum(s['attributes']['Manufacturer'] == 'Hirose' for s in styles), 124)
+        self.assertTrue(all(s['footprint'] for s in styles))
+
 
 if __name__ == '__main__':
     unittest.main()

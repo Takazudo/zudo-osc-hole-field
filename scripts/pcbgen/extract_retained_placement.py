@@ -64,8 +64,9 @@ def read_poses(path: Path) -> dict:
 
 def fixed_hardware(board_id: str, root: Path = ROOT) -> dict:
     definition = load_definition(root / 'design/boards' / f'{board_id}.json')
-    lock = load_lock(root / 'design/grid/placements.lock.json')
-    return {p['ref']: p for p in selected_hardware(definition, lock)}
+    lock_path = root / 'design/grid/placements.lock.json'
+    lock = load_lock(lock_path)
+    return {p['ref']: p for p in selected_hardware(definition, lock, root / 'design/grid/lock-exceptions.json', lock_path)}
 
 
 def pose_key(p):

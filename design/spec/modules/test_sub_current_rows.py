@@ -45,6 +45,10 @@ class SubRows(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_rows([part('U_SUB_X.1', 'CD74HC221M96')])
 
+    def test_missing_fact_names_component_and_fact(self):
+        with self.assertRaisesRegex(ValueError, r'^ti-sn74hc74dr: fact-does-not-exist not retained$'):
+            boc.bundle_fact('ti-sn74hc74dr', 'fact-does-not-exist')
+
 
 if __name__ == '__main__':
     unittest.main()

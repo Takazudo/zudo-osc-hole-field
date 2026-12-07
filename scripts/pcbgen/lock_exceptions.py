@@ -35,6 +35,32 @@ def load(path: Path = PATH, lock_path: Path = LOCK) -> list[dict]:
     return data['exceptions']
 
 
+def for_board(board_id: str, lock: dict, path: Path = PATH, lock_path: Path = LOCK) -> list[dict]:
+    """The exceptions of one board, validated against the lock rows the caller passed (uid -> row). A board without
+    exceptions gets none and is not affected by a stale exception file; for a board with exceptions the file must be
+    recorded for lock_path and every exception must match its row in the passed lock."""
+    data = json.loads(path.read_text())
+    if data.get('schema_version') != 1:
+        raise ValueError('lock exceptions: unexpected schema')
+    mine = [e for e in data['exceptions'] if e['board_id'] == board_id]
+    if not mine:
+        return []
+    if data['lock_sha256'] != hashlib.sha256(lock_path.read_bytes()).hexdigest():
+        raise ValueError(f'lock exceptions for {board_id}: recorded for a different placements.lock.json')
+    seen = set()
+    for e in mine:
+        key = (e['ref'], e['field'])
+        if ALLOWED.get(key) != e['decision']:
+            raise ValueError(f"lock exceptions: {e['ref']} {e['field']} is not an allowed exception")
+        if key in seen:
+            raise ValueError(f"lock exceptions: {e['ref']} {e['field']} listed twice")
+        seen.add(key)
+        row = lock.get(e['uid'])
+        if row is None or row['ref'] != e['ref'] or row[e['field']] != e['lock_value']:
+            raise ValueError(f"lock exceptions: {e['ref']} does not match its row in the given lock")
+    return mine
+
+
 def apply(board_id: str, rows: list[dict], exceptions: list[dict]) -> list[dict]:
     """The lock rows a board uses, with that board's exceptions carried; rows of other boards are returned as they are."""
     mine = {(e['uid'], e['field']): e for e in exceptions if e['board_id'] == board_id}
