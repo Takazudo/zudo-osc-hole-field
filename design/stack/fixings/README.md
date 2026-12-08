@@ -186,7 +186,7 @@ Keys with unchanged meaning: `id`, `kind`, `xy`, `front_xy`, `front_board`, `boa
 | boards/osc-jack-right/osc-jack-right.kicad_pcb | 1dc550996816da9f03815230de811fb47dea5b1f3a615f49a75637c5ee0bb423 |
 | boards/osc-stage-optical/osc-stage-optical.kicad_pcb | 7e0d9a25c13a5108439d391815409ddd60cc837db0563d45adb5f5a137fa2d61 |
 | design/grid/placements.lock.json | 297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8 |
-| design/partition/partition.json | fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa |
+| design/partition/partition.json | df98f98f13cd6f4853e23d369c6245303d098d04b860f408dff741d37f96c92a |
 | design/stack/fixings/ruled-list.json | fb18e85e1c7a9be576a5c9d5d5efd2738999a86449afeae00e8ed84d65ce234d |
 | scripts/stack/fixings/fixings.py | d1b1dbe6eaab479aa1b890c1c7fd446d03411bab3259498b750862d41eb0f48c |
 | scripts/stack/fixings/fixings_check.py | 02d565882c7211f2eebc1d36ef33d66922a04952382e30dac91d9616e46e76e7 |

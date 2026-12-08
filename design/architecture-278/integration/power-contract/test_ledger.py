@@ -36,7 +36,9 @@ class LedgerTests(unittest.TestCase):
         self.assertFalse(cont['nominal_15V_3A']['any_architecture'])
         self.assertTrue(all(v['any_architecture'] for v in p['transient_requirement_20ms']['infeasible_at_100_percent'].values()))
         need = p['normal_planning']['positive_converter_efficiency_needed_with_pd_u4_model']
-        self.assertAlmostEqual(need['nominal_15V_3A'], 0.972531, places=6)  # after the MC04-S5 swap
+        # FA stage 1b (DS-364 (b)). Old value: 0.972531 (after the MC04-S5 swap). New value: 0.972565. Reason: the
+        # four SUB worksheet rows add 0.12 mA to +5 V normal planning (224.286445 -> 224.406445 mA).
+        self.assertAlmostEqual(need['nominal_15V_3A'], 0.972565, places=6)
         self.assertGreater(need['source_minus_5_percent'], 1)
         self.assertGreater(need['board_b_input_screen_14V_3A'], 1)
         self.assertAlmostEqual(p['continuous_requirement']['osc_inlet_W_at_source_band'][1], 41.96, places=6)

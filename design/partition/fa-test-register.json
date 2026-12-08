@@ -434,5 +434,19 @@
    "new": "AssertionError: 3765 != 3787",
    "reason": "the SUB port adds 34 K parts (17 per O2/O4 family) to osc-core.net; baseline failure, signature only"
   }
+ ],
+ "stale_study_evidence": [
+  {
+   "module": "scripts.stack.studies.mc04_s8_replacement.test_replacement",
+   "test": "test_replacement.Study.test_result_is_a_fresh_build",
+   "decision": "DS-364 (a)",
+   "outcome": "fail",
+   "signature": "AssertionError: '{\\n [55247 chars]     10.95,\\n     84.95,\\n     87.12,\\n     23[2917 chars]n}\\n' != '{\\n [55247 chars]     34.11,\\n     84.95,\\n     87.12,\\n     23[2916 chars]n}\\n'",
+   "pre_fa": {
+    "outcome": "pass"
+   },
+   "cause": "the MC04-S8 replacement study rebuilds its result from design/partition/partition.json and floorplan-candidate.json, which steps 2 and 3 change (SUB K parts); the study record is historical evidence and keeps its pin",
+   "checked_by": "the DS-362 (2) census (scripts/stack/studies/fa_stage1b/census.py); not rerun by test_fa_test_register because the module takes about 1050 s"
+  }
  ]
 }

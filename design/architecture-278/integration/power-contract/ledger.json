@@ -106,15 +106,15 @@
   "inputs_sha256": {
     "rail_budget": {
       "path": "design/power/rail-budget.json",
-      "sha256": "db25f9dd37918705032f8b5bea5e9a05325e4760ded06fdf37d2ddfe13254b63"
+      "sha256": "e045c011c14aededab3e4d91192cd17f96a8d58c1e9d2870292cf76944ec3cc7"
     },
     "supply_architecture": {
       "path": "design/power/supply-architecture.json",
-      "sha256": "db3aa8a6b91aca6eb107d42c0bc5f0fbfa83c28373c4d17488a3c6a204b8f8e9"
+      "sha256": "b6a2d0290f27193c0eeb4ed62483aaa60007938242101c55b4060e851eee2294"
     },
     "supply_architecture_input": {
       "path": "design/power/supply-architecture-input.json",
-      "sha256": "86f47662de0fe90cfa3ed8ff6ef6e9746d775afbc01c07a8ca67a72e3b00a8ed"
+      "sha256": "e5e2781e2ddcb0e0b35abe6e36a48cc162ddd263728c6ba882f62885f1c81378"
     },
     "stage54_accounting": {
       "path": "design/architecture-278/implementation/stage54/power-cleanup/accounting.json",
@@ -152,16 +152,16 @@
         "O4",
         "O5"
       ],
-      "partial": false,
+      "partial": true,
       "reported_typical_mA": {
         "+12V": 192.08,
         "-12V": 199.88,
-        "+5V": 15.0
+        "+5V": 15.12
       },
       "planning_upper_mA": {
         "+12V": 309.5,
         "-12V": 315.0,
-        "+5V": 30.0
+        "+5V": 30.12
       }
     },
     "octave_reference": {
@@ -412,7 +412,7 @@
       "mA": {
         "+12V": 806.961813,
         "-12V": 778.473813,
-        "+5V": 80.272727
+        "+5V": 80.392727
       },
       "basis": "design/power/rail-budget.json; excludes items listed in incomplete_sources"
     },
@@ -421,7 +421,7 @@
       "mA": {
         "+12V": 1475.895166,
         "-12V": 1432.71266,
-        "+5V": 224.286445
+        "+5V": 224.406445
       },
       "basis": "supply-architecture.json selected_requirement.normal_with_allowances_mA"
     },
@@ -444,7 +444,7 @@
       "mA": {
         "+12V": 1700.535166,
         "-12V": 1655.37266,
-        "+5V": 286.686445
+        "+5V": 286.806445
       },
       "basis": "ramp increment at 10 ms soft start and capacitance ceiling +20 %; load current during the ramp is lower than at full voltage"
     },
@@ -453,7 +453,7 @@
       "mA": {
         "+12V": 1500.895166,
         "-12V": 1457.71266,
-        "+5V": 224.286445
+        "+5V": 224.406445
       },
       "basis": "One output externally forced to opposite 12 V across 998 ohm: 24.0481 mA, rounded to 25 mA per analog rail. Does not establish all-output-short or opamp rail current maxima."
     },
@@ -500,31 +500,31 @@
   "power": {
     "reported_typical_subtotal": {
       "osc_inlet_W_at_source_band": [
-        19.430605,
-        19.832402
+        19.431211,
+        19.833014
       ],
       "current_pd_chain_pre_rail_W_lower_bound": {
-        "nominal_setpoints": 22.380377,
-        "screened_minimum_setpoints": 21.65053
+        "nominal_setpoints": 22.381159,
+        "screened_minimum_setpoints": 21.651257
       },
       "efficiency_needed": {
         "nominal_15V_3A": {
-          "any_architecture_end_to_end": 0.431791,
-          "current_pd_chain_converters": 0.481123
+          "any_architecture_end_to_end": 0.431805,
+          "current_pd_chain_converters": 0.481139
         },
         "source_minus_5_percent": {
-          "any_architecture_end_to_end": 0.454517,
-          "current_pd_chain_converters": 0.506445
+          "any_architecture_end_to_end": 0.454531,
+          "current_pd_chain_converters": 0.506462
         },
         "board_b_input_screen_14V_3A": {
-          "any_architecture_end_to_end": 0.462633,
-          "current_pd_chain_converters": 0.515489
+          "any_architecture_end_to_end": 0.462648,
+          "current_pd_chain_converters": 0.515506
         }
       },
       "positive_converter_efficiency_needed_with_pd_u4_model": {
-        "nominal_15V_3A": 0.346303,
-        "source_minus_5_percent": 0.372311,
-        "board_b_input_screen_14V_3A": 0.381871
+        "nominal_15V_3A": 0.346325,
+        "source_minus_5_percent": 0.372336,
+        "board_b_input_screen_14V_3A": 0.381896
       },
       "infeasible_at_100_percent": {
         "nominal_15V_3A": {
@@ -543,31 +543,31 @@
     },
     "normal_planning": {
       "osc_inlet_W_at_source_band": [
-        36.03594,
-        36.776466
+        36.036546,
+        36.777078
       ],
       "current_pd_chain_pre_rail_W_lower_bound": {
-        "nominal_setpoints": 41.563875,
-        "screened_minimum_setpoints": 40.187174
+        "nominal_setpoints": 41.564657,
+        "screened_minimum_setpoints": 40.187901
       },
       "efficiency_needed": {
         "nominal_15V_3A": {
-          "any_architecture_end_to_end": 0.800799,
-          "current_pd_chain_converters": 0.893048
+          "any_architecture_end_to_end": 0.800812,
+          "current_pd_chain_converters": 0.893064
         },
         "source_minus_5_percent": {
-          "any_architecture_end_to_end": 0.842946,
-          "current_pd_chain_converters": 0.940051
+          "any_architecture_end_to_end": 0.84296,
+          "current_pd_chain_converters": 0.940068
         },
         "board_b_input_screen_14V_3A": {
-          "any_architecture_end_to_end": 0.857999,
-          "current_pd_chain_converters": 0.956837
+          "any_architecture_end_to_end": 0.858013,
+          "current_pd_chain_converters": 0.956855
         }
       },
       "positive_converter_efficiency_needed_with_pd_u4_model": {
-        "nominal_15V_3A": 0.972531,
-        "source_minus_5_percent": 1.086449,
-        "board_b_input_screen_14V_3A": 1.130593
+        "nominal_15V_3A": 0.972565,
+        "source_minus_5_percent": 1.086487,
+        "board_b_input_screen_14V_3A": 1.130633
       },
       "infeasible_at_100_percent": {
         "nominal_15V_3A": {
@@ -629,31 +629,31 @@
     },
     "startup_envelope_10ms": {
       "osc_inlet_W_at_source_band": [
-        41.71866,
-        42.57423
+        41.719266,
+        42.574842
       ],
       "current_pd_chain_pre_rail_W_lower_bound": {
-        "nominal_setpoints": 48.139348,
-        "screened_minimum_setpoints": 46.536954
+        "nominal_setpoints": 48.14013,
+        "screened_minimum_setpoints": 46.537681
       },
       "efficiency_needed": {
         "nominal_15V_3A": {
-          "any_architecture_end_to_end": 0.927081,
-          "current_pd_chain_converters": 1.034155
+          "any_architecture_end_to_end": 0.927095,
+          "current_pd_chain_converters": 1.034171
         },
         "source_minus_5_percent": {
-          "any_architecture_end_to_end": 0.975875,
-          "current_pd_chain_converters": 1.088584
+          "any_architecture_end_to_end": 0.975889,
+          "current_pd_chain_converters": 1.088601
         },
         "board_b_input_screen_14V_3A": {
-          "any_architecture_end_to_end": 0.993301,
-          "current_pd_chain_converters": 1.108023
+          "any_architecture_end_to_end": 0.993316,
+          "current_pd_chain_converters": 1.10804
         }
       },
       "positive_converter_efficiency_needed_with_pd_u4_model": {
-        "nominal_15V_3A": 1.360491,
-        "source_minus_5_percent": 1.557347,
-        "board_b_input_screen_14V_3A": 1.636267
+        "nominal_15V_3A": 1.360532,
+        "source_minus_5_percent": 1.557394,
+        "board_b_input_screen_14V_3A": 1.636317
       },
       "infeasible_at_100_percent": {
         "nominal_15V_3A": {
@@ -672,31 +672,31 @@
     },
     "normal_plus_one_fault": {
       "osc_inlet_W_at_source_band": [
-        36.63594,
-        37.388966
+        36.636546,
+        37.389578
       ],
       "current_pd_chain_pre_rail_W_lower_bound": {
-        "nominal_setpoints": 42.2535,
-        "screened_minimum_setpoints": 40.854758
+        "nominal_setpoints": 42.254282,
+        "screened_minimum_setpoints": 40.855485
       },
       "efficiency_needed": {
         "nominal_15V_3A": {
-          "any_architecture_end_to_end": 0.814132,
-          "current_pd_chain_converters": 0.907884
+          "any_architecture_end_to_end": 0.814145,
+          "current_pd_chain_converters": 0.9079
         },
         "source_minus_5_percent": {
-          "any_architecture_end_to_end": 0.856981,
-          "current_pd_chain_converters": 0.955667
+          "any_architecture_end_to_end": 0.856995,
+          "current_pd_chain_converters": 0.955684
         },
         "board_b_input_screen_14V_3A": {
-          "any_architecture_end_to_end": 0.872284,
-          "current_pd_chain_converters": 0.972732
+          "any_architecture_end_to_end": 0.872299,
+          "current_pd_chain_converters": 0.97275
         }
       },
       "positive_converter_efficiency_needed_with_pd_u4_model": {
-        "nominal_15V_3A": 1.007214,
-        "source_minus_5_percent": 1.127773,
-        "board_b_input_screen_14V_3A": 1.174639
+        "nominal_15V_3A": 1.007249,
+        "source_minus_5_percent": 1.127811,
+        "board_b_input_screen_14V_3A": 1.174679
       },
       "infeasible_at_100_percent": {
         "nominal_15V_3A": {
@@ -813,9 +813,9 @@
         "excess_over_target_mA": -21.526187
       },
       "+5V": {
-        "demand_mA": 80.272727,
+        "demand_mA": 80.392727,
         "pd_design_target_mA": 500,
-        "excess_over_target_mA": -419.727273
+        "excess_over_target_mA": -419.607273
       }
     },
     "normal_planning": {
@@ -830,9 +830,9 @@
         "excess_over_target_mA": 632.71266
       },
       "+5V": {
-        "demand_mA": 224.286445,
+        "demand_mA": 224.406445,
         "pd_design_target_mA": 500,
-        "excess_over_target_mA": -275.713555
+        "excess_over_target_mA": -275.593555
       }
     },
     "normal_planning_stage54_conditional": {
@@ -864,9 +864,9 @@
         "excess_over_target_mA": 855.37266
       },
       "+5V": {
-        "demand_mA": 286.686445,
+        "demand_mA": 286.806445,
         "pd_design_target_mA": 500,
-        "excess_over_target_mA": -213.313555
+        "excess_over_target_mA": -213.193555
       }
     },
     "normal_plus_one_fault": {
@@ -881,9 +881,9 @@
         "excess_over_target_mA": 657.71266
       },
       "+5V": {
-        "demand_mA": 224.286445,
+        "demand_mA": 224.406445,
         "pd_design_target_mA": 500,
-        "excess_over_target_mA": -275.713555
+        "excess_over_target_mA": -275.593555
       }
     },
     "continuous_requirement": {
@@ -1065,8 +1065,8 @@
         "15V": 0.8864350500543617
       },
       "ledger_canonical_efficiency_needed": {
-        "14V": 0.956837,
-        "15V": 0.893048
+        "14V": 0.956855,
+        "15V": 0.893064
       },
       "ledger_stage54_efficiency_needed": {
         "14V": 0.949598,

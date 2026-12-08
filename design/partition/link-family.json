@@ -792,5 +792,14 @@
   "not_gating": [
    "connector signal net coverage (partition35): prints \"connector signal net coverage: superseded, see test_link_coverage (DS-363)\"; coverage stays with scripts/partition/test_link_coverage.py"
   ]
- }
+ },
+ "fa_outputs": [
+  {
+   "path": "design/partition/orientation-oracle-flat-link.json",
+   "generator": "scripts/checks/partition35_orientation.py (under fh12_flat_link)",
+   "covered_by": "scripts/partition/regen.sh in regen-all.sh --check",
+   "decision": "DS-363, DS-364",
+   "note": "the registered GH oracle design/partition/orientation-oracle.json keeps its bytes and is read by no FA gate; partition.json checks.native_footprint_transform_oracle names this file under flat-link"
+  }
+ ]
 }

@@ -8,12 +8,12 @@ Attempt a1 reproduced the 31 % and the two rise ranges of the earlier row by the
 
 | Figure | Plan page | This screen | Reading |
 | --- | --- | --- | --- |
-| Normal planning load | 35.43 W | 35.432 W input, 35.23 W inside | reproduced |
+| Normal planning load | 35.43 W | 35.433 W input, 35.23 W inside | reproduced |
 | Supply contract | 41.1 W | 41.100 W input, 40.90 W inside | reproduced |
 
 ## 1. The ledger puts 35.23 W inside the instrument at the normal planning load and 28.32 W at the low-heat load; the contract's 40.90 W is an outer row; K carries 68 %; the residual is 0.000000 W
 
-Every ledger row and every one of the 650 IC packages is assigned to the board that carries it in the partition (rules in `row_rules`; only the IC, NOISE2, REF and LOGIC rules are bound to packages, the rest are ASSUMED). 82 outputs at 5 V into 10 kohm dissipate 205 mW outside. The bleeder residual of the ledger total, 0.298 W, is the two inlet bleeders and sits on the ASSUMED inlet board. The supply is outside (Q6) and not in the map. All LEDs are on. The contract case spreads the excess over the planning map rail by rail (ASSUMED) and enters no verdict.
+Every ledger row and every one of the 656 IC packages is assigned to the board that carries it in the partition (rules in `row_rules`; only the IC, NOISE2, REF and LOGIC rules are bound to packages, the rest are ASSUMED). 82 outputs at 5 V into 10 kohm dissipate 205 mW outside. The bleeder residual of the ledger total, 0.298 W, is the two inlet bleeders and sits on the ASSUMED inlet board. The supply is outside (Q6) and not in the map. All LEDs are on. The contract case spreads the excess over the planning map rail by rail (ASSUMED) and enters no verdict.
 
 The low-heat load (DS-95) takes the typical quiescent current at 25 °C of each part whose bundle holds one, row by row, and lowers the two-feed total by the same current: OPA4196IDR by 1.78 W (`fact-op-audio-quiescent-current`); OPA4197IDR by 3.17 W (`fact-op-precision-d-quiescent-current`); OPA4197IPWR by 1.34 W (`fact-op-precision-quiescent-current`); TMUX7412FRRPR by 0.61 W (`fact-fault-switch-t-normal-supply-current`). It is 28.52 W input, a lower end and no prediction; no ledger file is changed. The AS3340D typical table is at 20 °C and +15 V and is not taken.
 
@@ -25,12 +25,12 @@ The low-heat load (DS-95) takes the typical quiescent current at 25 °C of each 
 | P | 0.799 | 0.607 | 0.964 | 349.8 | 2.28 |
 | EL | 0.177 | 0.114 | 0.218 | 120.9 | 1.46 |
 | Outside: output loads | 0.205 | 0.205 | 0.205 | - | - |
-| Ledger input power (12/12/5 V) | 35.432 | 28.524 | 41.100 | - | - |
+| Ledger input power (12/12/5 V) | 35.433 | 28.525 | 41.100 | - | - |
 | Residual | -0.000000 | -0.000000 | -0.000000 | - | - |
 
 Input power by rule at the normal load: IC 23.73 W, K 6.51 W, LED 3.06 W, OUT 1.16 W, REF 0.31 W, INLET 0.30 W, POT 0.12 W, PULLUP 0.10 W, PULL 0.07 W, LOGIC 0.04 W, ENABLE 0.04 W. The ASSUMED rules carry 11.35 W; moving all of it between K and the front boards is the widest error of the map.
 
-Not in the ledger and not added: the SUB divider and gating on +5 V (UNSOURCED until ST-11 refreshes the ledger), the lower count of octave receivers without the OSC2 and OSC4 selectors (not credited, so the map stays high), the I2R of the 18 posts (at most 2.8 mW with every contract rail current through one 0.5 mOhm joint), and the flat links (at most 0.049 A on a ground, DS-62; conductor resistance UNSOURCED). The ledger charges magnitude LEDs and outputs on both analogue rails at once, which is high by up to a factor of two for those rows. The ledger names OPA4197IDR where the netlist has OPA4197IPWR in 3 instances; same die and allowance, so the map pools the two packages.
+Not in the ledger and not added: the SUB divider and gating on +5 V (UNSOURCED until ST-11 refreshes the ledger), the lower count of octave receivers without the OSC2 and OSC4 selectors (not credited, so the map stays high), the I2R of the 18 posts (at most 2.8 mW with every contract rail current through one 0.5 mOhm joint), and the flat links (at most 0.049 A on a ground, DS-62; conductor resistance UNSOURCED). The ledger charges magnitude LEDs and outputs on both analogue rails at once, which is high by up to a factor of two for those rows. The ledger names OPA4197IDR where the netlist has OPA4197IPWR in 5 instances; same die and allowance, so the map pools the two packages.
 
 ## 2. At 40 °C ambient the 40 mm case's surface rises 9.9 to 23.3 K against 7.5 to 14.8 K for 120 mm; lying panel-up is the worse orientation; K's mean reads 67 to 86 °C closed at 40 mm
 
@@ -78,12 +78,12 @@ The comparison of DS-95: one temperature, the board at the part (K's mean plus t
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | CL10A105KB8NNNC | 3 | 40 mm | 85 °C (`fact-power-reservoir-temperature`) | 68.7 to 83.1 | MET ON PAPER | 72.9 to 89.2 | NOT SHOWN | C304, K x 100 to 150, y 150 to 200 (+2.8 K lateral) | **NOT SHOWN** | standing +0.2 / -1.6; lying panel-up +2.3 / +2.6 |
 | CL10A105KB8NNNC | 3 | 120 mm | 85 °C (`fact-power-reservoir-temperature`) | 68.5 to 84.7 | MET ON PAPER | 70.6 to 86.7 | NOT SHOWN | C304, K x 100 to 150, y 150 to 200 (+3.4 K lateral) | **NOT SHOWN** | - |
-| SN74HC14DR | 21 | 40 mm | 85 °C (`fact-schmitt-temperature`) | 72.7 to 87.9 | NOT SHOWN | 76.9 to 93.9 | NOT SHOWN | U1307, K x 0 to 50, y 200 to 250 (+7.5 K lateral) | **NOT SHOWN** | standing +0.1 / -1.9; lying panel-up +2.1 / +2.2 |
-| SN74HC14DR | 21 | 120 mm | 85 °C (`fact-schmitt-temperature`) | 72.6 to 89.8 | NOT SHOWN | 74.8 to 91.7 | NOT SHOWN | U1307, K x 0 to 50, y 200 to 250 (+8.4 K lateral) | **NOT SHOWN** | - |
-| SN74HC74DR | 54 | 40 mm | 85 °C (`fact-flipflop-temperature`) | 68.7 to 83.1 | MET ON PAPER | 72.9 to 89.2 | NOT SHOWN | U4530, K x 100 to 150, y 150 to 200 (+2.8 K lateral) | **NOT SHOWN** | standing +0.2 / -1.6; lying panel-up +2.3 / +2.6 |
-| SN74HC74DR | 54 | 120 mm | 85 °C (`fact-flipflop-temperature`) | 68.5 to 84.7 | MET ON PAPER | 70.6 to 86.7 | NOT SHOWN | U4530, K x 100 to 150, y 150 to 200 (+3.4 K lateral) | **NOT SHOWN** | - |
+| SN74HC14DR | 23 | 40 mm | 85 °C (`fact-schmitt-temperature`) | 72.7 to 87.9 | NOT SHOWN | 76.9 to 93.9 | NOT SHOWN | U1307, K x 0 to 50, y 200 to 250 (+7.5 K lateral) | **NOT SHOWN** | standing +0.1 / -1.9; lying panel-up +2.1 / +2.2 |
+| SN74HC14DR | 23 | 120 mm | 85 °C (`fact-schmitt-temperature`) | 72.7 to 89.8 | NOT SHOWN | 74.8 to 91.7 | NOT SHOWN | U1307, K x 0 to 50, y 200 to 250 (+8.4 K lateral) | **NOT SHOWN** | - |
+| SN74HC74DR | 56 | 40 mm | 85 °C (`fact-flipflop-temperature`) | 68.7 to 83.1 | MET ON PAPER | 72.9 to 89.2 | NOT SHOWN | U4530, K x 100 to 150, y 150 to 200 (+2.8 K lateral) | **NOT SHOWN** | standing +0.2 / -1.6; lying panel-up +2.3 / +2.6 |
+| SN74HC74DR | 56 | 120 mm | 85 °C (`fact-flipflop-temperature`) | 68.5 to 84.7 | MET ON PAPER | 70.6 to 86.7 | NOT SHOWN | U4530, K x 100 to 150, y 150 to 200 (+3.4 K lateral) | **NOT SHOWN** | - |
 | AS3340D | 5 | 40 mm | NO LIMIT RETAINED | 72.7 to 87.9 | NOT SHOWN | 76.9 to 93.9 | NOT SHOWN | U1305, K x 0 to 50, y 200 to 250 (+7.5 K lateral) | **NOT SHOWN** | standing +0.1 / -1.9; lying panel-up +2.1 / +2.2 |
-| AS3340D | 5 | 120 mm | NO LIMIT RETAINED | 72.6 to 89.8 | NOT SHOWN | 74.8 to 91.7 | NOT SHOWN | U1305, K x 0 to 50, y 200 to 250 (+8.4 K lateral) | **NOT SHOWN** | - |
+| AS3340D | 5 | 120 mm | NO LIMIT RETAINED | 72.7 to 89.8 | NOT SHOWN | 74.8 to 91.7 | NOT SHOWN | U1305, K x 0 to 50, y 200 to 250 (+8.4 K lateral) | **NOT SHOWN** | - |
 | CD74HC221M96 | 8 | 40 mm | NO LIMIT RETAINED | 68.4 to 82.9 | NOT SHOWN | 72.6 to 89.0 | NOT SHOWN | U214, K x 100 to 150, y 100 to 150 (+2.6 K lateral) | **NOT SHOWN** | standing +0.3 / -1.4; lying panel-up +2.5 / +2.8 |
 | CD74HC221M96 | 8 | 120 mm | NO LIMIT RETAINED | 68.1 to 84.3 | NOT SHOWN | 70.2 to 86.2 | NOT SHOWN | U214, K x 100 to 150, y 100 to 150 (+2.9 K lateral) | **NOT SHOWN** | - |
 | LF398M_NOPB | 2 | 40 mm | NO LIMIT RETAINED | 68.4 to 82.9 | NOT SHOWN | 72.6 to 89.0 | NOT SHOWN | U215, K x 100 to 150, y 100 to 150 (+2.6 K lateral) | **NOT SHOWN** | standing +0.3 / -1.4; lying panel-up +2.5 / +2.8 |
@@ -95,15 +95,15 @@ The comparison of DS-95: one temperature, the board at the part (K's mean plus t
 | NOISE2 | 1 | 40 mm | NO LIMIT RETAINED | 66.9 to 80.6 | NOT SHOWN | 71.1 to 86.8 | NOT SHOWN | U6101, K x 200 to 250, y 100 to 150 (+0.4 K lateral) | **NOT SHOWN** | standing +0.4 / -1.2; lying panel-up +2.6 / +3.1 |
 | NOISE2 | 1 | 120 mm | NO LIMIT RETAINED | 66.5 to 81.8 | NOT SHOWN | 68.5 to 83.8 | NOT SHOWN | U6101, K x 200 to 250, y 100 to 150 (+0.5 K lateral) | **NOT SHOWN** | - |
 | OPA4196IDR | 169 | 40 mm | NO LIMIT RETAINED | 72.7 to 87.9 | NOT SHOWN | 76.9 to 93.9 | NOT SHOWN | U1414, K x 0 to 50, y 200 to 250 (+7.5 K lateral) | **NOT SHOWN** | standing +0.1 / -1.9; lying panel-up +2.1 / +2.2 |
-| OPA4196IDR | 169 | 120 mm | NO LIMIT RETAINED | 72.6 to 89.8 | NOT SHOWN | 74.8 to 91.7 | NOT SHOWN | U1414, K x 0 to 50, y 200 to 250 (+8.4 K lateral) | **NOT SHOWN** | - |
+| OPA4196IDR | 169 | 120 mm | NO LIMIT RETAINED | 72.7 to 89.8 | NOT SHOWN | 74.8 to 91.7 | NOT SHOWN | U1414, K x 0 to 50, y 200 to 250 (+8.4 K lateral) | **NOT SHOWN** | - |
 | OPA4197IDR | 62 | 40 mm | NO LIMIT RETAINED | 72.7 to 87.9 | NOT SHOWN | 76.9 to 93.9 | NOT SHOWN | U1604, K x 0 to 50, y 200 to 250 (+7.5 K lateral) | **NOT SHOWN** | standing +0.1 / -1.9; lying panel-up +2.1 / +2.2 |
-| OPA4197IDR | 62 | 120 mm | NO LIMIT RETAINED | 72.6 to 89.8 | NOT SHOWN | 74.8 to 91.7 | NOT SHOWN | U1604, K x 0 to 50, y 200 to 250 (+8.4 K lateral) | **NOT SHOWN** | - |
+| OPA4197IDR | 62 | 120 mm | NO LIMIT RETAINED | 72.7 to 89.8 | NOT SHOWN | 74.8 to 91.7 | NOT SHOWN | U1604, K x 0 to 50, y 200 to 250 (+8.4 K lateral) | **NOT SHOWN** | - |
 | OPA4197IPWR | 32 | 40 mm | NO LIMIT RETAINED | 68.2 to 82.4 | NOT SHOWN | 72.4 to 88.6 | NOT SHOWN | U4541, K x 150 to 200, y 150 to 200 (+2.2 K lateral) | **NOT SHOWN** | standing +0.3 / -1.4; lying panel-up +2.5 / +2.8 |
 | OPA4197IPWR | 32 | 120 mm | NO LIMIT RETAINED | 67.9 to 83.8 | NOT SHOWN | 70.0 to 85.8 | NOT SHOWN | U4541, K x 150 to 200, y 150 to 200 (+2.5 K lateral) | **NOT SHOWN** | - |
 | REF5050AIDR | 24 | 40 mm | NO LIMIT RETAINED | 72.7 to 87.9 | NOT SHOWN | 76.9 to 93.9 | NOT SHOWN | U1601, K x 0 to 50, y 200 to 250 (+7.5 K lateral) | **NOT SHOWN** | standing +0.1 / -1.9; lying panel-up +2.1 / +2.2 |
-| REF5050AIDR | 24 | 120 mm | NO LIMIT RETAINED | 72.6 to 89.8 | NOT SHOWN | 74.8 to 91.7 | NOT SHOWN | U1601, K x 0 to 50, y 200 to 250 (+8.4 K lateral) | **NOT SHOWN** | - |
-| SN74HC00DR | 102 | 40 mm | NO LIMIT RETAINED | 68.2 to 82.4 | NOT SHOWN | 72.4 to 88.6 | NOT SHOWN | U4529, K x 150 to 200, y 150 to 200 (+2.2 K lateral) | **NOT SHOWN** | standing +0.3 / -1.4; lying panel-up +2.5 / +2.8 |
-| SN74HC00DR | 102 | 120 mm | NO LIMIT RETAINED | 67.9 to 83.8 | NOT SHOWN | 70.0 to 85.8 | NOT SHOWN | U4529, K x 150 to 200, y 150 to 200 (+2.5 K lateral) | **NOT SHOWN** | - |
+| REF5050AIDR | 24 | 120 mm | NO LIMIT RETAINED | 72.7 to 89.8 | NOT SHOWN | 74.8 to 91.7 | NOT SHOWN | U1601, K x 0 to 50, y 200 to 250 (+8.4 K lateral) | **NOT SHOWN** | - |
+| SN74HC00DR | 104 | 40 mm | NO LIMIT RETAINED | 72.2 to 87.1 | NOT SHOWN | 76.4 to 93.2 | NOT SHOWN | U1420, K x 50 to 100, y 200 to 250 (+6.8 K lateral) | **NOT SHOWN** | standing +0.1 / -1.9; lying panel-up +2.2 / +2.3 |
+| SN74HC00DR | 104 | 120 mm | NO LIMIT RETAINED | 72.1 to 88.9 | NOT SHOWN | 74.2 to 90.8 | NOT SHOWN | U1420, K x 50 to 100, y 200 to 250 (+7.5 K lateral) | **NOT SHOWN** | - |
 | TMUX6112PWR | 12 | 40 mm | NO LIMIT RETAINED | 68.2 to 82.4 | NOT SHOWN | 72.4 to 88.6 | NOT SHOWN | U4508, K x 150 to 200, y 150 to 200 (+2.2 K lateral) | **NOT SHOWN** | standing +0.3 / -1.4; lying panel-up +2.5 / +2.8 |
 | TMUX6112PWR | 12 | 120 mm | NO LIMIT RETAINED | 67.9 to 83.8 | NOT SHOWN | 70.0 to 85.8 | NOT SHOWN | U4508, K x 150 to 200, y 150 to 200 (+2.5 K lateral) | **NOT SHOWN** | - |
 | TMUX7412FRRPR | 98 | 40 mm | NO LIMIT RETAINED | 68.1 to 82.3 | NOT SHOWN | 72.2 to 88.4 | NOT SHOWN | U8406, JR | **NOT SHOWN** | standing +1.3 / +1.3; lying panel-up +3.8 / +5.5, share of the 40 mm stack |
@@ -248,8 +248,8 @@ One row per class of an exact part and board, from the retained facts (DS-104, D
 | B3F-1020 | P | 8 | +70 °C, operating range (`fact-b3f-operating-temperature`, at 60%RH max.) | 120 mm | 57.4 to 66.3 | MET ON PAPER | 59.0 to 68.5 | MET ON PAPER | 47.5 to 54.8 | NOT COMPUTED | **MET ON PAPER** | - |
 | 2MS1T1B1M2QES-5 | P | 19 | NO LIMIT RETAINED; for information -40 to 85 °C (`fact-2ms1-operating-temperature`, UNSOURCED, third-party copy) | 40 mm | 58.7 to 68.9 | NOT SHOWN | 63.1 to 75.6 | NOT SHOWN | 49.9 to 63.3 | NOT COMPUTED | **NOT SHOWN** (for information against the UNSOURCED range: MET ON PAPER) | standing +1.3 / +2.6; lying panel-up +4.1 / +7.0, share of the 40 mm stack |
 | 2MS1T1B1M2QES-5 | P | 19 | NO LIMIT RETAINED; for information -40 to 85 °C (`fact-2ms1-operating-temperature`, UNSOURCED, third-party copy) | 120 mm | 57.4 to 66.3 | NOT SHOWN | 59.0 to 68.5 | NOT SHOWN | 47.5 to 54.8 | NOT COMPUTED | **NOT SHOWN** (for information against the UNSOURCED range: MET ON PAPER) | - |
-| 2MS3T1B1M2QES | P | 11 | NO LIMIT RETAINED; for information -40 to 85 °C (`fact-2ms3-operating-temperature`, UNSOURCED, third-party copy); for information -30 to 85 °C (`fact-2ms3-drawing-operating-temperature`, UNSOURCED, third-party copy) | 40 mm | 58.7 to 68.9 | NOT SHOWN | 63.1 to 75.6 | NOT SHOWN | 49.9 to 63.3 | NOT COMPUTED | **NOT SHOWN** (for information against the UNSOURCED range: MET ON PAPER) | standing +1.3 / +2.6; lying panel-up +4.1 / +7.0, share of the 40 mm stack |
-| 2MS3T1B1M2QES | P | 11 | NO LIMIT RETAINED; for information -40 to 85 °C (`fact-2ms3-operating-temperature`, UNSOURCED, third-party copy); for information -30 to 85 °C (`fact-2ms3-drawing-operating-temperature`, UNSOURCED, third-party copy) | 120 mm | 57.4 to 66.3 | NOT SHOWN | 59.0 to 68.5 | NOT SHOWN | 47.5 to 54.8 | NOT COMPUTED | **NOT SHOWN** (for information against the UNSOURCED range: MET ON PAPER) | - |
+| 2MS3T1B1M2QES | P | 13 | NO LIMIT RETAINED; for information -40 to 85 °C (`fact-2ms3-operating-temperature`, UNSOURCED, third-party copy); for information -30 to 85 °C (`fact-2ms3-drawing-operating-temperature`, UNSOURCED, third-party copy) | 40 mm | 58.7 to 68.9 | NOT SHOWN | 63.1 to 75.6 | NOT SHOWN | 49.9 to 63.3 | NOT COMPUTED | **NOT SHOWN** (for information against the UNSOURCED range: MET ON PAPER) | standing +1.3 / +2.6; lying panel-up +4.1 / +7.0, share of the 40 mm stack |
+| 2MS3T1B1M2QES | P | 13 | NO LIMIT RETAINED; for information -40 to 85 °C (`fact-2ms3-operating-temperature`, UNSOURCED, third-party copy); for information -30 to 85 °C (`fact-2ms3-drawing-operating-temperature`, UNSOURCED, third-party copy) | 120 mm | 57.4 to 66.3 | NOT SHOWN | 59.0 to 68.5 | NOT SHOWN | 47.5 to 54.8 | NOT COMPUTED | **NOT SHOWN** (for information against the UNSOURCED range: MET ON PAPER) | - |
 | APHHS1005QWF/D | EL | 12 | +85 °C, absolute maximum (`fact-kingbright-white-operating-temperature`); junction maximum 115 °C listed, not compared (`fact-kingbright-white-junction-temperature`) | 40 mm | 53.8 to 61.6 | MET ON PAPER | 58.3 to 68.6 | MET ON PAPER | 49.9 to 63.3 | NOT COMPUTED | **MET ON PAPER** | standing +2.0 / +3.6; lying panel-up +5.1 / +8.2, share of the 40 mm stack |
 | APHHS1005QWF/D | EL | 12 | +85 °C, absolute maximum (`fact-kingbright-white-operating-temperature`); junction maximum 115 °C listed, not compared (`fact-kingbright-white-junction-temperature`) | 120 mm | 51.8 to 58.0 | MET ON PAPER | 53.2 to 60.3 | MET ON PAPER | 47.5 to 54.8 | NOT COMPUTED | **MET ON PAPER** | - |
 | APHHS1005QWF/D | JL | 41 | +85 °C, absolute maximum (`fact-kingbright-white-operating-temperature`); junction maximum 115 °C listed, not compared (`fact-kingbright-white-junction-temperature`) | 40 mm | 65.3 to 79.1 | MET ON PAPER | 69.5 to 85.4 | NOT SHOWN | 49.9 to 63.3 | NOT COMPUTED | **NOT SHOWN** | standing +1.3 / +1.6; lying panel-up +4.0 / +5.8, share of the 40 mm stack |
@@ -261,23 +261,19 @@ One row per class of an exact part and board, from the retained facts (DS-104, D
 | APG1005SEC/E-T | JR | 8 | +85 °C, absolute maximum (`fact-kingbright-red-operating-temperature`); junction maximum 115 °C listed, not compared (`fact-kingbright-red-junction-temperature`) | 40 mm | 68.1 to 82.3 | MET ON PAPER | 72.2 to 88.4 | NOT SHOWN | 49.9 to 63.3 | NOT COMPUTED | **NOT SHOWN** | standing +1.3 / +1.3; lying panel-up +3.8 / +5.5, share of the 40 mm stack |
 | APG1005SEC/E-T | JR | 8 | +85 °C, absolute maximum (`fact-kingbright-red-operating-temperature`); junction maximum 115 °C listed, not compared (`fact-kingbright-red-junction-temperature`) | 120 mm | 66.8 to 80.9 | MET ON PAPER | 68.4 to 82.9 | MET ON PAPER | 47.5 to 54.8 | NOT COMPUTED | **MET ON PAPER** | - |
 | TC33X-2-203E | K | 5 | +100 °C, operating range (`fact-trim-203-operating-temperature`) | 40 mm | 72.7 to 87.9 | MET ON PAPER | 76.9 to 93.9 | MET ON PAPER | 49.9 to 63.3 | +7.5 K, RVO1309 | **MET ON PAPER** | standing +0.1 / -1.9; lying panel-up +2.1 / +2.2 |
-| TC33X-2-203E | K | 5 | +100 °C, operating range (`fact-trim-203-operating-temperature`) | 120 mm | 72.6 to 89.8 | MET ON PAPER | 74.8 to 91.7 | MET ON PAPER | 47.5 to 54.8 | +8.4 K, RVO1309 | **MET ON PAPER** | - |
+| TC33X-2-203E | K | 5 | +100 °C, operating range (`fact-trim-203-operating-temperature`) | 120 mm | 72.7 to 89.8 | MET ON PAPER | 74.8 to 91.7 | MET ON PAPER | 47.5 to 54.8 | +8.4 K, RVO1309 | **MET ON PAPER** | - |
 | TC33X-2-503E | K | 15 | +100 °C, operating range (`fact-trim-503-operating-temperature`) | 40 mm | 68.7 to 83.1 | MET ON PAPER | 72.9 to 89.2 | MET ON PAPER | 49.9 to 63.3 | +2.8 K, RV2308 | **MET ON PAPER** | standing +0.2 / -1.6; lying panel-up +2.3 / +2.6 |
 | TC33X-2-503E | K | 15 | +100 °C, operating range (`fact-trim-503-operating-temperature`) | 120 mm | 68.5 to 84.7 | MET ON PAPER | 70.6 to 86.7 | MET ON PAPER | 47.5 to 54.8 | +3.4 K, RV2308 | **MET ON PAPER** | - |
 | TC33X-2-504E | K | 3 | +100 °C, operating range (`fact-trim-504-operating-temperature`) | 40 mm | 68.7 to 83.1 | MET ON PAPER | 72.9 to 89.2 | MET ON PAPER | 49.9 to 63.3 | +2.8 K, RV2313 | **MET ON PAPER** | standing +0.2 / -1.6; lying panel-up +2.3 / +2.6 |
 | TC33X-2-504E | K | 3 | +100 °C, operating range (`fact-trim-504-operating-temperature`) | 120 mm | 68.5 to 84.7 | MET ON PAPER | 70.6 to 86.7 | MET ON PAPER | 47.5 to 54.8 | +3.4 K, RV2313 | **MET ON PAPER** | - |
 | TC33X-2-102E | K | 21 | +100 °C, operating range (`fact-trim-102-operating-temperature`) | 40 mm | 72.7 to 87.9 | MET ON PAPER | 76.9 to 93.9 | MET ON PAPER | 49.9 to 63.3 | +7.5 K, RVO1408 | **MET ON PAPER** | standing +0.1 / -1.9; lying panel-up +2.1 / +2.2 |
-| TC33X-2-102E | K | 21 | +100 °C, operating range (`fact-trim-102-operating-temperature`) | 120 mm | 72.6 to 89.8 | MET ON PAPER | 74.8 to 91.7 | MET ON PAPER | 47.5 to 54.8 | +8.4 K, RVO1408 | **MET ON PAPER** | - |
+| TC33X-2-102E | K | 21 | +100 °C, operating range (`fact-trim-102-operating-temperature`) | 120 mm | 72.7 to 89.8 | MET ON PAPER | 74.8 to 91.7 | MET ON PAPER | 47.5 to 54.8 | +8.4 K, RVO1408 | **MET ON PAPER** | - |
 | TC33X-2-103E | K | 56 | +100 °C, operating range (`fact-trim-103-operating-temperature`) | 40 mm | 72.7 to 87.9 | MET ON PAPER | 76.9 to 93.9 | MET ON PAPER | 49.9 to 63.3 | +7.5 K, RVO1407 | **MET ON PAPER** | standing +0.1 / -1.9; lying panel-up +2.1 / +2.2 |
-| TC33X-2-103E | K | 56 | +100 °C, operating range (`fact-trim-103-operating-temperature`) | 120 mm | 72.6 to 89.8 | MET ON PAPER | 74.8 to 91.7 | MET ON PAPER | 47.5 to 54.8 | +8.4 K, RVO1407 | **MET ON PAPER** | - |
+| TC33X-2-103E | K | 56 | +100 °C, operating range (`fact-trim-103-operating-temperature`) | 120 mm | 72.7 to 89.8 | MET ON PAPER | 74.8 to 91.7 | MET ON PAPER | 47.5 to 54.8 | +8.4 K, RVO1407 | **MET ON PAPER** | - |
 | SRBV160803 | O1 | 1 | NO LIMIT RETAINED | 40 mm | 58.7 to 69.2 | NOT SHOWN | 63.2 to 75.8 | NOT SHOWN | 49.9 to 63.3 | NOT COMPUTED | **NOT SHOWN** | standing +1.6 / +3.4; lying panel-up +4.7 / +7.8, share of the 40 mm stack |
 | SRBV160803 | O1 | 1 | NO LIMIT RETAINED | 120 mm | 57.1 to 65.8 | NOT SHOWN | 58.6 to 68.0 | NOT SHOWN | 47.5 to 54.8 | NOT COMPUTED | **NOT SHOWN** | - |
-| SRBV160803 | O2 | 1 | NO LIMIT RETAINED | 40 mm | no plane of the 40 mm stack | - | - | - | - | - | - | - |
-| SRBV160803 | O2 | 1 | NO LIMIT RETAINED | 120 mm | 58.5 to 69.0 | NOT SHOWN | 60.3 to 71.1 | NOT SHOWN | 47.5 to 54.8 | NOT COMPUTED | **NOT SHOWN** | - |
 | SRBV160803 | O3 | 1 | NO LIMIT RETAINED | 40 mm | 58.7 to 69.2 | NOT SHOWN | 63.2 to 75.8 | NOT SHOWN | 49.9 to 63.3 | NOT COMPUTED | **NOT SHOWN** | standing +2.1 / +4.1; lying panel-up +5.2 / +8.5, share of the 40 mm stack |
 | SRBV160803 | O3 | 1 | NO LIMIT RETAINED | 120 mm | 56.6 to 65.1 | NOT SHOWN | 58.1 to 67.3 | NOT SHOWN | 47.5 to 54.8 | NOT COMPUTED | **NOT SHOWN** | - |
-| SRBV160803 | O4 | 1 | NO LIMIT RETAINED | 40 mm | no plane of the 40 mm stack | - | - | - | - | - | - | - |
-| SRBV160803 | O4 | 1 | NO LIMIT RETAINED | 120 mm | 58.5 to 69.0 | NOT SHOWN | 60.3 to 71.1 | NOT SHOWN | 47.5 to 54.8 | NOT COMPUTED | **NOT SHOWN** | - |
 | SRBV160803 | O5 | 1 | NO LIMIT RETAINED | 40 mm | 58.7 to 69.2 | NOT SHOWN | 63.2 to 75.8 | NOT SHOWN | 49.9 to 63.3 | NOT COMPUTED | **NOT SHOWN** | standing +1.6 / +3.4; lying panel-up +4.7 / +7.8, share of the 40 mm stack |
 | SRBV160803 | O5 | 1 | NO LIMIT RETAINED | 120 mm | 57.1 to 65.8 | NOT SHOWN | 58.6 to 68.0 | NOT SHOWN | 47.5 to 54.8 | NOT COMPUTED | **NOT SHOWN** | - |
 | WQP518MA | JL | 100 | NO LIMIT RETAINED | 40 mm | 65.3 to 79.1 | NOT SHOWN | 69.5 to 85.4 | NOT SHOWN | 49.9 to 63.3 | NOT COMPUTED | **NOT SHOWN** | standing +1.3 / +1.6; lying panel-up +4.0 / +5.8, share of the 40 mm stack |
@@ -322,7 +318,7 @@ Per class with a limit of record, the ambient at which the best end and the wors
 | --- | --- | --- | --- | --- | --- | --- |
 | CL10A105KB8NNNC | K | 85 | 59.1 / 42.4 | 54.5 / 34.4 | 59.5 / 40.4 | 57.4 / 37.8 |
 | SN74HC14DR | K | 85 | 54.5 / 36.3 | 49.8 / 28.0 | 54.7 / 33.5 | 52.5 / 30.7 |
-| SN74HC74DR | K | 85 | 59.1 / 42.4 | 54.5 / 34.4 | 59.5 / 40.4 | 57.4 / 37.8 |
+| SN74HC74DR | K | 85 | 59.1 / 42.4 | 54.4 / 34.4 | 59.5 / 40.4 | 57.4 / 37.8 |
 | PTV09A-4020F-B103 | P | 50 | 30.3 / 17.4 | 25.1 / 8.3 | 31.8 / 20.8 | 29.9 / 17.9 |
 | PTV09A-4020F-B104 | P | 50 | 30.3 / 17.4 | 25.1 / 8.3 | 31.8 / 20.8 | 29.9 / 17.9 |
 | PTV09A-4020F-B504 | P | 50 | 30.3 / 17.4 | 25.1 / 8.3 | 31.8 / 20.8 | 29.9 / 17.9 |

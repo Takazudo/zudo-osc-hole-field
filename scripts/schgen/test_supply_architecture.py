@@ -52,7 +52,10 @@ class SupplyArchitectureTests(unittest.TestCase):
         self.assertEqual(r['implementation']['open_injection_obligations']['octave_receivers'],30)
         self.assertEqual(r['implementation']['patch_sleeves_on_agnd'],180)
         self.assertEqual({rail: row['captured_fitted_nominal_uF'] for rail,row in r['implementation']['actual_fitted_capacitor_inventory'].items()},
-                         {'+12V':49.9,'-12V':42.7,'+5V':24.5})
+                         {'+12V':49.9,'-12V':42.7,'+5V':25.1})
+        # FA stage 1b steps 2 and 3 (DS-358, DS-364). Old value: +5V 24.5 uF. New value: 25.1 uF. Reason: six 100 nF GRM188R71H104KA93D decouplers of the
+        # SUB ICs on +5V (C1256/C1257/C1258 for U1219..U1221, C1456/C1457/C1458 for U1419..U1421); the debounce
+        # capacitors C1254/C1255/C1454/C1455 sit on the toggle nets, not on a rail.
         self.assertEqual(r['implementation']['actual_fitted_capacitor_inventory']['-12V']['mapped_ic_supply_pin_count'],416)
         self.assertEqual(r['implementation']['actual_fitted_capacitor_inventory']['-12V']['fitted_100nF_attributed_to_rail_count'],417)
         self.assertEqual(r['implementation']['prospective_plus12_mA_excess_over_auxiliary_allocation'],25.5)

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "status": "FA (DS-355, DS-363): recorded exceptions to design/grid/placements.lock.json; the lock file is not edited; unvalidated draft",
+ "status": "FA (DS-355, DS-365): recorded exceptions to design/grid/placements.lock.json for SW201 and SW401 only; the lock file is not edited; owner decision DS-365 (record as exception); unvalidated draft; toggle contact map UNSOURCED and panel fit at the board-P depth not measured",
  "lock_sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
  "exceptions": [
   {
@@ -27,75 +27,101 @@
    "ref": "SW201",
    "uid": "C:O2.OCT",
    "board_id": "osc-control",
+   "decision": "DS-365",
    "field": "domain",
    "lock_value": "O",
    "value": "P",
-   "decision": "DS-363",
-   "reason": "SUB toggle (DS-354) is a P part; the lock row's domain O names the retired O adapter",
-   "status": "owner decision pending on the component and depth fields of this lock row (DS-363); reverted if the owner rejects it",
-   "other_lock_fields_differing": {
-    "component": [
-     "alps-srbv160803",
-     "2MS3T1B1M2QES (Dailywell toggle, design/stack/sub-toggle/spec.json parts.added_P)"
-    ],
-    "assembly_pcb_z_mm": [
-     -29,
-     "-11.8 (board P face_z_mm, partition-input.json)"
-    ],
-    "assembly_group": [
-     "rear",
-     "not stated for P in the SUB design"
-    ],
-    "kind": [
-     "octave",
-     "SUB toggle"
-    ],
-    "label": [
-     "OCT",
-     "not stated in the SUB design"
-    ],
-    "hole_d_mm": [
-     7.0,
-     "not stated in the SUB design; the 2MS3 bushing hole is not derived here"
-    ]
-   }
+   "reason": "SUB toggle (DS-354) is a board P part; the lock row domain O names the retired O adapter (first carried under DS-363, owner pending; owner decision DS-365)"
+  },
+  {
+   "ref": "SW201",
+   "uid": "C:O2.OCT",
+   "board_id": "osc-control",
+   "decision": "DS-365",
+   "field": "component",
+   "lock_value": "alps-srbv160803",
+   "value": "dailywell-2ms3",
+   "reason": "SUB toggle 2MS3T1B1M2QES (design/stack/sub-toggle/spec.json toggle.mpn) replaces the octave selector; slug as the other 2MS3 rows of the lock (DS-365)"
+  },
+  {
+   "ref": "SW201",
+   "uid": "C:O2.OCT",
+   "board_id": "osc-control",
+   "decision": "DS-365",
+   "field": "assembly_pcb_z_mm",
+   "lock_value": -29,
+   "value": -11.8,
+   "reason": "board P face_z_mm in design/partition/partition-input.json; the toggle mounts on P, not on the rear O adapter (DS-365)"
+  },
+  {
+   "ref": "SW201",
+   "uid": "C:O2.OCT",
+   "board_id": "osc-control",
+   "decision": "DS-365",
+   "field": "assembly_group",
+   "lock_value": "rear",
+   "value": "P",
+   "reason": "mounted on board P with the other board P controls, not in the rear O adapter group (DS-365)"
+  },
+  {
+   "ref": "SW201",
+   "uid": "C:O2.OCT",
+   "board_id": "osc-control",
+   "decision": "DS-365",
+   "field": "kind",
+   "lock_value": "octave",
+   "value": "switch",
+   "reason": "a three-position SUB toggle, kind switch as the other 2MS toggles of the lock (DS-365)"
   },
   {
    "ref": "SW401",
    "uid": "C:O4.OCT",
    "board_id": "osc-control",
+   "decision": "DS-365",
    "field": "domain",
    "lock_value": "O",
    "value": "P",
-   "decision": "DS-363",
-   "reason": "SUB toggle (DS-354) is a P part; the lock row's domain O names the retired O adapter",
-   "status": "owner decision pending on the component and depth fields of this lock row (DS-363); reverted if the owner rejects it",
-   "other_lock_fields_differing": {
-    "component": [
-     "alps-srbv160803",
-     "2MS3T1B1M2QES (Dailywell toggle, design/stack/sub-toggle/spec.json parts.added_P)"
-    ],
-    "assembly_pcb_z_mm": [
-     -29,
-     "-11.8 (board P face_z_mm, partition-input.json)"
-    ],
-    "assembly_group": [
-     "rear",
-     "not stated for P in the SUB design"
-    ],
-    "kind": [
-     "octave",
-     "SUB toggle"
-    ],
-    "label": [
-     "OCT",
-     "not stated in the SUB design"
-    ],
-    "hole_d_mm": [
-     7.0,
-     "not stated in the SUB design; the 2MS3 bushing hole is not derived here"
-    ]
-   }
+   "reason": "SUB toggle (DS-354) is a board P part; the lock row domain O names the retired O adapter (first carried under DS-363, owner pending; owner decision DS-365)"
+  },
+  {
+   "ref": "SW401",
+   "uid": "C:O4.OCT",
+   "board_id": "osc-control",
+   "decision": "DS-365",
+   "field": "component",
+   "lock_value": "alps-srbv160803",
+   "value": "dailywell-2ms3",
+   "reason": "SUB toggle 2MS3T1B1M2QES (design/stack/sub-toggle/spec.json toggle.mpn) replaces the octave selector; slug as the other 2MS3 rows of the lock (DS-365)"
+  },
+  {
+   "ref": "SW401",
+   "uid": "C:O4.OCT",
+   "board_id": "osc-control",
+   "decision": "DS-365",
+   "field": "assembly_pcb_z_mm",
+   "lock_value": -29,
+   "value": -11.8,
+   "reason": "board P face_z_mm in design/partition/partition-input.json; the toggle mounts on P, not on the rear O adapter (DS-365)"
+  },
+  {
+   "ref": "SW401",
+   "uid": "C:O4.OCT",
+   "board_id": "osc-control",
+   "decision": "DS-365",
+   "field": "assembly_group",
+   "lock_value": "rear",
+   "value": "P",
+   "reason": "mounted on board P with the other board P controls, not in the rear O adapter group (DS-365)"
+  },
+  {
+   "ref": "SW401",
+   "uid": "C:O4.OCT",
+   "board_id": "osc-control",
+   "decision": "DS-365",
+   "field": "kind",
+   "lock_value": "octave",
+   "value": "switch",
+   "reason": "a three-position SUB toggle, kind switch as the other 2MS toggles of the lock (DS-365)"
   }
  ]
 }

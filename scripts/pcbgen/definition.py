@@ -269,7 +269,7 @@ def selected_hardware(definition: BoardDefinition, lock: dict, exceptions_path: 
     for uid in definition.placement_uids:
         if uid not in lock:raise ValueError(f'unknown placement UID {uid}')
         selected.append(lock[uid])
-    # DS-355, DS-363: recorded lock exceptions (design/grid/lock-exceptions.json) for this board only; the lock is not
+    # DS-355, DS-365: recorded lock exceptions (design/grid/lock-exceptions.json) for this board only; the lock is not
     # edited. They apply before the domain check, so a domain exception (O -> P) is read as the carried domain.
     from scripts.pcbgen import lock_exceptions
     exceptions=lock_exceptions.for_board(definition.board_id,lock,exceptions_path or lock_exceptions.PATH,lock_path or lock_exceptions.LOCK)

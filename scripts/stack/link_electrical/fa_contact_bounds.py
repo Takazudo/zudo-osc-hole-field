@@ -116,6 +116,24 @@ def build():
                          'rows': rows, 'worst_contact_A': worst, 'limit_A': fh12_limit,
                          'status': ('NOT RUN for flat links: no io-partition limit for ' + ', '.join(missing)) if missing
                          else ('WITHIN' if worst <= fh12_limit else 'OVER')})
+    # DS-364 (e): the four SUB toggle nets ride P-K-P-L08 (DS-358); each signal contact and the AGND contact of the link
+    # get the same single-contact bound as an O-K link, against the FH12 limit.
+    for link in variant['links']:
+        x = alloc[link['id']]
+        sub = [p['net'] for p in x['positions'] if p['kind'] == 'signal' and 'SUB_SEL' in p['net']]
+        if not sub:
+            continue
+        sig = [p['net'] for p in x['positions'] if p['kind'] == 'signal']
+        lims = {n: limit_mA(n) for n in sig}
+        missing = sorted(n for n, v in lims.items() if v is None)
+        rows = [{'contact': 'signal', 'net': n, 'bound_A': lims[n] / 1000} for n in sub if lims[n] is not None]
+        rows.append({'contact': 'AGND (one contact carries every signal return of the link)', 'net': 'AGND',
+                     'bound_A': None if missing else sum(lims.values()) / 1000})
+        worst = max(r['bound_A'] or 0 for r in rows)
+        contacts.append({'id': link['id'], 'kind': 'FH12 P-K link with the SUB toggle nets', 'board': link['front_board'],
+                         'rows': rows, 'worst_contact_A': worst, 'limit_A': fh12_limit,
+                         'status': ('NOT RUN for flat links: no io-partition limit for ' + ', '.join(missing)) if missing
+                         else ('WITHIN' if worst <= fh12_limit else 'OVER')})
     el = power['EL_rail_current_contract_mA']
     ret = power['EL_return_sum_bound_mA']
     joint_rating = {b: (f := fact(*JOINT_FACTS[b]), amps(f['value']['current_per_pin']), f['conditions']) for b in JOINT_FACTS}
@@ -146,11 +164,13 @@ def build():
                                              'temperature rise with every contact powered is a bench item before any order'})
     wb = max(branch, key=lambda r: r['worst_contact_A'])
     ok = [c for c in contacts if c['kind'] == 'FH12 O-K link']
-    jt = [c for c in contacts if c['kind'] != 'FH12 O-K link']
+    jt = [c for c in contacts if c['kind'] not in ('FH12 O-K link', 'FH12 P-K link with the SUB toggle nets')]
+    sub = [c for c in contacts if c['kind'] == 'FH12 P-K link with the SUB toggle nets']
     summary = {'branch_return_worst': {k: wb[k] for k in ('branch', 'case', 'worst_contact_A', 'limit_A')},
                'O_K_link_worst_contact_A': max(c['worst_contact_A'] for c in ok),
                'EL_P_joint_worst_contact_A': max(c['worst_contact_A'] for c in jt),
-               'EL_P_joint_limits_A': {c['board']: c['limit_A'] for c in jt}}
+               'EL_P_joint_limits_A': {c['board']: c['limit_A'] for c in jt},
+               'SUB_P_K_link_worst_contact_A': {c['id']: c['worst_contact_A'] for c in sub}}
     over = [c['id'] for c in contacts if c['status'] == 'OVER'] + \
         [f"{r['branch']} {r['case']}" for r in branch if not r['within']]
     return {'task': 'FA step 4c (DS-359, DS-360): flat-link contact bounds on the FA link record',

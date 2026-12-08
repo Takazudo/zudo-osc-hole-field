@@ -1131,6 +1131,70 @@
       ]
     },
     {
+      "id": "O2:9",
+      "instance": "O2",
+      "label": "SN74HC14DR (SUB)",
+      "source": "design/reports/current/oscillator.json",
+      "source_row": 9,
+      "count": 1,
+      "unit": "whole package",
+      "reported_assumed_typical_mA": {
+        "+12V": 0,
+        "-12V": 0,
+        "+5V": 0.02
+      },
+      "planning_allowance_mA": {
+        "+12V": 0,
+        "-12V": 0,
+        "+5V": 0.02
+      },
+      "manufacturer_guaranteed_quiescent_only_mA": null,
+      "quiescent_condition": null,
+      "guaranteed_complete_load_maximum_mA": {
+        "+12V": null,
+        "-12V": null,
+        "+5V": null
+      },
+      "guaranteed_maximum_reason": "Worksheet source and operating conditions do not bound the complete dynamic/startup/fault load.",
+      "basis": "component-ti-sn74hc14dr fact-schmitt-quiescent-table-max: ICC maximum, SN74, TA=-40..85C, VCC=6V, VI=VCC or 0, IO=0. No maximum slow-input or switching-current claim at the candidate 5V supply. No typical retained; the maximum fills both columns. Quiescent only.",
+      "feed": "A",
+      "active_rails": [
+        "+5V"
+      ]
+    },
+    {
+      "id": "O2:10",
+      "instance": "O2",
+      "label": "SN74HC74DR (SUB)",
+      "source": "design/reports/current/oscillator.json",
+      "source_row": 10,
+      "count": 1,
+      "unit": "whole package",
+      "reported_assumed_typical_mA": {
+        "+12V": 0,
+        "-12V": 0,
+        "+5V": 0.04
+      },
+      "planning_allowance_mA": {
+        "+12V": 0,
+        "-12V": 0,
+        "+5V": 0.04
+      },
+      "manufacturer_guaranteed_quiescent_only_mA": null,
+      "quiescent_condition": null,
+      "guaranteed_complete_load_maximum_mA": {
+        "+12V": null,
+        "-12V": null,
+        "+5V": null
+      },
+      "guaranteed_maximum_reason": "Worksheet source and operating conditions do not bound the complete dynamic/startup/fault load.",
+      "basis": "component-ti-sn74hc74dr fact-flipflop-quiescent-table-max: ICC maximum, SN74, TA=-40..85C, VCC=6V, VI=VCC or 0, IO=0. No maximum loaded-output or switching-current claim at the candidate 5V supply. No typical retained; the maximum fills both columns. Quiescent only.",
+      "feed": "A",
+      "active_rails": [
+        "+5V"
+      ]
+    },
+    {
       "id": "O3:0",
       "instance": "O3",
       "label": "OPA4196IDR",
@@ -1702,6 +1766,70 @@
       },
       "guaranteed_maximum_reason": "Worksheet source and operating conditions do not bound the complete dynamic/startup/fault load.",
       "basis": "HC14, comparator pullups and ADG enables; estimate, not a guaranteed maximum.",
+      "feed": "A",
+      "active_rails": [
+        "+5V"
+      ]
+    },
+    {
+      "id": "O4:9",
+      "instance": "O4",
+      "label": "SN74HC14DR (SUB)",
+      "source": "design/reports/current/oscillator.json",
+      "source_row": 9,
+      "count": 1,
+      "unit": "whole package",
+      "reported_assumed_typical_mA": {
+        "+12V": 0,
+        "-12V": 0,
+        "+5V": 0.02
+      },
+      "planning_allowance_mA": {
+        "+12V": 0,
+        "-12V": 0,
+        "+5V": 0.02
+      },
+      "manufacturer_guaranteed_quiescent_only_mA": null,
+      "quiescent_condition": null,
+      "guaranteed_complete_load_maximum_mA": {
+        "+12V": null,
+        "-12V": null,
+        "+5V": null
+      },
+      "guaranteed_maximum_reason": "Worksheet source and operating conditions do not bound the complete dynamic/startup/fault load.",
+      "basis": "component-ti-sn74hc14dr fact-schmitt-quiescent-table-max: ICC maximum, SN74, TA=-40..85C, VCC=6V, VI=VCC or 0, IO=0. No maximum slow-input or switching-current claim at the candidate 5V supply. No typical retained; the maximum fills both columns. Quiescent only.",
+      "feed": "A",
+      "active_rails": [
+        "+5V"
+      ]
+    },
+    {
+      "id": "O4:10",
+      "instance": "O4",
+      "label": "SN74HC74DR (SUB)",
+      "source": "design/reports/current/oscillator.json",
+      "source_row": 10,
+      "count": 1,
+      "unit": "whole package",
+      "reported_assumed_typical_mA": {
+        "+12V": 0,
+        "-12V": 0,
+        "+5V": 0.04
+      },
+      "planning_allowance_mA": {
+        "+12V": 0,
+        "-12V": 0,
+        "+5V": 0.04
+      },
+      "manufacturer_guaranteed_quiescent_only_mA": null,
+      "quiescent_condition": null,
+      "guaranteed_complete_load_maximum_mA": {
+        "+12V": null,
+        "-12V": null,
+        "+5V": null
+      },
+      "guaranteed_maximum_reason": "Worksheet source and operating conditions do not bound the complete dynamic/startup/fault load.",
+      "basis": "component-ti-sn74hc74dr fact-flipflop-quiescent-table-max: ICC maximum, SN74, TA=-40..85C, VCC=6V, VI=VCC or 0, IO=0. No maximum loaded-output or switching-current claim at the candidate 5V supply. No typical retained; the maximum fills both columns. Quiescent only.",
       "feed": "A",
       "active_rails": [
         "+5V"
@@ -13101,6 +13229,42 @@
       ]
     },
     {
+      "ref": "U1219",
+      "instance": "O2",
+      "symbol": "SN74HC74DR",
+      "supply_pins": {
+        "14": "+5V",
+        "7": "AGND"
+      },
+      "rails": [
+        "+5V"
+      ]
+    },
+    {
+      "ref": "U1220",
+      "instance": "O2",
+      "symbol": "SN74HC00DR",
+      "supply_pins": {
+        "14": "+5V",
+        "7": "AGND"
+      },
+      "rails": [
+        "+5V"
+      ]
+    },
+    {
+      "ref": "U1221",
+      "instance": "O2",
+      "symbol": "SN74HC14DR",
+      "supply_pins": {
+        "14": "+5V",
+        "7": "AGND"
+      },
+      "rails": [
+        "+5V"
+      ]
+    },
+    {
       "ref": "U1301",
       "instance": "O3",
       "symbol": "TMUX7412FRRPR",
@@ -13570,6 +13734,42 @@
       "rails": [
         "+12V",
         "-12V"
+      ]
+    },
+    {
+      "ref": "U1419",
+      "instance": "O4",
+      "symbol": "SN74HC74DR",
+      "supply_pins": {
+        "14": "+5V",
+        "7": "AGND"
+      },
+      "rails": [
+        "+5V"
+      ]
+    },
+    {
+      "ref": "U1420",
+      "instance": "O4",
+      "symbol": "SN74HC00DR",
+      "supply_pins": {
+        "14": "+5V",
+        "7": "AGND"
+      },
+      "rails": [
+        "+5V"
+      ]
+    },
+    {
+      "ref": "U1421",
+      "instance": "O4",
+      "symbol": "SN74HC14DR",
+      "supply_pins": {
+        "14": "+5V",
+        "7": "AGND"
+      },
+      "rails": [
+        "+5V"
       ]
     },
     {
@@ -20717,14 +20917,14 @@
       ]
     }
   ],
-  "physical_package_count": 650,
+  "physical_package_count": 656,
   "selected_domain": {
     "id": "EXT",
     "status": "REQUIREMENT ONLY / NON-ORDERABLE / NOT-ENERGIZABLE",
     "module_count": 33,
     "shared_reference_count": 1,
-    "worksheet_load_count": 368,
-    "physical_ic_package_count": 650,
+    "worksheet_load_count": 372,
+    "physical_ic_package_count": 656,
     "raw_inlet_nets": [
       "+12V_IN",
       "-12V_IN",
@@ -20781,7 +20981,7 @@
   "original_single_inlet_planning_mA": {
     "+12V": 1446.895166,
     "-12V": 1411.71266,
-    "+5V": 177.286445
+    "+5V": 177.406445
   },
   "original_single_source_ceiling_mA": {
     "+12V": 960,
@@ -20869,7 +21069,7 @@
     "A": {
       "+12V": 737.316097,
       "-12V": 720.571591,
-      "+5V": 80.395489
+      "+5V": 80.515489
     },
     "B": {
       "+12V": 719.509097,
@@ -20881,7 +21081,7 @@
     "A": {
       "+12V": 753.156097,
       "-12V": 736.411591,
-      "+5V": 86.995489
+      "+5V": 87.115489
     },
     "B": {
       "+12V": 735.349097,
@@ -20893,7 +21093,7 @@
     "A": {
       "+12V": 740.216097,
       "-12V": 721.471591,
-      "+5V": 95.295489
+      "+5V": 95.415489
     },
     "B": {
       "+12V": 722.409097,
@@ -20905,7 +21105,7 @@
     "A": {
       "+12V": 749.340145,
       "-12V": 732.595639,
-      "+5V": 80.395489
+      "+5V": 80.515489
     },
     "B": {
       "+12V": 731.533145,
@@ -20916,7 +21116,7 @@
   "two_feed_total_mA": {
     "+12V": 1456.825194,
     "-12V": 1417.592182,
-    "+5V": 187.873956
+    "+5V": 187.993956
   },
   "two_feed_total_excess_over_two_source_ceilings_mA": {
     "+12V": 0,

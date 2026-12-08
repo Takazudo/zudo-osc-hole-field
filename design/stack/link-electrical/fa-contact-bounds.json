@@ -3,8 +3,8 @@
  "status": "paper bound; unvalidated draft; nothing measured; #318 HOLD",
  "link_record": {
   "builder": "scripts/partition/flat_links.py build_with_joint()",
-  "allocation": "design/stack/geometry/links/fh12-allocation-candidate.json",
-  "allocation_sha256": "8c1bee03e6ac22940791830f316821c1a6916f6b09bec6ee3ae263f1c8907afb"
+  "allocation": "design/stack/geometry/links/fh12-allocation-candidate-sub.json",
+  "allocation_sha256": "077e999a19388a1c9ec044125de20c25b6ffcc151e67dc8827b41882e6617806"
  },
  "fh12_rating": {
   "fact": "hirose-fh12-0-5sh/fact-fh12-40s-rating",
@@ -272,6 +272,41 @@
     }
    ],
    "worst_contact_A": 0.014,
+   "limit_A": 0.35,
+   "status": "WITHIN"
+  },
+  {
+   "id": "P-K-P-L08",
+   "kind": "FH12 P-K link with the SUB toggle nets",
+   "board": "P",
+   "rows": [
+    {
+     "contact": "signal",
+     "net": "/O2/SUB_SEL_A",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/O2/SUB_SEL_B",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/O4/SUB_SEL_A",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/O4/SUB_SEL_B",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "AGND (one contact carries every signal return of the link)",
+     "net": "AGND",
+     "bound_A": 0.029135850250050752
+    }
+   ],
+   "worst_contact_A": 0.029135850250050752,
    "limit_A": 0.35,
    "status": "WITHIN"
   },
@@ -924,6 +959,9 @@
   "EL_P_joint_limits_A": {
    "EL": 4.2,
    "P": 3.9
+  },
+  "SUB_P_K_link_worst_contact_A": {
+   "P-K-P-L08": 0.029135850250050752
   }
  },
  "over_limit": [],

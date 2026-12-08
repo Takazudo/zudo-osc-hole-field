@@ -15,13 +15,20 @@ LOCK_SHA = '297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8'
 
 
 class LockExceptions(unittest.TestCase):
-    def test_tracked_list_is_sw201_sw401_rotation_and_domain_only(self):
-        # Old value: the two DS-355 rotation rows. New value: plus the DS-363 domain rows O -> P (FA stage 1b step 3);
-        # reason: the SUB toggle is a P part while its lock row names domain O (owner decision pending, DS-363).
+    def test_tracked_list_is_sw201_sw401_rotation_and_ds365_fields_only(self):
+        # Old value: two DS-355 rotation rows plus two DS-363 domain rows (owner pending). New value: the rotation rows
+        # plus domain, component, depth, group and kind for SW201 and SW401, citing DS-365. Reason: owner decision DS-365.
         rows = le.load()
-        self.assertEqual(sorted((e['ref'], e['field'], e['lock_value'], e['value'], e['decision'], e['board_id']) for e in rows),
-                         [('SW201', 'domain', 'O', 'P', 'DS-363', 'osc-control'), ('SW201', 'rot_deg', 180, 0, 'DS-355', 'osc-control'),
-                          ('SW401', 'domain', 'O', 'P', 'DS-363', 'osc-control'), ('SW401', 'rot_deg', 180, 0, 'DS-355', 'osc-control')])
+        want = []
+        for ref in ('SW201', 'SW401'):
+            want += [(ref, 'assembly_group', 'rear', 'P', 'DS-365', 'osc-control'),
+                     (ref, 'assembly_pcb_z_mm', -29, -11.8, 'DS-365', 'osc-control'),
+                     (ref, 'component', 'alps-srbv160803', 'dailywell-2ms3', 'DS-365', 'osc-control'),
+                     (ref, 'domain', 'O', 'P', 'DS-365', 'osc-control'),
+                     (ref, 'kind', 'octave', 'switch', 'DS-365', 'osc-control'),
+                     (ref, 'rot_deg', 180, 0, 'DS-355', 'osc-control')]
+        self.assertEqual(sorted((e['ref'], e['field'], e['lock_value'], e['value'], e['decision'], e['board_id']) for e in rows), want)
+        self.assertFalse(any('pending' in e.get('status', '') for e in rows))
 
     def test_lock_is_byte_equal(self):
         self.assertEqual(hashlib.sha256(le.LOCK.read_bytes()).hexdigest(), LOCK_SHA)
@@ -36,6 +43,7 @@ class LockExceptions(unittest.TestCase):
     def test_rejects_other_reference_field_or_stale_lock(self):
         cases = [lambda d: d['exceptions'][0].update(ref='SW202'),
                  lambda d: d['exceptions'][0].update(field='x_mm'),
+                 lambda d: d['exceptions'][0].update(field='hole_d_mm'),
                  lambda d: d['exceptions'][0].update(field='assembly_pcb_z_mm'),
                  lambda d: d['exceptions'][0].update(lock_value=90),
                  lambda d: d['exceptions'][0].update(decision='DS-300'),
@@ -51,8 +59,8 @@ class LockExceptions(unittest.TestCase):
         got = le.apply('osc-control', rows, ex)
         self.assertEqual((got[0]['rot_deg'], got[0]['domain']), (0, 'P'))
         self.assertEqual(got[0]['x_mm'], 31.5)
-        # Old value ['DS-355']; new value adds DS-363 (the domain row, FA stage 1b step 3).
-        self.assertEqual(got[0]['lock_exception'], ['DS-355', 'DS-363'])
+        # Old value ['DS-355', 'DS-363']; new value ['DS-355', 'DS-365'] (owner decision DS-365 replaces the pending row).
+        self.assertEqual(got[0]['lock_exception'], ['DS-355', 'DS-365'])
         self.assertEqual(got[1], rows[1])
         self.assertEqual(le.apply('osc-octave-2', rows, ex), rows)
         self.assertEqual(rows[0]['rot_deg'], 180)
@@ -79,7 +87,7 @@ class LockExceptions(unittest.TestCase):
             with self.assertRaises(ValueError):
                 le.for_board('osc-control', lock, stale)
         # Old value 2; new value 4: the DS-363 domain rows join the DS-355 rotation rows (FA stage 1b step 3).
-        self.assertEqual(len(le.for_board('osc-control', lock)), 4)
+        self.assertEqual(len(le.for_board('osc-control', lock)), 12)  # 4 -> 12: DS-365 adds component, depth, group and kind rows
         uid = next(e['uid'] for e in le.load() if e['ref'] == 'SW201')
         other = {**lock, uid: {**lock[uid], 'rot_deg': 90}}
         with self.assertRaises(ValueError):

@@ -21,7 +21,9 @@ class FaContactBounds(unittest.TestCase):
 
     def test_covers_every_o_link_and_joint_part(self):
         ids = {c['id'] for c in self.r['single_contact']}
-        self.assertEqual(ids, {'O-K-O1', 'O-K-O3', 'O-K-O5'} | {f'EL-P-E{i}:{b}' for i in range(1, 7) for b in ('EL', 'P')})
+        # FA stage 1b steps 2 and 3 (DS-364 (e)). Old value: the O-K links and EL-P joint parts. New value: plus
+        # P-K-P-L08, the link that carries the four SUB toggle nets (DS-358).
+        self.assertEqual(ids, {'O-K-O1', 'O-K-O3', 'O-K-O5', 'P-K-P-L08'} | {f'EL-P-E{i}:{b}' for i in range(1, 7) for b in ('EL', 'P')})
         self.assertEqual({(x['branch'], x['case']) for x in self.r['branch_return']['rows']},
                          {(b, c) for b in ('JL', 'JR', 'P') for c in ('normal', 'one_post_open', 'all_posts_open')})
 
