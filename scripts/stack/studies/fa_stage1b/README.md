@@ -1,4 +1,4 @@
-# FA stage 1b: sources (in progress; step 5 done under DS-366; the step 6 rebind under DS-369 stops on 2 links)
+# FA stage 1b: sources (in progress; step 5 done under DS-366; the step 6 rebind under DS-370 stops on 4 unlisted rows)
 
 This is DS-350, Addendum 7, stage 1b, with DS-353 (FA approved), DS-354 (SUB in scope, open parts stay open) and DS-355 (SW201/SW401 rotation exception).
 - Branch `local/fh12-adopt-20261207`, worktree wt-b.
@@ -240,3 +240,18 @@ The rebind waits for a ruling on the seven P-K links.
   - JL-K-JL-L08: J706 at 2.675 mm, against the listed 0.055 mm.
 - **Collar expectation.** `test_foil_collar_geometry` holds no COLLAR-K-SUP-1 coordinate. The collar follows the hole
   through `partition.json` `supports`.
+
+## Under DS-370 the per-part screen report finds 4 unlisted rows on 3 listed links
+
+`records/step6-ds370-stop.json` holds the evidence, and `screens_probe.py` produces it. The tree stays at the gate record.
+- **Source change, not applied.** `records/step6-rebind-ds370-wip.patch` holds:
+  - the 6-row table, keyed by link, screen and pad;
+  - `all_screens`, which reports every failing screen of a link, per panel-hardware part;
+  - the exact-depth matching, with stale rows failing;
+  - the checker comparing the recorded screens, and the tests.
+- **Listed rows.** All 6 DS-370 rows are met at exactly their depth.
+- **STOP.** A second jack sits under three of the listed screens:
+  - JL-K-JL-L03: tail over J608, 0.585 mm;
+  - JL-K-JL-L07: tail over J408, 1.505 mm;
+  - JL-K-JL-L08: field over J707, 0.055 mm, and tail over J707, 2.675 mm.
+- **The other 9 rebinds** still meet no screen.

@@ -102,12 +102,12 @@ def build():
                        **{k: nw[k] for k in RECTS}},
                'changed_rects': [k for k in RECTS if old[k] != nw[k]],
                'new_equals_target': {k: nw[k] == v for k, v in target.items()},
-               'gate_screen_at_new_position': b[lid]['position_rebind']['gate_screen'],
+               'gate_screens_at_new_position': b[lid]['position_rebind']['gate_screens'],
                'cable_needed_mm': [a[lid]['cable_needed_mm'], b[lid]['cable_needed_mm']],
                'displaced': {'old': a[lid]['displaced'], 'new': b[lid]['displaced']}}
         row['link_geometry_digest'] = {'old': link_digest(a[lid]), 'new': link_digest(b[lid])}
         if b[lid]['position_rebind'].get('open_finding'):
-            row['open_finding'] = b[lid]['position_rebind']['gate_screen']
+            row['open_findings'] = b[lid]['position_rebind']['gate_screens']
         if lid in run2e:
             row['new_equals_run2e_hand_site'] = {k: nw[k] == run2e[lid]['geometry'][k] for k in RECTS}
         rebound[lid] = row
@@ -122,7 +122,7 @@ def build():
                        'riders_equal_previous': riders(a[name]) == riders(b[name])}
                 for name in doc['c6']['changed_links']}
     return {
-        'record': 'FA stage 1b step 6: c6 rebind for the 13 position rebinds (DS-367, DS-368, DS-369)',
+        'record': 'FA stage 1b step 6: c6 rebind for the 13 position rebinds (DS-367 to DS-370)',
         'pin_rule': 'DS-369: the links_gate_c6.py geometry and output pins are copied from new_source_pins and '
                     'new_output_links_sha256 of this record; test_c6_rebind.py recomputes them from link-gate.json',
         'status': 'unvalidated draft; nothing adopted; #318 HOLD',

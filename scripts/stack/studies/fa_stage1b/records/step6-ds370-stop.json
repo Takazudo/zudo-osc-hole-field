@@ -1,0 +1,194 @@
+{
+ "record": "FA stage 1b step 6 under DS-370: STOP, the per-part screen report finds 4 unlisted rows on 3 listed links",
+ "status": "unvalidated draft; courtyard level; nothing adopted; nothing moved; #318 HOLD",
+ "base": "merge of wt-a a84b7b1f (DS-370)",
+ "source_change": "records/step6-rebind-ds370-wip.patch (not applied): the DS-369 patch plus the 6-row table keyed by link, screen and pad; links_gate.all_screens reports every failing screen of a link, per panel-hardware part (panel_hits), beside the search screens and the forbidden items under the front tail and the K field and tail; open_finding_errors matches each screen to a row at exactly its depth (deeper, other, unlisted fail; a row no screen meets is stale); the checker recomputes and compares the recorded gate_screens; test_position_rebinds and the test_links tail expectation updated",
+ "method": "screens_probe.py: links_gate.generate() with the patch, collecting each rebound link's all_screens instead of raising; depth = largest pad penetration (stackgeom.overlap_depth) per panel part, equal to the search screen depth for the DS-369 rows",
+ "all_screens": {
+  "JL-K-JL-L03": [
+   [
+    "first 4.0 mm of the front tail on panel hardware J607",
+    0.585
+   ],
+   [
+    "first 4.0 mm of the front tail on panel hardware J608",
+    0.585
+   ]
+  ],
+  "JL-K-JL-L04": [],
+  "JL-K-JL-L05": [],
+  "JL-K-JL-L06": [],
+  "JL-K-JL-L07": [
+   [
+    "first 4.0 mm of the front tail on panel hardware J407",
+    2.475
+   ],
+   [
+    "first 4.0 mm of the front tail on panel hardware J408",
+    1.505
+   ],
+   [
+    "front field on panel hardware J407",
+    0.275
+   ]
+  ],
+  "JL-K-JL-L08": [
+   [
+    "first 4.0 mm of the front tail on panel hardware J706",
+    2.675
+   ],
+   [
+    "first 4.0 mm of the front tail on panel hardware J707",
+    2.675
+   ],
+   [
+    "front field on panel hardware J706",
+    0.055
+   ],
+   [
+    "front field on panel hardware J707",
+    0.055
+   ]
+  ],
+  "P-K-P-L04.01.01.01": [],
+  "P-K-P-L04.01.01.02": [],
+  "P-K-P-L04.01.02.01": [],
+  "P-K-P-L04.02.01.01": [],
+  "P-K-P-L06.01.01": [
+   [
+    "first 4.0 mm of the front tail on panel hardware RV204",
+    1.15
+   ]
+  ],
+  "P-K-P-L06.03.01": [],
+  "P-K-P-L12.01.02.02": []
+ },
+ "unlisted_rows": [
+  {
+   "link": "JL-K-JL-L03",
+   "screen": "first 4.0 mm of the front tail on panel hardware J608",
+   "pad": "J608",
+   "depth_mm": 0.585,
+   "link_rect": {
+    "front_tail_first": [
+     94.72,
+     110.6,
+     98.72,
+     131.1
+    ]
+   },
+   "pads_met": [
+    [
+     98.235,
+     119.305,
+     100.765,
+     121.735
+    ],
+    [
+     98.135,
+     122.255,
+     100.865,
+     124.985
+    ],
+    [
+     98.135,
+     130.555,
+     100.865,
+     133.285
+    ]
+   ]
+  },
+  {
+   "link": "JL-K-JL-L07",
+   "screen": "first 4.0 mm of the front tail on panel hardware J408",
+   "pad": "J408",
+   "depth_mm": 1.505,
+   "link_rect": {
+    "front_tail_first": [
+     53.57,
+     116.81,
+     74.07,
+     120.81
+    ]
+   },
+   "pads_met": [
+    [
+     64.235,
+     119.305,
+     66.765,
+     121.735
+    ]
+   ]
+  },
+  {
+   "link": "JL-K-JL-L08",
+   "screen": "first 4.0 mm of the front tail on panel hardware J707",
+   "pad": "J707",
+   "depth_mm": 2.675,
+   "link_rect": {
+    "front_tail_first": [
+     115.19,
+     98.75,
+     119.19,
+     119.25
+    ]
+   },
+   "pads_met": [
+    [
+     115.235,
+     105.305,
+     117.765,
+     107.735
+    ],
+    [
+     115.135,
+     108.255,
+     117.865,
+     110.985
+    ],
+    [
+     115.135,
+     116.555,
+     117.865,
+     119.285
+    ]
+   ]
+  },
+  {
+   "link": "JL-K-JL-L08",
+   "screen": "front field on panel hardware J707",
+   "pad": "J707",
+   "depth_mm": 0.055,
+   "link_rect": {
+    "front_connector": [
+     109.09,
+     96.2,
+     115.19,
+     121.8
+    ]
+   },
+   "pads_met": [
+    [
+     115.135,
+     108.255,
+     117.865,
+     110.985
+    ],
+    [
+     115.135,
+     116.555,
+     117.865,
+     119.285
+    ]
+   ]
+  }
+ ],
+ "listed_rows_confirmed": "all 6 DS-370 rows are met at exactly their listed depth",
+ "stop_reason": "DS-370 keys the table by link, screen and pad. Reporting per panel part (the search reports one part per screen) shows a second jack under three of the listed screens; the gate refuses these unlisted rows. No new link fails: the 9 other rebinds still meet no screen.",
+ "question_for_ruling": "List the 4 rows (L03 tail J608 0.585; L07 tail J408 1.505; L08 field J707 0.055; L08 tail J707 2.675) beside the 6, making 10 rows on 4 links, or rule otherwise",
+ "not_run": [
+  "rebind commit, gate regeneration, pins, regen-all, chain, reader tests on the DS-370 patch (stopped at the gate)",
+  "step 6",
+  "DS-362 (3)"
+ ]
+}
