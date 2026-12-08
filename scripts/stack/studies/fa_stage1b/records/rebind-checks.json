@@ -1,0 +1,1856 @@
+{
+ "record": "FA stage 1b step 6: gate rules on the 13 rebound links, old and new (DS-367 (2), DS-368)",
+ "status": "unvalidated draft; courtyard level; nothing adopted; #318 HOLD",
+ "base": "2f9a79a9",
+ "rules": {
+  "slot_web_mm": 2.0,
+  "field_margin_mm (board_edge_margin_mm)": 0.3,
+  "cut_out": [
+   4.0,
+   8.0,
+   98.0,
+   118.5
+  ],
+  "K_SUP_1": [
+   15.5,
+   121.0
+  ],
+  "hole_d_mm": 3.2,
+  "p_outline": "partition.json boards.P (DS-366), fields under 0.5 mm listed"
+ },
+ "outlines": {
+  "K_cut": [
+   [
+    4.0,
+    118.5
+   ],
+   [
+    98.0,
+    118.5
+   ],
+   [
+    98.0,
+    8.0
+   ],
+   [
+    314.0,
+    8.0
+   ],
+   [
+    314.0,
+    246.0
+   ],
+   [
+    258.0,
+    246.0
+   ],
+   [
+    258.0,
+    292.0
+   ],
+   [
+    4.0,
+    292.0
+   ]
+  ],
+  "supports_cut": [
+   [
+    15.5,
+    121.0
+   ],
+   [
+    311.5,
+    10.5
+   ],
+   [
+    6.5,
+    160.0
+   ],
+   [
+    311.5,
+    160.0
+   ],
+   [
+    6.5,
+    243.0
+   ],
+   [
+    311.5,
+    243.0
+   ],
+   [
+    6.5,
+    289.5
+   ],
+   [
+    255.5,
+    289.5
+   ]
+  ]
+ },
+ "links": {
+  "JL-K-JL-L03": {
+   "old_on_uncut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 93.25,
+    "slot_edge_segment": [
+     [
+      4.0,
+      8.0
+     ],
+     [
+      314.0,
+      8.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 97.8868,
+    "slot_hole": [
+     6.5,
+     160.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 91.2,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 39.2,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true
+   },
+   "old_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 0.75,
+    "slot_edge_segment": [
+     [
+      4.0,
+      118.5
+     ],
+     [
+      98.0,
+      118.5
+     ]
+    ],
+    "slot_web_ok": false,
+    "slot_hole_web_mm": 81.65,
+    "slot_hole": [
+     15.5,
+     121.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 7.9,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 39.2,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 81.65,
+     "K_connector": 88.8,
+     "K_tail": 83.15
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "new_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 2.37,
+    "slot_edge_segment": [
+     [
+      4.0,
+      118.5
+     ],
+     [
+      98.0,
+      118.5
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 83.27,
+    "slot_hole": [
+     15.5,
+     121.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 10.02,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 30.35,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 83.27,
+     "K_connector": 90.92,
+     "K_tail": 84.77
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "overlap_with_other_links_new": [],
+   "allocation_old": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "allocation_new": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "gate_check_4_ratio": {
+    "old": 0.8285706119857141,
+    "new": 0.8285706119857141
+   },
+   "L03_slot_edge_to_x98_mm": 2.37,
+   "L03_reading": "target slot 2.37 mm from the x 98 edge, not about 0.75 mm",
+   "rule_failures_new": []
+  },
+  "JL-K-JL-L04": {
+   "old_on_uncut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 17.25,
+    "slot_edge_segment": [
+     [
+      4.0,
+      292.0
+     ],
+     [
+      4.0,
+      8.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 31.1586,
+    "slot_hole": [
+     6.5,
+     160.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 5.5,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 31.2,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true
+   },
+   "old_on_cut_K": {
+    "slot_inside_K": false,
+    "slot_edge_mm": 0.0,
+    "slot_edge_segment": [
+     [
+      4.0,
+      118.5
+     ],
+     [
+      98.0,
+      118.5
+     ]
+    ],
+    "slot_web_ok": false,
+    "slot_hole_web_mm": 4.15,
+    "slot_hole": [
+     15.5,
+     121.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": false,
+    "K_field_edge_mm": 0.0,
+    "K_field_margin_ok": false,
+    "K_tail_on_K": false,
+    "front_field_inside": true,
+    "front_field_edge_mm": 31.2,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 4.15,
+     "K_connector": -1.6,
+     "K_tail": -1.5
+    },
+    "K_SUP_1_collar_ok": false,
+    "cut_out_overlap": {
+     "slot": true,
+     "K_connector": true,
+     "K_tail": true
+    }
+   },
+   "new_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 3.75,
+    "slot_edge_segment": [
+     [
+      4.0,
+      118.5
+     ],
+     [
+      98.0,
+      118.5
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 14.0699,
+    "slot_hole": [
+     15.5,
+     121.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 1.7,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 18.2,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 14.0699,
+     "K_connector": 2.27,
+     "K_tail": 8.5224
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "overlap_with_other_links_new": [],
+   "allocation_old": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "allocation_new": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "gate_check_4_ratio": {
+    "old": 0.828562302360614,
+    "new": 0.828562302360614
+   },
+   "rule_failures_new": []
+  },
+  "JL-K-JL-L05": {
+   "old_on_uncut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 19.25,
+    "slot_edge_segment": [
+     [
+      4.0,
+      8.0
+     ],
+     [
+      314.0,
+      8.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 42.9211,
+    "slot_hole": [
+     6.5,
+     10.5
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 17.2,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 5.2,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true
+   },
+   "old_on_cut_K": {
+    "slot_inside_K": false,
+    "slot_edge_mm": 48.75,
+    "slot_edge_segment": [
+     [
+      98.0,
+      118.5
+     ],
+     [
+      98.0,
+      8.0
+     ]
+    ],
+    "slot_web_ok": false,
+    "slot_hole_web_mm": 77.521,
+    "slot_hole": [
+     15.5,
+     121.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": false,
+    "K_field_edge_mm": 37.0,
+    "K_field_margin_ok": false,
+    "K_tail_on_K": false,
+    "front_field_inside": true,
+    "front_field_edge_mm": 5.2,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 77.521,
+     "K_connector": 78.9009,
+     "K_tail": 78.5974
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": true,
+     "K_connector": true,
+     "K_tail": true
+    }
+   },
+   "new_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 0.38,
+    "slot_edge_segment": [
+     [
+      98.0,
+      118.5
+     ],
+     [
+      98.0,
+      8.0
+     ]
+    ],
+    "slot_web_ok": false,
+    "slot_hole_web_mm": 104.5107,
+    "slot_hole": [
+     15.5,
+     121.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 10.03,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 11.19,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 104.5107,
+     "K_connector": 111.0265,
+     "K_tail": 105.9959
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "overlap_with_other_links_new": [],
+   "allocation_old": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "allocation_new": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "gate_check_4_ratio": {
+    "old": 0.8285706119857141,
+    "new": 0.8285706119857141
+   },
+   "ds345_notch": {
+    "slot": [
+     98.38,
+     33.24,
+     99.88,
+     54.74
+    ],
+    "gap_to_cut_out_edge_mm": 0.38,
+    "segments_within_web": [
+     [
+      [
+       98.0,
+       118.5
+      ],
+      [
+       98.0,
+       8.0
+      ]
+     ]
+    ],
+    "opens_into_cut_out_edge_x98": true,
+    "slot_on_board_material": true,
+    "K_connector_on_board_material": true,
+    "K_tail_on_board_material": true,
+    "covered": true
+   },
+   "notch_reading": "the slot web to the x 98 cut-out edge is the notch's open edge; every other segment keeps the 2.0 mm web",
+   "rule_failures_new": []
+  },
+  "JL-K-JL-L06": {
+   "old_on_uncut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 17.25,
+    "slot_edge_segment": [
+     [
+      4.0,
+      8.0
+     ],
+     [
+      314.0,
+      8.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 89.354,
+    "slot_hole": [
+     6.5,
+     10.5
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 15.2,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 3.2,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true
+   },
+   "old_on_cut_K": {
+    "slot_inside_K": false,
+    "slot_edge_mm": 0.25,
+    "slot_edge_segment": [
+     [
+      98.0,
+      118.5
+     ],
+     [
+      98.0,
+      8.0
+     ]
+    ],
+    "slot_web_ok": false,
+    "slot_hole_web_mm": 108.0979,
+    "slot_hole": [
+     15.5,
+     121.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 5.4,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": false,
+    "front_field_inside": true,
+    "front_field_edge_mm": 3.2,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 108.0979,
+     "K_connector": 112.1508,
+     "K_tail": 109.5424
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": true,
+     "K_connector": false,
+     "K_tail": true
+    }
+   },
+   "new_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 17.25,
+    "slot_edge_segment": [
+     [
+      98.0,
+      8.0
+     ],
+     [
+      314.0,
+      8.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 123.5544,
+    "slot_hole": [
+     15.5,
+     121.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 15.2,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 3.2,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 123.5544,
+     "K_connector": 128.2278,
+     "K_tail": 125.0595
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "overlap_with_other_links_new": [],
+   "allocation_old": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "allocation_new": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "gate_check_4_ratio": {
+    "old": 0.8284617334890508,
+    "new": 0.8284617334890508
+   },
+   "rule_failures_new": []
+  },
+  "JL-K-JL-L07": {
+   "old_on_uncut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 43.75,
+    "slot_edge_segment": [
+     [
+      4.0,
+      292.0
+     ],
+     [
+      4.0,
+      8.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 68.5579,
+    "slot_hole": [
+     6.5,
+     10.5
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 50.9,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 32.0,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true
+   },
+   "old_on_cut_K": {
+    "slot_inside_K": false,
+    "slot_edge_mm": 29.75,
+    "slot_edge_segment": [
+     [
+      4.0,
+      118.5
+     ],
+     [
+      98.0,
+      118.5
+     ]
+    ],
+    "slot_web_ok": false,
+    "slot_hole_web_mm": 44.0084,
+    "slot_hole": [
+     15.5,
+     121.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": false,
+    "K_field_edge_mm": 27.7,
+    "K_field_margin_ok": false,
+    "K_tail_on_K": false,
+    "front_field_inside": true,
+    "front_field_edge_mm": 32.0,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 44.0084,
+     "K_connector": 48.0427,
+     "K_tail": 45.4279
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": true,
+     "K_connector": true,
+     "K_tail": true
+    }
+   },
+   "new_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 3.96,
+    "slot_edge_segment": [
+     [
+      4.0,
+      118.5
+     ],
+     [
+      98.0,
+      118.5
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 35.9984,
+    "slot_hole": [
+     15.5,
+     121.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 11.11,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 47.02,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 35.9984,
+     "K_connector": 34.9486,
+     "K_tail": 36.5849
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "overlap_with_other_links_new": [],
+   "allocation_old": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "allocation_new": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "gate_check_4_ratio": {
+    "old": 0.8285706119857141,
+    "new": 0.8285706119857141
+   },
+   "rule_failures_new": []
+  },
+  "JL-K-JL-L08": {
+   "old_on_uncut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 59.25,
+    "slot_edge_segment": [
+     [
+      4.0,
+      8.0
+     ],
+     [
+      314.0,
+      8.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 99.5663,
+    "slot_hole": [
+     6.5,
+     10.5
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 57.2,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 45.2,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true
+   },
+   "old_on_cut_K": {
+    "slot_inside_K": false,
+    "slot_edge_mm": 6.25,
+    "slot_edge_segment": [
+     [
+      98.0,
+      118.5
+     ],
+     [
+      98.0,
+      8.0
+     ]
+    ],
+    "slot_web_ok": false,
+    "slot_hole_web_mm": 79.8102,
+    "slot_hole": [
+     15.5,
+     121.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": false,
+    "K_field_edge_mm": 0.0,
+    "K_field_margin_ok": false,
+    "K_tail_on_K": false,
+    "front_field_inside": true,
+    "front_field_edge_mm": 45.2,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 79.8102,
+     "K_connector": 85.6906,
+     "K_tail": 81.3857
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": true,
+     "K_connector": true,
+     "K_tail": true
+    }
+   },
+   "new_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 25.34,
+    "slot_edge_segment": [
+     [
+      4.0,
+      118.5
+     ],
+     [
+      98.0,
+      118.5
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 106.2472,
+    "slot_hole": [
+     15.5,
+     121.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 32.49,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 42.2,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 106.2472,
+     "K_connector": 113.39,
+     "K_tail": 107.754
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "overlap_with_other_links_new": [],
+   "allocation_old": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "allocation_new": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "gate_check_4_ratio": {
+    "old": 0.8284617334890508,
+    "new": 0.8284617334890508
+   },
+   "rule_failures_new": []
+  },
+  "P-K-P-L04.01.01.01": {
+   "old_on_uncut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 35.25,
+    "slot_edge_segment": [
+     [
+      258.0,
+      292.0
+     ],
+     [
+      4.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 45.788,
+    "slot_hole": [
+     255.5,
+     289.5
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 23.5,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 54.4,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true
+   },
+   "old_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 35.25,
+    "slot_edge_segment": [
+     [
+      258.0,
+      292.0
+     ],
+     [
+      4.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 45.788,
+    "slot_hole": [
+     255.5,
+     289.5
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 23.5,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 54.4,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 239.4874,
+     "K_connector": 241.8691,
+     "K_tail": 240.7399
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "new_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 35.25,
+    "slot_edge_segment": [
+     [
+      258.0,
+      292.0
+     ],
+     [
+      4.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 45.788,
+    "slot_hole": [
+     255.5,
+     289.5
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 23.5,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 53.0,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 239.4874,
+     "K_connector": 241.8691,
+     "K_tail": 240.7399
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "overlap_with_other_links_new": [],
+   "allocation_old": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "allocation_new": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "gate_check_4_ratio": {
+    "old": 0.9231259913908995,
+    "new": 0.9231259913908995
+   },
+   "rule_failures_new": []
+  },
+  "P-K-P-L04.01.01.02": {
+   "old_on_uncut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 19.75,
+    "slot_edge_segment": [
+     [
+      258.0,
+      246.0
+     ],
+     [
+      258.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 35.4152,
+    "slot_hole": [
+     255.5,
+     289.5
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 17.7,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 54.4,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true
+   },
+   "old_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 19.75,
+    "slot_edge_segment": [
+     [
+      258.0,
+      246.0
+     ],
+     [
+      258.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 35.4152,
+    "slot_hole": [
+     255.5,
+     289.5
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 17.7,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 54.4,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 253.7833,
+     "K_connector": 255.8976,
+     "K_tail": 254.9992
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "new_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 19.75,
+    "slot_edge_segment": [
+     [
+      258.0,
+      246.0
+     ],
+     [
+      258.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 35.4152,
+    "slot_hole": [
+     255.5,
+     289.5
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 17.7,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 53.0,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 253.7833,
+     "K_connector": 255.8976,
+     "K_tail": 254.9992
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "overlap_with_other_links_new": [],
+   "allocation_old": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "allocation_new": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "gate_check_4_ratio": {
+    "old": 0.9231259913908995,
+    "new": 0.9231259913908995
+   },
+   "rule_failures_new": []
+  },
+  "P-K-P-L04.01.02.01": {
+   "old_on_uncut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 44.688,
+    "slot_edge_segment": [
+     [
+      258.0,
+      246.0
+     ],
+     [
+      258.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 62.4405,
+    "slot_hole": [
+     255.5,
+     289.5
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 39.1667,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 39.8333,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true
+   },
+   "old_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 44.688,
+    "slot_edge_segment": [
+     [
+      258.0,
+      246.0
+     ],
+     [
+      258.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 62.4405,
+    "slot_hole": [
+     255.5,
+     289.5
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 39.1667,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 39.8333,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 224.5644,
+     "K_connector": 226.6801,
+     "K_tail": 225.7789
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "new_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 44.688,
+    "slot_edge_segment": [
+     [
+      258.0,
+      246.0
+     ],
+     [
+      258.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 62.4405,
+    "slot_hole": [
+     255.5,
+     289.5
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 39.1667,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 41.2333,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 224.5644,
+     "K_connector": 226.6801,
+     "K_tail": 225.7789
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "overlap_with_other_links_new": [],
+   "allocation_old": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "allocation_new": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "gate_check_4_ratio": {
+    "old": 0.2968979259848814,
+    "new": 0.2968979259848814
+   },
+   "rule_failures_new": []
+  },
+  "P-K-P-L04.02.01.01": {
+   "old_on_uncut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 2.75,
+    "slot_edge_segment": [
+     [
+      258.0,
+      246.0
+     ],
+     [
+      258.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 31.151,
+    "slot_hole": [
+     255.5,
+     289.5
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 0.7,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 54.4,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true
+   },
+   "old_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 2.75,
+    "slot_edge_segment": [
+     [
+      258.0,
+      246.0
+     ],
+     [
+      258.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 31.151,
+    "slot_hole": [
+     255.5,
+     289.5
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 0.7,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 54.4,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 268.3928,
+     "K_connector": 270.2654,
+     "K_tail": 269.5745
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "new_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 2.75,
+    "slot_edge_segment": [
+     [
+      258.0,
+      246.0
+     ],
+     [
+      258.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 31.151,
+    "slot_hole": [
+     255.5,
+     289.5
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 0.7,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 53.0,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 268.3928,
+     "K_connector": 270.2654,
+     "K_tail": 269.5745
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "overlap_with_other_links_new": [],
+   "allocation_old": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "allocation_new": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "gate_check_4_ratio": {
+    "old": 0.9231259913908995,
+    "new": 0.9231259913908995
+   },
+   "rule_failures_new": []
+  },
+  "P-K-P-L06.01.01": {
+   "old_on_uncut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 24.45,
+    "slot_edge_segment": [
+     [
+      4.0,
+      292.0
+     ],
+     [
+      4.0,
+      8.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 20.4863,
+    "slot_hole": [
+     6.5,
+     243.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 22.4,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 21.3,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true
+   },
+   "old_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 24.45,
+    "slot_edge_segment": [
+     [
+      4.0,
+      292.0
+     ],
+     [
+      4.0,
+      118.5
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 20.4863,
+    "slot_hole": [
+     6.5,
+     243.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 22.4,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 21.3,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 117.1582,
+     "K_connector": 124.0736,
+     "K_tail": 118.7042
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "new_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 24.45,
+    "slot_edge_segment": [
+     [
+      4.0,
+      292.0
+     ],
+     [
+      4.0,
+      118.5
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 20.4863,
+    "slot_hole": [
+     6.5,
+     243.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 22.4,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 22.7,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 117.1582,
+     "K_connector": 124.0736,
+     "K_tail": 118.7042
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "overlap_with_other_links_new": [],
+   "allocation_old": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "allocation_new": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "gate_check_4_ratio": {
+    "old": 0.8675832020039402,
+    "new": 0.8675832020039402
+   },
+   "rule_failures_new": []
+  },
+  "P-K-P-L06.03.01": {
+   "old_on_uncut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 49.25,
+    "slot_edge_segment": [
+     [
+      258.0,
+      292.0
+     ],
+     [
+      4.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 53.1506,
+    "slot_hole": [
+     6.5,
+     243.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 37.5,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 23.509,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true
+   },
+   "old_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 49.25,
+    "slot_edge_segment": [
+     [
+      258.0,
+      292.0
+     ],
+     [
+      4.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 53.1506,
+    "slot_hole": [
+     6.5,
+     243.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 37.5,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 23.509,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 127.0589,
+     "K_connector": 133.0865,
+     "K_tail": 128.6387
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "new_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 49.25,
+    "slot_edge_segment": [
+     [
+      258.0,
+      292.0
+     ],
+     [
+      4.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 53.1506,
+    "slot_hole": [
+     6.5,
+     243.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 37.5,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 24.9085,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 127.0589,
+     "K_connector": 133.0865,
+     "K_tail": 128.6387
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "overlap_with_other_links_new": [],
+   "allocation_old": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "allocation_new": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "gate_check_4_ratio": {
+    "old": 0.5776494665974624,
+    "new": 0.5776494665974624
+   },
+   "rule_failures_new": []
+  },
+  "P-K-P-L12.01.02.02": {
+   "old_on_uncut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 35.75,
+    "slot_edge_segment": [
+     [
+      258.0,
+      292.0
+     ],
+     [
+      4.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 113.5013,
+    "slot_hole": [
+     6.5,
+     243.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 42.9,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 12.0,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true
+   },
+   "old_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 35.75,
+    "slot_edge_segment": [
+     [
+      258.0,
+      292.0
+     ],
+     [
+      4.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 113.5013,
+    "slot_hole": [
+     6.5,
+     243.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 42.9,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 12.0,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 168.7506,
+     "K_connector": 158.3559,
+     "K_tail": 164.6697
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "new_on_cut_K": {
+    "slot_inside_K": true,
+    "slot_edge_mm": 35.75,
+    "slot_edge_segment": [
+     [
+      258.0,
+      292.0
+     ],
+     [
+      4.0,
+      292.0
+     ]
+    ],
+    "slot_web_ok": true,
+    "slot_hole_web_mm": 113.5013,
+    "slot_hole": [
+     6.5,
+     243.0
+    ],
+    "slot_hole_web_ok": true,
+    "K_field_inside": true,
+    "K_field_edge_mm": 42.9,
+    "K_field_margin_ok": true,
+    "K_tail_on_K": true,
+    "front_field_inside": true,
+    "front_field_edge_mm": 13.4,
+    "front_field_margin_ok": true,
+    "front_field_under_0p5": false,
+    "front_tail_on_front": true,
+    "slot_under_front": true,
+    "K_SUP_1_collar_clear_mm": {
+     "slot": 168.7506,
+     "K_connector": 158.3559,
+     "K_tail": 164.6697
+    },
+    "K_SUP_1_collar_ok": true,
+    "cut_out_overlap": {
+     "slot": false,
+     "K_connector": false,
+     "K_tail": false
+    }
+   },
+   "overlap_with_other_links_new": [],
+   "allocation_old": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "allocation_new": {
+    "ds77_ds120": [],
+    "t1_t5": [],
+    "c6_order": []
+   },
+   "gate_check_4_ratio": {
+    "old": 0.21360920194543695,
+    "new": 0.21360920194543695
+   },
+   "rule_failures_new": []
+  }
+ },
+ "stops": [],
+ "summary": {
+  "links": 13,
+  "with_rule_failure": 0
+ }
+}

@@ -1,4 +1,4 @@
-# FA stage 1b: sources (in progress; step 5 done under DS-366, step 6 next)
+# FA stage 1b: sources (in progress; step 5 done under DS-366; the step 6 rebind stops on 4 links)
 
 This is DS-350, Addendum 7, stage 1b, with DS-353 (FA approved), DS-354 (SUB in scope, open parts stay open) and DS-355 (SW201/SW401 rotation exception).
 - Branch `local/fh12-adopt-20261207`, worktree wt-b.
@@ -199,3 +199,27 @@ d5bd128a slot record and the target K and front-board FH12.
 - **The other 46 links** agree.
 
 The rebind waits for a ruling on the seven P-K links.
+
+## The step 6 rebind (DS-367, DS-368) stops on 4 of 13 links at the gate's panel-hardware screens
+
+`records/step6-rebind-stop.json` holds the evidence. Nothing is moved, and the c6 pins are not rebound.
+- **Source change, not applied.** `records/step6-rebind-wip.patch` (against 2f9a79a9) adds `position_rebinds` to
+  `links_gate.py`: a rebound link is built at its ruled slot, direction and tail extensions after the unchanged search
+  and part 2, and is not searched. `link-gate-options.json` gets the 13 rebinds, derived from the three-way table.
+- **Replay** (`c6_rebind.py`, `records/c6-rebind.json`). The new rectangles equal the target boards. The six JL links
+  also equal the DS-248 hand re-site in `fh12-site-run2e.json`.
+  - The signal and positions pins are unchanged, and c6's eight links keep their positions and riders.
+  - The other 49 links keep every rectangle. Only the `latch_reach` remaining lists of JL-K-JL-L02 and JL-P-K-JL-L01
+    change.
+  - The O-K front ends of O1, O3 and O5 stay at the gate record.
+- **Listed rules** (`rebind_checks.py`, `records/rebind-checks.json`). All 13 links pass on the cut K outline: slot
+  web, 0.3 mm field margin, K-SUP-1 collar, hole webs, P outline, overlap, allocation and gate check 4 (ratios old =
+  new).
+  - JL-K-JL-L03's target slot is 2.37 mm from x 98.
+  - JL-K-JL-L05 is covered by the DS-345 notch as DS-367 limits it.
+- **STOP.** The gate's own panel-hardware screens refuse four target positions:
+  - JL-K-JL-L03: the first 4.0 mm of the front tail meets J607 (0.585 mm);
+  - JL-K-JL-L07: the front field meets J407 (0.275 mm);
+  - JL-K-JL-L08: the front field meets J706 (0.055 mm);
+  - P-K-P-L06.01.01: the first 4.0 mm of the front tail meets RV204 (1.15 mm).
+- **Not run:** step 6 and DS-362 (3). Step 6 stays blocked while JL-K-JL-L03, L07 and L08 are inside the cut-out.
