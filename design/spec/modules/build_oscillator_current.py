@@ -52,7 +52,6 @@ def sheet(f, copies):
         if symbol=='LM393BIDR':a['-12V']=z['-12V']=0
         for r in RAILS:typ[r]+=n*a[r];upper[r]+=n*z[r]
         rows.append({'symbol':symbol,'whole_packages':n,'typical_unit_mA':a,'planning_unit_mA':z,'source':'OSC-ES-1 preliminary load '+load_id})
-    unquantified=sub_rows(f,typ,upper,rows)
     if base_family(f.name)=='oscillator':
         # Core's negative load is sourced by a local op-amp from the -12 V rail.
         extras=[('AS3340D core',1,(5,8,0),(6.5,10,0),'ALFA v7 p4 +15 V typical table for positive current; negative current 8/10 mA remains a planning allowance at buffered -5 V, not a manufacturer maximum.'),('Four 10 kohm jack loads',4,(.05,.05,0),(.5,.5,0),'OSC-ES-1 output-load envelope, not short-circuit demand.'),('Internal resistive/reference/shaper load reserve',1,(5,5,0),(12,12,0),'Includes sine tail, feedback and 10 kohm audio pots; conservative estimate pending operating-point measurement.'),('5 V conditioning reserve',1,(0,0,3),(0,0,6),'HC14, comparator pullups and ADG enables; estimate, not a guaranteed maximum.')]
@@ -65,6 +64,8 @@ def sheet(f, copies):
         ad=dict(zip(RAILS,a));zd=dict(zip(RAILS,z))
         for r in RAILS:typ[r]+=n*ad[r];upper[r]+=n*zd[r]
         rows.append({'load':name,'quantity':n,'typical_unit_mA':ad,'planning_unit_mA':zd,'basis':why})
+    # Appended after the existing rows so their worksheet load ids (instance:index) keep their meaning.
+    unquantified=sub_rows(f,typ,upper,rows)
     return {'family':f.name,'instances':copies,'fitted_IC_packages_per_instance':dict(sorted(count.items())),'breakdown':rows,'planning_typical_mA_per_instance':{r:round(typ[r],6) for r in RAILS},'planning_upper_mA_per_instance':{r:round(upper[r],6) for r in RAILS},'guaranteed_maximum_mA_per_instance':{r:None for r in RAILS},'maximum_status':'NOT ESTABLISHED - core conditions differ, dynamic/temperature/fault load bounds unqualified','startup_capacitors_nF_per_instance':100*sum(p.key.startswith('C_DEC_') for p in f.parts),**({'unquantified':unquantified} if unquantified else {})}
 
 

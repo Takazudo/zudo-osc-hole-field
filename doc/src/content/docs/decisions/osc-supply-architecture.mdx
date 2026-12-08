@@ -20,11 +20,11 @@ Current-load recalculation against the historical pinned-source ceilings; these 
 
 | Domain | Normal +12 / −12 / +5 mA | Conditional ramp/fault +12 / −12 / +5 mA | −12 V margin | Status |
 | --- | --- | --- | --- | --- |
-| A | 564.125 / 559.124 / 82.663 | 664.005 / 658.344 / 103.463 | -18.344 mA | REJECTED - pinned current ceiling exceeded |
+| A | 564.125 / 559.124 / 82.783 | 664.005 / 658.344 / 103.583 | -18.344 mA | REJECTED - pinned current ceiling exceeded |
 | B | 486.047 / 465.653 / 76.970 | 585.927 / 564.873 / 97.770 | 75.127 mA | PASS - arithmetic only |
 | C | 479.184 / 461.295 / 111.428 | 579.064 / 560.515 / 132.228 | 79.485 mA | PASS - arithmetic only |
 
-The current single-source comparison is **1446.895 / 1411.713 / 177.286 mA**. The two-source −12 V excess is **137.592 mA**. Three is only the aggregate arithmetic candidate count; the declared domain allocation still fails where the table reports a negative margin.
+The current single-source comparison is **1446.895 / 1411.713 / 177.406 mA**. The two-source −12 V excess is **137.592 mA**. Three is only the aggregate arithmetic candidate count; the declared domain allocation still fails where the table reports a negative margin.
 
 {/* power-comparison:end */}
 
@@ -44,11 +44,11 @@ The current arithmetic and geometric reservation do **not** establish a usable s
 
 {/* power-current:start */}
 
-All 33 signal modules, the shared reference, 368 worksheet loads and 650 fitted IC packages belong to `EXT`. These counts describe the captured master; the separate protection candidate is not a fitted implementation.
+All 33 signal modules, the shared reference, 372 worksheet loads and 656 fitted IC packages belong to `EXT`. These counts describe the captured master; the separate protection candidate is not a fitted implementation.
 
 | Requirement | +12 V | −12 V (magnitude) | +5 V |
 | --- | --- | --- | --- |
-| Normal planning load including allowances | 1,475.895 mA | 1,432.713 mA | 224.286 mA |
+| Normal planning load including allowances | 1,475.895 mA | 1,432.713 mA | 224.406 mA |
 | Minimum continuous delivery | 1,700 mA | 1,600 mA | 300 mA |
 | Minimum transient delivery for at least 20 ms | 2,000 mA | 1,900 mA | 400 mA |
 | Maximum delivered current, including limiter tolerance | 2,100 mA | 2,000 mA | 500 mA |

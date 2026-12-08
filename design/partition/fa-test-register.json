@@ -29,14 +29,14 @@
     "scripts.pcbgen.test_prerequisite_package_fields.PrerequisitePackageFieldsTests.test_control_all_packages_units_and_fixed_panel_hardware": {
      "row": "superseded",
      "outcome": "fail",
-     "signature": "AssertionError: 339 != 418",
+     "signature": "AssertionError: 341 != 418",
      "pre_fa": {
       "outcome": "pass"
      },
-     "cause": "control (P) packages fall from 418 to 339, a net change of 79: 127 GH headers BM03B-GHS-TBT(LF)(SN) leave and 48 flat-link parts enter (42 FH12, 6 TW-04-02-L-D-170-SM-P-TR joint stackers, DS-359). No non-GH reference is missing. The ruling's wording '79 missing references' is the net figure; the reference lists below are the evidence.",
+     "cause": "control (P) packages fall from 418 to 339, a net change of 79: 127 GH headers BM03B-GHS-TBT(LF)(SN) leave and 48 flat-link parts enter (42 FH12, 6 TW-04-02-L-D-170-SM-P-TR joint stackers, DS-359). No non-GH reference is missing. The ruling's wording '79 missing references' is the net figure; the reference lists below are the evidence. Step 2 (DS-363) then adds the two SUB toggles SW201 and SW401 to P: 341.",
      "control_packages": {
       "pre_fa": 418,
-      "now": 339,
+      "now": 341,
       "removed_gh_headers": [
        "J900052",
        "J900054",
@@ -216,6 +216,10 @@
        "J706001": "FH12-8S-0.5SH(55)",
        "J706101": "FH12-8S-0.5SH(55)",
        "J706201": "FH12-8S-0.5SH(55)"
+      },
+      "added_sub_toggles": {
+       "SW201": "2MS3T1B1M2QES",
+       "SW401": "2MS3T1B1M2QES"
       }
      },
      "closes": "stage 1c: rebind to the flat-link package count (old, new, reason) or retirement ruling"
@@ -307,25 +311,128 @@
     "scripts.pcbgen.test_native_component_fields.NativeComponentFieldsTests.test_complete_inventory_and_distinct_native_properties": {
      "row": "baseline",
      "outcome": "fail",
-     "signature": "AssertionError: 3731 != 3787",
+     "signature": "AssertionError: 3765 != 3787",
      "pre_fa": {
       "outcome": "fail",
       "signature": "AssertionError: 3865 != 3787"
      },
-     "cause": "found by the DS-362 (2) census, not named in the ruling: baseline failure before FA (K rows 3865 against the expectation 3787); the flat-link projection (396998c3, DS-359) removes 196 GH headers from osc-core.net (123 BM03B, 63 BM08B, 10 BM07B) and adds 62 FH12 links, so the count is 3731. Stays outside FA10."
+     "cause": "found by the DS-362 (2) census, not named in the ruling: baseline failure before FA (K rows 3865 against the expectation 3787); the flat-link projection (396998c3, DS-359) removes 196 GH headers from osc-core.net (123 BM03B, 63 BM08B, 10 BM07B) and adds 62 FH12 links, so the count is 3731. Stays outside FA10. Step 2 (DS-363) adds the 34 SUB K parts: 3765."
+    }
+   }
+  },
+  {
+   "module": "scripts.checks.test_connector_packing35",
+   "discovery": "current (scripts/checks)",
+   "step": "2+3",
+   "expected": {
+    "scripts.checks.test_connector_packing35.Fixings.test_every_current_site_clears_the_fixings": {
+     "row": "superseded",
+     "outcome": "error",
+     "signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A",
+     "pre_fa": {
+      "outcome": "pass"
+     },
+     "cause": "FA stage 1b step 2 (DS-358) frees OSC_OCT on O2/O4 and adds the four SUB crossing nets to design/reports/io-partition.json; connector_packing35.candidate() packs the live crossing set into the GH header slots and stops at /O2/SUB_SEL_A. DS-363 rules that no GH output is refreshed from the SUB crossing set: under fh12_flat_link the retained packing stays frozen (test_connector_packing35 FlatLinkFreeze) and link coverage is owned by test_link_coverage",
+     "closes": "stage 1c: retire with the GH packing, or rebind to the FH12 link slots (old, new, reason)",
+     "decisions": [
+      "DS-363",
+      "DS-358"
+     ]
+    },
+    "scripts.checks.test_connector_packing35.Fixings.test_only_the_recorded_pre_existing_conflict_is_listed": {
+     "row": "superseded",
+     "outcome": "error",
+     "signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A",
+     "pre_fa": {
+      "outcome": "pass"
+     },
+     "cause": "FA stage 1b step 2 (DS-358) frees OSC_OCT on O2/O4 and adds the four SUB crossing nets to design/reports/io-partition.json; connector_packing35.candidate() packs the live crossing set into the GH header slots and stops at /O2/SUB_SEL_A. DS-363 rules that no GH output is refreshed from the SUB crossing set: under fh12_flat_link the retained packing stays frozen (test_connector_packing35 FlatLinkFreeze) and link coverage is owned by test_link_coverage",
+     "closes": "stage 1c: retire with the GH packing, or rebind to the FH12 link slots (old, new, reason)",
+     "decisions": [
+      "DS-363",
+      "DS-358"
+     ]
+    },
+    "scripts.checks.test_connector_packing35.JackSites.test_current_packing_uses_every_site": {
+     "row": "superseded",
+     "outcome": "error",
+     "signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A",
+     "pre_fa": {
+      "outcome": "pass"
+     },
+     "cause": "FA stage 1b step 2 (DS-358) frees OSC_OCT on O2/O4 and adds the four SUB crossing nets to design/reports/io-partition.json; connector_packing35.candidate() packs the live crossing set into the GH header slots and stops at /O2/SUB_SEL_A. DS-363 rules that no GH output is refreshed from the SUB crossing set: under fh12_flat_link the retained packing stays frozen (test_connector_packing35 FlatLinkFreeze) and link coverage is owned by test_link_coverage",
+     "closes": "stage 1c: retire with the GH packing, or rebind to the FH12 link slots (old, new, reason)",
+     "decisions": [
+      "DS-363",
+      "DS-358"
+     ]
+    }
+   }
+  },
+  {
+   "module": "scripts.checks.test_gh_stable",
+   "discovery": "current (scripts/checks)",
+   "step": "2+3",
+   "whole_module": true,
+   "note": "the module has one class whose setUpClass calls candidate(); the class error is its only outcome, so no other test of the module runs",
+   "expected": {
+    "setUpClass (scripts.checks.test_gh_stable.StableHeaders)": {
+     "row": "superseded",
+     "outcome": "error",
+     "signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A",
+     "pre_fa": {
+      "outcome": "pass"
+     },
+     "cause": "FA stage 1b step 2 (DS-358) frees OSC_OCT on O2/O4 and adds the four SUB crossing nets to design/reports/io-partition.json; connector_packing35.candidate() packs the live crossing set into the GH header slots and stops at /O2/SUB_SEL_A. DS-363 rules that no GH output is refreshed from the SUB crossing set: under fh12_flat_link the retained packing stays frozen (test_connector_packing35 FlatLinkFreeze) and link coverage is owned by test_link_coverage",
+     "closes": "stage 1c: retire with the GH packing, or rebind to the FH12 link slots (old, new, reason)",
+     "decisions": [
+      "DS-363",
+      "DS-362 (4)"
+     ]
     }
    }
   }
  ],
- "history": [],
- "passes_by_construction": [
+ "history": [
   {
-   "module": "scripts.checks.test_gh_stable",
-   "decision": "DS-362 (4)",
-   "row": "passes by construction under fh12_flat_link; the test is unchanged",
-   "basis": "under fh12_flat_link connector_packing35.main() keeps the retained GH packing (85b90f23, DS-361), and the freeze test scripts/checks/test_connector_packing35.py FlatLinkFreeze pins design/partition/connector-packing-candidate.json to its pre-FA sha256 67708752064be35ba4443de5352cb90519bc5a39ab5d9559608481d02fbff27a (all bytes except partition_source_digest, which DS-361 lets refresh)",
-   "premise_check": "read, not assumed: connector_packing35.candidate() is not frozen; it packs from design/reports/io-partition.json, and test_gh_stable compares it and the retained file with the live crossing set of io-partition.json. It passes at HEAD because that crossing set is unchanged since ff82869c. A step that changes the crossing set (step 2 frees OSC_OCT on O2/O4 and adds four SUB nets, DS-358) changes this outcome; the step 2 probe (records/step2-probe-regen.txt) already showed candidate() stopping with 'GH header slots run short for /O2/SUB_SEL_A'. That change returns for a ruling (DS-362 return conditions).",
-   "expected": "pass"
+   "step": "2+3",
+   "decision": "DS-363",
+   "change": "test_gh_stable moved from passes_by_construction to a superseded row with its step 2 signature; the test is unchanged",
+   "old": [
+    {
+     "module": "scripts.checks.test_gh_stable",
+     "decision": "DS-362 (4)",
+     "row": "passes by construction under fh12_flat_link; the test is unchanged",
+     "basis": "under fh12_flat_link connector_packing35.main() keeps the retained GH packing (85b90f23, DS-361), and the freeze test scripts/checks/test_connector_packing35.py FlatLinkFreeze pins design/partition/connector-packing-candidate.json to its pre-FA sha256 67708752064be35ba4443de5352cb90519bc5a39ab5d9559608481d02fbff27a (all bytes except partition_source_digest, which DS-361 lets refresh)",
+     "premise_check": "read, not assumed: connector_packing35.candidate() is not frozen; it packs from design/reports/io-partition.json, and test_gh_stable compares it and the retained file with the live crossing set of io-partition.json. It passes at HEAD because that crossing set is unchanged since ff82869c. A step that changes the crossing set (step 2 frees OSC_OCT on O2/O4 and adds four SUB nets, DS-358) changes this outcome; the step 2 probe (records/step2-probe-regen.txt) already showed candidate() stopping with 'GH header slots run short for /O2/SUB_SEL_A'. That change returns for a ruling (DS-362 return conditions).",
+     "expected": "pass"
+    }
+   ],
+   "new": "modules[scripts.checks.test_gh_stable]"
+  },
+  {
+   "step": "2+3",
+   "decision": "DS-363",
+   "test": "scripts.pcbgen.test_prerequisite_package_fields.PrerequisitePackageFieldsTests.test_control_all_packages_units_and_fixed_panel_hardware",
+   "field": "signature and control_packages.now",
+   "old": [
+    "AssertionError: 339 != 418",
+    339
+   ],
+   "new": [
+    "AssertionError: 341 != 418",
+    341
+   ],
+   "reason": "the SUB port assigns SW201 and SW401 (2MS3T1B1M2QES) to P (DS-354, DS-363 domain exception); no other P reference changes"
+  },
+  {
+   "step": "2+3",
+   "decision": "DS-363",
+   "test": "scripts.pcbgen.test_native_component_fields.NativeComponentFieldsTests.test_complete_inventory_and_distinct_native_properties",
+   "field": "signature",
+   "old": "AssertionError: 3731 != 3787",
+   "new": "AssertionError: 3765 != 3787",
+   "reason": "the SUB port adds 34 K parts (17 per O2/O4 family) to osc-core.net; baseline failure, signature only"
   }
  ]
 }

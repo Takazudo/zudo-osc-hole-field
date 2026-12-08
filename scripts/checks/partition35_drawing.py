@@ -45,7 +45,12 @@ def build():
     return '\n'.join(result)+'\n'
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');a=p.parse_args();text=build()
+    p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');a=p.parse_args()
+    if json.loads((ROOT/'design/partition/link-family.json').read_text())['family']=='fh12_flat_link':
+        # DS-363: the GH drawing is SUPERSEDED (link-family.json) and not rewritten under fh12_flat_link.
+        print('SUPERSEDED (wire-harness family, DS-353): board-stack-candidate.svg retained, not redrawn (DS-363)')
+        raise SystemExit(0)
+    text=build()
     if a.check:
         if not OUT.exists() or OUT.read_text()!=text:raise SystemExit('drawing drift')
     else:OUT.write_text(text)

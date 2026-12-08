@@ -15,6 +15,17 @@ from scripts.partition import flat_links as fl  # noqa: E402
 INPUTS = ROOT / 'design/stack/geometry/links/fh12-inputs.json'
 
 
+def retired_holds_none(test, a, b):
+    """FA stage 1b step 2 (DS-354, DS-363). Old: the build equalled the study build whole. New: equal but for
+    retired.nets and retired.open_ends_on_K, which are empty here and listed in the study. Reason: under SUB the
+    retired O2 and O4 hold no package (the toggle is on P), so they keep no net; the study build predates SUB."""
+    ra, rb = a[0]['retired'], b[0]['retired']
+    test.assertEqual(ra['components'], [])
+    test.assertEqual((ra['nets'], ra['open_ends_on_K']), ({}, {}))
+    test.assertTrue(rb['nets'])
+    ra['nets'], ra['open_ends_on_K'] = rb['nets'], rb['open_ends_on_K']
+
+
 class FlatLinks(unittest.TestCase):
     def test_reads_only_tracked_copies_with_recorded_hashes(self):
         rec = json.loads(INPUTS.read_text())['files']
@@ -30,6 +41,7 @@ class FlatLinks(unittest.TestCase):
         a = fl.build()
         b = study.build()
         a[2]['source'].pop('allocation'); b[2]['source'].pop('allocation')
+        retired_holds_none(self, a, b)
         self.assertEqual(json.dumps(a, sort_keys=True), json.dumps(b, sort_keys=True))
 
     def test_joint_build_equals_study_build(self):
@@ -37,6 +49,7 @@ class FlatLinks(unittest.TestCase):
         a = fl.build_with_joint()
         b = study.build()
         a[2]['source'].pop('allocation'); b[2]['source'].pop('allocation')
+        retired_holds_none(self, a, b)
         self.assertEqual(json.dumps(a, sort_keys=True), json.dumps(b, sort_keys=True))
         joint = [c for c in a[0]['connectors'] if c['kind'] == 'joint']
         self.assertEqual(sorted({(c['board'], c['mpn']) for c in joint}),

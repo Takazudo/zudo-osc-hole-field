@@ -1,7 +1,8 @@
 """Recorded exceptions to the placement lock (DS-355): a board may carry a listed locked part with one field changed.
 
 The lock file is never edited. Each exception names the reference, lock UID, board, field, the lock's value and the
-carried value, and cites its decision. Only SW201 and SW401 (rotation, DS-355) may be listed.
+carried value, and cites its decision. Only SW201 and SW401 may be listed: rotation (DS-355) and the board domain
+O -> P (DS-363; owner decision on the component and depth fields pending).
 """
 from __future__ import annotations
 import hashlib
@@ -11,7 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PATH = ROOT / 'design/grid/lock-exceptions.json'
 LOCK = ROOT / 'design/grid/placements.lock.json'
-ALLOWED = {('SW201', 'rot_deg'): 'DS-355', ('SW401', 'rot_deg'): 'DS-355'}
+ALLOWED = {('SW201', 'rot_deg'): 'DS-355', ('SW401', 'rot_deg'): 'DS-355',
+           ('SW201', 'domain'): 'DS-363', ('SW401', 'domain'): 'DS-363'}
 
 
 def load(path: Path = PATH, lock_path: Path = LOCK) -> list[dict]:

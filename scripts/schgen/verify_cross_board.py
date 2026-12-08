@@ -330,7 +330,9 @@ def verify_variant(variant, board_netlists, master_netlist, expected_pass_throug
     if set(assignment) | retired_refs != physical_master or set(assignment) & retired_refs:
         raise ValueError('variant assignment plus retired packages differ from the master physical packages')
     original_board = {**{r: a['board'] for r, a in assignment.items()}, **retired['component_boards']}
-    if {original_board[r] for r in retired_refs} != retired_boards:
+    # Under SUB (DS-354) O2 and O4 keep no package (the toggle moves to P), so a retired board may hold none; every
+    # retired package still lies on a retired board and no assigned package does.
+    if {original_board[r] for r in retired_refs} - retired_boards or any(a['board'] in retired_boards for a in assignment.values()):
         raise ValueError('retired packages are not exactly the packages of the retired boards')
     master = {k: n for k, n in master_pins.items() if k[0] not in abstract}
     audit = json.loads((ROOT/'design/reports/master-audit.json').read_text())

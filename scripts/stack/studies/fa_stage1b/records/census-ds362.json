@@ -908,10 +908,10 @@
   "link_family_readers": "every reader of link-family.json is listed in link-family.json or is one of its tests (test_link_family passes)"
  },
  "repeats": {
-  "after_step_2": "NOT RUN: step 2 stopped (records/steps-2-3-5-6-stop.json)",
-  "after_step_3": "NOT RUN: step 3 stopped with step 2",
-  "after_step_5": "NOT RUN: step 5 stopped",
-  "after_step_6": "NOT RUN: step 6 stopped",
+  "after_step_2": "RUN together with step 3 (one commit): records/census-step2-3.json; STOP, 38 outcomes returned for ruling",
+  "after_step_3": "see after_step_2 (steps 2 and 3 are one source change and one commit)",
+  "after_step_5": "NOT RUN: step 5 not started (census STOP after steps 2 and 3)",
+  "after_step_6": "NOT RUN: step 6 not started (census STOP after steps 2 and 3)",
   "after_stage_1c": "NOT RUN: not reached"
  }
 }

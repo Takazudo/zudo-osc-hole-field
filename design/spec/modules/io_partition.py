@@ -377,7 +377,9 @@ def split_tssop_instances(families, instances, strict=True):
         out_families.append(f)
         out_families.extend(clones.get(f.name, ()))
     out_instances = tuple(replace(i, family=target[i.name]) if i.name in target else i for i in instances)
-    return tuple(out_families), out_instances
+    # FA stage 1b (DS-354): the SUB toggle core on the O2 and O4 families (design/stack/sub-toggle/spec.json).
+    from design.spec.modules import sub_toggle
+    return sub_toggle.transform(tuple(out_families), out_instances)
 
 
 def instance_package_counts(family, instance_name):

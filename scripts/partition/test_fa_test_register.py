@@ -28,7 +28,9 @@ class FaTestRegister(unittest.TestCase):
     def test_register_terms(self):
         self.assertEqual(self.register['decision'], 'DS-362 (1)')
         rows = [r for m in self.register['modules'] for r in m['expected'].values()]
-        self.assertEqual(sum(r['row'] == 'superseded' for r in rows), 4)
+        # FA stage 1b steps 2 and 3 (DS-363). Old value: 4 superseded rows. New value: 8. Reason: the three live GH
+        # packer tests of test_connector_packing35 and the test_gh_stable class now stop at the SUB crossing set.
+        self.assertEqual(sum(r['row'] == 'superseded' for r in rows), 8)
         for r in rows:
             self.assertIn(r['row'], ('superseded', 'baseline', 'baseline_unchanged'))
             if r['row'] == 'superseded':
@@ -49,15 +51,22 @@ class FaTestRegister(unittest.TestCase):
                     self.assertEqual({k: got.get(test_id, {}).get(k) for k in ('outcome', 'signature')},
                                      {'outcome': row['outcome'], 'signature': row['signature']}, test_id)
                 others = {t: r for t, r in got.items() if t not in module['expected']}
+                if module.get('whole_module'):
+                    self.assertEqual(set(got), set(module['expected']))
+                    continue
                 self.assertTrue(others)
                 self.assertEqual({t: r['outcome'] for t, r in others.items() if r['outcome'] != 'pass'}, {})
 
-    def test_by_construction_modules_pass_unchanged(self):
-        rows = self.register['passes_by_construction']
-        self.assertEqual([r['module'] for r in rows], ['scripts.checks.test_gh_stable'])
-        got = outcomes(rows[0]['module'])
-        self.assertTrue(got)
-        self.assertEqual({t: r for t, r in got.items() if r['outcome'] != 'pass'}, {})
+    def test_gh_stable_left_passes_by_construction_at_step_2(self):
+        # FA stage 1b steps 2 and 3 (DS-363). Old: test_gh_stable registered as passing by construction (DS-362 (4)).
+        # New: a superseded row with its step 2 signature. Reason: DS-363 registers it so; the test itself is unchanged.
+        self.assertNotIn('passes_by_construction', self.register)
+        moved = [h for h in self.register['history'] if h['decision'] == 'DS-363' and 'test' not in h]
+        self.assertEqual([r['module'] for h in moved for r in h['old']], ['scripts.checks.test_gh_stable'])
+        module = next(m for m in self.register['modules'] if m['module'] == 'scripts.checks.test_gh_stable')
+        self.assertTrue(module['whole_module'])
+        self.assertEqual({r['signature'] for r in module['expected'].values()},
+                         {'ValueError: GH header slots run short for /O2/SUB_SEL_A'})
 
     def test_control_package_gap_is_gh_headers_only(self):
         from scripts.pcbgen.prerequisite_package_fields import project
@@ -66,7 +75,11 @@ class FaTestRegister(unittest.TestCase):
         packages = {p['ref']: p['native_fields'] for p in
                     project('schematic/boards/osc-control.net', 'boards/osc-control')['packages']}
         self.assertEqual(len(packages), gap['now'])
-        self.assertEqual(gap['pre_fa'] - len(gap['removed_gh_headers']) + len(gap['added_flat_link_parts']), gap['now'])
+        # FA stage 1b steps 2 and 3 (DS-363). Old: pre_fa - GH headers + flat-link parts == now. New: plus the two SUB
+        # toggles that the step assigns to P. Reason: SW201 and SW401 move from the retired O2/O4 boards to P.
+        self.assertEqual(gap['pre_fa'] - len(gap['removed_gh_headers']) + len(gap['added_flat_link_parts'])
+                         + len(gap['added_sub_toggles']), gap['now'])
+        self.assertEqual({r: packages[r]['MPN'] for r in gap['added_sub_toggles']}, gap['added_sub_toggles'])
         self.assertEqual(set(gap['removed_gh_headers']) & set(packages), set())
         self.assertEqual({r: packages[r]['MPN'] for r in gap['added_flat_link_parts']}, gap['added_flat_link_parts'])
         self.assertTrue(all(m.startswith(('FH12-', 'TW-04-')) for m in gap['added_flat_link_parts'].values()))

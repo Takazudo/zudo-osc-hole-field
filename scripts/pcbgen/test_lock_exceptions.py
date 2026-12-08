@@ -15,10 +15,13 @@ LOCK_SHA = '297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8'
 
 
 class LockExceptions(unittest.TestCase):
-    def test_tracked_list_is_sw201_sw401_rotation_only(self):
+    def test_tracked_list_is_sw201_sw401_rotation_and_domain_only(self):
+        # Old value: the two DS-355 rotation rows. New value: plus the DS-363 domain rows O -> P (FA stage 1b step 3);
+        # reason: the SUB toggle is a P part while its lock row names domain O (owner decision pending, DS-363).
         rows = le.load()
         self.assertEqual(sorted((e['ref'], e['field'], e['lock_value'], e['value'], e['decision'], e['board_id']) for e in rows),
-                         [('SW201', 'rot_deg', 180, 0, 'DS-355', 'osc-control'), ('SW401', 'rot_deg', 180, 0, 'DS-355', 'osc-control')])
+                         [('SW201', 'domain', 'O', 'P', 'DS-363', 'osc-control'), ('SW201', 'rot_deg', 180, 0, 'DS-355', 'osc-control'),
+                          ('SW401', 'domain', 'O', 'P', 'DS-363', 'osc-control'), ('SW401', 'rot_deg', 180, 0, 'DS-355', 'osc-control')])
 
     def test_lock_is_byte_equal(self):
         self.assertEqual(hashlib.sha256(le.LOCK.read_bytes()).hexdigest(), LOCK_SHA)
@@ -33,6 +36,7 @@ class LockExceptions(unittest.TestCase):
     def test_rejects_other_reference_field_or_stale_lock(self):
         cases = [lambda d: d['exceptions'][0].update(ref='SW202'),
                  lambda d: d['exceptions'][0].update(field='x_mm'),
+                 lambda d: d['exceptions'][0].update(field='assembly_pcb_z_mm'),
                  lambda d: d['exceptions'][0].update(lock_value=90),
                  lambda d: d['exceptions'][0].update(decision='DS-300'),
                  lambda d: d['exceptions'].append(dict(d['exceptions'][0])),
@@ -42,12 +46,13 @@ class LockExceptions(unittest.TestCase):
                 le.load(self.write(d, mutate))
 
     def test_apply_only_on_the_named_board(self):
-        rows = [{'uid': 'C:O2.OCT', 'ref': 'SW201', 'rot_deg': 180, 'x_mm': 31.5}, {'uid': 'C:X', 'ref': 'R1', 'rot_deg': 180}]
+        rows = [{'uid': 'C:O2.OCT', 'ref': 'SW201', 'rot_deg': 180, 'domain': 'O', 'x_mm': 31.5}, {'uid': 'C:X', 'ref': 'R1', 'rot_deg': 180}]
         ex = le.load()
         got = le.apply('osc-control', rows, ex)
-        self.assertEqual(got[0]['rot_deg'], 0)
+        self.assertEqual((got[0]['rot_deg'], got[0]['domain']), (0, 'P'))
         self.assertEqual(got[0]['x_mm'], 31.5)
-        self.assertEqual(got[0]['lock_exception'], ['DS-355'])
+        # Old value ['DS-355']; new value adds DS-363 (the domain row, FA stage 1b step 3).
+        self.assertEqual(got[0]['lock_exception'], ['DS-355', 'DS-363'])
         self.assertEqual(got[1], rows[1])
         self.assertEqual(le.apply('osc-octave-2', rows, ex), rows)
         self.assertEqual(rows[0]['rot_deg'], 180)
@@ -73,7 +78,8 @@ class LockExceptions(unittest.TestCase):
             self.assertEqual(le.for_board('osc-octave-1', lock, stale), [])
             with self.assertRaises(ValueError):
                 le.for_board('osc-control', lock, stale)
-        self.assertEqual(len(le.for_board('osc-control', lock)), 2)
+        # Old value 2; new value 4: the DS-363 domain rows join the DS-355 rotation rows (FA stage 1b step 3).
+        self.assertEqual(len(le.for_board('osc-control', lock)), 4)
         uid = next(e['uid'] for e in le.load() if e['ref'] == 'SW201')
         other = {**lock, uid: {**lock[uid], 'rot_deg': 90}}
         with self.assertRaises(ValueError):

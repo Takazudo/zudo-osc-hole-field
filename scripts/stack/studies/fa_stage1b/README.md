@@ -121,3 +121,20 @@ Between steps, `regen-all.sh` regenerates and the variant chain trees in `.circu
   - **Steps 2 and 3:** the tier C `connectors` section cannot stay byte-equal. Its pins copy rows of the crossings that the SUB port changes. The lock domain of SW201 and SW401 also needs a ruling.
   - **Step 5:** the registered `board-stack-candidate.svg` and `loom-candidate.json` (its digest) change.
   - **Step 6:** the superseded mechanical analysis fails on GH header JL-K-19-K and gates `partition35`.
+
+## Steps 2 and 3 are in under DS-363; the census repeat stops on 38 outcomes
+
+- The SUB port and the `-sub` allocation are applied (P-K-P-L08 carries the four SUB_SEL nets). Under `fh12_flat_link`,
+  `partition35` copies the GH sections and count rows from the retained pre-FA snapshot. Connector coverage no longer
+  gates. The loom, packing, svg and orientation oracle keep their registered bytes.
+- FA8: 44 tier A paths and 4 tier B paths, each with its cause, in `design/partition/fa8-gate.json` steps[2+3]. Tier C
+  is byte-equal. The DS-358 items are in `records/step2-3-diff.json`:
+  - gate check 4 on P-K-P-L08 is 0.8286; the largest pair with a SUB net is 0.7056;
+  - the FA1 K pad nets equal the target, with 0 differences on 14074 pads;
+  - the +5 V loads are reported, not called passing;
+  - the contact map stays UNSOURCED, with a bench item;
+  - the octave zero stays an open calibration item.
+- SW201 and SW401 carry a domain exception (O to P, DS-363, owner decision pending). The lock is byte-equal.
+- Census repeat (`records/census-step2-3.json`): 38 changed outcomes are returned for a ruling. They are mostly
+  readers of `partition.json` that pin its digest, which no census classified before step 2. Steps 5 and 6 are not
+  started. What has already been read for them is in `records/step2-3-diff.json` `read_ahead_for_steps_5_and_6`.

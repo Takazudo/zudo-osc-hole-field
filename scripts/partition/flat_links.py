@@ -163,13 +163,16 @@ def build(alloc_path=ALLOC, root=ROOT):
     retired_comp = {c['ref']: c['board'] for c in comps if c['board'] in RETIRED_BOARDS}
     retired_h = [h for h in part['harnesses'] if set(h['boards']) & set(RETIRED_BOARDS)]
     retired_nets = defaultdict(list)
+    # A retired board that holds no package keeps no net (under SUB, DS-354, O2 and O4 hold none: the toggle is on P).
+    held = set(retired_comp.values())
     for h in retired_h:
         b = next(x for x in h['boards'] if x in RETIRED_BOARDS)
-        retired_nets[b] += [s['net'] for s in h['signals']]
+        if b in held:
+            retired_nets[b] += [s['net'] for s in h['signals']]
     retired = {'boards': list(RETIRED_BOARDS), 'basis': 'DS-02, DS-40, DS-285 (3)', 'components': sorted(retired_comp),
                'component_boards': retired_comp, 'harnesses': [h['id'] for h in retired_h],
                'nets': {b: sorted(v) for b, v in sorted(retired_nets.items())},
-               'open_ends_on_K': {n: WAITING_SUB for n in ('/O2/OCT_SELECTED', '/O4/OCT_SELECTED')}}
+               'open_ends_on_K': {n: WAITING_SUB for n in ('/O2/OCT_SELECTED', '/O4/OCT_SELECTED') if n.split('/')[1] in held}}
     # GH disposition
     carried = defaultdict(set)
     for x in links:

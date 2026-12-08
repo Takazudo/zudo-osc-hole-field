@@ -121,6 +121,33 @@ def jack_rail_polygons(board,distribution,board_key):
     }
 
 
+# DS-363: under fh12_flat_link these wire-harness sections of partition.json are copied from the retained pre-FA
+# snapshot, the committed partition.json checked section by section against the pre-FA digests pinned in
+# design/partition/fa8-gate.json (DS-361); none is computed from live crossing rows.
+RETAINED_SECTIONS=('harnesses','connectors','K_service_apertures','harness_geometry','interfaces')
+RETAINED_COUNTS=('headers','harnesses','header_contacts','wired_signal_conductors','wired_return_conductors','rail_conductors_GH','unwired_positions_across_all_harnesses_per_end')
+COVERAGE_SUPERSEDED='connector signal net coverage: superseded, see test_link_coverage (DS-363)'
+
+
+def retained_sections(doc=None,gate=None):
+    from scripts.partition.fa8_gate import canonical
+    doc=doc if doc is not None else read('design/partition/partition.json')
+    pins=(gate if gate is not None else read('design/partition/fa8-gate.json'))['pre_fa']['path_digests']
+    out={k:doc[k] for k in RETAINED_SECTIONS};counts={k:doc['counts'][k] for k in RETAINED_COUNTS}
+    for k,v in out.items():
+        if canonical(v)!=pins[k]:raise SystemExit(f'retained partition section {k} differs from its pre-FA pin (DS-363)')
+    for k,v in counts.items():
+        if canonical(v)!=pins['counts/'+k]:raise SystemExit(f'retained partition count {k} differs from its pre-FA pin (DS-363)')
+    return out,counts
+
+
+def lock_domain(part,locked,exceptions):
+    """The lock domain of a panel part, with a recorded domain exception (DS-363) carried."""
+    for e in exceptions:
+        if e['field']=='domain' and e['uid']==part['panel_uid'] and e['ref']==part['ref']:return e['value']
+    return locked[part['panel_uid']]['domain']
+
+
 def build():
     flat=read('design/partition/link-family.json')['family']=='fh12_flat_link'
     source=read('design/partition/partition-input.json');io=read('design/reports/io-partition.json');lock=read('design/grid/placements.lock.json')['placements']
@@ -141,13 +168,16 @@ def build():
     led=Counter(p['mpn'] for p in parts if p['panel_uid'].startswith('L:'))
     if led!={'APHHS1005QWF/D':104,'APG1005SEC/E-T':10}:errors.append('compact LED identity mismatch')
     locked={p['uid']:p for p in lock}
+    from scripts.pcbgen import lock_exceptions
+    domain_exceptions=lock_exceptions.load()
     for part in parts:
         if part['panel_uid']:
             b=board_for(part);want='O' if b.startswith('O') else b
-            if locked[part['panel_uid']]['domain']!=want:errors.append('lockfile domain differs from board ownership '+part['ref'])
+            if lock_domain(part,locked,domain_exceptions)!=want:errors.append('lockfile domain differs from board ownership '+part['ref'])
     expected={r['net'] for r in io['allowed_crossings'] if r['kind']!='power/return'}
     actual={s['net'] for h in ports['harnesses'] for s in h['signals']}
-    if expected!=actual:errors.append('connector signal net coverage differs from source cut')
+    if flat:print(COVERAGE_SUPERSEDED)
+    elif expected!=actual:errors.append('connector signal net coverage differs from source cut')
     pairrefs={p['net']:p for p in io['allowed_crossings']};connector=[];family={p['positions']:p for p in gh['sizes']}
     # MC04-S7 Revision 9: site-stable reference designators. A baseline header keeps its 6093081c reference; a new
     # header takes the next unused number in site order (board, then centre); a number is never reused for another site.
@@ -160,7 +190,8 @@ def build():
         else:refs[port['id']]='J'+str(900001+port_index)
     for port in sorted((p for p in ports['headers'] if p['id'] not in refs),key=lambda p:(p['board'],p['center_mm'][1],p['center_mm'][0],p['id'])):
         refs[port['id']]='J'+str(next_ref);next_ref+=1
-    for port_index,port in enumerate(ports['headers']):
+    retained,retained_counts=retained_sections() if flat else (None,None)
+    for port_index,port in enumerate([] if flat else ports['headers']):
         row={**port,'pcb_reference':refs[port['id']],'kicad_orientation_deg':port['kicad_orientation_deg'],'mechanical_pads':['MP1','MP2'],'mechanical_pad_nets':'unassigned; mechanical only','rotation_deg':port['rotation_deg'],'mated_height_mm':{'value':7.3,'status':'SOURCED reference, no tolerance'},'exact_source':'design/connectors/jst-gh.json','supply_domain':'EXT','pins':[]}
         row['field_status']={'header_mpn':'SOURCED','housing_mpn':'SOURCED','contact_mpn':'SOURCED','pin_map':'DERIVED','land_courtyard_mm':'DERIVED','center_mm':'PROPOSAL','rotation_deg':'PROPOSAL'}
         for pin,net in port['pin_map'].items():
@@ -172,6 +203,7 @@ def build():
                 r=pairrefs[net];direction=r['direction'];v=[-13.2,13.2];current=r['current_mA'].get('panel_connector_branch_bound',r['current_mA']['design_limit']);basis=r['current_mA']['status']
             row['pins'].append({'manufacturer_pin':pin,'net':net,'direction':direction,'max_steady_voltage_V':v,'transient_voltage_requirement_V':[-13.2,13.2] if net!='NC' else [0,0],'current_bound_mA':current,'current_basis':basis,'status':'DERIVED source mapping; electrical envelope PROPOSAL; fault isolation OPEN #59'})
         connector.append(row)
+    if flat:connector=retained['connectors']
     d=source['load_distribution'];boards=[];definitions={};supports=[];jack_reservation_receipt={}
     for b,s in source['boards'].items():
         selected=[p for p in parts if board_for(p)==b];uids=sorted(p['panel_uid'] for p in selected if p['panel_uid']);holes=[{'id':b+'-SUP-'+str(i+1),'center':xy,'diameter_mm':2.2} for i,xy in enumerate(s['supports_mm'])]
@@ -220,7 +252,7 @@ def build():
             if '-SERVICE-' in hole['id'] or '-PASSAGE-' in hole['id']:continue
             x,y=hole['center'];r=1.6
             keepouts.append({'id':'COLLAR-'+hole['id'],'polygon':[[x-r,y-r],[x+r,y-r],[x+r,y+r],[x-r,y+r]],'layers':['F.Cu'] if b=='EL' else ['F.Cu','B.Cu']})
-        definition={'schema_version':1,'board_id':s['id'],'outline':s['outline'],'corner_radius_mm':0,'layers':s['layers'],'thickness_mm':s['thickness_mm'],'stackup':stack,'mounting_holes':holes,'keepouts':keepouts,'domains':sorted({p['domain'] for p in lock if p['uid'] in uids}),'placement_uids':uids,'netlist':'schematic/boards/'+s['id']+'.net','schematic':'schematic/boards/'+s['id']+'.kicad_sch','regions':regions}
+        definition={'schema_version':1,'board_id':s['id'],'outline':s['outline'],'corner_radius_mm':0,'layers':s['layers'],'thickness_mm':s['thickness_mm'],'stackup':stack,'mounting_holes':holes,'keepouts':keepouts,'domains':sorted({lock_domain({'panel_uid':p['uid'],'ref':p['ref']},locked,domain_exceptions) for p in lock if p['uid'] in uids}),'placement_uids':uids,'netlist':'schematic/boards/'+s['id']+'.net','schematic':'schematic/boards/'+s['id']+'.kicad_sch','regions':regions}
         if b in ('O1','O2','O3','O4','O5'):
             # Passive adapter draft: no physical stack/material or ground-
             # resistance qualification is implied by these routing proposals.
@@ -332,6 +364,9 @@ def build():
             'checks':{'errors':errors,'complete_assignment_island_sensitive_package_closure':'PASS' if not errors else 'FAIL','header_pad_edge_nominal':'PASS with0.05mm native-courtyard inflation envelope','native_footprint_transform_oracle':'design/partition/orientation-oracle.json; separate pinned gate','courtyard_capacity_proposal':floor['status'],'loom_corridor_proposal':loom['status'],'physical_fit':'NOT RUN #65 main assembly, #55 selector, #57 source; conditional hardware body datum/tolerance requirements remain','optical_hot_qualification':'NOT RUN #64','exact_power_off_protection':'OPEN #59','actual_board_placement_routing_DRC':'NOT RUN #38/#39/#42/#43; #66 generates source geometry/schematics only; original J routing timeout historical','panel_artwork_regeneration':'Regenerated by aggregate pipeline; fixed geometry unchanged; installed fit NOT RUN','J_bypass_proximity':floor['bypass_proximity'],
                       'mixed_face_placer':'Merged #38 tooling consumes per-reference side/origin; native half-board placement/routing remains NOT RUN'},
             'downstream_dispositions':{'38':['osc-jack-left','osc-jack-right'],'39':['osc-control','osc-octave-1','osc-octave-2','osc-octave-3','osc-octave-4','osc-octave-5'],'40':[],'41':[],'42':['osc-stage-optical'],'43':['osc-core']}}
+    if flat:
+        report.update(retained)
+        report['counts']={k:(retained_counts[k] if k in retained_counts else v) for k,v in report['counts'].items()}
     return report,definitions
 
 

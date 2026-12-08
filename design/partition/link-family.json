@@ -5,7 +5,7 @@
  "projection": {
   "decision": "DS-359",
   "builder": "scripts/partition/flat_links.py build_with_joint()",
-  "allocation": "design/stack/geometry/links/fh12-allocation-candidate.json",
+  "allocation": "design/stack/geometry/links/fh12-allocation-candidate-sub.json",
   "retired_boards": [
    "O2",
    "O4"
@@ -13,7 +13,8 @@
   "lock_exceptions": {
    "path": "design/grid/lock-exceptions.json",
    "decision": "DS-355"
-  }
+  },
+  "allocation_note": "FA stage 1b step 2 (DS-358, DS-363): the -sub allocation; L08 is P-K-P-L08 carrying the four SUB nets"
  },
  "status": "unvalidated draft; nothing adopted, validated or released; #318 HOLD",
  "superseded_line": "SUPERSEDED (wire-harness family, DS-353): not a check of the current design",
@@ -303,7 +304,11 @@
      "role": "frozen record (not refreshed; FA7)"
     }
    ],
-   "sha256": "b6700799cabf5ad66b127c5e47f0af85ed533a677ffcce6400c3f86378de85f3"
+   "sha256": "226995fd8714d72033446022e09d7b8e06be85343813df299d2ff6c2e62ce7db",
+   "digest_excludes": [
+    "partition_source_digest"
+   ],
+   "digest_note": "DS-363: under fh12_flat_link partition35_loom.py retains the GH loom like the packing; only partition_source_digest may refresh"
   },
   {
    "path": "design/partition/mechanical-candidate.json",
@@ -421,7 +426,8 @@
      "role": "frozen record (not refreshed; FA7)"
     }
    ],
-   "sha256": "981df30bb3dbc16badc6e83d78d42264eabccd0c2322c2e592f6894aa738b4f3"
+   "sha256": "981df30bb3dbc16badc6e83d78d42264eabccd0c2322c2e592f6894aa738b4f3",
+   "digest_note": "DS-363: partition35_drawing.py does not rewrite this drawing under fh12_flat_link"
   },
   {
    "path": "design/partition/partition.json",
@@ -703,7 +709,8 @@
      "role": "frozen record (not refreshed; FA7)"
     }
    ],
-   "sha256": "5e31291994ba86ccb0bcbbbddcf89b05c06e3feabb583a00992c34a6809d6ca4"
+   "sha256": "5e31291994ba86ccb0bcbbbddcf89b05c06e3feabb583a00992c34a6809d6ca4",
+   "digest_note": "FA stage 1b: under fh12_flat_link partition35_orientation.py keeps this GH-era file and writes the native check of the current footprint classes to design/partition/orientation-oracle-flat-link.json (unregistered; it gates as before)"
   }
  ],
  "reader_rulings": {
@@ -760,5 +767,30 @@
  "digests": {
   "generator": "scripts/partition/link_family_digests.py",
   "note": "each superseded_outputs row records the sha256 of its output (pointer rows: the pointed value; digest_excludes: the file without those keys); scripts/checks/test_status_superseded.py compares them"
+ },
+ "retained_partition_sections": {
+  "decision": "DS-363",
+  "note": "under fh12_flat_link partition35.py copies these partition.json sections and count rows from the retained pre-FA snapshot (the committed partition.json, each section checked against its pre-FA digest in design/partition/fa8-gate.json pre_fa.path_digests, file sha256 fa5a3af2... at ff82869c); none is computed from live crossing rows",
+  "sections": [
+   "harnesses",
+   "connectors",
+   "K_service_apertures",
+   "harness_geometry",
+   "interfaces"
+  ],
+  "count_rows": [
+   "headers",
+   "harnesses",
+   "header_contacts",
+   "wired_signal_conductors",
+   "wired_return_conductors",
+   "rail_conductors_GH",
+   "unwired_positions_across_all_harnesses_per_end"
+  ],
+  "pins": "design/partition/fa8-gate.json",
+  "reader": "scripts/checks/partition35.py retained_sections()",
+  "not_gating": [
+   "connector signal net coverage (partition35): prints \"connector signal net coverage: superseded, see test_link_coverage (DS-363)\"; coverage stays with scripts/partition/test_link_coverage.py"
+  ]
  }
 }

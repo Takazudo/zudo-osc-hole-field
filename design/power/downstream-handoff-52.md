@@ -23,6 +23,6 @@ The generated `design/reports/power-boundary.json` reports exact native netlist 
 
 <!-- power-capacitance:start -->
 
-The captured master rail-attributed capacitor inventory is **49.9 / 42.7 / 24.5 µF** on +12/−12/+5 V, leaving **100.1 / 107.3 / 75.5 µF** nominal against the source-contract ceilings before unplaced board bulk. Local VEE5 and filtered NOISE_VDD capacitors count against their upstream rails. This is the master inventory, not a census of completed board copper or the unfitted protection candidate. Reconcile every board reservoir and selected protection capacitor; per-pin proximity and effective ceramic capacitance remain open.
+The captured master rail-attributed capacitor inventory is **49.9 / 42.7 / 25.1 µF** on +12/−12/+5 V, leaving **100.1 / 107.3 / 74.9 µF** nominal against the source-contract ceilings before unplaced board bulk. Local VEE5 and filtered NOISE_VDD capacitors count against their upstream rails. This is the master inventory, not a census of completed board copper or the unfitted protection candidate. Reconcile every board reservoir and selected protection capacitor; per-pin proximity and effective ceramic capacitance remain open.
 
 <!-- power-capacitance:end -->
