@@ -188,3 +188,14 @@ Between steps, `regen-all.sh` regenerates and the variant chain trees in `.circu
     confirming.
 
 The v8 target places these links below the cut-out.
+
+## DS-367 (1): the three-way table finds 7 P-K links beyond the ruled six
+
+`records/three-way-table.json` (from `three_way_table.py`) compares, for all 62 placed links, the gate fields, the
+d5bd128a slot record and the target K and front-board FH12.
+- **Six JL-K links (L03 to L08).** They differ as expected: these are the DS-367 (2) rebind.
+- **Seven P-K links.** The target P FH12 sits 1.4 mm away in y. Their K ends and slots agree.
+- **O-K links.** O1, O3 and O5 have no front target.
+- **The other 46 links** agree.
+
+The rebind waits for a ruling on the seven P-K links.
