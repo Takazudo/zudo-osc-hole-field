@@ -65,6 +65,8 @@ def build(ci, obstacles=None):
     land = ci['land_pattern']
     part = ci['partition']
     bidx = board_index(ci)
+    # tabs reach the P body edge, not the adopted outline that already carries them (DS-363 step 5)
+    p_body = params['p_body_outline']['outline']
     retired = set(params['retired_boards'])
     con = {c['id']: c for c in part['connectors']}
     fps = {k: fp_by_ref(ci, k) for k in ci['boards']}
@@ -222,7 +224,7 @@ def build(ci, obstacles=None):
         t_pads_g = [sg.grow(p, pad_g) for p in t_pads]
         left = max(s['courtyard'][2] for s in selectors if s['courtyard'][2] <= cx)
         right = min(s['courtyard'][0] for s in selectors if s['courtyard'][0] >= cx)
-        p_edge = p_edge_y(bidx['P']['outline'], cx)
+        p_edge = p_edge_y(p_body, cx)
         tab_x = [round(left + m, 4), round(right - m, 4)]
         ys = sg.frange(cy - 15, cy + 15, step)
         both, p_only, k_only = [], [], []
@@ -319,7 +321,7 @@ def build(ci, obstacles=None):
         x0 = round(min(xs) - land_d / 2 - m, 4)
         x1 = round(max(xs) + land_d / 2 + m, 4)
         top = round(min(ys) - land_d / 2 - m, 4)
-        tabs.append({'id': tid, 'rect': [x0, top, x1, p_edge_y(bidx['P']['outline'], (x0 + x1) / 2)], 'board': 'P',
+        tabs.append({'id': tid, 'rect': [x0, top, x1, p_edge_y(p_body, (x0 + x1) / 2)], 'board': 'P',
                      'basis': 'Ø%s mm P lands of %s plus the edge margin, to the P edge (ST-04 items 3 and 6)'
                               % (land_d, ', '.join(p['id'] for p in group))})
 
@@ -335,7 +337,7 @@ def build(ci, obstacles=None):
     x0 = round(min(r[0] for r in rects) - m, 4)
     x1 = round(max(r[2] for r in rects) + m, 4)
     top = round(min(r[1] for r in rects) - m, 4)
-    el_tab = {'id': 'TAB-EL', 'rect': [x0, top, x1, p_edge_y(bidx['P']['outline'], (x0 + x1) / 2)], 'board': 'P',
+    el_tab = {'id': 'TAB-EL', 'rect': [x0, top, x1, p_edge_y(p_body, (x0 + x1) / 2)], 'board': 'P',
               'basis': 'the P halves of the six EL sites (2x4 stacker on F.Cu, 1x6 pass-through socket on B.Cu) plus the edge margin, to the P edge'}
     tabs.insert(0, el_tab)
     pass_holes = []

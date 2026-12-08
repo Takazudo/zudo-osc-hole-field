@@ -2,8 +2,8 @@
  "schema_version": 1,
  "status": "COURTYARD-AND-PAD-LEVEL PLANNING SCREEN; not a copper clearance, tolerance result or physical fit; unvalidated draft",
  "verdict": "FAIL",
- "candidate_sha256": "1165124c5c69a2ec5beb9e56cff9cabc8840ac563b82f5d28984022203a9c1de",
- "canonical_input_digest": "8dcb613477008b01670218f3b091adbfa2d268792769d395e3dfeb334db4472c",
+ "candidate_sha256": "a1cfa01538aad4a5bd7ca641dde6f385bef726579885e51f16a6f8fd55876ea9",
+ "canonical_input_digest": "16660de5b2f23bfac74d065170de6fbfcc72d879b66fffcd7f64084e3e4671de",
  "errors": [
   "fixing_reach: pair JL-K-9 at [159, 38] misses the 40 mm reach on the K and front side (K side [126.649, 'POWER-JL-AGND3'], front side [126.649, 'POWER-JL-AGND3'])",
   "fixing_reach: pair JL-K-8 at [142, 38] misses the 40 mm reach on the K and front side (K side [123.179, 'POWER-JL-AGND3'], front side [123.179, 'POWER-JL-AGND3'])",
@@ -727,6 +727,25 @@
     "NOT_RUN": "P body-carrier envelope: no carrier geometry is recorded in the sources (text only in partition load paths)"
    }
   },
+  "p_outline_composition": {
+   "status": "PASS",
+   "errors": [],
+   "detail": {
+    "areas_mm2": {
+     "boards.P": 36709.1476,
+     "body": 34982.0,
+     "tabs_and_notch": 1727.1477
+    },
+    "parts": [
+     "TAB-EL",
+     "TAB-CONTROL-O2",
+     "TAB-CONTROL-O4",
+     "TAB-POWER",
+     "TAB-POWER-AGND",
+     "RV601 notch"
+    ]
+   }
+  },
   "retired_items": {
    "status": "PASS",
    "errors": [],
@@ -899,7 +918,7 @@
       "overlapping_pairs_with_an_unretained_height": 693,
       "front_items": 262,
       "front_items_with_height": 106,
-      "back_items": 685,
+      "back_items": 694,
       "back_items_with_height": 126,
       "tallest_front_mm": 5,
       "tallest_back_mm": 1.75,
@@ -956,7 +975,7 @@
        "members_on_face": 41
       },
       "front_items_without_height": 156,
-      "back_items_without_height": 559,
+      "back_items_without_height": 568,
       "stacker": {
        "gap_mm": 17.0,
        "stacker_A_mm": 11.684,
@@ -5870,7 +5889,7 @@
    "status": "PASS",
    "errors": [],
    "detail": {
-    "digest": "8dcb613477008b01670218f3b091adbfa2d268792769d395e3dfeb334db4472c"
+    "digest": "16660de5b2f23bfac74d065170de6fbfcc72d879b66fffcd7f64084e3e4671de"
    }
   }
  },
@@ -6579,7 +6598,7 @@
    "sites_8mm_apart": {
     "JL": 38,
     "JR": 1,
-    "P": 26
+    "P": 28
    },
    "rule": "front B.Cu and K F.Cu clear within 3.0 mm, K B.Cu within 2.6 mm, 3 mm inside both outlines, 0.5 mm grid, greedy 8 mm thinning",
    "coordinates": "stack-candidate.json fixings, kind \"interior candidate\""

@@ -6563,6 +6563,19 @@
     "checks": "follows the tier A change of steps 2 and 3 under flat-link: checks.native_footprint_transform_oracle names design/partition/orientation-oracle-flat-link.json, the oracle partition35_orientation writes under flat-link (DS-363, DS-364); no other checks field changes"
    },
    "diff_record": "scripts/stack/studies/fa_stage1b/records/ds364-resolution.json"
+  },
+  {
+   "step": "5",
+   "decision": "DS-361, DS-363, DS-364, DS-366",
+   "commit": "this commit",
+   "tier_C": "byte-equal to pre_fa.path_digests; no tier C path changed in this step",
+   "changed_paths": {
+    "boards/P/outline": "tier A: partition-input.json boards.P gains the five stack-candidate.json candidate.tabs (TAB-CONTROL-O2, TAB-CONTROL-O4, TAB-POWER-AGND, TAB-POWER, TAB-EL) and the RV601 notch x 92.35..94, y 182.8..187.2 (RV601 pad 4 copper, 0.65 mm to the edge, 666c755b); 6 -> 30 vertices (DS-363)",
+    "boards/EL/reserves": "tier A: partition-input.json boards.EL reserves UNSELECTED-BULK-2 and -3 cut from x 215.5 to x 214.5 (stack parameters reserve_overrides.EL, DS-31, DS-301; DS-363 step 5)",
+    "boards/EL/board_bulk_reserve": "tier A: the same EL cut in board_bulk_reserve UNSELECTED-BULK-2 and -3, x 215.5 -> 214.5 (DS-363 step 5)",
+    "power": "follows the tier A boards/EL/board_bulk_reserve change: capacitance finite_bulk_reservations EL rects of UNSELECTED-BULK-2 and -3 end at x 214.5 instead of 215.5; no figure changes"
+   },
+   "diff_record": "scripts/stack/studies/fa_stage1b/records/step5-diff.json"
   }
  ]
 }

@@ -443,8 +443,10 @@ def check_tabs(cand, ctx, res):
     for t in cand['tabs']:
         r = t['rect']
         d = {'rect': r, 'min_distance_mm': {}}
-        if sg.rect_poly_overlap([r[0], r[1], r[2], r[3] - 0.01], p_board['outline']):
-            errs.append('tab %s %s overlaps P itself; a tab must add outline' % (t['id'], r))
+        if sg.rect_poly_overlap([r[0], r[1], r[2], r[3] - 0.01], ctx.params['p_body_outline']['outline']):
+            errs.append('tab %s %s overlaps the P body; a tab must add outline' % (t['id'], r))
+        if not sg.rect_inside_poly(r, p_board['outline']):
+            errs.append('tab %s %s is not adopted into the partition P outline (DS-363 step 5)' % (t['id'], r))
         if not sg.point_in_poly((r[0] + r[2]) / 2, r[3] + 0.05, p_board['outline']):
             errs.append('tab %s %s is not attached to the P edge' % (t['id'], r))
         for key in FRONT_LAYER:
@@ -483,6 +485,37 @@ def check_tabs(cand, ctx, res):
                             errs.append('pair %s envelope %s is not inside tab %s %s' % (p['id'], s['envelope'], t['id'], r))
         detail[t['id']] = d
     res.check('p_tabs', {'tabs': detail, 'removed_carriers': sorted(removed), 'NOT_RUN': 'P body-carrier envelope: no carrier geometry is recorded in the sources (text only in partition load paths)'}, errs)
+
+
+def shoelace(poly):
+    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, poly[1:] + poly[:1]))) / 2
+
+
+def check_p_outline_composition(cand, ctx, res):
+    """DS-366: boards.P equals the recorded P body plus the five tabs and the RV601 notch, no more and no less."""
+    errs = []
+    body, notch = ctx.params['p_body_outline']['outline'], ctx.params['p_body_outline']['notch_rect']
+    real = ctx.boards['P']['outline']
+    parts = [(t['id'], t['rect']) for t in cand['tabs']] + [('RV601 notch', notch)]
+    if len(cand['tabs']) != 5:
+        errs.append('%d tabs, expected 5' % len(cand['tabs']))
+    for i, (name, r) in enumerate(parts):
+        if not sg.rect_inside_poly(r, real):
+            errs.append('%s %s is not inside boards.P' % (name, r))
+        if sg.rect_poly_overlap([r[0] + 0.01, r[1] + 0.01, r[2] - 0.01, r[3] - 0.01], body):
+            errs.append('%s %s overlaps the P body' % (name, r))
+        for other, q in parts[i + 1:]:
+            if r[0] < q[2] and q[0] < r[2] and r[1] < q[3] and q[1] < r[3]:
+                errs.append('%s overlaps %s' % (name, other))
+    if not all(sg.point_in_poly(x, y, real) for x, y in
+               ((x + 0.5, y + 0.5) for x in range(int(min(q[0] for q in body)), int(max(q[0] for q in body)))
+                for y in range(int(min(q[1] for q in body)), int(max(q[1] for q in body))) if sg.point_in_poly(x + 0.5, y + 0.5, body))):
+        errs.append('the P body is not inside boards.P')
+    raw = {'boards.P': shoelace(real), 'body': shoelace(body), 'tabs_and_notch': sum((r[2] - r[0]) * (r[3] - r[1]) for _, r in parts)}
+    areas = {k: round(v, 4) for k, v in raw.items()}
+    if abs(raw['boards.P'] - raw['body'] - raw['tabs_and_notch']) > 1e-6:
+        errs.append('area of boards.P %s != body %s + tabs and notch %s' % (areas['boards.P'], areas['body'], areas['tabs_and_notch']))
+    res.check('p_outline_composition', {'areas_mm2': areas, 'parts': [n for n, _ in parts]}, errs)
 
 
 def rect_distance(a, b):
@@ -812,7 +845,7 @@ def _post_screen_rows(cand, ctx, rr):
 
 
 CHECKS = [check_planes, check_rear_envelope, check_stacker_heights, check_coaxial, check_containment, check_blockers, check_pins, check_pass_through,
-          check_sub, check_posts, check_tabs, check_retired, check_facing_heights, check_el_relief_holes,
+          check_sub, check_posts, check_tabs, check_p_outline_composition, check_retired, check_facing_heights, check_el_relief_holes,
           check_el_pot_passages, check_fixing_reach, post_land_screen]
 
 

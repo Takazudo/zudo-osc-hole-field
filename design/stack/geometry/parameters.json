@@ -13,6 +13,12 @@
     "basis": "scripts/partition/README.md: 0.35 mm drawn-courtyard free-placement separation and 0.30 mm edge allocation; the same 0.30 mm is applied to through-hole pads on the opposite face and to holes. Tracks, zones and copper are not modelled"
   },
   "tab_edge_margin_mm": 0.5,
+  "p_body_outline": {
+    "outline": [[1, 194], [94, 194], [94, 176], [317, 176], [317, 292], [1, 292]],
+    "notch_rect": [92.35, 182.8, 94, 187.2],
+    "notch_basis": "RV601 pad 4 (C:F1.FREQ) copper 0.65 mm to the edge at x 92.35 (666c755b); adopted into boards.P in FA step 5 (DS-363, DS-364)",
+    "basis": "boards.P outline of partition-input.json before FA step 5 (e650ae56). The tabs and the RV601 notch (666c755b) are adopted into boards.P in step 5 (DS-363); each tab rect still reaches this body edge; the link model searches P front fields on this body and the P interior site grid is anchored to it (DS-366); check.py proves that boards.P equals this body plus the five tabs and the notch"
+  },
   "board_edge_margin_mm": 0.3,
   "board_edge_margin_basis": "scripts/partition/README.md 0.30 mm board-edge allocation; applied to every K-outline containment test of the measurements",
   "K_probe_regions_mm": {

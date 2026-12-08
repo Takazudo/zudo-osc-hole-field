@@ -226,10 +226,10 @@ Front and K runs are plan lengths from the connector opening to the slot centre,
 ## The record is pinned by a projection of what this page reads
 
 - `design/stack/geometry/links/link-gate.json`: digest `bfee6d99acefaf644b7fda114ce312f7d1454686d65a3801e55730f9e3d96ad4` over the fields links (without gone): id, front_board, size, circuits, cable, cable_length_mm, cable_needed_mm, loop_mm, centre, slot_centre, direction, lengthened_tail, trim_leads, compliance_mm_per_N, geometry.slot, geometry.front_connector, geometry.front_tail, geometry.K_tail, geometry.K_connector, geometry.a_mm, geometry.b_mm, geometry.front_extension_mm, geometry.K_extension_mm, latch_reach.verdict, latch_reach.remaining; summary: links, placed, slots, connectors, latches, lengthened_tails, trim_leads, loop_mm, links_over_cable_length, latch_verdicts, latch_not_shown, compliance; parameters: insertion_mm, bend_radius_mm, trim_to_mm, latch_margin_mm, compliance; fixings: keepouts.
-- `design/stack/geometry/stack-candidate.json`: projection digest `59c3112cde417303d1ed5213d525d66b5f5bfe36cfa5a67081cf5a90c2a520db`.
+- `design/stack/geometry/stack-candidate.json`: projection digest `45fbba906d1b5472566a43861d3fd087845f94e3a9ebc8b53d9cf793a500323b`.
 - `design/stack/geometry/links/link-options.json`, `design/stack/connectors/flex-links.json`, `design/stack/geometry/links/link-gate-options.json`: projection digest `b909029e2b6ee087755d47c141d709b0f3b64d6a9273e058498616addb15587b`.
 - `design/grid/placements.lock.json`: `297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8`.
-- `design/stack/fixings/fixing-sites.json`: `f52d2ea2520bdfd10a5612ede243402a3e953abb778f6319e447e3911d26fe69`.
+- `design/stack/fixings/fixing-sites.json`: `e83b4d7b2e9757a6ed99a716985cd448c3769f63375f74a9d9723f34f374aefb`.
 - `design/stack/fixings/ruled-list.json`: `fb18e85e1c7a9be576a5c9d5d5efd2738999a86449afeae00e8ed84d65ce234d`.
 - `scripts/stack/fixings/procedure.py`: `b271089cf0ac18f5e260fd9a841a4c656ed37c1283d9ccd5787cb9a75a439214`.
 - `scripts/stack/fixings/procedure_page.py`: `700d27b0f38eb6b6eb90e4f1bcb07bcc58f7183c3051393e83e4a3d030c5e92a`.

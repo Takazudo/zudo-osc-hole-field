@@ -1,4 +1,4 @@
-# FA stage 1b: sources (in progress; step 5 stopped for a ruling)
+# FA stage 1b: sources (in progress; step 5 done under DS-366, step 6 next)
 
 This is DS-350, Addendum 7, stage 1b, with DS-353 (FA approved), DS-354 (SUB in scope, open parts stay open) and DS-355 (SW201/SW401 rotation exception).
 - Branch `local/fh12-adopt-20261207`, worktree wt-b.
@@ -155,3 +155,23 @@ Between steps, `regen-all.sh` regenerates and the variant chain trees in `.circu
     (slot centre [184.5, 201.0] to [184.5, 200.5]), because its front field may now use TAB-POWER. With the body outline,
     the gate equals its c6 source (`records/step5-gate-probe.py`). The record lists three options for the ruling.
   - Not run: regen-all on the step 5 tree, the census repeat, step 6 and DS-362 (3).
+
+## Step 5 is in under DS-366
+
+- **Source.** The P tabs, the RV601 notch (666c755b) and the EL cut to x 214.5 are in `partition-input.json`.
+  `parameters.json` `p_body_outline` is the one record of the P body. Four readers use it:
+  - `generate.py`: the tab edge;
+  - `links.py` Model: P front fields (option 1);
+  - `stackgeom.py`: the P site grid anchor;
+  - `check.py`: tab overlap, and the new `p_outline_composition` check (boards.P equals the body plus the five tabs
+    and the notch).
+- **Link gate.** All 72 links and the c6 block are byte-equal. Every P front field lies inside the real P outline at
+  the gate's 0.3 mm margin. One field, P-K-P-L10.01.01.01, sits 0.3667 mm from the unchanged edge at y 292, inside
+  0.5 mm; it is the same as at the pre-FA pin, and the test pins it.
+  - P-K-P-L03.02.02.01 is a dissolved c6 link. The target P carries no FH12 for it.
+- **Stage 1c question.** May FH12 links use the tabs?
+- **Value changes.** The P plane outline goes from 6 to 30 vertices. P area goes from 349.8 to 367.1 cm². Two P
+  interior sites are added in the tabs; the 26 existing sites are byte-equal.
+- **Baseline.** The 112 `check.py` errors are registered in `fa-test-register.json` `baseline_check_failures`, with the
+  error set pinned.
+- **Record.** `records/step5-diff.json`. The census is `records/census-step5.json`.

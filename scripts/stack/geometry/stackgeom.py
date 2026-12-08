@@ -421,19 +421,29 @@ def _interior_sites(ci, edge, step):
         poly = ol[front]
         xs = [q[0] for q in poly]
         ys = [q[1] for q in poly]
+        # DS-366: the P grid stays anchored to the P body, so adopting the tabs only adds sites
+        body = ci['parameters'].get('p_body_outline')  # absent in snapshots from before step 5, where P is the body
+        anchor = body['outline'] if front == 'P' and body else poly
+        x0 = min(q[0] for q in anchor) + edge
+        y0 = min(q[1] for q in anchor) + edge
+        x0 -= step * math.floor((x0 - min(xs) - edge) / step + 1e-9)
+        y0 -= step * math.floor((y0 - min(ys) - edge) / step + 1e-9)
         pts = []
-        x = min(xs) + edge
+        x = x0
         while x <= max(xs) - edge:
-            y = min(ys) + edge
+            y = y0
             while y <= max(ys) - edge:
                 if all(point_in_poly(x + dx, y + dy, poly) and point_in_poly(x + dx, y + dy, ol['K'])
                        for dx, dy in ((0, 0), (edge, 0), (-edge, 0), (0, edge), (0, -edge))):
                     if free(fidx, 'B', x, y, 3.0) and free(kidx, 'F', x, y, 3.0) and free(kidx, 'B', x, y, 2.6):
-                        pts.append((x, y))
+                        in_body = all(point_in_poly(x + dx, y + dy, anchor)
+                                      for dx, dy in ((0, 0), (edge, 0), (-edge, 0), (0, edge), (0, -edge)))
+                        pts.append((not in_body, x, y))
                 y += step
             x += step
         kept = []
-        for p in pts:
+        # body sites are thinned first, so sites that only the adopted tabs allow are additions (DS-366)
+        for _, *p in sorted(pts, key=lambda q: q[0]):
             if all((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 >= 64 for q in kept):
                 kept.append(p)
         out[front] = [[round(p[0], 4), round(p[1], 4)] for p in kept]
@@ -443,7 +453,7 @@ def _interior_sites(ci, edge, step):
 def interior_fastener_sites(ci, edge=3.0, step=0.5):
     """Interior tie-post candidate sites per front board (JL, JR, P) under the ST-02 planning screen; cached per input."""
     key = canonical_digest([ci['boards'][k] for k in ('K', 'JL', 'JR', 'P')] +
-                           [b['outline'] for b in ci['partition']['boards']] + [edge, step])
+                           [b['outline'] for b in ci['partition']['boards']] + [ci['parameters'].get('p_body_outline'), edge, step])
     if key not in _INTERIOR_CACHE:
         _INTERIOR_CACHE[key] = _interior_sites(ci, edge, step)
     return copy.deepcopy(_INTERIOR_CACHE[key])

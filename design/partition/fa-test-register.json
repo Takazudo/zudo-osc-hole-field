@@ -267,12 +267,12 @@
     "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_stage_optical_layout_transition_rejects_other_changes": {
      "row": "baseline",
      "outcome": "error",
-     "signature": "ValueError: stage-optical netlist connectivity changed",
+     "signature": "ValueError: stage-optical definition changed beyond declared routing and regions",
      "pre_fa": {
       "outcome": "error",
       "signature": "ValueError: stage-optical netlist changed beyond free-part layout fields: RB4116"
      },
-     "cause": "found by the DS-362 (2) census, not named in the ruling: baseline failure before FA; schematic/boards/osc-stage-optical.net now carries six CLT-104-02-L-D-BE-K-TR joint sockets in place of six BM08B-GHS-TBT(LF)(SN) headers (DS-359), so the connectivity check fires before the layout-field check. Stays outside FA10."
+     "cause": "found by the DS-362 (2) census, not named in the ruling: baseline failure before FA; schematic/boards/osc-stage-optical.net now carries six CLT-104-02-L-D-BE-K-TR joint sockets in place of six BM08B-GHS-TBT(LF)(SN) headers (DS-359), so the connectivity check fires before the layout-field check. Stays outside FA10. FA step 5 (DS-363, DS-366): design/boards/osc-stage-optical.json keepouts UNSELECTED-BULK-2/3 follow the tier A EL cut to x 214.5, so the definition check now fires first."
     },
     "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_epoch_chain_is_reproducible_and_display_proof_rejects_geometry_changes": {
      "row": "baseline_unchanged",
@@ -433,6 +433,15 @@
    "old": "AssertionError: 3731 != 3787",
    "new": "AssertionError: 3765 != 3787",
    "reason": "the SUB port adds 34 K parts (17 per O2/O4 family) to osc-core.net; baseline failure, signature only"
+  },
+  {
+   "step": "5",
+   "decision": "DS-366",
+   "test": "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_stage_optical_layout_transition_rejects_other_changes",
+   "field": "signature",
+   "old": "ValueError: stage-optical netlist connectivity changed",
+   "new": "ValueError: stage-optical definition changed beyond declared routing and regions",
+   "reason": "the EL cut (tier A boards/EL/reserves and board_bulk_reserve) changes the UNSELECTED-BULK-2/3 keepouts of design/boards/osc-stage-optical.json; baseline failure, signature only"
   }
  ],
  "stale_study_evidence": [
@@ -447,6 +456,34 @@
    },
    "cause": "the MC04-S8 replacement study rebuilds its result from design/partition/partition.json and floorplan-candidate.json, which steps 2 and 3 change (SUB K parts); the study record is historical evidence and keeps its pin",
    "checked_by": "the DS-362 (2) census (scripts/stack/studies/fa_stage1b/census.py); not rerun by test_fa_test_register because the module takes about 1050 s"
+  },
+  {
+   "module": "design/architecture-278/implementation/stage36/whole-layout-review (pinned in scripts/checks/frozen-studies.json; current-tree census group only)",
+   "test": "test_source.ReviewSource.test_incumbent_polygons_exact_sign_conversion",
+   "decision": "DS-366",
+   "outcome": "fail",
+   "signature_prefix": "AssertionError: Lists differ: [[1, 194], [94, 194], [94, 176], [317, 176], [317, 292], [1, 292]] != [[1, 194], [24.55, 194], [24.55, 176.98], [38.45, 176",
+   "pre_fa": {
+    "outcome": "pass"
+   },
+   "cause": "the stage 36 review compares its incumbent P polygon with the live partition P outline, which step 5 changes (tier A boards/P/outline: tabs and RV601 notch); its gate is the replay at the pinned commit, which FA does not change; the study keeps its pin",
+   "checked_by": "the DS-362 (2) census pinned_current_tree group"
+  }
+ ],
+ "baseline_check_failures": [
+  {
+   "check": "scripts/stack/geometry/check.py",
+   "report": "design/stack/geometry/check-report.json",
+   "decision": "DS-366",
+   "verdict": "FAIL",
+   "error_count": 112,
+   "by_check": {
+    "fixing_reach": 112
+   },
+   "errors_sha256": "c3a715be1d089941e7c33a5be8914a5c49e701300cd78d7e0022963c1ce4ed5f",
+   "errors_sha256_form": "sha256 of json.dumps(sorted('<check>: <error>' for every error of every check))",
+   "pre_fa": "the same 112 errors with the same digest at ff82869c and at e650ae56",
+   "cause": "baseline: fixing_reach pairs that miss the 40 mm reach on the K and front side; not an FA cause; FA step 5 leaves the set unchanged"
   }
  ]
 }
