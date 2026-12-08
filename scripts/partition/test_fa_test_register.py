@@ -76,6 +76,27 @@ class FaTestRegister(unittest.TestCase):
                 self.assertEqual({t: got.get(t) for t in exp}, exp)
                 self.assertEqual({t: r['outcome'] for t, r in got.items() if t not in exp and r['outcome'] != 'pass'}, {})
 
+    def test_joint_design_pins_fail_exactly_as_registered(self):
+        """DS-362 (3): joint-design.json is not refreshed; its source-pin test fails in exactly the pinned subtests."""
+        section = self.register['stale_pending_reevaluation']
+        self.assertEqual(section['decision'], 'DS-362 (3)')
+        for row in section['rows']:
+            self.assertTrue(row['cause'].strip() and row['closes'].strip())
+            self.assertEqual(set(row['source_changes']), set(row['subtest_signatures']))
+            sys.path.insert(0, str(ROOT / row['directory']))
+            failed = {}
+
+            class SubRecorder(census.Recorder):
+                def addSubTest(self, test, sub, err):
+                    if err is not None:
+                        failed[(test.id(), dict(sub.params)['source'])] = census.signature(err)
+
+            result = SubRecorder()
+            unittest.defaultTestLoader.loadTestsFromName(row['module']).run(result)
+            self.assertEqual({s: g for (t, s), g in failed.items() if t == row['test']}, row['subtest_signatures'])
+            self.assertEqual({t for t, _ in failed}, {row['test']})
+            self.assertEqual({t: r['outcome'] for t, r in result.rows.items() if r['outcome'] != 'pass'}, {})
+
     def test_gh_stable_left_passes_by_construction_at_step_2(self):
         # FA stage 1b steps 2 and 3 (DS-363). Old: test_gh_stable registered as passing by construction (DS-362 (4)).
         # New: a superseded row with its step 2 signature. Reason: DS-363 registers it so; the test itself is unchanged.

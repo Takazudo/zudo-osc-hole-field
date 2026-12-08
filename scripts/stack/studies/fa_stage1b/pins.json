@@ -5,17 +5,17 @@
    "record": "design/stack/mechanics/stackups.json",
    "pin": "sources.S-PART",
    "source": "design/partition/partition.json",
-   "old_sha256": "df98f98f13cd6f4853e23d369c6245303d098d04b860f408dff741d37f96c92a",
-   "change": "FA stage 1b step 5 (DS-363, DS-364, DS-366): P tabs and notch, EL reserve cut",
-   "reason": "step 5 changes partition.json only in boards/P/outline, boards/EL/reserves, boards/EL/board_bulk_reserve and power (records/step5-diff.json, fa8-gate.json steps[5]); the hand-cited S-PART terms of stackups (panel.thickness_mm, boards[].thickness_mm, the osc-control face_z_mm, mechanical_datum_table) are byte-equal; the geometry block, which reads the K outline and supports from partition.json, is re-derived by stack_mechanics.py --refresh-geometry, not cited"
+   "old_sha256": "fbfd6125456387f4a104a8ab93efa5ebc73e4c9d32c98ad2ca1f4310fdd8ead7",
+   "change": "FA stage 1b step 6 (DS-372, DS-373), commit 73771f3f; DS-362 (3)",
+   "reason": "73771f3f changes partition.json only in boards (osc-core outline with the DS-256 cut-out x 4..98, y 8..118.5, and supports_mm) and supports (K-SUP-1 from (6.5, 10.5) to (15.5, 121)); records/step6-diff.json, fa8-gate.json steps[6]. The fields stackups cites from S-PART (panel.thickness_mm, boards[].thickness_mm, the osc-control face_z_mm, mechanical_datum_table) are byte-equal to 22707fb6. The K outline and supports fields are read only by the geometry block, re-derived by stack_mechanics.py --refresh-geometry in 73771f3f, not cited; the mechanics cases that the cut K breaks stay registered stale (fa-test-register.json stale_after_cutout)"
   },
   {
    "record": "design/stack/mechanics/stackups.json",
    "pin": "sources.S-GEOM",
    "source": "design/stack/geometry/stack-candidate.json",
-   "old_sha256": "1165124c5c69a2ec5beb9e56cff9cabc8840ac563b82f5d28984022203a9c1de",
-   "change": "FA stage 1b step 5 (DS-363, DS-364, DS-366): stack-candidate.json regenerated through scripts/stack/geometry/generate.py",
-   "reason": "stack-candidate.json changes in candidate.planes.P.outline (6 -> 30 vertices, follows partition.json boards/P/outline) and two added P interior candidate sites in the tabs (the 26 existing sites byte-equal, grid anchored to the P body, DS-366), plus digests; tabs, pairs, posts, link and slot terms and stack heights are byte-equal (records/step5-diff.json); stackups reads planes, posts and tabs only through the geometry block re-derived by --refresh-geometry"
+   "old_sha256": "a1cfa01538aad4a5bd7ca641dde6f385bef726579885e51f16a6f8fd55876ea9",
+   "change": "FA stage 1b step 6 (DS-372, DS-373), commit 73771f3f; DS-362 (3)",
+   "reason": "stack-candidate.json changes in 73771f3f in candidate.planes.K.outline (6 -> 8 vertices, follows the partition.json K outline with the DS-256 cut-out) and interior_candidate_sites.sites.JL (38 -> 7), plus digests; posts, pairs, tabs, fixings and stack heights are byte-equal to 22707fb6 (records/step6-diff.json). stackups does not read interior_candidate_sites and reads the K outline only through the geometry block re-derived by --refresh-geometry; the cases that the cut K breaks stay registered stale (fa-test-register.json stale_after_cutout)"
   }
  ],
  "applied_earlier": [
@@ -70,6 +70,22 @@
     ]
    },
    "note": "applied at step 4b.3; partition35.py changed again in 628ca9e8 (DS-363 retained sections), so joint-design is registered stale until re-evaluated (DS-362 (3), DS-364) and this pin is not refreshed again"
+  },
+  {
+   "record": "design/stack/mechanics/stackups.json",
+   "pin": "sources.S-PART",
+   "source": "design/partition/partition.json",
+   "old_sha256": "df98f98f13cd6f4853e23d369c6245303d098d04b860f408dff741d37f96c92a",
+   "change": "FA stage 1b step 5 (DS-363, DS-364, DS-366): P tabs and notch, EL reserve cut",
+   "reason": "step 5 changes partition.json only in boards/P/outline, boards/EL/reserves, boards/EL/board_bulk_reserve and power (records/step5-diff.json, fa8-gate.json steps[5]); the hand-cited S-PART terms of stackups (panel.thickness_mm, boards[].thickness_mm, the osc-control face_z_mm, mechanical_datum_table) are byte-equal; the geometry block, which reads the K outline and supports from partition.json, is re-derived by stack_mechanics.py --refresh-geometry, not cited"
+  },
+  {
+   "record": "design/stack/mechanics/stackups.json",
+   "pin": "sources.S-GEOM",
+   "source": "design/stack/geometry/stack-candidate.json",
+   "old_sha256": "1165124c5c69a2ec5beb9e56cff9cabc8840ac563b82f5d28984022203a9c1de",
+   "change": "FA stage 1b step 5 (DS-363, DS-364, DS-366): stack-candidate.json regenerated through scripts/stack/geometry/generate.py",
+   "reason": "stack-candidate.json changes in candidate.planes.P.outline (6 -> 30 vertices, follows partition.json boards/P/outline) and two added P interior candidate sites in the tabs (the 26 existing sites byte-equal, grid anchored to the P body, DS-366), plus digests; tabs, pairs, posts, link and slot terms and stack heights are byte-equal (records/step5-diff.json); stackups reads planes, posts and tabs only through the geometry block re-derived by --refresh-geometry"
   }
  ]
 }

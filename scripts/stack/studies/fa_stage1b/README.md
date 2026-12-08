@@ -325,3 +325,15 @@ moved, and the step 6 patch is not applied.
   - The chain reached a fixed point.
   - regen-all ran twice, byte-identical.
   - The census (`records/census-step6.json`) has 31 changed outcomes, all classified, with one defect fixed.
+
+## DS-362 (3): stackups S-PART and S-GEOM refreshed, joint-design registered stale
+
+`records/ds362-3.json` is the record.
+- **Stackups.** Step 6 changes only the K outline and the supports fields of `partition.json`, and only
+  `planes.K.outline` and the JL interior sites of `stack-candidate.json`. Stackups reads the K outline and supports
+  only through the geometry block, which `--refresh-geometry` re-derives; its cited fields are byte-equal. So S-PART
+  and S-GEOM are refreshed through `pins.json`. S-FIX and S-MECH changed in content and stay stale.
+- **Joint design.** It is not refreshed. Its five failing source pins are registered in `fa-test-register.json`
+  `stale_pending_reevaluation` until the P re-site step after stage 1c and step 5d.
+- **Census defect.** `census.Recorder` records no subtest outcome, so the census never saw the joint-design pin
+  failure. This is listed for a ruling, not fixed.
