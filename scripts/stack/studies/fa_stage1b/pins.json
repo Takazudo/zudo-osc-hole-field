@@ -1,0 +1,16 @@
+{
+ "purpose": "explicit pin list for scripts/stack/studies/eight_layer_definitions/refresh_pins.py (FA stage 1b); no other pin is refreshed",
+ "pins": [
+  {
+   "record": "design/stack/power-posts/joint-design.json",
+   "pin": "sources.S-P35",
+   "source": "scripts/checks/partition35.py",
+   "old_sha256": "4a7347e6a0201a6b19b9d48e79544098e6c192f1fc1e7d382b168a73692596da",
+   "change": "FA stage 1b step 4b.3 (DS-359), commit 396998c3",
+   "reason": "396998c3 added the link-family read at the top of partition35.py build() and the K-SERVICE guard comment; the cited GH-return lines moved down by 2 and are identical in text, checked by cited_lines",
+   "old_locator": "build(), lines 252 and 257-265",
+   "new_locator": "build(), lines 254 and 259-267",
+   "cited_lines": {"old_commit": "ff82869c", "old": [[252, 252], [257, 265]], "new": [[254, 254], [259, 267]]}
+  }
+ ]
+}

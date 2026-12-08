@@ -84,12 +84,22 @@ class StatusSuperseded(unittest.TestCase):
             self.assertEqual(x['status'], LINE)
         self.assertTrue(r['release_gates_open'])
 
-    def test_registered_files_keep_their_bytes_in_git(self):
-        import subprocess
-        changed = subprocess.run(['git', 'diff', '--name-only', 'ff82869c', '--'] +
-                                 sorted({x['path'] for x in REGISTER['superseded_outputs']}),
-                                 cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
-        self.assertEqual(changed, [])
+    def test_registered_outputs_match_their_recorded_digests(self):
+        # Review of 975c483a: digests recorded in link-family.json (link_family_digests.py), not a git diff at a commit.
+        import sys
+        sys.path.insert(0, str(ROOT / 'scripts/partition'))
+        import link_family_digests as lfd
+        self.assertTrue(all(len(r.get('sha256', '')) == 64 for r in REGISTER['superseded_outputs']))
+        self.assertEqual(lfd.differing(REGISTER), [])
+
+    def test_a_changed_output_is_caught(self):
+        import copy
+        import sys
+        sys.path.insert(0, str(ROOT / 'scripts/partition'))
+        import link_family_digests as lfd
+        register = copy.deepcopy(REGISTER)
+        register['superseded_outputs'][0]['sha256'] = '0' * 64
+        self.assertEqual(len(lfd.differing(register)), 1)
 
 
 if __name__ == '__main__':

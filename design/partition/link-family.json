@@ -197,7 +197,12 @@
      "path": "circuit/routing/issue189/jr134-paired-movement/route_screen.py",
      "role": "frozen record (not refreshed; FA7)"
     }
-   ]
+   ],
+   "digest_excludes": [
+    "partition_source_digest"
+   ],
+   "digest_note": "DS-361: under fh12_flat_link the retained GH packing stays unchanged; only partition_source_digest may refresh",
+   "sha256": "deb82cc8edabb3bf38ea8104ddc6864255dedbec325858ef4ec042354cec581a"
   },
   {
    "path": "design/partition/loom-candidate.json",
@@ -285,7 +290,8 @@
      "path": "circuit/routing/issue189/jr-source-adoption/rejected-worker-result.json",
      "role": "frozen record (not refreshed; FA7)"
     }
-   ]
+   ],
+   "sha256": "b6700799cabf5ad66b127c5e47f0af85ed533a677ffcce6400c3f86378de85f3"
   },
   {
    "path": "design/partition/mechanical-candidate.json",
@@ -369,7 +375,8 @@
      "path": "design/architecture-278/review-mechanical.md",
      "role": "frozen record (not refreshed; FA7)"
     }
-   ]
+   ],
+   "sha256": "1688080a0dbf2fadd5a8f6b0628d868850ba982aaef453086fa3a5ba8fe63349"
   },
   {
    "path": "design/partition/board-stack-candidate.svg",
@@ -401,7 +408,8 @@
      "path": "circuit/routing/issue189/jr-source-adoption/rejected-worker-result.json",
      "role": "frozen record (not refreshed; FA7)"
     }
-   ]
+   ],
+   "sha256": "981df30bb3dbc16badc6e83d78d42264eabccd0c2322c2e592f6894aa738b4f3"
   },
   {
    "path": "design/partition/partition.json",
@@ -443,7 +451,8 @@
      "path": "design/partition/model-history/pre-two-layer/sources/9a795b7cb3d99fcd6a9e85a667770ed3723417cf99e7d48e99bca7dd737975f1.py",
      "role": "frozen record (not refreshed; FA7)"
     }
-   ]
+   ],
+   "sha256": "757102d96c065458b5e6e270f3f91cfe202b76c90cdaff3656f44c4fc4928e8e"
   },
   {
    "path": "design/partition/partition.json",
@@ -564,7 +573,8 @@
      "path": "design/architecture-278/implementation/stage45/connectivity-inventory/test_inventory.py",
      "role": "frozen record (not refreshed; FA7)"
     }
-   ]
+   ],
+   "sha256": "ac26c4906ddac78c2ce319378429392f233f14bc42f7799fa7d4b311760974a4"
   },
   {
    "path": "design/reports/connectors.json",
@@ -621,7 +631,8 @@
      "path": "design/partition/model-history/pre-two-layer/sources/9a795b7cb3d99fcd6a9e85a667770ed3723417cf99e7d48e99bca7dd737975f1.py",
      "role": "frozen record (not refreshed; FA7)"
     }
-   ]
+   ],
+   "sha256": "f6acfd3328ce1147d37ca5e7c6f3be0597422bb1e577ad33b8c68a6a646c6af2"
   },
   {
    "path": "design/partition/gh-baseline-6093081c.json",
@@ -641,7 +652,8 @@
      "path": "scripts/checks/partition35.py",
      "role": "wire-harness analysis consuming this output; not rewritten or restamped (DS-359)"
     }
-   ]
+   ],
+   "sha256": "c1a27e90845cf5dcdc6fb32ac4bb0a35bab89b6dcbc4c2d0a2dc48edca690305"
   },
   {
    "path": "design/partition/orientation-oracle.json",
@@ -678,7 +690,8 @@
      "path": "circuit/routing/issue189/jr-source-adoption/rejected-worker-result.json",
      "role": "frozen record (not refreshed; FA7)"
     }
-   ]
+   ],
+   "sha256": "5e31291994ba86ccb0bcbbbddcf89b05c06e3feabb583a00992c34a6809d6ca4"
   }
  ],
  "reader_rulings": {
@@ -731,5 +744,9 @@
     "evidence": "ties the power-post record to GH_normal_return_bounds"
    }
   ]
+ },
+ "digests": {
+  "generator": "scripts/partition/link_family_digests.py",
+  "note": "each superseded_outputs row records the sha256 of its output (pointer rows: the pointed value; digest_excludes: the file without those keys); scripts/checks/test_status_superseded.py compares them"
  }
 }

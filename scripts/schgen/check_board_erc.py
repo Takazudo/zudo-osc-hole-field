@@ -115,16 +115,23 @@ def projected_identities(projected,baseline,board_of,identity,header_ref=HEADER_
     return actual,expected,split
 
 
-def main(argv=None, *, target=None, header_ref=HEADER_REF):
-    """Defaults write design/reports/board-erc.json with the GH header reference pattern."""
+def header_pattern(family, header_ref=None):
+    """The interface reference pattern: the caller's, else the one of the declared link family."""
+    if header_ref is not None:
+        return header_ref
+    return FLAT_LINK_REF if family == 'fh12_flat_link' else HEADER_REF
+
+
+def main(argv=None, *, target=None, header_ref=None):
+    """Defaults write design/reports/board-erc.json with the interface reference pattern of the declared link family
+    (header_pattern); a caller's header_ref takes precedence."""
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args(argv)
     from scripts.schgen.project_boards import board_partition
     chosen = board_partition()
     manifest = chosen['partition']
-    if chosen['family'] == 'fh12_flat_link' and header_ref is HEADER_REF:
-        header_ref = FLAT_LINK_REF
+    header_ref = header_pattern(chosen['family'], header_ref)
     with ThreadPoolExecutor(max_workers=2) as pool:
         rows = list(pool.map(inspect, manifest['boards']))
     errors = sum(len(r['errors']) for r in rows)

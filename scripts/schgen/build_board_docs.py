@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate board interface audit tables from the selected partition."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 import json
 from pathlib import Path
 from scripts.schgen.project_boards import load_partition, board_partition
@@ -53,8 +53,10 @@ def main():
             face[c['pcb_reference']] = {'board': c['board'], 'BoardSide': c['side'], 'kicad_orientation_deg': c['kicad_orientation_deg'],
                                         'footprint_origin_mm': c['footprint_origin_mm'], 'fitted': True}
         else:
-            # FH12 ends and joint parts take their poses from retained placement (FA stage 1c), not from a source pose.
-            face[c['pcb_reference']] = {'board': c['board'], 'BoardSide': c['side'], 'fitted': True, 'link_family': chosen['family']}
+            # FH12 ends and joint parts have no source pose; readers of footprint_origin_mm/kicad_orientation_deg must
+            # take the pose from the retained PCB placement (FA stage 1c) for these entries.
+            face[c['pcb_reference']] = {'board': c['board'], 'BoardSide': c['side'], 'fitted': True, 'link_family': chosen['family'],
+                                        'pose_source': 'retained PCB placement (FA stage 1c); no source pose'}
     for t in projected['load_side_terminals']:
         face[t['reference']] = {'board': t['board'], 'BoardSide': t['side'], 'center_mm': t['center_mm'], 'fitted': True}
     (ROOT/'design/reports/board-side-map.json').write_text(json.dumps(face, indent=2, sort_keys=True)+'\n')
@@ -112,7 +114,12 @@ def main():
         lines = flat_link_page(chosen)
     path = ROOT/'doc/src/content/docs/architecture/osc-connectors.mdx'
     path.write_text('\n'.join(lines))
-    print(f'Generated connector report: {len(items)} headers, {report["external_assembly"]["fitted_crimps"]} fitted crimps')
+    if chosen['family'] == 'gh_wire_harness':
+        print(f'Generated connector report: {len(items)} headers, {report["external_assembly"]["fitted_crimps"]} fitted crimps')
+    else:
+        kinds = Counter(c['kind'] for c in projected['connectors'])
+        print(f'Generated connector report ({chosen["family"]}): {kinds["fh12"]} FH12 ends, {kinds["joint"]} joint parts; '
+              f'connectors.json keeps the superseded GH record')
 
 
 if __name__ == '__main__': main()

@@ -14,6 +14,8 @@ from scripts.pcbgen.netlist import TOKEN, parse, many, read_netlist
 from scripts.pcbgen.uuid_tools import top_level_spans
 from scripts.schgen.core import designator
 from scripts.schgen.project_boards import interface_family, board_partition, gh_header_style
+from scripts.partition.flat_links import inputs as flat_links_inputs
+from scripts.schgen.project_boards import LINK_FAMILY
 from design.spec.instrument import specification
 from scripts.checks.metadata_successor import successor_for, receipts as successor_receipts
 
@@ -143,11 +145,15 @@ def build(root=ROOT):
     inputs.add('design/connectors/jst-gh.json')
     inputs.add('scripts/schgen/project_boards.py')
     # DS-359: boards are projected in the declared link family; retired boards keep their tracked GH projection.
-    chosen = board_partition()
-    inputs.update(['design/partition/link-family.json', 'scripts/partition/flat_links.py'])
+    chosen = board_partition(root)
+    inputs.add(LINK_FAMILY)
+    if chosen['allocation']:
+        inputs.update(flat_links_inputs(chosen['allocation']))
     retired_keys = set(chosen['partition'].get('retired', {}).get('boards', []))
     superseded_rows, gates = superseded(root)
     inputs.add('design/stack/link-electrical/fa-contact-bounds.json')
+    from scripts.stack.link_electrical.fa_contact_bounds import inputs as fa_contact_inputs
+    inputs.update(fa_contact_inputs(root))
     inputs.add('scripts/libgen/build_symbol_lib.py')
     inputs.update(str(p.relative_to(root)) for p in (root / 'symbols/src').glob('*.kicad_sym'))
     checkpoint = json.loads((root / 'circuit/routing/osc-pcb-current-checkpoint.json').read_text())

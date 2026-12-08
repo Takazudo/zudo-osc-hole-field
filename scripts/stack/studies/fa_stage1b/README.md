@@ -88,9 +88,10 @@ Between steps, `regen-all.sh` regenerates and the variant chain trees in `.circu
 ## Steps 4b.2 to 4c are done; steps 2, 3, 5 and 6 stop on FA8
 
 - **4c (84facb6f).** `fa_contact_bounds.py` writes `design/stack/link-electrical/fa-contact-bounds.json`. None of the bounds is over its limit:
-  - branch return on FA ground counts: worst 0.1222 A (JR, all posts open), against FH12 0.5 A × 70 %;
+  - branch return on FA ground counts: worst 0.1674 A (JL, all posts open), against FH12 0.5 A × 70 % (0.35 A);
   - all links open: one AGND post at 4.6 A, 1.86 mV and 8.6 mW; no post current rating exists (#65);
-  - O-K links 0.014 A; EL-P joints 0.17 A against CLT 4.2 A and TW 3.9 A, which hold for two pins powered only. The all-contacts derating stays a release gate.
+  - O-K links 0.014 A; EL-P joints 0.176 A (the AGND contact: the 170 mA EL return sum plus the site's own signal returns) against CLT 4.2 A and TW 3.9 A, which hold for two pins powered only. The all-contacts derating stays a release gate.
+  - These figures are the `summary` block of the JSON; `test_fa_contact_bounds.py` checks this list against it.
 - **4b.2 and 4b.3 (396998c3).** `project_boards.board_partition()` projects the declared family. `verify_cross_board` passes (8 boards, 124 FH12, 12 joint parts, 0 GH, 26 pass-throughs). Board ERC: 0 errors, 228 master identities preserved. The K definition has no K-SERVICE holes.
   - JL and JR reserve cut-outs stay, because they equal the FA1 targets.
   - Against `eljv-` the only differences are the 248 FH12 mounting pins (no-connect there, AGND here; DS-304).

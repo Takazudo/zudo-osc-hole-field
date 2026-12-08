@@ -64,26 +64,34 @@ def link_order(circuits, direction):
             'pin_order': {str(p): str(k_contact(p, circuits)) for p in range(1, circuits + 1)}}
 
 
-def read(rel):
-    return json.loads((ROOT / rel).read_text())
+def read(rel, root=ROOT):
+    return json.loads((root / rel).read_text())
 
 
-def sha(rel):
-    return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+def sha(rel, root=ROOT):
+    return hashlib.sha256((root / rel).read_bytes()).hexdigest()
 
 
-def directions(gate):
-    run2e = {x['id']: x for x in read(RUN2E)['links']}
+INPUTS = (GATE, RUN2E, STACK, PARTITION, BUNDLE, JOINT_RECORD, 'scripts/partition/flat_links.py')
+
+
+def inputs(alloc_path=ALLOC):
+    """Every tracked file build_with_joint() reads, for freshness records."""
+    return (alloc_path, *INPUTS)
+
+
+def directions(gate, root=ROOT):
+    run2e = {x['id']: x for x in read(RUN2E, root)['links']}
     return {l['id']: (run2e.get(l['id']) or l)['direction'] for l in gate['links'] if l['placed']}
 
 
-def build(alloc_path=ALLOC):
-    part = read(PARTITION)
-    alloc = read(alloc_path)
-    gate = read(GATE)
-    stack = {q['id']: q for q in read(STACK)['candidate']['pairs']}
-    fh12 = {int(re.search(r'FH12-(\d+)S', r['mpn'])[1]): r for r in read(BUNDLE)['records']}
-    direction = directions(gate)
+def build(alloc_path=ALLOC, root=ROOT):
+    part = read(PARTITION, root)
+    alloc = read(alloc_path, root)
+    gate = read(GATE, root)
+    stack = {q['id']: q for q in read(STACK, root)['candidate']['pairs']}
+    fh12 = {int(re.search(r'FH12-(\d+)S', r['mpn'])[1]): r for r in read(BUNDLE, root)['records']}
+    direction = directions(gate, root)
     placed = {l['id']: l for l in gate['links'] if l['placed']}
     links = sorted(alloc['links'], key=lambda x: x['id'])
     if len(links) != 62 or {x['id'] for x in links} != set(placed):
@@ -204,7 +212,7 @@ def build(alloc_path=ALLOC):
                'load_side_wires': part['load_side_wires'], 'links': link_rec, 'joint': joint, 'pass_throughs': pts,
                'retired': retired}
     gate_v = {'decision': 'DS-285; the variant gate file (brief item 8); link-gate.json is not rewritten',
-              'source': {'allocation': alloc_path, 'allocation_sha256': sha(alloc_path), 'link_gate_sha256': sha(GATE)},
+              'source': {'allocation': alloc_path, 'allocation_sha256': sha(alloc_path, root), 'link_gate_sha256': sha(GATE, root)},
               'links': [{**{k: v for k, v in x.items()}, 'front_ref': ref[x['id']][0], 'K_ref': ref[x['id']][1],
                          'pin_order': order[x['id']], 'cable_entry': {'front': direction[x['id']],
                                                                       'K': opposite(direction[x['id']])}}
@@ -222,8 +230,8 @@ def fh12_style(c):
                            'Cable': c['cable'], 'PinOrder': STATUS}}
 
 
-def parts():
-    rec = {p['role'].split()[0]: p for p in read(RECORD)['parts']}
+def parts(root=ROOT):
+    rec = {p['role'].split()[0]: p for p in read(RECORD, root)['parts']}
     sock, stk = rec['socket'], rec['stacker']
     line = sock['npth']['centres'][0][1] and abs(sock['npth']['centres'][0][1])
     socket_contacts = {int(p): (x, line if y > 0 else -line) for p, (x, y) in sock['pads'].items()}
@@ -237,10 +245,10 @@ def place(contact, centre, back):
     return (round(centre[0] + (-x if back else x), 4), round(centre[1] + y, 4))
 
 
-def anchor_tables():
-    sock, stk, sc, tc = parts()
+def anchor_tables(root=ROOT):
+    sock, stk, sc, tc = parts(root)
     tables = {}
-    for q in read(STACK)['candidate']['pairs']:
+    for q in read(STACK, root)['candidate']['pairs']:
         if not q['id'].startswith('EL-P-E'):
             continue
         front, back = q['sites']['front'], q['sites']['back']
@@ -267,11 +275,11 @@ def anchor_tables():
     return tables
 
 
-def build_with_joint(alloc_path=ALLOC):
+def build_with_joint(alloc_path=ALLOC, root=ROOT):
     """build() with the six EL-P joint sites as Samtec CLT-104 sockets (EL) and TW-04 stackers (P) (brief C, DS-297)."""
-    variant, disposition, gate_v = build(alloc_path)
-    sock, stk, _, _ = parts()
-    tables = anchor_tables()
+    variant, disposition, gate_v = build(alloc_path, root)
+    sock, stk, _, _ = parts(root)
+    tables = anchor_tables(root)
     pmap = {}
     for site in variant['joint']:
         t = tables[site['id']]
@@ -310,9 +318,9 @@ def style(c):
                            'JointSite': c['site'], 'PinTable': TABLE_STATUS}}
 
 
-def expected_pass_throughs(alloc_path=ALLOC):
+def expected_pass_throughs(alloc_path=ALLOC, root=ROOT):
     """The pass-through set from the allocation: the K nets (JL to P) and the P nets (EL to K)."""
-    alloc = read(alloc_path)
+    alloc = read(alloc_path, root)
     return {('K', pr['net']) for pr in alloc['pass_through_pairs']} | {('P', e['net']) for e in alloc['el_pass_through_via_P']}
 
 
@@ -328,7 +336,7 @@ def joint_pairs(tables):
     return {s: [(r['socket_pin'], r['stacker_pin']) for r in t['rows']] for s, t in tables.items()}
 
 
-def interface_symbols():
+def interface_symbols(root=ROOT):
     """The symbols the flat-link boards draw at their interfaces."""
-    sock, stk, _, _ = parts()
+    sock, stk, _, _ = parts(root)
     return FH12_SYMBOLS + (sock['symbol'], stk['symbol'], 'TestPoint')

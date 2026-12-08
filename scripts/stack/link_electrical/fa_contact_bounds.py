@@ -41,8 +41,21 @@ def read(rel):
     return json.loads((ROOT / rel).read_text())
 
 
+def fact_path(component):
+    return f'.claude/skills/component-{component}/facts.json'
+
+
+def inputs(root=ROOT):
+    """Every tracked file build() reads, derived from the module constants (freshness records)."""
+    alloc = json.loads((root / FAMILY).read_text())['projection']['allocation']
+    rel = lambda p: str(Path(p).resolve().relative_to(ROOT))
+    return sorted({FAMILY, IO, PARTITION, fact_path(FH12_FACT[0]), *(fact_path(c) for c, _ in JOINT_FACTS.values()),
+                   rel(le.INPUTS), rel(pp.DESIGN), rel(le.__file__), rel(pp.__file__), rel(__file__),
+                   *fl.inputs(alloc)})
+
+
 def fact(component, fact_id):
-    facts = read(f'.claude/skills/component-{component}/facts.json')['facts']
+    facts = read(fact_path(component))['facts']
     f = next((x for x in facts if x['fact_id'] == fact_id), None)
     if f is None:
         raise ValueError(f'{component}: {fact_id} not retained')
@@ -108,14 +121,17 @@ def build():
     joint_rating = {b: (f := fact(*JOINT_FACTS[b]), amps(f['value']['current_per_pin']), f['conditions']) for b in JOINT_FACTS}
     for site in variant['joint']:
         rows = []
-        for n in sorted(set(site['pin_map'].values())):
+        nets = sorted(set(site['pin_map'].values()))
+        sig = {n: limit_mA(n) for n in nets if n not in RAILS and n != 'AGND'}
+        sig_missing = any(v is None for v in sig.values())
+        for n in nets:
             if n in RAILS:
                 rows.append({'contact': 'rail; the whole EL rail on this one contact', 'net': n, 'bound_A': el[n] / 1000})
             elif n == 'AGND':
-                rows.append({'contact': 'return; the EL return sum on one contact', 'net': n, 'bound_A': ret / 1000})
+                rows.append({'contact': 'return; the EL return sum plus the site\'s own signal returns on one contact',
+                             'net': n, 'bound_A': None if sig_missing else round((ret + sum(sig.values())) / 1000, 6)})
             else:
-                v = limit_mA(n)
-                rows.append({'contact': 'signal', 'net': n, 'bound_A': None if v is None else v / 1000})
+                rows.append({'contact': 'signal', 'net': n, 'bound_A': None if sig[n] is None else sig[n] / 1000})
         worst = max(r['bound_A'] or 0 for r in rows)
         missing = [r['net'] for r in rows if r['bound_A'] is None]
         for b, (f, a, cond) in joint_rating.items():
@@ -128,6 +144,13 @@ def build():
                              else ('WITHIN the two-pins-powered figure' if worst <= a else 'OVER'),
                              'release_gate': 'all-contacts derating of the joint part is not retained in its bundle; '
                                              'temperature rise with every contact powered is a bench item before any order'})
+    wb = max(branch, key=lambda r: r['worst_contact_A'])
+    ok = [c for c in contacts if c['kind'] == 'FH12 O-K link']
+    jt = [c for c in contacts if c['kind'] != 'FH12 O-K link']
+    summary = {'branch_return_worst': {k: wb[k] for k in ('branch', 'case', 'worst_contact_A', 'limit_A')},
+               'O_K_link_worst_contact_A': max(c['worst_contact_A'] for c in ok),
+               'EL_P_joint_worst_contact_A': max(c['worst_contact_A'] for c in jt),
+               'EL_P_joint_limits_A': {c['board']: c['limit_A'] for c in jt}}
     over = [c['id'] for c in contacts if c['status'] == 'OVER'] + \
         [f"{r['branch']} {r['case']}" for r in branch if not r['within']]
     return {'task': 'FA step 4c (DS-359, DS-360): flat-link contact bounds on the FA link record',
@@ -143,7 +166,7 @@ def build():
                                'statement': 'the posts are sized on paper for the full 4.6 A branch return on one post '
                                             '(design/stack/power-posts README); no maker states a post current rating, '
                                             'and the temperature rise at 4.6 A stays a bench item (#65)'},
-            'single_contact': contacts, 'over_limit': over,
+            'single_contact': contacts, 'summary': summary, 'over_limit': over,
             'not_run': ['coupled share at field positions (not required, DS-360)',
                         'flat-link loom, mechanical and drawing analyses (DS-359)']}
 
