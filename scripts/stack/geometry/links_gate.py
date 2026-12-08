@@ -1132,6 +1132,208 @@ def hold_errors(gopts, links_out):
     return errs
 
 
+REBIND_KEYS = {'link', 'front_board', 'centre', 'slot_centre', 'direction', 'front_extension_mm', 'K_extension_mm',
+               'cause', 'ruling'}
+
+
+def position_rebinds(gopts):
+    """The ruled position rebinds of link-gate-options.json (DS-367, DS-368): each names one placed link by id, front
+    board and search centre, and the slot centre, direction and tail extensions of its target boards. A rebound link
+    is not searched: its geometry is built at those values after the search and part 2, which are unchanged."""
+    rebinds = (gopts.get('position_rebinds') or {}).get('value', [])
+    seen = set()
+    for b in rebinds:
+        missing = REBIND_KEYS - set(b)
+        if missing:
+            raise ValueError('position rebind %s lacks %s' % (b.get('link'), sorted(missing)))
+        if b['direction'] not in set(DIR_NAMES.values()):
+            raise ValueError('position rebind %s: unknown direction %s' % (b['link'], b['direction']))
+        if b['link'] in seen:
+            raise ValueError('position rebind %s: listed twice' % b['link'])
+        if min(b['front_extension_mm'], b['K_extension_mm']) < 0:
+            raise ValueError('position rebind %s: negative tail extension' % b['link'])
+        seen.add(b['link'])
+    return rebinds
+
+
+def apply_rebinds(ctx, out):
+    """Build each rebound link at its ruled position (no search) and record the searched geometry it replaces. A
+    rebind whose link is missing, unplaced or at another search centre is stale; a rebind whose cable is too short
+    for its tails is refused. The gate screens are recorded, not used to move the link."""
+    by = {x['id']: x for x in out}
+    names = {v: k for k, v in DIR_NAMES.items()}
+    for b in position_rebinds(ctx.gopts):
+        rec = by.get(b['link'])
+        if rec is None or not rec.get('placed') or rec.get('gone'):
+            raise ValueError('position rebind %s: link missing or not placed' % b['link'])
+        if rec['front_board'] != b['front_board'] or [r4(v) for v in rec['centre']] != [r4(v) for v in b['centre']]:
+            raise ValueError('position rebind %s: the link search centre changed (%s %s); the rebind is stale'
+                             % (b['link'], rec['front_board'], rec['centre']))
+        size = rec_size(ctx, rec)
+        (sx, sy), d = b['slot_centre'], names[b['direction']]
+        ef, ek = r4(b['front_extension_mm']), r4(b['K_extension_mm'])
+        geo = GeoMaker(size, ctx.opts, ctx.hard).full(sx, sy, d, ef, ek)
+        front = rec['front_board']
+        need = ctx.need(front, geo['a_mm'], geo['b_mm'])
+        if need > size['cable_length_mm'] + 1e-9:
+            raise ValueError('position rebind %s: cable %g mm is short of the %g mm its tails need'
+                             % (b['link'], size['cable_length_mm'], need))
+        ctx.model.memo_for(rec['id'])
+        disp = displaced(ctx.model, front, geo, ctx.latch)
+        dist = math.hypot(sx - rec['centre'][0], sy - rec['centre'][1])
+        cost = len(disp['front B']) + len(k_union(disp)) + ctx.w * (dist + ef + ek)
+        ctx.model.drop_memo(rec['id'])
+        searched = {k: rec[k] for k in ('slot_centre', 'direction', 'geometry', 'displaced')}
+        rec.update({'slot_centre': [sx, sy], 'direction': b['direction'], 'slot_distance_from_centre_mm': r4(dist),
+                    'geometry': geo, 'displaced': disp, 'lengthened_tail': ef > 0 or ek > 0,
+                    'trim_leads': trim_list(ctx.model, front, geo),
+                    'under_tails': links.under_tails(ctx.model, front, geo),
+                    'cable_needed_mm': need, 'loop_mm': r4(size['cable_length_mm'] - need), 'cost': r4(cost),
+                    'compliance_mm_per_N': cvalue(ctx.cmap, geo['K_connector']),
+                    'position_rebind': {'ruling': b['ruling'], 'cause': b['cause'], 'searched': searched,
+                                        'gate_screens': []}})
+    # the screens read the final placed set, with every rebind applied
+    for b in position_rebinds(ctx.gopts):
+        rec = by[b['link']]
+        ctx.model.memo_for(rec['id'])
+        screens = all_screens(ctx, placed_index(out, skip=(rec['id'],)), rec['front_board'], rec['geometry'], rec_own(rec))
+        ctx.model.drop_memo(rec['id'])
+        rec['position_rebind']['gate_screens'] = [list(s) for s in screens]
+        errs = open_finding_errors(rec['id'], screens, open_findings(ctx.gopts))
+        if errs:
+            raise ValueError('; '.join(errs))
+        if screens:
+            rec['position_rebind']['open_finding'] = True
+            for s, d in screens:
+                print('OPEN FINDING (DS-369, DS-370): %s: %s, depth %g mm' % (rec['id'], s, d), file=sys.stderr)
+    ctx.model.memo_for(None)
+
+
+def all_screens_check(ctx, out, ways=None):
+    """DS-371 closing rule: all_screens over every placed link, not only the rebound ones. The rows it finds are the
+    complete list of open findings; each must be a listed row at exactly its depth, and a listed row it does not find
+    is stale. Returns the record block; raises on any difference."""
+    findings = open_findings(ctx.gopts)
+    rows, errs, checked = [], [], 0
+    for r in out:
+        if not r.get('placed') or r.get('gone'):
+            continue
+        checked += 1
+        ctx.model.memo_for(r['id'])
+        shrink = 0.0
+        if (ways or {}).get(r['id']) == 4:
+            shrink = r4(val(ctx.gopts['field']['growth_mm']) - val(ctx.gopts['ways_out']['way_4_field_growth_mm']))
+        screens = all_screens(ctx, placed_index(out, skip=(r['id'],)), r['front_board'], r['geometry'], rec_own(r), shrink)
+        ctx.model.drop_memo(r['id'])
+        errs += open_finding_errors(r['id'], screens, findings)
+        rows += [{'link': r['id'], 'screen': s, 'depth_mm': d} for s, d in screens]
+    ctx.model.memo_for(None)
+    errs += ['open finding %s: listed, but its link is not placed' % k for k in findings
+             if k not in {r['id'] for r in out if r.get('placed') and not r.get('gone')}]
+    if errs:
+        raise ValueError('; '.join(errs))
+    return {'rule': 'DS-371: every failing screen of every placed link (links_gate.all_screens); the rows are the complete '
+                    'list of open findings and equal link-gate-options.json position_rebinds.open_findings',
+            'links_checked': checked, 'rows': rows}
+
+
+def open_findings(gopts):
+    """DS-369, DS-370: the listed open findings of the position rebinds, by link (one row per screen and pad)."""
+    out = {}
+    for f in (gopts.get('position_rebinds') or {}).get('open_findings', []):
+        out.setdefault(f['link'], []).append(f)
+    return out
+
+
+def panel_hits(model, key, rect):
+    """Every panel-hardware part whose rear-face pads `rect` meets, with its deepest pad penetration."""
+    hits = {}
+    for _, (kind, g, label) in model.forb[(key, 'B')].near(rect):
+        if kind == 'rect' and label.startswith('panel hardware') and sg.inter(rect, g):
+            d = r4(sg.overlap_depth(rect, g))
+            hits[label] = max(hits.get(label, d), d)
+    return sorted(hits.items())
+
+
+def all_screens(ctx, placed, front, geo, own, shrink=0.0):
+    """DS-370: every failing screen of one link, not only the first the search meets: the search screens
+    (evaluate), each panel-hardware part under the front field and under the first 4.0 mm of the front tail, and the
+    forbidden items under the front tail and the K field and tail. Sorted (screen, depth) pairs."""
+    model = ctx.model
+    out = set()
+    first = ctx.evaluate(placed, front, geo, own, shrink)
+    if first:
+        out.add((first[0], first[1]))
+    # `shrink`: way 4 of DS-84 grows the field less against panel pads, for that link alone (as the search screens it)
+    for rect, what in ((sg.grow(geo['front_connector'], -shrink) if shrink else geo['front_connector'], 'front field'),
+                       (geo.get('front_tail_first'), 'first %.1f mm of the front tail' % geo['tail_rule_hard_mm'])):
+        if rect:
+            for label, d in panel_hits(model, front, rect):
+                out.add(('%s on %s' % (what, label), d))
+    for key, rect, tail, what in ((front, geo['front_tail'], True, 'front tail'), ('K', geo['K_connector'], False, 'K field'),
+                                  ('K', geo['K_tail'], True, 'K tail')):
+        h = model.forbidden(key, 'B', rect, tail=tail)
+        if h and not h[0].startswith('panel hardware'):
+            out.add(('%s on %s' % (what, h[0]), h[1]))
+    return sorted(out, key=lambda s: (s[0], -1 if s[1] is None else s[1]))
+
+
+def open_finding_errors(lid, screens, findings):
+    """DS-369, DS-370: a rebound link passes only when each of its failing screens is a listed row (link, screen and
+    pad) at exactly its listed depth; a deeper or other screen, or an unlisted link, fails; a listed row that no
+    screen meets is stale. Open findings are never accepted exceptions."""
+    rows = findings.get(lid, [])
+    errs = []
+    seen = set()
+    for s, d in screens:
+        f = next((i for i, x in enumerate(rows) if x['screen'] == s), None)
+        if f is None:
+            errs.append('position rebind %s: %s, depth %s mm, is not a listed open finding' % (lid, s, d))
+        elif d is None or abs(rows[f]['depth_mm'] - d) > 1e-9:
+            errs.append('open finding %s: %s at %s mm, not the listed %s mm' % (lid, s, d, rows[f]['depth_mm']))
+        else:
+            seen.add(f)
+    for i, x in enumerate(rows):
+        if i not in seen and not any(x['screen'] == s for s, _ in screens):
+            errs.append('open finding %s: %s is listed, but no screen meets it; the row is stale' % (lid, x['screen']))
+    return errs
+
+
+def searched_links(links_):
+    """The link records as part 2 saw them: each rebound link at its searched slot, geometry and displaced lists
+    (part 2 stays the record of the searched positions, DS-367 to DS-369)."""
+    out = []
+    for r in links_:
+        s = (r.get('position_rebind') or {}).get('searched')
+        out.append(dict(r, **s) if s else r)
+    return out
+
+
+def rebound_record(gopts, r):
+    """The ruled rebind a link record carries at its ruled slot, direction and extensions, else None."""
+    if 'position_rebind' not in r:
+        return None
+    b = next((x for x in position_rebinds(gopts) if x['link'] == r['id']), None)
+    g = r['geometry']
+    if b is None or r['slot_centre'] != b['slot_centre'] or r['direction'] != b['direction'] or \
+            abs(g['front_extension_mm'] - b['front_extension_mm']) > 1e-9 or abs(g['K_extension_mm'] - b['K_extension_mm']) > 1e-9:
+        return None
+    return b
+
+
+def rebind_errors(gopts, links_out):
+    """A rebind whose link does not carry it at the ruled slot is stale or unmatched."""
+    by = {x['id']: x for x in links_out}
+    errs = []
+    for b in position_rebinds(gopts):
+        r = by.get(b['link'])
+        if r is None or 'position_rebind' not in r:
+            errs.append('position rebind %s: not applied' % b['link'])
+        elif r['slot_centre'] != b['slot_centre'] or r['direction'] != b['direction']:
+            errs.append('position rebind %s: placed at %s %s, not the ruled slot' % (b['link'], r['slot_centre'], r['direction']))
+    return errs
+
+
 def search(ctx, placed, front, centre, size, own, lengthen=True, offsets=None, limit=None, collect=None, accept=None):
     """The cheapest legal candidate (cost, key, geo, disp, d, slot, dist) or None, and the rejection tally.
     `limit`: a candidate costing more is not legal (the improvement pass). `collect`: return up to that many legal
@@ -1823,6 +2025,13 @@ def generate(root=sg.ROOT):
     ref = [r for r in out if 'refinement' in r]
     refinement = refinement_block(rg, ref, out)
     part2 = p2.run(ctx, inp, out, {x['id']: x for x in sites})
+    if position_rebinds(inp['gopts']):
+        # DS-367, DS-368: after the unchanged search and part 2 (ways out, consolidation, replacement), which stay the
+        # record of the searched positions; the rebound links' latch reach is read at their ruled positions
+        apply_rebinds(ctx, out)
+        _latch(ctx, out)
+    screens_check = all_screens_check(ctx, out, {k: w['way'] for k, w in part2['ways_out'].get('per_link', {}).items()}) \
+        if position_rebinds(inp['gopts']) else None
     s, refs = summarise(ctx, out)
     hashes = input_hashes(inp)
     hashes.update(p2.part2_hashes(inp))
@@ -1863,7 +2072,9 @@ def generate(root=sg.ROOT):
             'part_2_of_a7': json.loads(A7_FILE.read_text())['record_totals'] if A7_FILE.exists() else None,
             'refs': refs,
             'links': out}
-    errs = hold_errors(inp['gopts'], out)
+    if screens_check is not None:
+        doc['all_screens_check'] = screens_check
+    errs = hold_errors(inp['gopts'], out) + rebind_errors(inp['gopts'], out)
     if errs:
         raise ValueError('; '.join(errs))
     import links_gate_c6 as c6
@@ -2071,8 +2282,10 @@ def check(doc, inp, sites=None):
         g0 = r['geometry']
         spare = ctx.spare(r['front_board'], size)
         ef, ek = g0['front_extension_mm'], g0['K_extension_mm']
+        rebound = rebound_record(gopts, r)
         for nm, e in (('front', ef), ('K', ek)):
-            if e < -1e-9 or abs(e / ctx.step - round(e / ctx.step)) > 1e-6:
+            # DS-367 to DS-369: a rebound link's extensions are the target boards', not a search step
+            if e < -1e-9 or (not rebound and abs(e / ctx.step - round(e / ctx.step)) > 1e-6):
                 errs.append('%s: %s tail extension %s mm is not a non-negative multiple of %s mm' % (tag, nm, e, ctx.step))
         if ef + ek > spare + 1e-9:
             errs.append('%s: tail extensions %s + %s mm exceed the spare %s mm of the cable' % (tag, ef, ek, spare))
@@ -2101,6 +2314,15 @@ def check(doc, inp, sites=None):
         elif 'field_growth_against_panel_pads_mm' in r:
             errs.append('%s: a reduced field growth on a link that does not take way 4' % tag)
         why = ctx.evaluate(others, r['front_board'], geo, rec_own(r), shrink)
+        if rebound:
+            # DS-369, DS-370: every failing screen must be a listed open finding at exactly its depth
+            screens = all_screens(ctx, others, r['front_board'], geo, rec_own(r))
+            listed = open_finding_errors(r['id'], screens, open_findings(gopts))
+            errs += ['%s: %s' % (tag, e) for e in listed]
+            if [list(s) for s in screens] != r['position_rebind'].get('gate_screens'):
+                errs.append('%s: recorded gate screens differ from the recomputed %s' % (tag, screens))
+            if not listed and why:
+                why = None
         if why:
             errs.append('%s: %s%s' % (tag, why[0], '' if why[1] is None else ' (%.4f mm)' % why[1]))
         elif displaced(model, r['front_board'], geo, ctx.latch) != r['displaced']:
@@ -2118,6 +2340,7 @@ def check(doc, inp, sites=None):
         if need > r['cable_length_mm'] + 1e-9:
             errs.append('%s: tails longer than the cable allows, needs %.2f mm against %.2f mm'
                         % (tag, need, r['cable_length_mm']))
+    errs += rebind_errors(gopts, doc['links'])
     errs += check_placement_terms(ctx, doc, site_by)
     if sorted(seen_sites) != sorted(site_by):
         errs.append('sites not covered exactly once')
@@ -2168,16 +2391,22 @@ def check_placement_terms(ctx, doc, site_by):
             errs.append('%s: recorded centre %s is not the centroid %s of its sites' % (r['id'], r['centre'], c))
         if not r['placed']:
             continue
-        radius = val(wo['way_2_radius_mm']) if ways.get(r['id']) == 2 else ctx.radius
-        g = r['grid_mm']
-        off = [r['slot_centre'][i] - r['centre'][i] for i in (0, 1)]
-        if any(abs(o / g - round(o / g)) > 1e-3 for o in off):
-            errs.append('%s: slot centre %s is not on the %s mm grid around its centre' % (r['id'], r['slot_centre'], g))
-        dist = math.hypot(round(off[0] / g) * g, round(off[1] / g) * g)
-        if dist > radius + 1e-6:
-            errs.append('%s: slot centre %.4f mm from its centre, beyond the radius %s mm' % (r['id'], dist, radius))
-        if abs(r4(dist) - r['slot_distance_from_centre_mm']) > 1e-3:
-            errs.append('%s: recorded slot distance differs from the recomputed %.4f mm' % (r['id'], dist))
+        if rebound_record(ctx.gopts, r):
+            # DS-367 to DS-369: a rebound link is not searched; no grid or radius, the exact distance
+            dist = math.hypot(r['slot_centre'][0] - r['centre'][0], r['slot_centre'][1] - r['centre'][1])
+            if abs(r4(dist) - r['slot_distance_from_centre_mm']) > 1e-3:
+                errs.append('%s: recorded slot distance differs from the recomputed %.4f mm' % (r['id'], dist))
+        else:
+            radius = val(wo['way_2_radius_mm']) if ways.get(r['id']) == 2 else ctx.radius
+            g = r['grid_mm']
+            off = [r['slot_centre'][i] - r['centre'][i] for i in (0, 1)]
+            if any(abs(o / g - round(o / g)) > 1e-3 for o in off):
+                errs.append('%s: slot centre %s is not on the %s mm grid around its centre' % (r['id'], r['slot_centre'], g))
+            dist = math.hypot(round(off[0] / g) * g, round(off[1] / g) * g)
+            if dist > radius + 1e-6:
+                errs.append('%s: slot centre %.4f mm from its centre, beyond the radius %s mm' % (r['id'], dist, radius))
+            if abs(r4(dist) - r['slot_distance_from_centre_mm']) > 1e-3:
+                errs.append('%s: recorded slot distance differs from the recomputed %.4f mm' % (r['id'], dist))
         geo = r['geometry']
         cost = len(r['displaced']['front B']) + len(k_union(r['displaced'])) + ctx.w * (
             dist + geo['front_extension_mm'] + geo['K_extension_mm'])

@@ -1,5 +1,5 @@
 {
- "record": "FA stage 1b step 6: c6 rebind for the 13 position rebinds (DS-367, DS-368, DS-369)",
+ "record": "FA stage 1b step 6: c6 rebind for the 13 position rebinds (DS-367 to DS-370)",
  "pin_rule": "DS-369: the links_gate_c6.py geometry and output pins are copied from new_source_pins and new_output_links_sha256 of this record; test_c6_rebind.py recomputes them from link-gate.json",
  "status": "unvalidated draft; nothing adopted; #318 HOLD",
  "base": "2f9a79a9",
@@ -11,11 +11,11 @@
  },
  "old_output_links_sha256": "07c2932a96d94941bc9be25b9e9c26dfdc47406075eb2cc6e487fb447cdf6bd6",
  "new_source_pins": {
-  "geometry": "e24b9c0c6e2079a8a7f437bc6e590eabad7de4b2f8c368b50838a0e5d3ad2364",
+  "geometry": "00d406204ad5b8bee06dd4f970d4819d6fb5070598364fa3f4202e557dfaa338",
   "signal": "70335b6d45781946dddabeb3fbdb86dcf0924c2dd79355dd4e7f08443f5c584b",
   "positions": "f1d03b6ab6aadfc2530d6e22b0596598d51a468bdcaff978152f5ec85acd94a6"
  },
- "new_output_links_sha256": "ec20ec95f14c7ecfa30e3d691bc96341331123aa5652bbdd0ddb6a8c341e8fe9",
+ "new_output_links_sha256": "53b414a403432f78bcac14c25864b4b1500ffd6a8ed28b37ff9db21778ff9361",
  "historical_source": {
   "source_sha256": "6e3141c94d8aff6d3552916fd37caf11e710607cf9add46c315107d41aa093b1",
   "source_object_sha256": "a555e65e9a61617ebe9e7c10656722ac0f25f80f7abef0a3d193bc7b7d389ef8"
@@ -120,9 +120,15 @@
     "front_connector": true,
     "slot": true
    },
-   "gate_screen_at_new_position": [
-    "first 4.0 mm of the front tail on panel hardware J607",
-    0.585
+   "gate_screens_at_new_position": [
+    [
+     "first 4.0 mm of the front tail on panel hardware J607",
+     0.585
+    ],
+    [
+     "first 4.0 mm of the front tail on panel hardware J608",
+     0.585
+    ]
    ],
    "cable_needed_mm": [
     39.3398,
@@ -202,11 +208,17 @@
    },
    "link_geometry_digest": {
     "old": "e682ab7c7cc029ea0d605675658a6a5c52c12e11c51ddb24b0621ebbc9d8574f",
-    "new": "d2b86f86e502e0dcb178c5a9301b0ed970a2f73f8cca4c57f756fcf49997d0a6"
+    "new": "b1f06c8b8be5ee180d83ac7e304b428b43208abd2506481e790be8c1b058d4c8"
    },
-   "open_finding": [
-    "first 4.0 mm of the front tail on panel hardware J607",
-    0.585
+   "open_findings": [
+    [
+     "first 4.0 mm of the front tail on panel hardware J607",
+     0.585
+    ],
+    [
+     "first 4.0 mm of the front tail on panel hardware J608",
+     0.585
+    ]
    ],
    "new_equals_run2e_hand_site": {
     "slot": true,
@@ -314,7 +326,7 @@
     "front_connector": true,
     "slot": true
    },
-   "gate_screen_at_new_position": null,
+   "gate_screens_at_new_position": [],
    "cable_needed_mm": [
     49.3398,
     39.3398
@@ -363,7 +375,7 @@
    },
    "link_geometry_digest": {
     "old": "0746655e7d5c7e5c0a3184af5f56567733c8e83fbd91c0515efa533e69af68ff",
-    "new": "10bd1bb29da9b154d2b34fd7f5d99ffe7a83fec742a359b8d0c43f475dc03256"
+    "new": "1101f5c5632e78c3283fba3cbb998f2492e5967b6da0ccb2537820ac8222d95f"
    },
    "new_equals_run2e_hand_site": {
     "slot": true,
@@ -471,7 +483,7 @@
     "front_connector": true,
     "slot": true
    },
-   "gate_screen_at_new_position": null,
+   "gate_screens_at_new_position": [],
    "cable_needed_mm": [
     39.3398,
     44.3398
@@ -504,7 +516,7 @@
    },
    "link_geometry_digest": {
     "old": "3e24d098b7c5d109d176da67103eaf33e1fbd22771f3ae0cf90aa7d4b919d884",
-    "new": "963e9ed020a8ddede369ffb24ef7fbd0fb42bae414afcdcf6df7a684b14b5ced"
+    "new": "d831e48661ad87a8ac1b0a08640e2406d9a04958ea97970051f5c5db719e975b"
    },
    "new_equals_run2e_hand_site": {
     "slot": true,
@@ -612,7 +624,7 @@
     "front_connector": true,
     "slot": true
    },
-   "gate_screen_at_new_position": null,
+   "gate_screens_at_new_position": [],
    "cable_needed_mm": [
     39.3398,
     41.8398
@@ -654,7 +666,7 @@
    },
    "link_geometry_digest": {
     "old": "02a7fadd7c42e7c5e44a9645a49e85d6d9b8bfd327082ce529b242a675a642ee",
-    "new": "d57d9abf87bb20b62dbd86de87275cf5537718bd8a92732383aec813e5a5de4c"
+    "new": "6d1fde14275b5aa545a6904d9372bd11fedce3c998805c0272cc38db6329578a"
    },
    "new_equals_run2e_hand_site": {
     "slot": true,
@@ -762,9 +774,19 @@
     "front_connector": true,
     "slot": true
    },
-   "gate_screen_at_new_position": [
-    "front field on panel hardware J407",
-    0.275
+   "gate_screens_at_new_position": [
+    [
+     "first 4.0 mm of the front tail on panel hardware J407",
+     2.475
+    ],
+    [
+     "first 4.0 mm of the front tail on panel hardware J408",
+     1.505
+    ],
+    [
+     "front field on panel hardware J407",
+     0.275
+    ]
    ],
    "cable_needed_mm": [
     39.3398,
@@ -817,11 +839,21 @@
    },
    "link_geometry_digest": {
     "old": "89948f3b6f30711b39f0520fee7926aa5ec720073bdf174c44df83fdc5441c76",
-    "new": "dbb20ec423ea15ea3e37491e4051c59fcd722a18641765f89b0fef5b76029799"
+    "new": "e22aecb060a6547fb4216cc0ba644566c5309f4ea94f0505ecd9c8dc1649b6ed"
    },
-   "open_finding": [
-    "front field on panel hardware J407",
-    0.275
+   "open_findings": [
+    [
+     "first 4.0 mm of the front tail on panel hardware J407",
+     2.475
+    ],
+    [
+     "first 4.0 mm of the front tail on panel hardware J408",
+     1.505
+    ],
+    [
+     "front field on panel hardware J407",
+     0.275
+    ]
    ],
    "new_equals_run2e_hand_site": {
     "slot": true,
@@ -929,9 +961,23 @@
     "front_connector": true,
     "slot": true
    },
-   "gate_screen_at_new_position": [
-    "front field on panel hardware J706",
-    0.055
+   "gate_screens_at_new_position": [
+    [
+     "first 4.0 mm of the front tail on panel hardware J706",
+     2.675
+    ],
+    [
+     "first 4.0 mm of the front tail on panel hardware J707",
+     2.675
+    ],
+    [
+     "front field on panel hardware J706",
+     0.055
+    ],
+    [
+     "front field on panel hardware J707",
+     0.055
+    ]
    ],
    "cable_needed_mm": [
     47.3398,
@@ -1003,11 +1049,25 @@
    },
    "link_geometry_digest": {
     "old": "ec95af4a3f3e32244501fbb0cfb341fd96b02114465103d1db512805cbfcc4a6",
-    "new": "39994268dc51de9b73ac4a583ac2493930f52405a741ef7645f5b26d8a2d6359"
+    "new": "efcf5ec25b3dfba4868792a961b7afe3101a96d3869e8821e072c8f0b8418078"
    },
-   "open_finding": [
-    "front field on panel hardware J706",
-    0.055
+   "open_findings": [
+    [
+     "first 4.0 mm of the front tail on panel hardware J706",
+     2.675
+    ],
+    [
+     "first 4.0 mm of the front tail on panel hardware J707",
+     2.675
+    ],
+    [
+     "front field on panel hardware J706",
+     0.055
+    ],
+    [
+     "front field on panel hardware J707",
+     0.055
+    ]
    ],
    "new_equals_run2e_hand_site": {
     "slot": true,
@@ -1111,7 +1171,7 @@
     "K_connector": true,
     "front_connector": true
    },
-   "gate_screen_at_new_position": null,
+   "gate_screens_at_new_position": [],
    "cable_needed_mm": [
     49.3398,
     47.9398
@@ -1138,7 +1198,7 @@
    },
    "link_geometry_digest": {
     "old": "a716eed6dab6cbebfbba16f1eb9b9ce9d11a6fdc87700358e6553df748fe613b",
-    "new": "15767ac8873c557687818ae8234695d350ffa541f4b971fbeb81c264b61c5fdf"
+    "new": "c5bb33c2d54bf711e5a8bfdf72958be55e049f06e16e294589b73a5fa44d41a1"
    }
   },
   "P-K-P-L04.01.01.02": {
@@ -1235,7 +1295,7 @@
     "K_connector": true,
     "front_connector": true
    },
-   "gate_screen_at_new_position": null,
+   "gate_screens_at_new_position": [],
    "cable_needed_mm": [
     49.3398,
     47.9398
@@ -1266,7 +1326,7 @@
    },
    "link_geometry_digest": {
     "old": "7209df4ffff99a1fb448dbba74450e4bc6a14ed8c08fec51da65624f4bb34396",
-    "new": "abd8928545ace4216c26eef627915c5e83f693dd5797b923a908798c211a5aa4"
+    "new": "d9e571c96b24be3b4fd844e08c5e7b555eb8d86501a3e58887ab58b05fb2a7ae"
    }
   },
   "P-K-P-L04.01.02.01": {
@@ -1363,7 +1423,7 @@
     "K_connector": true,
     "front_connector": true
    },
-   "gate_screen_at_new_position": null,
+   "gate_screens_at_new_position": [],
    "cable_needed_mm": [
     49.3398,
     47.9398
@@ -1390,7 +1450,7 @@
    },
    "link_geometry_digest": {
     "old": "e6f03436ec5d47f39c41acf22cd68289025ae8646b0ca369aaff20b40e43a811",
-    "new": "403cbe927bcba6b75c786e15c7cfda8104ff7a936d8022da39e7cb2c3d38b3a5"
+    "new": "33191b26250ea72142a181d28abaa241cb42fe327a0298e459363b4a031a5786"
    }
   },
   "P-K-P-L04.02.01.01": {
@@ -1487,7 +1547,7 @@
     "K_connector": true,
     "front_connector": true
    },
-   "gate_screen_at_new_position": null,
+   "gate_screens_at_new_position": [],
    "cable_needed_mm": [
     49.3398,
     47.9398
@@ -1532,7 +1592,7 @@
    },
    "link_geometry_digest": {
     "old": "324efb907e1ba4cf8399c2b778fb3cecc79c31c5e7edfffc8d5793c4c30cb045",
-    "new": "e5811c37b5fb1e6b9b0a5987ccd578e717f32de0519c93eaf6e79ac5c995f34f"
+    "new": "3a95a8c75ed5a4b9e3ef575de37c0171968f6a7b666e5afd8e59eca563a9524d"
    }
   },
   "P-K-P-L06.01.01": {
@@ -1629,9 +1689,11 @@
     "K_connector": true,
     "front_connector": true
    },
-   "gate_screen_at_new_position": [
-    "first 4.0 mm of the front tail on panel hardware RV204",
-    1.15
+   "gate_screens_at_new_position": [
+    [
+     "first 4.0 mm of the front tail on panel hardware RV204",
+     1.15
+    ]
    ],
    "cable_needed_mm": [
     49.3398,
@@ -1671,11 +1733,13 @@
    },
    "link_geometry_digest": {
     "old": "3298bc9e751da46f833c05167e97c8d1f518453097626778af8343dd4c48d471",
-    "new": "7061d0977cd25873bed3f14fe8bd33cf199a498a02f0a4ee4078d23d6a68800b"
+    "new": "4f8eaa2836a5542734a932c1af0819190ecb648a3f7f2823ca2a61d9e1f83bbd"
    },
-   "open_finding": [
-    "first 4.0 mm of the front tail on panel hardware RV204",
-    1.15
+   "open_findings": [
+    [
+     "first 4.0 mm of the front tail on panel hardware RV204",
+     1.15
+    ]
    ]
   },
   "P-K-P-L06.03.01": {
@@ -1772,7 +1836,7 @@
     "K_connector": true,
     "front_connector": true
    },
-   "gate_screen_at_new_position": null,
+   "gate_screens_at_new_position": [],
    "cable_needed_mm": [
     49.3398,
     47.9398
@@ -1795,7 +1859,7 @@
    },
    "link_geometry_digest": {
     "old": "4587d60c1e7c21292b576218a89e9d20e527a2b386c284fa0e3fca2cb7c7549c",
-    "new": "3471dbbfbebab2fbaac7ecdef65ece61afaf1eeb03860b66da53aa61148b7fae"
+    "new": "34de4dbd62e540157ac3e2a8178051d1c0df3d873c723024a7bcec2e4ae303e9"
    }
   },
   "P-K-P-L12.01.02.02": {
@@ -1892,7 +1956,7 @@
     "K_connector": true,
     "front_connector": true
    },
-   "gate_screen_at_new_position": null,
+   "gate_screens_at_new_position": [],
    "cable_needed_mm": [
     49.3398,
     47.9398
@@ -1951,7 +2015,7 @@
    },
    "link_geometry_digest": {
     "old": "8a99de69e5feb355504901f4025310ffe892ea27113e387128386a2257bca454",
-    "new": "9d92d544c4110dde8aa7f28fd7bacacc9de40a3c54b0258d03a9cab150fea7cc"
+    "new": "929fd129c337a635ac307ba61acd1a6a91898bd56a5eb25ad072ed42292124bf"
    }
   }
  },

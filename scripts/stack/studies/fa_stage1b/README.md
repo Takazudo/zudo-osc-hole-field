@@ -1,4 +1,4 @@
-# FA stage 1b: sources (in progress; step 5 done under DS-366; the step 6 rebind under DS-370 stops on 4 unlisted rows)
+# FA stage 1b: sources (in progress; step 5 done under DS-366; the step 6 rebind is in under DS-371; step 6 next)
 
 This is DS-350, Addendum 7, stage 1b, with DS-353 (FA approved), DS-354 (SUB in scope, open parts stay open) and DS-355 (SW201/SW401 rotation exception).
 - Branch `local/fh12-adopt-20261207`, worktree wt-b.
@@ -255,3 +255,15 @@ The rebind waits for a ruling on the seven P-K links.
   - JL-K-JL-L07: tail over J408, 1.505 mm;
   - JL-K-JL-L08: field over J707, 0.055 mm, and tail over J707, 2.675 mm.
 - **The other 9 rebinds** still meet no screen.
+
+## The step 6 rebind is in under DS-371: 13 links, with 10 open-finding rows on 4 links
+
+`records/step6-rebind-diff.json` is the record. Rectangles, causes and digests are in `records/c6-rebind.json`.
+- **Gate.** The 13 links sit at the target boards. All 10 listed rows are open findings, not accepted exceptions,
+  and they count in FA10.
+- **Closing rule.** `all_screens_check` runs over every placed link. It finds exactly the 10 rows, on JL-K-JL-L03,
+  L07, L08 and P-K-P-L06.01.01, and `test_position_rebinds` pins that list.
+- **c6 pins.** They are copied from the replay record, and the second replay is byte-identical.
+- **Stack chain.** `threading-procedure`, `gate-a-open-items` and `relocation-plan` change, following the rebound
+  links.
+- **Checks.** regen-all exits 0. The reader tests pass, apart from 4 baseline failures that also fail at HEAD.

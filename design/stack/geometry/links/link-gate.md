@@ -110,16 +110,16 @@ Courtyard-level counts on unvalidated drafts; no count is a minimum.
 | of which on riders | 45 | 0 | - |
 | Grounds | 359 | 333 | 332 |
 | Unused positions | 322 | 420 | 405 |
-| K footprints displaced | 329 | 360 | 326 |
-| K F.Cu / K B.Cu | 59 / 270 | 63 / 297 | - |
-| K ICs / resistors / capacitors / other | 100 / 112 / 66 / 51 | 105 / 126 / 73 / 56 | 90 / 122 / 71 / 43 |
-| Front boards (rear face) | JL 54 / JR 33 / P 30 / O1 0 / O3 0 / O5 0 | JL 54 / JR 33 / P 33 / O1 0 / O3 0 / O5 0 | - |
-| Front ICs / resistors / capacitors / other | 30 / 20 / 34 / 33 | 31 / 20 / 36 / 33 | - |
-| Front tails over panel hardware | 52 | 56 | 57 |
-| Leads to cut | 91 | 97 | 99 |
-| Lengthened tails | 32 | 35 | 34 |
+| K footprints displaced | 375 | 360 | 326 |
+| K F.Cu / K B.Cu | 70 / 305 | 63 / 297 | - |
+| K ICs / resistors / capacitors / other | 101 / 131 / 81 / 62 | 105 / 126 / 73 / 56 | 90 / 122 / 71 / 43 |
+| Front boards (rear face) | JL 62 / JR 33 / P 30 / O1 0 / O3 0 / O5 0 | JL 54 / JR 33 / P 33 / O1 0 / O3 0 / O5 0 | - |
+| Front ICs / resistors / capacitors / other | 28 / 22 / 34 / 41 | 31 / 20 / 36 / 33 | - |
+| Front tails over panel hardware | 53 | 56 | 57 |
+| Leads to cut | 93 | 97 | 99 |
+| Lengthened tails | 34 | 35 | 34 |
 | Cable needed mm (range) | 33.3398 to 51.3398 | 33.3398 to 51.3398 | - |
-| Loop mm (range; cable length less cable needed) | 0.6602 to 22.6602 | 0.6602 to 22.6602 | - |
+| Loop mm (range; cable length less cable needed) | 2.0602 to 22.6602 | 0.6602 to 22.6602 | - |
 | Links needing more than their cable | 0 | 0 | - |
 
 ## 442 of 455 displaced footprints find a position in the cumulative search; 13 have none
@@ -156,20 +156,20 @@ Displaced packages: AS3340D 1, OPA4197IDR 4, OPA4197IPWR 6, LF398M_NOPB 0, LM137
 
 Trimmers: RV2113 (21.1, 118.2) B -> (28.8782, 125.9782) B (11 mm, step 1); RV2213 (102.35, 88.45) B -> (113.4581, 91.4264) B (11.5 mm, step 1); RV2310 (148.85, 190.45) B -> (150.3382, 184.8959) B (5.75 mm, step 1); RV4204 (211.85, 239.8) F -> (216.85, 239.8) F (5 mm, step 1); RV4306 (245.6, 70.95) B -> (237.6, 70.95) B (8 mm, step 1); RV4503 (176.1, 186.7) B -> (168.8522, 179.4522) B (10.25 mm, step 1); RV8407 (204.6, 202.95) B -> (204.6, 193.45) B (9.5 mm, step 1); RVO1308 (48.85, 228.7) B -> (56.805, 236.655) B (11.25 mm, step 1); RVO1408 (41.6, 218.7) B -> (35.1048, 222.45) F (7.5 mm, step 2); RVO1508 (76.85, 256.45) B -> (71.0043, 259.825) B (6.75 mm, step 1); RVO1511 (77.35, 242.45) B -> (77.35, 236.95) B (5.5 mm, step 1).
 
-## 81 parts and pads under a front tail have their leads cut to 1 mm: JL 19, JR 12, O3 1, P 49
+## 83 parts and pads under a front tail have their leads cut to 1 mm: JL 21, JR 12, O3 1, P 49
 
-- JL: J207, J208, J301, J302, J304, J305, J308, J309, J310, J504, J505, J606, J607, J608, J704, J705, J801, J802, J803.
+- JL: J208, J209, J308, J309, J310, J407, J408, J601, J602, J603, J607, J608, J701, J702, J704, J705, J706, J707, J801, J802, J803.
 - JR: J1201, J1202, J1204, J1205, J1508, J1509, J1510, J1701, J1702, J1703, J1708, J1709.
 - O3: SW301.
 - P: RV1002, RV1004, RV1007, RV104, RV1102, RV1103, RV1104, RV1105, RV1107, RV1201, RV1202, RV1203, RV1204, RV1205, RV1207, RV1305, RV1307, RV1405, RV1407, RV1505, RV1507, RV204, RV207, RV307, RV404, RV407, RV504, RV505, RV507, RV602, RV703, RV706, RV803, RV805, RV807, RV902, RV904, RV905, RV907, SW1302, SW1403, SW1502, SW1503, SW1701, SW1703, SW1802, SW303, SW403, SW503.
 
-## 11 connectors above 0.25 mm/N, none above 1 mm/N
+## 12 connectors above 0.25 mm/N, none above 1 mm/N
 
-Value of the K connector of each link on the compliance map of ST-03: O-K-O1 0.2587, P-K-P-L01.01.01 0.417, P-K-P-L02.01.01 0.3528, P-K-P-L04.02.01.01 0.2668, P-K-P-L06.01.01 0.5271, P-K-P-L06.01.02.01 0.9216, P-K-P-L06.02 0.7014, P-K-P-L14.01.01.02 0.3085, P-K-P-L14.01.02.01 0.3591, P-K-P-L14.01.02.02 0.289, P-K-P-L14.02.01.02 0.3267.
+Value of the K connector of each link on the compliance map of ST-03: JL-K-JL-L06 0.252, O-K-O1 0.2587, P-K-P-L01.01.01 0.417, P-K-P-L02.01.01 0.3528, P-K-P-L04.02.01.01 0.2668, P-K-P-L06.01.01 0.5271, P-K-P-L06.01.02.01 0.9216, P-K-P-L06.02 0.7014, P-K-P-L14.01.01.02 0.3085, P-K-P-L14.01.02.01 0.3591, P-K-P-L14.01.02.02 0.289, P-K-P-L14.02.01.02 0.3267.
 
-## 32 links have a lengthened tail
+## 34 links have a lengthened tail
 
-Front / K extension mm per link: JL-K-JL-L02 4 / 0, JL-K-JL-L04 10 / 0, JL-K-JL-L08 8 / 0, JR-K-JR-L01 8 / 0, JR-K-JR-L02 4 / 0, JR-K-JR-L04 6 / 0, JR-K-JR-L07 2 / 0, P-K-P-L01.01.01 4 / 0, P-K-P-L02.01.01 6 / 0, P-K-P-L03.01 6 / 0, P-K-P-L04.01.01.01 12 / 0, P-K-P-L04.01.01.02 12 / 0, P-K-P-L04.01.02.01 12 / 0, P-K-P-L04.02.01.01 12 / 0, P-K-P-L06.01.01 12 / 0, P-K-P-L06.01.02.01 6 / 0, P-K-P-L06.03.01 12 / 0, P-K-P-L10.01.02 10 / 0, P-K-P-L10.02 14 / 0, P-K-P-L12.01.01.02 8 / 0, P-K-P-L12.01.02.02 12 / 0, P-K-P-L12.02.01.01 4 / 0, P-K-P-L12.02.01.02 10 / 0, P-K-P-L13.01.01.01 8 / 0, P-K-P-L13.01.01.02 2 / 0, P-K-P-L13.01.02.01 6 / 0, P-K-P-L14.01.01.02 8 / 0, P-K-P-L14.01.02.01 10 / 0, P-K-P-L14.01.02.02 2 / 0, P-K-P-L14.02.01.02 2 / 0, P-K-P-L15.01.02.02 4 / 0, JL-P-K-P-L01.01.01.02 6 / 0.
+Front / K extension mm per link: JL-K-JL-L02 4 / 0, JL-K-JL-L03 0 / 0.5, JL-K-JL-L05 2.5 / 2.5, JL-K-JL-L06 2.5 / 0, JL-K-JL-L08 2.5 / 0, JR-K-JR-L01 8 / 0, JR-K-JR-L02 4 / 0, JR-K-JR-L04 6 / 0, JR-K-JR-L07 2 / 0, P-K-P-L01.01.01 4 / 0, P-K-P-L02.01.01 6 / 0, P-K-P-L03.01 6 / 0, P-K-P-L04.01.01.01 10.6 / 0, P-K-P-L04.01.01.02 10.6 / 0, P-K-P-L04.01.02.01 10.6 / 0, P-K-P-L04.02.01.01 10.6 / 0, P-K-P-L06.01.01 10.6 / 0, P-K-P-L06.01.02.01 6 / 0, P-K-P-L06.03.01 10.6 / 0, P-K-P-L10.01.02 10 / 0, P-K-P-L10.02 14 / 0, P-K-P-L12.01.01.02 8 / 0, P-K-P-L12.01.02.02 10.6 / 0, P-K-P-L12.02.01.01 4 / 0, P-K-P-L12.02.01.02 10 / 0, P-K-P-L13.01.01.01 8 / 0, P-K-P-L13.01.01.02 2 / 0, P-K-P-L13.01.02.01 6 / 0, P-K-P-L14.01.01.02 8 / 0, P-K-P-L14.01.02.01 10 / 0, P-K-P-L14.01.02.02 2 / 0, P-K-P-L14.02.01.02 2 / 0, P-K-P-L15.01.02.02 4 / 0, JL-P-K-P-L01.01.01.02 6 / 0.
 
 ## Figures for the owner: 62 links, 62 cables, 124 connectors, 124 latches to close
 
@@ -183,7 +183,7 @@ Front / K extension mm per link: JL-K-JL-L02 4 / 0, JL-K-JL-L04 10 / 0, JL-K-JL-
 | Displaced capacitors | 101: step 1 86, step 2 12, step 3 3, no position 0 |
 | Displaced other | 87: step 1 68, step 2 7, step 3 12, no position 0 |
 | Displaced resistors | 135: step 1 111, step 2 20, step 3 4, no position 0 |
-| Parts with leads to cut | 81 |
+| Parts with leads to cut | 83 |
 
 ## Hand-overs: where ST-04, ST-08, ST-07 and ST-05 read
 
@@ -303,7 +303,7 @@ On the finest grid searched for the link, against the final placed set: the deep
 | P-K-P-L14.01.01.01 | the first 4 mm of the tail | 0.4167 | panel hardware RV1005 | 7385 | (166.6667, 248.6667) +x, 0 | 9.7 / 6.1 | 11 / 9.6 | 4.35 / 4.5 |
 | P-K-P-L14.02.01.01 | the first 4 mm of the tail | 0.4167 | panel hardware RV1105 | 8117 | (179.3333, 248.5) -x, 6 | 9.7 / 6.1 | 11 / 9.6 | 4.35 / 4.5 |
 
-## No K connector stands above 1 mm/N; 11 stand above 0.25 mm/N (the other hand holds K's edge)
+## No K connector stands above 1 mm/N; 12 stand above 0.25 mm/N (the other hand holds K's edge)
 
 The value of a K connector is the largest node value of the retained compliance map inside its K field grown by the map pitch on every side (DS-87); above 1 mm/N a candidate is rejected by a hard screen. Largest value of the record: 0.9216 mm/N. DERIVED on the ASSUMED plate model of ST-03; nothing measured.
 
@@ -320,31 +320,32 @@ The value of a K connector is the largest node value of the retained compliance 
 | P-K-P-L14.01.02.02 | (176, 280.45) | 0.289 |
 | P-K-P-L04.02.01.01 | (252.5, 265.45) | 0.2668 |
 | O-K-O1 | (14.5, 202.45) | 0.2587 |
+| JL-K-JL-L06 | (126.45, 36) | 0.252 |
 
-## 329 K footprints displaced, 327 outside the keep-outs of the active fixings: 100 ICs, 112 resistors, 66 capacitors, 51 other
+## 375 K footprints displaced, 373 outside the keep-outs of the active fixings: 101 ICs, 131 resistors, 81 capacitors, 62 other
 
 | Board and face | Footprints |
 | --- | --- |
-| K front (F.Cu), by slots | 59 |
-| K rear (B.Cu), by slots | 99 |
-| K rear (B.Cu), by fields | 179 |
-| K rear (B.Cu), by the latch rule | 6 (2 by that rule alone) |
-| JL rear (B.Cu), by front fields | 54 |
+| K front (F.Cu), by slots | 70 |
+| K rear (B.Cu), by slots | 111 |
+| K rear (B.Cu), by fields | 201 |
+| K rear (B.Cu), by the latch rule | 10 (5 by that rule alone) |
+| JL rear (B.Cu), by front fields | 62 |
 | JR rear (B.Cu), by front fields | 33 |
 | P rear (B.Cu), by front fields | 30 |
 | O1 rear (B.Cu), by front fields | 0 |
 | O3 rear (B.Cu), by front fields | 0 |
 | O5 rear (B.Cu), by front fields | 0 |
 
-Union over the placed links only; links without a place would displace more. Split by reference prefix (U, R, C, other). Front boards together: 30 ICs, 20 resistors, 34 capacitors, 33 other. The references are in `refs` of `link-gate.json`.
+Union over the placed links only; links without a place would displace more. Split by reference prefix (U, R, C, other). Front boards together: 28 ICs, 22 resistors, 34 capacitors, 41 other. The references are in `refs` of `link-gate.json`.
 
-## Latches of the 62 placed links: 34 NOT SHOWN, 24 open, 4 open after the displacement
+## Latches of the 62 placed links: 35 NOT SHOWN, 22 open, 5 open after the displacement
 
-Rule of DS-88: a footprint on K's rear face within 1 mm of a K connector field and not under it is displaced like a footprint under the field, unless its package is exempt: chip R, C or L of size 0603 or smaller (footprint names R0603, C0603, R0402 ...); SOD-123; SOT-23 (ASSUMED lower than the 2.0 mm connector body; no height is retained). The package is the footprint name of the K board file. 2 K rear footprints are displaced by this rule alone. Verdict per latch: open (no neighbour), open after the displacement (every neighbour displaced by a link), NOT SHOWN with the reason (neighbours of an exempt package remain).
+Rule of DS-88: a footprint on K's rear face within 1 mm of a K connector field and not under it is displaced like a footprint under the field, unless its package is exempt: chip R, C or L of size 0603 or smaller (footprint names R0603, C0603, R0402 ...); SOD-123; SOT-23 (ASSUMED lower than the 2.0 mm connector body; no height is retained). The package is the footprint name of the K board file. 5 K rear footprints are displaced by this rule alone. Verdict per latch: open (no neighbour), open after the displacement (every neighbour displaced by a link), NOT SHOWN with the reason (neighbours of an exempt package remain).
 
-Packages met within the margin of the K fields: C0603 39, Potentiometer_Bourns_TC33X_Vertical 1, R0603 49, SOD-123 3, SOIC-14_3.9x8.7mm_P1.27mm 3, SOIC-16_3.9x9.9mm_P1.27mm 1, SOT-23 3, TestPad_D1.5mm 1.
+Packages met within the margin of the K fields: C0603 34, Potentiometer_Bourns_TC33X_Vertical 2, R0603 50, SOD-123 3, SOIC-14_3.9x8.7mm_P1.27mm 6, SOIC-16_3.9x9.9mm_P1.27mm 1, SOT-23 3, TestPad_D1.5mm 1.
 
-## 52 front tails cross panel hardware beyond their first 4 mm, with 91 leads to trim to 1 mm or less; 32 placed links use a lengthened tail, 10 have a place only because of it
+## 53 front tails cross panel hardware beyond their first 4 mm, with 93 leads to trim to 1 mm or less; 34 placed links use a lengthened tail, 10 have a place only because of it
 
 Tail rule (DS-61, DS-84): no pad of panel hardware under the first 4 mm of a front tail, counted from the front connector's courtyard edge; pads under the rest are allowed and listed. Tails are lengthened in steps of 2 mm up to the spare of the cable.
 
@@ -353,11 +354,12 @@ Tail rule (DS-61, DS-84): no pad of panel hardware under the first 4 mm of a fro
 | O-K-O3 | O3 | FH12-N8 | 0 / 0 | SW301 |
 | JL-K-JL-L01 | JL | FH12-N40 | 0 / 0 | J801, J802, J803 |
 | JL-K-JL-L02 | JL | FH12-N40 | 4 / 0 (needed) | J704, J705 |
-| JL-K-JL-L03 | JL | FH12-N40 | 0 / 0 | J606, J607, J608 |
-| JL-K-JL-L04 | JL | FH12-N40 | 10 / 0 | J207, J208 |
-| JL-K-JL-L05 | JL | FH12-N40 | 0 / 0 | J301, J302 |
-| JL-K-JL-L07 | JL | FH12-N40 | 0 / 0 | J304, J305 |
-| JL-K-JL-L08 | JL | FH12-N40 | 8 / 0 | J504, J505 |
+| JL-K-JL-L03 | JL | FH12-N40 | 0 / 0.5 | J607, J608 |
+| JL-K-JL-L04 | JL | FH12-N40 | 0 / 0 | J208, J209 |
+| JL-K-JL-L05 | JL | FH12-N40 | 2.5 / 2.5 | J601, J602, J603 |
+| JL-K-JL-L06 | JL | FH12-N40 | 2.5 / 0 | J701, J702 |
+| JL-K-JL-L07 | JL | FH12-N40 | 0 / 0 | J407, J408 |
+| JL-K-JL-L08 | JL | FH12-N40 | 2.5 / 0 | J706, J707 |
 | JR-K-JR-L01 | JR | FH12-N40 | 8 / 0 | J1701, J1702, J1703 |
 | JR-K-JR-L02 | JR | FH12-N40 | 4 / 0 | J1201, J1202 |
 | JR-K-JR-L04 | JR | FH12-N40 | 6 / 0 | J1204, J1205 |
@@ -369,23 +371,23 @@ Tail rule (DS-61, DS-84): no pad of panel hardware under the first 4 mm of a fro
 | P-K-P-L02.01.01 | P | FH12-N14 | 6 / 0 | SW1703 |
 | P-K-P-L03.01 | P | FH12-N26 | 6 / 0 | RV1202, SW1302 |
 | P-K-P-L03.02.01 | P | FH12-N14 | 0 / 0 | SW1403 |
-| P-K-P-L04.01.01.01 | P | FH12-N8 | 12 / 0 (needed) | RV1305 |
-| P-K-P-L04.01.01.02 | P | FH12-N8 | 12 / 0 (needed) | RV1405 |
-| P-K-P-L04.01.02.01 | P | FH12-N8 | 12 / 0 | RV1305 |
-| P-K-P-L04.02.01.01 | P | FH12-N8 | 12 / 0 (needed) | RV1505 |
+| P-K-P-L04.01.01.01 | P | FH12-N8 | 10.6 / 0 (needed) | RV1305 |
+| P-K-P-L04.01.01.02 | P | FH12-N8 | 10.6 / 0 (needed) | RV1405 |
+| P-K-P-L04.01.02.01 | P | FH12-N8 | 10.6 / 0 | RV1305 |
+| P-K-P-L04.02.01.01 | P | FH12-N8 | 10.6 / 0 (needed) | RV1505 |
 | P-K-P-L04.02.01.02 | P | FH12-N8 | 0 / 0 | RV1407, RV1507 |
 | P-K-P-L05.01.01 | P | FH12-N14 | 0 / 0 | SW1502 |
-| P-K-P-L06.01.01 | P | FH12-N14 | 12 / 0 (needed) | RV204 |
+| P-K-P-L06.01.01 | P | FH12-N14 | 10.6 / 0 (needed) | RV204 |
 | P-K-P-L06.01.02.01 | P | FH12-N8 | 6 / 0 | RV207, RV307 |
 | P-K-P-L06.02 | P | FH12-N26 | 0 / 0 | RV104 |
-| P-K-P-L06.03.01 | P | FH12-N14 | 12 / 0 (needed) | RV404 |
+| P-K-P-L06.03.01 | P | FH12-N14 | 10.6 / 0 (needed) | RV404 |
 | P-K-P-L07 | P | FH12-N40 | 0 / 0 | SW303 |
 | P-K-P-L08 | P | FH12-N40 | 0 / 0 | SW403, SW503 |
 | P-K-P-L10.01.02 | P | FH12-N14 | 10 / 0 | - |
 | P-K-P-L10.02 | P | FH12-N26 | 14 / 0 | RV504, RV505 |
 | P-K-P-L11.01.01.01 | P | FH12-N8 | 0 / 0 | RV602 |
 | P-K-P-L12.01.01.02 | P | FH12-N8 | 8 / 0 | RV703, RV803 |
-| P-K-P-L12.01.02.02 | P | FH12-N8 | 12 / 0 (needed) | RV706 |
+| P-K-P-L12.01.02.02 | P | FH12-N8 | 10.6 / 0 (needed) | RV706 |
 | P-K-P-L12.02.01.01 | P | FH12-N8 | 4 / 0 | RV805, RV905 |
 | P-K-P-L12.02.01.02 | P | FH12-N8 | 10 / 0 | RV1004, RV904 |
 | P-K-P-L13.01.01.01 | P | FH12-N8 | 8 / 0 (needed) | RV1201 |
@@ -404,7 +406,7 @@ Tail rule (DS-61, DS-84): no pad of panel hardware under the first 4 mm of a fro
 | JL-P-K-P-L01.01.01.01 | P | FH12-N8 | 0 / 0 | RV307, RV407 |
 | JL-P-K-P-L01.01.01.02 | P | FH12-N8 | 6 / 0 | RV407, RV507 |
 
-## Every placed link is within its cable: 33.3398 to 51.3398 mm needed, loops of 0.6602 to 22.6602 mm
+## Every placed link is within its cable: 33.3398 to 51.3398 mm needed, loops of 2.0602 to 22.6602 mm
 
 Needed: the option study's rule (insertion on both ends, the tail runs a and b including any extension, the gap and the bend); the loop is the rest of the stock cable, a slack loop in the gap whose rest position is NOT RUN.
 
@@ -415,12 +417,12 @@ Needed: the option study's rule (insertion on both ends, the tail runs a and b i
 | O-K-O5 | FH12-N8 | C81339 40 mm | (82.5, 191) | +y | 33.3398 | 6.6602 | 0.0288 | NOT SHOWN (exempt packages C0603, R0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
 | JL-K-JL-L01 | FH12-N40 | C26618 50 mm | (133.5, 42) | +x | 39.3398 | 10.6602 | 0.2439 | open |
 | JL-K-JL-L02 | FH12-N40 | C26618 50 mm | (121.5, 80) | +x | 43.3398 | 6.6602 | 0.1087 | NOT SHOWN (exempt packages C0603, R0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
-| JL-K-JL-L03 | FH12-N40 | C26618 50 mm | (99.5, 112) | +x | 39.3398 | 10.6602 | 0.057 | NOT SHOWN (exempt packages C0603, R0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
-| JL-K-JL-L04 | FH12-N40 | C26618 50 mm | (22, 120) | -x | 49.3398 | 0.6602 | 0.2482 | open |
-| JL-K-JL-L05 | FH12-N40 | C26618 50 mm | (48.5, 38) | +x | 39.3398 | 10.6602 | 0.0901 | open |
-| JL-K-JL-L06 | FH12-N40 | C26618 50 mm | (97, 36) | +x | 39.3398 | 10.6602 | 0.1563 | open |
-| JL-K-JL-L07 | FH12-N40 | C26618 50 mm | (48.5, 78) | +x | 39.3398 | 10.6602 | 0.0834 | open |
-| JL-K-JL-L08 | FH12-N40 | C26618 50 mm | (91, 78) | +x | 47.3398 | 2.6602 | 0.0654 | NOT SHOWN (exempt packages C0603, R0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
+| JL-K-JL-L03 | FH12-N40 | C26618 50 mm | (101.12, 120.85) | +x | 39.8398 | 10.1602 | 0.0444 | NOT SHOWN (exempt packages R0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
+| JL-K-JL-L04 | FH12-N40 | C26618 50 mm | (31.87, 133) | -x | 39.3398 | 10.6602 | 0.1278 | open after the displacement |
+| JL-K-JL-L05 | FH12-N40 | C26618 50 mm | (99.13, 43.99) | +x | 44.3398 | 5.6602 | 0.1436 | open |
+| JL-K-JL-L06 | FH12-N40 | C26618 50 mm | (117, 36) | +x | 41.8398 | 8.1602 | 0.252 | open |
+| JL-K-JL-L07 | FH12-N40 | C26618 50 mm | (63.82, 123.21) | +y | 39.3398 | 10.6602 | 0.0363 | NOT SHOWN (exempt packages C0603, R0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
+| JL-K-JL-L08 | FH12-N40 | C26618 50 mm | (124.09, 109) | +x | 41.8398 | 8.1602 | 0.0648 | NOT SHOWN (exempt packages C0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
 | JL-K-JL-L09 | FH12-N40 | C26618 50 mm | (152.5, 126) | -x | 39.3398 | 10.6602 | 0.0459 | NOT SHOWN (exempt packages C0603, SOD-123, ASSUMED lower than the 2.0 mm connector body; no height retained) |
 | JR-K-JR-L01 | FH12-N40 | C26618 50 mm | (278.6, 39.2) | -x | 47.3398 | 2.6602 | 0.1973 | NOT SHOWN (exempt packages C0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
 | JR-K-JR-L02 | FH12-N40 | C26618 50 mm | (206, 34.4) | +x | 43.3398 | 6.6602 | 0.1213 | open |
@@ -435,16 +437,16 @@ Needed: the option study's rule (insertion on both ends, the tail runs a and b i
 | P-K-P-L02.01.01 | FH12-N14 | C68390 50 mm | (286.75, 219.6875) | +y | 43.3398 | 6.6602 | 0.3528 | NOT SHOWN (exempt packages R0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
 | P-K-P-L03.01 | FH12-N26 | C32128 60 mm | (214.6667, 192.3333) | -y | 43.3398 | 16.6602 | 0.0129 | NOT SHOWN (exempt packages C0603, R0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
 | P-K-P-L03.02.01 | FH12-N14 | C68390 50 mm | (235.25, 212.875) | +y | 37.3398 | 12.6602 | 0.0135 | open after the displacement |
-| P-K-P-L04.01.01.01 | FH12-N8 | C29534 50 mm | (218.5, 256) | +y | 49.3398 | 0.6602 | 0.1686 | open |
-| P-K-P-L04.01.01.02 | FH12-N8 | C29534 50 mm | (235.5, 256) | +y | 49.3398 | 0.6602 | 0.1829 | open |
-| P-K-P-L04.01.02.01 | FH12-N8 | C29534 50 mm | (210.8333, 240.3333) | +y | 49.3398 | 0.6602 | 0.1024 | open |
-| P-K-P-L04.02.01.01 | FH12-N8 | C29534 50 mm | (252.5, 256) | +y | 49.3398 | 0.6602 | 0.2668 | open |
+| P-K-P-L04.01.01.01 | FH12-N8 | C29534 50 mm | (218.5, 256) | +y | 47.9398 | 2.0602 | 0.1686 | open |
+| P-K-P-L04.01.01.02 | FH12-N8 | C29534 50 mm | (235.5, 256) | +y | 47.9398 | 2.0602 | 0.1829 | open |
+| P-K-P-L04.01.02.01 | FH12-N8 | C29534 50 mm | (210.8333, 240.3333) | +y | 47.9398 | 2.0602 | 0.1024 | open |
+| P-K-P-L04.02.01.01 | FH12-N8 | C29534 50 mm | (252.5, 256) | +y | 47.9398 | 2.0602 | 0.2668 | open |
 | P-K-P-L04.02.01.02 | FH12-N8 | C29534 50 mm | (244, 268.5) | -y | 37.3398 | 12.6602 | 0.1283 | open |
 | P-K-P-L05.01.01 | FH12-N14 | C68390 50 mm | (252.5, 199.75) | +y | 37.3398 | 12.6602 | 0.0238 | open |
-| P-K-P-L06.01.01 | FH12-N14 | C68390 50 mm | (32.7, 239.8) | +y | 49.3398 | 0.6602 | 0.5271 | open |
+| P-K-P-L06.01.01 | FH12-N14 | C68390 50 mm | (32.7, 239.8) | +y | 47.9398 | 2.0602 | 0.5271 | open |
 | P-K-P-L06.01.02.01 | FH12-N8 | C29534 50 mm | (40, 275.5) | +y | 43.3398 | 6.6602 | 0.9216 | open |
 | P-K-P-L06.02 | FH12-N26 | C32128 60 mm | (15.5, 227) | +y | 37.3398 | 22.6602 | 0.7014 | NOT SHOWN (exempt packages C0603, R0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
-| P-K-P-L06.03.01 | FH12-N14 | C68390 50 mm | (65.5, 242) | +y | 49.3398 | 0.6602 | 0.1421 | open |
+| P-K-P-L06.03.01 | FH12-N14 | C68390 50 mm | (65.5, 242) | +y | 47.9398 | 2.0602 | 0.1421 | open |
 | P-K-P-L07 | FH12-N40 | C26618 50 mm | (47.375, 213.9375) | +y | 37.3398 | 12.6602 | 0.2052 | NOT SHOWN (exempt packages C0603, R0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
 | P-K-P-L08 | FH12-N40 | C26618 50 mm | (73.3889, 213.6056) | +y | 37.3398 | 12.6602 | 0.0774 | NOT SHOWN (exempt packages C0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
 | P-K-P-L10.01.01.01 | FH12-N8 | C29534 50 mm | (97.8333, 286.8333) | -x | 37.3398 | 12.6602 | 0.05 | open |
@@ -454,7 +456,7 @@ Needed: the option study's rule (insertion on both ends, the tail runs a and b i
 | P-K-P-L11.01.01.02 | FH12-N8 | C29534 50 mm | (132, 189) | +y | 37.3398 | 12.6602 | 0.0208 | NOT SHOWN (exempt packages C0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
 | P-K-P-L11.01.02.01 | FH12-N8 | C29534 50 mm | (150.5, 189) | +y | 37.3398 | 12.6602 | 0.0221 | open after the displacement |
 | P-K-P-L12.01.01.02 | FH12-N8 | C29534 50 mm | (125.1667, 221) | +y | 45.3398 | 4.6602 | 0.0521 | NOT SHOWN (exempt packages C0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
-| P-K-P-L12.01.02.02 | FH12-N8 | C29534 50 mm | (123.75, 255.5) | -y | 49.3398 | 0.6602 | 0.0705 | NOT SHOWN (exempt packages C0603, R0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
+| P-K-P-L12.01.02.02 | FH12-N8 | C29534 50 mm | (123.75, 255.5) | -y | 47.9398 | 2.0602 | 0.0705 | NOT SHOWN (exempt packages C0603, R0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
 | P-K-P-L12.02.01.01 | FH12-N8 | C29534 50 mm | (142, 236.25) | -y | 41.3398 | 8.6602 | 0.0578 | NOT SHOWN (exempt packages R0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
 | P-K-P-L12.02.01.02 | FH12-N8 | C29534 50 mm | (159, 237) | +y | 47.3398 | 2.6602 | 0.1103 | NOT SHOWN (exempt packages C0603, R0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
 | P-K-P-L13.01.01.01 | FH12-N8 | C29534 50 mm | (201.1667, 197.4167) | +y | 45.3398 | 4.6602 | 0.0277 | open after the displacement |
@@ -469,7 +471,7 @@ Needed: the option study's rule (insertion on both ends, the tail runs a and b i
 | P-K-P-L15.01.02.01 | FH12-N8 | C29534 50 mm | (193, 227) | +y | 37.3398 | 12.6602 | 0.0753 | open |
 | P-K-P-L15.01.02.02 | FH12-N8 | C29534 50 mm | (176, 231.5) | +y | 41.3398 | 8.6602 | 0.1009 | NOT SHOWN (exempt packages SOD-123, ASSUMED lower than the 2.0 mm connector body; no height retained) |
 | P-K-P-L15.02.01.01 | FH12-N8 | C29534 50 mm | (193, 213) | +y | 37.3398 | 12.6602 | 0.0524 | NOT SHOWN (exempt packages R0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
-| JL-P-K-JL-L01 | FH12-N40 | C26618 50 mm | (47.5, 138) | -x | 39.3398 | 10.6602 | 0.0645 | NOT SHOWN (exempt packages C0603, R0603, SOD-123, SOT-23, ASSUMED lower than the 2.0 mm connector body; no height retained) |
+| JL-P-K-JL-L01 | FH12-N40 | C26618 50 mm | (47.5, 138) | -x | 39.3398 | 10.6602 | 0.0645 | NOT SHOWN (exempt packages C0603, R0603, SOT-23, ASSUMED lower than the 2.0 mm connector body; no height retained) |
 | JL-P-K-P-L01.01.01.01 | FH12-N8 | C29534 50 mm | (57, 269) | -y | 37.3398 | 12.6602 | 0.2021 | NOT SHOWN (exempt packages R0603, ASSUMED lower than the 2.0 mm connector body; no height retained) |
 | JL-P-K-P-L01.01.01.02 | FH12-N8 | C29534 50 mm | (74, 275.5) | +y | 43.3398 | 6.6602 | 0.1742 | open |
 

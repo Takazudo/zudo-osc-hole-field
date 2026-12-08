@@ -13,7 +13,7 @@
   "S10 candidate review": 1,
   "S10 candidate face change": 16,
   "S10 knock-on block rule": 1,
-  "slot drift": 7
+  "slot drift": 13
  },
  "re_placement_status": {
   "RESOLVED FOR THE LINK ERA (pending application when the links replace the GH headers)": 10,
@@ -218,16 +218,7 @@
    "why": [
     "under a field"
    ],
-   "overlaps": [
-    {
-     "link": "JL-K-JL-L08",
-     "keepout": "front_connector",
-     "overlap_mm": [
-      6.1,
-      1.02
-     ]
-    }
-   ],
+   "overlaps": [],
    "source": "design/stack/geometry/links/link-gate.json",
    "ruling": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-s7-k-block-move-native-brief-20261121.md, Revisions 12 to 14",
    "status": "RESOLVED FOR THE LINK ERA (pending application when the links replace the GH headers)",
@@ -1851,6 +1842,144 @@
    "note": "knock-on decoupler row, accepted as generated (DS-148)",
    "source": "design/stack/geometry/links/link-era-replacements.json",
    "ruling": "DS-148"
+  },
+  {
+   "id": "GA-SLOT-JL-K-JL-L03",
+   "kind": "slot drift",
+   "link": "JL-K-JL-L03",
+   "baseline": {
+    "slot_centre": [
+     99.5,
+     112.0
+    ],
+    "direction": "+x"
+   },
+   "current": {
+    "slot_centre": [
+     101.12,
+     120.85
+    ],
+    "direction": "+x"
+   },
+   "members_unchanged": true,
+   "note": "stable_clusters keeps IDs and members, not slots; new pairs join within the 35 mm gate radius",
+   "source": "design/stack/geometry/links/link-gate.json against 93197a3e",
+   "ruling": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-s7-k-block-move-native-brief-20261121.md, Revision 14 item 6"
+  },
+  {
+   "id": "GA-SLOT-JL-K-JL-L04",
+   "kind": "slot drift",
+   "link": "JL-K-JL-L04",
+   "baseline": {
+    "slot_centre": [
+     22.0,
+     120.0
+    ],
+    "direction": "-x"
+   },
+   "current": {
+    "slot_centre": [
+     31.87,
+     133.0
+    ],
+    "direction": "-x"
+   },
+   "members_unchanged": true,
+   "note": "stable_clusters keeps IDs and members, not slots; new pairs join within the 35 mm gate radius",
+   "source": "design/stack/geometry/links/link-gate.json against 93197a3e",
+   "ruling": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-s7-k-block-move-native-brief-20261121.md, Revision 14 item 6"
+  },
+  {
+   "id": "GA-SLOT-JL-K-JL-L05",
+   "kind": "slot drift",
+   "link": "JL-K-JL-L05",
+   "baseline": {
+    "slot_centre": [
+     48.5,
+     38.0
+    ],
+    "direction": "+x"
+   },
+   "current": {
+    "slot_centre": [
+     99.13,
+     43.99
+    ],
+    "direction": "+x"
+   },
+   "members_unchanged": true,
+   "note": "stable_clusters keeps IDs and members, not slots; new pairs join within the 35 mm gate radius",
+   "source": "design/stack/geometry/links/link-gate.json against 93197a3e",
+   "ruling": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-s7-k-block-move-native-brief-20261121.md, Revision 14 item 6"
+  },
+  {
+   "id": "GA-SLOT-JL-K-JL-L06",
+   "kind": "slot drift",
+   "link": "JL-K-JL-L06",
+   "baseline": {
+    "slot_centre": [
+     97.0,
+     36.0
+    ],
+    "direction": "+x"
+   },
+   "current": {
+    "slot_centre": [
+     117.0,
+     36.0
+    ],
+    "direction": "+x"
+   },
+   "members_unchanged": true,
+   "note": "stable_clusters keeps IDs and members, not slots; new pairs join within the 35 mm gate radius",
+   "source": "design/stack/geometry/links/link-gate.json against 93197a3e",
+   "ruling": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-s7-k-block-move-native-brief-20261121.md, Revision 14 item 6"
+  },
+  {
+   "id": "GA-SLOT-JL-K-JL-L07",
+   "kind": "slot drift",
+   "link": "JL-K-JL-L07",
+   "baseline": {
+    "slot_centre": [
+     48.5,
+     78.0
+    ],
+    "direction": "+x"
+   },
+   "current": {
+    "slot_centre": [
+     63.82,
+     123.21
+    ],
+    "direction": "+y"
+   },
+   "members_unchanged": true,
+   "note": "stable_clusters keeps IDs and members, not slots; new pairs join within the 35 mm gate radius",
+   "source": "design/stack/geometry/links/link-gate.json against 93197a3e",
+   "ruling": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-s7-k-block-move-native-brief-20261121.md, Revision 14 item 6"
+  },
+  {
+   "id": "GA-SLOT-JL-K-JL-L08",
+   "kind": "slot drift",
+   "link": "JL-K-JL-L08",
+   "baseline": {
+    "slot_centre": [
+     91.0,
+     78.0
+    ],
+    "direction": "+x"
+   },
+   "current": {
+    "slot_centre": [
+     124.09,
+     109.0
+    ],
+    "direction": "+x"
+   },
+   "members_unchanged": true,
+   "note": "stable_clusters keeps IDs and members, not slots; new pairs join within the 35 mm gate radius",
+   "source": "design/stack/geometry/links/link-gate.json against 93197a3e",
+   "ruling": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-s7-k-block-move-native-brief-20261121.md, Revision 14 item 6"
   },
   {
    "id": "GA-SLOT-JR-K-JR-L01",
