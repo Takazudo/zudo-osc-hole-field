@@ -299,6 +299,22 @@
     }
    },
    "other_tests": "pass"
+  },
+  {
+   "module": "scripts.pcbgen.test_native_component_fields",
+   "discovery": "current (scripts/pcbgen)",
+   "expected": {
+    "scripts.pcbgen.test_native_component_fields.NativeComponentFieldsTests.test_complete_inventory_and_distinct_native_properties": {
+     "row": "baseline",
+     "outcome": "fail",
+     "signature": "AssertionError: 3731 != 3787",
+     "pre_fa": {
+      "outcome": "fail",
+      "signature": "AssertionError: 3865 != 3787"
+     },
+     "cause": "found by the DS-362 (2) census, not named in the ruling: baseline failure before FA (K rows 3865 against the expectation 3787); the flat-link projection (396998c3, DS-359) removes 196 GH headers from osc-core.net (123 BM03B, 63 BM08B, 10 BM07B) and adds 62 FH12 links, so the count is 3731. Stays outside FA10."
+    }
+   }
   }
  ],
  "history": [],

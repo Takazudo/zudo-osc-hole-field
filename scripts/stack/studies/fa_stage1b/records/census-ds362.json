@@ -1,0 +1,917 @@
+{
+ "record": "DS-362 (2) reader census by outcome, FA stage 1b",
+ "status": "unvalidated draft; nothing adopted, validated or released; #318 HOLD",
+ "method": {
+  "tool": "scripts/stack/studies/fa_stage1b/census.py run ROOT OUT --jobs 4, then compare",
+  "discovery": "as scripts/checks/run-python-tests.sh current: one discovery per directory holding test_*.py, through frozen_studies.CurrentLoader (pinned modules left to their replay); the pinned modules are also run in the current tree as group pinned_current_tree",
+  "worktrees": "pre-FA ff82869c and HEAD 02f73029, each a temporary detached worktree in the session scratch area, removed afterwards; both runs in the same environment, so environment errors cancel",
+  "frozen_replay": "NOT RUN here (frozen_studies.py replay runs pinned modules at their own commits; FA does not change those commits)"
+ },
+ "summary": {
+  "pre_fa": {
+   "commit": "ff82869c8a80d8b06bedc8f8f3e3cb581ad6ca6d",
+   "current": {
+    "error": 113,
+    "fail": 43,
+    "pass": 2845,
+    "skip": 39
+   },
+   "pinned_current_tree": {
+    "error": 25,
+    "fail": 38,
+    "pass": 122
+   }
+  },
+  "head": {
+   "commit": "02f7302901598a429a50b55b16eef508c7976b69",
+   "current": {
+    "error": 114,
+    "fail": 45,
+    "pass": 2900,
+    "skip": 39
+   },
+   "pinned_current_tree": {
+    "error": 28,
+    "fail": 37,
+    "pass": 120
+   }
+  }
+ },
+ "note_on_absolute_counts": "both trees show errors and failures in a scratch worktree (for example tests that need local caches or an external checkout); only differences between the two runs are classified",
+ "changed_outcomes": [
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_connector_packing35.FlatLinkFreeze.test_committed_file_is_the_retained_form",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_connector_packing35.FlatLinkFreeze.test_family_is_flat",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_connector_packing35.FlatLinkFreeze.test_file_is_the_pre_fa_file_but_for_the_source_digest",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_connector_packing35.FlatLinkFreeze.test_retained_differs_only_in_the_source_digest",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_instrument_readiness.ReadinessTests.test_saved_report_hashes_detect_input_drift",
+   "pre_fa": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '057007b3863ee20a1bc4e56070c4a7ce75a42f6ce87b9ade68211b7c8e10db43' != '7031bee247fa124137ab1660e8c7b7ecf47debc059f81a7ad5c6c5f2d36cd08d'"
+   },
+   "classification": "defect, fixed: 8eff970e edited link-family.json without regenerating instrument-readiness.json; 9a9d9041 regenerates it (the census HEAD 02f73029 predates the fix); the test passes at 9a9d9041",
+   "record": "commit 9a9d9041"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_status_superseded.StatusSuperseded.test_a_changed_output_is_caught",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_status_superseded.StatusSuperseded.test_check_rejects_an_unmarked_registered_result",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_status_superseded.StatusSuperseded.test_every_mention_of_a_registered_output_is_superseded",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_status_superseded.StatusSuperseded.test_family_is_flat_link",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_status_superseded.StatusSuperseded.test_no_registered_result_key_in_a_status_record",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_status_superseded.StatusSuperseded.test_readiness_lists_every_registered_output",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_status_superseded.StatusSuperseded.test_registered_outputs_match_their_recorded_digests",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks/mc02_height",
+   "test": "test_audit.HeightAuditTests.test_input_pins_at_candidate_tree",
+   "pre_fa": {
+    "outcome": "error",
+    "signature": "ValueError: source drift: <worktree>/design/stack/fixings/threading-procedure.json"
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "ValueError: source drift: <worktree>/design/stack/fixings/threading-procedure.json"
+   },
+   "classification": "unchanged once the worktree path is normalised (both runs error in a scratch worktree; environment, not FA)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks/mc02_molex_candidate",
+   "test": "test_audit.CandidateTests.test_actual_source_comparison_never_qualifies",
+   "pre_fa": {
+    "outcome": "error",
+    "signature": "FileNotFoundError: [Errno 2] No such file or directory: '<worktree>/.circuit-cache/sources/manufacturer-transfer-20261118/fh12-retained-catalog.pdf'"
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "FileNotFoundError: [Errno 2] No such file or directory: '<worktree>/.circuit-cache/sources/manufacturer-transfer-20261118/fh12-retained-catalog.pdf'"
+   },
+   "classification": "unchanged once the worktree path is normalised (both runs error in a scratch worktree; environment, not FA)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/panel",
+   "test": "test_component_preview.ComponentPreviewSourceTest.test_receipts_and_deterministic_builds",
+   "pre_fa": {
+    "outcome": "error",
+    "signature": "CalledProcessError: Command '['python3', '<worktree>/project/osc-hole-field/workbench/component-preview/build.py', '--check']' returned non-zero exit status 1."
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "CalledProcessError: Command '['python3', '<worktree>/project/osc-hole-field/workbench/component-preview/build.py', '--check']' returned non-zero exit status 1."
+   },
+   "classification": "unchanged once the worktree path is normalised (both runs error in a scratch worktree; environment, not FA)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa8_gate.Fa8Gate.test_a_tier_c_change_is_caught",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa8_gate.Fa8Gate.test_every_changed_path_is_listed_with_its_cause",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa8_gate.Fa8Gate.test_gate_record_names_the_pre_fa_file",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa8_gate.Fa8Gate.test_no_tier_c_path_changed",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa8_gate.Fa8Gate.test_tier_b_changes_name_a_tier_a_cause",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa8_gate.Fa8Gate.test_tiers",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_test_register.FaTestRegister.test_by_construction_modules_pass_unchanged",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_test_register.FaTestRegister.test_control_package_gap_is_gh_headers_only",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_test_register.FaTestRegister.test_each_module_fails_exactly_as_registered",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_test_register.FaTestRegister.test_register_terms",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_link_coverage.LinkCoverage.test_a_dropped_or_doubled_net_is_caught",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_link_coverage.LinkCoverage.test_every_crossing_of_a_current_board_is_carried_once",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_link_coverage.LinkCoverage.test_retired_board_crossings",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_link_family.LinkFamily.test_ds360_rulings_carry_evidence",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_link_family.LinkFamily.test_every_reader_is_registered",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_link_family.LinkFamily.test_every_reader_is_registered_or_a_recorded_stop",
+   "pre_fa": {
+    "outcome": "pass"
+   },
+   "head": {},
+   "classification": "FA cause: test replaced by test_every_reader_is_registered in 476ffbde (DS-360 rulings)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_link_family.LinkFamily.test_stop_list_is_open",
+   "pre_fa": {
+    "outcome": "pass"
+   },
+   "head": {},
+   "classification": "FA cause: test replaced by test_ds360_rulings_carry_evidence in 476ffbde (DS-360 rulings)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_core_package_fields.CorePackageFieldsTests.test_source_rotations_distinguish_master_header_and_library_terminal",
+   "pre_fa": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "KeyError: 'J900002'"
+   },
+   "classification": "FA cause, register row (superseded until stage 1c)",
+   "record": "design/partition/fa-test-register.json"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_native_component_fields.NativeComponentFieldsTests.test_complete_inventory_and_distinct_native_properties",
+   "pre_fa": {
+    "outcome": "fail",
+    "signature": "AssertionError: 3865 != 3787"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: 3731 != 3787"
+   },
+   "classification": "baseline failure, changed signature (FA projection: K 3865 -> 3731 packages); register row",
+   "record": "design/partition/fa-test-register.json"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_prerequisite_package_fields.PrerequisitePackageFieldsTests.test_control_all_packages_units_and_fixed_panel_hardware",
+   "pre_fa": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: 339 != 418"
+   },
+   "classification": "FA cause, register row (superseded until stage 1c)",
+   "record": "design/partition/fa-test-register.json"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/schgen",
+   "test": "test_link_family_projection.LinkFamilyProjection.test_board_partition_reads_the_given_root",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/schgen",
+   "test": "test_link_family_projection.LinkFamilyProjection.test_erc_interface_pattern",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/schgen",
+   "test": "test_link_family_projection.LinkFamilyProjection.test_erc_pattern_follows_the_family_unless_given",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/schgen",
+   "test": "test_link_family_projection.LinkFamilyProjection.test_family_defaults_refuse_caller_overrides",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/schgen",
+   "test": "test_link_family_projection.LinkFamilyProjection.test_flat_link_family_projects_the_flat_link_partition",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/schgen",
+   "test": "test_link_family_projection.LinkFamilyProjection.test_k_definition_has_no_service_apertures",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/schgen",
+   "test": "test_link_family_projection.LinkFamilyProjection.test_mounting_tabs_on_agnd",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/schgen",
+   "test": "test_link_family_projection.LinkFamilyProjection.test_partition_json_is_unchanged_demand",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/schgen",
+   "test": "test_link_family_projection.LinkFamilyProjection.test_projected_netlists_hold_no_gh_header",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/schgen",
+   "test": "test_link_family_projection.LinkFamilyProjection.test_readiness_inputs_cover_the_flat_link_reads",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/schgen",
+   "test": "test_link_family_projection.LinkFamilyProjection.test_side_map_marks_flat_link_entries_without_a_source_pose",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_net_allocation.LedMates.test_a_held_mate_with_a_free_neighbour_keeps_its_place",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_net_allocation.LedMates.test_a_held_mate_with_no_free_neighbour_moves_and_both_land_together",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_net_allocation.LedMates.test_a_moved_mate_is_not_also_kept",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_net_allocation.LedMates.test_an_led_named_by_three_nets_is_refused_with_a_reason",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_net_allocation.LedMates.test_spec_fields_uses_the_shared_led_rule",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_tie_terms.ReviewFixes.test_count_and_allocation_agree_when_no_led_is_named",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_tie_terms.ReviewFixes.test_count_and_allocation_agree_with_named_leds_and_t2_holds",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_tie_terms.ReviewFixes.test_counting_does_not_build_a_padded_allocation",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_tie_terms.ReviewFixes.test_led_identity_names_one_led_per_net",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_tie_terms.ReviewFixes.test_link_record_carries_the_led_of_each_line",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_tie_terms.SecondReviewFixes.test_c6_count_pairs_the_named_leds",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_tie_terms.SecondReviewFixes.test_check_flags_a_recorded_led_that_differs",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_tie_terms.SecondReviewFixes.test_gate_sites_pins_the_led_identity_it_read",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_tie_terms.SecondReviewFixes.test_led_identity_refuses_another_root",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_tie_terms.SecondReviewFixes.test_rider_reallocation_keeps_the_led_pair",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/link_electrical",
+   "test": "test_fa_contact_bounds.FaContactBounds.test_covers_every_o_link_and_joint_part",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/link_electrical",
+   "test": "test_fa_contact_bounds.FaContactBounds.test_el_p_agnd_carries_the_site_signal_returns",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/link_electrical",
+   "test": "test_fa_contact_bounds.FaContactBounds.test_fh12_limit_is_the_derated_rating",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/link_electrical",
+   "test": "test_fa_contact_bounds.FaContactBounds.test_inputs_are_tracked_files",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/link_electrical",
+   "test": "test_fa_contact_bounds.FaContactBounds.test_joint_parts_keep_their_release_gate",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/link_electrical",
+   "test": "test_fa_contact_bounds.FaContactBounds.test_no_bound_over_its_limit",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/link_electrical",
+   "test": "test_fa_contact_bounds.FaContactBounds.test_readme_quotes_the_summary",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/link_electrical",
+   "test": "test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh",
+   "pre_fa": {},
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new test (no pre-FA outcome); added on this branch"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/studies/mc04_c3_latch_heights",
+   "test": "test_heights.Heights.test_matches_retained_result",
+   "pre_fa": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'sta[53 chars]6': 'f8e4b6629f710dcffb75bad4999af06ce69f1ca64[21451 chars]ge.'} != {'sta[53 chars]6': '1c091c1d6d4b9c000f770a0e604cb986d5c55e44c[19895 chars]ge.'}"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'sta[53 chars]6': '765aad1d6f0ae7b9b85a0929fdbd886f791c73aad[21451 chars]ge.'} != {'sta[53 chars]6': '1c091c1d6d4b9c000f770a0e604cb986d5c55e44c[19895 chars]ge.'}"
+   },
+   "classification": "baseline failure, changed signature, not FA: only gate_sha256 differs (link-gate.json refreshed by the links LED-pairing fixes 6d23af52 and 98deaed2 on this branch); cases and tally differ from the retained result identically before and after"
+  },
+  {
+   "group": "pinned_current_tree",
+   "directory": "scripts/checks",
+   "test": "test_protection_study_applicability.ProtectionStudyApplicability.test_direct_script_runs_without_pythonpath_from_another_directory",
+   "pre_fa": {
+    "outcome": "error",
+    "signature": "CalledProcessError: Command '['/usr/local/bin/python3', '<worktree>/scripts/checks/protection_study_applicability.py']' returned non-zero exit status 1."
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "CalledProcessError: Command '['/usr/local/bin/python3', '<worktree>/scripts/checks/protection_study_applicability.py']' returned non-zero exit status 1."
+   },
+   "classification": "unchanged once the worktree path is normalised (both runs error in a scratch worktree; environment, not FA)"
+  },
+  {
+   "group": "pinned_current_tree",
+   "directory": "scripts/pcbgen",
+   "test": "test_peripheral_ground_source.PeripheralGroundSourceTests.test_all_fixed_sources_and_independent_contacts",
+   "pre_fa": {
+    "outcome": "fail",
+    "signature": "AssertionError: '6ceef0de4aab4f1e7f52f1d1aba34efd22833638881a9b9c92a1a84950fa9d54' != '42b3f6391fba779b6c4473a1e9c5e0e332970f774ed969b513199866f0f7beec'"
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "ValueError: complete peripheral source inventory count changed"
+   },
+   "classification": "baseline failure, changed signature (FA projection); register row",
+   "record": "design/partition/fa-test-register.json"
+  },
+  {
+   "group": "pinned_current_tree",
+   "directory": "scripts/pcbgen",
+   "test": "test_peripheral_ground_source.PeripheralGroundSourceTests.test_netclass_transition_rejects_any_other_netlist_change",
+   "pre_fa": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "ValueError: octave netlist changed beyond the AGND class declaration"
+   },
+   "classification": "FA cause, register row (superseded until stage 1c)",
+   "record": "design/partition/fa-test-register.json"
+  },
+  {
+   "group": "pinned_current_tree",
+   "directory": "scripts/pcbgen",
+   "test": "test_peripheral_ground_source.PeripheralGroundSourceTests.test_source_bridge_accounting_and_invalid_declaration",
+   "pre_fa": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "ValueError: netlist ground contacts differ from independent partition/io source"
+   },
+   "classification": "FA cause, register row (superseded until stage 1c; DS-361)",
+   "record": "design/partition/fa-test-register.json"
+  },
+  {
+   "group": "pinned_current_tree",
+   "directory": "scripts/pcbgen",
+   "test": "test_peripheral_ground_source.PeripheralGroundSourceTests.test_stage_optical_layout_transition_rejects_other_changes",
+   "pre_fa": {
+    "outcome": "error",
+    "signature": "ValueError: stage-optical netlist changed beyond free-part layout fields: RB4116"
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "ValueError: stage-optical netlist connectivity changed"
+   },
+   "classification": "baseline failure, changed signature (FA projection: CLT joint sockets on EL); register row",
+   "record": "design/partition/fa-test-register.json"
+  }
+ ],
+ "counts": {
+  "FA cause": 6,
+  "baseline failure": 4,
+  "new test": 60,
+  "unchanged once": 4,
+  "defect": 1
+ },
+ "stop": "none: the one defect (readiness source hash) has an FA cause and is fixed by regeneration in 9a9d9041",
+ "reader_search": {
+  "method": "git grep -l for schematic/boards/, design/boards/ and link-family.json in *.py, *.sh, *.js, *.ts, *.mjs, excluding scripts/stack/studies/ and circuit/orchestration/; each reader checked for a test that imports it and for a regen-all entry",
+  "readers_with_a_test_or_regen": [
+   "scripts/checks/instrument_readiness.py (regen-all; test_instrument_readiness)",
+   "scripts/checks/partition35.py (partition/regen.sh; test_partition35)",
+   "scripts/checks/connector_packing35.py (partition/regen.sh; test_connector_packing35)",
+   "scripts/schgen/project_boards.py, build_board_docs.py, build_schematic_status.py (regen-boards.sh, schgen/regen.sh)",
+   "scripts/partition/link_family_digests.py (test_status_superseded)",
+   "scripts/stack/link_electrical/fa_contact_bounds.py (test_fa_contact_bounds)",
+   "scripts/pcbgen/peripheral_source_epoch.py (test_peripheral_ground_source, test_core_package_fields)",
+   "scripts/stack/thermal/extract_inputs.py (test_thermal: no outcome change)",
+   "scripts/pcbgen/uuid305/run_protocol.py (test_run_protocol: no outcome change)",
+   "scripts/architecture278/implementation/stage3_reservations.py, stage5_hosting_options.py (their tests: no outcome change)",
+   "scripts/checks/prepartition54.py (test_io_partition60: no outcome change)"
+  ],
+  "readers_without_a_test": [
+   {
+    "path": "scripts/pcbgen/audit_control_replan.py",
+    "reads": "design/boards/osc-control.json, osc-control.net",
+    "ruling": "DS-360 registered (report only)"
+   },
+   {
+    "path": "scripts/pcbgen/audit_control_bare_conflicts.py",
+    "reads": "design/boards/osc-control.json",
+    "ruling": "retained P bare-board audit; writes a report, read by no board, definition or gate; not run"
+   },
+   {
+    "path": "scripts/pcbgen/core_fields_native_regression.py",
+    "reads": "schematic/boards/osc-core.net",
+    "ruling": "native fixture run by scripts/pcbgen/test_native_prerequisites.sh, outside regen-all and the Python suite; NOT RUN (KiCad fixture, outside this census); it will see the FH12 projection"
+   },
+   {
+    "path": "scripts/pcbgen/jack_white_current_binding_retained_regression.py",
+    "reads": "design/boards/, schematic/boards/",
+    "ruling": "retained regression, not collected (no test_ prefix); NOT RUN"
+   },
+   {
+    "path": "scripts/pcbgen/two_layer_native_regression.py",
+    "reads": "design/boards/osc-stage-optical.json",
+    "ruling": "pinned native fixture outside regen-all; NOT RUN"
+   },
+   {
+    "path": "scripts/pcbgen/fixtures/build_fixture.py, assert_fixture.py, assert_dense_fixture.py",
+    "reads": "design/boards/fixture-*.json only",
+    "ruling": "fixture boards, not project boards; unaffected"
+   },
+   {
+    "path": "circuit/routing/issue189/jr-source-adoption/reconcile.py",
+    "reads": "schematic/boards/{...} at SHA-verified pilot inputs",
+    "ruling": "historical pilot, never adopts output; unaffected by FA"
+   }
+  ],
+  "link_family_readers": "every reader of link-family.json is listed in link-family.json or is one of its tests (test_link_family passes)"
+ },
+ "repeats": {
+  "after_step_2": "NOT RUN: step 2 stopped (records/steps-2-3-5-6-stop.json)",
+  "after_step_3": "NOT RUN: step 3 stopped with step 2",
+  "after_step_5": "NOT RUN: step 5 stopped",
+  "after_step_6": "NOT RUN: step 6 stopped",
+  "after_stage_1c": "NOT RUN: not reached"
+ }
+}

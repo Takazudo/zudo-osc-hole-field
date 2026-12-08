@@ -15,7 +15,7 @@ import subprocess
 import sys
 import time
 import unittest
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 ARCHIVED = 'design/architecture-278/implementation/stage17-native-x0x-001'
@@ -120,7 +120,9 @@ def run(root, out, jobs):
     results = {'current': {}, 'pinned_current_tree': {}}
     seconds = {}
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        for group, directory, rows, took in pool.map(lambda w: run_one(root, *w), work):
+        futures = [pool.submit(run_one, root, *w) for w in work]
+        for future in as_completed(futures):
+            group, directory, rows, took = future.result()
             results[group][directory] = rows
             seconds[f'{group}:{directory}'] = round(took, 1)
             print(f'{group} {directory}: {len(rows)} tests, {took:.0f} s', flush=True)

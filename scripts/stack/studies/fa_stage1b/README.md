@@ -1,4 +1,4 @@
-# FA stage 1b: sources (in progress)
+# FA stage 1b: sources (in progress; steps 2, 3, 5 and 6 stopped for a ruling)
 
 This is DS-350, Addendum 7, stage 1b, with DS-353 (FA approved), DS-354 (SUB in scope, open parts stay open) and DS-355 (SW201/SW401 rotation exception).
 - Branch `local/fh12-adopt-20261207`, worktree wt-b.
@@ -101,3 +101,23 @@ Between steps, `regen-all.sh` regenerates and the variant chain trees in `.circu
   - the SUB port adds 34 K parts and moves SW201 and SW401 from O2 and O4 to P (assignment);
   - P tabs, the EL cut and the K cut-out and holes go through `partition-input.json` `boards`.
   - The SUB probe also fails in `connector_packing35.py` (GH slots for the SUB nets), which DS-359 says is not rewritten.
+
+## DS-362 items 1, 2 and 4 are done; steps 2, 3, 5 and 6 stop for a ruling
+
+- **(1) Register.** `design/partition/fa-test-register.json` pins the failure signature of each test that the flat-link projection breaks. `scripts/partition/test_fa_test_register.py` asserts that each fails in exactly that way, and that the rest of its module passes.
+  - Four tests are superseded until stage 1c.
+  - Three are baseline failures whose signature changed: the ruled source-inventory test, plus the stage-optical layout test and the K native-field inventory test, both found by the census.
+  - The 79 control packages are a net figure: 127 BM03B GH headers leave, and 48 flat-link parts (42 FH12 and 6 TW-04) arrive.
+- **(4) Packing freeze.** `FlatLinkFreeze` pins `connector-packing-candidate.json` to its pre-FA sha256. `test_gh_stable` is unchanged and is registered as passing by construction.
+  - Its premise was read, not assumed. `candidate()` is live, so a change to the crossing set (step 2) changes the outcome of `test_gh_stable`.
+- **(2) Census.** `records/census-ds362.json` compares ff82869c with 02f73029. There are 75 changed outcomes:
+  - 60 are new tests;
+  - 6 have an FA cause and a register row;
+  - 4 are baseline failures with a changed signature;
+  - 4 differ only by the worktree path;
+  - 1 is a defect, fixed: 8eff970e left the readiness hash of `link-family.json` stale, and 9a9d9041 regenerates it.
+  The census also covers readers that have no test. Its repeats after steps 2, 3, 5 and 6 are NOT RUN, because those steps stopped.
+- **STOP.** `records/steps-2-3-5-6-stop.json` holds the evidence, the source patches for steps 5 and 6, and three options for the ruling:
+  - **Steps 2 and 3:** the tier C `connectors` section cannot stay byte-equal. Its pins copy rows of the crossings that the SUB port changes. The lock domain of SW201 and SW401 also needs a ruling.
+  - **Step 5:** the registered `board-stack-candidate.svg` and `loom-candidate.json` (its digest) change.
+  - **Step 6:** the superseded mechanical analysis fails on GH header JL-K-19-K and gates `partition35`.
