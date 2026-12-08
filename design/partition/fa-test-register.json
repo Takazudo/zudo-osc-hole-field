@@ -301,5 +301,15 @@
    "other_tests": "pass"
   }
  ],
- "history": []
+ "history": [],
+ "passes_by_construction": [
+  {
+   "module": "scripts.checks.test_gh_stable",
+   "decision": "DS-362 (4)",
+   "row": "passes by construction under fh12_flat_link; the test is unchanged",
+   "basis": "under fh12_flat_link connector_packing35.main() keeps the retained GH packing (85b90f23, DS-361), and the freeze test scripts/checks/test_connector_packing35.py FlatLinkFreeze pins design/partition/connector-packing-candidate.json to its pre-FA sha256 67708752064be35ba4443de5352cb90519bc5a39ab5d9559608481d02fbff27a (all bytes except partition_source_digest, which DS-361 lets refresh)",
+   "premise_check": "read, not assumed: connector_packing35.candidate() is not frozen; it packs from design/reports/io-partition.json, and test_gh_stable compares it and the retained file with the live crossing set of io-partition.json. It passes at HEAD because that crossing set is unchanged since ff82869c. A step that changes the crossing set (step 2 frees OSC_OCT on O2/O4 and adds four SUB nets, DS-358) changes this outcome; the step 2 probe (records/step2-probe-regen.txt) already showed candidate() stopping with 'GH header slots run short for /O2/SUB_SEL_A'. That change returns for a ruling (DS-362 return conditions).",
+   "expected": "pass"
+  }
+ ]
 }

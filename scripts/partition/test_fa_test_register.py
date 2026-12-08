@@ -52,6 +52,13 @@ class FaTestRegister(unittest.TestCase):
                 self.assertTrue(others)
                 self.assertEqual({t: r['outcome'] for t, r in others.items() if r['outcome'] != 'pass'}, {})
 
+    def test_by_construction_modules_pass_unchanged(self):
+        rows = self.register['passes_by_construction']
+        self.assertEqual([r['module'] for r in rows], ['scripts.checks.test_gh_stable'])
+        got = outcomes(rows[0]['module'])
+        self.assertTrue(got)
+        self.assertEqual({t: r for t, r in got.items() if r['outcome'] != 'pass'}, {})
+
     def test_control_package_gap_is_gh_headers_only(self):
         from scripts.pcbgen.prerequisite_package_fields import project
         row = next(r for m in self.register['modules'] for r in m['expected'].values() if 'control_packages' in r)
