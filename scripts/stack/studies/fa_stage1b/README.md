@@ -175,3 +175,16 @@ Between steps, `regen-all.sh` regenerates and the variant chain trees in `.circu
 - **Baseline.** The 112 `check.py` errors are registered in `fa-test-register.json` `baseline_check_failures`, with the
   error set pinned.
 - **Record.** `records/step5-diff.json`. The census is `records/census-step5.json`.
+
+## Step 6 stops on six JL-K links (DS-366 pre-ruling)
+
+`records/step6-stop.json` lists six of the 62 recorded gate links that become illegal under the K cut-out
+(x 4..98, y 8..118.5). Nothing is moved, and no step 6 source change is applied.
+
+- JL-K-JL-L03: the slot sits 0.75 mm from the new edge at x 98, under the 2.0 mm web.
+- JL-K-JL-L04: its rects lie inside the cut-out, and its K connector and K tail meet the moved K-SUP-1 collar.
+- JL-K-JL-L05 to L08: their slots and K-side rects lie inside the cut-out.
+  - L05 is the ruled notch, but its whole slot lies inside the cut-out. Whether the ruling covers it needs
+    confirming.
+
+The v8 target places these links below the cut-out.
