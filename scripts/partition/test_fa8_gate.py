@@ -49,6 +49,24 @@ class Fa8Gate(unittest.TestCase):
         self.assertIn('harnesses', bad)
         self.assertIn(f"boards/{doc['boards'][0]['board_key']}/face_z_mm", bad)
 
+    def test_k_cutout_placements_are_registered(self):
+        """DS-363 STOP 3: the K parts whose floorplan courtyards meet the K cut-out are the registered set."""
+        import hashlib
+        reg = [s['cutout_placements'] for s in self.gate['steps'] if 'cutout_placements' in s]
+        self.assertEqual(len(reg), 1)
+        reg = reg[0]
+        doc = json.loads((ROOT / g.PARTITION).read_text())
+        outline = [b for b in doc['boards'] if b['board_key'] == 'K'][0]['outline']
+        self.assertEqual(outline[:3], [[4, 118.5], [98, 118.5], [98, 8]])
+        cut = [4, 8, 98, 118.5]
+        floor = json.loads((ROOT / 'design/partition/floorplan-candidate.json').read_text())
+        refs = sorted(p['ref'] for p in floor['placements'] if p['board'] == 'K'
+                      and p['courtyard_mm'][0] < cut[2] and cut[0] < p['courtyard_mm'][2]
+                      and p['courtyard_mm'][1] < cut[3] and cut[1] < p['courtyard_mm'][3])
+        self.assertEqual(len(refs), reg['count'])
+        self.assertEqual(hashlib.sha256('\n'.join(refs).encode()).hexdigest(), reg['refs_sha256'])
+        self.assertEqual(reg['stage_1c_gate'], 0)
+
     def test_tiers(self):
         self.assertEqual(g.tier('assignment/components/SW201'), 'A')
         self.assertEqual(g.tier('boards/K/outline'), 'A')

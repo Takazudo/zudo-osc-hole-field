@@ -485,5 +485,141 @@
    "pre_fa": "the same 112 errors with the same digest at ff82869c and at e650ae56",
    "cause": "baseline: fixing_reach pairs that miss the 40 mm reach on the K and front side; not an FA cause; FA step 5 leaves the set unchanged"
   }
- ]
+ ],
+ "stale_after_cutout": {
+  "decision": "DS-372, DS-373",
+  "rule": "FA step 6: tests whose analysis case has no target position on the cut K (DS-256 cut-out x 4..98, y 8..118.5) are registered stale with their pinned signatures; no expectation is changed; they close at stage 1c (the 252 registered cut-out parts) or step 5d (SLV-U1 and the mechanics sleeve sets)",
+  "modules": [
+   {
+    "module": "scripts.stack.thermal.test_thermal",
+    "discovery": "current (python3, repository root)",
+    "pre_fa": {
+     "outcome": "pass"
+    },
+    "cause": "the 40 mm cell variant of finding 03 puts K power points of GH-era floorplan parts inside the cut-out into cell (1, 1) (x 40..80, y 40..80), which lies wholly in the cut-out; those parts are among the 252 registered in fa8-gate.json step 6 cutout_placements",
+    "closes": "stage 1c: retained placement replaces the 252 cut-out parts",
+    "expected": {
+     "scripts.stack.thermal.test_thermal.Findings.test_finding_03_cells_follow_k_and_the_cell_term": {
+      "outcome": "error",
+      "signature": "ValueError: K power in cells outside K: {(1, 1): 0.16799999999999998}"
+     }
+    }
+   },
+   {
+    "module": "test_stack_mechanics",
+    "discovery": "scripts/stack/mechanics as working directory, throwaway uv environment from scripts/pcbgen/numerical-requirements.txt (scipy is not installed in the base interpreter, so the plain-python census records an import error before and after FA)",
+    "pre_fa": {
+     "outcome": "pass"
+    },
+    "cause": "DS-73 and the DS-256 cut-out: the a5 st08_a1_sleeves case (JL-SUP-1 at (6.5, 22.5)) and the unchanged a6 sets (SLV-U1 at (74, 28)) hold fixings off the cut K, which the grillage refuses; the regions, corners, farthest points and S-GEOM/S-PART pins follow the cut K outline; stackups.json a5 case and design/stack/mechanics/README.md are registered stale in design/partition/fa-open-findings.json",
+    "closes": "step 5d: SLV-U1 site and the ST-03 and ST-08 mechanics on the cut K (DS-372)",
+    "expected": {
+     "setUpClass (test_stack_mechanics.TestAttemptA6)": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA3.test_item1_regions_reach_no_point_outside_k": {
+      "outcome": "fail",
+      "signature": "AssertionError: False is not true"
+     },
+     "test_stack_mechanics.TestAttemptA3.test_pins_are_current": {
+      "outcome": "fail",
+      "signature": "AssertionError: False is not true : S-GEOM"
+     },
+     "test_stack_mechanics.TestAttemptA5.test_farthest_points_match_st08": {
+      "outcome": "fail",
+      "signature": "AssertionError: 156.0905 != 156.2 within 1 places (0.10949999999999704 difference)"
+     },
+     "test_stack_mechanics.TestAttemptA5.test_list_figures": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (6.5, 22.5) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA5.test_push_bounds": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (6.5, 22.5) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA7.test_f10_one_model_per_key_and_a_bounded_cache": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA7.test_f1_corners_keyed_by_coordinates": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (6.5, 22.5) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA7.test_f2_grid_heading_and_labels_are_computed": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA7.test_f5_stale_map_is_not_published": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA7.test_f6_snap_bounded_for_every_set_and_outside_fails": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA7.test_f7_push_load_and_reading_share_their_nodes": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA7.test_f8_empty_region_and_rows_per_set": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA7.test_f9_map_pitch_is_a_whole_multiple_of_the_grid": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA8.test_f10_one_render_builds_each_distinct_model_once": {
+      "outcome": "fail",
+      "signature": "AssertionError: False is not true"
+     },
+     "test_stack_mechanics.TestAttemptA8.test_f1_thresholds_and_corners_make_the_map_current": {
+      "outcome": "fail",
+      "signature": "AssertionError: False is not true"
+     },
+     "test_stack_mechanics.TestAttemptA8.test_f2_point_in_a_dropped_strip_is_na_off_cover_only": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA8.test_f3_needs_design_heading_names_a_stale_map": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA8.test_f4_threshold_and_corner_word_are_computed": {
+      "outcome": "fail",
+      "signature": "AssertionError: False is not true"
+     },
+     "test_stack_mechanics.TestAttemptA8.test_f5_one_tolerance_on_both_sides_of_a_node_line": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA8.test_f6_strain_clause_is_computed": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA8.test_f7_repeated_corner_names_carry_coordinates": {
+      "outcome": "fail",
+      "signature": "AssertionError: Lists differ: ['notch corner on the left edge', 'notch co[191 chars]ner'] != ['upper left corner', 'upper right corner',[100 chars]ner']"
+     },
+     "test_stack_mechanics.TestReadmeIsRecomputed.test_every_block_matches_calculator": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (6.5, 22.5) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestReadmeIsRecomputed.test_rendering_is_deterministic": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (6.5, 22.5) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestReviewFindings.test_f2_candidate_hash_is_recorded_and_current": {
+      "outcome": "fail",
+      "signature": "AssertionError: 'a1cfa01538aad4a5bd7ca641dde6f385bef726579885e51f16a6f8fd55876ea9' != '502a3726e9b164b1b0864fe3e2f76ca95f56762aed92d9af5ffea568ac59cb18'"
+     },
+     "test_stack_mechanics.TestTerms.test_repository_sources_unchanged": {
+      "outcome": "fail",
+      "signature": "AssertionError: False is not true : S-PART"
+     }
+    }
+   }
+  ]
+ }
 }

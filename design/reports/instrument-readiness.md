@@ -51,6 +51,35 @@ P remains a geometry candidate. The panel is a separate board-only unit. Experim
 - NOT RUN for flat links: coupled share at field positions (not required, DS-360)
 - NOT RUN for flat links: flat-link loom, mechanical and drawing analyses (DS-359)
 
+## FA open findings: 24 rows, none accepted (design/partition/fa-open-findings.json)
+
+- LINK-JL-K-JL-L03-tail-J607 (link)
+- LINK-JL-K-JL-L03-tail-J608 (link)
+- LINK-JL-K-JL-L07-tail-J407 (link)
+- LINK-JL-K-JL-L07-tail-J408 (link)
+- LINK-JL-K-JL-L07-field-J407 (link)
+- LINK-JL-K-JL-L08-tail-J706 (link)
+- LINK-JL-K-JL-L08-tail-J707 (link)
+- LINK-JL-K-JL-L08-field-J706 (link)
+- LINK-JL-K-JL-L08-field-J707 (link)
+- LINK-P-K-P-L06.01.01-tail-RV204 (link)
+- SLV-U1 (fixing)
+- SLV-U2 (fixing)
+- SLV-L1 (fixing)
+- SLV-L2 (fixing)
+- POWER-JR-+5V (power post, accepted, not applied)
+- POWER-JR-AGND1 (power post, accepted, not applied)
+- POWER-JR-AGND2 (power post, accepted, not applied)
+- POWER-JR-AGND3 (power post, accepted, not applied)
+- POWER-P-+12V (power post, accepted, not applied)
+- POWER-P--12V (power post, accepted, not applied)
+- POWER-P-+5V (power post, accepted, not applied)
+- POWER-P-AGND1 (power post, accepted, not applied)
+- POWER-P-AGND2 (power post, accepted, not applied)
+- POWER-P-AGND3 (power post, accepted, not applied)
+- stale: `design/stack/mechanics/stackups.json parameters.a5.st08_a1_sleeves`
+- stale: `design/stack/mechanics/README.md`
+
 ## Assembly responsibility
 
 - All electrical soldering and required programming must be completed externally before delivery; no owner soldering is assumed.

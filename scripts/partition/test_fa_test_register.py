@@ -57,6 +57,25 @@ class FaTestRegister(unittest.TestCase):
                 self.assertTrue(others)
                 self.assertEqual({t: r['outcome'] for t, r in others.items() if r['outcome'] != 'pass'}, {})
 
+    def test_stale_after_cutout_fails_exactly_as_registered(self):
+        """DS-372: each registered stale test fails in exactly its pinned way and every other test of its module passes;
+        the mechanics module needs scipy (throwaway uv environment) and is skipped without it."""
+        import importlib.util
+        for module in self.register['stale_after_cutout']['modules']:
+            with self.subTest(module=module['module']):
+                self.assertEqual(module['pre_fa'], {'outcome': 'pass'})
+                self.assertTrue(module['cause'].strip() and module['closes'].strip())
+                name = module['module']
+                if name == 'test_stack_mechanics':
+                    if importlib.util.find_spec('scipy') is None:
+                        continue
+                    sys.path.insert(0, str(ROOT / 'scripts/stack/mechanics'))
+                got = outcomes(name)
+                prefix = '' if name == 'test_stack_mechanics' else name + '.'
+                exp = {prefix + k if not k.startswith(prefix) else k: v for k, v in module['expected'].items()}
+                self.assertEqual({t: got.get(t) for t in exp}, exp)
+                self.assertEqual({t: r['outcome'] for t, r in got.items() if t not in exp and r['outcome'] != 'pass'}, {})
+
     def test_gh_stable_left_passes_by_construction_at_step_2(self):
         # FA stage 1b steps 2 and 3 (DS-363). Old: test_gh_stable registered as passing by construction (DS-362 (4)).
         # New: a superseded row with its step 2 signature. Reason: DS-363 registers it so; the test itself is unchanged.

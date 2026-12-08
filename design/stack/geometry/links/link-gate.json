@@ -11,15 +11,15 @@
    "boards/osc-octave-3/osc-octave-3.kicad_pcb": "f9e8be0e5f6d352667dd4b66f529cadb84660baec6dddd47903e2cb91eb90eb2",
    "boards/osc-octave-5/osc-octave-5.kicad_pcb": "5004d00f5fb85dbe47e7fd98ceda07c9a861e728bc08269e8b750e7fc4b860e1",
    "design/grid/placements.lock.json": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
-   "design/partition/partition.json": "fbfd6125456387f4a104a8ab93efa5ebc73e4c9d32c98ad2ca1f4310fdd8ead7",
-   "design/stack/geometry/check-report.json": "0c41675d70f7818bbf8c521da01979e555d23cb50b32d9240012e7ec17252a62",
+   "design/partition/partition.json": "f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b82f973eda91ba5c906ec521a",
+   "design/stack/geometry/check-report.json": "b48ecfd8752f87c2f4f8c30d570bdb970f9085ff8b3f9e9e158cfb43e50662c8",
    "design/stack/geometry/links/link-gate-options.json": "5c0d2d3122e6c75b410af382425e397973188ababdf146d78aef19159994732f",
    "design/stack/geometry/links/link-options.json": "b0a60bf721b155200fc6a5b9304b20b84767638959c7f009a794f93f4e7bb4c9",
-   "design/stack/geometry/parameters.json": "72ef4bfd3115a74eb30d7bcf700b1a1a08fe52a271dbed0a8d4e003dad38550e",
-   "design/stack/geometry/stack-candidate.json": "a1cfa01538aad4a5bd7ca641dde6f385bef726579885e51f16a6f8fd55876ea9",
+   "design/stack/geometry/parameters.json": "a60a14a1d761e0b30d8abc536a77e239c017f2d1e8d03082c6116b86cce5328c",
+   "design/stack/geometry/stack-candidate.json": "502a3726e9b164b1b0864fe3e2f76ca95f56762aed92d9af5ffea568ac59cb18",
    "scripts/stack/geometry/kicad_extract.py": "23093e93bf8a5c9072310531d771f9592783673c13f9a23dd70eb9272505ecdd",
-   "scripts/stack/geometry/links.py": "a59ef9a626744d6ddcb83156041e5a25abd23424195558e45abdadadfcad9b1d",
-   "scripts/stack/geometry/links_gate.py": "a6dca64a3d5f70ad862224ec5da21ec4a6d9275d8c528028ecd4be79fed4d779",
+   "scripts/stack/geometry/links.py": "4ff59463c81e426801ca00322d9e6ad8dcdb9451d61511cab824cd9e05aa847d",
+   "scripts/stack/geometry/links_gate.py": "d403cdc0d38aa65099d8a79dcc6fd45108deb3b8dae4a30932f207040dd299a1",
    "scripts/stack/geometry/links_gate_c6.py": "1033eb52d0fbea6e5ee5a634b1104fd87adb7bfb0f41fdd63b42279cc8db39eb",
    "scripts/stack/geometry/links_gate_part2.py": "d518dc742fa1e0175d425e07cdb47c3d8f278b2409bcfd5bc08ecb9c6966e31f",
    "scripts/stack/geometry/links_gate_readme.py": "235fd5dedd0ab928128ea4c3824398b9a6538bfcd46d7487651058e5f6df9123",
@@ -28,13 +28,13 @@
    "scripts/stack/geometry/stackgeom.py": "4f802cfb20f2642e10082f0e0e64c03648d36f64f4da6b07120d5295c2624d31",
    "design/stack/link-electrical/inputs.json#classes": "6ac572e477047d7974032ce507f0e6e73c2ea6e1d0f7dfee10cf05f2f0cedbd2",
    "design/stack/link-electrical/inputs.json#tie_classes": "5cbbe3f70a70cc065c6537dfb7b372ca819d2cbe6dfadbfaaf1bb9e7d5458bf1",
-   "design/stack/fixings/fixing-sites.json#fixings": "79baed6cbab501f11b23b0bfbdb9bf29c04462deb032dae486db245ed811895e",
+   "design/stack/fixings/fixing-sites.json#fixings": "6c0928b8a019f42e906a3036cbabcc73ba54394ba1470397b2de7cae7f3132d0",
    "design/stack/fixings/fixing-sites.json#access_holes": "7c8cf0735a91dd84cdec54f380adf6680ab01204c4982ba3c6ebc99d6986de2e",
    "design/stack/mechanics/k-compliance-map.json#inputs_sha256": "3ebb1ab451d1ce00320f8ccefa74c47fe70fca6085a585785e6b2b4e9e9b1307",
    "design/stack/mechanics/k-compliance-map.json#nodes": "9fc94a4c2fdedf6d813807685a119ac1e238e05fd297c53151a53b4a77f65968",
    "design/stack/geometry/links/link-gate-a7-comparisons.json": "4e94a32101d4f160574e38852969e9a54e4a55736993da4b105375a3c490e967",
    "design/power/rail-ledger.json": "a7be69c4e514497e4b4c836ddb4a39a8c73ad3c9b2f6e0380dc74fd4f999b118",
-   "design/partition/floorplan-candidate.json": "5d0d7beb38c9d9397de1d2d07151b83309f5b2b30b63d6d749807ac2de6341bd",
+   "design/partition/floorplan-candidate.json": "399665f419b521b8a0379f6f56458a4ddc2ab3dc5f20bd5791bca5834596b662",
    "design/stack/geometry/links/link-era-replacements.json": "a2d09689f7376cf90db3164bc57ccff795f91bfec0b9e23caeb35044dadbd147"
   }
  },
@@ -44279,6 +44279,17 @@
    "placed_before_consolidation": true
   }
  ],
+ "k_outline_legality": {
+  "rule": "DS-366 step 6: search on parameters.json k_body_outline; legality on the real boards.K outline (slot web 2.0 mm, K field margin 0.30 mm, K tail on board material, support collars); the DS-345 notch exception as limited by DS-367",
+  "links_checked": 62,
+  "notch_exceptions": [
+   {
+    "link": "JL-K-JL-L05",
+    "gap_to_cut_out_edge_mm": 0.38
+   }
+  ],
+  "composition": "boards.K = k_body_outline less cutout_rect"
+ },
  "all_screens_check": {
   "rule": "DS-371: every failing screen of every placed link (links_gate.all_screens); the rows are the complete list of open findings and equal link-gate-options.json position_rebinds.open_findings",
   "links_checked": 62,

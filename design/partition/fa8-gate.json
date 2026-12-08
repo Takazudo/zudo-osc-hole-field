@@ -6576,6 +6576,26 @@
     "power": "follows the tier A boards/EL/board_bulk_reserve change: capacitance finite_bulk_reservations EL rects of UNSELECTED-BULK-2 and -3 end at x 214.5 instead of 215.5; no figure changes"
    },
    "diff_record": "scripts/stack/studies/fa_stage1b/records/step5-diff.json"
+  },
+  {
+   "step": "6",
+   "decision": "DS-256, DS-361, DS-363, DS-366, DS-367",
+   "commit": "this commit",
+   "tier_C": "byte-equal to pre_fa.path_digests; no tier C path changed in this step",
+   "changed_paths": {
+    "boards/K/outline": "tier A: partition-input.json boards.K gains the DS-256 cut-out x 4..98, y 8..118.5 (equal to the v8-osc-core 2d6ddeaa Edge.Cuts less (100, 50)); 6 -> 8 vertices",
+    "boards/K/supports_mm": "tier A: partition-input.json boards.K supports_mm[0] (K-SUP-1) moves from (6.5, 10.5), now inside the cut-out, to (15.5, 121) on board material (DS-363 STOP 3: COLLAR-K-SUP-1 moves with its hole)",
+    "supports/K-SUP-1": "tier A: follows boards/K/supports_mm; position_mm (6.5, 10.5) -> (15.5, 121); hole, post and collar diameters unchanged"
+   },
+   "cutout_placements": {
+    "rule": "DS-363 STOP 3: K parts of the GH-era floorplan-candidate.json whose courtyards meet the K cut-out are expected and registered; stage 1c retained placement replaces them and its gate is 0",
+    "source": "design/partition/floorplan-candidate.json placements, board K, courtyard_mm intersecting x 4..98, y 8..118.5 (open intervals)",
+    "count": 252,
+    "refs_sha256": "574dcdedabe3fdf032a5d4f85b53ec9e6f4a39500ebbdc8939a3f499d61451f2",
+    "refs_sha256_form": "sha256 of the sorted refs joined by newline",
+    "stage_1c_gate": 0
+   },
+   "diff_record": "scripts/stack/studies/fa_stage1b/records/step6-diff.json"
   }
  ]
 }

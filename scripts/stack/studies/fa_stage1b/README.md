@@ -305,3 +305,23 @@ moved, and the step 6 patch is not applied.
   - All four sleeves are absent.
 - **Cause, as read.** The fixing list takes its posts from `power-posts/joint-design.json`. That file carries
   accepted ST-04 and TAB-POWER re-sites that no target board carries. None of the ten comes from the cut-out.
+
+## Step 6 is in under DS-372 and DS-373, with 24 open findings listed
+
+`records/step6-diff.json` is the record and `design/partition/fa-open-findings.json` is the FA10 list.
+- **Source change.** `boards.K` gains the DS-256 cut-out and K-SUP-1 moves to (15.5, 121). Only Tier A paths change,
+  and the 252 cut-out parts are registered.
+- **Gate.** It searches on the K body and checks legality on the real outline. Every link is byte-equal, and all 62
+  are legal.
+- **Open findings, 24 rows.**
+  - 10 link rows.
+  - 4 sleeve rows. No DS-76 sleeve exists on any target board.
+  - 10 power-post rows, each "accepted, not applied": ST-04 item 4, TAB-POWER (flagged "lands 4.0 mm off axis, blocks
+    assembly") and ST-04 item 6. Posts are compared against the target lands.
+- **Return current.** FA11 and 4c read no post position. The P main-return figures in partition35 are computed on the
+  target lands and do not change.
+- **Stale.** The mechanics a5 case and the mechanics README; the failing tests are pinned in `fa-test-register.json`.
+- **Checks.**
+  - The chain reached a fixed point.
+  - regen-all ran twice, byte-identical.
+  - The census (`records/census-step6.json`) has 31 changed outcomes, all classified, with one defect fixed.

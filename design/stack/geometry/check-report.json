@@ -2,8 +2,8 @@
  "schema_version": 1,
  "status": "COURTYARD-AND-PAD-LEVEL PLANNING SCREEN; not a copper clearance, tolerance result or physical fit; unvalidated draft",
  "verdict": "FAIL",
- "candidate_sha256": "a1cfa01538aad4a5bd7ca641dde6f385bef726579885e51f16a6f8fd55876ea9",
- "canonical_input_digest": "16660de5b2f23bfac74d065170de6fbfcc72d879b66fffcd7f64084e3e4671de",
+ "candidate_sha256": "502a3726e9b164b1b0864fe3e2f76ca95f56762aed92d9af5ffea568ac59cb18",
+ "canonical_input_digest": "11b47fd261b24455e135ccee4dd07ae1c8261ef4e295e7ba180095da38060973",
  "errors": [
   "fixing_reach: pair JL-K-9 at [159, 38] misses the 40 mm reach on the K and front side (K side [126.649, 'POWER-JL-AGND3'], front side [126.649, 'POWER-JL-AGND3'])",
   "fixing_reach: pair JL-K-8 at [142, 38] misses the 40 mm reach on the K and front side (K side [123.179, 'POWER-JL-AGND3'], front side [123.179, 'POWER-JL-AGND3'])",
@@ -770,10 +770,10 @@
     "gaps": {
      "JL/K": {
       "gap_mm": 19.0,
-      "overlapping_pairs_with_known_heights": 92,
-      "overlapping_pairs_with_an_unretained_height": 774,
-      "front_items": 698,
-      "front_items_with_height": 199,
+      "overlapping_pairs_with_known_heights": 75,
+      "overlapping_pairs_with_an_unretained_height": 579,
+      "front_items": 468,
+      "front_items_with_height": 162,
       "back_items": 384,
       "back_items_with_height": 91,
       "tallest_front_mm": 5,
@@ -830,7 +830,7 @@
        "kind": "body",
        "members_on_face": 25
       },
-      "front_items_without_height": 499,
+      "front_items_without_height": 306,
       "back_items_without_height": 293,
       "stacker": {
        "gap_mm": 19.0,
@@ -1136,7 +1136,7 @@
       "collisions": []
      }
     },
-    "facing_pairs_without_a_retained_height": 2417,
+    "facing_pairs_without_a_retained_height": 2222,
     "height_source": "design/mechanical/ic-envelope-native-report.json native display-model z bounds (not seated heights), selector-assembly.json tails, partition bulk reserves; every other part height is unretained and counted as unknown"
    }
   },
@@ -5889,7 +5889,7 @@
    "status": "PASS",
    "errors": [],
    "detail": {
-    "digest": "16660de5b2f23bfac74d065170de6fbfcc72d879b66fffcd7f64084e3e4671de"
+    "digest": "11b47fd261b24455e135ccee4dd07ae1c8261ef4e295e7ba180095da38060973"
    }
   }
  },
@@ -6573,9 +6573,9 @@
   },
   "K_footprints": 4069,
   "K_free_area": {
-   "cells_mm2": 84280,
-   "free_F_percent": 34.5,
-   "free_B_percent": 38.9,
+   "cells_mm2": 73940,
+   "free_F_percent": 30.3,
+   "free_B_percent": 34.6,
    "scope": "1 mm cells inside the partition K outline less the board-edge margin; obstacle model with every K hole retained"
   },
   "K_fragmentation": {
@@ -6587,8 +6587,8 @@
    "B": 56,
    "relocatable_in_pm30mm_square_window": 42,
    "search": "centre shifts dx, dy each within +-30 mm on a 0.5 mm grid, nearest first; greedy in reference order",
-   "median_move_mm": 9.1,
-   "longest_move_mm": 31.0,
+   "median_move_mm": 9.2,
+   "longest_move_mm": 34.1,
    "test_pads_F": [
     "TP301",
     "TP302"
@@ -6596,7 +6596,7 @@
   },
   "interior_fastener_sites": {
    "sites_8mm_apart": {
-    "JL": 38,
+    "JL": 7,
     "JR": 1,
     "P": 28
    },

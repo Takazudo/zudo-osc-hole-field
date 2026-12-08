@@ -179,10 +179,15 @@ class Model:
         opts = inp['opts']
         self.margin = val(opts['board_edge_margin_mm'])
         self.outline = {b['board_key']: b['outline'] for b in ci['partition']['boards']}
+        self.real_outline = dict(self.outline)
         # DS-366: P front fields search the P body; whether links may use the tabs adopted into boards.P is a stage 1c question
         # a snapshot from before step 5 has no p_body_outline; its partition P outline is the body
         if 'p_body_outline' in params:
             self.outline['P'] = params['p_body_outline']['outline']
+        # DS-366 step 6: K slots and K fields search the pre-cut-out K body; the gate checks them on the real boards.K
+        # outline (links_gate.k_outline_legality); a snapshot from before step 6 has no k_body_outline
+        if 'k_body_outline' in params:
+            self.outline['K'] = params['k_body_outline']['outline']
         lock = inp['raw']['lock']['placements']
         self.panel = {k: {r['ref'] for r in lock if r['kind'] in PANEL_KINDS and r.get('domain') == k} for k in FRONTS}
         drop = {'K': set(sg.retired_k_headers(ci)) | {s['K_replaces'] for s in sites if s['K_replaces']}}

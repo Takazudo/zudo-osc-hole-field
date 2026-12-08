@@ -1237,6 +1237,73 @@ def all_screens_check(ctx, out, ways=None):
             'links_checked': checked, 'rows': rows}
 
 
+def _seg_dist(r, a, b):
+    """Distance from rect `r` to the axis-parallel segment a-b."""
+    (xa, ya), (xb, yb) = a, b
+    dx = max(min(xa, xb) - r[2], 0.0, r[0] - max(xa, xb))
+    dy = max(min(ya, yb) - r[3], 0.0, r[1] - max(ya, yb))
+    return math.hypot(dx, dy)
+
+
+def k_body_composition(params, k_real):
+    """DS-366 step 6: boards.K equals the k_body_outline body less its cut-out rect. Returns the errors."""
+    body = (params.get('k_body_outline') or {})
+    if not body:
+        return []
+    x0, y0, x1, y1 = body['cutout_rect']
+    errs = []
+    if abs(links.poly_area(body['outline']) - (x1 - x0) * (y1 - y0) - links.poly_area(k_real)) > 1e-6:
+        errs.append('boards.K area is not the K body area less the cut-out')
+    if not sg.rect_inside_poly(body['cutout_rect'], body['outline'], 0.0):
+        errs.append('the K cut-out is not inside the K body')
+    corners = {(x0, y0), (x1, y0), (x1, y1), (x0, y1)}
+    if not {tuple(v) for v in k_real} <= {tuple(v) for v in body['outline']} | corners:
+        errs.append('a boards.K vertex is neither a K body vertex nor a cut-out corner')
+    return errs
+
+
+def k_outline_legality(ctx, out, k_real, cut, supports, notch_links=()):
+    """DS-366 step 6 rule: the search runs on the pre-cut-out K body; every placed link is legal on the real boards.K
+    outline: slot inside with the slot web, K field inside with the board-edge margin, K tail on board material and no
+    K rect over a support collar. The DS-345 notch exception (as limited by DS-367) covers a listed slot whose only
+    edge inside the web is the open cut-out edge, with slot, K field and K tail on board material. Raises on an error."""
+    mg, web = ctx.model.margin, ctx.web
+    segs = [(k_real[i], k_real[(i + 1) % len(k_real)]) for i in range(len(k_real))]
+    open_edge = sorted([[cut[2], cut[1]], [cut[2], cut[3]]])
+    errs, notched, checked = [], [], 0
+    for r in out:
+        if not r.get('placed') or r.get('gone'):
+            continue
+        checked += 1
+        g, lid = r['geometry'], r['id']
+        slot_ok = sg.rect_inside_poly(g['slot'], k_real, web)
+        if not slot_ok and lid in notch_links:
+            short = [sorted([list(a), list(b)]) for a, b in segs if _seg_dist(g['slot'], a, b) < web - 1e-9]
+            on = all(sg.rect_inside_poly(g[k], k_real, 0.0) and not sg.inter(g[k], cut)
+                     for k in ('slot', 'K_connector', 'K_tail'))
+            slot_ok = short == [open_edge] and on and g['slot'][0] >= cut[2]
+            if slot_ok:
+                notched.append({'link': lid, 'gap_to_cut_out_edge_mm': r4(g['slot'][0] - cut[2])})
+        if not slot_ok:
+            errs.append('%s: slot within %.1f mm of the real K edge or outside K' % (lid, web))
+        if not sg.rect_inside_poly(g['K_connector'], k_real, mg):
+            errs.append('%s: K field outside the real K outline less %.2f mm' % (lid, mg))
+        if not sg.rect_inside_poly(g['K_tail'], k_real, 0.0):
+            errs.append('%s: K tail off the real K outline' % lid)
+        for (x, y), d in supports:
+            for k in ('slot', 'K_connector', 'K_tail'):
+                q = g[k]
+                if math.hypot(max(q[0] - x, 0, x - q[2]), max(q[1] - y, 0, y - q[3])) <= d / 2:
+                    errs.append('%s: %s meets the support collar at (%g, %g), d %g' % (lid, k, x, y, d))
+    if errs:
+        raise ValueError('K outline legality (DS-366 step 6): ' + '; '.join(errs))
+    return {'rule': 'DS-366 step 6: search on parameters.json k_body_outline; legality on the real boards.K outline '
+                    '(slot web %.1f mm, K field margin %.2f mm, K tail on board material, support collars); the DS-345 '
+                    'notch exception as limited by DS-367' % (web, mg),
+            'links_checked': checked, 'notch_exceptions': notched,
+            'composition': 'boards.K = k_body_outline less cutout_rect'}
+
+
 def open_findings(gopts):
     """DS-369, DS-370: the listed open findings of the position rebinds, by link (one row per screen and pad)."""
     out = {}
@@ -2006,6 +2073,11 @@ CHAIN_REGEN = 'python3 scripts/stack/geometry/links_gate.py --chain'
 A7_FILE = links.LINK_DIR / 'link-gate-a7-comparisons.json'
 
 
+# partition-input.json supports collar_diameter_mm; DS-345 notch as limited by DS-367 (JL-K-JL-L05 only)
+K_SUPPORT_COLLAR_MM = 3.2
+K_NOTCH_LINKS = ('JL-K-JL-L05',)
+
+
 def gate_run(inp, flags):
     flags = dict(RECORD, **flags)
     sites = gate_sites(inp, flags['allocation'])
@@ -2032,6 +2104,16 @@ def generate(root=sg.ROOT):
         _latch(ctx, out)
     screens_check = all_screens_check(ctx, out, {k: w['way'] for k, w in part2['ways_out'].get('per_link', {}).items()}) \
         if position_rebinds(inp['gopts']) else None
+    legality = None
+    if 'k_body_outline' in inp['ci']['parameters']:
+        k_real = ctx.model.real_outline['K']
+        comp = k_body_composition(inp['ci']['parameters'], k_real)
+        if comp:
+            raise ValueError('; '.join(comp))
+        k_part = [b for b in inp['ci']['partition']['boards'] if b['board_key'] == 'K'][0]
+        legality = k_outline_legality(ctx, out, k_real, inp['ci']['parameters']['k_body_outline']['cutout_rect'],
+                                      [(xy, K_SUPPORT_COLLAR_MM) for xy in k_part['supports_mm']],
+                                      K_NOTCH_LINKS)
     s, refs = summarise(ctx, out)
     hashes = input_hashes(inp)
     hashes.update(p2.part2_hashes(inp))
@@ -2072,6 +2154,8 @@ def generate(root=sg.ROOT):
             'part_2_of_a7': json.loads(A7_FILE.read_text())['record_totals'] if A7_FILE.exists() else None,
             'refs': refs,
             'links': out}
+    if legality is not None:
+        doc['k_outline_legality'] = legality
     if screens_check is not None:
         doc['all_screens_check'] = screens_check
     errs = hold_errors(inp['gopts'], out) + rebind_errors(inp['gopts'], out)

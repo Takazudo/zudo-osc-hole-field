@@ -152,6 +152,7 @@ def build(root=ROOT):
     retired_keys = set(chosen['partition'].get('retired', {}).get('boards', []))
     superseded_rows, gates = superseded(root)
     inputs.add('design/stack/link-electrical/fa-contact-bounds.json')
+    inputs.add(FA_OPEN_FINDINGS)
     from scripts.stack.link_electrical.fa_contact_bounds import inputs as fa_contact_inputs
     inputs.update(fa_contact_inputs(root))
     inputs.add('scripts/libgen/build_symbol_lib.py')
@@ -277,7 +278,21 @@ def build(root=ROOT):
                       'retained_board_binding': 'MATCHED BOARD BYTES' if panel_bound == digest(root / panel['board']) else 'STALE'},
             'excluded_board_files': excluded_pcbs, 'assembly': config['assembly'],
             'link_family': chosen['family'], 'superseded_outputs': superseded_rows, 'release_gates_open': gates,
+            'fa_open_findings': fa_open_findings(root),
             'unresolved': config['unresolved']}
+
+
+FA_OPEN_FINDINGS = 'design/partition/fa-open-findings.json'
+
+
+def fa_open_findings(root=ROOT):
+    """FA10 (DS-369 to DS-373): every open finding row by id; none is an accepted exception."""
+    doc = json.loads((root / FA_OPEN_FINDINGS).read_text())
+    rows = [('link', r['id']) for r in doc['links']] + [('fixing', r['id']) for r in doc['fixings']['rows']] + \
+        [('power post, ' + r['kind'], r['id']) for r in doc['power_posts']['rows']]
+    return {'source': FA_OPEN_FINDINGS, 'status': doc['status'], 'count': len(rows),
+            'rows': [{'kind': k, 'id': i} for k, i in rows],
+            'stale': [r['path'] + (' ' + r['pointer'] if r.get('pointer') else '') for r in doc['stale']]}
 
 
 def superseded(root=ROOT):
@@ -312,6 +327,9 @@ def markdown(report):
         where = r['path'] + (' ' + r['pointer'] if r.get('pointer') else '')
         lines.append(f"- `{where}`: {r['status']}. Flat-link record: {r['flat_link_record']}.")
     lines += ['', '## Open release gates of the flat links', '', *['- ' + g for g in report['release_gates_open']]]
+    fa = report['fa_open_findings']
+    lines += ['', f"## FA open findings: {fa['count']} rows, none accepted ({fa['source']})", '',
+              *[f"- {r['id']} ({r['kind']})" for r in fa['rows']], *[f"- stale: `{x}`" for x in fa['stale']]]
     lines += ['', '## Assembly responsibility', '', *['- ' + row for row in report['assembly']], '']
     return '\n'.join(lines)
 
