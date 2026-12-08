@@ -26,8 +26,10 @@ def build():
     # Issue #60 added two real precision and four audio quads while keeping
     # the panel hardware fixed. Revisit this lock whenever package packing
     # changes; #62 adds ten precision fanout quads. The earlier issue #34
-    # numbers remain historical evidence.
-    if (n_precision,stats['IC_count_by_part']['OPA4196IDR'],n_dc,lamps)!= (89,174,48,Counter({'mag':92,'stage':12,'clip':10})):
+    # numbers remain historical evidence. MC04-S5 (bd76809a; DS-362) moved five
+    # quads from OPA4196IDR to OPA4197IPWR (U1216, U1416, U4346, U8314, U8417):
+    # (89,174,48) became (94,169,48); the quad total stays 263.
+    if (n_precision,stats['IC_count_by_part']['OPA4196IDR'],n_dc,lamps)!= (94,169,48,Counter({'mag':92,'stage':12,'clip':10})):
         raise ValueError('captured package/panel count changed; re-evaluate options')
     if (iq_precision,iq_replacement)!=(6.0,1.0):
         raise ValueError('source-backed whole-quad maximum Iq changed; re-evaluate')
