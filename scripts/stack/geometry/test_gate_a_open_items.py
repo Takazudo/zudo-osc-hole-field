@@ -27,7 +27,9 @@ class GateAOpenItems(unittest.TestCase):
         self.assertEqual(len(rows), 13)  # MC04-S10: U5209 and U5210 are no longer displaced
         self.assertFalse({'GA-REPLACE-K-U5209', 'GA-REPLACE-K-U5210'} & self.ids)
         self.assertTrue({'GA-REPLACE-JR-U4647', 'GA-REPLACE-K-U4129'} <= self.ids)
-        self.assertTrue(all(r['overlaps'] for r in rows))
+        # FA step 6 rebind (DS-367 to DS-371, 8caf87a0): U1318 was displaced by JL-K-JL-L08's searched front field, which
+        # part 2 keeps as the record; the rebound L08 field no longer meets it, so its row lists no overlap
+        self.assertEqual(sorted(r['ref'] for r in rows if not r['overlaps']), ['U1318'])
 
     def test_protection_locality_interim_exceptions_and_slot_drift(self):
         self.assertTrue({'GA-PROT-D4101', 'GA-PROT-D4102', 'GA-LOC-R8381', 'GA-LOC-R8382', 'GA-LOC-U5113'} <= self.ids)
