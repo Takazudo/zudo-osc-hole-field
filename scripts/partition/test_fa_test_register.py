@@ -84,18 +84,14 @@ class FaTestRegister(unittest.TestCase):
             self.assertTrue(row['cause'].strip() and row['closes'].strip())
             self.assertEqual(set(row['source_changes']), set(row['subtest_signatures']))
             sys.path.insert(0, str(ROOT / row['directory']))
-            failed = {}
-
-            class SubRecorder(census.Recorder):
-                def addSubTest(self, test, sub, err):
-                    if err is not None:
-                        failed[(test.id(), dict(sub.params)['source'])] = census.signature(err)
-
-            result = SubRecorder()
-            unittest.defaultTestLoader.loadTestsFromName(row['module']).run(result)
-            self.assertEqual({s: g for (t, s), g in failed.items() if t == row['test']}, row['subtest_signatures'])
-            self.assertEqual({t for t, _ in failed}, {row['test']})
-            self.assertEqual({t: r['outcome'] for t, r in result.rows.items() if r['outcome'] != 'pass'}, {})
+            got = outcomes(row['module'])
+            # DS-374: the recorder now lists each subtest as `test_id[source='S-...']`.
+            failed = {t: r for t, r in got.items() if r['outcome'] != 'pass'}
+            subs = {f"{row['test']}[source={s!r}]": {'outcome': 'fail', 'signature': g, 'subtest_of': row['test']}
+                    for s, g in row['subtest_signatures'].items()}
+            parent = {'outcome': 'fail', 'signature': next(iter(row['subtest_signatures'].values())),
+                      'from_subtests': len(subs)}
+            self.assertEqual(failed, {**subs, row['test']: parent})
 
     def test_gh_stable_left_passes_by_construction_at_step_2(self):
         # FA stage 1b steps 2 and 3 (DS-363). Old: test_gh_stable registered as passing by construction (DS-362 (4)).

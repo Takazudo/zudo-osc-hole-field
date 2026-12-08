@@ -28,28 +28,102 @@ def signature(err):
     return f'{kind.__name__}: {first}'[:400]
 
 
+FAILED_IMPORT = 'unittest.loader._FailedTest.'
+
+
+def subtest_id(test, subtest):
+    """`test_id[subtest]`: the subtest message, then its parameters (DS-374)."""
+    parts = []
+    if subtest._message is not unittest.case._subtest_msg_sentinel:
+        parts.append(str(subtest._message))
+    if subtest.params:
+        parts.append(', '.join(f'{k}={v!r}' for k, v in subtest.params.items()))
+    return f'{test.id()}[{" ".join(parts)}]'
+
+
 class Recorder(unittest.TestResult):
+    """One row per test id. DS-374: each subtest is its own `test_id[subtest]` row, and a test with a failed or
+    erroring subtest gets a `fail` row marked `from_subtests`; a second event on one id (a cleanup or tearDown error
+    after a failure) is kept under `also` instead of replacing the first; an expected failure keeps its signature;
+    an import failure keeps the underlying exception as `cause`. `before_ds374` rebuilds what the earlier recorder
+    wrote from these rows."""
+
     def __init__(self):
         super().__init__()
         self.rows = {}
 
+    def put(self, tid, row):
+        if tid in self.rows:
+            self.rows[tid].setdefault('also', []).append(row)
+        else:
+            self.rows[tid] = row
+
+    def failed(self, test, outcome, err):
+        row = {'outcome': outcome, 'signature': signature(err)}
+        if test.id().startswith(FAILED_IMPORT):
+            lines = [ln for ln in str(err[1]).strip().splitlines() if ln.strip()]
+            row['cause'] = lines[-1].strip()[:400] if lines else ''
+        return row
+
     def addSuccess(self, test):
-        self.rows[test.id()] = {'outcome': 'pass'}
+        self.put(test.id(), {'outcome': 'pass'})
 
     def addFailure(self, test, err):
-        self.rows[test.id()] = {'outcome': 'fail', 'signature': signature(err)}
+        super().addFailure(test, err)
+        self.put(test.id(), self.failed(test, 'fail', err))
 
     def addError(self, test, err):
-        self.rows[test.id()] = {'outcome': 'error', 'signature': signature(err)}
+        super().addError(test, err)
+        self.put(test.id(), self.failed(test, 'error', err))
 
     def addSkip(self, test, reason):
-        self.rows[test.id()] = {'outcome': 'skip', 'signature': f'skip: {reason}'[:400]}
+        row = {'outcome': 'skip', 'signature': f'skip: {reason}'[:400]}
+        if isinstance(test, unittest.case._SubTest):
+            row.update(subtest_of=test.test_case.id(), old_id=test.id())
+            self.put(subtest_id(test.test_case, test), row)
+        else:
+            self.put(test.id(), row)
+
+    def addSubTest(self, test, subtest, err):
+        super().addSubTest(test, subtest, err)
+        if err is None:
+            self.put(subtest_id(test, subtest), {'outcome': 'pass', 'subtest_of': test.id()})
+            return
+        outcome = 'fail' if issubclass(err[0], test.failureException) else 'error'
+        row = {'outcome': outcome, 'signature': signature(err), 'subtest_of': test.id()}
+        self.put(subtest_id(test, subtest), row)
+        parent = self.rows.get(test.id())
+        if parent is None:
+            self.rows[test.id()] = {'outcome': 'fail', 'signature': row['signature'], 'from_subtests': 1}
+        elif parent.get('from_subtests'):
+            parent['from_subtests'] += 1
 
     def addExpectedFailure(self, test, err):
-        self.rows[test.id()] = {'outcome': 'expected_failure'}
+        super().addExpectedFailure(test, err)
+        self.put(test.id(), {'outcome': 'expected_failure', 'signature': signature(err)})
 
     def addUnexpectedSuccess(self, test):
-        self.rows[test.id()] = {'outcome': 'unexpected_success'}
+        self.put(test.id(), {'outcome': 'unexpected_success'})
+
+
+def before_ds374(rows):
+    """The rows the recorder wrote before DS-374, rebuilt from DS-374 rows: no subtest rows except skipped ones
+    under their old ids, no subtest-only parent rows, the last event of an id, no expected-failure signature and
+    no import `cause`."""
+    out = {}
+    for tid, row in rows.items():
+        if 'subtest_of' in row:
+            if row['outcome'] == 'skip':
+                out[row['old_id']] = {'outcome': 'skip', 'signature': row['signature']}
+            continue
+        events = ([] if row.get('from_subtests') else [row]) + row.get('also', [])
+        if not events:
+            continue
+        last = {k: v for k, v in events[-1].items() if k not in ('cause', 'also')}
+        if last['outcome'] == 'expected_failure':
+            last.pop('signature', None)
+        out[tid] = last
+    return out
 
 
 def child(directory, group):
