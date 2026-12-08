@@ -54,5 +54,27 @@ class Fixings(unittest.TestCase):
         self.assertEqual(report['errors'], [])
 
 
+class FlatLinkFreeze(unittest.TestCase):
+    """DS-361: under fh12_flat_link the retained GH packing stays unchanged; only partition_source_digest refreshes."""
+
+    def test_family_is_flat(self):
+        self.assertTrue(cp.flat_link_family())
+
+    def test_retained_differs_only_in_the_source_digest(self):
+        import copy
+        import json
+        old = json.loads(cp.OUT.read_text())
+        spec = copy.deepcopy(cp.source())
+        spec['boards']['K']['outline_probe'] = 'changed'
+        new = cp.retained(spec)
+        self.assertNotEqual(new['partition_source_digest'], old['partition_source_digest'])
+        self.assertEqual({k: v for k, v in new.items() if k != 'partition_source_digest'},
+                         {k: v for k, v in old.items() if k != 'partition_source_digest'})
+
+    def test_committed_file_is_the_retained_form(self):
+        from scripts.checks.partition35_json import dumps
+        self.assertEqual(cp.OUT.read_text(), dumps(cp.retained(cp.source())) + '\n')
+
+
 if __name__ == '__main__':
     unittest.main()
