@@ -1,0 +1,105 @@
+{
+ "record": "FA stage 1b steps 2, 3, 5 and 6: STOP evidence for a ruling (DS-361 tier C; DS-359 step 4b item 4)",
+ "status": "unvalidated draft; nothing adopted, validated or released; #318 HOLD",
+ "base": "wt-b 02f73029 (lock 297300b0...8dbe8 byte-equal)",
+ "probes": "scratch worktrees at 02f73029, removed after the run; no probe output is committed except the logs and source patches named below",
+ "steps_2_3": {
+  "verdict": "STOP: tier C partition.json connectors cannot stay byte-equal through partition35",
+  "applied": [
+   "records/step2-sub-spec-wip.patch (unchanged)",
+   "link-family.json projection.allocation -> design/stack/geometry/links/fh12-allocation-candidate-sub.json (the -sub allocation, L08 = P-K-P-L08)"
+  ],
+  "regen_log": "records/step2-sub-probe2-regen.txt (regen-all, KiCad 10.0.6 through scripts/kicad/run.sh)",
+  "passed_before_the_stop": [
+   "schgen (O2/O4 sheets), io_partition60 --require-cut, stage_optical35",
+   "connector_packing35: retained GH packing, partition_source_digest only (DS-361); the earlier 'GH header slots run short' stop is gone",
+   "reflow_pins, k_block_poses, partition35_floorplan, partition35_loom, partition35_mechanical"
+  ],
+  "stop": {
+   "where": "scripts/checks/partition35.py build(), connector rows: r=pairrefs[net]",
+   "signature": "KeyError: '/O2/OCT_SELECTED'",
+   "cause": "partition.json connectors (tier C, DS-361) is built from the retained GH packing (connector-packing-candidate.json) plus the per-net io-partition crossing rows. The SUB port changes the crossing set: /O2/OCT_SELECTED and /O4/OCT_SELECTED stop crossing (no row), and the rows of OSC_OCT0..5 change in direction, members and regions (the O2/O4 selector receivers leave, DS-358 (2)); four SUB nets are added. Each connector pin copies direction and current from its crossing row, so the section changes for 6 nets and has no source for 2.",
+   "why_no_fix_here": "keeping the section byte-equal needs a second source for the retained pins (the pre-step crossing rows or the pre-FA partition.json), which is the overlay DS-361 excludes; regenerating it changes tier C"
+  },
+  "diagnostic_only": {
+   "method": "scratch only: partition35 fed the 02f73029 io-partition crossing rows for the connector pins; not a proposed fix",
+   "partition35_errors_left": [
+    "fitted IC count differs from regenerated netlist statistics (netlist-stats.json is written later in regen-all; a second pass was NOT RUN)",
+    "lockfile domain differs from board ownership SW201",
+    "lockfile domain differs from board ownership SW401",
+    "connector signal net coverage differs from source cut"
+   ],
+   "lock_domain": "placements.lock.json has C:O2.OCT (SW201) and C:O4.OCT (SW401) in domain O; DS-355 and lock-exceptions.json cover rotation only, so the move to P fails this check; the lock is not edited",
+   "coverage": "the check compares the retained GH packing with the new cut; DS-361 moved crossing coverage to scripts/partition/test_link_coverage.py, but partition35 still gates on it",
+   "fa8_gate": {
+    "tier_A": [
+     "assignment/components: 36 rows (34 SUB K parts, SW201, SW401)",
+     "boards/{K,P,O2,O4}/{physical,fitted}_package_count"
+    ],
+    "tier_B": [
+     "checks",
+     "counts/fitted_ICs",
+     "counts/fitted_rows",
+     "counts/physical_rows",
+     "power",
+     "status"
+    ],
+    "tier_C": "none, but only because of the overlay above"
+   }
+  },
+  "ds358_observations": {
+   "series_resistor_identity": "design/reports/io-partition.json lists the three UNRESOLVED lines (R_SAW_PULL RBn39, R_SUB_TH_HYS RBn42, R_SUB_ISO RBn43) with mpn '' and symbol 'RT0603BRD07100KL'; R_SUB_TH_TOP/BOT carry mpn RT0603BRD07100KL as spec.json says; R_SUB_A/B_SER carry RC0603FR-071KL (1 kOhm). The component inventory and the generated component pages are not touched by the port. Whether the symbol field counts as the identity DS-358 (3) excludes is for the ruling.",
+   "test_gh_stable": "its outcome changes with the crossing set (it compares candidate() and the retained file with the live io-partition crossings); see fa-test-register.json passes_by_construction"
+  },
+  "not_run": [
+   "regen-all second pass and byte-identity",
+   "FA8 diff record",
+   "DS-358 negative tests, cut-check count of 4, gate check 4 on the P-K link",
+   "+5 V budget report for O2:9/10 and O4:9/10 (rail-budget.json moved in the probe; not reported)",
+   "variant chain comparison against subv-"
+  ]
+ },
+ "step_5": {
+  "verdict": "STOP: two registered wire-harness outputs change (DS-359 step 4b item 4: registered files keep their bytes; pinned hashes not refreshed)",
+  "source_change": "records/step5-source-wip.patch: partition-input.json boards.P outline = old outline plus the five stack-candidate.json candidate.tabs (TAB-CONTROL-O2, TAB-CONTROL-O4, TAB-POWER-AGND, TAB-POWER, TAB-EL; 26 vertices); boards.EL reserves and board_bulk_reserve UNSELECTED-BULK-2/3 cut to x 214.5 (parameters.json reserve_overrides.EL, DS-31, DS-301)",
+  "regen": "scripts/partition/regen.sh exit 0",
+  "fa8_gate": {
+   "tier_A": [
+    "boards/P/outline",
+    "boards/EL/reserves",
+    "boards/EL/board_bulk_reserve"
+   ],
+   "tier_B": {
+    "power": "capacitance finite_bulk_reservations.EL rects follow boards/EL/board_bulk_reserve (tier A)"
+   },
+   "tier_C": "none"
+  },
+  "definitions": "design/boards/osc-control.json outline; design/boards/osc-stage-optical.json two keepouts",
+  "registered_outputs_changed": {
+   "design/partition/board-stack-candidate.svg": "the P polygon is redrawn with the tabs (partition35_drawing reads partition-input.json)",
+   "design/partition/loom-candidate.json": "partition_source_digest only; this row has no digest_excludes (only the packing row has, DS-361)"
+  },
+  "failing_tests": [
+   "test_status_superseded: test_registered_outputs_match_their_recorded_digests, test_a_changed_output_is_caught",
+   "test_fa8_gate: test_every_changed_path_is_listed_with_its_cause (no step record yet, expected)"
+  ],
+  "fa1_difference": "the target P (mnta-osc-control e1a075eb) also has a notch x 92.35..94, y 182.8..187.2 (panel frame) from the run282 board copy; it is not in partition-input.json and not part of step 5"
+ },
+ "step_6": {
+  "verdict": "STOP: the superseded mechanical analysis fails on a GH header that the flat-link design does not have, and partition35 gates on it",
+  "source_change": "records/step6-source-wip.patch: boards.K outline gains the DS-256 cut-out x 4..98, y 8..118.5 (8 vertices, equal to the v8-osc-core 2d6ddeaa Edge.Cuts less (100, 50)); supports_mm[0] K-SUP-1 (6.5, 10.5) -> (15.5, 121), the target's MH_K-SUP-1 at board (115.5, 171); K-SUP-2..8 equal the target",
+  "regen": "scripts/partition/regen.sh exit 1; records/step6-probe-partition-regen.txt",
+  "signature": "partition35_mechanical: FAIL, errors ['support/header K JL-K-19-K']",
+  "cause": "the re-sited K-SUP-1 collar at (15.5, 121) meets retained GH header JL-K-19-K at (23, 122); partition35 adds mechanical-candidate errors to its own, so partition.json and the definitions are not written",
+  "also": [
+   "mechanical-candidate.json, loom-candidate.json (digest) and the packing digest change; mechanical and loom are registered outputs",
+   "252 K placements of the GH-era floorplan-candidate.json have courtyards inside the cut-out (stage 1c retained placement replaces them); floorplan-candidate.json changes only usable_grid_area_after_exclusions_mm2",
+   "COLLAR-K-SUP-1 is not removed by this source change: partition35 emits a COLLAR keepout for every K-SUP hole, so it moves with K-SUP-1; the v8 target has no COLLAR keepouts"
+  ]
+ },
+ "options_for_the_ruling": [
+  "(a) under fh12_flat_link, partition35 keeps tier C sections from the retained GH records, as connector_packing35 does (an exception to 'no overlay source')",
+  "(b) the superseded analyses (loom, mechanical, drawing) run in a retained mode under fh12_flat_link and stop gating partition35, with digest_excludes for partition_source_digest",
+  "(c) the affected tier C and registered rows refresh through their generators, with old and new recorded"
+ ]
+}
