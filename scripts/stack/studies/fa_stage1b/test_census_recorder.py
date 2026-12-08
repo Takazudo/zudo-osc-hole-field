@@ -92,3 +92,21 @@ class RecorderFixture(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class BridgeClasses(unittest.TestCase):
+    def test_newly_visible_rows_are_classified(self):
+        import bridge
+        parent = {'outcome': 'fail', 'signature': 'AssertionError: x', 'from_subtests': 1}
+        sub = {'outcome': 'fail', 'signature': 'AssertionError: x', 'subtest_of': 'm.C.test_a'}
+        head = {'commit': 'h', 'results': {'current': {'d': {
+            'm.C.test_a': parent, 'm.C.test_a[i=1]': sub,
+            'm.C.test_a[i=0]': {'outcome': 'pass', 'subtest_of': 'm.C.test_a'},
+            'm.C.test_b': parent, 'm.C.test_b[i=1]': dict(sub, subtest_of='m.C.test_b'),
+            'm.C.test_c': {'outcome': 'pass'}}}}}
+        pre = {'commit': 'p', 'results': {'current': {'d': {'m.C.test_a': parent, 'm.C.test_a[i=1]': sub}}}}
+        out = bridge.bridge(head, pre, {'m.C.test_b': {'class': 'FA cause', 'cause': 'step'}})
+        self.assertEqual(out['passing_subtests_newly_listed'], 1)
+        self.assertEqual({r['test']: r['class'] for r in out['rows']},
+                         {'m.C.test_a': 'baseline at ff82869c', 'm.C.test_a[i=1]': 'baseline at ff82869c',
+                          'm.C.test_b': 'FA cause', 'm.C.test_b[i=1]': 'UNCLASSIFIED'})

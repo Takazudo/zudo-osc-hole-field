@@ -337,3 +337,20 @@ moved, and the step 6 patch is not applied.
   `stale_pending_reevaluation` until the P re-site step after stage 1c and step 5d.
 - **Census defect.** `census.Recorder` records no subtest outcome, so the census never saw the joint-design pin
   failure. This is listed for a ruling, not fixed.
+
+## DS-374: the census recorder sees subtests, and the 19f3ced9 bridge shows no STOP
+
+- **Fix (c76090f4).** `census.Recorder` now writes one `test_id[subtest]` row per subtest. A test with a failed
+  subtest counts as failed. `test_census_recorder.py` pins this on a fixture.
+- **Three further gaps, found and fixed on the fixture:**
+  - a cleanup or tearDown error after a failure replaced the failure; it is now kept under `also`;
+  - an expected failure had no signature;
+  - an import failure showed only "Failed to import test module" and not its cause.
+- **Fidelity.** `census.before_ds374` rebuilds the earlier rows. On the ff82869c run it reproduces the earlier
+  recorder's run on all 3,225 rows, apart from 4 that differ only in the scratch path.
+- **Bridge for 19f3ced9** (`records/census-bridge-19f3ced9.json`, `bridge.py`). It has 99 newly visible non-pass
+  rows and lists 1,899 passing subtests by count only.
+  - 93 rows are unchanged from ff82869c.
+  - 6 are the registered `test_power_posts` source pins: the test row and its five subtests (S-GEOM, S-P35,
+    S-PART, S-SUPPLY, S-SUPPLY-PAGE).
+  - None is unclassified, and none touches a gate.
