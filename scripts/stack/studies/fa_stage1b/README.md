@@ -267,3 +267,27 @@ The rebind waits for a ruling on the seven P-K links.
 - **Stack chain.** `threading-procedure`, `gate-a-open-items` and `relocation-plan` change, following the rebound
   links.
 - **Checks.** regen-all exits 0. The reader tests pass, apart from 4 baseline failures that also fail at HEAD.
+
+## The rebind left thermal and two reader expectations behind; fixed in a follow-up commit
+
+8caf87a0 did not refresh the thermal inputs, and two reader tests still held pre-rebind counts.
+- **Thermal.** `extract_inputs.py` and `thermal_readme.py` now run. Only `link_figures.loop_plan_area_mm2` changes
+  (5618.5474 to 5824.7974), so the cable-loop share of facing area moves from 7.1 % to 7.3 %.
+- **`test_procedure`.** The counts follow the rebound links: holding hand 11 to 12, lengthened tails 32 to 34, latch
+  NOT SHOWN 34 to 35, open 24 to 22, open after the displacement 4 to 5, JL parts with leads to cut 19 to 21,
+  lowering stages 9 to 10, smallest slack 0.6602 to 2.0602 mm.
+- **`test_gate_a_open_items`.** U1318 was displaced by JL-K-JL-L08's searched front field. Its row now lists no
+  overlap at the rebound position; part 2 stays the record.
+
+## Step 6 stops on two fixings in the K cut-out
+
+`records/step6-k-stop.json` holds the evidence. The source change is in `records/step6-k-wip.patch`, not applied.
+- **Patch contents.** The K cut-out and the moved K-SUP-1. GH-header terms are report-only (DS-363 STOP 3). The FA8
+  step 6 record registers the 252 cut-out parts. The gate searches on the K body and checks legality on the real
+  outline (DS-366).
+- **What passes on it.** The partition regen. Every gate link is byte-equal, and all 62 are legal on the real
+  outline. check.py keeps its registered 112-error baseline.
+- **STOP.** Two items sit in the cut-out:
+  - ruled sleeve SLV-U1 (DS-73, DS-76) at (74, 28): the fixings screen fails and the verdict goes to NEEDS_DESIGN;
+  - the mechanics a5 sleeve set, with JL-SUP-1 at (6.5, 22.5): the grillage raises, and the mechanics README cannot
+    regenerate.
