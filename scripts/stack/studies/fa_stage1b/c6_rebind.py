@@ -66,6 +66,12 @@ def riders(link):
             for k in ('riders_in', 'riders_out')}
 
 
+def link_digest(link):
+    """The digest of one link's share of the c6 geometry pin (the fields links_gate_c6.geometry_digest reads)."""
+    return c6.digest({k: v for k, v in link.items() if k not in
+                      ('positions', 'signals', 'grounds', 'unused', 'riders_in', 'riders_out', 'c6_circuits_needed')})
+
+
 def build():
     base = json.loads(subprocess.run(['git', '-C', str(ROOT), 'show', f'{BASE}:design/stack/geometry/links/link-gate.json'],
                                      capture_output=True, check=True, text=True).stdout)
@@ -99,18 +105,26 @@ def build():
                'gate_screen_at_new_position': b[lid]['position_rebind']['gate_screen'],
                'cable_needed_mm': [a[lid]['cable_needed_mm'], b[lid]['cable_needed_mm']],
                'displaced': {'old': a[lid]['displaced'], 'new': b[lid]['displaced']}}
+        row['link_geometry_digest'] = {'old': link_digest(a[lid]), 'new': link_digest(b[lid])}
+        if b[lid]['position_rebind'].get('open_finding'):
+            row['open_finding'] = b[lid]['position_rebind']['gate_screen']
         if lid in run2e:
             row['new_equals_run2e_hand_site'] = {k: nw[k] == run2e[lid]['geometry'][k] for k in RECTS}
         rebound[lid] = row
     others = {k: {f: {'old': a[k].get(f), 'new': b[k].get(f)} for f in sorted(set(a[k]) | set(b[k]))
                   if f not in ('riders_in', 'riders_out') and a[k].get(f) != b[k].get(f)}
               for k in sorted(a) if k not in rebinds}
-    others = {k: v for k, v in others.items() if v}
+    others = {k: {'fields': v, 'link_geometry_digest': {'old': link_digest(a[k]), 'new': link_digest(b[k])},
+                  'cause': 'latch_reach remaining follows the parts the rebound links displace (links_gate._latch reads '
+                           'every placed link); no rectangle changes'}
+              for k, v in others.items() if v}
     c6_links = {name: {'output_positions_equal_previous': a[name]['positions'] == b[name]['positions'],
                        'riders_equal_previous': riders(a[name]) == riders(b[name])}
                 for name in doc['c6']['changed_links']}
     return {
-        'record': 'FA stage 1b step 6: c6 rebind for the 13 position rebinds (DS-367, DS-368)',
+        'record': 'FA stage 1b step 6: c6 rebind for the 13 position rebinds (DS-367, DS-368, DS-369)',
+        'pin_rule': 'DS-369: the links_gate_c6.py geometry and output pins are copied from new_source_pins and '
+                    'new_output_links_sha256 of this record; test_c6_rebind.py recomputes them from link-gate.json',
         'status': 'unvalidated draft; nothing adopted; #318 HOLD',
         'base': BASE,
         'method': 'links_gate.generate() replayed with link-gate-options.json position_rebinds; the rebound links are '

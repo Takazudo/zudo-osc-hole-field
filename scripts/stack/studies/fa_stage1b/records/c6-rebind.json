@@ -1,5 +1,6 @@
 {
- "record": "FA stage 1b step 6: c6 rebind for the 13 position rebinds (DS-367, DS-368)",
+ "record": "FA stage 1b step 6: c6 rebind for the 13 position rebinds (DS-367, DS-368, DS-369)",
+ "pin_rule": "DS-369: the links_gate_c6.py geometry and output pins are copied from new_source_pins and new_output_links_sha256 of this record; test_c6_rebind.py recomputes them from link-gate.json",
  "status": "unvalidated draft; nothing adopted; #318 HOLD",
  "base": "2f9a79a9",
  "method": "links_gate.generate() replayed with link-gate-options.json position_rebinds; the rebound links are built at the ruled position after the unchanged search and are not searched; compared with the base commit gate record",
@@ -10,11 +11,11 @@
  },
  "old_output_links_sha256": "07c2932a96d94941bc9be25b9e9c26dfdc47406075eb2cc6e487fb447cdf6bd6",
  "new_source_pins": {
-  "geometry": "4b38406bc2b66b000c86e87481b51d4ca77d211a5ccb031128f2b8df0ab09d4d",
+  "geometry": "e24b9c0c6e2079a8a7f437bc6e590eabad7de4b2f8c368b50838a0e5d3ad2364",
   "signal": "70335b6d45781946dddabeb3fbdb86dcf0924c2dd79355dd4e7f08443f5c584b",
   "positions": "f1d03b6ab6aadfc2530d6e22b0596598d51a468bdcaff978152f5ec85acd94a6"
  },
- "new_output_links_sha256": "fb2d8c708846bfbf3bd5c1cff1efa490d8e6a2b0180ad6562f27878a8059236e",
+ "new_output_links_sha256": "ec20ec95f14c7ecfa30e3d691bc96341331123aa5652bbdd0ddb6a8c341e8fe9",
  "historical_source": {
   "source_sha256": "6e3141c94d8aff6d3552916fd37caf11e710607cf9add46c315107d41aa093b1",
   "source_object_sha256": "a555e65e9a61617ebe9e7c10656722ac0f25f80f7abef0a3d193bc7b7d389ef8"
@@ -199,6 +200,14 @@
      ]
     }
    },
+   "link_geometry_digest": {
+    "old": "e682ab7c7cc029ea0d605675658a6a5c52c12e11c51ddb24b0621ebbc9d8574f",
+    "new": "d2b86f86e502e0dcb178c5a9301b0ed970a2f73f8cca4c57f756fcf49997d0a6"
+   },
+   "open_finding": [
+    "first 4.0 mm of the front tail on panel hardware J607",
+    0.585
+   ],
    "new_equals_run2e_hand_site": {
     "slot": true,
     "front_connector": true,
@@ -352,6 +361,10 @@
      ]
     }
    },
+   "link_geometry_digest": {
+    "old": "0746655e7d5c7e5c0a3184af5f56567733c8e83fbd91c0515efa533e69af68ff",
+    "new": "10bd1bb29da9b154d2b34fd7f5d99ffe7a83fec742a359b8d0c43f475dc03256"
+   },
    "new_equals_run2e_hand_site": {
     "slot": true,
     "front_connector": true,
@@ -488,6 +501,10 @@
      "K B (field)": [],
      "K B (latch)": []
     }
+   },
+   "link_geometry_digest": {
+    "old": "3e24d098b7c5d109d176da67103eaf33e1fbd22771f3ae0cf90aa7d4b919d884",
+    "new": "963e9ed020a8ddede369ffb24ef7fbd0fb42bae414afcdcf6df7a684b14b5ced"
    },
    "new_equals_run2e_hand_site": {
     "slot": true,
@@ -634,6 +651,10 @@
      "K B (field)": [],
      "K B (latch)": []
     }
+   },
+   "link_geometry_digest": {
+    "old": "02a7fadd7c42e7c5e44a9645a49e85d6d9b8bfd327082ce529b242a675a642ee",
+    "new": "d57d9abf87bb20b62dbd86de87275cf5537718bd8a92732383aec813e5a5de4c"
    },
    "new_equals_run2e_hand_site": {
     "slot": true,
@@ -794,6 +815,14 @@
      "K B (latch)": []
     }
    },
+   "link_geometry_digest": {
+    "old": "89948f3b6f30711b39f0520fee7926aa5ec720073bdf174c44df83fdc5441c76",
+    "new": "dbb20ec423ea15ea3e37491e4051c59fcd722a18641765f89b0fef5b76029799"
+   },
+   "open_finding": [
+    "front field on panel hardware J407",
+    0.275
+   ],
    "new_equals_run2e_hand_site": {
     "slot": true,
     "front_connector": true,
@@ -972,6 +1001,14 @@
      ]
     }
    },
+   "link_geometry_digest": {
+    "old": "ec95af4a3f3e32244501fbb0cfb341fd96b02114465103d1db512805cbfcc4a6",
+    "new": "39994268dc51de9b73ac4a583ac2493930f52405a741ef7645f5b26d8a2d6359"
+   },
+   "open_finding": [
+    "front field on panel hardware J706",
+    0.055
+   ],
    "new_equals_run2e_hand_site": {
     "slot": true,
     "front_connector": true,
@@ -1098,6 +1135,10 @@
      "K B (field)": [],
      "K B (latch)": []
     }
+   },
+   "link_geometry_digest": {
+    "old": "a716eed6dab6cbebfbba16f1eb9b9ce9d11a6fdc87700358e6553df748fe613b",
+    "new": "15767ac8873c557687818ae8234695d350ffa541f4b971fbeb81c264b61c5fdf"
    }
   },
   "P-K-P-L04.01.01.02": {
@@ -1222,6 +1263,10 @@
      "K B (field)": [],
      "K B (latch)": []
     }
+   },
+   "link_geometry_digest": {
+    "old": "7209df4ffff99a1fb448dbba74450e4bc6a14ed8c08fec51da65624f4bb34396",
+    "new": "abd8928545ace4216c26eef627915c5e83f693dd5797b923a908798c211a5aa4"
    }
   },
   "P-K-P-L04.01.02.01": {
@@ -1342,6 +1387,10 @@
      "K B (field)": [],
      "K B (latch)": []
     }
+   },
+   "link_geometry_digest": {
+    "old": "e6f03436ec5d47f39c41acf22cd68289025ae8646b0ca369aaff20b40e43a811",
+    "new": "403cbe927bcba6b75c786e15c7cfda8104ff7a936d8022da39e7cb2c3d38b3a5"
    }
   },
   "P-K-P-L04.02.01.01": {
@@ -1480,6 +1529,10 @@
      "K B (field)": [],
      "K B (latch)": []
     }
+   },
+   "link_geometry_digest": {
+    "old": "324efb907e1ba4cf8399c2b778fb3cecc79c31c5e7edfffc8d5793c4c30cb045",
+    "new": "e5811c37b5fb1e6b9b0a5987ccd578e717f32de0519c93eaf6e79ac5c995f34f"
    }
   },
   "P-K-P-L06.01.01": {
@@ -1615,7 +1668,15 @@
      ],
      "K B (latch)": []
     }
-   }
+   },
+   "link_geometry_digest": {
+    "old": "3298bc9e751da46f833c05167e97c8d1f518453097626778af8343dd4c48d471",
+    "new": "7061d0977cd25873bed3f14fe8bd33cf199a498a02f0a4ee4078d23d6a68800b"
+   },
+   "open_finding": [
+    "first 4.0 mm of the front tail on panel hardware RV204",
+    1.15
+   ]
   },
   "P-K-P-L06.03.01": {
    "cause": "Target P J703801 differs from the gate front field by 1.4 mm in y (three-way table, 96b52611); K end J703802 and slot agree",
@@ -1731,6 +1792,10 @@
      "K B (field)": [],
      "K B (latch)": []
     }
+   },
+   "link_geometry_digest": {
+    "old": "4587d60c1e7c21292b576218a89e9d20e527a2b386c284fa0e3fca2cb7c7549c",
+    "new": "3471dbbfbebab2fbaac7ecdef65ece61afaf1eeb03860b66da53aa61148b7fae"
    }
   },
   "P-K-P-L12.01.02.02": {
@@ -1883,127 +1948,145 @@
      ],
      "K B (latch)": []
     }
+   },
+   "link_geometry_digest": {
+    "old": "8a99de69e5feb355504901f4025310ffe892ea27113e387128386a2257bca454",
+    "new": "9d92d544c4110dde8aa7f28fd7bacacc9de40a3c54b0258d03a9cab150fea7cc"
    }
   }
  },
  "other_links_changed": {
   "JL-K-JL-L02": {
-   "latch_reach": {
-    "old": {
-     "neighbours_within_margin": [
-      "C135",
-      "C142",
-      "C143",
-      "R109"
-     ],
-     "packages": {
-      "C135": "C0603",
-      "C142": "C0603",
-      "C143": "C0603",
-      "R109": "R0603"
+   "fields": {
+    "latch_reach": {
+     "old": {
+      "neighbours_within_margin": [
+       "C135",
+       "C142",
+       "C143",
+       "R109"
+      ],
+      "packages": {
+       "C135": "C0603",
+       "C142": "C0603",
+       "C143": "C0603",
+       "R109": "R0603"
+      },
+      "displaced_by_latch_rule": [],
+      "remaining": [
+       "C135",
+       "C142",
+       "C143",
+       "R109"
+      ],
+      "verdict": "NOT SHOWN (exempt packages C0603, R0603, ASSUMED lower than the 2.0 mm connector body; no height retained)"
      },
-     "displaced_by_latch_rule": [],
-     "remaining": [
-      "C135",
-      "C142",
-      "C143",
-      "R109"
-     ],
-     "verdict": "NOT SHOWN (exempt packages C0603, R0603, ASSUMED lower than the 2.0 mm connector body; no height retained)"
-    },
-    "new": {
-     "neighbours_within_margin": [
-      "C135",
-      "C142",
-      "C143",
-      "R109"
-     ],
-     "packages": {
-      "C135": "C0603",
-      "C142": "C0603",
-      "C143": "C0603",
-      "R109": "R0603"
-     },
-     "displaced_by_latch_rule": [],
-     "remaining": [
-      "C142",
-      "C143",
-      "R109"
-     ],
-     "verdict": "NOT SHOWN (exempt packages C0603, R0603, ASSUMED lower than the 2.0 mm connector body; no height retained)"
+     "new": {
+      "neighbours_within_margin": [
+       "C135",
+       "C142",
+       "C143",
+       "R109"
+      ],
+      "packages": {
+       "C135": "C0603",
+       "C142": "C0603",
+       "C143": "C0603",
+       "R109": "R0603"
+      },
+      "displaced_by_latch_rule": [],
+      "remaining": [
+       "C142",
+       "C143",
+       "R109"
+      ],
+      "verdict": "NOT SHOWN (exempt packages C0603, R0603, ASSUMED lower than the 2.0 mm connector body; no height retained)"
+     }
     }
-   }
+   },
+   "link_geometry_digest": {
+    "old": "15cbb5430be373a551f36caa0951b84a587b50d89f90c4c9d93897dd2cfb60d9",
+    "new": "d6786435ae660d4105b829101f7362e449b6edd391d628062de627b5d618cbe1"
+   },
+   "cause": "latch_reach remaining follows the parts the rebound links displace (links_gate._latch reads every placed link); no rectangle changes"
   },
   "JL-P-K-JL-L01": {
-   "latch_reach": {
-    "old": {
-     "neighbours_within_margin": [
-      "C2105",
-      "C2135",
-      "D2105",
-      "D2108",
-      "R1121",
-      "R1122",
-      "R2126",
-      "R2128"
-     ],
-     "packages": {
-      "C2105": "C0603",
-      "C2135": "C0603",
-      "D2105": "SOT-23",
-      "D2108": "SOD-123",
-      "R1121": "R0603",
-      "R1122": "R0603",
-      "R2126": "R0603",
-      "R2128": "R0603"
+   "fields": {
+    "latch_reach": {
+     "old": {
+      "neighbours_within_margin": [
+       "C2105",
+       "C2135",
+       "D2105",
+       "D2108",
+       "R1121",
+       "R1122",
+       "R2126",
+       "R2128"
+      ],
+      "packages": {
+       "C2105": "C0603",
+       "C2135": "C0603",
+       "D2105": "SOT-23",
+       "D2108": "SOD-123",
+       "R1121": "R0603",
+       "R1122": "R0603",
+       "R2126": "R0603",
+       "R2128": "R0603"
+      },
+      "displaced_by_latch_rule": [],
+      "remaining": [
+       "C2105",
+       "C2135",
+       "D2105",
+       "D2108",
+       "R1121",
+       "R1122",
+       "R2126",
+       "R2128"
+      ],
+      "verdict": "NOT SHOWN (exempt packages C0603, R0603, SOD-123, SOT-23, ASSUMED lower than the 2.0 mm connector body; no height retained)"
      },
-     "displaced_by_latch_rule": [],
-     "remaining": [
-      "C2105",
-      "C2135",
-      "D2105",
-      "D2108",
-      "R1121",
-      "R1122",
-      "R2126",
-      "R2128"
-     ],
-     "verdict": "NOT SHOWN (exempt packages C0603, R0603, SOD-123, SOT-23, ASSUMED lower than the 2.0 mm connector body; no height retained)"
-    },
-    "new": {
-     "neighbours_within_margin": [
-      "C2105",
-      "C2135",
-      "D2105",
-      "D2108",
-      "R1121",
-      "R1122",
-      "R2126",
-      "R2128"
-     ],
-     "packages": {
-      "C2105": "C0603",
-      "C2135": "C0603",
-      "D2105": "SOT-23",
-      "D2108": "SOD-123",
-      "R1121": "R0603",
-      "R1122": "R0603",
-      "R2126": "R0603",
-      "R2128": "R0603"
-     },
-     "displaced_by_latch_rule": [],
-     "remaining": [
-      "C2105",
-      "C2135",
-      "D2105",
-      "R1121",
-      "R1122",
-      "R2126",
-      "R2128"
-     ],
-     "verdict": "NOT SHOWN (exempt packages C0603, R0603, SOT-23, ASSUMED lower than the 2.0 mm connector body; no height retained)"
+     "new": {
+      "neighbours_within_margin": [
+       "C2105",
+       "C2135",
+       "D2105",
+       "D2108",
+       "R1121",
+       "R1122",
+       "R2126",
+       "R2128"
+      ],
+      "packages": {
+       "C2105": "C0603",
+       "C2135": "C0603",
+       "D2105": "SOT-23",
+       "D2108": "SOD-123",
+       "R1121": "R0603",
+       "R1122": "R0603",
+       "R2126": "R0603",
+       "R2128": "R0603"
+      },
+      "displaced_by_latch_rule": [],
+      "remaining": [
+       "C2105",
+       "C2135",
+       "D2105",
+       "R1121",
+       "R1122",
+       "R2126",
+       "R2128"
+      ],
+      "verdict": "NOT SHOWN (exempt packages C0603, R0603, SOT-23, ASSUMED lower than the 2.0 mm connector body; no height retained)"
+     }
     }
-   }
+   },
+   "link_geometry_digest": {
+    "old": "3a9ce89cdd6943c3a8303e1f15c3762b39bb304943b1d55140145bf847c4370e",
+    "new": "4bdcb6734fe0d23ff310ecef5f0b1961c44b2bc01e367cf926f56b1c4793e141"
+   },
+   "cause": "latch_reach remaining follows the parts the rebound links displace (links_gate._latch reads every placed link); no rectangle changes"
   }
  },
  "other_links_compared": 59,

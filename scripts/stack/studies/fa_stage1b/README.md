@@ -1,4 +1,4 @@
-# FA stage 1b: sources (in progress; step 5 done under DS-366; the step 6 rebind stops on 4 links)
+# FA stage 1b: sources (in progress; step 5 done under DS-366; the step 6 rebind under DS-369 stops on 2 links)
 
 This is DS-350, Addendum 7, stage 1b, with DS-353 (FA approved), DS-354 (SUB in scope, open parts stay open) and DS-355 (SW201/SW401 rotation exception).
 - Branch `local/fh12-adopt-20261207`, worktree wt-b.
@@ -223,3 +223,20 @@ The rebind waits for a ruling on the seven P-K links.
   - JL-K-JL-L08: the front field meets J706 (0.055 mm);
   - P-K-P-L06.01.01: the first 4.0 mm of the front tail meets RV204 (1.15 mm).
 - **Not run:** step 6 and DS-362 (3). Step 6 stays blocked while JL-K-JL-L03, L07 and L08 are inside the cut-out.
+
+## Under DS-369 the rebind stops again: JL-K-JL-L07 and L08 also fail the tail screen, deeper than listed
+
+`records/step6-ds369-stop.json` holds the evidence. The tree stays at the gate record.
+- **Source change, not applied.** `records/step6-rebind-ds369-wip.patch` holds:
+  - the 13 rebinds and the open-findings table;
+  - the exact-depth gate check, with every panel-hardware screen evaluated;
+  - the rebind-aware checker, with part 2 read at the searched positions;
+  - the c6 pins copied from `records/c6-rebind.json`, and the tests.
+- **What ran on it.** The replay and a second, byte-identical replay; the gate regeneration; regen-all (exit 0); the
+  stack chain; and the link-gate reader tests. Only the stop below remained.
+- **STOP.** The search reports only the first screen a link fails. With all screens evaluated, two links also put the
+  first 4.0 mm of their front tails over the same jack pads:
+  - JL-K-JL-L07: J407 at 2.475 mm, against the listed field depth of 0.275 mm;
+  - JL-K-JL-L08: J706 at 2.675 mm, against the listed 0.055 mm.
+- **Collar expectation.** `test_foil_collar_geometry` holds no COLLAR-K-SUP-1 coordinate. The collar follows the hole
+  through `partition.json` `supports`.
