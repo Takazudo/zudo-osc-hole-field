@@ -291,3 +291,17 @@ The rebind waits for a ruling on the seven P-K links.
   - ruled sleeve SLV-U1 (DS-73, DS-76) at (74, 28): the fixings screen fails and the verdict goes to NEEDS_DESIGN;
   - the mechanics a5 sleeve set, with JL-SUP-1 at (6.5, 22.5): the grillage raises, and the mechanics README cannot
     regenerate.
+
+## Under DS-372 the DS-76 comparison stops step 6 on ten displaced power posts
+
+`records/ds76-comparison.json` holds the comparison and `records/step6-ds76-stop.json` holds the stop. Nothing is
+moved, and the step 6 patch is not applied.
+- **Method.** `ds76_holes.py` reads holes and power lands from the four target boards through `scripts/kicad/run.sh`.
+  `ds76_compare.py` then matches each of the 22 fixings: a post to its numbered land, a sleeve to an MH_ hole.
+- **Result.** 8 fixings are present, 10 displaced and 4 absent.
+  - JR +5V and AGND1 to AGND3 sit 0.5 mm off on K and JR.
+  - P +12V, -12V, +5V and AGND1 sit 4.0 mm off on P.
+  - P AGND2 and AGND3 sit about 111 mm and 117 mm off.
+  - All four sleeves are absent.
+- **Cause, as read.** The fixing list takes its posts from `power-posts/joint-design.json`. That file carries
+  accepted ST-04 and TAB-POWER re-sites that no target board carries. None of the ten comes from the cut-out.
