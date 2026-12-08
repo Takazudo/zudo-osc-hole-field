@@ -1,4 +1,4 @@
-# FA stage 1b: sources (in progress; steps 2, 3, 5 and 6 stopped for a ruling)
+# FA stage 1b: sources (in progress; step 5 stopped for a ruling)
 
 This is DS-350, Addendum 7, stage 1b, with DS-353 (FA approved), DS-354 (SUB in scope, open parts stay open) and DS-355 (SW201/SW401 rotation exception).
 - Branch `local/fh12-adopt-20261207`, worktree wt-b.
@@ -138,3 +138,20 @@ Between steps, `regen-all.sh` regenerates and the variant chain trees in `.circu
 - Census repeat (`records/census-step2-3.json`): 38 changed outcomes are returned for a ruling. They are mostly
   readers of `partition.json` that pin its digest, which no census classified before step 2. Steps 5 and 6 are not
   started. What has already been read for them is in `records/step2-3-diff.json` `read_ahead_for_steps_5_and_6`.
+
+## DS-364 resolution is in (e650ae56); step 5 stops at the link gate
+
+- `records/ds364-resolution.json` records the 38 outcomes resolved by group, and `records/reader-table.json` classifies the
+  `partition.json` and floorplan readers.
+- **Step 5 STOP** (`records/step5-stop.json`). The source change is `records/step5-source-wip-b.patch` against e650ae56.
+  It adds the five tabs, the EL cut and the RV601 notch (666c755b), plus the drafted FA8 step record and the stackups pins.
+  The tree is restored to e650ae56.
+  - `partition35` regenerates with exit 0. Only tier A paths change (`boards/P/outline`, `boards/EL/reserves`,
+    `boards/EL/board_bulk_reserve`), plus `power` (EL bulk rects). Tier C stays byte-equal.
+  - **Fixed in the patch, needs review.** `generate.py` measured the tab edge on the P outline, so the adopted tabs
+    collapsed to zero height. The patch measures the edge on `parameters.json` `p_body_outline` instead, and the tabs stay
+    byte-equal.
+  - **Stop.** `links_gate.py` refuses the c6 pass. With the adopted P outline, P-K-P-L03.02.02.01 moves 0.5 mm in -y
+    (slot centre [184.5, 201.0] to [184.5, 200.5]), because its front field may now use TAB-POWER. With the body outline,
+    the gate equals its c6 source (`records/step5-gate-probe.py`). The record lists three options for the ruling.
+  - Not run: regen-all on the step 5 tree, the census repeat, step 6 and DS-362 (3).

@@ -1,0 +1,297 @@
+diff --git a/design/partition/fa8-gate.json b/design/partition/fa8-gate.json
+index 1893fe34..967b9285 100644
+--- a/design/partition/fa8-gate.json
++++ b/design/partition/fa8-gate.json
+@@ -6563,6 +6563,19 @@
+     "checks": "follows the tier A change of steps 2 and 3 under flat-link: checks.native_footprint_transform_oracle names design/partition/orientation-oracle-flat-link.json, the oracle partition35_orientation writes under flat-link (DS-363, DS-364); no other checks field changes"
+    },
+    "diff_record": "scripts/stack/studies/fa_stage1b/records/ds364-resolution.json"
++  },
++  {
++   "step": "5",
++   "decision": "DS-361, DS-363, DS-364",
++   "commit": "this commit",
++   "tier_C": "byte-equal to pre_fa.path_digests; no tier C path changed in this step",
++   "changed_paths": {
++    "boards/P/outline": "tier A: partition-input.json boards.P gains the five stack-candidate.json candidate.tabs (TAB-CONTROL-O2, TAB-CONTROL-O4, TAB-POWER-AGND, TAB-POWER, TAB-EL) and the RV601 notch x 92.35..94, y 182.8..187.2 (RV601 pad 4 copper, 0.65 mm to the edge, 666c755b); 6 -> 30 vertices (DS-363)",
++    "boards/EL/reserves": "tier A: partition-input.json boards.EL reserves UNSELECTED-BULK-2 and -3 cut from x 215.5 to x 214.5 (stack parameters reserve_overrides.EL, DS-31, DS-301; DS-363 step 5)",
++    "boards/EL/board_bulk_reserve": "tier A: the same EL cut in board_bulk_reserve UNSELECTED-BULK-2 and -3, x 215.5 -> 214.5 (DS-363 step 5)",
++    "power": "follows the tier A boards/EL/board_bulk_reserve change: capacitance finite_bulk_reservations EL rects of UNSELECTED-BULK-2 and -3 end at x 214.5 instead of 215.5; no figure changes"
++   },
++   "diff_record": "scripts/stack/studies/fa_stage1b/records/step5-diff.json"
+   }
+  ]
+ }
+diff --git a/design/partition/partition-input.json b/design/partition/partition-input.json
+index a01f4bd8..84782fbf 100644
+--- a/design/partition/partition-input.json
++++ b/design/partition/partition-input.json
+@@ -514,12 +514,108 @@
+           1,
+           194
+         ],
++        [
++          24.55,
++          194
++        ],
++        [
++          24.55,
++          176.98
++        ],
++        [
++          38.45,
++          176.98
++        ],
++        [
++          38.45,
++          194
++        ],
++        [
++          58.55,
++          194
++        ],
++        [
++          58.55,
++          176.43
++        ],
++        [
++          72.45,
++          176.43
++        ],
++        [
++          72.45,
++          194
++        ],
+         [
+           94,
+           194
+         ],
+         [
+           94,
++          187.2
++        ],
++        [
++          92.35,
++          187.2
++        ],
++        [
++          92.35,
++          182.8
++        ],
++        [
++          94,
++          182.8
++        ],
++        [
++          94,
++          176
++        ],
++        [
++          94.5,
++          176
++        ],
++        [
++          94.5,
++          171
++        ],
++        [
++          114,
++          171
++        ],
++        [
++          114,
++          176
++        ],
++        [
++          138,
++          176
++        ],
++        [
++          138,
++          171
++        ],
++        [
++          197,
++          171
++        ],
++        [
++          197,
++          176
++        ],
++        [
++          211.405,
++          176
++        ],
++        [
++          211.405,
++          167.465
++        ],
++        [
++          310.595,
++          167.465
++        ],
++        [
++          310.595,
+           176
+         ],
+         [
+@@ -1146,7 +1242,7 @@
+           "rect": [
+             210.5,
+             169,
+-            215.5,
++            214.5,
+             172
+           ],
+           "sides": [
+@@ -1159,7 +1255,7 @@
+           "rect": [
+             210.5,
+             173,
+-            215.5,
++            214.5,
+             176
+           ],
+           "sides": [
+@@ -1187,7 +1283,7 @@
+           "rect": [
+             210.5,
+             169,
+-            215.5,
++            214.5,
+             172
+           ],
+           "nominal_uF": 4.7,
+@@ -1200,7 +1296,7 @@
+           "rect": [
+             210.5,
+             173,
+-            215.5,
++            214.5,
+             176
+           ],
+           "nominal_uF": 4.7,
+diff --git a/design/stack/geometry/parameters.json b/design/stack/geometry/parameters.json
+index 51bc8024..003a4d07 100644
+--- a/design/stack/geometry/parameters.json
++++ b/design/stack/geometry/parameters.json
+@@ -13,6 +13,10 @@
+     "basis": "scripts/partition/README.md: 0.35 mm drawn-courtyard free-placement separation and 0.30 mm edge allocation; the same 0.30 mm is applied to through-hole pads on the opposite face and to holes. Tracks, zones and copper are not modelled"
+   },
+   "tab_edge_margin_mm": 0.5,
++  "p_body_outline": {
++    "outline": [[1, 194], [94, 194], [94, 176], [317, 176], [317, 292], [1, 292]],
++    "basis": "boards.P outline of partition-input.json before FA step 5 (e650ae56). The tabs and the RV601 notch (666c755b) are adopted into boards.P in step 5 (DS-363); each tab rect still reaches this body edge, and check.py requires every tab to lie inside the adopted outline and outside this body"
++  },
+   "board_edge_margin_mm": 0.3,
+   "board_edge_margin_basis": "scripts/partition/README.md 0.30 mm board-edge allocation; applied to every K-outline containment test of the measurements",
+   "K_probe_regions_mm": {
+diff --git a/scripts/stack/geometry/check.py b/scripts/stack/geometry/check.py
+index 52ff0f1e..fdf17a0e 100644
+--- a/scripts/stack/geometry/check.py
++++ b/scripts/stack/geometry/check.py
+@@ -443,8 +443,10 @@ def check_tabs(cand, ctx, res):
+     for t in cand['tabs']:
+         r = t['rect']
+         d = {'rect': r, 'min_distance_mm': {}}
+-        if sg.rect_poly_overlap([r[0], r[1], r[2], r[3] - 0.01], p_board['outline']):
+-            errs.append('tab %s %s overlaps P itself; a tab must add outline' % (t['id'], r))
++        if sg.rect_poly_overlap([r[0], r[1], r[2], r[3] - 0.01], ctx.params['p_body_outline']['outline']):
++            errs.append('tab %s %s overlaps the P body; a tab must add outline' % (t['id'], r))
++        if not sg.rect_inside_poly(r, p_board['outline']):
++            errs.append('tab %s %s is not adopted into the partition P outline (DS-363 step 5)' % (t['id'], r))
+         if not sg.point_in_poly((r[0] + r[2]) / 2, r[3] + 0.05, p_board['outline']):
+             errs.append('tab %s %s is not attached to the P edge' % (t['id'], r))
+         for key in FRONT_LAYER:
+diff --git a/scripts/stack/geometry/generate.py b/scripts/stack/geometry/generate.py
+index aca59255..9419cba4 100644
+--- a/scripts/stack/geometry/generate.py
++++ b/scripts/stack/geometry/generate.py
+@@ -65,6 +65,8 @@ def build(ci, obstacles=None):
+     land = ci['land_pattern']
+     part = ci['partition']
+     bidx = board_index(ci)
++    # tabs reach the P body edge, not the adopted outline that already carries them (DS-363 step 5)
++    p_body = params['p_body_outline']['outline']
+     retired = set(params['retired_boards'])
+     con = {c['id']: c for c in part['connectors']}
+     fps = {k: fp_by_ref(ci, k) for k in ci['boards']}
+@@ -222,7 +224,7 @@ def build(ci, obstacles=None):
+         t_pads_g = [sg.grow(p, pad_g) for p in t_pads]
+         left = max(s['courtyard'][2] for s in selectors if s['courtyard'][2] <= cx)
+         right = min(s['courtyard'][0] for s in selectors if s['courtyard'][0] >= cx)
+-        p_edge = p_edge_y(bidx['P']['outline'], cx)
++        p_edge = p_edge_y(p_body, cx)
+         tab_x = [round(left + m, 4), round(right - m, 4)]
+         ys = sg.frange(cy - 15, cy + 15, step)
+         both, p_only, k_only = [], [], []
+@@ -319,7 +321,7 @@ def build(ci, obstacles=None):
+         x0 = round(min(xs) - land_d / 2 - m, 4)
+         x1 = round(max(xs) + land_d / 2 + m, 4)
+         top = round(min(ys) - land_d / 2 - m, 4)
+-        tabs.append({'id': tid, 'rect': [x0, top, x1, p_edge_y(bidx['P']['outline'], (x0 + x1) / 2)], 'board': 'P',
++        tabs.append({'id': tid, 'rect': [x0, top, x1, p_edge_y(p_body, (x0 + x1) / 2)], 'board': 'P',
+                      'basis': 'Ø%s mm P lands of %s plus the edge margin, to the P edge (ST-04 items 3 and 6)'
+                               % (land_d, ', '.join(p['id'] for p in group))})
+ 
+@@ -335,7 +337,7 @@ def build(ci, obstacles=None):
+     x0 = round(min(r[0] for r in rects) - m, 4)
+     x1 = round(max(r[2] for r in rects) + m, 4)
+     top = round(min(r[1] for r in rects) - m, 4)
+-    el_tab = {'id': 'TAB-EL', 'rect': [x0, top, x1, p_edge_y(bidx['P']['outline'], (x0 + x1) / 2)], 'board': 'P',
++    el_tab = {'id': 'TAB-EL', 'rect': [x0, top, x1, p_edge_y(p_body, (x0 + x1) / 2)], 'board': 'P',
+               'basis': 'the P halves of the six EL sites (2x4 stacker on F.Cu, 1x6 pass-through socket on B.Cu) plus the edge margin, to the P edge'}
+     tabs.insert(0, el_tab)
+     pass_holes = []
+diff --git a/scripts/stack/studies/fa_stage1b/pins.json b/scripts/stack/studies/fa_stage1b/pins.json
+index 3a3d2656..e778350e 100644
+--- a/scripts/stack/studies/fa_stage1b/pins.json
++++ b/scripts/stack/studies/fa_stage1b/pins.json
+@@ -1,13 +1,32 @@
+ {
+  "purpose": "explicit pin list for scripts/stack/studies/eight_layer_definitions/refresh_pins.py (FA stage 1b); no other pin is refreshed",
+  "pins": [
++  {
++   "record": "design/stack/mechanics/stackups.json",
++   "pin": "sources.S-PART",
++   "source": "design/partition/partition.json",
++   "old_sha256": "df98f98f13cd6f4853e23d369c6245303d098d04b860f408dff741d37f96c92a",
++   "change": "FA stage 1b step 5 (DS-363, DS-364): P tabs and notch, EL reserve cut",
++   "reason": "step 5 changes partition.json only in boards/P/outline, boards/EL/reserves, boards/EL/board_bulk_reserve and power (records/step5-diff.json, fa8-gate.json steps[5]); the hand-cited S-PART terms of stackups (panel.thickness_mm, boards[].thickness_mm, the osc-control face_z_mm, mechanical_datum_table) are byte-equal; the geometry block, which reads the K outline and supports from partition.json, is re-derived by stack_mechanics.py --refresh-geometry, not cited"
++  },
++  {
++   "record": "design/stack/mechanics/stackups.json",
++   "pin": "sources.S-GEOM",
++   "source": "design/stack/geometry/stack-candidate.json",
++   "old_sha256": "1165124c5c69a2ec5beb9e56cff9cabc8840ac563b82f5d28984022203a9c1de",
++   "change": "FA stage 1b step 5: stack-candidate.json regenerated through scripts/stack/geometry/generate.py",
++   "reason": "stack-candidate.json changes in candidate.planes.P.outline (follows partition.json boards/P/outline), the P interior candidate sites (26 -> 28, follow the same outline) and digests; tabs, pairs, posts, link and slot terms and stack heights are byte-equal (records/step5-diff.json); stackups reads planes, posts and tabs only through the geometry block re-derived by --refresh-geometry"
++  }
++ ],
++ "applied_earlier": [
+   {
+    "record": "design/stack/mechanics/stackups.json",
+    "pin": "sources.S-PART",
+    "source": "design/partition/partition.json",
+    "old_sha256": "b88c61417b4327d3d3f33dcb2959be2a2d76684b8bf72779576045ccbd97723d",
+    "change": "FA stage 1b steps 2 and 3 (DS-358, DS-363), commit 628ca9e8; DS-362 (3), DS-364",
+-   "reason": "628ca9e8 changed partition.json only in tier A/B paths (assignment of the 34 SUB K parts and SW201/SW401, package counts, count rows, +5V power terms; records/step2-3-diff.json); the fields stackups cites from S-PART (panel.thickness_mm, boards[].thickness_mm, boards osc-control face_z_mm, mechanical_datum_table) are equal to ff82869c; the DS-364 resolution commit then changes only checks.native_footprint_transform_oracle (names orientation-oracle-flat-link.json), which stackups does not cite"
++   "reason": "628ca9e8 changed partition.json only in tier A/B paths (assignment of the 34 SUB K parts and SW201/SW401, package counts, count rows, +5V power terms; records/step2-3-diff.json); the fields stackups cites from S-PART (panel.thickness_mm, boards[].thickness_mm, boards osc-control face_z_mm, mechanical_datum_table) are equal to ff82869c; the DS-364 resolution commit then changes only checks.native_footprint_transform_oracle (names orientation-oracle-flat-link.json), which stackups does not cite",
++   "note": "applied at FA steps 2 and 3 resolution (e650ae56); superseded by the step 5 entries"
+   },
+   {
+    "record": "design/stack/mechanics/stackups.json",
+@@ -15,10 +34,9 @@
+    "source": "design/stack/geometry/stack-candidate.json",
+    "old_sha256": "1fa050edab11d481256be3aa6d4298ecac68910466a14edaa697bf3d7c8b977e",
+    "change": "FA stage 1b, DS-364 (a): stack-candidate.json regenerated through scripts/stack/geometry/generate.py",
+-   "reason": "stack-candidate.json changes only in canonical_input_digest and provenance.input_sha256 of partition.json (628ca9e8); its candidate block, link rectangles, slots, tabs and heights are byte-equal, so every value stackups cites from S-GEOM is unchanged"
+-  }
+- ],
+- "applied_earlier": [
++   "reason": "stack-candidate.json changes only in canonical_input_digest and provenance.input_sha256 of partition.json (628ca9e8); its candidate block, link rectangles, slots, tabs and heights are byte-equal, so every value stackups cites from S-GEOM is unchanged",
++   "note": "applied at FA steps 2 and 3 resolution (e650ae56); superseded by the step 5 entries"
++  },
+   {
+    "record": "design/stack/power-posts/joint-design.json",
+    "pin": "sources.S-P35",
