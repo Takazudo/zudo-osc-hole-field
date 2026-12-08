@@ -22,9 +22,13 @@ def rules_file(tmp, assignments, sets=SETS):
 
 
 class TrackedList(unittest.TestCase):
-    def test_tracked_list_assigns_nothing_and_every_rule_file_is_unchanged(self):
+    def test_tracked_list_matches_every_rule_file(self):
+        # FA stage 1c (DS-374). Old: no assignment, every rule file unchanged. New: fh12-lands on K, JL, JR, the P
+        # layout board and O1, O3, O5; clt-socket-npth on EL. Reason: stage 1c applies the stage 1a rule list.
         sets, assignments = br.load_rules(br.RULES)
-        self.assertEqual(assignments, {})
+        self.assertEqual(assignments, {**{b: ['fh12-lands'] for b in (
+            'osc-core', 'osc-jack-left', 'osc-jack-right', 'osc-control/osc-control-layout',
+            'osc-octave-1', 'osc-octave-3', 'osc-octave-5')}, 'osc-stage-optical': ['clt-socket-npth']})
         self.assertEqual(sorted(sets), ['clt-socket-npth', 'fh12-lands'])
         plan = br.plan(ROOT / 'boards', sets, assignments)
         self.assertTrue(plan)
@@ -90,6 +94,15 @@ class Generator(unittest.TestCase):
     def test_a_board_without_a_rule_file_gets_one(self):
         self.run_rules({'osc-y': ['a']})
         self.assertEqual(self.dru('osc-y'), '(version 1)\n' + '\n'.join([br.BEGIN, '# rule set a', SETS['a']['rules'][0], br.END]) + '\n')
+
+    def test_a_file_stem_key_writes_that_board_file(self):
+        (self.boards / 'osc-x' / 'osc-x-layout.kicad_dru').write_text(self.head)
+        self.run_rules({'osc-x/osc-x-layout': ['a']})
+        self.assertEqual(self.dru('osc-x'), self.head)
+        self.assertEqual((self.boards / 'osc-x' / 'osc-x-layout.kicad_dru').read_text(),
+                         self.head + '\n'.join([br.BEGIN, '# rule set a', SETS['a']['rules'][0], br.END]) + '\n')
+        with self.assertRaises(ValueError):
+            self.run_rules({'osc-x/a/b': ['a']})
 
     def test_check_reports_drift_without_writing(self):
         self.assertEqual(self.run_rules({'osc-x': ['a']}, '--check'), 1)

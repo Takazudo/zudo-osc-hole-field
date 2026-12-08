@@ -76,7 +76,11 @@ def plan(boards_dir: Path, sets: dict, assignments: dict) -> dict:
     ids = set(assignments) | {p.parent.name for p in boards_dir.glob('*/*.kicad_dru') if p.stem == p.parent.name}
     out = {}
     for board in sorted(ids):
-        path = boards_dir / board / f'{board}.kicad_dru'
+        # `<folder>/<stem>` names a board file other than `<folder>/<folder>` (DS-350 (3): the P layout board).
+        folder, stem = board.split('/', 1) if '/' in board else (board, board)
+        if '/' in stem or not folder or not stem:
+            raise ValueError(f'{board}: an assignment key is <board-id> or <board-id>/<file stem>')
+        path = boards_dir / folder / f'{stem}.kicad_dru'
         if board in assignments and not path.parent.is_dir():
             raise FileNotFoundError(f'{board}: no board folder {path.parent}')
         current = path.read_text() if path.exists() else None

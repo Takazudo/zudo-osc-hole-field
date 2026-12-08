@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "status": "FA stage 1a (DS-350): tracked rule list read by scripts/pcbgen/board_rules.py. No board is assigned yet, so every rule file is unchanged. Unvalidated drafts.",
+ "status": "FA stage 1c (DS-350, DS-374): tracked rule list read by scripts/pcbgen/board_rules.py; fh12-lands on the seven FA boards with FH12 parts, clt-socket-npth on EL; the P key names the layout board (DS-350 (3)). Unvalidated drafts.",
  "rule_sets": {
   "fh12-lands": {
    "decision": "DS-290, DS-291",
@@ -20,5 +20,30 @@
    ]
   }
  },
- "assignments": {}
+ "assignments": {
+  "osc-core": [
+   "fh12-lands"
+  ],
+  "osc-jack-left": [
+   "fh12-lands"
+  ],
+  "osc-jack-right": [
+   "fh12-lands"
+  ],
+  "osc-control/osc-control-layout": [
+   "fh12-lands"
+  ],
+  "osc-octave-1": [
+   "fh12-lands"
+  ],
+  "osc-octave-3": [
+   "fh12-lands"
+  ],
+  "osc-octave-5": [
+   "fh12-lands"
+  ],
+  "osc-stage-optical": [
+   "clt-socket-npth"
+  ]
+ }
 }

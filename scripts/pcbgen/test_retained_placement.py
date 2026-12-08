@@ -68,8 +68,20 @@ class Loader(unittest.TestCase):
     def test_no_file_means_no_poses(self):
         self.assertEqual(rp.load('osc-test', root=self.root), {})
 
-    def test_tracked_tree_has_no_pose_file_yet(self):
-        self.assertFalse((ROOT / 'design/partition/retained-placement').exists())
+    def test_tracked_pose_files_are_the_extractor_output(self):
+        # FA stage 1c (DS-374). Old: no pose file tracked. New: K, JL, JR and P, each equal to a fresh extraction from
+        # its durable target. Reason: stage 1c applies route 2 to those four boards (DS-350).
+        folder = ROOT / 'design/partition/retained-placement'
+        self.assertEqual(sorted(p.name for p in folder.iterdir()),
+                         ['osc-control.json', 'osc-core.json', 'osc-jack-left.json', 'osc-jack-right.json'])
+        from scripts.pcbgen import extract_retained_placement as ex
+        sources = json.loads(ex.SOURCES.read_text())
+        root = Path(sources['durable_root'])
+        if not root.exists():
+            self.skipTest('durable targets not mounted')
+        for board_id, entry in sources['boards'].items():
+            doc, _ = ex.extract(board_id, entry, root)
+            self.assertEqual(doc, json.loads((folder / f'{board_id}.json').read_text()), board_id)
 
     def test_reads_a_valid_file(self):
         self.write(pose_doc())
