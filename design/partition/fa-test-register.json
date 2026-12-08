@@ -1,0 +1,305 @@
+{
+ "decision": "DS-362 (1)",
+ "status": "unvalidated draft; nothing adopted, validated or released; #318 HOLD",
+ "purpose": "tests that fail on the projected flat-link netlists after FA step 4b.2 (396998c3, DS-359), registered as superseded until stage 1c with pinned failure signatures; no expectation is changed. Each row closes at stage 1c by a rebind to FH12 values (old, new, reason) or by a retirement ruling; none stays open past FA10.",
+ "signature_form": "exception type and the first line of its message (scripts/stack/studies/fa_stage1b/census.py signature())",
+ "pre_fa_commit": "ff82869c",
+ "test": "scripts/partition/test_fa_test_register.py",
+ "modules": [
+  {
+   "module": "scripts.pcbgen.test_core_package_fields",
+   "discovery": "current (scripts/pcbgen)",
+   "expected": {
+    "scripts.pcbgen.test_core_package_fields.CorePackageFieldsTests.test_source_rotations_distinguish_master_header_and_library_terminal": {
+     "row": "superseded",
+     "outcome": "error",
+     "signature": "KeyError: 'J900002'",
+     "pre_fa": {
+      "outcome": "pass"
+     },
+     "cause": "J900002 is the K master header BM08B-GHS-TBT(LF)(SN) (JST_GH8_BM_TopEntry) in schematic/boards/osc-core.net at ff82869c; the flat-link projection (396998c3, DS-359) emits FH12 links and no GH header, so the reference no longer exists",
+     "closes": "stage 1c: rebind to the FH12 master link part (old, new, reason) or retirement ruling"
+    }
+   }
+  },
+  {
+   "module": "scripts.pcbgen.test_prerequisite_package_fields",
+   "discovery": "current (scripts/pcbgen)",
+   "expected": {
+    "scripts.pcbgen.test_prerequisite_package_fields.PrerequisitePackageFieldsTests.test_control_all_packages_units_and_fixed_panel_hardware": {
+     "row": "superseded",
+     "outcome": "fail",
+     "signature": "AssertionError: 339 != 418",
+     "pre_fa": {
+      "outcome": "pass"
+     },
+     "cause": "control (P) packages fall from 418 to 339, a net change of 79: 127 GH headers BM03B-GHS-TBT(LF)(SN) leave and 48 flat-link parts enter (42 FH12, 6 TW-04-02-L-D-170-SM-P-TR joint stackers, DS-359). No non-GH reference is missing. The ruling's wording '79 missing references' is the net figure; the reference lists below are the evidence.",
+     "control_packages": {
+      "pre_fa": 418,
+      "now": 339,
+      "removed_gh_headers": [
+       "J900052",
+       "J900054",
+       "J900056",
+       "J900058",
+       "J900134",
+       "J900136",
+       "J900138",
+       "J900140",
+       "J900142",
+       "J900144",
+       "J900146",
+       "J900148",
+       "J900150",
+       "J900152",
+       "J900154",
+       "J900156",
+       "J900158",
+       "J900160",
+       "J900162",
+       "J900164",
+       "J900166",
+       "J900168",
+       "J900170",
+       "J900172",
+       "J900174",
+       "J900176",
+       "J900178",
+       "J900180",
+       "J900182",
+       "J900184",
+       "J900186",
+       "J900188",
+       "J900190",
+       "J900192",
+       "J900194",
+       "J900196",
+       "J900198",
+       "J900200",
+       "J900202",
+       "J900204",
+       "J900206",
+       "J900208",
+       "J900210",
+       "J900212",
+       "J900214",
+       "J900216",
+       "J900218",
+       "J900220",
+       "J900222",
+       "J900224",
+       "J900226",
+       "J900228",
+       "J900230",
+       "J900232",
+       "J900234",
+       "J900236",
+       "J900238",
+       "J900240",
+       "J900242",
+       "J900244",
+       "J900246",
+       "J900248",
+       "J900250",
+       "J900252",
+       "J900254",
+       "J900256",
+       "J900258",
+       "J900260",
+       "J900262",
+       "J900264",
+       "J900266",
+       "J900268",
+       "J900270",
+       "J900272",
+       "J900274",
+       "J900276",
+       "J900278",
+       "J900280",
+       "J900282",
+       "J900284",
+       "J900286",
+       "J900288",
+       "J900290",
+       "J900292",
+       "J900294",
+       "J900296",
+       "J900298",
+       "J900300",
+       "J900302",
+       "J900304",
+       "J900306",
+       "J900308",
+       "J900310",
+       "J900312",
+       "J900314",
+       "J900316",
+       "J900318",
+       "J900320",
+       "J900322",
+       "J900324",
+       "J900326",
+       "J900328",
+       "J900330",
+       "J900332",
+       "J900334",
+       "J900336",
+       "J900338",
+       "J900340",
+       "J900342",
+       "J900344",
+       "J900346",
+       "J900348",
+       "J900350",
+       "J900352",
+       "J900354",
+       "J900356",
+       "J900358",
+       "J900360",
+       "J900362",
+       "J900364",
+       "J900366",
+       "J900368",
+       "J900370",
+       "J900372",
+       "J900374",
+       "J900376",
+       "J900378"
+      ],
+      "removed_mpn": "BM03B-GHS-TBT(LF)(SN)",
+      "added_flat_link_parts": {
+       "J60102": "TW-04-02-L-D-170-SM-P-TR",
+       "J60202": "TW-04-02-L-D-170-SM-P-TR",
+       "J60302": "TW-04-02-L-D-170-SM-P-TR",
+       "J60402": "TW-04-02-L-D-170-SM-P-TR",
+       "J60502": "TW-04-02-L-D-170-SM-P-TR",
+       "J60602": "TW-04-02-L-D-170-SM-P-TR",
+       "J701101": "FH12-8S-0.5SH(55)",
+       "J701201": "FH12-8S-0.5SH(55)",
+       "J702301": "FH12-14S-0.5SH(55)",
+       "J702401": "FH12-14S-0.5SH(55)",
+       "J702501": "FH12-14S-0.5SH(55)",
+       "J702601": "FH12-14S-0.5SH(55)",
+       "J702701": "FH12-26S-0.5SH(55)",
+       "J702801": "FH12-14S-0.5SH(55)",
+       "J702901": "FH12-8S-0.5SH(55)",
+       "J703001": "FH12-8S-0.5SH(55)",
+       "J703101": "FH12-8S-0.5SH(55)",
+       "J703201": "FH12-8S-0.5SH(55)",
+       "J703301": "FH12-8S-0.5SH(55)",
+       "J703401": "FH12-14S-0.5SH(55)",
+       "J703501": "FH12-14S-0.5SH(55)",
+       "J703601": "FH12-8S-0.5SH(55)",
+       "J703701": "FH12-26S-0.5SH(55)",
+       "J703801": "FH12-14S-0.5SH(55)",
+       "J703901": "FH12-40S-0.5SH(55)",
+       "J704001": "FH12-40S-0.5SH(55)",
+       "J704101": "FH12-8S-0.5SH(55)",
+       "J704201": "FH12-14S-0.5SH(55)",
+       "J704301": "FH12-26S-0.5SH(55)",
+       "J704401": "FH12-8S-0.5SH(55)",
+       "J704501": "FH12-8S-0.5SH(55)",
+       "J704601": "FH12-8S-0.5SH(55)",
+       "J704701": "FH12-8S-0.5SH(55)",
+       "J704801": "FH12-8S-0.5SH(55)",
+       "J704901": "FH12-8S-0.5SH(55)",
+       "J705001": "FH12-8S-0.5SH(55)",
+       "J705101": "FH12-8S-0.5SH(55)",
+       "J705201": "FH12-8S-0.5SH(55)",
+       "J705301": "FH12-8S-0.5SH(55)",
+       "J705401": "FH12-8S-0.5SH(55)",
+       "J705501": "FH12-8S-0.5SH(55)",
+       "J705601": "FH12-8S-0.5SH(55)",
+       "J705701": "FH12-8S-0.5SH(55)",
+       "J705801": "FH12-8S-0.5SH(55)",
+       "J705901": "FH12-8S-0.5SH(55)",
+       "J706001": "FH12-8S-0.5SH(55)",
+       "J706101": "FH12-8S-0.5SH(55)",
+       "J706201": "FH12-8S-0.5SH(55)"
+      }
+     },
+     "closes": "stage 1c: rebind to the flat-link package count (old, new, reason) or retirement ruling"
+    }
+   }
+  },
+  {
+   "module": "scripts.pcbgen.test_peripheral_ground_source",
+   "discovery": "pinned frozen study: scripts/checks/frozen-studies.json replays it at 539ff382; current-tree discovery leaves it out, so these outcomes are the current-tree run of the module",
+   "expected": {
+    "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_netclass_transition_rejects_any_other_netlist_change": {
+     "row": "superseded",
+     "outcome": "error",
+     "signature": "ValueError: octave netlist changed beyond the AGND class declaration",
+     "pre_fa": {
+      "outcome": "pass"
+     },
+     "cause": "schematic/boards/osc-octave-1.net: two BM07B-GHS-TBT(LF)(SN) headers are replaced by one FH12-8S-0.5SH(55) link (DS-359); no other component or value changes",
+     "closes": "stage 1c: rebind or retirement ruling"
+    },
+    "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_source_bridge_accounting_and_invalid_declaration": {
+     "row": "superseded",
+     "outcome": "error",
+     "signature": "ValueError: netlist ground contacts differ from independent partition/io source",
+     "pre_fa": {
+      "outcome": "pass"
+     },
+     "cause": "the netlist ground contacts now come from FH12 links and CLT/TW joint parts, while partition.json connectors (tier C, DS-361) keeps the GH contacts; the independent source and the projected netlist therefore differ by design",
+     "decisions": [
+      "DS-362",
+      "DS-361"
+     ],
+     "closes": "stage 1c: rebind or retirement ruling"
+    },
+    "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_all_fixed_sources_and_independent_contacts": {
+     "row": "baseline",
+     "outcome": "error",
+     "signature": "ValueError: complete peripheral source inventory count changed",
+     "pre_fa": {
+      "outcome": "fail",
+      "signature": "AssertionError: '6ceef0de4aab4f1e7f52f1d1aba34efd22833638881a9b9c92a1a84950fa9d54' != '42b3f6391fba779b6c4473a1e9c5e0e332970f774ed969b513199866f0f7beec'"
+     },
+     "cause": "baseline failure before FA (hash mismatch); after the projection the inventory count check fires first, because the peripheral component sets changed by the GH to FH12 swap. Stays outside FA10."
+    },
+    "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_stage_optical_layout_transition_rejects_other_changes": {
+     "row": "baseline",
+     "outcome": "error",
+     "signature": "ValueError: stage-optical netlist connectivity changed",
+     "pre_fa": {
+      "outcome": "error",
+      "signature": "ValueError: stage-optical netlist changed beyond free-part layout fields: RB4116"
+     },
+     "cause": "found by the DS-362 (2) census, not named in the ruling: baseline failure before FA; schematic/boards/osc-stage-optical.net now carries six CLT-104-02-L-D-BE-K-TR joint sockets in place of six BM08B-GHS-TBT(LF)(SN) headers (DS-359), so the connectivity check fires before the layout-field check. Stays outside FA10."
+    },
+    "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_epoch_chain_is_reproducible_and_display_proof_rejects_geometry_changes": {
+     "row": "baseline_unchanged",
+     "outcome": "error",
+     "signature": "KeyError: 'RB1122'",
+     "pre_fa": {
+      "outcome": "error",
+      "signature": "KeyError: 'RB1122'"
+     }
+    },
+    "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_metadata_epoch_requires_unchanged_supply_source": {
+     "row": "baseline_unchanged",
+     "outcome": "error",
+     "signature": "KeyError: 'RB1122'",
+     "pre_fa": {
+      "outcome": "error",
+      "signature": "KeyError: 'RB1122'"
+     }
+    },
+    "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_feedback_epoch_rejects_changes_beyond_named_identities": {
+     "row": "baseline_unchanged",
+     "outcome": "error",
+     "signature": "ValueError: IO report changed beyond the exact feedback identities/netlist hash",
+     "pre_fa": {
+      "outcome": "error",
+      "signature": "ValueError: IO report changed beyond the exact feedback identities/netlist hash"
+     }
+    }
+   },
+   "other_tests": "pass"
+  }
+ ],
+ "history": []
+}

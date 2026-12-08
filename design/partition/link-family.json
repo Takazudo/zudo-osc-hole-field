@@ -107,6 +107,10 @@
    {
     "path": "design/architecture-278/implementation/stage45/connectivity-inventory/generate.py",
     "role": "frozen record (not refreshed; FA7)"
+   },
+   {
+    "path": "scripts/partition/test_fa8_gate.py",
+    "role": "FA8 gate test (DS-361): alters harnesses in memory to prove a tier C change is caught; reads no harness content"
    }
   ]
  },
@@ -196,6 +200,14 @@
     {
      "path": "circuit/routing/issue189/jr134-paired-movement/route_screen.py",
      "role": "frozen record (not refreshed; FA7)"
+    },
+    {
+     "path": "scripts/partition/link_family_digests.py",
+     "role": "register tooling: records the sha256 of this output in this register; reads no packing content"
+    },
+    {
+     "path": "design/partition/fa-test-register.json",
+     "role": "DS-362 test register: cites this file and its pre-FA sha256 for the freeze test; reads no packing content"
     }
    ],
    "digest_excludes": [
