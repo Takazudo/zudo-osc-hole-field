@@ -141,7 +141,8 @@ def _pack(link, sequence, original=None):
     link['grounds'] = sum(p['kind'] == 'ground' for p in pos)
     link['unused'] = sum(p['kind'] == 'unused' for p in pos)
     # The historical clustering field remains frozen, as DA-03 c6 requires.
-    link['c6_circuits_needed'] = gate.circuits_needed([p['class'] for p in pos if p['kind'] == 'signal'])
+    sig = [p for p in pos if p['kind'] == 'signal']
+    link['c6_circuits_needed'] = gate.circuits_needed([p['class'] for p in sig], leds=[p.get('led') for p in sig])
     if order_errors(link, original):
         raise ValueError(f"{link['id']}: {order_errors(link, original)}")
 

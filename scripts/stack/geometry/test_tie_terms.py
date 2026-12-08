@@ -137,5 +137,124 @@ class TieClassRules(unittest.TestCase):
         self.assertFalse(kinds & set(want), 'a current harness signal already carries a panel-tie kind')
 
 
+class ReviewFixes(unittest.TestCase):
+    """Review of the merged 5a code (2026-12-07): LED pairing, the counting path and LED identity."""
+
+    def test_count_and_allocation_agree_when_no_led_is_named(self):
+        classes = ['ANALOGUE', 'LED', 'LED', 'CLIP', 'CLIP', 'TIE_OUTPUT']
+        sig = [(str(i), c, 's') for i, c in enumerate(classes)]
+        need = lg.circuits_needed(classes)
+        out = lg.allocation(sig, need)
+        self.assertEqual(sum(1 for p in out if p['kind'] != 'unused'), need)
+
+    def test_count_and_allocation_agree_with_named_leds_and_t2_holds(self):
+        classes = ['ANALOGUE', 'LED', 'LED', 'CLIP', 'CLIP', 'TIE_OUTPUT']
+        leds = [None, 'D1', 'D1', 'D2', 'D2', None]
+        sig = [(str(i), c, 's', lg.led_field(c, l)) for i, (c, l) in enumerate(zip(classes, leds))]
+        need = lg.circuits_needed(classes, leds=leds)
+        out = lg.allocation(sig, need)
+        self.assertEqual(sum(1 for p in out if p['kind'] != 'unused'), need)
+        self.assertEqual([e for e in lg.allocation_errors(out) if e.startswith('T2')], [])
+        self.assertLess(need, lg.circuits_needed(classes))
+
+    def test_link_record_carries_the_led_of_each_line(self):
+        class Ctx:
+            rule, adapter_order = 'a8', None
+        site = {'signals': ['A', 'LA', 'LK'], 'classes': ['ANALOGUE', 'LED', 'LED'], 'leds': [None, 'D7', 'D7']}
+        size = {'id': 's40', 'circuits': 40, 'connector': 'c', 'cable': 'k', 'cable_length_mm': 50}
+        rec = lg.link_record(Ctx(), 'T-L01', 'JR-K', 'JR', ['S1'], {'S1': site}, size)
+        self.assertEqual(rec['circuits_needed'], sum(1 for p in rec['positions'] if p['kind'] != 'unused'))
+        self.assertEqual({p.get('led') for p in rec['positions'] if p.get('class') == 'LED'}, {'D7'})
+        self.assertEqual(lg.allocation_errors(rec['positions']), [])
+
+    def test_counting_does_not_build_a_padded_allocation(self):
+        orig = lg.allocation
+        lg.allocation = lambda *a, **k: (_ for _ in ()).throw(AssertionError('allocation called'))
+        try:
+            self.assertGreater(lg.circuits_needed(['TIE_INPUT', 'ANALOGUE', 'LED', 'LED']), 0)
+        finally:
+            lg.allocation = orig
+
+    def test_led_identity_names_one_led_per_net(self):
+        spec = {'/X/LA': [{'ref': 'D1', 'role': 'magnitude_indicator:LED'}, {'ref': 'R1', 'role': 'x:R'}],
+                '/X/LB': [{'ref': 'D1', 'role': 'a:LED'}, {'ref': 'D2', 'role': 'b:LED'}], '/X/N': []}
+        self.assertEqual(lg.led_identity(['/X/LA', '/X/LB', '/X/N'], spec), {'/X/LA': 'D1'})
+
+
+class SecondReviewFixes(unittest.TestCase):
+    """Second review of a8de0d59..d54a825b: the LED pairing on the rider, c6 and check paths, and its provenance."""
+
+    def host(self):
+        pos = [{'pos': 1, 'kind': 'ground'},
+               {'pos': 2, 'kind': 'signal', 'net': 'LA', 'class': 'LED', 'site': 'S1', 'led': 'D7'},
+               {'pos': 3, 'kind': 'signal', 'net': 'LK', 'class': 'LED', 'site': 'S1', 'led': 'D7'}]
+        pos += [{'pos': i, 'kind': 'ground' if i == 4 else 'unused'} for i in range(4, 21)]
+        return {'id': 'H1', 'circuits': 20, 'positions': pos}
+
+    def test_rider_reallocation_keeps_the_led_pair(self):
+        import links_gate_part2 as p2
+
+        class Ctx:
+            rule, adapter_order = 'a8', None
+        host = self.host()
+        sigs = p2.link_signals(host) + [('R', 'TIE_OUTPUT', 'S2')]
+        p2.reallocate(Ctx(), host, sigs, {('S2', 'R'): 'L9'})
+        self.assertEqual(host['circuits_needed'], sum(1 for p in host['positions'] if p['kind'] != 'unused'))
+        self.assertEqual({p.get('led') for p in host['positions'] if p.get('class') == 'LED'}, {'D7'})
+        self.assertEqual([e for e in lg.allocation_errors(host['positions']) if e.startswith('T2')], [])
+
+    def test_c6_count_pairs_the_named_leds(self):
+        import links_gate_c6 as c6
+        sig = [{'kind': 'signal', 'net': 'A', 'class': 'ANALOGUE', 'site': 's'},
+               {'kind': 'signal', 'net': 'LA', 'class': 'LED', 'site': 's', 'led': 'D1'},
+               {'kind': 'signal', 'net': 'LK', 'class': 'LED', 'site': 's', 'led': 'D1'}]
+        link = {'id': 'C1', 'circuits': 12}
+        try:
+            c6._pack(link, [sig[0], None, None, sig[1], sig[2], None])
+        except ValueError:
+            pass  # the c6 order rules may refuse this synthetic order after the count is written
+        self.assertEqual(link['c6_circuits_needed'],
+                         lg.circuits_needed(['ANALOGUE', 'LED', 'LED'], leds=[None, 'D1', 'D1']))
+
+    def test_led_identity_refuses_another_root(self):
+        with self.assertRaises(ValueError):
+            lg.led_identity(['/X/LA'], root='/nonexistent-tree')
+
+    def test_gate_sites_pins_the_led_identity_it_read(self):
+        seen = {}
+
+        def fake_identity(names, spec_nets=None, root=None):
+            seen['root'] = root
+            return {n: 'D1' for n in names}
+        inp = {'root': ROOT, 'partition': {'harnesses': [{'signals': [
+                   {'net': '/X/LA', 'kind': 'panel_tie_led_pair'}, {'net': '/X/LK', 'kind': 'panel_tie_led_pair'}]}]},
+               'tie_classes': {'rules': [{'class': 'LED', 'kind': 'panel_tie_led_pair'}]},
+               'class_rules': {'rules': [{'class': 'ANALOGUE', 'kind': '*'}]},
+               'cand': {}, 'gopts': {'adapters': {'class_of_signals': {'a8': 'STATIC'}}},
+               'fixing_list': {'fixings': [], 'access_holes': []}, 'compliance': {'inputs_sha256': '', 'nodes': []}}
+        saved = (lg.links.link_sites, lg.adapter_sites, lg.led_identity)
+        lg.links.link_sites = lambda cand: [{'id': 'S1', 'signals': ['/X/LA', '/X/LK']}]
+        lg.adapter_sites = lambda cand: {}
+        lg.led_identity = fake_identity
+        try:
+            sites = lg.gate_sites(inp)
+        finally:
+            lg.links.link_sites, lg.adapter_sites, lg.led_identity = saved
+        self.assertEqual(sites[0]['leds'], ['D1', 'D1'])
+        self.assertEqual(seen['root'], ROOT)
+        hashes = lg.input_hashes(inp)
+        self.assertEqual(hashes[lg.LED_IDENTITY_KEY], lg.pinned_object({'/X/LA': 'D1', '/X/LK': 'D1'}))
+        inp.pop('led_identity')
+        self.assertNotIn(lg.LED_IDENTITY_KEY, lg.input_hashes(inp))
+
+    def test_check_flags_a_recorded_led_that_differs(self):
+        pos = [{'pos': 1, 'kind': 'signal', 'net': 'LA', 'class': 'LED', 'site': 's', 'led': 'D9'},
+               {'pos': 2, 'kind': 'signal', 'net': 'LK', 'class': 'LED', 'site': 's', 'led': 'D1'},
+               {'pos': 3, 'kind': 'signal', 'net': 'A', 'class': 'ANALOGUE', 'site': 's'}]
+        errs = lg.led_field_errors('L1', pos, {'LA': 'D1', 'LK': 'D1'})
+        self.assertEqual(len(errs), 1)
+        self.assertIn('LA records LED D9', errs[0])
+
+
 if __name__ == '__main__':
     unittest.main()
