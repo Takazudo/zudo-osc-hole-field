@@ -81,9 +81,15 @@ def main(argv):
     run, tgt = json.loads(Path(argv[0]).read_text()), json.loads(Path(argv[1]).read_text())
     by = lambda d: {Path(p).name: v for p, v in d.items()}
     run, tgt = by(run), by(tgt)
-    report = {name: compare_board(run[name], tgt[name], tol) for name in sorted(run) if name in tgt}
+    # review of e1b21029 item C: a run board without a target is a failure, never a silent skip
+    missing = sorted(set(run) - set(tgt))
+    if missing:
+        print('compare.py: run boards without a target: %s' % ', '.join(missing), file=sys.stderr)
+        return 2
+    report = {name: compare_board(run[name], tgt[name], tol) for name in sorted(run)}
     print(json.dumps(report, indent=1, sort_keys=True))
+    return 0
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:])
+    sys.exit(main(sys.argv[1:]))
