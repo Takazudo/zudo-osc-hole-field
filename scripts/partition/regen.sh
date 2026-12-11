@@ -22,4 +22,6 @@ python3 scripts/pcbgen/retained_withdraw.py "${args[@]}"
 for script in partition35_floorplan partition35_loom partition35_mechanical partition35 partition35_drawing; do
   python3 "scripts/checks/$script.py" "${args[@]}"
 done
+# Addendum 11 T2 (DS-387 (2)): the FH12 allocation of the S3 state, from io-partition.json and partition.json.
+python3 scripts/stack/geometry/link_net_allocation.py --fh12-s3 "${args[@]}"
 bash scripts/kicad/run.sh python3 scripts/checks/partition35_orientation.py "${args[@]}"

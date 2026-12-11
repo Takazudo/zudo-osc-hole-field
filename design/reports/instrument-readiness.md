@@ -10,8 +10,8 @@ Reconciliation: DISCREPANCIES; discrepancies: 189.
 | --- | --- | ---: | ---: | ---: |
 | EL | canonical unvalidated draft | STALE/UNBOUND | 96 | 48 |
 | JL | canonical unvalidated draft | STALE/UNBOUND | 956 | 94 |
-| JR | canonical unvalidated draft | STALE/UNBOUND | 899 | 95 |
-| K | canonical unvalidated draft | STALE/UNBOUND | 2589 | 1146 |
+| JR | canonical unvalidated draft | STALE/UNBOUND | 583 | 54 |
+| K | canonical unvalidated draft | STALE/UNBOUND | 2905 | 1187 |
 | O1 | canonical unvalidated draft | STALE/UNBOUND | 2 | 0 |
 | O2 | canonical unvalidated draft | 0 | 3 | 0 |
 | O3 | canonical unvalidated draft | STALE/UNBOUND | 2 | 0 |

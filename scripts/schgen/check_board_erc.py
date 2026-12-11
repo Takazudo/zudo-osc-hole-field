@@ -80,6 +80,10 @@ HEADER_REF=re.compile(r'^J9\d{5}$')
 FLAT_LINK_REF=re.compile(r'^(J7\d{5}|J6\d{4})$')
 
 
+PAIR_DESC=re.compile(r'Pins of type .+ and .+ are connected')
+PIN_TYPE=re.compile(r'\[[^,\]]*, ([^,\]]+), [^\]]*\]$')
+
+
 def item_ref(item):
     return item.split()[1]
 
@@ -91,7 +95,13 @@ def projected_identities(projected,baseline,board_of,identity,header_ref=HEADER_
     Same-board warnings keep their exact identity."""
     marker='Symbol <GH header pin on the cross-board net>'
     def norm(w,keep):
-        return identity({**w,'items':sorted(i if i==keep else marker for i in w['items'])})
+        # Addendum 11 T2: the off-board pin's electrical type leaves the description as well, so a split warning whose
+        # far pin is not passive (a clip LED cathode on a comparator output, DS-381) compares like one whose far pin is
+        desc=w['description']
+        kept_type=PIN_TYPE.search(keep)
+        if PAIR_DESC.fullmatch(desc) and kept_type:
+            desc='Pins of type %s and <interface or off-board pin> are connected'%kept_type.group(1)
+        return identity({**w,'description':desc,'items':sorted(i if i==keep else marker for i in w['items'])})
     actual=Counter();expected=Counter();split=0
     for w in projected:
         heads=[i for i in w['items'] if header_ref.match(item_ref(i))]

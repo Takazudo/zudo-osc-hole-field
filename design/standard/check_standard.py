@@ -16,6 +16,23 @@ def read(name):
     return json.loads((DIRECTORY / name).read_text())
 
 
+def tn_exception_errors(standard):
+    """DS-357 (Addendum 11 T2): jack_switch_contacts stays unused; its exception list is the specification owner's."""
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from design.spec.modules.jack_normals import GROUNDED_TN, TN_NET
+    signals = standard['signals']
+    exceptions = signals.get('jack_switch_contacts_exceptions') or {}
+    errors = []
+    if signals.get('jack_switch_contacts') != 'unused':
+        errors.append('jack_switch_contacts is not unused')
+    if exceptions.get('panel_uids') != list(GROUNDED_TN) or len(set(GROUNDED_TN)) != 22:
+        errors.append('jack_switch_contacts_exceptions panel_uids differ from design/spec/modules/jack_normals.py')
+    if exceptions.get('connection') != 'TN to ' + TN_NET:
+        errors.append('jack_switch_contacts_exceptions connection is not TN to ' + TN_NET)
+    return errors
+
+
 def check():
     standard = read('electrical-standard.json')
     shortlist = read('parts-shortlist.json')
@@ -128,6 +145,7 @@ def check():
     print(f'CALCULATED unloaded ideal attenuverter gains: {endpoints}; remote/wiper loading requires simulation')
     magnitude = 5 / values('magnitude_indicator')['R_SENSE']
     assert abs(magnitude - standard['signals']['magnitude_5V_current_A']) < 1e-12
+    assert not tn_exception_errors(standard), tn_exception_errors(standard)
     slew = values('slew_island')
     capacitance = sum(v for k, v in slew.items() if k.startswith('C'))
     assert math.isclose(capacitance, 0.5e-6)

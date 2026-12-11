@@ -5,7 +5,9 @@
  "projection": {
   "decision": "DS-359",
   "builder": "scripts/partition/flat_links.py build_with_joint()",
-  "allocation": "design/stack/geometry/links/fh12-allocation-candidate-sub.json",
+  "allocation": "design/stack/geometry/links/fh12-allocation-candidate-s3.json",
+  "allocation_sha256": "d596f14aa28b773f9df8684ecb6a9f731344afc6a8fcc5cb811ad3c311611cbb",
+  "allocation_writer": "scripts/stack/geometry/link_net_allocation.py --fh12-s3 (DS-387 (2); the only writer)",
   "retired_boards": [
    "O2",
    "O4"
@@ -14,7 +16,8 @@
    "path": "design/grid/lock-exceptions.json",
    "decision": "DS-355"
   },
-  "allocation_note": "FA stage 1b step 2 (DS-358, DS-363): the -sub allocation; L08 is P-K-P-L08 carrying the four SUB nets"
+  "allocation_note": "Addendum 11 T2 (DS-387 (2)): the S3 allocation; the JR-K links carry the S3 ties and every other link is the -sub allocation (FA stage 1b step 2, DS-358, DS-363: L08 is P-K-P-L08 carrying the four SUB nets), which stays byte-equal",
+  "previous_allocation": "design/stack/geometry/links/fh12-allocation-candidate-sub.json"
  },
  "status": "unvalidated draft; nothing adopted, validated or released; #318 HOLD",
  "superseded_line": "SUPERSEDED (wire-harness family, DS-353): not a check of the current design",

@@ -1,0 +1,428 @@
+{
+ "status": "desk comparison; unvalidated; nothing adopted",
+ "nets": {
+  "S3_allocation": 144,
+  "A7": 129,
+  "only_in_S3_allocation": [
+   "/A01/REF5",
+   "/A01/REFN5",
+   "/A02/REF5",
+   "/A02/REFN5",
+   "/A03/REF5",
+   "/A03/REFN5",
+   "/A04/REF5",
+   "/A04/REFN5",
+   "/A05/REF5",
+   "/A05/REFN5",
+   "/A06/REF5",
+   "/A06/REFN5",
+   "/E1/ENV_BUFFER",
+   "/E2/ENV_BUFFER",
+   "/E4/ENV_BUFFER"
+  ],
+  "only_in_A7": []
+ },
+ "why_counts_differ": "A7 took JR-K crossings whose io-partition regions are exactly core and jack; the tracked allocation takes every net with a part on JR and a part on K (partition.json assignment), so nets that also reach P (regions control, core and jack) stay carried",
+ "same_link": 71,
+ "other_link": [
+  {
+   "net": "/E3/ENV_TIP",
+   "S3": "JR-K-JR-L01",
+   "A7": "JR-K-JR-L05"
+  },
+  {
+   "net": "/E3/RISE_TIP",
+   "S3": "JR-K-JR-L03",
+   "A7": "JR-K-JR-L01"
+  },
+  {
+   "net": "/E3/SIG_TIP",
+   "S3": "JR-K-JR-L03",
+   "A7": "JR-K-JR-L01"
+  },
+  {
+   "net": "/E5/C8c002f_LED_A",
+   "S3": "JR-K-JR-L02",
+   "A7": "JR-K-JR-L03"
+  },
+  {
+   "net": "/E5/C8c002f_LED_K",
+   "S3": "JR-K-JR-L02",
+   "A7": "JR-K-JR-L03"
+  },
+  {
+   "net": "/E5/C9f1934_LED_A",
+   "S3": "JR-K-JR-L05",
+   "A7": "JR-K-JR-L03"
+  },
+  {
+   "net": "/E5/C9f1934_LED_K",
+   "S3": "JR-K-JR-L05",
+   "A7": "JR-K-JR-L03"
+  },
+  {
+   "net": "/E5/Cae74f8_LED_A",
+   "S3": "JR-K-JR-L05",
+   "A7": "JR-K-JR-L03"
+  },
+  {
+   "net": "/E5/Cae74f8_LED_K",
+   "S3": "JR-K-JR-L05",
+   "A7": "JR-K-JR-L03"
+  },
+  {
+   "net": "/E5/ENV_TIP",
+   "S3": "JR-K-JR-L01",
+   "A7": "JR-K-JR-L05"
+  },
+  {
+   "net": "/E5/FALL_TIP",
+   "S3": "JR-K-JR-L03",
+   "A7": "JR-K-JR-L01"
+  },
+  {
+   "net": "/E5/RISE_TIP",
+   "S3": "JR-K-JR-L03",
+   "A7": "JR-K-JR-L01"
+  },
+  {
+   "net": "/E5/SIG_TIP",
+   "S3": "JR-K-JR-L04",
+   "A7": "JR-K-JR-L01"
+  },
+  {
+   "net": "/E6/BIP_TIP",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L05"
+  },
+  {
+   "net": "/E6/C8c002f_LED_A",
+   "S3": "JR-K-JR-L05",
+   "A7": "JR-K-JR-L03"
+  },
+  {
+   "net": "/E6/C8c002f_LED_K",
+   "S3": "JR-K-JR-L05",
+   "A7": "JR-K-JR-L03"
+  },
+  {
+   "net": "/E6/C9f1934_LED_A",
+   "S3": "JR-K-JR-L05",
+   "A7": "JR-K-JR-L03"
+  },
+  {
+   "net": "/E6/C9f1934_LED_K",
+   "S3": "JR-K-JR-L05",
+   "A7": "JR-K-JR-L03"
+  },
+  {
+   "net": "/E6/Cae74f8_LED_A",
+   "S3": "JR-K-JR-L05",
+   "A7": "JR-K-JR-L02"
+  },
+  {
+   "net": "/E6/Cae74f8_LED_K",
+   "S3": "JR-K-JR-L05",
+   "A7": "JR-K-JR-L02"
+  },
+  {
+   "net": "/E6/ENV_TIP",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L05"
+  },
+  {
+   "net": "/E6/EOC_TIP",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L05"
+  },
+  {
+   "net": "/E6/FALL_TIP",
+   "S3": "JR-K-JR-L05",
+   "A7": "JR-K-JR-L01"
+  },
+  {
+   "net": "/E6/RISE_TIP",
+   "S3": "JR-K-JR-L05",
+   "A7": "JR-K-JR-L01"
+  },
+  {
+   "net": "/E6/SIG_TIP",
+   "S3": "JR-K-JR-L04",
+   "A7": "JR-K-JR-L03"
+  },
+  {
+   "net": "/E6/STG_TIP",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L05"
+  },
+  {
+   "net": "/M4A/1_TIP",
+   "S3": "JR-K-JR-L04",
+   "A7": "JR-K-JR-L02"
+  },
+  {
+   "net": "/M4A/2_TIP",
+   "S3": "JR-K-JR-L04",
+   "A7": "JR-K-JR-L02"
+  },
+  {
+   "net": "/M4A/C320656_LED_A",
+   "S3": "JR-K-JR-L03",
+   "A7": "JR-K-JR-L01"
+  },
+  {
+   "net": "/M4A/C320656_LED_K",
+   "S3": "JR-K-JR-L03",
+   "A7": "JR-K-JR-L01"
+  },
+  {
+   "net": "/M4A/C412fd1_LED_A",
+   "S3": "JR-K-JR-L06",
+   "A7": "JR-K-JR-L02"
+  },
+  {
+   "net": "/M4A/C412fd1_LED_K",
+   "S3": "JR-K-JR-L06",
+   "A7": "JR-K-JR-L02"
+  },
+  {
+   "net": "/M4A/C8321d8_CLIP_N",
+   "S3": "JR-K-JR-L06",
+   "A7": "JR-K-JR-L04"
+  },
+  {
+   "net": "/M4A/C8321d8_LED_A",
+   "S3": "JR-K-JR-L06",
+   "A7": "JR-K-JR-L04"
+  },
+  {
+   "net": "/M4A/C93bba0_LED_A",
+   "S3": "JR-K-JR-L06",
+   "A7": "JR-K-JR-L04"
+  },
+  {
+   "net": "/M4A/C93bba0_LED_K",
+   "S3": "JR-K-JR-L06",
+   "A7": "JR-K-JR-L04"
+  },
+  {
+   "net": "/M4A/SUM_TIP",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L06"
+  },
+  {
+   "net": "/M4B/1_TIP",
+   "S3": "JR-K-JR-L06",
+   "A7": "JR-K-JR-L02"
+  },
+  {
+   "net": "/M4B/2_TIP",
+   "S3": "JR-K-JR-L06",
+   "A7": "JR-K-JR-L02"
+  },
+  {
+   "net": "/M4B/3_TIP",
+   "S3": "JR-K-JR-L06",
+   "A7": "JR-K-JR-L04"
+  },
+  {
+   "net": "/M4B/4_TIP",
+   "S3": "JR-K-JR-L06",
+   "A7": "JR-K-JR-L04"
+  },
+  {
+   "net": "/M4B/ATTEN_TIP",
+   "S3": "JR-K-JR-L06",
+   "A7": "JR-K-JR-L04"
+  },
+  {
+   "net": "/M4B/C2169e5_LED_A",
+   "S3": "JR-K-JR-L06",
+   "A7": "JR-K-JR-L04"
+  },
+  {
+   "net": "/M4B/C2169e5_LED_K",
+   "S3": "JR-K-JR-L06",
+   "A7": "JR-K-JR-L04"
+  },
+  {
+   "net": "/M4B/C8321d8_CLIP_N",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L06"
+  },
+  {
+   "net": "/M4B/C8321d8_LED_A",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L06"
+  },
+  {
+   "net": "/M4B/C93bba0_LED_A",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L06"
+  },
+  {
+   "net": "/M4B/C93bba0_LED_K",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L06"
+  },
+  {
+   "net": "/M4B/Cd59875_LED_A",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L06"
+  },
+  {
+   "net": "/M4B/Cd59875_LED_K",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L06"
+  },
+  {
+   "net": "/M4B/Cf876de_LED_A",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L06"
+  },
+  {
+   "net": "/M4B/Cf876de_LED_K",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L06"
+  },
+  {
+   "net": "/W1/C029db8_LED_A",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L06"
+  },
+  {
+   "net": "/W1/C029db8_LED_K",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L06"
+  },
+  {
+   "net": "/W1/C20383d_LED_A",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L06"
+  },
+  {
+   "net": "/W1/C20383d_LED_K",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L06"
+  },
+  {
+   "net": "/W1/Cb68133_LED_A",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L06"
+  },
+  {
+   "net": "/W1/Cb68133_LED_K",
+   "S3": "JR-K-JR-L07",
+   "A7": "JR-K-JR-L06"
+  }
+ ],
+ "same_link_and_contact": 3,
+ "class_differences": [],
+ "held_contacts": {
+  "S3_allocation": 62,
+  "A7_kept_nets_whose_position_changed": 49
+ },
+ "clip_links": {
+  "S3_allocation": [
+   "JR-K-JR-L06",
+   "JR-K-JR-L07"
+  ],
+  "A7": [
+   "JR-K-JR-L04",
+   "JR-K-JR-L06"
+  ],
+  "gate4_study_reference": "both clip pairs on L07 (DS-357 scratch scenario)"
+ },
+ "per_link_classes": {
+  "JR-K-JR-L01": {
+   "S3": {
+    "ANALOGUE": 9,
+    "LED": 2,
+    "PRECISION": 7,
+    "TIE_OUTPUT": 2
+   },
+   "A7": {
+    "ANALOGUE": 9,
+    "LED": 4,
+    "TIE_INPUT": 7
+   }
+  },
+  "JR-K-JR-L02": {
+   "S3": {
+    "ANALOGUE": 8,
+    "LED": 8,
+    "PRECISION": 4
+   },
+   "A7": {
+    "ANALOGUE": 8,
+    "LED": 10,
+    "TIE_INPUT": 4
+   }
+  },
+  "JR-K-JR-L03": {
+   "S3": {
+    "ANALOGUE": 9,
+    "LED": 4,
+    "TIE_INPUT": 5
+   },
+   "A7": {
+    "ANALOGUE": 8,
+    "LED": 12,
+    "TIE_INPUT": 2
+   }
+  },
+  "JR-K-JR-L04": {
+   "S3": {
+    "ANALOGUE": 11,
+    "PRECISION": 1,
+    "TIE_INPUT": 7
+   },
+   "A7": {
+    "ANALOGUE": 9,
+    "CLIP": 2,
+    "LED": 4,
+    "TIE_INPUT": 6
+   }
+  },
+  "JR-K-JR-L05": {
+   "S3": {
+    "ANALOGUE": 2,
+    "LED": 12,
+    "TIE_INPUT": 2,
+    "TIE_OUTPUT": 6
+   },
+   "A7": {
+    "ANALOGUE": 2,
+    "LED": 2,
+    "TIE_OUTPUT": 12
+   }
+  },
+  "JR-K-JR-L06": {
+   "S3": {
+    "ANALOGUE": 2,
+    "CLIP": 2,
+    "LED": 10,
+    "TIE_INPUT": 8
+   },
+   "A7": {
+    "ANALOGUE": 2,
+    "CLIP": 2,
+    "LED": 16,
+    "TIE_INPUT": 3,
+    "TIE_OUTPUT": 1
+   }
+  },
+  "JR-K-JR-L07": {
+   "S3": {
+    "ANALOGUE": 2,
+    "CLIP": 2,
+    "LED": 12,
+    "TIE_OUTPUT": 7
+   },
+   "A7": {
+    "ANALOGUE": 2,
+    "TIE_OUTPUT": 2
+   }
+  }
+ }
+}

@@ -50,7 +50,9 @@ class LinkCoverage(unittest.TestCase):
         self.assertEqual(self.wrong, [])
 
     def test_retired_board_crossings(self):
-        if self.alloc == fl.ALLOC_SUB:
+        # DS-387 (2). Old: only the -sub allocation carries the SUB nets. New: the S3 allocation too. Reason: it copies
+        # every non-JR link of the -sub allocation, P-K-P-L08 with the four SUB nets among them.
+        if self.alloc in (fl.ALLOC_SUB, fl.ALLOC_S3):
             self.assertEqual(self.gaps, [])
             for net in SUB_NETS:
                 links = self.carry[(net, 'P')]
