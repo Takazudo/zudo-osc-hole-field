@@ -930,3 +930,9 @@ review of the package text against the tracked records.
 
 Manager note (2026-12-11): the SW201/SW401 owner card was answered under DS-365. The CI "Native DRC gate (osc-jack-right)" fails at 81845861 with 14 items_not_allowed in the JR `future-output-protection` keep-outs; its fix is handled before T2 as a separate item and recorded in its own DS row.
 
+### Amendment (DS-382, 2026-12-11)
+
+- R10: before any merge into wt-a, every required CI job is run locally or on the branch and passes; where a CI gate requires 0 errors, the task gate is the same command and threshold (`scripts/pcbgen/summarize.py`: errors 0, parity 0). Parity with a target is not enough.
+- T4: the JL gate is the JL CI gate.
+- T5: the GH header envelopes still subtracted from the JL and JR protection reserves are a listed follow-up.
+- The JR CI repair is a separate fix before T2 (cut of `future-output-protection` around the FH12 link fields; links do not move).
