@@ -25,7 +25,7 @@ from scripts.pcbgen.pose_file import load_pose_file,check_pose_refs,check_pose_s
 LIB='zudo-osc-hole-field'
 # Multi-unit packages here carry per-unit Role/LogicalCellKey/Island/SubVariant values;
 # KiCad parity compares the netlist's representative `(fields ...)` values.
-NATIVE_UNIT_FIELD_BOARDS={'osc-stage-optical','osc-core'}
+NATIVE_UNIT_FIELD_BOARDS={'osc-stage-optical','osc-core','osc-control'}
 UNIT_FIELDS=('Role','LogicalCellKey','Island','SubVariant')
 
 def read_native_fields(path:Path):

@@ -46,6 +46,21 @@ class SyncUnitFieldTests(unittest.TestCase):
         refs = sorted(r for r, names in native.items() if 'SubVariant' in names and 'SubVariant' not in package[r])
         self.assertEqual(refs, ['U1208', 'U1214', 'U1407', 'U1408', 'U1414'])
 
+    def test_control_takes_the_representative_unit_fields(self):
+        # FA stage 1c: the P run had 12 footprint_symbol_field_mismatch parity rows (Role, LogicalCellKey) that the
+        # target lacks; they are the P packages whose representative unit differs from the package properties.
+        self.assertIn('osc-control', sync_constant('NATIVE_UNIT_FIELD_BOARDS'))
+        path = ROOT / 'schematic/boards/osc-control.net'
+        root, _ = parse(TOKEN.findall(path.read_text()))
+        nat = {one(c, 'ref')[1]: {one(f, 'name')[1]: (f[2] if len(f) == 3 else '') for f in many(one(c, 'fields'), 'field')}
+               for c in many(one(root, 'components'), 'comp')}
+        components, _ = read_netlist(path)
+        unit = sync_constant('UNIT_FIELDS')
+        refs = sorted(c.ref for c in components
+                      if any(k in nat[c.ref] and dict(c.fields).get(k) != nat[c.ref][k] for k in unit))
+        self.assertEqual(refs, ['U102', 'U108', 'U202', 'U208', 'U3303', 'U3403', 'U4111', 'U4211', 'U4311',
+                                'U4411', 'U4511', 'U4611'])
+
 
 if __name__ == '__main__':
     unittest.main()
