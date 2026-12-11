@@ -56,12 +56,17 @@ def tail_first(tail, connector, hard=HARD_MM):
 
 
 def obstacles(model, key, face):
-    """(ref, kind, rect) of every gate obstacle on one face: displaceable parts and panel hardware."""
+    """(ref, kind, rect) of every gate obstacle on one face: displaceable parts, panel hardware and holes (the gate
+    model holds each hole grown 0.3 mm on both faces as a forbidden `hole <ref>` rectangle)."""
     for rect, (ref, kind) in model.disp[(key, face)].items:
         yield ref, kind, rect
     for _, (kind, rect, label) in model.forb[(key, face)].items:
-        if kind == 'rect' and label.startswith('panel hardware '):
+        if kind != 'rect':
+            continue
+        if label.startswith('panel hardware '):
             yield label.split(' ')[-1], 'panel hardware', rect
+        elif label.startswith('hole '):
+            yield label.split(' ')[-1], 'hole', rect
 
 
 def tests(link, latch):
@@ -90,7 +95,7 @@ def physical(link, model, parts, latch):
             if field is not None:
                 if ref in under_field or lg.latch_exempt(model.lib.get(ref, '')):
                     continue
-            k = (key, ref, what)
+            k = (key, face, ref, what)
             if k in seen:
                 continue
             seen.add(k)

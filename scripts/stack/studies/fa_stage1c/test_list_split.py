@@ -18,7 +18,7 @@ LINK = {'id': 'X-K-X-L01', 'placed': True, 'front_board': 'P', 'geometry': GEO,
         'displaced': {'front B': ['R1']}, 'under_tails': {'front tail': [], 'K tail': []}}
 
 
-def model(parts, panel=()):
+def model(parts, panel=(), holes=()):
     """parts: (board, face, ref, rect) as the gate model holds them (already grown)."""
     m = types.SimpleNamespace(disp={}, forb={}, lib={})
     for key in ('P', 'K'):
@@ -30,6 +30,9 @@ def model(parts, panel=()):
         m.lib[ref] = 'R0805'
     for key, face, ref, rect in panel:
         m.forb[(key, face)].add(rect, ('rect', rect, 'panel hardware ' + ref))
+    for key, ref, rect in holes:
+        for face in 'FB':
+            m.forb[(key, face)].add(rect, ('rect', rect, 'hole ' + ref))
     return m
 
 
@@ -45,6 +48,43 @@ class Physical(unittest.TestCase):
         m.lib['R9'] = 'R0603'
         hits = ls.physical(LINK, m, {'U9', 'R9'}, latch=2.0)
         self.assertEqual([(h['part'], h['meets']) for h in hits], [('U9', 'K latch band')])
+
+
+    def test_a_hole_is_tested(self):
+        m = model([], holes=[('K', 'MH_K-SUP-9', [7, 19, 9, 21])])
+        hits = ls.physical(LINK, m, {'MH_K-SUP-9'}, latch=None)
+        self.assertEqual(sorted((h['face'], h['meets'], h['by']) for h in hits),
+                         [('B', 'slot', 'hole'), ('F', 'slot', 'hole')])
+
+    def test_a_k_front_slot_case(self):
+        m = model([('K', 'F', 'C7', [1, 21, 3, 23])])
+        hits = ls.physical(LINK, m, {'C7'}, latch=None)
+        self.assertEqual([(h['face'], h['meets'], h['overlap_mm']) for h in hits], [('F', 'slot', [1, 1])])
+
+
+class RealModel(unittest.TestCase):
+    def test_main_builds_the_gate_model_with_the_real_growth(self):
+        # the physical test must run on lg.cached_model over the repository inputs, whose obstacle model carries the
+        # growth of design/stack/geometry/parameters.json (0.35 mm courtyards, 0.3 mm pads and holes)
+        import json
+        want = json.loads((ls.ROOT / 'design/stack/geometry/parameters.json').read_text())['obstacle_model']
+        seen = {}
+
+        class Stop(Exception):
+            pass
+
+        def capture(inp, sites, flags):
+            seen['obstacle_model'] = inp['ci']['parameters']['obstacle_model']
+            raise Stop
+        with mock.patch.object(ls.lg, 'cached_model', side_effect=capture):
+            with self.assertRaises(Stop):
+                ls.main(['/nonexistent/out.json'])
+        got = seen['obstacle_model']
+        for k in ('own_face_courtyard_growth_mm', 'opposite_face_through_hole_pad_growth_mm', 'hole_growth_mm'):
+            self.assertEqual(got[k], want[k])
+        self.assertEqual((got['own_face_courtyard_growth_mm'], got['opposite_face_through_hole_pad_growth_mm'],
+                          got['hole_growth_mm']), (0.35, 0.3, 0.3))
+        self.assertTrue(issubclass(ls.lg.GateModel, ls.links.Model))
 
 
 class Classify(unittest.TestCase):
