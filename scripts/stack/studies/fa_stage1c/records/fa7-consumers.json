@@ -1,0 +1,54 @@
+{
+ "decision": "DS-376 (5)",
+ "source": "scripts/stack/studies/fh12_adopt_map/fh12-adopt-map.json board_hash_consumers.outside_regen_all_generated (15 entries, in order)",
+ "boards_written_at": "6e131406 (tracked sync, scripts/pcbgen/apply_fa_stage1c.sh with no OUT dir)",
+ "classes": {
+  "regenerated": "regenerated through its generator after the tracked sync; now pins the written boards",
+  "stale": "not regenerated; the cause says why, and the entry keeps the hashes it was written with"
+ },
+ "method": "each generator was run after the tracked sync with its output kept out of the tree (--stdout, a scratch path or --check); an output was kept only when it changes no ruled or decided content beyond its input hashes. None qualified, so no tracked consumer file changed.",
+ "entries": [
+  {"row": 1, "entry": "design/stack/geometry/stack-candidate.json (scripts/stack/geometry/generate.py)", "class": "stale",
+   "cause": "generate.py stops with KeyError 'J900001': it reads the GH header courtyards named by the partition.json connectors (tier C, retained under DS-361), and the synced boards carry FH12 links in their place"},
+  {"row": 2, "entry": "design/stack/geometry/links/link-gate.json (scripts/stack/geometry/links_gate.py)", "class": "stale",
+   "cause": "links_gate.py stops with 'LegalPlace: P-K-P-L13.01.01.01 has a legal candidate in why_no_place' on the synced boards; link-gate.json is the fixed link input of FA (DS-363 cutout, 73771f3f) and a re-placement would be a link change"},
+  {"row": 3, "entry": "design/stack/geometry/links/link-candidate.json, link-candidate-p-small.json (scripts/stack/geometry/links.py)", "class": "stale",
+   "cause": "links.py runs, but on boards that now hold the FH12 links it rewrites 9229 fields of the retained option study (link directions, K connector fields, displaced references); the option study is history, not a refresh target"},
+  {"row": 4, "entry": "design/stack/geometry/links/link-net-allocation.json (scripts/stack/geometry/link_net_allocation.py)", "class": "stale",
+   "cause": "regeneration ends with allocation errors on P-K-P-L07, P-K-P-L08 and P-K-P-L13.01.01.01 and changes the JL, JR and P targets (JR 134 -> 118, P added 0 -> 8); FA allocates from fh12-allocation-candidate-sub.json (DS-363), which this file does not feed"},
+  {"row": 5, "entry": "design/stack/geometry/links/link-gate-c6-source.json (scripts/stack/link_electrical/c6_report.py)", "class": "stale",
+   "cause": "a retained snapshot of its source_commit that c6_report.py verifies by its source hash and never writes; its board hashes are those of that commit by design"},
+  {"row": 6, "entry": "design/stack/fixings/fixing-sites.json and README.md (scripts/stack/fixings/fixings.py, fixings_readme.py)", "class": "stale",
+   "cause": "on the synced boards the region scans behind DS-73/DS-74 no longer reproduce (test_fixings RuledList.test_reproduced_scans_that_match_the_authority fails on the regenerated file) and the checker reports moves without listed moves (C4410 on K, RB4309 on JR); regeneration would rewrite ruled scan evidence"},
+  {"row": 7, "entry": "design/stack/mechanics/stackups.json (scripts/stack/mechanics/stack_mechanics*.py)", "class": "stale",
+   "cause": "the module is held as stale after the cutout (fa-test-register stale_after_cutout, DS-372); --refresh-geometry would change 9 sleeve-distance and footprint-proximity fields of JL-SUP-1 and JR-SUP-1 and the README tables, which is that re-derivation's own task"},
+  {"row": 8, "entry": "design/stack/trimmers/relocation-plan.json (scripts/stack/trimmers/generate.py; pins K)", "class": "stale",
+   "cause": "the ST-07 relocation candidate is computed from K's placement; on the synced K (retained placement) build() changes 1082 fields of the canonical and after-projection trimmer positions, a placement candidate rather than a pin refresh"},
+  {"row": 9, "entry": "design/stack/power-posts/envelopes.json (scripts/stack/power_posts/measure_envelopes.py; pins P)", "class": "stale",
+   "cause": "the power-posts study is pending re-evaluation (fa-test-register stale_pending_reevaluation, DS-362 (3)); on the synced boards the screen changes its hits (K 116 -> 12, JL 4 -> 9, JR 8 -> 4); its pins already predated stage 1c (K 7311cd8e)"},
+  {"row": 10, "entry": "project/osc-hole-field/instrument-preview/configuration.json, view-data.json and doc/public/assets/osc-hole-field/instrument-3d.html (project/osc-hole-field/instrument-preview/build.py, extract.py)", "class": "stale",
+   "cause": "configuration current-hand-trial-ds338 names its board sources for an owner confirmation that is pending (DS-338); extract.py --check reports JL, EL and O1/O3/O5 changed. A new configuration is an owner choice, not a refresh"},
+  {"row": 11, "entry": "scripts/checks/mc02_connector_mapping/manifest.json (scripts/checks/mc02_connector_mapping/mapping.py)", "class": "stale",
+   "cause": "a frozen virtual FH12 endpoint inventory: mapping.py verifies its pins and has no writer mode; the pins predate stage 1c (K 7311cd8e)"},
+  {"row": 12, "entry": "boards/osc-octave-{1,3,5}/reports/{ratsnest,routing,source-parity}.json (scripts/pcbgen/check_octave.py, route.py)", "class": "stale",
+   "cause": "check_octave.py encodes the pre-FA adapter (3 footprints, no custom rule file, a DRC with no violations); the synced O boards hold 2 parts, the fh12-lands rule file and the listed DS-305 copper conflicts, and route.py is a routing run that stage 1c does not perform"},
+  {"row": 13, "entry": "boards/osc-stage-optical/reports/ratsnest.json", "class": "stale",
+   "cause": "the native-ratsnest companion that route.py writes with reports/routing.json for the pre-FA EL route; refreshing it alone would separate it from routing.json (read by instrument-readiness), and stage 1c performs no routing run"},
+  {"row": 14, "entry": "design/partition/control-copper/{copper,ratsnest,views}.json (scripts/pcbgen/check_control_copper.py; P layout and routed draft)", "class": "stale",
+   "cause": "the control copper checkpoint is built on the pre-FA layout base with GH headers; the synced P layout carries the FH12 links and no routed copper (stage 1c imports none), so the checkpoint's copper is not re-derived"},
+  {"row": 15, "entry": "circuit/reviews/metadata-successors/osc-control-routed-draft-parts439.json, osc-stage-optical-parts439.json (scripts/checks/protection_study_parts439.py)", "class": "stale",
+   "cause": "protection_study_parts439.py --check stops with 'Unreviewed bound input change; a new study is required: design/power/rail-ledger.json', a cause outside the boards; the EL board pin is also stale"}
+ ],
+ "frozen_records": [
+  {"record": "circuit/routing/issue189/input-hashes.json, jr-source-adoption/rejected-worker-result.json (O1/O3/O5)", "class": "frozen"},
+  {"record": "circuit/orchestration/campaigns/osc-stack-20261114/reviews/mc04-eight-layer-definitions-*-review-*.md (K, JL, JR)", "class": "frozen"},
+  {"record": "scripts/stack/studies/*: 11 to 24 files per board pin the tracked hashes", "class": "frozen"}
+ ],
+ "link_family_marks": {
+  "design/stack/mechanics/stackups.json": 7,
+  "scripts/stack/geometry/generate.py": 1
+ },
+ "link_family_not_entries": {
+  "scripts/stack/geometry/stackgeom.py": "geometry library imported by the generators of rows 1 and 8; not itself an entry"
+ }
+}

@@ -4,19 +4,19 @@ ENGINEERING COVERAGE ONLY; NOT ORDER READY; NOT A MANUFACTURING BOM
 
 Offline source and retained-file reconciliation. No new native, physical, availability or assembly acceptance.
 
-Reconciliation: DISCREPANCIES; discrepancies: 580.
+Reconciliation: DISCREPANCIES; discrepancies: 189.
 
 | Unit | Disposition | Retained complete native open edges | Identity-declared fitted rows | Incomplete fitted identity rows |
 | --- | --- | ---: | ---: | ---: |
-| EL | canonical unvalidated draft | 0 | 96 | 48 |
+| EL | canonical unvalidated draft | STALE/UNBOUND | 96 | 48 |
 | JL | canonical unvalidated draft | STALE/UNBOUND | 956 | 94 |
 | JR | canonical unvalidated draft | STALE/UNBOUND | 899 | 95 |
 | K | canonical unvalidated draft | STALE/UNBOUND | 2589 | 1146 |
-| O1 | canonical unvalidated draft | 0 | 2 | 0 |
+| O1 | canonical unvalidated draft | STALE/UNBOUND | 2 | 0 |
 | O2 | canonical unvalidated draft | 0 | 3 | 0 |
-| O3 | canonical unvalidated draft | 0 | 2 | 0 |
+| O3 | canonical unvalidated draft | STALE/UNBOUND | 2 | 0 |
 | O4 | canonical unvalidated draft | 0 | 3 | 0 |
-| O5 | canonical unvalidated draft | 0 | 2 | 0 |
+| O5 | canonical unvalidated draft | STALE/UNBOUND | 2 | 0 |
 | P | candidate; RV601 edge tab not adopted into canonical partition | 0 | 321 | 14 |
 
 The JSON companion contains exact file hashes, designator groups, membership discrepancies and owner identity states. Declared identities are not procurement or performance approval.
