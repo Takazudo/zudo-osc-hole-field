@@ -1078,5 +1078,28 @@
     "census_note": "census.Recorder records no subtest outcome, so census-step2-3 listed this test as renamed with no after outcome; the failure was not visible in the census"
    }
   ]
- }
+ },
+ "baseline_native_steps": [
+  {
+   "step": "Rebuild and check the control layout and partial copper",
+   "job": "Python and native checks (.github/workflows/check.yml)",
+   "command": "bash scripts/kicad/run.sh python3 scripts/pcbgen/check_control_copper.py",
+   "decision": "DS-384 (4)",
+   "outcome": "fail",
+   "signature": "ValueError: Original P outline differs from the reviewed conflict",
+   "signature_form": "the last non-empty line of the step's output (exception type and message); the step must exit non-zero with exactly this line",
+   "raised_by": "scripts/pcbgen/control_geometry_replan.py revise(), called by generate_control_ground_feasibility.generate() from check_control_layout.check()",
+   "pre_fa": {
+    "commit": "e6241072",
+    "outcome": "fail",
+    "signature": "ValueError: Control layout definition or source receipt drift: .receipt.json"
+   },
+   "cause": "the reviewed conflict pins the pre-FA P outline; the FA P outline in design/boards/osc-control.json (step 5, 9b272106, DS-366: tabs and RV601 notch; stage 1c K-side cuts) differs from it, so the disposable control-layout rebuild stops before its native checks; not repaired under DS-384",
+   "closes": "T4 or T6 (DS-384): a rebind of the reviewed conflict to the FA outline (old, new, reason) or a retirement ruling",
+   "checked_by": [
+    "scripts/checks/ci_native_baseline.py --check (native: runs the step)",
+    "scripts/checks/test_ci_native_baseline.py (pure: the canonical outline raises the registered signature)"
+   ]
+  }
+ ]
 }
