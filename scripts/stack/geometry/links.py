@@ -195,12 +195,15 @@ class Model:
         for k in FRONTS:
             drop[k] = retired_front | {s['front_replaces'] for s in sites if s['front_replaces'] and s['front_board'] == k}
         self.dropped = {k: sorted(v) for k, v in drop.items()}
+        # DS-377 (2): the links' own FH12 parts on the synced boards are the links themselves (their geometry is in
+        # the placed set), so they are no obstacles; boards from before the FA sync carry none
+        self.link_parts = {k: sg.link_part_refs(Path(inp['root']) / sg.BOARD_FILES[k]) for k in ('K',) + FRONTS}
         model = params['obstacle_model']
         self.post_refs = {p['K_ref'] for p in cand['posts']} | {p['front_ref'] for p in cand['posts']}
         self.disp = {}
         self.forb = {}
         for key in ('K',) + FRONTS:
-            obs = sg.Obstacles(ci['boards'][key], model, drop=frozenset(drop[key]),
+            obs = sg.Obstacles(ci['boards'][key], model, drop=frozenset(drop[key]) | self.link_parts[key],
                                skip_hole=lambda f: f['ref'].startswith('MH_K-SERVICE'))
             for face in 'FB':
                 d, fb = sg.RectIndex(), sg.RectIndex()

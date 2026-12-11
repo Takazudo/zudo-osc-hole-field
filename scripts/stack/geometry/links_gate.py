@@ -722,7 +722,8 @@ class GateModel(links.Model):
             self.panel[key] = {r['ref'] for r in lock if r.get('domain') == 'O' and r['ref'] in refs}
             drop = {s['front_replaces'] for s in ad if s['front_board'] == key} if adapters else set()
             self.dropped[key] = sorted(drop)
-            obs = sg.Obstacles(ci['boards'][key], model, drop=frozenset(drop))
+            self.link_parts[key] = sg.link_part_refs(Path(inp['root']) / sg.BOARD_FILES[key])  # DS-377 (2)
+            obs = sg.Obstacles(ci['boards'][key], model, drop=frozenset(drop) | self.link_parts[key])
             for face in 'FB':
                 d, fb = sg.RectIndex(), sg.RectIndex()
                 for rect, (ref, kind) in obs.index[face].items:

@@ -192,11 +192,11 @@ def kept_after_moves(kept, added):
     return [n for n in kept if n not in moved]
 
 
-def main():
+def build():
+    """The allocation record from the current boards, without writing it (DS-377 (2) fresh evaluation reads it)."""
     missing = [p for p in inputs() if not (ROOT / p).is_file()]
     if missing:
         raise SystemExit('link net allocation: missing input ' + ', '.join(missing))
-    check = sys.argv[1:] == ['--check']
     gate = json.loads((ROOT / GATE).read_text())
     k_path = K_FILE
     part, _sf, _si, _s2i, _fam, _inst, canon = project()
@@ -290,6 +290,13 @@ def main():
         'links_with_allocation_errors': [l['id'] for l in out_links if l['allocation_errors_a8']],
         'boards': boards, 'links': out_links,
     }
+    return res
+
+
+def main():
+    check = sys.argv[1:] == ['--check']
+    res = build()
+    stop = res['stop']
     text = json.dumps(res, indent=1) + '\n'
     if check:
         if (ROOT / OUT).read_text() != text:

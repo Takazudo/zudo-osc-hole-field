@@ -60,7 +60,7 @@ def make_site(board, side, center, replaces, gh_courtyard, axis_x):
             'replaces': replaces, 'replaced_gh_courtyard': gh_courtyard, 'long_axis_x': axis_x}
 
 
-def build(ci, obstacles=None):
+def build(ci, obstacles=None, gh_land=None):
     params = ci['parameters']
     land = ci['land_pattern']
     part = ci['partition']
@@ -113,7 +113,15 @@ def build(ci, obstacles=None):
     retired_items = {'boards': sorted(retired), 'K_headers': [], 'front_headers': [], 'harnesses': []}
 
     def gh(key, ref):
-        return fps[key][ref]['courtyard']
+        # DS-377 (2): the FA sync removed the GH headers from the synced boards (J900001 and the rest). A header still
+        # on the board gives its board courtyard as before; a removed one gives the partition land_courtyard_mm, which
+        # equals the recorded board courtyard on all 392 sites of the ruled stack-candidate.json.
+        f = fps[key].get(ref)
+        if f is not None:
+            return f['courtyard']
+        if ref not in (gh_land or {}):
+            raise KeyError('%s: GH header %s is neither on the board nor in the partition land courtyards' % (key, ref))
+        return gh_land[ref]
 
     def add_pair(pid, family, front, back, n, pins, mated, source_harness, note='', rows=1):
         pairs.append({'id': pid, 'family': family, 'boards': [front['board'], back['board']], 'positions': n, 'rows': rows,
@@ -479,7 +487,7 @@ def generate(root=sg.ROOT):
     raw = sg.load_raw(root)
     boards = sg.load_boards(raw, root)
     ci = sg.canonical_inputs(raw, boards)
-    candidate = build(ci)
+    candidate = build(ci, gh_land={c['pcb_reference']: c['land_courtyard_mm'] for c in raw['partition']['connectors']})
     out = {
         'provenance': {
             'generator': 'scripts/stack/geometry/generate.py',

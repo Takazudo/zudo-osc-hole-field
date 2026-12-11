@@ -1,8 +1,8 @@
-# FA stage 1c: the eight boards are written; K stops at FA4 on two bulk reserves (DS-376)
+# FA stage 1c: the eight boards are written; FA rows pass, the link generators diverge on the re-placed boards (DS-377)
 
-Every board is an unvalidated draft, and #318 stays HOLD. The eight tracked boards were written by
-`scripts/pcbgen/apply_fa_stage1c.sh` with no OUT dir at 6e131406, under the DS-376 definitions. The lock is
-`297300b0…8dbe8`, byte-equal throughout. The gates ran on copies of the tracked boards in `.circuit-cache/fa1c/run4`.
+Every board is an unvalidated draft, and #318 stays HOLD. The eight tracked boards were re-synced by
+`scripts/pcbgen/apply_fa_stage1c.sh` (no OUT dir) under the DS-377 definitions, on top of the DS-376 sync. The lock is
+`297300b0…8dbe8`, byte-equal throughout. The gates ran on copies of the tracked boards in `.circuit-cache/fa1c/run5`.
 
 ## In the tree
 - **Rule list.** `design/rules/board-dru-rules.json` assigns `fh12-lands` to K, JL, JR, the P layout board
@@ -33,7 +33,42 @@ Every board is an unvalidated draft, and #318 stays HOLD. The eight tracked boar
   DS-376", replayed at their `frozen-studies.json` pins (31 tests pass).
 - **FA7.** `records/fa7-consumers.json`: one row per outside consumer; all 15 are stale with their cause.
 
-## Gate results on the tracked boards (run4)
+## DS-377 in the tree
+- **Bulk re-site.** `scripts/partition/k_bulk_resite.py` moves UNSELECTED-BULK-1 and -3 (not cut) to the nearest
+  free K site on a 0.1 mm grid: inside the K outline; clear of link connector, tail and slot fields (+0.3 mm),
+  support collars, other K reserves, B-side and through-hole courtyards of the synced K, and the
+  `partition35_mechanical` terms (service apertures, hardware pads, load pads, +0.25 mm). BULK-1
+  [140,288,145,291] → [147.1,285.0,152.1,288.0] (7.708 mm), BULK-3 [152,288,157,291] → [148.9,282.0,153.9,285.0]
+  (6.754 mm); receipt `design/partition/k-bulk-resite.json`. `board_bulk_reserve` follows; the `power` figures
+  are unchanged (23.5 µF per rail; 73.4, 66.2, 48.6 µF). FA8 lists both tier A paths.
+- **Sync fixed point.** `scripts/pcbgen/sync.py` runs single passes in fresh processes until one leaves the file
+  byte-identical (at most 3), else restores the original bytes and exits 3. A pass that would lose a track, arc,
+  via or unowned zone refuses before saving. P, EL and the O boards settle in two passes (six link-part fields
+  gain `(thickness 0.15)` on P and EL; the O boards reorder their route 1 segments). No copper was lost: the
+  DS-376 note that a re-sync dropped route 1 copper was wrong, the segment and via counts were equal. Tests:
+  `scripts/pcbgen/test_sync_fixed_point.py` (no KiCad) and `scripts/pcbgen/test_sync_idempotence.sh` (EL and O1,
+  from the tracked boards and from bb199faa).
+- **Generators.** `generate.py` reads a removed GH header from the partition land courtyard (J900001 fixed);
+  the link gate ignores the links' own FH12 parts (`stackgeom.link_part_refs`); `link_net_allocation.build()`
+  returns the record without writing. `fresh_eval.py` runs all of them in check mode into
+  `records/fresh-eval-ds377.json` (below).
+- **FA7.** Rows 1, 2, 4 and 5 carry the fresh-evaluation causes; the K, JL and JR metadata-successor receipts are
+  rows 16 to 18 (stale, no writer).
+
+## Fresh evaluation of the ruled records (records/fresh-eval-ds377.json)
+
+| Record | Fresh evaluation on the synced boards | Ruled record |
+| --- | --- | --- |
+| link-gate.json | check mode: every placed link re-screened, 0 screen errors; 106 board-list errors (59 displaced, 47 under the tails). Regeneration diverges (LegalPlace on P-K-P-L13.01.01.01, rebind screens JL-K-JL-L01/L05/L06/L07 and JL-P-K-JL-L01, then K outline legality for JL-P-K-JL-L01) | stale, fixed link input |
+| link-net-allocation.json | same 3 errors, positions identical: P-K-P-L07, P-K-P-L08, P-K-P-L13.01.01.01, each the DS-78 outer-rank preference; no stop. Targets: JL 117→116, JR 134→118, P +8, JL-P 8→0 (synced K netlist) | stale |
+| c6 source, c6-pass.json | `c6_report.py --check` stale already at d5bc7dd6 (c6-pass predates 73771f3f); rows identical, two hashes differ | stale |
+| stack-candidate.json | J900001 fixed; stops at the O2 SUB pair window, filled by K front parts of the retained placement | stale |
+
+Regeneration failures are classed in the record: with FH12 parts as obstacles three screens name another link's
+FH12 part (tool fix); after the fix every failure is a regeneration divergence, since the ruled placement passes
+check mode. None is one of the ten listed open findings by its panel part, and check mode shows no new conflict.
+
+## Gate results on the tracked boards (run5)
 
 | Gate | K | JL | JR | P | EL | O1 | O3 | O5 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -42,16 +77,19 @@ Every board is an unvalidated draft, and #318 stays HOLD. The eight tracked boar
 | FA1m mutation | 10/10 | 10/10 | 10/10 | 10/10 | 1/1 | 1/1 | 1/1 | 1/1 |
 | FA2 K | pass | | | | | | | |
 | FA3 links | 62/62 links, 1212 pads and pairing, mounting pads on their netlist net, 10/10 mutations fail |
-| FA4 DRC | **STOP** BULK-1/3 | pass | pass | pass, copper-independent | pass, pairs 152/152 | pass, pairs 6/6 | pass | pass |
+| FA4 DRC | pass, 0 items_not_allowed | pass | pass | pass, copper-independent | pass, pairs 152/152 | pass, pairs 6/6 | pass, pairs 3/3 | pass |
 | FA4 parity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | FA5 lock | pass (0 locked) | pass | pass | pass, SW201/SW401 listed | pass | pass | pass | pass |
-| FA6 second run | identical | identical | identical | identical | identical | identical | identical | identical |
-| FA7 consumers | 15 rows, all stale with cause; test_copper_identity 18/18 (re-pinned) |
-| FA8 tier C | 0 tier C paths; boards/K/reserves listed (tier A) |
+| FA6 from bb199faa | identical | identical | identical | identical | identical | identical | identical | identical |
+| FA6 from d5bc7dd6 | identical | identical | identical | identical | identical | identical | identical | identical |
+| FA7 consumers | 18 rows, all stale with cause; test_copper_identity re-pinned (K) |
+| FA8 tier C | 0 tier C paths; boards/K/reserves and boards/K/board_bulk_reserve listed (tier A) |
 | FA9 readers | pass |
 | FA10 superseded | 0 open (6 retired) |
-| FA11 contacts | pass (`fa_contact_bounds --check` current) |
+| FA11 contacts | pass |
 
+- **O3 FA4.** The type counts swap one conflict between `clearance` and `shorting_items` (KiCad names it by item
+  order, which the fixed-point segment order changed); its pairs are equal 3/3.
 - **FA4 counts.** Exact unconnected counts equal the targets on K (10,679), JL (1,799) and JR (1,712). P has
   1,115, equal to the netlist connection count; it is reported, not compared (the target is routed: 451).
 - **P FA4** compares items_not_allowed, lib_footprint_issues and the silk types; `COPPER_TYPES` in
@@ -62,14 +100,8 @@ Every board is an unvalidated draft, and #318 stays HOLD. The eight tracked boar
 - **Census.** `records/census-21c01c64.json`: the fixed-recorder census at 21c01c64 against 19f3ced9 has no
   unclassified row. It found four parts439 metadata-successor receipts (K, JL, JR, EL) that bind the pre-sync
   board bytes; three are outside the 15-entry FA7 list and are recorded under `found_by_census`.
-- **Re-sync.** Syncing an already synced P, EL or O board is not byte-identical (route 1 copper is dropped on
-  EL and the O boards); FA6 therefore starts from the pre-sync boards.
 
-## STOP: K FA4, UNSELECTED-BULK-1 and -3 would lose more than half their area
-`records/k-keepout-check.json`. Under the DS-345 exception as DS-376 words it (slot cut and its link field),
-future-rail-and-octave-protection loses 1163.07 of 5320 mm² (21.9 %, 14 links and COLLAR-K-SUP-8, which clears
-MH_K-SUP-8) and UNSELECTED-BULK-2 loses 1.98 of 15 mm² (13.2 %). UNSELECTED-BULK-1 would lose 9.0 of 15 mm²
-(60 %) to J705402 (P-K-P-L14.01.01.02) and UNSELECTED-BULK-3 9.3 of 15 mm² (62 %) to J705502
-(P-K-P-L14.01.02.01): not cut. Those two connectors give K's 11 items_not_allowed (target 0). The `power`
-figures (23.5 µF per rail new reserved bulk; after-reserved +12V 73.4, −12V 66.2, +5V 48.6 µF) are unchanged:
-they count the reservations, whose rect, net and height stay.
+## K FA4: the re-sited bulk reserves hold no item
+`records/k-keepout-check.json`. future-rail-and-octave-protection loses 1163.07 of 5320 mm² (21.9 %) and
+UNSELECTED-BULK-2 1.98 of 15 mm² (13.2 %) to their cuts; UNSELECTED-BULK-1 and -3 are re-sited and clear. K shows
+0 items_not_allowed (target 0); the 16 collar zones each hold only their own support hole.

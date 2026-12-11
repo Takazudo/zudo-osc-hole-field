@@ -20,8 +20,13 @@ class Fa7Consumers(unittest.TestCase):
 
     def test_one_row_per_entry_in_order(self):
         rows = self.record['entries']
-        self.assertEqual([r['entry'] for r in rows], self.consumers['outside_regen_all_generated'])
-        self.assertEqual([r['row'] for r in rows], list(range(1, 16)))
+        # DS-377 (2). Old value: 15 rows, exactly the adopt-map list. New value: those 15, then rows 16 to 18 for the
+        # K, JL and JR metadata-successor receipts. Reason: DS-377 joins the census-found receipts to the FA7 table.
+        self.assertEqual([r['entry'] for r in rows[:15]], self.consumers['outside_regen_all_generated'])
+        self.assertEqual([r['entry'].split(' ')[0] for r in rows[15:]],
+                         ['circuit/reviews/metadata-successors/%s-parts439.json' % b
+                          for b in ('osc-core', 'osc-jack-left', 'osc-jack-right')])
+        self.assertEqual([r['row'] for r in rows], list(range(1, 19)))
         for r in rows:
             with self.subTest(row=r['row']):
                 self.assertIn(r['class'], self.record['classes'])

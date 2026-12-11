@@ -12,13 +12,13 @@
    "row": 1,
    "entry": "design/stack/geometry/stack-candidate.json (scripts/stack/geometry/generate.py)",
    "class": "stale",
-   "cause": "generate.py stops with KeyError 'J900001': it reads the GH header courtyards named by the partition.json connectors (tier C, retained under DS-361), and the synced boards carry FH12 links in their place"
+   "cause": "DS-377 (2): the J900001 KeyError is fixed (a removed GH header now gives its partition land_courtyard_mm, equal to the recorded board courtyard on all 392 ruled sites; test_ds377_generators). On the synced boards generate.py now stops in the SUB pair search: 'fit conflict: no SUB pair position above the toggle at O2 for a 6.04 x 7.19 mm envelope'; the retained placement put K front parts (R1174, R1168, RB1130, R1165, RB1129, RB1131, R1154, ...) in the window. stack-candidate.json is a pre-FA planning record; it stays stale (scripts/stack/studies/fa_stage1c/records/fresh-eval-ds377.json generate)"
   },
   {
    "row": 2,
    "entry": "design/stack/geometry/links/link-gate.json (scripts/stack/geometry/links_gate.py)",
    "class": "stale",
-   "cause": "links_gate.py stops with 'LegalPlace: P-K-P-L13.01.01.01 has a legal candidate in why_no_place' on the synced boards; link-gate.json is the fixed link input of FA (DS-363 cutout, 73771f3f) and a re-placement would be a link change"
+   "cause": "DS-377 (2): check mode (links_gate.check on the ruled record, the links' own FH12 parts ignored) re-screens every placed link with no link, panel-hardware, hole or outline error; its 106 errors are board-derived lists only (59 displaced lists, 47 lists under the tails), which the re-placed boards change. A regeneration re-runs the search on the re-placed boards and diverges: LegalPlace on P-K-P-L13.01.01.01, rebind screens on JL-K-JL-L01/L05/L06/L07 and JL-P-K-JL-L01, then a stop in K outline legality for JL-P-K-JL-L01; with the FH12 parts as obstacles (the tool before the fix) three more screens name another link's FH12 part. link-gate.json stays the fixed link input of FA (scripts/stack/studies/fa_stage1c/records/fresh-eval-ds377.json links_gate)"
   },
   {
    "row": 3,
@@ -30,13 +30,13 @@
    "row": 4,
    "entry": "design/stack/geometry/links/link-net-allocation.json (scripts/stack/geometry/link_net_allocation.py)",
    "class": "stale",
-   "cause": "regeneration ends with allocation errors on P-K-P-L07, P-K-P-L08 and P-K-P-L13.01.01.01 and changes the JL, JR and P targets (JR 134 -> 118, P added 0 -> 8); FA allocates from fh12-allocation-candidate-sub.json (DS-363), which this file does not feed"
+   "cause": "DS-377 (2): the 3 allocation errors are those of the ruled record, positions and messages identical: P-K-P-L07 and P-K-P-L08 (ANALOGUE PWM_REMOTE at both outer positions) and P-K-P-L13.01.01.01 (ANALOGUE /M4A/1_REMOTE and 2_REMOTE at both ends), each the DS-78 outer-position rank preference; no DS-77, DS-120 or T1-T5 term fails and no stop. The targets change with the synced K netlist: the 8 JL-P pass-through nets (H1/H2 SLEW_BUFFERED, X1/X2 A_BUFFER, B_BUFFER, SELECTOR_REMOTE) are now on K, so JL-P 8 -> 0 and JL 117 -> 116, P adds 8; 22 LED drive/sense and unused-pin nets are no longer on K (JR 134 -> 118, JL loses 9) (scripts/stack/studies/fa_stage1c/records/fresh-eval-ds377.json allocation)"
   },
   {
    "row": 5,
    "entry": "design/stack/geometry/links/link-gate-c6-source.json (scripts/stack/link_electrical/c6_report.py)",
    "class": "stale",
-   "cause": "a retained snapshot of its source_commit that c6_report.py verifies by its source hash and never writes; its board hashes are those of that commit by design"
+   "cause": "DS-377 (2): c6_report.py --check is stale already at the parent commit d5bc7dd6: c6-pass.json predates the FA stage 1b rewrite of link-gate.json (73771f3f); the rebuilt rows are identical and only candidate_sha256 and geometry_sha256 differ. The c6 source snapshot is verified by its own hash and never written (scripts/stack/studies/fa_stage1c/records/fresh-eval-ds377.json c6)"
   },
   {
    "row": 6,
@@ -97,6 +97,27 @@
    "entry": "circuit/reviews/metadata-successors/osc-control-routed-draft-parts439.json, osc-stage-optical-parts439.json (scripts/checks/protection_study_parts439.py)",
    "class": "stale",
    "cause": "protection_study_parts439.py --check stops with 'Unreviewed bound input change; a new study is required: design/power/rail-ledger.json', a cause outside the boards; the EL board pin is also stale"
+  },
+  {
+   "row": 16,
+   "entry": "circuit/reviews/metadata-successors/osc-core-parts439.json (scripts/checks/metadata_successor.py; no writer mode)",
+   "class": "stale",
+   "cause": "metadata-successor receipt binding the pre-sync K bytes; scripts/checks/test_metadata_successor.py test_committed_receipts_verify_against_git errors with 'boards/osc-core/osc-core.kicad_pcb: working board bytes are not the receipt successor' on the synced board (DS-376 census at 21c01c64; still so after the DS-377 re-sync); the receipt has no writer: a new receipt needs accepted evidence, not a refresh",
+   "joined_by": "DS-377 (2): found by the DS-376 census, outside the 15-entry list of fh12-adopt-map"
+  },
+  {
+   "row": 17,
+   "entry": "circuit/reviews/metadata-successors/osc-jack-left-parts439.json (scripts/checks/metadata_successor.py; no writer mode)",
+   "class": "stale",
+   "cause": "metadata-successor receipt binding the pre-sync JL bytes; scripts/checks/test_metadata_successor.py test_committed_receipts_verify_against_git errors with 'boards/osc-jack-left/osc-jack-left.kicad_pcb: working board bytes are not the receipt successor' on the synced board (DS-376 census at 21c01c64; still so after the DS-377 re-sync); the receipt has no writer: a new receipt needs accepted evidence, not a refresh",
+   "joined_by": "DS-377 (2): found by the DS-376 census, outside the 15-entry list of fh12-adopt-map"
+  },
+  {
+   "row": 18,
+   "entry": "circuit/reviews/metadata-successors/osc-jack-right-parts439.json (scripts/checks/metadata_successor.py; no writer mode)",
+   "class": "stale",
+   "cause": "metadata-successor receipt binding the pre-sync JR bytes; scripts/checks/test_metadata_successor.py test_committed_receipts_verify_against_git errors with 'boards/osc-jack-right/osc-jack-right.kicad_pcb: working board bytes are not the receipt successor' on the synced board (DS-376 census at 21c01c64; still so after the DS-377 re-sync); the receipt has no writer: a new receipt needs accepted evidence, not a refresh",
+   "joined_by": "DS-377 (2): found by the DS-376 census, outside the 15-entry list of fh12-adopt-map"
   }
  ],
  "frozen_records": [
@@ -124,7 +145,8 @@
   {
    "entry": "circuit/reviews/metadata-successors/osc-core-parts439.json, osc-jack-left-parts439.json, osc-jack-right-parts439.json (and osc-stage-optical-parts439.json of row 15)",
    "class": "stale",
-   "cause": "metadata-successor receipts bind the pre-sync board bytes; test_metadata_successor test_committed_receipts_verify_against_git errors for K, JL, JR and EL at 21c01c64. They are not in the 15-entry list of fh12-adopt-map; a new receipt needs accepted evidence, not a refresh"
+   "cause": "metadata-successor receipts bind the pre-sync board bytes; test_metadata_successor test_committed_receipts_verify_against_git errors for K, JL, JR and EL at 21c01c64. They are not in the 15-entry list of fh12-adopt-map; a new receipt needs accepted evidence, not a refresh",
+   "joined_fa7_rows": "K, JL and JR are FA7 rows 16 to 18 (DS-377 (2)); EL stays under row 15"
   }
  ]
 }

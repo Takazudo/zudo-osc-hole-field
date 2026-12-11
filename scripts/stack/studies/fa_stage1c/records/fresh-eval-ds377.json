@@ -1,0 +1,1305 @@
+{
+ "decision": "DS-377 (2)",
+ "status": "check mode on the synced boards; no tracked record written; courtyard level; unvalidated drafts; #318 HOLD",
+ "boards_sha256": {
+  "boards/osc-control/osc-control-routed-draft.kicad_pcb": "111c5af77fa5fff3ebe96de988197fac36f37eb54d332c66b36477fa3b6e7f44",
+  "boards/osc-core/osc-core.kicad_pcb": "a65193662bff3f88477f7631854697d9788dcfbb2e9ed89be1e0463bfaf1ff49",
+  "boards/osc-jack-left/osc-jack-left.kicad_pcb": "4c04820e2688bff1a583a829425d84891273cb3486041d729f898d31fbdac113",
+  "boards/osc-jack-right/osc-jack-right.kicad_pcb": "0a39fb0fbc03a7873f4ab39456c149756dcda38d4c796d3cb27188f732969885",
+  "boards/osc-octave-1/osc-octave-1.kicad_pcb": "385d370820223450437f472c2b05d99afb98bbc5cc0008b2519ba84f87ffe275",
+  "boards/osc-octave-2/osc-octave-2.kicad_pcb": "c9155415b5ef6d9bd443e787aacd51aac70732fc6a5259f18107def5c4c09a0e",
+  "boards/osc-octave-3/osc-octave-3.kicad_pcb": "dabac1fc4fd33a58d796e75eb3307f25e83a1f0c006622dfea64c674635c435f",
+  "boards/osc-octave-4/osc-octave-4.kicad_pcb": "57236f1cdff89b949d705c4ea57011bc3c885eb08770fd672c83168a88b603db",
+  "boards/osc-octave-5/osc-octave-5.kicad_pcb": "17d64cfe3efe4c1d74027492cdd40ed6bc235f6f5842990f79ee85f544f1053e",
+  "boards/osc-stage-optical/osc-stage-optical.kicad_pcb": "018cc3292dd9595667a78c159e59a1ffc5b9218f0f7465929c45aaccee6dd8e4"
+ },
+ "generate": {
+  "ran": false,
+  "error": "ValueError: fit conflict: no SUB pair position above the toggle at O2 for a 6.04 x 7.19 mm envelope; windows found: []"
+ },
+ "links_gate": {
+  "as_found": {
+   "legal_place_failures": [
+    {
+     "link": "P-K-P-L13.01.01.01",
+     "where": "why_no_place",
+     "message": "P-K-P-L13.01.01.01 has a legal candidate in why_no_place"
+    },
+    {
+     "link": "JL-K-JL-L05",
+     "where": "apply_rebinds screen",
+     "message": "position rebind JL-K-JL-L05: K field on K field of JL-K-JL-L01, depth 1.07 mm, is not a listed open finding"
+    },
+    {
+     "link": "JL-K-JL-L06",
+     "where": "apply_rebinds screen",
+     "message": "position rebind JL-K-JL-L06: slot on slot of JL-K-JL-L01, depth 2.0 mm, is not a listed open finding"
+    },
+    {
+     "link": "JL-K-JL-L07",
+     "where": "apply_rebinds screen",
+     "message": "position rebind JL-K-JL-L07: slot on slot of JL-P-K-JL-L01, depth 6.71 mm, is not a listed open finding"
+    },
+    {
+     "link": "JL-K-JL-L01",
+     "where": "apply_rebinds screen",
+     "message": "position rebind JL-K-JL-L01: slot on slot of JL-K-JL-L06, depth 2.0 mm, is not a listed open finding"
+    },
+    {
+     "link": "JL-K-JL-L05",
+     "where": "apply_rebinds screen",
+     "message": "position rebind JL-K-JL-L05: K field on K field of JL-K-JL-L01, depth 1.07 mm, is not a listed open finding"
+    },
+    {
+     "link": "JL-K-JL-L06",
+     "where": "apply_rebinds screen",
+     "message": "position rebind JL-K-JL-L06: slot on slot of JL-K-JL-L01, depth 2.0 mm, is not a listed open finding"
+    },
+    {
+     "link": "JL-K-JL-L07",
+     "where": "apply_rebinds screen",
+     "message": "position rebind JL-K-JL-L07: slot on slot of JL-P-K-JL-L01, depth 6.71 mm, is not a listed open finding"
+    },
+    {
+     "link": "JL-P-K-JL-L01",
+     "where": "apply_rebinds screen",
+     "message": "position rebind JL-P-K-JL-L01: slot on slot of JL-K-JL-L07, depth 6.71 mm, is not a listed open finding"
+    }
+   ],
+   "stopped_by": "K outline legality (DS-366 step 6): JL-P-K-JL-L01: slot within 2.0 mm of the real K edge or outside K; JL-P-K-JL-L01: K field outside the real K outline less 0.30 mm"
+  },
+  "fixed": {
+   "legal_place_failures": [
+    {
+     "link": "P-K-P-L13.01.01.01",
+     "where": "why_no_place",
+     "message": "P-K-P-L13.01.01.01 has a legal candidate in why_no_place"
+    },
+    {
+     "link": "JL-K-JL-L05",
+     "where": "apply_rebinds screen",
+     "message": "position rebind JL-K-JL-L05: K field on K field of JL-K-JL-L01, depth 1.07 mm, is not a listed open finding"
+    },
+    {
+     "link": "JL-K-JL-L06",
+     "where": "apply_rebinds screen",
+     "message": "position rebind JL-K-JL-L06: slot on slot of JL-K-JL-L01, depth 2.0 mm, is not a listed open finding"
+    },
+    {
+     "link": "JL-K-JL-L07",
+     "where": "apply_rebinds screen",
+     "message": "position rebind JL-K-JL-L07: slot on slot of JL-P-K-JL-L01, depth 10.71 mm, is not a listed open finding"
+    },
+    {
+     "link": "JL-K-JL-L01",
+     "where": "apply_rebinds screen",
+     "message": "position rebind JL-K-JL-L01: slot on slot of JL-K-JL-L06, depth 2.0 mm, is not a listed open finding"
+    },
+    {
+     "link": "JL-K-JL-L05",
+     "where": "apply_rebinds screen",
+     "message": "position rebind JL-K-JL-L05: K field on K field of JL-K-JL-L01, depth 1.07 mm, is not a listed open finding"
+    },
+    {
+     "link": "JL-K-JL-L06",
+     "where": "apply_rebinds screen",
+     "message": "position rebind JL-K-JL-L06: slot on slot of JL-K-JL-L01, depth 2.0 mm, is not a listed open finding"
+    },
+    {
+     "link": "JL-K-JL-L07",
+     "where": "apply_rebinds screen",
+     "message": "position rebind JL-K-JL-L07: slot on slot of JL-P-K-JL-L01, depth 10.71 mm, is not a listed open finding"
+    },
+    {
+     "link": "JL-P-K-JL-L01",
+     "where": "apply_rebinds screen",
+     "message": "position rebind JL-P-K-JL-L01: slot on slot of JL-K-JL-L07, depth 10.71 mm, is not a listed open finding"
+    }
+   ],
+   "stopped_by": "K outline legality (DS-366 step 6): JL-P-K-JL-L01: slot within 2.0 mm of the real K edge or outside K; JL-P-K-JL-L01: K field outside the real K outline less 0.30 mm; JL-P-K-JL-L01: K tail off the real K outline"
+  },
+  "check_ruled": {
+   "errors": 106,
+   "by_kind": {
+    "recorded displaced lists differ": 59,
+    "recorded lists under the tails differ": 47
+   },
+   "screen_or_other_errors": [],
+   "board_list_links": [
+    "JL-K-JL-L01",
+    "JL-K-JL-L02",
+    "JL-K-JL-L03",
+    "JL-K-JL-L04",
+    "JL-K-JL-L05",
+    "JL-K-JL-L06",
+    "JL-K-JL-L07",
+    "JL-K-JL-L08",
+    "JL-K-JL-L09",
+    "JL-P-K-JL-L01",
+    "JL-P-K-P-L01.01.01.01",
+    "JR-K-JR-L01",
+    "JR-K-JR-L02",
+    "JR-K-JR-L03",
+    "JR-K-JR-L04",
+    "JR-K-JR-L05",
+    "JR-K-JR-L06",
+    "JR-K-JR-L07",
+    "O-K-O1",
+    "O-K-O3",
+    "O-K-O5",
+    "P-K-P-L01.01.01",
+    "P-K-P-L01.01.02",
+    "P-K-P-L01.02.01",
+    "P-K-P-L02.01.01",
+    "P-K-P-L03.01",
+    "P-K-P-L03.02.01",
+    "P-K-P-L04.01.01.01",
+    "P-K-P-L04.01.02.01",
+    "P-K-P-L04.02.01.02",
+    "P-K-P-L05.01.01",
+    "P-K-P-L06.01.01",
+    "P-K-P-L06.01.02.01",
+    "P-K-P-L06.02",
+    "P-K-P-L06.03.01",
+    "P-K-P-L07",
+    "P-K-P-L08",
+    "P-K-P-L10.01.01.01",
+    "P-K-P-L10.01.02",
+    "P-K-P-L10.02",
+    "P-K-P-L11.01.01.01",
+    "P-K-P-L11.01.01.02",
+    "P-K-P-L11.01.02.01",
+    "P-K-P-L12.01.01.02",
+    "P-K-P-L12.01.02.02",
+    "P-K-P-L12.02.01.01",
+    "P-K-P-L12.02.01.02",
+    "P-K-P-L13.01.01.01",
+    "P-K-P-L13.01.01.02",
+    "P-K-P-L13.01.02.01",
+    "P-K-P-L14.01.01.02",
+    "P-K-P-L14.01.02.01",
+    "P-K-P-L14.01.02.02",
+    "P-K-P-L14.02.01.02",
+    "P-K-P-L15.01.01.01",
+    "P-K-P-L15.01.01.02",
+    "P-K-P-L15.01.02.01",
+    "P-K-P-L15.01.02.02",
+    "P-K-P-L15.02.01.01"
+   ]
+  },
+  "classification": [
+   {
+    "run": "as_found",
+    "link": "P-K-P-L13.01.01.01",
+    "where": "why_no_place",
+    "message": "P-K-P-L13.01.01.01 has a legal candidate in why_no_place",
+    "links_named": [
+     "P-K-P-L13.01.01.01"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J702702",
+      "link_id": "P-K-P-L03.01"
+     },
+     {
+      "board": "K",
+      "ref": "J705102",
+      "link_id": "P-K-P-L13.01.01.01"
+     }
+    ],
+    "class": "also in the fixed run (classed there)"
+   },
+   {
+    "run": "as_found",
+    "link": "JL-K-JL-L05",
+    "where": "apply_rebinds screen",
+    "message": "position rebind JL-K-JL-L05: K field on K field of JL-K-JL-L01, depth 1.07 mm, is not a listed open finding",
+    "links_named": [
+     "JL-K-JL-L01",
+     "JL-K-JL-L05"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J700502",
+      "link_id": "JL-K-JL-L05"
+     },
+     {
+      "board": "JL",
+      "ref": "J700501",
+      "link_id": "JL-K-JL-L05"
+     },
+     {
+      "board": "JL",
+      "ref": "J700601",
+      "link_id": "JL-K-JL-L06"
+     }
+    ],
+    "class": "also in the fixed run (classed there)"
+   },
+   {
+    "run": "as_found",
+    "link": "JL-K-JL-L06",
+    "where": "apply_rebinds screen",
+    "message": "position rebind JL-K-JL-L06: slot on slot of JL-K-JL-L01, depth 2.0 mm, is not a listed open finding",
+    "links_named": [
+     "JL-K-JL-L01",
+     "JL-K-JL-L06"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J700502",
+      "link_id": "JL-K-JL-L05"
+     },
+     {
+      "board": "K",
+      "ref": "J700602",
+      "link_id": "JL-K-JL-L06"
+     },
+     {
+      "board": "JL",
+      "ref": "J700101",
+      "link_id": "JL-K-JL-L01"
+     },
+     {
+      "board": "JL",
+      "ref": "J700601",
+      "link_id": "JL-K-JL-L06"
+     }
+    ],
+    "class": "also in the fixed run (classed there)"
+   },
+   {
+    "run": "as_found",
+    "link": "JL-K-JL-L07",
+    "where": "apply_rebinds screen",
+    "message": "position rebind JL-K-JL-L07: slot on slot of JL-P-K-JL-L01, depth 6.71 mm, is not a listed open finding",
+    "links_named": [
+     "JL-K-JL-L07",
+     "JL-P-K-JL-L01"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J700702",
+      "link_id": "JL-K-JL-L07"
+     },
+     {
+      "board": "JL",
+      "ref": "J700701",
+      "link_id": "JL-K-JL-L07"
+     },
+     {
+      "board": "JL",
+      "ref": "J701001",
+      "link_id": "JL-P-K-JL-L01"
+     }
+    ],
+    "class": "other link's FH12 part (tool fix)"
+   },
+   {
+    "run": "as_found",
+    "link": "JL-K-JL-L01",
+    "where": "apply_rebinds screen",
+    "message": "position rebind JL-K-JL-L01: slot on slot of JL-K-JL-L06, depth 2.0 mm, is not a listed open finding",
+    "links_named": [
+     "JL-K-JL-L01",
+     "JL-K-JL-L06"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J700102",
+      "link_id": "JL-K-JL-L01"
+     },
+     {
+      "board": "K",
+      "ref": "J700602",
+      "link_id": "JL-K-JL-L06"
+     },
+     {
+      "board": "JL",
+      "ref": "J700101",
+      "link_id": "JL-K-JL-L01"
+     }
+    ],
+    "class": "also in the fixed run (classed there)"
+   },
+   {
+    "run": "as_found",
+    "link": "JL-K-JL-L05",
+    "where": "apply_rebinds screen",
+    "message": "position rebind JL-K-JL-L05: K field on K field of JL-K-JL-L01, depth 1.07 mm, is not a listed open finding",
+    "links_named": [
+     "JL-K-JL-L01",
+     "JL-K-JL-L05"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J700502",
+      "link_id": "JL-K-JL-L05"
+     },
+     {
+      "board": "JL",
+      "ref": "J700501",
+      "link_id": "JL-K-JL-L05"
+     },
+     {
+      "board": "JL",
+      "ref": "J700601",
+      "link_id": "JL-K-JL-L06"
+     }
+    ],
+    "class": "also in the fixed run (classed there)"
+   },
+   {
+    "run": "as_found",
+    "link": "JL-K-JL-L06",
+    "where": "apply_rebinds screen",
+    "message": "position rebind JL-K-JL-L06: slot on slot of JL-K-JL-L01, depth 2.0 mm, is not a listed open finding",
+    "links_named": [
+     "JL-K-JL-L01",
+     "JL-K-JL-L06"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J700502",
+      "link_id": "JL-K-JL-L05"
+     },
+     {
+      "board": "K",
+      "ref": "J700602",
+      "link_id": "JL-K-JL-L06"
+     },
+     {
+      "board": "JL",
+      "ref": "J700101",
+      "link_id": "JL-K-JL-L01"
+     },
+     {
+      "board": "JL",
+      "ref": "J700601",
+      "link_id": "JL-K-JL-L06"
+     }
+    ],
+    "class": "also in the fixed run (classed there)"
+   },
+   {
+    "run": "as_found",
+    "link": "JL-K-JL-L07",
+    "where": "apply_rebinds screen",
+    "message": "position rebind JL-K-JL-L07: slot on slot of JL-P-K-JL-L01, depth 6.71 mm, is not a listed open finding",
+    "links_named": [
+     "JL-K-JL-L07",
+     "JL-P-K-JL-L01"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J700702",
+      "link_id": "JL-K-JL-L07"
+     },
+     {
+      "board": "JL",
+      "ref": "J700701",
+      "link_id": "JL-K-JL-L07"
+     },
+     {
+      "board": "JL",
+      "ref": "J701001",
+      "link_id": "JL-P-K-JL-L01"
+     }
+    ],
+    "class": "other link's FH12 part (tool fix)"
+   },
+   {
+    "run": "as_found",
+    "link": "JL-P-K-JL-L01",
+    "where": "apply_rebinds screen",
+    "message": "position rebind JL-P-K-JL-L01: slot on slot of JL-K-JL-L07, depth 6.71 mm, is not a listed open finding",
+    "links_named": [
+     "JL-K-JL-L07",
+     "JL-P-K-JL-L01"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J700702",
+      "link_id": "JL-K-JL-L07"
+     },
+     {
+      "board": "K",
+      "ref": "J701002",
+      "link_id": "JL-P-K-JL-L01"
+     },
+     {
+      "board": "JL",
+      "ref": "J700401",
+      "link_id": "JL-K-JL-L04"
+     },
+     {
+      "board": "JL",
+      "ref": "J701001",
+      "link_id": "JL-P-K-JL-L01"
+     }
+    ],
+    "class": "other link's FH12 part (tool fix)"
+   },
+   {
+    "run": "fixed",
+    "link": "P-K-P-L13.01.01.01",
+    "where": "why_no_place",
+    "message": "P-K-P-L13.01.01.01 has a legal candidate in why_no_place",
+    "links_named": [
+     "P-K-P-L13.01.01.01"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J702702",
+      "link_id": "P-K-P-L03.01"
+     },
+     {
+      "board": "K",
+      "ref": "J705102",
+      "link_id": "P-K-P-L13.01.01.01"
+     }
+    ],
+    "class": "regeneration divergence (the ruled placement passes check mode)"
+   },
+   {
+    "run": "fixed",
+    "link": "JL-K-JL-L05",
+    "where": "apply_rebinds screen",
+    "message": "position rebind JL-K-JL-L05: K field on K field of JL-K-JL-L01, depth 1.07 mm, is not a listed open finding",
+    "links_named": [
+     "JL-K-JL-L01",
+     "JL-K-JL-L05"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J700502",
+      "link_id": "JL-K-JL-L05"
+     },
+     {
+      "board": "JL",
+      "ref": "J700501",
+      "link_id": "JL-K-JL-L05"
+     },
+     {
+      "board": "JL",
+      "ref": "J700601",
+      "link_id": "JL-K-JL-L06"
+     }
+    ],
+    "class": "regeneration divergence (the ruled placement passes check mode)"
+   },
+   {
+    "run": "fixed",
+    "link": "JL-K-JL-L06",
+    "where": "apply_rebinds screen",
+    "message": "position rebind JL-K-JL-L06: slot on slot of JL-K-JL-L01, depth 2.0 mm, is not a listed open finding",
+    "links_named": [
+     "JL-K-JL-L01",
+     "JL-K-JL-L06"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J700502",
+      "link_id": "JL-K-JL-L05"
+     },
+     {
+      "board": "K",
+      "ref": "J700602",
+      "link_id": "JL-K-JL-L06"
+     },
+     {
+      "board": "JL",
+      "ref": "J700101",
+      "link_id": "JL-K-JL-L01"
+     },
+     {
+      "board": "JL",
+      "ref": "J700601",
+      "link_id": "JL-K-JL-L06"
+     }
+    ],
+    "class": "regeneration divergence (the ruled placement passes check mode)"
+   },
+   {
+    "run": "fixed",
+    "link": "JL-K-JL-L07",
+    "where": "apply_rebinds screen",
+    "message": "position rebind JL-K-JL-L07: slot on slot of JL-P-K-JL-L01, depth 10.71 mm, is not a listed open finding",
+    "links_named": [
+     "JL-K-JL-L07",
+     "JL-P-K-JL-L01"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J700702",
+      "link_id": "JL-K-JL-L07"
+     },
+     {
+      "board": "JL",
+      "ref": "J700701",
+      "link_id": "JL-K-JL-L07"
+     },
+     {
+      "board": "JL",
+      "ref": "J701001",
+      "link_id": "JL-P-K-JL-L01"
+     }
+    ],
+    "class": "regeneration divergence (the ruled placement passes check mode)"
+   },
+   {
+    "run": "fixed",
+    "link": "JL-K-JL-L01",
+    "where": "apply_rebinds screen",
+    "message": "position rebind JL-K-JL-L01: slot on slot of JL-K-JL-L06, depth 2.0 mm, is not a listed open finding",
+    "links_named": [
+     "JL-K-JL-L01",
+     "JL-K-JL-L06"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J700102",
+      "link_id": "JL-K-JL-L01"
+     },
+     {
+      "board": "K",
+      "ref": "J700602",
+      "link_id": "JL-K-JL-L06"
+     },
+     {
+      "board": "JL",
+      "ref": "J700101",
+      "link_id": "JL-K-JL-L01"
+     }
+    ],
+    "class": "regeneration divergence (the ruled placement passes check mode)"
+   },
+   {
+    "run": "fixed",
+    "link": "JL-K-JL-L05",
+    "where": "apply_rebinds screen",
+    "message": "position rebind JL-K-JL-L05: K field on K field of JL-K-JL-L01, depth 1.07 mm, is not a listed open finding",
+    "links_named": [
+     "JL-K-JL-L01",
+     "JL-K-JL-L05"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J700502",
+      "link_id": "JL-K-JL-L05"
+     },
+     {
+      "board": "JL",
+      "ref": "J700501",
+      "link_id": "JL-K-JL-L05"
+     },
+     {
+      "board": "JL",
+      "ref": "J700601",
+      "link_id": "JL-K-JL-L06"
+     }
+    ],
+    "class": "regeneration divergence (the ruled placement passes check mode)"
+   },
+   {
+    "run": "fixed",
+    "link": "JL-K-JL-L06",
+    "where": "apply_rebinds screen",
+    "message": "position rebind JL-K-JL-L06: slot on slot of JL-K-JL-L01, depth 2.0 mm, is not a listed open finding",
+    "links_named": [
+     "JL-K-JL-L01",
+     "JL-K-JL-L06"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J700502",
+      "link_id": "JL-K-JL-L05"
+     },
+     {
+      "board": "K",
+      "ref": "J700602",
+      "link_id": "JL-K-JL-L06"
+     },
+     {
+      "board": "JL",
+      "ref": "J700101",
+      "link_id": "JL-K-JL-L01"
+     },
+     {
+      "board": "JL",
+      "ref": "J700601",
+      "link_id": "JL-K-JL-L06"
+     }
+    ],
+    "class": "regeneration divergence (the ruled placement passes check mode)"
+   },
+   {
+    "run": "fixed",
+    "link": "JL-K-JL-L07",
+    "where": "apply_rebinds screen",
+    "message": "position rebind JL-K-JL-L07: slot on slot of JL-P-K-JL-L01, depth 10.71 mm, is not a listed open finding",
+    "links_named": [
+     "JL-K-JL-L07",
+     "JL-P-K-JL-L01"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J700702",
+      "link_id": "JL-K-JL-L07"
+     },
+     {
+      "board": "JL",
+      "ref": "J700701",
+      "link_id": "JL-K-JL-L07"
+     },
+     {
+      "board": "JL",
+      "ref": "J701001",
+      "link_id": "JL-P-K-JL-L01"
+     }
+    ],
+    "class": "regeneration divergence (the ruled placement passes check mode)"
+   },
+   {
+    "run": "fixed",
+    "link": "JL-P-K-JL-L01",
+    "where": "apply_rebinds screen",
+    "message": "position rebind JL-P-K-JL-L01: slot on slot of JL-K-JL-L07, depth 10.71 mm, is not a listed open finding",
+    "links_named": [
+     "JL-K-JL-L07",
+     "JL-P-K-JL-L01"
+    ],
+    "fh12_parts_under_ruled_geometry": [
+     {
+      "board": "K",
+      "ref": "J700702",
+      "link_id": "JL-K-JL-L07"
+     },
+     {
+      "board": "K",
+      "ref": "J701002",
+      "link_id": "JL-P-K-JL-L01"
+     },
+     {
+      "board": "JL",
+      "ref": "J700401",
+      "link_id": "JL-K-JL-L04"
+     },
+     {
+      "board": "JL",
+      "ref": "J701001",
+      "link_id": "JL-P-K-JL-L01"
+     }
+    ],
+    "class": "regeneration divergence (the ruled placement passes check mode)"
+   }
+  ],
+  "stop": []
+ },
+ "allocation": {
+  "equal_to_ruled": false,
+  "stop": [],
+  "summary": {
+   "JL": {
+    "ruled": {
+     "target": 117,
+     "kept": 108,
+     "freed": 0,
+     "added": 9,
+     "spares": 0,
+     "no_free_position": 0
+    },
+    "fresh": {
+     "target": 116,
+     "kept": 108,
+     "freed": 0,
+     "added": 8,
+     "spares": 0,
+     "no_free_position": 0
+    }
+   },
+   "JR": {
+    "ruled": {
+     "target": 134,
+     "kept": 118,
+     "freed": 0,
+     "added": 16,
+     "spares": 0,
+     "no_free_position": 0
+    },
+    "fresh": {
+     "target": 118,
+     "kept": 118,
+     "freed": 0,
+     "added": 0,
+     "spares": 0,
+     "no_free_position": 0
+    }
+   },
+   "P": {
+    "ruled": {
+     "target": 246,
+     "kept": 246,
+     "freed": 18,
+     "added": 0,
+     "spares": 4,
+     "no_free_position": 0
+    },
+    "fresh": {
+     "target": 254,
+     "kept": 246,
+     "freed": 18,
+     "added": 8,
+     "spares": 4,
+     "no_free_position": 0
+    }
+   },
+   "JL-P": {
+    "ruled": {
+     "target": 8,
+     "kept": 16,
+     "freed": 0,
+     "added": 0,
+     "spares": 0,
+     "no_free_position": 0
+    },
+    "fresh": {
+     "target": 0,
+     "kept": 0,
+     "freed": 16,
+     "added": 0,
+     "spares": 0,
+     "no_free_position": 0
+    }
+   }
+  },
+  "errors": [
+   {
+    "link": "P-K-P-L07",
+    "front_board": "P",
+    "allocation_errors_a8": [
+     "outer signal positions carry ANALOGUE and ANALOGUE, the preference of DS-78 asks for ranks [1, 1]"
+    ],
+    "positions": [
+     {
+      "pos": 1,
+      "kind": "signal",
+      "net": "/O1/PWM_REMOTE",
+      "class": "ANALOGUE",
+      "site": "K-P-86"
+     },
+     {
+      "pos": 2,
+      "kind": "ground"
+     },
+     {
+      "pos": 3,
+      "kind": "signal",
+      "net": "/O1/LFO_REF",
+      "class": "PRECISION",
+      "site": "K-P-84"
+     },
+     {
+      "pos": 4,
+      "kind": "ground"
+     },
+     {
+      "pos": 5,
+      "kind": "signal",
+      "net": "/O1/RANGE_CV",
+      "class": "PRECISION",
+      "site": "K-P-86"
+     },
+     {
+      "pos": 6,
+      "kind": "ground"
+     },
+     {
+      "pos": 7,
+      "kind": "signal",
+      "net": "/O2/LFO_REF",
+      "class": "PRECISION",
+      "site": "K-P-91"
+     },
+     {
+      "pos": 8,
+      "kind": "ground"
+     },
+     {
+      "pos": 9,
+      "kind": "signal",
+      "net": "/O2/RANGE_CV",
+      "class": "PRECISION",
+      "site": "K-P-93"
+     },
+     {
+      "pos": 10,
+      "kind": "ground"
+     },
+     {
+      "pos": 11,
+      "kind": "signal",
+      "net": "/O3/LFO_REF",
+      "class": "PRECISION",
+      "site": "K-P-98"
+     },
+     {
+      "pos": 12,
+      "kind": "ground"
+     },
+     {
+      "pos": 13,
+      "kind": "signal",
+      "net": "/O3/SOFT_DRIVE",
+      "class": "LOGIC",
+      "site": "K-P-101"
+     },
+     {
+      "pos": 14,
+      "kind": "ground"
+     },
+     {
+      "pos": 15,
+      "kind": "signal",
+      "net": "/O3/SYNC_GATE",
+      "class": "LOGIC",
+      "site": "K-P-101"
+     },
+     {
+      "pos": 16,
+      "kind": "ground"
+     },
+     {
+      "pos": 17,
+      "kind": "signal",
+      "net": "/O1/HARD_DRIVE",
+      "class": "LOGIC",
+      "site": "K-P-84"
+     },
+     {
+      "pos": 18,
+      "kind": "signal",
+      "net": "/O1/SOFT_DRIVE",
+      "class": "LOGIC",
+      "site": "K-P-87"
+     },
+     {
+      "pos": 19,
+      "kind": "ground"
+     },
+     {
+      "pos": 20,
+      "kind": "signal",
+      "net": "/O1/SYNC_GATE",
+      "class": "LOGIC",
+      "site": "K-P-87"
+     },
+     {
+      "pos": 21,
+      "kind": "ground"
+     },
+     {
+      "pos": 22,
+      "kind": "signal",
+      "net": "/O2/HARD_DRIVE",
+      "class": "LOGIC",
+      "site": "K-P-91"
+     },
+     {
+      "pos": 23,
+      "kind": "signal",
+      "net": "/O2/SOFT_DRIVE",
+      "class": "LOGIC",
+      "site": "K-P-94"
+     },
+     {
+      "pos": 24,
+      "kind": "ground"
+     },
+     {
+      "pos": 25,
+      "kind": "signal",
+      "net": "/O2/SYNC_GATE",
+      "class": "LOGIC",
+      "site": "K-P-94"
+     },
+     {
+      "pos": 26,
+      "kind": "ground"
+     },
+     {
+      "pos": 27,
+      "kind": "signal",
+      "net": "/O3/HARD_DRIVE",
+      "class": "LOGIC",
+      "site": "K-P-98"
+     },
+     {
+      "pos": 28,
+      "kind": "ground"
+     },
+     {
+      "pos": 29,
+      "kind": "signal",
+      "net": "/O2/PWM_REMOTE",
+      "class": "ANALOGUE",
+      "site": "K-P-93"
+     },
+     {
+      "pos": 30,
+      "kind": "unused"
+     },
+     {
+      "pos": 31,
+      "kind": "unused"
+     },
+     {
+      "pos": 32,
+      "kind": "unused"
+     },
+     {
+      "pos": 33,
+      "kind": "unused"
+     },
+     {
+      "pos": 34,
+      "kind": "unused"
+     },
+     {
+      "pos": 35,
+      "kind": "unused"
+     },
+     {
+      "pos": 36,
+      "kind": "unused"
+     },
+     {
+      "pos": 37,
+      "kind": "unused"
+     },
+     {
+      "pos": 38,
+      "kind": "unused"
+     },
+     {
+      "pos": 39,
+      "kind": "unused"
+     },
+     {
+      "pos": 40,
+      "kind": "unused"
+     }
+    ]
+   },
+   {
+    "link": "P-K-P-L08",
+    "front_board": "P",
+    "allocation_errors_a8": [
+     "outer signal positions carry ANALOGUE and ANALOGUE, the preference of DS-78 asks for ranks [1, 1]"
+    ],
+    "positions": [
+     {
+      "pos": 1,
+      "kind": "signal",
+      "net": "/O3/PWM_REMOTE",
+      "class": "ANALOGUE",
+      "site": "K-P-100"
+     },
+     {
+      "pos": 2,
+      "kind": "ground"
+     },
+     {
+      "pos": 3,
+      "kind": "signal",
+      "net": "/O3/RANGE_CV",
+      "class": "PRECISION",
+      "site": "K-P-100"
+     },
+     {
+      "pos": 4,
+      "kind": "ground"
+     },
+     {
+      "pos": 5,
+      "kind": "signal",
+      "net": "/O4/LFO_REF",
+      "class": "PRECISION",
+      "site": "K-P-105"
+     },
+     {
+      "pos": 6,
+      "kind": "ground"
+     },
+     {
+      "pos": 7,
+      "kind": "signal",
+      "net": "/O4/LOCAL_REF5",
+      "class": "PRECISION",
+      "site": "K-P-106"
+     },
+     {
+      "pos": 8,
+      "kind": "ground"
+     },
+     {
+      "pos": 9,
+      "kind": "signal",
+      "net": "/O4/LOCAL_REFN5",
+      "class": "PRECISION",
+      "site": "K-P-106"
+     },
+     {
+      "pos": 10,
+      "kind": "ground"
+     },
+     {
+      "pos": 11,
+      "kind": "signal",
+      "net": "/O5/LOCAL_REF5",
+      "class": "PRECISION",
+      "site": "K-P-113"
+     },
+     {
+      "pos": 12,
+      "kind": "ground"
+     },
+     {
+      "pos": 13,
+      "kind": "signal",
+      "net": "/O5/LOCAL_REFN5",
+      "class": "PRECISION",
+      "site": "K-P-113"
+     },
+     {
+      "pos": 14,
+      "kind": "ground"
+     },
+     {
+      "pos": 15,
+      "kind": "signal",
+      "net": "/O5/RANGE_CV",
+      "class": "PRECISION",
+      "site": "K-P-114"
+     },
+     {
+      "pos": 16,
+      "kind": "ground"
+     },
+     {
+      "pos": 17,
+      "kind": "signal",
+      "net": "/O4/HARD_DRIVE",
+      "class": "LOGIC",
+      "site": "K-P-105"
+     },
+     {
+      "pos": 18,
+      "kind": "signal",
+      "net": "/O4/SOFT_DRIVE",
+      "class": "LOGIC",
+      "site": "K-P-108"
+     },
+     {
+      "pos": 19,
+      "kind": "ground"
+     },
+     {
+      "pos": 20,
+      "kind": "signal",
+      "net": "/O4/SYNC_GATE",
+      "class": "LOGIC",
+      "site": "K-P-108"
+     },
+     {
+      "pos": 21,
+      "kind": "ground"
+     },
+     {
+      "pos": 22,
+      "kind": "signal",
+      "net": "/O5/SOFT_DRIVE",
+      "class": "LOGIC",
+      "site": "K-P-115"
+     },
+     {
+      "pos": 23,
+      "kind": "ground"
+     },
+     {
+      "pos": 24,
+      "kind": "signal",
+      "net": "/O5/SYNC_GATE",
+      "class": "LOGIC",
+      "site": "K-P-115"
+     },
+     {
+      "pos": 25,
+      "kind": "ground"
+     },
+     {
+      "pos": 26,
+      "kind": "spare",
+      "label": "O2:SUB_SEL_A"
+     },
+     {
+      "pos": 27,
+      "kind": "spare",
+      "label": "O2:SUB_SEL_B"
+     },
+     {
+      "pos": 28,
+      "kind": "ground"
+     },
+     {
+      "pos": 29,
+      "kind": "spare",
+      "label": "O4:SUB_SEL_A"
+     },
+     {
+      "pos": 30,
+      "kind": "spare",
+      "label": "O4:SUB_SEL_B"
+     },
+     {
+      "pos": 31,
+      "kind": "ground"
+     },
+     {
+      "pos": 32,
+      "kind": "signal",
+      "net": "/O5/PWM_REMOTE",
+      "class": "ANALOGUE",
+      "site": "K-P-114"
+     },
+     {
+      "pos": 33,
+      "kind": "unused"
+     },
+     {
+      "pos": 34,
+      "kind": "unused"
+     },
+     {
+      "pos": 35,
+      "kind": "unused"
+     },
+     {
+      "pos": 36,
+      "kind": "unused"
+     },
+     {
+      "pos": 37,
+      "kind": "unused"
+     },
+     {
+      "pos": 38,
+      "kind": "unused"
+     },
+     {
+      "pos": 39,
+      "kind": "unused"
+     },
+     {
+      "pos": 40,
+      "kind": "unused"
+     }
+    ]
+   },
+   {
+    "link": "P-K-P-L13.01.01.01",
+    "front_board": "P",
+    "allocation_errors_a8": [
+     "outer signal positions carry ANALOGUE and ANALOGUE, the preference of DS-78 asks for ranks [1, 2]"
+    ],
+    "positions": [
+     {
+      "pos": 1,
+      "kind": "signal",
+      "net": "/M4A/1_REMOTE",
+      "class": "ANALOGUE",
+      "site": "K-P-57"
+     },
+     {
+      "pos": 2,
+      "kind": "ground"
+     },
+     {
+      "pos": 3,
+      "kind": "signal",
+      "net": "/E6/STAGE_FALL",
+      "class": "LOGIC",
+      "site": "K-P-39"
+     },
+     {
+      "pos": 4,
+      "kind": "signal",
+      "net": "/E6/TRIG_ACTIVE",
+      "class": "LOGIC",
+      "site": "K-P-39"
+     },
+     {
+      "pos": 5,
+      "kind": "ground"
+     },
+     {
+      "pos": 6,
+      "kind": "signal",
+      "net": "/E1/TRIG_ACTIVE",
+      "class": "LOGIC",
+      "site": "K-P-19"
+     },
+     {
+      "pos": 7,
+      "kind": "ground"
+     },
+     {
+      "pos": 8,
+      "kind": "signal",
+      "net": "/M4A/2_REMOTE",
+      "class": "ANALOGUE",
+      "site": "K-P-57"
+     }
+    ]
+   }
+  ],
+  "ruled_errors": [
+   "P-K-P-L07",
+   "P-K-P-L08",
+   "P-K-P-L13.01.01.01"
+  ]
+ },
+ "c6": {
+  "exit": 1,
+  "stdout": "stale",
+  "stderr": "",
+  "top_level_fields_that_differ": {
+   "candidate_sha256": [
+    "793b7f1962a1c14855b11a36cba57f7544f20ac7c889b3d2e3135ab96be54c9d",
+    "75934ad14aba882e3145295ea6dbab29810b8195b85cfef8ef82dc154f44e816"
+   ],
+   "geometry_sha256": [
+    "c9da0a3ddda1e426737e67974e4f9b8a321602c6efc5bd1258075cecd7581709",
+    "00d406204ad5b8bee06dd4f970d4819d6fb5070598364fa3f4202e557dfaa338"
+   ]
+  },
+  "rows_that_differ": {}
+ }
+}

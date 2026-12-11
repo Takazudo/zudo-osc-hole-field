@@ -6,6 +6,7 @@ clearance, a tolerance result or a physical fit.
 import copy
 import hashlib
 import json
+import re
 import math
 from pathlib import Path
 
@@ -275,6 +276,24 @@ class Obstacles:
     def hits(self, side, rect, skip=()):
         return sorted({payload for r, payload in self.index[side].near(rect)
                        if payload[0] not in skip and inter(rect, r)})
+
+
+LINK_ID_RE = re.compile(r'\(property "LinkId" "([^"]*)"')
+REFERENCE_RE = re.compile(r'\(property "Reference" "([^"]*)"')
+
+
+def link_part_refs(path):
+    """References of the footprints that carry a LinkId field: the FH12 parts of the links themselves, which the FA
+    sync places on the boards (DS-377 (2)). Boards from before the sync carry none."""
+    text = Path(path).read_text(encoding='utf-8')
+    out = set()
+    for block in text.split('\n\t(footprint "')[1:]:
+        head = block.split('\n\t\t(pad ', 1)[0]
+        if LINK_ID_RE.search(head):
+            m = REFERENCE_RE.search(head)
+            if m:
+                out.add(m.group(1))
+    return frozenset(out)
 
 
 def retired_k_headers(ci):
