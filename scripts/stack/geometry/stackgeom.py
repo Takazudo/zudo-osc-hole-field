@@ -36,6 +36,7 @@ BOARD_FILES = {
     'O4': 'boards/osc-octave-4/osc-octave-4.kicad_pcb',
     'O5': 'boards/osc-octave-5/osc-octave-5.kicad_pcb',
 }
+ROUTED_DRAFT_P = 'boards/osc-control/osc-control-routed-draft.kicad_pcb'
 JSON_FILES = {
     'partition': 'design/partition/partition.json',
     'lock': 'design/grid/placements.lock.json',
@@ -120,13 +121,25 @@ def load_raw(root=ROOT):
     return {k: json.loads((Path(root) / p).read_text()) for k, p in JSON_FILES.items()}
 
 
-def load_boards(raw, root=ROOT, files=BOARD_FILES):
+def board_files(root=ROOT):
+    """BOARD_FILES as read at `root`. P is the synced layout board only where that board carries the FA LinkId parts
+    (DS-350 (3)); a snapshot root from before the FA sync (the mc04 studies) has no such board and reads the routed
+    draft, the P board those studies recorded."""
+    files = dict(BOARD_FILES)
+    layout = Path(root) / files['P']
+    if not layout.is_file() or not link_part_refs(layout):
+        files['P'] = ROUTED_DRAFT_P
+    return files
+
+
+def load_boards(raw, root=ROOT, files=None):
     t = raw['lock']['frame']['kicad_translation_mm']
+    files = board_files(root) if files is None else files
     return {k: kicad_extract.parse_board(Path(root) / p, (t['x'], t['y'])) for k, p in files.items()}
 
 
 def input_hashes(root=ROOT):
-    paths = list(JSON_FILES.values()) + list(BOARD_FILES.values()) + PROGRAM_FILES
+    paths = list(JSON_FILES.values()) + list(board_files(root).values()) + PROGRAM_FILES
     return {p: sha256_file(Path(root) / p) for p in sorted(paths)}
 
 

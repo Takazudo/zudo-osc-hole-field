@@ -42,19 +42,20 @@ GATE_OPTIONS_FILE = 'design/stack/geometry/links/link-gate-options.json'
 LINK_ELECTRICAL_FILE = 'design/stack/link-electrical/inputs.json'
 
 
-def input_board_files():
-    return {k: sg.BOARD_FILES[k] for k in ('K',) + FRONTS + ADAPTERS}
+def input_board_files(root=sg.ROOT):
+    files = sg.board_files(root)
+    return {k: files[k] for k in ('K',) + FRONTS + ADAPTERS}
 
 
-def load_input_files():
+def load_input_files(root=sg.ROOT):
     """Every file load_inputs() reads, so that a caller can refuse a missing one before reading anything."""
-    return list(dict.fromkeys([*sg.JSON_FILES.values(), *input_board_files().values(), CANDIDATE_FILE,
+    return list(dict.fromkeys([*sg.JSON_FILES.values(), *input_board_files(root).values(), CANDIDATE_FILE,
                                LINK_OPTIONS_FILE, GATE_OPTIONS_FILE, LINK_ELECTRICAL_FILE, FIXING_FILE, COMPLIANCE_FILE]))
 
 
 def load_inputs(root=sg.ROOT):
     raw = sg.load_raw(root)
-    boards = sg.load_boards(raw, root, files=input_board_files())
+    boards = sg.load_boards(raw, root, files=input_board_files(root))
     ci = sg.canonical_inputs(raw, boards)
     root = Path(root)
     cand = json.loads((root / CANDIDATE_FILE).read_text())['candidate']
@@ -76,7 +77,7 @@ def input_hashes(inp):
     paths = ['design/stack/geometry/stack-candidate.json', 'design/stack/geometry/links/link-options.json',
              'design/stack/geometry/links/link-gate-options.json', 'design/stack/geometry/check-report.json',
              'design/stack/geometry/parameters.json', sg.JSON_FILES['partition'], sg.JSON_FILES['lock']]
-    paths += [sg.BOARD_FILES[k] for k in ('K',) + FRONTS + ADAPTERS] + PROGRAM
+    paths += list(input_board_files(root).values()) + PROGRAM
     out = {p: sg.sha256_file(root / p) for p in sorted(paths)}
     # the class rules object only, so that the link-electrical results (which read this study) are not an input
     out['design/stack/link-electrical/inputs.json#classes'] = pinned_object(inp['class_rules'])
@@ -722,7 +723,7 @@ class GateModel(links.Model):
             self.panel[key] = {r['ref'] for r in lock if r.get('domain') == 'O' and r['ref'] in refs}
             drop = {s['front_replaces'] for s in ad if s['front_board'] == key} if adapters else set()
             self.dropped[key] = sorted(drop)
-            self.link_parts[key] = sg.link_part_refs(Path(inp['root']) / sg.BOARD_FILES[key])  # DS-377 (2)
+            self.link_parts[key] = sg.link_part_refs(Path(inp['root']) / sg.board_files(inp['root'])[key])  # DS-377 (2)
             obs = sg.Obstacles(ci['boards'][key], model, drop=frozenset(drop) | self.link_parts[key])
             for face in 'FB':
                 d, fb = sg.RectIndex(), sg.RectIndex()

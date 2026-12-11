@@ -322,7 +322,7 @@
    "readers": [
     {
      "path": "scripts/checks/partition35_mechanical.py",
-     "role": "generator of this output; not rewritten (DS-359)"
+     "role": "generator of this output; not rewritten for flat links (DS-359); DS-378 (2) adds only the report-only K service-aperture term block"
     },
     {
      "path": "scripts/checks/partition35.py",
@@ -401,7 +401,8 @@
      "role": "frozen record (not refreshed; FA7)"
     }
    ],
-   "sha256": "929ae69d4778854afa86afce220d6b82a65c79bbb303c24114cfe74ab3fa116a"
+   "sha256": "ef2131f37a524cb0b072d038c56979304b0ad485893fbe548ee20e8188410a57",
+   "digest_note": "DS-378 (2), commit f431760d: partition35_mechanical.py adds the report-only block K_service_aperture_terms_report_only; the GH-era datum table, bend and clearance content is unchanged. Recorded digest 929ae69d4778854afa86afce220d6b82a65c79bbb303c24114cfe74ab3fa116a -> ef2131f37a524cb0b072d038c56979304b0ad485893fbe548ee20e8188410a57 (merge census of 215b5705 found the stale digest)"
   },
   {
    "path": "design/partition/board-stack-candidate.svg",

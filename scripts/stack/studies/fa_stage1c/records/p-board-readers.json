@@ -6,7 +6,7 @@
  "repointed": [
   {
    "path": "scripts/stack/geometry/stackgeom.py",
-   "what": "BOARD_FILES['P'] (read by generate.py, check.py, links.py, links_gate.py and every stack study that loads the boards through it)"
+   "what": "BOARD_FILES['P'] (read through board_files(root) by load_boards and input_hashes, and by generate.py, check.py, links.py, links_gate.py and every stack study that loads the boards through it)"
   },
   {
    "path": "scripts/stack/geometry/link_net_allocation.py",
@@ -18,6 +18,10 @@
   }
  ],
  "stays": [
+  {
+   "path": "scripts/stack/geometry/stackgeom.py",
+   "cause": "ROUTED_DRAFT_P, the snapshot fallback of board_files(root): a root whose layout board is absent or carries no LinkId part (a git-archive snapshot from before the FA sync, read by the mc04 studies) reads the routed draft those studies recorded; at the working tree the layout board carries the LinkId parts, so BOARD_FILES['P'] stands (merge census of 215b5705: item A had made the mc04 snapshot replays read a board their snapshot does not hold)"
+  },
   {
    "path": "project/osc-hole-field/instrument-preview/extract.py",
    "cause": "FA7 row 10 (stale): the preview configuration current-hand-trial-ds338 names the pre-FA boards; it is refreshed with the preview, not in FA"

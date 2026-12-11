@@ -33,6 +33,23 @@ class PBoardReaders(unittest.TestCase):
         self.assertIn(fa, lg.REQUIRED_INPUTS)
         self.assertNotIn(RECORD['superseded_board'], lg.REQUIRED_INPUTS)
         self.assertGreater(len(sg.link_part_refs(ROOT / fa)), 0)
+        self.assertEqual(sg.board_files(ROOT), sg.BOARD_FILES)
+        self.assertEqual(lg.input_board_files(ROOT)['P'], fa)
+
+    def test_a_pre_sync_snapshot_reads_the_routed_draft(self):
+        import tempfile
+        import stackgeom as sg
+        import links_gate as lg
+        fa, draft = RECORD['fa_board'], RECORD['superseded_board']
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / fa).parent.mkdir(parents=True)
+            self.assertEqual(sg.board_files(d)['P'], draft)  # no layout board in the snapshot
+            (Path(d) / fa).write_text('(kicad_pcb\n\t(footprint "X"\n\t\t(property "Reference" "J1")\n\t)\n)\n')
+            self.assertEqual(sg.board_files(d)['P'], draft)  # a layout board without LinkId parts (pre-sync)
+            self.assertEqual(lg.input_board_files(d)['P'], draft)
+            self.assertIn(draft, lg.load_input_files(d))
+            self.assertEqual({k: v for k, v in sg.board_files(d).items() if k != 'P'},
+                             {k: v for k, v in sg.BOARD_FILES.items() if k != 'P'})
 
 
 if __name__ == '__main__':

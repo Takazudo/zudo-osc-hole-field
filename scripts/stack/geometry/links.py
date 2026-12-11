@@ -45,7 +45,7 @@ def val(entry):
 
 def load_inputs(root=sg.ROOT):
     raw = sg.load_raw(root)
-    boards = sg.load_boards(raw, root, files={k: sg.BOARD_FILES[k] for k in ('K',) + FRONTS})
+    boards = sg.load_boards(raw, root, files={k: sg.board_files(root)[k] for k in ('K',) + FRONTS})
     ci = sg.canonical_inputs(raw, boards)
     cand = json.loads((Path(root) / 'design/stack/geometry/stack-candidate.json').read_text())['candidate']
     opts = json.loads((Path(root) / 'design/stack/geometry/links/link-options.json').read_text())
@@ -56,7 +56,8 @@ def input_hashes(root):
     paths = ['design/stack/geometry/stack-candidate.json', 'design/stack/geometry/links/link-options.json',
              'design/stack/geometry/check-report.json',
              'design/stack/geometry/parameters.json', sg.JSON_FILES['partition'], sg.JSON_FILES['lock']]
-    paths += [sg.BOARD_FILES[k] for k in ('K', 'JL', 'JR', 'P')] + PROGRAM
+    files = sg.board_files(root)
+    paths += [files[k] for k in ('K', 'JL', 'JR', 'P')] + PROGRAM
     return {p: sg.sha256_file(Path(root) / p) for p in sorted(paths)}
 
 
@@ -197,7 +198,7 @@ class Model:
         self.dropped = {k: sorted(v) for k, v in drop.items()}
         # DS-377 (2): the links' own FH12 parts on the synced boards are the links themselves (their geometry is in
         # the placed set), so they are no obstacles; boards from before the FA sync carry none
-        self.link_parts = {k: sg.link_part_refs(Path(inp['root']) / sg.BOARD_FILES[k]) for k in ('K',) + FRONTS}
+        self.link_parts = {k: sg.link_part_refs(Path(inp['root']) / sg.board_files(inp['root'])[k]) for k in ('K',) + FRONTS}
         model = params['obstacle_model']
         self.post_refs = {p['K_ref'] for p in cand['posts']} | {p['front_ref'] for p in cand['posts']}
         self.disp = {}
