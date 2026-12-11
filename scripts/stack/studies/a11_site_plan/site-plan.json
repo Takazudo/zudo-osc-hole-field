@@ -1,0 +1,4903 @@
+{
+ "task": "Addendum 11 T1: site plan (DS-381), with the T1 supplement of DS-383",
+ "status": "desk study; courtyard level; paper figures on ASSUMED models; unvalidated drafts; nothing adopted; no tracked board, definition or partition input changed; #318 HOLD",
+ "provenance": {
+  "generator": "scripts/stack/studies/a11_site_plan/site_plan.py",
+  "inputs_sha256": {
+   "design/grid/placements.lock.json": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+   "design/partition/fa-open-findings.json": "4eeb2f51ba8264d766ff7d3fc94e82bdf50700ac66379af0149063a659bddaf7",
+   "design/stack/geometry/links/link-gate.json": "75934ad14aba882e3145295ea6dbab29810b8195b85cfef8ef82dc154f44e816",
+   "design/stack/geometry/links/link-gate-options.json": "5c0d2d3122e6c75b410af382425e397973188ababdf146d78aef19159994732f",
+   "design/stack/geometry/links/link-options.json": "b0a60bf721b155200fc6a5b9304b20b84767638959c7f009a794f93f4e7bb4c9",
+   "design/stack/geometry/stack-candidate.json": "502a3726e9b164b1b0864fe3e2f76ca95f56762aed92d9af5ffea568ac59cb18",
+   "design/stack/fixings/fixing-sites.json": "920a2f20942207ec067e804cee6b987d81dd67442dcec9684efa211d93990f4a",
+   "design/stack/fixings/ruled-list.json": "fb18e85e1c7a9be576a5c9d5d5efd2738999a86449afeae00e8ed84d65ce234d",
+   "design/stack/power-posts/joint-design.json": "826d0fb50ae96f9c5f1dd900fc916a48896f75db26a188b4a837b650b1015b32",
+   "design/stack/mechanics/stackups.json": "3d63eadfc7165fbfebe9ef369c92176fd8c2bc1be3cb773e368fb3f854f24305",
+   "design/stack/mechanics/k-compliance-map.json": "324c2836c5944f4a6e87ba8881a41b50fa5d7c8999c39d1877ada9ddada637dc",
+   "design/partition/partition.json": "4036639278cf11321bd1d694952e7d117bc0ea97f82c63d1557fc5b6579242e6",
+   "design/partition/partition-input.json": "5c97d420e788a1eaa05c159b510bf12b02e2dec27f56125800490bb373bba0ae",
+   "design/stack/link-electrical/link-ratios.json": "fbcbba2ccfb1b0288863ec31d557a5ed35b33b73294688339c69d9be1acbaae0",
+   "design/stack/link-electrical/fa-contact-bounds.json": "0f32d6419bc8f603a8c08909e377fdf5e1b49d3e99ec51d4b49ad4e4ade274ac",
+   "design/stack/geometry/parameters.json": "a60a14a1d761e0b30d8abc536a77e239c017f2d1e8d03082c6116b86cce5328c"
+  },
+  "boards_sha256": {
+   "EL": "018cc3292dd9595667a78c159e59a1ffc5b9218f0f7465929c45aaccee6dd8e4",
+   "JL": "4c04820e2688bff1a583a829425d84891273cb3486041d729f898d31fbdac113",
+   "JR": "0a39fb0fbc03a7873f4ab39456c149756dcda38d4c796d3cb27188f732969885",
+   "K": "3c2517d8228869fe61d37f748189737121d9045f219637b379b51aaeeb95276f",
+   "P": "bd4530a78f5b6ca0e66236b9e0cabacd336abedacffc917c337af6f846d0474d"
+  },
+  "program_sha256": {
+   "scripts/stack/studies/a11_site_plan/site_plan.py": "b864dac0c862dd3e055b17f2ba1f685fab014899ad8ac83fff42cf5872a749ae",
+   "scripts/stack/studies/a11_site_plan/resite.py": "79fbef604a8e88541358d05cd5abdc90480ca2b6b111c843ab9031062d17bd9f",
+   "scripts/stack/studies/a11_site_plan/fixings_plan.py": "165c6d2a1fc66b493a1794e70c222048838af1b865be9768751cffd5472d52ea",
+   "scripts/stack/geometry/links_gate.py": "e0d5da93bb8b8dd5350dd8b6d90c71edb2773b8a3b997d43958daef8b7551ff1",
+   "scripts/stack/geometry/links.py": "5a3c3b3a2fb427338842ef803a2a4a3205dceb8f1bfac42b8a663acc28b054b3",
+   "scripts/stack/geometry/stackgeom.py": "b580e35aa4a25ce18dc84d7f9f199eb48e529d2c7775b162c07d5ae52cabe4f1",
+   "scripts/stack/fixings/fixings.py": "d1b1dbe6eaab479aa1b890c1c7fd446d03411bab3259498b750862d41eb0f48c",
+   "scripts/stack/mechanics/stack_mechanics_a6.py": "3832ba90c6f71e6910488751a3af282d515c64a2704e50b5763662de026a1822",
+   "scripts/stack/mechanics/stack_mechanics_a5.py": "5538bdcc915f7b023b74dc98b718c3e65b02bf199ea5d56c0483ad75f4e177e8",
+   "scripts/stack/power_posts/power_posts.py": "f03293e0a6da4b168b33edb579bb39378e1e4d8897b8da0c2e029eebf57c1e59"
+  }
+ },
+ "lock": {
+  "path": "design/grid/placements.lock.json",
+  "sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+  "byte_equal": true
+ },
+ "rules": {
+  "R5": {
+   "panel_hardware_screens": 0,
+   "field_margin_mm": 0.3,
+   "slot_web_mm": 2.0,
+   "slot_fillet_r_mm": 0.5,
+   "fillet_status": "ASSUMED",
+   "copper_to_edge_mm": 0.5,
+   "gate_check_4_limit": 1.0,
+   "distance_limit_mm": 20.0,
+   "distance_limit_by_link_mm": {
+    "JL-K-JL-L07": 30.0
+   },
+   "distance_status": "ASSUMED (20 mm DS-381; 30 mm for L07 DS-383 (1))",
+   "obstacle_model": "links.Model / stackgeom.Obstacles: own-face courtyards +0.35 mm, holes and opposite-face through-hole pads +0.3 mm, panel hardware forbidden"
+  },
+  "R6": "an item with no passing site returns alone with its best site and remaining conflict in mm",
+  "R9": "an unsourced component fact makes its check NOT RUN with a release gate"
+ },
+ "links": [
+  {
+   "item": "JL-K-JL-L03",
+   "kind": "link re-site",
+   "rule": "R5 (R6 when no site passes)",
+   "findings_closed_if_applied": [
+    "LINK-JL-K-JL-L03-tail-J607",
+    "LINK-JL-K-JL-L03-tail-J608"
+   ],
+   "current": {
+    "slot_centre": [
+     101.12,
+     120.85
+    ],
+    "direction": "+x",
+    "front_extension_mm": 0.0,
+    "K_extension_mm": 0.5,
+    "front_connector_centre": [
+     91.67,
+     120.85
+    ],
+    "K_connector_centre": [
+     111.07,
+     120.85
+    ],
+    "geometry": {
+     "slot": [
+      100.37,
+      110.1,
+      101.87,
+      131.6
+     ],
+     "front_connector": [
+      88.62,
+      108.05,
+      94.72,
+      133.65
+     ],
+     "front_tail": [
+      94.72,
+      110.6,
+      100.37,
+      131.1
+     ],
+     "front_tail_first": [
+      94.72,
+      110.6,
+      98.72,
+      131.1
+     ],
+     "K_tail": [
+      101.87,
+      110.6,
+      108.02,
+      131.1
+     ],
+     "K_connector": [
+      108.02,
+      108.05,
+      114.12,
+      133.65
+     ],
+     "a_mm": 6.4,
+     "b_mm": 6.9,
+     "front_extension_mm": 0.0,
+     "K_extension_mm": 0.5,
+     "tail_rule_hard_mm": 4.0
+    },
+    "gate_screens": [
+     [
+      "first 4.0 mm of the front tail on panel hardware J607",
+      0.585
+     ],
+     [
+      "first 4.0 mm of the front tail on panel hardware J608",
+      0.585
+     ]
+    ]
+   },
+   "status": "R5 site",
+   "candidates_screened": 129,
+   "search_space": {
+    "grid_mm": 0.1,
+    "limit_mm": 20.0,
+    "directions": [
+     "+x",
+     "+y",
+     "-x",
+     "-y"
+    ],
+    "families": [
+     "translation (turned links rotated about the connector midpoint)",
+     "front extension alone",
+     "K extension alone"
+    ],
+    "distance": "larger of the front and K connector centre moves",
+    "status": "ASSUMED (T1 search space)"
+   },
+   "start_points": [
+    {
+     "start_point": "translation",
+     "offset_mm": [
+      -0.8,
+      0.0
+     ],
+     "direction": "+x",
+     "slot_centre": [
+      100.32,
+      120.85
+     ],
+     "front_extension_mm": 0.0,
+     "gate_screens_pass": false,
+     "first_failure": {
+      "k_outline_legality": "K outline legality (DS-366 step 6): JL-K-JL-L03: slot within 2.0 mm of the real K edge or outside K"
+     },
+     "screens_with_depth_mm": null
+    }
+   ],
+   "new": {
+    "family": "front extension",
+    "offset_mm": [
+     0.6,
+     0.0
+    ],
+    "slot_centre": [
+     101.12,
+     120.85
+    ],
+    "direction": "+x",
+    "front_extension_mm": 0.6,
+    "K_extension_mm": 0.5,
+    "front_connector_centre": [
+     91.07,
+     120.85
+    ],
+    "K_connector_centre": [
+     111.07,
+     120.85
+    ],
+    "front_move_mm": 0.6,
+    "K_move_mm": 0.0,
+    "geometry": {
+     "slot": [
+      100.37,
+      110.1,
+      101.87,
+      131.6
+     ],
+     "front_connector": [
+      88.02,
+      108.05,
+      94.12,
+      133.65
+     ],
+     "front_tail": [
+      94.12,
+      110.6,
+      100.37,
+      131.1
+     ],
+     "front_tail_first": [
+      94.12,
+      110.6,
+      98.12,
+      131.1
+     ],
+     "K_tail": [
+      101.87,
+      110.6,
+      108.02,
+      131.1
+     ],
+     "K_connector": [
+      108.02,
+      108.05,
+      114.12,
+      133.65
+     ],
+     "a_mm": 7.0,
+     "b_mm": 6.9,
+     "front_extension_mm": 0.6,
+     "K_extension_mm": 0.5,
+     "tail_rule_hard_mm": 4.0
+    }
+   },
+   "distance_mm": 0.6,
+   "checks": {
+    "panel_hardware_screens": {
+     "value": 0,
+     "rule": "every panel-hardware screen 0 (links_gate.all_screens)",
+     "passed": true
+    },
+    "all_gate_screens": {
+     "value": 0,
+     "rule": "links_gate.evaluate and all_screens: no failing screen",
+     "passed": true
+    },
+    "field_margin_mm": {
+     "value": {
+      "front field": 30.35,
+      "K field": 10.02
+     },
+     "rule": "each field at least 0.3 mm inside its outline",
+     "passed": true
+    },
+    "slot_web_mm": {
+     "value": 2.37,
+     "rule": "slot web 2.0 mm to the real K outline (and to holes and forbidden items, gate)",
+     "passed": true
+    },
+    "slot_fillet": {
+     "slot_width_mm": 1.5,
+     "slot_length_mm": 21.5,
+     "straight_run_mm": 20.5,
+     "tail_width_mm": 20.5,
+     "passed": true,
+     "rule": "router fillet r 0.5 mm (ASSUMED)"
+    },
+    "copper_to_slot_edge": {
+     "mm": 0.83,
+     "pad_of": "R7318",
+     "scope": "K pads within 3.0 mm of the slot; tracks and zones are not in the tracked unrouted K obstacle model (NOT RUN for copper other than pads)",
+     "rule": "at least 0.5 mm",
+     "passed": true
+    },
+    "contacts_and_allocation": {
+     "value": "861d6dfe94eb575edab1a66418dfb73e69e8801be62f92eb748771724d551b25",
+     "rule": "positions, size, cable and length unchanged",
+     "circuits": 40,
+     "cable": "C26618",
+     "cable_length_mm": 50.0,
+     "passed": true
+    },
+    "gate_check_4_ratio": {
+     "value": 0.828571,
+     "length_mm": 50.0,
+     "rule": "at or under 1.0 (link-ratios.json at the unchanged order and cable length)",
+     "passed": true
+    },
+    "cable": {
+     "cable_needed_mm": 40.4398,
+     "loop_mm": 9.5602,
+     "passed": true
+    },
+    "lock_rows_moved": {
+     "value": [],
+     "rule": "no lock row moves",
+     "passed": true
+    },
+    "displaced_free_positions": {
+     "value": 0,
+     "rule": "every displaced part has a free position (DS-60 search as ruled by DS-88: 12 mm own face, K 12 mm other face, 25 mm either face; rays {\"directions\": 24, \"max_mm\": 12.0, \"outline_margin_mm\": 0.3, \"step_mm\": 0.25})",
+     "passed": true
+    },
+    "distance_mm": {
+     "value": 0.6,
+     "rule": "at most 20.0 mm (ASSUMED)",
+     "passed": true
+    }
+   },
+   "displaced": {
+    "front B": [
+     "D5117",
+     "D5127",
+     "DH116",
+     "DH117",
+     "R5116"
+    ],
+    "K F (slot)": [
+     "R7324"
+    ],
+    "K B (slot)": [],
+    "K B (field)": [],
+    "K B (latch)": []
+   },
+   "parts_displaced": [
+    {
+     "board": "JL",
+     "ref": "D5117",
+     "lock_row": false,
+     "free_stage": "either face 25 mm",
+     "free_shift_mm": 5.0,
+     "free_offset_mm": [
+      2.5,
+      4.33
+     ],
+     "free_faces": "F"
+    },
+    {
+     "board": "JL",
+     "ref": "D5127",
+     "lock_row": false,
+     "free_stage": "own face 12 mm",
+     "free_shift_mm": 11.25,
+     "free_offset_mm": [
+      -7.955,
+      7.955
+     ],
+     "free_faces": "B"
+    },
+    {
+     "board": "JL",
+     "ref": "DH116",
+     "lock_row": false,
+     "free_stage": "either face 25 mm",
+     "free_shift_mm": 2.0,
+     "free_offset_mm": [
+      2.0,
+      0.0
+     ],
+     "free_faces": "F"
+    },
+    {
+     "board": "JL",
+     "ref": "DH117",
+     "lock_row": false,
+     "free_stage": "either face 25 mm",
+     "free_shift_mm": 3.25,
+     "free_offset_mm": [
+      3.139,
+      -0.841
+     ],
+     "free_faces": "F"
+    },
+    {
+     "board": "JL",
+     "ref": "R5116",
+     "lock_row": false,
+     "free_stage": "own face 12 mm",
+     "free_shift_mm": 1.0,
+     "free_offset_mm": [
+      -0.866,
+      0.5
+     ],
+     "free_faces": "B"
+    },
+    {
+     "board": "K",
+     "ref": "R7324",
+     "lock_row": false,
+     "free_stage": "own face 12 mm",
+     "free_shift_mm": 0.5,
+     "free_offset_mm": [
+      -0.25,
+      0.433
+     ],
+     "free_faces": "F"
+    }
+   ],
+   "newly_displaced": [],
+   "rejections_before": {
+    "k_outline_legality": 1,
+    "search_screen": 127
+   }
+  },
+  {
+   "item": "JL-K-JL-L07",
+   "kind": "link re-site",
+   "rule": "R5 (R6 when no site passes)",
+   "findings_closed_if_applied": [
+    "LINK-JL-K-JL-L07-tail-J407",
+    "LINK-JL-K-JL-L07-tail-J408",
+    "LINK-JL-K-JL-L07-field-J407"
+   ],
+   "current": {
+    "slot_centre": [
+     63.82,
+     123.21
+    ],
+    "direction": "+y",
+    "front_extension_mm": 0.0,
+    "K_extension_mm": 0.0,
+    "front_connector_centre": [
+     63.82,
+     113.76
+    ],
+    "K_connector_centre": [
+     63.82,
+     132.66
+    ],
+    "geometry": {
+     "slot": [
+      53.07,
+      122.46,
+      74.57,
+      123.96
+     ],
+     "front_connector": [
+      51.02,
+      110.71,
+      76.62,
+      116.81
+     ],
+     "front_tail": [
+      53.57,
+      116.81,
+      74.07,
+      122.46
+     ],
+     "front_tail_first": [
+      53.57,
+      116.81,
+      74.07,
+      120.81
+     ],
+     "K_tail": [
+      53.57,
+      123.96,
+      74.07,
+      129.61
+     ],
+     "K_connector": [
+      51.02,
+      129.61,
+      76.62,
+      135.71
+     ],
+     "a_mm": 6.4,
+     "b_mm": 6.4,
+     "front_extension_mm": 0.0,
+     "K_extension_mm": 0.0,
+     "tail_rule_hard_mm": 4.0
+    },
+    "gate_screens": [
+     [
+      "first 4.0 mm of the front tail on panel hardware J407",
+      2.475
+     ],
+     [
+      "first 4.0 mm of the front tail on panel hardware J408",
+      1.505
+     ],
+     [
+      "front field on panel hardware J407",
+      0.275
+     ]
+    ]
+   },
+   "status": "pending T4 oracle pad-copper measurement vs J408/J409 (DS-383)",
+   "candidates_screened": 610652,
+   "search_space": {
+    "grid_mm": 0.1,
+    "limit_mm": 30.0,
+    "directions": [
+     "+x",
+     "+y",
+     "-x",
+     "-y"
+    ],
+    "families": [
+     "translation (turned links rotated about the connector midpoint)",
+     "front extension alone",
+     "K extension alone"
+    ],
+    "distance": "larger of the front and K connector centre moves",
+    "status": "ASSUMED (T1 search space)"
+   },
+   "start_points": [
+    {
+     "start_point": "translation",
+     "offset_mm": [
+      -12.7,
+      0.0
+     ],
+     "direction": "+y",
+     "slot_centre": [
+      51.12,
+      123.21
+     ],
+     "front_extension_mm": 0.0,
+     "gate_screens_pass": false,
+     "first_failure": {
+      "search_screen": [
+       "slot on front field of JL-K-JL-L04 (front board JL)",
+       3.76
+      ]
+     },
+     "screens_with_depth_mm": [
+      [
+       "first 4.0 mm of the front tail on panel hardware J307",
+       2.475
+      ],
+      [
+       "first 4.0 mm of the front tail on panel hardware J308",
+       1.505
+      ],
+      [
+       "front field on panel hardware J307",
+       0.275
+      ],
+      [
+       "slot on front field of JL-K-JL-L04 (front board JL)",
+       3.76
+      ]
+     ]
+    },
+    {
+     "start_point": "translation",
+     "offset_mm": [
+      16.1,
+      0.0
+     ],
+     "direction": "+y",
+     "slot_centre": [
+      79.92,
+      123.21
+     ],
+     "front_extension_mm": 0.0,
+     "gate_screens_pass": false,
+     "first_failure": {
+      "search_screen": [
+       "slot on front field of JL-K-JL-L03 (front board JL)",
+       2.05
+      ]
+     },
+     "screens_with_depth_mm": [
+      [
+       "first 4.0 mm of the front tail on panel hardware J507",
+       2.475
+      ],
+      [
+       "first 4.0 mm of the front tail on panel hardware J508",
+       1.505
+      ],
+      [
+       "front field on panel hardware J507",
+       0.275
+      ],
+      [
+       "slot on front field of JL-K-JL-L03 (front board JL)",
+       2.05
+      ]
+     ]
+    },
+    {
+     "start_point": "quarter turn",
+     "offset_mm": [
+      0.0,
+      0.0
+     ],
+     "direction": "-x",
+     "slot_centre": [
+      63.82,
+      123.21
+     ],
+     "front_extension_mm": 0.0,
+     "gate_screens_pass": false,
+     "first_failure": {
+      "search_screen": [
+       "first 4.0 mm of the front tail on panel hardware J407",
+       0.645
+      ]
+     },
+     "screens_with_depth_mm": null
+    },
+    {
+     "start_point": "quarter turn",
+     "offset_mm": [
+      0.0,
+      0.0
+     ],
+     "direction": "+x",
+     "slot_centre": [
+      63.82,
+      123.21
+     ],
+     "front_extension_mm": 0.0,
+     "gate_screens_pass": false,
+     "first_failure": {
+      "search_screen": [
+       "front field on front field of JL-P-K-JL-L01",
+       3.52
+      ]
+     },
+     "screens_with_depth_mm": null
+    }
+   ],
+   "rejections": {
+    "cable": 2,
+    "k_outline_legality": 21573,
+    "r5: displaced_free_positions": 8572,
+    "search_screen": 580505
+   },
+   "best": {
+    "family": "translation",
+    "offset_mm": [
+     0.6,
+     8.4
+    ],
+    "slot_centre": [
+     64.42,
+     131.61
+    ],
+    "direction": "-x",
+    "front_extension_mm": 0.0,
+    "K_extension_mm": 0.0,
+    "distance_mm": 20.4848,
+    "geometry": {
+     "slot": [
+      63.67,
+      120.86,
+      65.17,
+      142.36
+     ],
+     "front_connector": [
+      70.82,
+      118.81,
+      76.92,
+      144.41
+     ],
+     "front_tail": [
+      65.17,
+      121.36,
+      70.82,
+      141.86
+     ],
+     "front_tail_first": [
+      66.82,
+      121.36,
+      70.82,
+      141.86
+     ],
+     "K_tail": [
+      58.02,
+      121.36,
+      63.67,
+      141.86
+     ],
+     "K_connector": [
+      51.92,
+      118.81,
+      58.02,
+      144.41
+     ],
+     "a_mm": 6.4,
+     "b_mm": 6.4,
+     "front_extension_mm": 0.0,
+     "K_extension_mm": 0.0,
+     "tail_rule_hard_mm": 4.0
+    },
+    "remaining_conflict_mm": 0.045,
+    "remaining_screens": [
+     [
+      "first 4.0 mm of the front tail on panel hardware J408",
+      0.045
+     ],
+     [
+      "first 4.0 mm of the front tail on panel hardware J409",
+      0.045
+     ]
+    ]
+   },
+   "returns": "R6: no site within 30 mm passes R5; best site {\"family\": \"translation\", \"offset_mm\": [0.6, 8.4], \"slot_centre\": [64.42, 131.61], \"direction\": \"-x\", \"front_extension_mm\": 0.0, \"K_extension_mm\": 0.0, \"distance_mm\": 20.4848, \"remaining_conflict_mm\": 0.045, \"remaining_screens\": [[\"first 4.0 mm of the front tail on panel hardware J408\", 0.045], [\"first 4.0 mm of the front tail on panel hardware J409\", 0.045]]} with a remaining conflict of 0.045 mm",
+   "plan_site": {
+    "family": "translation",
+    "offset_mm": [
+     2.8,
+     8.4
+    ],
+    "slot_centre": [
+     66.62,
+     131.61
+    ],
+    "direction": "+x",
+    "distance_mm": 19.0485,
+    "remaining_conflict_mm": 0.085,
+    "note": "bounding-rectangle overlap of the first 4.0 mm of the front tail with J408 and J409; T4 measures it against their real pad copper, a gap of 0 or more closes the row; no tail trim or reshape"
+   },
+   "plan_site_check": {
+    "slot_centre": [
+     66.62,
+     131.61
+    ],
+    "direction": "+x",
+    "gate_screens_pass": false,
+    "remaining_conflict_mm": 0.085,
+    "remaining_screens": [
+     [
+      "first 4.0 mm of the front tail on panel hardware J408",
+      0.085
+     ],
+     [
+      "first 4.0 mm of the front tail on panel hardware J409",
+      0.085
+     ]
+    ],
+    "other_R5_checks": {
+     "field_margin_mm": {
+      "value": {
+       "front field": 19.59,
+       "K field": 0.31
+      },
+      "rule": "each field at least 0.3 mm inside its outline",
+      "passed": true
+     },
+     "slot_web_mm": {
+      "value": 2.36,
+      "rule": "slot web 2.0 mm to the real K outline (and to holes and forbidden items, gate)",
+      "passed": true
+     },
+     "slot_fillet": {
+      "slot_width_mm": 1.5,
+      "slot_length_mm": 21.5,
+      "straight_run_mm": 20.5,
+      "tail_width_mm": 20.5,
+      "passed": true,
+      "rule": "router fillet r 0.5 mm (ASSUMED)"
+     },
+     "copper_to_slot_edge": {
+      "mm": 0.875,
+      "pad_of": "R2237",
+      "scope": "K pads within 3.0 mm of the slot; tracks and zones are not in the tracked unrouted K obstacle model (NOT RUN for copper other than pads)",
+      "rule": "at least 0.5 mm",
+      "passed": true
+     },
+     "gate_check_4_ratio": {
+      "value": 0.828571,
+      "length_mm": 50.0,
+      "rule": "at or under 1.0 (link-ratios.json at the unchanged order and cable length)",
+      "passed": true
+     },
+     "lock_rows_moved": {
+      "value": [],
+      "rule": "no lock row moves",
+      "passed": true
+     },
+     "displaced_free_positions": {
+      "value": 2,
+      "rule": "every displaced part has a free position (DS-60 search as ruled by DS-88: 12 mm own face, K 12 mm other face, 25 mm either face; rays {\"directions\": 24, \"max_mm\": 12.0, \"outline_margin_mm\": 0.3, \"step_mm\": 0.25})",
+      "passed": false
+     },
+     "distance_mm": {
+      "value": 19.0485,
+      "rule": "at most 30.0 mm (ASSUMED)",
+      "passed": true
+     }
+    },
+    "other_R5_checks_passed": false,
+    "parts_displaced": [
+     {
+      "board": "JL",
+      "ref": "D3201",
+      "lock_row": false,
+      "free_stage": "own face 12 mm",
+      "free_shift_mm": 12.0,
+      "free_offset_mm": [
+       -6.0,
+       10.392
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "C2125",
+      "lock_row": false,
+      "free_stage": "K other face 12 mm",
+      "free_shift_mm": 8.0,
+      "free_offset_mm": [
+       -2.071,
+       -7.727
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "C2204",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 13.5,
+      "free_offset_mm": [
+       -11.691,
+       -6.75
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "C2214",
+      "lock_row": false,
+      "free_stage": "own face 12 mm",
+      "free_shift_mm": 9.25,
+      "free_offset_mm": [
+       8.011,
+       -4.625
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "C2233",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 17.0,
+      "free_offset_mm": [
+       -12.021,
+       -12.021
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "C2241",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 15.5,
+      "free_offset_mm": [
+       -14.972,
+       -4.012
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "D2124",
+      "lock_row": false,
+      "free_stage": "K other face 12 mm",
+      "free_shift_mm": 9.75,
+      "free_offset_mm": [
+       -8.444,
+       -4.875
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "D2206",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 18.0,
+      "free_offset_mm": [
+       17.387,
+       4.659
+      ],
+      "free_faces": "F"
+     },
+     {
+      "board": "K",
+      "ref": "R2198",
+      "lock_row": false,
+      "free_stage": "K other face 12 mm",
+      "free_shift_mm": 2.25,
+      "free_offset_mm": [
+       1.949,
+       -1.125
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "R2236",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 13.5,
+      "free_offset_mm": [
+       -11.691,
+       -6.75
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "R2282",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 16.25,
+      "free_offset_mm": [
+       -14.073,
+       -8.125
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "R2284",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 19.0,
+      "free_offset_mm": [
+       -4.918,
+       18.353
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "R2288",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 15.5,
+      "free_offset_mm": [
+       -14.972,
+       4.012
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "RB2104",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 16.75,
+      "free_offset_mm": [
+       -16.75,
+       0.0
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "U2115",
+      "lock_row": false,
+      "free_stage": null,
+      "free_shift_mm": null,
+      "free_offset_mm": null,
+      "free_faces": null
+     },
+     {
+      "board": "K",
+      "ref": "U2210",
+      "lock_row": false,
+      "free_stage": null,
+      "free_shift_mm": null,
+      "free_offset_mm": null,
+      "free_faces": null
+     }
+    ]
+   }
+  },
+  {
+   "item": "JL-K-JL-L08",
+   "kind": "link re-site",
+   "rule": "R5 (R6 when no site passes)",
+   "findings_closed_if_applied": [
+    "LINK-JL-K-JL-L08-tail-J706",
+    "LINK-JL-K-JL-L08-tail-J707",
+    "LINK-JL-K-JL-L08-field-J706",
+    "LINK-JL-K-JL-L08-field-J707"
+   ],
+   "current": {
+    "slot_centre": [
+     124.09,
+     109.0
+    ],
+    "direction": "+x",
+    "front_extension_mm": 2.5,
+    "K_extension_mm": 0.0,
+    "front_connector_centre": [
+     112.14,
+     109.0
+    ],
+    "K_connector_centre": [
+     133.54,
+     109.0
+    ],
+    "geometry": {
+     "slot": [
+      123.34,
+      98.25,
+      124.84,
+      119.75
+     ],
+     "front_connector": [
+      109.09,
+      96.2,
+      115.19,
+      121.8
+     ],
+     "front_tail": [
+      115.19,
+      98.75,
+      123.34,
+      119.25
+     ],
+     "front_tail_first": [
+      115.19,
+      98.75,
+      119.19,
+      119.25
+     ],
+     "K_tail": [
+      124.84,
+      98.75,
+      130.49,
+      119.25
+     ],
+     "K_connector": [
+      130.49,
+      96.2,
+      136.59,
+      121.8
+     ],
+     "a_mm": 8.9,
+     "b_mm": 6.4,
+     "front_extension_mm": 2.5,
+     "K_extension_mm": 0.0,
+     "tail_rule_hard_mm": 4.0
+    },
+    "gate_screens": [
+     [
+      "first 4.0 mm of the front tail on panel hardware J706",
+      2.675
+     ],
+     [
+      "first 4.0 mm of the front tail on panel hardware J707",
+      2.675
+     ],
+     [
+      "front field on panel hardware J706",
+      0.055
+     ],
+     [
+      "front field on panel hardware J707",
+      0.055
+     ]
+    ]
+   },
+   "status": "R5 site",
+   "candidates_screened": 5355,
+   "search_space": {
+    "grid_mm": 0.1,
+    "limit_mm": 20.0,
+    "directions": [
+     "+x",
+     "+y",
+     "-x",
+     "-y"
+    ],
+    "families": [
+     "translation (turned links rotated about the connector midpoint)",
+     "front extension alone",
+     "K extension alone"
+    ],
+    "distance": "larger of the front and K connector centre moves",
+    "status": "ASSUMED (T1 search space)"
+   },
+   "start_points": [
+    {
+     "start_point": "translation",
+     "offset_mm": [
+      -4.3,
+      0.0
+     ],
+     "direction": "+x",
+     "slot_centre": [
+      119.79,
+      109.0
+     ],
+     "front_extension_mm": 2.5,
+     "gate_screens_pass": true,
+     "first_failure": null,
+     "screens_with_depth_mm": null
+    }
+   ],
+   "new": {
+    "family": "translation",
+    "offset_mm": [
+     -4.1,
+     0.0
+    ],
+    "slot_centre": [
+     119.99,
+     109.0
+    ],
+    "direction": "+x",
+    "front_extension_mm": 2.5,
+    "K_extension_mm": 0.0,
+    "front_connector_centre": [
+     108.04,
+     109.0
+    ],
+    "K_connector_centre": [
+     129.44,
+     109.0
+    ],
+    "front_move_mm": 4.1,
+    "K_move_mm": 4.1,
+    "geometry": {
+     "slot": [
+      119.24,
+      98.25,
+      120.74,
+      119.75
+     ],
+     "front_connector": [
+      104.99,
+      96.2,
+      111.09,
+      121.8
+     ],
+     "front_tail": [
+      111.09,
+      98.75,
+      119.24,
+      119.25
+     ],
+     "front_tail_first": [
+      111.09,
+      98.75,
+      115.09,
+      119.25
+     ],
+     "K_tail": [
+      120.74,
+      98.75,
+      126.39,
+      119.25
+     ],
+     "K_connector": [
+      126.39,
+      96.2,
+      132.49,
+      121.8
+     ],
+     "a_mm": 8.9,
+     "b_mm": 6.4,
+     "front_extension_mm": 2.5,
+     "K_extension_mm": 0.0,
+     "tail_rule_hard_mm": 4.0
+    }
+   },
+   "distance_mm": 4.1,
+   "checks": {
+    "panel_hardware_screens": {
+     "value": 0,
+     "rule": "every panel-hardware screen 0 (links_gate.all_screens)",
+     "passed": true
+    },
+    "all_gate_screens": {
+     "value": 0,
+     "rule": "links_gate.evaluate and all_screens: no failing screen",
+     "passed": true
+    },
+    "field_margin_mm": {
+     "value": {
+      "front field": 42.2,
+      "K field": 28.39
+     },
+     "rule": "each field at least 0.3 mm inside its outline",
+     "passed": true
+    },
+    "slot_web_mm": {
+     "value": 21.24,
+     "rule": "slot web 2.0 mm to the real K outline (and to holes and forbidden items, gate)",
+     "passed": true
+    },
+    "slot_fillet": {
+     "slot_width_mm": 1.5,
+     "slot_length_mm": 21.5,
+     "straight_run_mm": 20.5,
+     "tail_width_mm": 20.5,
+     "passed": true,
+     "rule": "router fillet r 0.5 mm (ASSUMED)"
+    },
+    "copper_to_slot_edge": {
+     "mm": 1.235,
+     "pad_of": "R8154",
+     "scope": "K pads within 3.0 mm of the slot; tracks and zones are not in the tracked unrouted K obstacle model (NOT RUN for copper other than pads)",
+     "rule": "at least 0.5 mm",
+     "passed": true
+    },
+    "contacts_and_allocation": {
+     "value": "bf72fbceca1661e565e421ebd5a68e70fc7974709241611a6c197944a0577dfe",
+     "rule": "positions, size, cable and length unchanged",
+     "circuits": 40,
+     "cable": "C26618",
+     "cable_length_mm": 50.0,
+     "passed": true
+    },
+    "gate_check_4_ratio": {
+     "value": 0.828462,
+     "length_mm": 50.0,
+     "rule": "at or under 1.0 (link-ratios.json at the unchanged order and cable length)",
+     "passed": true
+    },
+    "cable": {
+     "cable_needed_mm": 41.8398,
+     "loop_mm": 8.1602,
+     "passed": true
+    },
+    "lock_rows_moved": {
+     "value": [],
+     "rule": "no lock row moves",
+     "passed": true
+    },
+    "displaced_free_positions": {
+     "value": 0,
+     "rule": "every displaced part has a free position (DS-60 search as ruled by DS-88: 12 mm own face, K 12 mm other face, 25 mm either face; rays {\"directions\": 24, \"max_mm\": 12.0, \"outline_margin_mm\": 0.3, \"step_mm\": 0.25})",
+     "passed": true
+    },
+    "distance_mm": {
+     "value": 4.1,
+     "rule": "at most 20.0 mm (ASSUMED)",
+     "passed": true
+    }
+   },
+   "displaced": {
+    "front B": [
+     "C8123",
+     "D8109",
+     "D8110",
+     "D8111",
+     "R8146",
+     "R8147",
+     "R8168",
+     "U8106"
+    ],
+    "K F (slot)": [
+     "R2256",
+     "R2257",
+     "R2262",
+     "R2266",
+     "R2270"
+    ],
+    "K B (slot)": [
+     "R8152"
+    ],
+    "K B (field)": [],
+    "K B (latch)": [
+     "U8110"
+    ]
+   },
+   "parts_displaced": [
+    {
+     "board": "JL",
+     "ref": "C8123",
+     "lock_row": false,
+     "free_stage": "either face 25 mm",
+     "free_shift_mm": 12.5,
+     "free_offset_mm": [
+      10.825,
+      6.25
+     ],
+     "free_faces": "B"
+    },
+    {
+     "board": "JL",
+     "ref": "D8109",
+     "lock_row": false,
+     "free_stage": "either face 25 mm",
+     "free_shift_mm": 16.5,
+     "free_offset_mm": [
+      15.938,
+      4.271
+     ],
+     "free_faces": "B"
+    },
+    {
+     "board": "JL",
+     "ref": "D8110",
+     "lock_row": false,
+     "free_stage": "either face 25 mm",
+     "free_shift_mm": 16.5,
+     "free_offset_mm": [
+      14.289,
+      8.25
+     ],
+     "free_faces": "B"
+    },
+    {
+     "board": "JL",
+     "ref": "D8111",
+     "lock_row": false,
+     "free_stage": "either face 25 mm",
+     "free_shift_mm": 15.75,
+     "free_offset_mm": [
+      -15.213,
+      4.076
+     ],
+     "free_faces": "F"
+    },
+    {
+     "board": "JL",
+     "ref": "R8146",
+     "lock_row": false,
+     "free_stage": "own face 12 mm",
+     "free_shift_mm": 8.25,
+     "free_offset_mm": [
+      -2.135,
+      7.969
+     ],
+     "free_faces": "B"
+    },
+    {
+     "board": "JL",
+     "ref": "R8147",
+     "lock_row": false,
+     "free_stage": "either face 25 mm",
+     "free_shift_mm": 16.25,
+     "free_offset_mm": [
+      -8.125,
+      -14.073
+     ],
+     "free_faces": "B"
+    },
+    {
+     "board": "JL",
+     "ref": "R8168",
+     "lock_row": false,
+     "free_stage": "own face 12 mm",
+     "free_shift_mm": 11.25,
+     "free_offset_mm": [
+      0.0,
+      11.25
+     ],
+     "free_faces": "B"
+    },
+    {
+     "board": "JL",
+     "ref": "U8106",
+     "lock_row": false,
+     "free_stage": "either face 25 mm",
+     "free_shift_mm": 22.75,
+     "free_offset_mm": [
+      -16.087,
+      -16.087
+     ],
+     "free_faces": "B"
+    },
+    {
+     "board": "K",
+     "ref": "R2256",
+     "lock_row": false,
+     "free_stage": "own face 12 mm",
+     "free_shift_mm": 1.5,
+     "free_offset_mm": [
+      1.299,
+      -0.75
+     ],
+     "free_faces": "F"
+    },
+    {
+     "board": "K",
+     "ref": "R2257",
+     "lock_row": false,
+     "free_stage": "own face 12 mm",
+     "free_shift_mm": 4.25,
+     "free_offset_mm": [
+      -4.25,
+      0.0
+     ],
+     "free_faces": "F"
+    },
+    {
+     "board": "K",
+     "ref": "R2262",
+     "lock_row": false,
+     "free_stage": "own face 12 mm",
+     "free_shift_mm": 1.5,
+     "free_offset_mm": [
+      1.449,
+      0.388
+     ],
+     "free_faces": "F"
+    },
+    {
+     "board": "K",
+     "ref": "R2266",
+     "lock_row": false,
+     "free_stage": "own face 12 mm",
+     "free_shift_mm": 1.5,
+     "free_offset_mm": [
+      1.449,
+      0.388
+     ],
+     "free_faces": "F"
+    },
+    {
+     "board": "K",
+     "ref": "R2270",
+     "lock_row": false,
+     "free_stage": "own face 12 mm",
+     "free_shift_mm": 1.5,
+     "free_offset_mm": [
+      1.299,
+      -0.75
+     ],
+     "free_faces": "F"
+    },
+    {
+     "board": "K",
+     "ref": "R8152",
+     "lock_row": false,
+     "free_stage": "own face 12 mm",
+     "free_shift_mm": 1.25,
+     "free_offset_mm": [
+      -1.207,
+      -0.324
+     ],
+     "free_faces": "B"
+    },
+    {
+     "board": "K",
+     "ref": "U8110",
+     "lock_row": false,
+     "free_stage": "either face 25 mm",
+     "free_shift_mm": 24.25,
+     "free_offset_mm": [
+      -17.147,
+      -17.147
+     ],
+     "free_faces": "F"
+    }
+   ],
+   "newly_displaced": [
+    {
+     "board": "JL",
+     "ref": "R8146"
+    },
+    {
+     "board": "JL",
+     "ref": "R8168"
+    },
+    {
+     "board": "JL",
+     "ref": "U8106"
+    },
+    {
+     "board": "K",
+     "ref": "R8152"
+    }
+   ],
+   "rejections_before": {
+    "search_screen": 5354
+   }
+  },
+  {
+   "item": "P-K-P-L06.01.01",
+   "kind": "link re-site",
+   "rule": "R5 (R6 when no site passes)",
+   "findings_closed_if_applied": [
+    "LINK-P-K-P-L06.01.01-tail-RV204"
+   ],
+   "current": {
+    "slot_centre": [
+     32.7,
+     239.8
+    ],
+    "direction": "+y",
+    "front_extension_mm": 10.6,
+    "K_extension_mm": 0.0,
+    "front_connector_centre": [
+     32.7,
+     219.75
+    ],
+    "K_connector_centre": [
+     32.7,
+     249.25
+    ],
+    "geometry": {
+     "slot": [
+      28.45,
+      239.05,
+      36.95,
+      240.55
+     ],
+     "front_connector": [
+      26.4,
+      216.7,
+      39.0,
+      222.8
+     ],
+     "front_tail": [
+      28.95,
+      222.8,
+      36.45,
+      239.05
+     ],
+     "front_tail_first": [
+      28.95,
+      222.8,
+      36.45,
+      226.8
+     ],
+     "K_tail": [
+      28.95,
+      240.55,
+      36.45,
+      246.2
+     ],
+     "K_connector": [
+      26.4,
+      246.2,
+      39.0,
+      252.3
+     ],
+     "a_mm": 17.0,
+     "b_mm": 6.4,
+     "front_extension_mm": 10.6,
+     "K_extension_mm": 0.0,
+     "tail_rule_hard_mm": 4.0
+    },
+    "gate_screens": [
+     [
+      "first 4.0 mm of the front tail on panel hardware RV204",
+      1.15
+     ]
+    ]
+   },
+   "status": "R5 site",
+   "candidates_screened": 502,
+   "search_space": {
+    "grid_mm": 0.1,
+    "limit_mm": 20.0,
+    "directions": [
+     "+x",
+     "+y",
+     "-x",
+     "-y"
+    ],
+    "families": [
+     "translation (turned links rotated about the connector midpoint)",
+     "front extension alone",
+     "K extension alone"
+    ],
+    "distance": "larger of the front and K connector centre moves",
+    "status": "ASSUMED (T1 search space)"
+   },
+   "start_points": [
+    {
+     "start_point": "front extension",
+     "offset_mm": [
+      1.4,
+      0.0
+     ],
+     "direction": "+y",
+     "slot_centre": [
+      32.7,
+      239.8
+     ],
+     "front_extension_mm": 12.0,
+     "gate_screens_pass": true,
+     "first_failure": null,
+     "screens_with_depth_mm": null
+    }
+   ],
+   "new": {
+    "family": "translation",
+    "offset_mm": [
+     -1.2,
+     -0.2
+    ],
+    "slot_centre": [
+     31.5,
+     239.6
+    ],
+    "direction": "+y",
+    "front_extension_mm": 10.6,
+    "K_extension_mm": 0.0,
+    "front_connector_centre": [
+     31.5,
+     219.55
+    ],
+    "K_connector_centre": [
+     31.5,
+     249.05
+    ],
+    "front_move_mm": 1.2166,
+    "K_move_mm": 1.2166,
+    "geometry": {
+     "slot": [
+      27.25,
+      238.85,
+      35.75,
+      240.35
+     ],
+     "front_connector": [
+      25.2,
+      216.5,
+      37.8,
+      222.6
+     ],
+     "front_tail": [
+      27.75,
+      222.6,
+      35.25,
+      238.85
+     ],
+     "front_tail_first": [
+      27.75,
+      222.6,
+      35.25,
+      226.6
+     ],
+     "K_tail": [
+      27.75,
+      240.35,
+      35.25,
+      246.0
+     ],
+     "K_connector": [
+      25.2,
+      246.0,
+      37.8,
+      252.1
+     ],
+     "a_mm": 17.0,
+     "b_mm": 6.4,
+     "front_extension_mm": 10.6,
+     "K_extension_mm": 0.0,
+     "tail_rule_hard_mm": 4.0
+    }
+   },
+   "distance_mm": 1.2166,
+   "checks": {
+    "panel_hardware_screens": {
+     "value": 0,
+     "rule": "every panel-hardware screen 0 (links_gate.all_screens)",
+     "passed": true
+    },
+    "all_gate_screens": {
+     "value": 0,
+     "rule": "links_gate.evaluate and all_screens: no failing screen",
+     "passed": true
+    },
+    "field_margin_mm": {
+     "value": {
+      "front field": 22.5094,
+      "K field": 21.2
+     },
+     "rule": "each field at least 0.3 mm inside its outline",
+     "passed": true
+    },
+    "slot_web_mm": {
+     "value": 23.25,
+     "rule": "slot web 2.0 mm to the real K outline (and to holes and forbidden items, gate)",
+     "passed": true
+    },
+    "slot_fillet": {
+     "slot_width_mm": 1.5,
+     "slot_length_mm": 8.5,
+     "straight_run_mm": 7.5,
+     "tail_width_mm": 7.5,
+     "passed": true,
+     "rule": "router fillet r 0.5 mm (ASSUMED)"
+    },
+    "copper_to_slot_edge": {
+     "mm": 1.055,
+     "pad_of": "RB1418",
+     "scope": "K pads within 3.0 mm of the slot; tracks and zones are not in the tracked unrouted K obstacle model (NOT RUN for copper other than pads)",
+     "rule": "at least 0.5 mm",
+     "passed": true
+    },
+    "contacts_and_allocation": {
+     "value": "05813d43d6f003d5ac98ee641514676b2465161cb023d28164406202df7818da",
+     "rule": "positions, size, cable and length unchanged",
+     "circuits": 14,
+     "cable": "C68390",
+     "cable_length_mm": 50.0,
+     "passed": true
+    },
+    "gate_check_4_ratio": {
+     "value": 0.867583,
+     "length_mm": 50.0,
+     "rule": "at or under 1.0 (link-ratios.json at the unchanged order and cable length)",
+     "passed": true
+    },
+    "cable": {
+     "cable_needed_mm": 47.9398,
+     "loop_mm": 2.0602,
+     "passed": true
+    },
+    "lock_rows_moved": {
+     "value": [],
+     "rule": "no lock row moves",
+     "passed": true
+    },
+    "displaced_free_positions": {
+     "value": 0,
+     "rule": "every displaced part has a free position (DS-60 search as ruled by DS-88: 12 mm own face, K 12 mm other face, 25 mm either face; rays {\"directions\": 24, \"max_mm\": 12.0, \"outline_margin_mm\": 0.3, \"step_mm\": 0.25})",
+     "passed": true
+    },
+    "distance_mm": {
+     "value": 1.2166,
+     "rule": "at most 20.0 mm (ASSUMED)",
+     "passed": true
+    }
+   },
+   "displaced": {
+    "front B": [],
+    "K F (slot)": [],
+    "K B (slot)": [],
+    "K B (field)": [
+     "R1382",
+     "RB1321"
+    ],
+    "K B (latch)": []
+   },
+   "parts_displaced": [
+    {
+     "board": "K",
+     "ref": "R1382",
+     "lock_row": false,
+     "free_stage": "K other face 12 mm",
+     "free_shift_mm": 2.5,
+     "free_offset_mm": [
+      2.165,
+      1.25
+     ],
+     "free_faces": "F"
+    },
+    {
+     "board": "K",
+     "ref": "RB1321",
+     "lock_row": false,
+     "free_stage": "K other face 12 mm",
+     "free_shift_mm": 4.5,
+     "free_offset_mm": [
+      2.25,
+      3.897
+     ],
+     "free_faces": "F"
+    }
+   ],
+   "newly_displaced": [
+    {
+     "board": "K",
+     "ref": "R1382"
+    },
+    {
+     "board": "K",
+     "ref": "RB1321"
+    }
+   ],
+   "rejections_before": {
+    "r5: displaced_free_positions": 3,
+    "search_screen": 498
+   }
+  }
+ ],
+ "links_joint_check": [
+  {
+   "link": "JL-K-JL-L03",
+   "gate_screens_pass": true,
+   "detail": {
+    "cable_needed_mm": 40.4398,
+    "loop_mm": 9.5602
+   },
+   "parts_without_free_position": [],
+   "lock_rows_displaced": [],
+   "passed": true
+  },
+  {
+   "link": "JL-K-JL-L08",
+   "gate_screens_pass": true,
+   "detail": {
+    "cable_needed_mm": 41.8398,
+    "loop_mm": 8.1602
+   },
+   "parts_without_free_position": [],
+   "lock_rows_displaced": [],
+   "passed": true
+  },
+  {
+   "link": "P-K-P-L06.01.01",
+   "gate_screens_pass": true,
+   "detail": {
+    "cable_needed_mm": 47.9398,
+    "loop_mm": 2.0602
+   },
+   "parts_without_free_position": [],
+   "lock_rows_displaced": [],
+   "passed": true
+  }
+ ],
+ "posts": [
+  {
+   "id": "POWER-P-+12V",
+   "item": "TAB-POWER",
+   "ruling": "DA-02 review (DS-32): P power tab lands at y 175, tab to y 171.0",
+   "current": {
+    "K": [
+     142,
+     175
+    ],
+    "P": [
+     142,
+     179
+    ]
+   },
+   "new": {
+    "K": [
+     142,
+     175
+    ],
+    "P": [
+     142.0,
+     175.0
+    ]
+   },
+   "P_move_mm": 4.0,
+   "checks": {
+    "lands_on_one_axis_mm": {
+     "value": 0.0,
+     "limit": 0.05,
+     "passed": true
+    },
+    "P_site": {
+     "findings": [],
+     "edge_distance_mm": {
+      "P": 4.0
+     },
+     "panel_side": [],
+     "parts_displaced": [],
+     "no_free_position": [],
+     "lock_rows_displaced": [],
+     "passed": true
+    },
+    "link_fields": []
+   },
+   "tab": [
+    138.0,
+    171.0,
+    197.0,
+    176.0
+   ]
+  },
+  {
+   "id": "POWER-P--12V",
+   "item": "TAB-POWER",
+   "ruling": "DA-02 review (DS-32): P power tab lands at y 175, tab to y 171.0",
+   "current": {
+    "K": [
+     159,
+     175
+    ],
+    "P": [
+     159,
+     179
+    ]
+   },
+   "new": {
+    "K": [
+     159,
+     175
+    ],
+    "P": [
+     159.0,
+     175.0
+    ]
+   },
+   "P_move_mm": 4.0,
+   "checks": {
+    "lands_on_one_axis_mm": {
+     "value": 0.0,
+     "limit": 0.05,
+     "passed": true
+    },
+    "P_site": {
+     "findings": [],
+     "edge_distance_mm": {
+      "P": 4.0
+     },
+     "panel_side": [],
+     "parts_displaced": [],
+     "no_free_position": [],
+     "lock_rows_displaced": [],
+     "passed": true
+    },
+    "link_fields": []
+   },
+   "tab": [
+    138.0,
+    171.0,
+    197.0,
+    176.0
+   ]
+  },
+  {
+   "id": "POWER-P-+5V",
+   "item": "TAB-POWER",
+   "ruling": "DA-02 review (DS-32): P power tab lands at y 175, tab to y 171.0",
+   "current": {
+    "K": [
+     176,
+     175
+    ],
+    "P": [
+     176,
+     179
+    ]
+   },
+   "new": {
+    "K": [
+     176,
+     175
+    ],
+    "P": [
+     176.0,
+     175.0
+    ]
+   },
+   "P_move_mm": 4.0,
+   "checks": {
+    "lands_on_one_axis_mm": {
+     "value": 0.0,
+     "limit": 0.05,
+     "passed": true
+    },
+    "P_site": {
+     "findings": [],
+     "edge_distance_mm": {
+      "P": 4.0
+     },
+     "panel_side": [],
+     "parts_displaced": [],
+     "no_free_position": [],
+     "lock_rows_displaced": [],
+     "passed": true
+    },
+    "link_fields": []
+   },
+   "tab": [
+    138.0,
+    171.0,
+    197.0,
+    176.0
+   ]
+  },
+  {
+   "id": "POWER-P-AGND1",
+   "item": "TAB-POWER",
+   "ruling": "DA-02 review (DS-32): P power tab lands at y 175, tab to y 171.0",
+   "current": {
+    "K": [
+     193,
+     175
+    ],
+    "P": [
+     193,
+     179
+    ]
+   },
+   "new": {
+    "K": [
+     193,
+     175
+    ],
+    "P": [
+     193.0,
+     175.0
+    ]
+   },
+   "P_move_mm": 4.0,
+   "checks": {
+    "lands_on_one_axis_mm": {
+     "value": 0.0,
+     "limit": 0.05,
+     "passed": true
+    },
+    "P_site": {
+     "findings": [],
+     "edge_distance_mm": {
+      "P": 4.0
+     },
+     "panel_side": [],
+     "parts_displaced": [],
+     "no_free_position": [],
+     "lock_rows_displaced": [],
+     "passed": true
+    },
+    "link_fields": []
+   },
+   "tab": [
+    138.0,
+    171.0,
+    197.0,
+    176.0
+   ]
+  },
+  {
+   "id": "POWER-JR-+5V",
+   "item": "ST-04 item 4",
+   "ruling": "DS-44 (DA-03 F7): JR lands +0.5 mm in x, so that the 3.0 mm panel-side head keep-out clears the locked clip LEDs and jacks",
+   "current": {
+    "K": [
+     227,
+     160
+    ],
+    "JR": [
+     227,
+     160
+    ]
+   },
+   "list": [
+    227.5,
+    160
+   ],
+   "reason_test": {
+    "panel_head_radius_mm": 3.0,
+    "at_target": {
+     "nearest_panel_courtyard_mm": 2.774,
+     "panel_side": [
+      {
+       "board": "JR",
+       "ref": "D13101",
+       "courtyard_mm": 2.774,
+       "rear_pad_mm": null,
+       "in_keepout": true
+      }
+     ]
+    },
+    "at_list": {
+     "nearest_panel_courtyard_mm": 3.04,
+     "panel_side": [
+      {
+       "board": "JR",
+       "ref": "D13101",
+       "courtyard_mm": 3.04,
+       "rear_pad_mm": null,
+       "in_keepout": false
+      },
+      {
+       "board": "JR",
+       "ref": "J1410",
+       "courtyard_mm": 3.25,
+       "rear_pad_mm": 6.935,
+       "in_keepout": false
+      }
+     ]
+    },
+    "reason_holds": true
+   },
+   "new": {
+    "K": [
+     227.5,
+     160
+    ],
+    "JR": [
+     227.5,
+     160
+    ]
+   },
+   "outcome": "re-site applies: 227.5",
+   "record_correction": null,
+   "checks": {
+    "site": {
+     "findings": [],
+     "edge_distance_mm": {
+      "JR": 4.0
+     },
+     "panel_side": [
+      {
+       "board": "JR",
+       "ref": "D13101",
+       "courtyard_mm": 3.04,
+       "rear_pad_mm": null,
+       "in_keepout": false
+      },
+      {
+       "board": "JR",
+       "ref": "J1410",
+       "courtyard_mm": 3.25,
+       "rear_pad_mm": 6.935,
+       "in_keepout": false
+      }
+     ],
+     "parts_displaced": [],
+     "no_free_position": [],
+     "lock_rows_displaced": [],
+     "passed": true
+    },
+    "link_fields": []
+   }
+  },
+  {
+   "id": "POWER-JR-AGND1",
+   "item": "ST-04 item 4",
+   "ruling": "DS-44 (DA-03 F7): JR lands +0.5 mm in x, so that the 3.0 mm panel-side head keep-out clears the locked clip LEDs and jacks",
+   "current": {
+    "K": [
+     244,
+     160
+    ],
+    "JR": [
+     244,
+     160
+    ]
+   },
+   "list": [
+    244.5,
+    160
+   ],
+   "reason_test": {
+    "panel_head_radius_mm": 3.0,
+    "at_target": {
+     "nearest_panel_courtyard_mm": 2.774,
+     "panel_side": [
+      {
+       "board": "JR",
+       "ref": "D14101",
+       "courtyard_mm": 2.774,
+       "rear_pad_mm": null,
+       "in_keepout": true
+      }
+     ]
+    },
+    "at_list": {
+     "nearest_panel_courtyard_mm": 3.04,
+     "panel_side": [
+      {
+       "board": "JR",
+       "ref": "D14101",
+       "courtyard_mm": 3.04,
+       "rear_pad_mm": null,
+       "in_keepout": false
+      },
+      {
+       "board": "JR",
+       "ref": "J1510",
+       "courtyard_mm": 3.25,
+       "rear_pad_mm": 6.935,
+       "in_keepout": false
+      }
+     ]
+    },
+    "reason_holds": true
+   },
+   "new": {
+    "K": [
+     244.5,
+     160
+    ],
+    "JR": [
+     244.5,
+     160
+    ]
+   },
+   "outcome": "re-site applies: 244.5",
+   "record_correction": null,
+   "checks": {
+    "site": {
+     "findings": [],
+     "edge_distance_mm": {
+      "JR": 4.0
+     },
+     "panel_side": [
+      {
+       "board": "JR",
+       "ref": "D14101",
+       "courtyard_mm": 3.04,
+       "rear_pad_mm": null,
+       "in_keepout": false
+      },
+      {
+       "board": "JR",
+       "ref": "J1510",
+       "courtyard_mm": 3.25,
+       "rear_pad_mm": 6.935,
+       "in_keepout": false
+      }
+     ],
+     "parts_displaced": [],
+     "no_free_position": [],
+     "lock_rows_displaced": [],
+     "passed": true
+    },
+    "link_fields": []
+   }
+  },
+  {
+   "id": "POWER-JR-AGND2",
+   "item": "ST-04 item 4",
+   "ruling": "DS-44 (DA-03 F7): JR lands +0.5 mm in x, so that the 3.0 mm panel-side head keep-out clears the locked clip LEDs and jacks",
+   "current": {
+    "K": [
+     261,
+     160
+    ],
+    "JR": [
+     261,
+     160
+    ]
+   },
+   "list": [
+    261.5,
+    160
+   ],
+   "reason_test": {
+    "panel_head_radius_mm": 3.0,
+    "at_target": {
+     "nearest_panel_courtyard_mm": 2.774,
+     "panel_side": [
+      {
+       "board": "JR",
+       "ref": "D15101",
+       "courtyard_mm": 2.774,
+       "rear_pad_mm": null,
+       "in_keepout": true
+      }
+     ]
+    },
+    "at_list": {
+     "nearest_panel_courtyard_mm": 3.04,
+     "panel_side": [
+      {
+       "board": "JR",
+       "ref": "D15101",
+       "courtyard_mm": 3.04,
+       "rear_pad_mm": null,
+       "in_keepout": false
+      },
+      {
+       "board": "JR",
+       "ref": "J1610",
+       "courtyard_mm": 3.25,
+       "rear_pad_mm": 6.935,
+       "in_keepout": false
+      }
+     ]
+    },
+    "reason_holds": true
+   },
+   "new": {
+    "K": [
+     261.5,
+     160
+    ],
+    "JR": [
+     261.5,
+     160
+    ]
+   },
+   "outcome": "re-site applies: 261.5",
+   "record_correction": null,
+   "checks": {
+    "site": {
+     "findings": [],
+     "edge_distance_mm": {
+      "JR": 4.0
+     },
+     "panel_side": [
+      {
+       "board": "JR",
+       "ref": "D15101",
+       "courtyard_mm": 3.04,
+       "rear_pad_mm": null,
+       "in_keepout": false
+      },
+      {
+       "board": "JR",
+       "ref": "J1610",
+       "courtyard_mm": 3.25,
+       "rear_pad_mm": 6.935,
+       "in_keepout": false
+      }
+     ],
+     "parts_displaced": [
+      {
+       "board": "JR",
+       "ref": "R7327",
+       "lib": "R_1210_3225Metric",
+       "lock_row": false,
+       "distance_mm": 3.575,
+       "origin": [
+        262.375,
+        154.825
+       ],
+       "free_shift_mm": 0.25,
+       "free_origin": [
+        262.198,
+        154.648
+       ],
+       "free_search": "ST-04 search, 12 mm"
+      }
+     ],
+     "no_free_position": [],
+     "lock_rows_displaced": [],
+     "passed": true
+    },
+    "link_fields": []
+   }
+  },
+  {
+   "id": "POWER-JR-AGND3",
+   "item": "ST-04 item 4",
+   "ruling": "DS-44 (DA-03 F7): JR lands +0.5 mm in x, so that the 3.0 mm panel-side head keep-out clears the locked clip LEDs and jacks",
+   "current": {
+    "K": [
+     278,
+     160
+    ],
+    "JR": [
+     278,
+     160
+    ]
+   },
+   "list": [
+    278.5,
+    160
+   ],
+   "reason_test": {
+    "panel_head_radius_mm": 3.0,
+    "at_target": {
+     "nearest_panel_courtyard_mm": 2.774,
+     "panel_side": [
+      {
+       "board": "JR",
+       "ref": "D16101",
+       "courtyard_mm": 2.774,
+       "rear_pad_mm": null,
+       "in_keepout": true
+      }
+     ]
+    },
+    "at_list": {
+     "nearest_panel_courtyard_mm": 3.04,
+     "panel_side": [
+      {
+       "board": "JR",
+       "ref": "D16101",
+       "courtyard_mm": 3.04,
+       "rear_pad_mm": null,
+       "in_keepout": false
+      },
+      {
+       "board": "JR",
+       "ref": "J1710",
+       "courtyard_mm": 3.25,
+       "rear_pad_mm": 6.935,
+       "in_keepout": false
+      }
+     ]
+    },
+    "reason_holds": true
+   },
+   "new": {
+    "K": [
+     278.5,
+     160
+    ],
+    "JR": [
+     278.5,
+     160
+    ]
+   },
+   "outcome": "re-site applies: 278.5",
+   "record_correction": null,
+   "checks": {
+    "site": {
+     "findings": [],
+     "edge_distance_mm": {
+      "JR": 4.0
+     },
+     "panel_side": [
+      {
+       "board": "JR",
+       "ref": "D16101",
+       "courtyard_mm": 3.04,
+       "rear_pad_mm": null,
+       "in_keepout": false
+      },
+      {
+       "board": "JR",
+       "ref": "J1710",
+       "courtyard_mm": 3.25,
+       "rear_pad_mm": 6.935,
+       "in_keepout": false
+      }
+     ],
+     "parts_displaced": [
+      {
+       "board": "JR",
+       "ref": "R7528",
+       "lib": "R_1210_3225Metric",
+       "lock_row": false,
+       "distance_mm": 3.025,
+       "origin": [
+        279.375,
+        155.375
+       ],
+       "free_shift_mm": 0.75,
+       "free_origin": [
+        279.375,
+        154.625
+       ],
+       "free_search": "ST-04 search, 12 mm"
+      }
+     ],
+     "no_free_position": [],
+     "lock_rows_displaced": [],
+     "passed": true
+    },
+    "link_fields": []
+   }
+  },
+  {
+   "id": "POWER-P-AGND2",
+   "item": "ST-04 item 6",
+   "ruling": "DS-32, DS-44: AGND2 and AGND3 on the second tab segment (TAB-POWER-AGND, x 94.5 to 114, y 171 to 176)",
+   "current": {
+    "K": [
+     210,
+     179
+    ],
+    "P": [
+     210,
+     179
+    ]
+   },
+   "list": [
+    98.5,
+    175.0
+   ],
+   "new": {
+    "K": [
+     98.5,
+     175.0
+    ],
+    "P": [
+     98.5,
+     175.0
+    ]
+   },
+   "search": null,
+   "move_mm": {
+    "K": 111.572,
+    "P": 111.572
+   },
+   "checks": {
+    "site": {
+     "findings": [],
+     "edge_distance_mm": {
+      "K": 56.502,
+      "P": 4.0
+     },
+     "panel_side": [],
+     "parts_displaced": [
+      {
+       "board": "K",
+       "ref": "RB1235",
+       "lib": "R0603",
+       "lock_row": false,
+       "distance_mm": 2.4,
+       "origin": [
+        95.19,
+        176.631
+       ],
+       "free_shift_mm": 4.0,
+       "free_origin": [
+        91.19,
+        176.631
+       ],
+       "free_search": "ST-04 search, 12 mm"
+      },
+      {
+       "board": "K",
+       "ref": "RB1236",
+       "lib": "R0603",
+       "lock_row": false,
+       "distance_mm": 2.348,
+       "origin": [
+        97.862,
+        178.258
+       ],
+       "free_shift_mm": 7.5,
+       "free_origin": [
+        90.362,
+        178.258
+       ],
+       "free_search": "ST-04 search, 12 mm"
+      },
+      {
+       "board": "K",
+       "ref": "RB1237",
+       "lib": "R0603",
+       "lock_row": false,
+       "distance_mm": 1.567,
+       "origin": [
+        100.669,
+        177.573
+       ],
+       "free_shift_mm": 5.25,
+       "free_origin": [
+        105.74,
+        176.214
+       ],
+       "free_search": "ST-04 search, 12 mm"
+      },
+      {
+       "board": "K",
+       "ref": "U1220",
+       "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+       "lock_row": false,
+       "distance_mm": 0.0,
+       "origin": [
+        97.074,
+        174.387
+       ],
+       "free_shift_mm": 23.25,
+       "free_origin": [
+        80.634,
+        190.827
+       ],
+       "free_search": "DS-74 re-placement radius, 25 mm"
+      }
+     ],
+     "no_free_position": [],
+     "lock_rows_displaced": [],
+     "passed": true
+    },
+    "link_fields": []
+   },
+   "returns": null
+  },
+  {
+   "id": "POWER-P-AGND3",
+   "item": "ST-04 item 6",
+   "ruling": "DS-32, DS-44: AGND2 and AGND3 on the second tab segment (TAB-POWER-AGND, x 94.5 to 114, y 171 to 176)",
+   "current": {
+    "K": [
+     227,
+     179
+    ],
+    "P": [
+     227,
+     179
+    ]
+   },
+   "list": [
+    110.0,
+    174.5
+   ],
+   "new": {
+    "K": [
+     110.0,
+     175.0
+    ],
+    "P": [
+     110.0,
+     175.0
+    ]
+   },
+   "search": {
+    "axis_y": 175.0,
+    "from_x": 110.0,
+    "grid_mm": 0.5,
+    "sites_tried": 1,
+    "spacing_rule": "keep-out circles on K do not overlap (8.10 mm, ASSUMED)"
+   },
+   "move_mm": {
+    "K": 117.068,
+    "P": 117.068
+   },
+   "checks": {
+    "site": {
+     "findings": [],
+     "edge_distance_mm": {
+      "K": 57.76,
+      "P": 4.0
+     },
+     "panel_side": [],
+     "parts_displaced": [
+      {
+       "board": "K",
+       "ref": "C1254",
+       "lib": "C0603",
+       "lock_row": false,
+       "distance_mm": 2.557,
+       "origin": [
+        108.276,
+        178.516
+       ],
+       "free_shift_mm": 10.0,
+       "free_origin": [
+        117.935,
+        175.928
+       ],
+       "free_search": "ST-04 search, 12 mm"
+      },
+      {
+       "board": "K",
+       "ref": "C1258",
+       "lib": "C0603",
+       "lock_row": false,
+       "distance_mm": 0.0,
+       "origin": [
+        110.897,
+        173.487
+       ],
+       "free_shift_mm": 4.25,
+       "free_origin": [
+        110.897,
+        169.237
+       ],
+       "free_search": "ST-04 search, 12 mm"
+      },
+      {
+       "board": "K",
+       "ref": "RB1239",
+       "lib": "R0603",
+       "lock_row": false,
+       "distance_mm": 2.46,
+       "origin": [
+        113.37,
+        175.564
+       ],
+       "free_shift_mm": 8.5,
+       "free_origin": [
+        107.36,
+        169.554
+       ],
+       "free_search": "ST-04 search, 12 mm"
+      },
+      {
+       "board": "K",
+       "ref": "U1221",
+       "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+       "lock_row": false,
+       "distance_mm": 2.007,
+       "origin": [
+        116.957,
+        176.712
+       ],
+       "free_shift_mm": 2.25,
+       "free_origin": [
+        119.207,
+        176.712
+       ],
+       "free_search": "ST-04 search, 12 mm"
+      }
+     ],
+     "no_free_position": [],
+     "lock_rows_displaced": [],
+     "passed": true
+    },
+    "link_fields": []
+   },
+   "returns": null
+  }
+ ],
+ "post_return_figures": {
+  "P_main_return": {
+   "source": "design/partition/partition.json power (scripts/checks/partition35.py return_bounds): the figure reads the harness counts and wire terms of load_distribution, no post or pad position",
+   "old": {
+    "return_contact_count": 123,
+    "minimum_single_path_ohm": 0.007254504000000001,
+    "maximum_other_path_ohm": 0.11411,
+    "dedicated_ground_wire_count": 3,
+    "dedicated_ground_wire_max_ohm": 0.00163,
+    "common_PCB_neck_max_ohm": 0.0005,
+    "all_alternative_returns_max_equivalent_ohm": 0.0008436857665514884,
+    "worst_single_contact_A": 0.4792372910507259,
+    "equal_sharing_assumed": false,
+    "routing_acceptance": "Combined J-or-P plus K AGND spreading/neck resistance <=0.5 mOhm, including vias and all shared necks. Worst-candidate GH path excludes this resistance; all alternative returns conservatively share it. Routing extraction and hot Kelvin measurement required #38/#39/#43/#65; not a measured layout-independent value.",
+    "wire_lower_bound_status": "0.1 ohm/m is an assembled acceptance condition, not a manufacturer guaranteed minimum; cold resistance qualification #65",
+    "status": "DERIVED conditional all-mates-present normal case; patch fault/main-return-open OPEN #59/#65"
+   },
+   "new": {
+    "return_contact_count": 123,
+    "minimum_single_path_ohm": 0.007254504000000001,
+    "maximum_other_path_ohm": 0.11411,
+    "dedicated_ground_wire_count": 3,
+    "dedicated_ground_wire_max_ohm": 0.00163,
+    "common_PCB_neck_max_ohm": 0.0005,
+    "all_alternative_returns_max_equivalent_ohm": 0.0008436857665514884,
+    "worst_single_contact_A": 0.4792372910507259,
+    "equal_sharing_assumed": false,
+    "routing_acceptance": "Combined J-or-P plus K AGND spreading/neck resistance <=0.5 mOhm, including vias and all shared necks. Worst-candidate GH path excludes this resistance; all alternative returns conservatively share it. Routing extraction and hot Kelvin measurement required #38/#39/#43/#65; not a measured layout-independent value.",
+    "wire_lower_bound_status": "0.1 ohm/m is an assembled acceptance condition, not a manufacturer guaranteed minimum; cold resistance qualification #65",
+    "status": "DERIVED conditional all-mates-present normal case; patch fault/main-return-open OPEN #59/#65"
+   },
+   "position_dependent": false,
+   "worst_single_contact_A": 0.479,
+   "limit_A": 0.5,
+   "passed": true
+  },
+  "P_spreading": {
+   "source": "scripts/stack/power_posts/power_posts.py spreading() and p_share_with_spreading() on joint-design.json with the P AGND posts at the site-plan positions (old: target lands (210, 179) and (227, 179))",
+   "old_parallel_mOhm": 0.191,
+   "new_parallel_mOhm": 0.226,
+   "limit_mOhm": 0.5,
+   "old_P_share_with_spreading_A": 0.5813,
+   "new_P_share_with_spreading_A": 0.5857,
+   "share_limit_A": 1.0,
+   "share_limit_source": "DA-02 working header-contact limit 1.0 A (DS-32); GH-era joint design, registered stale under DS-362 (3)",
+   "passed": true
+  },
+  "flat_link_contact_bound": {
+   "source": "design/stack/link-electrical/fa-contact-bounds.json (FA11, step 4c): reads post counts and the post length, no post position",
+   "position_dependent": false,
+   "worst": {
+    "A": 0.1674,
+    "branch": "JL",
+    "case": "all_posts_open",
+    "limit_A": 0.35
+   },
+   "passed": true
+  }
+ },
+ "sleeves": {
+  "ruled_SLV-U1_on_cut_K": {
+   "id": "SLV-U1",
+   "xy": [
+    74,
+    28
+   ],
+   "front_board": "JL",
+   "boards": [
+    "K",
+    "JL"
+   ],
+   "on_material": {
+    "K": false,
+    "JL": true
+   },
+   "keepout_radius_mm": {
+    "K": 4.05,
+    "JL": 3.75
+   },
+   "nearest_other_fixing": {
+    "id": "POWER-JL-+5V",
+    "distance_mm": 132.0
+   },
+   "edge_rule_mm": 3.8,
+   "link_fields": [],
+   "ics_without_free_position": [],
+   "findings": [
+    "board edge of K within 3.80 mm (-24.000 mm)"
+   ],
+   "edge_distance_mm": {
+    "K": 24.0,
+    "JL": 8.0
+   },
+   "panel_side": [],
+   "parts_displaced": [],
+   "no_free_position": [],
+   "lock_rows_displaced": [],
+   "st08_passed": false
+  },
+  "sets": [
+   {
+    "label": "three sleeves",
+    "sleeves": [
+     {
+      "id": "SLV-U2",
+      "xy": [
+       244,
+       24
+      ],
+      "front_board": "JR",
+      "boards": [
+       "K",
+       "JR"
+      ],
+      "on_material": {
+       "K": true,
+       "JR": true
+      },
+      "keepout_radius_mm": {
+       "K": 4.05,
+       "JR": 3.75
+      },
+      "nearest_other_fixing": {
+       "id": "POWER-JR-AGND1",
+       "distance_mm": 136.001
+      },
+      "edge_rule_mm": 3.8,
+      "link_fields": [],
+      "ics_without_free_position": [],
+      "findings": [],
+      "edge_distance_mm": {
+       "K": 16.0,
+       "JR": 4.0
+      },
+      "panel_side": [],
+      "parts_displaced": [
+       {
+        "board": "JR",
+        "ref": "RB4309",
+        "lib": "R_1210_3225Metric",
+        "lock_row": false,
+        "distance_mm": 2.95,
+        "origin": [
+         240.925,
+         28.825
+        ],
+        "free_shift_mm": 8.75,
+        "free_origin": [
+         243.19,
+         37.277
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       }
+      ],
+      "no_free_position": [],
+      "lock_rows_displaced": [],
+      "st08_passed": true
+     },
+     {
+      "id": "SLV-L1",
+      "xy": [
+       93,
+       276
+      ],
+      "front_board": "P",
+      "boards": [
+       "K",
+       "P"
+      ],
+      "on_material": {
+       "K": true,
+       "P": true
+      },
+      "keepout_radius_mm": {
+       "K": 4.05,
+       "P": 3.75
+      },
+      "nearest_other_fixing": {
+       "id": "POWER-P-AGND2",
+       "distance_mm": 101.15
+      },
+      "edge_rule_mm": 3.8,
+      "link_fields": [],
+      "ics_without_free_position": [],
+      "findings": [],
+      "edge_distance_mm": {
+       "K": 16.0,
+       "P": 16.0
+      },
+      "panel_side": [],
+      "parts_displaced": [
+       {
+        "board": "P",
+        "ref": "C3307",
+        "lib": "C0603",
+        "lock_row": false,
+        "distance_mm": 3.515,
+        "origin": [
+         93.25,
+         280.475
+        ],
+        "free_shift_mm": 6.0,
+        "free_origin": [
+         98.446,
+         277.475
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       }
+      ],
+      "no_free_position": [],
+      "lock_rows_displaced": [],
+      "st08_passed": true
+     },
+     {
+      "id": "SLV-L2",
+      "xy": [
+       244,
+       230
+      ],
+      "front_board": "P",
+      "boards": [
+       "K",
+       "P",
+       "EL"
+      ],
+      "on_material": {
+       "K": true,
+       "P": true,
+       "EL": true
+      },
+      "keepout_radius_mm": {
+       "K": 4.05,
+       "P": 3.75,
+       "EL": 3.75
+      },
+      "nearest_other_fixing": {
+       "id": "POWER-JR-AGND1",
+       "distance_mm": 70.002
+      },
+      "edge_rule_mm": 3.8,
+      "link_fields": [],
+      "ics_without_free_position": [],
+      "findings": [],
+      "edge_distance_mm": {
+       "K": 21.26,
+       "P": 62.0,
+       "EL": 34.0
+      },
+      "panel_side": [],
+      "parts_displaced": [
+       {
+        "board": "EL",
+        "ref": "D4225",
+        "lib": "SOD-123",
+        "lock_row": false,
+        "distance_mm": 0.0,
+        "origin": [
+         243.61,
+         231.25
+        ],
+        "free_shift_mm": 6.25,
+        "free_origin": [
+         243.61,
+         237.5
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "EL",
+        "ref": "RB4221",
+        "lib": "R0603",
+        "lock_row": false,
+        "distance_mm": 0.93,
+        "origin": [
+         242.64,
+         228.16
+        ],
+        "free_shift_mm": 4.75,
+        "free_origin": [
+         242.64,
+         223.41
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "EL",
+        "ref": "RB4222",
+        "lib": "R0603",
+        "lock_row": false,
+        "distance_mm": 3.68,
+        "origin": [
+         242.64,
+         225.41
+        ],
+        "free_shift_mm": 0.25,
+        "free_origin": [
+         242.423,
+         225.285
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "P",
+        "ref": "C230",
+        "lib": "C0603",
+        "lock_row": false,
+        "distance_mm": 3.7,
+        "origin": [
+         249.3,
+         231.5
+        ],
+        "free_shift_mm": 0.25,
+        "free_origin": [
+         249.55,
+         231.5
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "P",
+        "ref": "U208",
+        "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+        "lock_row": false,
+        "distance_mm": 0.0,
+        "origin": [
+         243.75,
+         227.5
+        ],
+        "free_shift_mm": 12.75,
+        "free_origin": [
+         243.75,
+         214.75
+        ],
+        "free_search": "DS-74 re-placement radius, 25 mm"
+       }
+      ],
+      "no_free_position": [],
+      "lock_rows_displaced": [],
+      "st08_passed": true
+     }
+    ],
+    "count": 3,
+    "st08_passed": true,
+    "st03": {
+     "fixings_xy": [
+      [
+       40.0,
+       160.0
+      ],
+      [
+       74.0,
+       160.0
+      ],
+      [
+       57.0,
+       160.0
+      ],
+      [
+       91.0,
+       160.0
+      ],
+      [
+       108.0,
+       160.0
+      ],
+      [
+       125.0,
+       160.0
+      ],
+      [
+       193.0,
+       160.0
+      ],
+      [
+       227.5,
+       160.0
+      ],
+      [
+       210.0,
+       160.0
+      ],
+      [
+       244.5,
+       160.0
+      ],
+      [
+       261.5,
+       160.0
+      ],
+      [
+       278.5,
+       160.0
+      ],
+      [
+       142.0,
+       175.0
+      ],
+      [
+       176.0,
+       175.0
+      ],
+      [
+       159.0,
+       175.0
+      ],
+      [
+       193.0,
+       175.0
+      ],
+      [
+       98.5,
+       175.0
+      ],
+      [
+       110.0,
+       175.0
+      ],
+      [
+       244.0,
+       24.0
+      ],
+      [
+       93.0,
+       276.0
+      ],
+      [
+       244.0,
+       230.0
+      ]
+     ],
+     "grid_mm": 0.5,
+     "grid_of_record_mm": 2.0,
+     "grid_rule": "largest step not above the grid of record on which every cut-K vertex lies (DS-383 (2))",
+     "nodes": 301497,
+     "outline": [
+      [
+       4,
+       118.5
+      ],
+      [
+       98,
+       118.5
+      ],
+      [
+       98,
+       8
+      ],
+      [
+       314,
+       8
+      ],
+      [
+       314,
+       246
+      ],
+      [
+       258,
+       246
+      ],
+      [
+       258,
+       292
+      ],
+      [
+       4,
+       292
+      ]
+     ],
+     "grid_covers_outline": true,
+     "max_movement_mm": 3.16,
+     "at": [
+      98.0,
+      8.0
+     ],
+     "limit_mm": 1.4,
+     "movement_passed": false,
+     "points_mm": {
+      "lower_left_corner": 0.944,
+      "left_edge": 0.624,
+      "above_post_rows": 0.899,
+      "upper_edge_middle": 1.758
+     },
+     "strain_microstrain": 2269.6,
+     "strain_at": [
+      98.0,
+      118.5
+     ],
+     "strain_at_fixing_node": false,
+     "strain_limit_microstrain": 592.6,
+     "strain_passed": false,
+     "largest_snap_mm": 0.0,
+     "sleeves": [
+      {
+       "id": "SLV-U2",
+       "span_mm": 136.001,
+       "nearest": "POWER-JR-AGND1",
+       "strain_printer_microstrain": 51.9,
+       "strain_worst_case_microstrain": 142.7,
+       "passed": true
+      },
+      {
+       "id": "SLV-L1",
+       "span_mm": 101.15,
+       "nearest": "POWER-P-AGND2",
+       "strain_printer_microstrain": 93.8,
+       "strain_worst_case_microstrain": 258.0,
+       "passed": true
+      },
+      {
+       "id": "SLV-L2",
+       "span_mm": 70.002,
+       "nearest": "POWER-JR-AGND1",
+       "strain_printer_microstrain": 195.9,
+       "strain_worst_case_microstrain": 538.7,
+       "passed": true
+      }
+     ],
+     "passed": false
+    },
+    "passed": false
+   },
+   {
+    "label": "SLV-R1 with U8103 in place",
+    "sleeves": [
+     {
+      "id": "SLV-R1",
+      "xy": [
+       159,
+       38
+      ],
+      "front_board": "JL",
+      "boards": [
+       "K",
+       "JL"
+      ],
+      "on_material": {
+       "K": true,
+       "JL": true
+      },
+      "keepout_radius_mm": {
+       "K": 4.05,
+       "JL": 3.75
+      },
+      "nearest_other_fixing": {
+       "id": "SLV-U2",
+       "distance_mm": 86.145
+      },
+      "edge_rule_mm": 3.8,
+      "link_fields": [],
+      "ics_without_free_position": [
+       "U8103"
+      ],
+      "findings": [],
+      "edge_distance_mm": {
+       "K": 30.0,
+       "JL": 17.5
+      },
+      "panel_side": [],
+      "parts_displaced": [
+       {
+        "board": "JL",
+        "ref": "C8117",
+        "lib": "C0603",
+        "lock_row": false,
+        "distance_mm": 0.29,
+        "origin": [
+         159.75,
+         39.25
+        ],
+        "free_shift_mm": 14.25,
+        "free_origin": [
+         174.0,
+         39.25
+        ],
+        "free_search": "DS-74 re-placement radius, 25 mm"
+       },
+       {
+        "board": "JL",
+        "ref": "D8223",
+        "lib": "SOD-123",
+        "lock_row": false,
+        "distance_mm": 3.294,
+        "origin": [
+         155.35,
+         33.625
+        ],
+        "free_shift_mm": 11.75,
+        "free_origin": [
+         158.391,
+         22.275
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "JL",
+        "ref": "R8105",
+        "lib": "R0603",
+        "lock_row": false,
+        "distance_mm": 2.368,
+        "origin": [
+         161.0,
+         41.25
+        ],
+        "free_shift_mm": 13.0,
+        "free_origin": [
+         174.0,
+         41.25
+        ],
+        "free_search": "DS-74 re-placement radius, 25 mm"
+       },
+       {
+        "board": "JL",
+        "ref": "R8106",
+        "lib": "R0603",
+        "lock_row": false,
+        "distance_mm": 2.34,
+        "origin": [
+         157.5,
+         41.25
+        ],
+        "free_shift_mm": 16.5,
+        "free_origin": [
+         174.0,
+         41.25
+        ],
+        "free_search": "DS-74 re-placement radius, 25 mm"
+       },
+       {
+        "board": "JL",
+        "ref": "U8103",
+        "lib": "TI_RRP0016A",
+        "lock_row": false,
+        "distance_mm": 0.0,
+        "origin": [
+         158.78,
+         35.77
+        ],
+        "free_shift_mm": null,
+        "free_origin": null,
+        "free_search": null
+       },
+       {
+        "board": "K",
+        "ref": "C128",
+        "lib": "C0603",
+        "lock_row": false,
+        "distance_mm": 3.423,
+        "origin": [
+         164.04,
+         39.36
+        ],
+        "free_shift_mm": 0.75,
+        "free_origin": [
+         164.79,
+         39.36
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "K",
+        "ref": "C205",
+        "lib": "C0805",
+        "lock_row": false,
+        "distance_mm": 1.58,
+        "origin": [
+         159.15,
+         34.21
+        ],
+        "free_shift_mm": 6.0,
+        "free_origin": [
+         156.15,
+         29.014
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "K",
+        "ref": "C220",
+        "lib": "C0603",
+        "lock_row": false,
+        "distance_mm": 0.0,
+        "origin": [
+         159.64,
+         37.96
+        ],
+        "free_shift_mm": 5.25,
+        "free_origin": [
+         164.89,
+         37.96
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "K",
+        "ref": "U116",
+        "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+        "lock_row": false,
+        "distance_mm": 0.0,
+        "origin": [
+         158.3,
+         39.38
+        ],
+        "free_shift_mm": 8.5,
+        "free_origin": [
+         162.55,
+         46.741
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "K",
+        "ref": "U213",
+        "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+        "lock_row": false,
+        "distance_mm": 2.951,
+        "origin": [
+         164.7,
+         30.88
+        ],
+        "free_shift_mm": 1.25,
+        "free_origin": [
+         165.024,
+         29.673
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "K",
+        "ref": "U215",
+        "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+        "lock_row": false,
+        "distance_mm": 1.4,
+        "origin": [
+         153.9,
+         36.68
+        ],
+        "free_shift_mm": 17.75,
+        "free_origin": [
+         136.15,
+         36.68
+        ],
+        "free_search": "DS-74 re-placement radius, 25 mm"
+       }
+      ],
+      "no_free_position": [
+       "U8103"
+      ],
+      "lock_rows_displaced": [],
+      "st08_passed": false
+     },
+     {
+      "id": "SLV-U2",
+      "xy": [
+       244,
+       24
+      ],
+      "front_board": "JR",
+      "boards": [
+       "K",
+       "JR"
+      ],
+      "on_material": {
+       "K": true,
+       "JR": true
+      },
+      "keepout_radius_mm": {
+       "K": 4.05,
+       "JR": 3.75
+      },
+      "nearest_other_fixing": {
+       "id": "SLV-R1",
+       "distance_mm": 86.145
+      },
+      "edge_rule_mm": 3.8,
+      "link_fields": [],
+      "ics_without_free_position": [],
+      "findings": [],
+      "edge_distance_mm": {
+       "K": 16.0,
+       "JR": 4.0
+      },
+      "panel_side": [],
+      "parts_displaced": [
+       {
+        "board": "JR",
+        "ref": "RB4309",
+        "lib": "R_1210_3225Metric",
+        "lock_row": false,
+        "distance_mm": 2.95,
+        "origin": [
+         240.925,
+         28.825
+        ],
+        "free_shift_mm": 8.75,
+        "free_origin": [
+         243.19,
+         37.277
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       }
+      ],
+      "no_free_position": [],
+      "lock_rows_displaced": [],
+      "st08_passed": true
+     },
+     {
+      "id": "SLV-L1",
+      "xy": [
+       93,
+       276
+      ],
+      "front_board": "P",
+      "boards": [
+       "K",
+       "P"
+      ],
+      "on_material": {
+       "K": true,
+       "P": true
+      },
+      "keepout_radius_mm": {
+       "K": 4.05,
+       "P": 3.75
+      },
+      "nearest_other_fixing": {
+       "id": "POWER-P-AGND2",
+       "distance_mm": 101.15
+      },
+      "edge_rule_mm": 3.8,
+      "link_fields": [],
+      "ics_without_free_position": [],
+      "findings": [],
+      "edge_distance_mm": {
+       "K": 16.0,
+       "P": 16.0
+      },
+      "panel_side": [],
+      "parts_displaced": [
+       {
+        "board": "P",
+        "ref": "C3307",
+        "lib": "C0603",
+        "lock_row": false,
+        "distance_mm": 3.515,
+        "origin": [
+         93.25,
+         280.475
+        ],
+        "free_shift_mm": 6.0,
+        "free_origin": [
+         98.446,
+         277.475
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       }
+      ],
+      "no_free_position": [],
+      "lock_rows_displaced": [],
+      "st08_passed": true
+     },
+     {
+      "id": "SLV-L2",
+      "xy": [
+       244,
+       230
+      ],
+      "front_board": "P",
+      "boards": [
+       "K",
+       "P",
+       "EL"
+      ],
+      "on_material": {
+       "K": true,
+       "P": true,
+       "EL": true
+      },
+      "keepout_radius_mm": {
+       "K": 4.05,
+       "P": 3.75,
+       "EL": 3.75
+      },
+      "nearest_other_fixing": {
+       "id": "POWER-JR-AGND1",
+       "distance_mm": 70.002
+      },
+      "edge_rule_mm": 3.8,
+      "link_fields": [],
+      "ics_without_free_position": [],
+      "findings": [],
+      "edge_distance_mm": {
+       "K": 21.26,
+       "P": 62.0,
+       "EL": 34.0
+      },
+      "panel_side": [],
+      "parts_displaced": [
+       {
+        "board": "EL",
+        "ref": "D4225",
+        "lib": "SOD-123",
+        "lock_row": false,
+        "distance_mm": 0.0,
+        "origin": [
+         243.61,
+         231.25
+        ],
+        "free_shift_mm": 6.25,
+        "free_origin": [
+         243.61,
+         237.5
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "EL",
+        "ref": "RB4221",
+        "lib": "R0603",
+        "lock_row": false,
+        "distance_mm": 0.93,
+        "origin": [
+         242.64,
+         228.16
+        ],
+        "free_shift_mm": 4.75,
+        "free_origin": [
+         242.64,
+         223.41
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "EL",
+        "ref": "RB4222",
+        "lib": "R0603",
+        "lock_row": false,
+        "distance_mm": 3.68,
+        "origin": [
+         242.64,
+         225.41
+        ],
+        "free_shift_mm": 0.25,
+        "free_origin": [
+         242.423,
+         225.285
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "P",
+        "ref": "C230",
+        "lib": "C0603",
+        "lock_row": false,
+        "distance_mm": 3.7,
+        "origin": [
+         249.3,
+         231.5
+        ],
+        "free_shift_mm": 0.25,
+        "free_origin": [
+         249.55,
+         231.5
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "P",
+        "ref": "U208",
+        "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+        "lock_row": false,
+        "distance_mm": 0.0,
+        "origin": [
+         243.75,
+         227.5
+        ],
+        "free_shift_mm": 12.75,
+        "free_origin": [
+         243.75,
+         214.75
+        ],
+        "free_search": "DS-74 re-placement radius, 25 mm"
+       }
+      ],
+      "no_free_position": [],
+      "lock_rows_displaced": [],
+      "st08_passed": true
+     }
+    ],
+    "count": 4,
+    "st08_passed": false,
+    "st03": {
+     "fixings_xy": [
+      [
+       40.0,
+       160.0
+      ],
+      [
+       74.0,
+       160.0
+      ],
+      [
+       57.0,
+       160.0
+      ],
+      [
+       91.0,
+       160.0
+      ],
+      [
+       108.0,
+       160.0
+      ],
+      [
+       125.0,
+       160.0
+      ],
+      [
+       193.0,
+       160.0
+      ],
+      [
+       227.5,
+       160.0
+      ],
+      [
+       210.0,
+       160.0
+      ],
+      [
+       244.5,
+       160.0
+      ],
+      [
+       261.5,
+       160.0
+      ],
+      [
+       278.5,
+       160.0
+      ],
+      [
+       142.0,
+       175.0
+      ],
+      [
+       176.0,
+       175.0
+      ],
+      [
+       159.0,
+       175.0
+      ],
+      [
+       193.0,
+       175.0
+      ],
+      [
+       98.5,
+       175.0
+      ],
+      [
+       110.0,
+       175.0
+      ],
+      [
+       159.0,
+       38.0
+      ],
+      [
+       244.0,
+       24.0
+      ],
+      [
+       93.0,
+       276.0
+      ],
+      [
+       244.0,
+       230.0
+      ]
+     ],
+     "grid_mm": 0.5,
+     "grid_of_record_mm": 2.0,
+     "grid_rule": "largest step not above the grid of record on which every cut-K vertex lies (DS-383 (2))",
+     "nodes": 301497,
+     "outline": [
+      [
+       4,
+       118.5
+      ],
+      [
+       98,
+       118.5
+      ],
+      [
+       98,
+       8
+      ],
+      [
+       314,
+       8
+      ],
+      [
+       314,
+       246
+      ],
+      [
+       258,
+       246
+      ],
+      [
+       258,
+       292
+      ],
+      [
+       4,
+       292
+      ]
+     ],
+     "grid_covers_outline": true,
+     "max_movement_mm": 0.919,
+     "at": [
+      4.0,
+      292.0
+     ],
+     "limit_mm": 1.4,
+     "movement_passed": true,
+     "points_mm": {
+      "lower_left_corner": 0.919,
+      "left_edge": 0.611,
+      "above_post_rows": 0.059,
+      "upper_edge_middle": 0.031
+     },
+     "strain_microstrain": 423.1,
+     "strain_at": [
+      98.0,
+      118.5
+     ],
+     "strain_at_fixing_node": false,
+     "strain_limit_microstrain": 592.6,
+     "strain_passed": true,
+     "largest_snap_mm": 0.0,
+     "sleeves": [
+      {
+       "id": "SLV-R1",
+       "span_mm": 86.145,
+       "nearest": "SLV-U2",
+       "strain_printer_microstrain": 129.4,
+       "strain_worst_case_microstrain": 355.7,
+       "passed": true
+      },
+      {
+       "id": "SLV-U2",
+       "span_mm": 86.145,
+       "nearest": "SLV-R1",
+       "strain_printer_microstrain": 129.4,
+       "strain_worst_case_microstrain": 355.7,
+       "passed": true
+      },
+      {
+       "id": "SLV-L1",
+       "span_mm": 101.15,
+       "nearest": "POWER-P-AGND2",
+       "strain_printer_microstrain": 93.8,
+       "strain_worst_case_microstrain": 258.0,
+       "passed": true
+      },
+      {
+       "id": "SLV-L2",
+       "span_mm": 70.002,
+       "nearest": "POWER-JR-AGND1",
+       "strain_printer_microstrain": 195.9,
+       "strain_worst_case_microstrain": 538.7,
+       "passed": true
+      }
+     ],
+     "passed": true
+    },
+    "passed": false
+   },
+   {
+    "label": "SLV-R1 with U8103 moved in T4 (DS-339 region)",
+    "sleeves": [
+     {
+      "id": "SLV-R1",
+      "xy": [
+       159,
+       38
+      ],
+      "front_board": "JL",
+      "boards": [
+       "K",
+       "JL"
+      ],
+      "on_material": {
+       "K": true,
+       "JL": true
+      },
+      "keepout_radius_mm": {
+       "K": 4.05,
+       "JL": 3.75
+      },
+      "nearest_other_fixing": {
+       "id": "SLV-U2",
+       "distance_mm": 86.145
+      },
+      "edge_rule_mm": 3.8,
+      "link_fields": [],
+      "ics_without_free_position": [],
+      "findings": [],
+      "edge_distance_mm": {
+       "K": 30.0,
+       "JL": 17.5
+      },
+      "panel_side": [],
+      "parts_displaced": [
+       {
+        "board": "JL",
+        "ref": "D8223",
+        "lib": "SOD-123",
+        "lock_row": false,
+        "distance_mm": 3.294,
+        "origin": [
+         155.35,
+         33.625
+        ],
+        "free_shift_mm": 11.75,
+        "free_origin": [
+         158.391,
+         22.275
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "JL",
+        "ref": "R8105",
+        "lib": "R0603",
+        "lock_row": false,
+        "distance_mm": 2.368,
+        "origin": [
+         161.0,
+         41.25
+        ],
+        "free_shift_mm": 8.0,
+        "free_origin": [
+         161.0,
+         33.25
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "JL",
+        "ref": "R8106",
+        "lib": "R0603",
+        "lock_row": false,
+        "distance_mm": 2.34,
+        "origin": [
+         157.5,
+         41.25
+        ],
+        "free_shift_mm": 8.25,
+        "free_origin": [
+         159.635,
+         33.281
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "K",
+        "ref": "C128",
+        "lib": "C0603",
+        "lock_row": false,
+        "distance_mm": 3.423,
+        "origin": [
+         164.04,
+         39.36
+        ],
+        "free_shift_mm": 0.75,
+        "free_origin": [
+         164.79,
+         39.36
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "K",
+        "ref": "C205",
+        "lib": "C0805",
+        "lock_row": false,
+        "distance_mm": 1.58,
+        "origin": [
+         159.15,
+         34.21
+        ],
+        "free_shift_mm": 6.0,
+        "free_origin": [
+         156.15,
+         29.014
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "K",
+        "ref": "C220",
+        "lib": "C0603",
+        "lock_row": false,
+        "distance_mm": 0.0,
+        "origin": [
+         159.64,
+         37.96
+        ],
+        "free_shift_mm": 5.25,
+        "free_origin": [
+         164.89,
+         37.96
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "K",
+        "ref": "U116",
+        "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+        "lock_row": false,
+        "distance_mm": 0.0,
+        "origin": [
+         158.3,
+         39.38
+        ],
+        "free_shift_mm": 8.5,
+        "free_origin": [
+         162.55,
+         46.741
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "K",
+        "ref": "U213",
+        "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+        "lock_row": false,
+        "distance_mm": 2.951,
+        "origin": [
+         164.7,
+         30.88
+        ],
+        "free_shift_mm": 1.25,
+        "free_origin": [
+         165.024,
+         29.673
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "K",
+        "ref": "U215",
+        "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+        "lock_row": false,
+        "distance_mm": 1.4,
+        "origin": [
+         153.9,
+         36.68
+        ],
+        "free_shift_mm": 17.75,
+        "free_origin": [
+         136.15,
+         36.68
+        ],
+        "free_search": "DS-74 re-placement radius, 25 mm"
+       }
+      ],
+      "no_free_position": [],
+      "lock_rows_displaced": [],
+      "st08_passed": true
+     },
+     {
+      "id": "SLV-U2",
+      "xy": [
+       244,
+       24
+      ],
+      "front_board": "JR",
+      "boards": [
+       "K",
+       "JR"
+      ],
+      "on_material": {
+       "K": true,
+       "JR": true
+      },
+      "keepout_radius_mm": {
+       "K": 4.05,
+       "JR": 3.75
+      },
+      "nearest_other_fixing": {
+       "id": "SLV-R1",
+       "distance_mm": 86.145
+      },
+      "edge_rule_mm": 3.8,
+      "link_fields": [],
+      "ics_without_free_position": [],
+      "findings": [],
+      "edge_distance_mm": {
+       "K": 16.0,
+       "JR": 4.0
+      },
+      "panel_side": [],
+      "parts_displaced": [
+       {
+        "board": "JR",
+        "ref": "RB4309",
+        "lib": "R_1210_3225Metric",
+        "lock_row": false,
+        "distance_mm": 2.95,
+        "origin": [
+         240.925,
+         28.825
+        ],
+        "free_shift_mm": 8.75,
+        "free_origin": [
+         243.19,
+         37.277
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       }
+      ],
+      "no_free_position": [],
+      "lock_rows_displaced": [],
+      "st08_passed": true
+     },
+     {
+      "id": "SLV-L1",
+      "xy": [
+       93,
+       276
+      ],
+      "front_board": "P",
+      "boards": [
+       "K",
+       "P"
+      ],
+      "on_material": {
+       "K": true,
+       "P": true
+      },
+      "keepout_radius_mm": {
+       "K": 4.05,
+       "P": 3.75
+      },
+      "nearest_other_fixing": {
+       "id": "POWER-P-AGND2",
+       "distance_mm": 101.15
+      },
+      "edge_rule_mm": 3.8,
+      "link_fields": [],
+      "ics_without_free_position": [],
+      "findings": [],
+      "edge_distance_mm": {
+       "K": 16.0,
+       "P": 16.0
+      },
+      "panel_side": [],
+      "parts_displaced": [
+       {
+        "board": "P",
+        "ref": "C3307",
+        "lib": "C0603",
+        "lock_row": false,
+        "distance_mm": 3.515,
+        "origin": [
+         93.25,
+         280.475
+        ],
+        "free_shift_mm": 6.0,
+        "free_origin": [
+         98.446,
+         277.475
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       }
+      ],
+      "no_free_position": [],
+      "lock_rows_displaced": [],
+      "st08_passed": true
+     },
+     {
+      "id": "SLV-L2",
+      "xy": [
+       244,
+       230
+      ],
+      "front_board": "P",
+      "boards": [
+       "K",
+       "P",
+       "EL"
+      ],
+      "on_material": {
+       "K": true,
+       "P": true,
+       "EL": true
+      },
+      "keepout_radius_mm": {
+       "K": 4.05,
+       "P": 3.75,
+       "EL": 3.75
+      },
+      "nearest_other_fixing": {
+       "id": "POWER-JR-AGND1",
+       "distance_mm": 70.002
+      },
+      "edge_rule_mm": 3.8,
+      "link_fields": [],
+      "ics_without_free_position": [],
+      "findings": [],
+      "edge_distance_mm": {
+       "K": 21.26,
+       "P": 62.0,
+       "EL": 34.0
+      },
+      "panel_side": [],
+      "parts_displaced": [
+       {
+        "board": "EL",
+        "ref": "D4225",
+        "lib": "SOD-123",
+        "lock_row": false,
+        "distance_mm": 0.0,
+        "origin": [
+         243.61,
+         231.25
+        ],
+        "free_shift_mm": 6.25,
+        "free_origin": [
+         243.61,
+         237.5
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "EL",
+        "ref": "RB4221",
+        "lib": "R0603",
+        "lock_row": false,
+        "distance_mm": 0.93,
+        "origin": [
+         242.64,
+         228.16
+        ],
+        "free_shift_mm": 4.75,
+        "free_origin": [
+         242.64,
+         223.41
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "EL",
+        "ref": "RB4222",
+        "lib": "R0603",
+        "lock_row": false,
+        "distance_mm": 3.68,
+        "origin": [
+         242.64,
+         225.41
+        ],
+        "free_shift_mm": 0.25,
+        "free_origin": [
+         242.423,
+         225.285
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "P",
+        "ref": "C230",
+        "lib": "C0603",
+        "lock_row": false,
+        "distance_mm": 3.7,
+        "origin": [
+         249.3,
+         231.5
+        ],
+        "free_shift_mm": 0.25,
+        "free_origin": [
+         249.55,
+         231.5
+        ],
+        "free_search": "ST-04 search, 12 mm"
+       },
+       {
+        "board": "P",
+        "ref": "U208",
+        "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+        "lock_row": false,
+        "distance_mm": 0.0,
+        "origin": [
+         243.75,
+         227.5
+        ],
+        "free_shift_mm": 12.75,
+        "free_origin": [
+         243.75,
+         214.75
+        ],
+        "free_search": "DS-74 re-placement radius, 25 mm"
+       }
+      ],
+      "no_free_position": [],
+      "lock_rows_displaced": [],
+      "st08_passed": true
+     }
+    ],
+    "count": 4,
+    "st08_passed": true,
+    "st03": {
+     "fixings_xy": [
+      [
+       40.0,
+       160.0
+      ],
+      [
+       74.0,
+       160.0
+      ],
+      [
+       57.0,
+       160.0
+      ],
+      [
+       91.0,
+       160.0
+      ],
+      [
+       108.0,
+       160.0
+      ],
+      [
+       125.0,
+       160.0
+      ],
+      [
+       193.0,
+       160.0
+      ],
+      [
+       227.5,
+       160.0
+      ],
+      [
+       210.0,
+       160.0
+      ],
+      [
+       244.5,
+       160.0
+      ],
+      [
+       261.5,
+       160.0
+      ],
+      [
+       278.5,
+       160.0
+      ],
+      [
+       142.0,
+       175.0
+      ],
+      [
+       176.0,
+       175.0
+      ],
+      [
+       159.0,
+       175.0
+      ],
+      [
+       193.0,
+       175.0
+      ],
+      [
+       98.5,
+       175.0
+      ],
+      [
+       110.0,
+       175.0
+      ],
+      [
+       159.0,
+       38.0
+      ],
+      [
+       244.0,
+       24.0
+      ],
+      [
+       93.0,
+       276.0
+      ],
+      [
+       244.0,
+       230.0
+      ]
+     ],
+     "grid_mm": 0.5,
+     "grid_of_record_mm": 2.0,
+     "grid_rule": "largest step not above the grid of record on which every cut-K vertex lies (DS-383 (2))",
+     "nodes": 301497,
+     "outline": [
+      [
+       4,
+       118.5
+      ],
+      [
+       98,
+       118.5
+      ],
+      [
+       98,
+       8
+      ],
+      [
+       314,
+       8
+      ],
+      [
+       314,
+       246
+      ],
+      [
+       258,
+       246
+      ],
+      [
+       258,
+       292
+      ],
+      [
+       4,
+       292
+      ]
+     ],
+     "grid_covers_outline": true,
+     "max_movement_mm": 0.919,
+     "at": [
+      4.0,
+      292.0
+     ],
+     "limit_mm": 1.4,
+     "movement_passed": true,
+     "points_mm": {
+      "lower_left_corner": 0.919,
+      "left_edge": 0.611,
+      "above_post_rows": 0.059,
+      "upper_edge_middle": 0.031
+     },
+     "strain_microstrain": 423.1,
+     "strain_at": [
+      98.0,
+      118.5
+     ],
+     "strain_at_fixing_node": false,
+     "strain_limit_microstrain": 592.6,
+     "strain_passed": true,
+     "largest_snap_mm": 0.0,
+     "sleeves": [
+      {
+       "id": "SLV-R1",
+       "span_mm": 86.145,
+       "nearest": "SLV-U2",
+       "strain_printer_microstrain": 129.4,
+       "strain_worst_case_microstrain": 355.7,
+       "passed": true
+      },
+      {
+       "id": "SLV-U2",
+       "span_mm": 86.145,
+       "nearest": "SLV-R1",
+       "strain_printer_microstrain": 129.4,
+       "strain_worst_case_microstrain": 355.7,
+       "passed": true
+      },
+      {
+       "id": "SLV-L1",
+       "span_mm": 101.15,
+       "nearest": "POWER-P-AGND2",
+       "strain_printer_microstrain": 93.8,
+       "strain_worst_case_microstrain": 258.0,
+       "passed": true
+      },
+      {
+       "id": "SLV-L2",
+       "span_mm": 70.002,
+       "nearest": "POWER-JR-AGND1",
+       "strain_printer_microstrain": 195.9,
+       "strain_worst_case_microstrain": 538.7,
+       "passed": true
+      }
+     ],
+     "passed": true
+    },
+    "passed": true
+   }
+  ],
+  "U8103_in_own_region": {
+   "ic": "U8103",
+   "board": "JL",
+   "instance": "M5A",
+   "sheet": "boards/osc-jack-left/sheets/mix5_M5A_JL.kicad_sch",
+   "face": "F",
+   "region_rects": [
+    [
+     104.9,
+     20.2,
+     174.72,
+     125.67999999999999
+    ]
+   ],
+   "bypass_caps": [
+    "C8117",
+    "C8118"
+   ],
+   "search": "group translation on a 0.25 mm grid (ASSUMED), nearest first",
+   "m1_before": {
+    "C8117": {
+     "mm": 1.581,
+     "net": "+12V",
+     "ic_pad": "11",
+     "same_face": true,
+     "passed": true
+    },
+    "C8118": {
+     "mm": 1.621,
+     "net": "-12V",
+     "ic_pad": "2",
+     "same_face": true,
+     "passed": true
+    }
+   },
+   "found": true,
+   "shift_mm": [
+    -49.75,
+    -10.0
+   ],
+   "distance_mm": 50.745,
+   "new_origins": {
+    "U8103": [
+     109.03,
+     25.77
+    ],
+    "C8117": [
+     110.0,
+     29.25
+    ],
+    "C8118": [
+     110.0,
+     22.25
+    ]
+   },
+   "m1_after": {
+    "C8117": {
+     "mm": 1.581,
+     "net": "+12V",
+     "ic_pad": "11",
+     "same_face": true,
+     "passed": true
+    },
+    "C8118": {
+     "mm": 1.621,
+     "net": "-12V",
+     "ic_pad": "2",
+     "same_face": true,
+     "passed": true
+    }
+   },
+   "m1_passed": true
+  },
+  "accepted": "SLV-R1 with U8103 moved in T4 (DS-339 region)",
+  "returns_for_ruling": null,
+  "retired": {
+   "id": "SLV-U1",
+   "xy": [
+    74,
+    28
+   ],
+   "cause": "DS-256 cut-out; replaced by SLV-R1 (DS-383 (2))"
+  },
+  "T4_move": {
+   "refs": [
+    "U8103",
+    "C8117",
+    "C8118"
+   ],
+   "shift_mm": [
+    -49.75,
+    -10.0
+   ],
+   "new_origins": {
+    "U8103": [
+     109.03,
+     25.77
+    ],
+    "C8117": [
+     110.0,
+     29.25
+    ],
+    "C8118": [
+     110.0,
+     22.25
+    ]
+   }
+  }
+ },
+ "list_physical_cases": {
+  "source": "design/partition/fa-open-findings.json list_physical (DS-378, DS-380)",
+  "rule": "input to T4 (front fields on JL, JR, P) and T5 (K latch bands and slots); a case on a lock row is a STOP",
+  "totals": {
+   "front_field": 42,
+   "latch_band": 33,
+   "slot": 98
+  },
+  "per_board": {
+   "JL": {
+    "front_field": 25
+   },
+   "JR": {
+    "front_field": 14
+   },
+   "K": {
+    "latch_band": 33,
+    "slot": 98
+   },
+   "P": {
+    "front_field": 3
+   }
+  },
+  "per_link": {
+   "JL-K-JL-L01": {
+    "front_field": 3,
+    "latch_band": 1,
+    "slot": 9
+   },
+   "JL-K-JL-L02": {
+    "front_field": 4,
+    "slot": 3
+   },
+   "JL-K-JL-L03": {
+    "front_field": 5,
+    "slot": 1
+   },
+   "JL-K-JL-L04": {
+    "latch_band": 3,
+    "slot": 6
+   },
+   "JL-K-JL-L05": {
+    "front_field": 1
+   },
+   "JL-K-JL-L06": {
+    "front_field": 1
+   },
+   "JL-K-JL-L07": {
+    "front_field": 2,
+    "latch_band": 2,
+    "slot": 5
+   },
+   "JL-K-JL-L08": {
+    "front_field": 5,
+    "latch_band": 1,
+    "slot": 5
+   },
+   "JL-K-JL-L09": {
+    "front_field": 3,
+    "latch_band": 1
+   },
+   "JL-P-K-JL-L01": {
+    "front_field": 1,
+    "slot": 9
+   },
+   "JR-K-JR-L01": {
+    "front_field": 2,
+    "latch_band": 2,
+    "slot": 1
+   },
+   "JR-K-JR-L02": {
+    "front_field": 3,
+    "latch_band": 2
+   },
+   "JR-K-JR-L03": {
+    "front_field": 5,
+    "latch_band": 1,
+    "slot": 2
+   },
+   "JR-K-JR-L04": {
+    "front_field": 2
+   },
+   "JR-K-JR-L05": {
+    "front_field": 1,
+    "latch_band": 3,
+    "slot": 1
+   },
+   "JR-K-JR-L06": {
+    "slot": 2
+   },
+   "JR-K-JR-L07": {
+    "front_field": 1,
+    "latch_band": 1,
+    "slot": 3
+   },
+   "O-K-O1": {
+    "latch_band": 1
+   },
+   "O-K-O3": {
+    "latch_band": 1
+   },
+   "O-K-O5": {
+    "slot": 3
+   },
+   "P-K-P-L01.01.02": {
+    "latch_band": 1
+   },
+   "P-K-P-L02.01.01": {
+    "latch_band": 2,
+    "slot": 1
+   },
+   "P-K-P-L03.01": {
+    "slot": 3
+   },
+   "P-K-P-L04.01.01.01": {
+    "slot": 1
+   },
+   "P-K-P-L04.01.02.01": {
+    "slot": 1
+   },
+   "P-K-P-L04.02.01.02": {
+    "slot": 3
+   },
+   "P-K-P-L05.01.01": {
+    "front_field": 2
+   },
+   "P-K-P-L06.01.01": {
+    "latch_band": 1
+   },
+   "P-K-P-L06.01.02.01": {
+    "latch_band": 1,
+    "slot": 4
+   },
+   "P-K-P-L06.02": {
+    "latch_band": 1,
+    "slot": 2
+   },
+   "P-K-P-L06.03.01": {
+    "latch_band": 1,
+    "slot": 2
+   },
+   "P-K-P-L07": {
+    "latch_band": 1
+   },
+   "P-K-P-L10.01.01.01": {
+    "slot": 1
+   },
+   "P-K-P-L10.01.02": {
+    "latch_band": 1,
+    "slot": 1
+   },
+   "P-K-P-L10.02": {
+    "slot": 4
+   },
+   "P-K-P-L11.01.01.01": {
+    "latch_band": 1,
+    "slot": 1
+   },
+   "P-K-P-L11.01.01.02": {
+    "latch_band": 2,
+    "slot": 2
+   },
+   "P-K-P-L11.01.02.01": {
+    "slot": 4
+   },
+   "P-K-P-L12.01.02.02": {
+    "slot": 2
+   },
+   "P-K-P-L12.02.01.01": {
+    "slot": 1
+   },
+   "P-K-P-L12.02.01.02": {
+    "slot": 1
+   },
+   "P-K-P-L13.01.01.01": {
+    "latch_band": 2
+   },
+   "P-K-P-L13.01.01.02": {
+    "slot": 2
+   },
+   "P-K-P-L14.01.01.02": {
+    "slot": 1
+   },
+   "P-K-P-L14.01.02.02": {
+    "slot": 1
+   },
+   "P-K-P-L14.02.01.02": {
+    "slot": 2
+   },
+   "P-K-P-L15.01.01.01": {
+    "slot": 2
+   },
+   "P-K-P-L15.01.01.02": {
+    "slot": 4
+   },
+   "P-K-P-L15.01.02.01": {
+    "slot": 1
+   },
+   "P-K-P-L15.02.01.01": {
+    "front_field": 1,
+    "slot": 1
+   }
+  },
+  "front_field_and_latch_band_links": [
+   "JL-K-JL-L01",
+   "JL-K-JL-L02",
+   "JL-K-JL-L03",
+   "JL-K-JL-L04",
+   "JL-K-JL-L05",
+   "JL-K-JL-L06",
+   "JL-K-JL-L07",
+   "JL-K-JL-L08",
+   "JL-K-JL-L09",
+   "JL-P-K-JL-L01",
+   "JR-K-JR-L01",
+   "JR-K-JR-L02",
+   "JR-K-JR-L03",
+   "JR-K-JR-L04",
+   "JR-K-JR-L05",
+   "JR-K-JR-L07",
+   "O-K-O1",
+   "O-K-O3",
+   "P-K-P-L01.01.02",
+   "P-K-P-L02.01.01",
+   "P-K-P-L05.01.01",
+   "P-K-P-L06.01.01",
+   "P-K-P-L06.01.02.01",
+   "P-K-P-L06.02",
+   "P-K-P-L06.03.01",
+   "P-K-P-L07",
+   "P-K-P-L10.01.02",
+   "P-K-P-L11.01.01.01",
+   "P-K-P-L11.01.01.02",
+   "P-K-P-L13.01.01.01",
+   "P-K-P-L15.02.01.01"
+  ]
+ },
+ "finger_access": {
+  "item": "FH12 actuator finger access (DS-378 (2), FA follow-up FH12-FINGER-ACCESS)",
+  "searched": [
+   {
+    "path": ".claude/skills/component-hirose-fh12-0-5sh/facts.json",
+    "sha256": "22477ff4ae0949ba9e57fd66630a03484664705545748cc74fd1b0887ae18f87",
+    "found": [
+     "14s: actuator hinge and latch lip on the cable-entry side; lifted with thumb or index finger; a thin tool such as a screwdriver tip must not be used (UNSOURCED)",
+     "14s: no keep-out or latch/actuator clearance given (UNSOURCED)",
+     "14s: not dimensioned (UNSOURCED)",
+     "26s: actuator hinge and latch lip on the cable-entry side; lifted with thumb or index finger; a thin tool such as a screwdriver tip must not be used (UNSOURCED)",
+     "26s: no keep-out or latch/actuator clearance given (UNSOURCED)",
+     "26s: not dimensioned (UNSOURCED)",
+     "40s: actuator hinge and latch lip on the cable-entry side; lifted with thumb or index finger; a thin tool such as a screwdriver tip must not be used (UNSOURCED)",
+     "40s: no keep-out or latch/actuator clearance given (UNSOURCED)",
+     "40s: not dimensioned (UNSOURCED)",
+     "8s: actuator hinge and latch lip on the cable-entry side; lifted with thumb or index finger; a thin tool such as a screwdriver tip must not be used (UNSOURCED)",
+     "8s: no keep-out or latch/actuator clearance given (UNSOURCED)",
+     "8s: not dimensioned (UNSOURCED)"
+    ]
+   },
+   {
+    "path": "circuit-dev-resources/hirose/fh12/fh12-catalog-pdf-2016-11-19-lcsc-mirror.pdf",
+    "sha256": "9f056f58ff000739633cc3cb7697ba185967083dcf1429b7ab10783b3f55bac5",
+    "found": "p. 17 operating instructions: lift the actuator with thumb or index finger; no dimensioned access envelope, open-actuator height or clearance (the bundle cites the same file, sha256 9f056f58...)"
+   },
+   {
+    "path": "circuit-dev-resources/hirose/fh12/fh12-series-web-page-capture-2026-11-14.html",
+    "sha256": "fe50e6ba1aa1ca045afb4df7386f49f7659eba34810b48fa2c343ec4d0f34bdf",
+    "found": "series page; no figure"
+   }
+  ],
+  "drawing_found": false,
+  "status": "UNSOURCED",
+  "check": "NOT RUN",
+  "release_gate": "R9: a dimensioned actuator access drawing or a bench check of finger access at every K, front and adapter FH12 before release; T5 keeps the ASSUMED 2.0 mm actuator-side strip"
+ },
+ "gate_S": {
+  "rule": "every row has a passing site, is returned under R6 or carries a DS-383 plan site; no lock row among displaced parts",
+  "link_rows": {
+   "JL-K-JL-L03": "R5 site",
+   "JL-K-JL-L07": "pending T4 oracle pad-copper measurement vs J408/J409 (DS-383)",
+   "JL-K-JL-L08": "R5 site",
+   "P-K-P-L06.01.01": "R5 site"
+  },
+  "joint_check_passed": true,
+  "post_rows_passed": true,
+  "sleeve_set": "SLV-R1 with U8103 moved in T4 (DS-339 region)",
+  "lock_rows_displaced": [],
+  "plan_site_items_beyond_DS_383": {
+   "JL-K-JL-L07": "plan site: displaced_free_positions; K U2115 has no free position, K U2210 has no free position"
+  },
+  "passed": false
+ }
+}
