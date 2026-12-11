@@ -31,9 +31,10 @@ for b in $BOARDS; do
   bash scripts/kicad/run.sh python3 scripts/stack/studies/fa_stage1c/mutate.py "$b" "$C/mut/$b.kicad_pcb" "$C/mut/$b-altered.json" > /dev/null 2>&1
   echo "mutate $b rc=$?"
 done
-# FA6: a second full run of the driver's steps for these boards (strip only on K, JL, JR).
+# FA6: a second full run of the driver's steps for these boards (strip only on K, JL, JR), from the pre-sync boards
+# at FA6_BASE (default HEAD). After the tracked sync is committed, FA6_BASE names the commit before it (DS-376).
 mkdir -p "$C/run2"
-for b in $BOARDS; do cp "boards/$b/$(stem "$b").kicad_pcb" "$C/run2/$b.kicad_pcb"; done
+for b in $BOARDS; do git show "${FA6_BASE:-HEAD}:boards/$b/$(stem "$b").kicad_pcb" > "$C/run2/$b.kicad_pcb"; done
 STRIP=$(for b in $BOARDS; do case $b in osc-core|osc-jack-left|osc-jack-right) echo "$b";; esac; done)
 [ -z "$STRIP" ] || bash scripts/kicad/run.sh python3 scripts/pcbgen/strip_retained_copper.py $(for b in $STRIP; do printf -- '--board-file %s=%s ' "$b" "$C/run2/$b.kicad_pcb"; done) $STRIP > /dev/null
 for b in $BOARDS; do bash scripts/kicad/run.sh python3 scripts/pcbgen/sync.py "$b" --output "$C/run2/$b.kicad_pcb" > /dev/null 2>&1; echo "run2 $b rc=$? $(cmp -s "$C/$RUN/$b.kicad_pcb" "$C/run2/$b.kicad_pcb" && echo IDENTICAL || echo DIFFERENT)"; done
