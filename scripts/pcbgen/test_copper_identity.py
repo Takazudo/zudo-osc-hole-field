@@ -12,7 +12,9 @@ K_BOARD=ROOT/'boards/osc-core/osc-core.kicad_pcb'
 # FA stage 1c tracked sync (DS-376, 6e131406). Old value: e866406a... New value: a204ef8e... Reason: the sync strips the
 # wire-harness copper of K (DS-350 Addendum 7) and places it from its netlist; the six repaired groups are checked on
 # the pre-sync K, kept in git at PRE_FA_K_COMMIT, and the synced K is checked to hold no copper.
-K_SHA='a204ef8e40d1e808fb634388ab356a4baa3400f1982aa8baade15628d124f066'
+# DS-377 (1). Old value: a204ef8e... New value: a6519366... Reason: the re-sited UNSELECTED-BULK-1 and -3 move two K
+# keep-out polygons on re-sync; tracks, vias and zones unchanged (K holds no copper).
+K_SHA='a65193662bff3f88477f7631854697d9788dcfbb2e9ed89be1e0463bfaf1ff49'
 PRE_FA_K_SHA='e866406a65645fb0cc3a126b63c55172b0a8e5a1af2808132dd7665f1f1aa2f1'
 PRE_FA_K_COMMIT='bb199faa055f2bfa7069e88989df0292ea7c3e1e'
 K_GROUPS={'5d905700-2dea-5407-bfdb-7d54a9887d2f':'via','6ad7a8ef-06c4-5daf-8c20-536f50fb0495':'segment',

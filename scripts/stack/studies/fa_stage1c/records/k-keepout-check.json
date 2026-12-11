@@ -1,10 +1,54 @@
 {
- "decision": "DS-376 (1)",
+ "bulk_resite": {
+  "receipt": "design/partition/k-bulk-resite.json",
+  "sites": [
+   {
+    "area_mm2": 15.0,
+    "distance_mm": 7.707788,
+    "from_rect": [
+     140,
+     288,
+     145,
+     291
+    ],
+    "id": "UNSELECTED-BULK-1",
+    "obstacles_checked": 2087,
+    "to_rect": [
+     147.1,
+     285.0,
+     152.1,
+     288.0
+    ],
+    "within_limit": true
+   },
+   {
+    "area_mm2": 15.0,
+    "distance_mm": 6.753518,
+    "from_rect": [
+     152,
+     288,
+     157,
+     291
+    ],
+    "id": "UNSELECTED-BULK-3",
+    "obstacles_checked": 2087,
+    "to_rect": [
+     148.9,
+     282.0,
+     153.9,
+     285.0
+    ],
+    "within_limit": true
+   }
+  ],
+  "tool": "scripts/partition/k_bulk_resite.py"
+ },
+ "decision": "DS-377 (1); supersedes the DS-376 (1) record",
  "mh_k_sup_8": "cleared: COLLAR-K-SUP-8 cuts future-rail-and-octave-protection, so no support hole lies in a reserve piece",
  "power": {
   "figures": "design/partition/partition.json power.capacitance_uF.finite_bulk_reservations.K, new_reserved_board_bulk (23.5 uF per rail) and after_reserved_bulk (+12V 73.4, -12V 66.2, +5V 48.6 uF)",
   "old_equals_new": true,
-  "reason": "the figures count the three 4.7 uF UNSELECTED-BULK reservations per board, which keep their rect, net and maximum height; they do not depend on the keep-out area, and future-rail-and-octave-protection is not a power figure"
+  "reason": "the figures count the three 4.7 uF UNSELECTED-BULK reservations per board by net, nominal value and maximum height; the DS-377 re-site moves only the rects of BULK-1 and -3, so partition.json capacitance_uF is unchanged apart from those rects (checked against the parent commit)"
  },
  "reserve_cuts": [
   {
@@ -32,21 +76,31 @@
    "lost_fraction": 0.218622,
    "lost_mm2": 1163.069015,
    "pieces": 91,
+   "rect": [
+    180,
+    220,
+    256,
+    290
+   ],
    "remaining_mm2": 4156.930985,
    "status": "cut"
   },
   {
-   "area_mm2": 15,
+   "area_mm2": 15.0,
    "collars": [],
    "id": "UNSELECTED-BULK-1",
-   "links": [
-    "P-K-P-L14.01.01.02"
-   ],
-   "lost_fraction": 0.6,
-   "lost_mm2": 9.0,
+   "links": [],
+   "lost_fraction": 0.0,
+   "lost_mm2": 0.0,
    "pieces": 1,
-   "remaining_mm2": 6.0,
-   "status": "STOP: more than half the area would be lost (DS-376); not cut"
+   "rect": [
+    147.1,
+    285.0,
+    152.1,
+    288.0
+   ],
+   "remaining_mm2": 15.0,
+   "status": "clear: no link field or collar overlaps it"
   },
   {
    "area_mm2": 15,
@@ -58,150 +112,394 @@
    "lost_fraction": 0.132,
    "lost_mm2": 1.98,
    "pieces": 2,
+   "rect": [
+    146,
+    288,
+    151,
+    291
+   ],
    "remaining_mm2": 13.02,
    "status": "cut"
   },
   {
-   "area_mm2": 15,
+   "area_mm2": 15.0,
    "collars": [],
    "id": "UNSELECTED-BULK-3",
-   "links": [
-    "P-K-P-L14.01.02.01"
-   ],
-   "lost_fraction": 0.62,
-   "lost_mm2": 9.3,
+   "links": [],
+   "lost_fraction": 0.0,
+   "lost_mm2": 0.0,
    "pieces": 1,
-   "remaining_mm2": 5.7,
-   "status": "STOP: more than half the area would be lost (DS-376); not cut"
+   "rect": [
+    148.9,
+    282.0,
+    153.9,
+    285.0
+   ],
+   "remaining_mm2": 15.0,
+   "status": "clear: no link field or collar overlaps it"
   }
  ],
  "rule": "DS-345 exception, as worded by DS-376: a listed link may sit in a definition keep-out within its slot cut and its link field. DS-376 (1) cuts the four K reserves around the K-side connector, tail and slot of every placed link and around the support collars (0.3 mm margin), unless a reserve would lose more than half its area",
- "run": "tracked boards at 6e131406 (copies in .circuit-cache/fa1c/run4)",
- "run_drc_items_not_allowed": [
-  [
-   "Pad 1 [AGND] of J705402 on B.Cu"
-  ],
-  [
-   "Pad 2 [X695F4CDA5CB45DBBBA8D] of J705402 on B.Cu"
-  ],
-  [
-   "Pad 3 [X8075E891B07A88D4D9CB] of J705402 on B.Cu"
-  ],
-  [
-   "Pad 4 [X05B3B6DFB0CF591143F1] of J705402 on B.Cu"
-  ],
-  [
-   "Pad 5 [XAE2CAC8AF4B937F6AE8F] of J705402 on B.Cu"
-  ],
-  [
-   "Pad 6 [X3C4EB2F54BEF66A2BDCD] of J705402 on B.Cu"
-  ],
-  [
-   "Pad 7 [XAB90894E398C3C7E5F74] of J705402 on B.Cu"
-  ],
-  [
-   "Pad 8 [XE41711BCCEBB68517871] of J705402 on B.Cu"
-  ],
-  [
-   "Footprint J705402"
-  ],
-  [
-   "Pad MP1 [AGND] of J705502 on B.Cu"
-  ],
-  [
-   "Footprint J705502"
-  ]
- ],
+ "run": "re-synced tracked boards after the DS-377 bulk re-site (copies in .circuit-cache/fa1c/run5)",
+ "run_drc_items_not_allowed": [],
  "target": "v8-osc-core (durable FH12 variant target)",
  "target_drc_items_not_allowed": [],
  "tool": "scripts/stack/studies/fa_stage1c/keepout_check.py (KiCad 10.0.6 via scripts/kicad/run.sh), geometric, independent of zone flags",
- "verdict": "STOP (DS-376): UNSELECTED-BULK-1 and UNSELECTED-BULK-3 would lose 60 % and 62 % of their 15 mm2 to the K connectors of P-K-P-L14.01.01.02 (J705402) and P-K-P-L14.01.02.01 (J705502); they stay uncut, and those two connectors give the 11 items_not_allowed of K FA4 (target 0). future-rail-and-octave-protection (21.9 %) and UNSELECTED-BULK-2 (13.2 %) are cut and hold no item",
+ "verdict": "PASS (DS-377): UNSELECTED-BULK-1 and -3 are re-sited 7.708 and 6.754 mm to free K sites (within 10 mm) and hold no item; future-rail-and-octave-protection (21.9 %) and UNSELECTED-BULK-2 (13.2 %) stay cut; K FA4 shows 0 items_not_allowed (target 0)",
  "zones": 111,
  "zones_with_items": [
   {
-   "flags": [
-    "footprints",
-    "pads",
-    "tracks",
-    "vias",
-    "zone_fills"
-   ],
+   "area_mm2": 10.24,
+   "flags": {
+    "footprints": true,
+    "pads": true,
+    "tracks": true,
+    "vias": true,
+    "zone_fills": true
+   },
    "inside": [
     {
-     "item": "J705402",
-     "kind": "courtyard",
-     "overlap_mm2": 7.475
-    },
-    {
-     "item": "J705402.1",
-     "kind": "pad",
-     "overlap_mm2": 0.375
-    },
-    {
-     "item": "J705402.2",
-     "kind": "pad",
-     "overlap_mm2": 0.375
-    },
-    {
-     "item": "J705402.3",
-     "kind": "pad",
-     "overlap_mm2": 0.375
-    },
-    {
-     "item": "J705402.4",
-     "kind": "pad",
-     "overlap_mm2": 0.375
-    },
-    {
-     "item": "J705402.5",
-     "kind": "pad",
-     "overlap_mm2": 0.375
-    },
-    {
-     "item": "J705402.6",
-     "kind": "pad",
-     "overlap_mm2": 0.375
-    },
-    {
-     "item": "J705402.7",
-     "kind": "pad",
-     "overlap_mm2": 0.375
-    },
-    {
-     "item": "J705402.8",
-     "kind": "pad",
-     "overlap_mm2": 0.375
+     "item": "MH_K-SUP-8.",
+     "kind": "hole",
+     "layer": "all",
+     "overlap_mm2": 3.797494
     }
    ],
-   "items": [
-    "J705402"
+   "layers": [
+    "F.Cu"
    ],
-   "zone": "pcbgen:osc-core:keepout:UNSELECTED-BULK-1:B.Cu"
+   "name": "pcbgen:osc-core:keepout:COLLAR-K-SUP-8:F.Cu"
   },
   {
-   "flags": [
-    "footprints",
-    "pads",
-    "tracks",
-    "vias",
-    "zone_fills"
-   ],
+   "area_mm2": 10.24,
+   "flags": {
+    "footprints": true,
+    "pads": true,
+    "tracks": true,
+    "vias": true,
+    "zone_fills": true
+   },
    "inside": [
     {
-     "item": "J705502",
-     "kind": "courtyard",
-     "overlap_mm2": 8.385
-    },
-    {
-     "item": "J705502.MP1",
-     "kind": "pad",
-     "overlap_mm2": 0.81
+     "item": "MH_K-SUP-4.",
+     "kind": "hole",
+     "layer": "all",
+     "overlap_mm2": 3.797494
     }
    ],
-   "items": [
-    "J705502"
+   "layers": [
+    "F.Cu"
    ],
-   "zone": "pcbgen:osc-core:keepout:UNSELECTED-BULK-3:B.Cu"
+   "name": "pcbgen:osc-core:keepout:COLLAR-K-SUP-4:F.Cu"
+  },
+  {
+   "area_mm2": 10.24,
+   "flags": {
+    "footprints": true,
+    "pads": true,
+    "tracks": true,
+    "vias": true,
+    "zone_fills": true
+   },
+   "inside": [
+    {
+     "item": "MH_K-SUP-5.",
+     "kind": "hole",
+     "layer": "all",
+     "overlap_mm2": 3.797494
+    }
+   ],
+   "layers": [
+    "B.Cu"
+   ],
+   "name": "pcbgen:osc-core:keepout:COLLAR-K-SUP-5:B.Cu"
+  },
+  {
+   "area_mm2": 10.24,
+   "flags": {
+    "footprints": true,
+    "pads": true,
+    "tracks": true,
+    "vias": true,
+    "zone_fills": true
+   },
+   "inside": [
+    {
+     "item": "MH_K-SUP-6.",
+     "kind": "hole",
+     "layer": "all",
+     "overlap_mm2": 3.797494
+    }
+   ],
+   "layers": [
+    "B.Cu"
+   ],
+   "name": "pcbgen:osc-core:keepout:COLLAR-K-SUP-6:B.Cu"
+  },
+  {
+   "area_mm2": 10.24,
+   "flags": {
+    "footprints": true,
+    "pads": true,
+    "tracks": true,
+    "vias": true,
+    "zone_fills": true
+   },
+   "inside": [
+    {
+     "item": "MH_K-SUP-1.",
+     "kind": "hole",
+     "layer": "all",
+     "overlap_mm2": 3.797494
+    }
+   ],
+   "layers": [
+    "B.Cu"
+   ],
+   "name": "pcbgen:osc-core:keepout:COLLAR-K-SUP-1:B.Cu"
+  },
+  {
+   "area_mm2": 10.24,
+   "flags": {
+    "footprints": true,
+    "pads": true,
+    "tracks": true,
+    "vias": true,
+    "zone_fills": true
+   },
+   "inside": [
+    {
+     "item": "MH_K-SUP-8.",
+     "kind": "hole",
+     "layer": "all",
+     "overlap_mm2": 3.797494
+    }
+   ],
+   "layers": [
+    "B.Cu"
+   ],
+   "name": "pcbgen:osc-core:keepout:COLLAR-K-SUP-8:B.Cu"
+  },
+  {
+   "area_mm2": 10.24,
+   "flags": {
+    "footprints": true,
+    "pads": true,
+    "tracks": true,
+    "vias": true,
+    "zone_fills": true
+   },
+   "inside": [
+    {
+     "item": "MH_K-SUP-2.",
+     "kind": "hole",
+     "layer": "all",
+     "overlap_mm2": 3.797494
+    }
+   ],
+   "layers": [
+    "F.Cu"
+   ],
+   "name": "pcbgen:osc-core:keepout:COLLAR-K-SUP-2:F.Cu"
+  },
+  {
+   "area_mm2": 10.24,
+   "flags": {
+    "footprints": true,
+    "pads": true,
+    "tracks": true,
+    "vias": true,
+    "zone_fills": true
+   },
+   "inside": [
+    {
+     "item": "MH_K-SUP-5.",
+     "kind": "hole",
+     "layer": "all",
+     "overlap_mm2": 3.797494
+    }
+   ],
+   "layers": [
+    "F.Cu"
+   ],
+   "name": "pcbgen:osc-core:keepout:COLLAR-K-SUP-5:F.Cu"
+  },
+  {
+   "area_mm2": 10.24,
+   "flags": {
+    "footprints": true,
+    "pads": true,
+    "tracks": true,
+    "vias": true,
+    "zone_fills": true
+   },
+   "inside": [
+    {
+     "item": "MH_K-SUP-6.",
+     "kind": "hole",
+     "layer": "all",
+     "overlap_mm2": 3.797494
+    }
+   ],
+   "layers": [
+    "F.Cu"
+   ],
+   "name": "pcbgen:osc-core:keepout:COLLAR-K-SUP-6:F.Cu"
+  },
+  {
+   "area_mm2": 10.24,
+   "flags": {
+    "footprints": true,
+    "pads": true,
+    "tracks": true,
+    "vias": true,
+    "zone_fills": true
+   },
+   "inside": [
+    {
+     "item": "MH_K-SUP-7.",
+     "kind": "hole",
+     "layer": "all",
+     "overlap_mm2": 3.797494
+    }
+   ],
+   "layers": [
+    "F.Cu"
+   ],
+   "name": "pcbgen:osc-core:keepout:COLLAR-K-SUP-7:F.Cu"
+  },
+  {
+   "area_mm2": 10.24,
+   "flags": {
+    "footprints": true,
+    "pads": true,
+    "tracks": true,
+    "vias": true,
+    "zone_fills": true
+   },
+   "inside": [
+    {
+     "item": "MH_K-SUP-7.",
+     "kind": "hole",
+     "layer": "all",
+     "overlap_mm2": 3.797494
+    }
+   ],
+   "layers": [
+    "B.Cu"
+   ],
+   "name": "pcbgen:osc-core:keepout:COLLAR-K-SUP-7:B.Cu"
+  },
+  {
+   "area_mm2": 10.24,
+   "flags": {
+    "footprints": true,
+    "pads": true,
+    "tracks": true,
+    "vias": true,
+    "zone_fills": true
+   },
+   "inside": [
+    {
+     "item": "MH_K-SUP-2.",
+     "kind": "hole",
+     "layer": "all",
+     "overlap_mm2": 3.797494
+    }
+   ],
+   "layers": [
+    "B.Cu"
+   ],
+   "name": "pcbgen:osc-core:keepout:COLLAR-K-SUP-2:B.Cu"
+  },
+  {
+   "area_mm2": 10.24,
+   "flags": {
+    "footprints": true,
+    "pads": true,
+    "tracks": true,
+    "vias": true,
+    "zone_fills": true
+   },
+   "inside": [
+    {
+     "item": "MH_K-SUP-3.",
+     "kind": "hole",
+     "layer": "all",
+     "overlap_mm2": 3.797494
+    }
+   ],
+   "layers": [
+    "B.Cu"
+   ],
+   "name": "pcbgen:osc-core:keepout:COLLAR-K-SUP-3:B.Cu"
+  },
+  {
+   "area_mm2": 10.24,
+   "flags": {
+    "footprints": true,
+    "pads": true,
+    "tracks": true,
+    "vias": true,
+    "zone_fills": true
+   },
+   "inside": [
+    {
+     "item": "MH_K-SUP-3.",
+     "kind": "hole",
+     "layer": "all",
+     "overlap_mm2": 3.797494
+    }
+   ],
+   "layers": [
+    "F.Cu"
+   ],
+   "name": "pcbgen:osc-core:keepout:COLLAR-K-SUP-3:F.Cu"
+  },
+  {
+   "area_mm2": 10.24,
+   "flags": {
+    "footprints": true,
+    "pads": true,
+    "tracks": true,
+    "vias": true,
+    "zone_fills": true
+   },
+   "inside": [
+    {
+     "item": "MH_K-SUP-4.",
+     "kind": "hole",
+     "layer": "all",
+     "overlap_mm2": 3.797494
+    }
+   ],
+   "layers": [
+    "B.Cu"
+   ],
+   "name": "pcbgen:osc-core:keepout:COLLAR-K-SUP-4:B.Cu"
+  },
+  {
+   "area_mm2": 10.24,
+   "flags": {
+    "footprints": true,
+    "pads": true,
+    "tracks": true,
+    "vias": true,
+    "zone_fills": true
+   },
+   "inside": [
+    {
+     "item": "MH_K-SUP-1.",
+     "kind": "hole",
+     "layer": "all",
+     "overlap_mm2": 3.797494
+    }
+   ],
+   "layers": [
+    "F.Cu"
+   ],
+   "name": "pcbgen:osc-core:keepout:COLLAR-K-SUP-1:F.Cu"
   }
- ]
+ ],
+ "zones_with_items_note": "the 16 rows are the COLLAR-K-SUP-1..8 zones (F.Cu and B.Cu), each holding only its own MH_K-SUP support hole, as in the DS-376 run (18 rows there: these 16 plus UNSELECTED-BULK-1 and -3); no reserve zone holds an item"
 }
