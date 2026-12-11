@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # FA stage 1c gates on scratch copies (DS-374): FA1m mutation, FA4 DRC and parity, FA6 second run, for the boards
 # given (default K, JL, JR). Run from the repository root under the heavy slot. Scratch: .circuit-cache/fa1c/.
-# RUN names the synced scratch folder (default run1). FA1m runs only on boards whose retained placement holds at
-# least ten poses (the route 1 link-part files hold one or six). P's tracked board file is osc-control-layout.
+# RUN names the synced scratch folder (default run1). FA1m alters ten poses where the retained placement holds at
+# least ten, and moves one pose on the route 1 link-part files of EL and the O boards (one or six poses; DS-376 (3)).
+# P's tracked board file is osc-control-layout.
 set -uo pipefail
 BOARDS=${*:-osc-core osc-jack-left osc-jack-right}
 C=.circuit-cache/fa1c
@@ -22,8 +23,8 @@ for b in $BOARDS; do
   cp -r "$R/${TGT[$b]}" "$C/proj-tgt/$b"
   drc "$C/drc-run-$b.json" "$C/proj-run/$b/$(stem "$b").kicad_pcb"
   drc "$C/drc-tgt-$b.json" "$C/proj-tgt/$b/$b.kicad_pcb"
-  # FA1m: ten altered poses on a stripped copy of the tracked board.
-  [ "$(poses "$b")" -ge 10 ] || { echo "mutate $b NOT APPLICABLE ($(poses "$b") retained poses)"; continue; }
+  # FA1m: ten altered poses (one on a route 1 board) on a stripped copy of the tracked board.
+  [ "$(poses "$b")" -ge 1 ] || { echo "mutate $b NOT APPLICABLE (no retained poses)"; continue; }
   mkdir -p "$C/mut"; cp "boards/$b/$(stem "$b").kicad_pcb" "$C/mut/$b.kicad_pcb"
   case $b in osc-core|osc-jack-left|osc-jack-right)
     bash scripts/kicad/run.sh python3 scripts/pcbgen/strip_retained_copper.py --board-file "$b=$C/mut/$b.kicad_pcb" "$b" > /dev/null;; esac
@@ -36,5 +37,5 @@ for b in $BOARDS; do cp "boards/$b/$(stem "$b").kicad_pcb" "$C/run2/$b.kicad_pcb
 STRIP=$(for b in $BOARDS; do case $b in osc-core|osc-jack-left|osc-jack-right) echo "$b";; esac; done)
 [ -z "$STRIP" ] || bash scripts/kicad/run.sh python3 scripts/pcbgen/strip_retained_copper.py $(for b in $STRIP; do printf -- '--board-file %s=%s ' "$b" "$C/run2/$b.kicad_pcb"; done) $STRIP > /dev/null
 for b in $BOARDS; do bash scripts/kicad/run.sh python3 scripts/pcbgen/sync.py "$b" --output "$C/run2/$b.kicad_pcb" > /dev/null 2>&1; echo "run2 $b rc=$? $(cmp -s "$C/$RUN/$b.kicad_pcb" "$C/run2/$b.kicad_pcb" && echo IDENTICAL || echo DIFFERENT)"; done
-MUTS=$(for b in $BOARDS; do [ -s "$C/mut/$b-altered.json" ] && [ "$(poses "$b")" -ge 10 ] && printf '%s ' "$C/mut/$b.kicad_pcb"; done)
+MUTS=$(for b in $BOARDS; do [ -s "$C/mut/$b-altered.json" ] && [ "$(poses "$b")" -ge 1 ] && printf '%s ' "$C/mut/$b.kicad_pcb"; done)
 [ -z "$MUTS" ] || { bash scripts/kicad/run.sh python3 scripts/stack/studies/fa_stage1c/extract.py "$C/extract-mut-$RUN.json" $MUTS > /dev/null 2>&1; echo "extract-mut rc=$?"; }

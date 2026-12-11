@@ -2,7 +2,8 @@
 
 Usage: mutate.py BOARD_ID BOARD_COPY RECORD.json
 Ten references, every tenth of the sorted pose file, are altered in turn: x +0.5 mm, angle +90 degrees, face
-flipped. The tracked pose file is not changed: sync reads the altered copy through a patched default path.
+flipped. A pose file with fewer than ten poses (the route 1 link-part files of EL and the O boards) has one pose moved
+x +0.5 mm (DS-376 (3)). The tracked pose file is not changed: sync reads the altered copy through a patched default path.
 """
 import json
 import sys
@@ -17,7 +18,7 @@ from scripts.pcbgen import sync as sy  # noqa: E402
 
 def main(board_id, board_copy, record):
     doc = json.loads(rp.default_path(board_id).read_text())
-    refs = sorted(doc['poses'])[::max(1, len(doc['poses']) // 10)][:10]
+    refs = sorted(doc['poses'])[::max(1, len(doc['poses']) // 10)][:10] if len(doc['poses']) >= 10 else sorted(doc['poses'])[:1]
     changes = {}
     for n, ref in enumerate(refs):
         p = dict(doc['poses'][ref])
