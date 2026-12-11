@@ -10,9 +10,9 @@ from scripts.checks.bom_readiness import build as historical_build
 
 
 # FA stage 1b steps 2 and 3 (DS-363): parts not yet in a retained PCB, and the retired O2/O4 netlists' selector fields.
+# FA stage 1c tracked sync (DS-376). Old value: K lists its 34 SUB parts (C/RB/U 12xx and 14xx). New value: K lists none.
+# Reason: the synced K PCB places them from its netlist. P keeps SW201/SW401: its readiness PCB is the routed draft.
 SUB_NOT_IN_PCB = {
-    'K': sorted([f'C{i}{n}' for i in (12, 14) for n in range(54, 59)] + [f'RB{i}{n}' for i in (12, 14) for n in range(35, 44)]
-                + [f'U{i}{n}' for i in (12, 14) for n in range(19, 22)]),
     'P': ['SW201', 'SW401'],
 }
 SELECTOR_FIELDS = ('MPN', 'Manufacturer', 'value', 'footprint', 'supplier_code')
@@ -96,7 +96,11 @@ class ReadinessTests(unittest.TestCase):
         # on P are not yet in a retained PCB (36), and the retired O2/O4 board netlists keep the SRBV160803 selector,
         # so SW201 and SW401 each differ from the specification in 5 fields (10) and stay there although the partition
         # now assigns them to P (2).
-        self.assertEqual(report['reconciliation']['discrepancy_count'], 580)
+        # FA stage 1c tracked sync (DS-376, 6e131406). Old value: 580. New value: 189. Reason: K, JL, JR, EL, O1, O3 and
+        # O5 are synced from their netlists (0 membership or field differences each); what stays is P, whose readiness
+        # PCB is the routed draft that still holds the GH headers (50 missing, 127 unexpected), the O2/O4 selector
+        # fields (10) and the two retired-selector partition rows (2). The per-unit checks below are unchanged.
+        self.assertEqual(report['reconciliation']['discrepancy_count'], 189)
         for path, digest in report['source_sha256'].items():
             self.assertEqual(readiness.digest(readiness.ROOT/path), digest, path)
         self.assertEqual(set(u['key'] for u in report['units']), {'JL','JR','K','P','EL','O1','O2','O3','O4','O5'})
