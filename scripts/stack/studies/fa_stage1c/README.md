@@ -52,6 +52,13 @@ Every board is an unvalidated draft, and #318 stays HOLD. The eight tracked boar
   the link gate ignores the links' own FH12 parts (`stackgeom.link_part_refs`); `link_net_allocation.build()`
   returns the record without writing. `fresh_eval.py` runs all of them in check mode into
   `records/fresh-eval-ds377.json` (below).
+- **Readers.** `k_bulk_resite.py` reads only `K_service_apertures` of `connector-packing-candidate.json`, the term
+  `partition35_mechanical` gates bulk reservations against; it and `test_ds377_generators.py` are registered in
+  `link-family.json`. Whether that term should move to the flat-link record is open for a ruling (DS-360).
+- **Census.** `records/census-dc4ed948.json`: 60 rows differ from 21c01c64, all classified (19 new tests, 16
+  scratch-path subtest names, 14 stale rows quoting the new partition.json or K bytes, 4 errors with a scratch path,
+  2 discovery-root flips, 2 geometry setUpModule errors, 1 now passing, 1 rename, 1 reader defect fixed after
+  dc4ed948).
 - **FA7.** Rows 1, 2, 4 and 5 carry the fresh-evaluation causes; the K, JL and JR metadata-successor receipts are
   rows 16 to 18 (stale, no writer).
 

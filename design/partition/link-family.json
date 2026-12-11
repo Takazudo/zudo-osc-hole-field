@@ -209,6 +209,10 @@
     {
      "path": "design/partition/fa-test-register.json",
      "role": "DS-362 test register: cites this file and its pre-FA sha256 for the freeze test; reads no packing content"
+    },
+    {
+     "path": "scripts/partition/k_bulk_resite.py",
+     "role": "DS-377 (1) bulk re-site: reads K_service_apertures only, the term scripts/checks/partition35_mechanical.py gates every bulk reservation against (0.25 mm), so a re-sited K bulk reserve passes regeneration; whether that term should move to the flat-link record is open for a ruling (DS-360)"
     }
    ],
    "digest_excludes": [
@@ -594,6 +598,10 @@
     {
      "path": "design/architecture-278/implementation/stage45/connectivity-inventory/test_inventory.py",
      "role": "frozen record (not refreshed; FA7)"
+    },
+    {
+     "path": "scripts/stack/geometry/test_ds377_generators.py",
+     "role": "DS-377 (2) test: compares the connectors land_courtyard_mm with the ruled stack-candidate GH courtyards (the generate.py fallback for removed headers); reads, never writes"
     }
    ],
    "sha256": "ac26c4906ddac78c2ce319378429392f233f14bc42f7799fa7d4b311760974a4"

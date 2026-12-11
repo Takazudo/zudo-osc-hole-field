@@ -31,7 +31,7 @@ class Context:
         self.fps = {k: {f['ref']: f for f in v} for k, v in ci['boards'].items()}
         self.retired_k = sg.retired_k_headers(ci)
         self.obstacles = sg.stack_obstacles(ci)
-        self.reference = generate.build(ci, self.obstacles)
+        self.reference = generate.build(ci, self.obstacles, gh_land=generate.partition_land())  # DS-377 (2)
         self.cache = {}
         self.heights = {}
         for env in ci['mechanical']['model_envelopes']:

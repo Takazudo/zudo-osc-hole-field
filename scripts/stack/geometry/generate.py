@@ -60,6 +60,12 @@ def make_site(board, side, center, replaces, gh_courtyard, axis_x):
             'replaces': replaces, 'replaced_gh_courtyard': gh_courtyard, 'long_axis_x': axis_x}
 
 
+def partition_land(raw=None):
+    """pcb_reference -> land_courtyard_mm of every partition connector (DS-377 (2): the GH headers the FA sync removed)."""
+    raw = raw or sg.load_raw()
+    return {c['pcb_reference']: c['land_courtyard_mm'] for c in raw['partition']['connectors']}
+
+
 def build(ci, obstacles=None, gh_land=None):
     params = ci['parameters']
     land = ci['land_pattern']
@@ -487,7 +493,7 @@ def generate(root=sg.ROOT):
     raw = sg.load_raw(root)
     boards = sg.load_boards(raw, root)
     ci = sg.canonical_inputs(raw, boards)
-    candidate = build(ci, gh_land={c['pcb_reference']: c['land_courtyard_mm'] for c in raw['partition']['connectors']})
+    candidate = build(ci, gh_land=partition_land(raw))
     out = {
         'provenance': {
             'generator': 'scripts/stack/geometry/generate.py',
