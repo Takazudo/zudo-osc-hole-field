@@ -62,7 +62,10 @@ def load_definition(path: Path) -> BoardDefinition:
         if set(h)!={'id','center','diameter_mm'} or not isinstance(h['id'],str) or h['diameter_mm']<=0:raise ValueError('invalid mounting hole')
         _point(h['center'],'mounting hole center')
     for k in data['keepouts']:
-        if set(k)!={'id','polygon','layers'} or len(k['polygon'])<3:raise ValueError('invalid keepout')
+        # DS-376 (2): an optional `allow` lists the items a keep-out admits (P POWER-* terminal reservations admit
+        # their owning land's vias, pad and footprint); tracks and zone fills stay prohibited.
+        if not {'id','polygon','layers'}<=set(k)<={'id','polygon','layers','allow'} or len(k['polygon'])<3:raise ValueError('invalid keepout')
+        if 'allow' in k and (not isinstance(k['allow'],list) or not k['allow'] or len(set(k['allow']))!=len(k['allow']) or not set(k['allow'])<={'vias','pads','footprints'}):raise ValueError('invalid keepout allow')
         polygon=[_point(p,'keepout polygon') for p in k['polygon']]
         if len(set(polygon))!=len(polygon):raise ValueError('keepout polygon repeats a vertex')
         if not isinstance(k['layers'],list) or not k['layers'] or any(x not in copper for x in k['layers']):raise ValueError('keepout layer unavailable in stackup')

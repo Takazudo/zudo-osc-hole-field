@@ -239,7 +239,29 @@ def build():
         else:
             # A core POWER-* reserve is the load-land site itself; its netlisted TP terminal occupies it.
             keepouts=[{'id':r['id'],'polygon':[[r['rect'][0],r['rect'][1]],[r['rect'][2],r['rect'][1]],[r['rect'][2],r['rect'][3]],[r['rect'][0],r['rect'][3]]],'layers':r['sides']} for r in s.get('reserves',[])
-                      if not (b=='K' and r['id'].startswith('POWER-'))]
+                      if not (b=='K' and r['id'].startswith('POWER-')) and not r.get('cuts')]
+            # DS-376 (1): a reserve with generated `cuts` (scripts/partition/k_reserve_cuts.py) is written as the reserve
+            # minus its cuts, one rectangle piece each.
+            for r in s.get('reserves',[]):
+                if not r.get('cuts'):continue
+                pieces=[tuple(r['rect'])]
+                for c in r['cuts']:pieces=[q for p0 in pieces for q in subtract_rect(p0,tuple(c['rect']))]
+                for i,q in enumerate(pieces,1):
+                    keepouts.append({'id':f"{r['id']}-{i}",'polygon':[[q[0],q[1]],[q[2],q[1]],[q[2],q[3]],[q[0],q[3]]],'layers':r['sides']})
+            if b=='P':
+                # DS-376 (2): design/partition/control-layout/osc-control.json owns P's zones (the six POWER-* terminal
+                # reservations replace the broad load-power reserve); collars still follow the holes below. A POWER-*
+                # zone holding exactly one P load land admits that land's vias, pad and footprint, as
+                # scripts/pcbgen/prerequisite_terminal_access.py does on the layout board.
+                layout=read('design/partition/control-layout/osc-control.json')
+                keepouts=[{k2:v for k2,v in k.items()} for k in layout['keepouts'] if not k['id'].startswith(('COLLAR-','PASSAGE-'))]
+                branch=d['branches']['P'];lands=[(x,branch['pad_y_mm']) for x in branch['x_mm']]
+                for k in keepouts:
+                    if not k['id'].startswith('POWER-') or k['layers']!=['B.Cu']:continue
+                    xs=[q[0] for q in k['polygon']];ys=[q[1] for q in k['polygon']]
+                    own=[l for l in lands if min(xs)<l[0]<max(xs) and min(ys)<l[1]<max(ys)]
+                    if len(own)>1:errors.append(f"P {k['id']}: more than one load land")
+                    if len(own)==1:k['allow']=['vias','pads','footprints']
         if b=='EL':
             # Source circles are represented by a circumscribed 64-gon for
             # conservative copper keepout, and an exact round NPTH/routed cut.

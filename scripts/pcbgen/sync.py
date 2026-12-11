@@ -282,9 +282,10 @@ def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_pa
                 new_ids[item_uuid(zone)]=stable_uuid(board_id,'keepout',key)
             else:zone.RemoveAllContours()
             zone.SetLayer(board.GetLayerID(layer_name));zone.SetIsRuleArea(True)
-            zone.SetDoNotAllowTracks(True);zone.SetDoNotAllowVias(True)
-            zone.SetDoNotAllowPads(True);zone.SetDoNotAllowZoneFills(True)
-            zone.SetDoNotAllowFootprints(True)
+            allow=set(keepout.get('allow',()))
+            zone.SetDoNotAllowTracks(True);zone.SetDoNotAllowVias('vias' not in allow)
+            zone.SetDoNotAllowPads('pads' not in allow);zone.SetDoNotAllowZoneFills(True)
+            zone.SetDoNotAllowFootprints('footprints' not in allow)
             poly=zone.Outline();index=poly.NewOutline()
             for x,y in keepout['polygon']:
                 px,py=to_kicad(x,y);poly.Append(vec(px,py),index)
