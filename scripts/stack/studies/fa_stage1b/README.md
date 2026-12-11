@@ -354,3 +354,14 @@ moved, and the step 6 patch is not applied.
   - 6 are the registered `test_power_posts` source pins: the test row and its five subtests (S-GEOM, S-P35,
     S-PART, S-SUPPLY, S-SUPPLY-PAGE).
   - None is unclassified, and none touches a gate.
+
+## DS-374 bridges for 02f73029, 628ca9e8 and 9b272106 show no STOP
+
+None of the three has an unclassified row or a row on a gate. The records are
+`records/census-bridge-{02f73029,628ca9e8,9b272106}.json`.
+
+| Commit | Newly visible non-pass rows | Unchanged from ff82869c | Registered `test_power_posts` source pins |
+| --- | --- | --- | --- |
+| 02f73029 (end of 4b) | 93 | 93 | none; the pins pass |
+| 628ca9e8 | 98 | 93 | 5: S-PART, S-P35, S-SUPPLY and S-SUPPLY-PAGE, the first failures of this test |
+| 9b272106 | 99 | 93 | 6: S-GEOM is added in step 5 |
