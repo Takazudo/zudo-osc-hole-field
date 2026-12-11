@@ -23,6 +23,16 @@ class MissingTarget(unittest.TestCase):
                 self.assertEqual(compare.main([str(run), str(tgt)]), 2)
             self.assertIn('osc-core.kicad_pcb', err.getvalue())
 
+    def test_a_target_board_without_a_run_board_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            run, tgt = Path(d) / 'run.json', Path(d) / 'tgt.json'
+            run.write_text(json.dumps({}))
+            tgt.write_text(json.dumps({'/t/osc-core.kicad_pcb': {}}))
+            err = io.StringIO()
+            with redirect_stderr(err):
+                self.assertEqual(compare.main([str(run), str(tgt)]), 2)
+            self.assertIn('target boards without a run board: osc-core.kicad_pcb', err.getvalue())
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,5 +1,5 @@
 {
- "decision": "DS-378 (1); P read from the synced layout board (review of e1b21029 item A)",
+ "decision": "DS-378 (1); P read from the synced layout board (review of e1b21029 item A); physical test on the gate obstacle model (re-review of the fix delta)",
  "status": "courtyard level; unvalidated drafts; #318 HOLD",
  "boards": {
   "K": "boards/osc-core/osc-core.kicad_pcb",
@@ -13,6 +13,7 @@
   "O4": "boards/osc-octave-4/osc-octave-4.kicad_pcb",
   "O5": "boards/osc-octave-5/osc-octave-5.kicad_pcb"
  },
+ "obstacle_model": "links.Model / stackgeom.Obstacles (gate model)",
  "check_mode_list_errors": {
   "displaced": 61,
   "under_tails": 48
@@ -81,8 +82,8 @@
   "P-K-P-L15.02.01.01"
  ],
  "name_differences": {
-  "links": 61,
-  "part_entries": 1032,
+  "links": 59,
+  "part_entries": 854,
   "rows": [
    {
     "link": "O-K-O1",
@@ -98,12 +99,6 @@
       "part": "U1603",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "U1421",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "under K tail",
@@ -135,12 +130,6 @@
       "recomputed": false
      },
      {
-      "list": "displaced K B (latch)",
-      "part": "U1408",
-      "record": false,
-      "recomputed": true
-     },
-     {
       "list": "under K tail",
       "part": "C1145",
       "record": true,
@@ -163,24 +152,6 @@
    {
     "link": "O-K-O5",
     "differences": [
-     {
-      "list": "displaced K F (slot)",
-      "part": "RB1114",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "RB1115",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U1110",
-      "record": false,
-      "recomputed": true
-     },
      {
       "list": "displaced K B (slot)",
       "part": "RB1417",
@@ -278,24 +249,6 @@
      },
      {
       "list": "displaced front B",
-      "part": "R8228",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
-      "part": "R8235",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
-      "part": "R8236",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
       "part": "RB2216",
       "record": true,
       "recomputed": false
@@ -305,66 +258,6 @@
       "part": "U8203",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "Q4102",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "Q4103",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R4163",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R4164",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R4165",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R4175",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R4180",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4107",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4141",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "RV4107",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "under front tail",
@@ -409,12 +302,6 @@
      },
      {
       "list": "displaced front B",
-      "part": "C8123",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
       "part": "D2232",
       "record": true,
       "recomputed": false
@@ -436,24 +323,6 @@
       "part": "D2243",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced front B",
-      "part": "R2105",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
-      "part": "R2110",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
-      "part": "R8147",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced front B",
@@ -502,24 +371,6 @@
       "part": "RB2115",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4109",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4126",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4127",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced K B (field)",
@@ -648,18 +499,6 @@
      },
      {
       "list": "displaced front B",
-      "part": "D5117",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
-      "part": "D5127",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
       "part": "DH113",
       "record": true,
       "recomputed": false
@@ -672,12 +511,6 @@
      },
      {
       "list": "displaced front B",
-      "part": "DH117",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
       "part": "R125",
       "record": true,
       "recomputed": false
@@ -687,12 +520,6 @@
       "part": "R1501",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced front B",
-      "part": "R5116",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced front B",
@@ -711,12 +538,6 @@
       "part": "R2237",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R7324",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced K F (slot)",
@@ -852,12 +673,6 @@
      },
      {
       "list": "under front tail",
-      "part": "DH116",
-      "record": true,
-      "recomputed": false
-     },
-     {
-      "list": "under front tail",
       "part": "R121",
       "record": true,
       "recomputed": false
@@ -959,27 +774,9 @@
      },
      {
       "list": "displaced K F (slot)",
-      "part": "D2106",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "Q2105",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
       "part": "Q2106",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R2184",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced K F (slot)",
@@ -992,24 +789,6 @@
       "part": "RB2101",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "RB2114",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U2109",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U2113",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced K B (slot)",
@@ -1067,27 +846,9 @@
      },
      {
       "list": "displaced K B (latch)",
-      "part": "RV2211",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K B (latch)",
       "part": "RVO1108",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "U2208",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "U2216",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "under front tail",
@@ -1150,12 +911,6 @@
      },
      {
       "list": "displaced front B",
-      "part": "D2103",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
       "part": "R2110",
       "record": true,
       "recomputed": false
@@ -1193,12 +948,6 @@
      {
       "list": "displaced K B (slot)",
       "part": "RV2208",
-      "record": true,
-      "recomputed": false
-     },
-     {
-      "list": "under front tail",
-      "part": "D2103",
       "record": true,
       "recomputed": false
      },
@@ -1266,12 +1015,6 @@
       "part": "D2204",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced front B",
-      "part": "D2236",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced front B",
@@ -1368,48 +1111,6 @@
    {
     "link": "JL-K-JL-L07",
     "differences": [
-     {
-      "list": "displaced front B",
-      "part": "C5140",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
-      "part": "D5126",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "D2120",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "Q2106",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R2198",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R2199",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U2115",
-      "record": false,
-      "recomputed": true
-     },
      {
       "list": "displaced K B (slot)",
       "part": "C2106",
@@ -1525,18 +1226,6 @@
       "recomputed": false
      },
      {
-      "list": "displaced K B (latch)",
-      "part": "U2209",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "U2210",
-      "record": false,
-      "recomputed": true
-     },
-     {
       "list": "under K tail",
       "part": "C2106",
       "record": true,
@@ -1621,12 +1310,6 @@
      },
      {
       "list": "displaced front B",
-      "part": "C8123",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
       "part": "D5101",
       "record": true,
       "recomputed": false
@@ -1639,27 +1322,9 @@
      },
      {
       "list": "displaced front B",
-      "part": "D8109",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
-      "part": "D8111",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
       "part": "R2205",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced front B",
-      "part": "R8148",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced front B",
@@ -1678,36 +1343,6 @@
       "part": "DH211",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R2256",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R2257",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R2262",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R2266",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R2270",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced K F (slot)",
@@ -1806,12 +1441,6 @@
       "recomputed": false
      },
      {
-      "list": "displaced K B (latch)",
-      "part": "U8110",
-      "record": false,
-      "recomputed": true
-     },
-     {
       "list": "under front tail",
       "part": "C3410",
       "record": true,
@@ -1838,12 +1467,6 @@
      {
       "list": "under front tail",
       "part": "D2343",
-      "record": true,
-      "recomputed": false
-     },
-     {
-      "list": "under front tail",
-      "part": "R8147",
       "record": true,
       "recomputed": false
      },
@@ -1920,12 +1543,6 @@
      },
      {
       "list": "displaced front B",
-      "part": "D3314",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
       "part": "D3315",
       "record": true,
       "recomputed": false
@@ -1935,18 +1552,6 @@
       "part": "D5114",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced front B",
-      "part": "R3304",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
-      "part": "R5107",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced front B",
@@ -2007,12 +1612,6 @@
       "part": "U213",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "U8101",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "under front tail",
@@ -2093,18 +1692,6 @@
      },
      {
       "list": "displaced front B",
-      "part": "D4507",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
-      "part": "D4509",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
       "part": "D4514",
       "record": true,
       "recomputed": false
@@ -2141,12 +1728,6 @@
      },
      {
       "list": "displaced K F (slot)",
-      "part": "U4327",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
       "part": "U4337",
       "record": true,
       "recomputed": false
@@ -2180,18 +1761,6 @@
       "part": "U4333",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "RV4302",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "U4128",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "under front tail",
@@ -2326,33 +1895,15 @@
      },
      {
       "list": "displaced front B",
-      "part": "D8317",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
       "part": "D8319",
       "record": true,
       "recomputed": false
      },
      {
       "list": "displaced front B",
-      "part": "D8320",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
       "part": "D8321",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced front B",
-      "part": "R8325",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced front B",
@@ -2365,18 +1916,6 @@
       "part": "U8306",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "RV4306",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "U4114",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "under front tail",
@@ -2405,12 +1944,6 @@
      {
       "list": "under front tail",
       "part": "D8319",
-      "record": true,
-      "recomputed": false
-     },
-     {
-      "list": "under front tail",
-      "part": "D8320",
       "record": true,
       "recomputed": false
      },
@@ -2457,36 +1990,6 @@
      },
      {
       "list": "displaced front B",
-      "part": "D4415",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
-      "part": "D4418",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
-      "part": "D7409",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
-      "part": "R4616",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
-      "part": "R7411",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
       "part": "RB4311",
       "record": true,
       "recomputed": false
@@ -2517,18 +2020,6 @@
      },
      {
       "list": "displaced K F (slot)",
-      "part": "U4317",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4329",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
       "part": "U4348",
       "record": true,
       "recomputed": false
@@ -2556,12 +2047,6 @@
       "part": "RV4306",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "U4130",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "under front tail",
@@ -2616,18 +2101,6 @@
    {
     "link": "JR-K-JR-L04",
     "differences": [
-     {
-      "list": "displaced front B",
-      "part": "D8310",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
-      "part": "D8321",
-      "record": false,
-      "recomputed": true
-     },
      {
       "list": "displaced front B",
       "part": "U8314",
@@ -2791,12 +2264,6 @@
      },
      {
       "list": "displaced front B",
-      "part": "D7311",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
       "part": "D7404",
       "record": true,
       "recomputed": false
@@ -2812,12 +2279,6 @@
       "part": "U7409",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4609",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced K F (slot)",
@@ -2890,24 +2351,6 @@
       "part": "U4632",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "U4416",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "U4418",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "U4444",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "under front tail",
@@ -3036,12 +2479,6 @@
      },
      {
       "list": "displaced K F (slot)",
-      "part": "RB4604",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
       "part": "U4501",
       "record": true,
       "recomputed": false
@@ -3051,12 +2488,6 @@
       "part": "U4517",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4616",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced K B (slot)",
@@ -3209,12 +2640,6 @@
      },
      {
       "list": "displaced front B",
-      "part": "D7113",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
       "part": "D7216",
       "record": true,
       "recomputed": false
@@ -3251,31 +2676,7 @@
      },
      {
       "list": "displaced K F (slot)",
-      "part": "RB4631",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4601",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4625",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
       "part": "U4638",
-      "record": true,
-      "recomputed": false
-     },
-     {
-      "list": "displaced K B (slot)",
-      "part": "U4625",
       "record": true,
       "recomputed": false
      },
@@ -3320,12 +2721,6 @@
       "part": "U4635",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "RV4608",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "under front tail",
@@ -3384,12 +2779,6 @@
      {
       "list": "under K tail",
       "part": "C4652",
-      "record": true,
-      "recomputed": false
-     },
-     {
-      "list": "under K tail",
-      "part": "U4625",
       "record": true,
       "recomputed": false
      },
@@ -3530,12 +2919,6 @@
       "recomputed": false
      },
      {
-      "list": "displaced K B (latch)",
-      "part": "C4410",
-      "record": false,
-      "recomputed": true
-     },
-     {
       "list": "under K tail",
       "part": "C4430",
       "record": true,
@@ -3624,12 +3007,6 @@
     "link": "P-K-P-L02.01.01",
     "differences": [
      {
-      "list": "displaced K F (slot)",
-      "part": "C7516",
-      "record": false,
-      "recomputed": true
-     },
-     {
       "list": "displaced K B (slot)",
       "part": "R4474",
       "record": true,
@@ -3678,18 +3055,6 @@
       "recomputed": false
      },
      {
-      "list": "displaced K B (latch)",
-      "part": "U4426",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "U4427",
-      "record": false,
-      "recomputed": true
-     },
-     {
       "list": "under K tail",
       "part": "C4450",
       "record": true,
@@ -3720,12 +3085,6 @@
     "differences": [
      {
       "list": "displaced K F (slot)",
-      "part": "D4434",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
       "part": "R8404",
       "record": true,
       "recomputed": false
@@ -3735,18 +3094,6 @@
       "part": "R8420",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "RV4404",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4408",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced K B (slot)",
@@ -3961,12 +3308,6 @@
       "part": "U108",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4209",
-      "record": false,
-      "recomputed": true
      }
     ]
    },
@@ -3996,12 +3337,6 @@
    {
     "link": "P-K-P-L04.01.02.01",
     "differences": [
-     {
-      "list": "displaced K F (slot)",
-      "part": "D4230",
-      "record": false,
-      "recomputed": true
-     },
      {
       "list": "displaced K F (slot)",
       "part": "RV4204",
@@ -4065,24 +3400,6 @@
       "part": "C4222",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "C4257",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4230",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4232",
-      "record": false,
-      "recomputed": true
      }
     ]
    },
@@ -4094,18 +3411,6 @@
       "part": "C4105",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced front B",
-      "part": "C4156",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
-      "part": "C4503",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced front B",
@@ -4239,12 +3544,6 @@
       "recomputed": false
      },
      {
-      "list": "displaced K B (latch)",
-      "part": "U1311",
-      "record": false,
-      "recomputed": true
-     },
-     {
       "list": "under K tail",
       "part": "C1345",
       "record": true,
@@ -4271,55 +3570,8 @@
     ]
    },
    {
-    "link": "P-K-P-L06.01.02.01",
-    "differences": [
-     {
-      "list": "displaced K F (slot)",
-      "part": "C1520",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "RB1518",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "RB1521",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U1511",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "U1307",
-      "record": false,
-      "recomputed": true
-     }
-    ]
-   },
-   {
     "link": "P-K-P-L06.02",
     "differences": [
-     {
-      "list": "displaced K F (slot)",
-      "part": "R1448",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U1409",
-      "record": false,
-      "recomputed": true
-     },
      {
       "list": "displaced K B (slot)",
       "part": "R1358",
@@ -4393,12 +3645,6 @@
       "recomputed": false
      },
      {
-      "list": "displaced K B (latch)",
-      "part": "U1305",
-      "record": false,
-      "recomputed": true
-     },
-     {
       "list": "under K tail",
       "part": "C1304",
       "record": true,
@@ -4445,29 +3691,6 @@
       "part": "R1391",
       "record": true,
       "recomputed": false
-     }
-    ]
-   },
-   {
-    "link": "P-K-P-L06.03.01",
-    "differences": [
-     {
-      "list": "displaced K F (slot)",
-      "part": "U2301",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U2309",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "U1603",
-      "record": false,
-      "recomputed": true
      }
     ]
    },
@@ -4623,12 +3846,6 @@
       "part": "U1415",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "U1312",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "under K tail",
@@ -4899,12 +4116,6 @@
       "recomputed": false
      },
      {
-      "list": "displaced K F (slot)",
-      "part": "C8401",
-      "record": false,
-      "recomputed": true
-     },
-     {
       "list": "under front tail",
       "part": "C3307",
       "record": true,
@@ -4958,12 +4169,6 @@
       "recomputed": false
      },
      {
-      "list": "displaced K F (slot)",
-      "part": "U8401",
-      "record": false,
-      "recomputed": true
-     },
-     {
       "list": "displaced K B (slot)",
       "part": "C1532",
       "record": true,
@@ -4998,12 +4203,6 @@
       "part": "U1514",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "RVO1508",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "under front tail",
@@ -5052,30 +4251,6 @@
    {
     "link": "P-K-P-L10.02",
     "differences": [
-     {
-      "list": "displaced K F (slot)",
-      "part": "C5201",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "C5213",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "C5214",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "C5215",
-      "record": false,
-      "recomputed": true
-     },
      {
       "list": "displaced K B (slot)",
       "part": "R1535",
@@ -5184,12 +4359,6 @@
     "link": "P-K-P-L11.01.01.01",
     "differences": [
      {
-      "list": "displaced K F (slot)",
-      "part": "R1263",
-      "record": false,
-      "recomputed": true
-     },
-     {
       "list": "displaced K B (field)",
       "part": "R1540",
       "record": true,
@@ -5218,12 +4387,6 @@
       "part": "RB1531",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "RVO1206",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "under K tail",
@@ -5261,18 +4424,6 @@
       "recomputed": false
      },
      {
-      "list": "displaced K F (slot)",
-      "part": "R4538",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4543",
-      "record": false,
-      "recomputed": true
-     },
-     {
       "list": "displaced K B (slot)",
       "part": "C2340",
       "record": true,
@@ -5298,12 +4449,6 @@
      },
      {
       "list": "displaced K B (field)",
-      "part": "U2310",
-      "record": true,
-      "recomputed": false
-     },
-     {
-      "list": "displaced K B (field)",
       "part": "U2311",
       "record": true,
       "recomputed": false
@@ -5313,18 +4458,6 @@
       "part": "U2313",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "RV4503",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "U2310",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "under K tail",
@@ -5337,30 +4470,6 @@
    {
     "link": "P-K-P-L11.01.02.01",
     "differences": [
-     {
-      "list": "displaced K F (slot)",
-      "part": "Q4503",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R4565",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4507",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4523",
-      "record": false,
-      "recomputed": true
-     },
      {
       "list": "displaced K B (slot)",
       "part": "RV2310",
@@ -5466,18 +4575,6 @@
       "part": "U102",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "D8414",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "Q8401",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced K B (slot)",
@@ -5599,12 +4696,6 @@
     "link": "P-K-P-L12.02.01.01",
     "differences": [
      {
-      "list": "displaced K F (slot)",
-      "part": "R4276",
-      "record": false,
-      "recomputed": true
-     },
-     {
       "list": "displaced K B (slot)",
       "part": "R5165",
       "record": true,
@@ -5633,12 +4724,6 @@
    {
     "link": "P-K-P-L12.02.01.02",
     "differences": [
-     {
-      "list": "displaced K F (slot)",
-      "part": "R4297",
-      "record": false,
-      "recomputed": true
-     },
      {
       "list": "displaced K B (slot)",
       "part": "C5101",
@@ -5742,18 +4827,6 @@
      },
      {
       "list": "displaced K B (latch)",
-      "part": "RV2313",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K B (latch)",
-      "part": "U2316",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K B (latch)",
       "part": "U4227",
       "record": true,
       "recomputed": false
@@ -5798,18 +4871,6 @@
       "part": "D5213",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R4587",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R4598",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced K F (slot)",
@@ -5972,12 +5033,6 @@
       "recomputed": false
      },
      {
-      "list": "displaced K F (slot)",
-      "part": "U4217",
-      "record": false,
-      "recomputed": true
-     },
-     {
       "list": "displaced K B (slot)",
       "part": "D5108",
       "record": true,
@@ -6036,12 +5091,6 @@
     "link": "P-K-P-L14.01.02.02",
     "differences": [
      {
-      "list": "displaced K F (slot)",
-      "part": "C4230",
-      "record": false,
-      "recomputed": true
-     },
-     {
       "list": "displaced K B (slot)",
       "part": "U4214",
       "record": true,
@@ -6066,18 +5115,6 @@
     "differences": [
      {
       "list": "displaced K F (slot)",
-      "part": "D4234",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4208",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
       "part": "U4235",
       "record": true,
       "recomputed": false
@@ -6089,21 +5126,9 @@
     "differences": [
      {
       "list": "displaced K F (slot)",
-      "part": "D4236",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
       "part": "R4201",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4225",
-      "record": false,
-      "recomputed": true
      }
     ]
    },
@@ -6112,33 +5137,9 @@
     "differences": [
      {
       "list": "displaced K F (slot)",
-      "part": "D4233",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
       "part": "R4273",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R4293",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4201",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4206",
-      "record": false,
-      "recomputed": true
      }
     ]
    },
@@ -6150,12 +5151,6 @@
       "part": "R4272",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4235",
-      "record": false,
-      "recomputed": true
      }
     ]
    },
@@ -6204,12 +5199,6 @@
     "link": "P-K-P-L15.02.01.01",
     "differences": [
      {
-      "list": "displaced front B",
-      "part": "R219",
-      "record": false,
-      "recomputed": true
-     },
-     {
       "list": "displaced K F (slot)",
       "part": "R5224",
       "record": true,
@@ -6226,12 +5215,6 @@
       "part": "R8431",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U4531",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced K B (slot)",
@@ -6288,12 +5271,6 @@
      },
      {
       "list": "displaced front B",
-      "part": "D3201",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced front B",
       "part": "U3201",
       "record": true,
       "recomputed": false
@@ -6306,63 +5283,9 @@
      },
      {
       "list": "displaced K F (slot)",
-      "part": "D2136",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "D2138",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "D2141",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "D2143",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
       "part": "R2191",
       "record": true,
       "recomputed": false
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "R2193",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "RB2115",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "RB2116",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "RB2117",
-      "record": false,
-      "recomputed": true
-     },
-     {
-      "list": "displaced K F (slot)",
-      "part": "U2101",
-      "record": false,
-      "recomputed": true
      },
      {
       "list": "displaced K F (slot)",
@@ -6584,10 +5507,2711 @@
   ]
  },
  "physical": {
-  "links": 0,
-  "rows": []
+  "links": 50,
+  "rows": [
+   {
+    "id": "LIST-O-K-O1",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "O-K-O1",
+    "front_board": "O1",
+    "cases": [
+     {
+      "board": "K",
+      "part": "U1421",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       7.2,
+       0.24
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-O-K-O3",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "O-K-O3",
+    "front_board": "O3",
+    "cases": [
+     {
+      "board": "K",
+      "part": "U1408",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       7.15,
+       0.15
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-O-K-O5",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "O-K-O5",
+    "front_board": "O5",
+    "cases": [
+     {
+      "board": "K",
+      "part": "RB1114",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       2.42,
+       0.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "RB1115",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.08,
+       1.5
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U1110",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       1.6,
+       0.03
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-JL-K-JL-L01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "JL-K-JL-L01",
+    "front_board": "JL",
+    "cases": [
+     {
+      "board": "JL",
+      "part": "R8228",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.26,
+       3.98
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JL",
+      "part": "R8235",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.965,
+       0.01
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JL",
+      "part": "R8236",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       2.21,
+       0.29
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "Q4102",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.06,
+       4.32
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "Q4103",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.06,
+       2.52
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R4163",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.08,
+       1.5
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R4164",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.08,
+       2.52
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R4165",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.08,
+       2.52
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R4175",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.08,
+       2.52
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R4180",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.02,
+       3.98
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4107",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       4.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4141",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       8.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "RV4107",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.15,
+       1.05
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-JL-K-JL-L02",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "JL-K-JL-L02",
+    "front_board": "JL",
+    "cases": [
+     {
+      "board": "JL",
+      "part": "C8123",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       2.62,
+       0.29
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JL",
+      "part": "R2105",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.98,
+       0.21
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JL",
+      "part": "R2110",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.26,
+       3.98
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JL",
+      "part": "R8147",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.535,
+       0.29
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4109",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.055,
+       5.8
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4126",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       5.9
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4127",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       10.33
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-JL-K-JL-L03",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "JL-K-JL-L03",
+    "front_board": "JL",
+    "cases": [
+     {
+      "board": "JL",
+      "part": "D5117",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.23,
+       3.025
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JL",
+      "part": "D5127",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.305,
+       5.66
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JL",
+      "part": "DH116",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.23,
+       4.65
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JL",
+      "part": "DH117",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.29,
+       4.56
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JL",
+      "part": "R5116",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.245,
+       2.52
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R7324",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       1.5,
+       0.15
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-JL-K-JL-L04",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "JL-K-JL-L04",
+    "front_board": "JL",
+    "cases": [
+     {
+      "board": "K",
+      "part": "D2106",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.09,
+       3.2
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "Q2105",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.05,
+       4.16
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R2184",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.11,
+       2.5
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "RB2114",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.11,
+       2.52
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U2109",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.06,
+       8.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U2113",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       1.5,
+       0.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "RV2211",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.08,
+       6.0
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U2208",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       6.62,
+       0.15
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U2216",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.01,
+       8.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-JL-K-JL-L05",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "JL-K-JL-L05",
+    "front_board": "JL",
+    "cases": [
+     {
+      "board": "JL",
+      "part": "D2103",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.775,
+       0.25
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-JL-K-JL-L06",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "JL-K-JL-L06",
+    "front_board": "JL",
+    "cases": [
+     {
+      "board": "JL",
+      "part": "D2236",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.325,
+       3.2
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-JL-K-JL-L07",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "JL-K-JL-L07",
+    "front_board": "JL",
+    "cases": [
+     {
+      "board": "JL",
+      "part": "C5140",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.11,
+       1.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JL",
+      "part": "D5126",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.2,
+       0.25
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "D2120",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.02,
+       1.5
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "Q2106",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       4.32,
+       0.11
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R2198",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.98,
+       0.01
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R2199",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.98,
+       0.01
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U2115",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       8.1,
+       0.11
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U2209",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       8.1,
+       0.06
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U2210",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       2.07,
+       0.06
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-JL-K-JL-L08",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "JL-K-JL-L08",
+    "front_board": "JL",
+    "cases": [
+     {
+      "board": "JL",
+      "part": "C8123",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       1.97,
+       0.29
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JL",
+      "part": "D8109",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.32,
+       4.56
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JL",
+      "part": "D8111",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.32,
+       4.56
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JL",
+      "part": "R8147",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       2.52,
+       0.29
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JL",
+      "part": "R8148",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       2.2,
+       0.29
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R2256",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.09,
+       2.52
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R2257",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.09,
+       2.52
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R2262",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.09,
+       2.52
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R2266",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.09,
+       2.52
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R2270",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.09,
+       2.52
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U8110",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       2.76,
+       0.15
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-JL-K-JL-L09",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "JL-K-JL-L09",
+    "front_board": "JL",
+    "cases": [
+     {
+      "board": "JL",
+      "part": "D3314",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.185,
+       0.275
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JL",
+      "part": "R3304",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.24,
+       2.52
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JL",
+      "part": "R5107",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.19,
+       0.31
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U8101",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       2.55,
+       0.11
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-JR-K-JR-L01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "JR-K-JR-L01",
+    "front_board": "JR",
+    "cases": [
+     {
+      "board": "JR",
+      "part": "D4507",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.9,
+       0.225
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JR",
+      "part": "D4509",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.0,
+       0.335
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4327",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       8.33
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "RV4302",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.15,
+       6.0
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4128",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       1.35,
+       0.15
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-JR-K-JR-L02",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "JR-K-JR-L02",
+    "front_board": "JR",
+    "cases": [
+     {
+      "board": "JR",
+      "part": "D8317",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.335,
+       3.2
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JR",
+      "part": "D8320",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.15,
+       1.66
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JR",
+      "part": "R8325",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.24,
+       2.52
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "RV4306",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       6.0,
+       0.15
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4114",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.15,
+       7.35
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-JR-K-JR-L03",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "JR-K-JR-L03",
+    "front_board": "JR",
+    "cases": [
+     {
+      "board": "JR",
+      "part": "D4415",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.225,
+       3.2
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JR",
+      "part": "D4418",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.185,
+       3.2
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JR",
+      "part": "D7409",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       5.4,
+       0.05
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JR",
+      "part": "R4616",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.01,
+       2.04
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JR",
+      "part": "R7411",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.01,
+       0.815
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4317",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       10.23
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4329",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       6.9
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4130",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.15,
+       10.33
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-JR-K-JR-L04",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "JR-K-JR-L04",
+    "front_board": "JR",
+    "cases": [
+     {
+      "board": "JR",
+      "part": "D8310",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.285,
+       4.56
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "JR",
+      "part": "D8321",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.225,
+       3.925
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-JR-K-JR-L05",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "JR-K-JR-L05",
+    "front_board": "JR",
+    "cases": [
+     {
+      "board": "JR",
+      "part": "D7311",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.15,
+       3.2
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4609",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       6.56
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4416",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       7.85,
+       0.15
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4418",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.15,
+       10.33
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4444",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.15,
+       8.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-JR-K-JR-L06",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "JR-K-JR-L06",
+    "front_board": "JR",
+    "cases": [
+     {
+      "board": "K",
+      "part": "RB4604",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       1.5,
+       0.02
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4616",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       10.33
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-JR-K-JR-L07",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "JR-K-JR-L07",
+    "front_board": "JR",
+    "cases": [
+     {
+      "board": "JR",
+      "part": "D7113",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.2417,
+       3.2
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "RB4631",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       1.5,
+       0.1133
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4601",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1333,
+       8.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4625",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.0667,
+       10.33
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "RV4608",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       6.0,
+       0.0833
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L01.01.02",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L01.01.02",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "C4410",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.13,
+       0.07
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L02.01.01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L02.01.01",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "C7516",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.45,
+       0.0875
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4426",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       8.1,
+       0.1375
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4427",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       5.2925
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L03.01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L03.01",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "D4434",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.0667,
+       1.5
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "RV4404",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       5.8333,
+       0.1333
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4408",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       5.1667,
+       0.1333
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L04.01.01.01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L04.01.01.01",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "U4209",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       5.5,
+       0.055
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L04.01.02.01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L04.01.02.01",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "D4230",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.5267,
+       0.1333
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L04.02.01.02",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L04.02.01.02",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "C4257",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.98,
+       0.02
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4230",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       1.7,
+       0.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4232",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       1.5
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L05.01.01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L05.01.01",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "P",
+      "part": "C4156",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.11,
+       3.29
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "P",
+      "part": "C4503",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.11,
+       3.29
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L06.01.01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L06.01.01",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "U1311",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       8.1,
+       0.15
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L06.01.02.01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L06.01.02.01",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "C1520",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       1.62,
+       0.08
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "RB1518",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.98,
+       0.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "RB1521",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       1.5
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U1511",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       4.0,
+       0.03
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U1307",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.15,
+       1.88
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L06.02",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L06.02",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "R1448",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.9,
+       0.02
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U1409",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       7.6,
+       0.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U1305",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       8.1,
+       0.15
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L06.03.01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L06.03.01",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "U2301",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       4.2,
+       0.06
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U2309",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       4.2,
+       0.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U1603",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       9.35,
+       0.15
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L07",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L07",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "U1312",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       8.1,
+       0.0875
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L10.01.01.01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L10.01.01.01",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "C8401",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1333,
+       3.4333
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L10.01.02",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L10.01.02",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "U8401",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.45,
+       0.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "RVO1508",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.7,
+       0.15
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L10.02",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L10.02",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "C5201",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.72,
+       0.08
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "C5213",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       6.32,
+       0.08
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "C5214",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.38,
+       0.02
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "C5215",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.38,
+       0.02
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L11.01.01.01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L11.01.01.01",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "R1263",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.7,
+       0.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "RVO1206",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.15,
+       2.45
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L11.01.01.02",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L11.01.01.02",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "R4538",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.08,
+       0.6
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4543",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       5.5,
+       0.03
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "RV4503",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       4.95,
+       0.15
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U2310",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.25,
+       0.15
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L11.01.02.01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L11.01.02.01",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "Q4503",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       2.82,
+       0.06
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R4565",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       2.52,
+       0.08
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4507",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       1.3,
+       0.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4523",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       1.5
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L12.01.02.02",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L12.01.02.02",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "D8414",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.15,
+       1.5
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "Q8401",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.11,
+       1.5
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L12.02.01.01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L12.02.01.01",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "R4276",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       2.1,
+       0.03
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L12.02.01.02",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L12.02.01.02",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "R4297",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       1.72,
+       0.08
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L13.01.01.01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L13.01.01.01",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "RV2313",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       4.6,
+       0.0667
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U2316",
+      "face": "B",
+      "meets": "K latch band",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1167,
+       4.1333
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L13.01.01.02",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L13.01.01.02",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "R4587",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       2.32,
+       0.03
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R4598",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       2.52,
+       0.03
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L14.01.01.02",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L14.01.01.02",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "U4217",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       4.7,
+       0.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L14.01.02.02",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L14.01.02.02",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "C4230",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.02,
+       1.5
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L14.02.01.02",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L14.02.01.02",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "D4234",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       1.5
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4208",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       2.1,
+       0.06
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L15.01.01.01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L15.01.01.01",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "D4236",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       1.52,
+       0.1333
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4225",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       4.1,
+       0.1333
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L15.01.01.02",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L15.01.01.02",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "D4233",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       1.36,
+       0.02
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R4293",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       3.98,
+       0.02
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4201",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       5.3,
+       0.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4206",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.5,
+       0.06
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L15.01.02.01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L15.01.02.01",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "K",
+      "part": "U4235",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       1.5
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-P-K-P-L15.02.01.01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "P-K-P-L15.02.01.01",
+    "front_board": "P",
+    "cases": [
+     {
+      "board": "P",
+      "part": "R219",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.29,
+       2.52
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U4531",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       5.0,
+       0.03
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   },
+   {
+    "id": "LIST-JL-P-K-JL-L01",
+    "kind": "link open finding (physical, DS-378)",
+    "link": "JL-P-K-JL-L01",
+    "front_board": "JL",
+    "cases": [
+     {
+      "board": "JL",
+      "part": "D3201",
+      "face": "B",
+      "meets": "front connector field",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.285,
+       4.56
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "D2136",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       3.2
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "D2138",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       3.2
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "D2141",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       3.2
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "D2143",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       3.2
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "R2193",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       1.5,
+       0.02
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "RB2115",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       1.22,
+       0.1
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "RB2116",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       3.98
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "RB2117",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       2.42
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     },
+     {
+      "board": "K",
+      "part": "U2101",
+      "face": "F",
+      "meets": "slot",
+      "by": "courtyard",
+      "overlap_mm": [
+       0.1,
+       2.3
+      ],
+      "lock_placed": null,
+      "listed_open_finding": false
+     }
+    ],
+    "closes": "step 5b or 5d; 0 before any E20 package (DS-378)"
+   }
+  ]
  },
  "stop": [],
  "tool": "scripts/stack/studies/fa_stage1c/list_split.py",
- "result": "109 board-derived list errors (61 displaced, 48 under the tails; 106 = 59 + 47 when P was read from the routed draft): all name differences (record staleness): 1032 entries on 61 links (853 parts the record names that the synced boards moved or removed from a field, 179 the recomputation adds, of which 138 lie within the 0.35 mm growth of the obstacle model, 33 in the K latch band and 8 under a front tail beyond its first 4 mm); 0 physical cases; 0 STOP"
+ "correction": "the first version of this record (commit 556140a7) tested raw courtyards without the gate growth and never tested the K latch band, and classed every difference as a name difference; this version uses the gate obstacle model (courtyards +0.35 mm own face, through-hole pads +0.3 mm opposite face, holes +0.3 mm, panel hardware) and the latch-band rule of links_gate.displaced",
+ "result": "109 board-derived list errors (61 displaced, 48 under the tails). Physical: 173 cases on 50 links (98 slot, 42 front connector field, 33 K latch band; all by grown courtyards), none on a jack, control or lock-placed part, so no STOP; one open-finding row per link in design/partition/fa-open-findings.json list_physical. Name differences: 854 entries on 59 links (846 parts the record names that the synced boards moved or removed, 8 parts the recomputation adds under a front tail beyond its first 4 mm)"
 }

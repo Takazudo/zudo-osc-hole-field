@@ -121,11 +121,15 @@ UNSELECTED-BULK-2 1.98 of 15 mm² (13.2 %) to their cuts; UNSELECTED-BULK-1 and 
   on an unlisted one. On the layout board check mode keeps 0 screen errors and the regeneration failures are the
   same divergence events, so no new P conflict exists (`records/fresh-eval-ds378.json`).
 - **List split (DS-378 (1)).** `list_split.py` → `records/list-split-ds378.json`. On the layout board there are
-  109 list errors (61 displaced, 48 under the tails; 106 = 59 + 47 when P was read from the routed draft). All are
-  name differences: 1,032 part entries on 61 links. Of these, 853 are parts that the record names and the synced
-  boards moved or removed. The other 179 are parts the recomputation adds: 138 within the 0.35 mm growth, 33 in the
-  K latch band, and 8 under a front tail beyond its first 4 mm. There are 0 physical cases, so no open-finding row
-  and no STOP.
+  109 list errors (61 displaced, 48 under the tails; 106 = 59 + 47 when P was read from the routed draft). The
+  physical test uses the gate's own obstacle model: courtyards grown 0.35 mm on their own face, through-hole pads
+  0.3 mm on the opposite face, holes 0.3 mm, panel hardware, and the K latch band of `links_gate.displaced`. Result:
+  173 physical cases on 50 links (98 slot, 42 front connector field, 33 K latch band). None is on a jack, control or
+  lock-placed part, so there is no STOP. Each link has one row in `fa-open-findings.json` `list_physical`; the rows
+  close in 5b or 5d. The remaining 854 entries on 59 links are name differences: 846 parts the record names that the
+  synced boards moved or removed, and 8 under a front tail beyond its first 4 mm. The first version of the record
+  (556140a7) used raw courtyards without growth and no latch test, and so found no physical case.
+  `test_list_split.py` pins the classes on fixtures.
 - **Regeneration divergence.** This is the fourth class. A regeneration re-runs the search on the re-placed boards
   and diverges, while the ruled placement passes check mode. The cases are LegalPlace on P-K-P-L13.01.01.01, rebind
   screens on JL-K-JL-L01, L05, L06 and L07 and on JL-P-K-JL-L01, and a stop in K outline legality for JL-P-K-JL-L01.
@@ -141,7 +145,7 @@ UNSELECTED-BULK-2 1.98 of 15 mm² (13.2 %) to their cuts; UNSELECTED-BULK-1 and 
 - **FA4 tools (items B, C).** `drc_compare.py --pairs` requires run parity 0, a target with pairs, and equal
   non-copper types and courtyard items. `--no-copper` asserts that the exact unconnected count (`unconnected.py`)
   equals the netlist connection count. Every mode exits 1 on failure. `compare.py` fails when a run board has no
-  target.
+  target, or a target has no run board.
 - **Bridge (item D).** `bridge.py` classes a row as registered only by its full test id plus a registered outcome
   and signature, read from the register at the bridged commit. Re-run: 11 rows are newly unclassified. They are the
   `test_power_posts` source pins at 628ca9e8 (5) and 9b272106 (6), committed as registered before the register named
