@@ -47,10 +47,17 @@ class CorePackageFieldsTests(unittest.TestCase):
         # U103 is a free core package: its angle follows the locality floorplan (#43).
         floorplan={r['ref']:r for r in json.loads(Path('design/partition/floorplan-candidate.json').read_text())['placements']}
         self.assertEqual(source_rotation_degrees(by['U103']),floorplan['U103']['kicad_orientation_deg'])
-        self.assertEqual(source_rotation_degrees(by['J900002']),180)
+        # DS-362 (1) rebind at FA stage 1c: old, the K master GH header J900002 carried source angle 180; new, the
+        # flat-link projection (DS-359) removed it, and the 62 K FH12 link connectors carry no source angle (their
+        # pose comes from the retained placement, DS-350), so they read like the library terminals.
+        self.assertNotIn('J900002',by)
+        fh12={c.ref for c in components if 'FH12' in c.footprint}
+        self.assertEqual(len(fh12),62)
+        with self.assertRaisesRegex(ValueError,'native source template'):source_rotation_degrees(by[min(fh12)])
         absent={r for r,f in by.items() if not f.get('KiCadOrientationDeg')}
         partition=json.loads(Path('design/partition/partition.json').read_text())
-        self.assertEqual(absent,{r['reference'] for r in partition['load_side_terminals'] if r['board']=='K'})
+        # old: absent == the 18 K load-side terminals; new: those plus the 62 FH12 link connectors (reason above).
+        self.assertEqual(absent,{r['reference'] for r in partition['load_side_terminals'] if r['board']=='K'}|fh12)
         with self.assertRaisesRegex(ValueError,'native source template'):source_rotation_degrees(by['TP990008'])
         self.assertEqual(source_rotation_degrees(by['TP990008'],37),37)
 

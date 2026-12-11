@@ -30,7 +30,9 @@ class FaTestRegister(unittest.TestCase):
         rows = [r for m in self.register['modules'] for r in m['expected'].values()]
         # FA stage 1b steps 2 and 3 (DS-363). Old value: 4 superseded rows. New value: 8. Reason: the three live GH
         # packer tests of test_connector_packing35 and the test_gh_stable class now stop at the SUB crossing set.
-        self.assertEqual(sum(r['row'] == 'superseded' for r in rows), 8)
+        # FA stage 1c (DS-362 (1), DS-375). Old value: 8. New value: 6. Reason: the K source-rotation and the P
+        # package-count tests are rebound to FH12 values and pass (old rows kept in history).
+        self.assertEqual(sum(r['row'] == 'superseded' for r in rows), 6)
         for r in rows:
             self.assertIn(r['row'], ('superseded', 'baseline', 'baseline_unchanged'))
             if r['row'] == 'superseded':
@@ -106,7 +108,11 @@ class FaTestRegister(unittest.TestCase):
 
     def test_control_package_gap_is_gh_headers_only(self):
         from scripts.pcbgen.prerequisite_package_fields import project
-        row = next(r for m in self.register['modules'] for r in m['expected'].values() if 'control_packages' in r)
+        # FA stage 1c (DS-362 (1), DS-375): the row is closed by its rebind and kept in history; the gap is read there.
+        # Old: read from the open module row. New: read from the module row or the history row. Same checks.
+        rows = [r for m in self.register['modules'] for r in m['expected'].values()] + \
+            [h['old'] for h in self.register['history'] if isinstance(h.get('old'), dict)]
+        row = next(r for r in rows if 'control_packages' in r)
         gap = row['control_packages']
         packages = {p['ref']: p['native_fields'] for p in
                     project('schematic/boards/osc-control.net', 'boards/osc-control')['packages']}
