@@ -8,6 +8,7 @@ rebuilds what the earlier recorder wrote; a row is newly visible when it is abse
 it. Passing subtest rows are counted, not listed. Each listed row gets one class:
 - `baseline at ff82869c`: the same row (outcome, signature, `also`) is in the ff82869c run;
 - `registered`: its test is named in design/partition/fa-test-register.json;
+- `retired, historical, DS-376`: a retired register history row whose module replays at its frozen-studies pin;
 - a class from RULINGS (test id -> {class, cause}) for rows that fit a DS-372 or DS-373 closing rule or an FA cause;
 - `UNCLASSIFIED`: none of these, which DS-374 makes a STOP.
 Prints the JSON body of a bridge record. Unvalidated draft tooling.
@@ -39,6 +40,11 @@ def registered_tests():
             else n for n in names}
 
 
+def retired_tests():
+    reg = json.loads(REGISTER.read_text())
+    return {short(h['test']) for h in reg['history'] if isinstance(h.get('new'), dict) and h['new'].get('status') == 'retired, historical, DS-376'}
+
+
 def short(test_id):
     """Class.method of a test id, the subtest suffix dropped."""
     base = test_id.split('[', 1)[0]
@@ -49,6 +55,7 @@ def short(test_id):
 
 def bridge(head, pre, rulings):
     reg = registered_tests()
+    retired = retired_tests()
     pre_rows = census.flat(pre)
     listed, passing = [], {}
     counts = {}
@@ -69,6 +76,8 @@ def bridge(head, pre, rulings):
                     cls, cause = 'baseline at ff82869c', 'same row in the ff82869c run with the DS-374 recorder'
                 elif short(tid) in reg or short(row.get('subtest_of', tid)) in reg:
                     cls, cause = 'registered', 'test named in design/partition/fa-test-register.json'
+                elif short(tid) in retired or short(row.get('subtest_of', tid)) in retired:
+                    cls, cause = 'retired, historical, DS-376', 'retired register row; replays at its frozen-studies pin'
                 elif tid in rulings:
                     cls, cause = rulings[tid]['class'], rulings[tid]['cause']
                 else:

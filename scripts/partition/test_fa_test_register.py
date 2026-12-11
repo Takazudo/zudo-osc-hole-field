@@ -32,7 +32,9 @@ class FaTestRegister(unittest.TestCase):
         # packer tests of test_connector_packing35 and the test_gh_stable class now stop at the SUB crossing set.
         # FA stage 1c (DS-362 (1), DS-375). Old value: 8. New value: 6. Reason: the K source-rotation and the P
         # package-count tests are rebound to FH12 values and pass (old rows kept in history).
-        self.assertEqual(sum(r['row'] == 'superseded' for r in rows), 6)
+        # FA stage 1c (DS-376 (4)). Old value: 6. New value: 0. Reason: the two test_peripheral_ground_source rows and
+        # the four DS-363 packer rows are retired as historical (wire-harness design) and replayed at their pins.
+        self.assertEqual(sum(r['row'] == 'superseded' for r in rows), 0)
         for r in rows:
             self.assertIn(r['row'], ('superseded', 'baseline', 'baseline_unchanged'))
             if r['row'] == 'superseded':
@@ -42,7 +44,10 @@ class FaTestRegister(unittest.TestCase):
                 self.assertNotEqual(r['pre_fa']['signature'], r['signature'])
             if r['row'] == 'baseline_unchanged':
                 self.assertEqual(r['pre_fa']['signature'], r['signature'])
-        cross = [r for r in rows if 'ground contacts' in r['signature']]
+        # DS-376 (4). Old: the cross-source row was read from the open module rows. New: from the open rows or the
+        # retired history rows. Reason: the row is retired with its module; the decisions it records are unchanged.
+        cross = [r for r in rows + [h['old'] for h in self.register['history'] if h['decision'] == 'DS-376 (4)']
+                 if 'ground contacts' in r['signature']]
         self.assertEqual([r['decisions'] for r in cross], [['DS-362', 'DS-361']])
 
     def test_each_module_fails_exactly_as_registered(self):
@@ -52,7 +57,10 @@ class FaTestRegister(unittest.TestCase):
                 for test_id, row in module['expected'].items():
                     self.assertEqual({k: got.get(test_id, {}).get(k) for k in ('outcome', 'signature')},
                                      {'outcome': row['outcome'], 'signature': row['signature']}, test_id)
-                others = {t: r for t, r in got.items() if t not in module['expected']}
+                # DS-376 (4). Old: every other test of the module passes. New: every other test except the module's
+                # `retired_tests`. Reason: those are retired rows (history), replayed at their pin by frozen_studies.py.
+                others = {t: r for t, r in got.items()
+                          if t not in module['expected'] and t not in module.get('retired_tests', ())}
                 if module.get('whole_module'):
                     self.assertEqual(set(got), set(module['expected']))
                     continue
@@ -101,10 +109,29 @@ class FaTestRegister(unittest.TestCase):
         self.assertNotIn('passes_by_construction', self.register)
         moved = [h for h in self.register['history'] if h['decision'] == 'DS-363' and 'test' not in h]
         self.assertEqual([r['module'] for h in moved for r in h['old']], ['scripts.checks.test_gh_stable'])
-        module = next(m for m in self.register['modules'] if m['module'] == 'scripts.checks.test_gh_stable')
-        self.assertTrue(module['whole_module'])
-        self.assertEqual({r['signature'] for r in module['expected'].values()},
-                         {'ValueError: GH header slots run short for /O2/SUB_SEL_A'})
+        # DS-376 (4). Old: read from the open module row. New: read from its retired history row. Same checks.
+        self.assertNotIn('scripts.checks.test_gh_stable', [m['module'] for m in self.register['modules']])
+        old = [h['old'] for h in self.register['history'] if h['decision'] == 'DS-376 (4)' and 'module_row' in h['old']]
+        self.assertEqual([o['module_row']['module'] for o in old], ['scripts.checks.test_gh_stable'])
+        self.assertTrue(old[0]['module_row']['whole_module'])
+        self.assertEqual({o['signature'] for o in old}, {'ValueError: GH header slots run short for /O2/SUB_SEL_A'})
+
+    def test_retired_rows_replay_at_their_pins_and_no_gate_reads_them(self):
+        """DS-376 (4): each retired row is closed, labelled, and pinned in frozen-studies.json, which current-tree
+        discovery leaves out; the replay itself is scripts/checks/frozen_studies.py replay."""
+        studies = {s['path']: s for s in json.loads((ROOT / 'scripts/checks/frozen-studies.json').read_text())['studies']}
+        retired = [h for h in self.register['history'] if h['decision'] == 'DS-376 (4)']
+        self.assertEqual(len(retired), 6)
+        open_ids = {t for m in self.register['modules'] for t in m['expected']}
+        for h in retired:
+            with self.subTest(h['test']):
+                new = h['new']
+                self.assertEqual((new['row'], new['status'], new['label']),
+                                 ('retired', 'retired, historical, DS-376', 'historical, wire-harness design'))
+                study = studies[new['replay']['path']]
+                self.assertEqual((study['commit'], study['superseded_by']),
+                                 (new['replay']['commit'], new['replay']['superseded_by']))
+                self.assertNotIn(h['test'], open_ids)
 
     def test_control_package_gap_is_gh_headers_only(self):
         from scripts.pcbgen.prerequisite_package_fields import project
