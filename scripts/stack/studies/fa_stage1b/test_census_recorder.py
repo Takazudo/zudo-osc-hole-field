@@ -110,3 +110,16 @@ class BridgeClasses(unittest.TestCase):
         self.assertEqual({r['test']: r['class'] for r in out['rows']},
                          {'m.C.test_a': 'baseline at ff82869c', 'm.C.test_a[i=1]': 'baseline at ff82869c',
                           'm.C.test_b': 'FA cause', 'm.C.test_b[i=1]': 'UNCLASSIFIED'})
+
+
+class PathNormalization(unittest.TestCase):
+    def test_root_and_tempfile_paths_are_normalized(self):
+        import census
+        root = '/tmp/claude-0/x/scratchpad/wt-head'
+        rows = {"m.C.test_a[out=PosixPath('/tmp/tmpf82ikmr1/repo')]": {
+            'outcome': 'fail', 'signature': 'ValueError: source drift: %s/design/a.json' % root,
+            'subtest_of': 'm.C.test_a', 'also': [{'outcome': 'error', 'signature': 'OSError: %s/b' % root}]}}
+        out = census.normalize_rows(rows, root)
+        self.assertEqual(out, {"m.C.test_a[out=PosixPath('<TMP>/repo')]": {
+            'outcome': 'fail', 'signature': 'ValueError: source drift: <ROOT>/design/a.json',
+            'subtest_of': 'm.C.test_a', 'also': [{'outcome': 'error', 'signature': 'OSError: <ROOT>/b'}]}})

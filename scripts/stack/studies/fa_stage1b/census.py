@@ -11,6 +11,7 @@ line of its message; a passing or skipped test has none.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -168,6 +169,25 @@ def pinned_directories(root):
                    if 'runner' not in e and (root / e['path']).exists()})
 
 
+TEMP_DIR = re.compile(r'/tmp/tmp[A-Za-z0-9_]+')
+
+
+def normalize(text, root):
+    """Review of e1b21029 item G: the run root (a scratch worktree) as <ROOT> and tempfile directories as <TMP>, so a
+    signature or subtest id does not carry the scratch path of one run. Census records written before this keep their
+    paths (DS-374); a comparison against one lists those rows as known path noise."""
+    return TEMP_DIR.sub('<TMP>', text.replace(str(root), '<ROOT>')) if isinstance(text, str) else text
+
+
+def normalize_rows(rows, root):
+    def row(r):
+        out = {k: normalize(v, root) for k, v in r.items() if k != 'also'}
+        if 'also' in r:
+            out['also'] = [row(a) for a in r['also']]
+        return out
+    return {normalize(t, root): row(r) for t, r in rows.items()}
+
+
 def run_one(root, directory, group):
     start = time.time()
     try:
@@ -184,7 +204,7 @@ def run_one(root, directory, group):
     if rows is None:
         tail = (proc.stderr.strip().splitlines() or [''])[-1]
         rows = {'__directory__': {'outcome': 'error', 'signature': f'no result, exit {proc.returncode}: {tail}'[:400]}}
-    return group, directory, rows, time.time() - start
+    return group, directory, normalize_rows(rows, root), time.time() - start
 
 
 def run(root, out, jobs):
@@ -208,6 +228,7 @@ def run(root, out, jobs):
                 counts[row['outcome']] = counts.get(row['outcome'], 0) + 1
         summary[group] = dict(sorted(counts.items()))
     Path(out).write_text(json.dumps({'commit': commit, 'summary': summary, 'seconds': seconds,
+                                     'paths': 'normalized: run root <ROOT>, tempfile directories <TMP>',
                                      'results': results}, indent=1, sort_keys=True) + '\n')
     print(json.dumps(summary))
 
