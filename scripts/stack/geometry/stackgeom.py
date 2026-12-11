@@ -27,7 +27,8 @@ BOARD_FILES = {
     'K': 'boards/osc-core/osc-core.kicad_pcb',
     'JL': 'boards/osc-jack-left/osc-jack-left.kicad_pcb',
     'JR': 'boards/osc-jack-right/osc-jack-right.kicad_pcb',
-    'P': 'boards/osc-control/osc-control-routed-draft.kicad_pcb',
+    # DS-350 (3), review of e1b21029 item A: the FA board of P is the synced layout board, not the routed draft
+    'P': 'boards/osc-control/osc-control-layout.kicad_pcb',
     'EL': 'boards/osc-stage-optical/osc-stage-optical.kicad_pcb',
     'O1': 'boards/osc-octave-1/osc-octave-1.kicad_pcb',
     'O2': 'boards/osc-octave-2/osc-octave-2.kicad_pcb',

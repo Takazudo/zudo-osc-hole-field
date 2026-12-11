@@ -2514,7 +2514,7 @@ def readme(doc):
 
 # FA stage 1a (DS-350): every file a run reads, all tracked (traced from a --stdout run); a missing one stops the run.
 REQUIRED_INPUTS = (
-    'boards/osc-control/osc-control-routed-draft.kicad_pcb',
+    'boards/osc-control/osc-control-layout.kicad_pcb',  # DS-350 (3): P is the layout board
     'boards/osc-core/osc-core.kicad_pcb',
     'boards/osc-jack-left/osc-jack-left.kicad_pcb',
     'boards/osc-jack-right/osc-jack-right.kicad_pcb',

@@ -26,8 +26,9 @@ GATE = 'design/stack/geometry/links/link-gate.json'
 OUT = 'design/stack/geometry/links/link-net-allocation.json'
 # DS-346 (STOP item 3): the tracked K board is the allocation source; an untracked candidate is no longer read.
 K_FILE = 'boards/osc-core/osc-core.kicad_pcb'
+# DS-350 (3), review of e1b21029 item A: P is the synced layout board (the routed draft carries no FH12 part)
 FRONT = {'JL': 'boards/osc-jack-left/osc-jack-left.kicad_pcb', 'JR': 'boards/osc-jack-right/osc-jack-right.kicad_pcb',
-         'P': 'boards/osc-control/osc-control-routed-draft.kicad_pcb', 'O1': 'boards/osc-octave-1/osc-octave-1.kicad_pcb',
+         'P': 'boards/osc-control/osc-control-layout.kicad_pcb', 'O1': 'boards/osc-octave-1/osc-octave-1.kicad_pcb',
          'O3': 'boards/osc-octave-3/osc-octave-3.kicad_pcb', 'O5': 'boards/osc-octave-5/osc-octave-5.kicad_pcb'}
 RAILS = {'AGND', '+12V', '-12V', '+5V', '+12V_IN', '-12V_IN', '+5V_IN'}
 SPARE = re.compile(r'SUB_SEL_[AB] \(planning\)$')
