@@ -2,9 +2,12 @@
 """DS-374 bridge: outcomes the fixed census recorder makes visible at one FA commit.
 
   python3 bridge.py RUN_AT_COMMIT.json RUN_AT_FF82869C.json [--rulings RULINGS.json] [--register REGISTER.json]
+                    [--history REGISTER.json]
 
 --register names the register as it stood at the bridged commit (`git show <commit>:design/partition/fa-test-register.json`);
-the default is the working-tree register.
+the default is the working-tree register. --history names a later register whose history entries carry a `commit`
+(DS-379 (a)): a row of exactly that commit, full test id, outcome and signature is classed `registered at this
+commit (history)`. Such an entry never matches another commit, so it does not widen what the current row accepts.
 
 Both inputs are `census.py run` outputs written with the DS-374 recorder. For the commit run, `census.before_ds374`
 rebuilds what the earlier recorder wrote; a row is newly visible when it is absent from that rebuild or differs from
@@ -111,8 +114,20 @@ def retired_match(retired, directory, test_id):
     return any(fid == r or fid.endswith('.' + r) for r in retired)
 
 
-def bridge(head, pre, rulings, register=None):
+def history_rows(register, commit):
+    """DS-379 (a): history entries bound to one commit, as full test id -> registered outcomes."""
+    out = {}
+    if not register:
+        return out
+    for h in json.loads(Path(register).read_text())['history']:
+        if commit and h.get('commit') == commit:
+            out.setdefault(h['test'], []).append({'outcome': h['outcome'], 'signature': h['signature'], 'signature_prefix': None})
+    return out
+
+
+def bridge(head, pre, rulings, register=None, history=None):
     reg = registered_rows(register)
+    hist = history_rows(history, head['commit'])
     retired = retired_tests(register)
     pre_rows = census.flat(pre)
     listed, passing = [], {}
@@ -134,6 +149,8 @@ def bridge(head, pre, rulings, register=None):
                     cls, cause = 'baseline at ff82869c', 'same row in the ff82869c run with the DS-374 recorder'
                 elif registered_match(reg.get(full_id(directory, tid), []), row):
                     cls, cause = 'registered', 'full test id and outcome/signature in design/partition/fa-test-register.json'
+                elif registered_match(hist.get(full_id(directory, tid), []), row):
+                    cls, cause = 'registered at this commit (history)', 'commit-bound history entry in the register (DS-379 (a))'
                 elif retired_match(retired, directory, tid):
                     cls, cause = 'retired, historical, DS-376', 'retired register row; replays at its frozen-studies pin'
                 elif tid in rulings:
@@ -155,9 +172,10 @@ def main(argv):
     ap.add_argument('pre')
     ap.add_argument('--rulings')
     ap.add_argument('--register')
+    ap.add_argument('--history')
     a = ap.parse_args(argv)
     rulings = json.loads(Path(a.rulings).read_text()) if a.rulings else {}
-    out = bridge(json.loads(Path(a.head).read_text()), json.loads(Path(a.pre).read_text()), rulings, a.register)
+    out = bridge(json.loads(Path(a.head).read_text()), json.loads(Path(a.pre).read_text()), rulings, a.register, a.history)
     print(json.dumps(out, indent=1, sort_keys=True))
 
 

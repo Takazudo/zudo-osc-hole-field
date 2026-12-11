@@ -58,5 +58,19 @@ class Classifier(unittest.TestCase):
         self.assertEqual(bad, {sub: 'UNCLASSIFIED'})
 
 
+class CommitBoundHistory(unittest.TestCase):
+    def test_a_history_entry_matches_its_commit_only(self):
+        # DS-379 (a): a commit-bound history entry must not widen what the current row accepts at another commit
+        with tempfile.TemporaryDirectory() as d:
+            reg = Path(d) / 'register.json'
+            reg.write_text(json.dumps({'history': [{'commit': 'aaaa', 'test': 'scripts.x.test_a.C.test_y',
+                                                    'outcome': 'fail', 'signature': 'AssertionError: s'}]}))
+            row = {'outcome': 'fail', 'signature': 'AssertionError: s'}
+            here = bridge.history_rows(reg, 'aaaa')
+            self.assertTrue(bridge.registered_match(here.get(bridge.full_id('scripts/x', 'test_a.C.test_y'), []), row))
+            self.assertEqual(bridge.history_rows(reg, 'bbbb'), {})
+            self.assertEqual(bridge.history_rows(reg, 'aa'), {})
+
+
 if __name__ == '__main__':
     unittest.main()

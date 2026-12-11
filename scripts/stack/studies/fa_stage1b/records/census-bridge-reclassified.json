@@ -157,5 +157,39 @@
    "class_in_committed_record": "registered"
   }
  ],
- "verdict": "STOP under DS-374: 11 rows newly unclassified, all test_power_posts.AttemptA2.test_repository_sources_are_current and its source subtests at 628ca9e8 (5) and 9b272106 (6). At those commits the register had no stale_pending_reevaluation row (DS-362 (3) registered the test at 19f3ced9, with the signatures of that commit); the committed bridges classed them registered by Class.method alone. Their signatures are intermediate source-pin hashes that no register row names. 19f3ced9, 02f73029, 21c01c64 and dc4ed948 have no newly unclassified row."
+ "verdict": "STOP under DS-374: 11 rows newly unclassified, all test_power_posts.AttemptA2.test_repository_sources_are_current and its source subtests at 628ca9e8 (5) and 9b272106 (6). At those commits the register had no stale_pending_reevaluation row (DS-362 (3) registered the test at 19f3ced9, with the signatures of that commit); the committed bridges classed them registered by Class.method alone. Their signatures are intermediate source-pin hashes that no register row names. 19f3ced9, 02f73029, 21c01c64 and dc4ed948 have no newly unclassified row.",
+ "resolution": {
+  "decision": "DS-379 (a)",
+  "method": "bridge.py --register <register at the commit> --history design/partition/fa-test-register.json: a commit-bound history entry classes a row of exactly that commit, full test id, outcome and signature; it never matches another commit",
+  "history_entries": "11 for the rows above (cause: stale source pins of stackups and power posts; joint-design re-evaluation pending (DS-362 (3))) and 4 for the test_metadata_successor test and its EL subtest at 21c01c64 and dc4ed948 (DS-376)",
+  "source_pin_check": "each of the 11 rows fails only on power-post source pins of design/stack/power-posts/joint-design.json: S-PART (design/partition/partition.json), S-P35 (scripts/checks/partition35.py), S-SUPPLY (design/power/supply-architecture.json), S-SUPPLY-PAGE (doc/src/content/docs/decisions/osc-supply-architecture.mdx) and, at 9b272106, S-GEOM (design/stack/geometry/stack-candidate.json); each parent row is a from-subtests failure of these; all five ids are in the current stale_pending_reevaluation row; no other source",
+  "counts_with_history": {
+   "19f3ced9": {
+    "baseline at ff82869c": 93,
+    "registered": 6
+   },
+   "02f73029": {
+    "baseline at ff82869c": 93
+   },
+   "628ca9e8": {
+    "baseline at ff82869c": 93,
+    "registered at this commit (history)": 5
+   },
+   "9b272106": {
+    "baseline at ff82869c": 93,
+    "registered at this commit (history)": 6
+   },
+   "21c01c64": {
+    "baseline at ff82869c": 92,
+    "registered": 6,
+    "registered at this commit (history)": 2
+   },
+   "dc4ed948": {
+    "baseline at ff82869c": 92,
+    "registered": 6,
+    "registered at this commit (history)": 2
+   }
+  },
+  "verdict": "0 unclassified rows in the six bridges"
+ }
 }

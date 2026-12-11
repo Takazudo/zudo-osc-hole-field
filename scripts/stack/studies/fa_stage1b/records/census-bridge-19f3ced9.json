@@ -1,6 +1,10 @@
 {
  "record": "DS-374 census bridge for FA commit 19f3ced9 (step 6 and DS-362 (3))",
  "status": "unvalidated draft; nothing adopted; #318 HOLD",
+ "correction_note": {
+  "correction": "DS-379 (a), review of e1b21029 item D: the classifier that wrote this record matched the register by Class.method alone (bridge.short), so same-named tests collided and a changed signature stayed registered. The data below is unchanged. Re-classification with the fixed classifier: records/census-bridge-reclassified.json.",
+  "effect_on_this_record": "none: its 6 registered rows match the register at 19f3ced9 by full id and signature"
+ },
  "recorder": "scripts/stack/studies/fa_stage1b/census.py at c76090f4 (DS-374): subtest rows test_id[subtest], a failed subtest makes the test fail, second events under also, expected-failure signature, import cause",
  "runs": {
   "ff82869c": {

@@ -1,6 +1,10 @@
 {
  "record": "DS-374 census bridge for FA commit 9b272106 (FA step 5, P tabs, RV601 notch and EL cut)",
  "status": "unvalidated draft; nothing adopted; #318 HOLD",
+ "correction_note": {
+  "correction": "DS-379 (a), review of e1b21029 item D: the classifier that wrote this record matched the register by Class.method alone (bridge.short), so same-named tests collided and a changed signature stayed registered. The data below is unchanged. Re-classification with the fixed classifier: records/census-bridge-reclassified.json.",
+  "effect_on_this_record": "its 6 test_power_posts rows (the test and the S-GEOM, S-P35, S-PART, S-SUPPLY and S-SUPPLY-PAGE subtests) were classed registered by Class.method alone; the register named the test only from 19f3ced9, with other signatures; they are classed by commit-bound register history entries (DS-379 (a))"
+ },
  "recorder": "scripts/stack/studies/fa_stage1b/census.py at c76090f4 (DS-374)",
  "runs": {
   "ff82869c": "see records/census-bridge-19f3ced9.json",
