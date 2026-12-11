@@ -23,15 +23,76 @@ def load_sync():
         return sync
 
 
+class V:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+
+class Uuid:
+    def __init__(self, s):
+        self.s = s
+
+    def AsString(self):
+        return self.s
+
+
+class Outline:
+    def __init__(self, pts):
+        self.pts = pts
+
+    def TotalVertices(self):
+        return len(self.pts)
+
+    def CVertex(self, i):
+        return V(*self.pts[i])
+
+
+class LayerSet:
+    def Seq(self):
+        return [0]
+
+
 class Item:
-    def __init__(self, cls='', name=''):
-        self.cls, self.name = cls, name
+    def __init__(self, cls='', name='', uid='u', xy=(0, 0)):
+        self.cls, self.name, self.m_Uuid, self.xy = cls, name, Uuid(uid), xy
 
     def GetClass(self):
         return self.cls
 
     def GetZoneName(self):
         return self.name
+
+    def GetStart(self):
+        return V(*self.xy)
+
+    def GetEnd(self):
+        return V(self.xy[0] + 1, self.xy[1])
+
+    def GetMid(self):
+        return V(self.xy[0], self.xy[1] + 1)
+
+    GetPosition = GetStart
+
+    def GetWidth(self):
+        return 200
+
+    def GetLayer(self):
+        return 0
+
+    def GetDrillValue(self):
+        return 300
+
+    def TopLayer(self):
+        return 0
+
+    def BottomLayer(self):
+        return 2
+
+    def Outline(self):
+        return Outline([self.xy, (5, 5)])
+
+    def GetLayerSet(self):
+        return LayerSet()
 
 
 class Board:
@@ -94,12 +155,36 @@ class FixedPointTest(unittest.TestCase):
     def test_copper_census_counts_what_sync_must_keep(self):
         board = Board([Item('PCB_TRACK'), Item('PCB_TRACK'), Item('PCB_ARC'), Item('PCB_VIA')],
                       [Item(name='GND fill'), Item(name='pcbgen:osc-octave-1:keepout:X:F.Cu')])
-        self.assertEqual(self.sync.copper_census(board, 'osc-octave-1'),
-                         {'tracks': 2, 'arcs': 1, 'vias': 1, 'unowned_zones': 1})
+        counts, ids = self.sync.copper_census(board, 'osc-octave-1')
+        self.assertEqual(counts, {'tracks': 2, 'arcs': 1, 'vias': 1, 'unowned_zones': 1})
+        self.assertEqual(sum(ids.values()), 5)
+
+    def census(self, tracks, zones=()):
+        return self.sync.copper_census(Board(tracks, list(zones)), 'osc-octave-1')
+
+    def test_unchanged_copper_is_no_change(self):
+        a = self.census([Item('PCB_TRACK', uid='t1'), Item('PCB_VIA', uid='v1')], [Item(name='GND', uid='z1')])
+        b = self.census([Item('PCB_VIA', uid='v1'), Item('PCB_TRACK', uid='t1')], [Item(name='GND', uid='z1')])
+        self.assertEqual(self.sync.copper_change(a, b), {})
+
+    def test_a_removed_and_an_added_track_are_detected_at_equal_counts(self):
+        # review of e1b21029 item F: equal counts must not hide a swapped track, via, arc or zone
+        for cls in ('PCB_TRACK', 'PCB_VIA', 'PCB_ARC'):
+            a = self.census([Item(cls, uid='a')])
+            b = self.census([Item(cls, uid='b')])
+            change = self.sync.copper_change(a, b)
+            self.assertNotIn('counts', change)
+            self.assertEqual((len(change['removed']), len(change['added'])), (1, 1))
+        moved = self.sync.copper_change(self.census([Item('PCB_TRACK', uid='a')]),
+                                        self.census([Item('PCB_TRACK', uid='a', xy=(1, 0))]))
+        self.assertIn('removed', moved)
+        zone = self.sync.copper_change(self.census([], [Item(name='GND', uid='z')]),
+                                       self.census([], [Item(name='GND', uid='z', xy=(1, 0))]))
+        self.assertIn('removed', zone)
 
     def test_sync_refuses_before_saving_when_copper_drops(self):
         source = (ROOT / 'scripts/pcbgen/sync.py').read_text()
-        guard = source.index("sync would drop copper")
+        guard = source.index("sync would drop or change copper")
         self.assertLess(source.index('copper_before=copper_census(board,board_id)'), guard)
         self.assertLess(guard, source.index('pcbnew.SaveBoard(str(path),board)'))
 

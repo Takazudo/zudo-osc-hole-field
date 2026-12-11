@@ -9,6 +9,7 @@ original bytes and the command exits non-zero. A pass that would lose a track, a
 before saving.
 """
 from __future__ import annotations
+import collections
 import argparse
 import subprocess
 import sys
@@ -96,14 +97,45 @@ def draw_edges(board,board_id,definition,new_ids):
         if uid in managed_slot_ids:discard(board,shape)
     return len(outlines),len(loops)
 
+def _xy(v):return (v.x,v.y)
+
+def copper_identity(item):
+    """One hands-off copper item as its UUID and geometry (review of e1b21029 item F: counts alone let a removed track
+    and an added one cancel). Net names are left out: sync assigns pad nets, never track geometry."""
+    c=item.GetClass();uid=item.m_Uuid.AsString()
+    if c=='PCB_VIA':return ('via',uid,_xy(item.GetPosition()),item.GetDrillValue(),item.TopLayer(),item.BottomLayer())
+    if c=='PCB_ARC':return ('arc',uid,_xy(item.GetStart()),_xy(item.GetMid()),_xy(item.GetEnd()),item.GetWidth(),item.GetLayer())
+    return ('track',uid,_xy(item.GetStart()),_xy(item.GetEnd()),item.GetWidth(),item.GetLayer())
+
+def zone_identity(zone):
+    outline=zone.Outline()
+    return ('zone',zone.m_Uuid.AsString(),zone.GetZoneName(),tuple(zone.GetLayerSet().Seq()),
+            tuple(_xy(outline.CVertex(i)) for i in range(outline.TotalVertices())))
+
 def copper_census(board,board_id):
-    """Counts of the copper sync never removes: tracks, arcs and vias, and zones it does not own."""
+    """The copper sync never removes or changes: tracks, arcs and vias, and zones it does not own, as counts and as a
+    multiset of identities."""
     kinds={'tracks':0,'arcs':0,'vias':0}
+    ids=collections.Counter()
     for t in board.GetTracks():
         c=t.GetClass()
         kinds['vias' if c=='PCB_VIA' else 'arcs' if c=='PCB_ARC' else 'tracks']+=1
-    kinds['unowned_zones']=sum(1 for z in board.Zones() if not z.GetZoneName().startswith(f'pcbgen:{board_id}:'))
-    return kinds
+        ids[copper_identity(t)]+=1
+    unowned=[z for z in board.Zones() if not z.GetZoneName().startswith(f'pcbgen:{board_id}:')]
+    kinds['unowned_zones']=len(unowned)
+    ids.update(zone_identity(z) for z in unowned)
+    return kinds,ids
+
+def copper_change(before,after):
+    """Counts that dropped, and identities removed or added; empty when the hands-off copper is unchanged."""
+    (kb,ib),(ka,ia)=before,after
+    out={}
+    lost={k:(kb[k],ka[k]) for k in kb if ka[k]<kb[k]}
+    if lost:out['counts']=lost
+    removed,added=ib-ia,ia-ib
+    if removed:out['removed']=sorted(removed.elements())[:5]+(['... %d in all'%sum(removed.values())] if sum(removed.values())>5 else [])
+    if added:out['added']=sorted(added.elements())[:5]+(['... %d in all'%sum(added.values())] if sum(added.values())>5 else [])
+    return out
 
 def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_path:Path|None=None,poses:Path|None=None):
     definition=load_definition(definition_path or ROOT/'design/boards'/f'{board_id}.json')
@@ -310,9 +342,8 @@ def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_pa
             stable=stable_uuid(board_id,'keepout',key)
             owned_zone_ids.add(stable)
     for zone in existing_keepouts.values():discard(board,zone)
-    copper_after=copper_census(board,board_id)
-    lost={k:(copper_before[k],copper_after[k]) for k in copper_before if copper_after[k]<copper_before[k]}
-    if lost:raise ValueError(f'{board_id}: sync would drop copper {lost}; board not written')
+    lost=copper_change(copper_before,copper_census(board,board_id))
+    if lost:raise ValueError(f'{board_id}: sync would drop or change copper {lost}; board not written')
     pcbnew.SaveBoard(str(path),board)
     owned_zone_ids.update(item_uuid(z) for z in board.Zones() if z.GetZoneName().startswith(f'pcbgen:{board_id}:'))
     normalize_file(path,board_id,owned_refs,new_ids,created,owned_zone_ids)

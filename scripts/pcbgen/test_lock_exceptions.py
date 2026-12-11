@@ -11,6 +11,9 @@ sys.path.insert(0, str(ROOT))
 from scripts.pcbgen import lock_exceptions as le  # noqa: E402
 from scripts.pcbgen.definition import load_definition, load_lock, selected_hardware  # noqa: E402
 
+OSC_BOARDS = {'osc-control', 'osc-core', 'osc-jack-left', 'osc-jack-right', 'osc-stage-optical'} | {
+    'osc-octave-%d' % n for n in range(1, 6)}
+
 LOCK_SHA = '297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8'
 
 
@@ -67,17 +70,19 @@ class LockExceptions(unittest.TestCase):
 
     def test_tracked_boards_select_unchanged_rows_today(self):
         lock = load_lock(le.LOCK)
+        # review of e1b21029 item E: was `except Exception: continue` around load_definition, which let this test pass
+        # while checking nothing; every tracked definition must load, and the ten osc boards must be among them
+        loaded = []
         for path in sorted((ROOT / 'design/boards').glob('*.json')):
-            try:
-                d = load_definition(path)
-            except Exception:
-                continue
+            d = load_definition(path)
+            loaded.append(d.board_id)
             for row in selected_hardware(d, lock):
                 if 'lock_exception' in row:
                     self.assertEqual(d.board_id, 'osc-control')
                     self.assertIn(row['ref'], ('SW201', 'SW401'))
                 else:
                     self.assertEqual(row, lock[row['uid']])
+        self.assertLessEqual(OSC_BOARDS, set(loaded))
 
     def test_board_exceptions_use_the_given_lock_and_spare_other_boards(self):
         lock = load_lock(le.LOCK)
@@ -94,16 +99,17 @@ class LockExceptions(unittest.TestCase):
             le.for_board('osc-control', other)
         with tempfile.TemporaryDirectory() as d:
             stale = self.write(d, lambda x: x.update(lock_sha256='0' * 64))
+            # review of e1b21029 item E: was `except Exception: continue` around load_definition (see above)
+            loaded = []
             for path in sorted((ROOT / 'design/boards').glob('*.json')):
-                try:
-                    defin = load_definition(path)
-                except Exception:
-                    continue
+                defin = load_definition(path)
+                loaded.append(defin.board_id)
                 if defin.board_id == 'osc-control':
                     with self.assertRaises(ValueError):
                         selected_hardware(defin, lock, stale)
                 else:
                     self.assertEqual(selected_hardware(defin, lock, stale), selected_hardware(defin, lock))
+            self.assertLessEqual(OSC_BOARDS, set(loaded))
 
 
 if __name__ == '__main__':
