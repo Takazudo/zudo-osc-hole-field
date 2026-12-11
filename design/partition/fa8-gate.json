@@ -6492,7 +6492,8 @@
   "mechanical_report",
   "power",
   "downstream_dispositions",
-  "status"
+  "status",
+  "jack_reservation_receipt"
  ],
  "tier_C": "every other path; must keep its pre-FA digest",
  "generator": "scripts/partition/fa8_gate.py",
@@ -6624,6 +6625,14 @@
    "changed_paths": {
     "boards/K/reserves": "tier A: partition-input.json boards.K reserve UNSELECTED-BULK-3 is re-sited again with the K service-aperture term report-only under fh12_flat_link (scripts/partition/k_bulk_resite.py, receipt design/partition/k-bulk-resite.json): [148.9,282.0,153.9,285.0] -> [151.4,282.0,156.4,285.0], 6.030 mm from its original [152,288,157,291]; it meets service aperture K-P-123-K (report-only); BULK-1 unchanged at [147.1,285.0,152.1,288.0] (7.708 mm); neither is cut",
     "boards/K/board_bulk_reserve": "tier A: the +5V board_bulk_reserve rect follows BULK-3; net, nominal_uF, maximum_height_mm and side unchanged; power capacitance_uF figures unchanged (23.5 uF per rail; 73.4, 66.2, 48.6 uF after reserved bulk)"
+   }
+  },
+  {
+   "step": "JR CI repair",
+   "decision": "DS-382 (corrects DS-361)",
+   "commit": "this commit",
+   "changed_paths": {
+    "jack_reservation_receipt": "DS-382: tier B (moved from tier C); no tier A path changes. Under fh12_flat_link scripts/checks/partition35.py jack_reservation_keepouts also cuts the JR future-output-protection B.Cu reserve around the front connector and tail of the placed JR links (design/stack/geometry/links/link-gate.json), grown 0.3 mm, with link id, field and area per subtraction: JR-K-JR-L05, L06 and L07 remove 78.34 mm2; the JR residual goes from 494.28 to 415.94 mm2 (43 -> 42 keep-out pieces); JL is unchanged (330.6 mm2, no link field meets its reserve)"
    }
   }
  ]

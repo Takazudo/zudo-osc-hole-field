@@ -39,7 +39,12 @@ class Fa8Gate(unittest.TestCase):
         for step in self.gate['steps']:
             for p, cause in step['changed_paths'].items():
                 if g.tier(p) == 'B':
-                    self.assertIn('tier A', cause, p)
+                    # DS-382. Old: every tier B cause names a tier A cause. New: jack_reservation_receipt may instead
+                    # name DS-382. Reason: it follows the placed FH12 link fields of link-gate.json, not a tier A path.
+                    if p == 'jack_reservation_receipt':
+                        self.assertIn('DS-382', cause, p)
+                    else:
+                        self.assertIn('tier A', cause, p)
 
     def test_a_tier_c_change_is_caught(self):
         doc = json.loads((ROOT / g.PARTITION).read_text())
@@ -76,6 +81,9 @@ class Fa8Gate(unittest.TestCase):
         self.assertEqual(g.tier('counts/header_contacts'), 'C')
         self.assertEqual(g.tier('assignment/rule'), 'C')
         self.assertEqual(g.tier('K_service_apertures'), 'C')
+        # DS-382. Old value: C (DS-361). New value: B. Reason: the receipt follows the FH12 link cut of the JR reserve.
+        self.assertEqual(g.tier('jack_reservation_receipt'), 'B')
+        self.assertEqual(g.tier('jack_split'), 'C')
 
 
 if __name__ == '__main__':

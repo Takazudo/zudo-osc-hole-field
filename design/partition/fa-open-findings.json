@@ -576,6 +576,85 @@
    "status": "NOT RUN",
    "stop": "a finger-access rule from the FH12 bundle that a target connector fails is a STOP (DS-378)",
    "rule_source": ".claude/skills/component-hirose-fh12-0-5sh/facts.json: \"lift the actuator with thumb or index finger; no thin tool\" (catalog p. 17); the bundle gives no dimensional access envelope, so no connector has been tested against it"
+  },
+  {
+   "id": "JR-59-LINK-RESERVE",
+   "decision": "DS-382",
+   "step": "#59",
+   "what": "risk: the JR future-output-protection reserve is cut around the FH12 front connectors and tails of JR-K-JR-L05 to L07 (grown 0.3 mm); the JR residual goes from 494.28 to 415.94 mm2 and from 43 to 42 pieces. No reserve is left at L06 (piece -BCu-1) or L07 (piece -BCu-19), and 25 % (7.13 of 28.49 mm2) at L05 (piece -BCu-31). No minimum is recorded, so #59 exact protection stays OPEN with the new residual",
+   "status": "OPEN (#59)"
+  },
+  {
+   "id": "T5-GH-ENVELOPES",
+   "decision": "DS-382",
+   "step": "T5",
+   "what": "the installed GH header envelopes (native cached courtyard plus 0.05 mm) still subtracted from the jack protection reserves under fh12_flat_link; keep-outs only shrank in the DS-382 fix. JL: none. JR future-output-protection B.Cu: 6 envelopes, 279.72 mm2",
+   "envelopes": {
+    "JL": [],
+    "JR": [
+     {
+      "ref": "J900101",
+      "area_removed_mm2": 46.62,
+      "courtyard_mm": [
+       185.92999999999998,
+       146.84999999999997,
+       200.07000000000002,
+       153.15000000000003
+      ]
+     },
+     {
+      "ref": "J900103",
+      "area_removed_mm2": 46.62,
+      "courtyard_mm": [
+       202.92999999999998,
+       146.84999999999997,
+       217.07000000000002,
+       153.15000000000003
+      ]
+     },
+     {
+      "ref": "J900105",
+      "area_removed_mm2": 46.62,
+      "courtyard_mm": [
+       219.92999999999998,
+       146.84999999999997,
+       234.07000000000002,
+       153.15000000000003
+      ]
+     },
+     {
+      "ref": "J900107",
+      "area_removed_mm2": 46.62,
+      "courtyard_mm": [
+       236.92999999999998,
+       146.84999999999997,
+       251.07000000000002,
+       153.15000000000003
+      ]
+     },
+     {
+      "ref": "J900109",
+      "area_removed_mm2": 46.62,
+      "courtyard_mm": [
+       253.92999999999998,
+       146.84999999999997,
+       268.07000000000005,
+       153.15000000000003
+      ]
+     },
+     {
+      "ref": "J900111",
+      "area_removed_mm2": 46.62,
+      "courtyard_mm": [
+       270.92999999999995,
+       146.84999999999997,
+       285.07000000000005,
+       153.15000000000003
+      ]
+     }
+    ]
+   },
+   "status": "NOT RUN (T5 follow-up)"
   }
  ],
  "list_physical": {
