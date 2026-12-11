@@ -59,6 +59,9 @@ Every board is an unvalidated draft, and #318 stays HOLD. The eight tracked boar
 - **EL and O1** pass on pair equality (`records/el-o1-pair-equality.json`): each clearance, hole_clearance or
   shorting_items violation keyed by its items, a pad by its footprint reference. The conflicts are listed
   defects of the DS-305 copper on both sides.
+- **Census.** `records/census-21c01c64.json`: the fixed-recorder census at 21c01c64 against 19f3ced9 has no
+  unclassified row. It found four parts439 metadata-successor receipts (K, JL, JR, EL) that bind the pre-sync
+  board bytes; three are outside the 15-entry FA7 list and are recorded under `found_by_census`.
 - **Re-sync.** Syncing an already synced P, EL or O board is not byte-identical (route 1 copper is dropped on
   EL and the O boards); FA6 therefore starts from the pre-sync boards.
 
