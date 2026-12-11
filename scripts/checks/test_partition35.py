@@ -26,7 +26,8 @@ class PartitionTests(unittest.TestCase):
         counts={b['board_key']:b['physical_package_count'] for b in report['boards']}
         # E13/E14 S2b adoption (2026-11-01): the 9 precision-variant D_BOOT clamps raise JL from 1060 to 1069
         # MC04-S7: the K block move takes 29 JL and 44 JR packages to K (design/partition/k-block-relocation.json)
-        self.assertEqual((counts['JL'],counts['JR']),(1040,987))
+        # Addendum 11 T2 (DS-387 (1)). Old value: JR 987. New value: 630. Reason: the S3 move takes 357 JR parts to K.
+        self.assertEqual((counts['JL'],counts['JR']),(1040,630))
         self.assertEqual((report['counts']['boards'],report['counts']['factory_load_side_wires'],report['counts']['load_side_copper_terminals']),(10,18,36))
         floor=partition35.read('design/partition/floorplan-candidate.json')
         # MC04-S7: the 12 bypass pairs of the moved K blocks stay in the check (k_moved_ics)

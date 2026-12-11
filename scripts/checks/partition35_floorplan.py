@@ -23,6 +23,8 @@ from scripts.checks.core_locality import spread_module_homes
 OUT=ROOT/'design/partition/floorplan-candidate.json'
 PINS=ROOT/'design/partition/adopted-placement-pins.json'
 RELOCATION=ROOT/'design/partition/k-block-relocation.json'
+# Addendum 11 T2: the staged S3 (ghost) front-board rows of the last build(), kept out of its output; read by tests.
+GHOST_ROWS=[]
 EXCEPTIONS=ROOT/'design/partition/protection-locality-exceptions.json'
 ACCEPTANCES=ROOT/'design/partition/locality-acceptances.json'
 REFLOW_PINS=ROOT/'design/partition/reflow-pins.json'
@@ -696,6 +698,7 @@ def protection_exception_errors(exceptions,far,placed,by_ref,radius=CLUSTER_RADI
 
 
 def build():
+    GHOST_ROWS.clear()
     source=json.loads((ROOT/'design/partition/partition-input.json').read_text())
     io=json.loads((ROOT/'design/reports/io-partition.json').read_text());lock={p['uid']:p for p in json.loads((ROOT/'design/grid/placements.lock.json').read_text())['placements']}
     connector=json.loads((ROOT/'design/partition/connector-packing-candidate.json').read_text())
@@ -837,7 +840,7 @@ def build():
             under_headers=header_conflicts(board,pin_rows,connector['headers'],parts,blocks=False,apertures=connector['K_service_apertures'])
             if under_headers:adopted_report[board]['displaced_by_gh_headers']=sorted(under_headers)
             if displaced-under_headers:adopted_report[board]['displaced_by_k_block_pins']=sorted(displaced-under_headers)
-            placements.extend(row for row in rows if row['ref'] not in ghosts);free=[]
+            placements.extend(row for row in rows if row['ref'] not in ghosts);GHOST_ROWS.extend(row for row in rows if row['ref'] in ghosts);free=[]
         for p in free:
             location=grids[board,'B.Cu'].place(shapes[p['footprint']])
             if location is None and board in JACK_BOARDS:location=grids[board,'F.Cu'].place(shapes[p['footprint']])
