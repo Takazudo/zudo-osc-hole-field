@@ -153,6 +153,38 @@ def gh_header_style(c):
                            'FootprintOriginMm': ','.join(map(str, c['footprint_origin_mm']))}}
 
 
+# DS-384: the boards whose native checks (check_octave.py, check_fixed_only.py, check_stage_optical.py) read a source
+# pose for every netlisted part. On them a flat-link part takes its retained pose (FA stage 1a, DS-350) as its source
+# pose, as the GH headers carried theirs; K, JL, JR and P keep their link parts without one.
+SOURCE_POSE_BOARDS = ('osc-octave-1', 'osc-octave-3', 'osc-octave-5', 'osc-stage-optical')
+
+
+def _exact(value):
+    text = repr(float(value))
+    return text[:-2] if text.endswith('.0') else text
+
+
+def with_retained_pose(connector_style, board_id, root=ROOT):
+    """connector_style, adding FootprintOriginMm and KiCadOrientationDeg from the board's retained placement to a part
+    that has none, on SOURCE_POSE_BOARDS; a pose whose face differs from the part's BoardSide is an error."""
+    if board_id not in SOURCE_POSE_BOARDS:
+        return connector_style
+    from scripts.pcbgen import retained_placement
+    poses = retained_placement.load(board_id, root=root)
+
+    def style(c):
+        out = connector_style(c)
+        attrs = out['attributes']
+        pose = poses.get(c['pcb_reference'])
+        if pose is None or attrs.get('FootprintOriginMm'):
+            return out
+        if attrs.get('BoardSide') != pose['side']:
+            raise ValueError(f"{c['pcb_reference']}: retained face {pose['side']} differs from BoardSide {attrs.get('BoardSide')}")
+        return {**out, 'attributes': {**attrs, 'KiCadOrientationDeg': _exact(pose['kicad_orientation_deg']),
+                                      'FootprintOriginMm': f"{_exact(pose['x_mm'])},{_exact(pose['y_mm'])}"}}
+    return style
+
+
 def interface_family(board, partition, canon, connector_style=gh_header_style):
     parts = []
     contacts = [c for c in partition['connectors'] if c['board'] == board]
@@ -234,6 +266,7 @@ def main(partition=None, *, retired_refs=None, output_root=None, connector_style
     that each board sits at the depth of boards/<id>/, and its connector style (GH headers when left out);
     write_shared=False leaves the shared footprint and receipt untouched, and token_report moves the net-token report
     off design/reports; transform and floorplan_overlay are passed to project()."""
+    tracked = partition is None
     if partition is None:
         given = [k for k, v in (('retired_refs', retired_refs), ('connector_style', connector_style),
                                 ('interface_symbols', interface_symbols)) if v is not None]
@@ -263,7 +296,7 @@ def main(partition=None, *, retired_refs=None, output_root=None, connector_style
     symbols.update(extra_symbols or {})
     symbols['Fixture:PWR_FLAG'] = LibrarySymbol.from_fixture('Fixture:PWR_FLAG', ROOT/'scripts/schgen/fixtures/PWR_FLAG.kicad_sympart')
     for short, board_id in short_to_id.items():
-        fs = [*families[board_id], interface_family(short, partition, canon, connector_style)]
+        fs = [*families[board_id], interface_family(short, partition, canon, with_retained_pose(connector_style, board_id) if tracked else connector_style)]
         ins = [*instances[board_id], Instance(fs[-1].name, f'INTERFACES_{short}', 999)]
         power_nets = set()
         for family in fs:
