@@ -23,10 +23,10 @@ from scripts.pcbgen.octave_labels import place_default_reference
 from scripts.pcbgen.pose_file import load_pose_file,check_pose_refs,check_pose_side,check_pose_orientation
 
 LIB='zudo-osc-hole-field'
-# Multi-unit packages here carry per-unit Role/LogicalCellKey/Island values;
+# Multi-unit packages here carry per-unit Role/LogicalCellKey/Island/SubVariant values;
 # KiCad parity compares the netlist's representative `(fields ...)` values.
 NATIVE_UNIT_FIELD_BOARDS={'osc-stage-optical','osc-core'}
-UNIT_FIELDS=('Role','LogicalCellKey','Island')
+UNIT_FIELDS=('Role','LogicalCellKey','Island','SubVariant')
 
 def read_native_fields(path:Path):
     """Return each component's netlist `(fields ...)` block, which KiCad parity compares."""
