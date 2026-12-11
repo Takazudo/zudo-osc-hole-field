@@ -48,6 +48,15 @@ class KBulkResite(unittest.TestCase):
         self.assertEqual(cap['after_reserved_bulk'], {'+12V': 73.4, '-12V': 66.2, '+5V': 48.6})
         self.assertEqual(cap['finite_bulk_reservations']['K'], slots)
 
+    def test_service_apertures_are_report_only_under_flat_link(self):
+        # DS-378 (2): no aperture is an obstacle under fh12_flat_link; the receipt lists those a site meets
+        self.assertTrue(kb.flat_link())
+        self.assertFalse(any(o['by'].startswith('service ') for o in kb.mechanical_boxes(self.doc)))
+        self.assertEqual(self.receipt['service_apertures'], 'report-only (fh12_flat_link)')
+        for s in self.receipt['sites']:
+            met = sorted(a['by'] for a in kb.aperture_boxes() if kb.overlaps(s['to_rect'], a['rect']))
+            self.assertEqual(s['service_apertures_met_report_only'], met)
+
     def test_a_blocked_start_moves_to_the_nearest_free_site(self):
         outline = [[0, 0], [20, 0], [20, 20], [0, 20]]
         obs = [{'by': 'x', 'rect': [4, 4, 10, 8]}]

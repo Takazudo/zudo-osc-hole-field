@@ -212,7 +212,7 @@
     },
     {
      "path": "scripts/partition/k_bulk_resite.py",
-     "role": "DS-377 (1) bulk re-site: reads K_service_apertures only, the term scripts/checks/partition35_mechanical.py gates every bulk reservation against (0.25 mm), so a re-sited K bulk reserve passes regeneration; whether that term should move to the flat-link record is open for a ruling (DS-360)"
+     "role": "DS-377 (1) bulk re-site: reads K_service_apertures only, the term scripts/checks/partition35_mechanical.py gates every bulk reservation against (0.25 mm), so a re-sited K bulk reserve passes regeneration. Ruled (DS-378 (2)): under fh12_flat_link the term is report-only in k_bulk_resite.py and partition35_mechanical.py (the apertures serve the retained GH headers); the receipt lists the apertures a site meets; FH12 actuator finger access is a step 5d follow-up, NOT RUN (design/partition/fa-open-findings.json follow_ups)"
     }
    ],
    "digest_excludes": [

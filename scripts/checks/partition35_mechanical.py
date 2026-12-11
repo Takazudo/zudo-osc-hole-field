@@ -44,6 +44,10 @@ def build():
     # outline, support, hole and service-aperture terms keep gating, and support against FH12 parts is a stage 1c gate.
     header_report=[]
     header_term=header_report.append if flat else errors.append
+    # DS-378 (2): the K service apertures serve the retained GH headers, so under fh12_flat_link their terms are
+    # report-only too; FH12 actuator finger access is a step 5d follow-up (NOT RUN).
+    aperture_report=[]
+    aperture_term=aperture_report.append if flat else errors.append
     for b,s in src['boards'].items():
         points=list(s['supports_mm'])
         if b in ('EL','P'):points +=[h['center_mm'] for h in optical['support_posts'] if b=='EL' or h['center_mm'][1]>=176]
@@ -83,7 +87,7 @@ def build():
                         if rect_collision(box,[X-1.6,Y-1.6,X+1.6,Y+1.6],.25):errors.append('load pad/support '+b)
                 if b=='K':
                     for h in ports['K_service_apertures']:
-                        if rect_collision(box,h['box_mm'],.25):errors.append('load pad/service '+h['header_id'])
+                        if rect_collision(box,h['box_mm'],.25):aperture_term('load pad/service '+h['header_id'])
                 for reserve in src['boards'][b].get('board_bulk_reserve',[]):
                     if rect_collision(box,reserve['rect'],.25):errors.append('load pad/bulk '+b)
                 powerpads.append({'board':b,'net':net,'center_mm':[x,y],'size_mm':[4,4],'courtyard_mm':box,'status':'PROPOSAL factory solder land; exact construction/current/strain-relief qualification #65'})
@@ -98,7 +102,7 @@ def build():
                 if h['board']==b and h['side']==reserve['side'] and rect_collision(box,h['land_courtyard_mm'],.25):header_term('bulk reservation overlaps header '+h['id'])
             if b=='K':
                 for h in ports['K_service_apertures']:
-                    if rect_collision(box,h['box_mm'],.25):errors.append('bulk reservation overlaps service hole '+h['header_id'])
+                    if rect_collision(box,h['box_mm'],.25):aperture_term('bulk reservation overlaps service hole '+h['header_id'])
     carrier=src['jack_split']['carrier']
     for p in parts:
         if board_for(p) not in JACK_BOARDS or not p['panel_uid']:continue
@@ -116,7 +120,8 @@ def build():
       {'family':'Alps SRBV160803','source':'design/mechanical/selector-assembly.json','pcb_face_z_mm':[-16,-29],'population_by_plane':[3,2],'body_tail_z_mm':[[-20,-8.5],[-33,-21.5]],'sourced_main_body_from_mount_face_mm':[0,7.5],'sourced_rear_terminal_reach_from_mount_face_mm':[-4,0],'source_locator':'Alps Drawing No.7, physical PDF page3, PC board mounting face side-view datum','GH7_main_body_from_mount_face_mm':[-5.65,-1.6],'front_body_to_GH7_body_nominal_gap_mm':1.6,'rear_terminal_and_mount_land_check':'Every retained TH pad projection versus full GH7 courtyard checked by connector_packing35; minimum mounting-copper gap0.35mm. Rear tail/solder must remain in the reserved footprint projection; unknown solid-leg/tail tolerance is NOT inferred from bore diameter.','support':'source-selected stepped M9 carrier, five indexed knobs and two keyed extensions','verdict':'Existing conditional nominal envelope retained; installed fit NOT RUN #55'},
       {'family':'Complete stage optical board','source':'design/partition/stage-optical-candidate.json','pcb_face_z_mm':-4.2,'thickness_mm':.4,'front_component_height_max_mm':1.75,'nominal_panel_gap_mm':.45,'nonpassing_pot_body_front_requirement_z_mm':-5,'nominal_rear_gap_mm':.4,'passages':{'switch':18,'button':6,'pot':18},'verdict':'Nominal proposal only; tolerance/stiffness NOT RUN #65 and optical #64'},
       {'family':'JST GH top-entry harness','source':'design/connectors/jst-gh.json','mated_reference_height_mm':7.3,'sourced_status':'SOURCED reference only; no manufacturer tolerance','verdict':'Local-plane geometry/ribbon proposal; installed mating/tool/loom NOT RUN #65'}]
-    report={'gh_header_terms_report_only':{'rule':'DS-363 STOP 3: GH-header terms are report-only under fh12_flat_link; support against FH12 parts and slots is a stage 1c gate','terms':header_report}} if flat else {}
+    report={'gh_header_terms_report_only':{'rule':'DS-363 STOP 3: GH-header terms are report-only under fh12_flat_link; support against FH12 parts and slots is a stage 1c gate','terms':header_report},
+            'K_service_aperture_terms_report_only':{'rule':'DS-378 (2): the K service apertures of the connector packing candidate serve the retained GH headers and are report-only under fh12_flat_link; FH12 actuator finger access is a step 5d follow-up (NOT RUN)','terms':aperture_report}} if flat else {}
     return {'schema_version':1,'status':'FAIL' if errors else 'PASS - nominal reservation checks; hardware seating/tolerances NOT RUN','errors':errors,**report,'supports':supports,'jack_seam_carrier':carrier,'factory_load_power_pads':powerpads,'datum_table':datum,
             'panel':{'thickness_mm':2,'front_support_drill_count':0,'method':'PROPOSAL segmented perimeter clips within the 0..3 mm border only where clear of hardware and internal support collars; no continuous solid lip or selected clip profile. Side fasteners enter the enclosure. No internal 35-post holes in front artwork. #37 checks projected border conflicts; installed clip fit remains NOT RUN #65.'},
             'K_rear':core_rear_envelope(src,json.loads((ROOT/'design/mechanical/core-rear-allowance.json').read_text())),

@@ -6615,6 +6615,16 @@
     "boards/K/reserves": "tier A: partition-input.json boards.K reserves UNSELECTED-BULK-1 and -3 are re-sited, not cut (scripts/partition/k_bulk_resite.py, receipt design/partition/k-bulk-resite.json): BULK-1 [140,288,145,291] -> [147.1,285.0,152.1,288.0] (7.708 mm), BULK-3 [152,288,157,291] -> [148.9,282.0,153.9,285.0] (6.754 mm); same 15 mm2 area, net, height and side; each keeps `resited_from`; neither carries `cuts`; BULK-2 keeps its DS-376 cut",
     "boards/K/board_bulk_reserve": "tier A: partition-input.json boards.K board_bulk_reserve rects follow the re-sited BULK-1 and -3 reserves (k_bulk_resite.py apply); net, nominal_uF, maximum_height_mm and side unchanged; power capacitance_uF figures unchanged (23.5 uF per rail; 73.4, 66.2, 48.6 uF after reserved bulk)"
    }
+  },
+  {
+   "step": "1c",
+   "decision": "DS-378 (2)",
+   "commit": "this commit",
+   "tier_C": "byte-equal to pre_fa.path_digests; no tier C path changed in this step",
+   "changed_paths": {
+    "boards/K/reserves": "tier A: partition-input.json boards.K reserve UNSELECTED-BULK-3 is re-sited again with the K service-aperture term report-only under fh12_flat_link (scripts/partition/k_bulk_resite.py, receipt design/partition/k-bulk-resite.json): [148.9,282.0,153.9,285.0] -> [151.4,282.0,156.4,285.0], 6.030 mm from its original [152,288,157,291]; it meets service aperture K-P-123-K (report-only); BULK-1 unchanged at [147.1,285.0,152.1,288.0] (7.708 mm); neither is cut",
+    "boards/K/board_bulk_reserve": "tier A: the +5V board_bulk_reserve rect follows BULK-3; net, nominal_uF, maximum_height_mm and side unchanged; power capacitance_uF figures unchanged (23.5 uF per rail; 73.4, 66.2, 48.6 uF after reserved bulk)"
+   }
   }
  ]
 }

@@ -566,5 +566,16 @@
   "fa11_4c_positions": "design/stack/link-electrical/fa-contact-bounds.json (step 4c, FA11) reads no post position: branch rows use post counts (3, 2, 0) and the joint resistance from the post length (power_posts.branch_gap); the all-links-open row is power_posts.single_post_4p6 on the post length; no rerun needed; within limits (worst 0.1674 A against 0.35 A)",
   "partition35_P_main_return": "partition.json power is computed from partition-input.json load_distribution, whose P branch is the target (x 142..227, P pad y 179, K pad y 175, 175, 175, 175, 179, 179): P worst single GH contact 0.4792 A, all alternative returns 0.8437 mOhm, dedicated ground wire 1.63 mOhm, return_contact_count 123; identical before and after step 6",
   "joint_design_P_spreading": "power_posts.p_share_with_spreading (GH-era joint design, registered stale under DS-362 (3)): target AGND2/AGND3 at (210, 179)/(227, 179) 0.5813 A, list (98.5, 175)/(110.0, 174.5) 0.5857 A, against the DA-02 1.0 A working header-contact limit; superseded by the flat-link bounds"
- }
+ },
+ "follow_ups": [
+  {
+   "id": "FH12-FINGER-ACCESS",
+   "decision": "DS-378 (2)",
+   "step": "5d",
+   "what": "FH12 actuator finger access at every K, front and adapter FH12 connector, against the rule of the FH12 owner bundle (.claude/skills/component-hirose-fh12-0-5sh); replaces the K service-aperture term, which is report-only under fh12_flat_link",
+   "status": "NOT RUN",
+   "stop": "a finger-access rule from the FH12 bundle that a target connector fails is a STOP (DS-378)",
+   "rule_source": ".claude/skills/component-hirose-fh12-0-5sh/facts.json: \"lift the actuator with thumb or index finger; no thin tool\" (catalog p. 17); the bundle gives no dimensional access envelope, so no connector has been tested against it"
+  }
+ ]
 }

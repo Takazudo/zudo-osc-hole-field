@@ -53,8 +53,8 @@ Every board is an unvalidated draft, and #318 stays HOLD. The eight tracked boar
   returns the record without writing. `fresh_eval.py` runs all of them in check mode into
   `records/fresh-eval-ds377.json` (below).
 - **Readers.** `k_bulk_resite.py` reads only `K_service_apertures` of `connector-packing-candidate.json`, the term
-  `partition35_mechanical` gates bulk reservations against; it and `test_ds377_generators.py` are registered in
-  `link-family.json`. Whether that term should move to the flat-link record is open for a ruling (DS-360).
+  `partition35_mechanical` gated bulk reservations against; it and `test_ds377_generators.py` are registered in
+  `link-family.json`. DS-378 (2) answered the open question: the term is report-only under fh12_flat_link (below).
 - **Census.** `records/census-dc4ed948.json`: 60 rows differ from 21c01c64, all classified (19 new tests, 16
   scratch-path subtest names, 14 stale rows quoting the new partition.json or K bytes, 4 errors with a scratch path,
   2 discovery-root flips, 2 geometry setUpModule errors, 1 now passing, 1 rename, 1 reader defect fixed after
@@ -112,3 +112,48 @@ check mode. None is one of the ten listed open findings by its panel part, and c
 `records/k-keepout-check.json`. future-rail-and-octave-protection loses 1163.07 of 5320 mm² (21.9 %) and
 UNSELECTED-BULK-2 1.98 of 15 mm² (13.2 %) to their cuts; UNSELECTED-BULK-1 and -3 are re-sited and clear. K shows
 0 items_not_allowed (target 0); the 16 collar zones each hold only their own support hole.
+
+## DS-378 and the review of e1b21029
+
+- **P board (item A).** `stackgeom.BOARD_FILES`, `link_net_allocation` and `links_gate` REQUIRED_INPUTS read P
+  from `osc-control-layout.kicad_pcb`, the synced FA board with the 42 LinkId parts (DS-350 (3)). Readers that stay
+  on the routed draft are listed with their cause in `records/p-board-readers.json`; `test_p_board_readers.py` fails
+  on an unlisted one. On the layout board check mode keeps 0 screen errors and the regeneration failures are the
+  same divergence events, so no new P conflict exists (`records/fresh-eval-ds378.json`).
+- **List split (DS-378 (1)).** `list_split.py` → `records/list-split-ds378.json`. On the layout board there are
+  109 list errors (61 displaced, 48 under the tails; 106 = 59 + 47 when P was read from the routed draft). All are
+  name differences: 1,032 part entries on 61 links. Of these, 853 are parts that the record names and the synced
+  boards moved or removed. The other 179 are parts the recomputation adds: 138 within the 0.35 mm growth, 33 in the
+  K latch band, and 8 under a front tail beyond its first 4 mm. There are 0 physical cases, so no open-finding row
+  and no STOP.
+- **Regeneration divergence.** This is the fourth class. A regeneration re-runs the search on the re-placed boards
+  and diverges, while the ruled placement passes check mode. The cases are LegalPlace on P-K-P-L13.01.01.01, rebind
+  screens on JL-K-JL-L01, L05, L06 and L07 and on JL-P-K-JL-L01, and a stop in K outline legality for JL-P-K-JL-L01.
+  `link-gate.json` stays stale with this cause (FA7 row 2). The closing gate: at the end of step 5d, links_gate
+  regenerates on the boards and must equal its record.
+- **Service apertures (DS-378 (2)).** Under fh12_flat_link, `K_service_apertures` is report-only in
+  `k_bulk_resite.py` (the receipt lists the apertures a site meets) and in `partition35_mechanical`
+  (`K_service_aperture_terms_report_only`). Re-site: BULK-1 is unchanged at [147.1,285.0,152.1,288.0] (7.708 mm).
+  BULK-3 moves from [148.9,282.0,153.9,285.0] to [151.4,282.0,156.4,285.0] (6.030 mm from [152,288,157,291]) and
+  meets the report-only aperture K-P-123-K. The power figures are unchanged (23.5 µF per rail; 73.4, 66.2 and
+  48.6 µF). FH12 actuator finger access is a step 5d follow-up, NOT RUN (`fa-open-findings.json` follow_ups): the
+  FH12 bundle gives a qualitative rule only (thumb or index finger, no thin tool).
+- **FA4 tools (items B, C).** `drc_compare.py --pairs` requires run parity 0, a target with pairs, and equal
+  non-copper types and courtyard items. `--no-copper` asserts that the exact unconnected count (`unconnected.py`)
+  equals the netlist connection count. Every mode exits 1 on failure. `compare.py` fails when a run board has no
+  target.
+- **Bridge (item D).** `bridge.py` classes a row as registered only by its full test id plus a registered outcome
+  and signature, read from the register at the bridged commit. Re-run: 11 rows are newly unclassified. They are the
+  `test_power_posts` source pins at 628ca9e8 (5) and 9b272106 (6), committed as registered before the register named
+  them (`../fa_stage1b/records/census-bridge-reclassified.json`). This is a DS-374 STOP for a ruling.
+- **Items E to G.** `test_lock_exceptions.py` fails on a load error and asserts the ten osc boards. The sync copper
+  census compares identities, not only counts. `census.py` writes `<ROOT>` and `<TMP>` for scratch paths; earlier
+  records keep theirs, and the 15 such rows at dc4ed948 are known path noise in any comparison against them.
+- **Gate results after the fixes (run6, `.circuit-cache/fa1c/fa-run6.sh`, not tracked).** FA1 and FA1p pass on
+  all 8 boards. FA1m alters 10 poses on K, JL, JR and P and 1 on EL and the O boards; every mutation fails as
+  required. FA3 passes 62/62 links and 10/10 mutations. FA4 passes under the strict tool: K 0 items_not_allowed;
+  JL, JR and O5 plain; EL, O1 and O3 pairs 152/152, 6/6 and 3/3 with equal non-copper types; P no-copper with
+  1,115 unconnected = 1,115 netlist connections. Parity is 0 everywhere. FA5 passes. FA6 is identical on all 8
+  from 10e62e22 and from bb199faa. The sync identity census refused nothing; the K re-sync changes only the
+  BULK-3 keep-out polygon, and the four BULK zones hold no item. `records/fresh-eval-ds378.json` was evaluated
+  on K a6519366; the re-sync after it moves only that keep-out, which no link reader uses.

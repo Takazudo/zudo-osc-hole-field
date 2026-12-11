@@ -10,8 +10,9 @@ rectangle lies inside the K outline (so clear of the cut-out) and overlaps none 
 a placed link in design/stack/geometry/links/link-gate.json grown by 0.3 mm; a support collar (hole centre +- 1.6 mm);
 another K reserve on its side; any courtyard on its side of the synced K board (through-hole parts count on both
 sides; a part without a courtyard counts by its pad box); and the gating terms of scripts/checks/partition35_mechanical.py
-for a bulk reservation, each grown by its 0.25 mm gap: a K service aperture, a K panel-hardware pad and a K load
-power pad. The original site is the search start: centres on a
+for a bulk reservation, each grown by its 0.25 mm gap: a K panel-hardware pad and a K load power pad. Under
+fh12_flat_link (design/partition/link-family.json) the K service apertures serve the retained GH headers and are
+report-only (DS-378 (2)): the receipt lists the apertures a new site meets, and they are no obstacle. The original site is the search start: centres on a
 0.1 mm grid in rings of increasing distance, ties broken by (y, x); the first free site wins. Within 10 mm of the old
 centre is the limit; a farther site is reported with its distance. Reserves are searched in order, each later one
 avoiding the earlier new sites. The receipt is design/partition/k-bulk-resite.json.
@@ -40,6 +41,16 @@ FIELDS = ('K_connector', 'K_tail', 'slot')
 MECH_GAP_MM = 0.25  # rect_collision gap of scripts/checks/partition35_mechanical.py for bulk reservations
 PORTS = ROOT / 'design/partition/connector-packing-candidate.json'
 IO = ROOT / 'design/reports/io-partition.json'
+FAMILY = ROOT / 'design/partition/link-family.json'
+
+
+def flat_link():
+    return json.loads(FAMILY.read_text())['family'] == 'fh12_flat_link'
+
+
+def aperture_boxes():
+    return [{'by': 'service ' + h['header_id'], 'rect': grown(h['box_mm'], MECH_GAP_MM)}
+            for h in json.loads(PORTS.read_text())['K_service_apertures']]
 
 
 def overlaps(a, b):
@@ -157,12 +168,11 @@ def search(rect, outline, obs):
 
 
 def mechanical_boxes(doc):
-    """The K terms partition35_mechanical gates a bulk reservation against (DS-377 (1))."""
+    """The K terms partition35_mechanical gates a bulk reservation against (DS-377 (1)); the service apertures only
+    when the family is not fh12_flat_link (DS-378 (2))."""
     sys.path.insert(0, str(ROOT))
     from scripts.checks.connector_packing35 import board_for, pads
-    out = []
-    for h in json.loads(PORTS.read_text())['K_service_apertures']:
-        out.append({'by': 'service ' + h['header_id'], 'rect': grown(h['box_mm'], MECH_GAP_MM)})
+    out = [] if flat_link() else aperture_boxes()
     lock = {p['uid']: p for p in json.loads(LOCK.read_text())['placements']}
     for p in json.loads(IO.read_text())['physical_packages']:
         if board_for(p) == 'K' and p['panel_uid']:
@@ -178,7 +188,10 @@ def mechanical_boxes(doc):
 
 def compute(doc, gate):
     board = doc['boards']['K']
-    receipt = {'decision': 'DS-377 (1)', 'board': str(BOARD.relative_to(ROOT)),
+    flat = flat_link()
+    receipt = {'decision': 'DS-377 (1); DS-378 (2) service apertures report-only under fh12_flat_link',
+               'service_apertures': 'report-only (fh12_flat_link)' if flat else 'gating',
+               'board': str(BOARD.relative_to(ROOT)),
                # the courtyards it reads, not the file: re-syncing K moves its keep-outs and changes the file bytes
                'board_courtyards_sha256': hashlib.sha256(json.dumps(courtyard_boxes('B.Cu'), sort_keys=True).encode()).hexdigest(),
                'link_gate_sha256': hashlib.sha256(GATE.read_bytes()).hexdigest(),
@@ -201,7 +214,9 @@ def compute(doc, gate):
         placed[rid] = rect
         receipt['sites'].append({'id': rid, 'from_rect': start, 'to_rect': rect, 'distance_mm': round(d, 6),
                                  'within_limit': d <= LIMIT_MM, 'area_mm2': round((rect[2] - rect[0]) * (rect[3] - rect[1]), 6),
-                                 'obstacles_checked': len(obs)})
+                                 'obstacles_checked': len(obs),
+                                 'service_apertures_met_report_only': sorted(a['by'] for a in aperture_boxes()
+                                                                            if overlaps(rect, a['rect'])) if flat else []})
     return placed, receipt
 
 
