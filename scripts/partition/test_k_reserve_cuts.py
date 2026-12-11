@@ -19,9 +19,11 @@ class KReserveCuts(unittest.TestCase):
     def test_stored_cuts_and_receipt_are_current(self):
         self.assertEqual(krc.main(['--check']), 0)
 
-    def test_sixteen_links_and_the_collar(self):
+    def test_fifteen_links_and_the_collar(self):
         links = {l for row in self.receipt['reserves'] for l in row['links']}
-        self.assertEqual(len(links), 16)
+        # DS-377 (1). Old value: 16 links. New value: 15. Reason: UNSELECTED-BULK-1 and -3 are re-sited clear of
+        # P-K-P-L14.01.01.02 and P-K-P-L14.01.02.01; L14.01.01.02 still cuts BULK-2, L14.01.02.01 no reserve.
+        self.assertEqual(len(links), 15)
         self.assertIn('COLLAR-K-SUP-8', {c for row in self.receipt['reserves'] for c in row['collars']})
 
     def test_no_reserve_loses_more_than_half(self):
@@ -29,15 +31,23 @@ class KReserveCuts(unittest.TestCase):
             with self.subTest(row['id']):
                 if row['status'] == 'cut':
                     self.assertLessEqual(row['lost_mm2'], row['area_mm2'] / 2)
+                # DS-377 (1). Old: every non-cut status was a STOP with lost > half. New: a 'clear' status (no field
+                # overlaps the reserve) has lost 0 and is not stopped. Reason: BULK-1/3 are re-sited, not cut.
+                elif row['status'].startswith('clear'):
+                    self.assertEqual(row['lost_mm2'], 0)
+                    self.assertNotIn(row['id'], self.receipt['stop'])
                 else:
                     self.assertGreater(row['lost_mm2'], row['area_mm2'] / 2)
                     self.assertIn(row['id'], self.receipt['stop'])
 
     def test_stopped_reserves_carry_no_cuts(self):
         stored = {r['id']: r for r in self.doc['boards']['K']['reserves']}
-        self.assertEqual(self.receipt['stop'], ['UNSELECTED-BULK-1', 'UNSELECTED-BULK-3'])
-        for rid in self.receipt['stop']:
+        # DS-377 (1). Old value: stop lists UNSELECTED-BULK-1 and -3. New value: no stop, both clear. Reason: they are
+        # re-sited (scripts/partition/k_bulk_resite.py), not cut.
+        self.assertEqual(self.receipt['stop'], [])
+        for rid in ('UNSELECTED-BULK-1', 'UNSELECTED-BULK-3'):
             self.assertNotIn('cuts', stored[rid])
+            self.assertEqual(next(r for r in self.receipt['reserves'] if r['id'] == rid)['lost_mm2'], 0)
         for rid in self.reserves:
             self.assertEqual(stored[rid]['cuts'], self.reserves[rid])
 

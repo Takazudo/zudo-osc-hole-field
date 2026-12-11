@@ -9,7 +9,8 @@ A cut is the K-side connector, tail or slot rectangle of a placed link in design
 or a support collar (hole centre +- 1.6 mm, as partition35 writes COLLAR-*), each grown by 0.3 mm. A reserve keeps
 its `rect`; partition35 writes the reserve minus its cuts as keep-out pieces. A reserve whose cuts would remove more
 than half its area is not cut: it is listed under `stop` in the receipt and keeps no `cuts` field (DS-376 STOP).
-The receipt is design/partition/k-reserve-cuts.json (area per reserve, links and collars cut, stops).
+The receipt is design/partition/k-reserve-cuts.json (area per reserve, links and collars cut, stops). A reserve that
+no cut overlaps (UNSELECTED-BULK-1 and -3 after their DS-377 re-site, scripts/partition/k_bulk_resite.py) is clear.
 """
 import json
 import sys
@@ -75,6 +76,8 @@ def compute(doc, gate):
         if (a0 - a1) > a0 / 2:
             row['status'] = 'STOP: more than half the area would be lost (DS-376); not cut'
             receipt['stop'].append(r['id'])
+        elif not cuts:
+            row['status'] = 'clear: no link field or collar overlaps it'
         else:
             row['status'] = 'cut'
             reserves[r['id']] = [{'by': c['by'], 'rect': c['rect']} for c in cuts]
