@@ -99,6 +99,7 @@ jobs:
         run: python -m pip install -r scripts/pcbgen/numerical-requirements.txt
 
       - name: Install pinned browser test dependencies
+        id: native-setup
         run: |
           python -m pip install -r scripts/checks/browser-requirements.txt
           python -m playwright install --with-deps --no-shell chromium
@@ -116,50 +117,66 @@ jobs:
       - name: Run Python unit tests
         run: bash scripts/checks/run-python-tests.sh current
 
+      # DS-384: the native steps run after a unit-test failure (the job still fails), so one CI run reports them all.
       - name: Check current shortlist capture and pin evidence
+        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: python3 scripts/libgen/fixtures/check_ic_evidence.py
 
       - name: Check explicit catalogue publication coverage
+        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: python3 scripts/checks/check_catalogue_publication.py
 
       - name: Place every current shortlist symbol unit and check native ERC
+        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: bash scripts/libgen/fixtures/check_ic_units.sh
 
       - name: Check deterministic cluster placement and source faces
+        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: bash scripts/pcbgen/test_placer.sh
 
       - name: Check native standard-cell ERC and pin-net parity
+        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: bash design/spec/cells/check_harness.sh
 
       - name: Run native main-ground connectivity regression
+        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: bash scripts/kicad/run.sh python3 scripts/pcbgen/power_locality_native_regression.py
 
       - name: Check update-in-place PCB sync
+        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: bash scripts/pcbgen/test_fixture.sh
 
       - name: Check that the plane step writes only its zones and refuses a footprint change
+        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         timeout-minutes: 10
         run: bash scripts/pcbgen/test_prepare_zones_only.sh
 
       - name: Run native monitor/permit candidate checks
+        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: python3 scripts/checks/monitor_permit_native.py --check
 
       - name: Run native passive permit RC diagnostics
+        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: python3 scripts/checks/monitor_permit_rc.py --check
 
       - name: Run native source courtyard minimum check
+        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: bash scripts/kicad/run.sh python3 scripts/libgen/fixtures/check_courtyard_minimum.py
 
       - name: Run native IC display-envelope placement checks
+        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: bash scripts/kicad/run.sh python3 scripts/libgen/fixtures/check_wrl_dimensions.py --check
 
       - name: Reject malformed native panel features
+        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: bash scripts/kicad/run.sh python3 scripts/panel/check_feature_mutations.py
 
       - name: Replay dense routing and reject stale project rules
+        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: bash scripts/pcbgen/test_route.sh --dense
 
       - name: Check five current octave PCB drafts and rejection controls
+        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: |
           bash scripts/kicad/run.sh python3 scripts/pcbgen/fixtures/check_fixed_only.py
           bash scripts/kicad/run.sh python3 scripts/pcbgen/fixtures/check_octave_labels.py
@@ -167,9 +184,11 @@ jobs:
           bash scripts/kicad/run.sh python3 scripts/pcbgen/fixtures/check_octave_mutations.py
 
       - name: Check the routed stage-optical PCB draft
+        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: bash scripts/kicad/run.sh python3 scripts/pcbgen/check_stage_optical.py --disposable
 
       - name: Rebuild and check the control layout and partial copper
+        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: bash scripts/kicad/run.sh python3 scripts/pcbgen/check_control_copper.py
 
   frozen-replay:
