@@ -1,51 +1,62 @@
-# FA stage 1c: sources and tools are in, and two STOP items hold P, EL and the O boards (paused, DS-374)
+# FA stage 1c: all eight boards sync and equal their targets; K and P stop at FA4 on definition keep-outs (DS-375)
 
-Every board is an unvalidated draft, and #318 stays HOLD. No tracked `.kicad_pcb` file changed. The lock is
-`297300b0…8dbe8`.
+Every board is an unvalidated draft, and #318 stays HOLD. No tracked `.kicad_pcb` file changed: the eight boards
+were synced into `.circuit-cache/fa1c/run3` by `scripts/pcbgen/apply_fa_stage1c.sh .circuit-cache/fa1c/run3`, and
+the tracked write waits for the K and P rulings below. The lock is `297300b0…8dbe8`, byte-equal throughout.
 
 ## In the tree
 - **Rule list.** `design/rules/board-dru-rules.json` assigns `fh12-lands` to K, JL, JR, the P layout board
   (key `osc-control/osc-control-layout`, DS-350 (3)) and O1, O3 and O5, and `clt-socket-npth` to EL.
-  `board_rules.py` accepts the `<board>/<stem>` key. All 8 rule files equal their targets apart from the two
-  marker lines.
-- **Pose files.** `design/partition/retained-placement/` holds K, JL, JR and P, extracted from the durable
-  targets. `records/extract-record.json` has 0 common pose differences, and all fixed hardware equals the lock,
-  with the SW201/SW401 exception applied.
-- **Copper strip.** `design/partition/retained-copper-strip.json` and `scripts/pcbgen/strip_retained_copper.py`
-  work through `sync.discard()` and come with a test.
-- **Driver.** `scripts/pcbgen/apply_fa_stage1c.sh [OUT_DIR]`. Gate tools here: `extract.py` (oracle),
-  `compare.py` (FA1, FA1p), `mutate.py` (FA1m) and `gates.sh` (FA4, FA1m, FA6). The last two have not run yet.
+  All 8 rule files equal their targets apart from the two marker lines.
+- **Pose files.** `design/partition/retained-placement/` holds K, JL, JR and P (route 2, every pose) and, by
+  DS-375 STOP 2, the link parts only of O1, O3, O5 (one FH12 each) and EL (J60101..J60601), written by
+  `scripts/pcbgen/extract_link_part_poses.py` from the pinned targets. The O poses equal the gate's c6 front
+  positions; the EL poses equal the stack-candidate EL-P-E sites (y 222, x 318.5 to 403.5 in the KiCad frame).
+- **SW201/SW401 (DS-375 STOP 1).** The floorplan step reads the `rot_deg` rows of
+  `design/grid/lock-exceptions.json`; the P netlist carries `KiCadOrientationDeg` 0. `test_ds375_rotation` pins it.
+- **Sync.** `UNIT_FIELDS` gains `SubVariant` (5 K parity rows) and `osc-control` joins
+  `NATIVE_UNIT_FIELD_BOARDS` (12 P parity rows); `test_sync_unit_fields` pins both.
+- **Gate tools.** `extract.py` (oracle), `compare.py` (FA1, FA1p), `mutate.py` and `gates.sh` (FA1m, FA4 DRC,
+  FA6; `RUN=run3`), `drc_compare.py` (FA4), `keepout_check.py` (zone check), `fa3_links.py` (FA3, the step 7
+  re-check on the synced boards), `fa5_lock.py` (FA5).
 
-## Scratch run (`.circuit-cache/fa1c/run1`): K, JL and JR pass FA1, FA1p, FA2 and FA5
-- **Strip counts:**
-  - K: 86,309 tracks, 6,918 vias and 331 zones (326 neck-down, 5 pours).
-  - JL: 26,302 tracks and 2,476 vias.
-  - JR: 35,371 tracks and 2,578 vias.
-- **K, JL, JR.**
-  - The footprint set, library ids, pad nets, pad centres, angles and layers, outline and layer table equal the
-    target, item for item.
-  - K holds 20 definition keepout zones that the target (a run2h copy with no zones) lacks. COLLAR-K-SUP-1 is at
-    the moved hole (DS-363).
-  - FA2: 0 GH headers, 0 service apertures, 8 MH_K-SUP holes at their definition centres, and the target outline.
-  - FA5: every locked part equals the lock.
-- **Mounting pins (FA3 part).** All 164 FH12 mounting pins on K, JL, JR and O1, O3, O5 are on AGND; P holds the
-  other 84.
+## Gate results on run3
 
-## STOP 1: the P sync stops on SW201
-`sync.py` fails with "SW201: KiCadOrientationDeg conflicts with lockfile rotation".
-- The netlist carries `KiCadOrientationDeg` 180 for SW201 and SW401. That value comes from the floorplan, which
-  takes it from the lock row.
-- The DS-355 exception and the P target both have 0.
-- Changing the source field of a locked part needs a ruling on which source carries the exception value.
+| Gate | K | JL | JR | P | EL | O1 | O3 | O5 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| FA1 structure | pass | pass | pass | pass | pass | pass | pass | pass |
+| FA1p pads | pass | pass | pass | pass | pass | pass | pass | pass |
+| FA1m mutation | 10/10 | 10/10 | 10/10 | 10/10 | NOT RUN (6 poses) | NOT RUN (1 pose) | NOT RUN (1 pose) | NOT RUN (1 pose) |
+| FA2 K | pass | | | | | | | |
+| FA3 links | 62/62 links, 248/248 mounting pins on AGND, 10/10 mutations fail (all boards together) |
+| FA4 DRC | **STOP** zones | pass | pass | **STOP** zones, copper | fail, explained | fail, explained | pass | pass |
+| FA4 parity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| FA5 lock | pass (0 locked) | pass | pass | pass, SW201/SW401 listed | pass | pass | pass | pass |
+| FA6 second run | identical | identical | identical | identical | identical | identical | identical | identical |
 
-## STOP 2: route 1 has no source pose for the parts it must create
-On EL, the six CLT sockets J60101 to J60601 have no `FootprintOriginMm`, so sync stages them at (810..860, 60).
-O1, O3 and O5 have the same problem for one FH12 each: J702001, J702101 and J702201 land at (450, 60).
+- **FA1.** K's 20 definition keep-outs are the listed definition-only difference of DS-375. P's copper differs:
+  the target is routed (3,978 tracks, 526 vias), and stage 1c imports no routed copper.
+- **FA4 counts.** The DRC JSON caps each type at 199 and unconnected items at 499, so an equal capped count is no
+  proof. Exact unconnected counts from the oracle's connectivity equal the targets on K (10,679), JL (1,799)
+  and JR (1,712). P has 1,115 against the routed target's 451.
+- **EL and O1.** The same footprint-copper conflict pairs (152 and 6) are reported under another type
+  (hole_clearance or clearance against shorting_items) because the footprint UUIDs differ from the target's.
+  The copper is the pre-rip-up copper of DS-305 on both sides.
 
-The targets have:
-- EL sockets at y 222, x 318.5 to 403.5;
-- O1 at (114.5, 233.25);
-- O3 at (150.25, 235.0), angle 90;
-- O5 at (182.5, 231.25).
+## STOP: K FA4, 16 link connectors inside definition keep-outs
+`records/k-keepout-check.json`. 16 K-side FH12 link connectors lie in `future-rail-and-octave-protection` and
+`UNSELECTED-BULK-1/2/3`. They give 157 `items_not_allowed` on the run against 0 on the target. 9 of them belong
+to the DS-345 listed-cut links, but that exception names the slot cuts, not the connectors. The target has no
+slots on Edge.Cuts, and neither has the tracked K definition. The MH_K-SUP-8 hole overlaps the zone by
+2.26 mm²: an open finding with no DRC item.
 
-Seating them needs a ruling: either route 1 gets a source from the tracked sites, or these boards move to route 2.
+## STOP: P FA4, definition keep-outs and the routed target
+`records/p-keepout-check.json`. The driver syncs the P layout board from `design/boards/osc-control.json`,
+which still has the original `load-power` (F.Cu, B.Cu) and full-flag `POWER-AGND-210/227` keep-outs. The
+tracked layout board and the target carry the revision of `design/partition/control-layout/osc-control.json`:
+six tracks- and fill-only `POWER-*` terminal reservations and the `agnd_feasibility` pours. That definition
+predates FA step 5 (no tabs) and DS-365 (no SW201/SW401), so neither definition reproduces the target, and the
+sync drops those 7 zones. Locked pots RV801 to
+RV1201, the link connector J704601 and TP990025 to TP990035 lie inside: 37 `items_not_allowed` against 1. The
+target's copper-derived types (clearance, shorting, dangling, mask bridge) and its unconnected count come from
+routing that FA does not import.

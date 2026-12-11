@@ -1,0 +1,203 @@
+{
+ "by_item": {
+  "J702501": 1,
+  "J704601": 11,
+  "RV1001": 3,
+  "RV1101": 3,
+  "RV1201": 2,
+  "RV801": 2,
+  "RV901": 3,
+  "TP990025": 2,
+  "TP990027": 2,
+  "TP990029": 2,
+  "TP990031": 2,
+  "TP990033": 2,
+  "TP990035": 2
+ },
+ "cause": "The driver syncs the P layout board with design/boards/osc-control.json, which still carries the original broad load-power reservation. The tracked layout board and the P target carry the control-layout revision (design/partition/control-layout/osc-control.json: load-power replaced by six finite POWER-* terminal reservations, tracks and fill only) and the agnd_feasibility pours. That definition predates FA step 5 (10-edge outline, no tabs) and DS-365 (no SW201/SW401), so neither definition reproduces the target: the target is the current outline plus the control-layout zones. Sync drops the 7 zones and adds load-power.",
+ "rule": "DS-375 K keep-out check, applied to P because the P run shows the same kind of difference; P zones are not ruled by DS-375",
+ "ruling_needed": "which definition owns the P layout board zones in FA (regenerate control-layout from the current P definition, or carry its keep-out revision into design/boards/osc-control.json), and the FA4 reference for P, whose target is routed while FA imports no copper",
+ "run_drc_items_not_allowed": 37,
+ "run_zones_with_items": [
+  {
+   "flags": [
+    "footprints",
+    "pads",
+    "tracks",
+    "vias",
+    "zone_fills"
+   ],
+   "items": [
+    "J704601",
+    "RV1001",
+    "RV1101",
+    "RV1201",
+    "RV801",
+    "RV901",
+    "TP990025",
+    "TP990027",
+    "TP990029",
+    "TP990031"
+   ],
+   "zone": "pcbgen:osc-control:keepout:load-power:B.Cu"
+  },
+  {
+   "flags": [
+    "footprints",
+    "pads",
+    "tracks",
+    "vias",
+    "zone_fills"
+   ],
+   "items": [
+    "TP990035"
+   ],
+   "zone": "pcbgen:osc-control:keepout:POWER-AGND-227-179:B.Cu"
+  },
+  {
+   "flags": [
+    "footprints",
+    "pads",
+    "tracks",
+    "vias",
+    "zone_fills"
+   ],
+   "items": [
+    "RV1001",
+    "RV1101",
+    "RV1201",
+    "RV801",
+    "RV901"
+   ],
+   "zone": "pcbgen:osc-control:keepout:load-power:F.Cu"
+  },
+  {
+   "flags": [
+    "footprints",
+    "pads",
+    "tracks",
+    "vias",
+    "zone_fills"
+   ],
+   "items": [
+    "TP990033"
+   ],
+   "zone": "pcbgen:osc-control:keepout:POWER-AGND-210-179:B.Cu"
+  },
+  {
+   "flags": [
+    "footprints",
+    "pads",
+    "tracks",
+    "vias",
+    "zone_fills"
+   ],
+   "items": [
+    "J702501",
+    "MH_P-OPT-17"
+   ],
+   "zone": "pcbgen:osc-control:keepout:COLLAR-P-OPT-17:B.Cu"
+  }
+ ],
+ "target_drc_items_not_allowed": 1,
+ "target_zones_with_items": [
+  {
+   "flags": [
+    "tracks",
+    "zone_fills"
+   ],
+   "items": [
+    "TP990025"
+   ],
+   "zone": "pcbgen:osc-control:keepout:POWER-+12V-142-179:B.Cu"
+  },
+  {
+   "flags": [
+    "tracks",
+    "zone_fills"
+   ],
+   "items": [
+    "TP990035"
+   ],
+   "zone": "pcbgen:osc-control:keepout:POWER-AGND-227-179:B.Cu"
+  },
+  {
+   "flags": [
+    "tracks",
+    "zone_fills"
+   ],
+   "items": [
+    "TP990033"
+   ],
+   "zone": "pcbgen:osc-control:keepout:POWER-AGND-210-179:B.Cu"
+  },
+  {
+   "flags": [
+    "tracks",
+    "zone_fills"
+   ],
+   "items": [
+    "TP990031"
+   ],
+   "zone": "pcbgen:osc-control:keepout:POWER-AGND-193-179:B.Cu"
+  },
+  {
+   "flags": [
+    "tracks",
+    "zone_fills"
+   ],
+   "items": [
+    "TP990029"
+   ],
+   "zone": "pcbgen:osc-control:keepout:POWER-+5V-176-179:B.Cu"
+  },
+  {
+   "flags": [
+    "footprints",
+    "pads",
+    "tracks",
+    "vias",
+    "zone_fills"
+   ],
+   "items": [
+    "J702501",
+    "MH_P-OPT-17"
+   ],
+   "zone": "pcbgen:osc-control:keepout:COLLAR-P-OPT-17:B.Cu"
+  },
+  {
+   "flags": [
+    "tracks",
+    "zone_fills"
+   ],
+   "items": [
+    "TP990027"
+   ],
+   "zone": "pcbgen:osc-control:keepout:POWER--12V-159-179:B.Cu"
+  }
+ ],
+ "touches": {
+  "FA4": "items_not_allowed 37 on the run against 1 on the target (the shared COLLAR-P-OPT-17 / J702501 item)",
+  "link part (FA3)": [
+   "J704601 (FH12, B.Cu) inside load-power:B.Cu"
+  ],
+  "locked panel hardware (FA5 parts)": [
+   "RV1001",
+   "RV1101",
+   "RV1201",
+   "RV801",
+   "RV901"
+  ]
+ },
+ "verdict": "STOP for P FA4: the tracked P definition carries load-power (F.Cu, B.Cu) and full-flag POWER-AGND-210/227 keep-outs where the target has tracks/zone-fill-only POWER-* zones; locked pots RV801..RV1201, the link connector J704601 and TP990025..TP990035 lie inside. A listed zone difference for P needs a ruling like the K one.",
+ "zones_only_in_target": [
+  "pcbgen:osc-control:keepout:POWER-+12V-142-179:B.Cu",
+  "pcbgen:osc-control:keepout:POWER-+5V-176-179:B.Cu",
+  "pcbgen:osc-control:keepout:POWER--12V-159-179:B.Cu",
+  "pcbgen:osc-control:keepout:POWER-AGND-193-179:B.Cu"
+ ],
+ "zones_only_in_tracked_definition": [
+  "pcbgen:osc-control:keepout:load-power:B.Cu",
+  "pcbgen:osc-control:keepout:load-power:F.Cu"
+ ]
+}
