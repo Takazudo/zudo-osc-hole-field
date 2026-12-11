@@ -2,9 +2,15 @@
 """Update a KiCad PCB in place from a netlist and the fixed placement lock.
 
 Run only through scripts/kicad/run.sh with pcbnew 10.0.6. Draft output only.
+
+The command line runs single passes, each in a fresh process, until one leaves the file byte-identical (DS-377 (3)),
+so re-running it on its own output changes nothing. A board that does not settle within MAX_PASSES is restored to its
+original bytes and the command exits non-zero. A pass that would lose a track, arc, via or unowned zone refuses
+before saving.
 """
 from __future__ import annotations
 import argparse
+import subprocess
 import sys
 from pathlib import Path
 import pcbnew
@@ -27,6 +33,8 @@ LIB='zudo-osc-hole-field'
 # KiCad parity compares the netlist's representative `(fields ...)` values.
 NATIVE_UNIT_FIELD_BOARDS={'osc-stage-optical','osc-core','osc-control'}
 UNIT_FIELDS=('Role','LogicalCellKey','Island','SubVariant')
+MAX_PASSES=3
+FIXED_POINT_REFUSED=3
 
 def read_native_fields(path:Path):
     """Return each component's netlist `(fields ...)` block, which KiCad parity compares."""
@@ -88,6 +96,15 @@ def draw_edges(board,board_id,definition,new_ids):
         if uid in managed_slot_ids:discard(board,shape)
     return len(outlines),len(loops)
 
+def copper_census(board,board_id):
+    """Counts of the copper sync never removes: tracks, arcs and vias, and zones it does not own."""
+    kinds={'tracks':0,'arcs':0,'vias':0}
+    for t in board.GetTracks():
+        c=t.GetClass()
+        kinds['vias' if c=='PCB_VIA' else 'arcs' if c=='PCB_ARC' else 'tracks']+=1
+    kinds['unowned_zones']=sum(1 for z in board.Zones() if not z.GetZoneName().startswith(f'pcbgen:{board_id}:'))
+    return kinds
+
 def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_path:Path|None=None,poses:Path|None=None):
     definition=load_definition(definition_path or ROOT/'design/boards'/f'{board_id}.json')
     if definition.board_id!=board_id:raise ValueError('definition describes a different board')
@@ -107,6 +124,7 @@ def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_pa
     created=not path.exists()
     board=pcbnew.BOARD() if created else pcbnew.LoadBoard(str(path))
     board.SetFileName(str(path))
+    copper_before=copper_census(board,board_id)
     settings=board.GetDesignSettings()
     settings.SetBoardThickness(pcbnew.FromMM(definition.thickness_mm))
     settings.SetCopperLayerCount(definition.layers)
@@ -292,15 +310,41 @@ def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_pa
             stable=stable_uuid(board_id,'keepout',key)
             owned_zone_ids.add(stable)
     for zone in existing_keepouts.values():discard(board,zone)
+    copper_after=copper_census(board,board_id)
+    lost={k:(copper_before[k],copper_after[k]) for k in copper_before if copper_after[k]<copper_before[k]}
+    if lost:raise ValueError(f'{board_id}: sync would drop copper {lost}; board not written')
     pcbnew.SaveBoard(str(path),board)
     owned_zone_ids.update(item_uuid(z) for z in board.Zones() if z.GetZoneName().startswith(f'pcbgen:{board_id}:'))
     normalize_file(path,board_id,owned_refs,new_ids,created,owned_zone_ids)
     print(f'{board_id}: {len(components)} footprints, {n_outline} outline edges'+(f', {n_slot} slot edges' if n_slot else '')+'; unowned board items retained; unvalidated draft')
     return path
 
+def fixed_point(argv,path:Path,max_passes:int=MAX_PASSES,run=None):
+    """Run single passes until one leaves path byte-identical; else restore the original bytes and refuse."""
+    run=run or (lambda: subprocess.run([sys.executable,__file__,*argv,'--single-pass'],check=True))
+    original=path.read_bytes() if path.exists() else None
+    def restore(why):
+        if original is None:path.unlink(missing_ok=True)
+        else:path.write_bytes(original)
+        print(f'REFUSED: {path} {why}; original restored',file=sys.stderr)
+    for n in range(1,max_passes+1):
+        before=path.read_bytes() if path.exists() else None
+        try:run()
+        except subprocess.CalledProcessError as error:
+            restore(f'pass {n} failed (exit {error.returncode})');return error.returncode or FIXED_POINT_REFUSED
+        if path.read_bytes()==before:
+            print(f'fixed point after {n} pass(es)');return 0
+    restore(f'did not reach a fixed point in {max_passes} passes')
+    return FIXED_POINT_REFUSED
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('board_id');p.add_argument('--output',type=Path);p.add_argument('--netlist',type=Path)
     p.add_argument('--definition',type=Path,help='a scratch definition file named <board_id>.json instead of design/boards')
     p.add_argument('--poses',type=Path,help='pose file for existing footprints (default design/poses/<board-id>.json when present)')
-    a=p.parse_args();sync(a.board_id,a.output,a.netlist,definition_path=a.definition,poses=a.poses)
-if __name__=='__main__':main()
+    p.add_argument('--single-pass',action='store_true',help='one pass only (the fixed-point loop runs these)')
+    a=p.parse_args()
+    if a.single_pass:
+        sync(a.board_id,a.output,a.netlist,definition_path=a.definition,poses=a.poses);return 0
+    path=a.output or ROOT/'boards'/a.board_id/f'{a.board_id}.kicad_pcb'
+    return fixed_point(sys.argv[1:],path)
+if __name__=='__main__':sys.exit(main())
