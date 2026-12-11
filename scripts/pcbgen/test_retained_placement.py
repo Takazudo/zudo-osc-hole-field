@@ -72,8 +72,10 @@ class Loader(unittest.TestCase):
         # FA stage 1c (DS-374). Old: no pose file tracked. New: K, JL, JR and P, each equal to a fresh extraction from
         # its durable target. Reason: stage 1c applies route 2 to those four boards (DS-350).
         folder = ROOT / 'design/partition/retained-placement'
+        # DS-375 adds the route 1 link-part files (test_link_part_poses.py); old value: the four route 2 files only.
         self.assertEqual(sorted(p.name for p in folder.iterdir()),
-                         ['osc-control.json', 'osc-core.json', 'osc-jack-left.json', 'osc-jack-right.json'])
+                         ['osc-control.json', 'osc-core.json', 'osc-jack-left.json', 'osc-jack-right.json',
+                          'osc-octave-1.json', 'osc-octave-3.json', 'osc-octave-5.json', 'osc-stage-optical.json'])
         from scripts.pcbgen import extract_retained_placement as ex
         sources = json.loads(ex.SOURCES.read_text())
         root = Path(sources['durable_root'])
