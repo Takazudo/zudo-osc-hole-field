@@ -762,8 +762,9 @@ def check_riders(ctx, doc, site_by):
     checked with every other link by links_gate.check (every signal on exactly one link, DS-62/77/78)."""
     errs = []
     limits = limits_of(ctx.gopts)
-    by = {r['id']: r for r in doc['links']}
-    for r in doc['links']:
+    links_ = lg.searched_links(doc['links'])  # the consolidation riders are part 2's, at the searched positions
+    by = {r['id']: r for r in links_}
+    for r in links_:
         for x in r.get('riders_out', []):
             h = by.get(x['host'])
             tag = '%s: rider %s of %s' % (r['id'], x['net'], x['site'])
@@ -863,7 +864,7 @@ def check_replacement(ctx, inp, doc):
     load_part2_inputs(inp)
     errs = []
     rows = doc['replacement']['footprints']
-    links_ = doc['links']
+    links_ = lg.searched_links(doc['links'])
     scope = replacement_scope(ctx, inp, links_)
     if sorted(scope) != sorted((r['board'], r['ref']) for r in rows):
         errs.append('re-placement scope differs from the displaced footprints of the record')

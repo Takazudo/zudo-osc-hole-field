@@ -56,12 +56,12 @@ class Record(unittest.TestCase):
         c = DOC['counts']
         self.assertEqual(c['cables_per_code'], {'C26618 50 mm': 19, 'C29534 50 mm': 28, 'C32128 60 mm': 3,
                                                 'C68390 50 mm': 9, 'C81339 40 mm': 3})
-        self.assertEqual(c['parts_with_leads_to_cut_per_board'], {'JL': 19, 'JR': 12, 'P': 49, 'O3': 1})  # MC04-S7 rev 13: JR-K-JR-L01's new slot
+        self.assertEqual(c['parts_with_leads_to_cut_per_board'], {'JL': 21, 'JR': 12, 'P': 49, 'O3': 1})  # MC04-S7 rev 13: JR-K-JR-L01's new slot; FA step 6 rebind (DS-367 to DS-371, 8caf87a0): JL-K-JL-L03 to L08 and seven P-K front ends at the target boards: JL 19 -> 21
         self.assertEqual((c['connectors'], c['locks_before_K'], c['locks_after_K']), (124, 62, 62))
-        self.assertEqual((c['lengthened_tails'], c['holding_hand'], c['fastener_operations']), (32, 11, 44))  # JL-L02 held at its retained, lengthened slot (MC04-S7 rev 2); MC04-S10: P-K-P-L13.01.02.01 now lengthened
+        self.assertEqual((c['lengthened_tails'], c['holding_hand'], c['fastener_operations']), (34, 12, 44))  # FA step 6 rebind (DS-367 to DS-371, 8caf87a0): lengthened tails 32 -> 34, holding hand 11 -> 12; JL-L02 held at its retained, lengthened slot (MC04-S7 rev 2); MC04-S10: P-K-P-L13.01.02.01 now lengthened
 
     def test_smallest_slack_and_stages(self):
-        self.assertAlmostEqual(min(r['slack_mm'] for r in DOC['links']), 0.6602)
+        self.assertAlmostEqual(min(r['slack_mm'] for r in DOC['links']), 2.0602)  # FA step 6 rebind (DS-367 to DS-371, 8caf87a0): JL-K-JL-L04 0.6602 -> 10.6602; the minimum is now P-K-P-L04.01.01.01 and L04.01.01.02 (front extension 10.6)
         low = DOC['lowering']
         self.assertEqual(sum(s['ends'] for s in low['stages']), 62)
         self.assertEqual(low['largest_ends'], max(s['ends'] for s in low['stages']))
@@ -81,8 +81,8 @@ class Record(unittest.TestCase):
         self.assertTrue(all(h['K_connector']['name'].startswith('the ') for h in DOC['holding_hand']))
 
     def test_latch_counts_and_the_31(self):
-        self.assertEqual(DOC['latch']['counts'], {'NOT SHOWN': 34, 'open': 24, 'open after the displacement': 4})  # MC04-S7 rev 11 (+ JL-K-JL-L09); MC04-S10: L13.01.01.02 NOT SHOWN, L13.01.01.01 open after the displacement
-        self.assertEqual(len(DOC['latch']['not_shown']), 34)
+        self.assertEqual(DOC['latch']['counts'], {'NOT SHOWN': 35, 'open': 22, 'open after the displacement': 5})  # MC04-S7 rev 11 (+ JL-K-JL-L09); MC04-S10: L13.01.01.02 NOT SHOWN, L13.01.01.01 open after the displacement; FA step 6 rebind (DS-367 to DS-371, 8caf87a0): JL-K-JL-L03 to L08 and seven P-K front ends at the target boards
+        self.assertEqual(len(DOC['latch']['not_shown']), 35)  # FA step 6 rebind (DS-367 to DS-371, 8caf87a0): JL-K-JL-L03 to L08 and seven P-K front ends at the target boards
         self.assertTrue(all(n['neighbours'] for n in DOC['latch']['not_shown']))
 
     def test_service_counts(self):
@@ -109,7 +109,7 @@ class Record(unittest.TestCase):
         self.assertIn('screw length tolerance',source['remaining_unknowns'])
         self.assertIn('grip tolerance',source['remaining_unknowns'])
         self.assertEqual(DOC['screws']['working_figure']['status'],'ASSUMED')
-        self.assertEqual(DOC['counts']['latch']['NOT SHOWN'],34)
+        self.assertEqual(DOC['counts']['latch']['NOT SHOWN'],35)  # FA step 6 rebind (DS-367 to DS-371, 8caf87a0): JL-K-JL-L03 to L08 and seven P-K front ends at the target boards
         page=procedure_page.render(DOC)
         self.assertIn('2.4 +/- 0.25 mm (interval 2.15 to 2.65 mm)',page)
         self.assertIn('washer thickness stays UNSOURCED',page)
@@ -214,7 +214,7 @@ class PrimaryActuationMethod(unittest.TestCase):
             self.assertEqual(steps[number]['parts'], 62)  # MC04-S7 Revision 11: + JL-K-JL-L09 (one more link, connector pair, latch and lengthened tail)
         self.assertIn('before K comes down', steps[7]['do'])
         self.assertIn('never press K with the palm (DS-66)', steps[12]['do'])
-        self.assertIn('At the 11 connectors', steps[12]['do'])  # MC04-S7 rev 13: JR-K-JR-L01 takes another slot after the JR redo
+        self.assertIn('At the 12 connectors', steps[12]['do'])  # MC04-S7 rev 13: JR-K-JR-L01 takes another slot after the JR redo; FA step 6 rebind (DS-367 to DS-371, 8caf87a0): JL-K-JL-L03 to L08 and seven P-K front ends at the target boards: holding hand 11 -> 12
         self.assertIn('other hand holds K', steps[12]['do'])
         page = procedure_page.render(DOC)
         self.assertNotIn('or a plastic tool', page)
@@ -222,10 +222,10 @@ class PrimaryActuationMethod(unittest.TestCase):
         self.assertEqual(page.count('by hand only at the center of the actuator'), 3)
 
     def test_method_correction_is_not_access_acceptance(self):
-        self.assertEqual(DOC['counts']['latch']['NOT SHOWN'], 34)  # MC04-S7 Revision 11: + JL-K-JL-L09 (one more link, connector pair, latch and lengthened tail); MC04-S10: + P-K-P-L13.01.01.02
-        self.assertEqual(DOC['counts']['holding_hand'], 11)  # MC04-S7 rev 13: JR-K-JR-L01 takes another slot after the JR redo
+        self.assertEqual(DOC['counts']['latch']['NOT SHOWN'], 35)  # FA step 6 rebind (DS-367 to DS-371, 8caf87a0): JL-K-JL-L03 to L08 and seven P-K front ends at the target boards; MC04-S7 Revision 11: + JL-K-JL-L09 (one more link, connector pair, latch and lengthened tail); MC04-S10: + P-K-P-L13.01.01.02
+        self.assertEqual(DOC['counts']['holding_hand'], 12)  # FA step 6 rebind (DS-367 to DS-371, 8caf87a0); MC04-S7 rev 13: JR-K-JR-L01 takes another slot after the JR redo
         self.assertEqual(DOC['lowering']['largest_ends'], 16)  # MC04-S10: the largest lowering stage goes from 17 to 16 ends
-        self.assertEqual(len(DOC['lowering']['stages']), 9)
+        self.assertEqual(len(DOC['lowering']['stages']), 10)  # FA step 6 rebind (DS-367 to DS-371, 8caf87a0): 9 -> 10 lowering stages
         self.assertEqual(DOC['counts']['links'], 62)
         self.assertEqual(DOC['counts']['connectors'], 124)
 

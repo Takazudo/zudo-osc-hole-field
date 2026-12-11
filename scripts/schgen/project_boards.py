@@ -33,8 +33,38 @@ def source_net(family: Family, instance: Instance, part: Part, net: str) -> str:
     return f'/{sheet}/{net}'
 
 
-def load_partition():
-    return json.loads((ROOT / 'design/partition/partition.json').read_text())
+def load_partition(root=ROOT):
+    return json.loads((root / 'design/partition/partition.json').read_text())
+
+
+LINK_FAMILY = 'design/partition/link-family.json'
+
+
+def link_family(root=ROOT):
+    """The declared link family (DS-353, DS-359): gh_wire_harness or fh12_flat_link."""
+    data = json.loads((root / LINK_FAMILY).read_text())
+    if data['family'] not in ('gh_wire_harness', 'fh12_flat_link'):
+        raise ValueError(f'unknown link family {data["family"]!r}')
+    return data
+
+
+def board_partition(root=ROOT):
+    """The partition the boards are projected from (DS-359). partition.json stays the crossing-net demand; under the
+    flat-link family the boards take flat_links.build_with_joint(): FH12 links, the EL-P joint parts, O2 and O4 retired.
+    Returns a dict with partition, retired_refs, connector_style, interface_symbols, joint tables and the family."""
+    family = link_family(root)
+    if family['family'] == 'gh_wire_harness':
+        return {'family': 'gh_wire_harness', 'partition': load_partition(root), 'retired_refs': frozenset(),
+                'connector_style': gh_header_style, 'interface_symbols': INTERFACE_SYMBOLS, 'tables': None,
+                'allocation': None}
+    from scripts.partition import flat_links
+    alloc = family['projection']['allocation']
+    if tuple(family['projection']['retired_boards']) != flat_links.RETIRED_BOARDS:
+        raise ValueError('link-family.json retired boards differ from the flat-link builder')
+    variant, _disposition, _gate, tables = flat_links.build_with_joint(alloc, root)
+    return {'family': 'fh12_flat_link', 'partition': variant, 'retired_refs': frozenset(variant['retired']['components']),
+            'connector_style': flat_links.style, 'interface_symbols': flat_links.interface_symbols(root), 'tables': tables,
+            'allocation': alloc}
 
 
 def project(partition=None, retired_refs=frozenset(), transform=None, floorplan_overlay=None):
@@ -195,14 +225,27 @@ def write_footprint():
 INTERFACE_SYMBOLS = ('JST_GH3_BM', 'JST_GH7_BM', 'JST_GH8_BM', 'TestPoint')
 
 
-def main(partition=None, *, retired_refs=frozenset(), output_root=None, connector_style=gh_header_style, board_dir=None,
-         interface_symbols=INTERFACE_SYMBOLS, extra_symbols=None, extra_sym_libs=(), write_shared=True, token_report=None,
+def main(partition=None, *, retired_refs=None, output_root=None, connector_style=None, board_dir=None,
+         interface_symbols=None, extra_symbols=None, extra_sym_libs=(), write_shared=True, token_report=None,
          transform=None, floorplan_overlay=None):
-    """Defaults regenerate the tracked boards. A variant passes its in-memory partition, its retired packages, an
-    ignored output root, a board directory name so that each board sits at the depth of boards/<id>/, and its
-    connector style; write_shared=False leaves the shared
-    footprint and receipt untouched, and token_report moves the net-token report off design/reports; transform and
-    floorplan_overlay are passed to project()."""
+    """Defaults regenerate the tracked boards in the family declared in design/partition/link-family.json (DS-359);
+    that family then decides retired_refs, connector_style and interface_symbols, and passing any of them raises.
+    A variant passes its in-memory partition, its retired packages, an ignored output root, a board directory name so
+    that each board sits at the depth of boards/<id>/, and its connector style (GH headers when left out);
+    write_shared=False leaves the shared footprint and receipt untouched, and token_report moves the net-token report
+    off design/reports; transform and floorplan_overlay are passed to project()."""
+    if partition is None:
+        given = [k for k, v in (('retired_refs', retired_refs), ('connector_style', connector_style),
+                                ('interface_symbols', interface_symbols)) if v is not None]
+        if given:
+            raise ValueError('the declared link family sets ' + ', '.join(given) + '; pass a partition to override them')
+        chosen = board_partition()
+        partition, retired_refs = chosen['partition'], chosen['retired_refs']
+        connector_style, interface_symbols = chosen['connector_style'], chosen['interface_symbols']
+    else:
+        retired_refs = frozenset() if retired_refs is None else retired_refs
+        connector_style = connector_style or gh_header_style
+        interface_symbols = INTERFACE_SYMBOLS if interface_symbols is None else interface_symbols
     partition, _, _, short_to_id, families, instances, canon = project(partition, retired_refs, transform, floorplan_overlay)
     output_root = output_root or ROOT/'boards'
     if write_shared:
@@ -250,7 +293,7 @@ def main(partition=None, *, retired_refs=frozenset(), output_root=None, connecto
         (output/'fp-lib-table').write_text('(fp_lib_table\n  (version 7)\n  (lib (name "zudo-osc-hole-field") (type "KiCad") (uri "${KIPRJMOD}/../../footprints/kicad/zudo-osc-hole-field.pretty") (options "") (descr ""))\n)\n')
     report = token_report or ROOT/'design/reports/board-net-tokens.json'
     report.write_text(json.dumps(canon, indent=2, sort_keys=True)+'\n')
-    print(f'Generated {len(short_to_id)} draft board schematics, {len(partition["connectors"])} headers, {len(partition["load_side_terminals"])} terminals')
+    print(f'Generated {len(short_to_id)} draft board schematics, {len(partition["connectors"])} interface parts, {len(partition["load_side_terminals"])} terminals')
 
 
 if __name__ == '__main__': main()

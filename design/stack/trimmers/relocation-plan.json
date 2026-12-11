@@ -1,6 +1,6 @@
 {
   "board_metadata_digest": "48f4eda6cd38859079d861f21cc797b25ac125d08aaded06c8f4dbf94920b1d6",
-  "canonical_geometry_digest": "f1d71c0bc28e0c8ca2ce197f163befd819a913a8a06e15ba941eecb067336161",
+  "canonical_geometry_digest": "11b47fd261b24455e135ccee4dd07ae1c8261ef4e295e7ba180095da38060973",
   "records": [
     {
       "access": "FRONT_BLOCKED_IN_CLOSED_STACK",
@@ -162,7 +162,7 @@
           104.8
         ]
       },
-      "fallback": null,
+      "fallback": "rear-adjust exact part or facing-board aperture, neither selected",
       "footprint": "Potentiometer_Bourns_TC33X_Vertical",
       "guard_status": "UNRESOLVED",
       "kind": "trimmer",
@@ -174,24 +174,11 @@
         "XC5025765F7BDD89F24FA"
       ],
       "node_sensitivity": "UNRESOLVED: schematic role/net alone does not bound loop or guard",
-      "proposal": {
-        "courtyard_mm": [
-          35.5,
-          89.75,
-          40.8,
-          93.65
-        ],
-        "distance_mm": 15.8114,
-        "face": "B",
-        "xy_mm": [
-          38.35,
-          91.8
-        ]
-      },
+      "proposal": null,
       "ref": "RV2109",
       "role": "filter:BP_OFFSET",
       "service_tool_access": "UNMEASURED",
-      "verdict": "GEOMETRY_CANDIDATE_NEEDS_CIRCUIT_AND_SERVICE_REVIEW"
+      "verdict": "NO_COURTYARD_POSITION_WITHIN_30MM_NEEDS_DESIGN"
     },
     {
       "access": "REAR_FACE_CANDIDATE",
@@ -397,16 +384,16 @@
       "node_sensitivity": "UNRESOLVED: schematic role/net alone does not bound loop or guard",
       "proposal": {
         "courtyard_mm": [
-          73.5,
-          49.0,
-          78.8,
-          52.9
+          98.5,
+          63.5,
+          103.8,
+          67.4
         ],
-        "distance_mm": 8.1394,
+        "distance_mm": 21.272,
         "face": "B",
         "xy_mm": [
-          76.35,
-          51.05
+          101.35,
+          65.55
         ]
       },
       "ref": "RV2207",
@@ -493,16 +480,16 @@
       "node_sensitivity": "UNRESOLVED: schematic role/net alone does not bound loop or guard",
       "proposal": {
         "courtyard_mm": [
-          90.75,
-          89.0,
-          96.05,
-          92.9
+          98.75,
+          83.5,
+          104.05,
+          87.4
         ],
-        "distance_mm": 5.8523,
+        "distance_mm": 6.0,
         "face": "B",
         "xy_mm": [
-          93.6,
-          91.05
+          101.6,
+          85.55
         ]
       },
       "ref": "RV2209",
@@ -4942,14 +4929,14 @@
   "source_sha256": {
     "boards/osc-core/osc-core.kicad_pcb": "e866406a65645fb0cc3a126b63c55172b0a8e5a1af2808132dd7665f1f1aa2f1",
     "design/grid/placements.lock.json": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
-    "design/partition/partition.json": "fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa",
-    "design/stack/fixings/fixing-sites.json": "784d7c55799de1fbc095568b87475758142d755b1970151f12e93c5addef79e6",
-    "design/stack/geometry/links/link-gate-options.json": "914dd6b1295a610142a938b37798f947d9f345ab44cce154c4cbe6a909218e92",
-    "design/stack/geometry/links/link-gate.json": "8d88b837c60e6403ffd487a12303636136b8d8ab332478406c256ec4794743eb",
-    "design/stack/geometry/parameters.json": "0a2edef523be698e3fbecda50f5576a5826de4a9346ed2102a5a10f2813d4577",
-    "design/stack/geometry/stack-candidate.json": "837d15da606c14a605db646c1a6b1f8915d88b65cf35e4e0320ebef6a89bb0a9",
+    "design/partition/partition.json": "f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b82f973eda91ba5c906ec521a",
+    "design/stack/fixings/fixing-sites.json": "920a2f20942207ec067e804cee6b987d81dd67442dcec9684efa211d93990f4a",
+    "design/stack/geometry/links/link-gate-options.json": "5c0d2d3122e6c75b410af382425e397973188ababdf146d78aef19159994732f",
+    "design/stack/geometry/links/link-gate.json": "75934ad14aba882e3145295ea6dbab29810b8195b85cfef8ef82dc154f44e816",
+    "design/stack/geometry/parameters.json": "a60a14a1d761e0b30d8abc536a77e239c017f2d1e8d03082c6116b86cce5328c",
+    "design/stack/geometry/stack-candidate.json": "502a3726e9b164b1b0864fe3e2f76ca95f56762aed92d9af5ffea568ac59cb18",
     "scripts/stack/geometry/kicad_extract.py": "23093e93bf8a5c9072310531d771f9592783673c13f9a23dd70eb9272505ecdd",
-    "scripts/stack/geometry/stackgeom.py": "70db6b0833512a20029b743c49d9adf0fe1b69ef8bb4d0063afc3515cb07d7ab"
+    "scripts/stack/geometry/stackgeom.py": "4f802cfb20f2642e10082f0e0e64c03648d36f64f4da6b07120d5295c2624d31"
   },
   "stack": {
     "K_rear_parts_z_mm": -37.2,

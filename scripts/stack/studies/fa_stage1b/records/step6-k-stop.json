@@ -1,0 +1,44 @@
+{
+ "record": "FA stage 1b step 6 (K cut-out and K-SUP-1): STOP on fixings in the K cut-out",
+ "status": "unvalidated draft; nothing adopted; step 6 not committed; #318 HOLD",
+ "base": "fa15f60f (8caf87a0 rebind plus its thermal and reader follow-up)",
+ "source_change_not_applied": {
+  "patch": "records/step6-k-wip.patch (source and spec files only; outputs regenerate)",
+  "contents": [
+   "partition-input.json boards.K: records/step6-source-wip.patch (cut-out x 4..98, y 8..118.5; K-SUP-1 (6.5, 10.5) -> (15.5, 121))",
+   "partition35_mechanical.py: GH-header terms report-only under fh12_flat_link (DS-363 STOP 3), listed in mechanical-candidate.json gh_header_terms_report_only; outline, support, hole and service-aperture terms keep gating; test_partition35_mechanical FlatLinkHeaderTermsTests",
+   "fa8-gate.json step 6 record: boards/K/outline, boards/K/supports_mm, supports/K-SUP-1 (all tier A; tier C byte-equal) and cutout_placements (252 K floorplan courtyards meeting the cut-out, refs sha256, stage 1c gate 0); test_fa8_gate test_k_cutout_placements_are_registered",
+   "parameters.json k_body_outline (pre-cut-out K body and cut-out rect); links.py Model searches K on the body (DS-366 step 6 rule); links_gate.py k_body_composition and k_outline_legality on the real boards.K outline (slot web 2.0 mm, K field margin 0.3 mm, K tail on board material, support collars, DS-345 notch for JL-K-JL-L05 only); test_fa_step6_k_body.py"
+  ]
+ },
+ "what_ran_on_it": {
+  "partition regen (scripts/partition/regen.sh, KiCad 10.0.6 via scripts/kicad/run.sh, heavy-guard)": "exit 0; partition.json changes only boards/K/outline, boards/K/supports_mm and supports/K-SUP-1 (tier A); osc-core.json outline, K-SUP-1 hole and COLLAR-K-SUP-1 [[13.9,119.4],[17.1,119.4],[17.1,122.6],[13.9,122.6]] follow the hole; floorplan-candidate.json changes only usable_grid_area_after_exclusions_mm2 (K F.Cu 67489.5625 -> 67502.5625, K B.Cu 77784.375 -> 77790.0); 252 K placements have courtyards meeting the cut-out",
+  "partition35_mechanical": "PASS; the one GH-header term (support/header K JL-K-19-K, the moved K-SUP-1 collar against a retained GH header) is report-only",
+  "stack geometry generate.py and check.py": "stack-candidate: K plane outline and JL interior candidate sites (38 -> 7 sites 8 mm apart: JL sites need K material behind them); check.py 112 errors, error-set sha256 c3a715be... unchanged (registered baseline)",
+  "link gate (links_gate.py)": "every link byte-equal to 8caf87a0 (equal to its rebound c6 source); only provenance digests and the new k_outline_legality block change; 62 links legal on the real K outline, notch exception JL-K-JL-L05 only (slot 0.38 mm from x 98); the 10 open-finding rows unchanged",
+  "procedure (throwaway uv)": "verdict DONE; pins only",
+  "trimmers": "relocation-plan: RV2109 (K, F1, canonical (47.35, 104.8), inside the cut-out) GEOMETRY_CANDIDATE_NEEDS_CIRCUIT_AND_SERVICE_REVIEW -> NO_COURTYARD_POSITION_WITHIN_30MM_NEEDS_DESIGN; RV2207 proposal (76.35, 51.05) -> (101.35, 65.55); RV2209 (98.6, 85.55) -> (101.6, 85.55); all three are among the 252 registered cut-out parts",
+  "thermal extract_inputs": "K outline 6 -> 8 vertices in planes_40 and boards_120"
+ },
+ "stop_items": [
+  {
+   "id": "SLV-U1",
+   "what": "ruled sleeve (DS-73, DS-76), active, boards K and JL, gap 19.0 mm, at (74.0, 28.0); KiCad K (174.0, 78.0)",
+   "issue": "the point lies inside the K cut-out x 4..98, y 8..118.5: 24.0 mm from the cut-out edge x 98 and 20.0 mm from y 8; no K material at the sleeve",
+   "check": "scripts/stack/fixings/fixings.py obstacle_reasons: 'board edge of K within 3.80 mm' (sleeve outer radius plus board_edge_margin); fixing-sites.json verdict DONE -> NEEDS_DESIGN, ruled_findings [[SLV-U1, board edge of K within 3.80 mm]]",
+   "target_boards": "v8-osc-core (2d6ddeaa) carries only MH_K-SUP-1..8 and v8r2-osc-jack-left only MH_JL-SUP-1..4; neither carries a sleeve hole, so the target gives no position for SLV-U1"
+  },
+  {
+   "id": "mechanics a5 grillage (ST-08 a1 sleeve set)",
+   "what": "stackups.json parameters.a5.st08_a1_sleeves (SOURCED, S-FIX) holds JL-SUP-1 'sleeve kept' at (6.5, 22.5), boards K and JL; geometry.a6 fixing sets hold SLV-U1 at (74.0, 28.0)",
+   "issue": "stack_mechanics.py --refresh-geometry writes stackups.json, then rendering raises in stack_mechanics_a5.Grillage: 'fixing at (6.5, 22.5) lies outside the outline (review a6 finding 6)'; (6.5, 22.5) is 91.5 mm from x 98 and 96.0 mm from y 118.5; the mechanics README cannot be regenerated on the cut K (test_stack_mechanics on the cut K NOT RUN)",
+   "note": "JL-SUP-1 (6.5, 22.5) and JL-SUP-2 (6.5, 80.0) are already dropped sleeves in fixing-sites.json (DS-75, DS-76); only their reason lists gain 'board edge of K within 2.00 mm'"
+  }
+ ],
+ "not_a_stop_listed": [
+  "RV2109, RV2207, RV2209 trimmer relocation changes: parts of the registered 252 (stage 1c)",
+  "fixings coverage: farthest K point from a post 156.205 mm at (4, 8) -> 156.091 mm at (314, 8); JL region scan all_parts_free 138 -> 0 (y 24..70 lies over the cut-out)"
+ ],
+ "rule": "DS-366 pre-ruling applied by analogy: a recorded item made illegal by the cut-out is a STOP for that item, reported with dimensions, nothing moved; no ruling covers fixings or the mechanics sleeve sets",
+ "not_run": "step 6 commit, regen-all twice, the step 6 census, reader-table confirmation, DS-362 (3): the step stops on the items above"
+}

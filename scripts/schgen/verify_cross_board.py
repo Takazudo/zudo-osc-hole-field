@@ -330,7 +330,9 @@ def verify_variant(variant, board_netlists, master_netlist, expected_pass_throug
     if set(assignment) | retired_refs != physical_master or set(assignment) & retired_refs:
         raise ValueError('variant assignment plus retired packages differ from the master physical packages')
     original_board = {**{r: a['board'] for r, a in assignment.items()}, **retired['component_boards']}
-    if {original_board[r] for r in retired_refs} != retired_boards:
+    # Under SUB (DS-354) O2 and O4 keep no package (the toggle moves to P), so a retired board may hold none; every
+    # retired package still lies on a retired board and no assigned package does.
+    if {original_board[r] for r in retired_refs} - retired_boards or any(a['board'] in retired_boards for a in assignment.values()):
         raise ValueError('retired packages are not exactly the packages of the retired boards')
     master = {k: n for k, n in master_pins.items() if k[0] not in abstract}
     audit = json.loads((ROOT/'design/reports/master-audit.json').read_text())
@@ -507,13 +509,25 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--export', action='store_true')
     args = parser.parse_args()
-    partition = load_partition()
+    from scripts.schgen.project_boards import board_partition
+    chosen = board_partition()
+    partition = chosen['partition']
     data = {}
     for b in partition['boards']:
         path = export_netlist(b['id']) if args.export else ROOT/'schematic/boards'/f'{b["id"]}.net'
         data[b['id']] = path.read_text()
     master = (ROOT/'.circuit-cache/partition/master.net').read_text()
-    result = verify(partition, data, master)
+    if chosen['family'] == 'fh12_flat_link':
+        # DS-359: the flat-link check with the tracked builder's own helpers; O2 and O4 are retired, not exported.
+        from scripts.partition import flat_links
+        result = verify_variant(partition, data, master,
+                                expected_pass_throughs=flat_links.expected_pass_throughs(chosen['allocation']),
+                                joint_identity=flat_links.joint_identity,
+                                joint_pairs=flat_links.joint_pairs(chosen['tables']))
+        result = {'family': 'fh12_flat_link (DS-353, DS-359)', 'allocation': chosen['allocation'],
+                  'retired_boards': partition['retired']['boards'], **result}
+    else:
+        result = verify(partition, data, master)
     report = ROOT/'design/reports/board-projection.json'
     report.write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result, indent=2))

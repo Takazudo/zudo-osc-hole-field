@@ -1,0 +1,1069 @@
+{
+ "record": "DS-362 (2) census repeat after steps 2 and 3",
+ "status": "unvalidated draft; nothing adopted; #318 HOLD",
+ "compared": {
+  "before": "02f73029 (records/census-ds362.json head run, scratch census-head.json)",
+  "after": "working tree of the step 2+3 commit"
+ },
+ "totals_after": {
+  "current": {
+   "error": 120,
+   "fail": 67,
+   "pass": 2854,
+   "skip": 39
+  },
+  "pinned_current_tree": {
+   "error": 28,
+   "fail": 37,
+   "pass": 120
+  }
+ },
+ "counts": {
+  "returned_for_ruling": 38,
+  "order_dependent": 2,
+  "registered_fa_cause": 6,
+  "baseline_changed_signature": 4,
+  "renamed_test": 13,
+  "baseline_now_passes": 2,
+  "expectation_changed_in_step": 1,
+  "new_test_passes": 8,
+  "path_only": 5,
+  "registered_baseline_changed_signature": 2
+ },
+ "stop": "STOP: 38 changed outcomes are neither registered nor a baseline signature change. Groups: (a) partition.json/floorplan readers pinning the pre-step digest fa5a3af2 (stack geometry candidate and link gate, fixings, mechanics, thermal, trimmers, mc04_s8): DS-361 asked for every partition.json reader to be classified before step 2, and the DS-362 (2) reader search covered netlists, board definitions and link-family.json only; (b) architecture-278 power-contract, which reproduces the +5V worksheet and stops at import on the +5V capacitance change; (c) current-value expectations that follow the step (rail ledger fitted ICs 650 -> 656, supply architecture +5V 24.5 -> 25.1 uF, schematic status population); (d) spice envelope/wavefolder reports pinning io_partition.py; (e) fa_contact_bounds naming the non-SUB allocation. Steps 5 and 6 not started.",
+ "changed_outcomes": [
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/architecture-278/integration/power-contract",
+   "test": "__directory__",
+   "before": null,
+   "after": {
+    "outcome": "error",
+    "signature": "no result, exit 1: FAIL categories reproduce worksheet +5V"
+   },
+   "cause": "architecture-278 power-contract reproduces the +5V worksheet; the step changes +5V fitted capacitance 24.5 -> 25.1 uF (SUB K capacitors), so its import-time check fails and the directory reports no result"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/architecture-278/integration/power-contract",
+   "test": "test_decompose.DecompositionTests.test_committed_decomposition_matches_build",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "architecture-278 power-contract reproduces the +5V worksheet; the step changes +5V fitted capacitance 24.5 -> 25.1 uF (SUB K capacitors), so its import-time check fails and the directory reports no result"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/architecture-278/integration/power-contract",
+   "test": "test_decompose.DecompositionTests.test_fitted_startup_row_is_below_ceiling_and_not_a_contract",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "architecture-278 power-contract reproduces the +5V worksheet; the step changes +5V fitted capacitance 24.5 -> 25.1 uF (SUB K capacitors), so its import-time check fails and the directory reports no result"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/architecture-278/integration/power-contract",
+   "test": "test_decompose.DecompositionTests.test_lower_levels_are_not_requirements",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "architecture-278 power-contract reproduces the +5V worksheet; the step changes +5V fitted capacitance 24.5 -> 25.1 uF (SUB K capacitors), so its import-time check fails and the directory reports no result"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/architecture-278/integration/power-contract",
+   "test": "test_decompose.DecompositionTests.test_no_blanket_halving_of_analog_rails",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "architecture-278 power-contract reproduces the +5V worksheet; the step changes +5V fitted capacitance 24.5 -> 25.1 uF (SUB K capacitors), so its import-time check fails and the directory reports no result"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/architecture-278/integration/power-contract",
+   "test": "test_decompose.DecompositionTests.test_parts_sum_to_canonical_planning",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "architecture-278 power-contract reproduces the +5V worksheet; the step changes +5V fitted capacitance 24.5 -> 25.1 uF (SUB K capacitors), so its import-time check fails and the directory reports no result"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/architecture-278/integration/power-contract",
+   "test": "test_decompose.DecompositionTests.test_requirements_unchanged",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "architecture-278 power-contract reproduces the +5V worksheet; the step changes +5V fitted capacitance 24.5 -> 25.1 uF (SUB K capacitors), so its import-time check fails and the directory reports no result"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/architecture-278/integration/power-contract",
+   "test": "test_decompose.DecompositionTests.test_slower_ramp_changes_no_requirement",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "architecture-278 power-contract reproduces the +5V worksheet; the step changes +5V fitted capacitance 24.5 -> 25.1 uF (SUB K capacitors), so its import-time check fails and the directory reports no result"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/architecture-278/integration/power-contract",
+   "test": "test_ledger.LedgerTests.test_committed_ledger_matches_build",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "architecture-278 power-contract reproduces the +5V worksheet; the step changes +5V fitted capacitance 24.5 -> 25.1 uF (SUB K capacitors), so its import-time check fails and the directory reports no result"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/architecture-278/integration/power-contract",
+   "test": "test_ledger.LedgerTests.test_floors_are_pd_screened_minima",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "architecture-278 power-contract reproduces the +5V worksheet; the step changes +5V fitted capacitance 24.5 -> 25.1 uF (SUB K capacitors), so its import-time check fails and the directory reports no result"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/architecture-278/integration/power-contract",
+   "test": "test_ledger.LedgerTests.test_low_power_screen_changes_no_requirement",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "architecture-278 power-contract reproduces the +5V worksheet; the step changes +5V fitted capacitance 24.5 -> 25.1 uF (SUB K capacitors), so its import-time check fails and the directory reports no result"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/architecture-278/integration/power-contract",
+   "test": "test_ledger.LedgerTests.test_pd_crosscheck",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "architecture-278 power-contract reproduces the +5V worksheet; the step changes +5V fitted capacitance 24.5 -> 25.1 uF (SUB K capacitors), so its import-time check fails and the directory reports no result"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/architecture-278/integration/power-contract",
+   "test": "test_ledger.LedgerTests.test_power_findings",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "architecture-278 power-contract reproduces the +5V worksheet; the step changes +5V fitted capacitance 24.5 -> 25.1 uF (SUB K capacitors), so its import-time check fails and the directory reports no result"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/architecture-278/integration/power-contract",
+   "test": "test_ledger.LedgerTests.test_ratings_screen",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "architecture-278 power-contract reproduces the +5V worksheet; the step changes +5V fitted capacitance 24.5 -> 25.1 uF (SUB K capacitors), so its import-time check fails and the directory reports no result"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/architecture-278/integration/power-contract",
+   "test": "test_ledger.LedgerTests.test_requirements_unchanged_by_conditional_cleanup",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "architecture-278 power-contract reproduces the +5V worksheet; the step changes +5V fitted capacitance 24.5 -> 25.1 uF (SUB K capacitors), so its import-time check fails and the directory reports no result"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/architecture-278/integration/power-contract",
+   "test": "test_ledger.LedgerTests.test_unknowns_stay_null",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "architecture-278 power-contract reproduces the +5V worksheet; the step changes +5V fitted capacitance 24.5 -> 25.1 uF (SUB K capacitors), so its import-time check fails and the directory reports no result"
+  },
+  {
+   "class": "order_dependent",
+   "group": "current",
+   "directory": "design/spec",
+   "test": "cells.test_sweep_precision_vendor.PrecisionVendorSweepGate.test_original_network_returns_nonzero_for_supported_failure",
+   "before": {
+    "outcome": "fail",
+    "signature": "AssertionError: '0/1 pass; 1 fail' not found in '' : Traceback (most recent call last):"
+   },
+   "after": {
+    "outcome": "pass"
+   },
+   "cause": "same test fails in one discovery and passes in the other in both runs (swapped); not caused by the step"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/spec",
+   "test": "modules.test_envelope.EnvelopeContract.test_model_report_and_current_are_scoped",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: '6fa21bc447f62274c41831219ec7741ee65093414fa456b740fd0a4b031f069b' != 'a4d0190b3391446b563e38cd4ec6d9cecfdfd227f38c2ed1d845f308fcbb02c0'"
+   },
+   "cause": "design/reports/spice envelope.json and wavefolder.json pin design/spec/modules/io_partition.py, which the SUB port edits; their generator is outside regen-all; NOT RUN here"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/spec",
+   "test": "modules.test_wavefolder.WavefolderContract.test_model_and_plot_receipts_current",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: '6fa21bc447f62274c41831219ec7741ee65093414fa456b740fd0a4b031f069b' != 'a4d0190b3391446b563e38cd4ec6d9cecfdfd227f38c2ed1d845f308fcbb02c0'"
+   },
+   "cause": "design/reports/spice envelope.json and wavefolder.json pin design/spec/modules/io_partition.py, which the SUB port edits; their generator is outside regen-all; NOT RUN here"
+  },
+  {
+   "class": "order_dependent",
+   "group": "current",
+   "directory": "design/spec/cells",
+   "test": "test_sweep_precision_vendor.PrecisionVendorSweepGate.test_original_network_returns_nonzero_for_supported_failure",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: '0/1 pass; 1 fail' not found in '' : Traceback (most recent call last):"
+   },
+   "cause": "same test fails in one discovery and passes in the other in both runs (swapped); not caused by the step"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/spec/modules",
+   "test": "test_envelope.EnvelopeContract.test_model_report_and_current_are_scoped",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: '6fa21bc447f62274c41831219ec7741ee65093414fa456b740fd0a4b031f069b' != 'a4d0190b3391446b563e38cd4ec6d9cecfdfd227f38c2ed1d845f308fcbb02c0'"
+   },
+   "cause": "design/reports/spice envelope.json and wavefolder.json pin design/spec/modules/io_partition.py, which the SUB port edits; their generator is outside regen-all; NOT RUN here"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "design/spec/modules",
+   "test": "test_wavefolder.WavefolderContract.test_model_and_plot_receipts_current",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: '6fa21bc447f62274c41831219ec7741ee65093414fa456b740fd0a4b031f069b' != 'a4d0190b3391446b563e38cd4ec6d9cecfdfd227f38c2ed1d845f308fcbb02c0'"
+   },
+   "cause": "design/reports/spice envelope.json and wavefolder.json pin design/spec/modules/io_partition.py, which the SUB port edits; their generator is outside regen-all; NOT RUN here"
+  },
+  {
+   "class": "registered_fa_cause",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "setUpClass (test_gh_stable.StableHeaders)",
+   "before": null,
+   "after": {
+    "outcome": "error",
+    "signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A"
+   },
+   "cause": "design/partition/fa-test-register.json (DS-363)"
+  },
+  {
+   "class": "registered_fa_cause",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_connector_packing35.Fixings.test_every_current_site_clears_the_fixings",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "error",
+    "signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A"
+   },
+   "cause": "design/partition/fa-test-register.json (DS-363)"
+  },
+  {
+   "class": "registered_fa_cause",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_connector_packing35.Fixings.test_only_the_recorded_pre_existing_conflict_is_listed",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "error",
+    "signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A"
+   },
+   "cause": "design/partition/fa-test-register.json (DS-363)"
+  },
+  {
+   "class": "registered_fa_cause",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_connector_packing35.JackSites.test_current_packing_uses_every_site",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "error",
+    "signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A"
+   },
+   "cause": "design/partition/fa-test-register.json (DS-363)"
+  },
+  {
+   "class": "baseline_changed_signature",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_family_reuse.FamilyReuse.test_determinism",
+   "before": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[119186 chars]n': 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae4[11059 chars]83'}} != {'bas[119186 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[10702 chars]83'}}"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[119186 chars]n': 'b88c61417b4327d3d3f33dcb2959be2a2d76684b8[11164 chars]83'}} != {'bas[119186 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[10702 chars]83'}}"
+   },
+   "cause": "baseline failure before the step; its message now carries the new partition.json / source digests"
+  },
+  {
+   "class": "renamed_test",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_gh_stable.StableHeaders.test_a_reverted_consecutive_packer_fails_the_checks",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "replaced by a renamed test in this step"
+  },
+  {
+   "class": "renamed_test",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_gh_stable.StableHeaders.test_baseline_record_is_the_source_commit",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "replaced by a renamed test in this step"
+  },
+  {
+   "class": "renamed_test",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_gh_stable.StableHeaders.test_freed_pin_7_of_an_octave_header_is_agnd",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "replaced by a renamed test in this step"
+  },
+  {
+   "class": "renamed_test",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_gh_stable.StableHeaders.test_freed_slot_is_refilled_before_unwired_slots",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "replaced by a renamed test in this step"
+  },
+  {
+   "class": "renamed_test",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_gh_stable.StableHeaders.test_freed_unrefilled_slot_is_nc_with_its_agnd_return",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "replaced by a renamed test in this step"
+  },
+  {
+   "class": "renamed_test",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_gh_stable.StableHeaders.test_fresh_candidate_is_the_committed_packing",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "replaced by a renamed test in this step"
+  },
+  {
+   "class": "renamed_test",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_gh_stable.StableHeaders.test_i_baseline_headers_keep_site_and_refdes",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "replaced by a renamed test in this step"
+  },
+  {
+   "class": "renamed_test",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_gh_stable.StableHeaders.test_ii_iii_pins",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "replaced by a renamed test in this step"
+  },
+  {
+   "class": "renamed_test",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_gh_stable.StableHeaders.test_iv_two_processes_with_different_hash_seeds_agree",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "replaced by a renamed test in this step"
+  },
+  {
+   "class": "renamed_test",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_gh_stable.StableHeaders.test_stable_chunks_rules",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "replaced by a renamed test in this step"
+  },
+  {
+   "class": "baseline_now_passes",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_instrument_readiness.ReadinessTests.test_saved_report_hashes_detect_input_drift",
+   "before": {
+    "outcome": "fail",
+    "signature": "AssertionError: '057007b3863ee20a1bc4e56070c4a7ce75a42f6ce87b9ade68211b7c8e10db43' != '7031bee247fa124137ab1660e8c7b7ecf47debc059f81a7ad5c6c5f2d36cd08d'"
+   },
+   "after": {
+    "outcome": "pass"
+   },
+   "cause": "failed at 02f73029 on a stale saved-report hash; passes after the regenerated readiness report with the step 2+3 expectations"
+  },
+  {
+   "class": "baseline_changed_signature",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_mult_common_board.MultCommon.test_deterministic_artifacts",
+   "before": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[95308 chars]n': 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae4[13546 chars]ce']} != {'bas[95308 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[13189 chars]ce']}"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[95308 chars]n': 'b88c61417b4327d3d3f33dcb2959be2a2d76684b8[13651 chars]ce']} != {'bas[95308 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[13189 chars]ce']}"
+   },
+   "cause": "baseline failure before the step; its message now carries the new partition.json digest"
+  },
+  {
+   "class": "registered_fa_cause",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_partition35_loom.ArchitectureMarginTests.test_full_endpoint_volume_collisions_are_not_omitted",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "error",
+    "signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A"
+   },
+   "cause": "design/partition/fa-test-register.json (DS-363)"
+  },
+  {
+   "class": "registered_fa_cause",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_partition35_loom.ArchitectureMarginTests.test_generated_depth_receipts_follow_a_changed_plane",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "error",
+    "signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A"
+   },
+   "cause": "design/partition/fa-test-register.json (DS-363)"
+  },
+  {
+   "class": "expectation_changed_in_step",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_protection58.ProtectionAuditTests.test_current_population_separates_adopted_identities_and_historical_screen",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: 41 != 45"
+   },
+   "cause": "DS-358 (2): reference receivers 30 -> 18; test_protection58 expectation 45 -> 41 (and 155 -> 151, planning delta) recorded with old, new and reason in this commit; the module passes again except its 3 unchanged baseline failures"
+  },
+  {
+   "class": "new_test_passes",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_sub_crossing.SubCrossing.test_a_common_off_agnd_is_refused",
+   "before": null,
+   "after": {
+    "outcome": "pass"
+   },
+   "cause": "added or renamed in this step"
+  },
+  {
+   "class": "new_test_passes",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_sub_crossing.SubCrossing.test_a_foreign_member_is_refused",
+   "before": null,
+   "after": {
+    "outcome": "pass"
+   },
+   "cause": "added or renamed in this step"
+  },
+  {
+   "class": "new_test_passes",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_sub_crossing.SubCrossing.test_a_pull_up_off_plus_5v_is_refused",
+   "before": null,
+   "after": {
+    "outcome": "pass"
+   },
+   "cause": "added or renamed in this step"
+  },
+  {
+   "class": "new_test_passes",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_sub_crossing.SubCrossing.test_the_cut_holds_exactly_the_four_sub_nets",
+   "before": null,
+   "after": {
+    "outcome": "pass"
+   },
+   "cause": "added or renamed in this step"
+  },
+  {
+   "class": "new_test_passes",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_sub_crossing.SubCrossing.test_the_declared_crossing_is_admitted",
+   "before": null,
+   "after": {
+    "outcome": "pass"
+   },
+   "cause": "added or renamed in this step"
+  },
+  {
+   "class": "new_test_passes",
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_sub_crossing.UnresolvedSubResistors.test_blank_identity",
+   "before": null,
+   "after": {
+    "outcome": "pass"
+   },
+   "cause": "added or renamed in this step"
+  },
+  {
+   "class": "path_only",
+   "group": "current",
+   "directory": "scripts/checks/mc02_height",
+   "test": "test_audit.HeightAuditTests.test_input_pins_at_candidate_tree",
+   "before": {
+    "outcome": "error",
+    "signature": "ValueError: source drift: /tmp/claude-0/-home-user/d9b3f0a2-debf-5f4d-ae59-e66cdda61638/scratchpad/headc/design/stack/fixings/threading-procedure.json"
+   },
+   "after": {
+    "outcome": "error",
+    "signature": "ValueError: source drift: /home/user/wt-b/design/stack/fixings/threading-procedure.json"
+   },
+   "cause": "baseline error whose message embeds the worktree path"
+  },
+  {
+   "class": "path_only",
+   "group": "current",
+   "directory": "scripts/checks/mc02_molex_candidate",
+   "test": "test_audit.CandidateTests.test_actual_source_comparison_never_qualifies",
+   "before": {
+    "outcome": "error",
+    "signature": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user/d9b3f0a2-debf-5f4d-ae59-e66cdda61638/scratchpad/headc/.circuit-cache/sources/manufacturer-transfer-20261118/fh12-retained-catalog.pdf'"
+   },
+   "after": {
+    "outcome": "error",
+    "signature": "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/wt-b/.circuit-cache/sources/manufacturer-transfer-20261118/fh12-retained-catalog.pdf'"
+   },
+   "cause": "baseline error whose message embeds the worktree path"
+  },
+  {
+   "class": "path_only",
+   "group": "current",
+   "directory": "scripts/panel",
+   "test": "test_component_preview.ComponentPreviewSourceTest.test_receipts_and_deterministic_builds",
+   "before": {
+    "outcome": "error",
+    "signature": "CalledProcessError: Command '['python3', '/tmp/claude-0/-home-user/d9b3f0a2-debf-5f4d-ae59-e66cdda61638/scratchpad/headc/project/osc-hole-field/workbench/component-preview/build.py', '--check']' returned non-zero exit status 1."
+   },
+   "after": {
+    "outcome": "error",
+    "signature": "CalledProcessError: Command '['python3', '/home/user/wt-b/project/osc-hole-field/workbench/component-preview/build.py', '--check']' returned non-zero exit status 1."
+   },
+   "cause": "baseline error whose message embeds the worktree path"
+  },
+  {
+   "class": "renamed_test",
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_test_register.FaTestRegister.test_by_construction_modules_pass_unchanged",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "replaced by a renamed test in this step"
+  },
+  {
+   "class": "new_test_passes",
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_test_register.FaTestRegister.test_gh_stable_left_passes_by_construction_at_step_2",
+   "before": null,
+   "after": {
+    "outcome": "pass"
+   },
+   "cause": "added or renamed in this step"
+  },
+  {
+   "class": "new_test_passes",
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_lock_exceptions.LockExceptions.test_tracked_list_is_sw201_sw401_rotation_and_domain_only",
+   "before": null,
+   "after": {
+    "outcome": "pass"
+   },
+   "cause": "added or renamed in this step"
+  },
+  {
+   "class": "renamed_test",
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_lock_exceptions.LockExceptions.test_tracked_list_is_sw201_sw401_rotation_only",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "replaced by a renamed test in this step"
+  },
+  {
+   "class": "registered_baseline_changed_signature",
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_native_component_fields.NativeComponentFieldsTests.test_complete_inventory_and_distinct_native_properties",
+   "before": {
+    "outcome": "fail",
+    "signature": "AssertionError: 3731 != 3787"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: 3765 != 3787"
+   },
+   "cause": "fa-test-register.json history (step 2+3)"
+  },
+  {
+   "class": "registered_baseline_changed_signature",
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_prerequisite_package_fields.PrerequisitePackageFieldsTests.test_control_all_packages_units_and_fixed_panel_hardware",
+   "before": {
+    "outcome": "fail",
+    "signature": "AssertionError: 339 != 418"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: 341 != 418"
+   },
+   "cause": "fa-test-register.json history (step 2+3)"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/schgen",
+   "test": "test_rail_ledger.RailLedger.test_complete_ledger_and_ref5050_pin",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: 656 != 650"
+   },
+   "cause": "current-value expectation follows the step (fitted ICs 650 -> 656, +5V capacitance 24.5 -> 25.1 uF, oscillator population); an expectation change with old, new and reason, not yet made"
+  },
+  {
+   "class": "baseline_now_passes",
+   "group": "current",
+   "directory": "scripts/schgen",
+   "test": "test_rail_options.RailOptions.test_actual_counts_and_fourth_case_gap",
+   "before": {
+    "outcome": "error",
+    "signature": "ValueError: captured package/panel count changed; re-evaluate options"
+   },
+   "after": {
+    "outcome": "pass"
+   },
+   "cause": "errored at 02f73029 (captured count changed); the count it expects matches after the step"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/schgen",
+   "test": "test_schematic_status.SchematicStatus.test_oscillator_population_and_totals_follow_current_source",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: '335.500 / 341.000 / 30.000' not found in 'Current captured population from `design/reports/current/oscillator.json`; whole packages, including unused powered channels, are counted.\\n\\nPer `oscillator` instance (O1, O3): 1 `AS3340D`, 2 `LM393BIDR`, 6 `OPA4196IDR`, 4 `OPA4197IDR`, 1 `SN74HC14DR`, 4 `TMUX7412FRRPR`.\\n\\nPer `oscillator_tssop_o2` instance (O2): 1 `AS3340D`, 2 `LM393BID"
+   },
+   "cause": "current-value expectation follows the step (fitted ICs 650 -> 656, +5V capacitance 24.5 -> 25.1 uF, oscillator population); an expectation change with old, new and reason, not yet made"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/schgen",
+   "test": "test_supply_architecture.SupplyArchitectureTests.test_abstract_boundary_and_historical_conflict_are_separate",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'+12V': 49.9, '-12V': 42.7, '+5V': 25.1} != {'+12V': 49.9, '-12V': 42.7, '+5V': 24.5}"
+   },
+   "cause": "current-value expectation follows the step (fitted ICs 650 -> 656, +5V capacitance 24.5 -> 25.1 uF, oscillator population); an expectation change with old, new and reason, not yet made"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.RuledList.test_the_ruled_list_passes_the_checker",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: Lists differ: [('stale', 'files_sha256 design/partition/[53 chars]43')] != []"
+   },
+   "cause": "reader of design/partition/partition.json (or floorplan-candidate.json) whose retained output pins the pre-step digest fa5a3af2 -> b88c6141: stack geometry candidate and link gate, fixings, mechanics, thermal, trimmers, mc04_s8 replacement; DS-361 asked for these readers to be classified before step 2 (unaffected, generator-refreshed or registered superseded), and the DS-362 (2) reader search covered netlists, board definitions and link-family.json only"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.Staleness.test_regenerated_json_equals_the_retained_file",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [1166 chars]n\": \"b88c61417b4327d3d3f33dcb2959be2a2d76684b8[77488 chars]n}\\n' != '{\\n [1166 chars]n\": \"fa5a3af26afd5d5fa1d0507bad035c29d03cdeae4[77488 chars]n}\\n' : stale; regenerate with: python3 scripts/stack/fixings/fixings.py"
+   },
+   "cause": "reader of design/partition/partition.json (or floorplan-candidate.json) whose retained output pins the pre-step digest fa5a3af2 -> b88c6141: stack geometry candidate and link gate, fixings, mechanics, thermal, trimmers, mc04_s8 replacement; DS-361 asked for these readers to be classified before step 2 (unaffected, generator-refreshed or registered superseded), and the DS-362 (2) reader search covered netlists, board definitions and link-family.json only"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.Staleness.test_regenerated_readme_equals_the_retained_file",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: '# Fi[16265 chars]on | b88c61417b4327d3d3f33dcb2959be2a2d76684b8[1248 chars]s.\\n' != '# Fi[16265 chars]on | fa5a3af26afd5d5fa1d0507bad035c29d03cdeae4[1248 chars]s.\\n'"
+   },
+   "cause": "reader of design/partition/partition.json (or floorplan-candidate.json) whose retained output pins the pre-step digest fa5a3af2 -> b88c6141: stack geometry candidate and link gate, fixings, mechanics, thermal, trimmers, mc04_s8 replacement; DS-361 asked for these readers to be classified before step 2 (unaffected, generator-refreshed or registered superseded), and the DS-362 (2) reader search covered netlists, board definitions and link-family.json only"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.Gate.test_gate_file_equals_a_fresh_generation",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [1136 chars]n\": \"b88c61417b4327d3d3f33dcb2959be2a2d76684b8[725951 chars]n}\\n' != '{\\n [1136 chars]n\": \"fa5a3af26afd5d5fa1d0507bad035c29d03cdeae4[725951 chars]n}\\n' : link-gate.json is stale; regenerate with: python3 scripts/stack/geometry/links_gate.py"
+   },
+   "cause": "reader of design/partition/partition.json (or floorplan-candidate.json) whose retained output pins the pre-step digest fa5a3af2 -> b88c6141: stack geometry candidate and link gate, fixings, mechanics, thermal, trimmers, mc04_s8 replacement; DS-361 asked for these readers to be classified before step 2 (unaffected, generator-refreshed or registered superseded), and the DS-362 (2) reader search covered netlists, board definitions and link-family.json only"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.RetainedFiles.test_retained_files_equal_a_fresh_generation",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [772 chars]n\": \"b88c61417b4327d3d3f33dcb2959be2a2d76684b8[1193775 chars]n}\\n' != '{\\n [772 chars]n\": \"fa5a3af26afd5d5fa1d0507bad035c29d03cdeae4[1193775 chars]n}\\n' : link-candidate.json is stale; regenerate with: python3 scripts/stack/geometry/links.py"
+   },
+   "cause": "reader of design/partition/partition.json (or floorplan-candidate.json) whose retained output pins the pre-step digest fa5a3af2 -> b88c6141: stack geometry candidate and link gate, fixings, mechanics, thermal, trimmers, mc04_s8 replacement; DS-361 asked for these readers to be classified before step 2 (unaffected, generator-refreshed or registered superseded), and the DS-362 (2) reader search covered netlists, board definitions and link-family.json only"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_stack_geometry.CommittedCandidate.test_candidate_is_not_stale",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: 'f1d71c0bc28e0c8ca2ce197f163befd819a913a8a06e15ba941eecb067336161' != '8dcb613477008b01670218f3b091adbfa2d268792769d395e3dfeb334db4472c'"
+   },
+   "cause": "reader of design/partition/partition.json (or floorplan-candidate.json) whose retained output pins the pre-step digest fa5a3af2 -> b88c6141: stack geometry candidate and link gate, fixings, mechanics, thermal, trimmers, mc04_s8 replacement; DS-361 asked for these readers to be classified before step 2 (unaffected, generator-refreshed or registered superseded), and the DS-362 (2) reader search covered netlists, board definitions and link-family.json only"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_stack_geometry.CommittedCandidate.test_committed_candidate_fails_only_on_the_needs_design_items",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: Lists differ: ['fixing_reach', 'staleness'] != ['fixing_reach']"
+   },
+   "cause": "reader of design/partition/partition.json (or floorplan-candidate.json) whose retained output pins the pre-step digest fa5a3af2 -> b88c6141: stack geometry candidate and link gate, fixings, mechanics, thermal, trimmers, mc04_s8 replacement; DS-361 asked for these readers to be classified before step 2 (unaffected, generator-refreshed or registered superseded), and the DS-362 (2) reader search covered netlists, board definitions and link-family.json only"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_stack_geometry.CommittedCandidate.test_tracked_outputs_depend_on_inputs_only",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [2020 chars]n\": \"b88c61417b4327d3d3f33dcb2959be2a2d76684b8[320077 chars]n}\\n' != '{\\n [2020 chars]n\": \"fa5a3af26afd5d5fa1d0507bad035c29d03cdeae4[320077 chars]n}\\n' : stack-candidate.json differs from a fresh generation; regenerate with: python3 scripts/stack/geometry/generate.py && python3 scripts/stack/geometry/check.py"
+   },
+   "cause": "reader of design/partition/partition.json (or floorplan-candidate.json) whose retained output pins the pre-step digest fa5a3af2 -> b88c6141: stack geometry candidate and link gate, fixings, mechanics, thermal, trimmers, mc04_s8 replacement; DS-361 asked for these readers to be classified before step 2 (unaffected, generator-refreshed or registered superseded), and the DS-362 (2) reader search covered netlists, board definitions and link-family.json only"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_stack_geometry.Staleness.test_hand_edited_candidate_is_stale",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: False is not true : [\"fixing_reach: pair JL-K-9 at [159, 38] misses the 40 mm reach on the K and front side (K side [126.649, 'POWER-JL-AGND3'], front side [126.649, 'POWER-JL-AGND3'])\", \"fixing_reach: pair JL-K-8 at [142, 38] misses the 40 mm reach on the K and front side (K side [123.179, 'POWER-JL-AGND3'], front side [123.179, 'POWER-JL-AGND3'])\", \"fixing_reach: pair JL-K-7 at ["
+   },
+   "cause": "reader of design/partition/partition.json (or floorplan-candidate.json) whose retained output pins the pre-step digest fa5a3af2 -> b88c6141: stack geometry candidate and link gate, fixings, mechanics, thermal, trimmers, mc04_s8 replacement; DS-361 asked for these readers to be classified before step 2 (unaffected, generator-refreshed or registered superseded), and the DS-362 (2) reader search covered netlists, board definitions and link-family.json only"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/stack/link_electrical",
+   "test": "test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [315 chars]idate.json\",\\n  \"allocation_sha256\": \"8c1bee03[25365 chars]n}\\n' != '{\\n [315 chars]idate-sub.json\",\\n  \"allocation_sha256\": \"077e[25369 chars]n}\\n'"
+   },
+   "cause": "retained FA contact bounds name fh12-allocation-candidate.json; the projection now reads fh12-allocation-candidate-sub.json; refresh through its generator or register"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/stack/mechanics",
+   "test": "test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'sta[320 chars]6': 'b88c61417b4327d3d3f33dcb2959be2a2d76684b8[66568 chars]]}}}} != {'sta[320 chars]6': 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae4[66568 chars]]}}}}"
+   },
+   "cause": "reader of design/partition/partition.json (or floorplan-candidate.json) whose retained output pins the pre-step digest fa5a3af2 -> b88c6141: stack geometry candidate and link gate, fixings, mechanics, thermal, trimmers, mc04_s8 replacement; DS-361 asked for these readers to be classified before step 2 (unaffected, generator-refreshed or registered superseded), and the DS-362 (2) reader search covered netlists, board definitions and link-family.json only"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/stack/mechanics",
+   "test": "test_stack_mechanics.TestTerms.test_repository_sources_unchanged",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: False is not true : S-PART"
+   },
+   "cause": "reader of design/partition/partition.json (or floorplan-candidate.json) whose retained output pins the pre-step digest fa5a3af2 -> b88c6141: stack geometry candidate and link gate, fixings, mechanics, thermal, trimmers, mc04_s8 replacement; DS-361 asked for these readers to be classified before step 2 (unaffected, generator-refreshed or registered superseded), and the DS-362 (2) reader search covered netlists, board definitions and link-family.json only"
+  },
+  {
+   "class": "renamed_test",
+   "group": "current",
+   "directory": "scripts/stack/power_posts",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": null,
+   "cause": "replaced by a renamed test in this step"
+  },
+  {
+   "class": "path_only",
+   "group": "current",
+   "directory": "scripts/stack/studies/mc04_c1_capacity",
+   "test": "setUpClass (test_capacity.CurrentScene)",
+   "before": {
+    "outcome": "error",
+    "signature": "AdmissionError: stale input (regenerate the link gate first): design/stack/geometry/links/link-era-replacements.json"
+   },
+   "after": {
+    "outcome": "error",
+    "signature": "AdmissionError: stale input (regenerate the link gate first): design/partition/floorplan-candidate.json, design/partition/partition.json, design/stack/geometry/links/link-era-replacements.json"
+   },
+   "cause": "baseline error whose message embeds the worktree path"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/stack/studies/mc04_s8_replacement",
+   "test": "test_replacement.Study.test_result_is_a_fresh_build",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [55247 chars]     10.95,\\n     84.95,\\n     87.12,\\n     23[2917 chars]n}\\n' != '{\\n [55247 chars]     34.11,\\n     84.95,\\n     87.12,\\n     23[2916 chars]n}\\n'"
+   },
+   "cause": "reader of design/partition/partition.json (or floorplan-candidate.json) whose retained output pins the pre-step digest fa5a3af2 -> b88c6141: stack geometry candidate and link gate, fixings, mechanics, thermal, trimmers, mc04_s8 replacement; DS-361 asked for these readers to be classified before step 2 (unaffected, generator-refreshed or registered superseded), and the DS-362 (2) reader search covered netlists, board definitions and link-family.json only"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/stack/thermal",
+   "test": "test_thermal.Screen.test_inputs_and_pins_match_the_repository",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: Lists differ: ['stored inputs differ from the repository[212 chars]rds'] != []"
+   },
+   "cause": "reader of design/partition/partition.json (or floorplan-candidate.json) whose retained output pins the pre-step digest fa5a3af2 -> b88c6141: stack geometry candidate and link gate, fixings, mechanics, thermal, trimmers, mc04_s8 replacement; DS-361 asked for these readers to be classified before step 2 (unaffected, generator-refreshed or registered superseded), and the DS-362 (2) reader search covered netlists, board definitions and link-family.json only"
+  },
+  {
+   "class": "returned_for_ruling",
+   "group": "current",
+   "directory": "scripts/stack/trimmers",
+   "test": "test_trimmers.CandidateChecks.test_recorded_candidate",
+   "before": {
+    "outcome": "pass"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: Lists differ: ['stale source: design/partition/partition.json', 'stale canonical geometry'] != []"
+   },
+   "cause": "reader of design/partition/partition.json (or floorplan-candidate.json) whose retained output pins the pre-step digest fa5a3af2 -> b88c6141: stack geometry candidate and link gate, fixings, mechanics, thermal, trimmers, mc04_s8 replacement; DS-361 asked for these readers to be classified before step 2 (unaffected, generator-refreshed or registered superseded), and the DS-362 (2) reader search covered netlists, board definitions and link-family.json only"
+  },
+  {
+   "class": "baseline_changed_signature",
+   "group": "pinned_current_tree",
+   "directory": "design/architecture-278/implementation/stage54/power-cleanup",
+   "test": "test_cleanup.EvidenceTests.test_source_bindings",
+   "before": {
+    "outcome": "fail",
+    "signature": "AssertionError: '71533395efeea8882de5774f24d0aea7d536428f07b936689bfbfd9d2245a74b' != '8c836fd36e617d2ee0bafefd742a4cc6c4d7855feeb306feea3783211e74ae16'"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: 'af7033703f1cda5e7fb31c49f6f0fa3b8519da2f888b529d6b6a20d3e2047f2f' != '8c836fd36e617d2ee0bafefd742a4cc6c4d7855feeb306feea3783211e74ae16'"
+   },
+   "cause": "baseline failure before the step; its message now carries the new partition.json / source digests"
+  },
+  {
+   "class": "baseline_changed_signature",
+   "group": "pinned_current_tree",
+   "directory": "scripts/checks",
+   "test": "stage54_tests.EvidenceTests.test_source_bindings",
+   "before": {
+    "outcome": "fail",
+    "signature": "AssertionError: '71533395efeea8882de5774f24d0aea7d536428f07b936689bfbfd9d2245a74b' != '8c836fd36e617d2ee0bafefd742a4cc6c4d7855feeb306feea3783211e74ae16'"
+   },
+   "after": {
+    "outcome": "fail",
+    "signature": "AssertionError: 'af7033703f1cda5e7fb31c49f6f0fa3b8519da2f888b529d6b6a20d3e2047f2f' != '8c836fd36e617d2ee0bafefd742a4cc6c4d7855feeb306feea3783211e74ae16'"
+   },
+   "cause": "baseline failure before the step; its message now carries the new partition.json / source digests"
+  },
+  {
+   "class": "path_only",
+   "group": "pinned_current_tree",
+   "directory": "scripts/checks",
+   "test": "test_protection_study_applicability.ProtectionStudyApplicability.test_direct_script_runs_without_pythonpath_from_another_directory",
+   "before": {
+    "outcome": "error",
+    "signature": "CalledProcessError: Command '['/usr/local/bin/python3', '/tmp/claude-0/-home-user/d9b3f0a2-debf-5f4d-ae59-e66cdda61638/scratchpad/headc/scripts/checks/protection_study_applicability.py']' returned non-zero exit status 1."
+   },
+   "after": {
+    "outcome": "error",
+    "signature": "CalledProcessError: Command '['/usr/local/bin/python3', '/home/user/wt-b/scripts/checks/protection_study_applicability.py']' returned non-zero exit status 1."
+   },
+   "cause": "baseline error whose message embeds the worktree path"
+  }
+ ]
+}

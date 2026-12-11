@@ -1,0 +1,422 @@
+diff --git a/design/partition/fa8-gate.json b/design/partition/fa8-gate.json
+index 74d68546..6cf2b900 100644
+--- a/design/partition/fa8-gate.json
++++ b/design/partition/fa8-gate.json
+@@ -6576,6 +6576,26 @@
+     "power": "follows the tier A boards/EL/board_bulk_reserve change: capacitance finite_bulk_reservations EL rects of UNSELECTED-BULK-2 and -3 end at x 214.5 instead of 215.5; no figure changes"
+    },
+    "diff_record": "scripts/stack/studies/fa_stage1b/records/step5-diff.json"
++  },
++  {
++   "step": "6",
++   "decision": "DS-256, DS-361, DS-363, DS-366, DS-367",
++   "commit": "this commit",
++   "tier_C": "byte-equal to pre_fa.path_digests; no tier C path changed in this step",
++   "changed_paths": {
++    "boards/K/outline": "tier A: partition-input.json boards.K gains the DS-256 cut-out x 4..98, y 8..118.5 (equal to the v8-osc-core 2d6ddeaa Edge.Cuts less (100, 50)); 6 -> 8 vertices",
++    "boards/K/supports_mm": "tier A: partition-input.json boards.K supports_mm[0] (K-SUP-1) moves from (6.5, 10.5), now inside the cut-out, to (15.5, 121) on board material (DS-363 STOP 3: COLLAR-K-SUP-1 moves with its hole)",
++    "supports/K-SUP-1": "tier A: follows boards/K/supports_mm; position_mm (6.5, 10.5) -> (15.5, 121); hole, post and collar diameters unchanged"
++   },
++   "cutout_placements": {
++    "rule": "DS-363 STOP 3: K parts of the GH-era floorplan-candidate.json whose courtyards meet the K cut-out are expected and registered; stage 1c retained placement replaces them and its gate is 0",
++    "source": "design/partition/floorplan-candidate.json placements, board K, courtyard_mm intersecting x 4..98, y 8..118.5 (open intervals)",
++    "count": 252,
++    "refs_sha256": "574dcdedabe3fdf032a5d4f85b53ec9e6f4a39500ebbdc8939a3f499d61451f2",
++    "refs_sha256_form": "sha256 of the sorted refs joined by newline",
++    "stage_1c_gate": 0
++   },
++   "diff_record": "scripts/stack/studies/fa_stage1b/records/step6-diff.json"
+   }
+  ]
+ }
+diff --git a/design/partition/partition-input.json b/design/partition/partition-input.json
+index 84782fbf..48c7b037 100644
+--- a/design/partition/partition-input.json
++++ b/design/partition/partition-input.json
+@@ -791,6 +791,14 @@
+       "outline": [
+         [
+           4,
++          118.5
++        ],
++        [
++          98,
++          118.5
++        ],
++        [
++          98,
+           8
+         ],
+         [
+@@ -824,8 +832,8 @@
+       ],
+       "supports_mm": [
+         [
+-          6.5,
+-          10.5
++          15.5,
++          121
+         ],
+         [
+           311.5,
+diff --git a/design/stack/geometry/parameters.json b/design/stack/geometry/parameters.json
+index a38213de..4649106d 100644
+--- a/design/stack/geometry/parameters.json
++++ b/design/stack/geometry/parameters.json
+@@ -19,6 +19,11 @@
+     "notch_basis": "RV601 pad 4 (C:F1.FREQ) copper 0.65 mm to the edge at x 92.35 (666c755b); adopted into boards.P in FA step 5 (DS-363, DS-364)",
+     "basis": "boards.P outline of partition-input.json before FA step 5 (e650ae56). The tabs and the RV601 notch (666c755b) are adopted into boards.P in step 5 (DS-363); each tab rect still reaches this body edge; the link model searches P front fields on this body and the P interior site grid is anchored to it (DS-366); check.py proves that boards.P equals this body plus the five tabs and the notch"
+   },
++  "k_body_outline": {
++    "outline": [[4, 8], [314, 8], [314, 246], [258, 246], [258, 292], [4, 292]],
++    "cutout_rect": [4, 8, 98, 118.5],
++    "basis": "boards.K outline of partition-input.json before FA step 6 (8caf87a0). Step 6 adopts the DS-256 cut-out x 4..98, y 8..118.5 into boards.K; the link gate searches K slots and K fields on this body and checks legality on the real boards.K outline (DS-366 step 6 rule); the gate test proves that boards.K equals this body less the cut-out"
++  },
+   "board_edge_margin_mm": 0.3,
+   "board_edge_margin_basis": "scripts/partition/README.md 0.30 mm board-edge allocation; applied to every K-outline containment test of the measurements",
+   "K_probe_regions_mm": {
+diff --git a/scripts/checks/partition35_mechanical.py b/scripts/checks/partition35_mechanical.py
+index 27544499..e6b201d2 100644
+--- a/scripts/checks/partition35_mechanical.py
++++ b/scripts/checks/partition35_mechanical.py
+@@ -39,6 +39,11 @@ def core_rear_envelope(source, allowance):
+ def build():
+     src=json.loads((ROOT/'design/partition/partition-input.json').read_text());io=json.loads((ROOT/'design/reports/io-partition.json').read_text());ports=json.loads((ROOT/'design/partition/connector-packing-candidate.json').read_text());optical=json.loads((ROOT/'design/partition/stage-optical-candidate.json').read_text());lock={p['uid']:p for p in json.loads((ROOT/'design/grid/placements.lock.json').read_text())['placements']}
+     errors=[];supports=[];parts=io['physical_packages']
++    flat=json.loads((ROOT/'design/partition/link-family.json').read_text())['family']=='fh12_flat_link'
++    # DS-363 STOP 3: under fh12_flat_link the retained GH headers are SUPERSEDED, so their terms are report-only;
++    # outline, support, hole and service-aperture terms keep gating, and support against FH12 parts is a stage 1c gate.
++    header_report=[]
++    header_term=header_report.append if flat else errors.append
+     for b,s in src['boards'].items():
+         points=list(s['supports_mm'])
+         if b in ('EL','P'):points +=[h['center_mm'] for h in optical['support_posts'] if b=='EL' or h['center_mm'][1]>=176]
+@@ -54,7 +59,7 @@ def build():
+                 if h['board']!=b:continue
+                 # EL collar is on the front; rear header only sees the Ø2 post.
+                 r=1 if b=='EL' else 1.6
+-                if rect_collision([x-r,y-r,x+r,y+r],h['land_courtyard_mm'],0):errors.append('support/header '+b+' '+h['id'])
++                if rect_collision([x-r,y-r,x+r,y+r],h['land_courtyard_mm'],0):header_term('support/header '+b+' '+h['id'])
+             # All main outlines are orthogonal; corners/notches remain excluded.
+             polygon=s['outline'];xs=[p[0] for p in polygon];ys=[p[1] for p in polygon]
+             if not(min(xs)<=box[0] and box[2]<=max(xs) and min(ys)<=box[1] and box[3]<=max(ys)):errors.append('support outside outline '+b)
+@@ -71,7 +76,7 @@ def build():
+                         for ref,q in pads(p,lock):
+                             if rect_collision(box,q,.25):errors.append('load power pad overlaps '+ref)
+                 for h in ports['headers']:
+-                    if h['board']==b and rect_collision(box,h['land_courtyard_mm'],.25):errors.append('load pad/header '+h['id'])
++                    if h['board']==b and rect_collision(box,h['land_courtyard_mm'],.25):header_term('load pad/header '+h['id'])
+                 for h in supports:
+                     if h['board']==b:
+                         X,Y=h['center_mm']
+@@ -90,7 +95,7 @@ def build():
+                 for ref,q in pads(p,lock):
+                     if rect_collision(box,q,.25):errors.append('bulk reservation overlaps hardware pad '+b+' '+ref)
+             for h in ports['headers']:
+-                if h['board']==b and h['side']==reserve['side'] and rect_collision(box,h['land_courtyard_mm'],.25):errors.append('bulk reservation overlaps header '+h['id'])
++                if h['board']==b and h['side']==reserve['side'] and rect_collision(box,h['land_courtyard_mm'],.25):header_term('bulk reservation overlaps header '+h['id'])
+             if b=='K':
+                 for h in ports['K_service_apertures']:
+                     if rect_collision(box,h['box_mm'],.25):errors.append('bulk reservation overlaps service hole '+h['header_id'])
+@@ -102,7 +107,7 @@ def build():
+         for ref,box in pads(p,lock):
+             if rect_collision(carrier['rear_rect_mm'],box,.25):errors.append('seam carrier/TH pad '+ref)
+     for h in ports['headers']:
+-        if h['board'] in JACK_BOARDS and rect_collision(carrier['rear_rect_mm'],h['native_cached_courtyard_envelope_mm'],.25):errors.append('seam carrier/header '+h['id'])
++        if h['board'] in JACK_BOARDS and rect_collision(carrier['rear_rect_mm'],h['native_cached_courtyard_envelope_mm'],.25):header_term('seam carrier/header '+h['id'])
+     datum=[
+       {'family':'WQP518MA jack','source':'design/mechanical/facts/jack.json','pcb_face_z_mm':-10,'required_board_to_panel_rear_shoulder_mm':8,'panel_method':'nut/bushing clamps directly to 2 mm flat panel','sourced_status':'seated shoulder, thread and clamp range UNSOURCED','verdict':'CONDITIONAL requirement only; installed reach NOT RUN #65'},
+       {'family':'Bourns PTV09A-4020F pot family','source':'design/mechanical/facts/pot.json','pcb_face_z_mm':-11.8,'shaft_L_mm':20,'shaft_L_tolerance_mm':.5,'panel_aperture_mm':6.3,'body_front_requirement_z_mm':-5,'sourced_status':'L is SOURCED but not PCB-to-tip datum; actual seated body height UNSOURCED','support':'custom insulating body carrier captures sides; knob torque bypasses solder mounting legs','verdict':'CONDITIONAL body/shaft reach and capless-use coupon NOT RUN #65'},
+@@ -111,7 +116,8 @@ def build():
+       {'family':'Alps SRBV160803','source':'design/mechanical/selector-assembly.json','pcb_face_z_mm':[-16,-29],'population_by_plane':[3,2],'body_tail_z_mm':[[-20,-8.5],[-33,-21.5]],'sourced_main_body_from_mount_face_mm':[0,7.5],'sourced_rear_terminal_reach_from_mount_face_mm':[-4,0],'source_locator':'Alps Drawing No.7, physical PDF page3, PC board mounting face side-view datum','GH7_main_body_from_mount_face_mm':[-5.65,-1.6],'front_body_to_GH7_body_nominal_gap_mm':1.6,'rear_terminal_and_mount_land_check':'Every retained TH pad projection versus full GH7 courtyard checked by connector_packing35; minimum mounting-copper gap0.35mm. Rear tail/solder must remain in the reserved footprint projection; unknown solid-leg/tail tolerance is NOT inferred from bore diameter.','support':'source-selected stepped M9 carrier, five indexed knobs and two keyed extensions','verdict':'Existing conditional nominal envelope retained; installed fit NOT RUN #55'},
+       {'family':'Complete stage optical board','source':'design/partition/stage-optical-candidate.json','pcb_face_z_mm':-4.2,'thickness_mm':.4,'front_component_height_max_mm':1.75,'nominal_panel_gap_mm':.45,'nonpassing_pot_body_front_requirement_z_mm':-5,'nominal_rear_gap_mm':.4,'passages':{'switch':18,'button':6,'pot':18},'verdict':'Nominal proposal only; tolerance/stiffness NOT RUN #65 and optical #64'},
+       {'family':'JST GH top-entry harness','source':'design/connectors/jst-gh.json','mated_reference_height_mm':7.3,'sourced_status':'SOURCED reference only; no manufacturer tolerance','verdict':'Local-plane geometry/ribbon proposal; installed mating/tool/loom NOT RUN #65'}]
+-    return {'schema_version':1,'status':'FAIL' if errors else 'PASS - nominal reservation checks; hardware seating/tolerances NOT RUN','errors':errors,'supports':supports,'jack_seam_carrier':carrier,'factory_load_power_pads':powerpads,'datum_table':datum,
++    report={'gh_header_terms_report_only':{'rule':'DS-363 STOP 3: GH-header terms are report-only under fh12_flat_link; support against FH12 parts and slots is a stage 1c gate','terms':header_report}} if flat else {}
++    return {'schema_version':1,'status':'FAIL' if errors else 'PASS - nominal reservation checks; hardware seating/tolerances NOT RUN','errors':errors,**report,'supports':supports,'jack_seam_carrier':carrier,'factory_load_power_pads':powerpads,'datum_table':datum,
+             'panel':{'thickness_mm':2,'front_support_drill_count':0,'method':'PROPOSAL segmented perimeter clips within the 0..3 mm border only where clear of hardware and internal support collars; no continuous solid lip or selected clip profile. Side fasteners enter the enclosure. No internal 35-post holes in front artwork. #37 checks projected border conflicts; installed clip fit remains NOT RUN #65.'},
+             'K_rear':core_rear_envelope(src,json.loads((ROOT/'design/mechanical/core-rear-allowance.json').read_text())),
+             'load_cases':{'jack_insertion_N':30,'knob_lateral_N':10,'knob_torque_Nm':.2,'button_press_N':5,'harness_pull_N':5,'transport_acceleration_g':10,'status':'PROPOSAL test requirements; no strength PASS'},
+diff --git a/scripts/checks/test_partition35_mechanical.py b/scripts/checks/test_partition35_mechanical.py
+index 9844c2fb..4f6cfa53 100644
+--- a/scripts/checks/test_partition35_mechanical.py
++++ b/scripts/checks/test_partition35_mechanical.py
+@@ -31,3 +31,29 @@ class CoreRearEnvelopeTests(unittest.TestCase):
+     def test_negative_clearance_is_rejected(self):
+         with self.assertRaisesRegex(ValueError, 'negative component clearance'):
+             core_rear_envelope(self.source, {'component_height_ceiling_mm': 19})
++
++
++class FlatLinkHeaderTermsTests(unittest.TestCase):
++    """DS-363 STOP 3: GH-header terms are report-only under fh12_flat_link; support and outline terms keep gating."""
++
++    def test_header_term_is_reported_not_gating(self):
++        from scripts.checks.partition35_mechanical import build
++        report = build()
++        self.assertEqual(report['errors'], [])
++        self.assertIn('support/header K JL-K-19-K', report['gh_header_terms_report_only']['terms'])
++        self.assertIn([15.5, 121], [s['center_mm'] for s in report['supports'] if s['board'] == 'K'])
++
++    def test_support_outside_outline_still_gates(self):
++        from unittest import mock
++        from scripts.checks import partition35_mechanical as m
++        source = json.loads((ROOT/'design/partition/partition-input.json').read_text())
++        source['boards']['K']['supports_mm'][0] = [2.0, 121]
++        real = m.Path.read_text
++
++        def fake(path, *a, **k):
++            if path.name == 'partition-input.json':
++                return json.dumps(source)
++            return real(path, *a, **k)
++        with mock.patch.object(m.Path, 'read_text', fake):
++            report = m.build()
++        self.assertIn('support outside outline K', report['errors'])
+diff --git a/scripts/partition/test_fa8_gate.py b/scripts/partition/test_fa8_gate.py
+index 3245b4ba..9baa6f92 100644
+--- a/scripts/partition/test_fa8_gate.py
++++ b/scripts/partition/test_fa8_gate.py
+@@ -49,6 +49,24 @@ class Fa8Gate(unittest.TestCase):
+         self.assertIn('harnesses', bad)
+         self.assertIn(f"boards/{doc['boards'][0]['board_key']}/face_z_mm", bad)
+ 
++    def test_k_cutout_placements_are_registered(self):
++        """DS-363 STOP 3: the K parts whose floorplan courtyards meet the K cut-out are the registered set."""
++        import hashlib
++        reg = [s['cutout_placements'] for s in self.gate['steps'] if 'cutout_placements' in s]
++        self.assertEqual(len(reg), 1)
++        reg = reg[0]
++        doc = json.loads((ROOT / g.PARTITION).read_text())
++        outline = [b for b in doc['boards'] if b['board_key'] == 'K'][0]['outline']
++        self.assertEqual(outline[:3], [[4, 118.5], [98, 118.5], [98, 8]])
++        cut = [4, 8, 98, 118.5]
++        floor = json.loads((ROOT / 'design/partition/floorplan-candidate.json').read_text())
++        refs = sorted(p['ref'] for p in floor['placements'] if p['board'] == 'K'
++                      and p['courtyard_mm'][0] < cut[2] and cut[0] < p['courtyard_mm'][2]
++                      and p['courtyard_mm'][1] < cut[3] and cut[1] < p['courtyard_mm'][3])
++        self.assertEqual(len(refs), reg['count'])
++        self.assertEqual(hashlib.sha256('\n'.join(refs).encode()).hexdigest(), reg['refs_sha256'])
++        self.assertEqual(reg['stage_1c_gate'], 0)
++
+     def test_tiers(self):
+         self.assertEqual(g.tier('assignment/components/SW201'), 'A')
+         self.assertEqual(g.tier('boards/K/outline'), 'A')
+diff --git a/scripts/stack/geometry/links.py b/scripts/stack/geometry/links.py
+index f04150d7..9241d987 100644
+--- a/scripts/stack/geometry/links.py
++++ b/scripts/stack/geometry/links.py
+@@ -179,10 +179,15 @@ class Model:
+         opts = inp['opts']
+         self.margin = val(opts['board_edge_margin_mm'])
+         self.outline = {b['board_key']: b['outline'] for b in ci['partition']['boards']}
++        self.real_outline = dict(self.outline)
+         # DS-366: P front fields search the P body; whether links may use the tabs adopted into boards.P is a stage 1c question
+         # a snapshot from before step 5 has no p_body_outline; its partition P outline is the body
+         if 'p_body_outline' in params:
+             self.outline['P'] = params['p_body_outline']['outline']
++        # DS-366 step 6: K slots and K fields search the pre-cut-out K body; the gate checks them on the real boards.K
++        # outline (links_gate.k_outline_legality); a snapshot from before step 6 has no k_body_outline
++        if 'k_body_outline' in params:
++            self.outline['K'] = params['k_body_outline']['outline']
+         lock = inp['raw']['lock']['placements']
+         self.panel = {k: {r['ref'] for r in lock if r['kind'] in PANEL_KINDS and r.get('domain') == k} for k in FRONTS}
+         drop = {'K': set(sg.retired_k_headers(ci)) | {s['K_replaces'] for s in sites if s['K_replaces']}}
+diff --git a/scripts/stack/geometry/links_gate.py b/scripts/stack/geometry/links_gate.py
+index 343f051c..c0517625 100644
+--- a/scripts/stack/geometry/links_gate.py
++++ b/scripts/stack/geometry/links_gate.py
+@@ -1237,6 +1237,73 @@ def all_screens_check(ctx, out, ways=None):
+             'links_checked': checked, 'rows': rows}
+ 
+ 
++def _seg_dist(r, a, b):
++    """Distance from rect `r` to the axis-parallel segment a-b."""
++    (xa, ya), (xb, yb) = a, b
++    dx = max(min(xa, xb) - r[2], 0.0, r[0] - max(xa, xb))
++    dy = max(min(ya, yb) - r[3], 0.0, r[1] - max(ya, yb))
++    return math.hypot(dx, dy)
++
++
++def k_body_composition(params, k_real):
++    """DS-366 step 6: boards.K equals the k_body_outline body less its cut-out rect. Returns the errors."""
++    body = (params.get('k_body_outline') or {})
++    if not body:
++        return []
++    x0, y0, x1, y1 = body['cutout_rect']
++    errs = []
++    if abs(links.poly_area(body['outline']) - (x1 - x0) * (y1 - y0) - links.poly_area(k_real)) > 1e-6:
++        errs.append('boards.K area is not the K body area less the cut-out')
++    if not sg.rect_inside_poly(body['cutout_rect'], body['outline'], 0.0):
++        errs.append('the K cut-out is not inside the K body')
++    corners = {(x0, y0), (x1, y0), (x1, y1), (x0, y1)}
++    if not {tuple(v) for v in k_real} <= {tuple(v) for v in body['outline']} | corners:
++        errs.append('a boards.K vertex is neither a K body vertex nor a cut-out corner')
++    return errs
++
++
++def k_outline_legality(ctx, out, k_real, cut, supports, notch_links=()):
++    """DS-366 step 6 rule: the search runs on the pre-cut-out K body; every placed link is legal on the real boards.K
++    outline: slot inside with the slot web, K field inside with the board-edge margin, K tail on board material and no
++    K rect over a support collar. The DS-345 notch exception (as limited by DS-367) covers a listed slot whose only
++    edge inside the web is the open cut-out edge, with slot, K field and K tail on board material. Raises on an error."""
++    mg, web = ctx.model.margin, ctx.web
++    segs = [(k_real[i], k_real[(i + 1) % len(k_real)]) for i in range(len(k_real))]
++    open_edge = sorted([[cut[2], cut[1]], [cut[2], cut[3]]])
++    errs, notched, checked = [], [], 0
++    for r in out:
++        if not r.get('placed') or r.get('gone'):
++            continue
++        checked += 1
++        g, lid = r['geometry'], r['id']
++        slot_ok = sg.rect_inside_poly(g['slot'], k_real, web)
++        if not slot_ok and lid in notch_links:
++            short = [sorted([list(a), list(b)]) for a, b in segs if _seg_dist(g['slot'], a, b) < web - 1e-9]
++            on = all(sg.rect_inside_poly(g[k], k_real, 0.0) and not sg.inter(g[k], cut)
++                     for k in ('slot', 'K_connector', 'K_tail'))
++            slot_ok = short == [open_edge] and on and g['slot'][0] >= cut[2]
++            if slot_ok:
++                notched.append({'link': lid, 'gap_to_cut_out_edge_mm': r4(g['slot'][0] - cut[2])})
++        if not slot_ok:
++            errs.append('%s: slot within %.1f mm of the real K edge or outside K' % (lid, web))
++        if not sg.rect_inside_poly(g['K_connector'], k_real, mg):
++            errs.append('%s: K field outside the real K outline less %.2f mm' % (lid, mg))
++        if not sg.rect_inside_poly(g['K_tail'], k_real, 0.0):
++            errs.append('%s: K tail off the real K outline' % lid)
++        for (x, y), d in supports:
++            for k in ('slot', 'K_connector', 'K_tail'):
++                q = g[k]
++                if math.hypot(max(q[0] - x, 0, x - q[2]), max(q[1] - y, 0, y - q[3])) <= d / 2:
++                    errs.append('%s: %s meets the support collar at (%g, %g), d %g' % (lid, k, x, y, d))
++    if errs:
++        raise ValueError('K outline legality (DS-366 step 6): ' + '; '.join(errs))
++    return {'rule': 'DS-366 step 6: search on parameters.json k_body_outline; legality on the real boards.K outline '
++                    '(slot web %.1f mm, K field margin %.2f mm, K tail on board material, support collars); the DS-345 '
++                    'notch exception as limited by DS-367' % (web, mg),
++            'links_checked': checked, 'notch_exceptions': notched,
++            'composition': 'boards.K = k_body_outline less cutout_rect'}
++
++
+ def open_findings(gopts):
+     """DS-369, DS-370: the listed open findings of the position rebinds, by link (one row per screen and pad)."""
+     out = {}
+@@ -2006,6 +2073,11 @@ CHAIN_REGEN = 'python3 scripts/stack/geometry/links_gate.py --chain'
+ A7_FILE = links.LINK_DIR / 'link-gate-a7-comparisons.json'
+ 
+ 
++# partition-input.json supports collar_diameter_mm; DS-345 notch as limited by DS-367 (JL-K-JL-L05 only)
++K_SUPPORT_COLLAR_MM = 3.2
++K_NOTCH_LINKS = ('JL-K-JL-L05',)
++
++
+ def gate_run(inp, flags):
+     flags = dict(RECORD, **flags)
+     sites = gate_sites(inp, flags['allocation'])
+@@ -2032,6 +2104,16 @@ def generate(root=sg.ROOT):
+         _latch(ctx, out)
+     screens_check = all_screens_check(ctx, out, {k: w['way'] for k, w in part2['ways_out'].get('per_link', {}).items()}) \
+         if position_rebinds(inp['gopts']) else None
++    legality = None
++    if 'k_body_outline' in inp['ci']['parameters']:
++        k_real = ctx.model.real_outline['K']
++        comp = k_body_composition(inp['ci']['parameters'], k_real)
++        if comp:
++            raise ValueError('; '.join(comp))
++        k_part = [b for b in inp['ci']['partition']['boards'] if b['board_key'] == 'K'][0]
++        legality = k_outline_legality(ctx, out, k_real, inp['ci']['parameters']['k_body_outline']['cutout_rect'],
++                                      [(xy, K_SUPPORT_COLLAR_MM) for xy in k_part['supports_mm']],
++                                      K_NOTCH_LINKS)
+     s, refs = summarise(ctx, out)
+     hashes = input_hashes(inp)
+     hashes.update(p2.part2_hashes(inp))
+@@ -2072,6 +2154,8 @@ def generate(root=sg.ROOT):
+             'part_2_of_a7': json.loads(A7_FILE.read_text())['record_totals'] if A7_FILE.exists() else None,
+             'refs': refs,
+             'links': out}
++    if legality is not None:
++        doc['k_outline_legality'] = legality
+     if screens_check is not None:
+         doc['all_screens_check'] = screens_check
+     errs = hold_errors(inp['gopts'], out) + rebind_errors(inp['gopts'], out)
+diff --git a/scripts/stack/geometry/test_fa_step6_k_body.py b/scripts/stack/geometry/test_fa_step6_k_body.py
+new file mode 100644
+index 00000000..9d8564db
+--- /dev/null
++++ b/scripts/stack/geometry/test_fa_step6_k_body.py
+@@ -0,0 +1,78 @@
++"""DS-366 step 6 rule (FA step 6): the link search runs on the pre-cut-out K body in parameters.json; every placed
++link is legal on the real boards.K outline (with the DS-256 cut-out and the moved K-SUP-1); boards.K equals the body
++less the cut-out."""
++import copy
++import json
++import sys
++import types
++import unittest
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[2]
++sys.path.insert(0, str(HERE))
++import links_gate as lg  # noqa: E402
++
++
++def load(rel):
++    return json.loads((ROOT / rel).read_text())
++
++
++class KBody(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.params = load('design/stack/geometry/parameters.json')
++        cls.part = load('design/partition/partition.json')
++        cls.k = next(b for b in cls.part['boards'] if b['board_key'] == 'K')
++        cls.gate = load('design/stack/geometry/links/link-gate.json')
++        cls.ctx = types.SimpleNamespace(model=types.SimpleNamespace(margin=0.3), web=2.0)
++
++    def legality(self, links):
++        return lg.k_outline_legality(self.ctx, links, self.k['outline'], self.params['k_body_outline']['cutout_rect'],
++                                     [(xy, lg.K_SUPPORT_COLLAR_MM) for xy in self.k['supports_mm']], lg.K_NOTCH_LINKS)
++
++    def test_boards_k_is_the_body_less_the_cut_out(self):
++        self.assertEqual(self.params['k_body_outline']['cutout_rect'], [4, 8, 98, 118.5])
++        self.assertEqual(self.k['supports_mm'][0], [15.5, 121])
++        self.assertEqual(lg.k_body_composition(self.params, self.k['outline']), [])
++        self.assertTrue(lg.k_body_composition(self.params, self.params['k_body_outline']['outline']))
++
++    def test_the_recorded_gate_is_legal_on_the_real_k_outline(self):
++        rec = self.gate['k_outline_legality']
++        self.assertEqual(rec, self.legality(self.gate['links']))
++        self.assertEqual(rec['links_checked'], sum(1 for x in self.gate['links'] if x.get('placed') and not x.get('gone')))
++        self.assertEqual([n['link'] for n in rec['notch_exceptions']], ['JL-K-JL-L05'])
++
++    def _moved(self, lid, dx, dy):
++        links = copy.deepcopy(self.gate['links'])
++        r = next(x for x in links if x['id'] == lid)
++        for k in ('slot', 'K_connector', 'K_tail'):
++            q = r['geometry'][k]
++            r['geometry'][k] = [q[0] + dx, q[1] + dy, q[2] + dx, q[3] + dy]
++        return links
++
++    def test_a_k_rect_in_the_cut_out_is_refused(self):
++        with self.assertRaisesRegex(ValueError, 'JL-K-JL-L04'):
++            self.legality(self._moved('JL-K-JL-L04', 0, -30))
++
++    def test_a_slot_at_the_cut_out_edge_needs_the_listed_notch(self):
++        links = self._moved('JL-K-JL-L05', 0, 0)
++        with self.assertRaisesRegex(ValueError, 'JL-K-JL-L05: slot'):
++            lg.k_outline_legality(self.ctx, links, self.k['outline'], self.params['k_body_outline']['cutout_rect'],
++                                  [], ())
++
++    def test_the_moved_support_collar_is_screened(self):
++        links = copy.deepcopy(self.gate['links'])
++        r = next(x for x in links if x['id'] == 'JL-K-JL-L04')
++        r['geometry']['K_tail'] = [14.0, 119.6, 17.0, 122.0]
++        with self.assertRaisesRegex(ValueError, 'support collar at \\(15.5, 121\\)'):
++            self.legality(links)
++
++    def test_the_link_model_searches_the_k_body(self):
++        src = (HERE / 'links.py').read_text()
++        self.assertIn("self.outline['K'] = params['k_body_outline']['outline']", src)
++        self.assertIn('self.real_outline = dict(self.outline)', src)
++
++
++if __name__ == '__main__':
++    unittest.main()

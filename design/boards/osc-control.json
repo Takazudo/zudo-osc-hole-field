@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "board_id": "osc-control",
-  "outline": [[1,194],[94,194],[94,176],[317,176],[317,292],[1,292]],
+  "outline": [[1,194],[24.55,194],[24.55,176.98],[38.45,176.98],[38.45,194],[58.55,194],[58.55,176.43],[72.45,176.43],[72.45,194],[94,194],[94,187.2],[92.35,187.2],[92.35,182.8],[94,182.8],[94,176],[94.5,176],[94.5,171],[114,171],[114,176],[138,176],[138,171],[197,171],[197,176],[211.405,176],[211.405,167.465],[310.595,167.465],[310.595,176],[317,176],[317,292],[1,292]],
   "corner_radius_mm": 0,
   "layers": 4,
   "thickness_mm": 1.6,
@@ -50,12 +50,15 @@
     {"id":"P-OPT-35","center":[295,263],"diameter_mm":2.2}
   ],
   "keepouts": [
-    {"id":"load-power","polygon":[[139,176.5],[196,176.5],[196,184],[139,184]],"layers":["F.Cu","B.Cu"]},
-    {"id":"UNSELECTED-BULK-1","polygon":[[5.5,246],[10.5,246],[10.5,249],[5.5,249]],"layers":["B.Cu"]},
-    {"id":"UNSELECTED-BULK-2","polygon":[[5.5,260],[10.5,260],[10.5,263],[5.5,263]],"layers":["B.Cu"]},
-    {"id":"UNSELECTED-BULK-3","polygon":[[5.5,274],[10.5,274],[10.5,277],[5.5,277]],"layers":["B.Cu"]},
-    {"id":"POWER-AGND-210-179","polygon":[[207,176],[213,176],[213,182],[207,182]],"layers":["B.Cu"]},
-    {"id":"POWER-AGND-227-179","polygon":[[224,176],[230,176],[230,182],[224,182]],"layers":["B.Cu"]},
+    {"id":"UNSELECTED-BULK-1","layers":["B.Cu"],"polygon":[[5.5,246],[10.5,246],[10.5,249],[5.5,249]]},
+    {"id":"UNSELECTED-BULK-2","layers":["B.Cu"],"polygon":[[5.5,260],[10.5,260],[10.5,263],[5.5,263]]},
+    {"id":"UNSELECTED-BULK-3","layers":["B.Cu"],"polygon":[[5.5,274],[10.5,274],[10.5,277],[5.5,277]]},
+    {"id":"POWER-AGND-210-179","layers":["B.Cu"],"polygon":[[207,176],[213,176],[213,182],[207,182]],"allow":["vias","pads","footprints"]},
+    {"id":"POWER-AGND-227-179","layers":["B.Cu"],"polygon":[[224,176],[230,176],[230,182],[224,182]],"allow":["vias","pads","footprints"]},
+    {"id":"POWER-+12V-142-179","layers":["B.Cu"],"polygon":[[139,176],[145,176],[145,182],[139,182]],"allow":["vias","pads","footprints"]},
+    {"id":"POWER--12V-159-179","layers":["B.Cu"],"polygon":[[156,176],[162,176],[162,182],[156,182]],"allow":["vias","pads","footprints"]},
+    {"id":"POWER-+5V-176-179","layers":["B.Cu"],"polygon":[[173,176],[179,176],[179,182],[173,182]],"allow":["vias","pads","footprints"]},
+    {"id":"POWER-AGND-193-179","layers":["B.Cu"],"polygon":[[190,176],[196,176],[196,182],[190,182]],"allow":["vias","pads","footprints"]},
     {"id":"COLLAR-P-SUP-1","polygon":[[1.9,194.9],[5.1,194.9],[5.1,198.1],[1.9,198.1]],"layers":["F.Cu","B.Cu"]},
     {"id":"COLLAR-P-SUP-2","polygon":[[1.9,236.4],[5.1,236.4],[5.1,239.6],[1.9,239.6]],"layers":["F.Cu","B.Cu"]},
     {"id":"COLLAR-P-SUP-3","polygon":[[1.9,287.9],[5.1,287.9],[5.1,291.1],[1.9,291.1]],"layers":["F.Cu","B.Cu"]},
@@ -94,7 +97,7 @@
     {"id":"COLLAR-P-OPT-35","polygon":[[293.4,261.4],[296.6,261.4],[296.6,264.6],[293.4,264.6]],"layers":["F.Cu","B.Cu"]}
   ],
   "domains": ["P"],
-  "placement_uids": ["C:A01.ATTEN","C:A01.OFFSET","C:A02.ATTEN","C:A02.OFFSET","C:A03.ATTEN","C:A03.OFFSET","C:A04.ATTEN","C:A04.OFFSET","C:A05.ATTEN","C:A05.OFFSET","C:A06.ATTEN","C:A06.OFFSET","C:E1.FALL","C:E1.MODE","C:E1.RISE","C:E1.SHAPE","C:E1.STAGE","C:E1.TRIG","C:E2.FALL","C:E2.MODE","C:E2.RISE","C:E2.SHAPE","C:E2.STAGE","C:E2.TRIG","C:E3.FALL","C:E3.MODE","C:E3.RISE","C:E3.SHAPE","C:E3.STAGE","C:E3.TRIG","C:E4.FALL","C:E4.MODE","C:E4.RISE","C:E4.SHAPE","C:E4.STAGE","C:E4.TRIG","C:E5.FALL","C:E5.MODE","C:E5.RISE","C:E5.SHAPE","C:E5.STAGE","C:E5.TRIG","C:E6.FALL","C:E6.MODE","C:E6.RISE","C:E6.SHAPE","C:E6.STAGE","C:E6.TRIG","C:F1.FREQ","C:F1.FREQ±","C:F1.GAIN","C:F1.GAIN±","C:F1.RES","C:F1.RES±","C:F2.FREQ","C:F2.FREQ±","C:F2.GAIN","C:F2.GAIN±","C:F2.RES","C:F2.RES±","C:F3.FREQ","C:F3.FREQ±","C:F3.GAIN","C:F3.GAIN±","C:F3.RES","C:F3.RES±","C:H1.SAMPLE","C:H1.SLEW","C:H2.SAMPLE","C:H2.SLEW","C:M4A.1±","C:M4A.2±","C:M4A.3±","C:M4A.4±","C:M4A.CV±","C:M4A.LEVEL","C:M4B.1±","C:M4B.2±","C:M4B.3±","C:M4B.4±","C:M4B.CV±","C:M4B.LEVEL","C:M5A.1±","C:M5A.2±","C:M5A.3±","C:M5A.4±","C:M5A.5±","C:M5A.LEVEL","C:M5B.1±","C:M5B.2±","C:M5B.3±","C:M5B.4±","C:M5B.5±","C:M5B.LEVEL","C:O1.FINE","C:O1.FM±","C:O1.PW","C:O1.PWM±","C:O1.SYNC","C:O1.TUNE","C:O1.VCO/LFO","C:O2.FINE","C:O2.FM±","C:O2.PW","C:O2.PWM±","C:O2.SYNC","C:O2.TUNE","C:O2.VCO/LFO","C:O3.FINE","C:O3.FM±","C:O3.PW","C:O3.PWM±","C:O3.SYNC","C:O3.TUNE","C:O3.VCO/LFO","C:O4.FINE","C:O4.FM±","C:O4.PW","C:O4.PWM±","C:O4.SYNC","C:O4.TUNE","C:O4.VCO/LFO","C:O5.FINE","C:O5.FM±","C:O5.PW","C:O5.PWM±","C:O5.SYNC","C:O5.TUNE","C:O5.VCO/LFO","C:W1.BIAS","C:W1.FOLD","C:W1.FOLD±","C:W1.LEVEL","C:W2.BIAS","C:W2.FOLD","C:W2.FOLD±","C:W2.LEVEL","C:X1.SELECT","C:X2.SELECT"],
+  "placement_uids": ["C:A01.ATTEN","C:A01.OFFSET","C:A02.ATTEN","C:A02.OFFSET","C:A03.ATTEN","C:A03.OFFSET","C:A04.ATTEN","C:A04.OFFSET","C:A05.ATTEN","C:A05.OFFSET","C:A06.ATTEN","C:A06.OFFSET","C:E1.FALL","C:E1.MODE","C:E1.RISE","C:E1.SHAPE","C:E1.STAGE","C:E1.TRIG","C:E2.FALL","C:E2.MODE","C:E2.RISE","C:E2.SHAPE","C:E2.STAGE","C:E2.TRIG","C:E3.FALL","C:E3.MODE","C:E3.RISE","C:E3.SHAPE","C:E3.STAGE","C:E3.TRIG","C:E4.FALL","C:E4.MODE","C:E4.RISE","C:E4.SHAPE","C:E4.STAGE","C:E4.TRIG","C:E5.FALL","C:E5.MODE","C:E5.RISE","C:E5.SHAPE","C:E5.STAGE","C:E5.TRIG","C:E6.FALL","C:E6.MODE","C:E6.RISE","C:E6.SHAPE","C:E6.STAGE","C:E6.TRIG","C:F1.FREQ","C:F1.FREQ±","C:F1.GAIN","C:F1.GAIN±","C:F1.RES","C:F1.RES±","C:F2.FREQ","C:F2.FREQ±","C:F2.GAIN","C:F2.GAIN±","C:F2.RES","C:F2.RES±","C:F3.FREQ","C:F3.FREQ±","C:F3.GAIN","C:F3.GAIN±","C:F3.RES","C:F3.RES±","C:H1.SAMPLE","C:H1.SLEW","C:H2.SAMPLE","C:H2.SLEW","C:M4A.1±","C:M4A.2±","C:M4A.3±","C:M4A.4±","C:M4A.CV±","C:M4A.LEVEL","C:M4B.1±","C:M4B.2±","C:M4B.3±","C:M4B.4±","C:M4B.CV±","C:M4B.LEVEL","C:M5A.1±","C:M5A.2±","C:M5A.3±","C:M5A.4±","C:M5A.5±","C:M5A.LEVEL","C:M5B.1±","C:M5B.2±","C:M5B.3±","C:M5B.4±","C:M5B.5±","C:M5B.LEVEL","C:O1.FINE","C:O1.FM±","C:O1.PW","C:O1.PWM±","C:O1.SYNC","C:O1.TUNE","C:O1.VCO/LFO","C:O2.FINE","C:O2.FM±","C:O2.OCT","C:O2.PW","C:O2.PWM±","C:O2.SYNC","C:O2.TUNE","C:O2.VCO/LFO","C:O3.FINE","C:O3.FM±","C:O3.PW","C:O3.PWM±","C:O3.SYNC","C:O3.TUNE","C:O3.VCO/LFO","C:O4.FINE","C:O4.FM±","C:O4.OCT","C:O4.PW","C:O4.PWM±","C:O4.SYNC","C:O4.TUNE","C:O4.VCO/LFO","C:O5.FINE","C:O5.FM±","C:O5.PW","C:O5.PWM±","C:O5.SYNC","C:O5.TUNE","C:O5.VCO/LFO","C:W1.BIAS","C:W1.FOLD","C:W1.FOLD±","C:W1.LEVEL","C:W2.BIAS","C:W2.FOLD","C:W2.FOLD±","C:W2.LEVEL","C:X1.SELECT","C:X2.SELECT"],
   "netlist": "schematic/boards/osc-control.net",
   "schematic": "schematic/boards/osc-control.kicad_sch",
   "regions": [

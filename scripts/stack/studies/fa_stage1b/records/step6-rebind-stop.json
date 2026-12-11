@@ -1,0 +1,251 @@
+{
+ "record": "FA stage 1b step 6, task 2: STOP on 4 of the 13 rebound links (DS-367 (2), DS-368)",
+ "status": "unvalidated draft; courtyard level; nothing adopted; nothing moved; #318 HOLD",
+ "base": "2f9a79a9 (merge of wt-a 0ae5de7a, DS-368)",
+ "source_change": "records/step6-rebind-wip.patch against 2f9a79a9 (not applied): links_gate.py position_rebinds (built after the unchanged search and part 2; not searched) and the 13 rebinds in link-gate-options.json, derived from records/three-way-table.json",
+ "replay": "records/c6-rebind.json (c6_rebind.py) and records/rebind-checks.json (rebind_checks.py) were produced in a scratch worktree at 2f9a79a9 with the patch applied; both scripts need the patch to rerun",
+ "result_listed_rules": "all 13 pass the rules DS-367 lists, on the cut K outline: slot web 2.0 mm (JL-K-JL-L03 target slot 2.37 mm from x 98, not 0.75), field margin 0.3 mm, tails on board, K-SUP-1 collar at (15.5, 121) d 3.2 (nearest: JL-K-JL-L04 K field 2.27 mm clear), hole webs, P outline (no front field under 0.5 mm), no overlap with another placed link, allocation DS-77/DS-120/T1-T5 and c6 order with no error, gate check 4 ratios old = new (positions and cable unchanged; largest 0.9231 on P-K-P-L04.01.01.01/.02 and L04.02.01.01)",
+ "notch": "JL-K-JL-L05 target slot x 98.38..99.88, y 33.24..54.74 opens onto the cut-out edge x 98 (gap 0.38 mm, the only outline segment within 2.0 mm); slot, K field and K tail on board material; the DS-345 exception as limited by DS-367 covers it",
+ "c6": "signal and positions pins unchanged; c6 eight links keep positions and riders; geometry pin would become 4b38406bc2b66b000c86e87481b51d4ca77d211a5ccb031128f2b8df0ab09d4d and output pin fb2d8c708846bfbf3bd5c1cff1efa490d8e6a2b0180ad6562f27878a8059236e; the other 49 links keep every rectangle; two links (JL-K-JL-L02, JL-P-K-JL-L01) change latch_reach remaining only, because the rebound links displace other K parts",
+ "stop_reason": "The gate's own panel-hardware screens refuse 4 target positions. DS-367 and DS-368 make a target position that fails a rule a STOP for that link. These screens are not on the cut outline (the K cut-out plays no part); the recorded gate positions pass them by construction. Nothing is moved and the c6 pins are not rebound.",
+ "stop_items": [
+  {
+   "link": "JL-K-JL-L03",
+   "screen": [
+    "first 4.0 mm of the front tail on panel hardware J607",
+    0.585
+   ],
+   "rule": "DS-61 tail rule (hard screen: first 4.0 mm of the front tail clear of panel-hardware pads)",
+   "board": "JL",
+   "target_rect": {
+    "front_tail_first": [
+     94.72,
+     110.6,
+     98.72,
+     131.1
+    ]
+   },
+   "record_rect": {
+    "front_tail_first": [
+     93.1,
+     101.75,
+     97.1,
+     122.25
+    ]
+   },
+   "pads_met": [
+    {
+     "rect": [
+      98.135,
+      108.255,
+      100.865,
+      110.985
+     ],
+     "label": "panel hardware J607",
+     "overlap_x_mm": 0.585,
+     "overlap_y_mm": 0.385
+    },
+    {
+     "rect": [
+      98.135,
+      116.555,
+      100.865,
+      119.285
+     ],
+     "label": "panel hardware J607",
+     "overlap_x_mm": 0.585,
+     "overlap_y_mm": 2.73
+    }
+   ],
+   "target_refs": {
+    "K": "J700302",
+    "front": "J700301"
+   }
+  },
+  {
+   "link": "JL-K-JL-L07",
+   "screen": [
+    "front field on panel hardware J407",
+    0.275
+   ],
+   "rule": "front field clear of panel-hardware pads on the front board rear face",
+   "board": "JL",
+   "target_rect": {
+    "front_connector": [
+     51.02,
+     110.71,
+     76.62,
+     116.81
+    ]
+   },
+   "record_rect": {
+    "front_connector": [
+     36.0,
+     65.2,
+     42.1,
+     90.8
+    ]
+   },
+   "pads_met": [
+    {
+     "rect": [
+      64.135,
+      108.255,
+      66.865,
+      110.985
+     ],
+     "label": "panel hardware J407",
+     "overlap_x_mm": 2.73,
+     "overlap_y_mm": 0.275
+    },
+    {
+     "rect": [
+      64.135,
+      116.555,
+      66.865,
+      119.285
+     ],
+     "label": "panel hardware J407",
+     "overlap_x_mm": 2.73,
+     "overlap_y_mm": 0.255
+    }
+   ],
+   "target_refs": {
+    "K": "J700702",
+    "front": "J700701"
+   }
+  },
+  {
+   "link": "JL-K-JL-L08",
+   "screen": [
+    "front field on panel hardware J706",
+    0.055
+   ],
+   "rule": "front field clear of panel-hardware pads on the front board rear face",
+   "board": "JL",
+   "target_rect": {
+    "front_connector": [
+     109.09,
+     96.2,
+     115.19,
+     121.8
+    ]
+   },
+   "record_rect": {
+    "front_connector": [
+     70.5,
+     65.2,
+     76.6,
+     90.8
+    ]
+   },
+   "pads_met": [
+    {
+     "rect": [
+      115.135,
+      94.255,
+      117.865,
+      96.985
+     ],
+     "label": "panel hardware J706",
+     "overlap_x_mm": 0.055,
+     "overlap_y_mm": 0.785
+    },
+    {
+     "rect": [
+      115.135,
+      102.555,
+      117.865,
+      105.285
+     ],
+     "label": "panel hardware J706",
+     "overlap_x_mm": 0.055,
+     "overlap_y_mm": 2.73
+    }
+   ],
+   "target_refs": {
+    "K": "J700802",
+    "front": "J700801"
+   }
+  },
+  {
+   "link": "P-K-P-L06.01.01",
+   "screen": [
+    "first 4.0 mm of the front tail on panel hardware RV204",
+    1.15
+   ],
+   "rule": "DS-61 tail rule (hard screen: first 4.0 mm of the front tail clear of panel-hardware pads)",
+   "board": "P",
+   "target_rect": {
+    "front_tail_first": [
+     28.95,
+     222.8,
+     36.45,
+     226.8
+    ]
+   },
+   "record_rect": {
+    "front_tail_first": [
+     28.95,
+     221.4,
+     36.45,
+     225.4
+    ]
+   },
+   "pads_met": [
+    {
+     "rect": [
+      35.3,
+      225.5,
+      38.3,
+      228.5
+     ],
+     "label": "panel hardware RV204",
+     "overlap_x_mm": 1.15,
+     "overlap_y_mm": 1.3
+    }
+   ],
+   "target_refs": {
+    "K": "J703502",
+    "front": "J703501"
+   }
+  }
+ ],
+ "passing_rebinds": [
+  "JL-K-JL-L04",
+  "JL-K-JL-L05",
+  "JL-K-JL-L06",
+  "P-K-P-L04.01.01.01",
+  "P-K-P-L04.01.01.02",
+  "P-K-P-L04.01.02.01",
+  "P-K-P-L04.02.01.01",
+  "P-K-P-L06.03.01",
+  "P-K-P-L12.01.02.02"
+ ],
+ "o_k_front_ends_held_at_record": {
+  "O-K-O1": [
+   9.7,
+   180.5,
+   19.3,
+   186.6
+  ],
+  "O-K-O3": [
+   46.9,
+   180.2,
+   53.0,
+   189.8
+  ],
+  "O-K-O5": [
+   77.7,
+   178.5,
+   87.3,
+   184.6
+  ]
+ },
+ "question_for_ruling": "For the 4 links: accept the target position with the panel-hardware screen listed as an exception (the target boards were laid out there), take another position, or keep the record. Also whether the 9 passing rebinds may be applied alone (a partial rebind leaves JL-K-JL-L03, L07 and L08 inside the cut-out, so step 6 stays blocked either way).",
+ "not_run": [
+  "c6 pin rebind and link-gate.json regeneration (STOP)",
+  "step 6 (K cut-out, K-SUP-1, collar expectation, floorplan registration, FA8 step 6 record, stack chain, census): blocked by the 3 JL links that stay inside the cut-out",
+  "DS-362 (3): stackups pin recheck and power-posts/joint-design stale registration"
+ ]
+}

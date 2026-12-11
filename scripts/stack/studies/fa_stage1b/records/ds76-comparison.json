@@ -1,0 +1,775 @@
+{
+ "record": "DS-372 DS-76 comparison: 18 posts and four sleeves against the target boards",
+ "status": "unvalidated drafts; nothing moved",
+ "targets": {
+  "K": {
+   "path": "eight-layer/boards/v8-osc-core/osc-core.kicad_pcb",
+   "sha256": "2d6ddeaacd1d6c048613113638b78172d5ddea625810867702c25d2828ab87b2"
+  },
+  "JL": {
+   "path": "eight-layer/boards/v8r2-osc-jack-left/osc-jack-left.kicad_pcb",
+   "sha256": "4035ce51dee7b0137509ad2d0c3f570afffc549dcfdbc552926b2748c3b108c4"
+  },
+  "JR": {
+   "path": "eight-layer/boards/v8r2-osc-jack-right/osc-jack-right.kicad_pcb",
+   "sha256": "fb58d7d5d05d87c6286114aeb667807220865bb4b60c125a2d45002287c7dcb6"
+  },
+  "P": {
+   "path": "mount-agnd/boards/mnta-osc-control/osc-control.kicad_pcb",
+   "sha256": "e1a075ebaf4e478bc39c00c0c5543ab093145e484edba86c5ab96f9e973cc5e9"
+  }
+ },
+ "oracle": "KiCad 10.0.6 through scripts/kicad/run.sh (ds76_holes.py)",
+ "holes_sha256": "38411422be1a7e0c6bcc4326b7ed3a64f0665d2fe36cd29ed884b8cc20ca22b6",
+ "fixing_sites_sha256": "920a2f20942207ec067e804cee6b987d81dd67442dcec9684efa211d93990f4a",
+ "rule": "post: its numbered LoadWireTerminal land on each joined board; sleeve: an MH_ hole; present within 0.01 mm; a sleeve is displaced when an MH_ hole is within 20 mm",
+ "counts": {
+  "present": 8,
+  "displaced": 10,
+  "absent": 4
+ },
+ "posts_absent_or_displaced": [
+  "POWER-JR-+5V",
+  "POWER-JR-AGND1",
+  "POWER-JR-AGND2",
+  "POWER-JR-AGND3",
+  "POWER-P-+12V",
+  "POWER-P--12V",
+  "POWER-P-+5V",
+  "POWER-P-AGND1",
+  "POWER-P-AGND2",
+  "POWER-P-AGND3"
+ ],
+ "sleeves_absent": [
+  "SLV-U1",
+  "SLV-U2",
+  "SLV-L1",
+  "SLV-L2"
+ ],
+ "rows": [
+  {
+   "id": "POWER-JL-+12V",
+   "kind": "post",
+   "xy": [
+    40,
+    160
+   ],
+   "boards": [
+    "K",
+    "JL"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "present",
+     "target_xy": [
+      40.0,
+      160.0
+     ],
+     "target_ref": "TP990002"
+    },
+    "JL": {
+     "state": "present",
+     "target_xy": [
+      40.0,
+      160.0
+     ],
+     "target_ref": "TP990001"
+    }
+   },
+   "verdict": "present"
+  },
+  {
+   "id": "POWER-JL--12V",
+   "kind": "post",
+   "xy": [
+    57,
+    160
+   ],
+   "boards": [
+    "K",
+    "JL"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "present",
+     "target_xy": [
+      57.0,
+      160.0
+     ],
+     "target_ref": "TP990004"
+    },
+    "JL": {
+     "state": "present",
+     "target_xy": [
+      57.0,
+      160.0
+     ],
+     "target_ref": "TP990003"
+    }
+   },
+   "verdict": "present"
+  },
+  {
+   "id": "POWER-JL-+5V",
+   "kind": "post",
+   "xy": [
+    74,
+    160
+   ],
+   "boards": [
+    "K",
+    "JL"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "present",
+     "target_xy": [
+      74.0,
+      160.0
+     ],
+     "target_ref": "TP990006"
+    },
+    "JL": {
+     "state": "present",
+     "target_xy": [
+      74.0,
+      160.0
+     ],
+     "target_ref": "TP990005"
+    }
+   },
+   "verdict": "present"
+  },
+  {
+   "id": "POWER-JL-AGND1",
+   "kind": "post",
+   "xy": [
+    91,
+    160
+   ],
+   "boards": [
+    "K",
+    "JL"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "present",
+     "target_xy": [
+      91.0,
+      160.0
+     ],
+     "target_ref": "TP990008"
+    },
+    "JL": {
+     "state": "present",
+     "target_xy": [
+      91.0,
+      160.0
+     ],
+     "target_ref": "TP990007"
+    }
+   },
+   "verdict": "present"
+  },
+  {
+   "id": "POWER-JL-AGND2",
+   "kind": "post",
+   "xy": [
+    108,
+    160
+   ],
+   "boards": [
+    "K",
+    "JL"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "present",
+     "target_xy": [
+      108.0,
+      160.0
+     ],
+     "target_ref": "TP990010"
+    },
+    "JL": {
+     "state": "present",
+     "target_xy": [
+      108.0,
+      160.0
+     ],
+     "target_ref": "TP990009"
+    }
+   },
+   "verdict": "present"
+  },
+  {
+   "id": "POWER-JL-AGND3",
+   "kind": "post",
+   "xy": [
+    125,
+    160
+   ],
+   "boards": [
+    "K",
+    "JL"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "present",
+     "target_xy": [
+      125.0,
+      160.0
+     ],
+     "target_ref": "TP990012"
+    },
+    "JL": {
+     "state": "present",
+     "target_xy": [
+      125.0,
+      160.0
+     ],
+     "target_ref": "TP990011"
+    }
+   },
+   "verdict": "present"
+  },
+  {
+   "id": "POWER-JR-+12V",
+   "kind": "post",
+   "xy": [
+    193,
+    160
+   ],
+   "boards": [
+    "K",
+    "JR"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "present",
+     "target_xy": [
+      193.0,
+      160.0
+     ],
+     "target_ref": "TP990014"
+    },
+    "JR": {
+     "state": "present",
+     "target_xy": [
+      193.0,
+      160.0
+     ],
+     "target_ref": "TP990013"
+    }
+   },
+   "verdict": "present"
+  },
+  {
+   "id": "POWER-JR--12V",
+   "kind": "post",
+   "xy": [
+    210,
+    160
+   ],
+   "boards": [
+    "K",
+    "JR"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "present",
+     "target_xy": [
+      210.0,
+      160.0
+     ],
+     "target_ref": "TP990016"
+    },
+    "JR": {
+     "state": "present",
+     "target_xy": [
+      210.0,
+      160.0
+     ],
+     "target_ref": "TP990015"
+    }
+   },
+   "verdict": "present"
+  },
+  {
+   "id": "POWER-JR-+5V",
+   "kind": "post",
+   "xy": [
+    227.5,
+    160
+   ],
+   "boards": [
+    "K",
+    "JR"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "displaced",
+     "target_xy": [
+      227.0,
+      160.0
+     ],
+     "target_ref": "TP990018",
+     "dx_mm": -0.5,
+     "dy_mm": 0.0,
+     "distance_mm": 0.5
+    },
+    "JR": {
+     "state": "displaced",
+     "target_xy": [
+      227.0,
+      160.0
+     ],
+     "target_ref": "TP990017",
+     "dx_mm": -0.5,
+     "dy_mm": 0.0,
+     "distance_mm": 0.5
+    }
+   },
+   "verdict": "displaced"
+  },
+  {
+   "id": "POWER-JR-AGND1",
+   "kind": "post",
+   "xy": [
+    244.5,
+    160
+   ],
+   "boards": [
+    "K",
+    "JR"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "displaced",
+     "target_xy": [
+      244.0,
+      160.0
+     ],
+     "target_ref": "TP990020",
+     "dx_mm": -0.5,
+     "dy_mm": 0.0,
+     "distance_mm": 0.5
+    },
+    "JR": {
+     "state": "displaced",
+     "target_xy": [
+      244.0,
+      160.0
+     ],
+     "target_ref": "TP990019",
+     "dx_mm": -0.5,
+     "dy_mm": 0.0,
+     "distance_mm": 0.5
+    }
+   },
+   "verdict": "displaced"
+  },
+  {
+   "id": "POWER-JR-AGND2",
+   "kind": "post",
+   "xy": [
+    261.5,
+    160
+   ],
+   "boards": [
+    "K",
+    "JR"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "displaced",
+     "target_xy": [
+      261.0,
+      160.0
+     ],
+     "target_ref": "TP990022",
+     "dx_mm": -0.5,
+     "dy_mm": 0.0,
+     "distance_mm": 0.5
+    },
+    "JR": {
+     "state": "displaced",
+     "target_xy": [
+      261.0,
+      160.0
+     ],
+     "target_ref": "TP990021",
+     "dx_mm": -0.5,
+     "dy_mm": 0.0,
+     "distance_mm": 0.5
+    }
+   },
+   "verdict": "displaced"
+  },
+  {
+   "id": "POWER-JR-AGND3",
+   "kind": "post",
+   "xy": [
+    278.5,
+    160
+   ],
+   "boards": [
+    "K",
+    "JR"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "displaced",
+     "target_xy": [
+      278.0,
+      160.0
+     ],
+     "target_ref": "TP990024",
+     "dx_mm": -0.5,
+     "dy_mm": 0.0,
+     "distance_mm": 0.5
+    },
+    "JR": {
+     "state": "displaced",
+     "target_xy": [
+      278.0,
+      160.0
+     ],
+     "target_ref": "TP990023",
+     "dx_mm": -0.5,
+     "dy_mm": 0.0,
+     "distance_mm": 0.5
+    }
+   },
+   "verdict": "displaced"
+  },
+  {
+   "id": "POWER-P-+12V",
+   "kind": "post",
+   "xy": [
+    142,
+    175
+   ],
+   "boards": [
+    "K",
+    "P"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "present",
+     "target_xy": [
+      142.0,
+      175.0
+     ],
+     "target_ref": "TP990026"
+    },
+    "P": {
+     "state": "displaced",
+     "target_xy": [
+      142.0,
+      179.0
+     ],
+     "target_ref": "TP990025",
+     "dx_mm": 0.0,
+     "dy_mm": 4.0,
+     "distance_mm": 4.0
+    }
+   },
+   "verdict": "displaced"
+  },
+  {
+   "id": "POWER-P--12V",
+   "kind": "post",
+   "xy": [
+    159,
+    175
+   ],
+   "boards": [
+    "K",
+    "P"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "present",
+     "target_xy": [
+      159.0,
+      175.0
+     ],
+     "target_ref": "TP990028"
+    },
+    "P": {
+     "state": "displaced",
+     "target_xy": [
+      159.0,
+      179.0
+     ],
+     "target_ref": "TP990027",
+     "dx_mm": 0.0,
+     "dy_mm": 4.0,
+     "distance_mm": 4.0
+    }
+   },
+   "verdict": "displaced"
+  },
+  {
+   "id": "POWER-P-+5V",
+   "kind": "post",
+   "xy": [
+    176,
+    175
+   ],
+   "boards": [
+    "K",
+    "P"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "present",
+     "target_xy": [
+      176.0,
+      175.0
+     ],
+     "target_ref": "TP990030"
+    },
+    "P": {
+     "state": "displaced",
+     "target_xy": [
+      176.0,
+      179.0
+     ],
+     "target_ref": "TP990029",
+     "dx_mm": 0.0,
+     "dy_mm": 4.0,
+     "distance_mm": 4.0
+    }
+   },
+   "verdict": "displaced"
+  },
+  {
+   "id": "POWER-P-AGND1",
+   "kind": "post",
+   "xy": [
+    193,
+    175
+   ],
+   "boards": [
+    "K",
+    "P"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "present",
+     "target_xy": [
+      193.0,
+      175.0
+     ],
+     "target_ref": "TP990032"
+    },
+    "P": {
+     "state": "displaced",
+     "target_xy": [
+      193.0,
+      179.0
+     ],
+     "target_ref": "TP990031",
+     "dx_mm": 0.0,
+     "dy_mm": 4.0,
+     "distance_mm": 4.0
+    }
+   },
+   "verdict": "displaced"
+  },
+  {
+   "id": "POWER-P-AGND2",
+   "kind": "post",
+   "xy": [
+    98.5,
+    175.0
+   ],
+   "boards": [
+    "K",
+    "P"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "displaced",
+     "target_xy": [
+      210.0,
+      179.0
+     ],
+     "target_ref": "TP990034",
+     "dx_mm": 111.5,
+     "dy_mm": 4.0,
+     "distance_mm": 111.5717
+    },
+    "P": {
+     "state": "displaced",
+     "target_xy": [
+      210.0,
+      179.0
+     ],
+     "target_ref": "TP990033",
+     "dx_mm": 111.5,
+     "dy_mm": 4.0,
+     "distance_mm": 111.5717
+    }
+   },
+   "verdict": "displaced"
+  },
+  {
+   "id": "POWER-P-AGND3",
+   "kind": "post",
+   "xy": [
+    110.0,
+    174.5
+   ],
+   "boards": [
+    "K",
+    "P"
+   ],
+   "decision": "DS-43, DS-44, DS-75",
+   "per_board": {
+    "K": {
+     "state": "displaced",
+     "target_xy": [
+      227.0,
+      179.0
+     ],
+     "target_ref": "TP990036",
+     "dx_mm": 117.0,
+     "dy_mm": 4.5,
+     "distance_mm": 117.0865
+    },
+    "P": {
+     "state": "displaced",
+     "target_xy": [
+      227.0,
+      179.0
+     ],
+     "target_ref": "TP990035",
+     "dx_mm": 117.0,
+     "dy_mm": 4.5,
+     "distance_mm": 117.0865
+    }
+   },
+   "verdict": "displaced"
+  },
+  {
+   "id": "SLV-U1",
+   "kind": "sleeve added",
+   "xy": [
+    74.0,
+    28.0
+   ],
+   "boards": [
+    "K",
+    "JL"
+   ],
+   "decision": "DS-73, DS-76",
+   "per_board": {
+    "K": {
+     "state": "absent"
+    },
+    "JL": {
+     "state": "absent"
+    }
+   },
+   "verdict": "absent"
+  },
+  {
+   "id": "SLV-U2",
+   "kind": "sleeve added",
+   "xy": [
+    244.0,
+    24.0
+   ],
+   "boards": [
+    "K",
+    "JR"
+   ],
+   "decision": "DS-73, DS-76",
+   "per_board": {
+    "K": {
+     "state": "absent"
+    },
+    "JR": {
+     "state": "absent"
+    }
+   },
+   "verdict": "absent"
+  },
+  {
+   "id": "SLV-L1",
+   "kind": "sleeve added",
+   "xy": [
+    93.0,
+    276.0
+   ],
+   "boards": [
+    "K",
+    "P"
+   ],
+   "decision": "DS-74, DS-76",
+   "per_board": {
+    "K": {
+     "state": "absent"
+    },
+    "P": {
+     "state": "absent"
+    }
+   },
+   "verdict": "absent"
+  },
+  {
+   "id": "SLV-L2",
+   "kind": "sleeve added",
+   "xy": [
+    244.0,
+    230.0
+   ],
+   "boards": [
+    "K",
+    "P",
+    "EL"
+   ],
+   "decision": "DS-74, DS-76",
+   "per_board": {
+    "K": {
+     "state": "absent"
+    },
+    "P": {
+     "state": "displaced",
+     "target_xy": [
+      244.0,
+      235.0
+     ],
+     "target_ref": "MH_P-OPT-12",
+     "dx_mm": 0.0,
+     "dy_mm": 5.0,
+     "distance_mm": 5.0
+    },
+    "EL": {
+     "state": "no target board (retained-placement-sources.json has none)"
+    }
+   },
+   "verdict": "absent"
+  }
+ ]
+}

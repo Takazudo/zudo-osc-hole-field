@@ -279,8 +279,32 @@ def candidate():
                       'No source or power inlet selected; #59 protection and #55/#57 installed fit remain open.']}
 
 
+LINK_FAMILY=ROOT/'design/partition/link-family.json'
+
+
+def flat_link_family():
+    return json.loads(LINK_FAMILY.read_text())['family']=='fh12_flat_link'
+
+
+def retained(spec):
+    """DS-361: under fh12_flat_link the GH packing is SUPERSEDED (link-family.json) and retained unchanged; only
+    partition_source_digest follows the source. No net is packed and no freed slot is reused."""
+    text=OUT.read_text();report=json.loads(text)
+    if dumps(report)+'\n'!=text:raise SystemExit('retained connector packing is not in its generated form')
+    report['partition_source_digest']=partition_source_digest(spec)
+    return report
+
+
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args();report=candidate();text=dumps(report)+'\n'
+    parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()
+    if flat_link_family():
+        report=retained(source());text=dumps(report)+'\n'
+        if args.check:
+            if OUT.read_text()!=text:raise SystemExit('connector packing report drift (partition_source_digest)')
+        else:OUT.write_text(text)
+        print('SUPERSEDED (wire-harness family, DS-353): retained GH packing,',report['header_count'],'headers; partition_source_digest current (DS-361)')
+        return
+    report=candidate();text=dumps(report)+'\n'
     if args.check:
         if not OUT.exists() or OUT.read_text()!=text:raise SystemExit('connector packing report drift')
     else:OUT.write_text(text)

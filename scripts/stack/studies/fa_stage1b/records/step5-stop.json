@@ -1,0 +1,111 @@
+{
+ "record": "FA stage 1b step 5 (P tabs and EL cut): STOP evidence for a ruling (DS-364 link-gate limit; DA-03 c6 source pin)",
+ "status": "unvalidated draft; nothing adopted, validated or released; #318 HOLD",
+ "base": "wt-b e650ae56 (lock 297300b0...8dbe8 byte-equal); the step 5 working tree was restored to e650ae56 after the evidence was taken",
+ "source_change": {
+  "patch": "records/step5-source-wip-b.patch (against e650ae56; supersedes nothing: records/step5-source-wip.patch stays as recorded)",
+  "partition_input": "records/step5-source-wip.patch applied (five tabs into boards.P, EL UNSELECTED-BULK-2/3 to x 214.5) plus the RV601 notch (94,187.2), (92.35,187.2), (92.35,182.8), (94,182.8) between (94,194) and (94,176); boards.P 6 -> 30 vertices; cause 666c755b (RV601 pad 4 copper, 0.65 mm to the edge); RV601 not moved",
+  "fa8_record": "fa8-gate.json steps[5] drafted in the patch: boards/P/outline, boards/EL/reserves, boards/EL/board_bulk_reserve (tier A) and power (tier B, EL bulk rects only); test_fa8_gate passed on that tree",
+  "pins": "pins.json step 5 entries for stackups S-PART and S-GEOM drafted in the patch and applied on the scratch tree (refresh_pins passed)"
+ },
+ "partition_regen": {
+  "command": "bash scripts/partition/regen.sh (KiCad 10.0.6 through scripts/kicad/run.sh)",
+  "exit": 0,
+  "partition_json_vs_e650ae56": [
+   "A boards/P/outline",
+   "A boards/EL/reserves",
+   "A boards/EL/board_bulk_reserve",
+   "B power (EL bulk rects of UNSELECTED-BULK-2/3, x 215.5 -> 214.5)"
+  ],
+  "tier_C": "no tier C path changed",
+  "other_outputs": "design/boards/osc-control.json outline; design/boards/osc-stage-optical.json UNSELECTED-BULK-2/3 keepouts; connector-packing and loom partition_source_digest only (DS-361, DS-363 freezes); board-stack-candidate.svg not redrawn (DS-363); mechanical-candidate.json unchanged"
+ },
+ "finding_1_tab_derivation_fixed_in_patch": {
+  "what": "scripts/stack/geometry/generate.py p_edge_y() takes the topmost y of the P outline. Once the tabs are adopted into boards.P, the topmost y at a tab is the tab top, so every tab rect collapses to zero height (TAB-EL 176.0 -> 167.45, TAB-CONTROL-O2 194.0 -> 177.0, TAB-CONTROL-O4 194.0 -> 176.45, TAB-POWER and TAB-POWER-AGND 176.0 -> 171.0) and TAB-EL loses its 5 pass_through_supports; check.py would also report every tab as overlapping P",
+  "patch": "parameters.json p_body_outline (the e650ae56 boards.P outline, with basis); generate.py measures the tab edge on it; check.py tests tab overlap against it and adds a check that every tab lies inside the adopted partition P outline",
+  "result": "stack-candidate.json tabs, pairs, posts and stack heights byte-equal; changed: candidate.planes.P.outline (6 -> 30 vertices, follows boards/P/outline), interior_candidate_sites P 26 -> 28 (two new sites in the tabs; the P grid origin follows the outline minimum y, so every P site shifts -0.035 mm in y), digests",
+  "ruling_needed": "whether this generator change is acceptable, since it decides what the P edge means for the tabs"
+ },
+ "stop_link_gate": {
+  "where": "python3 scripts/stack/geometry/links_gate.py",
+  "signature": "ValueError: DA-03 c6 pass requires the exact retained source record (links_gate_c6.apply, SOURCE_GEOMETRY_SHA256)",
+  "probe": "records/step5-gate-probe.py (python3 -I, body and adopted modes): links_gate.generate() on the step 5 tree, with partition boards.P outline replaced in memory by the e650ae56 outline (body) or left adopted",
+  "probe_result": {
+   "body": "geometry True, signal True, positions True: the gate equals its retained c6 source",
+   "adopted": "geometry False, signal True, positions True: 72 links, exactly one differs"
+  },
+  "changed_link": {
+   "id": "P-K-P-L03.02.02.01",
+   "slot_centre": "[184.5, 201.0] -> [184.5, 200.5]",
+   "geometry_before": {
+    "slot": [
+     181.75,
+     200.25,
+     187.25,
+     201.75
+    ],
+    "front_connector": [
+     179.7,
+     176.5,
+     189.3,
+     182.6
+    ],
+    "K_connector": [
+     179.7,
+     207.4,
+     189.3,
+     213.5
+    ]
+   },
+   "geometry_after": {
+    "slot": [
+     181.75,
+     199.75,
+     187.25,
+     201.25
+    ],
+    "front_connector": [
+     179.7,
+     176.0,
+     189.3,
+     182.1
+    ],
+    "K_connector": [
+     179.7,
+     206.9,
+     189.3,
+     213.0
+    ]
+   },
+   "cost": "10.2793 -> 10.2665",
+   "cause": "the front FH12 field was held 0.5 mm inside the P edge y 176; TAB-POWER (x 138..197, y 171..176) is now P outline, so the search moves the whole link 0.5 mm toward -y"
+  },
+  "why_stop": "DS-364 keeps link rectangles and slot positions byte-equal apart from values that follow a listed tier A path. This slot follows boards/P/outline, but the gate cannot be regenerated without rebinding the DA-03 c6 source pins (SOURCE_GEOMETRY_SHA256 and the output pin) in links_gate_c6.py, which are pinned hashes; the alternative is a link-model change that reads the P body instead of the adopted outline. Either is a ruling.",
+  "options_for_the_ruling": [
+   "(1) The link model (links.py LinkModel outline, used by links.py and links_gate.py) reads the P body (parameters.json p_body_outline) for P front fields, so tabs carry no FH12 field in FA stage 1b; the gate stays equal to its c6 source and the option study keeps its links; stage 1c decides tab use",
+   "(2) Rebind the DA-03 c6 source to the moved P-K-P-L03.02.02.01 (0.5 mm in -y), with its cause recorded, then refresh the gate, procedure and downstream pins",
+   "(3) Keep boards.P without the tabs in step 5 (tabs stay in stack-candidate.json only) until stage 1c"
+  ]
+ },
+ "other_reruns_on_the_step_5_tree": {
+  "stack_geometry_check": "check.py exit 1 as at e650ae56 (112 errors, all present before: fixing_reach and the rest); changed: P/K facing back_items 685 -> 694 and back_items_without_height 559 -> 568 (P larger), interior sites P 26 -> 28, digests",
+  "link_option_study": "links.py (option study, nothing selected): 4 links move in link-candidate.json (P100-N20-NL G-BETWEEN P-K-P-L05; P100-N22-NL G-PER-2S P-K-P-L03; P100-N22-NL G-BETWEEN P-K-P-L05, P-K-P-L07) and 4 in link-candidate-p-small.json; README table totals change; same cause (P front fields may use the tabs)",
+  "fixings": "fixings.py: pins only (partition.json and candidate.planes object pin); checker findings 0",
+  "procedure": "NOT RUN as a write: it reads link-gate.json; --check (shapely, throwaway uv venv) reports the two outputs stale (pins)",
+  "mechanics": "stack_mechanics.py --refresh-geometry: geometry.outlines.P.bbox_mm y 176.0 -> 167.465 plus source pins; README byte-equal (rendered in a throwaway uv venv with scripts/pcbgen/numerical-requirements.txt for scipy)",
+  "thermal": "extract_inputs.py and thermal_readme.py: P outline input 6 -> 30 vertices; P area 349.8 -> 367.1 cm2; K part-board range 68.7..93.9 -> 68.8..94.0 C at 40 mm and 68.5..91.7 -> 68.6..91.8 C at 120 mm; lying-flat front-board delta 3.8..8.5 -> 3.8..8.2 K; all follow boards/P/outline",
+  "trimmers": "generate.py: digests only",
+  "fa_contact_bounds": "--check passes (unchanged)"
+ },
+ "throwaway_uv_environments": [
+  "uv run --no-project --python 3.13 --with-requirements scripts/pcbgen/numerical-requirements.txt python scripts/stack/mechanics/stack_mechanics.py --write-readme",
+  "uv run --no-project --python 3.13 --with-requirements scripts/pcbgen/numerical-requirements.txt python scripts/stack/fixings/procedure.py --check"
+ ],
+ "census_baseline": "NOT RUN to completion: a full-suite baseline at e650ae56 in a scratch worktree (census.py run --jobs 3 under heavy-guard) was stopped by the guard's 1800 s run limit (verdict ENV_SUSPECT, exit 124) and wrote no record; the step 5 census repeat needs a baseline at the base commit, with a longer guard limit",
+ "not_run": [
+  "regen-all on the step 5 tree (two passes and byte identity): stopped at the link gate before it",
+  "census repeat after step 5 and the reader-table confirmation: step 5 not landed",
+  "step 6 (K cut-out and holes) and DS-362 (3): not started; step 6 also changes boards.K, which the link model reads for slots (links.py rect_inside_poly on the K outline), so a K slot change is expected to need the same ruling",
+  "power-posts/joint-design stale registration (DS-362 (3)): not started"
+ ]
+}

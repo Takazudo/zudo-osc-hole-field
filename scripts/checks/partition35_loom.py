@@ -175,8 +175,27 @@ def build():
                       'No live disassembly: disconnect external source, prove rails discharged, remove rear cover, release combs and unlatch K mates before releasing K supports. The 18 soldered main wires still tether K; supported service displacement or factory desoldering/replacement needs qualification #65. No unrestricted K removal or owner soldering is implied.']}
 
 
+def retained():
+    """DS-363: under fh12_flat_link the GH loom is SUPERSEDED (link-family.json) and retained unchanged like the GH
+    packing (DS-361); only partition_source_digest follows the source."""
+    from scripts.checks.connector_packing35 import partition_source_digest
+    text=OUT.read_text();report=json.loads(text)
+    if dumps(report)+'\n'!=text:raise SystemExit('retained loom report is not in its generated form')
+    report['partition_source_digest']=partition_source_digest(json.loads((ROOT/'design/partition/partition-input.json').read_text()))
+    return report
+
+
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args();report=build();text=dumps(report)+'\n'
+    parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()
+    from scripts.checks.connector_packing35 import flat_link_family
+    if flat_link_family():
+        report=retained();text=dumps(report)+'\n'
+        if args.check:
+            if OUT.read_text()!=text:raise SystemExit('loom report drift (partition_source_digest)')
+        else:OUT.write_text(text)
+        print('SUPERSEDED (wire-harness family, DS-353): retained GH loom; partition_source_digest current (DS-363)')
+        return
+    report=build();text=dumps(report)+'\n'
     if args.check:
         if not OUT.exists() or OUT.read_text()!=text:raise SystemExit('loom report drift')
     else:OUT.write_text(text)

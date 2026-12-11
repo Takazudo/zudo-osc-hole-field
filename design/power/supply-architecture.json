@@ -296,6 +296,18 @@
           "+5V"
         ]
       },
+      "O2:9": {
+        "domain": "EXT",
+        "rails": [
+          "+5V"
+        ]
+      },
+      "O2:10": {
+        "domain": "EXT",
+        "rails": [
+          "+5V"
+        ]
+      },
       "O3:0": {
         "domain": "EXT",
         "rails": [
@@ -406,6 +418,18 @@
         ]
       },
       "O4:8": {
+        "domain": "EXT",
+        "rails": [
+          "+5V"
+        ]
+      },
+      "O4:9": {
+        "domain": "EXT",
+        "rails": [
+          "+5V"
+        ]
+      },
+      "O4:10": {
         "domain": "EXT",
         "rails": [
           "+5V"
@@ -2973,14 +2997,14 @@
         "full_ceiling_with_plus20percent_uF": 180.0
       },
       "+5V": {
-        "captured_fitted_count": 190,
-        "captured_fitted_nominal_uF": 24.5,
-        "mapped_ic_supply_pin_count": 186,
-        "fitted_100nF_attributed_to_rail_count": 188,
+        "captured_fitted_count": 196,
+        "captured_fitted_nominal_uF": 25.1,
+        "mapped_ic_supply_pin_count": 192,
+        "fitted_100nF_attributed_to_rail_count": 194,
         "per_pin_proximity_and_effective_C_status": "OPEN: count coverage only; package proximity, local VEE5 and effective ceramic capacitance require board audit",
-        "remaining_nominal_uF_before_unplaced_board_bulk": 75.5,
+        "remaining_nominal_uF_before_unplaced_board_bulk": 74.9,
         "initial_bulk_uF_per_powered_board": 4.7,
-        "maximum_additional_full_board_allocations_at_4p7uF": 16,
+        "maximum_additional_full_board_allocations_at_4p7uF": 15,
         "board_bulk_status": "OPEN: board count and per-board/rail reservoir placement not established; no zero-capacitance assumption",
         "full_ceiling_with_plus20percent_uF": 120.0
       }
@@ -3006,8 +3030,8 @@
   "allocation_counts": {
     "signal_modules": 33,
     "shared_references": 1,
-    "worksheet_loads": 368,
-    "physical_IC_packages": 650,
+    "worksheet_loads": 372,
+    "physical_IC_packages": 656,
     "fixed_panel_centres": 438
   },
   "physical_IC_allocation": [
@@ -4017,6 +4041,57 @@
       }
     },
     {
+      "ref": "U1219",
+      "instance": "O2",
+      "symbol": "SN74HC74DR",
+      "supply_pins": {
+        "14": "+5V",
+        "7": "AGND"
+      },
+      "rails": [
+        "+5V"
+      ],
+      "domain": "EXT",
+      "mapped_supply_nets": {
+        "14": "+5V",
+        "7": "AGND"
+      }
+    },
+    {
+      "ref": "U1220",
+      "instance": "O2",
+      "symbol": "SN74HC00DR",
+      "supply_pins": {
+        "14": "+5V",
+        "7": "AGND"
+      },
+      "rails": [
+        "+5V"
+      ],
+      "domain": "EXT",
+      "mapped_supply_nets": {
+        "14": "+5V",
+        "7": "AGND"
+      }
+    },
+    {
+      "ref": "U1221",
+      "instance": "O2",
+      "symbol": "SN74HC14DR",
+      "supply_pins": {
+        "14": "+5V",
+        "7": "AGND"
+      },
+      "rails": [
+        "+5V"
+      ],
+      "domain": "EXT",
+      "mapped_supply_nets": {
+        "14": "+5V",
+        "7": "AGND"
+      }
+    },
+    {
       "ref": "U1301",
       "instance": "O3",
       "symbol": "TMUX7412FRRPR",
@@ -4676,6 +4751,57 @@
       "mapped_supply_nets": {
         "11": "-12V",
         "4": "+12V"
+      }
+    },
+    {
+      "ref": "U1419",
+      "instance": "O4",
+      "symbol": "SN74HC74DR",
+      "supply_pins": {
+        "14": "+5V",
+        "7": "AGND"
+      },
+      "rails": [
+        "+5V"
+      ],
+      "domain": "EXT",
+      "mapped_supply_nets": {
+        "14": "+5V",
+        "7": "AGND"
+      }
+    },
+    {
+      "ref": "U1420",
+      "instance": "O4",
+      "symbol": "SN74HC00DR",
+      "supply_pins": {
+        "14": "+5V",
+        "7": "AGND"
+      },
+      "rails": [
+        "+5V"
+      ],
+      "domain": "EXT",
+      "mapped_supply_nets": {
+        "14": "+5V",
+        "7": "AGND"
+      }
+    },
+    {
+      "ref": "U1421",
+      "instance": "O4",
+      "symbol": "SN74HC14DR",
+      "supply_pins": {
+        "14": "+5V",
+        "7": "AGND"
+      },
+      "rails": [
+        "+5V"
+      ],
+      "domain": "EXT",
+      "mapped_supply_nets": {
+        "14": "+5V",
+        "7": "AGND"
       }
     },
     {
@@ -14716,7 +14842,7 @@
     "planning_mA": {
       "+12V": 1446.895166,
       "-12V": 1411.71266,
-      "+5V": 177.286445
+      "+5V": 177.406445
     },
     "ceilings_mA": {
       "+12V": 960,
@@ -14741,17 +14867,17 @@
       "normal_with_allowances_mA": {
         "+12V": 564.124597,
         "-12V": 559.124091,
-        "+5V": 82.662511
+        "+5V": 82.782511
       },
       "conditional_10ms_start_and_one_fault_mA": {
         "+12V": 664.004597,
         "-12V": 658.344091,
-        "+5V": 103.462511
+        "+5V": 103.582511
       },
       "margin_to_pinned_ceiling_mA": {
         "+12V": 295.995403,
         "-12V": -18.344091,
-        "+5V": 296.537489
+        "+5V": 296.417489
       }
     },
     "B": {
@@ -14795,7 +14921,7 @@
     "worksheet_mA": {
       "+12V": 1441.165138,
       "-12V": 1406.033138,
-      "+5V": 174.898934
+      "+5V": 175.018934
     },
     "allowances": {
       "+12V": [
@@ -14864,7 +14990,7 @@
     "normal_with_allowances_mA": {
       "+12V": 1475.895166,
       "-12V": 1432.71266,
-      "+5V": 224.286445
+      "+5V": 224.406445
     },
     "minimum_continuous_mA": {
       "+12V": 1700,

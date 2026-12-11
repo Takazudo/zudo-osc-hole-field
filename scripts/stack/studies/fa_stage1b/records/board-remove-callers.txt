@@ -1,0 +1,16 @@
+scripts/pcbgen/strip_swapped_stubs.py:160: board.Remove(items[sid])
+scripts/pcbgen/core_fields_native_regression.py:25: for zone in list(board.Zones()):board.Remove(zone)
+scripts/pcbgen/reconstruct_foil_collar.py:233: for uid in retired:board.Remove(tracks[uid])
+scripts/pcbgen/strip_drc_conflicts.py:160: board.Remove(tracks[s])
+scripts/pcbgen/fixtures/check_dense_replay.py:44:board.Remove(via)
+scripts/pcbgen/apply_control_geometry.py:31: board.Remove(item)
+scripts/pcbgen/apply_control_geometry.py:60: board.Remove(zone)
+scripts/pcbgen/finish_routes.py:273: if item.GetNetCode() in nets or item.m_Uuid.AsString() in items:self.board.Remove(item);removed+=1
+scripts/pcbgen/finish_routes.py:305: for item in stale:self.board.Remove(item)
+scripts/pcbgen/audit_hole_pairs.py:111: clone.Remove(pad)
+scripts/pcbgen/adopt_minimal_move.py:99: board.Remove(item); removed_signal += 1
+scripts/pcbgen/adopt_minimal_move.py:101: board.Remove(item); removed_plane += 1
+scripts/pcbgen/adopt_minimal_move.py:131: board.Remove(tracks[u])
+scripts/pcbgen/diagnose_fanout.py:11: board.Remove(by_uuid[row['track_uuid']]);board.Remove(by_uuid[row['via_uuid']])
+scripts/panel/gen_panel.py:414: board.Remove(old)
+scripts/panel/check_feature_mutations.py:202: self.board.Remove(item)

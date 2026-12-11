@@ -45,7 +45,7 @@ def val(entry):
 
 def load_inputs(root=sg.ROOT):
     raw = sg.load_raw(root)
-    boards = sg.load_boards(raw, root, files={k: sg.BOARD_FILES[k] for k in ('K',) + FRONTS})
+    boards = sg.load_boards(raw, root, files={k: sg.board_files(root)[k] for k in ('K',) + FRONTS})
     ci = sg.canonical_inputs(raw, boards)
     cand = json.loads((Path(root) / 'design/stack/geometry/stack-candidate.json').read_text())['candidate']
     opts = json.loads((Path(root) / 'design/stack/geometry/links/link-options.json').read_text())
@@ -56,7 +56,8 @@ def input_hashes(root):
     paths = ['design/stack/geometry/stack-candidate.json', 'design/stack/geometry/links/link-options.json',
              'design/stack/geometry/check-report.json',
              'design/stack/geometry/parameters.json', sg.JSON_FILES['partition'], sg.JSON_FILES['lock']]
-    paths += [sg.BOARD_FILES[k] for k in ('K', 'JL', 'JR', 'P')] + PROGRAM
+    files = sg.board_files(root)
+    paths += [files[k] for k in ('K', 'JL', 'JR', 'P')] + PROGRAM
     return {p: sg.sha256_file(Path(root) / p) for p in sorted(paths)}
 
 
@@ -179,6 +180,15 @@ class Model:
         opts = inp['opts']
         self.margin = val(opts['board_edge_margin_mm'])
         self.outline = {b['board_key']: b['outline'] for b in ci['partition']['boards']}
+        self.real_outline = dict(self.outline)
+        # DS-366: P front fields search the P body; whether links may use the tabs adopted into boards.P is a stage 1c question
+        # a snapshot from before step 5 has no p_body_outline; its partition P outline is the body
+        if 'p_body_outline' in params:
+            self.outline['P'] = params['p_body_outline']['outline']
+        # DS-366 step 6: K slots and K fields search the pre-cut-out K body; the gate checks them on the real boards.K
+        # outline (links_gate.k_outline_legality); a snapshot from before step 6 has no k_body_outline
+        if 'k_body_outline' in params:
+            self.outline['K'] = params['k_body_outline']['outline']
         lock = inp['raw']['lock']['placements']
         self.panel = {k: {r['ref'] for r in lock if r['kind'] in PANEL_KINDS and r.get('domain') == k} for k in FRONTS}
         drop = {'K': set(sg.retired_k_headers(ci)) | {s['K_replaces'] for s in sites if s['K_replaces']}}
@@ -186,12 +196,15 @@ class Model:
         for k in FRONTS:
             drop[k] = retired_front | {s['front_replaces'] for s in sites if s['front_replaces'] and s['front_board'] == k}
         self.dropped = {k: sorted(v) for k, v in drop.items()}
+        # DS-377 (2): the links' own FH12 parts on the synced boards are the links themselves (their geometry is in
+        # the placed set), so they are no obstacles; boards from before the FA sync carry none
+        self.link_parts = {k: sg.link_part_refs(Path(inp['root']) / sg.board_files(inp['root'])[k]) for k in ('K',) + FRONTS}
         model = params['obstacle_model']
         self.post_refs = {p['K_ref'] for p in cand['posts']} | {p['front_ref'] for p in cand['posts']}
         self.disp = {}
         self.forb = {}
         for key in ('K',) + FRONTS:
-            obs = sg.Obstacles(ci['boards'][key], model, drop=frozenset(drop[key]),
+            obs = sg.Obstacles(ci['boards'][key], model, drop=frozenset(drop[key]) | self.link_parts[key],
                                skip_hole=lambda f: f['ref'].startswith('MH_K-SERVICE'))
             for face in 'FB':
                 d, fb = sg.RectIndex(), sg.RectIndex()

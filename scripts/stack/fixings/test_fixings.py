@@ -47,9 +47,11 @@ class Staleness(unittest.TestCase):
 
 class RuledList(unittest.TestCase):
     def test_the_ruled_list_passes_the_checker(self):
-        self.assertEqual(fixings_check.check(RETAINED, INP), [])
-        self.assertEqual(RETAINED['verdict'], 'DONE')
-        self.assertEqual(RETAINED['ruled_findings'], [])
+        # FA step 6 (DS-372): SLV-U1 at (74, 28) has no K material under the DS-256 cut-out; it is one open finding
+        # (design/partition/fa-open-findings.json), not retired or moved, and the list stays at NEEDS_DESIGN
+        self.assertEqual(fixings_check.check(RETAINED, INP), [('site', 'SLV-U1: board edge of K within 3.80 mm')])
+        self.assertEqual(RETAINED['verdict'], 'NEEDS_DESIGN')
+        self.assertEqual(RETAINED['ruled_findings'], [['SLV-U1', 'board edge of K within 3.80 mm']])
 
     def test_seventy_mm_for_every_sleeve_against_every_other_fixing(self):
         active = [f for f in RETAINED['fixings'] if f['active']]
@@ -76,7 +78,9 @@ class RuledList(unittest.TestCase):
         # MC04-S6 (JL/JR synced to the floorplan, rev 4 link rebind) frees two more JL nodes than DA-03's scratch
         # runs; the authority record is historical and is not relabelled.
         self.assertEqual(au['JL']['all_parts_free'], 125)
-        self.assertEqual(sc['JL']['all_parts_free'], 138)  # 127 before the stage 7 K block move freed 11 more JL nodes (MC04-S7)
+        # 127 before the stage 7 K block move freed 11 more JL nodes (MC04-S7); 138 -> 0 in FA step 6 (DS-372): the JL scan
+        # region y 24..70 lies over the DS-256 K cut-out, so no node has K material behind it
+        self.assertEqual(sc['JL']['all_parts_free'], 0)
         self.assertEqual(sc['JR']['clear'], au['JR']['clear'])
         self.assertEqual(sc['JR']['all_parts_free_nodes'], [[244.0, 24.0], [244.0, 25.0]])
         self.assertTrue(all(c['fails'] for c in sc['corners']))

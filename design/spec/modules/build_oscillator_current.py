@@ -8,6 +8,40 @@ LOADS={x['id']:x for x in BUDGET['loads']}
 RAILS=('+12V','-12V','+5V')
 
 
+# FA stage 1b (DS-354): +5 V rows for the SUB logic packages (U_SUB_*), taken only from the owner bundles' facts.
+SUB_QUIESCENT={'SN74HC74DR':('ti-sn74hc74dr','fact-flipflop-quiescent-table-max'),'SN74HC14DR':('ti-sn74hc14dr','fact-schmitt-quiescent-table-max')}
+SUB_UNRESOLVED={'SN74HC00DR':('ti-sn74hc00dr','fact-nand-electrical-limits')}
+
+
+def bundle_fact(component,fact_id):
+    facts=json.loads((ROOT/'.claude/skills'/f'component-{component}'/'facts.json').read_text())['facts']
+    fact=next((x for x in facts if x['fact_id']==fact_id),None)
+    if fact is None:raise ValueError(f'{component}: {fact_id} not retained')
+    return fact
+
+
+def sub_rows(f,typ,upper,rows):
+    """Quiescent rows for the SUB packages with a retained ICC maximum; everything else on them stays unquantified."""
+    packages={p.key.rsplit('.',1)[0]:p.symbol.split(':')[-1] for p in f.parts if p.prefix=='U' and p.key.startswith('U_SUB_')}
+    count=Counter(packages.values());open_loads=[]
+    for symbol in sorted(count):
+        n=count[symbol]
+        if symbol in SUB_QUIESCENT:
+            component,fact_id=SUB_QUIESCENT[symbol];fact=bundle_fact(component,fact_id)
+            if fact['unit']!='A' or fact['class']!='GUARANTEED_ELECTRICAL':raise ValueError(f'{fact_id}: not a retained current maximum')
+            ma=round(fact['value']*1e3,6);unit={'+12V':0,'-12V':0,'+5V':ma}
+            typ['+5V']+=n*ma;upper['+5V']+=n*ma
+            rows.append({'symbol':f'{symbol} (SUB)','whole_packages':n,'typical_unit_mA':unit,'planning_unit_mA':dict(unit),
+                         'source':f'component-{component} {fact_id}: ICC maximum, {fact["conditions"]} No typical retained; the maximum fills both columns. Quiescent only.'})
+            open_loads.append(f'{symbol} (SUB, {n} package{"s" if n>1 else ""}) switching current on +5 V: UNRESOLVED - no retained figure in component-{component}')
+        elif symbol in SUB_UNRESOLVED:
+            component,fact_id=SUB_UNRESOLVED[symbol];bundle_fact(component,fact_id)
+            open_loads.append(f'{symbol} (SUB, {n} package{"s" if n>1 else ""}) quiescent and switching current on +5 V: UNRESOLVED - component-{component} retains no ICC figure ({fact_id} UNSOURCED)')
+        else:raise ValueError(f'SUB package without a worksheet rule: {symbol}')
+    if count:open_loads.append('SUB contact pull-up, threshold-divider and logic-input currents on +5 V: UNRESOLVED - some SUB resistor values are open (DS-354)')
+    return open_loads
+
+
 def sheet(f, copies):
     packages={p.key.rsplit('.',1)[0]:p.symbol.split(':')[-1] for p in f.parts if p.prefix=='U'}
     count=Counter(packages.values());typ=dict.fromkeys(RAILS,0.0);upper=typ.copy();rows=[]
@@ -30,7 +64,9 @@ def sheet(f, copies):
         ad=dict(zip(RAILS,a));zd=dict(zip(RAILS,z))
         for r in RAILS:typ[r]+=n*ad[r];upper[r]+=n*zd[r]
         rows.append({'load':name,'quantity':n,'typical_unit_mA':ad,'planning_unit_mA':zd,'basis':why})
-    return {'family':f.name,'instances':copies,'fitted_IC_packages_per_instance':dict(sorted(count.items())),'breakdown':rows,'planning_typical_mA_per_instance':{r:round(typ[r],6) for r in RAILS},'planning_upper_mA_per_instance':{r:round(upper[r],6) for r in RAILS},'guaranteed_maximum_mA_per_instance':{r:None for r in RAILS},'maximum_status':'NOT ESTABLISHED - core conditions differ, dynamic/temperature/fault load bounds unqualified','startup_capacitors_nF_per_instance':100*sum(p.key.startswith('C_DEC_') for p in f.parts)}
+    # Appended after the existing rows so their worksheet load ids (instance:index) keep their meaning.
+    unquantified=sub_rows(f,typ,upper,rows)
+    return {'family':f.name,'instances':copies,'fitted_IC_packages_per_instance':dict(sorted(count.items())),'breakdown':rows,'planning_typical_mA_per_instance':{r:round(typ[r],6) for r in RAILS},'planning_upper_mA_per_instance':{r:round(upper[r],6) for r in RAILS},'guaranteed_maximum_mA_per_instance':{r:None for r in RAILS},'maximum_status':'NOT ESTABLISHED - core conditions differ, dynamic/temperature/fault load bounds unqualified','startup_capacitors_nF_per_instance':100*sum(p.key.startswith('C_DEC_') for p in f.parts),**({'unquantified':unquantified} if unquantified else {})}
 
 
 def build():

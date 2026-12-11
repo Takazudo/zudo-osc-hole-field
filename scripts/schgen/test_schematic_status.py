@@ -15,13 +15,15 @@ class SchematicStatus(unittest.TestCase):
         report = json.loads(OSCILLATOR_REPORT.read_text())
         body = oscillator_current(report)
         self.assertIn('4 `OPA4197IDR`', body)
-        self.assertIn('335.500 / 341.000 / 30.000', body)
+        # FA stage 1b steps 2 and 3 (DS-358, DS-364). Old value: 335.500 / 341.000 / 30.000. New value: +5 V 30.120. Reason: the six SUB logic ICs add
+        # 0.06 mA planning upper each to O2 and O4.
+        self.assertIn('335.500 / 341.000 / 30.120', body)
         self.assertIn('NOT ESTABLISHED / NOT ESTABLISHED / NOT ESTABLISHED', body)
         report['sheets'][0]['fitted_IC_packages_per_instance']['OPA4197IDR'] += 1
         report['planning_upper_total_mA']['+12V'] += 6
         body = oscillator_current(report)
         self.assertIn('5 `OPA4197IDR`', body)
-        self.assertIn('341.500 / 341.000 / 30.000', body)
+        self.assertIn('341.500 / 341.000 / 30.120', body)  # +5 V 30.000 -> 30.120, as above
 
     def test_oscillator_population_cannot_omit_or_duplicate_a_sheet(self):
         report = json.loads(OSCILLATOR_REPORT.read_text())

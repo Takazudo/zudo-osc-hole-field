@@ -203,7 +203,7 @@ def build(config=None):
             'board_bulk_status':'OPEN: board count and per-board/rail reservoir placement not established; no zero-capacitance assumption',
             'full_ceiling_with_plus20percent_uF':round(req['nominal_capacitance_ceiling_uF'][rail]*1.2,6)}
     protection = protection_audit_build(c)
-    require(protection['output_count'] == 82 and protection['precision_count'] == 16 and len(protection['reference_receivers']) == 30, 'unresolved injection inventory changed')
+    require(protection['output_count'] == 82 and protection['precision_count'] == 16 and len(protection['reference_receivers']) == 18, 'unresolved injection inventory changed')  # 30 before DS-354: SUB removes the O2/O4 octave selectors (12 OSC_OCT receivers)
     implementation = {
         'status': 'PASS: requirement-only specification separation; native netlist audited separately; OPEN: protection circuit #59; NOT RUN: physical #57',
         'captured_inlet_symbol': actual_inlet.symbol,

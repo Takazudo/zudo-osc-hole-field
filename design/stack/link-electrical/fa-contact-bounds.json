@@ -1,0 +1,972 @@
+{
+ "task": "FA step 4c (DS-359, DS-360): flat-link contact bounds on the FA link record",
+ "status": "paper bound; unvalidated draft; nothing measured; #318 HOLD",
+ "link_record": {
+  "builder": "scripts/partition/flat_links.py build_with_joint()",
+  "allocation": "design/stack/geometry/links/fh12-allocation-candidate-sub.json",
+  "allocation_sha256": "077e999a19388a1c9ec044125de20c25b6ffcc151e67dc8827b41882e6617806"
+ },
+ "fh12_rating": {
+  "fact": "hirose-fh12-0-5sh/fact-fh12-40s-rating",
+  "per_contact_A": 0.5,
+  "all_contacts_factor": 0.7,
+  "limit_used_A": 0.35
+ },
+ "branch_return": {
+  "method": "link_electrical.worst_ground_contact with FA ground counts; mounting tabs not counted",
+  "pitch": "pitch_0_5",
+  "rows": [
+   {
+    "branch": "JL",
+    "case": "normal",
+    "posts": 3,
+    "link_ground_contacts": 106,
+    "worst_contact_A": 0.0437,
+    "limit_A": 0.35,
+    "within": true
+   },
+   {
+    "branch": "JL",
+    "case": "one_post_open",
+    "posts": 2,
+    "link_ground_contacts": 106,
+    "worst_contact_A": 0.0476,
+    "limit_A": 0.35,
+    "within": true
+   },
+   {
+    "branch": "JL",
+    "case": "all_posts_open",
+    "posts": 0,
+    "link_ground_contacts": 106,
+    "worst_contact_A": 0.1674,
+    "limit_A": 0.35,
+    "within": true
+   },
+   {
+    "branch": "JR",
+    "case": "normal",
+    "posts": 3,
+    "link_ground_contacts": 111,
+    "worst_contact_A": 0.0437,
+    "limit_A": 0.35,
+    "within": true
+   },
+   {
+    "branch": "JR",
+    "case": "one_post_open",
+    "posts": 2,
+    "link_ground_contacts": 111,
+    "worst_contact_A": 0.0476,
+    "limit_A": 0.35,
+    "within": true
+   },
+   {
+    "branch": "JR",
+    "case": "all_posts_open",
+    "posts": 0,
+    "link_ground_contacts": 111,
+    "worst_contact_A": 0.1615,
+    "limit_A": 0.35,
+    "within": true
+   },
+   {
+    "branch": "P",
+    "case": "normal",
+    "posts": 3,
+    "link_ground_contacts": 139,
+    "worst_contact_A": 0.0433,
+    "limit_A": 0.35,
+    "within": true
+   },
+   {
+    "branch": "P",
+    "case": "one_post_open",
+    "posts": 2,
+    "link_ground_contacts": 139,
+    "worst_contact_A": 0.047,
+    "limit_A": 0.35,
+    "within": true
+   },
+   {
+    "branch": "P",
+    "case": "all_posts_open",
+    "posts": 0,
+    "link_ground_contacts": 139,
+    "worst_contact_A": 0.1364,
+    "limit_A": 0.35,
+    "within": true
+   }
+  ]
+ },
+ "all_links_open": {
+  "method": "power_posts.single_post_4p6: one AGND post at the whole branch return",
+  "single_return_A": 4.6,
+  "rows": {
+   "JL": {
+    "drop_mV": 1.8605,
+    "loss_mW": 8.5585
+   },
+   "JR": {
+    "drop_mV": 1.8605,
+    "loss_mW": 8.5585
+   },
+   "P": {
+    "drop_mV": 1.8179,
+    "loss_mW": 8.3623
+   }
+  },
+  "statement": "the posts are sized on paper for the full 4.6 A branch return on one post (design/stack/power-posts README); no maker states a post current rating, and the temperature rise at 4.6 A stays a bench item (#65)"
+ },
+ "single_contact": [
+  {
+   "id": "O-K-O1",
+   "kind": "FH12 O-K link",
+   "board": "O1",
+   "rail_ledger_supply_A": 0.0,
+   "rail_ledger_basis": "the board holds only its selector switch; no rail-ledger load sits on it",
+   "rows": [
+    {
+     "contact": "signal",
+     "net": "OSC_OCT0",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "OSC_OCT1",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "OSC_OCT2",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "OSC_OCT3",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "OSC_OCT4",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "OSC_OCT5",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/O1/OCT_SELECTED",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "AGND (one contact carries every signal return of the link)",
+     "net": "AGND",
+     "bound_A": 0.014
+    }
+   ],
+   "worst_contact_A": 0.014,
+   "limit_A": 0.35,
+   "status": "WITHIN"
+  },
+  {
+   "id": "O-K-O3",
+   "kind": "FH12 O-K link",
+   "board": "O3",
+   "rail_ledger_supply_A": 0.0,
+   "rail_ledger_basis": "the board holds only its selector switch; no rail-ledger load sits on it",
+   "rows": [
+    {
+     "contact": "signal",
+     "net": "OSC_OCT0",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "OSC_OCT1",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "OSC_OCT2",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "OSC_OCT3",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "OSC_OCT4",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "OSC_OCT5",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/O3/OCT_SELECTED",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "AGND (one contact carries every signal return of the link)",
+     "net": "AGND",
+     "bound_A": 0.014
+    }
+   ],
+   "worst_contact_A": 0.014,
+   "limit_A": 0.35,
+   "status": "WITHIN"
+  },
+  {
+   "id": "O-K-O5",
+   "kind": "FH12 O-K link",
+   "board": "O5",
+   "rail_ledger_supply_A": 0.0,
+   "rail_ledger_basis": "the board holds only its selector switch; no rail-ledger load sits on it",
+   "rows": [
+    {
+     "contact": "signal",
+     "net": "OSC_OCT0",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "OSC_OCT1",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "OSC_OCT2",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "OSC_OCT3",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "OSC_OCT4",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "OSC_OCT5",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/O5/OCT_SELECTED",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "AGND (one contact carries every signal return of the link)",
+     "net": "AGND",
+     "bound_A": 0.014
+    }
+   ],
+   "worst_contact_A": 0.014,
+   "limit_A": 0.35,
+   "status": "WITHIN"
+  },
+  {
+   "id": "P-K-P-L08",
+   "kind": "FH12 P-K link with the SUB toggle nets",
+   "board": "P",
+   "rows": [
+    {
+     "contact": "signal",
+     "net": "/O2/SUB_SEL_A",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/O2/SUB_SEL_B",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/O4/SUB_SEL_A",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/O4/SUB_SEL_B",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "AGND (one contact carries every signal return of the link)",
+     "net": "AGND",
+     "bound_A": 0.029135850250050752
+    }
+   ],
+   "worst_contact_A": 0.029135850250050752,
+   "limit_A": 0.35,
+   "status": "WITHIN"
+  },
+  {
+   "id": "EL-P-E1:EL",
+   "kind": "rec-clt-104-02-l-d-be-k-tr joint part",
+   "board": "EL",
+   "rail_ledger_supply_A": {
+    "+12V": 0.05,
+    "-12V": 0.05,
+    "+5V": 0.07
+   },
+   "rail_ledger_basis": "partition.json power.EL_rail_current_contract_mA (above the ledger-derived EL_source_derived_bounds_mA) and EL_return_sum_bound_mA",
+   "rows": [
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+5V",
+     "bound_A": 0.07
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "-12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "signal",
+     "net": "/E1/ENV_BUFFER",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E1/NOT_FALL",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E1/NOT_RISE",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "return; the EL return sum plus the site's own signal returns on one contact",
+     "net": "AGND",
+     "bound_A": 0.176
+    }
+   ],
+   "worst_contact_A": 0.176,
+   "limit_A": 4.2,
+   "limit_condition": "catalogue rating with 2 pins powered; a 48-contact joint with 18 rail contacts is not that condition",
+   "status": "WITHIN the two-pins-powered figure",
+   "release_gate": "all-contacts derating of the joint part is not retained in its bundle; temperature rise with every contact powered is a bench item before any order"
+  },
+  {
+   "id": "EL-P-E1:P",
+   "kind": "rec-tw-04-02-l-d-170-sm-p-tr joint part",
+   "board": "P",
+   "rail_ledger_supply_A": {
+    "+12V": 0.05,
+    "-12V": 0.05,
+    "+5V": 0.07
+   },
+   "rail_ledger_basis": "partition.json power.EL_rail_current_contract_mA (above the ledger-derived EL_source_derived_bounds_mA) and EL_return_sum_bound_mA",
+   "rows": [
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+5V",
+     "bound_A": 0.07
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "-12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "signal",
+     "net": "/E1/ENV_BUFFER",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E1/NOT_FALL",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E1/NOT_RISE",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "return; the EL return sum plus the site's own signal returns on one contact",
+     "net": "AGND",
+     "bound_A": 0.176
+    }
+   ],
+   "worst_contact_A": 0.176,
+   "limit_A": 3.9,
+   "limit_condition": "catalogue rating with 2 pins powered; a 48-contact joint with 18 rail contacts is not that condition",
+   "status": "WITHIN the two-pins-powered figure",
+   "release_gate": "all-contacts derating of the joint part is not retained in its bundle; temperature rise with every contact powered is a bench item before any order"
+  },
+  {
+   "id": "EL-P-E2:EL",
+   "kind": "rec-clt-104-02-l-d-be-k-tr joint part",
+   "board": "EL",
+   "rail_ledger_supply_A": {
+    "+12V": 0.05,
+    "-12V": 0.05,
+    "+5V": 0.07
+   },
+   "rail_ledger_basis": "partition.json power.EL_rail_current_contract_mA (above the ledger-derived EL_source_derived_bounds_mA) and EL_return_sum_bound_mA",
+   "rows": [
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+5V",
+     "bound_A": 0.07
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "-12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "signal",
+     "net": "/E2/ENV_BUFFER",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E2/NOT_FALL",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E2/NOT_RISE",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "return; the EL return sum plus the site's own signal returns on one contact",
+     "net": "AGND",
+     "bound_A": 0.176
+    }
+   ],
+   "worst_contact_A": 0.176,
+   "limit_A": 4.2,
+   "limit_condition": "catalogue rating with 2 pins powered; a 48-contact joint with 18 rail contacts is not that condition",
+   "status": "WITHIN the two-pins-powered figure",
+   "release_gate": "all-contacts derating of the joint part is not retained in its bundle; temperature rise with every contact powered is a bench item before any order"
+  },
+  {
+   "id": "EL-P-E2:P",
+   "kind": "rec-tw-04-02-l-d-170-sm-p-tr joint part",
+   "board": "P",
+   "rail_ledger_supply_A": {
+    "+12V": 0.05,
+    "-12V": 0.05,
+    "+5V": 0.07
+   },
+   "rail_ledger_basis": "partition.json power.EL_rail_current_contract_mA (above the ledger-derived EL_source_derived_bounds_mA) and EL_return_sum_bound_mA",
+   "rows": [
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+5V",
+     "bound_A": 0.07
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "-12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "signal",
+     "net": "/E2/ENV_BUFFER",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E2/NOT_FALL",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E2/NOT_RISE",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "return; the EL return sum plus the site's own signal returns on one contact",
+     "net": "AGND",
+     "bound_A": 0.176
+    }
+   ],
+   "worst_contact_A": 0.176,
+   "limit_A": 3.9,
+   "limit_condition": "catalogue rating with 2 pins powered; a 48-contact joint with 18 rail contacts is not that condition",
+   "status": "WITHIN the two-pins-powered figure",
+   "release_gate": "all-contacts derating of the joint part is not retained in its bundle; temperature rise with every contact powered is a bench item before any order"
+  },
+  {
+   "id": "EL-P-E3:EL",
+   "kind": "rec-clt-104-02-l-d-be-k-tr joint part",
+   "board": "EL",
+   "rail_ledger_supply_A": {
+    "+12V": 0.05,
+    "-12V": 0.05,
+    "+5V": 0.07
+   },
+   "rail_ledger_basis": "partition.json power.EL_rail_current_contract_mA (above the ledger-derived EL_source_derived_bounds_mA) and EL_return_sum_bound_mA",
+   "rows": [
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+5V",
+     "bound_A": 0.07
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "-12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "signal",
+     "net": "/E3/ENV_BUFFER",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E3/NOT_FALL",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E3/NOT_RISE",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "return; the EL return sum plus the site's own signal returns on one contact",
+     "net": "AGND",
+     "bound_A": 0.176
+    }
+   ],
+   "worst_contact_A": 0.176,
+   "limit_A": 4.2,
+   "limit_condition": "catalogue rating with 2 pins powered; a 48-contact joint with 18 rail contacts is not that condition",
+   "status": "WITHIN the two-pins-powered figure",
+   "release_gate": "all-contacts derating of the joint part is not retained in its bundle; temperature rise with every contact powered is a bench item before any order"
+  },
+  {
+   "id": "EL-P-E3:P",
+   "kind": "rec-tw-04-02-l-d-170-sm-p-tr joint part",
+   "board": "P",
+   "rail_ledger_supply_A": {
+    "+12V": 0.05,
+    "-12V": 0.05,
+    "+5V": 0.07
+   },
+   "rail_ledger_basis": "partition.json power.EL_rail_current_contract_mA (above the ledger-derived EL_source_derived_bounds_mA) and EL_return_sum_bound_mA",
+   "rows": [
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+5V",
+     "bound_A": 0.07
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "-12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "signal",
+     "net": "/E3/ENV_BUFFER",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E3/NOT_FALL",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E3/NOT_RISE",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "return; the EL return sum plus the site's own signal returns on one contact",
+     "net": "AGND",
+     "bound_A": 0.176
+    }
+   ],
+   "worst_contact_A": 0.176,
+   "limit_A": 3.9,
+   "limit_condition": "catalogue rating with 2 pins powered; a 48-contact joint with 18 rail contacts is not that condition",
+   "status": "WITHIN the two-pins-powered figure",
+   "release_gate": "all-contacts derating of the joint part is not retained in its bundle; temperature rise with every contact powered is a bench item before any order"
+  },
+  {
+   "id": "EL-P-E4:EL",
+   "kind": "rec-clt-104-02-l-d-be-k-tr joint part",
+   "board": "EL",
+   "rail_ledger_supply_A": {
+    "+12V": 0.05,
+    "-12V": 0.05,
+    "+5V": 0.07
+   },
+   "rail_ledger_basis": "partition.json power.EL_rail_current_contract_mA (above the ledger-derived EL_source_derived_bounds_mA) and EL_return_sum_bound_mA",
+   "rows": [
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+5V",
+     "bound_A": 0.07
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "-12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "signal",
+     "net": "/E4/ENV_BUFFER",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E4/NOT_FALL",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E4/NOT_RISE",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "return; the EL return sum plus the site's own signal returns on one contact",
+     "net": "AGND",
+     "bound_A": 0.176
+    }
+   ],
+   "worst_contact_A": 0.176,
+   "limit_A": 4.2,
+   "limit_condition": "catalogue rating with 2 pins powered; a 48-contact joint with 18 rail contacts is not that condition",
+   "status": "WITHIN the two-pins-powered figure",
+   "release_gate": "all-contacts derating of the joint part is not retained in its bundle; temperature rise with every contact powered is a bench item before any order"
+  },
+  {
+   "id": "EL-P-E4:P",
+   "kind": "rec-tw-04-02-l-d-170-sm-p-tr joint part",
+   "board": "P",
+   "rail_ledger_supply_A": {
+    "+12V": 0.05,
+    "-12V": 0.05,
+    "+5V": 0.07
+   },
+   "rail_ledger_basis": "partition.json power.EL_rail_current_contract_mA (above the ledger-derived EL_source_derived_bounds_mA) and EL_return_sum_bound_mA",
+   "rows": [
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+5V",
+     "bound_A": 0.07
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "-12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "signal",
+     "net": "/E4/ENV_BUFFER",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E4/NOT_FALL",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E4/NOT_RISE",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "return; the EL return sum plus the site's own signal returns on one contact",
+     "net": "AGND",
+     "bound_A": 0.176
+    }
+   ],
+   "worst_contact_A": 0.176,
+   "limit_A": 3.9,
+   "limit_condition": "catalogue rating with 2 pins powered; a 48-contact joint with 18 rail contacts is not that condition",
+   "status": "WITHIN the two-pins-powered figure",
+   "release_gate": "all-contacts derating of the joint part is not retained in its bundle; temperature rise with every contact powered is a bench item before any order"
+  },
+  {
+   "id": "EL-P-E5:EL",
+   "kind": "rec-clt-104-02-l-d-be-k-tr joint part",
+   "board": "EL",
+   "rail_ledger_supply_A": {
+    "+12V": 0.05,
+    "-12V": 0.05,
+    "+5V": 0.07
+   },
+   "rail_ledger_basis": "partition.json power.EL_rail_current_contract_mA (above the ledger-derived EL_source_derived_bounds_mA) and EL_return_sum_bound_mA",
+   "rows": [
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+5V",
+     "bound_A": 0.07
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "-12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "signal",
+     "net": "/E5/ENV_BUFFER",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E5/NOT_FALL",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E5/NOT_RISE",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "return; the EL return sum plus the site's own signal returns on one contact",
+     "net": "AGND",
+     "bound_A": 0.176
+    }
+   ],
+   "worst_contact_A": 0.176,
+   "limit_A": 4.2,
+   "limit_condition": "catalogue rating with 2 pins powered; a 48-contact joint with 18 rail contacts is not that condition",
+   "status": "WITHIN the two-pins-powered figure",
+   "release_gate": "all-contacts derating of the joint part is not retained in its bundle; temperature rise with every contact powered is a bench item before any order"
+  },
+  {
+   "id": "EL-P-E5:P",
+   "kind": "rec-tw-04-02-l-d-170-sm-p-tr joint part",
+   "board": "P",
+   "rail_ledger_supply_A": {
+    "+12V": 0.05,
+    "-12V": 0.05,
+    "+5V": 0.07
+   },
+   "rail_ledger_basis": "partition.json power.EL_rail_current_contract_mA (above the ledger-derived EL_source_derived_bounds_mA) and EL_return_sum_bound_mA",
+   "rows": [
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+5V",
+     "bound_A": 0.07
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "-12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "signal",
+     "net": "/E5/ENV_BUFFER",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E5/NOT_FALL",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E5/NOT_RISE",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "return; the EL return sum plus the site's own signal returns on one contact",
+     "net": "AGND",
+     "bound_A": 0.176
+    }
+   ],
+   "worst_contact_A": 0.176,
+   "limit_A": 3.9,
+   "limit_condition": "catalogue rating with 2 pins powered; a 48-contact joint with 18 rail contacts is not that condition",
+   "status": "WITHIN the two-pins-powered figure",
+   "release_gate": "all-contacts derating of the joint part is not retained in its bundle; temperature rise with every contact powered is a bench item before any order"
+  },
+  {
+   "id": "EL-P-E6:EL",
+   "kind": "rec-clt-104-02-l-d-be-k-tr joint part",
+   "board": "EL",
+   "rail_ledger_supply_A": {
+    "+12V": 0.05,
+    "-12V": 0.05,
+    "+5V": 0.07
+   },
+   "rail_ledger_basis": "partition.json power.EL_rail_current_contract_mA (above the ledger-derived EL_source_derived_bounds_mA) and EL_return_sum_bound_mA",
+   "rows": [
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+5V",
+     "bound_A": 0.07
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "-12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "signal",
+     "net": "/E6/ENV_BUFFER",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E6/NOT_FALL",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E6/NOT_RISE",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "return; the EL return sum plus the site's own signal returns on one contact",
+     "net": "AGND",
+     "bound_A": 0.176
+    }
+   ],
+   "worst_contact_A": 0.176,
+   "limit_A": 4.2,
+   "limit_condition": "catalogue rating with 2 pins powered; a 48-contact joint with 18 rail contacts is not that condition",
+   "status": "WITHIN the two-pins-powered figure",
+   "release_gate": "all-contacts derating of the joint part is not retained in its bundle; temperature rise with every contact powered is a bench item before any order"
+  },
+  {
+   "id": "EL-P-E6:P",
+   "kind": "rec-tw-04-02-l-d-170-sm-p-tr joint part",
+   "board": "P",
+   "rail_ledger_supply_A": {
+    "+12V": 0.05,
+    "-12V": 0.05,
+    "+5V": 0.07
+   },
+   "rail_ledger_basis": "partition.json power.EL_rail_current_contract_mA (above the ledger-derived EL_source_derived_bounds_mA) and EL_return_sum_bound_mA",
+   "rows": [
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "+5V",
+     "bound_A": 0.07
+    },
+    {
+     "contact": "rail; the whole EL rail on this one contact",
+     "net": "-12V",
+     "bound_A": 0.05
+    },
+    {
+     "contact": "signal",
+     "net": "/E6/ENV_BUFFER",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E6/NOT_FALL",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "signal",
+     "net": "/E6/NOT_RISE",
+     "bound_A": 0.002
+    },
+    {
+     "contact": "return; the EL return sum plus the site's own signal returns on one contact",
+     "net": "AGND",
+     "bound_A": 0.176
+    }
+   ],
+   "worst_contact_A": 0.176,
+   "limit_A": 3.9,
+   "limit_condition": "catalogue rating with 2 pins powered; a 48-contact joint with 18 rail contacts is not that condition",
+   "status": "WITHIN the two-pins-powered figure",
+   "release_gate": "all-contacts derating of the joint part is not retained in its bundle; temperature rise with every contact powered is a bench item before any order"
+  }
+ ],
+ "summary": {
+  "branch_return_worst": {
+   "branch": "JL",
+   "case": "all_posts_open",
+   "worst_contact_A": 0.1674,
+   "limit_A": 0.35
+  },
+  "O_K_link_worst_contact_A": 0.014,
+  "EL_P_joint_worst_contact_A": 0.176,
+  "EL_P_joint_limits_A": {
+   "EL": 4.2,
+   "P": 3.9
+  },
+  "SUB_P_K_link_worst_contact_A": {
+   "P-K-P-L08": 0.029135850250050752
+  }
+ },
+ "over_limit": [],
+ "not_run": [
+  "coupled share at field positions (not required, DS-360)",
+  "flat-link loom, mechanical and drawing analyses (DS-359)"
+ ]
+}

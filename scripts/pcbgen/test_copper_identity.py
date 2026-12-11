@@ -9,7 +9,16 @@ from scripts.pcbgen.copper_identity import (reject_new_uuid_collisions,retention
 ROOT=Path(__file__).resolve().parents[2]
 K_BOARD=ROOT/'boards/osc-core/osc-core.kicad_pcb'
 # K on eight layers (DS-320 step 2, 4d546859). A regeneration of K must refresh this pin in the same commit.
-K_SHA='e866406a65645fb0cc3a126b63c55172b0a8e5a1af2808132dd7665f1f1aa2f1'
+# FA stage 1c tracked sync (DS-376, 6e131406). Old value: e866406a... New value: a204ef8e... Reason: the sync strips the
+# wire-harness copper of K (DS-350 Addendum 7) and places it from its netlist; the six repaired groups are checked on
+# the pre-sync K, kept in git at PRE_FA_K_COMMIT, and the synced K is checked to hold no copper.
+# DS-377 (1). Old value: a204ef8e... New value: a6519366... Reason: the re-sited UNSELECTED-BULK-1 and -3 move two K
+# keep-out polygons on re-sync; tracks, vias and zones unchanged (K holds no copper).
+# DS-378 (2). Old value: a6519366... New value: 3c2517d8... Reason: UNSELECTED-BULK-3 is re-sited again without the
+# service-aperture term; its one K keep-out polygon moves on re-sync; nothing else in the file changes.
+K_SHA='3c2517d8228869fe61d37f748189737121d9045f219637b379b51aaeeb95276f'
+PRE_FA_K_SHA='e866406a65645fb0cc3a126b63c55172b0a8e5a1af2808132dd7665f1f1aa2f1'
+PRE_FA_K_COMMIT='bb199faa055f2bfa7069e88989df0292ea7c3e1e'
 K_GROUPS={'5d905700-2dea-5407-bfdb-7d54a9887d2f':'via','6ad7a8ef-06c4-5daf-8c20-536f50fb0495':'segment',
           '7a9f1a78-0122-5c1a-807d-edd14509239d':'segment','7bc22643-4022-5e36-b5d2-8117e4041966':'segment',
           '8ed29fa2-46b9-5922-8b00-41d148dd7308':'segment','9dd204e2-36b2-5742-bd54-f78d414e5f80':'segment'}
@@ -100,11 +109,16 @@ class InventoryTests(unittest.TestCase):
     def test_canonical_k_board_carries_the_six_repaired_groups_once_each(self):
         # DS-320 step 1 (repair_copper_duplicates.py): the first occurrence of each legacy group kept its UUID and the
         # second, which shared only its UUID, kept its copper under uuid5(NORMALIZATION_NAMESPACE, old_uuid\0 1).
-        inv=inventory(load_board_text(K_BOARD),'boards/osc-core/osc-core.kicad_pcb')
-        self.assertEqual(inv['sha256'],K_SHA)
+        # DS-376: old input the tracked K; new input the pre-sync K at PRE_FA_K_COMMIT (same checks), plus the synced K.
+        synced=inventory(load_board_text(K_BOARD),'boards/osc-core/osc-core.kicad_pcb')
+        self.assertEqual(synced['sha256'],K_SHA)
+        self.assertEqual(list(copper_objects(load_board_text(K_BOARD))),[])
+        text=subprocess.check_output(['git','show',PRE_FA_K_COMMIT+':boards/osc-core/osc-core.kicad_pcb'],cwd=ROOT).decode('latin-1')
+        inv=inventory(text,'boards/osc-core/osc-core.kicad_pcb')
+        self.assertEqual(inv['sha256'],PRE_FA_K_SHA)
         self.assertEqual(inv['duplicate_groups'],[]);self.assertEqual(inv['missing_uuid_spans'],[])
         objects=collections.defaultdict(list)
-        for o in copper_objects(load_board_text(K_BOARD)):objects[o['uuid']].append(o)
+        for o in copper_objects(text):objects[o['uuid']].append(o)
         for old,kind in K_GROUPS.items():
             for uid in (old,repaired_uuid(old,1)):
                 self.assertEqual([(o['kind'],o['net'],o['layers'][0]) for o in objects[uid]],[(kind,'AGND','F.Cu')],uid)

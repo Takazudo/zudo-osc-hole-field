@@ -66,7 +66,9 @@ class PowerMap(unittest.TestCase):
 
     def test_normal_load_is_35_43_W_and_not_the_sh_short_case(self):
         # 2026-11-27: MC04-S5 adds six OPA4197IPWR ledger rows (362 -> 368); was 34.83 W
-        self.assertAlmostEqual(self.normal['input_W'], 12 * 1.456825194 + 12 * 1.417592182 + 5 * 0.187873956, places=9)
+        # FA stage 1b steps 2 and 3 (DS-358, DS-364). Old value: +5V two-feed 187.873956 mA. New value: 187.993956 mA. Reason: the four SUB worksheet
+        # rows O2:9/10 and O4:9/10 add 0.12 mA on +5V.
+        self.assertAlmostEqual(self.normal['input_W'], 12 * 1.456825194 + 12 * 1.417592182 + 5 * 0.187993956, places=9)
         self.assertAlmostEqual(round(self.normal['input_W'], 2), 35.43)
         cases = T.ledger_case_W(self.d)
         self.assertAlmostEqual(cases['conditional_SH_short_resistor_case_mA'], 36.01, delta=0.01)
@@ -87,7 +89,7 @@ class PowerMap(unittest.TestCase):
             rule, frac, ext = T.classify(self.d, row, pk)
             self.assertAlmostEqual(sum(frac.values()), 1.0, places=9, msg=row['id'])
             self.assertGreaterEqual(ext, 0.0)
-        self.assertEqual(len(T.all_rows(self.d)), 368 + 10 + 1)
+        self.assertEqual(len(T.all_rows(self.d)), 372 + 10 + 1)  # FA stage 1b steps 2 and 3 (DS-358, DS-364): worksheet rows 368 -> 372 (the four SUB rows)
 
     def test_external_loads_are_5V_into_10k(self):
         self.assertAlmostEqual(self.normal['external_W'], T.output_count(self.d) * 25 / 10000, places=12)
@@ -380,7 +382,8 @@ class AttemptA2(unittest.TestCase):
 
     def test_low_heat_load_from_bundle_typicals(self):
         low = T.power_map(self.d, 'low')
-        self.assertAlmostEqual(low['input_W'], 28.524, places=3)
+        # FA stage 1b steps 2 and 3 (DS-358, DS-364). Old value: 28.524 W. New value: 28.525 W. Reason: the bundle typicals of the SUB logic rows (+0.12 mA on +5V).
+        self.assertAlmostEqual(low['input_W'], 28.525, places=3)
         self.assertAlmostEqual(low['boards']['K'], 19.493, places=3)  # 2026-11-27 refresh; was 19.412
         self.assertLess(abs(low['residual_W']), 1e-9)
         facts = {x['fact'] for x in T.low_heat_rows(self.d).values()}

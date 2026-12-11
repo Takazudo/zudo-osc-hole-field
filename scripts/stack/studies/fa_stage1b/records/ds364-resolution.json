@@ -1,0 +1,77 @@
+{
+ "record": "DS-364 resolution of the 38 census outcomes after steps 2 and 3, before step 5",
+ "status": "unvalidated draft; nothing adopted; #318 HOLD",
+ "groups": {
+  "a_stack_geometry_and_link_gate": {
+   "class": "live",
+   "action": "refreshed through scripts/stack/geometry/generate.py, check.py, links.py, links_gate.py",
+   "changed": "only canonical_input_digest, provenance input digests and check-report staleness digest; candidate block, link rectangles, slots, tabs and stack heights byte-equal (compared with provenance and digests removed)"
+  },
+  "a_fixings": {
+   "class": "live",
+   "action": "refreshed through scripts/stack/fixings/fixings.py",
+   "changed": "partition.json pin only (JSON and README table)"
+  },
+  "a_mechanics": {
+   "class": "live",
+   "action": "stackups.json S-PART and S-GEOM through refresh_pins (scripts/stack/studies/fa_stage1b/pins.json, cited fields unchanged) and the geometry block through stack_mechanics.py --refresh-geometry; README re-rendered byte-equal",
+   "changed": "pins only"
+  },
+  "a_thermal": {
+   "class": "live",
+   "action": "refreshed through extract_inputs.py and thermal_readme.py",
+   "changed": {
+    "exact_part_places": "SW201/SW401 move from SRBV160803 on O2/O4 to 2MS3T1B1M2QES on P",
+    "ic_packages": "+6 SUB logic ICs on K",
+    "ledger_cases_+5V": "+0.12 mA (187.873956 -> 187.993956 two-feed)",
+    "module_K_centroids": "O2 167 -> 184 refs, O4 170 -> 187 refs",
+    "rows": "368 -> 372 worksheet rows",
+    "normal_input_W": "35.432378 -> 35.432978",
+    "low_heat_input_W": "28.524 -> 28.525"
+   },
+   "cause": "all SUB (DS-358); no figure changed without a SUB cause",
+   "expectations": "test_thermal: three expectations with old, new and reason"
+  },
+  "a_trimmers": {
+   "class": "live",
+   "action": "refreshed through scripts/stack/trimmers/generate.py",
+   "changed": "digests only"
+  },
+  "a_mc04_s8": {
+   "class": "study",
+   "action": "registered as stale study evidence in design/partition/fa-test-register.json stale_study_evidence; pin kept"
+  },
+  "b_power_contract": {
+   "class": "live",
+   "action": "decompose.py FITTED_UF +5V 24.5 -> 25.1 uF and the SUB worksheet labels categorised as fixed logic; design/power/rail-ledger.json regenerated through build_rail_ledger.py (it was stale at 368 rows); ledger.py and decompose.py rerun",
+   "requirement_rows": "continuous and transient requirement rows unchanged",
+   "fitted_startup_row": {
+    "old_mA_+5V": 239.574445,
+    "new_mA_+5V": 240.068845,
+    "ceiling": "below the +5V contract ceiling; test_fitted_startup_row_is_below_ceiling_and_not_a_contract passes"
+   },
+   "other_changes": "+5V normal planning 224.286445 -> 224.406445 mA and the figures derived from it; test_ledger nominal_15V_3A efficiency 0.972531 -> 0.972565 (old, new, reason in the test)",
+   "note": "decompose.py and ledger.py are outside regen-all; NOT covered by regen-all --check"
+  },
+  "c_expectations": {
+   "rail_ledger": "650 -> 656 IC packages (SN74HC74DR U1219/U1419, SN74HC00DR U1220/U1420, SN74HC14DR U1221/U1421) and 368 -> 372 worksheet rows",
+   "supply_architecture": "+5V fitted 24.5 -> 25.1 uF = six 100 nF GRM188R71H104KA93D decouplers C1256/C1257/C1258 and C1456/C1457/C1458; debounce capacitors C1254/C1255/C1454/C1455 sit on the toggle nets",
+   "schematic_status": "oscillator +5 V planning 30.000 -> 30.120 mA",
+   "protection58": "45 -> 41 quads (DS-358 (2), in 628ca9e8)"
+  },
+  "d_spice": {
+   "action": "run_envelope_spice and run_wavefolder_spice rerun through the pinned KiCad ngspice; every numeric result byte-equal, only the io_partition.py source pin changes; both added to scripts/schgen/regen.sh; wavefolder-plots.json re-rendered with matplotlib 3.9.2 (its pinned renderer, disposable venv), images byte-equal, only report_sha256 changes",
+   "note": "plot_wavefolder.py needs matplotlib, which is not in the base environment, so it is not added to regen-all; its receipt goes stale whenever wavefolder.json changes"
+  },
+  "e_fa_contact_bounds": {
+   "action": "already reads projection.allocation from link-family.json; rerun; P-K-P-L08 added as a single-contact row for the four SUB nets",
+   "result": "SUB signal contacts 0.002 A each, AGND contact of the link 0.0291 A, against 0.35 A (FH12 0.5 A at 70 %): WITHIN; no contact over its DS-360 limit"
+  }
+ },
+ "accepted_with_condition": {
+  "orientation_oracle_flat_link": "tracked; written by partition35_orientation.py inside scripts/partition/regen.sh, so regen-all --check covers it; registered in link-family.json fa_outputs; partition.json checks.native_footprint_transform_oracle names it under flat-link; no FA gate or test reads design/partition/orientation-oracle.json",
+  "lock_exceptions_reformat": "parsed content of design/grid/lock-exceptions.json equals 24f0c6af apart from the status text and the new entries: both DS-355 rotation rows are unchanged, and 10 DS-365 rows are added (domain, component, assembly_pcb_z_mm, assembly_group, kind for SW201 and SW401)"
+ },
+ "ds365": "SW201/SW401 exceptions recorded beside the DS-355 rotation: domain O -> P, component alps-srbv160803 -> dailywell-2ms3 (2MS3T1B1M2QES), assembly_pcb_z_mm -29 -> -11.8 (board P face), assembly_group rear -> P, kind octave -> switch; owner-pending status cleared; placements.lock.json byte-equal; contact map UNSOURCED; panel fit at that depth NOT RUN",
+ "reader_table": "records/reader-table.json (scripts/stack/studies/fa_stage1b/reader_table.py): 38 live, 37 GH-side, 65 study readers; pinned-tree group 28 errors and 37 fails listed"
+}

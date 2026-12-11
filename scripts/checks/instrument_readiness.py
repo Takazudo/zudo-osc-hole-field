@@ -13,7 +13,9 @@ sys.path.insert(0, str(ROOT))
 from scripts.pcbgen.netlist import TOKEN, parse, many, read_netlist
 from scripts.pcbgen.uuid_tools import top_level_spans
 from scripts.schgen.core import designator
-from scripts.schgen.project_boards import interface_family
+from scripts.schgen.project_boards import interface_family, board_partition, gh_header_style
+from scripts.partition.flat_links import inputs as flat_links_inputs
+from scripts.schgen.project_boards import LINK_FAMILY
 from design.spec.instrument import specification
 from scripts.checks.metadata_successor import successor_for, receipts as successor_receipts
 
@@ -142,6 +144,17 @@ def build(root=ROOT):
     inputs.update(str(p.relative_to(root)) for p in (root / 'design/standard').rglob('*.json'))
     inputs.add('design/connectors/jst-gh.json')
     inputs.add('scripts/schgen/project_boards.py')
+    # DS-359: boards are projected in the declared link family; retired boards keep their tracked GH projection.
+    chosen = board_partition(root)
+    inputs.add(LINK_FAMILY)
+    if chosen['allocation']:
+        inputs.update(flat_links_inputs(chosen['allocation']))
+    retired_keys = set(chosen['partition'].get('retired', {}).get('boards', []))
+    superseded_rows, gates = superseded(root)
+    inputs.add('design/stack/link-electrical/fa-contact-bounds.json')
+    inputs.add(FA_OPEN_FINDINGS)
+    from scripts.stack.link_electrical.fa_contact_bounds import inputs as fa_contact_inputs
+    inputs.update(fa_contact_inputs(root))
     inputs.add('scripts/libgen/build_symbol_lib.py')
     inputs.update(str(p.relative_to(root)) for p in (root / 'symbols/src').glob('*.kicad_sym'))
     checkpoint = json.loads((root / 'circuit/routing/osc-pcb-current-checkpoint.json').read_text())
@@ -170,14 +183,16 @@ def build(root=ROOT):
         inputs.update(str(p.relative_to(root)) for p in folder.glob('*.kicad_dru'))
         components, _ = read_netlist(root / netlist, include_abstract=True)
         expected_parts = dict(packages)
-        for part in interface_family(key, partition, {}).parts:
+        unit_partition, unit_style = ((partition, gh_header_style) if key in retired_keys or chosen['family'] == 'gh_wire_harness'
+                                      else (chosen['partition'], chosen['connector_style']))
+        for part in interface_family(key, unit_partition, {}, unit_style).parts:
             expected_parts[part.panel_ref] = {
                 'mpn': part.attributes.get('MPN', ''), 'manufacturer': part.attributes.get('Manufacturer', ''),
                 'dnp': part.dnp, 'in_bom': part.in_bom, 'value': part.value,
                 'footprint': part.footprint, 'supplier_code': part.attributes.get('LCSC', '')}
         expected = {r for r, a in assignment.items() if a['board'] == key}
-        expected |= {r['pcb_reference'] for r in partition['connectors'] if r['board'] == key}
-        expected |= {r['reference'] for r in partition['load_side_terminals'] if r['board'] == key}
+        expected |= {r['pcb_reference'] for r in unit_partition['connectors'] if r['board'] == key}
+        expected |= {r['reference'] for r in unit_partition['load_side_terminals'] if r['board'] == key}
         native = footprints((root / board).read_text())
         groups = defaultdict(list)
         discrepancies = []
@@ -262,7 +277,36 @@ def build(root=ROOT):
             'panel': {**panel, 'board_sha256': digest(root / panel['board']),
                       'retained_board_binding': 'MATCHED BOARD BYTES' if panel_bound == digest(root / panel['board']) else 'STALE'},
             'excluded_board_files': excluded_pcbs, 'assembly': config['assembly'],
+            'link_family': chosen['family'], 'superseded_outputs': superseded_rows, 'release_gates_open': gates,
+            'fa_open_findings': fa_open_findings(root),
             'unresolved': config['unresolved']}
+
+
+FA_OPEN_FINDINGS = 'design/partition/fa-open-findings.json'
+
+
+def fa_open_findings(root=ROOT):
+    """FA10 (DS-369 to DS-373): every open finding row by id; none is an accepted exception."""
+    doc = json.loads((root / FA_OPEN_FINDINGS).read_text())
+    rows = [('link', r['id']) for r in doc['links']] + [('fixing', r['id']) for r in doc['fixings']['rows']] + \
+        [('power post, ' + r['kind'], r['id']) for r in doc['power_posts']['rows']]
+    return {'source': FA_OPEN_FINDINGS, 'status': doc['status'], 'count': len(rows),
+            'rows': [{'kind': k, 'id': i} for k, i in rows],
+            'stale': [r['path'] + (' ' + r['pointer'] if r.get('pointer') else '') for r in doc['stale']]}
+
+
+def superseded(root=ROOT):
+    """DS-359 step 4b.4: each registered wire-harness result shows as superseded with its flat-link record or NOT RUN."""
+    register = json.loads((root / 'design/partition/link-family.json').read_text())
+    rows = [{'path': r['path'], **({'pointer': r['pointer']} if r.get('pointer') else {}), 'analysis': r['analysis'],
+             'status': register['superseded_line'], 'flat_link_record': r['flat_link_record'],
+             **({'flat_link_check': r['flat_link_check']} if r.get('flat_link_check') else {})}
+            for r in register['superseded_outputs']]
+    bounds = json.loads((root / 'design/stack/link-electrical/fa-contact-bounds.json').read_text())
+    gates = sorted({c['release_gate'] for c in bounds['single_contact'] if c.get('release_gate')})
+    gates += ['NOT RUN for flat links: ' + n for n in bounds['not_run']]
+    gates += [c['id'] + ': ' + c['status'] for c in bounds['single_contact'] if c['status'].startswith('NOT RUN')]
+    return rows, gates
 
 
 def markdown(report):
@@ -278,6 +322,14 @@ def markdown(report):
               'P remains a geometry candidate. The panel is a separate board-only unit. Experimental, historical single-jack and alternative control files are excluded explicitly.', '',
               '## Open requirements', '']
     lines += ['- ' + row for row in report['unresolved']]
+    lines += ['', '## Wire-harness results (link family ' + report['link_family'] + ')', '']
+    for r in report['superseded_outputs']:
+        where = r['path'] + (' ' + r['pointer'] if r.get('pointer') else '')
+        lines.append(f"- `{where}`: {r['status']}. Flat-link record: {r['flat_link_record']}.")
+    lines += ['', '## Open release gates of the flat links', '', *['- ' + g for g in report['release_gates_open']]]
+    fa = report['fa_open_findings']
+    lines += ['', f"## FA open findings: {fa['count']} rows, none accepted ({fa['source']})", '',
+              *[f"- {r['id']} ({r['kind']})" for r in fa['rows']], *[f"- stale: `{x}`" for x in fa['stale']]]
     lines += ['', '## Assembly responsibility', '', *['- ' + row for row in report['assembly']], '']
     return '\n'.join(lines)
 

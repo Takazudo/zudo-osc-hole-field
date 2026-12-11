@@ -836,9 +836,14 @@ def build():
             placements.append({'ref':p['ref'],'board':board,'fixed':False,**location})
     optical=json.loads((ROOT/'design/partition/stage-optical-candidate.json').read_text())
     placements.extend({**p,'board':'EL','side':'F.Cu'} for p in optical['placement_proposal'])
+    # DS-375: design/grid/lock-exceptions.json is the single source of the DS-355 rotation of SW201 and SW401 on P;
+    # only its rot_deg rows are carried here, the lock file itself is unchanged.
+    from scripts.pcbgen import lock_exceptions
+    p_rot={e['uid']:e['value'] for e in lock_exceptions.for_board('osc-control',lock) if e['field']=='rot_deg'}
     for p in parts:
         if not p['panel_uid'] or board_for(p)=='EL':continue
         point=lock[p['panel_uid']]
+        if board_for(p)=='P' and p['panel_uid'] in p_rot:point={**point,'rot_deg':p_rot[p['panel_uid']]}
         placements.append({'ref':p['ref'],'board':board_for(p),'fixed':True,'x_mm':point['x_mm'],'y_mm':point['y_mm'],'rotation_deg':point['rot_deg'],'side':'F.Cu','courtyard_mm':transformed(shapes[p['footprint']],point)})
     from scripts.checks.control_locality import apply_locality
     locality_source=json.loads((ROOT/'design/partition/control-locality.json').read_text())

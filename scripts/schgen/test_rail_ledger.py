@@ -12,12 +12,16 @@ class RailLedger(unittest.TestCase):
 
     def test_complete_ledger_and_ref5050_pin(self):
         report = build(self.source)
-        self.assertEqual(report['physical_package_count'], 650)
-        self.assertEqual(len(report["worksheet_loads"]), 368)  # MC04-S5 per-instance worksheet rows
+        # FA stage 1b steps 2 and 3 (DS-358, DS-364). Old value: 650 IC packages. New value: 656. Reason: the SUB port adds SN74HC74DR U1219/U1419,
+        # SN74HC00DR U1220/U1420 and SN74HC14DR U1221/U1421 on K.
+        self.assertEqual(report['physical_package_count'], 656)
+        # FA stage 1b steps 2 and 3 (DS-358, DS-364). Old value: 368 worksheet rows. New value: 372. Reason: the four
+        # +5V SUB loads O2:9, O2:10, O4:9 and O4:10 in design/power/rail-allocation-input.json.
+        self.assertEqual(len(report["worksheet_loads"]), 372)  # MC04-S5 per-instance worksheet rows
         self.assertEqual(report['selected_domain']['id'], 'EXT')
         self.assertEqual(report['selected_domain']['module_count'], 33)
-        self.assertEqual(report["selected_domain"]["worksheet_load_count"], 368)  # MC04-S5 per-instance rows
-        self.assertEqual(report['selected_domain']['physical_ic_package_count'], 650)
+        self.assertEqual(report["selected_domain"]["worksheet_load_count"], 372)  # 368 -> 372, as above
+        self.assertEqual(report['selected_domain']['physical_ic_package_count'], 656)  # 650 -> 656, as above
         self.assertEqual(report['original_single_source_ceiling_mA'], {'+12V': 960, '-12V': 640, '+5V': 400})
         for rail in ('+12V', '-12V', '+5V'):
             self.assertIsNone(report['guaranteed_whole_instrument_maximum_mA'][rail])

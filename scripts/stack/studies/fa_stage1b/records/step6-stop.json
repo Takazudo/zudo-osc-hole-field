@@ -1,0 +1,425 @@
+{
+ "record": "FA stage 1b step 6 (K cut-out and K-SUP-1): STOP for items under the DS-366 pre-ruling",
+ "status": "unvalidated draft; nothing adopted; #318 HOLD",
+ "base": "9b272106 (step 5); no step 6 source change is applied or committed",
+ "source_change": "records/step6-source-wip.patch (unchanged): boards.K outline gains the DS-256 cut-out x 4..98, y 8..118.5 (equal to the v8-osc-core 2d6ddeaa Edge.Cuts less (100, 50)); K-SUP-1 (6.5, 10.5) -> (15.5, 121)",
+ "method": "the 62 placed gate links (fixed inputs, DS-366) tested against the cut K outline: rect intersection with the cut-out, the slot web rule (link-options slot web_mm 2.0 on the K outline), the K-field edge rule (board_edge_margin_mm 0.3), and the moved COLLAR-K-SUP-1 (centre (15.5, 121), diameter 3.2 mm); a rule counts only when the rect passes it on the uncut outline and fails it on the cut one",
+ "stop_items": [
+  {
+   "id": "JL-K-JL-L03",
+   "problems": [
+    {
+     "rect": "slot",
+     "issue": "slot web 2.0 mm edge rule fails on the cut K outline"
+    }
+   ]
+  },
+  {
+   "id": "JL-K-JL-L04",
+   "problems": [
+    {
+     "rect": "slot",
+     "value": [
+      21.25,
+      109.25,
+      22.75,
+      130.75
+     ],
+     "issue": "intersects the cut-out x 4..98, y 8..118.5",
+     "overlap_mm": [
+      1.5,
+      9.25
+     ]
+    },
+    {
+     "rect": "K_connector",
+     "value": [
+      9.5,
+      107.2,
+      15.6,
+      132.8
+     ],
+     "issue": "intersects the cut-out x 4..98, y 8..118.5",
+     "overlap_mm": [
+      6.1,
+      11.3
+     ]
+    },
+    {
+     "rect": "K_connector",
+     "value": [
+      9.5,
+      107.2,
+      15.6,
+      132.8
+     ],
+     "issue": "meets the K-SUP-1 collar at (15.5, 121), d 3.2",
+     "distance_to_centre_mm": 0.0
+    },
+    {
+     "rect": "K_tail",
+     "value": [
+      15.6,
+      109.75,
+      21.25,
+      130.25
+     ],
+     "issue": "intersects the cut-out x 4..98, y 8..118.5",
+     "overlap_mm": [
+      5.65,
+      8.75
+     ]
+    },
+    {
+     "rect": "K_tail",
+     "value": [
+      15.6,
+      109.75,
+      21.25,
+      130.25
+     ],
+     "issue": "meets the K-SUP-1 collar at (15.5, 121), d 3.2",
+     "distance_to_centre_mm": 0.1
+    },
+    {
+     "rect": "slot",
+     "issue": "slot web 2.0 mm edge rule fails on the cut K outline"
+    },
+    {
+     "rect": "K_connector",
+     "issue": "K field 0.3 mm edge rule fails on the cut K outline"
+    }
+   ]
+  },
+  {
+   "id": "JL-K-JL-L05",
+   "problems": [
+    {
+     "rect": "slot",
+     "value": [
+      47.75,
+      27.25,
+      49.25,
+      48.75
+     ],
+     "issue": "intersects the cut-out x 4..98, y 8..118.5",
+     "overlap_mm": [
+      1.5,
+      21.5
+     ]
+    },
+    {
+     "rect": "K_connector",
+     "value": [
+      54.9,
+      25.2,
+      61.0,
+      50.8
+     ],
+     "issue": "intersects the cut-out x 4..98, y 8..118.5",
+     "overlap_mm": [
+      6.1,
+      25.6
+     ]
+    },
+    {
+     "rect": "K_tail",
+     "value": [
+      49.25,
+      27.75,
+      54.9,
+      48.25
+     ],
+     "issue": "intersects the cut-out x 4..98, y 8..118.5",
+     "overlap_mm": [
+      5.65,
+      20.5
+     ]
+    },
+    {
+     "rect": "slot",
+     "issue": "slot web 2.0 mm edge rule fails on the cut K outline"
+    },
+    {
+     "rect": "K_connector",
+     "issue": "K field 0.3 mm edge rule fails on the cut K outline"
+    }
+   ]
+  },
+  {
+   "id": "JL-K-JL-L06",
+   "problems": [
+    {
+     "rect": "slot",
+     "value": [
+      96.25,
+      25.25,
+      97.75,
+      46.75
+     ],
+     "issue": "intersects the cut-out x 4..98, y 8..118.5",
+     "overlap_mm": [
+      1.5,
+      21.5
+     ]
+    },
+    {
+     "rect": "K_tail",
+     "value": [
+      97.75,
+      25.75,
+      103.4,
+      46.25
+     ],
+     "issue": "intersects the cut-out x 4..98, y 8..118.5",
+     "overlap_mm": [
+      0.25,
+      20.5
+     ]
+    },
+    {
+     "rect": "slot",
+     "issue": "slot web 2.0 mm edge rule fails on the cut K outline"
+    }
+   ]
+  },
+  {
+   "id": "JL-K-JL-L07",
+   "problems": [
+    {
+     "rect": "slot",
+     "value": [
+      47.75,
+      67.25,
+      49.25,
+      88.75
+     ],
+     "issue": "intersects the cut-out x 4..98, y 8..118.5",
+     "overlap_mm": [
+      1.5,
+      21.5
+     ]
+    },
+    {
+     "rect": "K_connector",
+     "value": [
+      54.9,
+      65.2,
+      61.0,
+      90.8
+     ],
+     "issue": "intersects the cut-out x 4..98, y 8..118.5",
+     "overlap_mm": [
+      6.1,
+      25.6
+     ]
+    },
+    {
+     "rect": "K_tail",
+     "value": [
+      49.25,
+      67.75,
+      54.9,
+      88.25
+     ],
+     "issue": "intersects the cut-out x 4..98, y 8..118.5",
+     "overlap_mm": [
+      5.65,
+      20.5
+     ]
+    },
+    {
+     "rect": "slot",
+     "issue": "slot web 2.0 mm edge rule fails on the cut K outline"
+    },
+    {
+     "rect": "K_connector",
+     "issue": "K field 0.3 mm edge rule fails on the cut K outline"
+    }
+   ]
+  },
+  {
+   "id": "JL-K-JL-L08",
+   "problems": [
+    {
+     "rect": "slot",
+     "value": [
+      90.25,
+      67.25,
+      91.75,
+      88.75
+     ],
+     "issue": "intersects the cut-out x 4..98, y 8..118.5",
+     "overlap_mm": [
+      1.5,
+      21.5
+     ]
+    },
+    {
+     "rect": "K_connector",
+     "value": [
+      97.4,
+      65.2,
+      103.5,
+      90.8
+     ],
+     "issue": "intersects the cut-out x 4..98, y 8..118.5",
+     "overlap_mm": [
+      0.6,
+      25.6
+     ]
+    },
+    {
+     "rect": "K_tail",
+     "value": [
+      91.75,
+      67.75,
+      97.4,
+      88.25
+     ],
+     "issue": "intersects the cut-out x 4..98, y 8..118.5",
+     "overlap_mm": [
+      5.65,
+      20.5
+     ]
+    },
+    {
+     "rect": "slot",
+     "issue": "slot web 2.0 mm edge rule fails on the cut K outline"
+    },
+    {
+     "rect": "K_connector",
+     "issue": "K field 0.3 mm edge rule fails on the cut K outline"
+    }
+   ]
+  }
+ ],
+ "recorded_rects": {
+  "JL-K-JL-L03": {
+   "slot": [
+    98.75,
+    101.25,
+    100.25,
+    122.75
+   ],
+   "K_connector": [
+    105.9,
+    99.2,
+    112.0,
+    124.8
+   ],
+   "K_tail": [
+    100.25,
+    101.75,
+    105.9,
+    122.25
+   ]
+  },
+  "JL-K-JL-L04": {
+   "slot": [
+    21.25,
+    109.25,
+    22.75,
+    130.75
+   ],
+   "K_connector": [
+    9.5,
+    107.2,
+    15.6,
+    132.8
+   ],
+   "K_tail": [
+    15.6,
+    109.75,
+    21.25,
+    130.25
+   ]
+  },
+  "JL-K-JL-L05": {
+   "slot": [
+    47.75,
+    27.25,
+    49.25,
+    48.75
+   ],
+   "K_connector": [
+    54.9,
+    25.2,
+    61.0,
+    50.8
+   ],
+   "K_tail": [
+    49.25,
+    27.75,
+    54.9,
+    48.25
+   ]
+  },
+  "JL-K-JL-L06": {
+   "slot": [
+    96.25,
+    25.25,
+    97.75,
+    46.75
+   ],
+   "K_connector": [
+    103.4,
+    23.2,
+    109.5,
+    48.8
+   ],
+   "K_tail": [
+    97.75,
+    25.75,
+    103.4,
+    46.25
+   ]
+  },
+  "JL-K-JL-L07": {
+   "slot": [
+    47.75,
+    67.25,
+    49.25,
+    88.75
+   ],
+   "K_connector": [
+    54.9,
+    65.2,
+    61.0,
+    90.8
+   ],
+   "K_tail": [
+    49.25,
+    67.75,
+    54.9,
+    88.25
+   ]
+  },
+  "JL-K-JL-L08": {
+   "slot": [
+    90.25,
+    67.25,
+    91.75,
+    88.75
+   ],
+   "K_connector": [
+    97.4,
+    65.2,
+    103.5,
+    90.8
+   ],
+   "K_tail": [
+    91.75,
+    67.75,
+    97.4,
+    88.25
+   ]
+  }
+ },
+ "summary": "6 of 62 links become illegal: JL-K-JL-L03 (slot x 98.75..100.25, 0.75 mm from the new K edge at x 98, under the 2.0 mm web), JL-K-JL-L04 (slot, K connector and K tail inside the cut-out; K connector and K tail meet the K-SUP-1 collar), JL-K-JL-L05, JL-K-JL-L06, JL-K-JL-L07 and JL-K-JL-L08 (slots and K-side rects inside the cut-out). JL-K-JL-L05 is the ruled notch, but its whole slot (x 47.75..49.25, y 27.25..48.75) and K connector (x 54.9..61.0, y 25.2..50.8) lie inside the cut-out, so whether the ruling's notch covers it needs confirming. Nothing is moved",
+ "target_reference": "the v8 target K (eight-layer/boards/v8-osc-core/osc-core.kicad_pcb, 2d6ddeaa) places JL-K FH12 below the cut-out, e.g. J700402 JL-K-JL-L04 at (22.12, 133.0) and J700702 JL-K-JL-L07 at (63.82, 132.96) in the panel frame; the recorded gate keeps them at the pre-cut-out positions",
+ "not_run": [
+  "step 6 regeneration, FA8 step 6 record, COLLAR-K-SUP-1 expectation change, floorplan registration (252), the step 6 census: the step stops on the items above",
+  "DS-362 (3) after step 6: the stackups pins were refreshed for step 5 only; power-posts/joint-design stale registration not started"
+ ]
+}

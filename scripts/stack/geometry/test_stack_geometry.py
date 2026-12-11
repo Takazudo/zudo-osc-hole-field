@@ -189,7 +189,10 @@ class FaultInjection(unittest.TestCase):
         tab(doc, 'TAB-EL')['rect'][1] = 166.5
         res = check.Result()
         check.check_tabs(doc['candidate'], CTX, res)
-        self.assertEqual(res.errors, [], 'the cross-member is removed (DA-01 D3)')
+        # expectation change (FA step 5, DS-366): old: no error; new: only the adoption error, because the moved tab
+        # leaves the partition P outline that now carries it; reason: check.py tests that every tab is adopted
+        self.assertEqual([e for e in res.errors if 'not adopted' not in e], [], 'the cross-member is removed (DA-01 D3)')
+        self.assertEqual(len(res.errors), 1)
         ctx = copy.copy(CTX)
         ctx.params = dict(CTX.params, removed_carriers=[])
         self.assertFault(doc, r'tab TAB-EL .* overlaps the seam cross-member 2 carrier envelope', ctx)
@@ -439,11 +442,17 @@ class AttemptA2(unittest.TestCase):
         self.assertEqual(check_one(check.check_el_relief_holes, DOC).errors, [])
         ci = copy.deepcopy(CI)
         ci['parameters']['reserve_overrides'] = {}
+        # expectation change (FA step 5, DS-363, DS-366): old: dropping reserve_overrides alone restored the 215.5 mm
+        # reserves; new: the cut to 214.5 is adopted into boards.EL, so the uncut reserves are restored here as well;
+        # reason: the shrink moved from the override into partition-input.json
+        rsv = next(b for b in ci['partition']['boards'] if b['board_key'] == 'EL')['reserves']
+        for r in rsv:
+            if r['id'] in ('UNSELECTED-BULK-2', 'UNSELECTED-BULK-3'):
+                r['rect'][2] = 215.5
         ctx = copy.copy(CTX)
         ctx.obstacles = dict(CTX.obstacles, **sg.stack_obstacles(ci, ('EL',)))
         errs = check_one(check.check_el_relief_holes, DOC, ctx).errors
         hole = pair(DOC, 'EL-P-E1')['relief_holes'][0]
-        rsv = next(b for b in CI['partition']['boards'] if b['board_key'] == 'EL')['reserves']
         x1 = next(r for r in rsv if r['id'] == 'UNSELECTED-BULK-2')['rect'][2]
         depth = round(x1 + CI['parameters']['obstacle_model']['own_face_courtyard_growth_mm']
                       - (hole['center'][0] - hole['diameter_mm'] / 2), 4)

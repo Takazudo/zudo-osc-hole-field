@@ -169,7 +169,9 @@
         "OPA4196IDR": 5,
         "OPA4197IDR": 4,
         "OPA4197IPWR": 1,
-        "SN74HC14DR": 1,
+        "SN74HC00DR": 1,
+        "SN74HC14DR": 2,
+        "SN74HC74DR": 1,
         "TMUX7412FRRPR": 4
       },
       "breakdown": [
@@ -307,17 +309,47 @@
             "+5V": 6
           },
           "basis": "HC14, comparator pullups and ADG enables; estimate, not a guaranteed maximum."
+        },
+        {
+          "symbol": "SN74HC14DR (SUB)",
+          "whole_packages": 1,
+          "typical_unit_mA": {
+            "+12V": 0,
+            "-12V": 0,
+            "+5V": 0.02
+          },
+          "planning_unit_mA": {
+            "+12V": 0,
+            "-12V": 0,
+            "+5V": 0.02
+          },
+          "source": "component-ti-sn74hc14dr fact-schmitt-quiescent-table-max: ICC maximum, SN74, TA=-40..85C, VCC=6V, VI=VCC or 0, IO=0. No maximum slow-input or switching-current claim at the candidate 5V supply. No typical retained; the maximum fills both columns. Quiescent only."
+        },
+        {
+          "symbol": "SN74HC74DR (SUB)",
+          "whole_packages": 1,
+          "typical_unit_mA": {
+            "+12V": 0,
+            "-12V": 0,
+            "+5V": 0.04
+          },
+          "planning_unit_mA": {
+            "+12V": 0,
+            "-12V": 0,
+            "+5V": 0.04
+          },
+          "source": "component-ti-sn74hc74dr fact-flipflop-quiescent-table-max: ICC maximum, SN74, TA=-40..85C, VCC=6V, VI=VCC or 0, IO=0. No maximum loaded-output or switching-current claim at the candidate 5V supply. No typical retained; the maximum fills both columns. Quiescent only."
         }
       ],
       "planning_typical_mA_per_instance": {
         "+12V": 40.48,
         "-12V": 42.04,
-        "+5V": 3.0
+        "+5V": 3.06
       },
       "planning_upper_mA_per_instance": {
         "+12V": 64.9,
         "-12V": 66.0,
-        "+5V": 6.0
+        "+5V": 6.06
       },
       "guaranteed_maximum_mA_per_instance": {
         "+12V": null,
@@ -325,7 +357,13 @@
         "+5V": null
       },
       "maximum_status": "NOT ESTABLISHED - core conditions differ, dynamic/temperature/fault load bounds unqualified",
-      "startup_capacitors_nF_per_instance": 3300
+      "startup_capacitors_nF_per_instance": 3600,
+      "unquantified": [
+        "SN74HC00DR (SUB, 1 package) quiescent and switching current on +5 V: UNRESOLVED - component-ti-sn74hc00dr retains no ICC figure (fact-nand-electrical-limits UNSOURCED)",
+        "SN74HC14DR (SUB, 1 package) switching current on +5 V: UNRESOLVED - no retained figure in component-ti-sn74hc14dr",
+        "SN74HC74DR (SUB, 1 package) switching current on +5 V: UNRESOLVED - no retained figure in component-ti-sn74hc74dr",
+        "SUB contact pull-up, threshold-divider and logic-input currents on +5 V: UNRESOLVED - some SUB resistor values are open (DS-354)"
+      ]
     },
     {
       "family": "oscillator_tssop_o4",
@@ -338,7 +376,9 @@
         "OPA4196IDR": 5,
         "OPA4197IDR": 3,
         "OPA4197IPWR": 2,
-        "SN74HC14DR": 1,
+        "SN74HC00DR": 1,
+        "SN74HC14DR": 2,
+        "SN74HC74DR": 1,
         "TMUX7412FRRPR": 4
       },
       "breakdown": [
@@ -476,17 +516,47 @@
             "+5V": 6
           },
           "basis": "HC14, comparator pullups and ADG enables; estimate, not a guaranteed maximum."
+        },
+        {
+          "symbol": "SN74HC14DR (SUB)",
+          "whole_packages": 1,
+          "typical_unit_mA": {
+            "+12V": 0,
+            "-12V": 0,
+            "+5V": 0.02
+          },
+          "planning_unit_mA": {
+            "+12V": 0,
+            "-12V": 0,
+            "+5V": 0.02
+          },
+          "source": "component-ti-sn74hc14dr fact-schmitt-quiescent-table-max: ICC maximum, SN74, TA=-40..85C, VCC=6V, VI=VCC or 0, IO=0. No maximum slow-input or switching-current claim at the candidate 5V supply. No typical retained; the maximum fills both columns. Quiescent only."
+        },
+        {
+          "symbol": "SN74HC74DR (SUB)",
+          "whole_packages": 1,
+          "typical_unit_mA": {
+            "+12V": 0,
+            "-12V": 0,
+            "+5V": 0.04
+          },
+          "planning_unit_mA": {
+            "+12V": 0,
+            "-12V": 0,
+            "+5V": 0.04
+          },
+          "source": "component-ti-sn74hc74dr fact-flipflop-quiescent-table-max: ICC maximum, SN74, TA=-40..85C, VCC=6V, VI=VCC or 0, IO=0. No maximum loaded-output or switching-current claim at the candidate 5V supply. No typical retained; the maximum fills both columns. Quiescent only."
         }
       ],
       "planning_typical_mA_per_instance": {
         "+12V": 40.48,
         "-12V": 42.04,
-        "+5V": 3.0
+        "+5V": 3.06
       },
       "planning_upper_mA_per_instance": {
         "+12V": 64.9,
         "-12V": 66.0,
-        "+5V": 6.0
+        "+5V": 6.06
       },
       "guaranteed_maximum_mA_per_instance": {
         "+12V": null,
@@ -494,7 +564,13 @@
         "+5V": null
       },
       "maximum_status": "NOT ESTABLISHED - core conditions differ, dynamic/temperature/fault load bounds unqualified",
-      "startup_capacitors_nF_per_instance": 3300
+      "startup_capacitors_nF_per_instance": 3600,
+      "unquantified": [
+        "SN74HC00DR (SUB, 1 package) quiescent and switching current on +5 V: UNRESOLVED - component-ti-sn74hc00dr retains no ICC figure (fact-nand-electrical-limits UNSOURCED)",
+        "SN74HC14DR (SUB, 1 package) switching current on +5 V: UNRESOLVED - no retained figure in component-ti-sn74hc14dr",
+        "SN74HC74DR (SUB, 1 package) switching current on +5 V: UNRESOLVED - no retained figure in component-ti-sn74hc74dr",
+        "SUB contact pull-up, threshold-divider and logic-input currents on +5 V: UNRESOLVED - some SUB resistor values are open (DS-354)"
+      ]
     },
     {
       "family": "oscillator_tssop_o5",
@@ -728,7 +804,7 @@
   "planning_upper_total_mA": {
     "+12V": 335.5,
     "-12V": 341.0,
-    "+5V": 30.0
+    "+5V": 30.12
   },
   "shared_reference_count": 1,
   "note": "Actual source-derived whole packages replace the original nine-section estimate. Unused amplifier channels consume Iq. Core VEE current is charged to -12 V through its buffer, not double-counted on a fictional -5 V supply. Complete rail closure remains #33/#34."

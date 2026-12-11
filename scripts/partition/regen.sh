@@ -6,6 +6,9 @@ if [[ ${1:-} == --check && $# == 1 ]]; then args=(--check)
 elif (( $# != 0 )); then printf 'Usage: bash scripts/partition/regen.sh [--check]\n' >&2; exit 2; fi
 mkdir -p .circuit-cache/partition
 bash scripts/kicad/run.sh kicad-cli sch export netlist --format kicadsexpr -o .circuit-cache/partition/master.net schematic/zudo-osc-hole-field.kicad_sch
+# DS-363: partition35 compares its fitted IC count with design/reports/netlist-stats.json, which only
+# regen-master-reports.sh wrote, after regen-all; refresh it from this netlist first so one pass is reproducible.
+python3 scripts/schgen/audit_master.py .circuit-cache/partition/master.net "${args[@]}"
 python3 scripts/checks/io_partition60.py --netlist .circuit-cache/partition/master.net --require-cut "${args[@]}"
 python3 -m scripts.geometry.check_compact_led "${args[@]}"
 for script in stage_optical35 connector_packing35; do

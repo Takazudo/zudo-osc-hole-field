@@ -60,11 +60,19 @@ def make_site(board, side, center, replaces, gh_courtyard, axis_x):
             'replaces': replaces, 'replaced_gh_courtyard': gh_courtyard, 'long_axis_x': axis_x}
 
 
-def build(ci, obstacles=None):
+def partition_land(raw=None):
+    """pcb_reference -> land_courtyard_mm of every partition connector (DS-377 (2): the GH headers the FA sync removed)."""
+    raw = raw or sg.load_raw()
+    return {c['pcb_reference']: c['land_courtyard_mm'] for c in raw['partition']['connectors']}
+
+
+def build(ci, obstacles=None, gh_land=None):
     params = ci['parameters']
     land = ci['land_pattern']
     part = ci['partition']
     bidx = board_index(ci)
+    # tabs reach the P body edge, not the adopted outline that already carries them (DS-363 step 5)
+    p_body = params['p_body_outline']['outline']
     retired = set(params['retired_boards'])
     con = {c['id']: c for c in part['connectors']}
     fps = {k: fp_by_ref(ci, k) for k in ci['boards']}
@@ -111,7 +119,15 @@ def build(ci, obstacles=None):
     retired_items = {'boards': sorted(retired), 'K_headers': [], 'front_headers': [], 'harnesses': []}
 
     def gh(key, ref):
-        return fps[key][ref]['courtyard']
+        # DS-377 (2): the FA sync removed the GH headers from the synced boards (J900001 and the rest). A header still
+        # on the board gives its board courtyard as before; a removed one gives the partition land_courtyard_mm, which
+        # equals the recorded board courtyard on all 392 sites of the ruled stack-candidate.json.
+        f = fps[key].get(ref)
+        if f is not None:
+            return f['courtyard']
+        if ref not in (gh_land or {}):
+            raise KeyError('%s: GH header %s is neither on the board nor in the partition land courtyards' % (key, ref))
+        return gh_land[ref]
 
     def add_pair(pid, family, front, back, n, pins, mated, source_harness, note='', rows=1):
         pairs.append({'id': pid, 'family': family, 'boards': [front['board'], back['board']], 'positions': n, 'rows': rows,
@@ -222,7 +238,7 @@ def build(ci, obstacles=None):
         t_pads_g = [sg.grow(p, pad_g) for p in t_pads]
         left = max(s['courtyard'][2] for s in selectors if s['courtyard'][2] <= cx)
         right = min(s['courtyard'][0] for s in selectors if s['courtyard'][0] >= cx)
-        p_edge = p_edge_y(bidx['P']['outline'], cx)
+        p_edge = p_edge_y(p_body, cx)
         tab_x = [round(left + m, 4), round(right - m, 4)]
         ys = sg.frange(cy - 15, cy + 15, step)
         both, p_only, k_only = [], [], []
@@ -319,7 +335,7 @@ def build(ci, obstacles=None):
         x0 = round(min(xs) - land_d / 2 - m, 4)
         x1 = round(max(xs) + land_d / 2 + m, 4)
         top = round(min(ys) - land_d / 2 - m, 4)
-        tabs.append({'id': tid, 'rect': [x0, top, x1, p_edge_y(bidx['P']['outline'], (x0 + x1) / 2)], 'board': 'P',
+        tabs.append({'id': tid, 'rect': [x0, top, x1, p_edge_y(p_body, (x0 + x1) / 2)], 'board': 'P',
                      'basis': 'Ø%s mm P lands of %s plus the edge margin, to the P edge (ST-04 items 3 and 6)'
                               % (land_d, ', '.join(p['id'] for p in group))})
 
@@ -335,7 +351,7 @@ def build(ci, obstacles=None):
     x0 = round(min(r[0] for r in rects) - m, 4)
     x1 = round(max(r[2] for r in rects) + m, 4)
     top = round(min(r[1] for r in rects) - m, 4)
-    el_tab = {'id': 'TAB-EL', 'rect': [x0, top, x1, p_edge_y(bidx['P']['outline'], (x0 + x1) / 2)], 'board': 'P',
+    el_tab = {'id': 'TAB-EL', 'rect': [x0, top, x1, p_edge_y(p_body, (x0 + x1) / 2)], 'board': 'P',
               'basis': 'the P halves of the six EL sites (2x4 stacker on F.Cu, 1x6 pass-through socket on B.Cu) plus the edge margin, to the P edge'}
     tabs.insert(0, el_tab)
     pass_holes = []
@@ -477,7 +493,7 @@ def generate(root=sg.ROOT):
     raw = sg.load_raw(root)
     boards = sg.load_boards(raw, root)
     ci = sg.canonical_inputs(raw, boards)
-    candidate = build(ci)
+    candidate = build(ci, gh_land=partition_land(raw))
     out = {
         'provenance': {
             'generator': 'scripts/stack/geometry/generate.py',

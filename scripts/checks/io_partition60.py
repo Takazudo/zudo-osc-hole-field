@@ -350,6 +350,18 @@ def crossing_kind(name, members, sensitive, nets=None, regions=None, mpn=None, t
         sources=[(n,ms) for n,ms in nets.items() if any(m['ref']==member['ref'] and m['pin'] in source_pins for m in ms)]
         if sources and all(n=='AGND' or any(m['type']=='output' and m['ref'].startswith('U') for m in ms) for n,ms in sources):
             return 'selected buffered reference/conditioned logic',None
+    # DS-354 (spec.json toggle, joint): a SUB toggle throw (pin 1 or 3, common pin 2 on AGND) crosses to its K pull-up
+    # to +5 V and debounce series resistor, and to nothing else.
+    sub = [m for m in members if m['role'] == 'oscillator:SUB_TOGGLE']
+    if len(sub) == 1 and sub[0]['pin'] in ('1', '3') and nets is not None and regions is not None:
+        common = [n for n, ms in nets.items() if any(m['ref'] == sub[0]['ref'] and m['pin'] == '2' for m in ms)]
+        rest = sorted(m['role'] for m in members if m is not sub[0])
+        pull = [m for m in members if m['role'].endswith('_PULL') and m['pin'] == '2']
+        pulled = pull and any(n == '+5V' for n, ms in nets.items() if any(q['ref'] == pull[0]['ref'] and q['pin'] == '1' for q in ms))
+        if common == ['AGND'] and len(rest) == 2 and rest[0].startswith('oscillator:R_SUB_') and rest[0].endswith('_PULL') \
+                and rest[1].startswith('oscillator:R_SUB_') and rest[1].endswith('_SER') and pulled \
+                and all(regions.get(m['ref']) == 'core' for m in members if m is not sub[0]):
+            return 'SUB toggle contact to pull-up', None
     if nets is not None and regions is not None and mpn is not None and any(m['role'] == 'magnitude_indicator:LED' for m in members):
         why = indicator_bridge_one_span(name, members, nets, regions, mpn)
         if why is None:
@@ -398,6 +410,9 @@ def build(families=None, instances=None, assignments=None, capacities=None, *, s
             if not driver_members and kind in PANEL_TIE_KINDS:
                 # input: the jack drives K; output, clip and LED pairs: the parts on K drive the panel part
                 driver_members=[m for m in members if (regions.get(m['ref'])=='core')==(kind!='panel_tie_input')]
+            if not driver_members and kind=='SUB toggle contact to pull-up':
+                # the K pull-up to +5 V sources the line; the toggle throw only sinks it to AGND
+                driver_members=[m for m in members if m['role'].endswith('_PULL') and m['pin']=='2']
             if not driver_members and kind==INDICATOR_BRIDGE_KIND:
                 # the bridge end (op-amp, diodes, R_SENSE) sources the LED current; its diodes are the source nodes
                 driver_members=[m for m in members if m['role'].startswith('magnitude_indicator:D')]
