@@ -1,11 +1,11 @@
 {
- "task": "Addendum 11 T1: site plan (DS-381), with the T1 supplement of DS-383",
+ "task": "Addendum 11 T1: site plan (DS-381), with the T1 supplement of DS-383 and the L07 comparison of DS-385",
  "status": "desk study; courtyard level; paper figures on ASSUMED models; unvalidated drafts; nothing adopted; no tracked board, definition or partition input changed; #318 HOLD",
  "provenance": {
   "generator": "scripts/stack/studies/a11_site_plan/site_plan.py",
   "inputs_sha256": {
    "design/grid/placements.lock.json": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
-   "design/partition/fa-open-findings.json": "4eeb2f51ba8264d766ff7d3fc94e82bdf50700ac66379af0149063a659bddaf7",
+   "design/partition/fa-open-findings.json": "bf09838886ee09464e1615c04fc3387fb68a738757e2b46ee1868ff529024072",
    "design/stack/geometry/links/link-gate.json": "75934ad14aba882e3145295ea6dbab29810b8195b85cfef8ef82dc154f44e816",
    "design/stack/geometry/links/link-gate-options.json": "5c0d2d3122e6c75b410af382425e397973188ababdf146d78aef19159994732f",
    "design/stack/geometry/links/link-options.json": "b0a60bf721b155200fc6a5b9304b20b84767638959c7f009a794f93f4e7bb4c9",
@@ -15,7 +15,7 @@
    "design/stack/power-posts/joint-design.json": "826d0fb50ae96f9c5f1dd900fc916a48896f75db26a188b4a837b650b1015b32",
    "design/stack/mechanics/stackups.json": "3d63eadfc7165fbfebe9ef369c92176fd8c2bc1be3cb773e368fb3f854f24305",
    "design/stack/mechanics/k-compliance-map.json": "324c2836c5944f4a6e87ba8881a41b50fa5d7c8999c39d1877ada9ddada637dc",
-   "design/partition/partition.json": "4036639278cf11321bd1d694952e7d117bc0ea97f82c63d1557fc5b6579242e6",
+   "design/partition/partition.json": "ee0094e852f54c48a7a1c35f762f1132ecb5df0f8abda297a902d0a2cc19502b",
    "design/partition/partition-input.json": "5c97d420e788a1eaa05c159b510bf12b02e2dec27f56125800490bb373bba0ae",
    "design/stack/link-electrical/link-ratios.json": "fbcbba2ccfb1b0288863ec31d557a5ed35b33b73294688339c69d9be1acbaae0",
    "design/stack/link-electrical/fa-contact-bounds.json": "0f32d6419bc8f603a8c08909e377fdf5e1b49d3e99ec51d4b49ad4e4ade274ac",
@@ -24,14 +24,15 @@
   "boards_sha256": {
    "EL": "018cc3292dd9595667a78c159e59a1ffc5b9218f0f7465929c45aaccee6dd8e4",
    "JL": "4c04820e2688bff1a583a829425d84891273cb3486041d729f898d31fbdac113",
-   "JR": "0a39fb0fbc03a7873f4ab39456c149756dcda38d4c796d3cb27188f732969885",
+   "JR": "4bdb107fe97dcc95275561522d2d6bec1cee4f838713869a7ac3e2d2cef8801f",
    "K": "3c2517d8228869fe61d37f748189737121d9045f219637b379b51aaeeb95276f",
    "P": "bd4530a78f5b6ca0e66236b9e0cabacd336abedacffc917c337af6f846d0474d"
   },
   "program_sha256": {
-   "scripts/stack/studies/a11_site_plan/site_plan.py": "b864dac0c862dd3e055b17f2ba1f685fab014899ad8ac83fff42cf5872a749ae",
+   "scripts/stack/studies/a11_site_plan/site_plan.py": "bfdf9a8168166659ff5206325d33531f0bb2cb19086327c7bcb03c8384f2a27b",
    "scripts/stack/studies/a11_site_plan/resite.py": "79fbef604a8e88541358d05cd5abdc90480ca2b6b111c843ab9031062d17bd9f",
    "scripts/stack/studies/a11_site_plan/fixings_plan.py": "165c6d2a1fc66b493a1794e70c222048838af1b865be9768751cffd5472d52ea",
+   "scripts/stack/studies/a11_site_plan/l07_compare.py": "86fbb53b11bad445c709e61813c1dab615827c9cb774953a703fb6d9be3d5551",
    "scripts/stack/geometry/links_gate.py": "e0d5da93bb8b8dd5350dd8b6d90c71edb2773b8a3b997d43958daef8b7551ff1",
    "scripts/stack/geometry/links.py": "5a3c3b3a2fb427338842ef803a2a4a3205dceb8f1bfac42b8a663acc28b054b3",
    "scripts/stack/geometry/stackgeom.py": "b580e35aa4a25ce18dc84d7f9f199eb48e529d2c7775b162c07d5ae52cabe4f1",
@@ -991,7 +992,1315 @@
       "free_faces": null
      }
     ]
-   }
+   },
+   "site_comparison": {
+    "rule": "DS-385: fewer displaced parts with no DS-339 block-rule position wins; a tie goes to the 20.48 mm site",
+    "search": "own instance region (or unassigned area), either face, bypass within 3.0 mm same face, IC with its bypass capacitors as one group; nearest first on a 0.50 mm grid (ASSUMED); unmirrored face change (ASSUMED)",
+    "sites": {
+     "plan": {
+      "displaced": 16,
+      "rows": [
+       {
+        "board": "JL",
+        "ref": "D3201",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "D3201"
+         ],
+         "offset_mm": [
+          -3.5,
+          10.5
+         ],
+         "distance_mm": 11.068,
+         "face": "B",
+         "flipped": false,
+         "region": "instance B2 B.Cu",
+         "instance": "B2",
+         "sheet": "boards/osc-jack-left/sheets/mult_B2_JL.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "U2115",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "U2115",
+          "C2143",
+          "C2144"
+         ],
+         "offset_mm": [
+          -7.5,
+          0.0
+         ],
+         "distance_mm": 7.5,
+         "face": "B",
+         "flipped": true,
+         "region": "instance F1 B.Cu",
+         "instance": "F1",
+         "sheet": "boards/osc-core/sheets/filter_F1_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "U2210",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "U2210",
+          "C2233",
+          "C2234"
+         ],
+         "offset_mm": [
+          30.5,
+          -27.0
+         ],
+         "distance_mm": 40.7339,
+         "face": "F",
+         "flipped": true,
+         "region": "instance F2 F.Cu",
+         "instance": "F2",
+         "sheet": "boards/osc-core/sheets/filter_F2_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "C2125",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "C2125"
+         ],
+         "offset_mm": null,
+         "instance": "F1",
+         "sheet": "boards/osc-core/sheets/filter_F1_K.kicad_sch",
+         "bypass_of": "U2106",
+         "region": "instance F1"
+        },
+        "has_position": false
+       },
+       {
+        "board": "K",
+        "ref": "C2204",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "C2204"
+         ],
+         "offset_mm": [
+          13.0,
+          -19.0
+         ],
+         "distance_mm": 23.0217,
+         "face": "B",
+         "flipped": false,
+         "region": "instance F2 B.Cu",
+         "instance": "F2",
+         "sheet": "boards/osc-core/sheets/filter_F2_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "C2214",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "C2214"
+         ],
+         "offset_mm": [
+          18.0,
+          5.0
+         ],
+         "distance_mm": 18.6815,
+         "face": "B",
+         "flipped": false,
+         "region": "instance F2 B.Cu",
+         "instance": "F2",
+         "sheet": "boards/osc-core/sheets/filter_F2_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "C2233",
+        "moved_with": "U2210"
+       },
+       {
+        "board": "K",
+        "ref": "C2241",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "C2241"
+         ],
+         "offset_mm": null,
+         "instance": "F2",
+         "sheet": "boards/osc-core/sheets/filter_F2_K.kicad_sch",
+         "bypass_of": "U2214",
+         "region": "instance F2"
+        },
+        "has_position": false
+       },
+       {
+        "board": "K",
+        "ref": "D2124",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "D2124"
+         ],
+         "offset_mm": [
+          -2.5,
+          -2.0
+         ],
+         "distance_mm": 3.2016,
+         "face": "B",
+         "flipped": true,
+         "region": "instance F1 B.Cu",
+         "instance": "F1",
+         "sheet": "boards/osc-core/sheets/filter_F1_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "D2206",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "D2206"
+         ],
+         "offset_mm": [
+          -15.0,
+          -7.0
+         ],
+         "distance_mm": 16.5529,
+         "face": "B",
+         "flipped": false,
+         "region": "instance F2 B.Cu",
+         "instance": "F2",
+         "sheet": "boards/osc-core/sheets/filter_F2_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "R2198",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "R2198"
+         ],
+         "offset_mm": [
+          -8.5,
+          0.0
+         ],
+         "distance_mm": 8.5,
+         "face": "B",
+         "flipped": true,
+         "region": "instance F1 B.Cu",
+         "instance": "F1",
+         "sheet": "boards/osc-core/sheets/filter_F1_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "R2236",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "R2236"
+         ],
+         "offset_mm": [
+          29.5,
+          -12.0
+         ],
+         "distance_mm": 31.8473,
+         "face": "F",
+         "flipped": true,
+         "region": "instance F2 F.Cu",
+         "instance": "F2",
+         "sheet": "boards/osc-core/sheets/filter_F2_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "R2282",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "R2282"
+         ],
+         "offset_mm": [
+          31.0,
+          -17.5
+         ],
+         "distance_mm": 35.5985,
+         "face": "B",
+         "flipped": false,
+         "region": "instance F2 B.Cu",
+         "instance": "F2",
+         "sheet": "boards/osc-core/sheets/filter_F2_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "R2284",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "R2284"
+         ],
+         "offset_mm": [
+          22.5,
+          -21.0
+         ],
+         "distance_mm": 30.7774,
+         "face": "F",
+         "flipped": true,
+         "region": "instance F2 F.Cu",
+         "instance": "F2",
+         "sheet": "boards/osc-core/sheets/filter_F2_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "R2288",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "R2288"
+         ],
+         "offset_mm": [
+          18.5,
+          -2.0
+         ],
+         "distance_mm": 18.6078,
+         "face": "F",
+         "flipped": true,
+         "region": "instance F2 F.Cu",
+         "instance": "F2",
+         "sheet": "boards/osc-core/sheets/filter_F2_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "RB2104",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "RB2104"
+         ],
+         "offset_mm": [
+          -14.5,
+          -5.5
+         ],
+         "distance_mm": 15.5081,
+         "face": "B",
+         "flipped": true,
+         "region": "instance F1 B.Cu",
+         "instance": "F1",
+         "sheet": "boards/osc-core/sheets/filter_F1_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       }
+      ],
+      "no_position": [
+       [
+        "K",
+        "C2125"
+       ],
+       [
+        "K",
+        "C2241"
+       ]
+      ],
+      "no_position_count": 2,
+      "slot_centre": [
+       66.62,
+       131.61
+      ],
+      "direction": "+x",
+      "distance_mm": 19.0485,
+      "remaining_conflict_mm": 0.085
+     },
+     "alternative": {
+      "displaced": 23,
+      "rows": [
+       {
+        "board": "JL",
+        "ref": "U109",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "U109",
+          "C117",
+          "C118"
+         ],
+         "offset_mm": null,
+         "instance": "H1",
+         "sheet": "boards/osc-jack-left/sheets/sample_hold_H1_JL.kicad_sch",
+         "bypass_of": null,
+         "region": "instance H1"
+        },
+        "has_position": false
+       },
+       {
+        "board": "JL",
+        "ref": "U3201",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "U3201",
+          "C3204",
+          "C3205"
+         ],
+         "offset_mm": null,
+         "instance": "B2",
+         "sheet": "boards/osc-jack-left/sheets/mult_B2_JL.kicad_sch",
+         "bypass_of": null,
+         "region": "instance B2"
+        },
+        "has_position": false
+       },
+       {
+        "board": "JL",
+        "ref": "U3202",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "U3202",
+          "C3206",
+          "C3207"
+         ],
+         "offset_mm": null,
+         "instance": "B2",
+         "sheet": "boards/osc-jack-left/sheets/mult_B2_JL.kicad_sch",
+         "bypass_of": null,
+         "region": "instance B2"
+        },
+        "has_position": false
+       },
+       {
+        "board": "JL",
+        "ref": "C118",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "C118"
+         ],
+         "offset_mm": null,
+         "instance": "H1",
+         "sheet": "boards/osc-jack-left/sheets/sample_hold_H1_JL.kicad_sch",
+         "bypass_of": "U109",
+         "region": "instance H1"
+        },
+        "has_position": false
+       },
+       {
+        "board": "JL",
+        "ref": "C3201",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "C3201"
+         ],
+         "offset_mm": [
+          -4.5,
+          1.0
+         ],
+         "distance_mm": 4.6098,
+         "face": "F",
+         "flipped": true,
+         "region": "instance B2 F.Cu",
+         "instance": "B2",
+         "sheet": "boards/osc-jack-left/sheets/mult_B2_JL.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "JL",
+        "ref": "C3202",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "C3202"
+         ],
+         "offset_mm": [
+          -2.0,
+          0.0
+         ],
+         "distance_mm": 2.0,
+         "face": "F",
+         "flipped": true,
+         "region": "instance B2 F.Cu",
+         "instance": "B2",
+         "sheet": "boards/osc-jack-left/sheets/mult_B2_JL.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "JL",
+        "ref": "C3204",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "C3204"
+         ],
+         "offset_mm": null,
+         "instance": "B2",
+         "sheet": "boards/osc-jack-left/sheets/mult_B2_JL.kicad_sch",
+         "bypass_of": "U3201",
+         "region": "instance B2"
+        },
+        "has_position": false
+       },
+       {
+        "board": "JL",
+        "ref": "C3206",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "C3206"
+         ],
+         "offset_mm": null,
+         "instance": "B2",
+         "sheet": "boards/osc-jack-left/sheets/mult_B2_JL.kicad_sch",
+         "bypass_of": "U3202",
+         "region": "instance B2"
+        },
+        "has_position": false
+       },
+       {
+        "board": "JL",
+        "ref": "C3207",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "C3207"
+         ],
+         "offset_mm": null,
+         "instance": "B2",
+         "sheet": "boards/osc-jack-left/sheets/mult_B2_JL.kicad_sch",
+         "bypass_of": "U3202",
+         "region": "instance B2"
+        },
+        "has_position": false
+       },
+       {
+        "board": "JL",
+        "ref": "R3207",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "R3207"
+         ],
+         "offset_mm": [
+          -10.0,
+          5.0
+         ],
+         "distance_mm": 11.1803,
+         "face": "B",
+         "flipped": false,
+         "region": "instance B2 B.Cu",
+         "instance": "B2",
+         "sheet": "boards/osc-jack-left/sheets/mult_B2_JL.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "JL",
+        "ref": "R3208",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "R3208"
+         ],
+         "offset_mm": [
+          -2.0,
+          5.5
+         ],
+         "distance_mm": 5.8523,
+         "face": "B",
+         "flipped": false,
+         "region": "instance B2 B.Cu",
+         "instance": "B2",
+         "sheet": "boards/osc-jack-left/sheets/mult_B2_JL.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "JL",
+        "ref": "R3210",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "R3210"
+         ],
+         "offset_mm": [
+          -5.5,
+          2.5
+         ],
+         "distance_mm": 6.0415,
+         "face": "F",
+         "flipped": true,
+         "region": "instance B2 F.Cu",
+         "instance": "B2",
+         "sheet": "boards/osc-jack-left/sheets/mult_B2_JL.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "JL",
+        "ref": "RB1406",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "RB1406"
+         ],
+         "offset_mm": [
+          0.0,
+          -47.5
+         ],
+         "distance_mm": 47.5,
+         "face": "B",
+         "flipped": false,
+         "region": "instance O4 B.Cu",
+         "instance": "O4",
+         "sheet": "boards/osc-jack-left/sheets/oscillator_O4_JL.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "U2115",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "U2115",
+          "C2143",
+          "C2144"
+         ],
+         "offset_mm": [
+          41.0,
+          -20.5
+         ],
+         "distance_mm": 45.8394,
+         "face": "F",
+         "flipped": false,
+         "region": "instance F1 F.Cu",
+         "instance": "F1",
+         "sheet": "boards/osc-core/sheets/filter_F1_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "U2209",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "U2209",
+          "C2231",
+          "C2232"
+         ],
+         "offset_mm": [
+          47.0,
+          -40.0
+         ],
+         "distance_mm": 61.7171,
+         "face": "B",
+         "flipped": false,
+         "region": "instance F2 B.Cu",
+         "instance": "F2",
+         "sheet": "boards/osc-core/sheets/filter_F2_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "C2125",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "C2125"
+         ],
+         "offset_mm": null,
+         "instance": "F1",
+         "sheet": "boards/osc-core/sheets/filter_F1_K.kicad_sch",
+         "bypass_of": "U2106",
+         "region": "instance F1"
+        },
+        "has_position": false
+       },
+       {
+        "board": "K",
+        "ref": "C2231",
+        "moved_with": "U2209"
+       },
+       {
+        "board": "K",
+        "ref": "C2232",
+        "moved_with": "U2209"
+       },
+       {
+        "board": "K",
+        "ref": "D2116",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "D2116"
+         ],
+         "offset_mm": [
+          3.5,
+          -2.0
+         ],
+         "distance_mm": 4.0311,
+         "face": "B",
+         "flipped": true,
+         "region": "instance F1 B.Cu",
+         "instance": "F1",
+         "sheet": "boards/osc-core/sheets/filter_F1_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "D2124",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "D2124"
+         ],
+         "offset_mm": [
+          4.0,
+          -2.0
+         ],
+         "distance_mm": 4.4721,
+         "face": "B",
+         "flipped": true,
+         "region": "instance F1 B.Cu",
+         "instance": "F1",
+         "sheet": "boards/osc-core/sheets/filter_F1_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "R2199",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "R2199"
+         ],
+         "offset_mm": [
+          5.0,
+          0.0
+         ],
+         "distance_mm": 5.0,
+         "face": "B",
+         "flipped": true,
+         "region": "instance F1 B.Cu",
+         "instance": "F1",
+         "sheet": "boards/osc-core/sheets/filter_F1_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "R2237",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "R2237"
+         ],
+         "offset_mm": [
+          3.5,
+          -9.0
+         ],
+         "distance_mm": 9.6566,
+         "face": "B",
+         "flipped": false,
+         "region": "instance F2 B.Cu",
+         "instance": "F2",
+         "sheet": "boards/osc-core/sheets/filter_F2_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       },
+       {
+        "board": "K",
+        "ref": "R2253",
+        "lock_row": false,
+        "position": {
+         "group": [
+          "R2253"
+         ],
+         "offset_mm": [
+          14.0,
+          -18.0
+         ],
+         "distance_mm": 22.8035,
+         "face": "B",
+         "flipped": false,
+         "region": "instance F2 B.Cu",
+         "instance": "F2",
+         "sheet": "boards/osc-core/sheets/filter_F2_K.kicad_sch",
+         "bypass_of": null
+        },
+        "has_position": true
+       }
+      ],
+      "no_position": [
+       [
+        "JL",
+        "U109"
+       ],
+       [
+        "JL",
+        "U3201"
+       ],
+       [
+        "JL",
+        "U3202"
+       ],
+       [
+        "JL",
+        "C118"
+       ],
+       [
+        "JL",
+        "C3204"
+       ],
+       [
+        "JL",
+        "C3206"
+       ],
+       [
+        "JL",
+        "C3207"
+       ],
+       [
+        "K",
+        "C2125"
+       ]
+      ],
+      "no_position_count": 8,
+      "slot_centre": [
+       64.42,
+       131.61
+      ],
+      "direction": "-x",
+      "distance_mm": 20.4848,
+      "remaining_conflict_mm": 0.045
+     }
+    },
+    "chosen": "plan",
+    "tie": false
+   },
+   "chosen_site": {
+    "family": "translation",
+    "offset_mm": [
+     2.8,
+     8.4
+    ],
+    "slot_centre": [
+     66.62,
+     131.61
+    ],
+    "direction": "+x",
+    "distance_mm": 19.0485,
+    "remaining_conflict_mm": 0.085,
+    "note": "bounding-rectangle overlap of the first 4.0 mm of the front tail with J408 and J409; T4 measures it against their real pad copper, a gap of 0 or more closes the row; no tail trim or reshape",
+    "which": "plan",
+    "status": "pending T4 oracle pad-copper measurement vs J408/J409 (DS-383)",
+    "t4_rule": "T4 oracle measures the first 4.0 mm of the front tail against the real pad copper of J408 and J409; a gap of 0 or more closes the row; an overlap is one open-finding row with the measured value in the E20 package (DS-383); no tail trim or reshape"
+   },
+   "chosen_site_check": {
+    "slot_centre": [
+     66.62,
+     131.61
+    ],
+    "direction": "+x",
+    "gate_screens_pass": false,
+    "remaining_conflict_mm": 0.085,
+    "remaining_screens": [
+     [
+      "first 4.0 mm of the front tail on panel hardware J408",
+      0.085
+     ],
+     [
+      "first 4.0 mm of the front tail on panel hardware J409",
+      0.085
+     ]
+    ],
+    "other_R5_checks": {
+     "field_margin_mm": {
+      "value": {
+       "front field": 19.59,
+       "K field": 0.31
+      },
+      "rule": "each field at least 0.3 mm inside its outline",
+      "passed": true
+     },
+     "slot_web_mm": {
+      "value": 2.36,
+      "rule": "slot web 2.0 mm to the real K outline (and to holes and forbidden items, gate)",
+      "passed": true
+     },
+     "slot_fillet": {
+      "slot_width_mm": 1.5,
+      "slot_length_mm": 21.5,
+      "straight_run_mm": 20.5,
+      "tail_width_mm": 20.5,
+      "passed": true,
+      "rule": "router fillet r 0.5 mm (ASSUMED)"
+     },
+     "copper_to_slot_edge": {
+      "mm": 0.875,
+      "pad_of": "R2237",
+      "scope": "K pads within 3.0 mm of the slot; tracks and zones are not in the tracked unrouted K obstacle model (NOT RUN for copper other than pads)",
+      "rule": "at least 0.5 mm",
+      "passed": true
+     },
+     "gate_check_4_ratio": {
+      "value": 0.828571,
+      "length_mm": 50.0,
+      "rule": "at or under 1.0 (link-ratios.json at the unchanged order and cable length)",
+      "passed": true
+     },
+     "lock_rows_moved": {
+      "value": [],
+      "rule": "no lock row moves",
+      "passed": true
+     },
+     "displaced_free_positions": {
+      "value": 2,
+      "rule": "every displaced part has a free position (DS-60 search as ruled by DS-88: 12 mm own face, K 12 mm other face, 25 mm either face; rays {\"directions\": 24, \"max_mm\": 12.0, \"outline_margin_mm\": 0.3, \"step_mm\": 0.25})",
+      "passed": false
+     },
+     "distance_mm": {
+      "value": 19.0485,
+      "rule": "at most 30.0 mm (ASSUMED)",
+      "passed": true
+     }
+    },
+    "other_R5_checks_passed": false,
+    "parts_displaced": [
+     {
+      "board": "JL",
+      "ref": "D3201",
+      "lock_row": false,
+      "free_stage": "own face 12 mm",
+      "free_shift_mm": 12.0,
+      "free_offset_mm": [
+       -6.0,
+       10.392
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "C2125",
+      "lock_row": false,
+      "free_stage": "K other face 12 mm",
+      "free_shift_mm": 8.0,
+      "free_offset_mm": [
+       -2.071,
+       -7.727
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "C2204",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 13.5,
+      "free_offset_mm": [
+       -11.691,
+       -6.75
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "C2214",
+      "lock_row": false,
+      "free_stage": "own face 12 mm",
+      "free_shift_mm": 9.25,
+      "free_offset_mm": [
+       8.011,
+       -4.625
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "C2233",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 17.0,
+      "free_offset_mm": [
+       -12.021,
+       -12.021
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "C2241",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 15.5,
+      "free_offset_mm": [
+       -14.972,
+       -4.012
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "D2124",
+      "lock_row": false,
+      "free_stage": "K other face 12 mm",
+      "free_shift_mm": 9.75,
+      "free_offset_mm": [
+       -8.444,
+       -4.875
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "D2206",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 18.0,
+      "free_offset_mm": [
+       17.387,
+       4.659
+      ],
+      "free_faces": "F"
+     },
+     {
+      "board": "K",
+      "ref": "R2198",
+      "lock_row": false,
+      "free_stage": "K other face 12 mm",
+      "free_shift_mm": 2.25,
+      "free_offset_mm": [
+       1.949,
+       -1.125
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "R2236",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 13.5,
+      "free_offset_mm": [
+       -11.691,
+       -6.75
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "R2282",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 16.25,
+      "free_offset_mm": [
+       -14.073,
+       -8.125
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "R2284",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 19.0,
+      "free_offset_mm": [
+       -4.918,
+       18.353
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "R2288",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 15.5,
+      "free_offset_mm": [
+       -14.972,
+       4.012
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "RB2104",
+      "lock_row": false,
+      "free_stage": "either face 25 mm",
+      "free_shift_mm": 16.75,
+      "free_offset_mm": [
+       -16.75,
+       0.0
+      ],
+      "free_faces": "B"
+     },
+     {
+      "board": "K",
+      "ref": "U2115",
+      "lock_row": false,
+      "free_stage": null,
+      "free_shift_mm": null,
+      "free_offset_mm": null,
+      "free_faces": null
+     },
+     {
+      "board": "K",
+      "ref": "U2210",
+      "lock_row": false,
+      "free_stage": null,
+      "free_shift_mm": null,
+      "free_offset_mm": null,
+      "free_faces": null
+     }
+    ]
+   },
+   "T5_reseat": {
+    "rule": "K1: target 0, at most 3 named unseated K parts (DS-385)",
+    "parts": [
+     {
+      "ref": "C2125",
+      "ds60_free_shift_mm": 8.0,
+      "ds339_position": null,
+      "ds339_face": null,
+      "ds339_region": "instance F1",
+      "moved_with": null,
+      "seated_in_T1": false
+     },
+     {
+      "ref": "C2204",
+      "ds60_free_shift_mm": 13.5,
+      "ds339_position": [
+       13.0,
+       -19.0
+      ],
+      "ds339_face": "B",
+      "ds339_region": "instance F2 B.Cu",
+      "moved_with": null,
+      "seated_in_T1": true
+     },
+     {
+      "ref": "C2214",
+      "ds60_free_shift_mm": 9.25,
+      "ds339_position": [
+       18.0,
+       5.0
+      ],
+      "ds339_face": "B",
+      "ds339_region": "instance F2 B.Cu",
+      "moved_with": null,
+      "seated_in_T1": true
+     },
+     {
+      "ref": "C2233",
+      "ds60_free_shift_mm": 17.0,
+      "ds339_position": null,
+      "ds339_face": null,
+      "ds339_region": null,
+      "moved_with": "U2210",
+      "seated_in_T1": true
+     },
+     {
+      "ref": "C2241",
+      "ds60_free_shift_mm": 15.5,
+      "ds339_position": null,
+      "ds339_face": null,
+      "ds339_region": "instance F2",
+      "moved_with": null,
+      "seated_in_T1": false
+     },
+     {
+      "ref": "D2124",
+      "ds60_free_shift_mm": 9.75,
+      "ds339_position": [
+       -2.5,
+       -2.0
+      ],
+      "ds339_face": "B",
+      "ds339_region": "instance F1 B.Cu",
+      "moved_with": null,
+      "seated_in_T1": true
+     },
+     {
+      "ref": "D2206",
+      "ds60_free_shift_mm": 18.0,
+      "ds339_position": [
+       -15.0,
+       -7.0
+      ],
+      "ds339_face": "B",
+      "ds339_region": "instance F2 B.Cu",
+      "moved_with": null,
+      "seated_in_T1": true
+     },
+     {
+      "ref": "R2198",
+      "ds60_free_shift_mm": 2.25,
+      "ds339_position": [
+       -8.5,
+       0.0
+      ],
+      "ds339_face": "B",
+      "ds339_region": "instance F1 B.Cu",
+      "moved_with": null,
+      "seated_in_T1": true
+     },
+     {
+      "ref": "R2236",
+      "ds60_free_shift_mm": 13.5,
+      "ds339_position": [
+       29.5,
+       -12.0
+      ],
+      "ds339_face": "F",
+      "ds339_region": "instance F2 F.Cu",
+      "moved_with": null,
+      "seated_in_T1": true
+     },
+     {
+      "ref": "R2282",
+      "ds60_free_shift_mm": 16.25,
+      "ds339_position": [
+       31.0,
+       -17.5
+      ],
+      "ds339_face": "B",
+      "ds339_region": "instance F2 B.Cu",
+      "moved_with": null,
+      "seated_in_T1": true
+     },
+     {
+      "ref": "R2284",
+      "ds60_free_shift_mm": 19.0,
+      "ds339_position": [
+       22.5,
+       -21.0
+      ],
+      "ds339_face": "F",
+      "ds339_region": "instance F2 F.Cu",
+      "moved_with": null,
+      "seated_in_T1": true
+     },
+     {
+      "ref": "R2288",
+      "ds60_free_shift_mm": 15.5,
+      "ds339_position": [
+       18.5,
+       -2.0
+      ],
+      "ds339_face": "F",
+      "ds339_region": "instance F2 F.Cu",
+      "moved_with": null,
+      "seated_in_T1": true
+     },
+     {
+      "ref": "RB2104",
+      "ds60_free_shift_mm": 16.75,
+      "ds339_position": [
+       -14.5,
+       -5.5
+      ],
+      "ds339_face": "B",
+      "ds339_region": "instance F1 B.Cu",
+      "moved_with": null,
+      "seated_in_T1": true
+     },
+     {
+      "ref": "U2115",
+      "ds60_free_shift_mm": null,
+      "ds339_position": [
+       -7.5,
+       0.0
+      ],
+      "ds339_face": "B",
+      "ds339_region": "instance F1 B.Cu",
+      "moved_with": null,
+      "seated_in_T1": true
+     },
+     {
+      "ref": "U2210",
+      "ds60_free_shift_mm": null,
+      "ds339_position": [
+       30.5,
+       -27.0
+      ],
+      "ds339_face": "F",
+      "ds339_region": "instance F2 F.Cu",
+      "moved_with": null,
+      "seated_in_T1": true
+     }
+    ],
+    "unseated_under_DS339": [
+     "C2125",
+     "C2241"
+    ],
+    "within_K1": true
+   },
+   "T4_front_parts": [
+    {
+     "board": "JL",
+     "ref": "D3201",
+     "ds339_position": [
+      -3.5,
+      10.5
+     ],
+     "moved_with": null
+    }
+   ]
   },
   {
    "item": "JL-K-JL-L08",
@@ -4883,8 +6192,15 @@
   "check": "NOT RUN",
   "release_gate": "R9: a dimensioned actuator access drawing or a bench check of finger access at every K, front and adapter FH12 before release; T5 keeps the ASSUMED 2.0 mm actuator-side strip"
  },
+ "tightest_margin": {
+  "item": "JL-K-JL-L07",
+  "field": "K field",
+  "margin_mm": 0.31,
+  "rule_mm": 0.3,
+  "spare_mm": 0.01
+ },
  "gate_S": {
-  "rule": "every row has a passing site, is returned under R6 or carries a DS-383 plan site; no lock row among displaced parts",
+  "rule": "every row has a passing site or a DS-383/DS-385 chosen site with named deferrals; no lock row among displaced parts; K1 within its limit",
   "link_rows": {
    "JL-K-JL-L03": "R5 site",
    "JL-K-JL-L07": "pending T4 oracle pad-copper measurement vs J408/J409 (DS-383)",
@@ -4895,9 +6211,24 @@
   "post_rows_passed": true,
   "sleeve_set": "SLV-R1 with U8103 moved in T4 (DS-339 region)",
   "lock_rows_displaced": [],
-  "plan_site_items_beyond_DS_383": {
-   "JL-K-JL-L07": "plan site: displaced_free_positions; K U2115 has no free position, K U2210 has no free position"
-  },
-  "passed": false
+  "deferrals": [
+   {
+    "item": "JL-K-JL-L07",
+    "deferred_to": "T4",
+    "what": "oracle pad-copper measurement of the front tail vs J408/J409 (DS-383) at the chosen site, slot [66.62, 131.61]"
+   },
+   {
+    "item": "JL-K-JL-L07",
+    "deferred_to": "T5",
+    "what": "displaced K parts re-seated under K1 (DS-385): C2125, C2204, C2214, C2233, C2241, D2124, D2206, R2198, R2236, R2282, R2284, R2288, RB2104, U2115, U2210",
+    "unseated_under_DS339": [
+     "C2125",
+     "C2241"
+    ],
+    "within_K1": true
+   }
+  ],
+  "status": "passes with two named deferrals",
+  "passed": true
  }
 }
