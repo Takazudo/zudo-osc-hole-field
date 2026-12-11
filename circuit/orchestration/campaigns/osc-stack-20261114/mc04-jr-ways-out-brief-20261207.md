@@ -752,3 +752,181 @@ Addendum 7, stage 1b, first bullet is replaced by:
 | Rev | Date | Change |
 | --- | --- | --- |
 | Amendment | 2026-12-07 | DS-359: switch at board projection; register of superseded outputs; status generators read it; gates FA8 to FA11 |
+
+## Addendum 11 (DS-381, 2026-12-11): steps 5b to 7 on the FA base, closing the FA open findings, and the E20 review package
+
+Base: wt-a `81845861` (FA merged). This replaces the order of Addendum 4 and keeps its content where not
+changed here. Cloud only. Every board is an unvalidated draft; nothing is adopted; #318 stays HOLD.
+`design/grid/placements.lock.json` stays byte-equal (297300b0…8dbe8). KiCad 10.0.6 through
+`scripts/kicad/run.sh` only; a missing oracle is a failure. Each task starts with
+`bash scripts/checks/regen-all.sh` (tracked regeneration committed first) and `pnpm circuit:check`, and ends
+with both again. No force push, no amend, fresh branch names, pushes and merges by the manager.
+
+### Standing rules for every task
+
+| Rule | Content |
+| --- | --- |
+| R1 truth | The tracked sources at `81845861` are the truth. The v8 target boards are no longer a reference. |
+| R2 census | Each task ends with the fixed census against its own base: 0 unclassified rows (DS-374, DS-379). |
+| R3 partition | `partition.json` Tier C stays byte-equal (DS-361, DS-363). Superseded wire-harness records keep their bytes. |
+| R4 closing a finding | A row of `fa-open-findings.json` closes only when its own check shows 0, in a commit that names the row and the measured value. Rows are never edited by hand to close. |
+| R5 re-site accepted without a ruling | New site passes: every panel-hardware screen 0 for the link; field margin 0.3 mm; slot web 2.0 mm, fillet r 0.5 mm (ASSUMED), copper to edge 0.5 mm; contacts and allocation unchanged; gate check 4 at or under 1.0 for the link; no lock row moves; every displaced part has a free position; distance at most 20 mm from the current position (ASSUMED). The passing site nearest the current one is taken. |
+| R6 no passing site | That item only returns, with its best site and remaining conflict in millimetres (DS-239). Other work continues. |
+| R7 stale records | A stale consumer is regenerated when its generator runs clean and changes only values with a listed cause. Otherwise it stays stale with cause and is listed in the E20 package. |
+| R8 pins | Pins change only through their tools (`refresh_pins.py`, the c6 replay). Generated files are never hand-edited. |
+| R9 unsourced facts | A needed component fact that is not in an owner bundle makes the check NOT RUN with a release gate. It is not a STOP and is never filled from memory. |
+
+STOP in any task: a lock row would have to move or the lock differs; Tier C changes; ERC errors or a
+cross-board netlist failure; gate check 4 over 1.0 on a ruled case; a hard allocation term (DS-77, DS-120,
+T1 to T5) with no rule-made order; a power, post or return figure over its DS-360 limit; a result that
+contradicts an owner decision (DS-344, DS-348, DS-353 to DS-356).
+
+### Order and worktrees
+
+| Wave | wt-b (K, JR, partition, links) | wt-c (desk, JL, P, package) |
+| --- | --- | --- |
+| 1 | T2: 5c | T1: site plan (desk and scratch) |
+| 2 | T3: 5b definitions (after T1 is merged) | T4: JL and P front re-sites |
+| 3 | T5: 5d K and JR re-seat (after T4 is merged) | T6: mechanics, joint design, finger access |
+| 4 | T7: 5e, stale consumers, gate equals record | (review of T5) |
+| 5 | T8: step 6, JR routing | T9: step 7, K fan-out and remainder |
+| 6 | | T10: E20 review package |
+
+wt-b merges to wt-a once, after T5 passes its gates; T2 and T3 leave K in a pinned intermediate state and are
+not merged alone. wt-c tasks merge one by one. After every merge: `regen-all.sh`, and conflicts in generated
+files are regenerated, not hand-merged. Link rebinds (the c6 source and the gate options) are edited only in
+wt-b. T8 and T9 both go through the heavy guard, which queues them.
+
+### T1: site plan (wt-c, no tracked board or definition changes)
+
+One record, `scripts/stack/studies/a11_site_plan/site-plan.json`, with a row per item: current position, new
+position, checks passed, parts displaced.
+
+| Item | Method | Closing rule |
+| --- | --- | --- |
+| JL-K-JL-L03 | start from about 0.8 mm in -x (DS-369, DS-371) | R5 |
+| JL-K-JL-L07 | site search on the JL rear face; start from about 12.7 mm in -x, 16.1 mm in +x, or a quarter turn (DS-370) | R5 |
+| JL-K-JL-L08 | start from about 4.3 mm in -x (DS-371) | R5 |
+| P-K-P-L06.01.01 | back to the earlier gate record, 1.4 mm in -y | R5 |
+| Four sleeves | ST-03 and ST-08 on the cut K; candidates (159, 38), a site near the cut-out corner, and the ruled SLV-U2, SLV-L1, SLV-L2 | Accepted set: on K and front-board material; passes the `fixings.py` edge rule (3.80 mm) and the panel-side test of DS-73; meets the ST-03 and ST-08 criteria as written in their tracked sources; at most four sleeves. Otherwise the table returns for a ruling. |
+| P posts +12V, -12V, +5V, AGND1 | TAB-POWER: P lands to y 175, on the K axis | Both lands on one axis within 0.05 mm |
+| JR posts (ST-04 item 4) | read the ST-04 ruling; apply its value if its reason still holds on the FA boards | If the reason is gone, the row closes as "re-site withdrawn" with the measurement; the record's 227.5 is corrected through its generator |
+| P-AGND2, P-AGND3 (ST-04 item 6) | AGND2 to (98.5, 175); AGND3 at the free site nearest x 110 | P main-return and spreading figures at or under their limits, old and new reported |
+| Front-field and latch-band cases | count per board and per link from `list_physical` | Input to T4 and T5 |
+
+Also in T1: search the FH12 owner bundle and circuit-dev-resources for an actuator access drawing. If none,
+finger access is UNSOURCED (R9).
+
+Gate S: every row has a passing site or is returned under R6; no lock row among displaced parts.
+
+### T2: 5c (wt-b)
+
+As Addenda 4, 5, 8 and 10, on the FA base.
+
+1. Crossing kinds in `io_partition60.crossing_kind`: `panel_tie_input` 22, `panel_tie_output` 15,
+   `panel_tie_clip_pair` 4 nets, `panel_tie_led_pair` 34 nets (way B, DS-348), the SUB kind unchanged at 4.
+2. `design/partition/k-block-relocation.json`: the S3 set (M4A, M4B, E5, E6, E3, W1; 357 parts).
+3. `inputs.json`: tie classes, TIE_INPUT victim cases, CLIP edges, retained slew figures (Addendum 10 item 5).
+4. `links_gate.py`: T1 to T5 and the extended DS-78 preference. No position by hand. L08 is not created.
+5. `electrical-standard.json`: the `magnitude_indicator` exception (DS-348), the `jack_switch_contacts`
+   exception list for the 22 inputs (DS-356), the `high_impedance_input` note, the release gate on the WQP518MA
+   TN contact. Dependants regenerated; changed pages listed.
+6. Jack cell: TN to AGND for the 22 inputs through its specification owner; the other jacks unchanged.
+
+Gates: `--require-cut` exits 0 with exactly the ruled ties; ERC 0; gate check 4 at or under 1.0 (TN grounded
+and 1 kΩ, CLIP edges 0.3 and 0.1 µs); allocation hard terms 0; baseline link ids unchanged.
+Allowed intermediate state: the 357 parts sit at staging on K, count pinned by a test, until T5.
+
+### T3: 5b definitions (wt-b, after T1)
+
+1. `partition-input.json` `boards.K`: the 61 slots and the L05 notch from the link gate, sleeve holes and post
+   lands from the site plan. `boards.P` and `boards.JL`/`JR`: holes and lands from the site plan.
+2. The c6 source is rebound for the four re-sited links through the replay tool (DS-369 (c)).
+3. Slots become placer keep-outs grown by 0.5 mm. No part is moved in T3.
+
+Gates: G1, G2, G5, G6 of Addendum 3. G3 and G4 move to T5.
+Allowed intermediate state: parts standing on slots, equal to the pinned slot list of `list_physical`.
+STOP: a part on a slot that is not in that list; a slot failing the web or edge rule.
+
+### T4: JL and P front re-sites (wt-c, parallel to T3)
+
+- Pose files `design/partition/retained-placement/JL.json` and `P.json`: the re-sited FH12 connectors, the P
+  post lands, and parts displaced by them or standing in a front field.
+- P zones: the POWER-* reservations follow their lands.
+- The JL fan-out check of the earlier JL chain is rerun as a study; unescaped lands and incomplete bypass
+  pairs are listed.
+
+Gates: all panel-hardware screens 0 on JL and P; DRC parity of copper-independent types at or better than the
+T4 base; ERC 0; after merge with T3, front positions equal the gate's c6 source.
+
+### T5: 5d K and JR re-seat (wt-b, after T4 is merged)
+
+One re-seat per board.
+
+- K, by `k_block_poses.py` into the K pose file: parts off the slots and latch bands; the ten trimmers with
+  calibration access checked against the trimmer relocation plan; the 357 S3 parts with C1 3.0 mm and C2
+  5.0 mm on the same face; the O2 and O4 SUB-pair windows kept free so `generate.py` completes; an
+  actuator-side strip of connector length by 2.0 mm (ASSUMED) kept clear at every FH12 as a placer rule.
+- JR, by the promoted re-seat script: the remaining JR parts; the L07/L08-type front cases on JR if any.
+- Retained copper on nets of moved parts is removed by the tracked step; counts reported. No copper is added.
+
+Gates: K1 (Addendum 2); G3 and G4; DRC 0 errors and parity 0 on K and JR; all 173 `list_physical` rows and
+the 10 link rows at 0; a second run is a fixed point.
+Closing rules: a part with no site under the caps is listed as unseated (target 0, at most 3 to continue,
+each a named blocking item); a trimmer without access is reported with its best site (DS-380).
+
+### T6: mechanics, joint design, finger access (wt-c, after T3 is merged)
+
+- ST-03 and ST-08 rerun on the applied holes; `fixing-sites.json` back to DONE or the difference listed.
+- `joint-design.json` re-evaluated on the applied lands, then its pins refreshed (DS-362 (3)); the
+  `test_power_posts` register row closes.
+- Finger access: checked if T1 found a drawing; otherwise NOT RUN with a release gate.
+
+Gates: the 4 sleeve rows and 10 power-post rows at 0; no figure over a DS-360 limit.
+
+### T7: 5e and closing (wt-b)
+
+- Hand-kept expectations updated with old value, new value and reason.
+- `links_gate` regenerates on the boards and equals its record: 0 screen rows, 0 physical cases (DS-378).
+- FA7 consumers handled under R7; `stack-candidate.json` must regenerate.
+- `fa-open-findings.json`: every row closed under R4, or the file lists what remains with cause.
+
+### T8 and T9: steps 6 and 7 (study routing; copper stays in study folders)
+
+| Task | Gate |
+| --- | --- |
+| T8 JR | J1: at most 150 open edges (ASSUMED); DRC 0 errors; parity 0; class 1 report counts the 22 TN pads on AGND |
+| T9 K | K2: FH12 lands and bypass pairs complete in classes 1 to 6, each shortfall a named blocking item (at most 3 to continue). K3: first measured open-edge figure for K, ruled when seen |
+
+A missed J1 or K2 is a listed result that goes into the package; it does not stop T10.
+
+### T10: E20 owner-review package (wt-c)
+
+Folder `circuit/orchestration/campaigns/osc-stack-20261114/e20-review/`. Prepared, not sent, not deployed.
+
+| May contain | Must not contain |
+| --- | --- |
+| Status page: what is drafted, what is open, model and tool versions | Gerber, drill, placement or panel files |
+| Schematic and board views as PDF or SVG marked "DRAFT, NOT FOR FABRICATION" | A BOM in an order format, order forms, quotes, supplier contact |
+| ERC, DRC, parity and gate tables with commit and oracle version | Any wording "validated", "qualified", "released" or "order-ready" |
+| Open routing figures (J1, K2, K3) | Site deployment or Cloudflare access |
+| Remaining findings, assumptions, NOT RUN list, release gates, bench items | |
+| Owner decisions taken and the questions still open, as plain-text cards | |
+
+Gate E: FA open findings 0, or each remaining row listed with cause on the first page; census 0 unclassified
+at the package commit; `regen-all.sh --check` and `pnpm circuit:check` pass; lock byte-equal; an independent
+review of the package text against the tracked records.
+
+### NOT RUN by design
+
+- Fabrication outputs, orders, quotes, supplier contact, site deployment.
+- Bench checks: WQP518MA TN contact, LED and clip edges, crosstalk with a high-impedance source, 2MS3 contact map.
+- CLT and TW all-contacts derating, FFC cable drawings, FH12 actuator access, router tool diameter: unsourced.
+- Promotion of the routing chain to tracked scripts; routed copper on K and JR in tracked boards.
+
+| Rev | Date | Change |
+| --- | --- | --- |
+| Addendum 11 | 2026-12-11 | DS-381: ordered tasks T1 to T10 on the FA base; standing rules R1 to R9; slots and K re-seat joined; closing rules for every FA open finding; E20 review package contents and gate E |
+
+Manager note (2026-12-11): the SW201/SW401 owner card was answered under DS-365. The CI "Native DRC gate (osc-jack-right)" fails at 81845861 with 14 items_not_allowed in the JR `future-output-protection` keep-outs; its fix is handled before T2 as a separate item and recorded in its own DS row.
+
