@@ -1100,6 +1100,82 @@
     "scripts/checks/ci_native_baseline.py --check (native: runs the step)",
     "scripts/checks/test_ci_native_baseline.py (pure: the canonical outline raises the registered signature)"
    ]
+  },
+  {
+   "step": "Check five current octave PCB drafts and rejection controls",
+   "job": "Python and native checks (.github/workflows/check.yml)",
+   "command": "bash scripts/kicad/run.sh python3 scripts/pcbgen/check_octave.py --disposable",
+   "decision": "DS-386 (T11)",
+   "outcome": "fail",
+   "signature": "ValueError: native DRC incomplete",
+   "signature_form": "the last non-empty line of the step's output (exception type and message); the step must exit non-zero with exactly this line",
+   "raised_by": "scripts/pcbgen/check_octave.py check() after a fresh native DRC",
+   "cause": "the T11 step 3 gate (active boards from design/partition/link-family.json, two named parts, exactly the two DS-290 rules) now passes its inventory and rule checks; fresh native DRC still finds the class A errors at the FH12 parts (O1 J702001 9, O3 J702101 5, O5 J702201 11: new connector pads/holes against pre-FA tracks, vias and zones). A tracked regeneration (sync, place, route.sh --no-fanout, finish_routes.py, route.sh) left one open edge per adapter on net XFE31B748A31181E56A8B (FH12 pin 6 to switch pin 7); with fanout, Freerouting necks tracks to 0.15 mm at the FH12 lands, below the adapters' 0.2 mm minimum track width. Not repaired under T11",
+   "closes": "T11 (DS-386): a completed regeneration of O1, O3 and O5 with 0 DRC errors, or a ruling on the FH12 escape width",
+   "checked_by": [
+    "scripts/checks/ci_native_baseline.py --check (native: runs the step)",
+    "scripts/pcbgen/test_octave_rules.py (pure: active boards, inventory and declared rules)"
+   ],
+   "pre_fa": {
+    "commit": "e6241072",
+    "outcome": "pass",
+    "signature": null
+   },
+   "merge_base": {
+    "commit": "da04f759",
+    "outcome": "fail",
+    "signature": "ValueError: undeclared custom rules or root library table"
+   }
+  },
+  {
+   "step": "Check five current octave PCB drafts and rejection controls",
+   "job": "Python and native checks (.github/workflows/check.yml)",
+   "command": "bash scripts/kicad/run.sh python3 scripts/pcbgen/fixtures/check_octave_mutations.py",
+   "decision": "DS-386 (T11)",
+   "outcome": "fail",
+   "signature": "ValueError: native DRC incomplete",
+   "signature_form": "the last non-empty line of the step's output (exception type and message); the step must exit non-zero with exactly this line",
+   "raised_by": "scripts/pcbgen/check_octave.py check() on the unmutated board, before the mutation cases",
+   "cause": "the T11 step 3 gate (active boards from design/partition/link-family.json, two named parts, exactly the two DS-290 rules) now passes its inventory and rule checks; fresh native DRC still finds the class A errors at the FH12 parts (O1 J702001 9, O3 J702101 5, O5 J702201 11: new connector pads/holes against pre-FA tracks, vias and zones). A tracked regeneration (sync, place, route.sh --no-fanout, finish_routes.py, route.sh) left one open edge per adapter on net XFE31B748A31181E56A8B (FH12 pin 6 to switch pin 7); with fanout, Freerouting necks tracks to 0.15 mm at the FH12 lands, below the adapters' 0.2 mm minimum track width. Not repaired under T11",
+   "closes": "T11 (DS-386): as the check_octave row",
+   "checked_by": [
+    "scripts/checks/ci_native_baseline.py --check (native: runs the step)"
+   ],
+   "pre_fa": {
+    "commit": "e6241072",
+    "outcome": "pass",
+    "signature": null
+   },
+   "merge_base": {
+    "commit": "da04f759",
+    "outcome": "fail",
+    "signature": "ValueError: undeclared custom rules or root library table"
+   }
+  },
+  {
+   "step": "Check the routed stage-optical PCB draft",
+   "job": "Python and native checks (.github/workflows/check.yml)",
+   "command": "bash scripts/kicad/run.sh python3 scripts/pcbgen/check_stage_optical.py --disposable",
+   "decision": "DS-386 (T11)",
+   "outcome": "fail",
+   "signature": "ValueError: native DRC gate failed: 181 errors, 22 unconnected, 0 parity",
+   "signature_form": "the last non-empty line of the step's output (exception type and message); the step must exit non-zero with exactly this line",
+   "raised_by": "scripts/pcbgen/check_stage_optical.py after a fresh native DRC",
+   "cause": "fresh native DRC finds 181 class A errors at J60101-J60601 (new FH12 pads/holes against pre-FA tracks, vias and zones: hole_clearance 126, solder mask bridge 29, clearance 15, shorting 11) and 22 unconnected items. A tracked regeneration (sync, place, route.sh --no-fanout --max-passes 60, finish_routes.py, route.sh; two router threads on this host) left 16 native open edges with 0 DRC errors. Not repaired under T11",
+   "closes": "T11 (DS-386): a completed EL regeneration with 0 DRC errors and 0 unconnected items",
+   "checked_by": [
+    "scripts/checks/ci_native_baseline.py --check (native: runs the step)"
+   ],
+   "pre_fa": {
+    "commit": "e6241072",
+    "outcome": "pass",
+    "signature": null
+   },
+   "merge_base": {
+    "commit": "da04f759",
+    "outcome": "fail",
+    "signature": "ValueError: native DRC gate failed: 181 errors, 22 unconnected, 0 parity"
+   }
   }
  ]
 }
