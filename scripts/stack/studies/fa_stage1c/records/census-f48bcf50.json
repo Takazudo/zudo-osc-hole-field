@@ -1,0 +1,109 @@
+{
+ "record": "DS-382 census at f48bcf50 against the DS-380 merge census at 241af2fa, and the bridge against ff82869c",
+ "recorder": "scripts/stack/studies/fa_stage1b/census.py (DS-374)",
+ "commit": "f48bcf5059fc1e3140b26b742e3d0b7583ea35c0",
+ "summary_head": {
+  "current": {
+   "error": 125,
+   "fail": 100,
+   "pass": 4597,
+   "skip": 39
+  },
+  "pinned_current_tree": {
+   "error": 32,
+   "fail": 52,
+   "pass": 395
+  }
+ },
+ "command": "heavy-guard -- census.py run <scratch worktree at f48bcf50> OUT --jobs 3; bridge.py with the census-241af2fa rulings; census.py compare; test_stack_mechanics in the uv numerical environment",
+ "bridge_against_ff82869c": {
+  "counts": {
+   "baseline at ff82869c": 92,
+   "registered": 6,
+   "ruled, DS-376 FA cause": 2
+  },
+  "unclassified": 0
+ },
+ "registered_rows_exact": {
+  "plain_census": "19 rows exact; the other 3 need scipy",
+  "uv_test_stack_mechanics": "26 of 26 exact",
+  "mismatch": 0
+ },
+ "against_241af2fa": {
+  "rows": 10,
+  "unclassified": 0,
+  "rows_detail": [
+   {
+    "directory": "design/spec",
+    "test": "cells.test_sweep_precision_vendor.PrecisionVendorSweepGate.test_original_network_returns_nonzero_for_supported_failure",
+    "base": "pass",
+    "head": "fail",
+    "class": "nondeterministic: flips both ways in its two discovery roots (design/spec and design/spec/cells), as in the dc4ed948 record; reads no DS-382 input"
+   },
+   {
+    "directory": "design/spec/cells",
+    "test": "test_sweep_precision_vendor.PrecisionVendorSweepGate.test_original_network_returns_nonzero_for_supported_failure",
+    "base": "fail",
+    "head": "pass",
+    "class": "nondeterministic: the other discovery root of the same flip"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "test_family_reuse.FamilyReuse.test_determinism",
+    "base": "fail",
+    "head": "fail",
+    "class": "fail at both; signature quotes the partition.json sha256 (4036639278cf -> ee0094e852f5, DS-382)"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "test_mult_common_board.MultCommon.test_deterministic_artifacts",
+    "base": "fail",
+    "head": "fail",
+    "class": "fail at both; signature quotes the partition.json sha256 (DS-382)"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "test_partition35.PartitionTests.test_jr_link_fields_cut_the_protection_reserve",
+    "base": null,
+    "head": "pass",
+    "class": "new DS-382 test, passes"
+   },
+   {
+    "directory": "scripts/stack/geometry",
+    "test": "test_links.GatePart2.test_review_3_outside_figure_counts_against_the_active_fixings",
+    "base": "fail",
+    "head": "fail",
+    "class": "fail at both on the same assertion; set print order is not deterministic"
+   },
+   {
+    "directory": "scripts/stack/mechanics",
+    "test": "test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+    "base": "fail",
+    "head": "fail",
+    "class": "registered exact (uv numerical environment); DS-382 history entry"
+   },
+   {
+    "directory": "scripts/stack/power_posts",
+    "test": "test_power_posts.AttemptA2.test_repository_sources_are_current",
+    "base": "fail",
+    "head": "fail",
+    "class": "registered exact (stale_pending_reevaluation); DS-382 history entries"
+   },
+   {
+    "directory": "scripts/stack/power_posts",
+    "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-P35']",
+    "base": "fail",
+    "head": "fail",
+    "class": "registered exact; DS-382 history entry (partition35.py sha256)"
+   },
+   {
+    "directory": "scripts/stack/power_posts",
+    "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+    "base": "fail",
+    "head": "fail",
+    "class": "registered exact; DS-382 history entry (partition.json sha256)"
+   }
+  ]
+ },
+ "verdict": "0 unclassified; every registered row fails on exactly its registered signature"
+}
