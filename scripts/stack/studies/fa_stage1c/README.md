@@ -161,3 +161,13 @@ UNSELECTED-BULK-2 1.98 of 15 mm² (13.2 %) to their cuts; UNSELECTED-BULK-1 and 
   from 10e62e22 and from bb199faa. The sync identity census refused nothing; the K re-sync changes only the
   BULK-3 keep-out polygon, and the four BULK zones hold no item. `records/fresh-eval-ds378.json` was evaluated
   on K a6519366; the re-sync after it moves only that keep-out, which no link reader uses.
+- **Merge census (DS-380).** `records/census-241af2fa.json`: the census at 241af2fa against ff82869c, with the
+  fixed recorder and classifier, has 0 unclassified rows (92 baseline at ff82869c, 6 registered, 2 ruled DS-376
+  FA cause). The two `test_metadata_successor` rows have history entries bound to 21c01c64 and dc4ed948 only, so
+  the record carries their rulings with the same exact outcome and signature. Every registered row fails on
+  exactly its registered signature: 19 rows in the plain census, and all 26 `test_stack_mechanics` rows in the uv
+  numerical environment. All 70 rows that differ from dc4ed948 are classified. Earlier census runs found three
+  defects. At 215b5705, the mc04 snapshot replays read a P layout board that their snapshot lacks; the
+  mechanical-candidate.json superseded digest was also stale. Both were fixed in bd99788b: `stackgeom.board_files`
+  reads the routed draft when the layout board carries no LinkId part. At bd99788b, two `test_stack_mechanics`
+  rows were off their registered signature, and 241af2fa registers them.
