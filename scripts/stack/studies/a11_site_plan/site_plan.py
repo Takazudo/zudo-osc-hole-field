@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""Addendum 11 task T1 (DS-381): the site plan, one record with a row per item.
+
+    .circuit-cache/ground-solver-venv/bin/python scripts/stack/studies/a11_site_plan/site_plan.py           # write
+    .circuit-cache/ground-solver-venv/bin/python scripts/stack/studies/a11_site_plan/site_plan.py --check   # compare
+
+Rows: the re-sites of JL-K-JL-L03, L07, L08 and P-K-P-L06.01.01 under rule R5 (resite.py); the power posts of
+TAB-POWER and ST-04 items 4 and 6, with the P main-return and spreading figures (fixings_plan.py); the four sleeves on
+the cut K against ST-03 and ST-08 (fixings_plan.py); the front-field and latch-band case counts of list_physical; the
+FH12 actuator-access source search. T1 changes no tracked board, definition or partition input: every board and
+record is read from the tree, and only this study's record is written. The interpreter needs numpy and scipy
+(scripts/pcbgen/numerical-requirements.txt). Courtyard level; unvalidated drafts; nothing adopted; #318 HOLD.
+"""
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+sys.path.insert(0, str(HERE))
+import resite  # noqa: E402
+import fixings_plan as fp  # noqa: E402
+
+OUT = HERE / 'site-plan.json'
+REL_OUT = 'scripts/stack/studies/a11_site_plan/site-plan.json'
+LOCK = 'design/grid/placements.lock.json'
+LOCK_PREFIX = '297300b0'
+FINDINGS = 'design/partition/fa-open-findings.json'
+FH12_BUNDLE = '.claude/skills/component-hirose-fh12-0-5sh'
+DEV_RESOURCES = Path('/home/user/circuit-dev-resources')
+INPUTS = [LOCK, FINDINGS, 'design/stack/geometry/links/link-gate.json', 'design/stack/geometry/links/link-gate-options.json',
+          'design/stack/geometry/links/link-options.json', 'design/stack/geometry/stack-candidate.json',
+          'design/stack/fixings/fixing-sites.json', 'design/stack/fixings/ruled-list.json',
+          'design/stack/power-posts/joint-design.json', 'design/stack/mechanics/stackups.json',
+          'design/stack/mechanics/k-compliance-map.json', 'design/partition/partition.json',
+          'design/partition/partition-input.json', 'design/stack/link-electrical/link-ratios.json',
+          'design/stack/link-electrical/fa-contact-bounds.json', 'design/stack/geometry/parameters.json']
+PROGRAM = ['scripts/stack/studies/a11_site_plan/site_plan.py', 'scripts/stack/studies/a11_site_plan/resite.py',
+           'scripts/stack/studies/a11_site_plan/fixings_plan.py', 'scripts/stack/geometry/links_gate.py',
+           'scripts/stack/geometry/links.py', 'scripts/stack/geometry/stackgeom.py', 'scripts/stack/fixings/fixings.py',
+           'scripts/stack/mechanics/stack_mechanics_a6.py', 'scripts/stack/mechanics/stack_mechanics_a5.py',
+           'scripts/stack/power_posts/power_posts.py']
+HINTS = {  # the brief's starting points (DS-369 to DS-371, Addendum 11 T1), screened for the record only
+    'JL-K-JL-L03': [('translation', (-0.8, 0.0), 0)],
+    'JL-K-JL-L07': [('translation', (-12.7, 0.0), 0), ('translation', (16.1, 0.0), 0), ('quarter turn', (0.0, 0.0), 1),
+                    ('quarter turn', (0.0, 0.0), 3)],
+    'JL-K-JL-L08': [('translation', (-4.3, 0.0), 0)],
+    'P-K-P-L06.01.01': [('front extension', (1.4, 0.0), 0)],
+}
+
+
+def sha(path):
+    return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+
+
+def strip_geo(row):
+    return {k: v for k, v in row.items() if k != 'geometry'}
+
+
+def hint_rows(gate, lid):
+    rec = gate.by[lid]
+    g0 = rec['geometry']
+    d0 = {v: k for k, v in resite.links.DIR_NAMES.items()}[rec['direction']]
+    F0, K0 = resite.centre(g0['front_connector']), resite.centre(g0['K_connector'])
+    mx, my = (F0[0] + K0[0]) / 2, (F0[1] + K0[1]) / 2
+    out = []
+    for what, off, turn in HINTS[lid]:
+        s0 = rec['slot_centre']
+        d = resite.DIRS[(resite.DIRS.index(d0) + turn) % 4]
+        rot = [(1, 0, 0, 1), (0, -1, 1, 0), (-1, 0, 0, -1), (0, 1, -1, 0)][turn]
+        x, y = s0[0] - mx, s0[1] - my
+        slot = (mx + rot[0] * x + rot[1] * y + off[0] * (what != 'front extension'),
+                my + rot[2] * x + rot[3] * y + off[1] * (what != 'front extension'))
+        ef = g0['front_extension_mm'] + (off[0] if what == 'front extension' else 0.0)
+        geo = gate.geometry(rec, slot, d, ef, g0['K_extension_mm'])
+        ok, det = gate.gate_screens(rec, geo)
+        conflict = gate.conflict(rec, geo)
+        out.append({'start_point': what, 'offset_mm': list(off), 'direction': resite.links.DIR_NAMES[d],
+                    'slot_centre': [resite.r4(slot[0]), resite.r4(slot[1])], 'front_extension_mm': resite.r4(ef),
+                    'gate_screens_pass': ok, 'first_failure': None if ok else det,
+                    'screens_with_depth_mm': None if conflict is None else conflict[1]})
+    return out
+
+
+def link_rows(gate):
+    rows, chosen = [], {}
+    for lid in resite.LINKS:
+        cur = gate.current(lid)
+        res = gate.resite(lid)
+        row = {'item': lid, 'kind': 'link re-site', 'rule': 'R5 (R6 when no site passes)',
+               'findings_closed_if_applied': [f['id'] for f in json.loads((ROOT / FINDINGS).read_text())['links'] if f['link'] == lid],
+               'current': cur, 'status': res['status'], 'candidates_screened': res['candidates_screened'],
+               'search_space': res['search_space'], 'start_points': hint_rows(gate, lid)}
+        if res['status'] == 'R5 site':
+            s = res['site']
+            row['new'] = {k: s[k] for k in ('family', 'offset_mm', 'slot_centre', 'direction', 'front_extension_mm',
+                                            'K_extension_mm', 'front_connector_centre', 'K_connector_centre',
+                                            'front_move_mm', 'K_move_mm', 'geometry')}
+            row['distance_mm'] = s['checks']['distance_mm']['value']
+            row['checks'] = s['checks']
+            row['displaced'] = s['displaced']
+            row['parts_displaced'] = s['parts_displaced']
+            row['newly_displaced'] = s['newly_displaced']
+            row['rejections_before'] = res['rejections_before']
+            chosen[lid] = s['geometry']
+        else:
+            row['rejections'] = res['rejections']
+            row['best'] = res.get('best')
+            row['returns'] = ('R6: no site within %.0f mm passes R5; best site %s with a remaining conflict of %s mm'
+                              % (resite.LIMIT_MM, json.dumps(strip_geo(res['best'])) if res.get('best') else 'none',
+                                 res['best']['remaining_conflict_mm'] if res.get('best') else 'n/a'))
+        rows.append(row)
+    return rows, chosen
+
+
+def joint_check(gate, chosen):
+    """Every chosen site re-screened with the other chosen sites in place, and its displaced parts' free positions."""
+    for lid, geo in chosen.items():
+        gate.apply(lid, geo)
+    out = []
+    for lid, geo in chosen.items():
+        rec = gate.by[lid]
+        ok, det = gate.gate_screens(rec, geo)
+        free = gate.free_positions(rec, geo, gate.displaced(rec, geo))
+        out.append({'link': lid, 'gate_screens_pass': ok, 'detail': det,
+                    'parts_without_free_position': [p['ref'] for p in free if p['free_shift_mm'] is None],
+                    'lock_rows_displaced': [p['ref'] for p in free if p['lock_row']],
+                    'passed': ok and not any(p['free_shift_mm'] is None or p['lock_row'] for p in free)})
+    return out
+
+
+def case_counts():
+    lp = json.loads((ROOT / FINDINGS).read_text())['list_physical']
+    kinds = {'front connector field': 'front_field', 'K latch band': 'latch_band', 'slot': 'slot'}
+    per_link, per_board, total = {}, {}, {}
+    for r in lp['rows']:
+        for c in r['cases']:
+            k = kinds.get(c['meets'], c['meets'])
+            per_link.setdefault(r['link'], {}).setdefault(k, 0)
+            per_link[r['link']][k] += 1
+            per_board.setdefault(c['board'], {}).setdefault(k, 0)
+            per_board[c['board']][k] += 1
+            total[k] = total.get(k, 0) + 1
+    return {'source': FINDINGS + ' list_physical (DS-378, DS-380)', 'rule': 'input to T4 (front fields on JL, JR, P) and '
+            'T5 (K latch bands and slots); a case on a lock row is a STOP', 'totals': dict(sorted(total.items())),
+            'per_board': {b: dict(sorted(v.items())) for b, v in sorted(per_board.items())},
+            'per_link': {lid: dict(sorted(v.items())) for lid, v in sorted(per_link.items())},
+            'front_field_and_latch_band_links': sorted(l for l, v in per_link.items() if 'front_field' in v or 'latch_band' in v)}
+
+
+def finger_access():
+    """R9: an actuator access drawing in the FH12 owner bundle or in circuit-dev-resources, else UNSOURCED."""
+    facts = json.loads((ROOT / FH12_BUNDLE / 'facts.json').read_text())
+    rows = [f for f in facts['facts'] if f['fact_id'].endswith(('-latch-clearance', '-open-actuator-height', '-actuator-side'))]
+    searched = [{'path': FH12_BUNDLE + '/facts.json', 'sha256': sha(FH12_BUNDLE + '/facts.json'),
+                 'found': sorted({'%s: %s (%s)' % (f['fact_id'].split('-')[2], f['value'], f['verdict']) for f in rows})}]
+    dev = []
+    cat = DEV_RESOURCES / 'hirose/fh12/fh12-catalog-pdf-2016-11-19-lcsc-mirror.pdf'
+    if cat.exists():
+        dev.append({'path': 'circuit-dev-resources/hirose/fh12/fh12-catalog-pdf-2016-11-19-lcsc-mirror.pdf',
+                    'sha256': hashlib.sha256(cat.read_bytes()).hexdigest(),
+                    'found': 'p. 17 operating instructions: lift the actuator with thumb or index finger; no dimensioned '
+                             'access envelope, open-actuator height or clearance (the bundle cites the same file, '
+                             'sha256 9f056f58...)'})
+    web = DEV_RESOURCES / 'hirose/fh12/fh12-series-web-page-capture-2026-11-14.html'
+    if web.exists():
+        dev.append({'path': 'circuit-dev-resources/hirose/fh12/fh12-series-web-page-capture-2026-11-14.html',
+                    'sha256': hashlib.sha256(web.read_bytes()).hexdigest(), 'found': 'series page; no figure'})
+    return {'item': 'FH12 actuator finger access (DS-378 (2), FA follow-up FH12-FINGER-ACCESS)',
+            'searched': searched + dev,
+            'drawing_found': False, 'status': 'UNSOURCED', 'check': 'NOT RUN',
+            'release_gate': 'R9: a dimensioned actuator access drawing or a bench check of finger access at every K, '
+                            'front and adapter FH12 before release; T5 keeps the ASSUMED 2.0 mm actuator-side strip'}
+
+
+def gate_s(link_rows_, posts, sleeves, joint):
+    lock_rows = []
+    for r in link_rows_:
+        lock_rows += [p['ref'] for p in r.get('parts_displaced', []) if p['lock_row']]
+    for r in posts:
+        for c in r['checks'].values():
+            if isinstance(c, dict):
+                lock_rows += c.get('lock_rows_displaced', [])
+    for s in sleeves['sets']:
+        for x in s['sleeves']:
+            lock_rows += x['lock_rows_displaced']
+    rows_ok = all(r['status'] in ('R5 site', 'R6 return') for r in link_rows_)
+    posts_ok = all(all(c.get('passed', True) if isinstance(c, dict) else not c for c in r['checks'].values() if c is not None)
+                   for r in posts)
+    return {'rule': 'every row has a passing site or is returned under R6; no lock row among displaced parts',
+            'link_rows': {r['item']: r['status'] for r in link_rows_},
+            'joint_check_passed': all(j['passed'] for j in joint),
+            'post_rows_passed': posts_ok, 'sleeve_set': sleeves['accepted'] or 'returns for a ruling',
+            'lock_rows_displaced': sorted(set(lock_rows)),
+            'passed': rows_ok and posts_ok and not lock_rows and all(j['passed'] for j in joint)
+            and sleeves['accepted'] is not None}
+
+
+def build():
+    lock = sha(LOCK)
+    if not lock.startswith(LOCK_PREFIX):
+        raise SystemExit('STOP: the placement lock differs (%s)' % lock)
+    gate = resite.Gate(ROOT)
+    links_, chosen = link_rows(gate)
+    joint = joint_check(gate, chosen)
+    scr = fp.Screens(ROOT)
+    posts, site = fp.posts_plan(scr, gate)
+    figures = fp.return_figures(site)
+    sleeves = fp.sleeves_plan(scr, site, gate, fp.mechanics())
+    doc = {
+        'task': 'Addendum 11 T1: site plan (DS-381)',
+        'status': 'desk study; courtyard level; paper figures on ASSUMED models; unvalidated drafts; nothing adopted; '
+                  'no tracked board, definition or partition input changed; #318 HOLD',
+        'provenance': {'generator': 'scripts/stack/studies/a11_site_plan/site_plan.py',
+                       'inputs_sha256': {p: sha(p) for p in INPUTS},
+                       'boards_sha256': {k: sha(v) for k, v in sorted(resite.sg.BOARD_FILES.items()) if k in ('K', 'JL', 'JR', 'P', 'EL')},
+                       'program_sha256': {p: sha(p) for p in PROGRAM}},
+        'lock': {'path': LOCK, 'sha256': lock, 'byte_equal': lock.startswith(LOCK_PREFIX)},
+        'rules': {'R5': {'panel_hardware_screens': 0, 'field_margin_mm': resite.FIELD_MARGIN_MM, 'slot_web_mm': resite.SLOT_WEB_MM,
+                         'slot_fillet_r_mm': resite.FILLET_R_MM, 'fillet_status': 'ASSUMED',
+                         'copper_to_edge_mm': resite.COPPER_TO_EDGE_MM, 'gate_check_4_limit': resite.RATIO_LIMIT,
+                         'distance_limit_mm': resite.LIMIT_MM, 'distance_status': 'ASSUMED',
+                         'obstacle_model': 'links.Model / stackgeom.Obstacles: own-face courtyards +0.35 mm, holes and '
+                                           'opposite-face through-hole pads +0.3 mm, panel hardware forbidden'},
+                  'R6': 'an item with no passing site returns alone with its best site and remaining conflict in mm',
+                  'R9': 'an unsourced component fact makes its check NOT RUN with a release gate'},
+        'links': links_,
+        'links_joint_check': joint,
+        'posts': posts,
+        'post_return_figures': figures,
+        'sleeves': sleeves,
+        'list_physical_cases': case_counts(),
+        'finger_access': finger_access(),
+    }
+    doc['gate_S'] = gate_s(links_, posts, sleeves, joint)
+    return doc
+
+
+def render(doc):
+    return json.dumps(doc, indent=1, sort_keys=False) + '\n'
+
+
+def main(argv):
+    doc = render(build())
+    if '--check' in argv:
+        if not OUT.exists() or OUT.read_text() != doc:
+            print('site-plan.json differs from a fresh generation')
+            return 1
+        print('site-plan.json is current')
+        return 0
+    OUT.write_text(doc)
+    d = json.loads(doc)
+    for r in d['links']:
+        print(r['item'], r['status'], r.get('distance_mm'), r.get('returns', ''))
+    print('posts', [(r['id'], r['new']) for r in d['posts']])
+    print('sleeves', d['sleeves']['accepted'])
+    print('gate S', d['gate_S']['passed'])
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
