@@ -819,6 +819,27 @@
    "signature": "SuccessorError: boards/osc-stage-optical/osc-stage-optical.kicad_pcb: working board bytes are not the receipt successor",
    "cause": "DS-376 FA cause: the parts439 metadata-successor receipts bind the pre-sync board bytes, which the FA stage 1c tracked sync replaces (scripts/stack/studies/fa_stage1c/records/census-21c01c64.json; FA7 rows 16 to 18)",
    "scope": "this commit only; no current register row"
+  },
+  {
+   "step": "merge census",
+   "decision": "DS-380, DS-379 (b)",
+   "test": "test_stack_mechanics.TestTerms.test_repository_sources_unchanged",
+   "field": "signature",
+   "old": "AssertionError: False is not true : S-MECH",
+   "new": "AssertionError: False is not true : S-PART",
+   "reason": "partition.json changed after the DS-362 (3) S-PART refresh (FA stage 1c sync, DS-377 re-site and DS-378 (2) BULK-3 re-site, now 4036639278cf...); design/stack/mechanics/stackups.json is FA7 row 7 (stale, not refreshed in FA; scripts/stack/studies/fa_stage1c/records/fa7-consumers.json), so its S-PART pin and geometry block are stale ahead of S-MECH. Found by the exact-signature check of the merge census at bd99788b (uv numerical environment); the 21c01c64 and dc4ed948 census records classified both rows as registered / FA7 row 7 without an exact signature"
+  },
+  {
+   "step": "merge census",
+   "decision": "DS-380, DS-379 (b)",
+   "test": "test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+   "field": "row",
+   "old": "not registered (pass at 19f3ced9; fail since 21c01c64)",
+   "new": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'sta[320 chars]6': '4036639278cf11321bd1d694952e7d117bc0ea97f[66152 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}"
+   },
+   "reason": "partition.json changed after the DS-362 (3) S-PART refresh (FA stage 1c sync, DS-377 re-site and DS-378 (2) BULK-3 re-site, now 4036639278cf...); design/stack/mechanics/stackups.json is FA7 row 7 (stale, not refreshed in FA; scripts/stack/studies/fa_stage1c/records/fa7-consumers.json), so its S-PART pin and geometry block are stale ahead of S-MECH. Found by the exact-signature check of the merge census at bd99788b (uv numerical environment); the 21c01c64 and dc4ed948 census records classified both rows as registered / FA7 row 7 without an exact signature"
   }
  ],
  "stale_study_evidence": [
@@ -888,7 +909,7 @@
     "pre_fa": {
      "outcome": "pass"
     },
-    "cause": "DS-73 and the DS-256 cut-out: the a5 st08_a1_sleeves case (JL-SUP-1 at (6.5, 22.5)) and the unchanged a6 sets (SLV-U1 at (74, 28)) hold fixings off the cut K, which the grillage refuses; the regions, corners and farthest points follow the cut K outline; S-GEOM and S-PART are refreshed under DS-362 (3), S-FIX and S-MECH stay stale; stackups.json a5 case and design/stack/mechanics/README.md are registered stale in design/partition/fa-open-findings.json",
+    "cause": "DS-73 and the DS-256 cut-out: the a5 st08_a1_sleeves case (JL-SUP-1 at (6.5, 22.5)) and the unchanged a6 sets (SLV-U1 at (74, 28)) hold fixings off the cut K, which the grillage refuses; the regions, corners and farthest points follow the cut K outline; S-GEOM and S-PART are refreshed under DS-362 (3), S-FIX and S-MECH stay stale (S-PART and the geometry block are stale again after the later partition.json changes; merge-census history rows); stackups.json a5 case and design/stack/mechanics/README.md are registered stale in design/partition/fa-open-findings.json",
     "closes": "step 5d: SLV-U1 site and the ST-03 and ST-08 mechanics on the cut K (DS-372)",
     "expected": {
      "setUpClass (test_stack_mechanics.TestAttemptA6)": {
@@ -979,6 +1000,10 @@
       "outcome": "fail",
       "signature": "AssertionError: Lists differ: ['notch corner on the left edge', 'notch co[191 chars]ner'] != ['upper left corner', 'upper right corner',[100 chars]ner']"
      },
+     "test_stack_mechanics.TestGeometry.test_geometry_block_is_current": {
+      "outcome": "fail",
+      "signature": "AssertionError: {'sta[320 chars]6': '4036639278cf11321bd1d694952e7d117bc0ea97f[66152 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}"
+     },
      "test_stack_mechanics.TestReadmeIsRecomputed.test_every_block_matches_calculator": {
       "outcome": "error",
       "signature": "ValueError: fixing at (6.5, 22.5) lies outside the outline (review a6 finding 6)"
@@ -989,7 +1014,7 @@
      },
      "test_stack_mechanics.TestTerms.test_repository_sources_unchanged": {
       "outcome": "fail",
-      "signature": "AssertionError: False is not true : S-MECH"
+      "signature": "AssertionError: False is not true : S-PART"
      }
     }
    }
