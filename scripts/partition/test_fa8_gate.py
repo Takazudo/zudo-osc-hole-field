@@ -84,6 +84,11 @@ class Fa8Gate(unittest.TestCase):
         # DS-382. Old value: C (DS-361). New value: B. Reason: the receipt follows the FH12 link cut of the JR reserve.
         self.assertEqual(g.tier('jack_reservation_receipt'), 'B')
         self.assertEqual(g.tier('jack_split'), 'C')
+        # DS-387. Old value: C (DS-361). New value: A. Reason: the Addendum 11 T2 S3 move takes 357 parts JR to K.
+        self.assertEqual(g.tier('boards/JR/physical_package_count'), 'A')
+        self.assertEqual(g.tier('boards/JR/fitted_package_count'), 'A')
+        self.assertEqual(g.tier('boards/JR/outline'), 'C')
+        self.assertEqual(g.tier('boards/JL/physical_package_count'), 'C')
 
 
 if __name__ == '__main__':

@@ -59,6 +59,13 @@ def find(grid, rel, target, gap):
     return round(xx / s - rel[0], 3), round(yy / s - rel[1], 3)
 
 
+def staged(reloc):
+    """Addendum 11 T2 (DS-387 (4)): the relocated references that take no K pose until the T5 re-seat: the members of
+    a panel-tie (S3) block and the staged members of a placed block. They sit at sync staging on K."""
+    return sorted({m for b in reloc['blocks'] for m in b['members'] if b.get('panel_tie')}
+                  | {m for b in reloc['blocks'] for m in b.get('staged_members', ())})
+
+
 def poses():
     global SHAPES
     SHAPES = _Shapes()
@@ -105,7 +112,7 @@ def poses():
     pk = {p['ref']: p for p in io['physical_packages']}
     for b in reloc['blocks']:
         if b.get('panel_tie'):
-            continue  # Addendum 11 T2: an S3 block sits at sync staging on K until the T5 re-seat
+            continue  # listed by staged(), not placed
         ic = front[(b['from_board'], b['ic'])]
         target = (ic['x_mm'], ic['y_mm'])
         staged = set(b.get('staged_members', ()))
@@ -177,9 +184,9 @@ def main():
             raise SystemExit('K block poses drift')
     else:
         RELOCATION.write_text(text)
+    print('staged until T5: %d references in %d blocks' % (len(staged(reloc)), sum(1 for b in reloc['blocks'] if 'k_poses' not in b)))
     for b in reloc['blocks']:
         if 'k_poses' not in b:
-            print(b['ic'], 'staged until T5')
             continue
         ic = b['k_poses'][b['ic']]
         far = max(math.hypot(p['x_mm'] - ic['x_mm'], p['y_mm'] - ic['y_mm']) for p in b['k_poses'].values())

@@ -17,6 +17,8 @@ done
 # MC04-S7: K poses of the moved function blocks (design/partition/k-block-relocation.json), in the floorplan model.
 python3 scripts/partition/reflow_pins.py "${args[@]}"
 python3 scripts/partition/k_block_poses.py "${args[@]}"
+# Addendum 11 T2 (DS-387 (3)): the retained poses of the parts the relocation moves off a front board are withdrawn.
+python3 scripts/pcbgen/retained_withdraw.py "${args[@]}"
 for script in partition35_floorplan partition35_loom partition35_mechanical partition35 partition35_drawing; do
   python3 "scripts/checks/$script.py" "${args[@]}"
 done

@@ -38,7 +38,9 @@ def build():
     io = json.loads((ROOT / 'design/reports/io-partition.json').read_text())
     pk = {p['ref']: p for p in io['physical_packages']}
     reloc = json.loads((ROOT / 'design/partition/k-block-relocation.json').read_text())
-    moved = {r for b in reloc['blocks'] for r in b['members']}
+    # Addendum 11 T2 (DS-387): a staged S3 part keeps its row here; the floorplan reserves its vacated JR pose until T5
+    moved = {r for b in reloc['blocks'] for r in b['members']
+             if not b.get('panel_tie') and r not in b.get('staged_members', ())}
     rows = []
     for p in source['placements']:
         ref = p['ref']

@@ -712,9 +712,15 @@ def build():
     moved={(b['from_board'],ref) for b in relocation['blocks'] for ref in b['members']}
     released_by_move=defaultdict(list)
     k_poses={ref:pose for b in relocation['blocks'] for ref,pose in b.get('k_poses',{}).items()}
+    # Addendum 11 T2 (DS-387): a staged S3 part (a panel-tie block or a staged member) keeps its front-board pin,
+    # reflow row and swapped slot until the T5 re-seat; its front board is placed with it present and its rows are
+    # then dropped, so no part that stays on that board moves. On K it is placed like an added package.
+    staged={(b['from_board'],ref) for b in relocation['blocks'] for ref in b['members']
+            if b.get('panel_tie') or ref in b.get('staged_members',())}
     for row in adopted['pins']:
         if (row['board'],row['ref']) in moved:
             released_by_move[row['board']].append(row['ref'])
+            if (row['board'],row['ref']) in staged:pin_rows[row['board']][row['ref']]=row
             pose=k_poses.get(row['ref'])
             if pose:
                 rot=pose.get('rotation_deg',row['rotation_deg'])
@@ -728,21 +734,16 @@ def build():
     reflow_clusters=defaultdict(lambda:defaultdict(list))
     if REFLOW_PINS.exists():
         for row in json.loads(REFLOW_PINS.read_text())['pins']:
-            if (row['board'],row['ref']) in moved:continue
+            if (row['board'],row['ref']) in moved-staged:continue
             if row.get('swapped_cluster'):reflow_clusters[row['board']][row['swapped_cluster']].append(row);continue
             if row.get('evicted_pose'):reflow_clusters[row['board']]['_evicted_'+row['ref']].append(row);continue
             if row.get('protection_pose'):reflow_clusters[row['board']]['_protection_'+row['ref']].append(row);continue
             if row['ref'] not in pin_rows[row['board']]:pin_rows[row['board']][row['ref']]=row
-    # Addendum 11 T2: a staged S3 part (a panel-tie block or a staged member) takes no K pose from a front pin, so a
-    # part that only a reflow pin held on JR is not an error; on K it is placed like an added package until T5
-    staged={(b['from_board'],ref) for b in relocation['blocks'] for ref in b['members']
-            if b.get('panel_tie') or ref in b.get('staged_members',())}
     staged_refs={ref for _,ref in staged}
     unmatched=sorted('%s:%s'%k for k in moved-staged if k[1] not in released_by_move[k[0]])
     if unmatched:raise ValueError('K block relocation names parts with no adopted pin on their front board: '+' '.join(unmatched))
     errors.extend(k_block_pin_errors(pin_rows['K'],connector,source['boards']['K']))
-    # a moved part leaves its front-board swapped slot as it leaves its pin (Addendum 11 T2: S3 TSSOP inputs)
-    swapped_slots={row['ref']:row for row in adopted['swapped_slots'] if (row['board'],row['ref']) not in moved}
+    swapped_slots={row['ref']:row for row in adopted['swapped_slots'] if (row['board'],row['ref']) not in moved-staged}
     reservations={row['ref']:row['delta_mm'] for row in adopted['reservations']}
     adopted_report={}
     for board in (*JACK_BOARDS,'P','K'):
@@ -767,7 +768,9 @@ def build():
             for reserve in spec.get('reserves',[]):
                 if side in reserve['sides']:g.fill(reserve['rect'])
             available[board+' '+side]=sum(g.width-row.bit_count() for row in g.rows)/(g.scale*g.scale)
-        free=sorted((p for p in parts if board_for(p)==board and not p['panel_uid']),key=lambda p:(-p['courtyard']['area_mm2'],p['ref']))
+        ghosts={ref for b,ref in staged if b==board}
+        free=sorted([*(p for p in parts if board_for(p)==board and not p['panel_uid']),
+                     *({**p,'regions':['jack',*p['regions'][1:]]} for p in parts if p['ref'] in ghosts)],key=lambda p:(-p['courtyard']['area_mm2'],p['ref']))
         def place_board(free,extra):
             if board in JACK_BOARDS:
                 anchors=defaultdict(list)
@@ -834,7 +837,7 @@ def build():
             under_headers=header_conflicts(board,pin_rows,connector['headers'],parts,blocks=False,apertures=connector['K_service_apertures'])
             if under_headers:adopted_report[board]['displaced_by_gh_headers']=sorted(under_headers)
             if displaced-under_headers:adopted_report[board]['displaced_by_k_block_pins']=sorted(displaced-under_headers)
-            placements.extend(rows);free=[]
+            placements.extend(row for row in rows if row['ref'] not in ghosts);free=[]
         for p in free:
             location=grids[board,'B.Cu'].place(shapes[p['footprint']])
             if location is None and board in JACK_BOARDS:location=grids[board,'F.Cu'].place(shapes[p['footprint']])

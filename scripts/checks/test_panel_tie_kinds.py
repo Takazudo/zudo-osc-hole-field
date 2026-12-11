@@ -95,10 +95,38 @@ class PanelTieKinds(unittest.TestCase):
 
 
 class RelocationFlags(unittest.TestCase):
-    def test_current_relocation_file_admits_nothing(self):
+    def test_current_relocation_file_admits_exactly_the_ruled_ties(self):
+        """DS-387 (4). Old: the current relocation file admits nothing (kinds and instances empty). New: it admits
+        exactly the ruled ties of the S3 move, input 22, output 15, clip pair 4 and LED pair 34 nets (way B: the 4
+        panel_tie_led_pair nets plus the 30 one-span indicator bridges the S3 blocks bring to K). Reason: Addendum 11
+        T2 (DS-381) lists the four kinds and marks the S3 blocks of M4A, M4B, E5, E6, E3 and W1."""
         ties = io.panel_ties()
-        self.assertEqual(ties['kinds'], frozenset())
-        self.assertEqual(ties['instances'], frozenset())
+        self.assertEqual(ties['kinds'], frozenset(io.PANEL_TIE_KINDS))
+        self.assertEqual(ties['instances'], frozenset({'M4A', 'M4B', 'E5', 'E6', 'E3', 'W1'}))
+        report = json.loads((io.ROOT / 'design/reports/io-partition.json').read_text())
+        reloc = json.loads((io.ROOT / 'design/partition/k-block-relocation.json').read_text())
+        s3 = {r for b in reloc['blocks'] if b.get('panel_tie') for r in b['members']}
+        counts = {k: 0 for k in ('input', 'output', 'clip', 'led')}
+        for row in report['allowed_crossings']:
+            kind_ = row['kind']
+            if kind_ == 'panel_tie_input':
+                counts['input'] += 1
+            elif kind_ == 'panel_tie_output':
+                counts['output'] += 1
+            elif kind_ == 'panel_tie_clip_pair':
+                counts['clip'] += 1
+            elif kind_ == 'panel_tie_led_pair' or (kind_ == io.INDICATOR_BRIDGE_KIND
+                                                   and any(x['ref'] in s3 for x in row['members'])):
+                counts['led'] += 1
+        self.assertEqual(counts, {'input': 22, 'output': 15, 'clip': 4, 'led': 34})
+        self.assertEqual(report['forbidden_crossings'], [])
+
+    def test_current_relocation_file_admits_no_unmarked_instance(self):
+        """Negative case kept: an instance outside the S3 blocks stays forbidden under the current flags."""
+        ties = io.panel_ties()
+        self.assertEqual(kind('/M4A/1_TIP', INPUT, MPN, ties=ties), ('panel_tie_input', None))
+        for other in ('E4', 'O4', 'M4C'):
+            self.assertEqual(kind('/M4A/1_TIP', INPUT, MPN, ties=ties, instance=other), (None, 'raw/exposed jack TIP'))
 
     def test_flags_are_read_and_checked(self):
         with tempfile.TemporaryDirectory() as d:

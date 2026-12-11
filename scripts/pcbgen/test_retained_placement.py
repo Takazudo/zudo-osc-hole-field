@@ -81,8 +81,15 @@ class Loader(unittest.TestCase):
         root = Path(sources['durable_root'])
         if not root.exists():
             self.skipTest('durable targets not mounted')
+        # DS-387 (3). Old: each file equals the fresh extraction. New: each file equals the fresh extraction with the
+        # references the K block relocation moves off its board withdrawn (retained_withdraw.py). Reason: the S3 move
+        # takes 357 JR parts to K; check_refs stays strict.
+        from scripts.pcbgen import retained_withdraw as rw
+        moved = rw.moved_off(json.loads(rw.RELOCATION.read_text()))
+        keys = {b['id']: b['board_key'] for b in json.loads(rw.PARTITION.read_text())['boards']}
         for board_id, entry in sources['boards'].items():
             doc, _ = ex.extract(board_id, entry, root)
+            doc = rw.withdraw(doc, moved.get(keys[board_id], set()))
             self.assertEqual(doc, json.loads((folder / f'{board_id}.json').read_text()), board_id)
 
     def test_reads_a_valid_file(self):
