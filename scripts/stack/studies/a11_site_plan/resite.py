@@ -27,6 +27,7 @@ import links_gate as lg  # noqa: E402
 LINKS = ('JL-K-JL-L03', 'JL-K-JL-L07', 'JL-K-JL-L08', 'P-K-P-L06.01.01')
 GRID_MM = 0.1
 LIMIT_MM = 20.0                 # R5: at most 20 mm from the current position (ASSUMED, DS-381)
+LIMIT_BY_LINK = {'JL-K-JL-L07': 30.0}  # DS-383 (1): the L07 search is rerun to 30 mm (ASSUMED)
 FILLET_R_MM = 0.5               # R5: slot fillet radius (ASSUMED, DS-381)
 COPPER_TO_EDGE_MM = 0.5         # R5: copper to the slot edge
 FIELD_MARGIN_MM = 0.3           # R5: field margin (the gate's board_edge_margin_mm)
@@ -62,6 +63,7 @@ class Gate:
 
     def __init__(self, root=ROOT):
         self.root = Path(root)
+        self._static = {}
         self.doc = json.loads((self.root / 'design/stack/geometry/links/link-gate.json').read_text())
         self.inp = lg.load_inputs(self.root)
         self.flags = dict(lg.RECORD, **self.doc.get('flags', {}))
@@ -84,6 +86,7 @@ class Gate:
     def apply(self, lid, geo):
         """Put a chosen site into the gate's placed set (the record in memory only)."""
         rec = self.by[lid]
+        self._static = {}
         self.by[lid] = dict(rec, geometry=geo)
         self.out = [self.by[r['id']] for r in self.out]
 
@@ -260,14 +263,95 @@ class Gate:
                 out.append(('K', 'latch', sg.grow(g['K_connector'], self.ctx.latch)))
         return out
 
+    def _static_sequence(self, rec, key, ref):
+        """Every position free_position would try for (key, ref), in its order, that clears the obstacles which do
+        not depend on the candidate (outline, gate obstacles, the other links' fields), cached per link; the
+        candidate's own fields and earlier free positions are then tested on this list (_free is a conjunction of
+        per-rect tests, so the first position passing both is the one free_position returns)."""
+        cache = self._static.setdefault(rec['id'], {})
+        if 'fields' not in cache:
+            cache['fields'] = self._fields_without(rec)
+        if (key, ref) in cache:
+            return cache[(key, ref)]
+        mv = self.move
+        rects = self.part_rects(key, ref)
+        poly = self.k_real if key == 'K' else self.model.real_outline[key]
+        faces = {f for f, _ in rects}
+        exempt = lg.latch_exempt(self.model.lib.get(ref, '')) if key == 'K' else True
+        stages = [('own face 12 mm', DS88_OWN_MM, False)]
+        if len(faces) == 1:
+            if key == 'K':
+                stages.append(('K other face 12 mm', DS88_OWN_MM, True))
+            stages.append(('either face 25 mm', DS88_EITHER_MM, None))
+        seq = []
+        for stage, limit, flip in stages:
+            for k in range(1, int(round(limit / mv['step_mm'])) + 1):
+                d = k * mv['step_mm']
+                for i in range(mv['directions']):
+                    a = math.radians(i * 360.0 / mv['directions'])
+                    dx, dy = round(d * math.cos(a), 3), round(d * math.sin(a), 3)
+                    for fl in ((False, True) if flip is None else (flip,)):
+                        rr = [({'F': 'B', 'B': 'F'}[f] if fl else f, r) for f, r in rects]
+                        if self._free(key, ref, rr, dx, dy, poly, cache['fields'], (), exempt):
+                            seq.append((stage, r4(d), [dx, dy], ''.join(sorted({f for f, _ in rr})), rr))
+        cache[(key, ref)] = (seq, exempt)
+        return cache[(key, ref)]
+
+    def free_position_for(self, rec, key, ref, cand_fields, taken):
+        """free_position with the candidate's fields `cand_fields` and `taken`, on the cached static sequence."""
+        if not self.part_rects(key, ref):
+            return 'no obstacle rect', 0.0, [0.0, 0.0], ''
+        seq, exempt = self._static_sequence(rec, key, ref)
+        for stage, d, off, faces, rr in seq:
+            if self._free_dynamic(key, rr, off[0], off[1], cand_fields, taken, exempt):
+                return stage, d, off, faces
+        return None, None, None, None
+
+    def _free_dynamic(self, key, rects, dx, dy, fields, taken, exempt):
+        for face, r in rects:
+            m = [r[0] + dx, r[1] + dy, r[2] + dx, r[3] + dy]
+            for fk, ff, g in fields:
+                if fk == key and ff == face and sg.inter(m, g):
+                    return False
+                if not exempt and fk == key == 'K' and face == 'B' and ff == 'latch' and sg.inter(m, g):
+                    return False
+            for tk, tf, g in taken:
+                if tk == key and tf == face and sg.inter(m, g):
+                    return False
+        return True
+
+    def _candidate_fields(self, rec, geo):
+        cur = next((r for r in self.out if r['id'] == rec['id']), None)
+        if cur is None or not cur.get('placed') or cur.get('gone'):
+            return []
+        f = cur['front_board']
+        out = [(f, 'B', geo['front_connector']), (f, 'B', geo['front_tail']), ('K', 'B', geo['K_connector']),
+               ('K', 'B', geo['K_tail']), ('K', 'F', geo['slot']), ('K', 'B', geo['slot'])]
+        if self.ctx.latch is not None:
+            out.append(('K', 'latch', sg.grow(geo['K_connector'], self.ctx.latch)))
+        return out
+
+    def _fields_without(self, rec):
+        out = []
+        for r in self.out:
+            if not r.get('placed') or r.get('gone') or r['id'] == rec['id']:
+                continue
+            g = r['geometry']
+            f = r['front_board']
+            out += [(f, 'B', g['front_connector']), (f, 'B', g['front_tail']), ('K', 'B', g['K_connector']),
+                    ('K', 'B', g['K_tail']), ('K', 'F', g['slot']), ('K', 'B', g['slot'])]
+            if self.ctx.latch is not None:
+                out.append(('K', 'latch', sg.grow(g['K_connector'], self.ctx.latch)))
+        return out
+
     def free_positions(self, rec, geo, disp):
-        fields = self.fields_with(rec, geo)
+        cand = self._candidate_fields(rec, geo)
         taken, rows = [], []
         front = rec['front_board']
         parts = sorted({(front, p) for p in disp['front B']} |
                        {('K', p) for k in lg.K_KEYS if k in disp for p in disp[k]})
         for key, ref in parts:
-            stage, shift, off, faces = self.free_position(key, ref, fields, taken)
+            stage, shift, off, faces = self.free_position_for(rec, key, ref, cand, taken)
             rows.append({'board': key, 'ref': ref, 'lock_row': ref in self.lock, 'free_stage': stage,
                          'free_shift_mm': shift, 'free_offset_mm': off, 'free_faces': faces})
             if shift is not None:
@@ -278,15 +362,19 @@ class Gate:
         return rows
 
     # ------------------------------------------------------------ candidate enumeration
+    def limit(self, rec):
+        return LIMIT_BY_LINK.get(rec['id'], LIMIT_MM)
+
     def candidates(self, rec):
-        """(distance, family, direction, offset, slot, d, ef, ek) of every candidate within LIMIT_MM, nearest first."""
+        """(distance, family, direction, offset, slot, d, ef, ek) of every candidate within the link's limit, nearest first."""
+        limit = self.limit(rec)
         g0 = rec['geometry']
         d0 = {v: k for k, v in links.DIR_NAMES.items()}[rec['direction']]
         F0, K0 = centre(g0['front_connector']), centre(g0['K_connector'])
         s0 = rec['slot_centre']
         ef0, ek0 = g0['front_extension_mm'], g0['K_extension_mm']
         mx, my = (F0[0] + K0[0]) / 2, (F0[1] + K0[1]) / 2
-        n = int(round(LIMIT_MM / GRID_MM))
+        n = int(round(limit / GRID_MM))
         offs = [(i * GRID_MM, j * GRID_MM) for i in range(-n, n + 1) for j in range(-n, n + 1)]
         out = []
         for order, d in enumerate(DIRS):
@@ -300,11 +388,11 @@ class Gate:
             sr, Fr, Kr = turn(s0), turn(F0), turn(K0)
             for ox, oy in offs:
                 dist = max(math.hypot(Fr[0] + ox - F0[0], Fr[1] + oy - F0[1]), math.hypot(Kr[0] + ox - K0[0], Kr[1] + oy - K0[1]))
-                if dist <= LIMIT_MM + 1e-9:
+                if dist <= limit + 1e-9:
                     out.append((r4(dist), 0, order, (r4(ox), r4(oy)), (sr[0] + ox, sr[1] + oy), d, ef0, ek0))
         spare = rec['cable_length_mm'] - self.ctx.need(rec['front_board'], g0['a_mm'], g0['b_mm'])
         for fam, base in ((1, ef0), (2, ek0)):
-            m = int(round(min(LIMIT_MM, spare + 1e-9) / GRID_MM))
+            m = int(round(min(limit, spare + 1e-9) / GRID_MM))
             for step in range(-int(round(base / GRID_MM)), m + 1):
                 if step == 0:
                     continue
@@ -341,7 +429,7 @@ class Gate:
             'lock_rows_moved': {'value': sorted(r['ref'] for r in free if r['lock_row']), 'rule': 'no lock row moves'},
             'displaced_free_positions': {'value': sum(r['free_shift_mm'] is None for r in free),
                                          'rule': 'every displaced part has a free position (DS-60 search as ruled by DS-88: 12 mm own face, K 12 mm other face, 25 mm either face; rays %s)' % json.dumps(self.move, sort_keys=True)},
-            'distance_mm': {'value': dist, 'rule': 'at most %.1f mm (ASSUMED)' % LIMIT_MM},
+            'distance_mm': {'value': dist, 'rule': 'at most %.1f mm (ASSUMED)' % self.limit(rec)},
         }
         fm = checks['field_margin_mm']['value']
         checks['field_margin_mm']['passed'] = min(fm.values()) >= FIELD_MARGIN_MM - 1e-9
@@ -350,7 +438,7 @@ class Gate:
         ce['passed'] = ce['mm'] is None or ce['mm'] >= COPPER_TO_EDGE_MM - 1e-9
         checks['lock_rows_moved']['passed'] = not checks['lock_rows_moved']['value']
         checks['displaced_free_positions']['passed'] = checks['displaced_free_positions']['value'] == 0
-        checks['distance_mm']['passed'] = dist <= LIMIT_MM + 1e-9
+        checks['distance_mm']['passed'] = dist <= self.limit(rec) + 1e-9
         g0 = rec['geometry']
         return {
             'family': ('translation', 'front extension', 'K extension')[fam], 'offset_mm': list(off),
@@ -383,7 +471,7 @@ class Gate:
             return None
         return max(d for _, d in screens), [list(x) for x in screens]
 
-    def resite(self, lid, max_full=400):
+    def resite(self, lid, max_full=None):
         """The nearest R5 site of one link, or the R6 return with the best site (smallest largest remaining screen
         depth, then the nearest) and its remaining conflict in mm."""
         rec = self.by[lid]
@@ -409,9 +497,9 @@ class Gate:
                         'rejections_before': dict(sorted(tally.items())), 'search_space': self.search_space(rec)}
             k = 'r5: ' + ','.join(sorted(n for n, c in row['checks'].items() if not c['passed']))
             tally[k] = tally.get(k, 0) + 1
-            if full >= max_full:
+            if max_full is not None and full >= max_full:
                 break
-        out = {'status': 'R6 return', 'candidates_screened': len(cands), 'rejections': dict(sorted(tally.items())),
+        out = {'status': 'R6 return', 'candidates_screened': i + 1 if cands else 0, 'candidates': len(cands), 'rejections': dict(sorted(tally.items())),
                'search_space': self.search_space(rec)}
         if best is not None:
             depth, cand, detail, geo = best
@@ -423,7 +511,7 @@ class Gate:
         return out
 
     def search_space(self, rec):
-        return {'grid_mm': GRID_MM, 'limit_mm': LIMIT_MM, 'directions': [links.DIR_NAMES[d] for d in DIRS],
+        return {'grid_mm': GRID_MM, 'limit_mm': self.limit(rec), 'directions': [links.DIR_NAMES[d] for d in DIRS],
                 'families': ['translation (turned links rotated about the connector midpoint)',
                              'front extension alone', 'K extension alone'],
                 'distance': 'larger of the front and K connector centre moves', 'status': 'ASSUMED (T1 search space)'}

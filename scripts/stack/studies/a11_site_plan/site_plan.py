@@ -50,6 +50,35 @@ HINTS = {  # the brief's starting points (DS-369 to DS-371, Addendum 11 T1), scr
 }
 
 
+PENDING_T4 = {  # DS-383 (1): with no R5 site within 30 mm, the T1 best site is the plan site, closed by T4's oracle
+    'JL-K-JL-L07': {'status': 'pending T4 oracle pad-copper measurement vs J408/J409 (DS-383)',
+                    'plan_site': {'family': 'translation', 'offset_mm': [2.8, 8.4], 'slot_centre': [66.62, 131.61], 'direction': '+x',
+                                  'distance_mm': 19.0485, 'remaining_conflict_mm': 0.085,
+                                  'note': 'bounding-rectangle overlap of the first 4.0 mm of the front tail with J408 and '
+                                          'J409; T4 measures it against their real pad copper, a gap of 0 or more closes '
+                                          'the row; no tail trim or reshape'}}}
+
+
+def plan_site_check(gate, lid, ps):
+    """The plan site rebuilt from its offset and re-screened, so the record shows its remaining conflict."""
+    rec = gate.by[lid]
+    g0 = rec['geometry']
+    d = {v: k for k, v in resite.links.DIR_NAMES.items()}[ps['direction']]
+    slot = tuple(ps['slot_centre'])
+    geo = gate.geometry(rec, slot, d, g0['front_extension_mm'], g0['K_extension_mm'])
+    ok, det = gate.gate_screens(rec, geo)
+    c = gate.conflict(rec, geo)
+    cand = (ps['distance_mm'], 0, 0, tuple(ps['offset_mm']), slot, d, g0['front_extension_mm'], g0['K_extension_mm'])
+    row = gate.site_row(rec, cand, {}, geo)
+    keep = ('field_margin_mm', 'slot_web_mm', 'slot_fillet', 'copper_to_slot_edge', 'gate_check_4_ratio',
+            'lock_rows_moved', 'displaced_free_positions', 'distance_mm')
+    return {'slot_centre': [resite.r4(slot[0]), resite.r4(slot[1])], 'direction': ps['direction'], 'gate_screens_pass': ok,
+            'remaining_conflict_mm': None if c is None else c[0], 'remaining_screens': None if c is None else c[1],
+            'other_R5_checks': {k: row['checks'][k] for k in keep},
+            'other_R5_checks_passed': all(row['checks'][k]['passed'] for k in keep),
+            'parts_displaced': row['parts_displaced']}
+
+
 def sha(path):
     return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
 
@@ -105,11 +134,16 @@ def link_rows(gate):
             row['rejections_before'] = res['rejections_before']
             chosen[lid] = s['geometry']
         else:
+            limit = res['search_space']['limit_mm']
             row['rejections'] = res['rejections']
             row['best'] = res.get('best')
             row['returns'] = ('R6: no site within %.0f mm passes R5; best site %s with a remaining conflict of %s mm'
-                              % (resite.LIMIT_MM, json.dumps(strip_geo(res['best'])) if res.get('best') else 'none',
+                              % (limit, json.dumps(strip_geo(res['best'])) if res.get('best') else 'none',
                                  res['best']['remaining_conflict_mm'] if res.get('best') else 'n/a'))
+            if lid in PENDING_T4:
+                row['status'] = PENDING_T4[lid]['status']
+                row['plan_site'] = PENDING_T4[lid]['plan_site']
+                row['plan_site_check'] = plan_site_check(gate, lid, PENDING_T4[lid]['plan_site'])
         rows.append(row)
     return rows, chosen
 
@@ -185,14 +219,22 @@ def gate_s(link_rows_, posts, sleeves, joint):
     for s in sleeves['sets']:
         for x in s['sleeves']:
             lock_rows += x['lock_rows_displaced']
-    rows_ok = all(r['status'] in ('R5 site', 'R6 return') for r in link_rows_)
+    rows_ok = all(r['status'] in ('R5 site', 'R6 return') or
+                  (r['item'] in PENDING_T4 and r['plan_site_check']['other_R5_checks_passed']) for r in link_rows_)
+    open_items = {r['item']: 'plan site: %s; %s' % (
+        ', '.join(k for k, c in r['plan_site_check']['other_R5_checks'].items() if not c['passed']),
+        ', '.join('%s %s has no free position' % (p['board'], p['ref']) for p in r['plan_site_check']['parts_displaced']
+                  if p['free_shift_mm'] is None))
+        for r in link_rows_ if r['item'] in PENDING_T4 and not r['plan_site_check']['other_R5_checks_passed']}
     posts_ok = all(all(c.get('passed', True) if isinstance(c, dict) else not c for c in r['checks'].values() if c is not None)
                    for r in posts)
-    return {'rule': 'every row has a passing site or is returned under R6; no lock row among displaced parts',
+    return {'rule': 'every row has a passing site, is returned under R6 or carries a DS-383 plan site; no lock row among '
+                    'displaced parts',
             'link_rows': {r['item']: r['status'] for r in link_rows_},
             'joint_check_passed': all(j['passed'] for j in joint),
             'post_rows_passed': posts_ok, 'sleeve_set': sleeves['accepted'] or 'returns for a ruling',
             'lock_rows_displaced': sorted(set(lock_rows)),
+            'plan_site_items_beyond_DS_383': open_items,
             'passed': rows_ok and posts_ok and not lock_rows and all(j['passed'] for j in joint)
             and sleeves['accepted'] is not None}
 
@@ -209,7 +251,7 @@ def build():
     figures = fp.return_figures(site)
     sleeves = fp.sleeves_plan(scr, site, gate, fp.mechanics())
     doc = {
-        'task': 'Addendum 11 T1: site plan (DS-381)',
+        'task': 'Addendum 11 T1: site plan (DS-381), with the T1 supplement of DS-383',
         'status': 'desk study; courtyard level; paper figures on ASSUMED models; unvalidated drafts; nothing adopted; '
                   'no tracked board, definition or partition input changed; #318 HOLD',
         'provenance': {'generator': 'scripts/stack/studies/a11_site_plan/site_plan.py',
@@ -220,7 +262,8 @@ def build():
         'rules': {'R5': {'panel_hardware_screens': 0, 'field_margin_mm': resite.FIELD_MARGIN_MM, 'slot_web_mm': resite.SLOT_WEB_MM,
                          'slot_fillet_r_mm': resite.FILLET_R_MM, 'fillet_status': 'ASSUMED',
                          'copper_to_edge_mm': resite.COPPER_TO_EDGE_MM, 'gate_check_4_limit': resite.RATIO_LIMIT,
-                         'distance_limit_mm': resite.LIMIT_MM, 'distance_status': 'ASSUMED',
+                         'distance_limit_mm': resite.LIMIT_MM, 'distance_limit_by_link_mm': resite.LIMIT_BY_LINK,
+                         'distance_status': 'ASSUMED (20 mm DS-381; 30 mm for L07 DS-383 (1))',
                          'obstacle_model': 'links.Model / stackgeom.Obstacles: own-face courtyards +0.35 mm, holes and '
                                            'opposite-face through-hole pads +0.3 mm, panel hardware forbidden'},
                   'R6': 'an item with no passing site returns alone with its best site and remaining conflict in mm',

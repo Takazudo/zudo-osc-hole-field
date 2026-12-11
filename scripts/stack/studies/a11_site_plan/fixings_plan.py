@@ -4,7 +4,7 @@ Screens are those of ST-08 (scripts/stack/fixings/fixings.py: keep-outs of 4.05 
 and EL, the panel-side test of DS-73 with the 3.0 mm head radius against locked panel hardware, the edge rule of
 3.80 mm, the 70 mm rule for a clamped sleeve, displaced parts with their nearest free position) and of ST-03
 (scripts/stack/mechanics/stack_mechanics_a6.movement_for: K's movement under 5 g at most 1.4 mm and the strain figure
-below 593 microstrain on the 2 mm grid, DS-72; the sleeve strain at the 0.55 mm worst case, Calc.strain). Nothing is
+below 593 microstrain, DS-72, on the largest grid that covers the cut K outline, DS-383; the sleeve strain at the 0.55 mm worst case, Calc.strain). Nothing is
 re-implemented; this module chooses the sites and records the figures. The mechanics need numpy and scipy
 (scripts/pcbgen/numerical-requirements.txt). Courtyard level; paper figures on ASSUMED models; unvalidated drafts.
 """
@@ -26,9 +26,7 @@ REPLACEMENT_MM = 25.0           # DS-74, DS-88: the re-placement search radius f
 AGND3_TARGET_X = 110.0          # ST-04 item 6: AGND3 at the free site nearest x 110 on the y 175 axis
 AGND2_XY = (98.5, 175.0)        # ST-04 item 6 as accepted by DS-32 and DS-44
 TAB_Y = 175.0                   # TAB-POWER: P lands to y 175, on the K axis (DA-02 review, DS-32)
-SITE_GRID_MM = 0.5              # T1 search step for AGND3 and for the cut-out-corner sleeve site (ASSUMED)
-CORNER = (98.0, 118.5)          # the re-entrant corner of the DS-256 cut-out on K
-CORNER_RADIUS_MM = 30.0         # T1 search radius around that corner (ASSUMED)
+SITE_GRID_MM = 0.5              # T1 search step for AGND3 (ASSUMED)
 MAX_SLEEVES = 4
 
 
@@ -316,36 +314,6 @@ def sleeve_point(scr, sid, xy, front, others, gate, quick=False):
             and not lf}
 
 
-def corner_site(scr, others, gate):
-    """The nearest site to the cut-out corner on K and JL material that passes every ST-08 screen, on a grid of
-    SITE_GRID_MM within CORNER_RADIUS_MM."""
-    n = int(round(CORNER_RADIUS_MM / SITE_GRID_MM))
-    pts = []
-    for i in range(-n, n + 1):
-        for j in range(-n, n + 1):
-            xy = (r3(CORNER[0] + i * SITE_GRID_MM), r3(CORNER[1] + j * SITE_GRID_MM))
-            d = math.dist(xy, CORNER)
-            if d <= CORNER_RADIUS_MM + 1e-9:
-                pts.append((r3(d), xy))
-    pts.sort()
-    tried = 0
-    best = None
-    for d, xy in pts:
-        if not sg.point_in_poly(xy[0], xy[1], scr.ol['K']) or fx.front_board_at(list(xy), scr.ol) != 'JL':
-            continue
-        if sg.distance_to_outline(xy[0], xy[1], scr.ol['K']) < scr.edge() - fx.EPS:
-            continue
-        tried += 1
-        rec = sleeve_point(scr, 'SLV-U1-C', xy, 'JL', others, gate, quick=True)
-        if rec['st08_passed']:
-            return dict(rec, distance_from_corner_mm=d, sites_tried=tried)
-        n = len(rec['findings']) + len(rec['no_free_position']) + len(rec['link_fields']) + len(rec['lock_rows_displaced'])
-        if best is None or (n, d) < best[0]:
-            best = ((n, d), dict(rec, distance_from_corner_mm=d, open_items=n))
-    return {'st08_passed': False, 'sites_tried': tried, 'search_radius_mm': CORNER_RADIUS_MM, 'grid_mm': SITE_GRID_MM,
-            'best_site': None if best is None else best[1]}
-
-
 def mechanics():
     import stack_mechanics as sm
     import stack_mechanics_a6 as a6
@@ -353,13 +321,31 @@ def mechanics():
     return c, a6.A6(c), a6
 
 
+def covering_step(outline, step_of_record):
+    """The largest grid step, at most the grid of record, on which every vertex of `outline` lies on a node line
+    (stack_mechanics_a5.Grillage.covers); in 0.001 mm units."""
+    x0, y0 = min(v[0] for v in outline), min(v[1] for v in outline)
+    g = 0
+    for vx, vy in outline:
+        for d in (vx - x0, vy - y0):
+            g = math.gcd(g, int(round(d * 1000)))
+    n = 1
+    while g / n / 1000 > step_of_record + 1e-9 or g % n:
+        n += 1
+    return g / n / 1000
+
+
 def st03(mech, fixings_xy, sleeves):
-    """ST-03 a6 criteria on one fixing set: movement under 5 g at most 1.4 mm and the strain figure below 593
-    microstrain (DS-72), and each sleeve's strain at the 0.55 mm worst case below 593 microstrain."""
+    """ST-03 a6 criteria on one fixing set, on a grid that covers the cut K outline (DS-383 (2)): movement under 5 g
+    at most 1.4 mm and the strain figure below 593 microstrain (DS-72), and each sleeve's strain at the 0.55 mm worst
+    case below 593 microstrain."""
     c, a, a6 = mech
+    step = covering_step(a.outline, a.step)
     points = tuple((n, tuple(xy)) for n, xy in a.p['check_points_xy'].items())
-    m = a6.movement_for(a.outline, a.step, tuple(tuple(map(float, p)) for p in fixings_xy), a.bending, False,
+    m = a6.movement_for(a.outline, step, tuple(tuple(map(float, p)) for p in fixings_xy), a.bending, False,
                         a.a3.weight_pressure(a.hg), a.a5.t, points, a.post_rows('ruled'))
+    if not m['covers']:
+        raise ValueError('the %.3f mm grid does not cover the cut K outline' % step)
     err = a.a5.p['sleeve_error_mm']
     rows = []
     for s in sleeves:
@@ -368,65 +354,229 @@ def st03(mech, fixings_xy, sleeves):
         rows.append({'id': s['id'], 'span_mm': span, 'nearest': s['nearest_other_fixing']['id'],
                      'strain_printer_microstrain': round(e2 * 1e6, 1), 'strain_worst_case_microstrain': round(e5 * 1e6, 1),
                      'passed': e5 < a.lim})
-    ok = m['max']['w'] <= a.p['movement_limit_mm'] and m['strain']['eps'] < a.lim
-    return {'fixings_xy': [[r3(v) for v in p] for p in fixings_xy], 'grid_mm': a.step,
-            'outline': [list(v) for v in a.outline], 'grid_covers_outline': m['covers'],
+    ok_w = m['max']['w'] <= a.p['movement_limit_mm']
+    ok_e = m['strain']['eps'] < a.lim
+    return {'fixings_xy': [[r3(v) for v in p] for p in fixings_xy], 'grid_mm': step, 'grid_of_record_mm': a.step,
+            'grid_rule': 'largest step not above the grid of record on which every cut-K vertex lies (DS-383 (2))',
+            'nodes': m['nodes'], 'outline': [list(v) for v in a.outline], 'grid_covers_outline': m['covers'],
             'max_movement_mm': r3(m['max']['w']), 'at': m['max']['at'], 'limit_mm': a.p['movement_limit_mm'],
+            'movement_passed': ok_w,
             'points_mm': {k: None if v is None else r3(v) for k, v in m['points'].items()},
             'strain_microstrain': round(m['strain']['eps'] * 1e6, 1), 'strain_at': m['strain']['at'],
-            'strain_limit_microstrain': round(a.lim * 1e6, 1), 'largest_snap_mm': r3(max(m['snap_mm'])),
-            'sleeves': rows, 'passed': ok and all(r['passed'] for r in rows)}
+            'strain_at_fixing_node': m['strain']['pinned'],
+            'strain_limit_microstrain': round(a.lim * 1e6, 1), 'strain_passed': ok_e,
+            'largest_snap_mm': r3(max(m['snap_mm'])),
+            'sleeves': rows, 'passed': ok_w and ok_e and all(r['passed'] for r in rows)}
+
+
+# ---------------------------------------------------------------- U8103 inside its own instance region (DS-339)
+
+M1_CAP_MM = 3.0                 # DS-339 C1: bypass capacitor rail pad within 3.0 mm of the IC pad on that net, same face
+REGION_GRID_MM = 0.25           # T1 supplement search step for a group translation inside the region (ASSUMED)
+BOARD_IDS = {'JL': 'osc-jack-left', 'JR': 'osc-jack-right', 'K': 'osc-core', 'P': 'osc-control'}
+GROUND_NETS = ('AGND', 'GND', 'DGND')
+
+
+def pad_nets(board, refs):
+    """{ref: {pad number: net}} read from the tracked board file."""
+    import re
+    t = (ROOT / sg.BOARD_FILES[board]).read_text()
+    out = {}
+    for ref in refs:
+        i = t.index('(property "Reference" "%s"' % ref)
+        s0 = t.rfind('(footprint ', 0, i)
+        depth, j = 0, s0
+        while True:
+            ch = t[j]
+            depth += ch == '('
+            depth -= ch == ')'
+            if ch == ')' and depth == 0:
+                break
+            j += 1
+        out[ref] = {m.group(1): m.group(2) for m in re.finditer(r'\(pad "([^"]+)" \w+ \w+.*?\(net (?:\d+ )?"([^"]*)"\)', t[s0:j], re.S)}
+    return out
+
+
+def instance_of(board, ref):
+    """(instance, sheet) of `ref`: the region instance named in its schematic sheet file (DS-339 instance regions)."""
+    d = json.loads((ROOT / ('design/boards/%s.json' % BOARD_IDS[board])).read_text())
+    insts = sorted({r['instance'] for r in d['regions']}, key=len, reverse=True)
+    for f in sorted((ROOT / 'boards' / BOARD_IDS[board] / 'sheets').glob('*.kicad_sch')):
+        if '"Reference" "%s"' % ref in f.read_text():
+            for i in insts:
+                if '_%s_%s' % (i, board) in f.name:
+                    return i, f.relative_to(ROOT).as_posix()
+            return None, f.relative_to(ROOT).as_posix()
+    return None, None
+
+
+def bypass_caps(ref):
+    d = json.loads((ROOT / 'design/partition/adopted-placement-pins.json').read_text())
+    return sorted({p['ref'] for p in d['pins'] if p.get('bypass_cluster') == ref and p['ref'] != ref})
+
+
+def m1_figures(fps, nets, ic, caps, offset=(0.0, 0.0)):
+    """DS-339 C1 (M1): per cap, the smallest pad-centre distance from its rail pad to the IC pad on that net."""
+    out = {}
+    uc = [(n, (p['center'][0] + offset[0], p['center'][1] + offset[1])) for p in fps[ic]['pads'] for n in [p['number']] if n]
+    for c in caps:
+        best = None
+        for p in fps[c]['pads']:
+            net = nets[c].get(p['number'])
+            if not net or net in GROUND_NETS:
+                continue
+            for n, xy in uc:
+                if nets[ic].get(n) == net:
+                    d = math.dist((p['center'][0] + offset[0], p['center'][1] + offset[1]), xy)
+                    if best is None or d < best[0]:
+                        best = (d, net, n)
+        out[c] = {'mm': None if best is None else r3(best[0]), 'net': best and best[1], 'ic_pad': best and best[2],
+                  'same_face': fps[c]['side'] == fps[ic]['side'],
+                  'passed': best is not None and best[0] <= M1_CAP_MM + fx.EPS and fps[c]['side'] == fps[ic]['side']}
+    return out
+
+
+def relocate_in_region(scr, gate, board, ic, circles):
+    """The nearest translation of `ic` with its bypass capacitors (one group, so every DS-339 C1 distance is kept)
+    on a REGION_GRID_MM grid whose boxes lie inside the IC's own instance region on its face (definition + board
+    outline, outline margin of the ST-04 search), clear every other footprint box on those faces, every fixing
+    keep-out circle on the board and every placed link item on the board."""
+    inst, sheet = instance_of(board, ic)
+    caps = bypass_caps(ic)
+    fps = {f['ref']: f for f, _ in scr.fcls[board]}
+    nets = pad_nets(board, [ic] + caps)
+    side = fps[ic]['side']
+    d = json.loads((ROOT / ('design/boards/%s.json' % BOARD_IDS[board])).read_text())
+    rects = [r['rect'] for r in d['regions'] if r['instance'] == inst and r['side'] == side + '.Cu']
+    group = [ic] + caps
+    margin = fx.val(scr.prm['move_search'])['outline_margin_mm']
+    links_items = [rect for face in (side, 'S') for rect, _ in gate.placed_items(board, face)]
+    base = {r: fx.box(fps[r]) for r in group}
+    idx = scr.free.index[board]
+
+    def inside_region(bx):
+        return any(rc[0] - fx.EPS <= bx[0] and rc[1] - fx.EPS <= bx[1] and bx[2] <= rc[2] + fx.EPS and bx[3] <= rc[3] + fx.EPS
+                   for rc in rects)
+
+    def ok(dx, dy):
+        for r in group:
+            b0 = base[r]
+            nb = [b0[0] + dx, b0[1] + dy, b0[2] + dx, b0[3] + dy]
+            if not inside_region(nb) or not sg.rect_inside_poly(nb, scr.ol[board], margin):
+                return False
+            if any(fx.box_dist(nb, c) < rr - fx.EPS for c, rr in circles):
+                return False
+            for s in fx.faces(fps[r]):
+                if any(ref not in group and sg.inter(nb, rect) for rect, ref in idx[s].near(nb)):
+                    return False
+            if any(sg.inter(nb, rect) for rect in links_items):
+                return False
+        return True
+
+    x0 = min(rc[0] for rc in rects) - max(b[2] for b in base.values())
+    x1 = max(rc[2] for rc in rects) - min(b[0] for b in base.values())
+    y0 = min(rc[1] for rc in rects) - max(b[3] for b in base.values())
+    y1 = max(rc[3] for rc in rects) - min(b[1] for b in base.values())
+    n = int(math.ceil(max(abs(x0), abs(x1), abs(y0), abs(y1)) / REGION_GRID_MM))
+    offs = sorted(((math.hypot(i * REGION_GRID_MM, j * REGION_GRID_MM), i, j) for i in range(-n, n + 1) for j in range(-n, n + 1)
+                   if x0 - 1 <= i * REGION_GRID_MM <= x1 + 1 and y0 - 1 <= j * REGION_GRID_MM <= y1 + 1))
+    rec = {'ic': ic, 'board': board, 'instance': inst, 'sheet': sheet, 'face': side, 'region_rects': rects,
+           'bypass_caps': caps, 'search': 'group translation on a %.2f mm grid (ASSUMED), nearest first' % REGION_GRID_MM,
+           'm1_before': m1_figures(fps, nets, ic, caps)}
+    for dist, i, j in offs:
+        dx, dy = r3(i * REGION_GRID_MM), r3(j * REGION_GRID_MM)
+        if ok(dx, dy):
+            m1 = m1_figures(fps, nets, ic, caps)
+            rec.update({'found': True, 'shift_mm': [dx, dy], 'distance_mm': r3(dist),
+                        'new_origins': {r: [r3(fps[r]['origin'][0] + dx), r3(fps[r]['origin'][1] + dy)] for r in group},
+                        'm1_after': m1, 'm1_passed': all(v['passed'] for v in m1.values())})
+            return rec
+    rec.update({'found': False})
+    return rec
+
+
+def moved_screens(scr, board, shift, refs):
+    """A copy of the screens with `refs` on `board` translated by `shift` (the T4 move, for the ST-08 rerun)."""
+    s2 = copy.copy(scr)
+    fcls = dict(scr.fcls)
+    rows = []
+    for f, c in scr.fcls[board]:
+        if f['ref'] in refs:
+            f = copy.deepcopy(f)
+            dx, dy = shift
+            f['origin'] = [r3(f['origin'][0] + dx), r3(f['origin'][1] + dy)]
+            if f['courtyard']:
+                f['courtyard'] = [r3(f['courtyard'][0] + dx), r3(f['courtyard'][1] + dy), r3(f['courtyard'][2] + dx), r3(f['courtyard'][3] + dy)]
+            for p in f['pads']:
+                p['center'] = [r3(p['center'][0] + dx), r3(p['center'][1] + dy)]
+                b = p['bbox']
+                p['bbox'] = [r3(b[0] + dx), r3(b[1] + dy), r3(b[2] + dx), r3(b[3] + dy)]
+        rows.append((f, c))
+    fcls[board] = rows
+    s2.fcls = fcls
+    s2.free = fx.FreeSearch(fcls, scr.ol, scr.prm)
+    wide = copy.deepcopy(scr.prm)
+    wide['move_search']['value'] = dict(wide['move_search']['value'], max_mm=REPLACEMENT_MM)
+    s2.free_wide = fx.FreeSearch(fcls, scr.ol, wide)
+    return s2
 
 
 def sleeves_plan(scr, site, gate, mech):
-    """The candidate sets: the upper-left sleeve at the reserve (159, 38) or at the corner site, with the ruled SLV-U2,
-    SLV-L1 and SLV-L2 (or their DS-74 alternatives where a ruled site fails). The accepted set passes ST-08 and ST-03;
-    of two passing sets the one with the smaller movement is taken."""
+    """DS-383 (2): ST-03 on the cut K with three sleeves (SLV-U2, SLV-L1, SLV-L2) and every post, on a grid that
+    covers the cut outline. If it passes, the three-sleeve set is accepted, SLV-U1 is retired and (159, 38) stays the
+    reserve. If not, SLV-R1 at (159, 38) with U8103 moved (T4) to a free position inside its own instance region
+    (DS-339) with its bypass capacitors within 3.0 mm, and ST-08 and ST-03 rerun on that set. If neither, STOP."""
     posts = [post_entry(q, k, f, b, scr) for q, (k, f, b) in sorted(site.items())]
     ruled = {s['id']: s for s in scr.inp['ruled']['sleeves']}
-    alts = scr.inp['ruled'].get('alternatives', [])
-    reserve = scr.inp['ruled'].get('reserve', [])
+    reserve = {r['id']: r for r in scr.inp['ruled'].get('reserve', [])}
 
-    def entry(sid, xy, front):
-        bs = fx.pierced(list(xy), front, scr.ol)
-        return {'id': sid, 'xy': list(xy), 'keepout_radius_mm': {b: scr.radius(b) for b in bs}}
+    def entry(sid, xy, front, sc=scr):
+        bs = fx.pierced(list(xy), front, sc.ol)
+        return {'id': sid, 'xy': list(xy), 'keepout_radius_mm': {b: sc.radius(b) for b in bs}}
 
-    fixed = [('SLV-U2', tuple(ruled['SLV-U2']['xy']), ruled['SLV-U2']['front_board']),
-             ('SLV-L1', tuple(ruled['SLV-L1']['xy']), ruled['SLV-L1']['front_board']),
-             ('SLV-L2', tuple(ruled['SLV-L2']['xy']), ruled['SLV-L2']['front_board'])]
+    def run_set(label, members, sc):
+        rows = []
+        for i, (sid, xy, f) in enumerate(members):
+            others = posts + [entry(j, x2, f2, sc) for k, (j, x2, f2) in enumerate(members) if k != i]
+            rows.append(sleeve_point(sc, sid, xy, f, others, gate))
+        m = st03(mech, [p['xy'] for p in posts] + [r['xy'] for r in rows], rows)
+        st08 = all(r['st08_passed'] for r in rows)
+        return {'label': label, 'sleeves': rows, 'count': len(rows), 'st08_passed': st08, 'st03': m,
+                'passed': len(rows) <= MAX_SLEEVES and st08 and m['passed']}
+
+    fixed = [(i, tuple(ruled[i]['xy']), ruled[i]['front_board']) for i in ('SLV-U2', 'SLV-L1', 'SLV-L2')]
     u1 = ruled['SLV-U1']
     ruled_u1 = sleeve_point(scr, 'SLV-U1', tuple(u1['xy']), u1['front_board'],
                             posts + [entry(i, xy, f) for i, xy, f in fixed], gate)
-    options = []
-    for r in reserve:
-        options.append(('reserve %s' % r['id'], r['id'], tuple(r['xy']), r['front_board']))
-    corner = corner_site(scr, posts + [entry(i, xy, f) for i, xy, f in fixed], gate)
-    if corner['st08_passed']:
-        options.append(('cut-out corner site', 'SLV-U1-C', tuple(corner['xy']), 'JL'))
-    sets = []
-    for label, uid, uxy, uf in options:
-        members = [(uid, uxy, uf)] + fixed
-        rows = []
-        for i, (sid, xy, f) in enumerate(members):
-            others = posts + [entry(j, x2, f2) for k, (j, x2, f2) in enumerate(members) if k != i]
-            rec = sleeve_point(scr, sid, xy, f, others, gate)
-            if not rec['st08_passed'] and sid in ('SLV-L1', 'SLV-L2'):
-                for a in alts:
-                    if a['replaces'] == sid:
-                        ra = sleeve_point(scr, a['id'], tuple(a['xy']), a['front_board'], others, gate)
-                        if ra['st08_passed']:
-                            rec = dict(ra, replaces=sid)
-                            members[i] = (a['id'], tuple(a['xy']), a['front_board'])
-                            break
-            rows.append(rec)
-        mech_row = st03(mech, [p['xy'] for p in posts] + [r['xy'] for r in rows], rows) if mech else None
-        sets.append({'label': label, 'sleeves': rows, 'count': len(rows),
-                     'st08_passed': all(r['st08_passed'] for r in rows),
-                     'st03': mech_row, 'passed': len(rows) <= MAX_SLEEVES and all(r['st08_passed'] for r in rows)
-                     and mech_row is not None and mech_row['passed']})
-    passing = [s for s in sets if s['passed']]
-    chosen = min(passing, key=lambda s: (s['st03']['max_movement_mm'], s['label'])) if passing else None
-    return {'ruled_SLV-U1_on_cut_K': ruled_u1, 'corner_site': corner, 'sets': sets,
-            'accepted': None if chosen is None else chosen['label'],
-            'returns_for_ruling': None if chosen else 'STOP (DS-381): no candidate set of at most four sleeves meets ST-03 and '
-                     'ST-08 on the cut K; the upper-left sleeve has no passing site (reserve and corner search recorded)'}
+    out = {'ruled_SLV-U1_on_cut_K': ruled_u1, 'sets': []}
+    three = run_set('three sleeves', fixed, scr)
+    out['sets'].append(three)
+    if three['passed']:
+        out.update({'accepted': three['label'],
+                    'retired': {'id': 'SLV-U1', 'xy': u1['xy'], 'cause': 'DS-256 cut-out; ST-03 passes on three'},
+                    'reserve': {'id': 'SLV-R1', 'xy': reserve['SLV-R1']['xy'], 'status': 'kept as reserve (DS-73, DS-383)'},
+                    'returns_for_ruling': None})
+        return out
+    r1 = reserve['SLV-R1']
+    r1m = (r1['id'], tuple(r1['xy']), r1['front_board'])
+    as_is = run_set('SLV-R1 with U8103 in place', [r1m] + fixed, scr)
+    out['sets'].append(as_is)
+    circles = [(p['xy'], p['keepout_radius_mm'][r1['front_board']]) for p in posts if r1['front_board'] in p['keepout_radius_mm']]
+    circles += [(list(xy), scr.radius(r1['front_board'])) for _, xy, f in [r1m] + fixed
+                if r1['front_board'] in fx.pierced(list(xy), f, scr.ol)]
+    reloc = relocate_in_region(scr, gate, r1['front_board'], 'U8103', circles)
+    out['U8103_in_own_region'] = reloc
+    if reloc['found'] and reloc['m1_passed']:
+        s2 = moved_screens(scr, r1['front_board'], reloc['shift_mm'], [reloc['ic']] + reloc['bypass_caps'])
+        moved = run_set('SLV-R1 with U8103 moved in T4 (DS-339 region)', [r1m] + fixed, s2)
+        out['sets'].append(moved)
+        if moved['passed']:
+            out.update({'accepted': moved['label'], 'returns_for_ruling': None,
+                        'retired': {'id': 'SLV-U1', 'xy': u1['xy'], 'cause': 'DS-256 cut-out; replaced by SLV-R1 (DS-383 (2))'},
+                        'T4_move': {'refs': [reloc['ic']] + reloc['bypass_caps'], 'shift_mm': reloc['shift_mm'],
+                                    'new_origins': reloc['new_origins']}})
+            return out
+    out.update({'accepted': None,
+                'returns_for_ruling': 'STOP (DS-383 (2)): three sleeves fail ST-03 on the cut K, and SLV-R1 has no '
+                                      'passing set with U8103 inside its own instance region; both tables recorded'})
+    return out

@@ -1,4 +1,4 @@
-# Addendum 11 T1: site plan (DS-381)
+# Addendum 11 T1: site plan (DS-381, supplement DS-383)
 
 Desk study at courtyard level on unvalidated drafts. It changes no tracked board, definition or partition input;
 it reads the tree and writes only `site-plan.json`. Nothing adopted; #318 HOLD.
@@ -10,19 +10,20 @@ it reads the tree and writes only `site-plan.json`. Nothing adopted; #318 HOLD.
 ```
 
 The interpreter needs `scripts/pcbgen/numerical-requirements.txt` (numpy, scipy, shapely) for the ST-03 grillage.
-A full generation takes several minutes; the L07 search dominates.
+A full generation takes about half an hour; the 30 mm L07 search dominates.
 
 | File | Role |
 | --- | --- |
 | `resite.py` | R5 link re-site search on the link gate (`links_gate.py`, `links.py`, `stackgeom.py`) |
-| `fixings_plan.py` | Power posts, return and spreading figures, sleeve sets on the cut K (`fixings.py`, a6 mechanics) |
+| `fixings_plan.py` | Power posts, return and spreading figures, sleeve sets on the cut K (`fixings.py`, a6 mechanics), U8103 region move |
 | `site_plan.py` | Builds the record, the list_physical counts, the FH12 source search and gate S |
 | `test_site_plan.py` | Rebuilds recorded sites and figures from the tree and checks the record's invariants |
 
-## Gate S fails: L07 returns under R6 and the sleeve set is a STOP
+## Gate S fails only on the L07 plan site's two K parts
 
-The other three links, all ten posts and the joint check pass. No lock row is displaced. The lock stays
-byte-equal (`297300b0...`).
+The sleeve set now passes (SLV-R1 with U8103 moved in T4). The other three links, all ten posts and the joint
+check pass. No lock row is displaced, and the lock stays byte-equal (`297300b0...`). The L07 plan site of
+DS-383 carries more than its 0.085 mm tail overlap: K parts U2115 and U2210 have no free position there.
 
 ## L03, L08 and P-K-P-L06.01.01 have R5 sites
 
@@ -36,21 +37,38 @@ The search covers translations on a 0.1 mm grid, quarter turns about the connect
 extensions alone. It ranks candidates by the larger connector-centre move. Free positions follow DS-60 as
 ruled by DS-88: 12 mm on the own face, then K 12 mm on the other face, then 25 mm on either face, along ST-04 rays.
 
-## L07 has no R5 site within 20 mm
+## L07 has no R5 site within 30 mm; the DS-383 plan site is pending T4
 
-The best site is a translation of (2.8, 8.4) mm to slot (66.62, 131.61), 19.05 mm away. It still leaves the
-first 4.0 mm of the front tail 0.085 mm into panel hardware J408 and J409. The brief's start points at
--12.7 and +16.1 mm meet the next jack columns.
+The search was rerun to 30 mm (ASSUMED, DS-383 (1)) over all 610,652 candidates, with no cap on full rows. Of
+these, 8,572 candidates between 20.53 and 30 mm pass every gate screen, and each one fails R5 because a
+displaced part has no free position.
 
-## Sleeves: no four-sleeve set passes ST-03 and ST-08 on the cut K (STOP)
+- The 30 mm search ends at 20.48 mm, slot (64.42, 131.61), with a 0.045 mm overlap on J408 and J409.
+- As DS-383 directs, the plan site is the T1 best: a translation of (2.8, 8.4) mm to slot (66.62, 131.61),
+  direction +x, 19.05 mm away. Its status is "pending T4 oracle pad-copper measurement vs J408/J409 (DS-383)".
+- At the plan site, gate check 4 is 0.8286 and the K field margin is 0.31 mm. U2115 and U2210 on K have no
+  free position; DS-383 does not cover this, and it is listed under gate S. No tail trim or reshape.
 
-- Ruled SLV-U1 at (74, 28) has no K material. It is 24.0 mm inside the cut-out.
-- Reserve SLV-R1 at (159, 38) passes ST-03: 0.932 mm movement against a 1.4 mm limit, and 338 µε against
-  593 µε. It fails ST-08 because U8103 (TI_RRP0016A, JL) sits under the sleeve with no free position within
-  25 mm. The tracked `fixing-sites.json` records the same result.
-- The corner search covered 7529 sites on K and JL material within 30 mm of (98, 118.5), on a 0.5 mm grid
-  (ASSUMED). None passes. The best site, (107, 90), still meets jack J605 and the JL-K-JL-L02 front field.
-- SLV-U2, SLV-L1 and SLV-L2 pass ST-08 at their ruled sites.
+The free-position search tests the other links' fields once per part and the candidate's own fields per
+candidate. A unit test shows this matches the direct search exactly.
+
+## Sleeves: three fail ST-03; SLV-R1 with U8103 moved in T4 passes (DS-383 (2))
+
+ST-03 now runs on the cut K at 0.5 mm, the largest step on which every cut-outline vertex lies
+(`grid_covers_outline: true`; the 2 mm grid of record does not cover y 118.5). Every set includes all 18 posts.
+
+| Set | Movement (limit 1.4 mm) | Strain (limit 592.6 µε) | ST-08 |
+| --- | --- | --- | --- |
+| SLV-U2, SLV-L1, SLV-L2 | 3.160 mm at (98, 8): fails | 2269.6 µε at the cut-out corner (98, 118.5): fails | passes |
+| + SLV-R1 (159, 38), U8103 in place | 0.919 mm at (4, 292) | 423.1 µε | fails: U8103 has no free position |
+| + SLV-R1, U8103 moved in T4 | 0.919 mm | 423.1 µε | passes |
+
+- U8103 sits in instance M5A (`mix5_M5A_JL`). A group translation of U8103, C8117 and C8118 on a 0.25 mm grid
+  (ASSUMED) finds the nearest free spot in M5A's F.Cu region: a shift of (−49.75, −10.0) mm, 50.7 mm, to
+  U8103 (109.03, 25.77). The DS-339 C1 distances stay 1.581 mm (+12V) and 1.621 mm (−12V), same face.
+- The accepted set is SLV-R1, SLV-U2, SLV-L1 and SLV-L2. SLV-U1 is retired because of the DS-256 cut-out.
+  The U8103 move is a T4 action; T1 changes no board.
+- The corner strain is a re-entrant-corner peak on a grillage, so it grows as the mesh gets finer.
 
 ## Posts pass at their target sites
 
@@ -72,7 +90,6 @@ bench check at every FH12, before release.
 ## These checks are NOT RUN, or assumed
 
 - Copper to slot edge covers K pads only. Tracks and zones are not in the unrouted obstacle model.
-- The ST-03 2 mm grid does not cover the cut K outline exactly (`grid_covers_outline: false`).
-- Fillet r 0.5 mm, the 20 mm limit and the 30 mm corner radius are ASSUMED.
+- Fillet r 0.5 mm, the 20 mm limit, the 30 mm L07 limit (DS-383) and the 0.25 mm region grid are ASSUMED.
 - The KiCad oracle is not used, because the study reads the tracked boards through the existing extractors and
   changes no board file.
