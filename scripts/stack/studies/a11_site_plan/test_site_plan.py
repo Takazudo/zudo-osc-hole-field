@@ -172,6 +172,63 @@ class LinkSites(unittest.TestCase):
         self.assertAlmostEqual(f['straight_run_mm'], f['tail_width_mm'], places=4)
 
 
+class L07Choice(unittest.TestCase):
+    def row(self):
+        return next(r for r in DOC['links'] if r['item'] == 'JL-K-JL-L07')
+
+    def test_choice_follows_ds385(self):
+        r = self.row()
+        if r['status'] == 'R5 site':
+            return
+        c = r['site_comparison']
+        n = {k: v['no_position_count'] for k, v in c['sites'].items()}
+        self.assertEqual(c['chosen'], 'plan' if n['plan'] < n['alternative'] else 'alternative')
+        self.assertEqual(r['chosen_site']['which'], c['chosen'])
+        self.assertEqual(r['chosen_site']['status'], 'pending T4 oracle pad-copper measurement vs J408/J409 (DS-383)')
+        for v in c['sites'].values():
+            self.assertEqual(v['no_position_count'], len(v['no_position']))
+
+    def test_comparison_recomputes(self):
+        import fixings_plan as fp
+        import l07_compare as lc
+        r = self.row()
+        if r['status'] == 'R5 site':
+            return
+        sites = {k: {x: v[x] for x in ('slot_centre', 'direction', 'distance_mm', 'remaining_conflict_mm')}
+                 for k, v in r['site_comparison']['sites'].items()}
+        again = lc.compare(GATE, fp.Screens(ROOT), 'JL-K-JL-L07', sites)
+        self.assertEqual(again['chosen'], r['site_comparison']['chosen'])
+        for k in sites:
+            self.assertEqual(again['sites'][k]['no_position'], r['site_comparison']['sites'][k]['no_position'], k)
+
+    def test_t5_reseat_list(self):
+        r = self.row()
+        if r['status'] == 'R5 site':
+            return
+        t5 = r['T5_reseat']
+        refs = [x['ref'] for x in t5['parts']]
+        chosen = r['site_comparison']['sites'][r['site_comparison']['chosen']]
+        self.assertEqual(sorted(refs), sorted(x['ref'] for x in chosen['rows'] if x['board'] == 'K'))
+        if r['chosen_site']['which'] == 'plan':
+            self.assertIn('U2115', refs)
+            self.assertIn('U2210', refs)
+        self.assertEqual(t5['within_K1'], len(t5['unseated_under_DS339']) <= 3)
+
+    def test_gate_s_deferrals(self):
+        gs = DOC['gate_S']
+        self.assertEqual([d['deferred_to'] for d in gs['deferrals']], ['T4', 'T5'])
+        if gs['passed']:
+            self.assertEqual(gs['status'], 'passes with two named deferrals')
+
+    def test_tightest_margin(self):
+        t = DOC['tightest_margin']
+        self.assertGreaterEqual(t['margin_mm'], t['rule_mm'] - 1e-9)
+        for r in DOC['links']:
+            fm = r['checks']['field_margin_mm']['value'] if r['status'] == 'R5 site' else \
+                r['chosen_site_check']['other_R5_checks']['field_margin_mm']['value']
+            self.assertGreaterEqual(min(fm.values()), t['margin_mm'] - 1e-9, r['item'])
+
+
 class Posts(unittest.TestCase):
     def rows(self):
         return {r['id']: r for r in DOC['posts']}

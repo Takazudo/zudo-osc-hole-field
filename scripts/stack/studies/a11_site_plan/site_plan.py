@@ -21,6 +21,7 @@ ROOT = HERE.parents[3]
 sys.path.insert(0, str(HERE))
 import resite  # noqa: E402
 import fixings_plan as fp  # noqa: E402
+import l07_compare as lc  # noqa: E402
 
 OUT = HERE / 'site-plan.json'
 REL_OUT = 'scripts/stack/studies/a11_site_plan/site-plan.json'
@@ -37,7 +38,7 @@ INPUTS = [LOCK, FINDINGS, 'design/stack/geometry/links/link-gate.json', 'design/
           'design/partition/partition-input.json', 'design/stack/link-electrical/link-ratios.json',
           'design/stack/link-electrical/fa-contact-bounds.json', 'design/stack/geometry/parameters.json']
 PROGRAM = ['scripts/stack/studies/a11_site_plan/site_plan.py', 'scripts/stack/studies/a11_site_plan/resite.py',
-           'scripts/stack/studies/a11_site_plan/fixings_plan.py', 'scripts/stack/geometry/links_gate.py',
+           'scripts/stack/studies/a11_site_plan/fixings_plan.py', 'scripts/stack/studies/a11_site_plan/l07_compare.py', 'scripts/stack/geometry/links_gate.py',
            'scripts/stack/geometry/links.py', 'scripts/stack/geometry/stackgeom.py', 'scripts/stack/fixings/fixings.py',
            'scripts/stack/mechanics/stack_mechanics_a6.py', 'scripts/stack/mechanics/stack_mechanics_a5.py',
            'scripts/stack/power_posts/power_posts.py']
@@ -208,10 +209,71 @@ def finger_access():
                             'front and adapter FH12 before release; T5 keeps the ASSUMED 2.0 mm actuator-side strip'}
 
 
+K1_MAX_UNSEATED = 3                # DS-385: T5 K1 rule, target 0, at most 3 named unseated K parts
+
+
+def l07_choice(gate, scr, rows):
+    """DS-385: the plan site and the 20.48 mm site compared by displaced parts with no DS-339 block-rule position;
+    the chosen site carries the DS-383 T4 pad-measurement status; its displaced K parts form the T5 re-seat list."""
+    lid = 'JL-K-JL-L07'
+    row = next(r for r in rows if r['item'] == lid)
+    if row['status'] == 'R5 site':
+        return
+    plan = PENDING_T4[lid]['plan_site']
+    alt = {k: row['best'][k] for k in ('family', 'offset_mm', 'slot_centre', 'direction', 'distance_mm',
+                                       'remaining_conflict_mm')}
+    comp = lc.compare(gate, scr, lid, {'plan': plan, 'alternative': alt})
+    site = plan if comp['chosen'] == 'plan' else alt
+    check = row['plan_site_check'] if comp['chosen'] == 'plan' else plan_site_check(gate, lid, site)
+    row['site_comparison'] = comp
+    row['chosen_site'] = dict(site, which=comp['chosen'], status=PENDING_T4[lid]['status'],
+                              t4_rule='T4 oracle measures the first 4.0 mm of the front tail against the real pad copper '
+                                      'of J408 and J409; a gap of 0 or more closes the row; an overlap is one open-finding '
+                                      'row with the measured value in the E20 package (DS-383); no tail trim or reshape')
+    row['chosen_site_check'] = check
+    ds60 = {(p['board'], p['ref']): p for p in check['parts_displaced']}
+    blk = {(r['board'], r['ref']): r for r in comp['sites'][comp['chosen']]['rows']}
+    reseat = []
+    for (b, ref), r in sorted(blk.items()):
+        if b != 'K':
+            continue
+        pos = r.get('position')
+        reseat.append({'ref': ref, 'ds60_free_shift_mm': ds60.get((b, ref), {}).get('free_shift_mm'),
+                       'ds339_position': None if pos is None else pos.get('offset_mm'),
+                       'ds339_face': None if pos is None else pos.get('face'),
+                       'ds339_region': None if pos is None else pos.get('region'),
+                       'moved_with': r.get('moved_with'),
+                       'seated_in_T1': r.get('moved_with') is not None or (pos is not None and pos['offset_mm'] is not None)})
+    unseated = [x['ref'] for x in reseat if not x['seated_in_T1']]
+    row['T5_reseat'] = {'rule': 'K1: target 0, at most %d named unseated K parts (DS-385)' % K1_MAX_UNSEATED,
+                        'parts': reseat, 'unseated_under_DS339': unseated,
+                        'within_K1': len(unseated) <= K1_MAX_UNSEATED}
+    row['T4_front_parts'] = [{'board': b, 'ref': ref, 'ds339_position': (r.get('position') or {}).get('offset_mm'),
+                              'moved_with': r.get('moved_with')}
+                             for (b, ref), r in sorted(blk.items()) if b != 'K']
+
+
+def tightest_margin(rows):
+    out = []
+    for r in rows:
+        if r['status'] == 'R5 site':
+            fm = r['checks']['field_margin_mm']['value']
+        elif r.get('chosen_site_check'):
+            fm = r['chosen_site_check']['other_R5_checks']['field_margin_mm']['value']
+        else:
+            continue
+        for field, v in fm.items():
+            out.append((v, r['item'], field))
+    v, item, field = min(out)
+    return {'item': item, 'field': field, 'margin_mm': v, 'rule_mm': resite.FIELD_MARGIN_MM,
+            'spare_mm': round(v - resite.FIELD_MARGIN_MM, 4)}
+
+
 def gate_s(link_rows_, posts, sleeves, joint):
     lock_rows = []
     for r in link_rows_:
         lock_rows += [p['ref'] for p in r.get('parts_displaced', []) if p['lock_row']]
+        lock_rows += [p['ref'] for p in (r.get('chosen_site_check') or {}).get('parts_displaced', []) if p['lock_row']]
     for r in posts:
         for c in r['checks'].values():
             if isinstance(c, dict):
@@ -219,24 +281,34 @@ def gate_s(link_rows_, posts, sleeves, joint):
     for s in sleeves['sets']:
         for x in s['sleeves']:
             lock_rows += x['lock_rows_displaced']
-    rows_ok = all(r['status'] in ('R5 site', 'R6 return') or
-                  (r['item'] in PENDING_T4 and r['plan_site_check']['other_R5_checks_passed']) for r in link_rows_)
-    open_items = {r['item']: 'plan site: %s; %s' % (
-        ', '.join(k for k, c in r['plan_site_check']['other_R5_checks'].items() if not c['passed']),
-        ', '.join('%s %s has no free position' % (p['board'], p['ref']) for p in r['plan_site_check']['parts_displaced']
-                  if p['free_shift_mm'] is None))
-        for r in link_rows_ if r['item'] in PENDING_T4 and not r['plan_site_check']['other_R5_checks_passed']}
+    rows_ok = all(r['status'] in ('R5 site', 'R6 return') or (r['item'] in PENDING_T4 and r.get('chosen_site'))
+                  for r in link_rows_)
     posts_ok = all(all(c.get('passed', True) if isinstance(c, dict) else not c for c in r['checks'].values() if c is not None)
                    for r in posts)
-    return {'rule': 'every row has a passing site, is returned under R6 or carries a DS-383 plan site; no lock row among '
-                    'displaced parts',
+    deferrals = []
+    for r in link_rows_:
+        if r['item'] in PENDING_T4 and r.get('chosen_site'):
+            deferrals.append({'item': r['item'], 'deferred_to': 'T4',
+                              'what': 'oracle pad-copper measurement of the front tail vs J408/J409 (DS-383) at the '
+                                      'chosen site, slot %s' % r['chosen_site']['slot_centre']})
+            deferrals.append({'item': r['item'], 'deferred_to': 'T5',
+                              'what': 'displaced K parts re-seated under K1 (DS-385): %s' %
+                                      ', '.join(x['ref'] for x in r['T5_reseat']['parts']),
+                              'unseated_under_DS339': r['T5_reseat']['unseated_under_DS339'],
+                              'within_K1': r['T5_reseat']['within_K1']})
+    k1_ok = all(d.get('within_K1', True) for d in deferrals)
+    passed = rows_ok and posts_ok and not lock_rows and all(j['passed'] for j in joint) and sleeves['accepted'] is not None \
+        and k1_ok
+    return {'rule': 'every row has a passing site or a DS-383/DS-385 chosen site with named deferrals; no lock row among '
+                    'displaced parts; K1 within its limit',
             'link_rows': {r['item']: r['status'] for r in link_rows_},
             'joint_check_passed': all(j['passed'] for j in joint),
             'post_rows_passed': posts_ok, 'sleeve_set': sleeves['accepted'] or 'returns for a ruling',
             'lock_rows_displaced': sorted(set(lock_rows)),
-            'plan_site_items_beyond_DS_383': open_items,
-            'passed': rows_ok and posts_ok and not lock_rows and all(j['passed'] for j in joint)
-            and sleeves['accepted'] is not None}
+            'deferrals': deferrals,
+            'status': ('passes with two named deferrals' if len(deferrals) == 2 else
+                       'passes with %d named deferrals' % len(deferrals)) if passed else 'fails',
+            'passed': passed}
 
 
 def build():
@@ -244,14 +316,15 @@ def build():
     if not lock.startswith(LOCK_PREFIX):
         raise SystemExit('STOP: the placement lock differs (%s)' % lock)
     gate = resite.Gate(ROOT)
-    links_, chosen = link_rows(gate)
-    joint = joint_check(gate, chosen)
     scr = fp.Screens(ROOT)
+    links_, chosen = link_rows(gate)
+    l07_choice(gate, scr, links_)
+    joint = joint_check(gate, chosen)
     posts, site = fp.posts_plan(scr, gate)
     figures = fp.return_figures(site)
     sleeves = fp.sleeves_plan(scr, site, gate, fp.mechanics())
     doc = {
-        'task': 'Addendum 11 T1: site plan (DS-381), with the T1 supplement of DS-383',
+        'task': 'Addendum 11 T1: site plan (DS-381), with the T1 supplement of DS-383 and the L07 comparison of DS-385',
         'status': 'desk study; courtyard level; paper figures on ASSUMED models; unvalidated drafts; nothing adopted; '
                   'no tracked board, definition or partition input changed; #318 HOLD',
         'provenance': {'generator': 'scripts/stack/studies/a11_site_plan/site_plan.py',
@@ -276,6 +349,7 @@ def build():
         'list_physical_cases': case_counts(),
         'finger_access': finger_access(),
     }
+    doc['tightest_margin'] = tightest_margin(links_)
     doc['gate_S'] = gate_s(links_, posts, sleeves, joint)
     return doc
 

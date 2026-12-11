@@ -1,4 +1,4 @@
-# Addendum 11 T1: site plan (DS-381, supplement DS-383)
+# Addendum 11 T1: site plan (DS-381, DS-383, DS-385)
 
 Desk study at courtyard level on unvalidated drafts. It changes no tracked board, definition or partition input;
 it reads the tree and writes only `site-plan.json`. Nothing adopted; #318 HOLD.
@@ -16,14 +16,18 @@ A full generation takes about half an hour; the 30 mm L07 search dominates.
 | --- | --- |
 | `resite.py` | R5 link re-site search on the link gate (`links_gate.py`, `links.py`, `stackgeom.py`) |
 | `fixings_plan.py` | Power posts, return and spreading figures, sleeve sets on the cut K (`fixings.py`, a6 mechanics), U8103 region move |
+| `l07_compare.py` | DS-385 comparison of the two L07 sites under the DS-339 block rule |
 | `site_plan.py` | Builds the record, the list_physical counts, the FH12 source search and gate S |
 | `test_site_plan.py` | Rebuilds recorded sites and figures from the tree and checks the record's invariants |
 
-## Gate S fails only on the L07 plan site's two K parts
+## Gate S passes with two named deferrals
 
-The sleeve set now passes (SLV-R1 with U8103 moved in T4). The other three links, all ten posts and the joint
-check pass. No lock row is displaced, and the lock stays byte-equal (`297300b0...`). The L07 plan site of
-DS-383 carries more than its 0.085 mm tail overlap: K parts U2115 and U2210 have no free position there.
+1. The L07 pad-copper measurement against J408 and J409 is deferred to T4 (DS-383).
+2. The displaced K parts at the L07 site are deferred to the T5 re-seat under K1 (DS-385).
+
+The sleeve set (SLV-R1 with U8103 moved in T4), the other three links, all ten posts and the joint check pass.
+No lock row is displaced, and the lock stays byte-equal (`297300b0...`). The tightest margin is the L07 K
+field: 0.31 mm against the 0.3 mm rule.
 
 ## L03, L08 and P-K-P-L06.01.01 have R5 sites
 
@@ -46,8 +50,30 @@ displaced part has no free position.
 - The 30 mm search ends at 20.48 mm, slot (64.42, 131.61), with a 0.045 mm overlap on J408 and J409.
 - As DS-383 directs, the plan site is the T1 best: a translation of (2.8, 8.4) mm to slot (66.62, 131.61),
   direction +x, 19.05 mm away. Its status is "pending T4 oracle pad-copper measurement vs J408/J409 (DS-383)".
-- At the plan site, gate check 4 is 0.8286 and the K field margin is 0.31 mm. U2115 and U2210 on K have no
-  free position; DS-383 does not cover this, and it is listed under gate S. No tail trim or reshape.
+- At the plan site, gate check 4 is 0.8286 and the K field margin is 0.31 mm. No tail trim or reshape.
+
+## The plan site wins the DS-385 comparison, 2 parts to 8
+
+Each site's displaced parts were searched under the DS-339 block rule:
+
+- each part seats in its own instance region on either face, or in the unassigned area if it has no instance;
+- an IC moves with its bypass capacitors as one group;
+- a lone bypass capacitor stays within 3.0 mm of its IC, on the same face;
+- the obstacle model is the gate's, the grid is 0.5 mm (ASSUMED), and a face change does not mirror the box
+  (ASSUMED).
+
+| Site | Displaced | No DS-339 position |
+| --- | --- | --- |
+| Plan, 19.05 mm, +x, slot (66.62, 131.61), 0.085 mm | 16 | 2: K C2125, C2241 |
+| 20.48 mm, −x, slot (64.42, 131.61), 0.045 mm | 23 | 8: JL U109, U3201, U3202, C118, C3204, C3206, C3207; K C2125 |
+
+The plan site keeps the DS-383 T4 status. Its displaced JL part, D3201, goes to T4. Its 15 displaced K parts
+form the T5 re-seat list:
+
+- U2115 moves with C2143 and C2144 within F1.
+- U2210 moves with C2233 and C2234 within F2.
+- The K1 rule is target 0 with at most 3 named unseated. Under the block rule, C2125 and C2241 have no position
+  yet.
 
 The free-position search tests the other links' fields once per part and the candidate's own fields per
 candidate. A unit test shows this matches the direct search exactly.
