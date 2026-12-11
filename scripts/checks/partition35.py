@@ -28,7 +28,22 @@ def subtract_rect(rect,cut):
     # rounds that to a zero-area DSN keepout, which the router then skips.
     return [r for r in ((x0,y0,a,y1),(c,y0,x1,y1),(a,y0,c,b),(a,d,c,y1)) if r[2]-r[0]>1e-7 and r[3]-r[1]>1e-7]
 
-def jack_reservation_keepouts(reserves,locations,headers,terminals,board):
+JACK_LINK_FIELDS=('front_connector','front_tail')
+JACK_LINK_MARGIN_MM=.3
+# The FH12 parts of the jack-board links sit on B.Cu, the face toward K (FA stage 1c sync; test_partition35 checks the boards).
+JACK_LINK_SIDE='B.Cu'
+
+def jack_link_cuts(gate,board):
+    """DS-382: the front connector and tail of every placed link of this jack board, grown 0.3 mm (fh12_flat_link)."""
+    out=[]
+    for link in sorted(gate['links'],key=lambda l:l['id']):
+        if not link.get('placed') or link.get('front_board')!=board:continue
+        for field in JACK_LINK_FIELDS:
+            r=(link.get('geometry') or {}).get(field)
+            if r:out.append((f"{link['id']}:{field}",tuple(round(v+m,6) for v,m in zip(r,(-JACK_LINK_MARGIN_MM,-JACK_LINK_MARGIN_MM,JACK_LINK_MARGIN_MM,JACK_LINK_MARGIN_MM)))))
+    return out
+
+def jack_reservation_keepouts(reserves,locations,headers,terminals,board,link_cuts=()):
     """Retain gross reserves while excluding installed native-facing envelopes."""
     exclusions=[]
     for p in locations.values():
@@ -50,11 +65,16 @@ def jack_reservation_keepouts(reserves,locations,headers,terminals,board):
             cuts=[(ref,cut,basis) for ref,cut,sides,basis in exclusions if side in sides]
             if reserve['id'].startswith('future-'):
                 cuts += [(r['id'],tuple(r['rect']),'other explicit same-face reservation') for r in reserves if r['id']!=reserve['id'] and side in r['sides']]
+                if side==JACK_LINK_SIDE:
+                    cuts += [(ref,rect,'FH12 link field grown 0.3 mm (DS-382, fh12_flat_link)') for ref,rect in link_cuts]
             for ref,cut,basis in sorted(cuts):
                 before=sum((q[2]-q[0])*(q[3]-q[1]) for q in pieces)
                 pieces=[piece for q in pieces for piece in subtract_rect(q,cut)]
                 after=sum((q[2]-q[0])*(q[3]-q[1]) for q in pieces)
-                if before-after>1e-8:used.append({'ref':ref,'courtyard_mm':list(cut),'area_removed_mm2':round(before-after,6),'basis':basis})
+                if before-after>1e-8:
+                    row={'ref':ref,'courtyard_mm':list(cut),'area_removed_mm2':round(before-after,6),'basis':basis}
+                    if basis.startswith('FH12 link field'):row.update({'ref':ref.split(':')[0],'link':ref.split(':')[0],'field':ref.split(':')[1]})
+                    used.append(row)
             original_area=(original[2]-original[0])*(original[3]-original[1]);remaining=sum((q[2]-q[0])*(q[3]-q[1]) for q in pieces)
             for i,q in enumerate(pieces,1):
                 keepouts.append({'id':f"{reserve['id']}-{side.replace('.','')}-{i}",'polygon':[[q[0],q[1]],[q[2],q[1]],[q[2],q[3]],[q[0],q[3]]],'layers':[side]})
@@ -235,7 +255,8 @@ def build():
             terminal_sites=[{'reference':b+'-POWER-'+str(i+1),'board':b,'center_mm':[x,branch['pad_y_mm']],'maximum_courtyard_mm':[5,5]} for i,x in enumerate(branch['x_mm'])]
             errors.extend(bulk_reserve_source_errors(s))
             errors.extend(jack_bulk_conflicts(s.get('reserves',[]),loc,ports['headers'],terminal_sites,b))
-            keepouts,jack_reservation_receipt[b]=jack_reservation_keepouts(s.get('reserves',[]),loc,connector,terminal_sites,b)
+            keepouts,jack_reservation_receipt[b]=jack_reservation_keepouts(s.get('reserves',[]),loc,connector,terminal_sites,b,
+                link_cuts=jack_link_cuts(read('design/stack/geometry/links/link-gate.json'),b) if flat else ())
         else:
             # A core POWER-* reserve is the load-land site itself; its netlisted TP terminal occupies it.
             keepouts=[{'id':r['id'],'polygon':[[r['rect'][0],r['rect'][1]],[r['rect'][2],r['rect'][1]],[r['rect'][2],r['rect'][3]],[r['rect'][0],r['rect'][3]]],'layers':r['sides']} for r in s.get('reserves',[])

@@ -26,7 +26,9 @@ TIER_A = ('assignment/components/*',
                       'fitted_package_count')),
           'supports/*')
 TIER_B = ('counts/physical_rows', 'counts/fitted_rows', 'counts/fitted_ICs', 'counts/fixed_UIDs', 'checks',
-          'mechanical_datum_table', 'mechanical_report', 'power', 'downstream_dispositions', 'status')
+          'mechanical_datum_table', 'mechanical_report', 'power', 'downstream_dispositions', 'status',
+          # DS-382 (corrects DS-361): the jack reservation receipt follows the placed FH12 link fields on JL and JR
+          'jack_reservation_receipt')
 
 
 def canonical(value):
