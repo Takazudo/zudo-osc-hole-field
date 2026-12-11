@@ -733,10 +733,16 @@ def build():
             if row.get('evicted_pose'):reflow_clusters[row['board']]['_evicted_'+row['ref']].append(row);continue
             if row.get('protection_pose'):reflow_clusters[row['board']]['_protection_'+row['ref']].append(row);continue
             if row['ref'] not in pin_rows[row['board']]:pin_rows[row['board']][row['ref']]=row
-    unmatched=sorted('%s:%s'%k for k in moved if k[1] not in released_by_move[k[0]])
+    # Addendum 11 T2: a staged S3 part (a panel-tie block or a staged member) takes no K pose from a front pin, so a
+    # part that only a reflow pin held on JR is not an error; on K it is placed like an added package until T5
+    staged={(b['from_board'],ref) for b in relocation['blocks'] for ref in b['members']
+            if b.get('panel_tie') or ref in b.get('staged_members',())}
+    staged_refs={ref for _,ref in staged}
+    unmatched=sorted('%s:%s'%k for k in moved-staged if k[1] not in released_by_move[k[0]])
     if unmatched:raise ValueError('K block relocation names parts with no adopted pin on their front board: '+' '.join(unmatched))
     errors.extend(k_block_pin_errors(pin_rows['K'],connector,source['boards']['K']))
-    swapped_slots={row['ref']:row for row in adopted['swapped_slots']}
+    # a moved part leaves its front-board swapped slot as it leaves its pin (Addendum 11 T2: S3 TSSOP inputs)
+    swapped_slots={row['ref']:row for row in adopted['swapped_slots'] if (row['board'],row['ref']) not in moved}
     reservations={row['ref']:row['delta_mm'] for row in adopted['reservations']}
     adopted_report={}
     for board in (*JACK_BOARDS,'P','K'):
@@ -865,6 +871,10 @@ def build():
     far=adopted_report.pop('_protection_far',{})
     for board,r in adopted_report.items():
         if sorted(r.get('protection_diodes_beyond_radius',[]))!=sorted(far.get(board,{})):errors.append('protection diode binding bookkeeping mismatch '+board)
+    # Addendum 11 T2: an S3 part sits at a staging pose on K until the T5 re-seat, so its protection diode's locality
+    # is not judged yet; it is listed in the report instead (count pinned by test_partition35_floorplan)
+    staged_far={b:sorted(r for r in rows if r in staged_refs) for b,rows in far.items()}
+    far={b:{r:v for r,v in rows.items() if r not in staged_refs} for b,rows in far.items()}
     errors.extend(protection_exception_errors(json.loads(EXCEPTIONS.read_text())['exceptions'],far,
                                               {p['ref']:p for p in placements},{p['ref']:p for p in parts}))
     acceptances=locality_acceptances(placements,errors)
@@ -875,6 +885,8 @@ def build():
             'bypass_proximity':{'status':'DERIVED geometry only; routed loop #38 NOT RUN','evidence':'design/partition/bypass-placement-evidence.json','project_pad_distance_limit_mm':json.loads((ROOT/'design/partition/bypass-placement-evidence.json').read_text())['proposal']['maximum_supply_pad_to_capacitor_rail_pad_mm'],'pairs':bypass,'maximum_supply_pad_distance_mm':max((r['supply_pad_centre_distance_mm'] for r in bypass),default=0)},
             'adopted_placement_pins':{'source':'design/partition/adopted-placement-pins.json','status':'Decision E15 minimal-move reflow; source geometry only','boards':adopted_report},
             'locality_acceptances':acceptances,
+            'staged_until_t5':{'source':'design/partition/k-block-relocation.json (panel_tie blocks and staged_members)',
+                               'parts':len(staged_refs),'protection_diodes_beyond_radius':staged_far},
             'usable_grid_area_after_exclusions_mm2':available,
             'counts':{b:dict(Counter(p['side'] for p in placements if p['board']==b)) for b in source['boards']},
             'limits':['No PCB generated, routed, soldered or physically fitted.','First-fit failure is not an infeasibility proof; every reported successful footprint has its full courtyard.',
