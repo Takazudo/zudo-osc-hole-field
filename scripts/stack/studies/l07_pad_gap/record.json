@@ -1,0 +1,214 @@
+{
+ "record": "JL-K-JL-L07 front tail (first 4.0 mm) against the real pad copper of J408 and J409 on JL, KiCad 10.0.6 oracle",
+ "decision": "DS-383, DS-390 (T4 oracle pad-copper measurement)",
+ "status": "unvalidated draft; measurement of retained CAD only; physical fit NOT RUN",
+ "source": {
+  "repository_branch": "local/a11-k-sequence-20261211 (wt-b), read with git archive/git show only",
+  "commit": "7fb244a85ecbd532fb0057ac0bceec180c82d9c8",
+  "board": {
+   "path": "boards/osc-jack-left/osc-jack-left.kicad_pcb",
+   "sha256": "4c04820e2688bff1a583a829425d84891273cb3486041d729f898d31fbdac113"
+  },
+  "link_record": {
+   "path": "design/stack/geometry/links/link-gate-options.json",
+   "sha256": "3d78d8d69191eae1e81d5879565c8539433e8713d90257da9eefc6040b1363d9",
+   "field": "position_rebinds.open_findings (JL-K-JL-L07)"
+  }
+ },
+ "site": {
+  "slot_centre_mm": [
+   64.42,
+   131.61
+  ],
+  "direction": "-x",
+  "front_extension_mm": 0.0
+ },
+ "front_tail_first": {
+  "stack_frame_mm": [
+   66.82,
+   121.36,
+   70.82,
+   141.86
+  ],
+  "native_frame_mm": [
+   166.82,
+   171.36,
+   170.82,
+   191.86
+  ],
+  "frame": "native = stack (panel) + (100, 50) (scripts/pcbgen/definition.py); checked against the gate rectangles, which are these pads grown 0.3 mm per side"
+ },
+ "oracle": {
+  "tool": "scripts/kicad/run.sh (KiCad 10.0.6 pinned image)",
+  "script": "scripts/stack/studies/l07_pad_gap/measure.py",
+  "method": "native pad shape on B.Cu and F.Cu, polygonised with ERROR_OUTSIDE at 0.001 mm; gap = least distance between the pad polygon and the tail rectangle, negative = deepest penetration"
+ },
+ "results": {
+  "J408": {
+   "measured_gap_mm": 0.255,
+   "nearest_pads": [
+    "T",
+    "TN"
+   ],
+   "gate_screen_depth_mm": 0.045,
+   "verdict": "closes (measured gap 0 or more, DS-383/DS-390)",
+   "closes_row": "LINK-JL-K-JL-L07-tail-J408"
+  },
+  "J409": {
+   "measured_gap_mm": 0.255,
+   "nearest_pads": [
+    "TN"
+   ],
+   "gate_screen_depth_mm": 0.045,
+   "verdict": "closes (measured gap 0 or more, DS-383/DS-390)",
+   "closes_row": "LINK-JL-K-JL-L07-tail-J409"
+  }
+ },
+ "pads": [
+  {
+   "part": "J408",
+   "pad": "S",
+   "layer": "B.Cu",
+   "shape": "rectangle",
+   "size_mm": 1.93,
+   "centre_board_mm": [
+    165.5,
+    170.52
+   ],
+   "gap_mm": 0.355
+  },
+  {
+   "part": "J408",
+   "pad": "T",
+   "layer": "B.Cu",
+   "shape": "circle",
+   "size_mm": 2.13,
+   "centre_board_mm": [
+    165.5,
+    181.92
+   ],
+   "gap_mm": 0.255
+  },
+  {
+   "part": "J408",
+   "pad": "TN",
+   "layer": "B.Cu",
+   "shape": "circle",
+   "size_mm": 2.13,
+   "centre_board_mm": [
+    165.5,
+    173.62
+   ],
+   "gap_mm": 0.255
+  },
+  {
+   "part": "J408",
+   "pad": "S",
+   "layer": "F.Cu",
+   "shape": "rectangle",
+   "size_mm": 1.93,
+   "centre_board_mm": [
+    165.5,
+    170.52
+   ],
+   "gap_mm": 0.355
+  },
+  {
+   "part": "J408",
+   "pad": "T",
+   "layer": "F.Cu",
+   "shape": "circle",
+   "size_mm": 2.13,
+   "centre_board_mm": [
+    165.5,
+    181.92
+   ],
+   "gap_mm": 0.255
+  },
+  {
+   "part": "J408",
+   "pad": "TN",
+   "layer": "F.Cu",
+   "shape": "circle",
+   "size_mm": 2.13,
+   "centre_board_mm": [
+    165.5,
+    173.62
+   ],
+   "gap_mm": 0.255
+  },
+  {
+   "part": "J409",
+   "pad": "S",
+   "layer": "B.Cu",
+   "shape": "rectangle",
+   "size_mm": 1.93,
+   "centre_board_mm": [
+    165.5,
+    184.52
+   ],
+   "gap_mm": 0.355
+  },
+  {
+   "part": "J409",
+   "pad": "T",
+   "layer": "B.Cu",
+   "shape": "circle",
+   "size_mm": 2.13,
+   "centre_board_mm": [
+    165.5,
+    195.92
+   ],
+   "gap_mm": 3.2032
+  },
+  {
+   "part": "J409",
+   "pad": "TN",
+   "layer": "B.Cu",
+   "shape": "circle",
+   "size_mm": 2.13,
+   "centre_board_mm": [
+    165.5,
+    187.62
+   ],
+   "gap_mm": 0.255
+  },
+  {
+   "part": "J409",
+   "pad": "S",
+   "layer": "F.Cu",
+   "shape": "rectangle",
+   "size_mm": 1.93,
+   "centre_board_mm": [
+    165.5,
+    184.52
+   ],
+   "gap_mm": 0.355
+  },
+  {
+   "part": "J409",
+   "pad": "T",
+   "layer": "F.Cu",
+   "shape": "circle",
+   "size_mm": 2.13,
+   "centre_board_mm": [
+    165.5,
+    195.92
+   ],
+   "gap_mm": 3.2032
+  },
+  {
+   "part": "J409",
+   "pad": "TN",
+   "layer": "F.Cu",
+   "shape": "circle",
+   "size_mm": 2.13,
+   "centre_board_mm": [
+    165.5,
+    187.62
+   ],
+   "gap_mm": 0.255
+  }
+ ],
+ "scope": "Plan-view copper gap only. The gate screen used pad bounding boxes grown 0.3 mm, hence its 0.045 mm; cable height over the pads, solder fillets and assembly tolerance are NOT RUN."
+}

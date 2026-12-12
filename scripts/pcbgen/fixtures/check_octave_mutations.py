@@ -15,7 +15,7 @@ for retired in ('osc-octave-2','osc-octave-4'):
     except ValueError as error:print('Expected rejection',retired,str(error))
     else:raise AssertionError('accepted retired '+retired)
 CASES=('none','short-with-clean-report','changed-drill','ignored-short','extra-assignment','shifted-outline','extra-cutout','zone-clearance',
-       'third-rule','changed-rule-value','changed-rule-severity')
+       'third-rule','changed-rule-value','changed-rule-severity','changed-escape-width','changed-outside-width','grown-escape-area')
 for case in CASES:
     with tempfile.TemporaryDirectory(prefix='octave-gate-',dir=ROOT/'.circuit-cache') as temporary:
         folder=Path(temporary);shutil.copytree(source,folder,dirs_exist_ok=True,ignore=shutil.ignore_patterns('routing-work','*.kicad_prl'))
@@ -35,15 +35,29 @@ for case in CASES:
             item=pcbnew.PCB_SHAPE(board);item.SetLayer(pcbnew.Edge_Cuts);item.SetShape(pcbnew.SHAPE_T_CIRCLE)
             item.SetCenter(pcbnew.VECTOR2I(pcbnew.FromMM(114.5),pcbnew.FromMM(222.5)));item.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(115),pcbnew.FromMM(222.5)));item.SetWidth(pcbnew.FromMM(.05));board.Add(item);pcbnew.SaveBoard(str(pcb),board)
         elif case=='zone-clearance':
-            next(iter(board.Zones())).SetLocalClearance(pcbnew.FromMM(.01));pcbnew.SaveBoard(str(pcb),board)
-        elif case in ('third-rule','changed-rule-value','changed-rule-severity'):
+            next(z for z in board.Zones() if not z.GetIsRuleArea()).SetLocalClearance(pcbnew.FromMM(.01));pcbnew.SaveBoard(str(pcb),board)
+        elif case=='grown-escape-area':
+            # DS-388: the escape area is the courtyard grown 0.5 mm; a larger area must reject.
+            zone=next(z for z in board.Zones() if z.GetZoneName()=='pcbgen:'+bid+':fh12-neckdown')
+            outline=zone.Outline()
+            for i in range(outline.TotalVertices()):
+                v=outline.CVertex(i);outline.SetVertex(i,pcbnew.VECTOR2I(v.x+(pcbnew.FromMM(.1) if i in (1,2) else 0),v.y))
+            pcbnew.SaveBoard(str(pcb),board)
+        elif case in ('third-rule','changed-rule-value','changed-rule-severity','changed-escape-width','changed-outside-width'):
             dru=folder/(bid+'.kicad_dru');text=dru.read_text()
+            def edit(name,old,new):
+                lines=text.splitlines(keepends=True)
+                return ''.join(l.replace(old,new) if l.startswith('(rule "'+name+'"') else l for l in lines)
             if case=='third-rule':
                 text=text.replace('# END generated rules','(rule "extra" (condition "A.memberOfFootprint(\'J7?????\')") (constraint clearance (min 0.10mm)))\n# END generated rules')
             elif case=='changed-rule-value':
-                text=text.replace('(constraint clearance (min 0.20mm)))\n# END','(constraint clearance (min 0.15mm)))\n# END')
+                text=edit('fh12 land to track','(min 0.20mm)','(min 0.15mm)')
+            elif case=='changed-rule-severity':
+                text=edit('fh12 land to track','(min 0.20mm)))','(min 0.20mm)) (severity ignore))')
+            elif case=='changed-escape-width':
+                text=edit('fh12 escape neck-down width','(min 0.15mm)','(min 0.10mm)')
             else:
-                text=text.replace('(constraint clearance (min 0.20mm)))\n# END','(constraint clearance (min 0.20mm)) (severity ignore))\n# END')
+                text=edit('track width outside fh12 escape','(min 0.20mm)','(min 0.15mm)')
             if text==dru.read_text():raise AssertionError('mutation did not apply: '+case)
             dru.write_text(text)
         elif case in ('ignored-short','extra-assignment'):

@@ -1,7 +1,7 @@
 {
   "board": "boards/osc-stage-optical/osc-stage-optical.kicad_pcb",
-  "board_net_count": 119,
-  "board_sha256": "7e0d9a25c13a5108439d391815409ddd60cc837db0563d45adb5f5a137fa2d61",
+  "board_net_count": 107,
+  "board_sha256": "acb48c5086d1dff6c70358a1955dc54645e02c00e218bc28da1b5f17468ae9aa",
   "multi_pad_candidate_net_count": 106,
   "multi_pad_candidate_net_names": [
     "+12V",
@@ -113,10 +113,72 @@
   ],
   "name_scope": "native_open_edges_by_net is complete and sum-checked. multi_pad_candidate_net_names is a separate candidate inventory; CLI DRC JSON can truncate its item list.",
   "named_edge_basis": "Native GetConnectedItems connectivity clusters including filled-zone islands; each net has clusters minus one edges; sum must equal native GetUnconnectedCount(False). Orphan zone-only islands excluded by native ratsnest policy.",
-  "named_edge_count_sum": 0,
-  "native_open_edge_source_identities": [],
-  "native_open_edges_by_net": {},
-  "native_open_net_count": 0,
-  "native_unconnected_edges": 0,
+  "named_edge_count_sum": 14,
+  "native_open_edge_source_identities": [
+    {
+      "native_net_name": "X1DC1CF348CA9F3663A68",
+      "native_open_edges": 1,
+      "source_net_name": "/E4/Cb1f6a5_COMMAND"
+    },
+    {
+      "native_net_name": "X87EB8972925CDC4B1D2E",
+      "native_open_edges": 2,
+      "source_net_name": "/E2/NOT_RISE"
+    },
+    {
+      "native_net_name": "X9858BBCA9970C9FCB86B",
+      "native_open_edges": 1,
+      "source_net_name": "/E5/Cb1f6a5_BASE_DRIVE"
+    },
+    {
+      "native_net_name": "X9B81034A8BEE6B2EBDA4",
+      "native_open_edges": 2,
+      "source_net_name": "/E4/NOT_RISE"
+    },
+    {
+      "native_net_name": "XB2EBA66DAA21CB8551C8",
+      "native_open_edges": 1,
+      "source_net_name": "/E4/Cb1f6a5_BASE_DRIVE"
+    },
+    {
+      "native_net_name": "XB7B603420FD77620332F",
+      "native_open_edges": 1,
+      "source_net_name": "/E4/Cb1f6a5_BASE"
+    },
+    {
+      "native_net_name": "XD5D1FFC8551A1CE41366",
+      "native_open_edges": 1,
+      "source_net_name": "/E4/C8df228_BASE_DRIVE"
+    },
+    {
+      "native_net_name": "XE0FCBC3BB1F0803DF2AA",
+      "native_open_edges": 1,
+      "source_net_name": "/E2/C8df228_BASE_DRIVE"
+    },
+    {
+      "native_net_name": "XE56B22348305C8B48C30",
+      "native_open_edges": 2,
+      "source_net_name": "/E2/Cb1f6a5_EMITTER"
+    },
+    {
+      "native_net_name": "XF03AEC4C984C52D7EB57",
+      "native_open_edges": 2,
+      "source_net_name": "/E5/Cb1f6a5_EMITTER"
+    }
+  ],
+  "native_open_edges_by_net": {
+    "X1DC1CF348CA9F3663A68": 1,
+    "X87EB8972925CDC4B1D2E": 2,
+    "X9858BBCA9970C9FCB86B": 1,
+    "X9B81034A8BEE6B2EBDA4": 2,
+    "XB2EBA66DAA21CB8551C8": 1,
+    "XB7B603420FD77620332F": 1,
+    "XD5D1FFC8551A1CE41366": 1,
+    "XE0FCBC3BB1F0803DF2AA": 1,
+    "XE56B22348305C8B48C30": 2,
+    "XF03AEC4C984C52D7EB57": 2
+  },
+  "native_open_net_count": 10,
+  "native_unconnected_edges": 14,
   "schema_version": 2
 }

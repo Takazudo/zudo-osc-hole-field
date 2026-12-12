@@ -10,7 +10,9 @@ class OctaveProjectTests(unittest.TestCase):
         self.assertEqual(TEMPLATE.read_bytes(),subprocess.check_output(['git','show',BASE_COMMIT+':'+BASE_PATH]))
     def test_actual_configuration_and_rule_mutations(self):
         original=json.loads(Path('boards/osc-octave-1/osc-octave-1.kicad_pro').read_bytes())
-        routing=json.loads(Path('design/partition/octave-routing.json').read_bytes())
+        # DS-388 old: design/partition/octave-routing.json; new: O1's own definition routing; reason: O1 carries the
+        # declared FH12 escape board minimum 0.15 mm, which check_octave also verifies from the definition
+        routing=json.loads(Path('design/boards/osc-octave-1.json').read_bytes())['routing']
         verify_project(original,TEMPLATE.read_bytes(),routing)
         for case in ('ignored-short','clearance','exclusion','assignment','pattern','extra-class'):
             changed=copy.deepcopy(original)

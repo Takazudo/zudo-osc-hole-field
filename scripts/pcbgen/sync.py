@@ -344,7 +344,9 @@ def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_pa
     for zone in existing_keepouts.values():discard(board,zone)
     lost=copper_change(copper_before,copper_census(board,board_id))
     if lost:raise ValueError(f'{board_id}: sync would drop or change copper {lost}; board not written')
-    pcbnew.SaveBoard(str(path),board)
+    # A fresh in-memory board carries KiCad's default project; it must not replace an existing tracked project (DS-388:
+    # a fresh O3 sync dropped the Ground class priority and the top-level sheet from osc-octave-3.kicad_pro).
+    pcbnew.SaveBoard(str(path),board,created and path.with_suffix('.kicad_pro').exists())
     owned_zone_ids.update(item_uuid(z) for z in board.Zones() if z.GetZoneName().startswith(f'pcbgen:{board_id}:'))
     normalize_file(path,board_id,owned_refs,new_ids,created,owned_zone_ids)
     print(f'{board_id}: {len(components)} footprints, {n_outline} outline edges'+(f', {n_slot} slot edges' if n_slot else '')+'; unowned board items retained; unvalidated draft')

@@ -36,9 +36,9 @@ class CiNativeBaseline(unittest.TestCase):
         t11 = {r['command']: r['signature'] for r in cnb.rows() if r['decision'] == 'DS-386 (T11)'}
         self.assertEqual(t11, {
             'bash scripts/kicad/run.sh python3 scripts/pcbgen/check_octave.py --disposable': 'ValueError: native DRC incomplete',
-            'bash scripts/kicad/run.sh python3 scripts/pcbgen/fixtures/check_octave_mutations.py': 'ValueError: native DRC incomplete',
             'bash scripts/kicad/run.sh python3 scripts/pcbgen/check_stage_optical.py --disposable':
-                'ValueError: native DRC gate failed: 181 errors, 22 unconnected, 0 parity',
+                # DS-388: old '181 errors, 22 unconnected, 0 parity'; the regenerated EL replaces the shorted pre-FA copper
+                'ValueError: native DRC gate failed: 0 errors, 14 unconnected, 0 parity',
         })
         for row in cnb.rows():
             if row['decision'] == 'DS-386 (T11)':
