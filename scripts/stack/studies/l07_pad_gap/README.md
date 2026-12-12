@@ -12,8 +12,14 @@ grown 0.3 mm per side. This record measures the tail against the real pad copper
 
 | Part | Measured gap | Nearest pads | Row |
 | --- | --- | --- | --- |
-| J408 | 0.255 mm | T, TN (Ø2.13 mm) | closes (gap 0 or more) |
-| J409 | 0.255 mm | TN (Ø2.13 mm) | closes (gap 0 or more) |
+| J408 | 0.255 mm | T, TN (Ø2.13 mm) | recorded compromise (DS-392) |
+| J409 | 0.255 mm | TN (Ø2.13 mm) | recorded compromise (DS-392) |
+
+DS-392 (3): each row is a recorded compromise: 0.255 mm measured to pad copper against the 0.3 mm screen margin,
+short by 0.045 mm. The gate keeps both rows listed at exactly 0.045 mm; they go to the E20 package and no longer
+count as open FA findings. wt-b applies the gate-row change.
+
+First-article item: the cable must lie clear of the J408 and J409 solder joints (NOT RUN).
 
 These figures are plan-view copper gaps on unvalidated draft CAD. Cable height, solder fillets and assembly
 tolerance are NOT RUN.

@@ -27,12 +27,14 @@ class TrackedList(unittest.TestCase):
         # layout board and O1, O3, O5; clt-socket-npth on EL. Reason: stage 1c applies the stage 1a rule list.
         # DS-388 step B. Old: fh12-lands alone on O1, O3, O5. New: fh12-lands then fh12-escape-neckdown there.
         # Reason: the FH12 pin 6 escape needs 0.15 mm Default-class necks inside the courtyard-grown area.
+        # DS-392 (2). Old: clt-socket-npth alone on EL. New: then el-socket-neckdown (a1) and el-socket-clearance (a2).
+        # Reason: EL's open envelope nets get the CLT socket neck-down and 0.15 mm Default-to-Default clearance.
         sets, assignments = br.load_rules(br.RULES)
         self.assertEqual(assignments, {**{b: ['fh12-lands'] for b in (
             'osc-core', 'osc-jack-left', 'osc-jack-right', 'osc-control/osc-control-layout')},
             **{b: ['fh12-lands', 'fh12-escape-neckdown'] for b in ('osc-octave-1', 'osc-octave-3', 'osc-octave-5')},
-            'osc-stage-optical': ['clt-socket-npth']})
-        self.assertEqual(sorted(sets), ['clt-socket-npth', 'fh12-escape-neckdown', 'fh12-lands'])
+            'osc-stage-optical': ['clt-socket-npth', 'el-socket-neckdown', 'el-socket-clearance']})
+        self.assertEqual(sorted(sets), ['clt-socket-npth', 'el-socket-clearance', 'el-socket-neckdown', 'fh12-escape-neckdown', 'fh12-lands'])
         plan = br.plan(ROOT / 'boards', sets, assignments)
         self.assertTrue(plan)
         for path, (current, new) in plan.items():

@@ -336,6 +336,10 @@ def build():
         if b=='EL':
             # Draft routing classes and AGND pours only; no qualification implied.
             definition['routing']=read('design/partition/stage-optical-routing.json')
+            # DS-392 (2) a1: the CLT socket neck-down takes the board minimum from neckdown-areas.json (old 0.2, new 0.15).
+            socket=read('design/partition/neckdown-areas.json').get('el_socket_neckdown',{})
+            if s['id'] in socket.get('boards',{}):
+                definition['routing']['min_track_width_mm']=socket['board_min_track_width_mm']['new']
         if b in JACK_BOARDS or (b=='K' and s['layers'] in (6,8)):
             definition['routing']={'min_track_width_mm':.1,'net_classes':[
                 {'name':'Default','nets':[],'track_width_mm':.2,'clearance_mm':.2,'via_diameter_mm':.6,'via_drill_mm':.3},

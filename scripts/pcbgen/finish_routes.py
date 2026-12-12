@@ -113,8 +113,11 @@ class Finisher:
                 for layer in item_layers(pad):
                     mark(maps.hard[layer],self.grid,pad.GetEffectiveShape(layer),pad.GetBoundingBox(),inflate,pad.GetNetCode() or BLOCKED)
                 if pad.HasHole():
-                    hole=pad.GetEffectiveHoleShape()
-                    for layer in LAYERS:mark(maps.hard[layer],self.grid,hole,pad.GetBoundingBox(),hole_inflate,BLOCKED)
+                    # A plated hole blocks other nets; its own net's track may lie on the annulus (DS-392: without
+                    # this, every copper cell of a through-hole pad was blocked and no path could end on it).
+                    # Vias stay off every hole through no_via_cells.
+                    hole=pad.GetEffectiveHoleShape();owner=pad.GetNetCode() if pad.GetAttribute()==pcbnew.PAD_ATTRIB_PTH and pad.GetNetCode() else BLOCKED
+                    for layer in LAYERS:mark(maps.hard[layer],self.grid,hole,pad.GetBoundingBox(),hole_inflate,owner)
         for item in self.board.GetTracks():self.add_item(maps,item,inflate,hole_inflate)
         keepout=half_width+mm(MARGIN_MM)
         for zone in self.board.Zones():
@@ -152,12 +155,16 @@ class Finisher:
         return cells
 
     def no_via_cells(self,radius):
-        """Cells where a via pad would overlap any SMD pad, including its own net."""
+        """Cells where a via pad would overlap any SMD pad, including its own net, or come within hole clearance of a hole."""
         if radius in self.no_via:return self.no_via[radius]
         blocked=self.no_via[radius]=set()
         for fp in self.board.GetFootprints():
             for pad in fp.Pads():
-                if pad.HasHole():continue
+                if pad.HasHole():
+                    hole=pad.GetEffectiveHoleShape();reach=radius+self.hole_clearance
+                    for ix,iy in self.grid.cells(pad.GetBoundingBox(),reach):
+                        if hole.Collide(point_seg(self.grid.point(ix,iy)),reach):blocked.add((ix,iy))
+                    continue
                 for layer in item_layers(pad):
                     shape=pad.GetEffectiveShape(layer)
                     for ix,iy in self.grid.cells(pad.GetBoundingBox(),radius):
@@ -357,11 +364,15 @@ def open_edges(board_path):
 
 
 def main():
+    global GRID_MM
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('board_id');p.add_argument('--board',type=Path);p.add_argument('--report',type=Path)
     p.add_argument('--max-rounds',type=int,default=8);p.add_argument('--max-rips',type=int,default=12)
     p.add_argument('--nets',help='comma-separated net names; route only these (default: every open net)')
+    p.add_argument('--grid-mm',type=float,default=GRID_MM,help='maze grid pitch (default 0.1 mm); a finer pitch reaches pad centres off the 0.1 mm grid')
     p.add_argument('--single-pass',type=Path,help=argparse.SUPPRESS);p.add_argument('--may-rip',action='store_true',help=argparse.SUPPRESS);p.add_argument('--first',help=argparse.SUPPRESS);p.add_argument('--count-only',action='store_true',help=argparse.SUPPRESS)
     a=p.parse_args();board=a.board or ROOT/'boards'/a.board_id/f'{a.board_id}.kicad_pcb'
+    if not 0.01<=a.grid_mm<=0.1:raise ValueError('grid pitch outside 0.01-0.1 mm')
+    GRID_MM=a.grid_mm
     if a.single_pass:
         only=set(a.nets.split(',')) if a.nets else None
         result=open_edges(board) if a.count_only else finish_pass(board,a.board_id,a.max_rounds,a.may_rip,a.first,only)
@@ -370,7 +381,7 @@ def main():
     log=[];rips=0;first=None;state=board.with_name(board.stem+'.finish-pass.json')
     while True:
         state.unlink(missing_ok=True)
-        command=[sys.executable,__file__,a.board_id,'--board',str(board),'--max-rounds',str(a.max_rounds),'--single-pass',str(state)]
+        command=[sys.executable,__file__,a.board_id,'--board',str(board),'--max-rounds',str(a.max_rounds),'--single-pass',str(state),'--grid-mm',str(GRID_MM)]
         if rips<a.max_rips:command.append('--may-rip')
         if first:command+=['--first',first]
         if a.nets:command+=['--nets',a.nets]
