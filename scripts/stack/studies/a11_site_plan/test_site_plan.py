@@ -22,6 +22,50 @@ HAVE_SCIPY = importlib.util.find_spec('scipy') is not None
 DOC = json.loads(site_plan.OUT.read_text())
 
 
+# DS-396: git blobs of the five boards at the record's provenance boards_sha256 (pre-T4 syncs), read from history.
+PINNED_BOARD_BLOBS = {'EL': 'd6fd02baf26b72506313e6c158cc42ba10264c05', 'JL': 'fc5dd70cfa904e12bac97290e228179e468d9631',
+                      'JR': 'a811459f8b6afb442ee782793ce93a24f01c0d39', 'K': 'ed3cd1b49d7048c177b358835f3b36ad230433ea',
+                      'P': '0540fa144d89497d622d4b3db5f1cf4c1e010f08'}
+
+
+def pinned_board_root(tmp):
+    """A tree that links every path of ROOT except the five board files, written from their pinned blobs."""
+    import os
+    import subprocess
+    files = {resite.sg.BOARD_FILES[k]: k for k in PINNED_BOARD_BLOBS}
+
+    def mirror(rel):
+        (tmp / rel).mkdir()
+        for entry in (ROOT / rel).iterdir():
+            path = rel + '/' + entry.name
+            if path in files:
+                data = subprocess.check_output(['git', '-C', str(ROOT), 'cat-file', 'blob', PINNED_BOARD_BLOBS[files[path]]])
+                if hashlib.sha256(data).hexdigest() != DOC['provenance']['boards_sha256'][files[path]]:
+                    raise AssertionError('pinned blob does not match boards_sha256 ' + files[path])
+                (tmp / path).write_bytes(data)
+            elif any(f.startswith(path + '/') for f in files):
+                mirror(path)
+            else:
+                os.symlink(entry, tmp / path)
+    for entry in ROOT.iterdir():
+        if entry.name == 'boards':
+            mirror('boards')
+        else:
+            os.symlink(entry, tmp / entry.name)
+    return tmp
+
+
+def pinned_gate(root):
+    """resite.Gate on the pinned tree; the specification is the same linked files, read from ROOT (led_identity)."""
+    lg = resite.lg
+    original = lg.led_identity
+    lg.led_identity = lambda names, spec_nets=None, root=None: original(names, spec_nets, root=ROOT)
+    try:
+        return resite.Gate(root)
+    finally:
+        lg.led_identity = original
+
+
 def setUpModule():
     global GATE
     GATE = resite.Gate(ROOT)
@@ -199,6 +243,11 @@ class L07Choice(unittest.TestCase):
             self.assertEqual(v['no_position_count'], len(v['no_position']))
 
     def test_comparison_recomputes(self):
+        # DS-396. Old: the comparison recomputed on the current boards and expected 'plan'. New: it recomputes on the
+        # boards at the record's pinned pre-T4 hashes (provenance boards_sha256) and checks the recorded counts, plan 2
+        # and alternative 8. Reason: after the T4 JL re-seat the synced JL board gives 2 against 2 and the tie picks the
+        # alternative, the site DS-390 already took (64.42, 131.61); the record carries that as its DS-396 correction.
+        import tempfile
         import fixings_plan as fp
         import l07_compare as lc
         r = self.row()
@@ -206,8 +255,15 @@ class L07Choice(unittest.TestCase):
             return
         sites = {k: {x: v[x] for x in ('slot_centre', 'direction', 'distance_mm', 'remaining_conflict_mm')}
                  for k, v in r['site_comparison']['sites'].items()}
-        again = lc.compare(GATE, fp.Screens(ROOT), 'JL-K-JL-L07', sites)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pinned_board_root(Path(tmp))
+            again = lc.compare(pinned_gate(root), fp.Screens(root), 'JL-K-JL-L07', sites)
+        recorded = {k: v['no_position_count'] for k, v in r['site_comparison']['sites'].items()}
+        self.assertEqual(recorded, {'plan': 2, 'alternative': 8})
+        self.assertEqual({k: v['no_position_count'] for k, v in again['sites'].items()}, recorded)
         self.assertEqual(again['chosen'], r['site_comparison']['chosen'])
+        self.assertEqual(DOC['corrections'][-1]['what'], 'plan site disqualified by DS-390; alternative taken; after '
+                         'the JL re-seat the count on the synced board is 2 against 2')
         for k in sites:
             self.assertEqual(again['sites'][k]['no_position'], r['site_comparison']['sites'][k]['no_position'], k)
 
