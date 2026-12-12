@@ -47,11 +47,26 @@
      "U3201",
      "U3202"
     ]
+   },
+   {
+    "step": "T4 JL moves chain step 3: SLV-R1 hole",
+    "file": "design/partition/retained-reseat/04-t4-jl-slv-r1-reseat.json",
+    "sha256": "308234066fc38be9b914a2728cfa1199e843147ace7e57bf293a744664899365",
+    "decision": "DS-385, DS-395 (1)",
+    "cause": "SLV-R1 hole (DS-385): U8103 with C8117 and C8118 as one group, R8105 and R8106 (U8102) and D8223 (U8216) alone, each in its own instance region at the nearer passing face; poses as applied by the oracle (apply.py) to the scratch JL board that passed the JL CI gate with the hole in place (errors 0, parity 0)",
+    "refs": [
+     "C8117",
+     "C8118",
+     "D8223",
+     "R8105",
+     "R8106",
+     "U8103"
+    ]
    }
   ],
-  "count": 25,
+  "count": 31,
   "poses_sha256_before": "7318522d158ab71d8acd9264a034455ea23d8ee0e04328d00b4516e279e87ca7",
-  "poses_sha256_after": "a8a26e3a7f47ace374bab25a4f7d51ce8f8d61a16a0c3d471e3fb558a34dd6cd",
+  "poses_sha256_after": "8ede18ffc738a271d4d6bf21e70452fc97a1f00ae9c9a7e2994c500a5e06bfb3",
   "poses_sha256_form": "sha256 of the poses object as compact sorted-key JSON",
   "replaced_poses": {
    "C117": {
@@ -108,11 +123,29 @@
     "side": "B.Cu",
     "kicad_orientation_deg": 0.0
    },
+   "C8117": {
+    "x_mm": 159.75,
+    "y_mm": 39.25,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8118": {
+    "x_mm": 159.75,
+    "y_mm": 32.25,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
    "D3201": {
     "x_mm": 61.875,
     "y_mm": 142.875,
     "side": "B.Cu",
     "kicad_orientation_deg": 90.0
+   },
+   "D8223": {
+    "x_mm": 155.35,
+    "y_mm": 33.625,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
    },
    "DH117": {
     "x_mm": 86.75,
@@ -168,6 +201,18 @@
     "side": "B.Cu",
     "kicad_orientation_deg": 0.0
    },
+   "R8105": {
+    "x_mm": 161.0,
+    "y_mm": 41.25,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8106": {
+    "x_mm": 157.5,
+    "y_mm": 41.25,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
    "RB1406": {
     "x_mm": 69.45,
     "y_mm": 127.525,
@@ -202,6 +247,12 @@
     "x_mm": 71.95,
     "y_mm": 135.97,
     "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U8103": {
+    "x_mm": 158.779999,
+    "y_mm": 35.77,
+    "side": "F.Cu",
     "kicad_orientation_deg": -90.0
    }
   }
@@ -1264,14 +1315,14 @@
    "kicad_orientation_deg": 0.0
   },
   "C8117": {
-   "x_mm": 159.75,
-   "y_mm": 39.25,
+   "x_mm": 110.0,
+   "y_mm": 29.25,
    "side": "F.Cu",
    "kicad_orientation_deg": 0.0
   },
   "C8118": {
-   "x_mm": 159.75,
-   "y_mm": 32.25,
+   "x_mm": 110.0,
+   "y_mm": 22.25,
    "side": "F.Cu",
    "kicad_orientation_deg": 0.0
   },
@@ -2374,8 +2425,8 @@
    "kicad_orientation_deg": 180.0
   },
   "D8223": {
-   "x_mm": 155.35,
-   "y_mm": 33.625,
+   "x_mm": 146.6,
+   "y_mm": 35.625,
    "side": "B.Cu",
    "kicad_orientation_deg": 180.0
   },
@@ -4222,16 +4273,16 @@
    "kicad_orientation_deg": 0.0
   },
   "R8105": {
-   "x_mm": 161.0,
-   "y_mm": 41.25,
-   "side": "F.Cu",
-   "kicad_orientation_deg": 0.0
+   "x_mm": 164.5,
+   "y_mm": 40.75,
+   "side": "B.Cu",
+   "kicad_orientation_deg": 180.0
   },
   "R8106": {
-   "x_mm": 157.5,
+   "x_mm": 153.5,
    "y_mm": 41.25,
-   "side": "F.Cu",
-   "kicad_orientation_deg": 0.0
+   "side": "B.Cu",
+   "kicad_orientation_deg": 180.0
   },
   "R8107": {
    "x_mm": 142.0,
@@ -5560,8 +5611,8 @@
    "kicad_orientation_deg": -90.0
   },
   "U8103": {
-   "x_mm": 158.779999,
-   "y_mm": 35.77,
+   "x_mm": 109.029998,
+   "y_mm": 25.769999999999996,
    "side": "F.Cu",
    "kicad_orientation_deg": -90.0
   },

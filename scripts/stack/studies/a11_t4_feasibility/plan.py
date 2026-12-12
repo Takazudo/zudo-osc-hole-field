@@ -13,8 +13,9 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / 'scripts/stack/studies/jr_ways_out')); sys.path.insert(0, str(ROOT / 'scripts/stack/studies/front_evict'))
 import blocks, fe_common as F
 
-EX = json.loads((ROOT / '.circuit-cache/a11-t3/jl-extract.json').read_text())
-ZONES = json.loads((ROOT / '.circuit-cache/a11-t4/jl-zones.json').read_text())
+# A11T4_EX / A11T4_ZONES select another base extract and zone dump (T4 SLV-R1 step, DS-395); defaults are the runs above.
+EX = json.loads((ROOT / os.environ.get('A11T4_EX', '.circuit-cache/a11-t3/jl-extract.json')).read_text())
+ZONES = json.loads((ROOT / os.environ.get('A11T4_ZONES', '.circuit-cache/a11-t4/jl-zones.json')).read_text())
 DEFN = json.loads((ROOT / 'design/boards/osc-jack-left.json').read_text())
 GATE = json.loads((ROOT / 'design/stack/geometry/links/link-gate.json').read_text())
 IO = F.load_io()

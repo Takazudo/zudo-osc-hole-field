@@ -196,6 +196,30 @@ class Reseat(unittest.TestCase):
         self.assertEqual(step['boards'], expected)
         self.assertEqual(sum(len(v) for v in expected.values()), 16)
 
+    def test_slv_r1_step_is_the_oracle_record_of_its_moves_file(self):
+        """DS-395 (1): step 04 holds the six SLV-R1 movers at the poses the oracle applied, its sources by hash."""
+        import hashlib
+        step = json.loads((ROOT / 'design/partition/retained-reseat/04-t4-jl-slv-r1-reseat.json').read_text())
+        src = step['source']
+        for key in ('path', 'record'):
+            self.assertEqual(hashlib.sha256((ROOT / src[key]).read_bytes()).hexdigest(), src[key + '_sha256' if key == 'record' else 'sha256'])
+        moves = json.loads((ROOT / src['path']).read_text())
+        rec = json.loads((ROOT / src['record']).read_text())
+        poses = step['boards']['osc-jack-left']
+        self.assertEqual(sorted(poses), sorted(moves['moves']))
+        self.assertEqual(sorted(poses), ['C8117', 'C8118', 'D8223', 'R8105', 'R8106', 'U8103'])
+        self.assertEqual(rec['scratch_jl_ci_gate']['errors'], 0)
+        self.assertEqual(rec['scratch_jl_ci_gate']['schematic_parity'], 0)
+        self.assertEqual(rec['host_checks']['parts_under_hole_after'], [])
+        for ref, m in moves['moves'].items():
+            self.assertEqual(poses[ref]['side'] != {'F': 'F.Cu', 'B': 'B.Cu'}[rec['u8103_compromise']['parts'][ref]['face'][0]], m['flip'], ref)
+            to = rec['u8103_compromise']['parts'][ref]['to']
+            self.assertAlmostEqual(poses[ref]['x_mm'], to[0], places=3)
+            self.assertAlmostEqual(poses[ref]['y_mm'], to[1], places=3)
+        for row in rec['u8103_compromise']['ds339_rows']:
+            self.assertTrue(row['same_face'])
+            self.assertLessEqual(row['after_mm'], row['cap_mm'])
+
     def test_jl_step_is_the_recorded_moves_file_plus_the_resited_connector(self):
         # DS-391 (2), DS-393 (3): exactly the parts in the recorded moves file plus the re-sited connectors (today
         # 24 parts and J700701), on JL only, at the poses of the oracle record that passed the JL CI gate.

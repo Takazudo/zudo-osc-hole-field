@@ -201,6 +201,13 @@ def build():
     floor=read('design/partition/floorplan-candidate.json');ports=read('design/partition/connector-packing-candidate.json');loom=read('design/partition/loom-candidate.json');optical=read('design/partition/stage-optical-candidate.json');gh=read('design/connectors/jst-gh.json')
     parts=io['physical_packages'];byref={p['ref']:p for p in parts};loc={p['ref']:p for p in floor['placements']}
     assignment=[{'ref':p['ref'],'board':board_for(p),'side':loc[p['ref']]['side'],'fitted':not p['dnp'],'source_region':p['regions'][0],'status':'DERIVED'} for p in parts]
+    # DS-395 (2): a re-seat step that moves a part to the other face (retained-placement reseated poses) sets its side;
+    # the floorplan rows and the posed lock keep their planned face.
+    from scripts.checks.floorplan_posed_lock import face_changes
+    faces=face_changes(ROOT)
+    for row in assignment:
+        change=faces.get(row['ref'])
+        if change and change[0]==row['board']:row['side']=change[1]
     errors=validate_assignment(parts,assignment,io)
     for name,receipt in [('connectors',ports),('loom',loom)]:
         if receipt.get('partition_source_digest')!=partition_source_digest(source):errors.append(name+': partition source digest drift')

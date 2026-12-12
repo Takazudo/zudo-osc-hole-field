@@ -34,6 +34,24 @@ def lock_rows(floorplan: dict, root: Path = ROOT) -> dict:
             if row['board'] in posed and not row.get('fixed') and row['ref'] in posed[row['board']]}
 
 
+def face_changes(root: Path = ROOT) -> dict:
+    """DS-395 (2): {ref: (board key, side)} for every re-seated part whose pose face differs from the pose it replaced
+    (retained-placement reseated.replaced_poses). The face must be one of the board's assembly_sides (STOP otherwise)."""
+    boards = json.loads((root / 'design/partition/partition-input.json').read_text())['boards']
+    out = {}
+    for key, bid in BOARDS.items():
+        data = json.loads((root / 'design/partition/retained-placement' / f'{bid}.json').read_text())
+        for ref, old in ((data.get('reseated') or {}).get('replaced_poses') or {}).items():
+            side = data['poses'][ref]['side']
+            if side == old['side']:
+                continue
+            if side not in boards[key]['assembly_sides']:
+                raise ValueError('STOP (DS-395 (2)): %s on %s re-seated to %s, which assembly_sides %s does not permit'
+                                 % (ref, key, side, boards[key]['assembly_sides']))
+            out[ref] = (key, side)
+    return out
+
+
 def load(root: Path = ROOT) -> dict:
     """{ref: floorplan row}; {} when no lock is tracked."""
     path = root / 'design/partition/floorplan-posed-lock.json'

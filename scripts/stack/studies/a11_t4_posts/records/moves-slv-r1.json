@@ -1,0 +1,252 @@
+{
+ "moves": {
+  "U8103": {
+   "flip": false,
+   "rot": 0,
+   "dx": -49.75,
+   "dy": -10.0
+  },
+  "C8117": {
+   "flip": false,
+   "rot": 0,
+   "dx": -49.75,
+   "dy": -10.0
+  },
+  "C8118": {
+   "flip": false,
+   "rot": 0,
+   "dx": -49.75,
+   "dy": -10.0
+  },
+  "R8105": {
+   "flip": true,
+   "rot": 0,
+   "dx": 3.5,
+   "dy": -0.5
+  },
+  "R8106": {
+   "flip": true,
+   "rot": 0,
+   "dx": -4.0,
+   "dy": 0.0
+  },
+  "D8223": {
+   "flip": false,
+   "rot": 0,
+   "dx": -8.75,
+   "dy": 2.0
+  }
+ },
+ "absolute": {},
+ "report": {
+  "U8103": {
+   "instance": "M5A",
+   "from": [
+    158.78,
+    35.77
+   ],
+   "to": [
+    109.03,
+    25.77
+   ],
+   "face": "F.Cu -> F.Cu",
+   "move_mm": 50.745
+  },
+  "C8117": {
+   "instance": "M5A",
+   "from": [
+    159.75,
+    39.25
+   ],
+   "to": [
+    110.0,
+    29.25
+   ],
+   "face": "F.Cu -> F.Cu",
+   "move_mm": 50.745
+  },
+  "C8118": {
+   "instance": "M5A",
+   "from": [
+    159.75,
+    32.25
+   ],
+   "to": [
+    110.0,
+    22.25
+   ],
+   "face": "F.Cu -> F.Cu",
+   "move_mm": 50.745
+  },
+  "R8105": {
+   "instance": "M5A",
+   "from": [
+    161.0,
+    41.25
+   ],
+   "to": [
+    164.5,
+    40.75
+   ],
+   "face": "F.Cu -> B.Cu",
+   "move_mm": 3.536
+  },
+  "R8106": {
+   "instance": "M5A",
+   "from": [
+    157.5,
+    41.25
+   ],
+   "to": [
+    153.5,
+    41.25
+   ],
+   "face": "F.Cu -> B.Cu",
+   "move_mm": 4.0
+  },
+  "D8223": {
+   "instance": "M5B",
+   "from": [
+    155.35,
+    33.625
+   ],
+   "to": [
+    146.6,
+    35.625
+   ],
+   "face": "B.Cu -> B.Cu",
+   "move_mm": 8.976
+  }
+ },
+ "plan": {
+  "U8103": {
+   "members": [
+    "U8103",
+    "C8117",
+    "C8118"
+   ],
+   "instance": "M5A",
+   "faces": {
+    "same face": {
+     "distance_mm": 50.7451,
+     "dx": -49.75,
+     "dy": -10.0,
+     "pivot_x": 159.4267
+    },
+    "flip": {
+     "distance_mm": 54.2039,
+     "dx": -32.0,
+     "dy": 43.75,
+     "pivot_x": 159.4267
+    }
+   },
+   "chosen": "same face",
+   "distance_mm": 50.7451
+  },
+  "R8105": {
+   "members": [
+    "R8105"
+   ],
+   "instance": "M5A",
+   "faces": {
+    "same face": {
+     "distance_mm": 8.0,
+     "dx": 0.0,
+     "dy": -8.0,
+     "pivot_x": 161.0
+    },
+    "flip": {
+     "distance_mm": 3.5355,
+     "dx": 3.5,
+     "dy": -0.5,
+     "pivot_x": 161.0
+    }
+   },
+   "chosen": "flip",
+   "distance_mm": 3.5355
+  },
+  "R8106": {
+   "members": [
+    "R8106"
+   ],
+   "instance": "M5A",
+   "faces": {
+    "same face": {
+     "distance_mm": 8.3104,
+     "dx": 2.25,
+     "dy": -8.0,
+     "pivot_x": 157.5
+    },
+    "flip": {
+     "distance_mm": 4.0,
+     "dx": -4.0,
+     "dy": 0.0,
+     "pivot_x": 157.5
+    }
+   },
+   "chosen": "flip",
+   "distance_mm": 4.0
+  },
+  "D8223": {
+   "members": [
+    "D8223"
+   ],
+   "instance": "M5B",
+   "faces": {
+    "same face": {
+     "distance_mm": 8.9757,
+     "dx": -8.75,
+     "dy": 2.0,
+     "pivot_x": 155.35
+    },
+    "flip": {
+     "distance_mm": 16.1109,
+     "dx": -12.0,
+     "dy": -10.75,
+     "pivot_x": 155.35
+    }
+   },
+   "chosen": "same face",
+   "distance_mm": 8.9757
+  }
+ },
+ "host_checks": {
+  "courtyard_overlaps": [],
+  "parts_under_hole_after": [],
+  "rows_failed": []
+ },
+ "rows": [
+  {
+   "class": "C1",
+   "ic": "U8103",
+   "pin": null,
+   "part": "C8117",
+   "cap_mm": 3.0,
+   "base_mm": 1.581,
+   "after_mm": 1.581,
+   "same_face": true
+  },
+  {
+   "class": "C1",
+   "ic": "U8103",
+   "pin": null,
+   "part": "C8118",
+   "cap_mm": 3.0,
+   "base_mm": 1.621,
+   "after_mm": 1.621,
+   "same_face": true
+  }
+ ],
+ "u8103_signal_nets_mm": {
+  "before": {
+   "X391259E9FCD73AE073BE": 16.824,
+   "X45FDB8EF5A1EA8A73540": 5.239,
+   "X8DFD2547BD3DB14A2F51": 8.752
+  },
+  "after": {
+   "X391259E9FCD73AE073BE": 47.098,
+   "X45FDB8EF5A1EA8A73540": 46.389,
+   "X8DFD2547BD3DB14A2F51": 45.823
+  }
+ }
+}
