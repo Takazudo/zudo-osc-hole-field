@@ -1,9 +1,10 @@
 {
  "schema_version": 1,
- "status": "RULED INPUT of ST-08 attempt a2, transcribed from the decision rows named per entry; hand-authored, not generated; the generator checks it and never moves or replaces a site",
+ "status": "RULED INPUT of ST-08 attempt a2, transcribed from the decision rows named per entry; hand-authored, not generated; the generator checks it and never moves or replaces a site. Addendum 11 T3 (DS-389): the sleeves are the DS-385 set (SLV-R1, SLV-U2, SLV-L1, SLV-L2); SLV-U1 is retired",
  "frame": "panel frame of design/grid/placements.lock.json (mm, origin at the panel's top-left, y down), the same on K and on the front board",
  "sleeves": [
-  {"id": "SLV-U1", "xy": [74, 28], "front_board": "JL", "length_class": "19.0", "decision": "DS-73, DS-76",
+  {"id": "SLV-R1", "xy": [159, 38], "front_board": "JL", "length_class": "19.0",
+   "decision": "DS-73 (reserve); DS-383 (2), DS-385, DS-389: replaces SLV-U1",
    "replacement_search": []},
   {"id": "SLV-U2", "xy": [244, 24], "front_board": "JR", "length_class": "19.0", "decision": "DS-73, DS-76",
    "replacement_search": []},
@@ -15,8 +16,11 @@
  ],
  "dropped": {"sites": "all twelve sites of DS-45 (JL-SUP-1 to -3, JR-SUP-1 to -3, K-SUP-3 to -8)", "decision": "DS-75, DS-76"},
  "reserve": [
-  {"id": "SLV-R1", "xy": [159, 38], "front_board": "JL", "length_class": "19.0", "decision": "DS-73",
-   "use": "a third long sleeve, only if ST-03 finds more than 1.4 mm above the post rows"}
+ ],
+ "retired": [
+  {"id": "SLV-U1", "xy": [74, 28], "front_board": "JL", "length_class": "19.0", "decision": "DS-73, DS-76",
+   "retired_by": "DS-383 (2), DS-385, DS-389",
+   "cause": "DS-256 cut-out: no K material at (74, 28) (FA step 6, DS-372); replaced by SLV-R1, the DS-385 sleeve set of the site plan (scripts/stack/studies/a11_site_plan/site-plan.json sleeves accepted)"}
  ],
  "alternatives": [
   {"id": "ALT-L1-A", "replaces": "SLV-L1", "xy": [97, 276], "front_board": "P", "decision": "DS-74"},

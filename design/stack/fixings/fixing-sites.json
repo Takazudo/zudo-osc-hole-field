@@ -7,19 +7,19 @@
   "regenerate": "python3 scripts/stack/fixings/fixings.py",
   "pins": {
    "files_sha256": {
-    "boards/osc-control/osc-control-routed-draft.kicad_pcb": "111c5af77fa5fff3ebe96de988197fac36f37eb54d332c66b36477fa3b6e7f44",
-    "boards/osc-core/osc-core.kicad_pcb": "e866406a65645fb0cc3a126b63c55172b0a8e5a1af2808132dd7665f1f1aa2f1",
-    "boards/osc-jack-left/osc-jack-left.kicad_pcb": "94d79e3d0b5db1ea7209eb4034c9e6206f8f96d5fe2afc73c92802adffc3e53b",
-    "boards/osc-jack-right/osc-jack-right.kicad_pcb": "1dc550996816da9f03815230de811fb47dea5b1f3a615f49a75637c5ee0bb423",
-    "boards/osc-stage-optical/osc-stage-optical.kicad_pcb": "7e0d9a25c13a5108439d391815409ddd60cc837db0563d45adb5f5a137fa2d61",
+    "boards/osc-control/osc-control-layout.kicad_pcb": "bd4530a78f5b6ca0e66236b9e0cabacd336abedacffc917c337af6f846d0474d",
+    "boards/osc-core/osc-core.kicad_pcb": "1f084c1cbf893d56fc79e9fe3b887b0610278ba32954b5a35343ce77af0f347e",
+    "boards/osc-jack-left/osc-jack-left.kicad_pcb": "4c04820e2688bff1a583a829425d84891273cb3486041d729f898d31fbdac113",
+    "boards/osc-jack-right/osc-jack-right.kicad_pcb": "40c2150cec98b0d0ca9ef68e21ed2c6a1d43ff52f61101698cca67e6101061f6",
+    "boards/osc-stage-optical/osc-stage-optical.kicad_pcb": "5c5f08fcb667f94b3b5412aa319be5f8d07786bfc232b4d8bceaf2b1715b8e81",
     "design/grid/placements.lock.json": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
-    "design/partition/partition.json": "f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b82f973eda91ba5c906ec521a",
-    "design/stack/fixings/ruled-list.json": "fb18e85e1c7a9be576a5c9d5d5efd2738999a86449afeae00e8ed84d65ce234d",
-    "scripts/stack/fixings/fixings.py": "d1b1dbe6eaab479aa1b890c1c7fd446d03411bab3259498b750862d41eb0f48c",
+    "design/partition/partition.json": "58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9c312beb93daa59e1ba703c0",
+    "design/stack/fixings/ruled-list.json": "da568c75f49374163eeb9d7cc1c2d2c8fea633627942d901e9e28274ca4c7c1f",
+    "scripts/stack/fixings/fixings.py": "842955299e81a3d55fb0116e361e20c469ae37d7293fa197b4249efa55b84cea",
     "scripts/stack/fixings/fixings_check.py": "02d565882c7211f2eebc1d36ef33d66922a04952382e30dac91d9616e46e76e7",
     "scripts/stack/fixings/fixings_readme.py": "f0e5a3a8452a51303192392a3022c93655fa9d5447e6e169deb3b3e78ae4ea62",
     "scripts/stack/geometry/kicad_extract.py": "23093e93bf8a5c9072310531d771f9592783673c13f9a23dd70eb9272505ecdd",
-    "scripts/stack/geometry/stackgeom.py": "4f802cfb20f2642e10082f0e0e64c03648d36f64f4da6b07120d5295c2624d31"
+    "scripts/stack/geometry/stackgeom.py": "b580e35aa4a25ce18dc84d7f9f199eb48e529d2c7775b162c07d5ae52cabe4f1"
    },
    "objects_sha256": {
     "design/stack/geometry/links/link-options.json fixing_keepout_radius_mm, board_edge_margin_mm": "e0e744f7e8e9844fe473c8da173cc8e8d2dc22e1fecf958cfb9eba2d8dafae3f",
@@ -31,7 +31,7 @@
     "design/stack/geometry/stack-candidate.json candidate.stack (K_rear_z_mm, K_rear_parts_z_mm)": "d4e9d88a0e832b1e80a1e0c1de5a1f475626e3c29fe7bfcb33a88203ce6bda16",
     "design/stack/geometry/stack-candidate.json candidate.sub_toggles": "6a4bc1070b774ce2b342e1e0ace16cd1aab0c416b8fe122be666a137d25302ff",
     "design/stack/geometry/stack-candidate.json candidate.tabs": "05c7f0282fafeddb9c658e463d780d229829827058ef5172951eb79cc034dd36",
-    "design/stack/power-posts/joint-design.json joints": "cb58dd654f2b169336a22d2bdef50de8448c63dca9c7dfb74e3e4d3980b0b218",
+    "design/stack/power-posts/joint-design.json joints": "df388ed0273512f8103b98a1275de62e6ec7e0429a645d65edf518afb255ed46",
     "design/stack/spacers/spacer-set.json sleeve, length_allowance_mm, members": "fed1446f89d2345d2692e822ac0e91b228c124d880bada37fdeb3c7f9bf4c436"
    },
    "decision_rows_sha256": {
@@ -52,10 +52,27 @@
   }
  },
  "verdict": "NEEDS_DESIGN",
- "ruled_findings": [
+ "ruled_findings": [],
+ "ruled_move_findings": [
   [
-   "SLV-U1",
-   "board edge of K within 3.80 mm"
+   "SLV-R1",
+   "C8117 on JL has no free position and no decision assigns it"
+  ],
+  [
+   "SLV-R1",
+   "R8105 on JL has no free position and no decision assigns it"
+  ],
+  [
+   "SLV-R1",
+   "R8106 on JL has no free position and no decision assigns it"
+  ],
+  [
+   "SLV-R1",
+   "U8103 on JL has no free position and no decision assigns it"
+  ],
+  [
+   "SLV-R1",
+   "U215 on K has no free position and no decision assigns it"
   ]
  ],
  "parameters": {
@@ -351,7 +368,7 @@
    "decision": "DS-43, DS-44, DS-75",
    "nearest_other_fixing": {
     "id": "POWER-P-AGND3",
-    "distance_mm": 14.637
+    "distance_mm": 15.133
    },
    "part_moves": [],
    "K_kicad_xy": [
@@ -633,7 +650,30 @@
     "id": "POWER-JR-AGND2",
     "distance_mm": 17.0
    },
-   "part_moves": [],
+   "part_moves": [
+    {
+     "board": "K",
+     "ref": "C4410",
+     "lib": "C1206",
+     "value": "100 nF C0G",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 4.6,
+     "in_keepout": false,
+     "ceramic_0805_or_larger_within_5mm": true,
+     "origin": [
+      278.14,
+      167.41
+     ],
+     "nearest_free_shift_mm": 0.5,
+     "nearest_free_origin": [
+      278.39,
+      167.843
+     ]
+    }
+   ],
    "K_kicad_xy": [
     378.5,
     210.0
@@ -753,30 +793,7 @@
     "id": "POWER-P--12V",
     "distance_mm": 17.0
    },
-   "part_moves": [
-    {
-     "board": "K",
-     "ref": "C4513",
-     "lib": "C1206",
-     "value": "100 nF C0G",
-     "class": "movable",
-     "faces": [
-      "F"
-     ],
-     "distance_mm": 4.13,
-     "in_keepout": false,
-     "ceramic_0805_or_larger_within_5mm": true,
-     "origin": [
-      169.06,
-      176.34
-     ],
-     "nearest_free_shift_mm": 1.5,
-     "nearest_free_origin": [
-      168.31,
-      177.639
-     ]
-    }
-   ],
+   "part_moves": [],
    "K_kicad_xy": [
     276.0,
     225.0
@@ -854,7 +871,7 @@
    "decision": "DS-43, DS-44, DS-75",
    "nearest_other_fixing": {
     "id": "POWER-P-AGND3",
-    "distance_mm": 11.511
+    "distance_mm": 11.5
    },
    "part_moves": [],
    "K_kicad_xy": [
@@ -872,11 +889,11 @@
    "active": true,
    "xy": [
     110.0,
-    174.5
+    175.0
    ],
    "front_xy": [
     110.0,
-    174.5
+    175.0
    ],
    "front_board": "P",
    "boards": [
@@ -894,28 +911,28 @@
    "decision": "DS-43, DS-44, DS-75",
    "nearest_other_fixing": {
     "id": "POWER-P-AGND2",
-    "distance_mm": 11.511
+    "distance_mm": 11.5
    },
    "part_moves": [],
    "K_kicad_xy": [
     210.0,
-    224.5
+    225.0
    ],
    "front_kicad_xy": [
     210.0,
-    224.5
+    225.0
    ]
   },
   {
-   "id": "SLV-U1",
+   "id": "SLV-R1",
    "kind": "sleeve added",
    "xy": [
-    74.0,
-    28.0
+    159.0,
+    38.0
    ],
    "front_xy": [
-    74.0,
-    28.0
+    159.0,
+    38.0
    ],
    "front_board": "JL",
    "boards": [
@@ -929,24 +946,250 @@
    },
    "length_class": "19.0",
    "nearest_other_fixing": {
-    "id": "POWER-JL-+5V",
-    "distance_mm": 132.0
+    "id": "SLV-U2",
+    "distance_mm": 86.145
    },
-   "edge_distance_mm": 8.0,
-   "findings": [
-    "board edge of K within 3.80 mm"
+   "edge_distance_mm": 17.5,
+   "findings": [],
+   "part_moves": [
+    {
+     "board": "JL",
+     "ref": "C8117",
+     "lib": "C0603",
+     "value": "100 nF",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.29,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      159.75,
+      39.25
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    },
+    {
+     "board": "JL",
+     "ref": "D8223",
+     "lib": "SOD-123",
+     "value": "BAS16GW-QX",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 3.294,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      155.35,
+      33.625
+     ],
+     "nearest_free_shift_mm": 11.75,
+     "nearest_free_origin": [
+      158.391,
+      22.275
+     ]
+    },
+    {
+     "board": "JL",
+     "ref": "R8105",
+     "lib": "R0603",
+     "value": "100000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 2.368,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      161.0,
+      41.25
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    },
+    {
+     "board": "JL",
+     "ref": "R8106",
+     "lib": "R0603",
+     "value": "1000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 2.34,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      157.5,
+      41.25
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    },
+    {
+     "board": "JL",
+     "ref": "U8103",
+     "lib": "TI_RRP0016A",
+     "value": "TMUX7412FRRPR",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      158.78,
+      35.77
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    },
+    {
+     "board": "K",
+     "ref": "C128",
+     "lib": "C0603",
+     "value": "100 nF",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.423,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      164.04,
+      39.36
+     ],
+     "nearest_free_shift_mm": 0.75,
+     "nearest_free_origin": [
+      164.79,
+      39.36
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "C205",
+     "lib": "C0805",
+     "value": "10 nF",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 1.58,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": true,
+     "origin": [
+      159.15,
+      34.21
+     ],
+     "nearest_free_shift_mm": 6.0,
+     "nearest_free_origin": [
+      156.15,
+      29.014
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "C220",
+     "lib": "C0603",
+     "value": "100 nF",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      159.64,
+      37.96
+     ],
+     "nearest_free_shift_mm": 5.25,
+     "nearest_free_origin": [
+      164.89,
+      37.96
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "U116",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "OPA4197IDR",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      158.3,
+      39.38
+     ],
+     "nearest_free_shift_mm": 8.5,
+     "nearest_free_origin": [
+      162.55,
+      46.741
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "U213",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "OPA4196IDR",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 2.951,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      164.7,
+      30.88
+     ],
+     "nearest_free_shift_mm": 1.25,
+     "nearest_free_origin": [
+      165.024,
+      29.673
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "U215",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "LF398M/NOPB",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 1.4,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      153.9,
+      36.68
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    }
    ],
-   "part_moves": [],
    "active": true,
-   "decision": "DS-73, DS-76",
-   "status": "ruled sleeve (DS-73, DS-76); screens FAIL",
+   "decision": "DS-73 (reserve); DS-383 (2), DS-385, DS-389: replaces SLV-U1",
+   "status": "ruled sleeve (DS-73 (reserve); DS-383 (2), DS-385, DS-389: replaces SLV-U1); screens pass",
    "K_kicad_xy": [
-    174.0,
-    78.0
+    259.0,
+    88.0
    ],
    "front_kicad_xy": [
-    174.0,
-    78.0
+    259.0,
+    88.0
    ]
   },
   {
@@ -972,123 +1215,12 @@
    },
    "length_class": "19.0",
    "nearest_other_fixing": {
-    "id": "POWER-JR-AGND1",
-    "distance_mm": 136.001
+    "id": "SLV-R1",
+    "distance_mm": 86.145
    },
    "edge_distance_mm": 4.0,
    "findings": [],
-   "part_moves": [
-    {
-     "board": "JR",
-     "ref": "D4203",
-     "lib": "SOT-23",
-     "value": "BAT54S,215",
-     "class": "movable",
-     "faces": [
-      "B"
-     ],
-     "distance_mm": 3.0,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      243.23,
-      28.81
-     ],
-     "nearest_free_shift_mm": 7.25,
-     "nearest_free_origin": [
-      243.23,
-      36.06
-     ]
-    },
-    {
-     "board": "JR",
-     "ref": "R8436",
-     "lib": "R0603",
-     "value": "1000 Ω",
-     "class": "movable",
-     "faces": [
-      "B"
-     ],
-     "distance_mm": 0.8,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      242.34,
-      25.71
-     ],
-     "nearest_free_shift_mm": 9.5,
-     "nearest_free_origin": [
-      242.34,
-      35.21
-     ]
-    },
-    {
-     "board": "K",
-     "ref": "Q4305",
-     "lib": "SOT-23",
-     "value": "MMBT3906,215",
-     "class": "movable",
-     "faces": [
-      "B"
-     ],
-     "distance_mm": 0.75,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      243.81,
-      26.68
-     ],
-     "nearest_free_shift_mm": 5.5,
-     "nearest_free_origin": [
-      238.497,
-      28.104
-     ]
-    },
-    {
-     "board": "K",
-     "ref": "Q4306",
-     "lib": "SOT-23",
-     "value": "MMBT3906,215",
-     "class": "movable",
-     "faces": [
-      "B"
-     ],
-     "distance_mm": 2.372,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      248.06,
-      26.68
-     ],
-     "nearest_free_shift_mm": 8.0,
-     "nearest_free_origin": [
-      248.06,
-      18.68
-     ]
-    },
-    {
-     "board": "K",
-     "ref": "R4380",
-     "lib": "R0603",
-     "value": "22 kΩ",
-     "class": "movable",
-     "faces": [
-      "B"
-     ],
-     "distance_mm": 4.0,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      249.64,
-      23.16
-     ],
-     "nearest_free_shift_mm": 0.25,
-     "nearest_free_origin": [
-      249.89,
-      23.16
-     ]
-    }
-   ],
+   "part_moves": [],
    "active": true,
    "decision": "DS-73, DS-76",
    "status": "ruled sleeve (DS-73, DS-76); screens pass",
@@ -1129,7 +1261,30 @@
    },
    "edge_distance_mm": 16.0,
    "findings": [],
-   "part_moves": [],
+   "part_moves": [
+    {
+     "board": "P",
+     "ref": "C3307",
+     "lib": "C0603",
+     "value": "100 nF",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 3.515,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      93.25,
+      280.475
+     ],
+     "nearest_free_shift_mm": 6.0,
+     "nearest_free_origin": [
+      98.446,
+      277.475
+     ]
+    }
+   ],
    "active": true,
    "decision": "DS-74, DS-76",
    "status": "ruled sleeve (DS-74, DS-76); screens pass",
@@ -1240,66 +1395,26 @@
      ]
     },
     {
-     "board": "K",
-     "ref": "R4243",
-     "lib": "R0603",
-     "value": "100 kΩ",
+     "board": "P",
+     "ref": "C230",
+     "lib": "C0603",
+     "value": "100 nF",
      "class": "movable",
      "faces": [
-      "F"
+      "B"
      ],
-     "distance_mm": 3.278,
+     "distance_mm": 3.7,
      "in_keepout": true,
      "ceramic_0805_or_larger_within_5mm": false,
      "origin": [
-      240.89,
-      226.16
+      249.3,
+      231.5
      ],
-     "nearest_free_shift_mm": 4.25,
+     "nearest_free_shift_mm": 0.25,
      "nearest_free_origin": [
-      237.209,
-      224.035
+      249.55,
+      231.5
      ]
-    },
-    {
-     "board": "K",
-     "ref": "U4215",
-     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
-     "value": "SN74HC00DR",
-     "class": "movable",
-     "faces": [
-      "F"
-     ],
-     "distance_mm": 0.75,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      248.45,
-      230.95
-     ],
-     "nearest_free_shift_mm": null,
-     "nearest_free_origin": null,
-     "decided_by": "the re-placement search of the room study at 25 mm (DS-74)"
-    },
-    {
-     "board": "K",
-     "ref": "U4226",
-     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
-     "value": "SN74HC00DR",
-     "class": "movable",
-     "faces": [
-      "F"
-     ],
-     "distance_mm": 0.87,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      238.18,
-      231.95
-     ],
-     "nearest_free_shift_mm": null,
-     "nearest_free_origin": null,
-     "decided_by": "the re-placement search of the room study at 25 mm (DS-74)"
     },
     {
      "board": "P",
@@ -1314,8 +1429,8 @@
      "in_keepout": true,
      "ceramic_0805_or_larger_within_5mm": false,
      "origin": [
-      243.7,
-      227.68
+      243.75,
+      227.5
      ],
      "nearest_free_shift_mm": null,
      "nearest_free_origin": null,
@@ -1357,12 +1472,11 @@
    },
    "length_class": "19.0",
    "nearest_other_fixing": {
-    "id": "SLV-U1",
-    "distance_mm": 67.724
+    "id": "POWER-JL-+12V",
+    "distance_mm": 141.522
    },
    "edge_distance_mm": 2.5,
    "site_conflicts": [
-    "SLV-U1 within 70 mm (67.72 mm)",
     "board edge of K within 2.00 mm"
    ],
    "active": false,
@@ -1400,8 +1514,8 @@
    },
    "length_class": "19.0",
    "nearest_other_fixing": {
-    "id": "SLV-U1",
-    "distance_mm": 85.207
+    "id": "POWER-JL-+12V",
+    "distance_mm": 86.731
    },
    "edge_distance_mm": 2.5,
    "site_conflicts": [
@@ -1854,102 +1968,19 @@
    ]
   }
  ],
- "reserve": [
+ "reserve": [],
+ "retired": [
   {
-   "id": "SLV-R1",
-   "kind": "reserve",
+   "id": "SLV-U1",
    "xy": [
-    159.0,
-    38.0
-   ],
-   "front_xy": [
-    159.0,
-    38.0
+    74,
+    28
    ],
    "front_board": "JL",
-   "boards": [
-    "K",
-    "JL"
-   ],
-   "gap_mm": 19.0,
-   "keepout_radius_mm": {
-    "K": 4.05,
-    "JL": 3.75
-   },
    "length_class": "19.0",
-   "nearest_other_fixing": {
-    "id": "SLV-U1",
-    "distance_mm": 85.586
-   },
-   "edge_distance_mm": 17.5,
-   "findings": [],
-   "part_moves": [
-    {
-     "board": "JL",
-     "ref": "C8117",
-     "lib": "C0603",
-     "value": "100 nF",
-     "class": "movable",
-     "faces": [
-      "F"
-     ],
-     "distance_mm": 0.57,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      158.405,
-      39.53
-     ],
-     "nearest_free_shift_mm": 3.75,
-     "nearest_free_origin": [
-      160.28,
-      42.778
-     ]
-    },
-    {
-     "board": "JL",
-     "ref": "D8120",
-     "lib": "SOD-123",
-     "value": "BAS16GW-QX",
-     "class": "movable",
-     "faces": [
-      "B"
-     ],
-     "distance_mm": 3.5,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      158.35,
-      42.75
-     ],
-     "nearest_free_shift_mm": 0.25,
-     "nearest_free_origin": [
-      158.35,
-      43.0
-     ]
-    },
-    {
-     "board": "JL",
-     "ref": "U8103",
-     "lib": "TI_RRP0016A",
-     "value": "TMUX7412FRRPR",
-     "class": "movable",
-     "faces": [
-      "F"
-     ],
-     "distance_mm": 0.0,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      158.78,
-      35.77
-     ],
-     "nearest_free_shift_mm": null,
-     "nearest_free_origin": null
-    }
-   ],
-   "decision": "DS-73",
-   "use": "a third long sleeve, only if ST-03 finds more than 1.4 mm above the post rows"
+   "decision": "DS-73, DS-76",
+   "retired_by": "DS-383 (2), DS-385, DS-389",
+   "cause": "DS-256 cut-out: no K material at (74, 28) (FA step 6, DS-372); replaced by SLV-R1, the DS-385 sleeve set of the site plan (scripts/stack/studies/a11_site_plan/site-plan.json sleeves accepted)"
   }
  ],
  "alternatives": [
@@ -1981,7 +2012,181 @@
    },
    "edge_distance_mm": 16.0,
    "findings": [],
-   "part_moves": [],
+   "part_moves": [
+    {
+     "board": "K",
+     "ref": "C1507",
+     "lib": "C0603",
+     "value": "1e-08 F",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 0.9,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      98.86,
+      276.24
+     ],
+     "nearest_free_shift_mm": 5.75,
+     "nearest_free_origin": [
+      97.372,
+      281.794
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "C1544",
+     "lib": "C0603",
+     "value": "100 nF",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 2.12,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      98.86,
+      272.44
+     ],
+     "nearest_free_shift_mm": 4.25,
+     "nearest_free_origin": [
+      95.179,
+      270.315
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "C8408",
+     "lib": "C0603",
+     "value": "1e-11 F",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.58,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      98.14,
+      271.46
+     ],
+     "nearest_free_shift_mm": 0.5,
+     "nearest_free_origin": [
+      98.011,
+      270.977
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R1533",
+     "lib": "R0603",
+     "value": "1000 Ω",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 3.342,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      100.74,
+      279.51
+     ],
+     "nearest_free_shift_mm": 0.75,
+     "nearest_free_origin": [
+      101.115,
+      280.16
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R8433",
+     "lib": "R0603",
+     "value": "100000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.9,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      98.81,
+      274.54
+     ],
+     "nearest_free_shift_mm": 5.75,
+     "nearest_free_origin": [
+      101.685,
+      279.52
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R8434",
+     "lib": "R0603",
+     "value": "100000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.5,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      101.41,
+      275.74
+     ],
+     "nearest_free_shift_mm": 3.5,
+     "nearest_free_origin": [
+      102.316,
+      279.121
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "U1513",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "OPA4196IDR",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 3.3,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      104.0,
+      273.18
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    },
+    {
+     "board": "K",
+     "ref": "U8410",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "OPA4196IDR",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.982,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      103.9,
+      268.95
+     ],
+     "nearest_free_shift_mm": 0.25,
+     "nearest_free_origin": [
+      104.15,
+      268.95
+     ]
+    }
+   ],
    "decision": "DS-74",
    "replaces": "SLV-L1"
   },
@@ -2013,7 +2218,244 @@
    },
    "edge_distance_mm": 16.0,
    "findings": [],
-   "part_moves": [],
+   "part_moves": [
+    {
+     "board": "K",
+     "ref": "C1507",
+     "lib": "C0603",
+     "value": "1e-08 F",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 1.18,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      98.86,
+      276.24
+     ],
+     "nearest_free_shift_mm": 3.0,
+     "nearest_free_origin": [
+      95.962,
+      277.016
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "C1544",
+     "lib": "C0603",
+     "value": "100 nF",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 2.254,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      98.86,
+      272.44
+     ],
+     "nearest_free_shift_mm": 2.5,
+     "nearest_free_origin": [
+      96.36,
+      272.44
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "C8408",
+     "lib": "C0603",
+     "value": "1e-11 F",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.782,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      98.14,
+      271.46
+     ],
+     "nearest_free_shift_mm": 0.5,
+     "nearest_free_origin": [
+      97.657,
+      271.331
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R1533",
+     "lib": "R0603",
+     "value": "1000 Ω",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 2.6,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      100.74,
+      279.51
+     ],
+     "nearest_free_shift_mm": 1.5,
+     "nearest_free_origin": [
+      100.74,
+      281.01
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R1534",
+     "lib": "R0603",
+     "value": "1e+07 Ω",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 3.22,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      103.81,
+      280.24
+     ],
+     "nearest_free_shift_mm": 1.0,
+     "nearest_free_origin": [
+      104.676,
+      280.74
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R8431",
+     "lib": "R0603",
+     "value": "1000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 1.8,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      103.71,
+      275.74
+     ],
+     "nearest_free_shift_mm": 4.0,
+     "nearest_free_origin": [
+      105.71,
+      279.204
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R8433",
+     "lib": "R0603",
+     "value": "100000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 1.28,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      98.81,
+      274.54
+     ],
+     "nearest_free_shift_mm": 3.0,
+     "nearest_free_origin": [
+      95.912,
+      275.316
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R8434",
+     "lib": "R0603",
+     "value": "100000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      101.41,
+      275.74
+     ],
+     "nearest_free_shift_mm": 5.5,
+     "nearest_free_origin": [
+      95.91,
+      275.74
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "U1513",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "OPA4196IDR",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      104.0,
+      273.18
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    },
+    {
+     "board": "K",
+     "ref": "U8410",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "OPA4196IDR",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 2.37,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      103.9,
+      268.95
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    },
+    {
+     "board": "P",
+     "ref": "J704201",
+     "lib": "Hirose_FH12-14S-0.5SH_Horizontal",
+     "value": "FH12-14S-0.5SH(55)",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 0.45,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      107.75,
+      276.25
+     ],
+     "nearest_free_shift_mm": 3.5,
+     "nearest_free_origin": [
+      111.25,
+      276.25
+     ]
+    }
+   ],
    "decision": "DS-74",
    "replaces": "SLV-L1"
   },
@@ -2120,156 +2562,68 @@
     },
     {
      "board": "K",
-     "ref": "C4237",
+     "ref": "C7403",
      "lib": "C0603",
-     "value": "100 nF",
+     "value": "1e-10 F",
      "class": "movable",
      "faces": [
       "F"
      ],
-     "distance_mm": 3.79,
+     "distance_mm": 3.45,
      "in_keepout": true,
      "ceramic_0805_or_larger_within_5mm": false,
      "origin": [
-      265.21,
-      230.59
+      264.54,
+      223.16
      ],
-     "nearest_free_shift_mm": 0.5,
+     "nearest_free_shift_mm": 5.5,
      "nearest_free_origin": [
-      265.71,
-      230.59
+      260.651,
+      219.271
      ]
     },
     {
      "board": "K",
-     "ref": "R4247",
-     "lib": "R0603",
-     "value": "4.7 kΩ",
-     "class": "movable",
-     "faces": [
-      "F"
-     ],
-     "distance_mm": 3.68,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      256.41,
-      225.64
-     ],
-     "nearest_free_shift_mm": 0.5,
-     "nearest_free_origin": [
-      255.977,
-      225.89
-     ]
-    },
-    {
-     "board": "K",
-     "ref": "R4484",
-     "lib": "R0603",
-     "value": "100 kΩ",
+     "ref": "J702502",
+     "lib": "Hirose_FH12-14S-0.5SH_Horizontal",
+     "value": "FH12-14S-0.5SH(55)",
      "class": "movable",
      "faces": [
       "B"
      ],
-     "distance_mm": 3.645,
+     "distance_mm": 1.798,
      "in_keepout": true,
      "ceramic_0805_or_larger_within_5mm": false,
      "origin": [
-      257.41,
-      222.89
-     ],
-     "nearest_free_shift_mm": 0.5,
-     "nearest_free_origin": [
-      256.927,
-      222.761
-     ]
-    },
-    {
-     "board": "K",
-     "ref": "U4212",
-     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
-     "value": "SN74HC14DR",
-     "class": "movable",
-     "faces": [
-      "B"
-     ],
-     "distance_mm": 1.75,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      260.7,
-      233.43
+      253.25,
+      223.188
      ],
      "nearest_free_shift_mm": 2.5,
      "nearest_free_origin": [
-      260.7,
-      235.93
+      250.75,
+      223.188
      ]
     },
     {
      "board": "K",
-     "ref": "U4220",
-     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
-     "value": "SN74HC00DR",
+     "ref": "R7413",
+     "lib": "R0603",
+     "value": "100 Ω",
      "class": "movable",
      "faces": [
       "F"
      ],
-     "distance_mm": 1.75,
+     "distance_mm": 3.42,
      "in_keepout": true,
      "ceramic_0805_or_larger_within_5mm": false,
      "origin": [
-      260.2,
-      233.7
+      261.31,
+      221.94
      ],
-     "nearest_free_shift_mm": 2.5,
+     "nearest_free_shift_mm": 0.75,
      "nearest_free_origin": [
-      260.2,
-      236.2
-     ]
-    },
-    {
-     "board": "K",
-     "ref": "U4221",
-     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
-     "value": "SN74HC00DR",
-     "class": "movable",
-     "faces": [
-      "B"
-     ],
-     "distance_mm": 0.0,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      263.2,
-      222.18
-     ],
-     "nearest_free_shift_mm": 11.0,
-     "nearest_free_origin": [
-      252.575,
-      225.027
-     ]
-    },
-    {
-     "board": "K",
-     "ref": "U4401",
-     "lib": "SOIC-8_3.9x4.9mm_P1.27mm",
-     "value": "REF5050AIDR",
-     "class": "movable",
-     "faces": [
-      "F"
-     ],
-     "distance_mm": 0.0,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      261.7,
-      224.56
-     ],
-     "nearest_free_shift_mm": 7.0,
-     "nearest_free_origin": [
-      256.75,
-      219.61
+      260.935,
+      221.29
      ]
     },
     {
@@ -2285,8 +2639,8 @@
      "in_keepout": true,
      "ceramic_0805_or_larger_within_5mm": false,
      "origin": [
-      260.7,
-      227.68
+      260.75,
+      227.5
      ],
      "nearest_free_shift_mm": null,
      "nearest_free_origin": null
@@ -2365,42 +2719,27 @@
   "plate_covers": true
  },
  "parts": {
-  "movable_in_sleeve_keepouts": 12,
-  "without_free_position": 3,
-  "without_free_position_not_decided": 0
+  "movable_in_sleeve_keepouts": 17,
+  "without_free_position": 6,
+  "without_free_position_not_decided": 5
  },
  "coverage": {
   "screen_mm": 90.0,
   "overall": [
-   95.708,
+   93.606,
    [
-    160.0,
-    70.0
+    4.0,
+    247.0
    ]
   ],
   "above_post_rows": {
-   "farthest_mm": 95.708,
+   "farthest_mm": 88.438,
    "at": [
-    160.0,
-    70.0
+    314.0,
+    79.0
    ],
-   "nodes_beyond_screen": 165,
-   "clusters": [
-    {
-     "box": [
-      152.0,
-      57.0,
-      168.0,
-      76.0
-     ],
-     "nodes": 165,
-     "farthest_mm": 95.708,
-     "at": [
-      160.0,
-      70.0
-     ]
-    }
-   ]
+   "nodes_beyond_screen": 0,
+   "clusters": []
   },
   "below_post_rows": {
    "farthest_mm": 93.606,
@@ -2448,7 +2787,7 @@
    ]
   ],
   "nearest_post_mm": {
-   "SLV-U1": 132.0,
+   "SLV-R1": 126.649,
    "SLV-U2": 136.001,
    "SLV-L1": 101.15,
    "SLV-L2": 70.002
@@ -2472,7 +2811,7 @@
     [
      108.0,
      24.0,
-     5
+     3
     ],
     [
      125.0,
@@ -2482,472 +2821,468 @@
     [
      142.0,
      24.0,
-     5
+     4
     ],
     [
      159.0,
      24.0,
-     5
-    ],
-    [
-     108.0,
-     25.0,
-     5
-    ],
-    [
-     125.0,
-     25.0,
-     4
-    ],
-    [
-     142.0,
-     25.0,
-     5
-    ],
-    [
-     159.0,
-     25.0,
-     6
-    ],
-    [
-     108.0,
-     33.0,
-     3
-    ],
-    [
-     125.0,
-     33.0,
-     3
-    ],
-    [
-     142.0,
-     33.0,
-     2
-    ],
-    [
-     159.0,
-     33.0,
-     2
-    ],
-    [
-     108.0,
-     34.0,
-     4
-    ],
-    [
-     125.0,
-     34.0,
-     4
-    ],
-    [
-     142.0,
-     34.0,
-     2
-    ],
-    [
-     159.0,
-     34.0,
-     2
-    ],
-    [
-     108.0,
-     35.0,
-     5
-    ],
-    [
-     125.0,
-     35.0,
-     4
-    ],
-    [
-     142.0,
-     35.0,
-     2
-    ],
-    [
-     159.0,
-     35.0,
-     2
-    ],
-    [
-     108.0,
-     36.0,
-     4
-    ],
-    [
-     125.0,
-     36.0,
-     4
-    ],
-    [
-     142.0,
-     36.0,
-     3
-    ],
-    [
-     159.0,
-     36.0,
-     2
-    ],
-    [
-     108.0,
-     37.0,
-     2
-    ],
-    [
-     125.0,
-     37.0,
-     4
-    ],
-    [
-     142.0,
-     37.0,
-     3
-    ],
-    [
-     159.0,
-     37.0,
-     2
-    ],
-    [
-     108.0,
-     38.0,
-     1
-    ],
-    [
-     125.0,
-     38.0,
-     4
-    ],
-    [
-     142.0,
-     38.0,
-     1
-    ],
-    [
-     159.0,
-     38.0,
-     1
-    ],
-    [
-     108.0,
-     39.0,
-     2
-    ],
-    [
-     125.0,
-     39.0,
-     3
-    ],
-    [
-     142.0,
-     39.0,
-     2
-    ],
-    [
-     159.0,
-     39.0,
-     2
-    ],
-    [
-     108.0,
-     47.0,
-     1
-    ],
-    [
-     125.0,
-     47.0,
-     1
-    ],
-    [
-     142.0,
-     47.0,
-     2
-    ],
-    [
-     159.0,
-     47.0,
-     2
-    ],
-    [
-     108.0,
-     48.0,
-     1
-    ],
-    [
-     125.0,
-     48.0,
-     1
-    ],
-    [
-     142.0,
-     48.0,
-     2
-    ],
-    [
-     159.0,
-     48.0,
-     2
-    ],
-    [
-     108.0,
-     49.0,
-     1
-    ],
-    [
-     125.0,
-     49.0,
-     1
-    ],
-    [
-     142.0,
-     49.0,
-     2
-    ],
-    [
-     159.0,
-     49.0,
-     2
-    ],
-    [
-     108.0,
-     50.0,
-     1
-    ],
-    [
-     125.0,
-     50.0,
-     1
-    ],
-    [
-     142.0,
-     50.0,
-     2
-    ],
-    [
-     159.0,
-     50.0,
-     3
-    ],
-    [
-     108.0,
-     51.0,
-     1
-    ],
-    [
-     125.0,
-     51.0,
-     1
-    ],
-    [
-     142.0,
-     51.0,
-     4
-    ],
-    [
-     159.0,
-     51.0,
-     3
-    ],
-    [
-     108.0,
-     52.0,
-     2
-    ],
-    [
-     125.0,
-     52.0,
-     2
-    ],
-    [
-     142.0,
-     52.0,
-     5
-    ],
-    [
-     159.0,
-     52.0,
-     3
-    ],
-    [
-     108.0,
-     53.0,
-     2
-    ],
-    [
-     125.0,
-     53.0,
-     2
-    ],
-    [
-     142.0,
-     53.0,
-     5
-    ],
-    [
-     159.0,
-     53.0,
-     3
-    ],
-    [
-     108.0,
-     61.0,
-     3
-    ],
-    [
-     125.0,
-     61.0,
-     2
-    ],
-    [
-     142.0,
-     61.0,
-     2
-    ],
-    [
-     159.0,
-     61.0,
      7
     ],
     [
      108.0,
-     62.0,
+     25.0,
      3
     ],
     [
      125.0,
-     62.0,
-     3
+     25.0,
+     5
     ],
     [
      142.0,
-     62.0,
-     4
+     25.0,
+     5
     ],
     [
      159.0,
-     62.0,
+     25.0,
      7
     ],
     [
      108.0,
-     63.0,
-     3
+     33.0,
+     2
     ],
     [
      125.0,
-     63.0,
+     33.0,
      3
     ],
     [
      142.0,
-     63.0,
+     33.0,
      3
     ],
     [
      159.0,
-     63.0,
-     6
-    ],
-    [
-     108.0,
-     64.0,
-     3
-    ],
-    [
-     125.0,
-     64.0,
-     3
-    ],
-    [
-     142.0,
-     64.0,
-     3
-    ],
-    [
-     159.0,
-     64.0,
+     33.0,
      5
     ],
     [
      108.0,
-     65.0,
-     3
+     34.0,
+     1
     ],
     [
      125.0,
-     65.0,
-     3
+     34.0,
+     4
     ],
     [
      142.0,
-     65.0,
-     3
+     34.0,
+     4
     ],
     [
      159.0,
-     65.0,
-     4
+     34.0,
+     5
     ],
     [
      108.0,
-     66.0,
-     4
+     35.0,
+     1
     ],
     [
      125.0,
-     66.0,
-     3
+     35.0,
+     4
     ],
     [
      142.0,
-     66.0,
-     3
+     35.0,
+     5
     ],
     [
      159.0,
-     66.0,
-     4
+     35.0,
+     5
     ],
     [
      108.0,
-     67.0,
-     4
+     36.0,
+     1
     ],
     [
      125.0,
-     67.0,
-     3
+     36.0,
+     4
     ],
     [
      142.0,
-     67.0,
-     3
+     36.0,
+     5
     ],
     [
      159.0,
-     67.0,
+     36.0,
+     5
+    ],
+    [
+     108.0,
+     37.0,
      2
+    ],
+    [
+     125.0,
+     37.0,
+     5
+    ],
+    [
+     142.0,
+     37.0,
+     5
+    ],
+    [
+     159.0,
+     37.0,
+     6
+    ],
+    [
+     108.0,
+     38.0,
+     2
+    ],
+    [
+     125.0,
+     38.0,
+     5
+    ],
+    [
+     142.0,
+     38.0,
+     6
+    ],
+    [
+     159.0,
+     38.0,
+     5
+    ],
+    [
+     108.0,
+     39.0,
+     2
+    ],
+    [
+     125.0,
+     39.0,
+     5
+    ],
+    [
+     142.0,
+     39.0,
+     5
+    ],
+    [
+     159.0,
+     39.0,
+     8
+    ],
+    [
+     108.0,
+     47.0,
+     7
+    ],
+    [
+     125.0,
+     47.0,
+     6
+    ],
+    [
+     142.0,
+     47.0,
+     5
+    ],
+    [
+     159.0,
+     47.0,
+     5
+    ],
+    [
+     108.0,
+     48.0,
+     8
+    ],
+    [
+     125.0,
+     48.0,
+     6
+    ],
+    [
+     142.0,
+     48.0,
+     6
+    ],
+    [
+     159.0,
+     48.0,
+     5
+    ],
+    [
+     108.0,
+     49.0,
+     8
+    ],
+    [
+     125.0,
+     49.0,
+     6
+    ],
+    [
+     142.0,
+     49.0,
+     5
+    ],
+    [
+     159.0,
+     49.0,
+     6
+    ],
+    [
+     108.0,
+     50.0,
+     8
+    ],
+    [
+     125.0,
+     50.0,
+     7
+    ],
+    [
+     142.0,
+     50.0,
+     6
+    ],
+    [
+     159.0,
+     50.0,
+     7
+    ],
+    [
+     108.0,
+     51.0,
+     10
+    ],
+    [
+     125.0,
+     51.0,
+     6
+    ],
+    [
+     142.0,
+     51.0,
+     7
+    ],
+    [
+     159.0,
+     51.0,
+     6
+    ],
+    [
+     108.0,
+     52.0,
+     11
+    ],
+    [
+     125.0,
+     52.0,
+     6
+    ],
+    [
+     142.0,
+     52.0,
+     8
+    ],
+    [
+     159.0,
+     52.0,
+     7
+    ],
+    [
+     108.0,
+     53.0,
+     9
+    ],
+    [
+     125.0,
+     53.0,
+     8
+    ],
+    [
+     142.0,
+     53.0,
+     9
+    ],
+    [
+     159.0,
+     53.0,
+     6
+    ],
+    [
+     108.0,
+     61.0,
+     8
+    ],
+    [
+     125.0,
+     61.0,
+     7
+    ],
+    [
+     142.0,
+     61.0,
+     8
+    ],
+    [
+     159.0,
+     61.0,
+     9
+    ],
+    [
+     108.0,
+     62.0,
+     8
+    ],
+    [
+     125.0,
+     62.0,
+     8
+    ],
+    [
+     142.0,
+     62.0,
+     8
+    ],
+    [
+     159.0,
+     62.0,
+     9
+    ],
+    [
+     108.0,
+     63.0,
+     8
+    ],
+    [
+     125.0,
+     63.0,
+     8
+    ],
+    [
+     142.0,
+     63.0,
+     8
+    ],
+    [
+     159.0,
+     63.0,
+     8
+    ],
+    [
+     108.0,
+     64.0,
+     9
+    ],
+    [
+     125.0,
+     64.0,
+     7
+    ],
+    [
+     142.0,
+     64.0,
+     7
+    ],
+    [
+     159.0,
+     64.0,
+     7
+    ],
+    [
+     108.0,
+     65.0,
+     9
+    ],
+    [
+     125.0,
+     65.0,
+     7
+    ],
+    [
+     142.0,
+     65.0,
+     6
+    ],
+    [
+     159.0,
+     65.0,
+     5
+    ],
+    [
+     108.0,
+     66.0,
+     8
+    ],
+    [
+     125.0,
+     66.0,
+     7
+    ],
+    [
+     142.0,
+     66.0,
+     5
+    ],
+    [
+     159.0,
+     66.0,
+     4
+    ],
+    [
+     108.0,
+     67.0,
+     7
+    ],
+    [
+     125.0,
+     67.0,
+     5
+    ],
+    [
+     142.0,
+     67.0,
+     4
+    ],
+    [
+     159.0,
+     67.0,
+     3
     ]
    ]
   },
   "JR": {
    "clear": 176,
-   "all_parts_free": 2,
+   "all_parts_free": 31,
    "clear_outside_70_mm_of_every_post": 176,
    "columns_x_of_all_parts_free": [
-    244.0
+    193.0,
+    210.0,
+    244.0,
+    261.0,
+    278.0,
+    295.0
    ],
-   "all_parts_free_nodes": [
-    [
-     244.0,
-     24.0
-    ],
-    [
-     244.0,
-     25.0
-    ]
-   ],
+   "all_parts_free_nodes": null,
    "y_range": [
     24.0,
     70.0
@@ -2959,17 +3294,17 @@
     [
      193.0,
      24.0,
-     4
+     0
     ],
     [
      210.0,
      24.0,
-     5
+     1
     ],
     [
      227.0,
      24.0,
-     5
+     1
     ],
     [
      244.0,
@@ -2984,34 +3319,34 @@
     [
      278.0,
      24.0,
-     4
+     0
     ],
     [
      295.0,
      24.0,
-     2
+     0
     ],
     [
      193.0,
-     25.0,
-     4
-    ],
-    [
-     210.0,
-     25.0,
-     5
-    ],
-    [
-     227.0,
-     25.0,
-     5
-    ],
-    [
-     244.0,
      25.0,
      0
     ],
     [
+     210.0,
+     25.0,
+     1
+    ],
+    [
+     227.0,
+     25.0,
+     1
+    ],
+    [
+     244.0,
+     25.0,
+     1
+    ],
+    [
      261.0,
      25.0,
      1
@@ -3019,27 +3354,27 @@
     [
      278.0,
      25.0,
-     4
+     0
     ],
     [
      295.0,
      25.0,
-     2
+     0
     ],
     [
      193.0,
      33.0,
-     2
+     1
     ],
     [
      210.0,
      33.0,
-     3
+     1
     ],
     [
      227.0,
      33.0,
-     3
+     1
     ],
     [
      244.0,
@@ -3049,32 +3384,32 @@
     [
      261.0,
      33.0,
-     2
+     1
     ],
     [
      278.0,
      33.0,
-     3
+     0
     ],
     [
      295.0,
      33.0,
-     3
+     1
     ],
     [
      193.0,
      34.0,
-     2
+     1
     ],
     [
      210.0,
      34.0,
-     3
+     1
     ],
     [
      227.0,
      34.0,
-     3
+     1
     ],
     [
      244.0,
@@ -3089,147 +3424,147 @@
     [
      278.0,
      34.0,
-     2
+     0
     ],
     [
      295.0,
      34.0,
-     3
+     1
     ],
     [
      193.0,
      35.0,
-     2
+     1
     ],
     [
      210.0,
      35.0,
-     3
+     1
     ],
     [
      227.0,
      35.0,
-     3
+     1
     ],
     [
      244.0,
      35.0,
-     1
+     2
     ],
     [
      261.0,
      35.0,
-     3
+     1
     ],
     [
      278.0,
      35.0,
-     3
+     0
     ],
     [
      295.0,
      35.0,
-     3
+     1
     ],
     [
      193.0,
      36.0,
-     2
+     1
     ],
     [
      210.0,
      36.0,
+     1
+    ],
+    [
+     227.0,
+     36.0,
+     1
+    ],
+    [
+     244.0,
+     36.0,
+     2
+    ],
+    [
+     261.0,
+     36.0,
+     0
+    ],
+    [
+     278.0,
+     36.0,
+     0
+    ],
+    [
+     295.0,
+     36.0,
+     1
+    ],
+    [
+     193.0,
+     37.0,
+     1
+    ],
+    [
+     210.0,
+     37.0,
+     1
+    ],
+    [
+     227.0,
+     37.0,
+     1
+    ],
+    [
+     244.0,
+     37.0,
+     2
+    ],
+    [
+     261.0,
+     37.0,
+     0
+    ],
+    [
+     278.0,
+     37.0,
+     0
+    ],
+    [
+     295.0,
+     37.0,
+     1
+    ],
+    [
+     193.0,
+     38.0,
+     1
+    ],
+    [
+     210.0,
+     38.0,
+     1
+    ],
+    [
+     227.0,
+     38.0,
+     2
+    ],
+    [
+     244.0,
+     38.0,
      4
     ],
     [
-     227.0,
-     36.0,
-     3
-    ],
-    [
-     244.0,
-     36.0,
-     1
-    ],
-    [
-     261.0,
-     36.0,
-     3
-    ],
-    [
-     278.0,
-     36.0,
-     3
-    ],
-    [
-     295.0,
-     36.0,
-     3
-    ],
-    [
-     193.0,
-     37.0,
-     2
-    ],
-    [
-     210.0,
-     37.0,
-     4
-    ],
-    [
-     227.0,
-     37.0,
-     3
-    ],
-    [
-     244.0,
-     37.0,
-     1
-    ],
-    [
-     261.0,
-     37.0,
-     3
-    ],
-    [
-     278.0,
-     37.0,
-     3
-    ],
-    [
-     295.0,
-     37.0,
-     3
-    ],
-    [
-     193.0,
-     38.0,
-     2
-    ],
-    [
-     210.0,
-     38.0,
-     4
-    ],
-    [
-     227.0,
-     38.0,
-     4
-    ],
-    [
-     244.0,
-     38.0,
-     1
-    ],
-    [
      261.0,
      38.0,
-     1
+     0
     ],
     [
      278.0,
      38.0,
-     1
+     0
     ],
     [
      295.0,
@@ -3239,562 +3574,562 @@
     [
      193.0,
      39.0,
-     5
+     1
     ],
     [
      210.0,
      39.0,
-     5
-    ],
-    [
-     227.0,
-     39.0,
-     5
-    ],
-    [
-     244.0,
-     39.0,
-     4
-    ],
-    [
-     261.0,
-     39.0,
-     2
-    ],
-    [
-     278.0,
-     39.0,
-     3
-    ],
-    [
-     295.0,
-     39.0,
-     4
-    ],
-    [
-     193.0,
-     47.0,
-     2
-    ],
-    [
-     210.0,
-     47.0,
-     2
-    ],
-    [
-     227.0,
-     47.0,
-     3
-    ],
-    [
-     244.0,
-     47.0,
-     3
-    ],
-    [
-     261.0,
-     47.0,
-     4
-    ],
-    [
-     278.0,
-     47.0,
-     3
-    ],
-    [
-     295.0,
-     47.0,
-     2
-    ],
-    [
-     193.0,
-     48.0,
-     2
-    ],
-    [
-     210.0,
-     48.0,
      1
     ],
     [
      227.0,
-     48.0,
+     39.0,
      2
     ],
     [
      244.0,
-     48.0,
+     39.0,
      3
     ],
     [
      261.0,
-     48.0,
-     4
+     39.0,
+     1
     ],
     [
      278.0,
-     48.0,
-     3
+     39.0,
+     0
     ],
     [
      295.0,
-     48.0,
+     39.0,
      2
     ],
     [
      193.0,
-     49.0,
-     2
+     47.0,
+     1
     ],
     [
      210.0,
-     49.0,
-     3
+     47.0,
+     1
     ],
     [
      227.0,
-     49.0,
-     2
-    ],
-    [
-     244.0,
-     49.0,
-     3
-    ],
-    [
-     261.0,
-     49.0,
+     47.0,
      4
     ],
     [
-     278.0,
-     49.0,
-     3
-    ],
-    [
-     295.0,
-     49.0,
-     2
-    ],
-    [
-     193.0,
-     50.0,
-     3
-    ],
-    [
-     210.0,
-     50.0,
-     3
-    ],
-    [
-     227.0,
-     50.0,
-     2
-    ],
-    [
      244.0,
-     50.0,
-     3
-    ],
-    [
-     261.0,
-     50.0,
-     4
-    ],
-    [
-     278.0,
-     50.0,
-     3
-    ],
-    [
-     295.0,
-     50.0,
-     2
-    ],
-    [
-     193.0,
-     51.0,
-     3
-    ],
-    [
-     210.0,
-     51.0,
-     3
-    ],
-    [
-     227.0,
-     51.0,
-     2
-    ],
-    [
-     244.0,
-     51.0,
-     3
-    ],
-    [
-     261.0,
-     51.0,
-     4
-    ],
-    [
-     278.0,
-     51.0,
-     3
-    ],
-    [
-     295.0,
-     51.0,
-     3
-    ],
-    [
-     193.0,
-     52.0,
-     3
-    ],
-    [
-     210.0,
-     52.0,
-     3
-    ],
-    [
-     227.0,
-     52.0,
-     2
-    ],
-    [
-     244.0,
-     52.0,
-     3
-    ],
-    [
-     261.0,
-     52.0,
-     4
-    ],
-    [
-     278.0,
-     52.0,
-     3
-    ],
-    [
-     295.0,
-     52.0,
-     3
-    ],
-    [
-     193.0,
-     53.0,
-     3
-    ],
-    [
-     210.0,
-     53.0,
-     4
-    ],
-    [
-     227.0,
-     53.0,
-     3
-    ],
-    [
-     244.0,
-     53.0,
+     47.0,
      5
     ],
     [
      261.0,
-     53.0,
-     4
+     47.0,
+     2
     ],
     [
      278.0,
-     53.0,
-     4
+     47.0,
+     2
     ],
     [
      295.0,
-     53.0,
-     3
+     47.0,
+     2
     ],
     [
      193.0,
-     61.0,
-     7
+     48.0,
+     1
     ],
     [
      210.0,
-     61.0,
-     9
+     48.0,
+     1
     ],
     [
      227.0,
-     61.0,
+     48.0,
+     4
+    ],
+    [
+     244.0,
+     48.0,
+     5
+    ],
+    [
+     261.0,
+     48.0,
+     2
+    ],
+    [
+     278.0,
+     48.0,
+     2
+    ],
+    [
+     295.0,
+     48.0,
+     2
+    ],
+    [
+     193.0,
+     49.0,
+     1
+    ],
+    [
+     210.0,
+     49.0,
+     1
+    ],
+    [
+     227.0,
+     49.0,
      6
     ],
     [
      244.0,
-     61.0,
-     6
+     49.0,
+     4
     ],
     [
      261.0,
-     61.0,
+     49.0,
+     3
+    ],
+    [
+     278.0,
+     49.0,
+     2
+    ],
+    [
+     295.0,
+     49.0,
+     2
+    ],
+    [
+     193.0,
+     50.0,
+     0
+    ],
+    [
+     210.0,
+     50.0,
+     1
+    ],
+    [
+     227.0,
+     50.0,
+     7
+    ],
+    [
+     244.0,
+     50.0,
+     5
+    ],
+    [
+     261.0,
+     50.0,
      4
     ],
     [
      278.0,
-     61.0,
-     7
+     50.0,
+     3
     ],
     [
      295.0,
-     61.0,
-     7
+     50.0,
+     1
     ],
     [
      193.0,
-     62.0,
+     51.0,
+     0
+    ],
+    [
+     210.0,
+     51.0,
+     0
+    ],
+    [
+     227.0,
+     51.0,
+     5
+    ],
+    [
+     244.0,
+     51.0,
+     5
+    ],
+    [
+     261.0,
+     51.0,
+     5
+    ],
+    [
+     278.0,
+     51.0,
+     3
+    ],
+    [
+     295.0,
+     51.0,
+     1
+    ],
+    [
+     193.0,
+     52.0,
+     1
+    ],
+    [
+     210.0,
+     52.0,
+     0
+    ],
+    [
+     227.0,
+     52.0,
+     6
+    ],
+    [
+     244.0,
+     52.0,
+     5
+    ],
+    [
+     261.0,
+     52.0,
+     5
+    ],
+    [
+     278.0,
+     52.0,
+     4
+    ],
+    [
+     295.0,
+     52.0,
+     2
+    ],
+    [
+     193.0,
+     53.0,
+     1
+    ],
+    [
+     210.0,
+     53.0,
+     0
+    ],
+    [
+     227.0,
+     53.0,
+     6
+    ],
+    [
+     244.0,
+     53.0,
+     5
+    ],
+    [
+     261.0,
+     53.0,
+     6
+    ],
+    [
+     278.0,
+     53.0,
+     4
+    ],
+    [
+     295.0,
+     53.0,
+     2
+    ],
+    [
+     193.0,
+     61.0,
+     2
+    ],
+    [
+     210.0,
+     61.0,
+     0
+    ],
+    [
+     227.0,
+     61.0,
+     5
+    ],
+    [
+     244.0,
+     61.0,
      8
     ],
     [
-     210.0,
-     62.0,
-     9
-    ],
-    [
-     227.0,
-     62.0,
-     4
-    ],
-    [
-     244.0,
-     62.0,
-     4
-    ],
-    [
      261.0,
-     62.0,
-     4
+     61.0,
+     1
     ],
     [
      278.0,
-     62.0,
-     5
-    ],
-    [
-     295.0,
-     62.0,
-     5
-    ],
-    [
-     193.0,
-     63.0,
-     7
-    ],
-    [
-     210.0,
-     63.0,
-     7
-    ],
-    [
-     227.0,
-     63.0,
-     4
-    ],
-    [
-     244.0,
-     63.0,
-     4
-    ],
-    [
-     261.0,
-     63.0,
-     4
-    ],
-    [
-     278.0,
-     63.0,
-     5
-    ],
-    [
-     295.0,
-     63.0,
-     5
-    ],
-    [
-     193.0,
-     64.0,
-     7
-    ],
-    [
-     210.0,
-     64.0,
-     5
-    ],
-    [
-     227.0,
-     64.0,
-     4
-    ],
-    [
-     244.0,
-     64.0,
-     4
-    ],
-    [
-     261.0,
-     64.0,
-     4
-    ],
-    [
-     278.0,
-     64.0,
-     5
-    ],
-    [
-     295.0,
-     64.0,
-     5
-    ],
-    [
-     193.0,
-     65.0,
-     6
-    ],
-    [
-     210.0,
-     65.0,
-     3
-    ],
-    [
-     227.0,
-     65.0,
-     4
-    ],
-    [
-     244.0,
-     65.0,
-     4
-    ],
-    [
-     261.0,
-     65.0,
-     5
-    ],
-    [
-     278.0,
-     65.0,
+     61.0,
      6
     ],
     [
      295.0,
+     61.0,
+     1
+    ],
+    [
+     193.0,
+     62.0,
+     2
+    ],
+    [
+     210.0,
+     62.0,
+     0
+    ],
+    [
+     227.0,
+     62.0,
+     3
+    ],
+    [
+     244.0,
+     62.0,
+     7
+    ],
+    [
+     261.0,
+     62.0,
+     1
+    ],
+    [
+     278.0,
+     62.0,
+     5
+    ],
+    [
+     295.0,
+     62.0,
+     1
+    ],
+    [
+     193.0,
+     63.0,
+     2
+    ],
+    [
+     210.0,
+     63.0,
+     0
+    ],
+    [
+     227.0,
+     63.0,
+     4
+    ],
+    [
+     244.0,
+     63.0,
+     7
+    ],
+    [
+     261.0,
+     63.0,
+     1
+    ],
+    [
+     278.0,
+     63.0,
+     5
+    ],
+    [
+     295.0,
+     63.0,
+     1
+    ],
+    [
+     193.0,
+     64.0,
+     2
+    ],
+    [
+     210.0,
+     64.0,
+     0
+    ],
+    [
+     227.0,
+     64.0,
+     4
+    ],
+    [
+     244.0,
+     64.0,
+     6
+    ],
+    [
+     261.0,
+     64.0,
+     2
+    ],
+    [
+     278.0,
+     64.0,
+     5
+    ],
+    [
+     295.0,
+     64.0,
+     1
+    ],
+    [
+     193.0,
+     65.0,
+     2
+    ],
+    [
+     210.0,
+     65.0,
+     0
+    ],
+    [
+     227.0,
+     65.0,
+     3
+    ],
+    [
+     244.0,
+     65.0,
+     6
+    ],
+    [
+     261.0,
+     65.0,
+     2
+    ],
+    [
+     278.0,
      65.0,
      5
     ],
     [
+     295.0,
+     65.0,
+     1
+    ],
+    [
      193.0,
      66.0,
-     6
+     2
     ],
     [
      210.0,
      66.0,
-     3
+     0
     ],
     [
      227.0,
      66.0,
-     4
+     3
     ],
     [
      244.0,
      66.0,
-     4
+     5
     ],
     [
      261.0,
      66.0,
-     5
+     2
     ],
     [
      278.0,
      66.0,
-     7
+     5
     ],
     [
      295.0,
      66.0,
-     4
+     1
     ],
     [
      193.0,
      67.0,
-     4
+     2
     ],
     [
      210.0,
      67.0,
-     3
+     0
     ],
     [
      227.0,
      67.0,
-     5
+     2
     ],
     [
      244.0,
      67.0,
-     4
+     5
     ],
     [
      261.0,
      67.0,
-     5
+     3
     ],
     [
      278.0,
      67.0,
-     7
+     5
     ],
     [
      295.0,
      67.0,
-     4
+     1
     ],
     [
      227.0,
      68.0,
-     4
+     3
     ],
     [
      244.0,
      68.0,
-     4
+     5
     ],
     [
      261.0,
      68.0,
-     4
+     3
     ],
     [
      278.0,
      68.0,
-     6
+     4
     ],
     [
      295.0,
      68.0,
-     3
+     1
     ],
     [
      227.0,
      69.0,
-     4
+     3
     ],
     [
      244.0,
      69.0,
-     4
+     5
     ],
     [
      261.0,
@@ -3809,7 +4144,7 @@
     [
      295.0,
      69.0,
-     3
+     0
     ],
     [
      227.0,
@@ -3819,7 +4154,7 @@
     [
      244.0,
      70.0,
-     3
+     5
     ],
     [
      261.0,
@@ -3829,12 +4164,12 @@
     [
      278.0,
      70.0,
-     4
+     5
     ],
     [
      295.0,
      70.0,
-     2
+     0
     ]
    ]
   },
@@ -3860,7 +4195,7 @@
     [
      244.0,
      226.0,
-     3
+     1
     ],
     [
      261.0,
@@ -3870,7 +4205,7 @@
     [
      278.0,
      226.0,
-     4
+     1
     ],
     [
      295.0,
@@ -3885,7 +4220,7 @@
     [
      244.0,
      227.0,
-     3
+     1
     ],
     [
      261.0,
@@ -3895,7 +4230,7 @@
     [
      278.0,
      227.0,
-     4
+     1
     ],
     [
      295.0,
@@ -3910,17 +4245,17 @@
     [
      244.0,
      228.0,
-     3
+     1
     ],
     [
      261.0,
      228.0,
-     2
+     1
     ],
     [
      278.0,
      228.0,
-     3
+     1
     ],
     [
      295.0,
@@ -3935,22 +4270,22 @@
     [
      244.0,
      229.0,
-     3
+     1
     ],
     [
      261.0,
      229.0,
-     2
+     1
     ],
     [
      278.0,
      229.0,
-     3
+     1
     ],
     [
      295.0,
      229.0,
-     2
+     1
     ],
     [
      227.0,
@@ -3960,42 +4295,61 @@
     [
      244.0,
      230.0,
-     3
+     1
     ],
     [
      261.0,
      230.0,
-     2
+     1
     ],
     [
      278.0,
      230.0,
-     3
+     1
     ],
     [
      295.0,
      230.0,
-     2
+     1
     ]
    ],
    "soic14_without_free_position": [
     1,
-    4
+    2
    ],
    "every_node_has_a_soic14_without_free_position": true
   },
   "upper_middle": {
    "clear": 92,
-   "all_parts_free": 0,
+   "all_parts_free": 4,
    "clear_outside_70_mm_of_every_post": 92,
-   "columns_x_of_all_parts_free": [],
-   "all_parts_free_nodes": [],
+   "columns_x_of_all_parts_free": [
+    193.0
+   ],
+   "all_parts_free_nodes": [
+    [
+     193.0,
+     24.0
+    ],
+    [
+     193.0,
+     25.0
+    ],
+    [
+     193.0,
+     50.0
+    ],
+    [
+     193.0,
+     51.0
+    ]
+   ],
    "y_range": [
     24.0,
     67.0
    ],
    "region": "JL and JR nodes at x 120 to 200, y 22 to 70",
-   "without_an_ic_lacking_a_free_position": 8
+   "without_an_ic_lacking_a_free_position": 21
   },
   "corners": [
    {

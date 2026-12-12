@@ -21,14 +21,23 @@ class FaOpenFindings(unittest.TestCase):
         listed = load('design/stack/geometry/links/link-gate-options.json')['position_rebinds']['open_findings']
         self.assertEqual(sorted((r['link'], r['screen'], r['panel_part'], r['depth_mm']) for r in self.doc['links']),
                          sorted((f['link'], f['screen'], f['pad'], f['depth_mm']) for f in listed))
-        self.assertEqual(len(self.doc['links']), 10)
+        # Addendum 11 T3 (DS-389, DS-390): old 10 rows, new 3; the rebind of JL-K-JL-L03, JL-K-JL-L08 and
+        # P-K-P-L06.01.01 closes their seven rows, listed in links_closed with the record that closed them.
+        self.assertEqual(len(self.doc['links']), 3)
+        closed = {r['id'] for r in self.doc['links_closed']}
+        self.assertEqual(len(closed), 7)
+        self.assertEqual({r['link'] for r in self.doc['links_closed']}, {'JL-K-JL-L03', 'JL-K-JL-L08', 'P-K-P-L06.01.01'})
+        self.assertTrue(all(r['closed_by'] for r in self.doc['links_closed']))
 
     def test_sleeve_rows_are_the_absent_sleeves(self):
         self.assertEqual(sorted(r['id'] for r in self.doc['fixings']['rows']), sorted(self.cmp['sleeves_absent']))
         self.assertEqual(self.cmp['counts'], {'present': 8, 'displaced': 10, 'absent': 4})
         fix = load('design/stack/fixings/fixing-sites.json')
         self.assertEqual(fix['verdict'], 'NEEDS_DESIGN')
-        self.assertEqual(fix['ruled_findings'], [['SLV-U1', 'board edge of K within 3.80 mm']])
+        # Addendum 11 T3 (DS-385, DS-389): old [['SLV-U1', 'board edge of K within 3.80 mm']], new []; SLV-U1 is
+        # retired for SLV-R1, whose undecided part moves keep the verdict until the T4 move of U8103.
+        self.assertEqual(fix['ruled_findings'], [])
+        self.assertEqual({r[0] for r in fix['ruled_move_findings']}, {'SLV-R1'})
 
     def test_post_rows_compare_against_the_target_lands(self):
         rows = self.doc['power_posts']['rows']
