@@ -186,7 +186,9 @@ class FixedPointTest(unittest.TestCase):
         source = (ROOT / 'scripts/pcbgen/sync.py').read_text()
         guard = source.index("sync would drop or change copper")
         self.assertLess(source.index('copper_before=copper_census(board,board_id)'), guard)
-        self.assertLess(guard, source.index('pcbnew.SaveBoard(str(path),board)'))
+        # DS-388 old: 'pcbnew.SaveBoard(str(path),board)'; new: the call prefix; reason: a fresh board now saves
+        # without replacing a tracked project, so the call gains a third argument
+        self.assertLess(guard, source.index('pcbnew.SaveBoard(str(path),board'))
 
 
 if __name__ == '__main__':
