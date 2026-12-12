@@ -26,7 +26,7 @@ Places are named by the panel hardware next to them, seen from the front of the 
 
 | Sleeve | Board | Place | Panel coordinates |
 | --- | --- | --- | --- |
-| Long, 18.8 mm | Left jack board (JL) | In the top row of jacks, midway between the 1V/OCT jacks of O4 and O5, the fourth and fifth jack from the left, 1 mm nearer the top edge than the jack centres | (74, 28) |
+| Long, 18.8 mm | Left jack board (JL) | In the square formed by inputs 1 and 2 of the M5A and M5B mixers, midway between the two columns, 2 mm nearer input 2 than the middle, beside the magnitude LEDs of M5A | (159, 38) |
 | Long, 18.8 mm | Right jack board (JR) | In the top row of jacks, midway between the SIG jacks of E2 and E3, the fifth and fourth jack from the right, 5 mm nearer the top edge than the jack centres, beside the SIG LED of E2 | (244, 24) |
 | Short, 16.8 mm | Control board (P) | In the square formed by the PW pot and the PWM ± pot of O5, the SAMPLE button of H1 and the A / B switch of X1, 2 mm right of its middle | (93, 276) |
 | Short, 16.8 mm | Control board (P), under the LED board (EL) | Midway between the TRIG buttons of E2 and E3, 3 mm toward the RISE pots | (244, 230) |
