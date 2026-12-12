@@ -6,7 +6,7 @@
   "decision": "DS-359",
   "builder": "scripts/partition/flat_links.py build_with_joint()",
   "allocation": "design/stack/geometry/links/fh12-allocation-candidate-s3.json",
-  "allocation_sha256": "2d7b8f9b24a108ba5bf2b87682876c10edec1f882b0230bb468429a479cadfe6",
+  "allocation_sha256": "dec43ba33862ce364c4dab6b13f9a9cd675f337c026d91024a107f75fe6f70ef",
   "allocation_writer": "scripts/stack/geometry/link_net_allocation.py --fh12-s3 (DS-387 (2); the only writer)",
   "retired_boards": [
    "O2",
@@ -410,7 +410,7 @@
     }
    ],
    "sha256": "e9e1b42e9b1abebf486ef304189f3bd4f4c7350a9027002ae8860b368f686960",
-   "digest_note": "DS-378 (2), commit f431760d: partition35_mechanical.py adds the report-only block K_service_aperture_terms_report_only; the GH-era datum table, bend and clearance content is unchanged. Recorded digest 929ae69d4778854afa86afce220d6b82a65c79bbb303c24114cfe74ab3fa116a -> ef2131f37a524cb0b072d038c56979304b0ad485893fbe548ee20e8188410a57 (merge census of 215b5705 found the stale digest); DS-393 (1) T4 post lands: factory_load_power_pads (16 of 36 load lands) follow the lands, the harness datum table, bend and clearance content is unchanged. Recorded digest ef2131f37a524cb0b072d038c56979304b0ad485893fbe548ee20e8188410a57 -> e9e1b42e9b1abebf486ef304189f3bd4f4c7350a9027002ae8860b368f686960"
+   "digest_note": "DS-378 (2), commit f431760d: partition35_mechanical.py adds the report-only block K_service_aperture_terms_report_only; the GH-era datum table, bend and clearance content is unchanged. Recorded digest 929ae69d4778854afa86afce220d6b82a65c79bbb303c24114cfe74ab3fa116a -> ef2131f37a524cb0b072d038c56979304b0ad485893fbe548ee20e8188410a57 (merge census of 215b5705 found the stale digest); DS-393 (1) T4 post lands: factory_load_power_pads (16 of 36 load lands: four P ends, eight JR ends, four AGND2 and AGND3 ends) follow the lands, the harness datum table, bend and clearance content is unchanged; Tier B, cause \"post land move (DS-391 (1))\", ruled DS-395 (3); refreshed by scripts/partition/link_family_digests.py. Recorded digest ef2131f37a524cb0b072d038c56979304b0ad485893fbe548ee20e8188410a57 -> e9e1b42e9b1abebf486ef304189f3bd4f4c7350a9027002ae8860b368f686960"
   },
   {
    "path": "design/partition/board-stack-candidate.svg",
