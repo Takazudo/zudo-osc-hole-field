@@ -2,7 +2,7 @@
 import sys, json, pickle, math; sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 from plan import *
 from pack import BASE, strict_for, fixed
-mv = pickle.load(open(str(ROOT / '.circuit-cache/a11-t4') + '/solution.pkl', 'rb'))
+mv = pickle.load(open(str(WORK) + '/solution.pkl', 'rb'))
 st = dict(BASE); st.update(mv)
 c = dict(st[CONN]); c['cy'] = {'B': box(*FIELD)}; st[CONN] = c
 moves, rep = {}, {}
@@ -49,6 +49,6 @@ rows_detail = [{'class': row[0], 'ic': row[1], 'pin': row[2], 'part': row[3], 'c
 out = {'moves': moves, 'absolute': {CONN: {'x': CONN_NEW[0] + 100, 'y': CONN_NEW[1] + 50, 'rot': 90.0, 'side': 'B.Cu'}},
        'report': rep, 'host_checks': {'courtyard_overlaps': over, 'rows_failed': rows_bad, 'region_failed': region_bad,
        'parts_left_in_field': infield, 'moved_parts_under_link_tails': tails}, 'rows': rows_detail}
-json.dump(out, open(str(ROOT / '.circuit-cache/a11-t4') + '/moves.json', 'w'), indent=1)
+json.dump(out, open(str(WORK) + '/moves.json', 'w'), indent=1)
 print(json.dumps(out['host_checks'])); 
 for r, v in rep.items(): print(r, v)

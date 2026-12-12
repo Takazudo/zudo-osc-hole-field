@@ -121,7 +121,7 @@ def run(anchors, log):
     pickle.dump({'st': B.st, 'pending': pending, 'evicted': evicted, 'protected': protected, 'log': log}, open(CKPT, 'wb'))
     return singles(B, pending, evicted, protected, log)
 
-CKPT = str(ROOT / '.circuit-cache/a11-t4') + '/anchors.pkl'
+CKPT = str(WORK) + '/anchors.pkl'
 
 def singles(B, pending, evicted, protected, log):
     queue = sorted(pending | set(evicted), key=lambda r: -BASE[r]['cy'][BASE[r]['side']].area)
@@ -158,7 +158,7 @@ if __name__ == '__main__':
         print('RESULT', 'ok' if st else 'FAILED', log)
         if st:
             mv = {r: q for r, q in st.items() if r != CONN and (q['side'] != BASE[r]['side'] or [p['xy'] for p in q['pads']] != [p['xy'] for p in BASE[r]['pads']])}
-            pickle.dump(mv, open(str(ROOT / '.circuit-cache/a11-t4') + '/solution.pkl', 'wb'))
+            pickle.dump(mv, open(str(WORK) + '/solution.pkl', 'wb'))
             print('moved', len(mv), sorted(mv))
         sys.exit(0)
     order = sys.argv[1].split(',')
@@ -167,5 +167,5 @@ if __name__ == '__main__':
     print('RESULT', 'ok' if st else 'FAILED', log)
     if st:
         mv = {r: q for r, q in st.items() if r != CONN and (q['side'] != BASE[r]['side'] or [p['xy'] for p in q['pads']] != [p['xy'] for p in BASE[r]['pads']])}
-        pickle.dump(mv, open(str(ROOT / '.circuit-cache/a11-t4') + '/solution.pkl', 'wb'))
+        pickle.dump(mv, open(str(WORK) + '/solution.pkl', 'wb'))
         print('moved', len(mv), sorted(mv))

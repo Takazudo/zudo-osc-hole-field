@@ -1,5 +1,6 @@
 """A11 T4 feasibility (DS-390): plan a group re-seat of the JL parts displaced by the L07 20.48 mm site.
 Host python with shapely. Panel frame (KiCad = panel + (100, 50)). Scratch study only; unvalidated draft."""
+import os
 import json, math, sys, itertools
 from pathlib import Path
 from collections import defaultdict
@@ -27,7 +28,10 @@ CONN = 'J700701'
 CONN_NEW = (174.17 - 100, 181.61 - 50)  # KiCad (174.17, 181.61) rot 90 on B.Cu: field centre + 0.3 mm in x, as J700401 (-x)
 THT_CLR = 0.2
 OWN_TAIL = 'L07 tail'
-OWN_TAIL_SOFT = True  # parts under a link's own tail are listed, not screened (links.py evaluate)
+# Parts under a link's own tail are listed, not screened (links.py evaluate). DS-391 (3) rerun: A11T4_TAIL_KEEPOUT=1
+# makes L07's own tail rectangle a keep-out (no part height or cable height is sourced for U3201 and D3201).
+OWN_TAIL_SOFT = os.environ.get('A11T4_TAIL_KEEPOUT') != '1'
+WORK = ROOT / os.environ.get('A11T4_WORK', '.circuit-cache/a11-t4')
 SIDE = {'F': 'F.Cu', 'B': 'B.Cu'}
 
 def lock_refs():

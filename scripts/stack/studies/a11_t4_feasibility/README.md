@@ -47,3 +47,12 @@ bash scripts/stack/studies/a11_t4_feasibility/scratch_drc.sh
 ```
 
 Earlier packer runs failed: rigid group moves, then anchors without partner eviction. The zone dump was taken from a byte-identical copy of the board (same Git blob). The tracked scripts are the scripts that ran, with only their paths made relative to the repository. `export.py` from this folder reproduces the move list byte for byte.
+
+## Tail keep-out rerun (DS-391 (3)): PASS, U3201 and D3201 clear of L07's tail
+
+The height check is NOT RUN: U3201 (TMUX7412FRRPR) has a 0.8 mm maximum height in its owner bundle, but D3201 (BAV199,215) has none, and the height of the L07 cable tail over the board is not sourced. The packer therefore ran again with L07's own tail rectangle as a B-face keep-out (`A11T4_TAIL_KEEPOUT=1`, work folder `.circuit-cache/a11-t4k`).
+
+- 23 parts move (R3203 no longer moves), plus J700701. Courtyard overlaps 0; all 12 DS-339 rows within their caps on the same face; no lock row.
+- Scratch JL CI gate: errors 0, parity 0, warnings 447, unconnected 499.
+- RB1407, which this re-seat does not move, lies under the L07 tail in the base, in the first run and here. The first record listed only moved parts and missed it. It is listed for a ruling.
+- Records: `records/feasibility-tail-keepout.json` and its move list `records/moves-tail-keepout.json`.
