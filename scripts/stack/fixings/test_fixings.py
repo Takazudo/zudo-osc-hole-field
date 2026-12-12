@@ -58,6 +58,14 @@ class RuledList(unittest.TestCase):
         self.assertEqual(RETAINED['ruled_move_findings'],
                          [['SLV-R1', '%s has no free position and no decision assigns it' % m] for m in moves])
         self.assertEqual([r['id'] for r in RETAINED['retired']], ['SLV-U1'])
+
+    def test_a_ruled_sleeve_hole_on_a_board_is_not_an_obstacle(self):
+        # Addendum 11 T4: the T4 syncs place MH_<board>-SLV-* holes from the T3 definitions; without the exclusion every
+        # ruled sleeve finds its own hole at 0.00 mm (7 site findings). The holes are on the boards and none is screened.
+        holes = [f['ref'] for b in INP['boards'] for f in INP['boards'][b] if '-SLV-' in f['ref']]
+        self.assertIn('MH_K-SLV-R1', holes)
+        screened = [f['ref'] for b, rows in fx.footprint_classes(INP).items() for f, _ in rows]
+        self.assertFalse([r for r in screened if '-SLV-' in r])
         self.assertEqual(RETAINED['reserve'], [])
 
     def test_seventy_mm_for_every_sleeve_against_every_other_fixing(self):

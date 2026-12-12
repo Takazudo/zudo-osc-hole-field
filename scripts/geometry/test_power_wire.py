@@ -19,6 +19,12 @@ class PowerWireTests(unittest.TestCase):
         wire=json.loads(Path('design/partition/wire-transfer-proposal.json').read_text())
         cls.adapter=wire['endpoint_adapter_class']
         cls.radius=wire['bulk_potential_class']['maximum_metal_radius_from_bundle_axis_mm']
+        # Addendum 11 T4 (DS-391 (1), DS-393 (1)): TAB-POWER moves the four P posts from y 179 to the K axis y 175, so
+        # the live source has no 4.0 mm offset group. Old: these regressions read the live P branch at y 179 (dy -4).
+        # New: the dy -4 cases run on a copy with the P land at its pre-T4 y 179; the live P branch (y 175) is checked
+        # alongside. Reason: keep the offset-group regressions while the source carries the re-sited lands.
+        cls.offset_source=copy.deepcopy(cls.source)
+        cls.offset_source['load_distribution']['branches']['P']['pad_y_mm']=179
 
     def test_length_slope_curvature_against_independent_integration(self):
         for dy in (-4,0,4):
@@ -35,16 +41,18 @@ class PowerWireTests(unittest.TestCase):
         self.assertFalse(curve_bounds(79.3,79.3,-4)['axial_endpoint_tangents'])
 
     def test_full_source_endpoints_solder_and_both_offset_groups(self):
-        branch=self.source['load_distribution']['branches']['P']
-        for i in range(6):
-            route=registered_route(self.source,'P',i,self.fan,self.adapter,metal_radius=self.radius)
+        self.assertEqual(self.source['load_distribution']['branches']['P']['pad_y_mm'],175)
+        for source,pad_y in ((self.source,175),(self.offset_source,179)):
+          branch=source['load_distribution']['branches']['P']
+          for i in range(6):
+            route=registered_route(source,'P',i,self.fan,self.adapter,metal_radius=self.radius)
             self.assertAlmostEqual(route['bulk_span_mm'],79.3)
             self.assertAlmostEqual(route['endpoint_reference']['axial_height_mm'],3.65)
             points=route['points_mm_positive_rear']
-            np.testing.assert_allclose(points[0],[branch['x_mm'][i],179,13.4],atol=1e-12)
+            np.testing.assert_allclose(points[0],[branch['x_mm'][i],pad_y,13.4],atol=1e-12)
             np.testing.assert_allclose(points[-1],[branch['x_mm'][i],branch['core_pad_y_mm'][i],100],atol=1e-12)
             fan=copy.deepcopy(self.fan);fan['solder_height_upper_mm']+=.01
-            moved=registered_route(self.source,'P',i,fan,self.adapter,metal_radius=self.radius)
+            moved=registered_route(source,'P',i,fan,self.adapter,metal_radius=self.radius)
             self.assertAlmostEqual(moved['bulk_span_mm'],route['bulk_span_mm']-.02)
             self.assertGreater(moved['endpoint_reservations_mm_positive_rear'][0][5],route['endpoint_reservations_mm_positive_rear'][0][5])
 
@@ -67,7 +75,7 @@ class PowerWireTests(unittest.TestCase):
             self.assertLess(abs((point[1]-end[1])/(point[2]-end[2])),1e-5)
 
     def test_analytic_chord_enclosure_and_continuous_length(self):
-        route=registered_route(self.source,'P',0,self.fan,self.adapter,metal_radius=self.radius)
+        route=registered_route(self.offset_source,'P',0,self.fan,self.adapter,metal_radius=self.radius)
         bulk=route['bulk_points_mm_positive_rear'];error=route['bulk_chord_error_upper_mm']
         for i,(p,q) in enumerate(zip(bulk,bulk[1:])):
             for u in (.1,.25,.5,.75,.9):
@@ -80,7 +88,7 @@ class PowerWireTests(unittest.TestCase):
 
     def test_unproved_spatial_roll_and_shrunken_cap_are_rejected(self):
         for key,value in [('bow_x_mm',1),('endpoint_metal_half_extent_mm',1.99),('route_profile','unknown')]:
-            source=copy.deepcopy(self.source);source['load_distribution']['branches']['P'][key]=value
+            source=copy.deepcopy(self.offset_source);source['load_distribution']['branches']['P'][key]=value
             with self.assertRaises(ValueError):registered_route(source,'P',0,self.fan,self.adapter,metal_radius=self.radius)
         for values in [(0,1,0),(2,1,0),(1,1,float('nan'))]:
             with self.assertRaises(ValueError):curve_bounds(*values)
@@ -122,8 +130,8 @@ class PowerWireTests(unittest.TestCase):
                 self.assertGreaterEqual(Decimal.from_float(r['second_parameter_derivative_norm_upper_mm']),second)
                 self.assertLessEqual(Decimal.from_float(r['curvature_radius_lower_mm']),H*H/second)
                 self.assertGreaterEqual(Decimal.from_float(r['axis_length_upper_mm']),(H*H+pi*pi*82).sqrt())
-            for index,dy in ((0,-4),(4,0)):
-                route=registered_route(self.source,'P',index,self.fan,self.adapter,metal_radius=self.radius)
+            for source,index,dy in ((self.offset_source,0,-4),(self.source,0,0),(self.source,4,0)):
+                route=registered_route(source,'P',index,self.fan,self.adapter,metal_radius=self.radius)
                 H=Decimal.from_float(route['bulk_span_mm'])
                 cap=Decimal.from_float(route['endpoint_reference']['axial_height_mm'])
                 true_bound=(H*H+Decimal(6)*dy*dy/5+pi*pi*50).sqrt()+2*cap

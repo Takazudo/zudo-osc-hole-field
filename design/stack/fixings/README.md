@@ -186,15 +186,15 @@ Keys with unchanged meaning: `id`, `kind`, `xy`, `front_xy`, `front_board`, `boa
 | design/stack/geometry/stack-candidate.json candidate.tabs | 05c7f0282fafeddb9c658e463d780d229829827058ef5172951eb79cc034dd36 |
 | design/stack/power-posts/joint-design.json joints | df388ed0273512f8103b98a1275de62e6ec7e0429a645d65edf518afb255ed46 |
 | design/stack/spacers/spacer-set.json sleeve, length_allowance_mm, members | fed1446f89d2345d2692e822ac0e91b228c124d880bada37fdeb3c7f9bf4c436 |
-| boards/osc-control/osc-control-layout.kicad_pcb | bd4530a78f5b6ca0e66236b9e0cabacd336abedacffc917c337af6f846d0474d |
-| boards/osc-core/osc-core.kicad_pcb | 1f084c1cbf893d56fc79e9fe3b887b0610278ba32954b5a35343ce77af0f347e |
+| boards/osc-control/osc-control-layout.kicad_pcb | 6d5940c265e2b363657420c276c8d1f5229620dfb17a1990df733d1c1dc09046 |
+| boards/osc-core/osc-core.kicad_pcb | f19e845db54b4c9e0d82a21c47fe4eb2366f66cdcfc4413e0ae5299d6b889316 |
 | boards/osc-jack-left/osc-jack-left.kicad_pcb | 4c04820e2688bff1a583a829425d84891273cb3486041d729f898d31fbdac113 |
-| boards/osc-jack-right/osc-jack-right.kicad_pcb | 40c2150cec98b0d0ca9ef68e21ed2c6a1d43ff52f61101698cca67e6101061f6 |
-| boards/osc-stage-optical/osc-stage-optical.kicad_pcb | 5c5f08fcb667f94b3b5412aa319be5f8d07786bfc232b4d8bceaf2b1715b8e81 |
+| boards/osc-jack-right/osc-jack-right.kicad_pcb | 7b71dcbc413733ba8aae0b66700d31b052a7f4cc62db6453538d56bfa38f2d38 |
+| boards/osc-stage-optical/osc-stage-optical.kicad_pcb | acb48c5086d1dff6c70358a1955dc54645e02c00e218bc28da1b5f17468ae9aa |
 | design/grid/placements.lock.json | 297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8 |
-| design/partition/partition.json | 58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9c312beb93daa59e1ba703c0 |
+| design/partition/partition.json | 64673c8804124000245e580748d9165a92f9a576474dac878ef32879aa19811f |
 | design/stack/fixings/ruled-list.json | da568c75f49374163eeb9d7cc1c2d2c8fea633627942d901e9e28274ca4c7c1f |
-| scripts/stack/fixings/fixings.py | 842955299e81a3d55fb0116e361e20c469ae37d7293fa197b4249efa55b84cea |
+| scripts/stack/fixings/fixings.py | 1e4b5368f84a480aa55f502bfc7ae19fd9c6b2968ac57b1b10ad020fd7a7ee6d |
 | scripts/stack/fixings/fixings_check.py | 02d565882c7211f2eebc1d36ef33d66922a04952382e30dac91d9616e46e76e7 |
 | scripts/stack/fixings/fixings_readme.py | f0e5a3a8452a51303192392a3022c93655fa9d5447e6e169deb3b3e78ae4ea62 |
 | scripts/stack/geometry/kicad_extract.py | 23093e93bf8a5c9072310531d771f9592783673c13f9a23dd70eb9272505ecdd |

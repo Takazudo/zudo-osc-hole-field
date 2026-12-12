@@ -241,6 +241,8 @@ def _footprint_classes(inp):
                 continue  # retired K service apertures (stack-candidate retired.K_service_aperture_footprints)
             if ref.startswith('MH_') and ref[3:] in sleeve_ids:
                 continue  # the hole of one of the twelve DS-45 sleeve sites
+            if re.match(r'^MH_(JL|JR|K|P)-SLV-', ref):
+                continue  # a ruled sleeve's own hole, placed from the board definitions since T3; sleeve spacing is screened against the list
             if ref in replaced:
                 continue  # GH harness header replaced by a stack pair, now by a flat link (DS-61)
             if ref in locked:

@@ -141,9 +141,12 @@ class LinkSites(unittest.TestCase):
         # The T1 rows are rebuilt from the register: old, the live open rows; new, the open rows from before the rebind
         # plus the rows the rebind closed (old depth) or replaced (the depth named in 'replaces'); reason: the DS-389/
         # DS-390 rebind closes and replaces rows after the T1 snapshot (link_rebind_t3.py).
+        # DS-392 (3): old, the rows of doc['links']; new, doc['links'] plus doc['links_recorded_compromises']; reason: the
+        # L07 rows (J408, J409) move from the open findings to the recorded compromises with their 'replaces' entries.
         doc = json.loads((ROOT / site_plan.FINDINGS).read_text())
-        listed = [(f['link'], f['screen'], f['replaces']['depth_mm']) for f in doc['links'] if f.get('replaces')]
-        listed += [(f['link'], f['screen'], f['depth_mm']) for f in doc['links']
+        rows_of = doc['links'] + doc.get('links_recorded_compromises', [])
+        listed = [(f['link'], f['screen'], f['replaces']['depth_mm']) for f in rows_of if f.get('replaces')]
+        listed += [(f['link'], f['screen'], f['depth_mm']) for f in rows_of
                    if not f.get('replaces') and 'DS-390' not in f['decision']]
         listed += [(f['link'], f['screen'], f['old_depth_mm']) for f in doc.get('links_closed', [])]
         for r in DOC['links']:

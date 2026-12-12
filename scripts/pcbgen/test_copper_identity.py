@@ -18,7 +18,10 @@ K_BOARD=ROOT/'boards/osc-core/osc-core.kicad_pcb'
 # service-aperture term; its one K keep-out polygon moves on re-sync; nothing else in the file changes.
 # Addendum 11 T2 (DS-387 (1)). Old value: 3c2517d8... New value: 1f084c1c... Reason: the S3 move stages 357 JR parts
 # on K and the K re-sync adds their footprints (4122 footprints); K still holds no copper (asserted below).
-K_SHA='1f084c1cbf893d56fc79e9fe3b887b0610278ba32954b5a35343ce77af0f347e'
+# Addendum 11 T4 (DS-391 (2), DS-393 (1)). Old value: 1f084c1c... New value: f19e845d... Reason: the K re-syncs of T4
+# step 1 (post lands TP990018-24/34/36, staged S3 rows, first sync of the T3 K slots and sleeve holes) and step 3
+# (J703502 connector pose); K still holds no copper (asserted below).
+K_SHA='f19e845db54b4c9e0d82a21c47fe4eb2366f66cdcfc4413e0ae5299d6b889316'
 PRE_FA_K_SHA='e866406a65645fb0cc3a126b63c55172b0a8e5a1af2808132dd7665f1f1aa2f1'
 PRE_FA_K_COMMIT='bb199faa055f2bfa7069e88989df0292ea7c3e1e'
 K_GROUPS={'5d905700-2dea-5407-bfdb-7d54a9887d2f':'via','6ad7a8ef-06c4-5daf-8c20-536f50fb0495':'segment',
