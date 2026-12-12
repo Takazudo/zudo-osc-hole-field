@@ -1,0 +1,233 @@
+{
+ "record": "A11 T4 step 1 (DS-391 (1)) post-land dry run in the wt-b tree; reverted, nothing committed but this record",
+ "verdict": "STOP: the ruled land moves change partition.json outside DS-391 (1) and DS-361 Tier A/B",
+ "base_commit": "483491cc13bb82b0a56f68592b17700192955368",
+ "source_edits": {
+  "file": "scripts/stack/studies/a11_t4_posts/source-edits.patch",
+  "sha256": "2bc49bc6fb70a6cd19faefc48d7323e1cfb13ea6a3313c597cea5fbbf9e3aa67",
+  "content": "partition-input.json load_distribution branches (JR x +0.5 mm for +5V, AGND1-3; P x 98.5 and 110 for AGND2/3, P pad_y 179->175, core_pad_y all 175); POWER-JR-3..6 reserves +0.5 mm on JR and K; K POWER-P-5/6 and P POWER-AGND reserves to the new lands; control-layout osc-control.json six POWER-* zones to 6 x 6 mm squares on the new lands"
+ },
+ "generator_change": "scripts/checks/partition35_loom.py: retained() recomputes the 18 load power routes from the source (bend, EXT, support screens); a no-op on the current source (committed with this record)",
+ "partition_json_paths": {
+  "/assignment/components[]/side": {
+   "changes": 119,
+   "tier": "outside DS-361 Tier A (119 K parts, not the 36 listed): STOP"
+  },
+  "/boards[]/reserves[]/id": {
+   "changes": 2,
+   "tier": "Tier A (P reserves, DS-361)"
+  },
+  "/boards[]/reserves[]/rect[]": {
+   "changes": 32,
+   "tier": "Tier A for K and P reserves (DS-361); JR reserves are not in Tier A"
+  },
+  "/checks/J_bypass_proximity/pairs[]/supply_pad_centre_distance_mm": {
+   "changes": 14,
+   "tier": "Tier B (checks, DS-361)"
+  },
+  "/jack_reservation_receipt/JR[]/original_area_mm2": {
+   "changes": 8,
+   "tier": "Tier C (DS-361): STOP"
+  },
+  "/jack_reservation_receipt/JR[]/original_rect_mm[]": {
+   "changes": 16,
+   "tier": "Tier C (DS-361): STOP"
+  },
+  "/jack_reservation_receipt/JR[]/remaining_area_mm2": {
+   "changes": 4,
+   "tier": "Tier C (DS-361): STOP"
+  },
+  "/jack_reservation_receipt/JR[]/removed_area_mm2": {
+   "changes": 4,
+   "tier": "Tier C (DS-361): STOP"
+  },
+  "/jack_reservation_receipt/JR[]/subtractions[]/area_removed_mm2": {
+   "changes": 8,
+   "tier": "Tier C (DS-361): STOP"
+  },
+  "/jack_reservation_receipt/JR[]/subtractions[]/courtyard_mm[]": {
+   "changes": 32,
+   "tier": "Tier C (DS-361): STOP"
+  },
+  "/load_side_terminals[]/center_mm[]": {
+   "changes": 20,
+   "tier": "Tier A under DS-391 (1)"
+  },
+  "/power/load_distribution/branches/JR/x_mm[]": {
+   "changes": 4,
+   "tier": "Tier B (power) under DS-391 (1)"
+  },
+  "/power/load_distribution/branches/P/core_pad_y_mm[]": {
+   "changes": 2,
+   "tier": "Tier B (power) under DS-391 (1)"
+  },
+  "/power/load_distribution/branches/P/pad_y_mm": {
+   "changes": 1,
+   "tier": "Tier B (power) under DS-391 (1)"
+  },
+  "/power/load_distribution/branches/P/x_mm[]": {
+   "changes": 2,
+   "tier": "Tier B (power) under DS-391 (1)"
+  }
+ },
+ "cause_of_assignment_change": "design/partition/floorplan-candidate.json (scripts/schgen/project_boards.py) uses every load-land courtyard as a placement exclusion; the K lands at (98.5, 175) and (110, 175) evict K parts and the adopted-placement reflow cascades",
+ "floorplan": {
+  "parts_moved": 260,
+  "by_board": {
+   "K": 247,
+   "P": 13
+  },
+  "K_evicted": [
+   179,
+   182
+  ],
+  "K_swapped_clusters_kept": [
+   295,
+   290
+  ]
+ },
+ "assignment_side_changes": {
+  "count": 119,
+  "refs": [
+   "U1219",
+   "U1220",
+   "RB1240",
+   "RB1241",
+   "RB1243",
+   "C1256",
+   "C1257",
+   "R4305",
+   "R4308",
+   "R4311",
+   "D4302",
+   "R4315",
+   "D4303",
+   "RB4305",
+   "RB4306",
+   "RB4309",
+   "RB4311",
+   "R4508",
+   "R4511",
+   "D4502",
+   "U4504",
+   "R4514",
+   "R4515",
+   "RB4506",
+   "RB4507",
+   "RB4511",
+   "RB4512",
+   "U4546",
+   "RB4513",
+   "D4509",
+   "D4510",
+   "RB4514",
+   "D4513",
+   "D4517",
+   "D4518",
+   "D4519",
+   "U4548",
+   "C4519",
+   "C4520",
+   "C4572",
+   "C4573",
+   "C4576",
+   "C4577",
+   "R4605",
+   "R4606",
+   "R4609",
+   "R4610",
+   "R4611",
+   "R4612",
+   "R4613",
+   "R4615",
+   "R4616",
+   "D4603",
+   "RB4605",
+   "RB4606",
+   "RB4607",
+   "RB4608",
+   "RB4611",
+   "RB4614",
+   "D4613",
+   "D4615",
+   "D4620",
+   "D4636",
+   "D4637",
+   "R8305",
+   "R8306",
+   "R8307",
+   "R8308",
+   "R8317",
+   "R8318",
+   "R8326",
+   "R8335",
+   "R8336",
+   "R8350",
+   "R8352",
+   "R8353",
+   "D8315",
+   "D8316",
+   "R8384",
+   "D8319",
+   "D8322",
+   "R8390",
+   "R8405",
+   "R8407",
+   "R8408",
+   "R8415",
+   "R8416",
+   "R8418",
+   "R8426",
+   "R8427",
+   "R8428",
+   "R8435",
+   "R8437",
+   "D8411",
+   "R8452",
+   "R8453",
+   "D8412",
+   "R8483",
+   "D8415",
+   "D8417",
+   "R8484",
+   "D8419",
+   "D8420",
+   "D8422",
+   "R8485",
+   "D8423",
+   "D8424",
+   "D8426",
+   "R8486",
+   "D8430",
+   "R8487",
+   "D8431",
+   "D8433",
+   "D8435",
+   "D8436",
+   "D8437",
+   "D8438",
+   "R8489",
+   "D5217"
+  ]
+ },
+ "site_plan_listed_displaced": {
+  "K": [
+   "RB1235",
+   "RB1236",
+   "RB1237",
+   "U1220",
+   "C1254",
+   "C1258",
+   "RB1239",
+   "U1221"
+  ],
+  "JR": [
+   "R7327",
+   "R7528"
+  ],
+  "P": []
+ },
+ "jack_reservation_receipt": "the JR terminal sites (terminal_sites from load_distribution JR x_mm) move with the four JR posts, so the receipt rectangles and areas change",
+ "not_run": "regen-all to completion with the moves (stopped at partition), board syncs, DRC; return and spreading figures after the move (site-plan record: P main return position_dependent false)",
+ "lock": "placements.lock.json byte-equal; no lock row moved"
+}
