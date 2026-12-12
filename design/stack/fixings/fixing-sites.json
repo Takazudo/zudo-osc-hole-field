@@ -9,11 +9,11 @@
    "files_sha256": {
     "boards/osc-control/osc-control-layout.kicad_pcb": "6d5940c265e2b363657420c276c8d1f5229620dfb17a1990df733d1c1dc09046",
     "boards/osc-core/osc-core.kicad_pcb": "f19e845db54b4c9e0d82a21c47fe4eb2366f66cdcfc4413e0ae5299d6b889316",
-    "boards/osc-jack-left/osc-jack-left.kicad_pcb": "4c04820e2688bff1a583a829425d84891273cb3486041d729f898d31fbdac113",
+    "boards/osc-jack-left/osc-jack-left.kicad_pcb": "0cbb1490d9b02ece463040a78b1d517d808147cf07246712541ebba18eb41efb",
     "boards/osc-jack-right/osc-jack-right.kicad_pcb": "7b71dcbc413733ba8aae0b66700d31b052a7f4cc62db6453538d56bfa38f2d38",
-    "boards/osc-stage-optical/osc-stage-optical.kicad_pcb": "acb48c5086d1dff6c70358a1955dc54645e02c00e218bc28da1b5f17468ae9aa",
+    "boards/osc-stage-optical/osc-stage-optical.kicad_pcb": "225aa2e4b609c7847b822f23a5050ef8470d8f4f90506cae11c312330f72f4cf",
     "design/grid/placements.lock.json": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
-    "design/partition/partition.json": "64673c8804124000245e580748d9165a92f9a576474dac878ef32879aa19811f",
+    "design/partition/partition.json": "6e36711bb7edab5bb33b1d2f68f0e21fb105036084eea294f4c32fbb357e9391",
     "design/stack/fixings/ruled-list.json": "da568c75f49374163eeb9d7cc1c2d2c8fea633627942d901e9e28274ca4c7c1f",
     "scripts/stack/fixings/fixings.py": "1e4b5368f84a480aa55f502bfc7ae19fd9c6b2968ac57b1b10ad020fd7a7ee6d",
     "scripts/stack/fixings/fixings_check.py": "02d565882c7211f2eebc1d36ef33d66922a04952382e30dac91d9616e46e76e7",
@@ -54,22 +54,6 @@
  "verdict": "NEEDS_DESIGN",
  "ruled_findings": [],
  "ruled_move_findings": [
-  [
-   "SLV-R1",
-   "C8117 on JL has no free position and no decision assigns it"
-  ],
-  [
-   "SLV-R1",
-   "R8105 on JL has no free position and no decision assigns it"
-  ],
-  [
-   "SLV-R1",
-   "R8106 on JL has no free position and no decision assigns it"
-  ],
-  [
-   "SLV-R1",
-   "U8103 on JL has no free position and no decision assigns it"
-  ],
   [
    "SLV-R1",
    "U215 on K has no free position and no decision assigns it"
@@ -952,104 +936,6 @@
    "edge_distance_mm": 17.5,
    "findings": [],
    "part_moves": [
-    {
-     "board": "JL",
-     "ref": "C8117",
-     "lib": "C0603",
-     "value": "100 nF",
-     "class": "movable",
-     "faces": [
-      "F"
-     ],
-     "distance_mm": 0.29,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      159.75,
-      39.25
-     ],
-     "nearest_free_shift_mm": null,
-     "nearest_free_origin": null
-    },
-    {
-     "board": "JL",
-     "ref": "D8223",
-     "lib": "SOD-123",
-     "value": "BAS16GW-QX",
-     "class": "movable",
-     "faces": [
-      "B"
-     ],
-     "distance_mm": 3.294,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      155.35,
-      33.625
-     ],
-     "nearest_free_shift_mm": 11.75,
-     "nearest_free_origin": [
-      158.391,
-      22.275
-     ]
-    },
-    {
-     "board": "JL",
-     "ref": "R8105",
-     "lib": "R0603",
-     "value": "100000 Ω",
-     "class": "movable",
-     "faces": [
-      "F"
-     ],
-     "distance_mm": 2.368,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      161.0,
-      41.25
-     ],
-     "nearest_free_shift_mm": null,
-     "nearest_free_origin": null
-    },
-    {
-     "board": "JL",
-     "ref": "R8106",
-     "lib": "R0603",
-     "value": "1000 Ω",
-     "class": "movable",
-     "faces": [
-      "F"
-     ],
-     "distance_mm": 2.34,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      157.5,
-      41.25
-     ],
-     "nearest_free_shift_mm": null,
-     "nearest_free_origin": null
-    },
-    {
-     "board": "JL",
-     "ref": "U8103",
-     "lib": "TI_RRP0016A",
-     "value": "TMUX7412FRRPR",
-     "class": "movable",
-     "faces": [
-      "F"
-     ],
-     "distance_mm": 0.0,
-     "in_keepout": true,
-     "ceramic_0805_or_larger_within_5mm": false,
-     "origin": [
-      158.78,
-      35.77
-     ],
-     "nearest_free_shift_mm": null,
-     "nearest_free_origin": null
-    },
     {
      "board": "K",
      "ref": "C128",
@@ -2719,9 +2605,9 @@
   "plate_covers": true
  },
  "parts": {
-  "movable_in_sleeve_keepouts": 17,
-  "without_free_position": 6,
-  "without_free_position_not_decided": 5
+  "movable_in_sleeve_keepouts": 12,
+  "without_free_position": 2,
+  "without_free_position_not_decided": 1
  },
  "coverage": {
   "screen_mm": 90.0,
@@ -2821,12 +2707,12 @@
     [
      142.0,
      24.0,
-     4
+     5
     ],
     [
      159.0,
      24.0,
-     7
+     4
     ],
     [
      108.0,
@@ -2841,17 +2727,17 @@
     [
      142.0,
      25.0,
-     5
+     6
     ],
     [
      159.0,
      25.0,
-     7
+     4
     ],
     [
      108.0,
      33.0,
-     2
+     3
     ],
     [
      125.0,
@@ -2866,75 +2752,75 @@
     [
      159.0,
      33.0,
-     5
+     3
     ],
     [
      108.0,
      34.0,
-     1
-    ],
-    [
-     125.0,
-     34.0,
-     4
-    ],
-    [
-     142.0,
-     34.0,
-     4
-    ],
-    [
-     159.0,
-     34.0,
-     5
-    ],
-    [
-     108.0,
-     35.0,
-     1
-    ],
-    [
-     125.0,
-     35.0,
-     4
-    ],
-    [
-     142.0,
-     35.0,
-     5
-    ],
-    [
-     159.0,
-     35.0,
-     5
-    ],
-    [
-     108.0,
-     36.0,
-     1
-    ],
-    [
-     125.0,
-     36.0,
-     4
-    ],
-    [
-     142.0,
-     36.0,
-     5
-    ],
-    [
-     159.0,
-     36.0,
-     5
-    ],
-    [
-     108.0,
-     37.0,
      2
     ],
     [
      125.0,
+     34.0,
+     4
+    ],
+    [
+     142.0,
+     34.0,
+     4
+    ],
+    [
+     159.0,
+     34.0,
+     3
+    ],
+    [
+     108.0,
+     35.0,
+     3
+    ],
+    [
+     125.0,
+     35.0,
+     4
+    ],
+    [
+     142.0,
+     35.0,
+     5
+    ],
+    [
+     159.0,
+     35.0,
+     2
+    ],
+    [
+     108.0,
+     36.0,
+     3
+    ],
+    [
+     125.0,
+     36.0,
+     4
+    ],
+    [
+     142.0,
+     36.0,
+     5
+    ],
+    [
+     159.0,
+     36.0,
+     2
+    ],
+    [
+     108.0,
+     37.0,
+     5
+    ],
+    [
+     125.0,
      37.0,
      5
     ],
@@ -2946,27 +2832,27 @@
     [
      159.0,
      37.0,
+     2
+    ],
+    [
+     108.0,
+     38.0,
+     3
+    ],
+    [
+     125.0,
+     38.0,
+     5
+    ],
+    [
+     142.0,
+     38.0,
      6
     ],
     [
-     108.0,
-     38.0,
-     2
-    ],
-    [
-     125.0,
-     38.0,
-     5
-    ],
-    [
-     142.0,
-     38.0,
-     6
-    ],
-    [
      159.0,
      38.0,
-     5
+     1
     ],
     [
      108.0,
@@ -2986,7 +2872,7 @@
     [
      159.0,
      39.0,
-     8
+     4
     ],
     [
      108.0,
@@ -3006,7 +2892,7 @@
     [
      159.0,
      47.0,
-     5
+     1
     ],
     [
      108.0,
@@ -3026,7 +2912,7 @@
     [
      159.0,
      48.0,
-     5
+     1
     ],
     [
      108.0,
@@ -3046,7 +2932,7 @@
     [
      159.0,
      49.0,
-     6
+     2
     ],
     [
      108.0,
@@ -3066,7 +2952,7 @@
     [
      159.0,
      50.0,
-     7
+     3
     ],
     [
      108.0,
@@ -3086,7 +2972,7 @@
     [
      159.0,
      51.0,
-     6
+     3
     ],
     [
      108.0,
@@ -3106,7 +2992,7 @@
     [
      159.0,
      52.0,
-     7
+     4
     ],
     [
      108.0,
@@ -3126,7 +3012,7 @@
     [
      159.0,
      53.0,
-     6
+     5
     ],
     [
      108.0,

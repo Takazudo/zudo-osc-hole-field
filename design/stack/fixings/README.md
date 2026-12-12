@@ -38,18 +38,13 @@ Reserve and alternatives, screened the same way against the list (an alternative
 
 Dropped: JL-SUP-1 (board edge of K within 2.00 mm), JL-SUP-2 (board edge of K within 2.00 mm), JL-SUP-3 (POWER-JL-+12V within 70 mm (40.08 mm); POWER-JL--12V within 70 mm (55.08 mm)), JR-SUP-1 (SLV-U2 within 70 mm (67.52 mm)), JR-SUP-2 (no site conflict), JR-SUP-3 (POWER-JR-AGND2 within 70 mm (54.63 mm); POWER-JR-AGND3 within 70 mm (39.66 mm); panel hardware (led) D1809 on JR (courtyard 2.39 mm)), K-SUP-3 (POWER-JL-+12V within 70 mm (33.50 mm); POWER-JL-+5V within 70 mm (67.50 mm); POWER-JL--12V within 70 mm (50.50 mm); hole MH_JL-SUP-4 on JL (courtyard 0.40 mm)), K-SUP-4 (POWER-JR-AGND1 within 70 mm (67.00 mm); POWER-JR-AGND2 within 70 mm (50.00 mm); POWER-JR-AGND3 within 70 mm (33.00 mm); hole MH_JR-SUP-4 on JR (courtyard 0.40 mm); panel hardware (led) D18101 on JR (courtyard 2.58 mm)), K-SUP-5 (panel hardware (pot) RV105 on P (courtyard 1.25 mm, rear pad 1.70 mm)), K-SUP-6 (SLV-L2 within 70 mm (68.74 mm); panel hardware (led) D11805 on EL (courtyard 1.83 mm); panel hardware (pot) RV1805 on P (courtyard 1.25 mm, rear pad 1.70 mm)), K-SUP-7 (hole MH_P-SUP-3 on P (courtyard 1.90 mm); panel hardware (pot) RV108 on P (courtyard 1.25 mm, rear pad 4.65 mm)), K-SUP-8 (SLV-L2 within 70 mm (60.60 mm); panel hardware (pot) RV1508 on P (courtyard 0.00 mm, rear pad 0.00 mm)).
 
-## Parts in the sleeve keep-outs: 17 movable footprints, 6 without a free position within 12 mm, 5 of them not assigned by a decision (authority: 12 and 3)
+## Parts in the sleeve keep-outs: 12 movable footprints, 2 without a free position within 12 mm, 1 of them not assigned by a decision (authority: 12 and 3)
 
 Method of ST-04: courtyard box against the keep-out circle (r 4.05 mm on K, r 3.75 mm on a front board and on EL, both faces); the nearest free position is the smallest shift (0.25 mm steps, 24 directions, up to 12 mm) that clears every active fixing, every other footprint on its faces and the outline by 0.3 mm, tested at the rounded position that is retained.
 
 | Fixing | Board | Reference | Footprint | Courtyard from centre, mm | Origin | Nearest free origin | Shift, mm | Ceramic 0805+ within 5 mm |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | POWER-JR-AGND3 | K | C4410 | C1206 | 4.60 | (278.14, 167.41) | (278.39, 167.843) | 0.50 | yes |
-| SLV-R1 | JL | C8117 | C0603 | 0.29 | (159.75, 39.25) | - | none within 12 mm | no |
-| SLV-R1 | JL | D8223 | SOD-123 | 3.29 | (155.35, 33.625) | (158.391, 22.275) | 11.75 | no |
-| SLV-R1 | JL | R8105 | R0603 | 2.37 | (161, 41.25) | - | none within 12 mm | no |
-| SLV-R1 | JL | R8106 | R0603 | 2.34 | (157.5, 41.25) | - | none within 12 mm | no |
-| SLV-R1 | JL | U8103 | TI_RRP0016A | 0.00 | (158.78, 35.77) | - | none within 12 mm | no |
 | SLV-R1 | K | C128 | C0603 | 3.42 | (164.04, 39.36) | (164.79, 39.36) | 0.75 | no |
 | SLV-R1 | K | C205 | C0805 | 1.58 | (159.15, 34.21) | (156.15, 29.014) | 6.00 | yes |
 | SLV-R1 | K | C220 | C0603 | 0.00 | (159.64, 37.96) | (164.89, 37.96) | 5.25 | no |
@@ -188,11 +183,11 @@ Keys with unchanged meaning: `id`, `kind`, `xy`, `front_xy`, `front_board`, `boa
 | design/stack/spacers/spacer-set.json sleeve, length_allowance_mm, members | fed1446f89d2345d2692e822ac0e91b228c124d880bada37fdeb3c7f9bf4c436 |
 | boards/osc-control/osc-control-layout.kicad_pcb | 6d5940c265e2b363657420c276c8d1f5229620dfb17a1990df733d1c1dc09046 |
 | boards/osc-core/osc-core.kicad_pcb | f19e845db54b4c9e0d82a21c47fe4eb2366f66cdcfc4413e0ae5299d6b889316 |
-| boards/osc-jack-left/osc-jack-left.kicad_pcb | 4c04820e2688bff1a583a829425d84891273cb3486041d729f898d31fbdac113 |
+| boards/osc-jack-left/osc-jack-left.kicad_pcb | 0cbb1490d9b02ece463040a78b1d517d808147cf07246712541ebba18eb41efb |
 | boards/osc-jack-right/osc-jack-right.kicad_pcb | 7b71dcbc413733ba8aae0b66700d31b052a7f4cc62db6453538d56bfa38f2d38 |
-| boards/osc-stage-optical/osc-stage-optical.kicad_pcb | acb48c5086d1dff6c70358a1955dc54645e02c00e218bc28da1b5f17468ae9aa |
+| boards/osc-stage-optical/osc-stage-optical.kicad_pcb | 225aa2e4b609c7847b822f23a5050ef8470d8f4f90506cae11c312330f72f4cf |
 | design/grid/placements.lock.json | 297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8 |
-| design/partition/partition.json | 64673c8804124000245e580748d9165a92f9a576474dac878ef32879aa19811f |
+| design/partition/partition.json | 6e36711bb7edab5bb33b1d2f68f0e21fb105036084eea294f4c32fbb357e9391 |
 | design/stack/fixings/ruled-list.json | da568c75f49374163eeb9d7cc1c2d2c8fea633627942d901e9e28274ca4c7c1f |
 | scripts/stack/fixings/fixings.py | 1e4b5368f84a480aa55f502bfc7ae19fd9c6b2968ac57b1b10ad020fd7a7ee6d |
 | scripts/stack/fixings/fixings_check.py | 02d565882c7211f2eebc1d36ef33d66922a04952382e30dac91d9616e46e76e7 |

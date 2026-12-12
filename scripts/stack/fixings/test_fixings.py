@@ -50,7 +50,10 @@ class RuledList(unittest.TestCase):
         # Addendum 11 T3 (DS-385, DS-389): SLV-U1 is retired and SLV-R1 (159, 38) replaces it. Old expectation: one
         # site finding 'SLV-U1: board edge of K within 3.80 mm'; new: no site finding, and SLV-R1 keeps its true
         # verdict until the T4 move of U8103, five parts with no free position and no deciding ruling (NEEDS_DESIGN).
-        moves = ['C8117 on JL', 'R8105 on JL', 'R8106 on JL', 'U8103 on JL', 'U215 on K']
+        # Addendum 11 T4 JL moves chain step 3 (DS-385, DS-395 (1)). Old value: the five parts above. New value: U215 on
+        # K only. Reason: the step 3 re-seat moves U8103, C8117, R8105, R8106 (and D8223) off the SLV-R1 keep-out on JL,
+        # so the checker shows 0 findings on JL; U215 joins the T5 K re-seat list under K1 and keeps its finding.
+        moves = ['U215 on K']
         want = [('moves', 'SLV-R1: %s has no free position and no decision assigns it' % m) for m in moves]
         self.assertEqual(fixings_check.check(RETAINED, INP), want)
         self.assertEqual(RETAINED['verdict'], 'NEEDS_DESIGN')
