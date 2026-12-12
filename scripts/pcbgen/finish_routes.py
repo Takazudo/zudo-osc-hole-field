@@ -98,18 +98,60 @@ class Finisher:
         self.nets=dict(board.GetNetsByNetcode())
         # Rails and ground keep their copper; only signal nets may be ripped up.
         self.protected={BLOCKED}|{board.FindNet(name).GetNetCode() for spec in definition.routing['net_classes'] if spec['name']!='Default' for name in spec['nets'] if board.FindNet(name)}
+        self.areas=self.clearance_areas();self.deep={}
+
+    def clearance_areas(self):
+        """DS-394 (2) c: generated rule areas whose source entry declares an inside clearance (design/partition/
+        neckdown-areas.json, e.g. el_socket_neckdown): (bounding box, clearance, net class). The board rule applies it
+        only between two items of that class that the area encloses, so only those use it here."""
+        source=json.loads((ROOT/'design/partition/neckdown-areas.json').read_text());bid=self.definition.board_id;found=[]
+        for entry in source.values():
+            if not isinstance(entry,dict) or 'inside_clearance_mm' not in entry or 'area_name' not in entry:continue
+            name=entry['area_name'].replace('{board}',bid)
+            for zone in self.board.Zones():
+                if zone.GetIsRuleArea() and zone.GetZoneName()==name:
+                    found.append((zone.GetBoundingBox(),mm(entry['inside_clearance_mm']),entry['netclass']))
+        return found
+
+    def enclosed_class(self,item):
+        """The inside clearance that applies to item, or None: its net is in an area's class and the area holds its box."""
+        if not self.areas or item.GetNetCode()<=0:return None
+        cls=self.spec(self.name(item.GetNetCode()))['name'];bb=item.GetBoundingBox()
+        for box,clearance,netclass in self.areas:
+            if netclass==cls and box.GetLeft()<=bb.GetLeft() and bb.GetRight()<=box.GetRight() and box.GetTop()<=bb.GetTop() and bb.GetBottom()<=box.GetBottom():return clearance
+        return None
+
+    def deep_cells(self,half,netclass):
+        """Cells far enough inside an area of netclass that a track between two of them is enclosed by it."""
+        key=(half,netclass)
+        if key in self.deep:return self.deep[key]
+        g=self.grid;deep=bytearray(g.nx*g.ny);inset=half+g.pitch+mm(MARGIN_MM)
+        for box,_,cls in self.areas:
+            if cls!=netclass:continue
+            for ix,iy in g.cells(box,0):
+                p=g.point(ix,iy)
+                if box.GetLeft()+inset<=p.x<=box.GetRight()-inset and box.GetTop()+inset<=p.y<=box.GetBottom()-inset:deep[g.index(ix,iy)]=1
+        self.deep[key]=deep
+        return deep
 
     def spec(self,netname):return self.by_net.get(netname,self.default)
     def name(self,net):return self.nets[net].GetNetname()
 
-    def obstacle_maps(self,half_width,clearance):
-        key=(half_width,clearance)
+    def inflation(self,key,item):
+        """Copper inflation of item in the maps for key=(half width, clearance, area): with area set, an enclosed item of
+        the area's class uses the area's inside clearance."""
+        half_width,clearance,area=key
+        inside=self.enclosed_class(item) if area else None
+        return half_width+(clearance if inside is None else min(clearance,inside))+mm(MARGIN_MM)
+
+    def obstacle_maps(self,half_width,clearance,area=False):
+        key=(half_width,clearance,area)
         if key in self.maps:return self.maps[key]
         maps=Maps(self.grid.nx*self.grid.ny)
-        inflate=half_width+clearance+mm(MARGIN_MM)
         hole_inflate=half_width+self.hole_clearance+mm(MARGIN_MM)
         for fp in self.board.GetFootprints():
             for pad in fp.Pads():
+                inflate=self.inflation(key,pad)
                 for layer in item_layers(pad):
                     mark(maps.hard[layer],self.grid,pad.GetEffectiveShape(layer),pad.GetBoundingBox(),inflate,pad.GetNetCode() or BLOCKED)
                 if pad.HasHole():
@@ -118,7 +160,7 @@ class Finisher:
                     # Vias stay off every hole through no_via_cells.
                     hole=pad.GetEffectiveHoleShape();owner=pad.GetNetCode() if pad.GetAttribute()==pcbnew.PAD_ATTRIB_PTH and pad.GetNetCode() else BLOCKED
                     for layer in LAYERS:mark(maps.hard[layer],self.grid,hole,pad.GetBoundingBox(),hole_inflate,owner)
-        for item in self.board.GetTracks():self.add_item(maps,item,inflate,hole_inflate)
+        for item in self.board.GetTracks():self.add_item(maps,item,self.inflation(key,item),hole_inflate)
         keepout=half_width+mm(MARGIN_MM)
         for zone in self.board.Zones():
             if not zone.GetIsRuleArea() or not zone.GetDoNotAllowTracks():continue
@@ -126,6 +168,11 @@ class Finisher:
             for layer in LAYERS:
                 if zone.IsOnLayer(layer):mark(maps.hard[layer],self.grid,outline,zone.GetBoundingBox(),keepout,BLOCKED)
         edge=half_width+self.edge_clearance+mm(MARGIN_MM)
+        # Every Edge.Cuts shape, not only the outline's bounding box: a notched outline or an inner cut-out also bounds
+        # copper (DS-394: O5 finisher tracks came 0.075 mm from an outline notch).
+        for drawing in self.board.GetDrawings():
+            if drawing.GetLayer()!=pcbnew.Edge_Cuts:continue
+            for layer in LAYERS:mark(maps.hard[layer],self.grid,drawing.GetEffectiveShape(),drawing.GetBoundingBox(),edge,BLOCKED)
         g=self.grid
         xs=[ix for ix in range(g.nx) if g.x0+ix*g.pitch-self.outline.GetLeft()<edge or self.outline.GetRight()-(g.x0+ix*g.pitch)<edge]
         ys=[iy for iy in range(g.ny) if g.y0+iy*g.pitch-self.outline.GetTop()<edge or self.outline.GetBottom()-(g.y0+iy*g.pitch)<edge]
@@ -177,6 +224,10 @@ class Finisher:
         half=mm(spec['track_width_mm'])//2;clearance=mm(spec['clearance_mm'])
         via_radius=mm(spec['via_diameter_mm'])//2
         track=self.obstacle_maps(half,clearance);via=self.obstacle_maps(via_radius,clearance)
+        # Inside a clearance area, a step between two deep cells is an enclosed track and uses the area maps.
+        use_area=any(cls==spec['name'] for _,_,cls in self.areas)
+        inner=self.obstacle_maps(half,clearance,True) if use_area else track
+        deep=self.deep_cells(half,spec['name']) if use_area else bytearray(self.grid.nx*self.grid.ny)
         no_via=self.no_via_cells(via_radius+mm(0.05))
         grid=self.grid
         protected=self.protected
@@ -207,14 +258,22 @@ class Finisher:
             if (layer,ix,iy) in target_set:found=node;break
             expanded+=1
             if expanded>MAX_EXPANSIONS:break
-            moves=[]
+            moves=[];here=grid.index(ix,iy)
             for dx,dy,step in DIRECTIONS:
                 nx,ny=ix+dx,iy+dy
                 if not(0<=nx<grid.nx and 0<=ny<grid.ny):continue
-                extra=cost(track,layer,grid.index(nx,ny))
+                k=grid.index(nx,ny);enclosed=deep[here] and deep[k];maps=inner if enclosed else track
+                if (layer,nx,ny) in target_set:
+                    # A target cell lies on the net's own pad copper. Neighbouring pads' clearance may cover every
+                    # cell of a fine-pitch pad, so it is entered like a source cell is left (DS-394: otherwise a path
+                    # reached an FH12 pin only when that pin happened to be the source group).
+                    moves.append(((layer,nx,ny,dx,dy),step));continue
+                # Leaving the area: the start cell was checked at the inside clearance, so recheck it at the class one.
+                if deep[here] and not deep[k] and cost(track,layer,here) is None:continue
+                extra=cost(maps,layer,k)
                 if extra is None:continue
                 if dx and dy:
-                    side=(cost(track,layer,grid.index(ix+dx,iy)),cost(track,layer,grid.index(ix,iy+dy)))
+                    side=(cost(maps,layer,grid.index(ix+dx,iy)),cost(maps,layer,grid.index(ix,iy+dy)))
                     if None in side:continue
                     extra+=max(side)
                 turn=TURN_COST if (pdx,pdy)!=(0,0) and (pdx,pdy)!=(dx,dy) else 0.0
@@ -247,9 +306,9 @@ class Finisher:
                         # Rail and ground copper loses only the crossed pieces; signal nets are rerouted whole.
                         if other in protected:items.add(item.m_Uuid.AsString())
                         else:victims.add(other)
-        return path,spec,(victims,items)
+        return path,spec,(victims,items),deep
 
-    def commit(self,net,path,spec):
+    def commit(self,net,path,spec,deep=None):
         netinfo=self.nets[net]
         width=mm(spec['track_width_mm']);added=[]
         runs=[];current=[path[0]]
@@ -263,15 +322,17 @@ class Finisher:
         for run in runs:
             if len(run)<2:continue
             points=[run[0]]
+            # A segment also ends where the path enters or leaves a clearance area, so inside segments stay enclosed.
+            inside=(lambda n:deep[self.grid.index(n[1],n[2])]) if deep is not None else (lambda n:0)
             for a,b,c in zip(run,run[1:],run[2:]):
-                if (b[1]-a[1],b[2]-a[2])!=(c[1]-b[1],c[2]-b[2]):points.append(b)
+                if (b[1]-a[1],b[2]-a[2])!=(c[1]-b[1],c[2]-b[2]) or inside(a)!=inside(b) or inside(b)!=inside(c):points.append(b)
             points.append(run[-1])
             for a,b in zip(points,points[1:]):
                 segment=pcbnew.PCB_TRACK(self.board);segment.SetStart(self.grid.point(a[1],a[2]));segment.SetEnd(self.grid.point(b[1],b[2]))
                 segment.SetWidth(width);segment.SetLayer(a[0]);segment.SetNet(netinfo);self.board.Add(segment);added.append(segment)
-        for (half,clearance),maps in self.maps.items():
-            inflate=half+clearance+mm(MARGIN_MM);hole_inflate=half+self.hole_clearance+mm(MARGIN_MM)
-            for item in added:self.add_item(maps,item,inflate,hole_inflate)
+        for key,maps in self.maps.items():
+            hole_inflate=key[0]+self.hole_clearance+mm(MARGIN_MM)
+            for item in added:self.add_item(maps,item,self.inflation(key,item),hole_inflate)
         return added
 
     def rip_up(self,nets,items):
@@ -312,8 +373,8 @@ class Finisher:
         for item in stale:self.board.Remove(item)
         return len(stale)
 
-    def endpoints(self,groups):
-        groups=sorted(groups,key=len,reverse=True)
+    def endpoints(self,groups,first=0):
+        groups=sorted(groups,key=len,reverse=True);groups=[groups[first]]+groups[:first]+groups[first+1:]
         source={layer:self.own_cells(groups[0],layer) for layer in LAYERS}
         targets={layer:set().union(*(self.own_cells(g,layer) for g in groups[1:])) for layer in LAYERS}
         return source,targets
@@ -337,6 +398,13 @@ def finish_pass(board_path,board_id,max_rounds,may_rip,first=None,only=None):
                 if not groups:break
                 source,targets=finisher.endpoints(groups)
                 result=finisher.search(net,source,targets,False)
+                # DS-394: a cluster that cannot be left (a fine-pitch pin of a wide class) must not stop the others
+                # from joining each other, so each other cluster is tried as the source in turn.
+                for alternative in range(1,len(groups) if result is None else 0):
+                    source,targets=finisher.endpoints(groups,alternative)
+                    result=finisher.search(net,source,targets,False)
+                    if result is not None:break
+                if result is None:source,targets=finisher.endpoints(groups)
                 if result is None and may_rip:
                     candidate=finisher.search(net,source,targets,True)
                     if candidate is not None and any(candidate[2]):
@@ -348,7 +416,7 @@ def finish_pass(board_path,board_id,max_rounds,may_rip,first=None,only=None):
                         return {'log':log,'ripped':True,'first':finisher.name(net)}
                 if result is None:
                     log.append({'net':finisher.name(net),'status':'NO PATH'});break
-                path,spec,_=result;added=finisher.commit(net,path,spec);progress=True
+                path,spec,_,deep=result;added=finisher.commit(net,path,spec,deep);progress=True
                 log.append({'net':finisher.name(net),'status':'ROUTED','tracks':sum(i.Type()==pcbnew.PCB_TRACE_T for i in added),
                             'vias':sum(i.Type()==pcbnew.PCB_VIA_T for i in added)})
         if not progress:break
@@ -364,15 +432,18 @@ def open_edges(board_path):
 
 
 def main():
-    global GRID_MM
+    global GRID_MM,MAX_EXPANSIONS
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('board_id');p.add_argument('--board',type=Path);p.add_argument('--report',type=Path)
     p.add_argument('--max-rounds',type=int,default=8);p.add_argument('--max-rips',type=int,default=12)
     p.add_argument('--nets',help='comma-separated net names; route only these (default: every open net)')
+    p.add_argument('--max-expansions',type=int,default=MAX_EXPANSIONS,help='A* node expansions per search before it gives up (default 4,000,000); a large board needs more for a rip-up search')
     p.add_argument('--grid-mm',type=float,default=GRID_MM,help='maze grid pitch (default 0.1 mm); a finer pitch reaches pad centres off the 0.1 mm grid')
     p.add_argument('--single-pass',type=Path,help=argparse.SUPPRESS);p.add_argument('--may-rip',action='store_true',help=argparse.SUPPRESS);p.add_argument('--first',help=argparse.SUPPRESS);p.add_argument('--count-only',action='store_true',help=argparse.SUPPRESS)
     a=p.parse_args();board=a.board or ROOT/'boards'/a.board_id/f'{a.board_id}.kicad_pcb'
     if not 0.01<=a.grid_mm<=0.1:raise ValueError('grid pitch outside 0.01-0.1 mm')
     GRID_MM=a.grid_mm
+    if not 100_000<=a.max_expansions<=100_000_000:raise ValueError('max expansions outside 1e5-1e8')
+    MAX_EXPANSIONS=a.max_expansions
     if a.single_pass:
         only=set(a.nets.split(',')) if a.nets else None
         result=open_edges(board) if a.count_only else finish_pass(board,a.board_id,a.max_rounds,a.may_rip,a.first,only)
@@ -381,7 +452,7 @@ def main():
     log=[];rips=0;first=None;state=board.with_name(board.stem+'.finish-pass.json')
     while True:
         state.unlink(missing_ok=True)
-        command=[sys.executable,__file__,a.board_id,'--board',str(board),'--max-rounds',str(a.max_rounds),'--single-pass',str(state),'--grid-mm',str(GRID_MM)]
+        command=[sys.executable,__file__,a.board_id,'--board',str(board),'--max-rounds',str(a.max_rounds),'--single-pass',str(state),'--grid-mm',str(GRID_MM),'--max-expansions',str(MAX_EXPANSIONS)]
         if rips<a.max_rips:command.append('--may-rip')
         if first:command+=['--first',first]
         if a.nets:command+=['--nets',a.nets]
