@@ -3,54 +3,70 @@
     "rule_errors": 0,
     "rule_warnings": 0,
     "schematic_parity_issues": 0,
-    "unconnected_items": 0,
-    "unrouted_nets": []
+    "unconnected_items": 1,
+    "unrouted_nets": [
+      "XFE31B748A31181E56A8B"
+    ]
   },
   "before": {
     "rule_errors": 0,
     "rule_warnings": 0,
     "schematic_parity_issues": 0,
-    "unconnected_items": 0,
-    "unrouted_nets": []
+    "unconnected_items": 1,
+    "unrouted_nets": [
+      "XFE31B748A31181E56A8B"
+    ]
   },
   "board": "boards/osc-octave-5/osc-octave-5.kicad_pcb",
   "board_id": "osc-octave-5",
   "draft": true,
-  "drc_unrouted_name_sample_count": 0,
+  "drc_unrouted_name_sample_count": 1,
   "drc_unrouted_name_sample_truncated": false,
-  "drc_unrouted_net_name_sample": [],
-  "fanout_enabled": true,
+  "drc_unrouted_net_name_sample": [
+    "XFE31B748A31181E56A8B"
+  ],
+  "fanout_enabled": false,
   "heap_mb": 2048,
+  "max_passes": 20,
   "multi_pad_candidate_net_count": 8,
-  "native_board_sha256": "5004d00f5fb85dbe47e7fd98ceda07c9a861e728bc08269e8b750e7fc4b860e1",
-  "native_gate_status": "ZERO OPEN EDGES",
-  "native_open_edges_by_net": {},
+  "native_board_sha256": "0285de228d324aa97dff1e0225a89bbb088307ee6f61a182aa2a7f950d693c40",
+  "native_gate_status": "OPEN EDGES",
+  "native_open_edges_by_net": {
+    "XFE31B748A31181E56A8B": 1
+  },
   "native_ratsnest_report": "boards/osc-octave-5/reports/ratsnest.json",
-  "native_unconnected_edge_count": 0,
-  "preexisting_tracks_preserved": 40,
-  "preexisting_zones_preserved": 2,
+  "native_unconnected_edge_count": 1,
+  "preexisting_tracks_preserved": 22,
+  "preexisting_zones_preserved": 3,
+  "prepared": {
+    "rule_errors": 0,
+    "rule_warnings": 0,
+    "schematic_parity_issues": 0,
+    "unconnected_items": 1,
+    "unrouted_nets": [
+      "XFE31B748A31181E56A8B"
+    ]
+  },
   "project_settings_refreshed": false,
   "routed_net_count": 0,
   "router_image": "ghcr.io/freerouting/freerouting@sha256:67794b10c4565c259461343cf6db4158e6a5c5baa7c2f93030d045974f313074",
-  "routing_spec_sha256": "711615539ed7757893afefddc8d344bbcf110dc7cc81c95153c2087e09f74658",
-  "runtime_sec": 2.195,
-  "sampled_peak_memory_mb": 0.0,
+  "router_runtime_sec": 7.585,
+  "routing_spec_sha256": "e3af1bef4d6f05229b10fd0dbca4c40a85ec2bd73b3a45cf7e48829b08ca8912",
+  "runtime_sec": 15.537,
+  "sampled_peak_memory_mb": 450.2,
   "schema_version": 1,
-  "status": "UNCHANGED DRAFT",
-  "thread_limit": 6,
-  "time_limit_sec": 1,
-  "total_track_length_mm": 111.7603,
+  "status": "INCOMPLETE DRAFT",
+  "thread_limit": 2,
+  "time_limit_sec": 180,
+  "total_track_length_mm": 101.6757,
   "unrouted_name_basis": "Native GetConnectedItems connectivity clusters including filled-zone islands; each net has clusters minus one edges; sum must equal native GetUnconnectedCount(False). Orphan zone-only islands excluded by native ratsnest policy.",
-  "unrouted_net_count": 0,
-  "unrouted_net_names": [],
-  "via_count": 7,
+  "unrouted_net_count": 1,
+  "unrouted_net_names": [
+    "XFE31B748A31181E56A8B"
+  ],
+  "via_count": 3,
   "via_nets": [
     "AGND",
-    "X56C3D53C39023A952E08",
-    "X570616CB52B08D70FD0C",
-    "X5CF52A5D3BDB84554948",
-    "X9CC58764476721DDB0F8",
-    "XA9392E54A81C8E2987E0",
-    "XFE31B748A31181E56A8B"
+    "X570616CB52B08D70FD0C"
   ]
 }

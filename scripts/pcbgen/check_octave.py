@@ -17,7 +17,27 @@ from scripts.pcbgen.route import drc_summary
 from scripts.pcbgen.pose import source_pose
 from scripts.pcbgen.octave_project import verify_project,TEMPLATE
 from scripts.pcbgen.octave_geometry import verify_geometry
-from scripts.pcbgen.octave_rules import LINK_FAMILY,FOOTPRINTS,active_boards,verify_rules
+from scripts.pcbgen.octave_rules import LINK_FAMILY,FOOTPRINTS,ESCAPE_AREA,active_boards,verify_rules
+from scripts.pcbgen.neckdown_areas import SOURCE as NECKDOWN_SOURCE,escape_rect,signal_layers
+
+
+def escape_areas(board,bid,definition,spec):
+    """DS-388: exactly one generated rule area per listed FH12 part, its courtyard grown courtyard_growth_mm, on the signal
+    layers, restricting nothing; the rules that use it are declared in octave_rules."""
+    name=ESCAPE_AREA.replace('{board}',bid)
+    refs=spec['boards'].get(bid,[])
+    if refs!=[FOOTPRINTS[bid][0]]:raise ValueError('FH12 escape part list differs')
+    zones=[z for z in board.Zones() if z.GetZoneName()==name]
+    if len(zones)!=len(refs):raise ValueError('FH12 escape area count differs')
+    layers={board.GetLayerID(n) for n in signal_layers(definition)}
+    fps={f.GetReference():f for f in board.GetFootprints()}
+    for ref,zone in zip(refs,zones):
+        flags=(zone.GetDoNotAllowTracks(),zone.GetDoNotAllowVias(),zone.GetDoNotAllowPads(),zone.GetDoNotAllowZoneFills(),zone.GetDoNotAllowFootprints())
+        if not zone.GetIsRuleArea() or any(flags) or set(zone.GetLayerSet().Seq())!=layers or zone.GetNetCode()!=0:raise ValueError('FH12 escape area kind differs')
+        outline=zone.Outline()
+        x0,y0,x1,y1=escape_rect(fps[ref],spec['courtyard_growth_mm'])
+        if outline.OutlineCount()!=1 or outline.HoleCount(0) or [(v.x,v.y) for v in (outline.CVertex(i) for i in range(outline.TotalVertices()))]!=[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]:
+            raise ValueError('FH12 escape area outline differs')
 
 
 def check(bid,folder=None):
@@ -33,7 +53,7 @@ def check(bid,folder=None):
         Path(__file__),ROOT/'scripts/pcbgen/ratsnest.py',ROOT/'scripts/pcbgen/netlist.py',
         ROOT/'scripts/pcbgen/definition.py',ROOT/'scripts/pcbgen/pose.py']
     paths+=sorted(folder.rglob('*.kicad_sch'))
-    paths+=[folder/(bid+'.kicad_dru'),LINK_FAMILY]
+    paths+=[folder/(bid+'.kicad_dru'),LINK_FAMILY,NECKDOWN_SOURCE]
     netlist_bytes=(ROOT/definition.netlist).read_bytes()
     with tempfile.TemporaryDirectory() as temporary:
         snapshot=Path(temporary)/'source.net';snapshot.write_bytes(netlist_bytes)
@@ -50,13 +70,14 @@ def check(bid,folder=None):
     verify_geometry(frozen[str(board_path.relative_to(ROOT))],definition)
     custom=folder/(bid+'.kicad_dru')
     if custom.is_symlink():raise ValueError('custom rules must be a regular file')
-    rules=verify_rules(frozen[str(custom.relative_to(ROOT))].decode())
+    rules=verify_rules(frozen[str(custom.relative_to(ROOT))].decode(),bid)
     absent=[ROOT/'fp-lib-table']
     if any(p.exists() or p.is_symlink() for p in absent):raise ValueError('root library table present')
     board=pcbnew.LoadBoard(str(board_path));fps=list(board.GetFootprints())
     actual={f.GetReference():f for f in fps}
     if len(fps)!=len(FOOTPRINTS[bid]) or tuple(sorted(actual))!=FOOTPRINTS[bid] or set(actual)!={c.ref for c in components}:
         raise ValueError('adapter footprint inventory differs')
+    escape_areas(board,bid,definition,json.loads(frozen[str(NECKDOWN_SOURCE.relative_to(ROOT))])['fh12_escape'])
     hardware={r['ref']:r for r in selected_hardware(definition,load_lock(ROOT/'design/grid/placements.lock.json'))}
     if len(hardware)!=1 or board.GetCopperLayerCount()!=2 or abs(pcbnew.ToMM(board.GetDesignSettings().GetBoardThickness())-definition.thickness_mm)>1e-6:
         raise ValueError('adapter stack or hardware differs')
@@ -93,12 +114,12 @@ def check(bid,folder=None):
     if any((ROOT/path).read_bytes()!=data for path,data in frozen.items()):raise ValueError('source changed during native check')
     if any(p.exists() or p.is_symlink() for p in absent):raise ValueError('root library table appeared during check')
     result={'status':'CONNECTED UNVALIDATED DRAFT','board_id':bid,'source_sha256':{p:hashlib.sha256(raw).hexdigest() for p,raw in sorted(frozen.items())},
-        'absent_inputs':[str(p.relative_to(ROOT)) for p in absent],'custom_rules':{'declared':rules,'decision':'DS-290','scope':"J7?????"},'drc_sha256':hashlib.sha256(drc_bytes).hexdigest(),'drc_command':command,'oracle':'KiCad 10.0.6 pinned container','drc':drc,'native_connectivity':native,'components':rows,
+        'absent_inputs':[str(p.relative_to(ROOT)) for p in absent],'custom_rules':{'declared':rules,'decision':'DS-290, DS-388','scope':"J7????? lands; pcbgen:"+bid+":fh12-neckdown escape area"},'drc_sha256':hashlib.sha256(drc_bytes).hexdigest(),'drc_command':command,'oracle':'KiCad 10.0.6 pinned container','drc':drc,'native_connectivity':native,'components':rows,
         'physical_fit':'NOT RUN #55/#65','electrical_performance':'NOT RUN; no ground-material/model qualification or protection acceptance'}
     (folder/'reports/source-parity.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
     pads=sum(len(r['pins']) for r in rows)
     print(f"{bid}: exact {len(rows)}-part/{pads}-pad pose/source parity ({', '.join(FOOTPRINTS[bid])}); 8 functional nets connected; "
-          f"DS-290 rules {len(rules)} declared; physical qualification NOT RUN")
+          f"DS-290/DS-388 rules {len(rules)} declared; physical qualification NOT RUN")
 
 if __name__=='__main__':
     if sys.argv[1:] not in ([],['--disposable']):raise SystemExit('Usage: check_octave.py [--disposable]')

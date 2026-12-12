@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-10-02T09:39:34",
+    "date": "2026-12-12T06:46:39",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -32,6 +32,30 @@
     "kicad_version": "10.0.6",
     "schematic_parity": [],
     "source": "osc-octave-5.kicad_pcb",
-    "unconnected_items": [],
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 7 [XFE31B748A31181E56A8B] of SW501",
+                    "pos": {
+                        "x": 180.0,
+                        "y": 225.85
+                    },
+                    "uuid": "8d9a36c1-8f8d-53b8-8398-702af318236f"
+                },
+                {
+                    "description": "Pad 6 [XFE31B748A31181E56A8B] of J702201 on B.Cu",
+                    "pos": {
+                        "x": 181.75,
+                        "y": 229.4
+                    },
+                    "uuid": "0266acc8-0ec6-5791-a858-5093680560a9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
     "violations": []
 }

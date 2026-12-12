@@ -1,7 +1,7 @@
 {
   "board": "boards/osc-octave-5/osc-octave-5.kicad_pcb",
-  "board_net_count": 17,
-  "board_sha256": "5004d00f5fb85dbe47e7fd98ceda07c9a861e728bc08269e8b750e7fc4b860e1",
+  "board_net_count": 13,
+  "board_sha256": "0285de228d324aa97dff1e0225a89bbb088307ee6f61a182aa2a7f950d693c40",
   "multi_pad_candidate_net_count": 8,
   "multi_pad_candidate_net_names": [
     "AGND",
@@ -15,10 +15,18 @@
   ],
   "name_scope": "native_open_edges_by_net is complete and sum-checked. multi_pad_candidate_net_names is a separate candidate inventory; CLI DRC JSON can truncate its item list.",
   "named_edge_basis": "Native GetConnectedItems connectivity clusters including filled-zone islands; each net has clusters minus one edges; sum must equal native GetUnconnectedCount(False). Orphan zone-only islands excluded by native ratsnest policy.",
-  "named_edge_count_sum": 0,
-  "native_open_edge_source_identities": [],
-  "native_open_edges_by_net": {},
-  "native_open_net_count": 0,
-  "native_unconnected_edges": 0,
+  "named_edge_count_sum": 1,
+  "native_open_edge_source_identities": [
+    {
+      "native_net_name": "XFE31B748A31181E56A8B",
+      "native_open_edges": 1,
+      "source_net_name": "OSC_OCT5"
+    }
+  ],
+  "native_open_edges_by_net": {
+    "XFE31B748A31181E56A8B": 1
+  },
+  "native_open_net_count": 1,
+  "native_unconnected_edges": 1,
   "schema_version": 2
 }

@@ -312,13 +312,15 @@ class Finisher:
         return source,targets
 
 
-def finish_pass(board_path,board_id,max_rounds,may_rip,first=None):
-    """Route what is reachable; stop after at most one rip-up and save the board."""
+def finish_pass(board_path,board_id,max_rounds,may_rip,first=None,only=None):
+    """Route what is reachable; stop after at most one rip-up and save the board. `only` limits the pass to those
+    net names (DS-388: named nets first, the router takes the rest)."""
     board=pcbnew.LoadBoard(str(board_path));definition=load_definition(ROOT/'design/boards'/f'{board_id}.json')
     if definition.routing is None:raise ValueError('board definition has no routing block')
     finisher=Finisher(board,definition);log=[]
     for _ in range(max_rounds):
         open_nets=clusters(board)
+        if only is not None:open_nets={n:g for n,g in open_nets.items() if finisher.name(n) in only}
         if not open_nets:break
         progress=False
         # The net that caused the latest rip-up is routed before its victims.
@@ -357,10 +359,12 @@ def open_edges(board_path):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('board_id');p.add_argument('--board',type=Path);p.add_argument('--report',type=Path)
     p.add_argument('--max-rounds',type=int,default=8);p.add_argument('--max-rips',type=int,default=12)
+    p.add_argument('--nets',help='comma-separated net names; route only these (default: every open net)')
     p.add_argument('--single-pass',type=Path,help=argparse.SUPPRESS);p.add_argument('--may-rip',action='store_true',help=argparse.SUPPRESS);p.add_argument('--first',help=argparse.SUPPRESS);p.add_argument('--count-only',action='store_true',help=argparse.SUPPRESS)
     a=p.parse_args();board=a.board or ROOT/'boards'/a.board_id/f'{a.board_id}.kicad_pcb'
     if a.single_pass:
-        result=open_edges(board) if a.count_only else finish_pass(board,a.board_id,a.max_rounds,a.may_rip,a.first)
+        only=set(a.nets.split(',')) if a.nets else None
+        result=open_edges(board) if a.count_only else finish_pass(board,a.board_id,a.max_rounds,a.may_rip,a.first,only)
         a.single_pass.write_text(json.dumps(result))
         sys.stdout.flush();os._exit(0)  # skip SWIG teardown, which can crash after item removal
     log=[];rips=0;first=None;state=board.with_name(board.stem+'.finish-pass.json')
@@ -369,6 +373,7 @@ def main():
         command=[sys.executable,__file__,a.board_id,'--board',str(board),'--max-rounds',str(a.max_rounds),'--single-pass',str(state)]
         if rips<a.max_rips:command.append('--may-rip')
         if first:command+=['--first',first]
+        if a.nets:command+=['--nets',a.nets]
         subprocess.run(command,check=True)
         result=json.loads(state.read_text());log.extend(result['log'])
         if not result['ripped']:break
@@ -379,7 +384,7 @@ def main():
     state.unlink(missing_ok=True)
     report={'schema_version':1,'board':str(board),'board_id':a.board_id,'status':'FINISHING PASS DRAFT; native DRC/parity must be re-run',
             'grid_mm':GRID_MM,'margin_mm':MARGIN_MM,'rip_up_rounds':rips,'routes':log,'remaining_native_unconnected':result['remaining_native_unconnected'],
-            'removed_dangling_items':stubs}
+            'removed_dangling_items':stubs,**({'nets':sorted(a.nets.split(','))} if a.nets else {})}
     report_path=a.report or board.parent/'reports'/'finish-routes.json'
     report_path.parent.mkdir(parents=True,exist_ok=True);report_path.write_text(json.dumps(report,indent=2,sort_keys=True)+'\n')
     print(f"{a.board_id}: finishing pass routed {sum(r['status']=='ROUTED' for r in log)} connections, {rips} rip-ups; "
