@@ -140,9 +140,63 @@ class Guards(unittest.TestCase):
         self.assertEqual([(i['id'], i['open_side']) for i in notch], [('JL-K-JL-L05', '-x')])
 
 
+# DS-397: the board-derived link fields; the rebuilt record is compared with exactly these held at their stored values.
+BOARD_DERIVED = ('displaced', 'cost', 'under_tails')
+
+
 class FixedPoint(unittest.TestCase):
-    def test_second_run_reproduces_every_file(self):
-        self.assertEqual(t3.main(['--check']), 0)
+    """DS-396 (2), DS-397. Old: one test, `link_rebind_t3.py --check` reproduces every file byte for byte. New: three
+    parts. The from/to history of link-rebind-l07.json is an event record and is never rewritten (--check skips it);
+    positions, signals, slots, options and the c6 pins are a fixed point on the current boards with the three
+    board-derived fields held; those fields are listed as a difference. Reason: after the T4 JL re-seat the boards
+    moved, and the c6 geometry and output-link digests hash the board-derived fields (T7 splits them, DS-378)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.doc, cls.gopts, _, cls.slots, cls.pins = t3.build_from_rebound()
+        cls.stored = json.loads(t3.GATE.read_text())
+
+    def held(self):
+        doc = copy.deepcopy(self.doc)
+        for old, new in zip(self.stored['links'], doc['links']):
+            self.assertEqual(old['id'], new['id'])
+            for key in BOARD_DERIVED:
+                if key in old or key in new:
+                    new[key] = old.get(key)
+        return doc
+
+    def test_signal_and_position_pins_hold_with_nothing_held(self):
+        self.assertEqual(c6.signal_digest(self.doc), c6.SOURCE_SIGNAL_SHA256)
+        # SOURCE_POSITIONS_SHA256 pins the positions of the source record before the c6 pass (links_gate_c6.apply);
+        # the rebound record is after it, so its positions are compared with the stored record's, nothing held.
+        self.assertEqual(c6.digest([x['positions'] for x in self.doc['links']]),
+                         c6.digest([x['positions'] for x in self.stored['links']]))
+        self.assertEqual(c6.SOURCE_POSITIONS_SHA256, 'f1d03b6ab6aadfc2530d6e22b0596598d51a468bdcaff978152f5ec85acd94a6')
+
+    def test_c6_pins_hold_with_exactly_the_board_derived_fields_held(self):
+        doc = self.held()
+        self.assertEqual(c6.geometry_digest(doc), c6.SOURCE_GEOMETRY_SHA256)
+        self.assertEqual(c6.digest(doc['links']), c6.OUTPUT_LINKS_SHA256)
+        # every other field of every link is byte-equal: a fourth field that would need holding fails here (STOP)
+        self.assertEqual([[k for k in set(a) | set(b) if a.get(k) != b.get(k)] for a, b in zip(self.stored['links'], doc['links'])
+                          if a != b], [])
+
+    def test_options_and_slots_are_a_fixed_point(self):
+        self.assertEqual(t3.OPTIONS.read_text(), json.dumps(self.gopts, indent=1, ensure_ascii=False) + '\n')
+        stored = json.loads(t3.K_SLOTS.read_text())
+        self.assertEqual({k: v for k, v in self.slots.items() if k != 'source_sha256'},
+                         {k: v for k, v in stored.items() if k != 'source_sha256'})
+
+    def test_board_derived_differences_are_listed(self):
+        diff = {}
+        for old, new in zip(self.stored['links'], self.doc['links']):
+            changed = {k: {'old': old.get(k), 'new': new.get(k), 'cause': 'boards moved in T4'}
+                       for k in BOARD_DERIVED if old.get(k) != new.get(k)}
+            if changed:
+                diff[old['id']] = changed
+        # listed, not a failure until T7 regenerates the gate once (DS-378, DS-397); T5 changes the cause and the set
+        print('board-derived differences:', json.dumps(diff, sort_keys=True))
+        self.assertTrue(all(set(v) <= set(BOARD_DERIVED) for v in diff.values()))
 
 
 if __name__ == '__main__':
