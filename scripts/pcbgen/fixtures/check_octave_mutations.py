@@ -1,4 +1,4 @@
-"""Reject stale clean DRC, changed physical pads and weakened project rules."""
+"""Reject stale clean DRC, changed physical pads, weakened project rules and undeclared or changed custom rules."""
 import json
 import shutil
 import sys
@@ -6,10 +6,17 @@ import tempfile
 from pathlib import Path
 import pcbnew
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT))
-from scripts.pcbgen.check_octave import check
+from scripts.pcbgen.check_octave import check,active_boards
 
 bid='osc-octave-1';source=ROOT/'boards'/bid
-for case in ('none','short-with-clean-report','changed-drill','ignored-short','extra-assignment','shifted-outline','extra-cutout','zone-clearance'):
+for retired in ('osc-octave-2','osc-octave-4'):
+    if retired in active_boards():raise AssertionError('retired adapter still active: '+retired)
+    try:check(retired)
+    except ValueError as error:print('Expected rejection',retired,str(error))
+    else:raise AssertionError('accepted retired '+retired)
+CASES=('none','short-with-clean-report','changed-drill','ignored-short','extra-assignment','shifted-outline','extra-cutout','zone-clearance',
+       'third-rule','changed-rule-value','changed-rule-severity')
+for case in CASES:
     with tempfile.TemporaryDirectory(prefix='octave-gate-',dir=ROOT/'.circuit-cache') as temporary:
         folder=Path(temporary);shutil.copytree(source,folder,dirs_exist_ok=True,ignore=shutil.ignore_patterns('routing-work','*.kicad_prl'))
         pcb=folder/(bid+'.kicad_pcb');project=folder/(bid+'.kicad_pro')
@@ -29,6 +36,16 @@ for case in ('none','short-with-clean-report','changed-drill','ignored-short','e
             item.SetCenter(pcbnew.VECTOR2I(pcbnew.FromMM(114.5),pcbnew.FromMM(222.5)));item.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(115),pcbnew.FromMM(222.5)));item.SetWidth(pcbnew.FromMM(.05));board.Add(item);pcbnew.SaveBoard(str(pcb),board)
         elif case=='zone-clearance':
             next(iter(board.Zones())).SetLocalClearance(pcbnew.FromMM(.01));pcbnew.SaveBoard(str(pcb),board)
+        elif case in ('third-rule','changed-rule-value','changed-rule-severity'):
+            dru=folder/(bid+'.kicad_dru');text=dru.read_text()
+            if case=='third-rule':
+                text=text.replace('# END generated rules','(rule "extra" (condition "A.memberOfFootprint(\'J7?????\')") (constraint clearance (min 0.10mm)))\n# END generated rules')
+            elif case=='changed-rule-value':
+                text=text.replace('(constraint clearance (min 0.20mm)))\n# END','(constraint clearance (min 0.15mm)))\n# END')
+            else:
+                text=text.replace('(constraint clearance (min 0.20mm)))\n# END','(constraint clearance (min 0.20mm)) (severity ignore))\n# END')
+            if text==dru.read_text():raise AssertionError('mutation did not apply: '+case)
+            dru.write_text(text)
         elif case in ('ignored-short','extra-assignment'):
             data=json.loads(project.read_bytes())
             if case=='ignored-short':data['board']['design_settings']['rule_severities']['shorting_items']='ignore'
@@ -41,4 +58,4 @@ for case in ('none','short-with-clean-report','changed-drill','ignored-short','e
             except ValueError as error:print('Expected rejection',case,str(error))
             else:raise AssertionError('accepted '+case)
         assert pcb.read_bytes()==before,'check mutated PCB'
-print('PASS:8 native octave gate controls; stale DRC and rule/physical drift reject')
+print(f'PASS: {len(CASES)} native octave gate controls and 2 retired adapters; stale DRC, rule/physical drift and undeclared custom rules reject')

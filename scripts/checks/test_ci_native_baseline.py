@@ -1,4 +1,4 @@
-"""DS-384 (4): the registered baseline native step keeps its cause and signature; the verifier rejects any other outcome."""
+"""DS-384 (4), DS-386 (T11): registered baseline native steps keep their cause and signature; the verifier rejects any other outcome."""
 import json
 import sys
 import unittest
@@ -12,13 +12,41 @@ from scripts.pcbgen.control_geometry_replan import revise  # noqa: E402
 
 class CiNativeBaseline(unittest.TestCase):
     def setUp(self):
-        (self.row,) = cnb.rows()
+        (self.row,) = [r for r in cnb.rows() if r['step'] == 'Rebuild and check the control layout and partial copper']
 
     def test_row_names_the_ci_step(self):
         workflow = (ROOT / '.github/workflows/check.yml').read_text()
         self.assertIn('name: ' + self.row['step'], workflow)
         self.assertIn('run: ' + self.row['command'], workflow)
         self.assertEqual(self.row['signature'], 'ValueError: Original P outline differs from the reviewed conflict')
+
+    def test_every_row_names_its_ci_step_and_command(self):
+        workflow = (ROOT / '.github/workflows/check.yml').read_text()
+        steps = {}
+        for block in workflow.split('- name: ')[1:]:
+            steps[block.splitlines()[0].strip()] = block
+        rows = cnb.rows()
+        self.assertEqual(len({(r['step'], r['command']) for r in rows}), len(rows))
+        for row in rows:
+            self.assertIn(row['step'], steps)
+            self.assertIn(row['command'], steps[row['step']])
+            self.assertEqual(row['outcome'], 'fail')
+
+    def test_t11_rows_pin_their_signatures(self):
+        t11 = {r['command']: r['signature'] for r in cnb.rows() if r['decision'] == 'DS-386 (T11)'}
+        self.assertEqual(t11, {
+            'bash scripts/kicad/run.sh python3 scripts/pcbgen/check_octave.py --disposable': 'ValueError: native DRC incomplete',
+            'bash scripts/kicad/run.sh python3 scripts/pcbgen/fixtures/check_octave_mutations.py': 'ValueError: native DRC incomplete',
+            'bash scripts/kicad/run.sh python3 scripts/pcbgen/check_stage_optical.py --disposable':
+                'ValueError: native DRC gate failed: 181 errors, 22 unconnected, 0 parity',
+        })
+        for row in cnb.rows():
+            if row['decision'] == 'DS-386 (T11)':
+                self.assertTrue(row['closes'].startswith('T11 (DS-386)'))
+                with self.assertRaisesRegex(ValueError, 'passes'):
+                    cnb.verdict(row, 0, row['signature'])
+                with self.assertRaisesRegex(ValueError, 'signature changed'):
+                    cnb.verdict(row, 1, 'ValueError: undeclared custom rules or root library table\n')
 
     def test_canonical_outline_raises_the_registered_signature(self):
         proposal = json.loads((ROOT / 'design/partition/control-ground-feasibility/proposal.json').read_text())
