@@ -56,3 +56,19 @@ The height check is NOT RUN: U3201 (TMUX7412FRRPR) has a 0.8 mm maximum height i
 - Scratch JL CI gate: errors 0, parity 0, warnings 447, unconnected 499.
 - RB1407, which this re-seat does not move, lies under the L07 tail in the base, in the first run and here. The first record listed only moved parts and missed it. It is listed for a ruling.
 - Records: `records/feasibility-tail-keepout.json` and its move list `records/moves-tail-keepout.json`.
+
+## RB1407 keep-out rerun (DS-393 (2)): PASS, becomes the moves file
+
+The tail rectangle is now a keep-out for every part, RB1407 included. `pack2.py extra RB1407` starts from the tail keep-out solution (`A11T4_FROM=.circuit-cache/a11-t4k`) and re-seats RB1407 alone, in work folder `.circuit-cache/a11-t4k2`. RB1407 moves 2.658 mm on B, from (65.375, 129.0) to (63.375, 127.25), rotated 90 degrees. The other 23 moves are unchanged.
+
+- 24 parts move, plus J700701. Courtyard overlaps 0; all 12 DS-339 rows within their caps on the same face; no lock row.
+- Oracle apply fails []; scratch JL CI gate: errors 0, parity 0, warnings 447, unconnected 499.
+- `under_tails.py` lists every B-face part under a JL link tail, moved or not. Under the L07 tail: base C3203, C3205, C3206, C3207, R3213, RB1406, RB1407, U3201, U3202; first run D3201, RB1407, U3201; tail keep-out run RB1407; this run none. J700301 and J700801 sit at the root of their own tails in every case.
+- Cable over parts is NOT RUN for every link, behind one release gate (RG-A11-CABLE-OVER-PARTS): cable heights over the front boards and some part heights are not sourced.
+- Records: `records/feasibility-rb1407.json` and its move list `records/moves-rb1407.json`. The earlier records now list every part under the tail, and the tail keep-out record cites the link-gate file it actually read (3b3fe31a).
+
+```sh
+A11T4_TAIL_KEEPOUT=1 A11T4_WORK=.circuit-cache/a11-t4k2 A11T4_FROM=.circuit-cache/a11-t4k uv run --with-requirements scripts/pcbgen/numerical-requirements.txt python scripts/stack/studies/a11_t4_feasibility/pack2.py extra RB1407
+A11T4_TAIL_KEEPOUT=1 A11T4_WORK=.circuit-cache/a11-t4k2 uv run --with-requirements scripts/pcbgen/numerical-requirements.txt python scripts/stack/studies/a11_t4_feasibility/export.py
+A11T4_WORK=.circuit-cache/a11-t4k2 A11T4_CAND=.circuit-cache/a11t4k2-cand bash scripts/stack/studies/a11_t4_feasibility/scratch_drc.sh
+```

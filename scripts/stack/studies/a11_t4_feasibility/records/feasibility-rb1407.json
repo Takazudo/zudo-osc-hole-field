@@ -1,0 +1,259 @@
+{
+ "schema": 1,
+ "status": "unvalidated draft study; scratch board only; #318 HOLD; the JL re-seat step adopts this moves file",
+ "decision": "DS-393 (2)",
+ "question": "rerun with the L07 tail rectangle as a keep-out for every part, RB1407 included",
+ "height_check": {
+  "verdict": "NOT RUN: inputs not all sourced",
+  "U3201": "TMUX7412FRRPR height_max_mm 0.8 (component-ti-tmux7412frrpr facts.json)",
+  "D3201": "BAV199,215 SOT-23: no height in component-nexperia-bav199-215",
+  "cable": "FH12 FFC t = 0.3 +/- 0.05 mm is sourced; the height of the cable tail over the JL board is not sourced"
+ },
+ "method": "pack2.py extra RB1407 with A11T4_TAIL_KEEPOUT=1 and A11T4_FROM=.circuit-cache/a11-t4k: starts from the tail keep-out solution and re-seats RB1407 alone; then export.py, the oracle apply.py and the scratch JL CI gate (A11T4_WORK=.circuit-cache/a11-t4k2)",
+ "inputs": {
+  "boards/osc-jack-left/osc-jack-left.kicad_pcb": {
+   "git_blob": "fc5dd70cfa904e12bac97290e228179e468d9631"
+  },
+  ".circuit-cache/a11-t3/jl-extract.json (k_extract.py of the board above)": "84d7036263f6f89846c839cc73f9a1f253692615ab656d05c2aa95be1b81b88f",
+  ".circuit-cache/a11-t4/jl-zones.json (dump_zones.py of the board above)": "360f12f0827fa1729cced514af4c908f94e05739a9f7411b9d7466dd7140b700",
+  "design/boards/osc-jack-left.json": "e25ea6a13aa3be733c8cd8792fcff95aa931f2f087eb06e8605c99968f78d521",
+  "design/stack/geometry/links/link-gate.json": "d53f891ce8aa3eba3bbe9e70d49e1cb2fe0de56c80a8ba4f809e2386027098df",
+  "design/reports/io-partition.json": "b63967d2f9b0487bf1b362771cb7bd7a2554f86eb07e90c4e6187e5e4a990eb8",
+  "design/grid/placements.lock.json": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+  ".circuit-cache/a11-t4k/solution.pkl (tail keep-out solution)": "ec0b05389147e9047b6a001a8893e6f101e189d3ec029d6c4fbca09ed2b7304f"
+ },
+ "verdict": "PASS: becomes the moves file",
+ "moves_file": {
+  "path": "scripts/stack/studies/a11_t4_feasibility/records/moves-rb1407.json",
+  "sha256": "4dc4e71f01eb09f6d5c54678fab3588b5c49fe88c0275d64c731f29401a77989",
+  "parts": [
+   "C117",
+   "C118",
+   "C3201",
+   "C3202",
+   "C3203",
+   "C3204",
+   "C3205",
+   "C3206",
+   "C3207",
+   "D3201",
+   "DH117",
+   "R116",
+   "R3201",
+   "R3206",
+   "R3207",
+   "R3208",
+   "R3210",
+   "R3213",
+   "RB1406",
+   "RB1407",
+   "RB1408",
+   "U109",
+   "U3201",
+   "U3202"
+  ],
+  "count": 24,
+  "absolute": {
+   "J700701": {
+    "x": 174.17,
+    "y": 181.61,
+    "rot": 90.0,
+    "side": "B.Cu"
+   }
+  }
+ },
+ "host_checks": {
+  "courtyard_overlaps": [],
+  "rows_failed": [],
+  "region_failed": [],
+  "parts_left_in_field": [],
+  "moved_parts_under_link_tails": []
+ },
+ "rows": [
+  {
+   "class": "C1",
+   "ic": "U109",
+   "pin": null,
+   "part": "C117",
+   "cap_mm": 3.0,
+   "base_mm": 1.672,
+   "after_mm": 1.672,
+   "same_face": true
+  },
+  {
+   "class": "C1",
+   "ic": "U109",
+   "pin": null,
+   "part": "C118",
+   "cap_mm": 3.0,
+   "base_mm": 1.53,
+   "after_mm": 1.53,
+   "same_face": true
+  },
+  {
+   "class": "C1",
+   "ic": "U3201",
+   "pin": null,
+   "part": "C3204",
+   "cap_mm": 3.0,
+   "base_mm": 1.61,
+   "after_mm": 1.848,
+   "same_face": true
+  },
+  {
+   "class": "C1",
+   "ic": "U3201",
+   "pin": null,
+   "part": "C3205",
+   "cap_mm": 3.0,
+   "base_mm": 2.321,
+   "after_mm": 2.317,
+   "same_face": true
+  },
+  {
+   "class": "C1",
+   "ic": "U3202",
+   "pin": null,
+   "part": "C3206",
+   "cap_mm": 3.0,
+   "base_mm": 2.245,
+   "after_mm": 2.917,
+   "same_face": true
+  },
+  {
+   "class": "C1",
+   "ic": "U3202",
+   "pin": null,
+   "part": "C3207",
+   "cap_mm": 3.0,
+   "base_mm": 2.634,
+   "after_mm": 2.308,
+   "same_face": true
+  },
+  {
+   "class": "C2",
+   "ic": "U3202",
+   "pin": "6",
+   "part": "C3201",
+   "cap_mm": 5.0,
+   "base_mm": 3.474,
+   "after_mm": 4.538,
+   "same_face": true
+  },
+  {
+   "class": "C2",
+   "ic": "U3202",
+   "pin": "6",
+   "part": "R3207",
+   "cap_mm": 5.0,
+   "base_mm": 4.751,
+   "after_mm": 4.515,
+   "same_face": true
+  },
+  {
+   "class": "C2",
+   "ic": "U3202",
+   "pin": "9",
+   "part": "C3202",
+   "cap_mm": 5.0,
+   "base_mm": 2.445,
+   "after_mm": 2.59,
+   "same_face": true
+  },
+  {
+   "class": "C2",
+   "ic": "U3202",
+   "pin": "9",
+   "part": "R3210",
+   "cap_mm": 5.0,
+   "base_mm": 4.047,
+   "after_mm": 4.63,
+   "same_face": true
+  },
+  {
+   "class": "C2",
+   "ic": "U3202",
+   "pin": "13",
+   "part": "C3203",
+   "cap_mm": 5.0,
+   "base_mm": 4.446,
+   "after_mm": 3.992,
+   "same_face": true
+  },
+  {
+   "class": "C2",
+   "ic": "U3202",
+   "pin": "13",
+   "part": "R3213",
+   "cap_mm": 5.0,
+   "base_mm": 2.278,
+   "after_mm": 4.194,
+   "same_face": true
+  }
+ ],
+ "rows_all_within_cap_same_face": true,
+ "oracle": {
+  "apply_fails": [],
+  "footprints_moved": 25,
+  "note": "24 parts plus J700701; apply.py verifies nothing else changed"
+ },
+ "drc": "KiCad 10.0.6 draft DRC: errors=0, warnings=447, unconnected=499, schematic_parity=0",
+ "lock": "placements.lock.json byte-equal; no lock row in the moves",
+ "under_link_tails_all": {
+  "method": "under_tails.py: every B-face part whose courtyard touches a JL link tail, moved or not (DS-393 (2))",
+  "base": {
+   "JL-K-JL-L03 tail": [
+    "J700301"
+   ],
+   "L07 tail": [
+    "C3203",
+    "C3205",
+    "C3206",
+    "C3207",
+    "R3213",
+    "RB1406",
+    "RB1407",
+    "U3201",
+    "U3202"
+   ],
+   "JL-K-JL-L08 tail": [
+    "J700801"
+   ]
+  },
+  "after": {
+   "JL-K-JL-L03 tail": [
+    "J700301"
+   ],
+   "JL-K-JL-L08 tail": [
+    "J700801"
+   ]
+  },
+  "own_connectors": "J700301 and J700801 are the L03 and L08 connectors at the root of their own tails, not parts under a cable"
+ },
+ "cable_over_parts": {
+  "verdict": "NOT RUN for every link",
+  "reason": "the height of each flat cable over its front board is not sourced, and part heights are incomplete (BAV199,215 has none)",
+  "release_gate": "RG-A11-CABLE-OVER-PARTS: before release, every flat link's cable path over its front board is checked against the heights of all parts under it, from sourced cable and part heights"
+ },
+ "difference_from_tail_keepout_run": {
+  "added": [
+   "RB1407"
+  ],
+  "RB1407": {
+   "instance": "O4",
+   "from": [
+    65.375,
+    129.0
+   ],
+   "to": [
+    63.375,
+    127.25
+   ],
+   "face": "B->B",
+   "rot": 90,
+   "move_mm": 2.658,
+   "own_region": false
+  },
+  "other_moves": "identical"
+ }
+}

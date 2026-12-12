@@ -17,7 +17,7 @@
   ".circuit-cache/a11-t3/jl-extract.json (k_extract.py of the board above)": "84d7036263f6f89846c839cc73f9a1f253692615ab656d05c2aa95be1b81b88f",
   ".circuit-cache/a11-t4/jl-zones.json (dump_zones.py of the board above)": "360f12f0827fa1729cced514af4c908f94e05739a9f7411b9d7466dd7140b700",
   "design/boards/osc-jack-left.json": "e25ea6a13aa3be733c8cd8792fcff95aa931f2f087eb06e8605c99968f78d521",
-  "design/stack/geometry/links/link-gate.json": "e10b0c2ae3c17281f7050744a45218f3d8bb13b1d1baa601d74a9585fb419389",
+  "design/stack/geometry/links/link-gate.json": "d53f891ce8aa3eba3bbe9e70d49e1cb2fe0de56c80a8ba4f809e2386027098df",
   "design/reports/io-partition.json": "b63967d2f9b0487bf1b362771cb7bd7a2554f86eb07e90c4e6187e5e4a990eb8",
   "design/grid/placements.lock.json": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
  },
@@ -219,5 +219,48 @@
   "RB1407"
  ],
  "finding": "RB1407 (not moved, B.Cu, courtyard [63.11, 127.405, 67.64, 130.595]) lies under the L07 tail in the base, in the first run and here; records/feasibility.json listed only moved parts under the tail and missed it. It is outside the DS-391 (3) pair and is listed for a ruling.",
- "lock": "placements.lock.json byte-equal; no lock row in the moves"
+ "lock": "placements.lock.json byte-equal; no lock row in the moves",
+ "input_correction": {
+  "link-gate.json": "this run read design/stack/geometry/links/link-gate.json at 3b3fe31a (sha256 d53f891ce8aa3eba3bbe...), not e10b0c2a (9fe7846b) as first recorded; plan.py replaces the L07 rectangles with the 20.48 mm site constants, and 3b3fe31a changed link geometry only for L07, so the result is unchanged"
+ },
+ "under_link_tails_all": {
+  "method": "under_tails.py: every B-face part whose courtyard touches a JL link tail, moved or not (DS-393 (2))",
+  "base": {
+   "JL-K-JL-L03 tail": [
+    "J700301"
+   ],
+   "L07 tail": [
+    "C3203",
+    "C3205",
+    "C3206",
+    "C3207",
+    "R3213",
+    "RB1406",
+    "RB1407",
+    "U3201",
+    "U3202"
+   ],
+   "JL-K-JL-L08 tail": [
+    "J700801"
+   ]
+  },
+  "after": {
+   "JL-K-JL-L03 tail": [
+    "J700301"
+   ],
+   "L07 tail": [
+    "RB1407"
+   ],
+   "JL-K-JL-L08 tail": [
+    "J700801"
+   ]
+  },
+  "own_connectors": "J700301 and J700801 are the L03 and L08 connectors at the root of their own tails, not parts under a cable"
+ },
+ "cable_over_parts": {
+  "verdict": "NOT RUN for every link",
+  "reason": "the height of each flat cable over its front board is not sourced, and part heights are incomplete (BAV199,215 has none)",
+  "release_gate": "RG-A11-CABLE-OVER-PARTS: before release, every flat link's cable path over its front board is checked against the heights of all parts under it, from sourced cable and part heights"
+ },
+ "superseded_by": "records/feasibility-rb1407.json (DS-393 (2))"
 }

@@ -715,5 +715,47 @@
  "not_done": [
   "routing and the JL fan-out study (T4 brief) NOT RUN on the scratch board",
   "no tracked board, definition or pose file changed by this study"
- ]
+ ],
+ "under_link_tails_all": {
+  "method": "under_tails.py: every B-face part whose courtyard touches a JL link tail, moved or not (DS-393 (2))",
+  "base": {
+   "JL-K-JL-L03 tail": [
+    "J700301"
+   ],
+   "L07 tail": [
+    "C3203",
+    "C3205",
+    "C3206",
+    "C3207",
+    "R3213",
+    "RB1406",
+    "RB1407",
+    "U3201",
+    "U3202"
+   ],
+   "JL-K-JL-L08 tail": [
+    "J700801"
+   ]
+  },
+  "after": {
+   "JL-K-JL-L03 tail": [
+    "J700301"
+   ],
+   "L07 tail": [
+    "D3201",
+    "RB1407",
+    "U3201"
+   ],
+   "JL-K-JL-L08 tail": [
+    "J700801"
+   ]
+  },
+  "own_connectors": "J700301 and J700801 are the L03 and L08 connectors at the root of their own tails, not parts under a cable",
+  "correction": "host_checks.moved_parts_under_link_tails lists only moved parts; RB1407, not moved, was also under the L07 tail"
+ },
+ "cable_over_parts": {
+  "verdict": "NOT RUN for every link",
+  "reason": "the height of each flat cable over its front board is not sourced, and part heights are incomplete (BAV199,215 has none)",
+  "release_gate": "RG-A11-CABLE-OVER-PARTS: before release, every flat link's cable path over its front board is checked against the heights of all parts under it, from sourced cable and part heights"
+ }
 }

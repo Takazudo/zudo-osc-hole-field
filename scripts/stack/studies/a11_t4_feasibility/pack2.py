@@ -161,6 +161,20 @@ if __name__ == '__main__':
             pickle.dump(mv, open(str(WORK) + '/solution.pkl', 'wb'))
             print('moved', len(mv), sorted(mv))
         sys.exit(0)
+    if sys.argv[1] == 'extra':
+        # DS-393 (2): start from a recorded solution (A11T4_FROM) and seat the named unmoved parts that the
+        # all-parts tail keep-out now rejects; the parts the solution moved are protected from eviction.
+        import os
+        prior = pickle.load(open(str(ROOT / os.environ['A11T4_FROM']) + '/solution.pkl', 'rb'))
+        st0 = dict(BASE); st0.update(prior)
+        B = Board(st0)
+        st, log = singles(B, set(sys.argv[2].split(',')), {}, set(prior), [])
+        print('RESULT', 'ok' if st else 'FAILED', log)
+        if st:
+            mv = {r: q for r, q in st.items() if r != CONN and (q['side'] != BASE[r]['side'] or [p['xy'] for p in q['pads']] != [p['xy'] for p in BASE[r]['pads']])}
+            pickle.dump(mv, open(str(WORK) + '/solution.pkl', 'wb'))
+            print('moved', len(mv), sorted(mv))
+        sys.exit(0)
     order = sys.argv[1].split(',')
     WINDOWS['U3202'] = [(0, 66.75, 67.25, 144.40, 149.55), (90, 66.75, 69.50, 144.40, 147.30)]
     st, log = run(order, [])
