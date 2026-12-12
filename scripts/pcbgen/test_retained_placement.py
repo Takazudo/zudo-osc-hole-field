@@ -196,6 +196,31 @@ class Reseat(unittest.TestCase):
         self.assertEqual(step['boards'], expected)
         self.assertEqual(sum(len(v) for v in expected.values()), 16)
 
+    def test_jl_step_is_the_recorded_moves_file_plus_the_resited_connector(self):
+        # DS-391 (2), DS-393 (3): exactly the parts in the recorded moves file plus the re-sited connectors (today
+        # 24 parts and J700701), on JL only, at the poses of the oracle record that passed the JL CI gate.
+        step = next(doc for _, _, doc in self.steps if doc['step'].startswith('T4 step 2'))
+        src = step['source']
+        self.assertEqual(hashlib.sha256((ROOT / src['path']).read_bytes()).hexdigest(), src['sha256'])
+        self.assertEqual(hashlib.sha256((ROOT / src['record']).read_bytes()).hexdigest(), src['record_sha256'])
+        moves = json.loads((ROOT / src['path']).read_text())
+        self.assertEqual(list(step['boards']), ['osc-jack-left'])
+        poses = step['boards']['osc-jack-left']
+        self.assertEqual(set(poses), set(moves['moves']) | set(moves['absolute']))
+        self.assertEqual((len(moves['moves']), sorted(moves['absolute'])), (24, ['J700701']))
+        a = moves['absolute']['J700701']
+        self.assertEqual(poses['J700701'], {'x_mm': round(a['x'] - 100, 4), 'y_mm': round(a['y'] - 50, 4),
+                                            'side': a['side'], 'kicad_orientation_deg': a['rot']})
+        base = self.rs.unseat(self.files['osc-jack-left'])['poses']
+        flips = sorted(ref for ref, mv in moves['moves'].items() if mv['flip'])
+        # the six face changes of the feasibility re-seat (records/feasibility.json faces_changed)
+        self.assertEqual(flips, ['DH117', 'R3201', 'R3206', 'R3208', 'RB1406', 'RB1408'])
+        for ref, mv in moves['moves'].items():
+            # the move is the oracle's: displacement from the base pose; the face changes only where the moves file flips
+            self.assertEqual(poses[ref]['side'] != base[ref]['side'], mv['flip'], ref)
+            self.assertAlmostEqual(poses[ref]['x_mm'] - base[ref]['x_mm'], mv['dx'], places=3, msg=ref)
+            self.assertAlmostEqual(poses[ref]['y_mm'] - base[ref]['y_mm'], mv['dy'], places=3, msg=ref)
+
     def test_unseat_and_reseat_round_trip(self):
         doc = pose_doc(poses={'R1': {'x_mm': 1.0, 'y_mm': 2.0, 'side': 'B.Cu', 'kicad_orientation_deg': 90.0},
                               'R2': {'x_mm': 3.0, 'y_mm': 4.0, 'side': 'F.Cu', 'kicad_orientation_deg': 0.0}})

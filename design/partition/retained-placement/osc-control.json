@@ -28,13 +28,29 @@
      "TP990033",
      "TP990035"
     ]
+   },
+   {
+    "step": "T4 step 3: P-K-P-L06.01.01 connector pose",
+    "file": "design/partition/retained-reseat/03-t4-l0601-connector-pose.json",
+    "sha256": "7a25d397e0e8f66d4f3b80c3c9845abe4e1c43a23ab6962ea6e140809607480a",
+    "decision": "DS-391 (2)",
+    "cause": "P-K-P-L06.01.01 rebound to its T1 R5 site (DS-383, DS-389, DS-390; 9fe7846b): both FH12 ends take the link-gate connector fields; the origin sits 0.3 mm from the field centre toward the tail, as for every placed FH12 end (front end angle 180, K end angle 0); side and angle unchanged",
+    "refs": [
+     "J703501"
+    ]
    }
   ],
-  "count": 6,
+  "count": 7,
   "poses_sha256_before": "5c70f346c7be7d7c221e749fada73370c7755bef14b5326ff8cadc47e163b121",
-  "poses_sha256_after": "c876bbb24040d54317092406006b0b5560a2bd6d90324180a19ef63dc7bbdbbc",
+  "poses_sha256_after": "53200caa870b478a9997dd75d402fc86c9ce8beea96a8e1095d68bdca164fc02",
   "poses_sha256_form": "sha256 of the poses object as compact sorted-key JSON",
   "replaced_poses": {
+   "J703501": {
+    "x_mm": 32.7,
+    "y_mm": 219.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
    "TP990025": {
     "x_mm": 142.0,
     "y_mm": 179.0,
@@ -543,8 +559,8 @@
    "kicad_orientation_deg": 180.0
   },
   "J703501": {
-   "x_mm": 32.7,
-   "y_mm": 219.45,
+   "x_mm": 31.5,
+   "y_mm": 219.25,
    "side": "B.Cu",
    "kicad_orientation_deg": 180.0
   },
