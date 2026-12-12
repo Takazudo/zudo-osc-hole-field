@@ -1,0 +1,433 @@
+{
+ "record": "Addendum 11 T3 item 2: rebind of JL-K-JL-L03, JL-K-JL-L08, P-K-P-L06.01.01 on the ruled gate record (DS-389 option (a), DS-390); no search, generate() not run",
+ "applied": [
+  "JL-K-JL-L03",
+  "JL-K-JL-L08",
+  "P-K-P-L06.01.01"
+ ],
+ "ruled": [
+  "JL-K-JL-L03",
+  "JL-K-JL-L07",
+  "JL-K-JL-L08",
+  "P-K-P-L06.01.01"
+ ],
+ "not_yet_applied": {
+  "JL-K-JL-L07": "DS-390: current position and rows kept until the T4 scratch JL feasibility check passes; second run of this tool"
+ },
+ "status": "unvalidated draft; nothing adopted; #318 HOLD",
+ "tool": "scripts/stack/geometry/link_rebind_t3.py",
+ "digest_function": "links_gate_c6.digest over the fields links_gate_c6.geometry_digest reads",
+ "old_pins": {
+  "geometry": "00d406204ad5b8bee06dd4f970d4819d6fb5070598364fa3f4202e557dfaa338",
+  "output_links": "53b414a403432f78bcac14c25864b4b1500ffd6a8ed28b37ff9db21778ff9361"
+ },
+ "new_pins": {
+  "geometry": "5c9491830678c5e77b60031a7c34b1e24ca8d05cdeea157ba1735008018b0bf0",
+  "output_links": "1fec787c07742987cec3cb74267b8d9ba930c6986f3a79b251709c41a1a21542"
+ },
+ "signal_and_positions_unchanged": {
+  "signal_digest_equal": true,
+  "positions_equal": true,
+  "rule": "links_gate_c6.signal_digest and every link's positions equal before and after the rebind; the SOURCE_SIGNAL_SHA256 and SOURCE_POSITIONS_SHA256 pins are not rewritten"
+ },
+ "rebound_links": {
+  "JL-K-JL-L03": {
+   "cause": "DS-383: T1 R5 site (front extension 0.6 mm, slot unchanged); site-plan.json links JL-K-JL-L03",
+   "ruling": "DS-389, DS-390",
+   "old": {
+    "slot_centre": [
+     101.12,
+     120.85
+    ],
+    "direction": "+x",
+    "front_extension_mm": 0.0,
+    "K_extension_mm": 0.5,
+    "slot": [
+     100.37,
+     110.1,
+     101.87,
+     131.6
+    ],
+    "gate_screens": [
+     [
+      "first 4.0 mm of the front tail on panel hardware J607",
+      0.585
+     ],
+     [
+      "first 4.0 mm of the front tail on panel hardware J608",
+      0.585
+     ]
+    ]
+   },
+   "new": {
+    "slot_centre": [
+     101.12,
+     120.85
+    ],
+    "direction": "+x",
+    "front_extension_mm": 0.6,
+    "K_extension_mm": 0.5,
+    "slot": [
+     100.37,
+     110.1,
+     101.87,
+     131.6
+    ],
+    "gate_screens": []
+   },
+   "link_geometry_digest": {
+    "old": "b1f06c8b8be5ee180d83ac7e304b428b43208abd2506481e790be8c1b058d4c8",
+    "new": "4a52f151624c5ad4c628206f27e08c91c737e471e8c0ae770d55e8cc710aa534"
+   },
+   "signals_and_contacts_unchanged": true,
+   "all_links": {
+    "contacts": [],
+    "passed": true,
+    "rule": "DS-390: no item meets another link's connector, field, tail or slot (resite.link_contacts)"
+   },
+   "slot_moved": false,
+   "displaced": {
+    "front B": [
+     "D5117",
+     "D5127",
+     "DH116",
+     "DH117",
+     "R5116"
+    ],
+    "K F (slot)": [
+     "R7324"
+    ],
+    "K B (slot)": [],
+    "K B (field)": [],
+    "K B (latch)": []
+   },
+   "cable_needed_mm": [
+    39.8398,
+    40.4398
+   ]
+  },
+  "JL-K-JL-L08": {
+   "cause": "DS-383: T1 R5 site (slot 4.1 mm in -x); site-plan.json links JL-K-JL-L08",
+   "ruling": "DS-389, DS-390",
+   "old": {
+    "slot_centre": [
+     124.09,
+     109.0
+    ],
+    "direction": "+x",
+    "front_extension_mm": 2.5,
+    "K_extension_mm": 0.0,
+    "slot": [
+     123.34,
+     98.25,
+     124.84,
+     119.75
+    ],
+    "gate_screens": [
+     [
+      "first 4.0 mm of the front tail on panel hardware J706",
+      2.675
+     ],
+     [
+      "first 4.0 mm of the front tail on panel hardware J707",
+      2.675
+     ],
+     [
+      "front field on panel hardware J706",
+      0.055
+     ],
+     [
+      "front field on panel hardware J707",
+      0.055
+     ]
+    ]
+   },
+   "new": {
+    "slot_centre": [
+     119.99,
+     109.0
+    ],
+    "direction": "+x",
+    "front_extension_mm": 2.5,
+    "K_extension_mm": 0.0,
+    "slot": [
+     119.24,
+     98.25,
+     120.74,
+     119.75
+    ],
+    "gate_screens": []
+   },
+   "link_geometry_digest": {
+    "old": "efcf5ec25b3dfba4868792a961b7afe3101a96d3869e8821e072c8f0b8418078",
+    "new": "1cf31827d2f9617012fec1a56b1e0efc22eb772de017ab1529986a2866ee1573"
+   },
+   "signals_and_contacts_unchanged": true,
+   "all_links": {
+    "contacts": [],
+    "passed": true,
+    "rule": "DS-390: no item meets another link's connector, field, tail or slot (resite.link_contacts)"
+   },
+   "slot_moved": true,
+   "displaced": {
+    "front B": [
+     "C8123",
+     "D8109",
+     "D8110",
+     "D8111",
+     "R8146",
+     "R8147",
+     "R8168",
+     "U8106"
+    ],
+    "K F (slot)": [
+     "R2256",
+     "R2257",
+     "R2262",
+     "R2266",
+     "R2270"
+    ],
+    "K B (slot)": [
+     "R8152"
+    ],
+    "K B (field)": [],
+    "K B (latch)": [
+     "U8110"
+    ]
+   },
+   "cable_needed_mm": [
+    41.8398,
+    41.8398
+   ]
+  },
+  "P-K-P-L06.01.01": {
+   "cause": "DS-383: T1 R5 site (slot 1.2166 mm away); site-plan.json links P-K-P-L06.01.01",
+   "ruling": "DS-389, DS-390",
+   "old": {
+    "slot_centre": [
+     32.7,
+     239.8
+    ],
+    "direction": "+y",
+    "front_extension_mm": 10.6,
+    "K_extension_mm": 0.0,
+    "slot": [
+     28.45,
+     239.05,
+     36.95,
+     240.55
+    ],
+    "gate_screens": [
+     [
+      "first 4.0 mm of the front tail on panel hardware RV204",
+      1.15
+     ]
+    ]
+   },
+   "new": {
+    "slot_centre": [
+     31.5,
+     239.6
+    ],
+    "direction": "+y",
+    "front_extension_mm": 10.6,
+    "K_extension_mm": 0.0,
+    "slot": [
+     27.25,
+     238.85,
+     35.75,
+     240.35
+    ],
+    "gate_screens": []
+   },
+   "link_geometry_digest": {
+    "old": "4f8eaa2836a5542734a932c1af0819190ecb648a3f7f2823ca2a61d9e1f83bbd",
+    "new": "dcb6d5fabee5c550ca3c820ce411c3ca2f8233f8d1a9a2ad3b57b95e98e34092"
+   },
+   "signals_and_contacts_unchanged": true,
+   "all_links": {
+    "contacts": [],
+    "passed": true,
+    "rule": "DS-390: no item meets another link's connector, field, tail or slot (resite.link_contacts)"
+   },
+   "slot_moved": true,
+   "displaced": {
+    "front B": [],
+    "K F (slot)": [],
+    "K B (slot)": [],
+    "K B (field)": [
+     "R1382",
+     "RB1321"
+    ],
+    "K B (latch)": []
+   },
+   "cable_needed_mm": [
+    47.9398,
+    47.9398
+   ]
+  }
+ },
+ "other_links": {
+  "compared": 69,
+  "placed": 59,
+  "digests_byte_equal": true,
+  "screens_unchanged": true,
+  "all_links_rule": "DS-390: every other placed link's all_screens equal before and after; no rebound item meets another link's item"
+ },
+ "open_findings": {
+  "removed": [
+   {
+    "link": "JL-K-JL-L03",
+    "screen": "first 4.0 mm of the front tail on panel hardware J607",
+    "depth_mm": 0.585,
+    "cause": "the rebind moves the link off the pad (DS-383, DS-390); the screen is not met at the new site"
+   },
+   {
+    "link": "JL-K-JL-L03",
+    "screen": "first 4.0 mm of the front tail on panel hardware J608",
+    "depth_mm": 0.585,
+    "cause": "the rebind moves the link off the pad (DS-383, DS-390); the screen is not met at the new site"
+   },
+   {
+    "link": "JL-K-JL-L08",
+    "screen": "first 4.0 mm of the front tail on panel hardware J706",
+    "depth_mm": 2.675,
+    "cause": "the rebind moves the link off the pad (DS-383, DS-390); the screen is not met at the new site"
+   },
+   {
+    "link": "JL-K-JL-L08",
+    "screen": "first 4.0 mm of the front tail on panel hardware J707",
+    "depth_mm": 2.675,
+    "cause": "the rebind moves the link off the pad (DS-383, DS-390); the screen is not met at the new site"
+   },
+   {
+    "link": "JL-K-JL-L08",
+    "screen": "front field on panel hardware J706",
+    "depth_mm": 0.055,
+    "cause": "the rebind moves the link off the pad (DS-383, DS-390); the screen is not met at the new site"
+   },
+   {
+    "link": "JL-K-JL-L08",
+    "screen": "front field on panel hardware J707",
+    "depth_mm": 0.055,
+    "cause": "the rebind moves the link off the pad (DS-383, DS-390); the screen is not met at the new site"
+   },
+   {
+    "link": "P-K-P-L06.01.01",
+    "screen": "first 4.0 mm of the front tail on panel hardware RV204",
+    "depth_mm": 1.15,
+    "cause": "the rebind moves the link off the pad (DS-383, DS-390); the screen is not met at the new site"
+   }
+  ],
+  "listed_for_the_applied": [],
+  "total_rows": 3
+ },
+ "k_outline": {
+  "JL-K-JL-L03": {
+   "k_outline_legality": "passed (links_gate.k_outline_legality: slot web 2.0 mm, K field margin 0.30 mm, K tail on board material, support collars, cut-out)",
+   "field_margin_mm": {
+    "front field": 30.35,
+    "K field": 10.02
+   },
+   "slot_web_mm": 2.37,
+   "slot_fillet": {
+    "slot_width_mm": 1.5,
+    "slot_length_mm": 21.5,
+    "straight_run_mm": 20.5,
+    "tail_width_mm": 20.5,
+    "passed": true
+   }
+  },
+  "JL-K-JL-L08": {
+   "k_outline_legality": "passed (links_gate.k_outline_legality: slot web 2.0 mm, K field margin 0.30 mm, K tail on board material, support collars, cut-out)",
+   "field_margin_mm": {
+    "front field": 42.2,
+    "K field": 28.39
+   },
+   "slot_web_mm": 21.24,
+   "slot_fillet": {
+    "slot_width_mm": 1.5,
+    "slot_length_mm": 21.5,
+    "straight_run_mm": 20.5,
+    "tail_width_mm": 20.5,
+    "passed": true
+   }
+  },
+  "P-K-P-L06.01.01": {
+   "k_outline_legality": "passed (links_gate.k_outline_legality: slot web 2.0 mm, K field margin 0.30 mm, K tail on board material, support collars, cut-out)",
+   "field_margin_mm": {
+    "front field": 22.5094,
+    "K field": 21.2
+   },
+   "slot_web_mm": 23.25,
+   "slot_fillet": {
+    "slot_width_mm": 1.5,
+    "slot_length_mm": 8.5,
+    "straight_run_mm": 7.5,
+    "tail_width_mm": 7.5,
+    "passed": true
+   }
+  }
+ },
+ "gate_check_4": {
+  "JL-K-JL-L03": {
+   "ratio": 0.828571,
+   "cable_length_mm": 50.0,
+   "largest_pair": {
+    "pair": "ANALOGUE>ANALOGUE",
+    "aggressor": "/O4/SYNC_BUFFER",
+    "aggressor_pos": 3,
+    "victim": "/O4/Cc66d82_DRIVE",
+    "victim_pos": 1,
+    "lies": "across one ground",
+    "bound_V": 0.000923878,
+    "harness_min_V": 0.00111503,
+    "ratio": 0.828571,
+    "riders": {}
+   },
+   "source": "design/stack/link-electrical/link-ratios.json (order and cable length unchanged by the rebind)"
+  },
+  "JL-K-JL-L08": {
+   "ratio": 0.828462,
+   "cable_length_mm": 50.0,
+   "largest_pair": {
+    "pair": "PRECISION>ANALOGUE",
+    "aggressor": "/M5B/REF5",
+    "aggressor_pos": 3,
+    "victim": "/M5B/SUM_POSTLEVEL",
+    "victim_pos": 1,
+    "lies": "across one ground",
+    "bound_V": 0.000923757,
+    "harness_min_V": 0.00111503,
+    "ratio": 0.828462,
+    "riders": {}
+   },
+   "source": "design/stack/link-electrical/link-ratios.json (order and cable length unchanged by the rebind)"
+  },
+  "P-K-P-L06.01.01": {
+   "ratio": 0.867583,
+   "cable_length_mm": 50.0,
+   "largest_pair": {
+    "pair": "PRECISION>ANALOGUE",
+    "aggressor": "/O2/LOCAL_REFN5",
+    "aggressor_pos": 12,
+    "victim": "/O1/FM_REMOTE",
+    "victim_pos": 14,
+    "lies": "across one ground",
+    "bound_V": 0.000967378,
+    "harness_min_V": 0.00111503,
+    "ratio": 0.867583,
+    "riders": {}
+   },
+   "source": "design/stack/link-electrical/link-ratios.json (order and cable length unchanged by the rebind)"
+  }
+ },
+ "links_gate_check": {
+  "errors_before": 118,
+  "errors_after": 112,
+  "on_the_applied_links": [],
+  "new_on_other_links": [],
+  "gone_on_other_links": [],
+  "rule": "links_gate.check on the rebound record with the new c6 pins; the other links keep their stale-record errors (DS-378 (1), FA7)"
+ }
+}

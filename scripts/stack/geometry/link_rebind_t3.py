@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""Addendum 11 T3 item 2 (DS-389, option (a)): rebind of four links on the ruled gate record, with no search.
+"""Addendum 11 T3 item 2 (DS-389 option (a), DS-390): rebind of the ruled links on the gate record, with no search.
 
 The link gate's search is not run (link-gate.json stays a stale record under DS-378 (1); generate() is not called).
 The rebind:
-- applies position_rebinds for JL-K-JL-L03, JL-K-JL-L07, JL-K-JL-L08 and P-K-P-L06.01.01 only, at the sites of
-  scripts/stack/studies/a11_site_plan/site-plan.json (DS-383 R5 sites; the DS-385 L07 plan site);
+- applies position_rebinds for the links in APPLIED only, at the sites of
+  scripts/stack/studies/a11_site_plan/site-plan.json (DS-383 R5 sites; for L07 the DS-390 ruled 20.48 mm site).
+  DS-390: the T3 run applies JL-K-JL-L03, JL-K-JL-L08 and P-K-P-L06.01.01; JL-K-JL-L07 keeps its current position and
+  rows until the T4 scratch JL feasibility check passes, and its rebind is a second run with L07 added to APPLIED;
 - builds each link's geometry with the gate's own GeoMaker and recomputes its displaced, trim, tail, cable,
   compliance and screen fields as links_gate.apply_rebinds does, keeping the searched geometry of part 2;
-- lists the open findings of the four links from their screens (one row per screen and pad); every other row stays;
+- lists the open findings of the applied links from their screens (one row per screen and pad); every other row stays;
 - computes the c6 pins with links_gate_c6's own digest functions and writes them into links_gate_c6.py;
-- verifies with links_gate.check (the other links' errors unchanged; none on the four links) and
+- verifies with links_gate.check (the other links' errors unchanged; none on the applied links) and
   links_gate.k_outline_legality on the three moved slots;
 - exports the K slot list (the 61 slots and the JL-K-JL-L05 notch) from the rebound record.
 
-Every other link's digest must stay byte-equal; a position change outside the four links fails.
+Every other link's digest must stay byte-equal; a position change outside APPLIED fails. DS-390 all-links
+disqualifier: any change to another link's screens, or any rebound link's connector, field, tail or slot meeting
+another link's, fails (0 screens on the link itself is not sufficient).
   python3 scripts/stack/geometry/link_rebind_t3.py            # write
   python3 scripts/stack/geometry/link_rebind_t3.py --check    # second run byte-identical
 Unvalidated draft tooling; nothing adopted; #318 HOLD.
@@ -32,6 +36,7 @@ sys.path.insert(0, str(ROOT / 'scripts/stack/geometry'))
 sys.path.insert(0, str(ROOT / 'scripts/stack/studies/a11_site_plan'))
 import links_gate as lg  # noqa: E402
 import links_gate_c6 as c6  # noqa: E402
+import resite  # noqa: E402
 
 GATE = ROOT / 'design/stack/geometry/links/link-gate.json'
 OPTIONS = ROOT / 'design/stack/geometry/links/link-gate-options.json'
@@ -42,15 +47,18 @@ RATIOS = ROOT / 'design/stack/link-electrical/link-ratios.json'
 RECORD = ROOT / 'scripts/stack/studies/a11_t3_5b/records/link-rebind.json'
 K_SLOTS = ROOT / 'design/stack/geometry/links/k-slots.json'
 
-FOUR = ('JL-K-JL-L03', 'JL-K-JL-L07', 'JL-K-JL-L08', 'P-K-P-L06.01.01')
-RULING = 'DS-389'
+RULED = ('JL-K-JL-L03', 'JL-K-JL-L07', 'JL-K-JL-L08', 'P-K-P-L06.01.01')   # DS-389
+APPLIED = ('JL-K-JL-L03', 'JL-K-JL-L08', 'P-K-P-L06.01.01')                 # DS-390: L07 after the T4 feasibility check
+RULING = 'DS-389, DS-390'
 CAUSE = {'JL-K-JL-L03': 'DS-383: T1 R5 site (front extension 0.6 mm, slot unchanged); site-plan.json links JL-K-JL-L03',
          'JL-K-JL-L08': 'DS-383: T1 R5 site (slot 4.1 mm in -x); site-plan.json links JL-K-JL-L08',
          'P-K-P-L06.01.01': 'DS-383: T1 R5 site (slot 1.2166 mm away); site-plan.json links P-K-P-L06.01.01',
-         'JL-K-JL-L07': 'DS-385: the plan site wins the site comparison (19.05 mm, +x); site-plan.json links JL-K-JL-L07 '
-                        'chosen_site, pending the T4 oracle pad-copper measurement against J408 and J409 (DS-383)'}
-L07_ROW_STATUS = ('OPEN FINDING (DS-383, DS-385): bounding-rectangle overlap of the first 4.0 mm of the front tail at the '
-                  'plan site; T4 measures it against the real pad copper of J408 and J409, a gap of 0 or more closes the row')
+         'JL-K-JL-L07': 'DS-390: the plan site is disqualified (its JL front connector meets that of JL-P-K-JL-L01); the '
+                        '20.48 mm site (-x), after the T4 scratch JL feasibility check; site-plan.json links JL-K-JL-L07 '
+                        'ds390 ruled_site'}
+L07_ROW_STATUS = 'pad measurement pending (T4, oracle, real pad copper)'   # DS-390 (4)
+L07_ROWS = {('first 4.0 mm of the front tail on panel hardware J408', 0.045),
+            ('first 4.0 mm of the front tail on panel hardware J409', 0.045)}   # DS-390: exactly these two rows
 RATIO_LIMIT = 1.0
 NO_DIGEST = ('positions', 'signals', 'grounds', 'unused', 'riders_in', 'riders_out', 'c6_circuits_needed')
 # Slot terms of DS-345 and DS-347 (ASSUMED as ruled), as in scripts/stack/studies/k_link_slots_prep/s2_slots.py.
@@ -70,12 +78,12 @@ def link_digest(link):
 
 
 def site_rebinds():
-    """The four rebinds from the site plan: slot centre, direction and tail extensions of each new site."""
+    """The applied rebinds from the site plan: slot centre, direction and tail extensions of each new site."""
     plan = {r['item']: r for r in json.loads(SITE_PLAN.read_text())['links']}
     out = {}
-    for lid in FOUR:
+    for lid in APPLIED:
         row = plan[lid]
-        new = row.get('chosen_site') if lid == 'JL-K-JL-L07' else row.get('new')
+        new = (row.get('ds390') or {}).get('ruled_site') if lid == 'JL-K-JL-L07' else row.get('new')
         if not new:
             raise ValueError('%s: no site in the site plan' % lid)
         out[lid] = {'slot_centre': [r4(v) for v in new['slot_centre']], 'direction': new['direction'],
@@ -85,7 +93,6 @@ def site_rebinds():
 
 
 def build_gate():
-    import resite
     return resite.Gate(ROOT)
 
 
@@ -106,9 +113,9 @@ def panel_rects(g, key, rect, part):
 
 
 def rebuild(g, doc, rebinds):
-    """The record with the four links rebuilt at their rebinds (in memory); returns (doc, per-link detail)."""
-    if set(rebinds) != set(FOUR):
-        raise ValueError('rebinds outside the four ruled links: %s' % sorted(set(rebinds) ^ set(FOUR)))
+    """The record with the applied links rebuilt at their rebinds (in memory); returns (doc, per-link detail)."""
+    if set(rebinds) != set(APPLIED):
+        raise ValueError('rebinds outside APPLIED: %s' % sorted(set(rebinds) ^ set(APPLIED)))
     ctx = g.ctx
     names = {v: k for k, v in lg.DIR_NAMES.items()}
     out = copy.deepcopy(doc['links'])
@@ -138,7 +145,7 @@ def rebuild(g, doc, rebinds):
                     'compliance_mm_per_N': lg.cvalue(ctx.cmap, geo['K_connector'])})
         rec['position_rebind'] = {'ruling': RULING, 'cause': CAUSE[lid], 'searched': rec['position_rebind']['searched'],
                                   'gate_screens': []}
-    for lid in FOUR:
+    for lid in APPLIED:
         rec = by[lid]
         scr = screens_of(g, out, rec)
         rec['position_rebind']['gate_screens'] = scr
@@ -150,36 +157,35 @@ def rebuild(g, doc, rebinds):
 
 
 def new_open_findings(g, gopts, doc):
-    """Open findings: every row of another link kept; the four links' rows from their screens."""
+    """Open findings: every row of another link kept; the applied links' rows from their screens."""
     by = {r['id']: r for r in doc['links']}
-    keep = [f for f in gopts['position_rebinds']['open_findings'] if f['link'] not in FOUR]
+    keep = [f for f in gopts['position_rebinds']['open_findings'] if f['link'] not in APPLIED]
     rows = []
-    for lid in FOUR:
+    for lid in APPLIED:
         rec = by[lid]
         for s, d in rec['position_rebind']['gate_screens']:
             m = re.match(r'^(first [0-9.]+ mm of the front tail|front field) on panel hardware (\S+)$', s)
             if not m or lid != 'JL-K-JL-L07':
-                raise ValueError('%s: screen %s at %s mm is not the ruled L07 tail row (STOP)' % (lid, s, d))
+                raise ValueError('%s: screen %s at %s mm at the rebound site (STOP)' % (lid, s, d))
             rect_key = 'front_tail_first' if m.group(1).startswith('first') else 'front_connector'
             part = m.group(2)
             rows.append({'link': lid, 'screen': s, 'pad': part, 'depth_mm': d, 'board': rec['front_board'],
                          'link_rect': {rect_key: rec['geometry'][rect_key]},
                          'panel_hardware_rects': panel_rects(g, rec['front_board'], rec['geometry'][rect_key], part),
-                         'cause': CAUSE[lid], 'status': L07_ROW_STATUS, 'ruling': 'DS-383, DS-385, DS-389'})
-    ruled = {('first 4.0 mm of the front tail on panel hardware J408', 0.085),
-             ('first 4.0 mm of the front tail on panel hardware J409', 0.085)}
+                         'cause': CAUSE[lid], 'status': L07_ROW_STATUS, 'ruling': 'DS-383, DS-390'})
     got = {(r['screen'], r['depth_mm']) for r in rows}
-    if got != ruled:
-        raise ValueError('L07 rows at the new site are %s, not the ruled tail over J408 and J409 at 0.085 mm (STOP)' % sorted(got))
+    if 'JL-K-JL-L07' in APPLIED and (got != L07_ROWS or len(rows) != 2):
+        raise ValueError('L07 rows at the new site are %s, not the ruled tail over J408 and J409 at 0.045 mm (STOP)'
+                         % sorted(got))
     order = {lid: i for i, lid in enumerate(r['id'] for r in doc['links'])}
     return sorted(keep + rows, key=lambda f: (order[f['link']], f['screen']))
 
 
 def legality(g, doc):
-    """K outline legality, field margins, slot web and fillet of the four links at their rebinds."""
+    """K outline legality, field margins, slot web and fillet of the applied links at their rebinds."""
     by = {r['id']: r for r in doc['links']}
     out = {}
-    for lid in FOUR:
+    for lid in APPLIED:
         rec = by[lid]
         geo = rec['geometry']
         lg.k_outline_legality(g.ctx, [{'id': lid, 'placed': True, 'geometry': geo}], g.k_real, g.cut, g.supports,
@@ -198,7 +204,7 @@ def legality(g, doc):
 def ratios():
     rows = {r['id']: r for r in json.loads(RATIOS.read_text())['links']}
     out = {}
-    for lid in FOUR:
+    for lid in APPLIED:
         r = rows[lid]
         if r['ratio'] is None or r['ratio'] > RATIO_LIMIT:
             raise ValueError('%s: gate check 4 ratio %s over %s (STOP)' % (lid, r['ratio'], RATIO_LIMIT))
@@ -264,6 +270,16 @@ def write_pins(text, pins, cause):
     return text
 
 
+def guard_others(old_by, new_by):
+    """Every link outside APPLIED keeps its digest byte-equal; a change is a STOP (DS-389)."""
+    if set(old_by) != set(new_by):
+        raise ValueError('link set changes (STOP)')
+    out = {k: link_digest(old_by[k]) == link_digest(new_by[k]) for k in old_by if k not in APPLIED}
+    if not all(out.values()):
+        raise ValueError('a digest changes outside the applied links: %s (STOP)' % sorted(k for k, v in out.items() if not v))
+    return out
+
+
 def build():
     g = build_gate()
     base = json.loads(GATE.read_text())
@@ -278,15 +294,18 @@ def build():
     g.out, g.by = doc['links'], new_by
     after_screens = {r['id']: screens_of(g, doc['links'], r) for r in doc['links'] if r.get('placed') and not r.get('gone')}
     others_screen_changes = {k: {'old': before_screens[k], 'new': after_screens[k]} for k in after_screens
-                             if k not in FOUR and before_screens[k] != after_screens[k]}
+                             if k not in APPLIED and before_screens[k] != after_screens[k]}
     if others_screen_changes:
         raise ValueError('screens of other links change: %s (STOP)' % sorted(others_screen_changes))
+    contacts = {lid: resite.link_contacts(doc['links'], lid, new_by[lid]['geometry']) for lid in APPLIED}
+    if any(contacts.values()):
+        raise ValueError('a rebound link meets another link: %s (STOP, DS-390)' % {k: v for k, v in contacts.items() if v})
     findings = new_open_findings(g, gopts, doc)
-    # the DS-371 block: the four links' rows from their screens; every other row as recorded
+    # the DS-371 block: the applied links' rows from their screens; every other row as recorded
     old_rows = base['all_screens_check']['rows']
     rows = []
     for r in doc['links']:
-        if r['id'] in FOUR:
+        if r['id'] in APPLIED:
             rows += [{'link': r['id'], 'screen': s, 'depth_mm': d} for s, d in after_screens[r['id']]]
         else:
             rows += [x for x in old_rows if x['link'] == r['id']]
@@ -297,21 +316,19 @@ def build():
     output_pin = c6.digest(doc['links'])
     new_gopts = copy.deepcopy(gopts)
     for b in new_gopts['position_rebinds']['value']:
-        if b['link'] in FOUR:
+        if b['link'] in APPLIED:
             b.update(rebinds[b['link']], cause=CAUSE[b['link']], ruling=RULING,
                      evidence='scripts/stack/studies/a11_site_plan/site-plan.json')
     new_gopts['position_rebinds']['open_findings'] = findings
     # verification
     pins = (geometry_pin, output_pin)
     errs_before = set(lg.check(base, g.inp))
-    errs_after = set(check_errors(doc, g.inp, pins) if True else [])
-    ctx_opts = {'gopts': new_gopts}
-    four_errs = sorted(e for e in errs_after if e.split(':')[0] in FOUR)
-    other_new = sorted(e for e in errs_after - errs_before if e.split(':')[0] not in FOUR)
-    other_gone = sorted(e for e in errs_before - errs_after if e.split(':')[0] not in FOUR)
-    del ctx_opts
+    errs_after = set(check_errors(doc, dict(g.inp, gopts=new_gopts), pins))
+    applied_errs = sorted(e for e in errs_after if e.split(':')[0] in APPLIED)
+    other_new = sorted(e for e in errs_after - errs_before if e.split(':')[0] not in APPLIED)
+    other_gone = sorted(e for e in errs_before - errs_after if e.split(':')[0] not in APPLIED)
     per_link = {}
-    for lid in FOUR:
+    for lid in APPLIED:
         a, b = old_by[lid], new_by[lid]
         per_link[lid] = {
             'cause': CAUSE[lid], 'ruling': RULING,
@@ -323,46 +340,57 @@ def build():
                     'slot': b['geometry']['slot'], 'gate_screens': b['position_rebind']['gate_screens']},
             'link_geometry_digest': {'old': link_digest(a), 'new': link_digest(b)},
             'signals_and_contacts_unchanged': all(a[k] == b[k] for k in ('positions', 'signals', 'grounds', 'unused')),
+            'all_links': {'contacts': contacts[lid], 'passed': not contacts[lid],
+                          'rule': 'DS-390: no item meets another link\'s connector, field, tail or slot (resite.link_contacts)'},
             'slot_moved': a['geometry']['slot'] != b['geometry']['slot'],
             'displaced': b['displaced'],
             'cable_needed_mm': [a['cable_needed_mm'], b['cable_needed_mm']],
         }
-    other_digests = {k: link_digest(old_by[k]) == link_digest(new_by[k]) for k in old_by if k not in FOUR}
-    if not all(other_digests.values()):
-        raise ValueError('a digest changes outside the four links: %s (STOP)' % sorted(k for k, v in other_digests.items() if not v))
-    if not all(per_link[l]['signals_and_contacts_unchanged'] for l in FOUR):
+    other_digests = guard_others(old_by, new_by)
+    if c6.signal_digest(doc) != c6.signal_digest(base) or \
+            [x['positions'] for x in doc['links']] != [x['positions'] for x in base['links']]:
+        raise ValueError('signal or positions change (STOP)')
+    if not all(per_link[l]['signals_and_contacts_unchanged'] for l in APPLIED):
         raise ValueError('signals or contacts change on a rebound link (STOP)')
-    if four_errs:
-        raise ValueError('links_gate.check errors on the four links: %s' % four_errs)
+    if applied_errs:
+        raise ValueError('links_gate.check errors on the applied links: %s' % applied_errs)
     if other_new:
         raise ValueError('links_gate.check errors new on other links: %s' % other_new)
-    removed = [f for f in gopts['position_rebinds']['open_findings'] if f['link'] in FOUR]
+    removed = [f for f in gopts['position_rebinds']['open_findings'] if f['link'] in APPLIED]
     placed_others = sum(1 for k in other_digests if old_by[k].get('placed') and not old_by[k].get('gone'))
     record = {
-        'record': 'Addendum 11 T3 item 2: rebind of JL-K-JL-L03, L07, L08 and P-K-P-L06.01.01 on the ruled gate record '
-                  '(DS-389 option (a)); no search, generate() not run',
+        'record': 'Addendum 11 T3 item 2: rebind of %s on the ruled gate record (DS-389 option (a), DS-390); no '
+                  'search, generate() not run' % ', '.join(APPLIED),
+        'applied': list(APPLIED), 'ruled': list(RULED),
+        'not_yet_applied': {lid: 'DS-390: current position and rows kept until the T4 scratch JL feasibility check '
+                                 'passes; second run of this tool' for lid in RULED if lid not in APPLIED},
         'status': 'unvalidated draft; nothing adopted; #318 HOLD',
         'tool': 'scripts/stack/geometry/link_rebind_t3.py',
         'digest_function': 'links_gate_c6.digest over the fields links_gate_c6.geometry_digest reads',
         'old_pins': {'geometry': c6.SOURCE_GEOMETRY_SHA256, 'output_links': c6.OUTPUT_LINKS_SHA256},
         'new_pins': {'geometry': geometry_pin, 'output_links': output_pin},
-        'signal_and_positions_pins_unchanged': c6.signal_digest(doc) == c6.SOURCE_SIGNAL_SHA256 and
-        c6.digest([x['positions'] for x in doc['links']]) == c6.SOURCE_POSITIONS_SHA256,
+        'signal_and_positions_unchanged': {
+            'signal_digest_equal': c6.signal_digest(doc) == c6.signal_digest(base),
+            'positions_equal': [x['positions'] for x in doc['links']] == [x['positions'] for x in base['links']],
+            'rule': 'links_gate_c6.signal_digest and every link\'s positions equal before and after the rebind; the '
+                    'SOURCE_SIGNAL_SHA256 and SOURCE_POSITIONS_SHA256 pins are not rewritten'},
         'rebound_links': per_link,
         'other_links': {'compared': len(other_digests), 'placed': placed_others,
-                        'digests_byte_equal': all(other_digests.values()), 'screens_unchanged': True},
+                        'digests_byte_equal': all(other_digests.values()), 'screens_unchanged': True,
+                        'all_links_rule': 'DS-390: every other placed link\'s all_screens equal before and after; no '
+                                          'rebound item meets another link\'s item'},
         'open_findings': {'removed': [{'link': f['link'], 'screen': f['screen'], 'depth_mm': f['depth_mm'],
-                                       'cause': 'the rebind moves the link off the pad (DS-383, DS-385); the screen is '
+                                       'cause': 'the rebind moves the link off the pad (DS-383, DS-390); the screen is '
                                                 'not met at the new site' if f['link'] != 'JL-K-JL-L07' or
                                        (f['screen'], f['depth_mm']) not in {(x['screen'], x['depth_mm']) for x in findings}
                                        else 'kept'} for f in removed],
-                          'listed_for_the_four': [{'link': f['link'], 'screen': f['screen'], 'depth_mm': f['depth_mm']}
-                                                  for f in findings if f['link'] in FOUR],
+                          'listed_for_the_applied': [{'link': f['link'], 'screen': f['screen'], 'depth_mm': f['depth_mm']}
+                                                  for f in findings if f['link'] in APPLIED],
                           'total_rows': len(findings)},
         'k_outline': legality(g, doc),
         'gate_check_4': ratios(),
         'links_gate_check': {'errors_before': len(errs_before), 'errors_after': len(errs_after),
-                             'on_the_four_links': four_errs, 'new_on_other_links': other_new,
+                             'on_the_applied_links': applied_errs, 'new_on_other_links': other_new,
                              'gone_on_other_links': other_gone,
                              'rule': 'links_gate.check on the rebound record with the new c6 pins; the other links keep '
                                      'their stale-record errors (DS-378 (1), FA7)'},
@@ -380,26 +408,27 @@ def texts(doc, gopts, record, slots, pins):
         kind = 'tail' if f['screen'].startswith('first') else 'field'
         rid = 'LINK-%s-%s-%s' % (f['link'], kind, f['pad'])
         old = by_old.get(rid)
-        row = {'id': rid, 'kind': 'link open finding', 'decision': f['ruling'] if f['link'] in FOUR else old['decision'],
+        row = {'id': rid, 'kind': 'link open finding', 'decision': f['ruling'] if f['link'] in APPLIED else old['decision'],
                'link': f['link'], 'screen': f['screen'], 'panel_part': f['pad'], 'depth_mm': f['depth_mm'],
                'source': 'design/stack/geometry/links/link-gate-options.json position_rebinds.open_findings',
-               'closes': 'T4 oracle pad-copper measurement against J408 and J409 (DS-383, DS-385)' if f['link'] in FOUR
+               'closes': 'T4 oracle pad-copper measurement against J408 and J409, a gap of 0 or more (DS-383, DS-390)'
+               if f['link'] in APPLIED
                else old['closes']}
         rows.append(row)
     new_ids = {r['id'] for r in rows}
     closed = list(find.get('links_closed', []))
     for rid, old in by_old.items():
-        if old['link'] in FOUR and (rid not in new_ids or next(r for r in rows if r['id'] == rid)['depth_mm'] != old['depth_mm']):
+        if old['link'] in APPLIED and (rid not in new_ids or next(r for r in rows if r['id'] == rid)['depth_mm'] != old['depth_mm']):
             closed.append({'id': rid, 'link': old['link'], 'screen': old['screen'], 'old_depth_mm': old['depth_mm'],
                            'measured': 'screen not met at the rebound site (links_gate.all_screens: 0)' if rid not in new_ids
                            else 'replaced by the row at the rebound site',
-                           'closed_by': 'DS-389 T3 rebind (scripts/stack/geometry/link_rebind_t3.py; '
+                           'closed_by': 'DS-389/DS-390 T3 rebind (scripts/stack/geometry/link_rebind_t3.py; '
                                         'scripts/stack/studies/a11_t3_5b/records/link-rebind.json)'})
     find = dict(find, links=rows, links_closed=closed)
     c6_text = write_pins(C6_FILE.read_text(), pins,
-                         'Addendum 11 T3 rebind (DS-389): JL-K-JL-L03, L07, L08 and P-K-P-L06.01.01 at their site-plan '
-                         'sites; signal, positions and the other links unchanged; pins copied from '
-                         'scripts/stack/studies/a11_t3_5b/records/link-rebind.json (link_rebind_t3.py).')
+                         'Addendum 11 T3 rebind (DS-389, DS-390): %s at their site-plan sites; signal, positions and '
+                         'the other links unchanged; pins copied from '
+                         'scripts/stack/studies/a11_t3_5b/records/link-rebind.json (link_rebind_t3.py).' % ', '.join(APPLIED))
     dump = lambda d: json.dumps(d, indent=1, ensure_ascii=False) + '\n'  # noqa: E731
     return {GATE: lg.render(doc), OPTIONS: dump(gopts), RECORD: dump(record), K_SLOTS: dump(slots), FINDINGS: dump(find),
             C6_FILE: c6_text}
@@ -427,7 +456,7 @@ def main(argv=None):
 
 
 def build_from_rebound():
-    """The fixed point: rebuild the four links from the rebound record and options; every output must be unchanged."""
+    """The fixed point: rebuild the applied links from the rebound record and options; every output must be unchanged."""
     g = build_gate()
     doc0 = json.loads(GATE.read_text())
     gopts = json.loads(OPTIONS.read_text())

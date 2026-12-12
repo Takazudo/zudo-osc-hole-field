@@ -4,28 +4,6 @@
  "rule": "DS-372 and DS-373 closing rules: an item that passes on the uncut K and fails on the cut one with no target position gets NEEDS_DESIGN and one row; a pre-FA accepted re-site that the targets do not carry gets one row \"accepted, not applied\" and its record is registered as ahead of the target; gating checks read the target value; re-application is never in FA",
  "links": [
   {
-   "id": "LINK-JL-K-JL-L03-tail-J607",
-   "kind": "link open finding",
-   "decision": "DS-369, DS-370, DS-371",
-   "link": "JL-K-JL-L03",
-   "screen": "first 4.0 mm of the front tail on panel hardware J607",
-   "panel_part": "J607",
-   "depth_mm": 0.585,
-   "source": "design/stack/geometry/links/link-gate-options.json position_rebinds.open_findings",
-   "closes": "step 5d site search (P-K-P-L06.01.01: its re-site step after stage 1c)"
-  },
-  {
-   "id": "LINK-JL-K-JL-L03-tail-J608",
-   "kind": "link open finding",
-   "decision": "DS-369, DS-370, DS-371",
-   "link": "JL-K-JL-L03",
-   "screen": "first 4.0 mm of the front tail on panel hardware J608",
-   "panel_part": "J608",
-   "depth_mm": 0.585,
-   "source": "design/stack/geometry/links/link-gate-options.json position_rebinds.open_findings",
-   "closes": "step 5d site search (P-K-P-L06.01.01: its re-site step after stage 1c)"
-  },
-  {
    "id": "LINK-JL-K-JL-L07-tail-J407",
    "kind": "link open finding",
    "decision": "DS-369, DS-370, DS-371",
@@ -55,61 +33,6 @@
    "screen": "front field on panel hardware J407",
    "panel_part": "J407",
    "depth_mm": 0.275,
-   "source": "design/stack/geometry/links/link-gate-options.json position_rebinds.open_findings",
-   "closes": "step 5d site search (P-K-P-L06.01.01: its re-site step after stage 1c)"
-  },
-  {
-   "id": "LINK-JL-K-JL-L08-tail-J706",
-   "kind": "link open finding",
-   "decision": "DS-369, DS-370, DS-371",
-   "link": "JL-K-JL-L08",
-   "screen": "first 4.0 mm of the front tail on panel hardware J706",
-   "panel_part": "J706",
-   "depth_mm": 2.675,
-   "source": "design/stack/geometry/links/link-gate-options.json position_rebinds.open_findings",
-   "closes": "step 5d site search (P-K-P-L06.01.01: its re-site step after stage 1c)"
-  },
-  {
-   "id": "LINK-JL-K-JL-L08-tail-J707",
-   "kind": "link open finding",
-   "decision": "DS-369, DS-370, DS-371",
-   "link": "JL-K-JL-L08",
-   "screen": "first 4.0 mm of the front tail on panel hardware J707",
-   "panel_part": "J707",
-   "depth_mm": 2.675,
-   "source": "design/stack/geometry/links/link-gate-options.json position_rebinds.open_findings",
-   "closes": "step 5d site search (P-K-P-L06.01.01: its re-site step after stage 1c)"
-  },
-  {
-   "id": "LINK-JL-K-JL-L08-field-J706",
-   "kind": "link open finding",
-   "decision": "DS-369, DS-370, DS-371",
-   "link": "JL-K-JL-L08",
-   "screen": "front field on panel hardware J706",
-   "panel_part": "J706",
-   "depth_mm": 0.055,
-   "source": "design/stack/geometry/links/link-gate-options.json position_rebinds.open_findings",
-   "closes": "step 5d site search (P-K-P-L06.01.01: its re-site step after stage 1c)"
-  },
-  {
-   "id": "LINK-JL-K-JL-L08-field-J707",
-   "kind": "link open finding",
-   "decision": "DS-369, DS-370, DS-371",
-   "link": "JL-K-JL-L08",
-   "screen": "front field on panel hardware J707",
-   "panel_part": "J707",
-   "depth_mm": 0.055,
-   "source": "design/stack/geometry/links/link-gate-options.json position_rebinds.open_findings",
-   "closes": "step 5d site search (P-K-P-L06.01.01: its re-site step after stage 1c)"
-  },
-  {
-   "id": "LINK-P-K-P-L06.01.01-tail-RV204",
-   "kind": "link open finding",
-   "decision": "DS-369, DS-370, DS-371",
-   "link": "P-K-P-L06.01.01",
-   "screen": "first 4.0 mm of the front tail on panel hardware RV204",
-   "panel_part": "RV204",
-   "depth_mm": 1.15,
    "source": "design/stack/geometry/links/link-gate-options.json position_rebinds.open_findings",
    "closes": "step 5d site search (P-K-P-L06.01.01: its re-site step after stage 1c)"
   }
@@ -3091,5 +3014,63 @@
    },
    "calibration_access": "the ten K trimmers with physical cases are flagged \"calibration access\": the 5d re-seat checks adjustment access against the trimmer relocation plan; a trimmer without an accessible site is reported with its best site and remaining conflict, not a STOP (DS-380)"
   }
- }
+ },
+ "links_closed": [
+  {
+   "id": "LINK-JL-K-JL-L03-tail-J607",
+   "link": "JL-K-JL-L03",
+   "screen": "first 4.0 mm of the front tail on panel hardware J607",
+   "old_depth_mm": 0.585,
+   "measured": "screen not met at the rebound site (links_gate.all_screens: 0)",
+   "closed_by": "DS-389/DS-390 T3 rebind (scripts/stack/geometry/link_rebind_t3.py; scripts/stack/studies/a11_t3_5b/records/link-rebind.json)"
+  },
+  {
+   "id": "LINK-JL-K-JL-L03-tail-J608",
+   "link": "JL-K-JL-L03",
+   "screen": "first 4.0 mm of the front tail on panel hardware J608",
+   "old_depth_mm": 0.585,
+   "measured": "screen not met at the rebound site (links_gate.all_screens: 0)",
+   "closed_by": "DS-389/DS-390 T3 rebind (scripts/stack/geometry/link_rebind_t3.py; scripts/stack/studies/a11_t3_5b/records/link-rebind.json)"
+  },
+  {
+   "id": "LINK-JL-K-JL-L08-tail-J706",
+   "link": "JL-K-JL-L08",
+   "screen": "first 4.0 mm of the front tail on panel hardware J706",
+   "old_depth_mm": 2.675,
+   "measured": "screen not met at the rebound site (links_gate.all_screens: 0)",
+   "closed_by": "DS-389/DS-390 T3 rebind (scripts/stack/geometry/link_rebind_t3.py; scripts/stack/studies/a11_t3_5b/records/link-rebind.json)"
+  },
+  {
+   "id": "LINK-JL-K-JL-L08-tail-J707",
+   "link": "JL-K-JL-L08",
+   "screen": "first 4.0 mm of the front tail on panel hardware J707",
+   "old_depth_mm": 2.675,
+   "measured": "screen not met at the rebound site (links_gate.all_screens: 0)",
+   "closed_by": "DS-389/DS-390 T3 rebind (scripts/stack/geometry/link_rebind_t3.py; scripts/stack/studies/a11_t3_5b/records/link-rebind.json)"
+  },
+  {
+   "id": "LINK-JL-K-JL-L08-field-J706",
+   "link": "JL-K-JL-L08",
+   "screen": "front field on panel hardware J706",
+   "old_depth_mm": 0.055,
+   "measured": "screen not met at the rebound site (links_gate.all_screens: 0)",
+   "closed_by": "DS-389/DS-390 T3 rebind (scripts/stack/geometry/link_rebind_t3.py; scripts/stack/studies/a11_t3_5b/records/link-rebind.json)"
+  },
+  {
+   "id": "LINK-JL-K-JL-L08-field-J707",
+   "link": "JL-K-JL-L08",
+   "screen": "front field on panel hardware J707",
+   "old_depth_mm": 0.055,
+   "measured": "screen not met at the rebound site (links_gate.all_screens: 0)",
+   "closed_by": "DS-389/DS-390 T3 rebind (scripts/stack/geometry/link_rebind_t3.py; scripts/stack/studies/a11_t3_5b/records/link-rebind.json)"
+  },
+  {
+   "id": "LINK-P-K-P-L06.01.01-tail-RV204",
+   "link": "P-K-P-L06.01.01",
+   "screen": "first 4.0 mm of the front tail on panel hardware RV204",
+   "old_depth_mm": 1.15,
+   "measured": "screen not met at the rebound site (links_gate.all_screens: 0)",
+   "closed_by": "DS-389/DS-390 T3 rebind (scripts/stack/geometry/link_rebind_t3.py; scripts/stack/studies/a11_t3_5b/records/link-rebind.json)"
+  }
+ ]
 }
