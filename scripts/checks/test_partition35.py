@@ -159,3 +159,48 @@ class PartitionTests(unittest.TestCase):
 
 
 if __name__=='__main__':unittest.main()
+
+
+class SleeveHolesAndSlots(unittest.TestCase):
+    """Addendum 11 T3 (DS-389): the definition writer reads the sleeve holes from fixing-sites.json and the K slots
+    from the slot list of the link rebind; each slot's met keep-outs are its listed exceptions."""
+
+    def test_sleeve_holes_follow_the_fixing_list(self):
+        sites=partition35.read(partition35.FIXING_SITES)
+        active={f['id']:f for f in sites['fixings'] if f['active'] and f['kind']=='sleeve added'}
+        self.assertEqual(sorted(active),['SLV-L1','SLV-L2','SLV-R1','SLV-U2'])
+        for name,b in (('osc-core','K'),('osc-jack-left','JL'),('osc-jack-right','JR'),('osc-control','P')):
+            d=partition35.read(f'design/boards/{name}.json')
+            holes={h['id']:h for h in d['mounting_holes']}
+            want={b+'-'+i:f for i,f in active.items() if b in f['boards']}
+            self.assertEqual(sorted(h for h in holes if '-SLV-' in h),sorted(want),name)
+            keep={k['id']:k for k in d['keepouts']}
+            for hid,f in want.items():
+                self.assertEqual(holes[hid]['center'],f['xy'])
+                self.assertEqual(holes[hid]['diameter_mm'],sites['parameters']['sleeve_bore_mm']['value'])
+                xs=[p[0] for p in keep['COLLAR-'+hid]['polygon']]
+                self.assertAlmostEqual((max(xs)-min(xs))/2,f['keepout_radius_mm'][b])
+        self.assertIn('COLLAR-K-SUP-1',{k['id'] for k in partition35.read('design/boards/osc-core.json')['keepouts']})
+        self.assertFalse([s for s in partition35.read('design/partition/partition.json')['supports'] if '-SLV-' in s['id']])
+
+    def test_sleeve_holes_of_a_planted_list(self):
+        sites={'parameters':{'sleeve_bore_mm':{'value':3.4}},'fixings':[
+            {'id':'SLV-X','kind':'sleeve added','active':True,'xy':[1,2],'boards':['K','P'],'keepout_radius_mm':{'K':4.05,'P':3.75}},
+            {'id':'SLV-Y','kind':'sleeve added','active':False,'xy':[3,4],'boards':['K'],'keepout_radius_mm':{'K':4.05}},
+            {'id':'POWER-Z','kind':'post','active':True,'xy':[5,6],'boards':['K'],'keepout_radius_mm':{'K':4.05}}]}
+        self.assertEqual(partition35.sleeve_holes(sites,'K'),[({'id':'K-SLV-X','center':[1,2],'diameter_mm':3.4},4.05)])
+        self.assertEqual(partition35.sleeve_holes(sites,'EL'),[])
+
+    def test_k_slots_are_the_rebind_slot_list(self):
+        d=partition35.read('design/boards/osc-core.json');lst=partition35.read(partition35.K_SLOTS)
+        self.assertEqual([i['id'] for i in d['slots']['items']],[i['id'] for i in lst['items']])
+        self.assertEqual((sum(i['kind']=='slot' for i in d['slots']['items']),sum(i['kind']=='notch' for i in d['slots']['items'])),(61,1))
+        from scripts.pcbgen.definition import load_definition
+        self.assertIsNotNone(load_definition(ROOT/'design/boards/osc-core.json').slots)
+
+    def test_a_slot_meeting_a_keepout_lists_it(self):
+        lst=partition35.read(partition35.K_SLOTS);d=partition35.read('design/boards/osc-core.json')
+        it=lst['items'][0];x0,y0,x1,y1=it['rect']
+        probe={'id':'PROBE','polygon':[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],'layers':['F.Cu']}
+        field=partition35.k_slots_field(dict(lst,items=[it]),d['outline'],[probe])
+        self.assertEqual(field['items'][0]['keepout_exceptions'],['PROBE'])

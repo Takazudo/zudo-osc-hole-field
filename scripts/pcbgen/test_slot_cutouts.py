@@ -121,6 +121,18 @@ class PlacerTests(unittest.TestCase):
             with self.subTest(name):
                 self.assertIs(place.is_clear(box, 'F.Cu', region, definition, []), clear)
 
+    def test_slot_keepout_is_grown_by_half_a_millimetre_under_a_smaller_region_edge(self):
+        # Addendum 11 T3 item 3 (DS-345 G3): with a 0.25 mm region edge a courtyard still keeps 0.5 mm from a slot
+        place = import_without_kicad('scripts.pcbgen.place')
+        from scripts.pcbgen.placement_geometry import Box
+        self.assertEqual(place.SLOT_KEEPOUT_GROW_MM, 0.5)
+        tmp, path = write(fixture(slots=slots(slot('s', (50, 60), (50, 65.5)))))
+        with tmp:
+            definition = load_definition(path)
+        region = place.Region('i', 'f', Box(5, 17, 96, 169), 'F.Cu', .25, .25)
+        self.assertIs(place.is_clear(Box(51.1, 61, 53, 63), 'F.Cu', region, definition, []), False)
+        self.assertIs(place.is_clear(Box(51.3, 61, 53, 63), 'F.Cu', region, definition, []), True)
+
 
 
 def shoelace(ring):
