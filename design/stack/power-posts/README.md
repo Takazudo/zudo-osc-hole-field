@@ -194,7 +194,7 @@ The six re-positioned joints, one by one:
 | POWER-JR-AGND2 | (261.5, 160) | 9: D4631, D4635, RB4228, RB4431, RB4432, RB4433, RB4632, RB4633, RB4635 | D4635 | (261.5, 160) | 2: J1610, R7333 | J1610 |
 | POWER-JR-AGND3 | (278.5, 160) | 6: C4627, D4404, D4630, D4634, D4636, U4608 | D4634 | (278.5, 160) | 2: J1710, R7306 | J1710 |
 | POWER-P-AGND2 | (98.5, 175.0) | 2: R2379, RVO1210 | none | (98.5, 175.0) | 0: none | none |
-| POWER-P-AGND3 | (110.0, 174.5) | 7: D2309, D2310, R2378, R2394, R2395, R2396, RV2307 | none | (110.0, 174.5) | 0: none | none |
+| POWER-P-AGND3 | (110.0, 175.0) | 7: D2309, D2310, R2378, R2394, R2395, R2396, RV2307 | none | (110.0, 175.0) | 0: none | none |
 <!-- /calc:resited -->
 
 RVO1210 and RV2307 on K are trimmers in ST-07's scope. U8309, U8310, U8311, D4635 and D4634 on K have no free position near the shifted JR lands. These claimed areas are listed for ST-07 (trimmer relocation) and ST-08 (tie posts) only; their files are not edited. Refdes with an `RVO` prefix are trimmers that ST-07 relocates. The 24 footprints of K with no free position need a manual placement or a land re-site in Phase 1.
