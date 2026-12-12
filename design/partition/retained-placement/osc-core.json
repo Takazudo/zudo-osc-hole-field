@@ -12,6 +12,67 @@
   "sha256": "c12c16161c26b7686b1bbc8baa32d5262c3a9cdd795ce68ebf8bf7b015e3f21f"
  },
  "note": "retained placement; poses from the durable candidate, not from a placement generator; unvalidated draft",
+ "reseated": {
+  "steps": [
+   {
+    "step": "T4 step 1: power post lands",
+    "file": "design/partition/retained-reseat/01-t4-post-lands.json",
+    "sha256": "dc2a0de5ce7f8714388a77877fb3c3d788742eeb26567ecea3aea78794fdca92",
+    "decision": "DS-391 (2), DS-393 (1)",
+    "cause": "post lands: JR lands +0.5 mm in x (DS-44, ST-04 item 4); P lands to y 175 on the K axis (DS-32, TAB-POWER); AGND2 and AGND3 to (98.5, 175) and (110, 175) (ST-04 item 6). Each post sits on its terminal in partition-input.json load_distribution.branches; side and angle unchanged",
+    "refs": [
+     "TP990018",
+     "TP990020",
+     "TP990022",
+     "TP990024",
+     "TP990034",
+     "TP990036"
+    ]
+   }
+  ],
+  "count": 6,
+  "poses_sha256_before": "3780a3278bf5b2a153a2eda3d790568cae713d46c967d4da6c080b967afcef91",
+  "poses_sha256_after": "de14be9b2e6184c705516be672a8241c08ba589a6427c8663cee3ba6bb7ac2f7",
+  "poses_sha256_form": "sha256 of the poses object as compact sorted-key JSON",
+  "replaced_poses": {
+   "TP990018": {
+    "x_mm": 227.0,
+    "y_mm": 160.0,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "TP990020": {
+    "x_mm": 244.0,
+    "y_mm": 160.0,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "TP990022": {
+    "x_mm": 261.0,
+    "y_mm": 160.0,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "TP990024": {
+    "x_mm": 278.0,
+    "y_mm": 160.0,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "TP990034": {
+    "x_mm": 210.0,
+    "y_mm": 179.0,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "TP990036": {
+    "x_mm": 227.0,
+    "y_mm": 179.0,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   }
+  }
+ },
  "poses": {
   "C101": {
    "x_mm": 150.66,
@@ -19922,25 +19983,25 @@
    "kicad_orientation_deg": 0.0
   },
   "TP990018": {
-   "x_mm": 227.0,
+   "x_mm": 227.5,
    "y_mm": 160.0,
    "side": "F.Cu",
    "kicad_orientation_deg": 0.0
   },
   "TP990020": {
-   "x_mm": 244.0,
+   "x_mm": 244.5,
    "y_mm": 160.0,
    "side": "F.Cu",
    "kicad_orientation_deg": 0.0
   },
   "TP990022": {
-   "x_mm": 261.0,
+   "x_mm": 261.5,
    "y_mm": 160.0,
    "side": "F.Cu",
    "kicad_orientation_deg": 0.0
   },
   "TP990024": {
-   "x_mm": 278.0,
+   "x_mm": 278.5,
    "y_mm": 160.0,
    "side": "F.Cu",
    "kicad_orientation_deg": 0.0
@@ -19970,14 +20031,14 @@
    "kicad_orientation_deg": 0.0
   },
   "TP990034": {
-   "x_mm": 210.0,
-   "y_mm": 179.0,
+   "x_mm": 98.5,
+   "y_mm": 175.0,
    "side": "F.Cu",
    "kicad_orientation_deg": 0.0
   },
   "TP990036": {
-   "x_mm": 227.0,
-   "y_mm": 179.0,
+   "x_mm": 110.0,
+   "y_mm": 175.0,
    "side": "F.Cu",
    "kicad_orientation_deg": 0.0
   },

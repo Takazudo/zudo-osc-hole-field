@@ -748,6 +748,16 @@ def build():
     errors.extend(k_block_pin_errors(pin_rows['K'],connector,source['boards']['K']))
     swapped_slots={row['ref']:row for row in adopted['swapped_slots'] if (row['board'],row['ref']) not in moved-staged}
     reservations={row['ref']:row['delta_mm'] for row in adopted['reservations']}
+    # Addendum 11 T4 (DS-393 (1)): a part with a retained pose keeps its locked floorplan row
+    # (design/partition/floorplan-posed-lock.json); it is a fixed obstacle and leaves every pin, swapped slot,
+    # reflow cluster and placer queue, so the step decides only for parts without a pose.
+    from scripts.checks.floorplan_posed_lock import load as load_posed_lock
+    posed=load_posed_lock(ROOT);footprint_of={p['ref']:p['footprint'] for p in parts}
+    for board in list(pin_rows):pin_rows[board]={r:row for r,row in pin_rows[board].items() if r not in posed}
+    swapped_slots={r:row for r,row in swapped_slots.items() if r not in posed}
+    for board in list(reflow_clusters):
+        for key in [k for k,rows in reflow_clusters[board].items() if k.removeprefix('_evicted_').removeprefix('_protection_') in posed or any(r['ref'] in posed for r in rows)]:
+            del reflow_clusters[board][key]
     adopted_report={}
     for board in (*JACK_BOARDS,'P','K'):
         spec=source['boards'][board]
@@ -770,9 +780,13 @@ def build():
                         if y>=176:g.fill([x-1.6,y-1.6,x+1.6,y+1.6])
             for reserve in spec.get('reserves',[]):
                 if side in reserve['sides']:g.fill(reserve['rect'])
+            for row in posed.values():
+                if row['board']==board and (row['side']==side or through_hole(footprint_of[row['ref']])):
+                    b=row['courtyard_mm'];g.fill([b[0],b[1],b[2]+.35,b[3]+.35])
             available[board+' '+side]=sum(g.width-row.bit_count() for row in g.rows)/(g.scale*g.scale)
         ghosts={ref for b,ref in staged if b==board}
-        free=sorted([*(p for p in parts if board_for(p)==board and not p['panel_uid']),
+        placements.extend(dict(row) for row in posed.values() if row['board']==board)
+        free=sorted([*(p for p in parts if board_for(p)==board and not p['panel_uid'] and p['ref'] not in posed),
                      *({**p,'regions':['jack',*p['regions'][1:]]} for p in parts if p['ref'] in ghosts)],key=lambda p:(-p['courtyard']['area_mm2'],p['ref']))
         def place_board(free,extra):
             if board in JACK_BOARDS:
@@ -835,6 +849,7 @@ def build():
                     unit=str(exc).split()[-1];failures[unit]+=1
                     extra|=release_window(board,unit,failures[unit],pin_rows,swapped_slots,pin_nets,extra,{p['ref']:p['instance'] for p in parts})
             else:raise ValueError('adopted placement release rounds exhausted '+board)
+            adopted_report.setdefault(board,{})  # DS-393: a board whose parts are all posed has no adopted pins left
             adopted_report[board]['release_rounds']=sum(failures.values());adopted_report[board]['window_released']=sorted(extra)
             if released_by_move.get(board):adopted_report[board]['released_by_k_block_move']=sorted(released_by_move[board])
             under_headers=header_conflicts(board,pin_rows,connector['headers'],parts,blocks=False,apertures=connector['K_service_apertures'])
@@ -870,6 +885,14 @@ def build():
     for row in placements:row['kicad_orientation_deg']=((180 if row['side']=='B.Cu' else 0)-row['rotation_deg'])%360
     from scripts.checks.routing_placement_translations import apply_translations
     placements=apply_translations(placements,source,json.loads((ROOT/'design/partition/routing-placement-translations.json').read_text()),headers=connector['headers'])
+    # DS-393 (1): a later locality or translation pass never moves a posed part; its locked row is final.
+    posed_overrides=sorted(row['ref'] for row in placements if row['ref'] in posed and row!=posed[row['ref']])
+    placements=[dict(posed[row['ref']]) if row['ref'] in posed else row for row in placements]
+    # DS-393 (1): the rows keep the order of the lock's source floorplan, so that holding the posed rows does not
+    # reorder the candidate; a row it does not hold follows in placement order.
+    from scripts.checks.floorplan_posed_lock import load_order
+    order=load_order(ROOT)
+    placements=sorted(placements,key=lambda row:order.get((row['board'],row['ref']),len(order)))
     if Counter(p['ref'] for p in placements)!=Counter(p['ref'] for p in parts):errors.append('package roster mismatch')
     bypass,bypass_errors=check_bypasses(parts,placements,pin_nets);errors.extend(bypass_errors)
     # A protection diode outside its locality radius needs a recorded exception bound to its exact
@@ -881,7 +904,13 @@ def build():
     # is not judged yet; it is listed in the report instead (count pinned by test_partition35_floorplan)
     staged_far={b:sorted(r for r in rows if r in staged_refs) for b,rows in far.items()}
     far={b:{r:v for r,v in rows.items() if r not in staged_refs} for b,rows in far.items()}
-    errors.extend(protection_exception_errors(json.loads(EXCEPTIONS.read_text())['exceptions'],far,
+    exceptions=json.loads(EXCEPTIONS.read_text())['exceptions']
+    # DS-393 (1): a posed diode is not placed in T4, so its recorded binding stands for the placer's; the poses,
+    # anchors and distance are still checked against the final (locked) rows.
+    for e in exceptions:
+        if e.get('ref') in posed and e.get('ref') not in far.get(e.get('board'),{}) and isinstance(e.get('binding'),dict):
+            b=e['binding'];far.setdefault(e['board'],{})[e['ref']]={'mpn':b.get('mpn'),'nets':sorted(b.get('nets',[])),'anchor_refs':sorted(b.get('anchor_refs',[]))}
+    errors.extend(protection_exception_errors(exceptions,far,
                                               {p['ref']:p for p in placements},{p['ref']:p for p in parts}))
     acceptances=locality_acceptances(placements,errors)
     return {'schema_version':1,'status':'FAIL' if errors else 'PASS - conservative courtyard capacity proposal only',
@@ -891,6 +920,7 @@ def build():
             'bypass_proximity':{'status':'DERIVED geometry only; routed loop #38 NOT RUN','evidence':'design/partition/bypass-placement-evidence.json','project_pad_distance_limit_mm':json.loads((ROOT/'design/partition/bypass-placement-evidence.json').read_text())['proposal']['maximum_supply_pad_to_capacitor_rail_pad_mm'],'pairs':bypass,'maximum_supply_pad_distance_mm':max((r['supply_pad_centre_distance_mm'] for r in bypass),default=0)},
             'adopted_placement_pins':{'source':'design/partition/adopted-placement-pins.json','status':'Decision E15 minimal-move reflow; source geometry only','boards':adopted_report},
             'locality_acceptances':acceptances,
+            'posed_lock':{'source':'design/partition/floorplan-posed-lock.json','rows':len(posed),'overridden_after_passes':posed_overrides},
             'staged_until_t5':{'source':'design/partition/k-block-relocation.json (panel_tie blocks and staged_members)',
                                'parts':len(staged_refs),'protection_diodes_beyond_radius':staged_far},
             'usable_grid_area_after_exclusions_mm2':available,

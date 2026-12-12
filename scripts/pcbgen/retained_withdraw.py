@@ -8,6 +8,7 @@ records in the file, under `withdrawn`:
 - the withdrawn poses themselves, unchanged, as provenance of the file's `source` (the v8 durable origin);
 - the canonical SHA-256 of the poses before and after the withdrawal.
 The remaining poses are not touched. A second run is a no-op; `--check` fails when a file is stale.
+Addendum 11 T4 (DS-391 (2)): the recorded re-seat steps (retained_reseat.py) are applied after the withdrawal.
 Usage (repository root): python3 scripts/pcbgen/retained_withdraw.py [--check]
 Unvalidated draft tooling; nothing is adopted.
 """
@@ -18,6 +19,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 RELOCATION = ROOT / 'design/partition/k-block-relocation.json'
 PARTITION = ROOT / 'design/partition/partition.json'
 DECISION = 'DS-387 (3)'
@@ -68,16 +71,21 @@ def withdraw(data: dict, refs: set) -> dict:
 
 
 def plan(root: Path = ROOT) -> dict:
-    """{path: new text} for every retained-placement file the relocation file touches."""
+    """{path: new text} for every retained-placement file: withdrawn by the relocation file, then re-seated by the
+    recorded re-seat steps (retained_reseat.py, DS-391 (2))."""
+    from scripts.pcbgen import retained_reseat as rs
     relocation = json.loads((root / 'design/partition/k-block-relocation.json').read_text())
-    ids = {b['board_key']: b['id'] for b in json.loads((root / 'design/partition/partition.json').read_text())['boards']}
+    keys = {b['id']: b['board_key'] for b in json.loads((root / 'design/partition/partition.json').read_text())['boards']}
+    moved = moved_off(relocation)
+    steps = rs.load_steps(root)
     out = {}
-    for key, refs in sorted(moved_off(relocation).items()):
-        path = root / 'design/partition/retained-placement' / f'{ids[key]}.json'
-        if not path.exists():
-            continue
-        data = json.loads(path.read_text())
-        out[path] = json.dumps(withdraw(data, refs), indent=1, ensure_ascii=False) + '\n'
+    for path in sorted((root / 'design/partition/retained-placement').glob('*.json')):
+        board_id = path.stem
+        data = rs.unseat(json.loads(path.read_text()))
+        if keys.get(board_id) in moved:
+            data = withdraw(data, moved[keys[board_id]])
+        data = rs.reseat(data, board_id, steps)
+        out[path] = json.dumps(data, indent=1, ensure_ascii=False) + '\n'
     return out
 
 
@@ -91,10 +99,12 @@ def main(argv) -> int:
         else:
             path.write_text(text)
             data = json.loads(text)
-            print(f"{path.relative_to(ROOT)}: withdrawn {data['withdrawn']['count']}, remaining {len(data['poses'])}, "
-                  f"poses sha256 {data['withdrawn']['poses_sha256_after']}")
+            withdrawn = data.get('withdrawn', {}).get('count', 0)
+            reseated = data.get('reseated', {}).get('count', 0)
+            print(f"{path.relative_to(ROOT)}: withdrawn {withdrawn}, re-seated {reseated}, remaining {len(data['poses'])}, "
+                  f"poses sha256 {canonical(data['poses'])}")
     if stale:
-        print('FAIL - retained placement not withdrawn: ' + ' '.join(stale))
+        print('FAIL - retained placement not withdrawn or re-seated: ' + ' '.join(stale))
         return 1
     if '--check' in argv:
         print('PASS')

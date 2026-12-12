@@ -87,9 +87,15 @@ class Loader(unittest.TestCase):
         from scripts.pcbgen import retained_withdraw as rw
         moved = rw.moved_off(json.loads(rw.RELOCATION.read_text()))
         keys = {b['id']: b['board_key'] for b in json.loads(rw.PARTITION.read_text())['boards']}
+        # DS-391 (2), DS-393. Old: the fresh extraction with the withdrawals. New: that document with the recorded
+        # re-seat steps applied (retained_reseat.py). Reason: the pose file is extraction - withdrawals + tracked moves
+        # files; the T4 post-land step is the first.
+        from scripts.pcbgen import retained_reseat as rs
+        steps = rs.load_steps()
         for board_id, entry in sources['boards'].items():
             doc, _ = ex.extract(board_id, entry, root)
             doc = rw.withdraw(doc, moved.get(keys[board_id], set()))
+            doc = rs.reseat(doc, board_id, steps)
             self.assertEqual(doc, json.loads((folder / f'{board_id}.json').read_text()), board_id)
 
     def test_reads_a_valid_file(self):
@@ -124,6 +130,85 @@ class Loader(unittest.TestCase):
             rp.check_refs(poses, {'R1'}, set())
         with self.assertRaisesRegex(ValueError, 'fixed hardware'):
             rp.check_refs(poses, {'R1', 'J1'}, {'J1'})
+
+
+class Reseat(unittest.TestCase):
+    """Addendum 11 T4 (DS-391 (2), DS-393): pose file = extraction - withdrawals + tracked re-seat moves files."""
+
+    @classmethod
+    def setUpClass(cls):
+        from scripts.pcbgen import retained_reseat as rs
+        cls.rs = rs
+        cls.steps = rs.load_steps()
+        cls.folder = ROOT / 'design/partition/retained-placement'
+        cls.files = {p.stem: json.loads(p.read_text()) for p in sorted(cls.folder.glob('*.json'))}
+
+    def named(self, board_id):
+        return {ref for _, _, doc in self.steps for ref in doc['boards'].get(board_id, {})}
+
+    def test_poses_not_in_a_moves_file_are_byte_equal(self):
+        for board_id, doc in self.files.items():
+            base = self.rs.unseat(doc)
+            self.assertEqual(list(base['poses']), list(doc['poses']), board_id)
+            named = self.named(board_id)
+            for ref, pose in doc['poses'].items():
+                if ref not in named:
+                    self.assertEqual(pose, base['poses'][ref], (board_id, ref))
+            if named:
+                rec = doc['reseated']
+                self.assertEqual(set(rec['replaced_poses']), named)
+                self.assertEqual(rec['poses_sha256_before'], self.rs.canonical(base['poses']))
+                self.assertEqual(rec['poses_sha256_after'], self.rs.canonical(doc['poses']))
+                for row in rec['steps']:
+                    self.assertEqual(row['sha256'], hashlib.sha256((ROOT / row['file']).read_bytes()).hexdigest())
+            else:
+                self.assertNotIn('reseated', doc)
+
+    def test_each_moved_pose_is_the_moves_file_pose(self):
+        for board_id, doc in self.files.items():
+            final = {}
+            for _, _, step in self.steps:
+                final.update(step['boards'].get(board_id, {}))
+            for ref, pose in final.items():
+                self.assertEqual(doc['poses'][ref], pose, (board_id, ref))
+
+    def test_no_lock_row_is_moved(self):
+        lock = {r['ref'] for r in json.loads((ROOT / 'design/grid/placements.lock.json').read_text())['placements']}
+        for _, _, step in self.steps:
+            for poses in step['boards'].values():
+                self.assertEqual(set(poses) & lock, set())
+
+    def test_post_land_step_puts_each_post_on_its_terminal(self):
+        # TP990013-23 (JR) and TP990025-35 (P) are the front posts and TP990014-36 (K) the core posts, in the
+        # order of load_distribution.branches[b].x_mm; the step moves exactly the posts whose terminal moved.
+        step = next(doc for _, _, doc in self.steps if doc['step'].startswith('T4 step 1'))
+        branches = json.loads((ROOT / 'design/partition/partition-input.json').read_text())['load_distribution']['branches']
+        tp = lambda n: 'TP99%04d' % n  # noqa: E731
+        expected = {}
+        for key, front_id, front0, core0 in (('JR', 'osc-jack-right', 13, 14), ('P', 'osc-control', 25, 26)):
+            b = branches[key]
+            for i, x in enumerate(b['x_mm']):
+                for board_id, ref, y in ((front_id, tp(front0 + 2 * i), b['pad_y_mm']),
+                                         ('osc-core', tp(core0 + 2 * i), b['core_pad_y_mm'][i])):
+                    base = self.rs.unseat(self.files[board_id])['poses'][ref]
+                    if (base['x_mm'], base['y_mm']) != (x, y):
+                        expected.setdefault(board_id, {})[ref] = dict(base, x_mm=float(x), y_mm=float(y))
+        self.assertEqual(step['boards'], expected)
+        self.assertEqual(sum(len(v) for v in expected.values()), 16)
+
+    def test_unseat_and_reseat_round_trip(self):
+        doc = pose_doc(poses={'R1': {'x_mm': 1.0, 'y_mm': 2.0, 'side': 'B.Cu', 'kicad_orientation_deg': 90.0},
+                              'R2': {'x_mm': 3.0, 'y_mm': 4.0, 'side': 'F.Cu', 'kicad_orientation_deg': 0.0}})
+        new = {'x_mm': 5.0, 'y_mm': 6.0, 'side': 'B.Cu', 'kicad_orientation_deg': 180.0}
+        steps = [('s.json', '0' * 64, {'step': 's', 'decision': 'd', 'cause': 'c', 'boards': {'osc-test': {'R1': new}}})]
+        out = self.rs.reseat(doc, 'osc-test', steps)
+        self.assertEqual(out['poses']['R1'], new)
+        self.assertEqual(out['poses']['R2'], doc['poses']['R2'])
+        self.assertEqual(self.rs.unseat(out), doc)
+        self.assertEqual(self.rs.reseat(out, 'osc-test', steps), out)
+        bad = [('s.json', '0' * 64, {'step': 's', 'decision': 'd', 'cause': 'c', 'boards': {'osc-test': {'R9': new}}})]
+        with self.assertRaisesRegex(ValueError, 'adds no reference'):
+            self.rs.reseat(doc, 'osc-test', bad)
 
 
 class Applier(unittest.TestCase):

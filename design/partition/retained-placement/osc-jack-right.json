@@ -2168,6 +2168,53 @@
    }
   }
  },
+ "reseated": {
+  "steps": [
+   {
+    "step": "T4 step 1: power post lands",
+    "file": "design/partition/retained-reseat/01-t4-post-lands.json",
+    "sha256": "dc2a0de5ce7f8714388a77877fb3c3d788742eeb26567ecea3aea78794fdca92",
+    "decision": "DS-391 (2), DS-393 (1)",
+    "cause": "post lands: JR lands +0.5 mm in x (DS-44, ST-04 item 4); P lands to y 175 on the K axis (DS-32, TAB-POWER); AGND2 and AGND3 to (98.5, 175) and (110, 175) (ST-04 item 6). Each post sits on its terminal in partition-input.json load_distribution.branches; side and angle unchanged",
+    "refs": [
+     "TP990017",
+     "TP990019",
+     "TP990021",
+     "TP990023"
+    ]
+   }
+  ],
+  "count": 4,
+  "poses_sha256_before": "0a64fccb1866a63d6f5b97a7c10302485ff023846ec974e9892bf5be4304c38c",
+  "poses_sha256_after": "0132c0feb6b3b341f544687e56f7a845931282f0dd818d94e794c3ea14a67796",
+  "poses_sha256_form": "sha256 of the poses object as compact sorted-key JSON",
+  "replaced_poses": {
+   "TP990017": {
+    "x_mm": 227.0,
+    "y_mm": 160.0,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "TP990019": {
+    "x_mm": 244.0,
+    "y_mm": 160.0,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "TP990021": {
+    "x_mm": 261.0,
+    "y_mm": 160.0,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "TP990023": {
+    "x_mm": 278.0,
+    "y_mm": 160.0,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   }
+  }
+ },
  "poses": {
   "C4115": {
    "x_mm": 219.75,
@@ -4840,25 +4887,25 @@
    "kicad_orientation_deg": 180.0
   },
   "TP990017": {
-   "x_mm": 227.0,
+   "x_mm": 227.5,
    "y_mm": 160.0,
    "side": "B.Cu",
    "kicad_orientation_deg": 180.0
   },
   "TP990019": {
-   "x_mm": 244.0,
+   "x_mm": 244.5,
    "y_mm": 160.0,
    "side": "B.Cu",
    "kicad_orientation_deg": 180.0
   },
   "TP990021": {
-   "x_mm": 261.0,
+   "x_mm": 261.5,
    "y_mm": 160.0,
    "side": "B.Cu",
    "kicad_orientation_deg": 180.0
   },
   "TP990023": {
-   "x_mm": 278.0,
+   "x_mm": 278.5,
    "y_mm": 160.0,
    "side": "B.Cu",
    "kicad_orientation_deg": 180.0

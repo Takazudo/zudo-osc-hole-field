@@ -3,6 +3,7 @@ import json
 import unittest
 
 from scripts.pcbgen import retained_placement as rp
+from scripts.pcbgen import retained_reseat as rs
 from scripts.pcbgen import retained_withdraw as rw
 
 # DS-344: the S3 move takes 357 parts from JR to K.
@@ -13,7 +14,10 @@ class Withdraw(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.reloc = json.loads(rw.RELOCATION.read_text())
-        cls.jr = json.loads((rw.ROOT / 'design/partition/retained-placement/osc-jack-right.json').read_text())
+        # DS-391 (2), DS-393. Old: the tracked JR file. New: the tracked JR file before the recorded re-seat steps
+        # (retained_reseat.unseat). Reason: the T4 post-land step moves four JR posts after the withdrawal; the
+        # withdrawal itself is unchanged.
+        cls.jr = rs.unseat(json.loads((rw.ROOT / 'design/partition/retained-placement/osc-jack-right.json').read_text()))
 
     def test_files_are_fresh(self):
         for path, text in rw.plan().items():

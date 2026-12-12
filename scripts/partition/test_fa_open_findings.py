@@ -61,11 +61,18 @@ class FaOpenFindings(unittest.TestCase):
         """DS-373: gating checks read the target value; partition35 load distribution equals the target lands."""
         d = load('design/partition/partition-input.json')['load_distribution']
         net = ('+12V', '-12V', '+5V', 'AGND1', 'AGND2', 'AGND3')
+        # DS-391 (1), DS-393 (1). Old: every land equals its DS-76 target. New: the ten re-sited posts equal their T1
+        # site-plan land (site-plan.json posts[].new), the rest their DS-76 target. Reason: T4 applies TAB-POWER and
+        # ST-04 items 4 and 6.
+        resited = {p['id']: p['new'] for p in load('scripts/stack/studies/a11_site_plan/site-plan.json')['posts']}
         for branch, b in d['branches'].items():
             for i, x in enumerate(b['x_mm']):
-                per = self.cmp_rows['POWER-%s-%s' % (branch, net[i])]['per_board']
-                front = per[branch].get('target_xy', self.cmp_rows['POWER-%s-%s' % (branch, net[i])]['xy'])
-                k = per['K'].get('target_xy', self.cmp_rows['POWER-%s-%s' % (branch, net[i])]['xy'])
+                pid = 'POWER-%s-%s' % (branch, net[i])
+                per = self.cmp_rows[pid]['per_board']
+                front = per[branch].get('target_xy', self.cmp_rows[pid]['xy'])
+                k = per['K'].get('target_xy', self.cmp_rows[pid]['xy'])
+                if pid in resited:
+                    front, k = resited[pid][branch], resited[pid]['K']
                 self.assertEqual(front, [x, b['pad_y_mm']], (branch, i))
                 self.assertEqual(k, [x, b['core_pad_y_mm'][i]], (branch, i))
 

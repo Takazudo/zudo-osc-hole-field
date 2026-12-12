@@ -1,0 +1,101 @@
+"""Addendum 11 T4 (DS-393): the floorplan rows of parts that have a retained pose, held fixed by the floorplan step.
+
+On K, JL, JR and P every part with a pose in `design/partition/retained-placement/<board-id>.json` keeps its
+floorplan row (side, position, angle and courtyard) while T4 changes the load lands; the floorplan step
+(`partition35_floorplan.build`) treats these rows as fixed obstacles and places only the parts without a pose
+(the staged S3 parts on K). It also records the candidate's row order, which the floorplan step keeps. This tool
+writes the lock from a floorplan candidate and records the commit and the SHA-256 of that candidate. The lock is not refreshed by T4 regeneration; `--check` only verifies that it is
+well formed and covers exactly the posed parts the candidate holds on those boards.
+Usage (repository root):
+  python3 scripts/checks/floorplan_posed_lock.py --write FLOORPLAN.json COMMIT
+  python3 scripts/checks/floorplan_posed_lock.py --check
+Unvalidated draft tooling; nothing is adopted.
+"""
+from __future__ import annotations
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+LOCK = ROOT / 'design/partition/floorplan-posed-lock.json'
+BOARDS = {'K': 'osc-core', 'JL': 'osc-jack-left', 'JR': 'osc-jack-right', 'P': 'osc-control'}
+
+
+def posed_refs(root: Path = ROOT) -> dict:
+    """{board key: set of references with a retained pose}."""
+    return {key: set(json.loads((root / 'design/partition/retained-placement' / f'{bid}.json').read_text())['poses'])
+            for key, bid in BOARDS.items()}
+
+
+def lock_rows(floorplan: dict, root: Path = ROOT) -> dict:
+    posed = posed_refs(root)
+    return {row['ref']: row for row in floorplan['placements']
+            if row['board'] in posed and not row.get('fixed') and row['ref'] in posed[row['board']]}
+
+
+def load(root: Path = ROOT) -> dict:
+    """{ref: floorplan row}; {} when no lock is tracked."""
+    path = root / 'design/partition/floorplan-posed-lock.json'
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text())['rows']
+
+
+def load_order(root: Path = ROOT) -> dict:
+    """{(board, ref): index} of the source floorplan's placement rows; {} when no lock is tracked."""
+    path = root / 'design/partition/floorplan-posed-lock.json'
+    if not path.exists():
+        return {}
+    return {(board, ref): i for i, (board, ref) in enumerate(json.loads(path.read_text())['order'])}
+
+
+def write(floorplan_path: Path, commit: str) -> dict:
+    data = Path(floorplan_path).read_bytes()
+    rows = lock_rows(json.loads(data))
+    doc = {'schema_version': 1,
+           'decision': 'DS-393 (1)',
+           'rule': 'parts with a retained pose keep their floorplan row in T4; the floorplan step holds them as fixed '
+                   'obstacles and decides only for parts without a pose',
+           'source': {'floorplan': 'design/partition/floorplan-candidate.json', 'commit': commit,
+                      'sha256': hashlib.sha256(data).hexdigest()},
+           'boards': {key: sum(r['board'] == key for r in rows.values()) for key in BOARDS},
+           'rows': dict(sorted(rows.items())),
+           # the source floorplan's row order, so that holding the posed rows does not reorder the candidate
+           'order': [[r['board'], r['ref']] for r in json.loads(data)['placements']]}
+    LOCK.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + '\n')
+    return doc
+
+
+def check(root: Path = ROOT) -> list:
+    errors = []
+    doc = json.loads((root / 'design/partition/floorplan-posed-lock.json').read_text())
+    posed = posed_refs(root)
+    for ref, row in doc['rows'].items():
+        if row['ref'] != ref or row['board'] not in posed or ref not in posed[row['board']]:
+            errors.append('lock row without a retained pose ' + ref)
+    if len({tuple(k) for k in doc['order']}) != len(doc['order']):
+        errors.append('the recorded row order repeats a row')
+    floorplan = json.loads((root / 'design/partition/floorplan-candidate.json').read_text())
+    held = {r['ref'] for r in floorplan['placements'] if r['board'] in posed and not r.get('fixed') and r['ref'] in posed[r['board']]}
+    if held != set(doc['rows']):
+        errors.append('posed parts in the floorplan differ from the lock: %d not locked, %d not placed'
+                      % (len(held - set(doc['rows'])), len(set(doc['rows']) - held)))
+    return errors
+
+
+def main(argv) -> int:
+    if argv[:1] == ['--write'] and len(argv) == 3:
+        doc = write(Path(argv[1]), argv[2])
+        print('wrote', LOCK.relative_to(ROOT), doc['boards'])
+        return 0
+    if argv == ['--check']:
+        errors = check()
+        print('\n'.join(errors) if errors else 'PASS')
+        return 1 if errors else 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

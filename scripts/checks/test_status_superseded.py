@@ -102,5 +102,30 @@ class StatusSuperseded(unittest.TestCase):
         self.assertEqual(len(lfd.differing(register)), 1)
 
 
+    def test_loom_digest_excludes_only_the_load_power_routes(self):
+        # DS-393 (1). Old: digest_excludes ['partition_source_digest']. New: plus 'load_power_routes'. Reason: the 18
+        # load power routes follow the post lands in T4; the harness sections stay byte-equal.
+        import copy
+        import sys
+        import tempfile
+        sys.path.insert(0, str(ROOT / 'scripts/partition'))
+        import link_family_digests as lfd
+        row = next(r for r in REGISTER['superseded_outputs'] if r['path'] == 'design/partition/loom-candidate.json')
+        self.assertEqual(row['digest_excludes'], ['partition_source_digest', 'load_power_routes'])
+        loom = json.loads((ROOT / row['path']).read_text())
+        self.assertEqual(len(loom['load_power_routes']), 18)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / row['path']
+            out.parent.mkdir(parents=True)
+            moved = copy.deepcopy(loom)
+            moved['load_power_routes'][0]['points_mm_positive_rear'][0][0] += 0.5
+            out.write_text(json.dumps(moved))
+            self.assertEqual(lfd.digest(row, Path(tmp)), row['sha256'])
+            harness = copy.deepcopy(loom)
+            harness['routes'][0] = dict(harness['routes'][0], changed=True)
+            out.write_text(json.dumps(harness))
+            self.assertNotEqual(lfd.digest(row, Path(tmp)), row['sha256'])
+
+
 if __name__ == '__main__':
     unittest.main()

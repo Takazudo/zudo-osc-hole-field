@@ -6,7 +6,7 @@
   "decision": "DS-359",
   "builder": "scripts/partition/flat_links.py build_with_joint()",
   "allocation": "design/stack/geometry/links/fh12-allocation-candidate-s3.json",
-  "allocation_sha256": "e04e22a2f1c02a35781653d10a4303f59717dd1e88b50e44200f9dda2e596243",
+  "allocation_sha256": "2d7b8f9b24a108ba5bf2b87682876c10edec1f882b0230bb468429a479cadfe6",
   "allocation_writer": "scripts/stack/geometry/link_net_allocation.py --fh12-s3 (DS-387 (2); the only writer)",
   "retired_boards": [
    "O2",
@@ -309,13 +309,18 @@
     {
      "path": "circuit/routing/issue189/jr-source-adoption/rejected-worker-result.json",
      "role": "frozen record (not refreshed; FA7)"
+    },
+    {
+     "path": "scripts/checks/test_status_superseded.py",
+     "role": "register test of the digest exclusion of the 18 load power routes (DS-393 (1)); reads, never rewrites"
     }
    ],
-   "sha256": "226995fd8714d72033446022e09d7b8e06be85343813df299d2ff6c2e62ce7db",
+   "sha256": "e952d98e0c3f5529791cef49df51787e5bc052dfe3064c3873f892b4f3739386",
    "digest_excludes": [
-    "partition_source_digest"
+    "partition_source_digest",
+    "load_power_routes"
    ],
-   "digest_note": "DS-363: under fh12_flat_link partition35_loom.py retains the GH loom like the packing; only partition_source_digest may refresh"
+   "digest_note": "DS-363: under fh12_flat_link partition35_loom.py retains the GH loom like the packing; only partition_source_digest may refresh. DS-393 (1): the 18 load power routes (load_power_routes) follow the post lands and are excluded; the harness sections stay byte-equal. Recorded digest 226995fd8714d72033446022e09d7b8e06be85343813df299d2ff6c2e62ce7db -> e952d98e0c3f5529791cef49df51787e5bc052dfe3064c3873f892b4f3739386: the same harness content under the extended exclusion (equal to the HEAD loom file with both keys excluded)"
   },
   {
    "path": "design/partition/mechanical-candidate.json",
@@ -404,8 +409,8 @@
      "role": "frozen record (not refreshed; FA7)"
     }
    ],
-   "sha256": "ef2131f37a524cb0b072d038c56979304b0ad485893fbe548ee20e8188410a57",
-   "digest_note": "DS-378 (2), commit f431760d: partition35_mechanical.py adds the report-only block K_service_aperture_terms_report_only; the GH-era datum table, bend and clearance content is unchanged. Recorded digest 929ae69d4778854afa86afce220d6b82a65c79bbb303c24114cfe74ab3fa116a -> ef2131f37a524cb0b072d038c56979304b0ad485893fbe548ee20e8188410a57 (merge census of 215b5705 found the stale digest)"
+   "sha256": "e9e1b42e9b1abebf486ef304189f3bd4f4c7350a9027002ae8860b368f686960",
+   "digest_note": "DS-378 (2), commit f431760d: partition35_mechanical.py adds the report-only block K_service_aperture_terms_report_only; the GH-era datum table, bend and clearance content is unchanged. Recorded digest 929ae69d4778854afa86afce220d6b82a65c79bbb303c24114cfe74ab3fa116a -> ef2131f37a524cb0b072d038c56979304b0ad485893fbe548ee20e8188410a57 (merge census of 215b5705 found the stale digest); DS-393 (1) T4 post lands: factory_load_power_pads (16 of 36 load lands) follow the lands, the harness datum table, bend and clearance content is unchanged. Recorded digest ef2131f37a524cb0b072d038c56979304b0ad485893fbe548ee20e8188410a57 -> e9e1b42e9b1abebf486ef304189f3bd4f4c7350a9027002ae8860b368f686960"
   },
   {
    "path": "design/partition/board-stack-candidate.svg",

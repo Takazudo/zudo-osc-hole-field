@@ -72,6 +72,21 @@ class Fa8Gate(unittest.TestCase):
         self.assertEqual(hashlib.sha256('\n'.join(refs).encode()).hexdigest(), reg['refs_sha256'])
         self.assertEqual(reg['stage_1c_gate'], 0)
 
+    def test_load_side_terminals_change_only_the_ten_posts_positions(self):
+        # DS-391 (1): load_side_terminals is tier A only for center_mm of the ten re-sited posts, both ends.
+        rec = [s['load_side_terminals_rows'] for s in self.gate['steps'] if 'load_side_terminals_rows' in s]
+        self.assertEqual(len(rec), 1)
+        rec = rec[0]
+        rows = json.loads((ROOT / g.PARTITION).read_text())['load_side_terminals']
+        self.assertEqual(len(rows), len(rec['pre_fa_row_sha256']))
+        self.assertEqual(len(rec['moved_rows']), 20)
+        for i, row in enumerate(rows):
+            if i in rec['moved_rows']:
+                rest = {k: v for k, v in row.items() if k != rec['position_field']}
+                self.assertEqual(g.canonical(rest), rec['pre_fa_row_without_position_sha256'][i], i)
+            else:
+                self.assertEqual(g.canonical(row), rec['pre_fa_row_sha256'][i], i)
+
     def test_tiers(self):
         self.assertEqual(g.tier('assignment/components/SW201'), 'A')
         self.assertEqual(g.tier('boards/K/outline'), 'A')
