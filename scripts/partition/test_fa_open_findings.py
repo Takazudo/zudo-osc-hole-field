@@ -19,14 +19,22 @@ class FaOpenFindings(unittest.TestCase):
 
     def test_link_rows_are_the_listed_open_findings(self):
         listed = load('design/stack/geometry/links/link-gate-options.json')['position_rebinds']['open_findings']
-        self.assertEqual(sorted((r['link'], r['screen'], r['panel_part'], r['depth_mm']) for r in self.doc['links']),
+        listed_rows = self.doc['links'] + self.doc.get('links_recorded_compromises', [])
+        self.assertEqual(sorted((r['link'], r['screen'], r['panel_part'], r['depth_mm']) for r in listed_rows),
                          sorted((f['link'], f['screen'], f['pad'], f['depth_mm']) for f in listed))
         # Addendum 11 T3 (DS-389, DS-390): old 10 rows, new 3; the rebind of JL-K-JL-L03, JL-K-JL-L08 and
         # P-K-P-L06.01.01 closes their seven rows, listed in links_closed with the record that closed them.
         # Second run (DS-390): old 3 rows, new 2; JL-K-JL-L07 at the 20.48 mm site closes tail J407 and field J407 and
         # keeps tail J408 open at 0.045 mm (it names the 1.505 mm it replaces, R4) and adds tail J409 at 0.045 mm; closed rows 7 -> 9.
-        self.assertEqual(len(self.doc['links']), 2)
-        self.assertEqual(sorted((r['panel_part'], r['depth_mm']) for r in self.doc['links']), [('J408', 0.045), ('J409', 0.045)])
+        # DS-392 (3): old links == [J408, J409 at 0.045 mm] as open findings; new links == [] and the two rows are recorded
+        # compromises (links_recorded_compromises), still listed by the gate at exactly 0.045 mm; reason: the oracle
+        # measured 0.255 mm to pad copper against the 0.3 mm screen margin; they go to the E20 package.
+        self.assertEqual(self.doc['links'], [])
+        comp = self.doc['links_recorded_compromises']
+        self.assertEqual(sorted((r['panel_part'], r['depth_mm'], r['kind'], r['package']) for r in comp),
+                         [('J408', 0.045, 'recorded compromise', 'E20'), ('J409', 0.045, 'recorded compromise', 'E20')])
+        self.assertTrue(all(r['first_article_item'] and r['status'] == 'recorded compromise: 0.255 mm measured to pad copper against the 0.3 mm screen margin, short by 0.045 mm (DS-392)' for r in comp))
+        self.assertEqual({r['id'] for r in comp} & {r['id'] for r in self.doc['links_closed']}, set())
         closed = {r['id'] for r in self.doc['links_closed']}
         self.assertEqual(len(closed), 9)
         self.assertEqual({r['link'] for r in self.doc['links_closed']},

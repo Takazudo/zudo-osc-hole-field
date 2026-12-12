@@ -10,7 +10,11 @@ links; new: 3 rows on 1 link; reason: the T3 rebind.
 
 Second run (DS-390, after the T4 scratch JL feasibility check passed): JL-K-JL-L07 is rebound to the 20.48 mm site.
 Old expectation: 3 rows (tail J407 2.475, tail J408 1.505, field J407 0.275); new: exactly 2 rows (tail J408 and tail
-J409, 0.045 mm each, pad measurement pending); reason: the L07 rebind."""
+J409, 0.045 mm each, pad measurement pending); reason: the L07 rebind.
+
+DS-392 (3): both rows stay listed at exactly 0.045 mm. Old status 'pad measurement pending (T4, oracle, real
+pad copper)'; new status the recorded-compromise text; reason: the oracle measured 0.255 mm to pad copper against the
+0.3 mm screen margin (scripts/stack/studies/l07_pad_gap/record.json)."""
 import copy
 import json
 import sys
@@ -48,8 +52,10 @@ class PositionRebinds(unittest.TestCase):
         self.assertEqual(sum(len(v) for v in self.findings.values()), 2)
         for rows in self.findings.values():
             for f in rows:
-                # second run (DS-390 (4)): old 'OPEN FINDING' in every status; new: the L07 rows carry the ruled status
-                self.assertEqual(f['status'], 'pad measurement pending (T4, oracle, real pad copper)')
+                # second run (DS-390 (4)): old 'OPEN FINDING' in every status; new: the L07 rows carry the ruled status.
+                # DS-392 (3): old 'pad measurement pending (T4, oracle, real pad copper)'; new: the recorded-compromise
+                # text; reason: the T4 oracle pad-copper measurement (0.255 mm, short by 0.045 mm).
+                self.assertEqual(f['status'], 'recorded compromise: 0.255 mm measured to pad copper against the 0.3 mm screen margin, short by 0.045 mm (DS-392)')
                 self.assertTrue(f['screen'].endswith(' ' + f['pad']))
 
     def test_listed_link_passes_only_with_every_screen_at_its_depth(self):

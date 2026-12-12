@@ -2,35 +2,7 @@
  "decision": "DS-369 to DS-373",
  "status": "FA10 open findings; none is an accepted exception; every row must be 0 before any E20 package; unvalidated drafts; #318 HOLD",
  "rule": "DS-372 and DS-373 closing rules: an item that passes on the uncut K and fails on the cut one with no target position gets NEEDS_DESIGN and one row; a pre-FA accepted re-site that the targets do not carry gets one row \"accepted, not applied\" and its record is registered as ahead of the target; gating checks read the target value; re-application is never in FA",
- "links": [
-  {
-   "id": "LINK-JL-K-JL-L07-tail-J408",
-   "kind": "link open finding",
-   "decision": "DS-383, DS-390",
-   "link": "JL-K-JL-L07",
-   "screen": "first 4.0 mm of the front tail on panel hardware J408",
-   "panel_part": "J408",
-   "depth_mm": 0.045,
-   "source": "design/stack/geometry/links/link-gate-options.json position_rebinds.open_findings",
-   "closes": "T4 oracle pad-copper measurement against J408 and J409, a gap of 0 or more (DS-383, DS-390)",
-   "replaces": {
-    "depth_mm": 1.505,
-    "decision": "DS-369, DS-370, DS-371",
-    "cause": "rebind to the ruled site (DS-390); the row is not closed (Addendum 11 R4)"
-   }
-  },
-  {
-   "id": "LINK-JL-K-JL-L07-tail-J409",
-   "kind": "link open finding",
-   "decision": "DS-383, DS-390",
-   "link": "JL-K-JL-L07",
-   "screen": "first 4.0 mm of the front tail on panel hardware J409",
-   "panel_part": "J409",
-   "depth_mm": 0.045,
-   "source": "design/stack/geometry/links/link-gate-options.json position_rebinds.open_findings",
-   "closes": "T4 oracle pad-copper measurement against J408 and J409, a gap of 0 or more (DS-383, DS-390)"
-  }
- ],
+ "links": [],
  "fixings": {
   "summary": "no DS-76 sleeve exists on any target board (records/ds76-comparison.json); MH_P-OPT-12 is not SLV-L2",
   "rows": [
@@ -3082,5 +3054,47 @@
    "measured": "screen not met at the rebound site (links_gate.all_screens: 0)",
    "closed_by": "DS-389/DS-390 rebind, second run (scripts/stack/geometry/link_rebind_t3.py; scripts/stack/studies/a11_t3_5b/records/link-rebind-l07.json)"
   }
- ]
+ ],
+ "links_recorded_compromises": [
+  {
+   "id": "LINK-JL-K-JL-L07-tail-J408",
+   "kind": "recorded compromise",
+   "decision": "DS-383, DS-390, DS-392",
+   "link": "JL-K-JL-L07",
+   "screen": "first 4.0 mm of the front tail on panel hardware J408",
+   "panel_part": "J408",
+   "depth_mm": 0.045,
+   "status": "recorded compromise: 0.255 mm measured to pad copper against the 0.3 mm screen margin, short by 0.045 mm (DS-392)",
+   "source": "design/stack/geometry/links/link-gate-options.json position_rebinds.open_findings",
+   "measured_gap_mm": 0.255,
+   "screen_margin_mm": 0.3,
+   "short_by_mm": 0.045,
+   "evidence": "scripts/stack/studies/l07_pad_gap/record.json",
+   "package": "E20",
+   "first_article_item": "first-article check of the JL-K-JL-L07 front tail over the J408 and J409 pad copper (0.255 mm in retained CAD; physical clearance NOT RUN) (DS-392)",
+   "replaces": {
+    "depth_mm": 1.505,
+    "decision": "DS-369, DS-370, DS-371",
+    "cause": "rebind to the ruled site (DS-390); the row is not closed (Addendum 11 R4)"
+   }
+  },
+  {
+   "id": "LINK-JL-K-JL-L07-tail-J409",
+   "kind": "recorded compromise",
+   "decision": "DS-383, DS-390, DS-392",
+   "link": "JL-K-JL-L07",
+   "screen": "first 4.0 mm of the front tail on panel hardware J409",
+   "panel_part": "J409",
+   "depth_mm": 0.045,
+   "status": "recorded compromise: 0.255 mm measured to pad copper against the 0.3 mm screen margin, short by 0.045 mm (DS-392)",
+   "source": "design/stack/geometry/links/link-gate-options.json position_rebinds.open_findings",
+   "measured_gap_mm": 0.255,
+   "screen_margin_mm": 0.3,
+   "short_by_mm": 0.045,
+   "evidence": "scripts/stack/studies/l07_pad_gap/record.json",
+   "package": "E20",
+   "first_article_item": "first-article check of the JL-K-JL-L07 front tail over the J408 and J409 pad copper (0.255 mm in retained CAD; physical clearance NOT RUN) (DS-392)"
+  }
+ ],
+ "links_recorded_compromises_rule": "DS-392 (3): listed by the link gate at exactly their depth; not open FA findings; carried into the E20 package with a first-article item; a depth change is a STOP"
 }

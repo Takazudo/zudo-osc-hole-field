@@ -51,10 +51,8 @@ P remains a geometry candidate. The panel is a separate board-only unit. Experim
 - NOT RUN for flat links: coupled share at field positions (not required, DS-360)
 - NOT RUN for flat links: flat-link loom, mechanical and drawing analyses (DS-359)
 
-## FA open findings: 16 rows, none accepted (design/partition/fa-open-findings.json)
+## FA open findings: 14 rows, none accepted (design/partition/fa-open-findings.json)
 
-- LINK-JL-K-JL-L07-tail-J408 (link)
-- LINK-JL-K-JL-L07-tail-J409 (link)
 - SLV-U1 (fixing)
 - SLV-U2 (fixing)
 - SLV-L1 (fixing)
@@ -71,6 +69,11 @@ P remains a geometry candidate. The panel is a separate board-only unit. Experim
 - POWER-P-AGND3 (power post, accepted, not applied)
 - stale: `design/stack/mechanics/stackups.json parameters.a5.st08_a1_sleeves`
 - stale: `design/stack/mechanics/README.md`
+
+## Recorded compromises: 2 rows, carried into the E20 package (not open findings)
+
+- LINK-JL-K-JL-L07-tail-J408: recorded compromise: 0.255 mm measured to pad copper against the 0.3 mm screen margin, short by 0.045 mm (DS-392); first article: first-article check of the JL-K-JL-L07 front tail over the J408 and J409 pad copper (0.255 mm in retained CAD; physical clearance NOT RUN) (DS-392)
+- LINK-JL-K-JL-L07-tail-J409: recorded compromise: 0.255 mm measured to pad copper against the 0.3 mm screen margin, short by 0.045 mm (DS-392); first article: first-article check of the JL-K-JL-L07 front tail over the J408 and J409 pad copper (0.255 mm in retained CAD; physical clearance NOT RUN) (DS-392)
 
 ## Assembly responsibility
 

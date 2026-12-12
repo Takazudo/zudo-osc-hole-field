@@ -60,7 +60,15 @@ CAUSE = {'JL-K-JL-L03': 'DS-383: T1 R5 site (front extension 0.6 mm, slot unchan
          'JL-K-JL-L07': 'DS-390: the plan site is disqualified (its JL front connector meets that of JL-P-K-JL-L01); the '
                         '20.48 mm site (-x), after the T4 scratch JL feasibility check; site-plan.json links JL-K-JL-L07 '
                         'ds390 ruled_site'}
-L07_ROW_STATUS = 'pad measurement pending (T4, oracle, real pad copper)'   # DS-390 (4)
+L07_ROW_STATUS = ('recorded compromise: 0.255 mm measured to pad copper against the 0.3 mm screen margin, short by '
+                  '0.045 mm (DS-392)')   # DS-390 (4), DS-392 (3)
+L07_RULING = 'DS-383, DS-390, DS-392'
+# DS-392 (3): the gate keeps both rows listed at exactly 0.045 mm; the FA register carries them as recorded compromises
+L07_COMPROMISE = {'measured_gap_mm': 0.255, 'screen_margin_mm': 0.3, 'short_by_mm': 0.045,
+                  'evidence': 'scripts/stack/studies/l07_pad_gap/record.json',
+                  'package': 'E20',
+                  'first_article_item': 'first-article check of the JL-K-JL-L07 front tail over the J408 and J409 pad '
+                                        'copper (0.255 mm in retained CAD; physical clearance NOT RUN) (DS-392)'}
 L07_ROWS = {('first 4.0 mm of the front tail on panel hardware J408', 0.045),
             ('first 4.0 mm of the front tail on panel hardware J409', 0.045)}   # DS-390: exactly these two rows
 RATIO_LIMIT = 1.0
@@ -176,7 +184,7 @@ def new_open_findings(g, gopts, doc):
             rows.append({'link': lid, 'screen': s, 'pad': part, 'depth_mm': d, 'board': rec['front_board'],
                          'link_rect': {rect_key: rec['geometry'][rect_key]},
                          'panel_hardware_rects': panel_rects(g, rec['front_board'], rec['geometry'][rect_key], part),
-                         'cause': CAUSE[lid], 'status': L07_ROW_STATUS, 'ruling': 'DS-383, DS-390'})
+                         'cause': CAUSE[lid], 'status': L07_ROW_STATUS, 'ruling': L07_RULING})
     got = {(r['screen'], r['depth_mm']) for r in rows}
     if 'JL-K-JL-L07' in APPLIED and (got != L07_ROWS or len(rows) != 2):
         raise ValueError('L07 rows at the new site are %s, not the ruled tail over J408 and J409 at 0.045 mm (STOP)'
@@ -446,9 +454,20 @@ def texts(doc, gopts, record, slots, pins):
     slots = dict(slots, source_sha256=__import__('hashlib').sha256(lg.render(doc).encode()).hexdigest())
     find = json.loads(FINDINGS.read_text())
     by_old = {r['id']: r for r in find['links']}
-    rows = []
+    rows, compromises = [], []
     for f in gopts['position_rebinds']['open_findings']:
         kind = 'tail' if f['screen'].startswith('first') else 'field'
+        if f['link'] in APPLIED and f.get('status') == L07_ROW_STATUS:
+            rid = 'LINK-%s-%s-%s' % (f['link'], kind, f['pad'])
+            old = by_old.get(rid) or {r['id']: r for r in find.get('links_recorded_compromises', [])}.get(rid, {})
+            row = dict({'id': rid, 'kind': 'recorded compromise', 'decision': f['ruling'], 'link': f['link'],
+                        'screen': f['screen'], 'panel_part': f['pad'], 'depth_mm': f['depth_mm'], 'status': f['status'],
+                        'source': 'design/stack/geometry/links/link-gate-options.json position_rebinds.open_findings'},
+                       **L07_COMPROMISE)
+            if old.get('replaces'):
+                row['replaces'] = old['replaces']
+            compromises.append(row)
+            continue
         rid = 'LINK-%s-%s-%s' % (f['link'], kind, f['pad'])
         old = by_old.get(rid)
         row = {'id': rid, 'kind': 'link open finding', 'decision': f['ruling'] if f['link'] in APPLIED else old['decision'],
@@ -466,13 +485,16 @@ def texts(doc, gopts, record, slots, pins):
         rows.append(row)
     new_ids = {r['id'] for r in rows}
     closed = list(find.get('links_closed', []))
+    new_ids |= {r['id'] for r in compromises}
     for rid, old in by_old.items():
         if old['link'] in APPLIED and rid not in new_ids:
             closed.append({'id': rid, 'link': old['link'], 'screen': old['screen'], 'old_depth_mm': old['depth_mm'],
                            'measured': 'screen not met at the rebound site (links_gate.all_screens: 0)',
                            'closed_by': 'DS-389/DS-390 rebind, second run (scripts/stack/geometry/link_rebind_t3.py; '
                                         '%s)' % RECORD.relative_to(ROOT)})
-    find = dict(find, links=rows, links_closed=closed)
+    find = dict(find, links=rows, links_closed=closed, links_recorded_compromises=compromises,
+                links_recorded_compromises_rule='DS-392 (3): listed by the link gate at exactly their depth; not open '
+                'FA findings; carried into the E20 package with a first-article item; a depth change is a STOP')
     c6_text = write_pins(C6_FILE.read_text(), pins,
                          'Addendum 11 rebind (DS-389, DS-390), second run: %s at their site-plan sites; signal, positions '
                          'and the other links unchanged; pins copied from %s (link_rebind_t3.py).'

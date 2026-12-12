@@ -126,7 +126,11 @@ class Guards(unittest.TestCase):
     def test_l07_expectation_is_two_rows_at_0045(self):
         self.assertEqual(t3.L07_ROWS, {('first 4.0 mm of the front tail on panel hardware J408', 0.045),
                                        ('first 4.0 mm of the front tail on panel hardware J409', 0.045)})
-        self.assertEqual(t3.L07_ROW_STATUS, 'pad measurement pending (T4, oracle, real pad copper)')
+        # DS-392 (3): old 'pad measurement pending (T4, oracle, real pad copper)'; new: the recorded-compromise text;
+        # reason: the oracle measured 0.255 mm to pad copper against the 0.3 mm screen margin.
+        self.assertEqual(t3.L07_ROW_STATUS, 'recorded compromise: 0.255 mm measured to pad copper against the 0.3 mm screen margin, short by 0.045 mm (DS-392)')
+        self.assertEqual((t3.L07_COMPROMISE['measured_gap_mm'], t3.L07_COMPROMISE['screen_margin_mm'],
+                          t3.L07_COMPROMISE['short_by_mm'], t3.L07_COMPROMISE['package']), (0.255, 0.3, 0.045, 'E20'))
 
     def test_k_slot_list(self):
         slots = json.loads(t3.K_SLOTS.read_text())

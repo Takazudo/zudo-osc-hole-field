@@ -467,7 +467,7 @@
     "design/panel/panel-params.json": "e69cbba6370d6d1f7dc6afdd04f31d7704fa40af012e4ee457fe5c7e999a6148",
     "design/partition/control-copper/ratsnest.json": "e7174948902f0f2be9903dae7f5451eb5a05a4c697e3b4a33b5e7d2ce7068240",
     "design/partition/control-layout/osc-control.json": "0ceefc4787740ccb17a2a29190dd10021a0396e1fe9aa0b7ef3646ff89c45399",
-    "design/partition/fa-open-findings.json": "412a25d25b65a55a6862a16a45d85797601de781e3148d7281ed7c148d0e5483",
+    "design/partition/fa-open-findings.json": "5b988c0398e3f2ba61f4af1333bd1a8860e286fbda895427385ceb3db560c795",
     "design/partition/link-family.json": "0466a397892d5230e3d5a773f3480e25e5b66276dbefee1eccfa106cc2d94d21",
     "design/partition/partition-input.json": "d8ef5f3338fa14b29a516948f718a6ea253194180fe42cfa70de98dc1b6b7f71",
     "design/partition/partition.json": "64673c8804124000245e580748d9165a92f9a576474dac878ef32879aa19811f",
@@ -647,7 +647,7 @@
     "schematic/boards/osc-octave-4.net": "82079ff9426ddbe232fb6f4f4c6bec0a82d5827fef3662b530f882d0af36575b",
     "schematic/boards/osc-octave-5.net": "798e90c0cae1a4d0ccf27144a9c56e9dcd71c4b98d512a0362075093163fe595",
     "schematic/boards/osc-stage-optical.net": "df522aac13ea44607fe594906d98062389a14fe85c62ef618dcf3cfa9f673182",
-    "scripts/checks/instrument_readiness.py": "95b2979c21e8c23005cbd0b7d7c11580f12df88f80edf58777f77d8feb27be47",
+    "scripts/checks/instrument_readiness.py": "18f14f9ab9a3220be49ea74a05a5d9102b0e9e9544e6f37eb08ecfafdc170466",
     "scripts/checks/metadata_successor.py": "629660cd07f617ab27f532d4215664b4968bdc6838cc2ab4d7a6fa9632b00a83",
     "scripts/libgen/build_symbol_lib.py": "fc919ce666a6fec4af423193e55c3d1400e544a43a48cb86af0dfa402811da76",
     "scripts/partition/flat_links.py": "bafe57484ed8ca36c82835b4fd9bb941f04dcf18a1fd44ae96e6a36c9a03b157",
@@ -9547,16 +9547,8 @@
   "fa_open_findings": {
     "source": "design/partition/fa-open-findings.json",
     "status": "FA10 open findings; none is an accepted exception; every row must be 0 before any E20 package; unvalidated drafts; #318 HOLD",
-    "count": 16,
+    "count": 14,
     "rows": [
-      {
-        "kind": "link",
-        "id": "LINK-JL-K-JL-L07-tail-J408"
-      },
-      {
-        "kind": "link",
-        "id": "LINK-JL-K-JL-L07-tail-J409"
-      },
       {
         "kind": "fixing",
         "id": "SLV-U1"
@@ -9612,6 +9604,20 @@
       {
         "kind": "power post, accepted, not applied",
         "id": "POWER-P-AGND3"
+      }
+    ],
+    "recorded_compromises": [
+      {
+        "id": "LINK-JL-K-JL-L07-tail-J408",
+        "status": "recorded compromise: 0.255 mm measured to pad copper against the 0.3 mm screen margin, short by 0.045 mm (DS-392)",
+        "package": "E20",
+        "first_article_item": "first-article check of the JL-K-JL-L07 front tail over the J408 and J409 pad copper (0.255 mm in retained CAD; physical clearance NOT RUN) (DS-392)"
+      },
+      {
+        "id": "LINK-JL-K-JL-L07-tail-J409",
+        "status": "recorded compromise: 0.255 mm measured to pad copper against the 0.3 mm screen margin, short by 0.045 mm (DS-392)",
+        "package": "E20",
+        "first_article_item": "first-article check of the JL-K-JL-L07 front tail over the J408 and J409 pad copper (0.255 mm in retained CAD; physical clearance NOT RUN) (DS-392)"
       }
     ],
     "stale": [
