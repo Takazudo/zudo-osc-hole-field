@@ -34,8 +34,8 @@ class CiNativeBaseline(unittest.TestCase):
 
     def test_t11_rows_pin_their_signatures(self):
         t11 = {r['command']: r['signature'] for r in cnb.rows() if r['decision'] == 'DS-386 (T11)'}
+        # DS-394 (1): the check_octave row ('ValueError: native DRC incomplete') is retired; O5 passes with the AGND guard.
         self.assertEqual(t11, {
-            'bash scripts/kicad/run.sh python3 scripts/pcbgen/check_octave.py --disposable': 'ValueError: native DRC incomplete',
             'bash scripts/kicad/run.sh python3 scripts/pcbgen/check_stage_optical.py --disposable':
                 # DS-388: old '181 errors, 22 unconnected, 0 parity'; the regenerated EL replaces the shorted pre-FA copper
                 'ValueError: native DRC gate failed: 0 errors, 14 unconnected, 0 parity',

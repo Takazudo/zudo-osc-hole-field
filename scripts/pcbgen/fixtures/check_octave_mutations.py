@@ -16,12 +16,15 @@ for retired in ('osc-octave-2','osc-octave-4'):
     else:raise AssertionError('accepted retired '+retired)
 CASES=('none','short-with-clean-report','changed-drill','ignored-short','extra-assignment','shifted-outline','extra-cutout','zone-clearance',
        'third-rule','changed-rule-value','changed-rule-severity','changed-escape-width','changed-outside-width','grown-escape-area')
-for case in CASES:
+# DS-394: the FH12 pin-7 AGND guard exists on O5 only; it must be present there and exactly where its source puts it.
+GUARD_CASES=('none','moved-agnd-guard','missing-agnd-guard')
+for bid,case in [('osc-octave-1',c) for c in CASES]+[('osc-octave-5',c) for c in GUARD_CASES]:
+    source=ROOT/'boards'/bid;switch={'osc-octave-1':'SW101','osc-octave-5':'SW501'}[bid]
     with tempfile.TemporaryDirectory(prefix='octave-gate-',dir=ROOT/'.circuit-cache') as temporary:
         folder=Path(temporary);shutil.copytree(source,folder,dirs_exist_ok=True,ignore=shutil.ignore_patterns('routing-work','*.kicad_prl'))
         pcb=folder/(bid+'.kicad_pcb');project=folder/(bid+'.kicad_pro')
         board=pcbnew.LoadBoard(str(pcb));fps={p.GetReference():p for p in board.GetFootprints()}
-        print('Native FPID:',repr(fps['SW101'].GetFPID().GetLibItemName()),str(fps['SW101'].GetFPID().GetLibNickname())+':'+str(fps['SW101'].GetFPID().GetLibItemName()))
+        print('Native FPID:',repr(fps[switch].GetFPID().GetLibItemName()),str(fps[switch].GetFPID().GetLibNickname())+':'+str(fps[switch].GetFPID().GetLibItemName()))
         if case=='short-with-clean-report':
             pads={p.GetNumber():p for p in fps['SW101'].Pads()}
             track=pcbnew.PCB_TRACK(board);track.SetStart(pads['2'].GetPosition());track.SetEnd(pads['3'].GetPosition());track.SetWidth(pcbnew.FromMM(.2));track.SetLayer(pcbnew.F_Cu);track.SetNetCode(pads['2'].GetNetCode());board.Add(track);pcbnew.SaveBoard(str(pcb),board)
@@ -36,6 +39,11 @@ for case in CASES:
             item.SetCenter(pcbnew.VECTOR2I(pcbnew.FromMM(114.5),pcbnew.FromMM(222.5)));item.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(115),pcbnew.FromMM(222.5)));item.SetWidth(pcbnew.FromMM(.05));board.Add(item);pcbnew.SaveBoard(str(pcb),board)
         elif case=='zone-clearance':
             next(z for z in board.Zones() if not z.GetIsRuleArea()).SetLocalClearance(pcbnew.FromMM(.01));pcbnew.SaveBoard(str(pcb),board)
+        elif case in ('moved-agnd-guard','missing-agnd-guard'):
+            zone=next(z for z in board.Zones() if z.GetZoneName()=='pcbgen:'+bid+':fh12-agnd-guard')
+            if case=='moved-agnd-guard':zone.Move(pcbnew.VECTOR2I(pcbnew.FromMM(.1),0))
+            else:board.Remove(zone)
+            pcbnew.SaveBoard(str(pcb),board)
         elif case=='grown-escape-area':
             # DS-388: the escape area is the courtyard grown 0.5 mm; a larger area must reject.
             zone=next(z for z in board.Zones() if z.GetZoneName()=='pcbgen:'+bid+':fh12-neckdown')
@@ -72,4 +80,4 @@ for case in CASES:
             except ValueError as error:print('Expected rejection',case,str(error))
             else:raise AssertionError('accepted '+case)
         assert pcb.read_bytes()==before,'check mutated PCB'
-print(f'PASS: {len(CASES)} native octave gate controls and 2 retired adapters; stale DRC, rule/physical drift and undeclared custom rules reject')
+print(f'PASS: {len(CASES)+len(GUARD_CASES)} native octave gate controls and 2 retired adapters; stale DRC, rule/physical drift, undeclared custom rules and a moved or missing AGND guard reject')
