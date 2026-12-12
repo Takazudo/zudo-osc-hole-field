@@ -229,6 +229,39 @@ class L07Choice(unittest.TestCase):
             self.assertGreaterEqual(min(fm.values()), t['margin_mm'] - 1e-9, r['item'])
 
 
+class DS390Correction(unittest.TestCase):
+    """DS-390: the plan site of L07 fails the all-links check; the 20.48 mm site is ruled with two pending rows."""
+
+    def row(self):
+        return next(r for r in DOC['links'] if r['item'] == 'JL-K-JL-L07')
+
+    def test_plan_site_disqualified_by_l01(self):
+        c = self.row()['ds390']
+        self.assertTrue(c['plan_site']['disqualified'])
+        self.assertEqual([x['other_link'] for x in c['plan_site']['all_links']['contacts']], ['JL-P-K-JL-L01'])
+        self.assertIn('JL-P-K-JL-L01', c['plan_site']['all_links']['other_links_screens_changed'])
+
+    def test_ruled_site_and_rows(self):
+        c = self.row()['ds390']
+        self.assertEqual((c['ruled_site']['slot_centre'], c['ruled_site']['direction']), ([64.42, 131.61], '-x'))
+        self.assertTrue(c['ruled_site_all_links']['passed'])
+        self.assertEqual(sorted((x['pad'], x['depth_mm'], x['status']) for x in c['ruled_site_open_findings']),
+                         [('J408', 0.045, site_plan.DS390_PENDING), ('J409', 0.045, site_plan.DS390_PENDING)])
+
+    def test_other_three_pass_all_links(self):
+        for r in DOC['links']:
+            if r['status'] == 'R5 site':
+                self.assertTrue(r['ds390_all_links']['passed'], r['item'])
+
+    def test_contact_rule(self):
+        self.assertTrue(resite.rects_meet([0, 0, 1, 1], [1, 0, 2, 1]))
+        self.assertFalse(resite.rects_meet([0, 0, 1, 1], [1.01, 0, 2, 1]))
+        rec = GATE.by['JL-K-JL-L07']
+        d = {v: k for k, v in resite.links.DIR_NAMES.items()}['+x']
+        geo = GATE.geometry(rec, (66.62, 131.61), d, 0.0, 0.0)
+        self.assertIn('JL-P-K-JL-L01', {x['other_link'] for x in resite.link_contacts(GATE.out, rec['id'], geo)})
+
+
 class Posts(unittest.TestCase):
     def rows(self):
         return {r['id']: r for r in DOC['posts']}
