@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "status": "FA stage 1c (DS-350, DS-374): tracked rule list read by scripts/pcbgen/board_rules.py; fh12-lands on the seven FA boards with FH12 parts, clt-socket-npth on EL; fh12-escape-neckdown on O1, O3 and O5 (DS-388); the P key names the layout board (DS-350 (3)). Unvalidated drafts.",
+ "status": "FA stage 1c (DS-350, DS-374): tracked rule list read by scripts/pcbgen/board_rules.py; fh12-lands on the seven FA boards with FH12 parts, clt-socket-npth on EL; fh12-escape-neckdown on O1, O3 and O5 (DS-388); el-socket-neckdown and el-socket-clearance on EL (DS-392); the P key names the layout board (DS-350 (3)). Unvalidated drafts.",
  "rule_sets": {
   "fh12-lands": {
    "decision": "DS-290, DS-291",
@@ -26,6 +26,23 @@
    "rules": [
     "(rule \"fh12 escape neck-down width\" (condition \"(A.Type == 'Track' || A.Type == 'Arc') && A.NetClass == 'Default' && A.enclosedByArea('pcbgen:{board}:fh12-neckdown')\") (constraint track_width (min 0.15mm)))",
     "(rule \"track width outside fh12 escape\" (condition \"(A.Type == 'Track' || A.Type == 'Arc') && !(A.NetClass == 'Default' && A.enclosedByArea('pcbgen:{board}:fh12-neckdown'))\") (constraint track_width (min 0.20mm)))"
+   ]
+  },
+  "el-socket-neckdown": {
+   "decision": "DS-392 (2) a1",
+   "origin": "design/partition/neckdown-areas.json (el_socket_neckdown)",
+   "comment": "# DS-392 a1 CLT socket neck-down: Default-class tracks enclosed by the rule area pcbgen:<board>:socket-neckdown (each J60?01 courtyard grown 0.5 mm, ASSUMED) may be 0.15 mm wide; every other track keeps 0.20 mm; Rails and Ground never neck; fabricator record circuit-dev-resources:distributor-captures/jlcpcb-web/zudo-led-block-a7-20261122/jlc-pcb-capabilities.html.gz SHA-256 e968a533fbf4aaadd2ac86f1db320a09eda3b1f86ed8fd20b95a42e81267a2bb, row \"Min. track width and spacing (1 oz) 1- and 2-layer: 0.10 / 0.10 mm (4 / 4 mil)\"; a planning basis, no fabricator selected, nothing ordered",
+   "rules": [
+    "(rule \"socket neck-down width\" (condition \"(A.Type == 'Track' || A.Type == 'Arc') && A.NetClass == 'Default' && A.enclosedByArea('pcbgen:{board}:socket-neckdown')\") (constraint track_width (min 0.15mm)))",
+    "(rule \"track width outside socket areas\" (condition \"(A.Type == 'Track' || A.Type == 'Arc') && !(A.NetClass == 'Default' && A.enclosedByArea('pcbgen:{board}:socket-neckdown'))\") (constraint track_width (min 0.20mm)))"
+   ]
+  },
+  "el-socket-clearance": {
+   "decision": "DS-392 (2) a2",
+   "origin": "design/partition/neckdown-areas.json (el_socket_neckdown)",
+   "comment": "# DS-392 a2: Default-to-Default clearance 0.15 mm between items both enclosed by pcbgen:<board>:socket-neckdown; every other clearance unchanged; same fabricator row (0.10 mm spacing)",
+   "rules": [
+    "(rule \"socket default-to-default clearance\" (condition \"A.NetClass == 'Default' && B.NetClass == 'Default' && A.enclosedByArea('pcbgen:{board}:socket-neckdown') && B.enclosedByArea('pcbgen:{board}:socket-neckdown')\") (constraint clearance (min 0.15mm)))"
    ]
   }
  },
@@ -55,7 +72,9 @@
    "fh12-escape-neckdown"
   ],
   "osc-stage-optical": [
-   "clt-socket-npth"
+   "clt-socket-npth",
+   "el-socket-neckdown",
+   "el-socket-clearance"
   ]
  }
 }

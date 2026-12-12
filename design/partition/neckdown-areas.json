@@ -459,5 +459,33 @@
     "J702201"
    ]
   }
+ },
+ "el_socket_neckdown": {
+  "decision": "DS-392 (2) a1, a2",
+  "status": "Planning basis for the unvalidated stage-optical draft only; electrical/physical qualification NOT RUN; nothing ordered.",
+  "netclass": "Default",
+  "track_width_mm": 0.15,
+  "outside_track_width_mm": 0.2,
+  "inside_clearance_mm": 0.15,
+  "courtyard_growth_mm": 0.5,
+  "courtyard_growth_basis": "ASSUMED (DS-392, as DS-388)",
+  "area_name": "pcbgen:{board}:socket-neckdown",
+  "board_min_track_width_mm": {
+   "old": 0.2,
+   "new": 0.15,
+   "reason": "DS-392 (2) a1: Default-class tracks may neck to 0.15 mm inside each CLT socket area; KiCad's board minimum overrides custom rules, so it drops to 0.15 mm and a generated rule keeps 0.20 mm everywhere else"
+  },
+  "fabricator_basis": "circuit-dev-resources:distributor-captures/jlcpcb-web/zudo-led-block-a7-20261122/jlc-pcb-capabilities.html.gz SHA-256 e968a533fbf4aaadd2ac86f1db320a09eda3b1f86ed8fd20b95a42e81267a2bb, row \"Min. track width and spacing (1 oz) 1- and 2-layer: 0.10 / 0.10 mm (4 / 4 mil)\", matching EL's 2 layers and 1 oz copper (design/boards/osc-stage-optical.json stackup); it covers the 0.15 mm width (a1) and the 0.15 mm Default-to-Default spacing (a2); a planning basis, no fabricator selected",
+  "unchanged": "Rails and Ground net classes never neck; their clearances, every other clearance, via sizes and the DS-308 socket NPTH rule",
+  "boards": {
+   "osc-stage-optical": [
+    "J60101",
+    "J60201",
+    "J60301",
+    "J60401",
+    "J60501",
+    "J60601"
+   ]
+  }
  }
 }

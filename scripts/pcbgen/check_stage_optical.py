@@ -23,8 +23,31 @@ from scripts.pcbgen.netlist import read_netlist
 from scripts.pcbgen.pose import source_pose
 from scripts.pcbgen.ratsnest import inspect
 from scripts.pcbgen.route import drc_summary
+from scripts.pcbgen.stage_optical_rules import SOCKET_AREA,socket_spec,verify_rules
+from scripts.pcbgen.neckdown_areas import escape_rect,signal_layers
 
 BOARD_ID='osc-stage-optical'
+
+
+def socket_areas(board,definition):
+    """DS-392 (2): one rule area per listed CLT socket, nothing disallowed, on the signal layers, over the courtyard
+    grown by the declared growth."""
+    spec=socket_spec();name=SOCKET_AREA.replace('{board}',BOARD_ID);refs=spec['boards'][BOARD_ID]
+    zones=[z for z in board.Zones() if z.GetZoneName()==name]
+    if len(zones)!=len(refs):raise ValueError('CLT socket area count differs')
+    fps={f.GetReference():f for f in board.GetFootprints()}
+    want=set()
+    for ref in refs:
+        x0,y0,x1,y1=escape_rect(fps[ref],spec['courtyard_growth_mm'])
+        want.add(((x0,y0),(x1,y0),(x1,y1),(x0,y1)))
+    layers=set(signal_layers(definition));got=set()
+    for z in zones:
+        if not z.GetIsRuleArea() or any(getattr(z,m)() for m in ('GetDoNotAllowTracks','GetDoNotAllowVias','GetDoNotAllowPads','GetDoNotAllowZoneFills','GetDoNotAllowFootprints')):
+            raise ValueError('CLT socket area flags differ')
+        if {board.GetLayerName(l) for l in z.GetLayerSet().Seq()}!=layers or z.GetNetCode()!=0:raise ValueError('CLT socket area layers differ')
+        o=z.Outline().Outline(0);got.add(tuple((o.CPoint(i).x,o.CPoint(i).y) for i in range(o.PointCount())))
+    if got!=want:raise ValueError('CLT socket area outline differs')
+    return len(zones)
 
 
 def check(folder):
@@ -32,7 +55,9 @@ def check(folder):
     definition=load_definition(ROOT/'design/boards'/(BOARD_ID+'.json'))
     components,pins=read_netlist(ROOT/definition.netlist)
     hardware={r['ref']:r for r in selected_hardware(definition,load_lock(ROOT/'design/grid/placements.lock.json'))}
+    rules=verify_rules((folder/(BOARD_ID+'.kicad_dru')).read_text())
     board=pcbnew.LoadBoard(str(board_path))
+    areas=socket_areas(board,definition)
     if board.GetCopperLayerCount()!=definition.layers or abs(pcbnew.ToMM(board.GetDesignSettings().GetBoardThickness())-definition.thickness_mm)>1e-6:
         raise ValueError('stage-optical stack differs from its definition')
     actual={fp.GetReference():fp for fp in board.GetFootprints() if not fp.GetReference().startswith('MH_')}
@@ -60,7 +85,7 @@ def check(folder):
     native=inspect(board_path)
     if native['native_unconnected_edges'] or native['native_open_net_count']:raise ValueError('native connected copper incomplete')
     print(f"{BOARD_ID}: {len(components)} parts at source pose; DRC 0 errors / 0 unconnected / 0 parity "
-          f"({summary['rule_warnings']} warnings); native open edges 0; physical and electrical qualification NOT RUN")
+          f"({summary['rule_warnings']} warnings); native open edges 0; DS-308/DS-392 rules {len(rules)} declared, {areas} socket areas; physical and electrical qualification NOT RUN")
 
 
 if __name__=='__main__':
