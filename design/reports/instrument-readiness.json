@@ -452,7 +452,7 @@
     "circuit/reviews/osc3-k-signals/wsl-20261109a.json": "72433da5f30983388d32ad918535f6f27d817dee96322ace7b95a5c73f2f22d8",
     "circuit/routing/osc-pcb-current-checkpoint.json": "8bdc9552e0e001308d8fbace51b7ba815578b862eeda8eda0aa7bea66acca23d",
     "design/boards/osc-control.json": "f971378630e7ad9ead7208c246d131d7ff521ec0b39c5e8106b7f9dcbc0e1900",
-    "design/boards/osc-core.json": "7a96188fbc623a1ccc63fe4b4f424126ab2ec8bdd8402cf2694b3bd3ea303716",
+    "design/boards/osc-core.json": "2237f0b3aa6f3159f4358c527163ee055e35d1507f20e54cdc462dd7325dc544",
     "design/boards/osc-jack-left.json": "e25ea6a13aa3be733c8cd8792fcff95aa931f2f087eb06e8605c99968f78d521",
     "design/boards/osc-jack-right.json": "5fde85a578493b86283c7dcb950a3dc3f90ca3e3d3121820642d2761b7016f88",
     "design/boards/osc-octave-1.json": "fd11e4aa3e8aef090359098398ffa5aef6b05e95fde46664e87ecd28dd37dcc2",
@@ -467,8 +467,8 @@
     "design/panel/panel-params.json": "e69cbba6370d6d1f7dc6afdd04f31d7704fa40af012e4ee457fe5c7e999a6148",
     "design/partition/control-copper/ratsnest.json": "e7174948902f0f2be9903dae7f5451eb5a05a4c697e3b4a33b5e7d2ce7068240",
     "design/partition/control-layout/osc-control.json": "767ca7ba8685c693d1c70e5de8d9f0bdcbb342f34d86adc1ebdc830a5ac34776",
-    "design/partition/fa-open-findings.json": "de2f936f8559a794fbf5fa25a595bfd21b0b94780b32f2dba4573dd2a9f85d12",
-    "design/partition/link-family.json": "7a55524184676a13ee9f8bf4ecf6b1881dfb71383c7215825583ce6d76803dfc",
+    "design/partition/fa-open-findings.json": "412a25d25b65a55a6862a16a45d85797601de781e3148d7281ed7c148d0e5483",
+    "design/partition/link-family.json": "eee1baa105d89de3d83fa26b3b523cadb40106c71dfc895aee301d7791fef373",
     "design/partition/partition-input.json": "5c97d420e788a1eaa05c159b510bf12b02e2dec27f56125800490bb373bba0ae",
     "design/partition/partition.json": "58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9c312beb93daa59e1ba703c0",
     "design/reports/io-partition.json": "b63967d2f9b0487bf1b362771cb7bd7a2554f86eb07e90c4e6187e5e4a990eb8",
@@ -571,9 +571,9 @@
     "design/spec/modules/test_wavefolder_model_pins.py": "43c5f1dce402f27bd700ad05389de3ef96bf4e194c8646d517a215f2714af5f3",
     "design/spec/modules/wavefolder.py": "e3a850e841a0f597571d6550e372d337c404fe4155ede3af7372be03ace37a93",
     "design/spec/test_model_contracts.py": "b0dfa045636df0163c50bbeaf8172c1247cd32329eb69832df8fe21acb2d4ed2",
-    "design/stack/geometry/links/fh12-allocation-candidate-s3.json": "7b784d40df7a89076321b2ff4685c4c671067653571d29823856b701f793bbac",
+    "design/stack/geometry/links/fh12-allocation-candidate-s3.json": "e04e22a2f1c02a35781653d10a4303f59717dd1e88b50e44200f9dda2e596243",
     "design/stack/geometry/links/fh12-site-run2e.json": "1bdd7248387c2bc2a4a424bb2ddad0e0b17fbe54b44e3b7b187a16d052269519",
-    "design/stack/geometry/links/link-gate.json": "e10b0c2ae3c17281f7050744a45218f3d8bb13b1d1baa601d74a9585fb419389",
+    "design/stack/geometry/links/link-gate.json": "d53f891ce8aa3eba3bbe9e70d49e1cb2fe0de56c80a8ba4f809e2386027098df",
     "design/stack/geometry/stack-candidate.json": "502a3726e9b164b1b0864fe3e2f76ca95f56762aed92d9af5ffea568ac59cb18",
     "design/stack/link-electrical/fa-contact-bounds.json": "4a9184ca49add199e7f9b4ae7e522dc7fbdc48e739f51c0393e028496f9cdd35",
     "design/stack/link-electrical/inputs.json": "092857d6a6d07a7985f35a79aa9ff875e9977f2ecb8ff33b0dc261cece040716",
@@ -9542,19 +9542,15 @@
   "fa_open_findings": {
     "source": "design/partition/fa-open-findings.json",
     "status": "FA10 open findings; none is an accepted exception; every row must be 0 before any E20 package; unvalidated drafts; #318 HOLD",
-    "count": 17,
+    "count": 16,
     "rows": [
-      {
-        "kind": "link",
-        "id": "LINK-JL-K-JL-L07-tail-J407"
-      },
       {
         "kind": "link",
         "id": "LINK-JL-K-JL-L07-tail-J408"
       },
       {
         "kind": "link",
-        "id": "LINK-JL-K-JL-L07-field-J407"
+        "id": "LINK-JL-K-JL-L07-tail-J409"
       },
       {
         "kind": "fixing",

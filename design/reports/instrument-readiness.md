@@ -51,11 +51,10 @@ P remains a geometry candidate. The panel is a separate board-only unit. Experim
 - NOT RUN for flat links: coupled share at field positions (not required, DS-360)
 - NOT RUN for flat links: flat-link loom, mechanical and drawing analyses (DS-359)
 
-## FA open findings: 17 rows, none accepted (design/partition/fa-open-findings.json)
+## FA open findings: 16 rows, none accepted (design/partition/fa-open-findings.json)
 
-- LINK-JL-K-JL-L07-tail-J407 (link)
 - LINK-JL-K-JL-L07-tail-J408 (link)
-- LINK-JL-K-JL-L07-field-J407 (link)
+- LINK-JL-K-JL-L07-tail-J409 (link)
 - SLV-U1 (fixing)
 - SLV-U2 (fixing)
 - SLV-L1 (fixing)
