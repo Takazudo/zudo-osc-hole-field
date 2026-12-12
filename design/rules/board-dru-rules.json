@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "status": "FA stage 1c (DS-350, DS-374): tracked rule list read by scripts/pcbgen/board_rules.py; fh12-lands on the seven FA boards with FH12 parts, clt-socket-npth on EL; the P key names the layout board (DS-350 (3)). Unvalidated drafts.",
+ "status": "FA stage 1c (DS-350, DS-374): tracked rule list read by scripts/pcbgen/board_rules.py; fh12-lands on the seven FA boards with FH12 parts, clt-socket-npth on EL; fh12-escape-neckdown on O1, O3 and O5 (DS-388); the P key names the layout board (DS-350 (3)). Unvalidated drafts.",
  "rule_sets": {
   "fh12-lands": {
    "decision": "DS-290, DS-291",
@@ -18,6 +18,15 @@
    "rules": [
     "(rule \"clt socket pad to own npth\" (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && A.memberOfFootprint('J60?01')\") (constraint hole_clearance (min 0.2mm)))"
    ]
+  },
+  "fh12-escape-neckdown": {
+   "decision": "DS-388",
+   "origin": "design/partition/neckdown-areas.json (fh12_escape)",
+   "comment": "# DS-388 FH12 escape neck-down: Default-class tracks enclosed by the rule area pcbgen:<board>:fh12-neckdown (each J7????? courtyard grown 0.5 mm, ASSUMED) may be 0.15 mm wide; every other track keeps 0.20 mm; clearances, vias and the DS-290 land rules unchanged; fabricator record circuit-dev-resources:distributor-captures/jlcpcb-web/zudo-led-block-a7-20261122/jlc-pcb-capabilities.html.gz SHA-256 e968a533fbf4aaadd2ac86f1db320a09eda3b1f86ed8fd20b95a42e81267a2bb, row \"Min. track width and spacing (1 oz) 1- and 2-layer: 0.10 / 0.10 mm (4 / 4 mil)\"; a planning basis, no fabricator selected, nothing ordered",
+   "rules": [
+    "(rule \"fh12 escape neck-down width\" (condition \"(A.Type == 'Track' || A.Type == 'Arc') && A.NetClass == 'Default' && A.enclosedByArea('pcbgen:{board}:fh12-neckdown')\") (constraint track_width (min 0.15mm)))",
+    "(rule \"track width outside fh12 escape\" (condition \"(A.Type == 'Track' || A.Type == 'Arc') && !(A.NetClass == 'Default' && A.enclosedByArea('pcbgen:{board}:fh12-neckdown'))\") (constraint track_width (min 0.20mm)))"
+   ]
   }
  },
  "assignments": {
@@ -34,13 +43,16 @@
    "fh12-lands"
   ],
   "osc-octave-1": [
-   "fh12-lands"
+   "fh12-lands",
+   "fh12-escape-neckdown"
   ],
   "osc-octave-3": [
-   "fh12-lands"
+   "fh12-lands",
+   "fh12-escape-neckdown"
   ],
   "osc-octave-5": [
-   "fh12-lands"
+   "fh12-lands",
+   "fh12-escape-neckdown"
   ],
   "osc-stage-optical": [
    "clt-socket-npth"

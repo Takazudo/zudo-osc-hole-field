@@ -300,6 +300,10 @@ def build():
             # Passive adapter draft: no physical stack/material or ground-
             # resistance qualification is implied by these routing proposals.
             definition['routing']=read('design/partition/octave-routing.json')
+            # DS-388: the FH12 escape neck-down boards take the board minimum from neckdown-areas.json (old 0.2, new 0.15).
+            escape=read('design/partition/neckdown-areas.json').get('fh12_escape',{})
+            if s['id'] in escape.get('boards',{}):
+                definition['routing']['min_track_width_mm']=escape['board_min_track_width_mm']['new']
         if b=='EL':
             # Draft routing classes and AGND pours only; no qualification implied.
             definition['routing']=read('design/partition/stage-optical-routing.json')

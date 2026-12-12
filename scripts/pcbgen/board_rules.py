@@ -6,7 +6,8 @@ The rule list names rule sets (a comment line and rule texts) and assigns them t
 block between BEGIN and END is removed and, when the board has rule sets, written again at the end of the file.
 A board with no block and no rule set is not touched, so an empty assignment leaves every file byte-identical.
 A board with rule sets and no rule file gets a new file that starts with `(version 1)`. Everything outside the
-block is hand-kept and stays byte-equal.
+block is hand-kept and stays byte-equal. A rule text may name `{board}`, replaced by the board folder name, so one
+rule set can refer to a per-board rule area (DS-388).
 Usage: python3 scripts/pcbgen/board_rules.py [--check] [--rules FILE] [--boards-dir DIR]
 """
 from __future__ import annotations
@@ -52,23 +53,23 @@ def strip_block(text: str, where: str) -> str:
     return ''.join(lines[:begins[0]] + lines[ends[0] + 1:])
 
 
-def block(names: list, sets: dict) -> str:
+def block(names: list, sets: dict, board: str = '') -> str:
     body = [BEGIN]
     for name in names:
-        body += [sets[name]['comment'], *sets[name]['rules']]
+        body += [sets[name]['comment'], *(r.replace('{board}', board) for r in sets[name]['rules'])]
     return '\n'.join(body + [END]) + '\n'
 
 
-def render(current: str | None, names: list, sets: dict, where: str) -> str | None:
+def render(current: str | None, names: list, sets: dict, where: str, board: str = '') -> str | None:
     """The new file text, or None for no file."""
     if current is None:
-        return HEADER + block(names, sets) if names else None
+        return HEADER + block(names, sets, board) if names else None
     kept = strip_block(current, where)
     if not names:
         return kept
     if kept and not kept.endswith('\n'):
         kept += '\n'
-    return kept + block(names, sets)
+    return kept + block(names, sets, board)
 
 
 def plan(boards_dir: Path, sets: dict, assignments: dict) -> dict:
@@ -84,7 +85,7 @@ def plan(boards_dir: Path, sets: dict, assignments: dict) -> dict:
         if board in assignments and not path.parent.is_dir():
             raise FileNotFoundError(f'{board}: no board folder {path.parent}')
         current = path.read_text() if path.exists() else None
-        out[path] = (current, render(current, list(assignments.get(board, [])), sets, str(path)))
+        out[path] = (current, render(current, list(assignments.get(board, [])), sets, str(path), folder))
     return out
 
 

@@ -25,11 +25,14 @@ class TrackedList(unittest.TestCase):
     def test_tracked_list_matches_every_rule_file(self):
         # FA stage 1c (DS-374). Old: no assignment, every rule file unchanged. New: fh12-lands on K, JL, JR, the P
         # layout board and O1, O3, O5; clt-socket-npth on EL. Reason: stage 1c applies the stage 1a rule list.
+        # DS-388 step B. Old: fh12-lands alone on O1, O3, O5. New: fh12-lands then fh12-escape-neckdown there.
+        # Reason: the FH12 pin 6 escape needs 0.15 mm Default-class necks inside the courtyard-grown area.
         sets, assignments = br.load_rules(br.RULES)
         self.assertEqual(assignments, {**{b: ['fh12-lands'] for b in (
-            'osc-core', 'osc-jack-left', 'osc-jack-right', 'osc-control/osc-control-layout',
-            'osc-octave-1', 'osc-octave-3', 'osc-octave-5')}, 'osc-stage-optical': ['clt-socket-npth']})
-        self.assertEqual(sorted(sets), ['clt-socket-npth', 'fh12-lands'])
+            'osc-core', 'osc-jack-left', 'osc-jack-right', 'osc-control/osc-control-layout')},
+            **{b: ['fh12-lands', 'fh12-escape-neckdown'] for b in ('osc-octave-1', 'osc-octave-3', 'osc-octave-5')},
+            'osc-stage-optical': ['clt-socket-npth']})
+        self.assertEqual(sorted(sets), ['clt-socket-npth', 'fh12-escape-neckdown', 'fh12-lands'])
         plan = br.plan(ROOT / 'boards', sets, assignments)
         self.assertTrue(plan)
         for path, (current, new) in plan.items():
@@ -41,6 +44,20 @@ class TrackedList(unittest.TestCase):
         self.assertEqual(len(sets['fh12-lands']['rules']), 2)
         self.assertIn("memberOfFootprint('J7?????')", sets['fh12-lands']['rules'][0])
         self.assertIn("memberOfFootprint('J60?01')", sets['clt-socket-npth']['rules'][0])
+
+
+class BoardPlaceholder(unittest.TestCase):
+    def test_board_placeholder_names_the_folder(self):
+        sets = {'p': {'comment': '# per board', 'rules': ["(rule \"p\" (condition \"A.enclosedByArea('pcbgen:{board}:x')\") (constraint track_width (min 0.15mm)))"]}}
+        with tempfile.TemporaryDirectory() as tmp:
+            boards = Path(tmp) / 'boards'
+            for b in ('osc-x', 'osc-y'):
+                (boards / b).mkdir(parents=True)
+            plan = br.plan(boards, sets, {'osc-x': ['p'], 'osc-y': ['p']})
+            texts = {path.parent.name: new for path, (_, new) in plan.items()}
+            self.assertIn("pcbgen:osc-x:x", texts['osc-x'])
+            self.assertIn("pcbgen:osc-y:x", texts['osc-y'])
+            self.assertNotIn('{board}', texts['osc-x'] + texts['osc-y'])
 
 
 class Generator(unittest.TestCase):
