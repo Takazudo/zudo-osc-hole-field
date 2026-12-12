@@ -1,0 +1,49 @@
+# A11 T4 feasibility: JL re-seat for the L07 20.48 mm site (DS-390)
+
+This is an unvalidated draft study. The board here is a scratch board, not a candidate. Nothing is adopted, and #318 stays HOLD. No tracked board, definition or pose file is changed.
+
+## Verdict: PASS
+
+All seven parts are seated: U109, U3201, U3202, C118, C3204, C3206 and C3207. The re-seat moves 24 parts and leaves 0 courtyard overlaps. On the scratch board, the JL CI gate reports 0 errors and parity 0. The warning set is the same as on an unchanged copy (447 warnings, 499 unconnected).
+
+| Check | Base copy | Scratch board |
+| --- | --- | --- |
+| DRC errors | 0 | 0 |
+| Schematic parity | 0 | 0 |
+| Warnings (same types and counts) | 447 | 447 |
+| Unconnected | 499 | 499 |
+
+- **Rule rows:** all 12 rows of the three ICs hold on the same face. The largest is C3206 at 2.917 mm against 3.0, and C3201 at 4.538 mm against 5.0.
+- **Lock rows:** none moved. `placements.lock.json` is byte-equal.
+- **Faces changed:** six parts not in the seven go to F.Cu (DH117, R3201, R3206, R3208, RB1406, RB1408). The largest single move is 31.7 mm (R3207).
+- **Under L07's own tail:** U3201 and D3201 lie there. The gate only lists parts under a link's own tail. Their heights are NOT RUN.
+- **Not run:** routing and the JL fan-out study.
+
+## Why a group re-seat was needed
+
+No position for U3202 exists in B2 apart from one window below the L07 field: x 66.75–69.5, y 144.4–149.55. This holds on either face, even with every movable part ignored. In that test only the fixed items count: jacks, panel pins, other links' fields and tails, keep-outs and holes. The study therefore seats U3202 there first and evicts the parts in its way. Its eight rule partners are seated next to it. U109 and U3201 follow, and the evicted parts are re-seated last.
+
+## Files
+
+| File | Role |
+| --- | --- |
+| `plan.py` | Host model: courtyards, regions, keep-outs, link rectangles, DS-339 rows |
+| `fixedfit.py` | Fixed-obstacle fit raster (0.05 mm) |
+| `pack.py`, `pack2.py` | Packer: anchors with eviction, then singles |
+| `export.py` | Independent host check and the oracle move list |
+| `apply.py` | Oracle (KiCad 10.0.6): writes the scratch board and checks that nothing else changed |
+| `dump_zones.py` | Oracle: rule areas of the base board |
+| `scratch_drc.sh` | Builds the scratch board and runs the CI DRC gate |
+| `records/feasibility.json` | Inputs with hashes, the moves, rows, checks and DRC summaries |
+
+## Reproduce
+
+```sh
+bash scripts/kicad/run.sh python3 scripts/stack/studies/k_link_slots_prep/k_extract.py boards/osc-jack-left/osc-jack-left.kicad_pcb .circuit-cache/a11-t3/jl-extract.json
+bash scripts/kicad/run.sh python3 scripts/stack/studies/a11_t4_feasibility/dump_zones.py boards/osc-jack-left/osc-jack-left.kicad_pcb .circuit-cache/a11-t4/jl-zones.json
+uv run --with-requirements scripts/pcbgen/numerical-requirements.txt python scripts/stack/studies/a11_t4_feasibility/pack2.py U3202,U109,U3201   # about 30 min
+uv run --with-requirements scripts/pcbgen/numerical-requirements.txt python scripts/stack/studies/a11_t4_feasibility/export.py
+bash scripts/stack/studies/a11_t4_feasibility/scratch_drc.sh
+```
+
+Earlier packer runs failed: rigid group moves, then anchors without partner eviction. The zone dump was taken from a byte-identical copy of the board (same Git blob). The tracked scripts are the scripts that ran, with only their paths made relative to the repository. `export.py` from this folder reproduces the move list byte for byte.

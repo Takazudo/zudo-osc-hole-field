@@ -1,0 +1,719 @@
+{
+ "schema": "a11-t4-feasibility-1",
+ "status": "UNVALIDATED DRAFT; scratch study board only, not a candidate; nothing adopted; #318 HOLD",
+ "decision": "DS-390 (first step of T4); DS-339 block rule; DS-381 Addendum 11",
+ "question": "Can the JL parts displaced by the JL-K-JL-L07 20.48 mm site (64.42, 131.61, -x) be re-seated?",
+ "pass_rule": "all seven (U109, U3201, U3202, C118, C3204, C3206, C3207) seated; 0 courtyard overlaps; JL CI gate 0 errors and parity 0 on the scratch board",
+ "verdict": "PASS",
+ "inputs": {
+  "boards/osc-jack-left/osc-jack-left.kicad_pcb": {
+   "git_blob": "fc5dd70cfa904e12bac97290e228179e468d9631"
+  },
+  ".circuit-cache/a11-t3/jl-extract.json (k_extract.py of the board above)": "84d7036263f6f89846c839cc73f9a1f253692615ab656d05c2aa95be1b81b88f",
+  ".circuit-cache/a11-t4/jl-zones.json (dump_zones.py of the board above)": "360f12f0827fa1729cced514af4c908f94e05739a9f7411b9d7466dd7140b700",
+  "design/boards/osc-jack-left.json": "e25ea6a13aa3be733c8cd8792fcff95aa931f2f087eb06e8605c99968f78d521",
+  "design/stack/geometry/links/link-gate.json": "e10b0c2ae3c17281f7050744a45218f3d8bb13b1d1baa601d74a9585fb419389",
+  "design/reports/io-partition.json": "b63967d2f9b0487bf1b362771cb7bd7a2554f86eb07e90c4e6187e5e4a990eb8",
+  "design/grid/placements.lock.json": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
+ },
+ "l07_site": {
+  "field_panel": [
+   70.82,
+   118.81,
+   76.92,
+   144.41
+  ],
+  "tail_panel": [
+   65.17,
+   121.36,
+   70.82,
+   141.86
+  ],
+  "J700701": {
+   "kicad_xy": [
+    174.17,
+    181.61
+   ],
+   "rot": 90.0,
+   "side": "B.Cu",
+   "rule": "footprint origin = field centre + 0.3 mm in x, as J700401 (-x)",
+   "oracle_courtyard_bbox_incl_line_panel": [
+    70.775,
+    118.76499999999999,
+    76.965,
+    144.455
+   ]
+  }
+ },
+ "method": [
+  "fixed-obstacle fit (fixedfit.py): U3202 has no position on either face of B2 away from its current area except the window x 66.75-69.5, y 144.4-149.55 below the L07 field (every movable part ignored)",
+  "anchors with eviction (pack2.py): U3202 in that window, then U109 and U3201; each anchor evicts only movable parts not yet seated; its rule partners are seated near it under their rows; evicted parts are re-seated last (region, then nearest free pose)",
+  "a part seats in its own instance region on either face; a part that was already outside its region at the base may also use unassigned area (DS-339); other links' fields and tails are not entered; parts under L07's own tail are listed, as the gate lists them",
+  "rows: bypass (C1) 3.0 mm and inverting node (C2) 5.0 mm on the same face, over-cap rows not to grow (DS-339); every row of every JL IC is checked for every moved part",
+  "oracle (apply.py, KiCad 10.0.6): per part Flip at its position, Rotate at its position, Move; every other footprint, pad net, edge, zone and track unchanged after reload"
+ ],
+ "seven": {
+  "U109": {
+   "instance": "H1",
+   "from": [
+    78.18,
+    129.11
+   ],
+   "to": [
+    81.43,
+    128.11
+   ],
+   "face": "B->B",
+   "rot": 0,
+   "move_mm": 3.4,
+   "own_region": true
+  },
+  "U3201": {
+   "instance": "B2",
+   "from": [
+    69.25,
+    144.25
+   ],
+   "to": [
+    64.5,
+    142.0
+   ],
+   "face": "B->B",
+   "rot": 90,
+   "move_mm": 5.256,
+   "own_region": true
+  },
+  "U3202": {
+   "instance": "B2",
+   "from": [
+    71.95,
+    135.97
+   ],
+   "to": [
+    71.675,
+    152.095
+   ],
+   "face": "B->B",
+   "rot": 180,
+   "move_mm": 16.127,
+   "own_region": true
+  },
+  "C118": {
+   "instance": "H1",
+   "from": [
+    74.75,
+    129.5
+   ],
+   "to": [
+    78.0,
+    128.5
+   ],
+   "face": "B->B",
+   "rot": 0,
+   "move_mm": 3.4,
+   "own_region": true
+  },
+  "C3204": {
+   "instance": "B2",
+   "from": [
+    72.75,
+    145.1
+   ],
+   "to": [
+    63.1,
+    137.75
+   ],
+   "face": "B->B",
+   "rot": 180,
+   "move_mm": 12.13,
+   "own_region": true
+  },
+  "C3206": {
+   "instance": "B2",
+   "from": [
+    71.25,
+    131.25
+   ],
+   "to": [
+    69.875,
+    157.565
+   ],
+   "face": "B->B",
+   "rot": 90,
+   "move_mm": 26.351,
+   "own_region": true
+  },
+  "C3207": {
+   "instance": "B2",
+   "from": [
+    71.375,
+    140.75
+   ],
+   "to": [
+    72.25,
+    147.315
+   ],
+   "face": "B->B",
+   "rot": 0,
+   "move_mm": 6.623,
+   "own_region": true
+  }
+ },
+ "moved_parts": 24,
+ "moves": {
+  "C117": {
+   "instance": "H1",
+   "from": [
+    81.75,
+    128.0
+   ],
+   "to": [
+    85.0,
+    127.0
+   ],
+   "face": "B->B",
+   "rot": 0,
+   "move_mm": 3.4,
+   "own_region": true
+  },
+  "C118": {
+   "instance": "H1",
+   "from": [
+    74.75,
+    129.5
+   ],
+   "to": [
+    78.0,
+    128.5
+   ],
+   "face": "B->B",
+   "rot": 0,
+   "move_mm": 3.4,
+   "own_region": true
+  },
+  "C3201": {
+   "instance": "B2",
+   "from": [
+    77.8,
+    135.25
+   ],
+   "to": [
+    65.325,
+    154.065
+   ],
+   "face": "B->B",
+   "rot": 90,
+   "move_mm": 22.575,
+   "own_region": false
+  },
+  "C3202": {
+   "instance": "B2",
+   "from": [
+    74.75,
+    140.85
+   ],
+   "to": [
+    68.875,
+    147.215
+   ],
+   "face": "B->B",
+   "rot": 0,
+   "move_mm": 8.662,
+   "own_region": true
+  },
+  "C3203": {
+   "instance": "B2",
+   "from": [
+    64.5,
+    139.875
+   ],
+   "to": [
+    75.875,
+    146.69
+   ],
+   "face": "B->B",
+   "rot": 90,
+   "move_mm": 13.26,
+   "own_region": true
+  },
+  "C3204": {
+   "instance": "B2",
+   "from": [
+    72.75,
+    145.1
+   ],
+   "to": [
+    63.1,
+    137.75
+   ],
+   "face": "B->B",
+   "rot": 180,
+   "move_mm": 12.13,
+   "own_region": true
+  },
+  "C3205": {
+   "instance": "B2",
+   "from": [
+    65.2,
+    143.0
+   ],
+   "to": [
+    63.25,
+    146.3
+   ],
+   "face": "B->B",
+   "rot": 180,
+   "move_mm": 3.833,
+   "own_region": true
+  },
+  "C3206": {
+   "instance": "B2",
+   "from": [
+    71.25,
+    131.25
+   ],
+   "to": [
+    69.875,
+    157.565
+   ],
+   "face": "B->B",
+   "rot": 90,
+   "move_mm": 26.351,
+   "own_region": true
+  },
+  "C3207": {
+   "instance": "B2",
+   "from": [
+    71.375,
+    140.75
+   ],
+   "to": [
+    72.25,
+    147.315
+   ],
+   "face": "B->B",
+   "rot": 0,
+   "move_mm": 6.623,
+   "own_region": true
+  },
+  "D3201": {
+   "instance": "B2",
+   "from": [
+    61.875,
+    142.875
+   ],
+   "to": [
+    68.875,
+    140.875
+   ],
+   "face": "B->B",
+   "rot": 90,
+   "move_mm": 7.28,
+   "own_region": true
+  },
+  "DH117": {
+   "instance": "H1",
+   "from": [
+    86.75,
+    127.2
+   ],
+   "to": [
+    89.5,
+    127.2
+   ],
+   "face": "B->F",
+   "rot": 0,
+   "move_mm": 2.75,
+   "own_region": true
+  },
+  "R116": {
+   "instance": "H1",
+   "from": [
+    83.825,
+    126.9
+   ],
+   "to": [
+    87.075,
+    126.9
+   ],
+   "face": "B->B",
+   "rot": 0,
+   "move_mm": 3.25,
+   "own_region": true
+  },
+  "R3201": {
+   "instance": "B2",
+   "from": [
+    68.5,
+    147.75
+   ],
+   "to": [
+    71.25,
+    147.0
+   ],
+   "face": "B->F",
+   "rot": 90,
+   "move_mm": 2.85,
+   "own_region": true
+  },
+  "R3203": {
+   "instance": "B2",
+   "from": [
+    63.25,
+    146.5
+   ],
+   "to": [
+    61.25,
+    146.5
+   ],
+   "face": "B->B",
+   "rot": 0,
+   "move_mm": 2.0,
+   "own_region": true
+  },
+  "R3206": {
+   "instance": "B2",
+   "from": [
+    68.5,
+    151.15
+   ],
+   "to": [
+    72.0,
+    151.15
+   ],
+   "face": "B->F",
+   "rot": 0,
+   "move_mm": 3.5,
+   "own_region": true
+  },
+  "R3207": {
+   "instance": "B2",
+   "from": [
+    72.625,
+    128.375
+   ],
+   "to": [
+    68.0,
+    159.69
+   ],
+   "face": "B->B",
+   "rot": 180,
+   "move_mm": 31.655,
+   "own_region": false
+  },
+  "R3208": {
+   "instance": "B2",
+   "from": [
+    76.2,
+    143.875
+   ],
+   "to": [
+    75.45,
+    141.375
+   ],
+   "face": "B->F",
+   "rot": 0,
+   "move_mm": 2.61,
+   "own_region": false
+  },
+  "R3210": {
+   "instance": "B2",
+   "from": [
+    78.25,
+    141.15
+   ],
+   "to": [
+    67.875,
+    144.415
+   ],
+   "face": "B->B",
+   "rot": 90,
+   "move_mm": 10.877,
+   "own_region": false
+  },
+  "R3213": {
+   "instance": "B2",
+   "from": [
+    68.0,
+    140.625
+   ],
+   "to": [
+    73.125,
+    145.44
+   ],
+   "face": "B->B",
+   "rot": 0,
+   "move_mm": 7.032,
+   "own_region": true
+  },
+  "RB1406": {
+   "instance": "O4",
+   "from": [
+    69.45,
+    127.525
+   ],
+   "to": [
+    71.95,
+    127.525
+   ],
+   "face": "B->F",
+   "rot": 0,
+   "move_mm": 2.5,
+   "own_region": false
+  },
+  "RB1408": {
+   "instance": "O4",
+   "from": [
+    69.375,
+    159.0
+   ],
+   "to": [
+    72.625,
+    132.25
+   ],
+   "face": "B->F",
+   "rot": 90,
+   "move_mm": 26.947,
+   "own_region": false
+  },
+  "U109": {
+   "instance": "H1",
+   "from": [
+    78.18,
+    129.11
+   ],
+   "to": [
+    81.43,
+    128.11
+   ],
+   "face": "B->B",
+   "rot": 0,
+   "move_mm": 3.4,
+   "own_region": true
+  },
+  "U3201": {
+   "instance": "B2",
+   "from": [
+    69.25,
+    144.25
+   ],
+   "to": [
+    64.5,
+    142.0
+   ],
+   "face": "B->B",
+   "rot": 90,
+   "move_mm": 5.256,
+   "own_region": true
+  },
+  "U3202": {
+   "instance": "B2",
+   "from": [
+    71.95,
+    135.97
+   ],
+   "to": [
+    71.675,
+    152.095
+   ],
+   "face": "B->B",
+   "rot": 180,
+   "move_mm": 16.127,
+   "own_region": true
+  }
+ },
+ "faces_changed": [
+  "DH117",
+  "R3201",
+  "R3206",
+  "R3208",
+  "RB1406",
+  "RB1408"
+ ],
+ "max_move_mm": 31.655,
+ "rows": [
+  {
+   "class": "C1",
+   "ic": "U109",
+   "pin": null,
+   "part": "C117",
+   "cap_mm": 3.0,
+   "base_mm": 1.672,
+   "after_mm": 1.672,
+   "same_face": true
+  },
+  {
+   "class": "C1",
+   "ic": "U109",
+   "pin": null,
+   "part": "C118",
+   "cap_mm": 3.0,
+   "base_mm": 1.53,
+   "after_mm": 1.53,
+   "same_face": true
+  },
+  {
+   "class": "C1",
+   "ic": "U3201",
+   "pin": null,
+   "part": "C3204",
+   "cap_mm": 3.0,
+   "base_mm": 1.61,
+   "after_mm": 2.387,
+   "same_face": true
+  },
+  {
+   "class": "C1",
+   "ic": "U3201",
+   "pin": null,
+   "part": "C3205",
+   "cap_mm": 3.0,
+   "base_mm": 2.321,
+   "after_mm": 2.317,
+   "same_face": true
+  },
+  {
+   "class": "C1",
+   "ic": "U3202",
+   "pin": null,
+   "part": "C3206",
+   "cap_mm": 3.0,
+   "base_mm": 2.245,
+   "after_mm": 2.917,
+   "same_face": true
+  },
+  {
+   "class": "C1",
+   "ic": "U3202",
+   "pin": null,
+   "part": "C3207",
+   "cap_mm": 3.0,
+   "base_mm": 2.634,
+   "after_mm": 2.308,
+   "same_face": true
+  },
+  {
+   "class": "C2",
+   "ic": "U3202",
+   "pin": "6",
+   "part": "C3201",
+   "cap_mm": 5.0,
+   "base_mm": 3.474,
+   "after_mm": 4.538,
+   "same_face": true
+  },
+  {
+   "class": "C2",
+   "ic": "U3202",
+   "pin": "6",
+   "part": "R3207",
+   "cap_mm": 5.0,
+   "base_mm": 4.751,
+   "after_mm": 4.515,
+   "same_face": true
+  },
+  {
+   "class": "C2",
+   "ic": "U3202",
+   "pin": "9",
+   "part": "C3202",
+   "cap_mm": 5.0,
+   "base_mm": 2.445,
+   "after_mm": 2.59,
+   "same_face": true
+  },
+  {
+   "class": "C2",
+   "ic": "U3202",
+   "pin": "9",
+   "part": "R3210",
+   "cap_mm": 5.0,
+   "base_mm": 4.047,
+   "after_mm": 4.63,
+   "same_face": true
+  },
+  {
+   "class": "C2",
+   "ic": "U3202",
+   "pin": "13",
+   "part": "C3203",
+   "cap_mm": 5.0,
+   "base_mm": 4.446,
+   "after_mm": 3.992,
+   "same_face": true
+  },
+  {
+   "class": "C2",
+   "ic": "U3202",
+   "pin": "13",
+   "part": "R3213",
+   "cap_mm": 5.0,
+   "base_mm": 2.278,
+   "after_mm": 4.194,
+   "same_face": true
+  }
+ ],
+ "host_checks": {
+  "courtyard_overlaps": [],
+  "rows_failed": [],
+  "region_failed": [],
+  "parts_left_in_field": [],
+  "moved_parts_under_link_tails": [
+   [
+    "U3201",
+    "L07 tail"
+   ],
+   [
+    "D3201",
+    "L07 tail"
+   ]
+  ]
+ },
+ "oracle_checks": {
+  "apply_fails": [],
+  "pad_prediction_worst_mm": 0.0,
+  "lock_rows_moved": []
+ },
+ "drc": {
+  "command": "kicad-cli pcb drc --schematic-parity --refill-zones --format json --severity-all (the CI board-drc job)",
+  "base_copy": {
+   "kicad_version": "10.0.6",
+   "errors": 0,
+   "warnings": 447,
+   "unconnected": 499,
+   "schematic_parity": 0,
+   "by_type": {
+    "isolated_copper": 2,
+    "silk_edge_clearance": 4,
+    "silk_over_copper": 199,
+    "silk_overlap": 199,
+    "text_height": 43
+   }
+  },
+  "scratch_board": {
+   "kicad_version": "10.0.6",
+   "errors": 0,
+   "warnings": 447,
+   "unconnected": 499,
+   "schematic_parity": 0,
+   "by_type": {
+    "isolated_copper": 2,
+    "silk_edge_clearance": 4,
+    "silk_over_copper": 199,
+    "silk_overlap": 199,
+    "text_height": 43
+   }
+  }
+ },
+ "listed_not_screened": {
+  "under L07 own tail": [
+   "U3201",
+   "D3201"
+  ],
+  "heights": "NOT RUN"
+ },
+ "not_done": [
+  "routing and the JL fan-out study (T4 brief) NOT RUN on the scratch board",
+  "no tracked board, definition or pose file changed by this study"
+ ]
+}
