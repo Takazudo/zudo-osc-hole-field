@@ -281,10 +281,11 @@ def main():
         else:
             work=board.parent/'routing-work';work.mkdir(exist_ok=True)
             image,env_heap,env_timeout=read_env()
+            # DS-394 (2) c: an explicit --threads may use every host CPU; the default stays half (capped at six).
             threads=args.threads if args.threads is not None else max(1,min((os.cpu_count() or 2)//2,6))
             heap=args.heap_mb if args.heap_mb is not None else env_heap
             timeout=args.timeout_sec if args.timeout_sec is not None else env_timeout
-            if threads<1 or threads>max(1,(os.cpu_count() or 1)//2) or heap<256 or heap>4096 or timeout<1:raise ValueError('invalid resource bounds')
+            if threads<1 or threads>max(1,os.cpu_count() or 1) or heap<256 or heap>4096 or timeout<1:raise ValueError('invalid resource bounds')
             routing_hash=routing_spec_hash(definition)
     except Exception as exc:
         return setup_failure_report(args.board_id,board,report,previous_bytes,started,exc)

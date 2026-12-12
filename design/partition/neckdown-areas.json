@@ -487,5 +487,23 @@
     "J60601"
    ]
   }
+ },
+ "fh12_agnd_guard": {
+  "decision": "DS-394 (1)",
+  "status": "Routing aid for an unvalidated adapter draft; electrical/physical qualification NOT RUN; nothing ordered.",
+  "construction": "O1 J702001.7 and O3 J702101.7 have no track: each land joins the B.Cu AGND zone (full connection, minimum width 0.15 mm, clearance 0.25 mm), whose island also holds the FH12 mounting pad on the pin-8 side, and that mounting pad reaches F.Cu AGND through a 0.5 mm B.Cu track and a 0.7/0.3 mm via (O1 via 113.975, 233.575; O3 via 149.675, 239.975).",
+  "area": "Track-only keepout on the connector's own copper layer over the fill corridor from the pin-7 land end to the pin-8-side mounting pad: along the row from 0.1 mm past pin 7 toward pin 6 to 0.3 mm past the mounting pad's inner edge, across the row from 0.15 mm inside the land's body-side end to 0.15 mm past the mounting pad's near edge. Vias, pads and zone fills stay allowed.",
+  "margins_basis": "ASSUMED (DS-394)",
+  "pin": "7",
+  "along_past_pin_mm": 0.1,
+  "past_mounting_pad_mm": 0.3,
+  "inside_land_end_mm": 0.15,
+  "past_mounting_pad_edge_mm": 0.15,
+  "area_name": "pcbgen:{board}:fh12-agnd-guard",
+  "boards": {
+   "osc-octave-5": [
+    "J702201"
+   ]
+  }
  }
 }
