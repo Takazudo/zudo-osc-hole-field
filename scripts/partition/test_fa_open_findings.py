@@ -23,10 +23,14 @@ class FaOpenFindings(unittest.TestCase):
                          sorted((f['link'], f['screen'], f['pad'], f['depth_mm']) for f in listed))
         # Addendum 11 T3 (DS-389, DS-390): old 10 rows, new 3; the rebind of JL-K-JL-L03, JL-K-JL-L08 and
         # P-K-P-L06.01.01 closes their seven rows, listed in links_closed with the record that closed them.
-        self.assertEqual(len(self.doc['links']), 3)
+        # Second run (DS-390): old 3 rows, new 2; JL-K-JL-L07 at the 20.48 mm site closes tail J407 and field J407 and
+        # keeps tail J408 open at 0.045 mm (it names the 1.505 mm it replaces, R4) and adds tail J409 at 0.045 mm; closed rows 7 -> 9.
+        self.assertEqual(len(self.doc['links']), 2)
+        self.assertEqual(sorted((r['panel_part'], r['depth_mm']) for r in self.doc['links']), [('J408', 0.045), ('J409', 0.045)])
         closed = {r['id'] for r in self.doc['links_closed']}
-        self.assertEqual(len(closed), 7)
-        self.assertEqual({r['link'] for r in self.doc['links_closed']}, {'JL-K-JL-L03', 'JL-K-JL-L08', 'P-K-P-L06.01.01'})
+        self.assertEqual(len(closed), 9)
+        self.assertEqual({r['link'] for r in self.doc['links_closed']},
+                         {'JL-K-JL-L03', 'JL-K-JL-L07', 'JL-K-JL-L08', 'P-K-P-L06.01.01'})
         self.assertTrue(all(r['closed_by'] for r in self.doc['links_closed']))
 
     def test_sleeve_rows_are_the_absent_sleeves(self):

@@ -4,37 +4,31 @@
  "rule": "DS-372 and DS-373 closing rules: an item that passes on the uncut K and fails on the cut one with no target position gets NEEDS_DESIGN and one row; a pre-FA accepted re-site that the targets do not carry gets one row \"accepted, not applied\" and its record is registered as ahead of the target; gating checks read the target value; re-application is never in FA",
  "links": [
   {
-   "id": "LINK-JL-K-JL-L07-tail-J407",
-   "kind": "link open finding",
-   "decision": "DS-369, DS-370, DS-371",
-   "link": "JL-K-JL-L07",
-   "screen": "first 4.0 mm of the front tail on panel hardware J407",
-   "panel_part": "J407",
-   "depth_mm": 2.475,
-   "source": "design/stack/geometry/links/link-gate-options.json position_rebinds.open_findings",
-   "closes": "step 5d site search (P-K-P-L06.01.01: its re-site step after stage 1c)"
-  },
-  {
    "id": "LINK-JL-K-JL-L07-tail-J408",
    "kind": "link open finding",
-   "decision": "DS-369, DS-370, DS-371",
+   "decision": "DS-383, DS-390",
    "link": "JL-K-JL-L07",
    "screen": "first 4.0 mm of the front tail on panel hardware J408",
    "panel_part": "J408",
-   "depth_mm": 1.505,
+   "depth_mm": 0.045,
    "source": "design/stack/geometry/links/link-gate-options.json position_rebinds.open_findings",
-   "closes": "step 5d site search (P-K-P-L06.01.01: its re-site step after stage 1c)"
+   "closes": "T4 oracle pad-copper measurement against J408 and J409, a gap of 0 or more (DS-383, DS-390)",
+   "replaces": {
+    "depth_mm": 1.505,
+    "decision": "DS-369, DS-370, DS-371",
+    "cause": "rebind to the ruled site (DS-390); the row is not closed (Addendum 11 R4)"
+   }
   },
   {
-   "id": "LINK-JL-K-JL-L07-field-J407",
+   "id": "LINK-JL-K-JL-L07-tail-J409",
    "kind": "link open finding",
-   "decision": "DS-369, DS-370, DS-371",
+   "decision": "DS-383, DS-390",
    "link": "JL-K-JL-L07",
-   "screen": "front field on panel hardware J407",
-   "panel_part": "J407",
-   "depth_mm": 0.275,
+   "screen": "first 4.0 mm of the front tail on panel hardware J409",
+   "panel_part": "J409",
+   "depth_mm": 0.045,
    "source": "design/stack/geometry/links/link-gate-options.json position_rebinds.open_findings",
-   "closes": "step 5d site search (P-K-P-L06.01.01: its re-site step after stage 1c)"
+   "closes": "T4 oracle pad-copper measurement against J408 and J409, a gap of 0 or more (DS-383, DS-390)"
   }
  ],
  "fixings": {
@@ -3071,6 +3065,22 @@
    "old_depth_mm": 1.15,
    "measured": "screen not met at the rebound site (links_gate.all_screens: 0)",
    "closed_by": "DS-389/DS-390 T3 rebind (scripts/stack/geometry/link_rebind_t3.py; scripts/stack/studies/a11_t3_5b/records/link-rebind.json)"
+  },
+  {
+   "id": "LINK-JL-K-JL-L07-tail-J407",
+   "link": "JL-K-JL-L07",
+   "screen": "first 4.0 mm of the front tail on panel hardware J407",
+   "old_depth_mm": 2.475,
+   "measured": "screen not met at the rebound site (links_gate.all_screens: 0)",
+   "closed_by": "DS-389/DS-390 rebind, second run (scripts/stack/geometry/link_rebind_t3.py; scripts/stack/studies/a11_t3_5b/records/link-rebind-l07.json)"
+  },
+  {
+   "id": "LINK-JL-K-JL-L07-field-J407",
+   "link": "JL-K-JL-L07",
+   "screen": "front field on panel hardware J407",
+   "old_depth_mm": 0.275,
+   "measured": "screen not met at the rebound site (links_gate.all_screens: 0)",
+   "closed_by": "DS-389/DS-390 rebind, second run (scripts/stack/geometry/link_rebind_t3.py; scripts/stack/studies/a11_t3_5b/records/link-rebind-l07.json)"
   }
  ]
 }

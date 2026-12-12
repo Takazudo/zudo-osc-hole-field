@@ -85,6 +85,7 @@ if __name__ == '__main__':
 FA = ROOT / 'scripts/stack/studies/fa_stage1b/records/c6-rebind.json'
 GATE = ROOT / 'design/stack/geometry/links/link-gate.json'
 T3 = ROOT / 'scripts/stack/studies/a11_t3_5b/records/link-rebind.json'
+T3_L07 = ROOT / 'scripts/stack/studies/a11_t3_5b/records/link-rebind-l07.json'
 
 
 class FaStep6Rebind(unittest.TestCase):
@@ -117,9 +118,16 @@ class FaStep6Rebind(unittest.TestCase):
         rows = dict(fa['rebound_links'], **fa['other_links_changed'])
         self.assertEqual(len(fa['rebound_links']), 13)
         t3 = json.loads(T3.read_text())['rebound_links']
+        l07 = json.loads(T3_L07.read_text())['rebound_links']['JL-K-JL-L07']
         for lid, row in rows.items():
-            # T3 (DS-390) moved three of these links on; their FA digest is the T3 record's old digest
-            now = t3[lid]['link_geometry_digest']['old'] if lid in t3 else cr.link_digest(by[lid])
+            # T3 (DS-390) moved three of these links on, and its second run moved JL-K-JL-L07; their FA digest is the
+            # old digest of the record that first moved them (old: T3 record only; reason: the L07 second run)
+            if lid in t3:
+                now = t3[lid]['link_geometry_digest']['old']
+            elif lid == 'JL-K-JL-L07':
+                now = l07['link_geometry_digest']['old']
+            else:
+                now = cr.link_digest(by[lid])
             self.assertEqual(now, row['link_geometry_digest']['new'], lid)
             self.assertNotEqual(row['link_geometry_digest']['old'], row['link_geometry_digest']['new'], lid)
             self.assertTrue(row['cause'], lid)

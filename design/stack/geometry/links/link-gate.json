@@ -28742,47 +28742,47 @@
     80.0
    ],
    "slot_centre": [
-    63.82,
-    123.21
+    64.42,
+    131.61
    ],
-   "direction": "+y",
-   "slot_distance_from_centre_mm": 45.8455,
+   "direction": "-x",
+   "slot_distance_from_centre_mm": 54.0096,
    "geometry": {
     "slot": [
-     53.07,
-     122.46,
-     74.57,
-     123.96
+     63.67,
+     120.86,
+     65.17,
+     142.36
     ],
     "front_connector": [
-     51.02,
-     110.71,
-     76.62,
-     116.81
+     70.82,
+     118.81,
+     76.92,
+     144.41
     ],
     "front_tail": [
-     53.57,
-     116.81,
-     74.07,
-     122.46
+     65.17,
+     121.36,
+     70.82,
+     141.86
     ],
     "front_tail_first": [
-     53.57,
-     116.81,
-     74.07,
-     120.81
+     66.82,
+     121.36,
+     70.82,
+     141.86
     ],
     "K_tail": [
-     53.57,
-     123.96,
-     74.07,
-     129.61
+     58.02,
+     121.36,
+     63.67,
+     141.86
     ],
     "K_connector": [
-     51.02,
-     129.61,
-     76.62,
-     135.71
+     51.92,
+     118.81,
+     58.02,
+     144.41
     ],
     "a_mm": 6.4,
     "b_mm": 6.4,
@@ -28791,64 +28791,70 @@
     "tail_rule_hard_mm": 4.0
    },
    "displaced": {
-    "front B": [],
-    "K F (slot)": [],
+    "front B": [
+     "C118",
+     "C3201",
+     "C3202",
+     "C3204",
+     "C3206",
+     "C3207",
+     "R3207",
+     "R3208",
+     "R3210",
+     "RB1406",
+     "U109",
+     "U3201",
+     "U3202"
+    ],
+    "K F (slot)": [
+     "C2125",
+     "D2116",
+     "D2124",
+     "R2199",
+     "U2115"
+    ],
     "K B (slot)": [
-     "C2106",
-     "C2145",
-     "R2130",
-     "R2145",
-     "R2168",
-     "R8132"
+     "C2232",
+     "R2237"
     ],
     "K B (field)": [
-     "C2114",
-     "C2136",
-     "D2106",
-     "D2123",
-     "R1140",
-     "R1253",
-     "R1282",
-     "R2132",
-     "R2189",
-     "R2192",
-     "RV2110",
-     "RV2111",
-     "U2111"
+     "C2231",
+     "R2253",
+     "U2209"
     ],
     "K B (latch)": []
    },
    "lengthened_tail": false,
    "placed_only_with_lengthened_tail": false,
    "trim_leads": [
-    "J407",
-    "J408"
+    "J408",
+    "J409"
    ],
    "under_tails": {
     "front tail": [
-     "J407",
-     "J408"
+     "C3203",
+     "C3205",
+     "C3206",
+     "C3207",
+     "J408",
+     "J409",
+     "R3213",
+     "RB1406",
+     "RB1407",
+     "U3201",
+     "U3202"
     ],
     "K tail": [
-     "C2106",
-     "C2136",
-     "C2145",
-     "D2123",
-     "R2129",
-     "R2130",
-     "R2132",
-     "R2145",
-     "R2168",
-     "R8132",
-     "RV2110",
-     "RV2111"
+     "C2232",
+     "R2237",
+     "U2209"
     ]
    },
    "cable_needed_mm": 39.3398,
    "loop_mm": 10.6602,
    "grid_mm": 2.0,
-   "cost": 30.4614,
-   "compliance_mm_per_N": 0.0363,
+   "cost": 36.5024,
+   "compliance_mm_per_N": 0.0555,
    "sizes_tried": [
     40
    ],
@@ -28872,8 +28878,8 @@
     "verdict": "NOT SHOWN (exempt packages C0603, R0603, ASSUMED lower than the 2.0 mm connector body; no height retained)"
    },
    "position_rebind": {
-    "ruling": "DS-367 (2)",
-    "cause": "DS-256 K cut-out (x 4..98, y 8..118.5): the recorded position predates the cut-out. Target K J700702 and target JL J700701 (v8 boards) and the slot record (k_link_slots_prep s2, merged at d5bd128a)",
+    "ruling": "DS-389, DS-390",
+    "cause": "DS-390: the plan site is disqualified (its JL front connector meets that of JL-P-K-JL-L01); the 20.48 mm site (-x), after the T4 scratch JL feasibility check; site-plan.json links JL-K-JL-L07 ds390 ruled_site",
     "searched": {
      "slot_centre": [
       48.5,
@@ -28941,16 +28947,12 @@
     },
     "gate_screens": [
      [
-      "first 4.0 mm of the front tail on panel hardware J407",
-      2.475
-     ],
-     [
       "first 4.0 mm of the front tail on panel hardware J408",
-      1.505
+      0.045
      ],
      [
-      "front field on panel hardware J407",
-      0.275
+      "first 4.0 mm of the front tail on panel hardware J409",
+      0.045
      ]
     ],
     "open_finding": true
@@ -44183,25 +44185,20 @@
   "rows": [
    {
     "link": "JL-K-JL-L07",
-    "screen": "first 4.0 mm of the front tail on panel hardware J407",
-    "depth_mm": 2.475
-   },
-   {
-    "link": "JL-K-JL-L07",
     "screen": "first 4.0 mm of the front tail on panel hardware J408",
-    "depth_mm": 1.505
+    "depth_mm": 0.045
    },
    {
     "link": "JL-K-JL-L07",
-    "screen": "front field on panel hardware J407",
-    "depth_mm": 0.275
+    "screen": "first 4.0 mm of the front tail on panel hardware J409",
+    "depth_mm": 0.045
    }
   ]
  },
  "c6": {
   "authority": "DA-03 c6 and clarification",
   "source_sha256": "6e3141c94d8aff6d3552916fd37caf11e710607cf9add46c315107d41aa093b1",
-  "geometry_sha256": "5c9491830678c5e77b60031a7c34b1e24ca8d05cdeea157ba1735008018b0bf0",
+  "geometry_sha256": "c0034c4331bd182d8d72f951d0ca4cf9c500edd148e9ad5bd5dceb06d61e25d5",
   "signal_sha256": "70335b6d45781946dddabeb3fbdb86dcf0924c2dd79355dd4e7f08443f5c584b",
   "changed_links": [
    "P-K-P-L01.01.01",

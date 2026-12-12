@@ -44,7 +44,9 @@ SOURCE_OBJECT_SHA256 = 'a555e65e9a61617ebe9e7c10656722ac0f25f80f7abef0a3d193bc7b
 # Previous geometry pin: c9da0a3ddda1e426737e67974e4f9b8a321602c6efc5bd1258075cecd7581709
 # Addendum 11 T3 rebind (DS-389, DS-390): JL-K-JL-L03, JL-K-JL-L08, P-K-P-L06.01.01 at their site-plan sites; signal, positions and the other links unchanged; pins copied from scripts/stack/studies/a11_t3_5b/records/link-rebind.json (link_rebind_t3.py).
 # Previous geometry pin: 00d406204ad5b8bee06dd4f970d4819d6fb5070598364fa3f4202e557dfaa338
-SOURCE_GEOMETRY_SHA256 = '5c9491830678c5e77b60031a7c34b1e24ca8d05cdeea157ba1735008018b0bf0'
+# Addendum 11 rebind (DS-389, DS-390), second run: JL-K-JL-L03, JL-K-JL-L07, JL-K-JL-L08, P-K-P-L06.01.01 at their site-plan sites; signal, positions and the other links unchanged; pins copied from scripts/stack/studies/a11_t3_5b/records/link-rebind-l07.json (link_rebind_t3.py).
+# Previous geometry pin: 5c9491830678c5e77b60031a7c34b1e24ca8d05cdeea157ba1735008018b0bf0
+SOURCE_GEOMETRY_SHA256 = 'c0034c4331bd182d8d72f951d0ca4cf9c500edd148e9ad5bd5dceb06d61e25d5'
 SOURCE_SIGNAL_SHA256 = '70335b6d45781946dddabeb3fbdb86dcf0924c2dd79355dd4e7f08443f5c584b'
 SOURCE_POSITIONS_SHA256 = 'f1d03b6ab6aadfc2530d6e22b0596598d51a468bdcaff978152f5ec85acd94a6'
 # Previous output pin: 81400a28b258fc0002bbe05f451e9237aeb9ab5ad9b2719cbaa2e4416522e94a (MC04-S6 revision 4 rebind)
@@ -54,7 +56,8 @@ SOURCE_POSITIONS_SHA256 = 'f1d03b6ab6aadfc2530d6e22b0596598d51a468bdcaff978152f5
 # Previous output pin: 44cff1e4c0b377d435c46cbb7533bb58041f733d01679287f86593bdb82b2dbb (MC04-S7 Revision 13 rebind)
 # Previous output pin: 07c2932a96d94941bc9be25b9e9c26dfdc47406075eb2cc6e487fb447cdf6bd6 (MC04-S10 Revision 1 rebind)
 # Previous output pin: 53b414a403432f78bcac14c25864b4b1500ffd6a8ed28b37ff9db21778ff9361 (Addendum 11 T3 rebind (DS-389, DS-390): JL-K-JL-L03, JL-K-JL-L08, P-K-P-L06.01.01 at their site-plan sites; signal, positions and the other links unchanged; pins copied from scripts/stack/studies/a11_t3_5b/records/link-rebind.json (link_rebind_t3.py).)
-OUTPUT_LINKS_SHA256 = '1fec787c07742987cec3cb74267b8d9ba930c6986f3a79b251709c41a1a21542'
+# Previous output pin: 1fec787c07742987cec3cb74267b8d9ba930c6986f3a79b251709c41a1a21542 (Addendum 11 rebind (DS-389, DS-390), second run: JL-K-JL-L03, JL-K-JL-L07, JL-K-JL-L08, P-K-P-L06.01.01 at their site-plan sites; signal, positions and the other links unchanged; pins copied from scripts/stack/studies/a11_t3_5b/records/link-rebind-l07.json (link_rebind_t3.py).)
+OUTPUT_LINKS_SHA256 = '9c3a96bc3487833e2c00f543bf8554053a3d0237865da58ef1966b12c2676b81'
 L01 = 'P-K-P-L01.01.01'
 L01B = 'P-K-P-L01.02.01'
 L03 = 'P-K-P-L03.01'

@@ -6,7 +6,11 @@ fails.
 Addendum 11 T3 (DS-389, DS-390; scripts/stack/geometry/link_rebind_t3.py): JL-K-JL-L03, JL-K-JL-L08 and
 P-K-P-L06.01.01 are rebound to their site-plan sites with 0 screens, so their seven rows are closed; the table keeps
 the three JL-K-JL-L07 rows (L07 stays at its position until the T4 feasibility check). Old expectation: 10 rows on 4
-links; new: 3 rows on 1 link; reason: the T3 rebind."""
+links; new: 3 rows on 1 link; reason: the T3 rebind.
+
+Second run (DS-390, after the T4 scratch JL feasibility check passed): JL-K-JL-L07 is rebound to the 20.48 mm site.
+Old expectation: 3 rows (tail J407 2.475, tail J408 1.505, field J407 0.275); new: exactly 2 rows (tail J408 and tail
+J409, 0.045 mm each, pad measurement pending); reason: the L07 rebind."""
 import copy
 import json
 import sys
@@ -23,8 +27,11 @@ GATE = json.loads((ROOT / 'design/stack/geometry/links/link-gate.json').read_tex
 # T3 (DS-390): was {'JL-K-JL-L03', 'JL-K-JL-L07', 'JL-K-JL-L08', 'P-K-P-L06.01.01'}; three links rebound with 0 screens
 OPEN = {'JL-K-JL-L07'}
 REBOUND_T3 = ('JL-K-JL-L03', 'JL-K-JL-L08', 'P-K-P-L06.01.01')
-L07 = [('first 4.0 mm of the front tail on panel hardware J407', 2.475),
-       ('first 4.0 mm of the front tail on panel hardware J408', 1.505), ('front field on panel hardware J407', 0.275)]
+# second run (DS-390): L07 at the 20.48 mm site; the three rows at its old position are closed
+L07 = [('first 4.0 mm of the front tail on panel hardware J408', 0.045),
+       ('first 4.0 mm of the front tail on panel hardware J409', 0.045)]
+L07_CLOSED = [('first 4.0 mm of the front tail on panel hardware J407', 2.475),
+              ('first 4.0 mm of the front tail on panel hardware J408', 1.505), ('front field on panel hardware J407', 0.275)]
 # the four L08 rows closed by the T3 rebind (DS-390): listed before, unlisted now
 L08_CLOSED = [('first 4.0 mm of the front tail on panel hardware J706', 2.675), ('front field on panel hardware J706', 0.055),
               ('first 4.0 mm of the front tail on panel hardware J707', 2.675), ('front field on panel hardware J707', 0.055)]
@@ -35,13 +42,14 @@ class PositionRebinds(unittest.TestCase):
         self.findings = lg.open_findings(GOPTS)
 
     def test_thirteen_rebinds_and_three_rows_on_one_link(self):
-        # T3: rows 10 -> 3, links 4 -> 1 (DS-390 rebind of L03, L08 and P-K-P-L06.01.01)
+        # T3: rows 10 -> 3, links 4 -> 1 (DS-390 rebind of L03, L08 and P-K-P-L06.01.01); second run: 3 -> 2 (L07)
         self.assertEqual(len(lg.position_rebinds(GOPTS)), 13)
         self.assertEqual(set(self.findings), OPEN)
-        self.assertEqual(sum(len(v) for v in self.findings.values()), 3)
+        self.assertEqual(sum(len(v) for v in self.findings.values()), 2)
         for rows in self.findings.values():
             for f in rows:
-                self.assertIn('OPEN FINDING', f['status'])
+                # second run (DS-390 (4)): old 'OPEN FINDING' in every status; new: the L07 rows carry the ruled status
+                self.assertEqual(f['status'], 'pad measurement pending (T4, oracle, real pad copper)')
                 self.assertTrue(f['screen'].endswith(' ' + f['pad']))
 
     def test_listed_link_passes_only_with_every_screen_at_its_depth(self):
@@ -49,11 +57,12 @@ class PositionRebinds(unittest.TestCase):
 
     def test_closed_rows_no_longer_pass(self):
         self.assertTrue(lg.open_finding_errors('JL-K-JL-L08', L08_CLOSED, self.findings))
+        self.assertTrue(lg.open_finding_errors('JL-K-JL-L07', L07_CLOSED, self.findings))
         for lid in REBOUND_T3:
             self.assertEqual(lg.open_finding_errors(lid, [], self.findings), [], lid)
 
     def test_deeper_overlap_fails(self):
-        deeper = [L07[0], L07[1], (L07[2][0], L07[2][1] + 0.01)]
+        deeper = [L07[0], (L07[1][0], L07[1][1] + 0.01)]
         self.assertTrue(lg.open_finding_errors('JL-K-JL-L07', deeper, self.findings))
 
     def test_other_screen_fails(self):
@@ -80,7 +89,7 @@ class PositionRebinds(unittest.TestCase):
                              sorted(screens), b['link'])
             self.assertEqual(lg.open_finding_errors(b['link'], screens, self.findings), [])
             self.assertEqual(bool(r['position_rebind'].get('open_finding')), b['link'] in OPEN)
-        self.assertEqual(len(by['JL-K-JL-L07']['position_rebind']['gate_screens']), 3)
+        self.assertEqual(len(by['JL-K-JL-L07']['position_rebind']['gate_screens']), 2)
 
     def test_rebind_validation(self):
         bad = copy.deepcopy(GOPTS)
@@ -96,11 +105,10 @@ if __name__ == '__main__':
 class AllScreensClosingRule(unittest.TestCase):
     """DS-371: the all-screens check runs over every placed link; its rows are the complete list, pinned here.
     T3 (DS-390): the seven rows of JL-K-JL-L03 (J607, J608), JL-K-JL-L08 (J706, J707) and P-K-P-L06.01.01 (RV204)
-    are closed by the rebind; old 10 rows, new 3."""
+    are closed by the rebind; old 10 rows, new 3. Second run (DS-390): L07 at the 20.48 mm site; old 3 rows, new 2."""
     PINNED = [
-        ('JL-K-JL-L07', 'first 4.0 mm of the front tail on panel hardware J407', 2.475),
-        ('JL-K-JL-L07', 'first 4.0 mm of the front tail on panel hardware J408', 1.505),
-        ('JL-K-JL-L07', 'front field on panel hardware J407', 0.275),
+        ('JL-K-JL-L07', 'first 4.0 mm of the front tail on panel hardware J408', 0.045),
+        ('JL-K-JL-L07', 'first 4.0 mm of the front tail on panel hardware J409', 0.045),
     ]
 
     def test_check_covers_every_placed_link(self):

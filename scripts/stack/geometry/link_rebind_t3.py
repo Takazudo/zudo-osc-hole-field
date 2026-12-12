@@ -44,11 +44,15 @@ C6_FILE = ROOT / 'scripts/stack/geometry/links_gate_c6.py'
 FINDINGS = ROOT / 'design/partition/fa-open-findings.json'
 SITE_PLAN = ROOT / 'scripts/stack/studies/a11_site_plan/site-plan.json'
 RATIOS = ROOT / 'design/stack/link-electrical/link-ratios.json'
-RECORD = ROOT / 'scripts/stack/studies/a11_t3_5b/records/link-rebind.json'
+T3_RECORD = ROOT / 'scripts/stack/studies/a11_t3_5b/records/link-rebind.json'
+RECORD = ROOT / 'scripts/stack/studies/a11_t3_5b/records/link-rebind-l07.json'
+FEASIBILITY = ROOT / 'scripts/stack/studies/a11_t4_feasibility/records/feasibility.json'
 K_SLOTS = ROOT / 'design/stack/geometry/links/k-slots.json'
 
 RULED = ('JL-K-JL-L03', 'JL-K-JL-L07', 'JL-K-JL-L08', 'P-K-P-L06.01.01')   # DS-389
-APPLIED = ('JL-K-JL-L03', 'JL-K-JL-L08', 'P-K-P-L06.01.01')                 # DS-390: L07 after the T4 feasibility check
+# DS-390: the T3 run applied L03, L08 and L06 (records/link-rebind.json); the T4 scratch JL feasibility check passed
+# (scripts/stack/studies/a11_t4_feasibility), so the second run applies all four (records/link-rebind-l07.json).
+APPLIED = RULED
 RULING = 'DS-389, DS-390'
 CAUSE = {'JL-K-JL-L03': 'DS-383: T1 R5 site (front extension 0.6 mm, slot unchanged); site-plan.json links JL-K-JL-L03',
          'JL-K-JL-L08': 'DS-383: T1 R5 site (slot 4.1 mm in -x); site-plan.json links JL-K-JL-L08',
@@ -359,8 +363,12 @@ def build():
     removed = [f for f in gopts['position_rebinds']['open_findings'] if f['link'] in APPLIED]
     placed_others = sum(1 for k in other_digests if old_by[k].get('placed') and not old_by[k].get('gone'))
     record = {
-        'record': 'Addendum 11 T3 item 2: rebind of %s on the ruled gate record (DS-389 option (a), DS-390); no '
-                  'search, generate() not run' % ', '.join(APPLIED),
+        'record': 'Addendum 11 T3 item 2, second run: rebind of %s on the ruled gate record (DS-389 option (a), '
+                  'DS-390); no search, generate() not run' % ', '.join(APPLIED),
+        'first_run': {'record': str(T3_RECORD.relative_to(ROOT)),
+                      'new_pins_are_this_run_old_pins': json.loads(T3_RECORD.read_text())['new_pins'] ==
+                      {'geometry': c6.SOURCE_GEOMETRY_SHA256, 'output_links': c6.OUTPUT_LINKS_SHA256}},
+        'feasibility': feasibility(),
         'applied': list(APPLIED), 'ruled': list(RULED),
         'not_yet_applied': {lid: 'DS-390: current position and rows kept until the T4 scratch JL feasibility check '
                                  'passes; second run of this tool' for lid in RULED if lid not in APPLIED},
@@ -380,10 +388,7 @@ def build():
                         'all_links_rule': 'DS-390: every other placed link\'s all_screens equal before and after; no '
                                           'rebound item meets another link\'s item'},
         'open_findings': {'removed': [{'link': f['link'], 'screen': f['screen'], 'depth_mm': f['depth_mm'],
-                                       'cause': 'the rebind moves the link off the pad (DS-383, DS-390); the screen is '
-                                                'not met at the new site' if f['link'] != 'JL-K-JL-L07' or
-                                       (f['screen'], f['depth_mm']) not in {(x['screen'], x['depth_mm']) for x in findings}
-                                       else 'kept'} for f in removed],
+                                       'cause': removed_cause(f, findings)} for f in removed],
                           'listed_for_the_applied': [{'link': f['link'], 'screen': f['screen'], 'depth_mm': f['depth_mm']}
                                                   for f in findings if f['link'] in APPLIED],
                           'total_rows': len(findings)},
@@ -394,9 +399,47 @@ def build():
                              'gone_on_other_links': other_gone,
                              'rule': 'links_gate.check on the rebound record with the new c6 pins; the other links keep '
                                      'their stale-record errors (DS-378 (1), FA7)'},
+        'k_reseat': k_reseat(new_by),
     }
     slots = k_slots(doc)
     return doc, new_gopts, record, slots, pins
+
+
+K_KEYS = ('K F (slot)', 'K B (slot)', 'K B (field)')
+
+
+def removed_cause(f, findings):
+    same = [x for x in findings if x['link'] == f['link'] and x['screen'] == f['screen']]
+    if not same:
+        return 'the rebind moves the link off the pad (DS-383, DS-390); the screen is not met at the new site'
+    if same[0]['depth_mm'] == f['depth_mm']:
+        return 'kept'
+    return 'replaced by the row at the new site, depth %s mm (DS-390)' % same[0]['depth_mm']
+
+
+def feasibility():
+    """DS-390: the L07 rebind runs only after the scratch JL feasibility check passed."""
+    if 'JL-K-JL-L07' not in APPLIED:
+        return None
+    f = json.loads(FEASIBILITY.read_text())
+    if f['verdict'] != 'PASS':
+        raise ValueError('the T4 scratch JL feasibility check did not pass (STOP)')
+    return {'record': str(FEASIBILITY.relative_to(ROOT)),
+            'sha256': __import__('hashlib').sha256(FEASIBILITY.read_bytes()).hexdigest(), 'verdict': f['verdict'],
+            'seven_seated': sorted(f['seven']), 'moved_parts': f['moved_parts'],
+            'scratch_gate': {k: f['drc']['scratch_board'][k] for k in ('errors', 'schematic_parity')}}
+
+
+def k_reseat(new_by):
+    """K parts displaced by the rebound links (slot and K field), for the T5 re-seat under K1 (DS-385, DS-390)."""
+    plan = json.loads(SITE_PLAN.read_text())
+    l07 = next(r for r in plan['links'] if r['item'] == 'JL-K-JL-L07')
+    alt = l07['site_comparison']['sites']['alternative']
+    by_link = {lid: sorted({x for k in K_KEYS for x in new_by[lid]['displaced'][k]}) for lid in APPLIED}
+    return {'rule': 'K1 (DS-385): target 0, at most 3 named unseated K parts; seated in T5 (5d K re-seat)',
+            'by_link': by_link, 'all': sorted({x for v in by_link.values() for x in v}),
+            'no_ds339_position_in_T1': sorted(r for b, r in alt['no_position'] if b == 'K'),
+            'ruling': 'DS-390: C2125 goes to T5 under K1'}
 
 
 def texts(doc, gopts, record, slots, pins):
@@ -414,21 +457,26 @@ def texts(doc, gopts, record, slots, pins):
                'closes': 'T4 oracle pad-copper measurement against J408 and J409, a gap of 0 or more (DS-383, DS-390)'
                if f['link'] in APPLIED
                else old['closes']}
+        if f['link'] in APPLIED and old and old['link'] == f['link'] and old['depth_mm'] != f['depth_mm']:
+            # same screen at the rebound site with a new depth: the row stays open (R4) and names the depth it replaces
+            row['replaces'] = {'depth_mm': old['depth_mm'], 'decision': old['decision'],
+                               'cause': 'rebind to the ruled site (DS-390); the row is not closed (Addendum 11 R4)'}
+        elif old and old.get('replaces') and old['depth_mm'] == f['depth_mm']:
+            row['replaces'] = old['replaces']
         rows.append(row)
     new_ids = {r['id'] for r in rows}
     closed = list(find.get('links_closed', []))
     for rid, old in by_old.items():
-        if old['link'] in APPLIED and (rid not in new_ids or next(r for r in rows if r['id'] == rid)['depth_mm'] != old['depth_mm']):
+        if old['link'] in APPLIED and rid not in new_ids:
             closed.append({'id': rid, 'link': old['link'], 'screen': old['screen'], 'old_depth_mm': old['depth_mm'],
-                           'measured': 'screen not met at the rebound site (links_gate.all_screens: 0)' if rid not in new_ids
-                           else 'replaced by the row at the rebound site',
-                           'closed_by': 'DS-389/DS-390 T3 rebind (scripts/stack/geometry/link_rebind_t3.py; '
-                                        'scripts/stack/studies/a11_t3_5b/records/link-rebind.json)'})
+                           'measured': 'screen not met at the rebound site (links_gate.all_screens: 0)',
+                           'closed_by': 'DS-389/DS-390 rebind, second run (scripts/stack/geometry/link_rebind_t3.py; '
+                                        '%s)' % RECORD.relative_to(ROOT)})
     find = dict(find, links=rows, links_closed=closed)
     c6_text = write_pins(C6_FILE.read_text(), pins,
-                         'Addendum 11 T3 rebind (DS-389, DS-390): %s at their site-plan sites; signal, positions and '
-                         'the other links unchanged; pins copied from '
-                         'scripts/stack/studies/a11_t3_5b/records/link-rebind.json (link_rebind_t3.py).' % ', '.join(APPLIED))
+                         'Addendum 11 rebind (DS-389, DS-390), second run: %s at their site-plan sites; signal, positions '
+                         'and the other links unchanged; pins copied from %s (link_rebind_t3.py).'
+                         % (', '.join(APPLIED), RECORD.relative_to(ROOT)))
     dump = lambda d: json.dumps(d, indent=1, ensure_ascii=False) + '\n'  # noqa: E731
     return {GATE: lg.render(doc), OPTIONS: dump(gopts), RECORD: dump(record), K_SLOTS: dump(slots), FINDINGS: dump(find),
             C6_FILE: c6_text}

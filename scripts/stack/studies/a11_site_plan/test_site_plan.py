@@ -138,9 +138,16 @@ class LinkSites(unittest.TestCase):
             self.assertTrue(all(p['free_shift_mm'] is not None for p in r['parts_displaced']), r['item'])
 
     def test_current_sites_carry_the_listed_findings(self):
-        listed = json.loads((ROOT / site_plan.FINDINGS).read_text())['links']
+        # The T1 rows are rebuilt from the register: old, the live open rows; new, the open rows from before the rebind
+        # plus the rows the rebind closed (old depth) or replaced (the depth named in 'replaces'); reason: the DS-389/
+        # DS-390 rebind closes and replaces rows after the T1 snapshot (link_rebind_t3.py).
+        doc = json.loads((ROOT / site_plan.FINDINGS).read_text())
+        listed = [(f['link'], f['screen'], f['replaces']['depth_mm']) for f in doc['links'] if f.get('replaces')]
+        listed += [(f['link'], f['screen'], f['depth_mm']) for f in doc['links']
+                   if not f.get('replaces') and 'DS-390' not in f['decision']]
+        listed += [(f['link'], f['screen'], f['old_depth_mm']) for f in doc.get('links_closed', [])]
         for r in DOC['links']:
-            rows = {(f['screen'], f['depth_mm']) for f in listed if f['link'] == r['item']}
+            rows = {(s, d) for l, s, d in listed if l == r['item']}
             self.assertEqual({(s, d) for s, d in r['current']['gate_screens']}, rows, r['item'])
 
     def test_l07_plan_site_rebuilds(self):
