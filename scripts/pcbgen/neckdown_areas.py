@@ -8,6 +8,8 @@ Source: design/partition/neckdown-areas.json ("rule" and per-board IC lists).
             grown by courtyard_growth_mm (DS-388); the rules come from design/rules/board-dru-rules.json, so the
             board rule file is left to scripts/pcbgen/board_rules.py. Draw it after routing: KiCad exports a rule
             area to Specctra as a keepout.
+  --el-socket  the same from the "el_socket_neckdown" entry (DS-392): one area per CLT socket J60?01 on EL,
+            named pcbgen:<board>:socket-neckdown.
   default   draws one rule area (nothing disallowed) per listed IC over its pads plus
             margin_mm on the signal layers, and writes <board>.kicad_dru so Default-class
             signal copper inside may use the neck-down width and clearance.
@@ -69,13 +71,17 @@ def escape_rect(fp,growth_mm):
     return box.GetLeft()-g,box.GetTop()-g,box.GetRight()+g,box.GetBottom()+g
 
 
-def fh12_escape(board_id,path,spec):
-    refs=spec['boards'][board_id];area=escape_area_name(board_id)
+def socket_area_name(board_id):
+    return f'pcbgen:{board_id}:socket-neckdown'
+
+
+def fh12_escape(board_id,path,spec,area=None,tag='fh12-neckdown',what='FH12 escape'):
+    refs=spec['boards'][board_id];area=area or escape_area_name(board_id)
     board=load_without_areas(path,area)
     board.BuildConnectivity()
     fps={f.GetReference():f for f in board.GetFootprints()}
     missing=[r for r in refs if r not in fps]
-    if missing:raise ValueError(f'FH12 escape refs not on {board_id}: {missing}')
+    if missing:raise ValueError(f'{what} refs not on {board_id}: {missing}')
     lset=pcbnew.LSET()
     for name in signal_layers(load_definition(ROOT/'design/boards'/f'{board_id}.json')):lset.AddLayer(board.GetLayerID(name))
     for ref in refs:
@@ -84,11 +90,11 @@ def fh12_escape(board_id,path,spec):
         for method in ('SetDoNotAllowTracks','SetDoNotAllowVias','SetDoNotAllowPads','SetDoNotAllowZoneFills','SetDoNotAllowFootprints'):getattr(zone,method)(False)
         outline=zone.Outline();index=outline.NewOutline()
         for x,y in ((x0,y0),(x1,y0),(x1,y1),(x0,y1)):outline.Append(pcbnew.VECTOR2I(int(x),int(y)),index)
-        zone.SetUuid(pcbnew.KIID(stable_uuid(board_id,'fh12-neckdown',ref)))
+        zone.SetUuid(pcbnew.KIID(stable_uuid(board_id,tag,ref)))
         board.Add(zone)
     # Skip settings: the board was loaded through a temporary copy, whose project must not replace the board's own.
     pcbnew.SaveBoard(str(path),board,True)
-    print(f'{board_id}: {len(refs)} FH12 escape areas (courtyard + {spec["courtyard_growth_mm"]} mm, ASSUMED); unvalidated draft')
+    print(f'{board_id}: {len(refs)} {what} areas (courtyard + {spec["courtyard_growth_mm"]} mm, ASSUMED); unvalidated draft')
 
 
 def select(board,path,netclass):
@@ -103,11 +109,14 @@ def select(board,path,netclass):
 def main():
     p=argparse.ArgumentParser(description=__doc__.splitlines()[0]);p.add_argument('board_id');p.add_argument('--board')
     p.add_argument('--select',action='store_true',help='record the ICs with open-net pads for this board, then stop')
-    p.add_argument('--fh12-escape',action='store_true',help='draw the FH12 escape areas (DS-388) and leave the rule file alone');a=p.parse_args()
+    p.add_argument('--fh12-escape',action='store_true',help='draw the FH12 escape areas (DS-388) and leave the rule file alone')
+    p.add_argument('--el-socket',action='store_true',help='draw the EL CLT socket areas (DS-392) and leave the rule file alone');a=p.parse_args()
     src=json.loads(SOURCE.read_text());rule=src['rule']
     path=Path(a.board) if a.board else ROOT/'boards'/a.board_id/f'{a.board_id}.kicad_pcb'
     if a.fh12_escape:
         fh12_escape(a.board_id,path,src['fh12_escape']);return
+    if a.el_socket:
+        fh12_escape(a.board_id,path,src['el_socket_neckdown'],socket_area_name(a.board_id),'socket-neckdown','CLT socket');return
     board=pcbnew.LoadBoard(str(path))
     if a.select:
         src['boards'][a.board_id]=select(board,path,rule['netclass'])
