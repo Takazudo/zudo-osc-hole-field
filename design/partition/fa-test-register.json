@@ -870,12 +870,13 @@
   },
   {
    "step": "T11 octave mutation fixture",
-   "decision": "DS-388",
+   "decision": "DS-388, DS-392",
    "test": "bash scripts/kicad/run.sh python3 scripts/pcbgen/fixtures/check_octave_mutations.py",
    "field": "row",
    "old": "ValueError: native DRC incomplete",
    "new": "pass; row retired",
-   "reason": "the fixture checks O1 only; O1 regenerated under the DS-388 FH12 escape neck-down passes its unmutated check (0 DRC errors, 0 unconnected, parity 0) and all 14 rejection controls, including the three DS-388 cases; the verifier requires a passing row to be retired"
+   "reason": "the fixture checks O1 only; O1 regenerated under the DS-388 FH12 escape neck-down passes its unmutated check (0 DRC errors, 0 unconnected, parity 0) and all 14 rejection controls, including the three DS-388 cases; the verifier requires a passing row to be retired; retirement confirmed by DS-392 (3)",
+   "commit": "fba19876"
   },
   {
    "step": "T11 EL regeneration",

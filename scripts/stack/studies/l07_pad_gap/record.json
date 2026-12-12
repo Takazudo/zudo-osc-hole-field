@@ -1,6 +1,6 @@
 {
  "record": "JL-K-JL-L07 front tail (first 4.0 mm) against the real pad copper of J408 and J409 on JL, KiCad 10.0.6 oracle",
- "decision": "DS-383, DS-390 (T4 oracle pad-copper measurement)",
+ "decision": "DS-383, DS-390, DS-392",
  "status": "unvalidated draft; measurement of retained CAD only; physical fit NOT RUN",
  "source": {
   "repository_branch": "local/a11-k-sequence-20261211 (wt-b), read with git archive/git show only",
@@ -51,8 +51,9 @@
     "TN"
    ],
    "gate_screen_depth_mm": 0.045,
-   "verdict": "closes (measured gap 0 or more, DS-383/DS-390)",
-   "closes_row": "LINK-JL-K-JL-L07-tail-J408"
+   "verdict": "recorded compromise: 0.255 mm measured to pad copper against the 0.3 mm screen margin, short by 0.045 mm",
+   "ruling": "DS-392 (3): the gate keeps the row listed at exactly 0.045 mm; it goes to the E20 package and no longer counts as an open FA finding",
+   "row": "LINK-JL-K-JL-L07-tail-J408"
   },
   "J409": {
    "measured_gap_mm": 0.255,
@@ -60,8 +61,9 @@
     "TN"
    ],
    "gate_screen_depth_mm": 0.045,
-   "verdict": "closes (measured gap 0 or more, DS-383/DS-390)",
-   "closes_row": "LINK-JL-K-JL-L07-tail-J409"
+   "verdict": "recorded compromise: 0.255 mm measured to pad copper against the 0.3 mm screen margin, short by 0.045 mm",
+   "ruling": "DS-392 (3): the gate keeps the row listed at exactly 0.045 mm; it goes to the E20 package and no longer counts as an open FA finding",
+   "row": "LINK-JL-K-JL-L07-tail-J409"
   }
  },
  "pads": [
@@ -210,5 +212,12 @@
    "gap_mm": 0.255
   }
  ],
- "scope": "Plan-view copper gap only. The gate screen used pad bounding boxes grown 0.3 mm, hence its 0.045 mm; cable height over the pads, solder fillets and assembly tolerance are NOT RUN."
+ "scope": "Plan-view copper gap only. Cable height, solder fillets and assembly tolerance are NOT RUN. The gate row change is applied on wt-b.",
+ "first_article": [
+  {
+   "item": "The JL-K-JL-L07 cable must lie clear of the J408 and J409 solder joints",
+   "basis": "DS-392 (3) recorded compromise; plan-view pad-copper gap 0.255 mm against the 0.3 mm screen margin",
+   "status": "NOT RUN (first article)"
+  }
+ ]
 }
