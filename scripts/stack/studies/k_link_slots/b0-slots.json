@@ -1,0 +1,3227 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "rule": "Usage: b0_slots.py OUT.json   (repository root; host python)\nReads design/stack/geometry/links/link-gate.json (every link entry; the placed ones carry a slot) with the re-sites of\nscripts/stack/studies/mc04_k_replace/link-resite-run2e.json (the geometry the run 2h candidate and the preview use), and\nthe K copies of the FH12 variant: eight-layer/boards/v8-osc-core and mount-agnd/boards/mnta-osc-core (no v8r2 K copy\nexists; v8r2 revised JR and JL only), each checked against its hash list line. Per placed link: the slot rectangle and\nsize in the panel frame, its K connector rectangle, and per variant copy the FH12 footprint with LinkId = the link and\nLinkEnd = K: reference, side, cable entry, courtyard box in the panel frame (KiCad - (100, 50)) and its largest corner\ndifference from the record's K connector rectangle. Match: same side (B.Cu), and every corner within 0.05 mm.\nAlso lists the link entries that are not placed and why.",
+ "copies": {
+  "v8-osc-core": {
+   "path": "/mnt/project-files/osc-fh12-variant/eight-layer/boards/v8-osc-core/osc-core.kicad_pcb",
+   "sha256": "2d6ddeaacd1d6c048613113638b78172d5ddea625810867702c25d2828ab87b2",
+   "hash_list": "/mnt/project-files/osc-fh12-variant/eight-layer/eight-layer-boards.sha256",
+   "equal_to_hash_list": true,
+   "fh12_footprints": 62,
+   "fh12_k_end": 62
+  },
+  "mnta-osc-core": {
+   "path": "/mnt/project-files/osc-fh12-variant/mount-agnd/boards/mnta-osc-core/osc-core.kicad_pcb",
+   "sha256": "68e34bd5eedbeb1f9dac5f639fdad24c066dad482285955e678b968c07a44e26",
+   "hash_list": "/mnt/project-files/osc-fh12-variant/mount-agnd/mount-agnd-boards.sha256",
+   "equal_to_hash_list": true,
+   "fh12_footprints": 62,
+   "fh12_k_end": 62
+  }
+ },
+ "link_entries": 72,
+ "placed": 62,
+ "not_placed": [
+  {
+   "link": "P-K-P-L03.02.02.01",
+   "joint": "P-K",
+   "gone": "dissolved (consolidation)",
+   "placed_before_consolidation": true,
+   "riders_out": 2
+  },
+  {
+   "link": "P-K-P-L04.01.02.02",
+   "joint": "P-K",
+   "gone": "dissolved (consolidation)",
+   "placed_before_consolidation": true,
+   "riders_out": 4
+  },
+  {
+   "link": "P-K-P-L06.01.02.02",
+   "joint": "P-K",
+   "gone": "dissolved (consolidation)",
+   "placed_before_consolidation": true,
+   "riders_out": 6
+  },
+  {
+   "link": "P-K-P-L09.01.01.01",
+   "joint": "P-K",
+   "gone": "dissolved (consolidation)",
+   "placed_before_consolidation": true,
+   "riders_out": 2
+  },
+  {
+   "link": "P-K-P-L10.01.01.02",
+   "joint": "P-K",
+   "gone": "dissolved (consolidation)",
+   "placed_before_consolidation": true,
+   "riders_out": 5
+  },
+  {
+   "link": "P-K-P-L12.01.01.01",
+   "joint": "P-K",
+   "gone": "dissolved (consolidation)",
+   "placed_before_consolidation": true,
+   "riders_out": 7
+  },
+  {
+   "link": "P-K-P-L12.01.02.01",
+   "joint": "P-K",
+   "gone": "riders (way 1)",
+   "placed_before_consolidation": false,
+   "riders_out": 6
+  },
+  {
+   "link": "P-K-P-L14.01.01.01",
+   "joint": "P-K",
+   "gone": "riders (way 1)",
+   "placed_before_consolidation": false,
+   "riders_out": 6
+  },
+  {
+   "link": "P-K-P-L14.02.01.01",
+   "joint": "P-K",
+   "gone": "riders (way 1)",
+   "placed_before_consolidation": false,
+   "riders_out": 6
+  },
+  {
+   "link": "JL-P-K-P-L01.01.02.01",
+   "joint": "JL-P via K",
+   "gone": "dissolved (consolidation)",
+   "placed_before_consolidation": true,
+   "riders_out": 2
+  }
+ ],
+ "why_72_entries": "link-gate.json keeps every link the search created: 72 entries, 62 placed. 7 were placed and then dissolved by the consolidation pass (links_before 69, links_after 62; their signals rode out on other links), and 3 were never placed because their signals went as riders on other links ('riders (way 1)'). The summary block counts only the 62 placed links.",
+ "all_match": true,
+ "mismatched_links": [],
+ "slots": [
+  {
+   "link": "O-K-O1",
+   "joint": "O-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    11.75,
+    192.25,
+    17.25,
+    193.75
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    9.7,
+    199.4,
+    19.3,
+    205.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J702002",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      9.7,
+      199.4,
+      19.3,
+      205.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J702002",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      9.7,
+      199.4,
+      19.3,
+      205.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "O-K-O3",
+   "joint": "O-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    39.75,
+    182.25,
+    41.25,
+    187.75
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 5.5,
+   "K_connector": [
+    28.0,
+    180.2,
+    34.1,
+    189.8
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J702102",
+     "side": "B.Cu",
+     "cable_entry": "+x",
+     "box": [
+      28.0,
+      180.2,
+      34.1,
+      189.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J702102",
+     "side": "B.Cu",
+     "cable_entry": "+x",
+     "box": [
+      28.0,
+      180.2,
+      34.1,
+      189.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "O-K-O5",
+   "joint": "O-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    79.75,
+    190.25,
+    85.25,
+    191.75
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    77.7,
+    197.4,
+    87.3,
+    203.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J702202",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      77.7,
+      197.4,
+      87.3,
+      203.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J702202",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      77.7,
+      197.4,
+      87.3,
+      203.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JL-K-JL-L01",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "resited_run2e": false,
+   "slot": [
+    132.75,
+    31.25,
+    134.25,
+    52.75
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 21.5,
+   "K_connector": [
+    139.9,
+    29.2,
+    146.0,
+    54.8
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J700102",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      139.9,
+      29.2,
+      146.0,
+      54.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J700102",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      139.9,
+      29.2,
+      146.0,
+      54.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JL-K-JL-L02",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "resited_run2e": false,
+   "slot": [
+    120.75,
+    69.25,
+    122.25,
+    90.75
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 21.5,
+   "K_connector": [
+    127.9,
+    67.2,
+    134.0,
+    92.8
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J700202",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      127.9,
+      67.2,
+      134.0,
+      92.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J700202",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      127.9,
+      67.2,
+      134.0,
+      92.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JL-K-JL-L03",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "resited_run2e": true,
+   "slot": [
+    100.37,
+    110.1,
+    101.87,
+    131.6
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 21.5,
+   "K_connector": [
+    108.02,
+    108.05,
+    114.12,
+    133.65
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J700302",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      108.02,
+      108.05,
+      114.12,
+      133.65
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J700302",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      108.02,
+      108.05,
+      114.12,
+      133.65
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JL-K-JL-L04",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "resited_run2e": true,
+   "slot": [
+    31.12,
+    122.25,
+    32.62,
+    143.75
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 21.5,
+   "K_connector": [
+    19.37,
+    120.2,
+    25.47,
+    145.8
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J700402",
+     "side": "B.Cu",
+     "cable_entry": "+x",
+     "box": [
+      19.37,
+      120.2,
+      25.47,
+      145.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J700402",
+     "side": "B.Cu",
+     "cable_entry": "+x",
+     "box": [
+      19.37,
+      120.2,
+      25.47,
+      145.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JL-K-JL-L05",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "resited_run2e": true,
+   "slot": [
+    98.38,
+    33.24,
+    99.88,
+    54.74
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 21.5,
+   "K_connector": [
+    108.03,
+    31.19,
+    114.13,
+    56.79
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J700502",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      108.03,
+      31.19,
+      114.13,
+      56.79
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J700502",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      108.03,
+      31.19,
+      114.13,
+      56.79
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JL-K-JL-L06",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "resited_run2e": true,
+   "slot": [
+    116.25,
+    25.25,
+    117.75,
+    46.75
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 21.5,
+   "K_connector": [
+    123.4,
+    23.2,
+    129.5,
+    48.8
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J700602",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      123.4,
+      23.2,
+      129.5,
+      48.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J700602",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      123.4,
+      23.2,
+      129.5,
+      48.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JL-K-JL-L07",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "resited_run2e": true,
+   "slot": [
+    53.07,
+    122.46,
+    74.57,
+    123.96
+   ],
+   "slot_w_mm": 21.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    51.02,
+    129.61,
+    76.62,
+    135.71
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J700702",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      51.02,
+      129.61,
+      76.62,
+      135.71
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J700702",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      51.02,
+      129.61,
+      76.62,
+      135.71
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JL-K-JL-L08",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "resited_run2e": true,
+   "slot": [
+    123.34,
+    98.25,
+    124.84,
+    119.75
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 21.5,
+   "K_connector": [
+    130.49,
+    96.2,
+    136.59,
+    121.8
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J700802",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      130.49,
+      96.2,
+      136.59,
+      121.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J700802",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      130.49,
+      96.2,
+      136.59,
+      121.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JL-K-JL-L09",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "resited_run2e": false,
+   "slot": [
+    151.75,
+    115.25,
+    153.25,
+    136.75
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 21.5,
+   "K_connector": [
+    140.0,
+    113.2,
+    146.1,
+    138.8
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J700902",
+     "side": "B.Cu",
+     "cable_entry": "+x",
+     "box": [
+      140.0,
+      113.2,
+      146.1,
+      138.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J700902",
+     "side": "B.Cu",
+     "cable_entry": "+x",
+     "box": [
+      140.0,
+      113.2,
+      146.1,
+      138.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JR-K-JR-L01",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "resited_run2e": false,
+   "slot": [
+    277.85,
+    28.45,
+    279.35,
+    49.95
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 21.5,
+   "K_connector": [
+    266.1,
+    26.4,
+    272.2,
+    52.0
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J701302",
+     "side": "B.Cu",
+     "cable_entry": "+x",
+     "box": [
+      266.1,
+      26.4,
+      272.2,
+      52.0
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J701302",
+     "side": "B.Cu",
+     "cable_entry": "+x",
+     "box": [
+      266.1,
+      26.4,
+      272.2,
+      52.0
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JR-K-JR-L02",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "resited_run2e": false,
+   "slot": [
+    205.25,
+    23.65,
+    206.75,
+    45.15
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 21.5,
+   "K_connector": [
+    212.4,
+    21.6,
+    218.5,
+    47.2
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J701402",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      212.4,
+      21.6,
+      218.5,
+      47.2
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J701402",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      212.4,
+      21.6,
+      218.5,
+      47.2
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JR-K-JR-L03",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "resited_run2e": false,
+   "slot": [
+    252.75,
+    69.25,
+    254.25,
+    90.75
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 21.5,
+   "K_connector": [
+    241.0,
+    67.2,
+    247.1,
+    92.8
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J701502",
+     "side": "B.Cu",
+     "cable_entry": "+x",
+     "box": [
+      241.0,
+      67.2,
+      247.1,
+      92.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J701502",
+     "side": "B.Cu",
+     "cable_entry": "+x",
+     "box": [
+      241.0,
+      67.2,
+      247.1,
+      92.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JR-K-JR-L04",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "resited_run2e": false,
+   "slot": [
+    207.25,
+    69.25,
+    208.75,
+    90.75
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 21.5,
+   "K_connector": [
+    214.4,
+    67.2,
+    220.5,
+    92.8
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J701602",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      214.4,
+      67.2,
+      220.5,
+      92.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J701602",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      214.4,
+      67.2,
+      220.5,
+      92.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JR-K-JR-L05",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "resited_run2e": false,
+   "slot": [
+    285.85,
+    122.45,
+    287.35,
+    143.95
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 21.5,
+   "K_connector": [
+    293.0,
+    120.4,
+    299.1,
+    146.0
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J701702",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      293.0,
+      120.4,
+      299.1,
+      146.0
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J701702",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      293.0,
+      120.4,
+      299.1,
+      146.0
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JR-K-JR-L06",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "resited_run2e": false,
+   "slot": [
+    185.85,
+    128.45,
+    187.35,
+    149.95
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 21.5,
+   "K_connector": [
+    174.1,
+    126.4,
+    180.2,
+    152.0
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J701802",
+     "side": "B.Cu",
+     "cable_entry": "+x",
+     "box": [
+      174.1,
+      126.4,
+      180.2,
+      152.0
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J701802",
+     "side": "B.Cu",
+     "cable_entry": "+x",
+     "box": [
+      174.1,
+      126.4,
+      180.2,
+      152.0
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JR-K-JR-L07",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "resited_run2e": false,
+   "slot": [
+    253.5833,
+    127.9167,
+    255.0833,
+    149.4167
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 21.5,
+   "K_connector": [
+    260.7333,
+    125.8667,
+    266.8333,
+    151.4667
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J701902",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      260.733,
+      125.867,
+      266.833,
+      151.467
+     ],
+     "max_corner_diff_mm": 0.0003,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J701902",
+     "side": "B.Cu",
+     "cable_entry": "-x",
+     "box": [
+      260.733,
+      125.867,
+      266.833,
+      151.467
+     ],
+     "max_corner_diff_mm": 0.0003,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "resited_run2e": false,
+   "slot": [
+    303.0833,
+    202.5417,
+    311.5833,
+    204.0417
+   ],
+   "slot_w_mm": 8.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    301.0333,
+    209.6917,
+    313.6333,
+    215.7917
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J702302",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      301.033,
+      209.692,
+      313.633,
+      215.792
+     ],
+     "max_corner_diff_mm": 0.0003,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J702302",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      301.033,
+      209.692,
+      313.633,
+      215.792
+     ],
+     "max_corner_diff_mm": 0.0003,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "resited_run2e": false,
+   "slot": [
+    282.75,
+    183.25,
+    291.25,
+    184.75
+   ],
+   "slot_w_mm": 8.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    280.7,
+    171.5,
+    293.3,
+    177.6
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J702402",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      280.7,
+      171.5,
+      293.3,
+      177.6
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J702402",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      280.7,
+      171.5,
+      293.3,
+      177.6
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "resited_run2e": false,
+   "slot": [
+    249.0,
+    212.6875,
+    257.5,
+    214.1875
+   ],
+   "slot_w_mm": 8.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    246.95,
+    219.8375,
+    259.55,
+    225.9375
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J702502",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      246.95,
+      219.837,
+      259.55,
+      225.938
+     ],
+     "max_corner_diff_mm": 0.0005,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J702502",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      246.95,
+      219.837,
+      259.55,
+      225.938
+     ],
+     "max_corner_diff_mm": 0.0005,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L02.01.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "resited_run2e": false,
+   "slot": [
+    282.5,
+    218.9375,
+    291.0,
+    220.4375
+   ],
+   "slot_w_mm": 8.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    280.45,
+    226.0875,
+    293.05,
+    232.1875
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J702602",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      280.45,
+      226.087,
+      293.05,
+      232.188
+     ],
+     "max_corner_diff_mm": 0.0005,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J702602",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      280.45,
+      226.087,
+      293.05,
+      232.188
+     ],
+     "max_corner_diff_mm": 0.0005,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L03.01",
+   "joint": "P-K",
+   "size": "FH12-N26",
+   "resited_run2e": false,
+   "slot": [
+    207.4167,
+    191.5833,
+    221.9167,
+    193.0833
+   ],
+   "slot_w_mm": 14.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    205.3667,
+    179.8333,
+    223.9667,
+    185.9333
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J702702",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      205.367,
+      179.833,
+      223.967,
+      185.933
+     ],
+     "max_corner_diff_mm": 0.0003,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J702702",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      205.367,
+      179.833,
+      223.967,
+      185.933
+     ],
+     "max_corner_diff_mm": 0.0003,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L03.02.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "resited_run2e": false,
+   "slot": [
+    231.0,
+    212.125,
+    239.5,
+    213.625
+   ],
+   "slot_w_mm": 8.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    228.95,
+    219.275,
+    241.55,
+    225.375
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J702802",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      228.95,
+      219.275,
+      241.55,
+      225.375
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J702802",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      228.95,
+      219.275,
+      241.55,
+      225.375
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L04.01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    215.75,
+    255.25,
+    221.25,
+    256.75
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    213.7,
+    262.4,
+    223.3,
+    268.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J702902",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      213.7,
+      262.4,
+      223.3,
+      268.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J702902",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      213.7,
+      262.4,
+      223.3,
+      268.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L04.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    232.75,
+    255.25,
+    238.25,
+    256.75
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    230.7,
+    262.4,
+    240.3,
+    268.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J703002",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      230.7,
+      262.4,
+      240.3,
+      268.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J703002",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      230.7,
+      262.4,
+      240.3,
+      268.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L04.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    208.0833,
+    239.5833,
+    213.5833,
+    241.0833
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    206.0333,
+    246.7333,
+    215.6333,
+    252.8333
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J703102",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      206.033,
+      246.733,
+      215.633,
+      252.833
+     ],
+     "max_corner_diff_mm": 0.0003,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J703102",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      206.033,
+      246.733,
+      215.633,
+      252.833
+     ],
+     "max_corner_diff_mm": 0.0003,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L04.02.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    249.75,
+    255.25,
+    255.25,
+    256.75
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    247.7,
+    262.4,
+    257.3,
+    268.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J703202",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      247.7,
+      262.4,
+      257.3,
+      268.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J703202",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      247.7,
+      262.4,
+      257.3,
+      268.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L04.02.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    241.25,
+    267.75,
+    246.75,
+    269.25
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    239.2,
+    256.0,
+    248.8,
+    262.1
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J703302",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      239.2,
+      256.0,
+      248.8,
+      262.1
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J703302",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      239.2,
+      256.0,
+      248.8,
+      262.1
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L05.01.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "resited_run2e": false,
+   "slot": [
+    248.25,
+    199.0,
+    256.75,
+    200.5
+   ],
+   "slot_w_mm": 8.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    246.2,
+    206.15,
+    258.8,
+    212.25
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J703402",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      246.2,
+      206.15,
+      258.8,
+      212.25
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J703402",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      246.2,
+      206.15,
+      258.8,
+      212.25
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L06.01.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "resited_run2e": false,
+   "slot": [
+    28.45,
+    239.05,
+    36.95,
+    240.55
+   ],
+   "slot_w_mm": 8.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    26.4,
+    246.2,
+    39.0,
+    252.3
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J703502",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      26.4,
+      246.2,
+      39.0,
+      252.3
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J703502",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      26.4,
+      246.2,
+      39.0,
+      252.3
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L06.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    37.25,
+    274.75,
+    42.75,
+    276.25
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    35.2,
+    281.9,
+    44.8,
+    288.0
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J703602",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      35.2,
+      281.9,
+      44.8,
+      288.0
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J703602",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      35.2,
+      281.9,
+      44.8,
+      288.0
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L06.02",
+   "joint": "P-K",
+   "size": "FH12-N26",
+   "resited_run2e": false,
+   "slot": [
+    8.25,
+    226.25,
+    22.75,
+    227.75
+   ],
+   "slot_w_mm": 14.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    6.2,
+    233.4,
+    24.8,
+    239.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J703702",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      6.2,
+      233.4,
+      24.8,
+      239.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J703702",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      6.2,
+      233.4,
+      24.8,
+      239.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L06.03.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "resited_run2e": false,
+   "slot": [
+    61.25,
+    241.25,
+    69.75,
+    242.75
+   ],
+   "slot_w_mm": 8.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    59.2,
+    248.4,
+    71.8,
+    254.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J703802",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      59.2,
+      248.4,
+      71.8,
+      254.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J703802",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      59.2,
+      248.4,
+      71.8,
+      254.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L07",
+   "joint": "P-K",
+   "size": "FH12-N40",
+   "resited_run2e": false,
+   "slot": [
+    36.625,
+    213.1875,
+    58.125,
+    214.6875
+   ],
+   "slot_w_mm": 21.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    34.575,
+    220.3375,
+    60.175,
+    226.4375
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J703902",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      34.575,
+      220.337,
+      60.175,
+      226.438
+     ],
+     "max_corner_diff_mm": 0.0005,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J703902",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      34.575,
+      220.337,
+      60.175,
+      226.438
+     ],
+     "max_corner_diff_mm": 0.0005,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L08",
+   "joint": "P-K",
+   "size": "FH12-N40",
+   "resited_run2e": false,
+   "slot": [
+    62.6389,
+    212.8556,
+    84.1389,
+    214.3556
+   ],
+   "slot_w_mm": 21.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    60.5889,
+    220.0056,
+    86.1889,
+    226.1056
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J704002",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      60.589,
+      220.006,
+      86.189,
+      226.106
+     ],
+     "max_corner_diff_mm": 0.0004,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J704002",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      60.589,
+      220.006,
+      86.189,
+      226.106
+     ],
+     "max_corner_diff_mm": 0.0004,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L10.01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    97.0833,
+    284.0833,
+    98.5833,
+    289.5833
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 5.5,
+   "K_connector": [
+    85.3333,
+    282.0333,
+    91.4333,
+    291.6333
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J704102",
+     "side": "B.Cu",
+     "cable_entry": "+x",
+     "box": [
+      85.333,
+      282.033,
+      91.433,
+      291.633
+     ],
+     "max_corner_diff_mm": 0.0003,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J704102",
+     "side": "B.Cu",
+     "cable_entry": "+x",
+     "box": [
+      85.333,
+      282.033,
+      91.433,
+      291.633
+     ],
+     "max_corner_diff_mm": 0.0003,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L10.01.02",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "resited_run2e": false,
+   "slot": [
+    103.5,
+    255.75,
+    112.0,
+    257.25
+   ],
+   "slot_w_mm": 8.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    101.45,
+    244.0,
+    114.05,
+    250.1
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J704202",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      101.45,
+      244.0,
+      114.05,
+      250.1
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J704202",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      101.45,
+      244.0,
+      114.05,
+      250.1
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L10.02",
+   "joint": "P-K",
+   "size": "FH12-N26",
+   "resited_run2e": false,
+   "slot": [
+    74.25,
+    240.25,
+    88.75,
+    241.75
+   ],
+   "slot_w_mm": 14.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    72.2,
+    247.4,
+    90.8,
+    253.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J704302",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      72.2,
+      247.4,
+      90.8,
+      253.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J704302",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      72.2,
+      247.4,
+      90.8,
+      253.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L11.01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    88.25,
+    197.75,
+    93.75,
+    199.25
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    86.2,
+    186.0,
+    95.8,
+    192.1
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J704402",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      86.2,
+      186.0,
+      95.8,
+      192.1
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J704402",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      86.2,
+      186.0,
+      95.8,
+      192.1
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L11.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    129.25,
+    188.25,
+    134.75,
+    189.75
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    127.2,
+    195.4,
+    136.8,
+    201.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J704502",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      127.2,
+      195.4,
+      136.8,
+      201.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J704502",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      127.2,
+      195.4,
+      136.8,
+      201.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L11.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    147.75,
+    188.25,
+    153.25,
+    189.75
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    145.7,
+    195.4,
+    155.3,
+    201.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J704602",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      145.7,
+      195.4,
+      155.3,
+      201.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J704602",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      145.7,
+      195.4,
+      155.3,
+      201.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L12.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    122.4167,
+    220.25,
+    127.9167,
+    221.75
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    120.3667,
+    227.4,
+    129.9667,
+    233.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J704702",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      120.367,
+      227.4,
+      129.967,
+      233.5
+     ],
+     "max_corner_diff_mm": 0.0003,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J704702",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      120.367,
+      227.4,
+      129.967,
+      233.5
+     ],
+     "max_corner_diff_mm": 0.0003,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L12.01.02.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    121.0,
+    254.75,
+    126.5,
+    256.25
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    118.95,
+    243.0,
+    128.55,
+    249.1
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J704802",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      118.95,
+      243.0,
+      128.55,
+      249.1
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J704802",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      118.95,
+      243.0,
+      128.55,
+      249.1
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L12.02.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    139.25,
+    235.5,
+    144.75,
+    237.0
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    137.2,
+    223.75,
+    146.8,
+    229.85
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J704902",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      137.2,
+      223.75,
+      146.8,
+      229.85
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J704902",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      137.2,
+      223.75,
+      146.8,
+      229.85
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L12.02.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    156.25,
+    236.25,
+    161.75,
+    237.75
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    154.2,
+    243.4,
+    163.8,
+    249.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J705002",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      154.2,
+      243.4,
+      163.8,
+      249.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J705002",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      154.2,
+      243.4,
+      163.8,
+      249.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L13.01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    198.4167,
+    196.6667,
+    203.9167,
+    198.1667
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    196.3667,
+    203.8167,
+    205.9667,
+    209.9167
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J705102",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      196.367,
+      203.817,
+      205.967,
+      209.917
+     ],
+     "max_corner_diff_mm": 0.0003,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J705102",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      196.367,
+      203.817,
+      205.967,
+      209.917
+     ],
+     "max_corner_diff_mm": 0.0003,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L13.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    173.25,
+    195.5,
+    178.75,
+    197.0
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    171.2,
+    183.75,
+    180.8,
+    189.85
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J705202",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      171.2,
+      183.75,
+      180.8,
+      189.85
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J705202",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      171.2,
+      183.75,
+      180.8,
+      189.85
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L13.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    156.25,
+    192.25,
+    161.75,
+    193.75
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    154.2,
+    180.5,
+    163.8,
+    186.6
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J705302",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      154.2,
+      180.5,
+      163.8,
+      186.6
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J705302",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      154.2,
+      180.5,
+      163.8,
+      186.6
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L14.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    139.25,
+    276.25,
+    144.75,
+    277.75
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    137.2,
+    283.4,
+    146.8,
+    289.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J705402",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      137.2,
+      283.4,
+      146.8,
+      289.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J705402",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      137.2,
+      283.4,
+      146.8,
+      289.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L14.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    156.25,
+    278.25,
+    161.75,
+    279.75
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    154.2,
+    285.4,
+    163.8,
+    291.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J705502",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      154.2,
+      285.4,
+      163.8,
+      291.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J705502",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      154.2,
+      285.4,
+      163.8,
+      291.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L14.01.02.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    173.25,
+    270.25,
+    178.75,
+    271.75
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    171.2,
+    277.4,
+    180.8,
+    283.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J705602",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      171.2,
+      277.4,
+      180.8,
+      283.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J705602",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      171.2,
+      277.4,
+      180.8,
+      283.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L14.02.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    190.25,
+    270.75,
+    195.75,
+    272.25
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    188.2,
+    277.9,
+    197.8,
+    284.0
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J705702",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      188.2,
+      277.9,
+      197.8,
+      284.0
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J705702",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      188.2,
+      277.9,
+      197.8,
+      284.0
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L15.01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    207.25,
+    267.5833,
+    212.75,
+    269.0833
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    205.2,
+    255.8333,
+    214.8,
+    261.9333
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J705802",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      205.2,
+      255.833,
+      214.8,
+      261.933
+     ],
+     "max_corner_diff_mm": 0.0003,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J705802",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      205.2,
+      255.833,
+      214.8,
+      261.933
+     ],
+     "max_corner_diff_mm": 0.0003,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L15.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    190.25,
+    240.25,
+    195.75,
+    241.75
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    188.2,
+    247.4,
+    197.8,
+    253.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J705902",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      188.2,
+      247.4,
+      197.8,
+      253.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J705902",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      188.2,
+      247.4,
+      197.8,
+      253.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L15.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    190.25,
+    226.25,
+    195.75,
+    227.75
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    188.2,
+    233.4,
+    197.8,
+    239.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J706002",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      188.2,
+      233.4,
+      197.8,
+      239.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J706002",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      188.2,
+      233.4,
+      197.8,
+      239.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L15.01.02.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    173.25,
+    230.75,
+    178.75,
+    232.25
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    171.2,
+    237.9,
+    180.8,
+    244.0
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J706102",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      171.2,
+      237.9,
+      180.8,
+      244.0
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J706102",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      171.2,
+      237.9,
+      180.8,
+      244.0
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "P-K-P-L15.02.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    190.25,
+    212.25,
+    195.75,
+    213.75
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    188.2,
+    219.4,
+    197.8,
+    225.5
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J706202",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      188.2,
+      219.4,
+      197.8,
+      225.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J706202",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      188.2,
+      219.4,
+      197.8,
+      225.5
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JL-P-K-JL-L01",
+   "joint": "JL-P via K",
+   "size": "FH12-N40",
+   "resited_run2e": false,
+   "slot": [
+    46.75,
+    127.25,
+    48.25,
+    148.75
+   ],
+   "slot_w_mm": 1.5,
+   "slot_h_mm": 21.5,
+   "K_connector": [
+    35.0,
+    125.2,
+    41.1,
+    150.8
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J701002",
+     "side": "B.Cu",
+     "cable_entry": "+x",
+     "box": [
+      35.0,
+      125.2,
+      41.1,
+      150.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J701002",
+     "side": "B.Cu",
+     "cable_entry": "+x",
+     "box": [
+      35.0,
+      125.2,
+      41.1,
+      150.8
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JL-P-K-P-L01.01.01.01",
+   "joint": "JL-P via K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    54.25,
+    268.25,
+    59.75,
+    269.75
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    52.2,
+    256.5,
+    61.8,
+    262.6
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J701102",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      52.2,
+      256.5,
+      61.8,
+      262.6
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J701102",
+     "side": "B.Cu",
+     "cable_entry": "+y",
+     "box": [
+      52.2,
+      256.5,
+      61.8,
+      262.6
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  },
+  {
+   "link": "JL-P-K-P-L01.01.01.02",
+   "joint": "JL-P via K",
+   "size": "FH12-N8",
+   "resited_run2e": false,
+   "slot": [
+    71.25,
+    274.75,
+    76.75,
+    276.25
+   ],
+   "slot_w_mm": 5.5,
+   "slot_h_mm": 1.5,
+   "K_connector": [
+    69.2,
+    281.9,
+    78.8,
+    288.0
+   ],
+   "variants": {
+    "v8-osc-core": {
+     "found": true,
+     "ref": "J701202",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      69.2,
+      281.9,
+      78.8,
+      288.0
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    },
+    "mnta-osc-core": {
+     "found": true,
+     "ref": "J701202",
+     "side": "B.Cu",
+     "cable_entry": "-y",
+     "box": [
+      69.2,
+      281.9,
+      78.8,
+      288.0
+     ],
+     "max_corner_diff_mm": 0.0,
+     "match": true
+    }
+   }
+  }
+ ],
+ "slot_sizes": [
+  [
+   1.5,
+   5.5
+  ],
+  [
+   1.5,
+   21.5
+  ],
+  [
+   5.5,
+   1.5
+  ],
+  [
+   8.5,
+   1.5
+  ],
+  [
+   14.5,
+   1.5
+  ],
+  [
+   21.5,
+   1.5
+  ]
+ ]
+}

@@ -1,0 +1,4557 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "rule": "JR ways out (DS-343, brief Addendum 1) stage 1d: tie census for S3 and its link positions. Host python, desk only.\n\nUsage: s1d_ties.py OUT.json   (repository root)\nInputs: s1a-census.json (the 75 panel ties of S3 and the 49 link nets that become local to K), the C4 trial start board\nextract (pads and nets), link-gate.json (the 7 JR-K links and their position classes), the TMUX7412FRRPR owner pin map,\nand design/reports/current/compact-led-61.json, envelope.json and mix4_vca.json (LED current figures).\nKind per tie: \"jack input\" (tip to a TMUX7412 S1, the jack-input fault isolation switch), \"jack output\" (tip to a series\nresistor), \"LED\" (an LED pad of locked hardware); switch contacts and pots: none on JR. \"Drives\": the moved parts on the net\nand the integrated-circuit pins they reach through series two-pad parts (up to three parts away). Node-side check: a jack input whose net reaches an\nintegrated-circuit pin other than the TMUX7412 S1, or no protection part, is a STOP.\nPositions (DS-77 and DS-343): every unused position is AGND and counts as a ground. The 49 freed link nets leave their\npositions unused. Existing signals and classes stay where they are. A new tie takes an unused position whose neighbours\nare not signals, except an LED net may sit beside its own LED's other net (an LED pair: ground on each outer side, never at\nposition 1 or 40, no audio or CV tie beside it); a jack input (high impedance) is never at position 1 or 40 (ground on both sides); a jack output\nfollows the present pattern (no signal beside it). Order: LED pairs, then jack inputs, then jack outputs; each into the\nlowest link and position that fits. A tie that does not fit goes to an added 40-way link filled the same way. More than\none added link is a STOP. Unvalidated draft tooling.\n",
+ "set": [
+  "M4A",
+  "M4B",
+  "E5",
+  "E6",
+  "E3",
+  "W1"
+ ],
+ "ties": 75,
+ "kinds": {
+  "jack input": 22,
+  "LED": 38,
+  "jack output": 15
+ },
+ "node_side_stops": [],
+ "led_parts": 19,
+ "led_nets": 38,
+ "freed_positions_found": 49,
+ "freed_expected": 49,
+ "positions": {
+  "present_links_after": {
+   "signals": 136,
+   "grounds": 111,
+   "unused": 33
+  },
+  "added_links": 1,
+  "added_links_detail": [
+   {
+    "id": "JR-K-JR-L08 (added)",
+    "signals": 8,
+    "unused_as_ground": 32
+   }
+  ],
+  "ties_placed": 75,
+  "neighbour_rule_breaches": []
+ },
+ "links_after": [
+  {
+   "id": "JR-K-JR-L01",
+   "positions": [
+    [
+     1,
+     "signal",
+     "TIE-OUTPUT",
+     "/M4A/SUM_TIP"
+    ],
+    [
+     2,
+     "ground",
+     null,
+     null
+    ],
+    [
+     3,
+     "signal",
+     "ANALOGUE",
+     "/M4A/C2169e5_LED_K"
+    ],
+    [
+     4,
+     "ground",
+     null,
+     null
+    ],
+    [
+     5,
+     "signal",
+     "ANALOGUE",
+     "/M4A/C320656_LED_A"
+    ],
+    [
+     6,
+     "ground",
+     null,
+     null
+    ],
+    [
+     7,
+     "signal",
+     "PRECISION",
+     "/A03/REF5"
+    ],
+    [
+     8,
+     "ground",
+     null,
+     null
+    ],
+    [
+     9,
+     "signal",
+     "PRECISION",
+     "/A03/REFN5"
+    ],
+    [
+     10,
+     "ground",
+     null,
+     null
+    ],
+    [
+     11,
+     "signal",
+     "ANALOGUE",
+     "/A03/SUM_NEG"
+    ],
+    [
+     12,
+     "ground",
+     null,
+     null
+    ],
+    [
+     13,
+     "signal",
+     "ANALOGUE",
+     "/A04/IN_BUFFER"
+    ],
+    [
+     14,
+     "ground",
+     null,
+     null
+    ],
+    [
+     15,
+     "signal",
+     "ANALOGUE",
+     "/A04/OFFSET_BUFFER"
+    ],
+    [
+     16,
+     "ground",
+     null,
+     null
+    ],
+    [
+     17,
+     "signal",
+     "PRECISION",
+     "/A04/REF5"
+    ],
+    [
+     18,
+     "ground",
+     null,
+     null
+    ],
+    [
+     19,
+     "signal",
+     "PRECISION",
+     "/A04/REFN5"
+    ],
+    [
+     20,
+     "ground",
+     null,
+     null
+    ],
+    [
+     21,
+     "signal",
+     "ANALOGUE",
+     "/A04/SUM_NEG"
+    ],
+    [
+     22,
+     "ground",
+     null,
+     null
+    ],
+    [
+     23,
+     "signal",
+     "ANALOGUE",
+     "/A05/IN_BUFFER"
+    ],
+    [
+     24,
+     "ground",
+     null,
+     null
+    ],
+    [
+     25,
+     "signal",
+     "ANALOGUE",
+     "/A05/OFFSET_BUFFER"
+    ],
+    [
+     26,
+     "ground",
+     null,
+     null
+    ],
+    [
+     27,
+     "signal",
+     "PRECISION",
+     "/A05/REF5"
+    ],
+    [
+     28,
+     "ground",
+     null,
+     null
+    ],
+    [
+     29,
+     "signal",
+     "PRECISION",
+     "/A05/REFN5"
+    ],
+    [
+     30,
+     "ground",
+     null,
+     null
+    ],
+    [
+     31,
+     "signal",
+     "ANALOGUE",
+     "/A05/SUM_NEG"
+    ],
+    [
+     32,
+     "ground",
+     null,
+     null
+    ],
+    [
+     33,
+     "signal",
+     "ANALOGUE",
+     "/A06/IN_BUFFER"
+    ],
+    [
+     34,
+     "ground",
+     null,
+     null
+    ],
+    [
+     35,
+     "signal",
+     "ANALOGUE",
+     "/A06/OFFSET_BUFFER"
+    ],
+    [
+     36,
+     "ground",
+     null,
+     null
+    ],
+    [
+     37,
+     "signal",
+     "PRECISION",
+     "/A06/REF5"
+    ],
+    [
+     38,
+     "ground",
+     null,
+     null
+    ],
+    [
+     39,
+     "signal",
+     "ANALOGUE",
+     "/M4A/C2169e5_LED_A"
+    ],
+    [
+     40,
+     "unused",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "JR-K-JR-L02",
+   "positions": [
+    [
+     1,
+     "signal",
+     "ANALOGUE",
+     "/A01/IN_BUFFER"
+    ],
+    [
+     2,
+     "ground",
+     null,
+     null
+    ],
+    [
+     3,
+     "signal",
+     "PRECISION",
+     "/A01/REF5"
+    ],
+    [
+     4,
+     "ground",
+     null,
+     null
+    ],
+    [
+     5,
+     "signal",
+     "PRECISION",
+     "/A01/REFN5"
+    ],
+    [
+     6,
+     "ground",
+     null,
+     null
+    ],
+    [
+     7,
+     "signal",
+     "ANALOGUE",
+     "/A01/SUM_NEG"
+    ],
+    [
+     8,
+     "ground",
+     null,
+     null
+    ],
+    [
+     9,
+     "signal",
+     "ANALOGUE",
+     "/A02/IN_BUFFER"
+    ],
+    [
+     10,
+     "ground",
+     null,
+     null
+    ],
+    [
+     11,
+     "signal",
+     "ANALOGUE",
+     "/A02/OFFSET_BUFFER"
+    ],
+    [
+     12,
+     "ground",
+     null,
+     null
+    ],
+    [
+     13,
+     "signal",
+     "PRECISION",
+     "/A02/REF5"
+    ],
+    [
+     14,
+     "ground",
+     null,
+     null
+    ],
+    [
+     15,
+     "signal",
+     "TIE-HIGH-Z",
+     "/M4A/3_TIP"
+    ],
+    [
+     16,
+     "ground",
+     null,
+     null
+    ],
+    [
+     17,
+     "signal",
+     "ANALOGUE",
+     "/E3/C8c002f_LED_A"
+    ],
+    [
+     18,
+     "ground",
+     null,
+     null
+    ],
+    [
+     19,
+     "signal",
+     "ANALOGUE",
+     "/E3/C8c002f_LED_K"
+    ],
+    [
+     20,
+     "ground",
+     null,
+     null
+    ],
+    [
+     21,
+     "signal",
+     "ANALOGUE",
+     "/E3/C9f1934_LED_A"
+    ],
+    [
+     22,
+     "ground",
+     null,
+     null
+    ],
+    [
+     23,
+     "signal",
+     "ANALOGUE",
+     "/E3/C9f1934_LED_K"
+    ],
+    [
+     24,
+     "ground",
+     null,
+     null
+    ],
+    [
+     25,
+     "signal",
+     "ANALOGUE",
+     "/E3/Cae74f8_LED_A"
+    ],
+    [
+     26,
+     "ground",
+     null,
+     null
+    ],
+    [
+     27,
+     "signal",
+     "ANALOGUE",
+     "/E3/Cae74f8_LED_K"
+    ],
+    [
+     28,
+     "ground",
+     null,
+     null
+    ],
+    [
+     29,
+     "signal",
+     "TIE-HIGH-Z",
+     "/M4A/4_TIP"
+    ],
+    [
+     30,
+     "ground",
+     null,
+     null
+    ],
+    [
+     31,
+     "signal",
+     "PRECISION",
+     "/A02/REFN5"
+    ],
+    [
+     32,
+     "ground",
+     null,
+     null
+    ],
+    [
+     33,
+     "signal",
+     "ANALOGUE",
+     "/A02/SUM_NEG"
+    ],
+    [
+     34,
+     "ground",
+     null,
+     null
+    ],
+    [
+     35,
+     "signal",
+     "ANALOGUE",
+     "/A03/IN_BUFFER"
+    ],
+    [
+     36,
+     "ground",
+     null,
+     null
+    ],
+    [
+     37,
+     "signal",
+     "ANALOGUE",
+     "/A03/OFFSET_BUFFER"
+    ],
+    [
+     38,
+     "ground",
+     null,
+     null
+    ],
+    [
+     39,
+     "signal",
+     "ANALOGUE",
+     "/A01/OFFSET_BUFFER"
+    ],
+    [
+     40,
+     "unused",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "JR-K-JR-L03",
+   "positions": [
+    [
+     1,
+     "signal",
+     "ANALOGUE",
+     "/E2/FALL_BUFFER"
+    ],
+    [
+     2,
+     "ground",
+     null,
+     null
+    ],
+    [
+     3,
+     "signal",
+     "ANALOGUE",
+     "/E2/SIG_BUFFER"
+    ],
+    [
+     4,
+     "ground",
+     null,
+     null
+    ],
+    [
+     5,
+     "signal",
+     "ANALOGUE",
+     "/E2/STAGE_HIGH"
+    ],
+    [
+     6,
+     "ground",
+     null,
+     null
+    ],
+    [
+     7,
+     "signal",
+     "ANALOGUE",
+     "/M4A/C320656_LED_K"
+    ],
+    [
+     8,
+     "ground",
+     null,
+     null
+    ],
+    [
+     9,
+     "signal",
+     "TIE-HIGH-Z",
+     "/M4A/1_TIP"
+    ],
+    [
+     10,
+     "ground",
+     null,
+     null
+    ],
+    [
+     11,
+     "signal",
+     "ANALOGUE",
+     "/M4A/Cd59875_LED_A"
+    ],
+    [
+     12,
+     "ground",
+     null,
+     null
+    ],
+    [
+     13,
+     "signal",
+     "TIE-HIGH-Z",
+     "/M4A/2_TIP"
+    ],
+    [
+     14,
+     "ground",
+     null,
+     null
+    ],
+    [
+     15,
+     "signal",
+     "TIE-HIGH-Z",
+     "/M4A/ATTEN_TIP"
+    ],
+    [
+     16,
+     "ground",
+     null,
+     null
+    ],
+    [
+     17,
+     "signal",
+     "TIE-HIGH-Z",
+     "/M4B/4_TIP"
+    ],
+    [
+     18,
+     "ground",
+     null,
+     null
+    ],
+    [
+     19,
+     "signal",
+     "ANALOGUE",
+     "/M4A/Cd59875_LED_K"
+    ],
+    [
+     20,
+     "ground",
+     null,
+     null
+    ],
+    [
+     21,
+     "signal",
+     "ANALOGUE",
+     "/E4/BIP_CORE"
+    ],
+    [
+     22,
+     "ground",
+     null,
+     null
+    ],
+    [
+     23,
+     "signal",
+     "ANALOGUE",
+     "/E4/ENV_BUFFER"
+    ],
+    [
+     24,
+     "ground",
+     null,
+     null
+    ],
+    [
+     25,
+     "signal",
+     "ANALOGUE",
+     "/E4/EOC"
+    ],
+    [
+     26,
+     "ground",
+     null,
+     null
+    ],
+    [
+     27,
+     "signal",
+     "ANALOGUE",
+     "/E4/FALL_BUFFER"
+    ],
+    [
+     28,
+     "ground",
+     null,
+     null
+    ],
+    [
+     29,
+     "signal",
+     "ANALOGUE",
+     "/E4/RISE_BUFFER"
+    ],
+    [
+     30,
+     "ground",
+     null,
+     null
+    ],
+    [
+     31,
+     "signal",
+     "ANALOGUE",
+     "/E2/RISE_BUFFER"
+    ],
+    [
+     32,
+     "unused",
+     null,
+     null
+    ],
+    [
+     33,
+     "signal",
+     "LED",
+     "/M4A/C412fd1_LED_A"
+    ],
+    [
+     34,
+     "signal",
+     "LED",
+     "/M4A/C412fd1_LED_K"
+    ],
+    [
+     35,
+     "unused",
+     null,
+     null
+    ],
+    [
+     36,
+     "signal",
+     "LED",
+     "/M4A/C93bba0_LED_A"
+    ],
+    [
+     37,
+     "signal",
+     "LED",
+     "/M4A/C93bba0_LED_K"
+    ],
+    [
+     38,
+     "unused",
+     null,
+     null
+    ],
+    [
+     39,
+     "signal",
+     "TIE-HIGH-Z",
+     "/M4B/3_TIP"
+    ],
+    [
+     40,
+     "unused",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "JR-K-JR-L04",
+   "positions": [
+    [
+     1,
+     "signal",
+     "ANALOGUE",
+     "/E1/STAGE_HIGH"
+    ],
+    [
+     2,
+     "ground",
+     null,
+     null
+    ],
+    [
+     3,
+     "signal",
+     "ANALOGUE",
+     "/E2/ENV_BUFFER"
+    ],
+    [
+     4,
+     "ground",
+     null,
+     null
+    ],
+    [
+     5,
+     "signal",
+     "ANALOGUE",
+     "/E2/EOC"
+    ],
+    [
+     6,
+     "ground",
+     null,
+     null
+    ],
+    [
+     7,
+     "signal",
+     "PRECISION",
+     "/A06/REFN5"
+    ],
+    [
+     8,
+     "ground",
+     null,
+     null
+    ],
+    [
+     9,
+     "signal",
+     "ANALOGUE",
+     "/A06/SUM_NEG"
+    ],
+    [
+     10,
+     "ground",
+     null,
+     null
+    ],
+    [
+     11,
+     "signal",
+     "ANALOGUE",
+     "/E1/BIP_CORE"
+    ],
+    [
+     12,
+     "ground",
+     null,
+     null
+    ],
+    [
+     13,
+     "signal",
+     "ANALOGUE",
+     "/E1/ENV_BUFFER"
+    ],
+    [
+     14,
+     "ground",
+     null,
+     null
+    ],
+    [
+     15,
+     "signal",
+     "ANALOGUE",
+     "/E1/EOC"
+    ],
+    [
+     16,
+     "ground",
+     null,
+     null
+    ],
+    [
+     17,
+     "signal",
+     "ANALOGUE",
+     "/E1/FALL_BUFFER"
+    ],
+    [
+     18,
+     "ground",
+     null,
+     null
+    ],
+    [
+     19,
+     "signal",
+     "ANALOGUE",
+     "/E1/RISE_BUFFER"
+    ],
+    [
+     20,
+     "ground",
+     null,
+     null
+    ],
+    [
+     21,
+     "signal",
+     "ANALOGUE",
+     "/E1/SIG_BUFFER"
+    ],
+    [
+     22,
+     "ground",
+     null,
+     null
+    ],
+    [
+     23,
+     "signal",
+     "ANALOGUE",
+     "/E2/BIP_CORE"
+    ],
+    [
+     24,
+     "unused",
+     null,
+     null
+    ],
+    [
+     25,
+     "signal",
+     "LED",
+     "/M4A/C8321d8_LED_A"
+    ],
+    [
+     26,
+     "signal",
+     "LED",
+     "/M4A/C8321d8_CLIP_N"
+    ],
+    [
+     27,
+     "unused",
+     null,
+     null
+    ],
+    [
+     28,
+     "signal",
+     "LED",
+     "/W1/C20383d_LED_A"
+    ],
+    [
+     29,
+     "signal",
+     "LED",
+     "/W1/C20383d_LED_K"
+    ],
+    [
+     30,
+     "unused",
+     null,
+     null
+    ],
+    [
+     31,
+     "signal",
+     "LED",
+     "/W1/C029db8_LED_K"
+    ],
+    [
+     32,
+     "signal",
+     "LED",
+     "/W1/C029db8_LED_A"
+    ],
+    [
+     33,
+     "unused",
+     null,
+     null
+    ],
+    [
+     34,
+     "signal",
+     "LED",
+     "/M4B/C412fd1_LED_K"
+    ],
+    [
+     35,
+     "signal",
+     "LED",
+     "/M4B/C412fd1_LED_A"
+    ],
+    [
+     36,
+     "unused",
+     null,
+     null
+    ],
+    [
+     37,
+     "signal",
+     "LED",
+     "/M4B/C93bba0_LED_A"
+    ],
+    [
+     38,
+     "signal",
+     "LED",
+     "/M4B/C93bba0_LED_K"
+    ],
+    [
+     39,
+     "unused",
+     null,
+     null
+    ],
+    [
+     40,
+     "signal",
+     "TIE-OUTPUT",
+     "/M4B/SUM_TIP"
+    ]
+   ]
+  },
+  {
+   "id": "JR-K-JR-L05",
+   "positions": [
+    [
+     1,
+     "signal",
+     "TIE-OUTPUT",
+     "/E5/STG_TIP"
+    ],
+    [
+     2,
+     "ground",
+     null,
+     null
+    ],
+    [
+     3,
+     "signal",
+     "TIE-HIGH-Z",
+     "/M4B/2_TIP"
+    ],
+    [
+     4,
+     "ground",
+     null,
+     null
+    ],
+    [
+     5,
+     "signal",
+     "TIE-HIGH-Z",
+     "/M4B/ATTEN_TIP"
+    ],
+    [
+     6,
+     "ground",
+     null,
+     null
+    ],
+    [
+     7,
+     "signal",
+     "TIE-HIGH-Z",
+     "/M4B/1_TIP"
+    ],
+    [
+     8,
+     "ground",
+     null,
+     null
+    ],
+    [
+     9,
+     "signal",
+     "ANALOGUE",
+     "/M4A/Cf876de_LED_A"
+    ],
+    [
+     10,
+     "ground",
+     null,
+     null
+    ],
+    [
+     11,
+     "signal",
+     "TIE-HIGH-Z",
+     "/E5/FALL_TIP"
+    ],
+    [
+     12,
+     "ground",
+     null,
+     null
+    ],
+    [
+     13,
+     "signal",
+     "ANALOGUE",
+     "/M4A/Cf876de_LED_K"
+    ],
+    [
+     14,
+     "ground",
+     null,
+     null
+    ],
+    [
+     15,
+     "signal",
+     "TIE-HIGH-Z",
+     "/E5/SIG_TIP"
+    ],
+    [
+     16,
+     "ground",
+     null,
+     null
+    ],
+    [
+     17,
+     "signal",
+     "TIE-HIGH-Z",
+     "/E5/RISE_TIP"
+    ],
+    [
+     18,
+     "ground",
+     null,
+     null
+    ],
+    [
+     19,
+     "signal",
+     "TIE-HIGH-Z",
+     "/E6/FALL_TIP"
+    ],
+    [
+     20,
+     "ground",
+     null,
+     null
+    ],
+    [
+     21,
+     "signal",
+     "TIE-HIGH-Z",
+     "/E6/SIG_TIP"
+    ],
+    [
+     22,
+     "ground",
+     null,
+     null
+    ],
+    [
+     23,
+     "signal",
+     "ANALOGUE",
+     "/N1/PINK_LEVEL"
+    ],
+    [
+     24,
+     "ground",
+     null,
+     null
+    ],
+    [
+     25,
+     "signal",
+     "ANALOGUE",
+     "/N1/WHITE_LEVEL"
+    ],
+    [
+     26,
+     "ground",
+     null,
+     null
+    ],
+    [
+     27,
+     "signal",
+     "TIE-HIGH-Z",
+     "/E6/RISE_TIP"
+    ],
+    [
+     28,
+     "ground",
+     null,
+     null
+    ],
+    [
+     29,
+     "signal",
+     "TIE-HIGH-Z",
+     "/E3/SIG_TIP"
+    ],
+    [
+     30,
+     "ground",
+     null,
+     null
+    ],
+    [
+     31,
+     "signal",
+     "TIE-HIGH-Z",
+     "/E3/FALL_TIP"
+    ],
+    [
+     32,
+     "ground",
+     null,
+     null
+    ],
+    [
+     33,
+     "signal",
+     "TIE-HIGH-Z",
+     "/E3/RISE_TIP"
+    ],
+    [
+     34,
+     "ground",
+     null,
+     null
+    ],
+    [
+     35,
+     "signal",
+     "LED",
+     "/M4B/C2169e5_LED_A"
+    ],
+    [
+     36,
+     "signal",
+     "LED",
+     "/M4B/C2169e5_LED_K"
+    ],
+    [
+     37,
+     "unused",
+     null,
+     null
+    ],
+    [
+     38,
+     "signal",
+     "LED",
+     "/M4B/Cf876de_LED_A"
+    ],
+    [
+     39,
+     "signal",
+     "LED",
+     "/M4B/Cf876de_LED_K"
+    ],
+    [
+     40,
+     "unused",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "JR-K-JR-L06",
+   "positions": [
+    [
+     1,
+     "signal",
+     "ANALOGUE",
+     "/E4/SIG_BUFFER"
+    ],
+    [
+     2,
+     "ground",
+     null,
+     null
+    ],
+    [
+     3,
+     "signal",
+     "TIE-HIGH-Z",
+     "/W1/BIAS_TIP"
+    ],
+    [
+     4,
+     "ground",
+     null,
+     null
+    ],
+    [
+     5,
+     "signal",
+     "TIE-HIGH-Z",
+     "/W1/IN_TIP"
+    ],
+    [
+     6,
+     "ground",
+     null,
+     null
+    ],
+    [
+     7,
+     "signal",
+     "TIE-HIGH-Z",
+     "/W1/FOLD_TIP"
+    ],
+    [
+     8,
+     "ground",
+     null,
+     null
+    ],
+    [
+     9,
+     "signal",
+     "TIE-OUTPUT",
+     "/E5/EOC_TIP"
+    ],
+    [
+     10,
+     "ground",
+     null,
+     null
+    ],
+    [
+     11,
+     "signal",
+     "TIE-OUTPUT",
+     "/E5/BIP_TIP"
+    ],
+    [
+     12,
+     "ground",
+     null,
+     null
+    ],
+    [
+     13,
+     "signal",
+     "TIE-OUTPUT",
+     "/E5/ENV_TIP"
+    ],
+    [
+     14,
+     "ground",
+     null,
+     null
+    ],
+    [
+     15,
+     "signal",
+     "TIE-OUTPUT",
+     "/E6/BIP_TIP"
+    ],
+    [
+     16,
+     "ground",
+     null,
+     null
+    ],
+    [
+     17,
+     "signal",
+     "TIE-OUTPUT",
+     "/E6/ENV_TIP"
+    ],
+    [
+     18,
+     "ground",
+     null,
+     null
+    ],
+    [
+     19,
+     "signal",
+     "TIE-OUTPUT",
+     "/E6/EOC_TIP"
+    ],
+    [
+     20,
+     "ground",
+     null,
+     null
+    ],
+    [
+     21,
+     "signal",
+     "TIE-OUTPUT",
+     "/E6/STG_TIP"
+    ],
+    [
+     22,
+     "ground",
+     null,
+     null
+    ],
+    [
+     23,
+     "signal",
+     "TIE-OUTPUT",
+     "/E3/BIP_TIP"
+    ],
+    [
+     24,
+     "ground",
+     null,
+     null
+    ],
+    [
+     25,
+     "signal",
+     "TIE-OUTPUT",
+     "/E3/STG_TIP"
+    ],
+    [
+     26,
+     "ground",
+     null,
+     null
+    ],
+    [
+     27,
+     "signal",
+     "TIE-OUTPUT",
+     "/E3/ENV_TIP"
+    ],
+    [
+     28,
+     "ground",
+     null,
+     null
+    ],
+    [
+     29,
+     "signal",
+     "TIE-OUTPUT",
+     "/E3/EOC_TIP"
+    ],
+    [
+     30,
+     "ground",
+     null,
+     null
+    ],
+    [
+     31,
+     "signal",
+     "TIE-OUTPUT",
+     "/W1/OUT_TIP"
+    ],
+    [
+     32,
+     "ground",
+     null,
+     null
+    ],
+    [
+     33,
+     "unused",
+     null,
+     null
+    ],
+    [
+     34,
+     "ground",
+     null,
+     null
+    ],
+    [
+     35,
+     "unused",
+     null,
+     null
+    ],
+    [
+     36,
+     "ground",
+     null,
+     null
+    ],
+    [
+     37,
+     "unused",
+     null,
+     null
+    ],
+    [
+     38,
+     "ground",
+     null,
+     null
+    ],
+    [
+     39,
+     "signal",
+     "ANALOGUE",
+     "/E4/STAGE_HIGH"
+    ],
+    [
+     40,
+     "unused",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "JR-K-JR-L07",
+   "positions": [
+    [
+     1,
+     "unused",
+     null,
+     null
+    ],
+    [
+     2,
+     "ground",
+     null,
+     null
+    ],
+    [
+     3,
+     "unused",
+     null,
+     null
+    ],
+    [
+     4,
+     "ground",
+     null,
+     null
+    ],
+    [
+     5,
+     "unused",
+     null,
+     null
+    ],
+    [
+     6,
+     "ground",
+     null,
+     null
+    ],
+    [
+     7,
+     "unused",
+     null,
+     null
+    ],
+    [
+     8,
+     "ground",
+     null,
+     null
+    ],
+    [
+     9,
+     "unused",
+     null,
+     null
+    ],
+    [
+     10,
+     "ground",
+     null,
+     null
+    ],
+    [
+     11,
+     "unused",
+     null,
+     null
+    ],
+    [
+     12,
+     "ground",
+     null,
+     null
+    ],
+    [
+     13,
+     "unused",
+     null,
+     null
+    ],
+    [
+     14,
+     "ground",
+     null,
+     null
+    ],
+    [
+     15,
+     "unused",
+     null,
+     null
+    ],
+    [
+     16,
+     "ground",
+     null,
+     null
+    ],
+    [
+     17,
+     "unused",
+     null,
+     null
+    ],
+    [
+     18,
+     "ground",
+     null,
+     null
+    ],
+    [
+     19,
+     "signal",
+     "ANALOGUE",
+     "/N1/BLUE_LEVEL"
+    ],
+    [
+     20,
+     "ground",
+     null,
+     null
+    ],
+    [
+     21,
+     "signal",
+     "ANALOGUE",
+     "/N1/BROWN_LEVEL"
+    ],
+    [
+     22,
+     "ground",
+     null,
+     null
+    ],
+    [
+     23,
+     "signal",
+     "LED",
+     "/M4B/C320656_LED_K"
+    ],
+    [
+     24,
+     "signal",
+     "LED",
+     "/M4B/C320656_LED_A"
+    ],
+    [
+     25,
+     "unused",
+     null,
+     null
+    ],
+    [
+     26,
+     "signal",
+     "LED",
+     "/M4B/Cd59875_LED_A"
+    ],
+    [
+     27,
+     "signal",
+     "LED",
+     "/M4B/Cd59875_LED_K"
+    ],
+    [
+     28,
+     "unused",
+     null,
+     null
+    ],
+    [
+     29,
+     "signal",
+     "LED",
+     "/M4B/C8321d8_LED_A"
+    ],
+    [
+     30,
+     "signal",
+     "LED",
+     "/M4B/C8321d8_CLIP_N"
+    ],
+    [
+     31,
+     "unused",
+     null,
+     null
+    ],
+    [
+     32,
+     "signal",
+     "LED",
+     "/W1/Cb68133_LED_K"
+    ],
+    [
+     33,
+     "signal",
+     "LED",
+     "/W1/Cb68133_LED_A"
+    ],
+    [
+     34,
+     "unused",
+     null,
+     null
+    ],
+    [
+     35,
+     "signal",
+     "LED",
+     "/E5/Cae74f8_LED_A"
+    ],
+    [
+     36,
+     "signal",
+     "LED",
+     "/E5/Cae74f8_LED_K"
+    ],
+    [
+     37,
+     "unused",
+     null,
+     null
+    ],
+    [
+     38,
+     "signal",
+     "LED",
+     "/E5/C8c002f_LED_A"
+    ],
+    [
+     39,
+     "signal",
+     "LED",
+     "/E5/C8c002f_LED_K"
+    ],
+    [
+     40,
+     "unused",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "JR-K-JR-L08 (added)",
+   "positions": [
+    [
+     1,
+     "unused",
+     null,
+     null
+    ],
+    [
+     2,
+     "signal",
+     "LED",
+     "/E5/C9f1934_LED_K"
+    ],
+    [
+     3,
+     "signal",
+     "LED",
+     "/E5/C9f1934_LED_A"
+    ],
+    [
+     4,
+     "unused",
+     null,
+     null
+    ],
+    [
+     5,
+     "signal",
+     "LED",
+     "/E6/Cae74f8_LED_A"
+    ],
+    [
+     6,
+     "signal",
+     "LED",
+     "/E6/Cae74f8_LED_K"
+    ],
+    [
+     7,
+     "unused",
+     null,
+     null
+    ],
+    [
+     8,
+     "signal",
+     "LED",
+     "/E6/C8c002f_LED_A"
+    ],
+    [
+     9,
+     "signal",
+     "LED",
+     "/E6/C8c002f_LED_K"
+    ],
+    [
+     10,
+     "unused",
+     null,
+     null
+    ],
+    [
+     11,
+     "signal",
+     "LED",
+     "/E6/C9f1934_LED_K"
+    ],
+    [
+     12,
+     "signal",
+     "LED",
+     "/E6/C9f1934_LED_A"
+    ],
+    [
+     13,
+     "unused",
+     null,
+     null
+    ],
+    [
+     14,
+     "unused",
+     null,
+     null
+    ],
+    [
+     15,
+     "unused",
+     null,
+     null
+    ],
+    [
+     16,
+     "unused",
+     null,
+     null
+    ],
+    [
+     17,
+     "unused",
+     null,
+     null
+    ],
+    [
+     18,
+     "unused",
+     null,
+     null
+    ],
+    [
+     19,
+     "unused",
+     null,
+     null
+    ],
+    [
+     20,
+     "unused",
+     null,
+     null
+    ],
+    [
+     21,
+     "unused",
+     null,
+     null
+    ],
+    [
+     22,
+     "unused",
+     null,
+     null
+    ],
+    [
+     23,
+     "unused",
+     null,
+     null
+    ],
+    [
+     24,
+     "unused",
+     null,
+     null
+    ],
+    [
+     25,
+     "unused",
+     null,
+     null
+    ],
+    [
+     26,
+     "unused",
+     null,
+     null
+    ],
+    [
+     27,
+     "unused",
+     null,
+     null
+    ],
+    [
+     28,
+     "unused",
+     null,
+     null
+    ],
+    [
+     29,
+     "unused",
+     null,
+     null
+    ],
+    [
+     30,
+     "unused",
+     null,
+     null
+    ],
+    [
+     31,
+     "unused",
+     null,
+     null
+    ],
+    [
+     32,
+     "unused",
+     null,
+     null
+    ],
+    [
+     33,
+     "unused",
+     null,
+     null
+    ],
+    [
+     34,
+     "unused",
+     null,
+     null
+    ],
+    [
+     35,
+     "unused",
+     null,
+     null
+    ],
+    [
+     36,
+     "unused",
+     null,
+     null
+    ],
+    [
+     37,
+     "unused",
+     null,
+     null
+    ],
+    [
+     38,
+     "unused",
+     null,
+     null
+    ],
+    [
+     39,
+     "unused",
+     null,
+     null
+    ],
+    [
+     40,
+     "unused",
+     null,
+     null
+    ]
+   ]
+  }
+ ],
+ "led_currents": {
+  "D1101": {
+   "value": "APHHS1005QWF/D",
+   "nets": [
+    "/M4A/C412fd1_LED_A",
+    "/M4A/C412fd1_LED_K"
+   ],
+   "current": {
+    "kind": "magnitude LED (white, diode-steered)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.25,
+    "worst_mA": 4.762,
+    "source": "design/reports/current/: envelope.json \"Three magnitude LEDs\", mix4_vca.json \"magnitude indicators\", wavefolder.json \"Three magnitude LEDs\" (each 0.25 typical, 1.25 planning per rail); compact-led-61.json magnitude_white worst case"
+   }
+  },
+  "D1102": {
+   "value": "APHHS1005QWF/D",
+   "nets": [
+    "/M4A/C93bba0_LED_A",
+    "/M4A/C93bba0_LED_K"
+   ],
+   "current": {
+    "kind": "magnitude LED (white, diode-steered)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.25,
+    "worst_mA": 4.762,
+    "source": "design/reports/current/: envelope.json \"Three magnitude LEDs\", mix4_vca.json \"magnitude indicators\", wavefolder.json \"Three magnitude LEDs\" (each 0.25 typical, 1.25 planning per rail); compact-led-61.json magnitude_white worst case"
+   }
+  },
+  "D11061": {
+   "value": "APG1005SEC/E-T",
+   "nets": [
+    "/M4A/C8321d8_LED_A",
+    "/M4A/C8321d8_CLIP_N"
+   ],
+   "current": {
+    "kind": "pre-level clip LED (red)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.1,
+    "source": "design/reports/current/mix4_vca.json breakdown \"pre-level clip LED\" (24 V across 22.1 kohm plus LED)"
+   }
+  },
+  "D1107": {
+   "value": "APHHS1005QWF/D",
+   "nets": [
+    "/W1/C20383d_LED_A",
+    "/W1/C20383d_LED_K"
+   ],
+   "current": {
+    "kind": "magnitude LED (white, diode-steered)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.25,
+    "worst_mA": 4.762,
+    "source": "design/reports/current/: envelope.json \"Three magnitude LEDs\", mix4_vca.json \"magnitude indicators\", wavefolder.json \"Three magnitude LEDs\" (each 0.25 typical, 1.25 planning per rail); compact-led-61.json magnitude_white worst case"
+   }
+  },
+  "D1108": {
+   "value": "APHHS1005QWF/D",
+   "nets": [
+    "/W1/C029db8_LED_K",
+    "/W1/C029db8_LED_A"
+   ],
+   "current": {
+    "kind": "magnitude LED (white, diode-steered)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.25,
+    "worst_mA": 4.762,
+    "source": "design/reports/current/: envelope.json \"Three magnitude LEDs\", mix4_vca.json \"magnitude indicators\", wavefolder.json \"Three magnitude LEDs\" (each 0.25 typical, 1.25 planning per rail); compact-led-61.json magnitude_white worst case"
+   }
+  },
+  "D1201": {
+   "value": "APHHS1005QWF/D",
+   "nets": [
+    "/M4B/C412fd1_LED_K",
+    "/M4B/C412fd1_LED_A"
+   ],
+   "current": {
+    "kind": "magnitude LED (white, diode-steered)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.25,
+    "worst_mA": 4.762,
+    "source": "design/reports/current/: envelope.json \"Three magnitude LEDs\", mix4_vca.json \"magnitude indicators\", wavefolder.json \"Three magnitude LEDs\" (each 0.25 typical, 1.25 planning per rail); compact-led-61.json magnitude_white worst case"
+   }
+  },
+  "D1202": {
+   "value": "APHHS1005QWF/D",
+   "nets": [
+    "/M4B/C93bba0_LED_A",
+    "/M4B/C93bba0_LED_K"
+   ],
+   "current": {
+    "kind": "magnitude LED (white, diode-steered)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.25,
+    "worst_mA": 4.762,
+    "source": "design/reports/current/: envelope.json \"Three magnitude LEDs\", mix4_vca.json \"magnitude indicators\", wavefolder.json \"Three magnitude LEDs\" (each 0.25 typical, 1.25 planning per rail); compact-led-61.json magnitude_white worst case"
+   }
+  },
+  "D1203": {
+   "value": "APHHS1005QWF/D",
+   "nets": [
+    "/M4B/C2169e5_LED_A",
+    "/M4B/C2169e5_LED_K"
+   ],
+   "current": {
+    "kind": "magnitude LED (white, diode-steered)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.25,
+    "worst_mA": 4.762,
+    "source": "design/reports/current/: envelope.json \"Three magnitude LEDs\", mix4_vca.json \"magnitude indicators\", wavefolder.json \"Three magnitude LEDs\" (each 0.25 typical, 1.25 planning per rail); compact-led-61.json magnitude_white worst case"
+   }
+  },
+  "D1204": {
+   "value": "APHHS1005QWF/D",
+   "nets": [
+    "/M4B/Cf876de_LED_A",
+    "/M4B/Cf876de_LED_K"
+   ],
+   "current": {
+    "kind": "magnitude LED (white, diode-steered)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.25,
+    "worst_mA": 4.762,
+    "source": "design/reports/current/: envelope.json \"Three magnitude LEDs\", mix4_vca.json \"magnitude indicators\", wavefolder.json \"Three magnitude LEDs\" (each 0.25 typical, 1.25 planning per rail); compact-led-61.json magnitude_white worst case"
+   }
+  },
+  "D1205": {
+   "value": "APHHS1005QWF/D",
+   "nets": [
+    "/M4B/C320656_LED_K",
+    "/M4B/C320656_LED_A"
+   ],
+   "current": {
+    "kind": "magnitude LED (white, diode-steered)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.25,
+    "worst_mA": 4.762,
+    "source": "design/reports/current/: envelope.json \"Three magnitude LEDs\", mix4_vca.json \"magnitude indicators\", wavefolder.json \"Three magnitude LEDs\" (each 0.25 typical, 1.25 planning per rail); compact-led-61.json magnitude_white worst case"
+   }
+  },
+  "D1206": {
+   "value": "APHHS1005QWF/D",
+   "nets": [
+    "/M4B/Cd59875_LED_A",
+    "/M4B/Cd59875_LED_K"
+   ],
+   "current": {
+    "kind": "magnitude LED (white, diode-steered)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.25,
+    "worst_mA": 4.762,
+    "source": "design/reports/current/: envelope.json \"Three magnitude LEDs\", mix4_vca.json \"magnitude indicators\", wavefolder.json \"Three magnitude LEDs\" (each 0.25 typical, 1.25 planning per rail); compact-led-61.json magnitude_white worst case"
+   }
+  },
+  "D12061": {
+   "value": "APG1005SEC/E-T",
+   "nets": [
+    "/M4B/C8321d8_LED_A",
+    "/M4B/C8321d8_CLIP_N"
+   ],
+   "current": {
+    "kind": "pre-level clip LED (red)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.1,
+    "source": "design/reports/current/mix4_vca.json breakdown \"pre-level clip LED\" (24 V across 22.1 kohm plus LED)"
+   }
+  },
+  "D1207": {
+   "value": "APHHS1005QWF/D",
+   "nets": [
+    "/W1/Cb68133_LED_K",
+    "/W1/Cb68133_LED_A"
+   ],
+   "current": {
+    "kind": "magnitude LED (white, diode-steered)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.25,
+    "worst_mA": 4.762,
+    "source": "design/reports/current/: envelope.json \"Three magnitude LEDs\", mix4_vca.json \"magnitude indicators\", wavefolder.json \"Three magnitude LEDs\" (each 0.25 typical, 1.25 planning per rail); compact-led-61.json magnitude_white worst case"
+   }
+  },
+  "D1701": {
+   "value": "APHHS1005QWF/D",
+   "nets": [
+    "/E5/Cae74f8_LED_A",
+    "/E5/Cae74f8_LED_K"
+   ],
+   "current": {
+    "kind": "magnitude LED (white, diode-steered)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.25,
+    "worst_mA": 4.762,
+    "source": "design/reports/current/: envelope.json \"Three magnitude LEDs\", mix4_vca.json \"magnitude indicators\", wavefolder.json \"Three magnitude LEDs\" (each 0.25 typical, 1.25 planning per rail); compact-led-61.json magnitude_white worst case"
+   }
+  },
+  "D1702": {
+   "value": "APHHS1005QWF/D",
+   "nets": [
+    "/E5/C8c002f_LED_A",
+    "/E5/C8c002f_LED_K"
+   ],
+   "current": {
+    "kind": "magnitude LED (white, diode-steered)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.25,
+    "worst_mA": 4.762,
+    "source": "design/reports/current/: envelope.json \"Three magnitude LEDs\", mix4_vca.json \"magnitude indicators\", wavefolder.json \"Three magnitude LEDs\" (each 0.25 typical, 1.25 planning per rail); compact-led-61.json magnitude_white worst case"
+   }
+  },
+  "D1703": {
+   "value": "APHHS1005QWF/D",
+   "nets": [
+    "/E5/C9f1934_LED_K",
+    "/E5/C9f1934_LED_A"
+   ],
+   "current": {
+    "kind": "magnitude LED (white, diode-steered)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.25,
+    "worst_mA": 4.762,
+    "source": "design/reports/current/: envelope.json \"Three magnitude LEDs\", mix4_vca.json \"magnitude indicators\", wavefolder.json \"Three magnitude LEDs\" (each 0.25 typical, 1.25 planning per rail); compact-led-61.json magnitude_white worst case"
+   }
+  },
+  "D1801": {
+   "value": "APHHS1005QWF/D",
+   "nets": [
+    "/E6/Cae74f8_LED_A",
+    "/E6/Cae74f8_LED_K"
+   ],
+   "current": {
+    "kind": "magnitude LED (white, diode-steered)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.25,
+    "worst_mA": 4.762,
+    "source": "design/reports/current/: envelope.json \"Three magnitude LEDs\", mix4_vca.json \"magnitude indicators\", wavefolder.json \"Three magnitude LEDs\" (each 0.25 typical, 1.25 planning per rail); compact-led-61.json magnitude_white worst case"
+   }
+  },
+  "D1802": {
+   "value": "APHHS1005QWF/D",
+   "nets": [
+    "/E6/C8c002f_LED_A",
+    "/E6/C8c002f_LED_K"
+   ],
+   "current": {
+    "kind": "magnitude LED (white, diode-steered)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.25,
+    "worst_mA": 4.762,
+    "source": "design/reports/current/: envelope.json \"Three magnitude LEDs\", mix4_vca.json \"magnitude indicators\", wavefolder.json \"Three magnitude LEDs\" (each 0.25 typical, 1.25 planning per rail); compact-led-61.json magnitude_white worst case"
+   }
+  },
+  "D1803": {
+   "value": "APHHS1005QWF/D",
+   "nets": [
+    "/E6/C9f1934_LED_K",
+    "/E6/C9f1934_LED_A"
+   ],
+   "current": {
+    "kind": "magnitude LED (white, diode-steered)",
+    "typical_mA": 0.25,
+    "planning_mA": 1.25,
+    "worst_mA": 4.762,
+    "source": "design/reports/current/: envelope.json \"Three magnitude LEDs\", mix4_vca.json \"magnitude indicators\", wavefolder.json \"Three magnitude LEDs\" (each 0.25 typical, 1.25 planning per rail); compact-led-61.json magnitude_white worst case"
+   }
+  }
+ },
+ "stop": false,
+ "rows": [
+  {
+   "net": "X1995E4938E1D61389DBB",
+   "source": "/M4A/3_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1103.T"
+   ],
+   "drives": [
+    {
+     "part": "U8304.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R8327.1",
+      "R8328.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1103.T"
+   ],
+   "move_to_k": [
+    "U8304.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "X20E951D88768ADB0E6E8",
+   "source": "/M4A/C93bba0_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D1102.2"
+   ],
+   "drives": [
+    {
+     "part": "D8319.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8317.14"
+     ]
+    },
+    {
+     "part": "D8320.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8317.13"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1102.2"
+   ],
+   "move_to_k": [
+    "D8319.1",
+    "D8320.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X43ED86A6B8C18B0E9FC5",
+   "source": "/M4A/C8321d8_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D11061.2"
+   ],
+   "drives": [
+    {
+     "part": "R8391.2",
+     "value": "22100 Ω",
+     "pin_name": null,
+     "reaches_ic_pins": []
+    }
+   ],
+   "stay_on_jr": [
+    "D11061.2"
+   ],
+   "move_to_k": [
+    "R8391.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X4B9915C1321E67959B43",
+   "source": "/M4A/4_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1104.T"
+   ],
+   "drives": [
+    {
+     "part": "U8305.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R8337.1",
+      "R8338.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1104.T"
+   ],
+   "move_to_k": [
+    "U8305.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "X5979BA38AAA684147397",
+   "source": "/M4A/C412fd1_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D1101.2"
+   ],
+   "drives": [
+    {
+     "part": "D8316.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8317.9"
+     ]
+    },
+    {
+     "part": "D8315.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8317.8"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1101.2"
+   ],
+   "move_to_k": [
+    "D8316.1",
+    "D8315.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X69513A592205C9BBD9D1",
+   "source": "/M4A/C93bba0_LED_K",
+   "kind": "LED",
+   "hardware": [
+    "D1102.1"
+   ],
+   "drives": [
+    {
+     "part": "D8322.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8317.13"
+     ]
+    },
+    {
+     "part": "D8321.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8317.14"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1102.1"
+   ],
+   "move_to_k": [
+    "D8322.2",
+    "D8321.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X9BB483C1B35D5D9C1D65",
+   "source": "/M4A/SUM_TIP",
+   "kind": "jack output",
+   "hardware": [
+    "J1106.T"
+   ],
+   "drives": [
+    {
+     "part": "R8382.2",
+     "value": "499 Ω",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8317.6"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1106.T"
+   ],
+   "move_to_k": [
+    "R8382.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X9E2AA2C7F2AF81B87D78",
+   "source": "/M4A/C412fd1_LED_K",
+   "kind": "LED",
+   "hardware": [
+    "D1101.1"
+   ],
+   "drives": [
+    {
+     "part": "D8317.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8317.8"
+     ]
+    },
+    {
+     "part": "D8318.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8317.9"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1101.1"
+   ],
+   "move_to_k": [
+    "D8317.2",
+    "D8318.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XBDFFB6CE9C3ACD34BE65",
+   "source": "/M4A/C8321d8_CLIP_N",
+   "kind": "LED",
+   "hardware": [
+    "D11061.1"
+   ],
+   "drives": [
+    {
+     "part": "U8315.1",
+     "value": "LM393BIDR",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8316.3"
+     ]
+    },
+    {
+     "part": "U8316.1",
+     "value": "LM393BIDR",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8315.2"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D11061.1"
+   ],
+   "move_to_k": [
+    "U8315.1",
+    "U8316.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XCF2401730EC3C97312FA",
+   "source": "/M4A/1_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1101.T"
+   ],
+   "drives": [
+    {
+     "part": "U8302.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R8307.1",
+      "R8308.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1101.T"
+   ],
+   "move_to_k": [
+    "U8302.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "XDBF357245A220030C0E4",
+   "source": "/M4A/2_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1102.T"
+   ],
+   "drives": [
+    {
+     "part": "U8303.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R8317.1",
+      "R8318.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1102.T"
+   ],
+   "move_to_k": [
+    "U8303.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "XE8D12079973B82EE984E",
+   "source": "/M4A/ATTEN_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1105.T"
+   ],
+   "drives": [
+    {
+     "part": "U8306.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R8352.1",
+      "R8353.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1105.T"
+   ],
+   "move_to_k": [
+    "U8306.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "X051EE90A8E9FA28DD365",
+   "source": "/M4B/C93bba0_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D1202.2"
+   ],
+   "drives": [
+    {
+     "part": "D8419.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8417.14"
+     ]
+    },
+    {
+     "part": "D8420.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8417.13"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1202.2"
+   ],
+   "move_to_k": [
+    "D8419.1",
+    "D8420.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X0B57DBB2B7D7D9BDB772",
+   "source": "/M4B/C8321d8_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D12061.2"
+   ],
+   "drives": [
+    {
+     "part": "R8491.2",
+     "value": "22100 Ω",
+     "pin_name": null,
+     "reaches_ic_pins": []
+    }
+   ],
+   "stay_on_jr": [
+    "D12061.2"
+   ],
+   "move_to_k": [
+    "R8491.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X3F46AC77F9918D83949D",
+   "source": "/M4B/4_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1204.T"
+   ],
+   "drives": [
+    {
+     "part": "U8405.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R8437.1",
+      "R8438.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1204.T"
+   ],
+   "move_to_k": [
+    "U8405.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "X48FC475AAE14A24EF72C",
+   "source": "/M4B/C8321d8_CLIP_N",
+   "kind": "LED",
+   "hardware": [
+    "D12061.1"
+   ],
+   "drives": [
+    {
+     "part": "U8415.1",
+     "value": "LM393BIDR",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8416.3"
+     ]
+    },
+    {
+     "part": "U8416.1",
+     "value": "LM393BIDR",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8415.2"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D12061.1"
+   ],
+   "move_to_k": [
+    "U8415.1",
+    "U8416.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X4C2AE9574585096FF635",
+   "source": "/M4B/C412fd1_LED_K",
+   "kind": "LED",
+   "hardware": [
+    "D1201.1"
+   ],
+   "drives": [
+    {
+     "part": "D8417.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8417.8"
+     ]
+    },
+    {
+     "part": "D8418.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8417.9"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1201.1"
+   ],
+   "move_to_k": [
+    "D8417.2",
+    "D8418.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X6F1C7D017419A25C479B",
+   "source": "/M4B/Cd59875_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D1206.2"
+   ],
+   "drives": [
+    {
+     "part": "D8435.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8418.14"
+     ]
+    },
+    {
+     "part": "D8436.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8418.13"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1206.2"
+   ],
+   "move_to_k": [
+    "D8435.1",
+    "D8436.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X709B2897E7BF763D05B2",
+   "source": "/M4B/3_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1203.T"
+   ],
+   "drives": [
+    {
+     "part": "U8404.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R8427.1",
+      "R8428.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1203.T"
+   ],
+   "move_to_k": [
+    "U8404.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "X74C0381D4DE8DB6939B8",
+   "source": "/M4B/C2169e5_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D1203.2"
+   ],
+   "drives": [
+    {
+     "part": "D8423.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8418.1"
+     ]
+    },
+    {
+     "part": "D8424.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8418.2"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1203.2"
+   ],
+   "move_to_k": [
+    "D8423.1",
+    "D8424.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X824A8048267990E6DA94",
+   "source": "/M4B/C320656_LED_K",
+   "kind": "LED",
+   "hardware": [
+    "D1205.1"
+   ],
+   "drives": [
+    {
+     "part": "D8433.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8418.8"
+     ]
+    },
+    {
+     "part": "D8434.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8418.9"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1205.1"
+   ],
+   "move_to_k": [
+    "D8433.2",
+    "D8434.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X9317FC4CD3F615874A59",
+   "source": "/M4B/2_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1202.T"
+   ],
+   "drives": [
+    {
+     "part": "U8403.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R8417.1",
+      "R8418.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1202.T"
+   ],
+   "move_to_k": [
+    "U8403.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "XB73928ACF46629267BE1",
+   "source": "/M4B/C93bba0_LED_K",
+   "kind": "LED",
+   "hardware": [
+    "D1202.1"
+   ],
+   "drives": [
+    {
+     "part": "D8422.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8417.13"
+     ]
+    },
+    {
+     "part": "D8421.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8417.14"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1202.1"
+   ],
+   "move_to_k": [
+    "D8422.2",
+    "D8421.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XB7D47A04B28561009D3D",
+   "source": "/M4B/C2169e5_LED_K",
+   "kind": "LED",
+   "hardware": [
+    "D1203.1"
+   ],
+   "drives": [
+    {
+     "part": "D8425.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8418.1"
+     ]
+    },
+    {
+     "part": "D8426.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8418.2"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1203.1"
+   ],
+   "move_to_k": [
+    "D8425.2",
+    "D8426.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XCB21A3213E45AB3A3136",
+   "source": "/M4B/C320656_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D1205.2"
+   ],
+   "drives": [
+    {
+     "part": "D8431.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8418.8"
+     ]
+    },
+    {
+     "part": "D8432.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8418.9"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1205.2"
+   ],
+   "move_to_k": [
+    "D8431.1",
+    "D8432.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XD842DF22AB53A4248331",
+   "source": "/M4B/SUM_TIP",
+   "kind": "jack output",
+   "hardware": [
+    "J1206.T"
+   ],
+   "drives": [
+    {
+     "part": "R8482.2",
+     "value": "499 Ω",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8417.6"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1206.T"
+   ],
+   "move_to_k": [
+    "R8482.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XDEB8884D6EB1167C263D",
+   "source": "/M4B/C412fd1_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D1201.2"
+   ],
+   "drives": [
+    {
+     "part": "D8416.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8417.9"
+     ]
+    },
+    {
+     "part": "D8415.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8417.8"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1201.2"
+   ],
+   "move_to_k": [
+    "D8416.1",
+    "D8415.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XE6FE62C90150392F4041",
+   "source": "/M4B/ATTEN_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1205.T"
+   ],
+   "drives": [
+    {
+     "part": "U8406.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R8452.1",
+      "R8453.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1205.T"
+   ],
+   "move_to_k": [
+    "U8406.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "XF2235768EEA3C2184564",
+   "source": "/M4B/Cf876de_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D1204.2"
+   ],
+   "drives": [
+    {
+     "part": "D8427.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8418.7"
+     ]
+    },
+    {
+     "part": "D8428.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8418.6"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1204.2"
+   ],
+   "move_to_k": [
+    "D8427.1",
+    "D8428.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XFD120F047C85D15988DA",
+   "source": "/M4B/1_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1201.T"
+   ],
+   "drives": [
+    {
+     "part": "U8402.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R8407.1",
+      "R8408.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1201.T"
+   ],
+   "move_to_k": [
+    "U8402.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "XFD6B00F2EB219AFF7144",
+   "source": "/M4B/Cd59875_LED_K",
+   "kind": "LED",
+   "hardware": [
+    "D1206.1"
+   ],
+   "drives": [
+    {
+     "part": "D8437.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8418.14"
+     ]
+    },
+    {
+     "part": "D8438.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8418.13"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1206.1"
+   ],
+   "move_to_k": [
+    "D8437.2",
+    "D8438.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XFDE44650B67AFFF33B56",
+   "source": "/M4B/Cf876de_LED_K",
+   "kind": "LED",
+   "hardware": [
+    "D1204.1"
+   ],
+   "drives": [
+    {
+     "part": "D8430.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8418.6"
+     ]
+    },
+    {
+     "part": "D8429.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U8418.7"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1204.1"
+   ],
+   "move_to_k": [
+    "D8430.2",
+    "D8429.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X0A5FFD2BC327CC3B87ED",
+   "source": "/E5/STG_TIP",
+   "kind": "jack output",
+   "hardware": [
+    "J1707.T"
+   ],
+   "drives": [
+    {
+     "part": "RB4512.2",
+     "value": "499 Ω",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4547.8"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1707.T"
+   ],
+   "move_to_k": [
+    "RB4512.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X30F80CB6FDA544E31346",
+   "source": "/E5/C9f1934_LED_K",
+   "kind": "LED",
+   "hardware": [
+    "D1703.1"
+   ],
+   "drives": [
+    {
+     "part": "D4519.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4548.7"
+     ]
+    },
+    {
+     "part": "D4520.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4548.6"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1703.1"
+   ],
+   "move_to_k": [
+    "D4519.2",
+    "D4520.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X31EC9A560A1ADFB8E758",
+   "source": "/E5/C8c002f_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D1702.2"
+   ],
+   "drives": [
+    {
+     "part": "D4513.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4548.2"
+     ]
+    },
+    {
+     "part": "D4512.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4548.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1702.2"
+   ],
+   "move_to_k": [
+    "D4513.1",
+    "D4512.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X3465EF35289769A01E0F",
+   "source": "/E5/FALL_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1703.T"
+   ],
+   "drives": [
+    {
+     "part": "U4504.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R4515.1",
+      "R4516.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1703.T"
+   ],
+   "move_to_k": [
+    "U4504.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "X3C1FF3AAD7EF81B742F9",
+   "source": "/E5/EOC_TIP",
+   "kind": "jack output",
+   "hardware": [
+    "J1706.T"
+   ],
+   "drives": [
+    {
+     "part": "RB4510.2",
+     "value": "499 Ω",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4547.6"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1706.T"
+   ],
+   "move_to_k": [
+    "RB4510.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X3C8A0F3641BAD8AAF6F6",
+   "source": "/E5/Cae74f8_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D1701.2"
+   ],
+   "drives": [
+    {
+     "part": "D4508.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4547.13"
+     ]
+    },
+    {
+     "part": "D4507.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4547.14"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1701.2"
+   ],
+   "move_to_k": [
+    "D4508.1",
+    "D4507.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X51A58A2381EA3AB1D3E3",
+   "source": "/E5/BIP_TIP",
+   "kind": "jack output",
+   "hardware": [
+    "J1705.T"
+   ],
+   "drives": [
+    {
+     "part": "RB4508.2",
+     "value": "499 Ω",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4547.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1705.T"
+   ],
+   "move_to_k": [
+    "RB4508.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X5B974DFCB8CB897C1607",
+   "source": "/E5/SIG_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1701.T"
+   ],
+   "drives": [
+    {
+     "part": "U4502.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R4507.1",
+      "R4508.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1701.T"
+   ],
+   "move_to_k": [
+    "U4502.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "X64F6B47643FAC29AB9DF",
+   "source": "/E5/Cae74f8_LED_K",
+   "kind": "LED",
+   "hardware": [
+    "D1701.1"
+   ],
+   "drives": [
+    {
+     "part": "D4510.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4547.13"
+     ]
+    },
+    {
+     "part": "D4509.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4547.14"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1701.1"
+   ],
+   "move_to_k": [
+    "D4510.2",
+    "D4509.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X70415F850B3BCE44F653",
+   "source": "/E5/ENV_TIP",
+   "kind": "jack output",
+   "hardware": [
+    "J1704.T"
+   ],
+   "drives": [
+    {
+     "part": "RB4506.2",
+     "value": "499 Ω",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4546.13"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1704.T"
+   ],
+   "move_to_k": [
+    "RB4506.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X7975C2D0C4701A52E856",
+   "source": "/E5/C8c002f_LED_K",
+   "kind": "LED",
+   "hardware": [
+    "D1702.1"
+   ],
+   "drives": [
+    {
+     "part": "D4515.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4548.2"
+     ]
+    },
+    {
+     "part": "D4514.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4548.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1702.1"
+   ],
+   "move_to_k": [
+    "D4515.2",
+    "D4514.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X92E9A0C71FE82C475D94",
+   "source": "/E5/C9f1934_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D1703.2"
+   ],
+   "drives": [
+    {
+     "part": "D4517.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4548.7"
+     ]
+    },
+    {
+     "part": "D4518.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4548.6"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1703.2"
+   ],
+   "move_to_k": [
+    "D4517.1",
+    "D4518.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XD204E90DA7A75792A8FA",
+   "source": "/E5/RISE_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1702.T"
+   ],
+   "drives": [
+    {
+     "part": "U4503.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R4511.1",
+      "R4512.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1702.T"
+   ],
+   "move_to_k": [
+    "U4503.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "X21CFD26DCF739FC63810",
+   "source": "/E6/Cae74f8_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D1801.2"
+   ],
+   "drives": [
+    {
+     "part": "D4607.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4647.14"
+     ]
+    },
+    {
+     "part": "D4608.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4647.13"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1801.2"
+   ],
+   "move_to_k": [
+    "D4607.1",
+    "D4608.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X2BB477A7089E009B0CB5",
+   "source": "/E6/BIP_TIP",
+   "kind": "jack output",
+   "hardware": [
+    "J1805.T"
+   ],
+   "drives": [
+    {
+     "part": "RB4608.2",
+     "value": "499 Ω",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4647.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1805.T"
+   ],
+   "move_to_k": [
+    "RB4608.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X336517393BDCD70FFEC2",
+   "source": "/E6/FALL_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1803.T"
+   ],
+   "drives": [
+    {
+     "part": "U4604.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R4615.1",
+      "R4616.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1803.T"
+   ],
+   "move_to_k": [
+    "U4604.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "X4AFA8923BD853FA3B38E",
+   "source": "/E6/ENV_TIP",
+   "kind": "jack output",
+   "hardware": [
+    "J1804.T"
+   ],
+   "drives": [
+    {
+     "part": "RB4606.2",
+     "value": "499 Ω",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4646.13"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1804.T"
+   ],
+   "move_to_k": [
+    "RB4606.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X6210DA653178A2C35903",
+   "source": "/E6/EOC_TIP",
+   "kind": "jack output",
+   "hardware": [
+    "J1806.T"
+   ],
+   "drives": [
+    {
+     "part": "RB4610.2",
+     "value": "499 Ω",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4647.6"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1806.T"
+   ],
+   "move_to_k": [
+    "RB4610.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X7002CE1A010912D73885",
+   "source": "/E6/C9f1934_LED_K",
+   "kind": "LED",
+   "hardware": [
+    "D1803.1"
+   ],
+   "drives": [
+    {
+     "part": "D4619.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4648.7"
+     ]
+    },
+    {
+     "part": "D4620.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4648.6"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1803.1"
+   ],
+   "move_to_k": [
+    "D4619.2",
+    "D4620.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X83C713ED16F08FA363B8",
+   "source": "/E6/STG_TIP",
+   "kind": "jack output",
+   "hardware": [
+    "J1807.T"
+   ],
+   "drives": [
+    {
+     "part": "RB4612.2",
+     "value": "499 Ω",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4647.8"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1807.T"
+   ],
+   "move_to_k": [
+    "RB4612.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X8FF683ED77D0A641C6B6",
+   "source": "/E6/C9f1934_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D1803.2"
+   ],
+   "drives": [
+    {
+     "part": "D4618.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4648.6"
+     ]
+    },
+    {
+     "part": "D4617.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4648.7"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1803.2"
+   ],
+   "move_to_k": [
+    "D4618.1",
+    "D4617.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XA5D3D741C49883F74C6B",
+   "source": "/E6/Cae74f8_LED_K",
+   "kind": "LED",
+   "hardware": [
+    "D1801.1"
+   ],
+   "drives": [
+    {
+     "part": "D4609.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4647.14"
+     ]
+    },
+    {
+     "part": "D4610.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4647.13"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1801.1"
+   ],
+   "move_to_k": [
+    "D4609.2",
+    "D4610.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XA687383F634885E4FAFD",
+   "source": "/E6/C8c002f_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D1802.2"
+   ],
+   "drives": [
+    {
+     "part": "D4613.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4648.2"
+     ]
+    },
+    {
+     "part": "D4612.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4648.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1802.2"
+   ],
+   "move_to_k": [
+    "D4613.1",
+    "D4612.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XEAE35C0E4B1AE2519A8C",
+   "source": "/E6/C8c002f_LED_K",
+   "kind": "LED",
+   "hardware": [
+    "D1802.1"
+   ],
+   "drives": [
+    {
+     "part": "D4615.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4648.2"
+     ]
+    },
+    {
+     "part": "D4614.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4648.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1802.1"
+   ],
+   "move_to_k": [
+    "D4615.2",
+    "D4614.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XF749B39BA761FB5838C7",
+   "source": "/E6/SIG_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1801.T"
+   ],
+   "drives": [
+    {
+     "part": "U4602.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R4607.1",
+      "R4608.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1801.T"
+   ],
+   "move_to_k": [
+    "U4602.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "XFB1C524E8467A32E15F2",
+   "source": "/E6/RISE_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1802.T"
+   ],
+   "drives": [
+    {
+     "part": "U4603.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R4611.1",
+      "R4612.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1802.T"
+   ],
+   "move_to_k": [
+    "U4603.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "X00E50F2E23DDAACC6C34",
+   "source": "/E3/BIP_TIP",
+   "kind": "jack output",
+   "hardware": [
+    "J1505.T"
+   ],
+   "drives": [
+    {
+     "part": "RB4308.2",
+     "value": "499 Ω",
+     "pin_name": null,
+     "reaches_ic_pins": []
+    }
+   ],
+   "stay_on_jr": [
+    "J1505.T"
+   ],
+   "move_to_k": [
+    "RB4308.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X22AC9BD76097EF7D8CF0",
+   "source": "/E3/SIG_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1501.T"
+   ],
+   "drives": [
+    {
+     "part": "U4302.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R4307.1",
+      "R4308.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1501.T"
+   ],
+   "move_to_k": [
+    "U4302.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "X5E5537346832039393D3",
+   "source": "/E3/FALL_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1503.T"
+   ],
+   "drives": [
+    {
+     "part": "U4304.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R4315.1",
+      "R4316.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1503.T"
+   ],
+   "move_to_k": [
+    "U4304.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "X745E1AA11C336F800B2C",
+   "source": "/E3/RISE_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1502.T"
+   ],
+   "drives": [
+    {
+     "part": "U4303.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R4311.1",
+      "R4312.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1502.T"
+   ],
+   "move_to_k": [
+    "U4303.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "X8C9128AFCFC4010A7724",
+   "source": "/E3/STG_TIP",
+   "kind": "jack output",
+   "hardware": [
+    "J1507.T"
+   ],
+   "drives": [
+    {
+     "part": "RB4312.2",
+     "value": "499 Ω",
+     "pin_name": null,
+     "reaches_ic_pins": []
+    }
+   ],
+   "stay_on_jr": [
+    "J1507.T"
+   ],
+   "move_to_k": [
+    "RB4312.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X96F34FE90141A242DEBA",
+   "source": "/E3/ENV_TIP",
+   "kind": "jack output",
+   "hardware": [
+    "J1504.T"
+   ],
+   "drives": [
+    {
+     "part": "RB4306.2",
+     "value": "499 Ω",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U4346.13"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1504.T"
+   ],
+   "move_to_k": [
+    "RB4306.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XE5A598B8E9D641365A4B",
+   "source": "/E3/EOC_TIP",
+   "kind": "jack output",
+   "hardware": [
+    "J1506.T"
+   ],
+   "drives": [
+    {
+     "part": "RB4310.2",
+     "value": "499 Ω",
+     "pin_name": null,
+     "reaches_ic_pins": []
+    }
+   ],
+   "stay_on_jr": [
+    "J1506.T"
+   ],
+   "move_to_k": [
+    "RB4310.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X11F822EAE879AFAE3ED8",
+   "source": "/W1/C029db8_LED_K",
+   "kind": "LED",
+   "hardware": [
+    "D1108.1"
+   ],
+   "drives": [
+    {
+     "part": "D5226.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U5213.8"
+     ]
+    },
+    {
+     "part": "D5227.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U5213.9"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1108.1"
+   ],
+   "move_to_k": [
+    "D5226.2",
+    "D5227.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X7869E410BCFBF31274F7",
+   "source": "/W1/C20383d_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D1107.2"
+   ],
+   "drives": [
+    {
+     "part": "D5214.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U5213.1"
+     ]
+    },
+    {
+     "part": "D5215.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U5213.2"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1107.2"
+   ],
+   "move_to_k": [
+    "D5214.1",
+    "D5215.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "X7CECDABD050C672FAF40",
+   "source": "/W1/BIAS_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1108.T"
+   ],
+   "drives": [
+    {
+     "part": "U5204.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R5215.1",
+      "R5216.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1108.T"
+   ],
+   "move_to_k": [
+    "U5204.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "X7EE2820E2822FFAFE1A3",
+   "source": "/W1/IN_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1107.T"
+   ],
+   "drives": [
+    {
+     "part": "U5202.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R5207.1",
+      "R5208.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1107.T"
+   ],
+   "move_to_k": [
+    "U5202.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "XA32952F233C8BCB330E9",
+   "source": "/W1/FOLD_TIP",
+   "kind": "jack input",
+   "hardware": [
+    "J1207.T"
+   ],
+   "drives": [
+    {
+     "part": "U5203.1",
+     "value": "TMUX7412FRRPR",
+     "pin_name": "S1",
+     "reaches_ic_pins": [
+      "R5211.1",
+      "R5212.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1207.T"
+   ],
+   "move_to_k": [
+    "U5203.1"
+   ],
+   "node_side_of_an_input": false,
+   "protection_and_input_parts_move": true
+  },
+  {
+   "net": "XA5373E509DF27CC30764",
+   "source": "/W1/Cb68133_LED_K",
+   "kind": "LED",
+   "hardware": [
+    "D1207.1"
+   ],
+   "drives": [
+    {
+     "part": "D5221.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U5213.7"
+     ]
+    },
+    {
+     "part": "D5222.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U5213.6"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1207.1"
+   ],
+   "move_to_k": [
+    "D5221.2",
+    "D5222.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XAAB82EC8CB3015741D7F",
+   "source": "/W1/Cb68133_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D1207.2"
+   ],
+   "drives": [
+    {
+     "part": "D5219.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U5213.7"
+     ]
+    },
+    {
+     "part": "D5220.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U5213.6"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1207.2"
+   ],
+   "move_to_k": [
+    "D5219.1",
+    "D5220.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XB802BB1AFD8AA50C92C0",
+   "source": "/W1/OUT_TIP",
+   "kind": "jack output",
+   "hardware": [
+    "J1208.T"
+   ],
+   "drives": [
+    {
+     "part": "R5272.2",
+     "value": "499 Ω",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U5212.13"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "J1208.T"
+   ],
+   "move_to_k": [
+    "R5272.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XD2E43FF270EBF7BED537",
+   "source": "/W1/C20383d_LED_K",
+   "kind": "LED",
+   "hardware": [
+    "D1107.1"
+   ],
+   "drives": [
+    {
+     "part": "D5217.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U5213.2"
+     ]
+    },
+    {
+     "part": "D5216.2",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U5213.1"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1107.1"
+   ],
+   "move_to_k": [
+    "D5217.2",
+    "D5216.2"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  },
+  {
+   "net": "XD886B3CFF2D95770A365",
+   "source": "/W1/C029db8_LED_A",
+   "kind": "LED",
+   "hardware": [
+    "D1108.2"
+   ],
+   "drives": [
+    {
+     "part": "D5225.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U5213.9"
+     ]
+    },
+    {
+     "part": "D5224.1",
+     "value": "BAS16GW-QX",
+     "pin_name": null,
+     "reaches_ic_pins": [
+      "U5213.8"
+     ]
+    }
+   ],
+   "stay_on_jr": [
+    "D1108.2"
+   ],
+   "move_to_k": [
+    "D5225.1",
+    "D5224.1"
+   ],
+   "node_side_of_an_input": null,
+   "protection_and_input_parts_move": null
+  }
+ ]
+}

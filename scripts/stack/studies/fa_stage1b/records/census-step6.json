@@ -1,0 +1,415 @@
+{
+ "record": "DS-362 (2) census repeat for FA step 6 (DS-372, DS-373)",
+ "status": "unvalidated draft; nothing adopted; #318 HOLD",
+ "compared": {
+  "before": "22707fb6 (the tree before step 6; the rebind and its follow-up included) in a scratch worktree (census.py run --jobs 3, heavy-guard --max-run 7000)",
+  "after": "step 6 working tree before commit (census.py run --jobs 3, heavy-guard --max-run 7000), before the link-family digest fix"
+ },
+ "reference": "records/census-step5.json totals_after current: pass 2894, fail 46, error 119; the before run here (pass 2908) adds the tests of the rebind commits",
+ "totals_before": {
+  "current": {
+   "error": 119,
+   "fail": 46,
+   "pass": 2908,
+   "skip": 39
+  },
+  "pinned_current_tree": {
+   "error": 28,
+   "fail": 38,
+   "pass": 119
+  }
+ },
+ "totals_after": {
+  "current": {
+   "error": 120,
+   "fail": 52,
+   "pass": 2915,
+   "skip": 39
+  },
+  "pinned_current_tree": {
+   "error": 28,
+   "fail": 38,
+   "pass": 119
+  }
+ },
+ "counts": {
+  "flaky, not FA": 2,
+  "baseline signature": 4,
+  "new": 14,
+  "defect fixed": 2,
+  "path artefact": 4,
+  "registered stale (DS-372)": 5
+ },
+ "verdict": "no unclassified outcome; one defect (test_status_superseded, mechanical-candidate.json digest) fixed in the step 6 commit",
+ "changed_outcomes": [
+  {
+   "group": "current",
+   "directory": "design/spec",
+   "test": "cells.test_sweep_precision_vendor.PrecisionVendorSweepGate.test_original_network_returns_nonzero_for_supported_failure",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '0/1 pass; 1 fail' not found in '' : Traceback (most recent call last):"
+   },
+   "class": "flaky, not FA: the same test is discovered twice (design/spec and design/spec/cells); one discovery passes and one fails in both trees, swapping with run order; run alone it errors in both"
+  },
+  {
+   "group": "current",
+   "directory": "design/spec/cells",
+   "test": "test_sweep_precision_vendor.PrecisionVendorSweepGate.test_original_network_returns_nonzero_for_supported_failure",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: '0/1 pass; 1 fail' not found in '' : Traceback (most recent call last):"
+   },
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "flaky, not FA: the same test is discovered twice (design/spec and design/spec/cells); one discovery passes and one fails in both trees, swapping with run order; run alone it errors in both"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_family_reuse.FamilyReuse.test_determinism",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[119186 chars]n': 'fbfd6125456387f4a104a8ab93efa5ebc73e4c9d3[11164 chars]83'}} != {'bas[119186 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[10702 chars]83'}}"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[119186 chars]n': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[11164 chars]83'}} != {'bas[119186 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[10702 chars]83'}}"
+   },
+   "class": "baseline signature: failure in both trees; the signature carries the partition.json sha256 (fbfd6125 -> f4efd4d9), which follows the tier A K changes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_mult_common_board.MultCommon.test_deterministic_artifacts",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[95308 chars]n': 'fbfd6125456387f4a104a8ab93efa5ebc73e4c9d3[13651 chars]ce']} != {'bas[95308 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[13189 chars]ce']}"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[95308 chars]n': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[13651 chars]ce']} != {'bas[95308 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[13189 chars]ce']}"
+   },
+   "class": "baseline signature: failure in both trees; the signature carries the partition.json sha256 (fbfd6125 -> f4efd4d9), which follows the tier A K changes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_partition35_mechanical.FlatLinkHeaderTermsTests.test_header_term_is_reported_not_gating",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new: a test of this step, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_partition35_mechanical.FlatLinkHeaderTermsTests.test_support_outside_outline_still_gates",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new: a test of this step, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_status_superseded.StatusSuperseded.test_a_changed_output_is_caught",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: 2 != 1"
+   },
+   "class": "defect fixed: mechanical-candidate.json (a registered superseded output) changes with K-SUP-1 and the DS-363 report-only block; its recorded digest is refreshed by link_family_digests.py (cause listed); both tests pass after"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_status_superseded.StatusSuperseded.test_registered_outputs_match_their_recorded_digests",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: Lists differ: [('design/partition/mechanical-candidate.json', None)] != []"
+   },
+   "class": "defect fixed: mechanical-candidate.json (a registered superseded output) changes with K-SUP-1 and the DS-363 report-only block; its recorded digest is refreshed by link_family_digests.py (cause listed); both tests pass after"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks/mc02_height",
+   "test": "test_audit.HeightAuditTests.test_input_pins_at_candidate_tree",
+   "base": {
+    "outcome": "error",
+    "signature": "ValueError: source drift: /tmp/claude-0/-home-user/d9b3f0a2-debf-5f4d-ae59-e66cdda61638/scratchpad/wt-base/design/stack/fixings/threading-procedure.json"
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "ValueError: source drift: /home/user/wt-b/design/stack/fixings/threading-procedure.json"
+   },
+   "class": "path artefact: the same failure in both trees; the signature carries the tree path (scratch base worktree against wt-b)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks/mc02_molex_candidate",
+   "test": "test_audit.CandidateTests.test_actual_source_comparison_never_qualifies",
+   "base": {
+    "outcome": "error",
+    "signature": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user/d9b3f0a2-debf-5f4d-ae59-e66cdda61638/scratchpad/wt-base/.circuit-cache/sources/manufacturer-transfer-20261118/fh12-retained-catalog.pdf'"
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/wt-b/.circuit-cache/sources/manufacturer-transfer-20261118/fh12-retained-catalog.pdf'"
+   },
+   "class": "path artefact: the same failure in both trees; the signature carries the tree path (scratch base worktree against wt-b)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/panel",
+   "test": "test_component_preview.ComponentPreviewSourceTest.test_receipts_and_deterministic_builds",
+   "base": {
+    "outcome": "error",
+    "signature": "CalledProcessError: Command '['python3', '/tmp/claude-0/-home-user/d9b3f0a2-debf-5f4d-ae59-e66cdda61638/scratchpad/wt-base/project/osc-hole-field/workbench/component-preview/build.py', '--check']' returned non-zero exit status 1."
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "CalledProcessError: Command '['python3', '/home/user/wt-b/project/osc-hole-field/workbench/component-preview/build.py', '--check']' returned non-zero exit status 1."
+   },
+   "class": "path artefact: the same failure in both trees; the signature carries the tree path (scratch base worktree against wt-b)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa8_gate.Fa8Gate.test_k_cutout_placements_are_registered",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new: a test of this step, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_open_findings.FaOpenFindings.test_gating_load_distribution_reads_the_target_lands",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new: a test of this step, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_open_findings.FaOpenFindings.test_link_rows_are_the_listed_open_findings",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new: a test of this step, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_open_findings.FaOpenFindings.test_post_rows_compare_against_the_target_lands",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new: a test of this step, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_open_findings.FaOpenFindings.test_sleeve_rows_are_the_absent_sleeves",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new: a test of this step, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_test_register.FaTestRegister.test_stale_after_cutout_fails_exactly_as_registered",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new: a test of this step, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_fa_step6_k_body.KBody.test_a_k_rect_in_the_cut_out_is_refused",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new: a test of this step, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_fa_step6_k_body.KBody.test_a_slot_at_the_cut_out_edge_needs_the_listed_notch",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new: a test of this step, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_fa_step6_k_body.KBody.test_boards_k_is_the_body_less_the_cut_out",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new: a test of this step, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_fa_step6_k_body.KBody.test_the_link_model_searches_the_k_body",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new: a test of this step, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_fa_step6_k_body.KBody.test_the_moved_support_collar_is_screened",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new: a test of this step, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_fa_step6_k_body.KBody.test_the_recorded_gate_is_legal_on_the_real_k_outline",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new: a test of this step, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/mechanics",
+   "test": "test_stack_mechanics.TestAttemptA3.test_item1_regions_reach_no_point_outside_k",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: False is not true"
+   },
+   "class": "registered stale (DS-372): design/partition/fa-test-register.json stale_after_cutout, exact signature"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/mechanics",
+   "test": "test_stack_mechanics.TestAttemptA3.test_pins_are_current",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: False is not true : S-GEOM"
+   },
+   "class": "registered stale (DS-372): design/partition/fa-test-register.json stale_after_cutout, exact signature"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/mechanics",
+   "test": "test_stack_mechanics.TestReviewFindings.test_f2_candidate_hash_is_recorded_and_current",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: 'a1cfa01538aad4a5bd7ca641dde6f385bef726579885e51f16a6f8fd55876ea9' != '502a3726e9b164b1b0864fe3e2f76ca95f56762aed92d9af5ffea568ac59cb18'"
+   },
+   "class": "registered stale (DS-372): design/partition/fa-test-register.json stale_after_cutout, exact signature"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/mechanics",
+   "test": "test_stack_mechanics.TestTerms.test_repository_sources_unchanged",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: False is not true : S-PART"
+   },
+   "class": "registered stale (DS-372): design/partition/fa-test-register.json stale_after_cutout, exact signature"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/studies/mc04_c3_latch_heights",
+   "test": "test_heights.Heights.test_matches_retained_result",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'sta[53 chars]6': 'e097f1281cdf70d640b37e5f5a679d4d69619854d[20541 chars]ge.'} != {'sta[53 chars]6': '1c091c1d6d4b9c000f770a0e604cb986d5c55e44c[19895 chars]ge.'}"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'sta[53 chars]6': '75934ad14aba882e3145295ea6dbab29810b8195b[20541 chars]ge.'} != {'sta[53 chars]6': '1c091c1d6d4b9c000f770a0e604cb986d5c55e44c[19895 chars]ge.'}"
+   },
+   "class": "baseline signature: failure in both trees; the signature carries the link-gate.json sha256, which follows its provenance digests and the k_outline_legality block"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/thermal",
+   "test": "test_thermal.Findings.test_finding_03_cells_follow_k_and_the_cell_term",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "ValueError: K power in cells outside K: {(1, 1): 0.16799999999999998}"
+   },
+   "class": "registered stale (DS-372): design/partition/fa-test-register.json stale_after_cutout, exact signature"
+  },
+  {
+   "group": "pinned_current_tree",
+   "directory": "scripts/checks",
+   "test": "test_mult_substrate_comparison.MultSubstrate.test_determinism_and_source_bindings",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[6071 chars]'U3102': {'ref': 'U3102', 'B2_ref': 'U3202', '[133844 chars]on']} != {'bas[6071 chars]'U3103': {'ref': 'U3103', 'B2_ref': 'U3203', '[129096 chars]on']}"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[6071 chars]'U3102': {'ref': 'U3102', 'B2_ref': 'U3202', '[133896 chars]on']} != {'bas[6071 chars]'U3103': {'ref': 'U3103', 'B2_ref': 'U3203', '[129096 chars]on']}"
+   },
+   "class": "baseline signature: failure in both trees (pinned study, current-tree group); the diff text grows by 52 characters on partition-derived input; the pinned replay is unchanged"
+  },
+  {
+   "group": "pinned_current_tree",
+   "directory": "scripts/checks",
+   "test": "test_protection_study_applicability.ProtectionStudyApplicability.test_direct_script_runs_without_pythonpath_from_another_directory",
+   "base": {
+    "outcome": "error",
+    "signature": "CalledProcessError: Command '['/usr/local/bin/python3', '/tmp/claude-0/-home-user/d9b3f0a2-debf-5f4d-ae59-e66cdda61638/scratchpad/wt-base/scripts/checks/protection_study_applicability.py']' returned non-zero exit status 1."
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "CalledProcessError: Command '['/usr/local/bin/python3', '/home/user/wt-b/scripts/checks/protection_study_applicability.py']' returned non-zero exit status 1."
+   },
+   "class": "path artefact: the same failure in both trees; the signature carries the tree path (scratch base worktree against wt-b)"
+  }
+ ]
+}

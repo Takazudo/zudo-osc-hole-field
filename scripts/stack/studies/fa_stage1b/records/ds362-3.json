@@ -1,0 +1,40 @@
+{
+ "record": "DS-362 (3) after FA stage 1b step 6",
+ "status": "unvalidated draft; nothing adopted; #318 HOLD",
+ "base": "73771f3f (step 6)",
+ "stackups": {
+  "refreshed": {
+   "S-PART": {
+    "old": "fbfd6125456387f4a104a8ab93efa5ebc73e4c9d32c98ad2ca1f4310fdd8ead7",
+    "new": "f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b82f973eda91ba5c906ec521a"
+   },
+   "S-GEOM": {
+    "old": "a1cfa01538aad4a5bd7ca641dde6f385bef726579885e51f16a6f8fd55876ea9",
+    "new": "502a3726e9b164b1b0864fe3e2f76ca95f56762aed92d9af5ffea568ac59cb18"
+   }
+  },
+  "tool": "scripts/stack/studies/eight_layer_definitions/refresh_pins.py scripts/stack/studies/fa_stage1b/pins.json (--check, then applied); the step 5 entries moved to applied_earlier",
+  "recheck": {
+   "partition.json 22707fb6 -> HEAD": "top-level fields changed: boards (osc-core outline and supports_mm only) and supports (K-SUP-1 (6.5, 10.5) -> (15.5, 121) only); panel, boards[].thickness_mm, face_z_mm and mechanical_datum_table byte-equal",
+   "stack-candidate.json 22707fb6 -> HEAD": "candidate fields changed: planes.K.outline and interior_candidate_sites (JL 38 -> 7); posts, pairs, tabs, fixings and stack byte-equal; stack_mechanics_geometry.derive does not read interior_candidate_sites",
+   "reading path": "the K outline and supports reach stackups only through the geometry block, re-derived by stack_mechanics.py --refresh-geometry in 73771f3f"
+  },
+  "held": {
+   "S-FIX": "fixing-sites.json fixings carry the new SLV-U1 and sleeve board-edge findings (cited content changed; refresh_pins also cannot refresh a json_key pin); stale under stale_after_cutout",
+   "S-MECH": "mechanical-candidate.json changed in 73771f3f with K-SUP-1 and the DS-363 report-only block; its cited content was not re-checked here; stale under stale_after_cutout"
+  },
+  "register": "fa-test-register.json stale_after_cutout test_stack_mechanics: test_pins_are_current S-GEOM -> S-FIX, test_repository_sources_unchanged S-PART -> S-MECH, test_f2_candidate_hash_is_recorded_and_current leaves the register (passes); each listed in history with old, new and reason",
+  "corrects": "records/step6-diff.json lists refresh_pins for S-GEOM and S-PART as NOT RUN because the cited content changes; the recheck here finds the cited fields unchanged, as at step 5"
+ },
+ "joint_design": {
+  "action": "not refreshed; registered stale in fa-test-register.json stale_pending_reevaluation with one pinned signature per failing source (S-PART, S-P35, S-SUPPLY, S-SUPPLY-PAGE, S-GEOM) and the commits that changed each",
+  "cause": "the record reads board geometry and the GH-era return model that FA changes, and carries the accepted ST-04 and TAB-POWER re-sites that no target board carries (fa-open-findings.json ahead_of_target)",
+  "closes": "the P re-site step after stage 1c and step 5d (DS-373)",
+  "test": "scripts/partition/test_fa_test_register.py test_joint_design_pins_fail_exactly_as_registered"
+ },
+ "census_defect": "census.Recorder (scripts/stack/studies/fa_stage1b/census.py) records no subtest outcome, so a test that fails only in subtests has no row; census-step2-3.json lists test_power_posts.AttemptA2.test_repository_sources_are_current as a renamed test with no after outcome, while it has failed in subtests since 628ca9e8. Not fixed here: fixing it changes every census comparison; listed for a ruling",
+ "not_run": [
+  "re-check of the S-MECH cited content",
+  "joint-design.json re-evaluation against the target K, P and EL geometry (closes after stage 1c and step 5d)"
+ ]
+}

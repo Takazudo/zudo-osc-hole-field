@@ -1,0 +1,624 @@
+{
+ "run": "run 2c (DS-245)",
+ "status": "STOP",
+ "stop_condition": "a part unplaced after three plan rounds (DS-245 STOP 1); the 1.5 mm edge-overlap allowance did not place it",
+ "unplaced": [
+  {
+   "ic": "U219",
+   "function": "H2",
+   "face": "B",
+   "area": [
+    117.5,
+    61.9,
+    187.2,
+    96.5
+   ],
+   "area_need_with_bands_mm2": 1418.6,
+   "area_usable_free_mm2": 1858.8,
+   "area_shortfall_mm2": 0.0,
+   "cause": "packing, not area: H2 B has free/need 1.31 by area, but no free slot fits the U219 cell (largest H2 B cell 14.3 x 11.8 mm) in the rows or within 1.5 mm past the edge"
+  }
+ ],
+ "round3_without_overlap_unplaced": [
+  "U219",
+  "U7105"
+ ],
+ "placed_ics_before_stop": 430,
+ "rounds": [
+  {
+   "round": 1,
+   "unplaced_ics": [
+    [
+     "U4644",
+     "E6",
+     "F"
+    ],
+    [
+     "U4538",
+     "E5",
+     "B"
+    ],
+    [
+     "U4505",
+     "E5",
+     "B"
+    ],
+    [
+     "U1207",
+     "O2",
+     "B"
+    ],
+    [
+     "U118",
+     "H1",
+     "B"
+    ],
+    [
+     "U218",
+     "H2",
+     "B"
+    ],
+    [
+     "U219",
+     "H2",
+     "B"
+    ],
+    [
+     "U1417",
+     "O4",
+     "F"
+    ],
+    [
+     "U5109",
+     "W2",
+     "F"
+    ]
+   ],
+   "placed_ics": 422
+  },
+  {
+   "round": 2,
+   "unplaced_ics": [
+    [
+     "U4643",
+     "E6",
+     "F"
+    ],
+    [
+     "U4644",
+     "E6",
+     "F"
+    ],
+    [
+     "U117",
+     "H1",
+     "B"
+    ],
+    [
+     "U118",
+     "H1",
+     "B"
+    ],
+    [
+     "U1417",
+     "O4",
+     "F"
+    ]
+   ],
+   "placed_ics": 426
+  },
+  {
+   "round": 3,
+   "unplaced_ics": [
+    [
+     "U219",
+     "H2",
+     "B"
+    ],
+    [
+     "U7105",
+     "A01",
+     "F"
+    ]
+   ],
+   "placed_ics": 429
+  },
+  {
+   "round": "3 with edge overlap",
+   "unplaced_ics": [
+    [
+     "U219",
+     "H2",
+     "B"
+    ]
+   ],
+   "placed_ics": 430
+  }
+ ],
+ "per_face": {
+  "F": {
+   "need_mm2": 60981.9,
+   "usable_free_mm2": 64475.4,
+   "fill": 0.9458,
+   "shortfall_to_0.95_mm2": 0,
+   "shortfall_to_1.00_mm2": 0
+  },
+  "B": {
+   "need_mm2": 41807.6,
+   "usable_free_mm2": 43968.3,
+   "fill": 0.9509,
+   "shortfall_to_0.95_mm2": 37.7,
+   "shortfall_to_1.00_mm2": 0
+  }
+ },
+ "both_faces_fill": {
+  "move_stage_3mm_channels": 0.9608,
+  "round3_plan_after_narrowing": 0.9479
+ },
+ "fill_0.95_reachable": false,
+ "fill_note": "At the face-move stage (3 mm channels) need over usable free of both faces together was 0.9608, so no set of whole-function moves could bring both faces to 0.95; the greedy move of M5B gave F 0.9615 / B 0.9598 and every further move pushed the front above 1.00. After the round 3 channel narrowing the plan reaches F 0.9458 / B 0.9509. No face was above 1.00, so DS-245 STOP 2 did not fire.",
+ "per_function_short_by_area": [
+  {
+   "function": "M4A",
+   "face": "F",
+   "rect": [
+    118.0,
+    38.9,
+    151.0,
+    66.3
+   ],
+   "need_with_bands_mm2": 919.0,
+   "usable_free_mm2": 804.2,
+   "shortfall_mm2": 114.8,
+   "free_over_need": 0.875
+  },
+  {
+   "function": "F1",
+   "face": "F",
+   "rect": [
+    6.0,
+    107.0,
+    96.6,
+    159.5
+   ],
+   "need_with_bands_mm2": 4682.6,
+   "usable_free_mm2": 4406.5,
+   "shortfall_mm2": 276.1,
+   "free_over_need": 0.941
+  },
+  {
+   "function": "F2",
+   "face": "F",
+   "rect": [
+    117.5,
+    99.5,
+    145.4,
+    142.8
+   ],
+   "need_with_bands_mm2": 1313.2,
+   "usable_free_mm2": 1188.6,
+   "shortfall_mm2": 124.6,
+   "free_over_need": 0.905
+  },
+  {
+   "function": "A01",
+   "face": "F",
+   "rect": [
+    147.4,
+    99.5,
+    162.5,
+    143.2
+   ],
+   "need_with_bands_mm2": 707.9,
+   "usable_free_mm2": 625.3,
+   "shortfall_mm2": 82.6,
+   "free_over_need": 0.883
+  },
+  {
+   "function": "O2",
+   "face": "F",
+   "rect": [
+    89.6,
+    162.5,
+    119.3,
+    211.5
+   ],
+   "need_with_bands_mm2": 1257.7,
+   "usable_free_mm2": 1250.0,
+   "shortfall_mm2": 7.7,
+   "free_over_need": 0.994
+  },
+  {
+   "function": "O3",
+   "face": "F",
+   "rect": [
+    5.5,
+    262.8,
+    31.1,
+    290.5
+   ],
+   "need_with_bands_mm2": 707.3,
+   "usable_free_mm2": 702.1,
+   "shortfall_mm2": 5.2,
+   "free_over_need": 0.993
+  },
+  {
+   "function": "F3",
+   "face": "F",
+   "rect": [
+    52.7,
+    214.0,
+    87.7,
+    238.1
+   ],
+   "need_with_bands_mm2": 851.5,
+   "usable_free_mm2": 826.0,
+   "shortfall_mm2": 25.5,
+   "free_over_need": 0.97
+  },
+  {
+   "function": "M5B",
+   "face": "F",
+   "rect": [
+    52.7,
+    240.1,
+    87.7,
+    290.5
+   ],
+   "need_with_bands_mm2": 1714.8,
+   "usable_free_mm2": 1708.2,
+   "shortfall_mm2": 6.6,
+   "free_over_need": 0.996
+  },
+  {
+   "function": "W1",
+   "face": "F",
+   "rect": [
+    89.7,
+    214.0,
+    108.9,
+    258.5
+   ],
+   "need_with_bands_mm2": 893.7,
+   "usable_free_mm2": 845.9,
+   "shortfall_mm2": 47.8,
+   "free_over_need": 0.947
+  },
+  {
+   "function": "F2",
+   "face": "B",
+   "rect": [
+    6.0,
+    107.0,
+    115.0,
+    153.5
+   ],
+   "need_with_bands_mm2": 3061.4,
+   "usable_free_mm2": 2788.1,
+   "shortfall_mm2": 273.3,
+   "free_over_need": 0.911
+  },
+  {
+   "function": "M5A",
+   "face": "B",
+   "rect": [
+    118.0,
+    100.0,
+    157.4,
+    153.5
+   ],
+   "need_with_bands_mm2": 1485.4,
+   "usable_free_mm2": 1311.4,
+   "shortfall_mm2": 174.0,
+   "free_over_need": 0.883
+  },
+  {
+   "function": "O4",
+   "face": "B",
+   "rect": [
+    6.0,
+    156.5,
+    67.3,
+    210.5
+   ],
+   "need_with_bands_mm2": 2795.7,
+   "usable_free_mm2": 2589.5,
+   "shortfall_mm2": 206.2,
+   "free_over_need": 0.926
+  },
+  {
+   "function": "O2",
+   "face": "B",
+   "rect": [
+    70.3,
+    156.5,
+    127.7,
+    210.5
+   ],
+   "need_with_bands_mm2": 2328.9,
+   "usable_free_mm2": 2282.2,
+   "shortfall_mm2": 46.7,
+   "free_over_need": 0.98
+  },
+  {
+   "function": "F3",
+   "face": "B",
+   "rect": [
+    130.7,
+    156.5,
+    222.5,
+    210.5
+   ],
+   "need_with_bands_mm2": 3404.1,
+   "usable_free_mm2": 3146.9,
+   "shortfall_mm2": 257.2,
+   "free_over_need": 0.924
+  },
+  {
+   "function": "W1",
+   "face": "B",
+   "rect": [
+    225.5,
+    156.5,
+    264.0,
+    210.5
+   ],
+   "need_with_bands_mm2": 1867.0,
+   "usable_free_mm2": 1724.7,
+   "shortfall_mm2": 142.3,
+   "free_over_need": 0.924
+  },
+  {
+   "function": "O3",
+   "face": "B",
+   "rect": [
+    6.0,
+    213.5,
+    64.2,
+    290.0
+   ],
+   "need_with_bands_mm2": 2879.3,
+   "usable_free_mm2": 2781.4,
+   "shortfall_mm2": 97.9,
+   "free_over_need": 0.966
+  },
+  {
+   "function": "O5",
+   "face": "B",
+   "rect": [
+    84.2,
+    213.5,
+    127.2,
+    290.0
+   ],
+   "need_with_bands_mm2": 2407.4,
+   "usable_free_mm2": 2274.2,
+   "shortfall_mm2": 133.2,
+   "free_over_need": 0.945
+  },
+  {
+   "function": "W2",
+   "face": "B",
+   "rect": [
+    130.2,
+    213.5,
+    178.0,
+    290.0
+   ],
+   "need_with_bands_mm2": 2342.3,
+   "usable_free_mm2": 2257.2,
+   "shortfall_mm2": 85.1,
+   "free_over_need": 0.964
+  }
+ ],
+ "fill_before_moves": {
+  "F": 0.9398,
+  "B": 0.9933
+ },
+ "face_moves": [
+  "M5B"
+ ],
+ "fill_after_moves": {
+  "F": 0.9615,
+  "B": 0.9598
+ },
+ "face_move_trials": [
+  {
+   "function": "E1",
+   "refused": "front would exceed 1.00",
+   "fill_would_be": {
+    "F": 1.0067,
+    "B": 0.8946
+   }
+  },
+  {
+   "function": "E4",
+   "refused": "front would exceed 1.00",
+   "fill_would_be": {
+    "F": 1.0105,
+    "B": 1.0112
+   }
+  },
+  {
+   "function": "E5",
+   "refused": "front would exceed 1.00",
+   "fill_would_be": {
+    "F": 1.0085,
+    "B": 0.8889
+   }
+  },
+  {
+   "function": "M5B",
+   "fill_after": {
+    "F": 0.9615,
+    "B": 0.9598
+   }
+  },
+  {
+   "function": "E1",
+   "refused": "front would exceed 1.00",
+   "fill_would_be": {
+    "F": 1.0284,
+    "B": 0.8599
+   }
+  },
+  {
+   "function": "E4",
+   "refused": "front would exceed 1.00",
+   "fill_would_be": {
+    "F": 1.0322,
+    "B": 0.973
+   }
+  },
+  {
+   "function": "E5",
+   "refused": "front would exceed 1.00",
+   "fill_would_be": {
+    "F": 1.0302,
+    "B": 0.8558
+   }
+  },
+  {
+   "function": "F2",
+   "refused": "front would exceed 1.00",
+   "fill_would_be": {
+    "F": 1.0095,
+    "B": 0.9504
+   }
+  },
+  {
+   "function": "F3",
+   "refused": "front would exceed 1.00",
+   "fill_would_be": {
+    "F": 1.0158,
+    "B": 0.878
+   }
+  },
+  {
+   "function": "O3",
+   "refused": "front would exceed 1.00",
+   "fill_would_be": {
+    "F": 1.0075,
+    "B": 0.8935
+   }
+  },
+  {
+   "function": "O4",
+   "refused": "front would exceed 1.00",
+   "fill_would_be": {
+    "F": 1.0062,
+    "B": 0.892
+   }
+  },
+  {
+   "note": "no further whole-function move lowers the higher face fill",
+   "fill": {
+    "F": 0.9615,
+    "B": 0.9598
+   }
+  }
+ ],
+ "channels_narrowed": [
+  {
+   "band": "F-row1",
+   "face": "F",
+   "from_mm": 3.0,
+   "to_mm": 2.0,
+   "why": "E6 short of room in round 2"
+  },
+  {
+   "band": "B-upper",
+   "face": "B",
+   "from_mm": 3.0,
+   "to_mm": 2.0,
+   "why": "H1 short of room in round 2"
+  },
+  {
+   "band": "F-row3",
+   "face": "F",
+   "from_mm": 3.0,
+   "to_mm": 2.0,
+   "why": "O4 short of room in round 2"
+  }
+ ],
+ "plan_edits": [
+  {
+   "edit": "M5B removed from the B layout",
+   "why": "no part of it left on that face"
+  },
+  {
+   "edit": "O5 F weight x1.2",
+   "why": "O5 F short side 13.7 mm under its largest IC cell 14.3 mm"
+  },
+  {
+   "edit": "OCTAVE_REF B weight x1.2",
+   "why": "OCTAVE_REF B short side 9.8 mm"
+  },
+  {
+   "edit": "OCTAVE_REF B weight x1.2",
+   "why": "OCTAVE_REF B short side 11.8 mm"
+  },
+  {
+   "edit": "E5 B weight x1.16 (round 2)",
+   "why": "2 IC(s) without room in round 1"
+  },
+  {
+   "edit": "E6 F weight x1.08 (round 2)",
+   "why": "1 IC(s) without room in round 1"
+  },
+  {
+   "edit": "H1 B weight x1.08 (round 2)",
+   "why": "1 IC(s) without room in round 1"
+  },
+  {
+   "edit": "H2 B weight x1.16 (round 2)",
+   "why": "2 IC(s) without room in round 1"
+  },
+  {
+   "edit": "O2 B weight x1.08 (round 2)",
+   "why": "1 IC(s) without room in round 1"
+  },
+  {
+   "edit": "O4 F weight x1.08 (round 2)",
+   "why": "1 IC(s) without room in round 1"
+  },
+  {
+   "edit": "W2 F weight x1.08 (round 2)",
+   "why": "1 IC(s) without room in round 1"
+  },
+  {
+   "edit": "E6 F weight x1.16 (round 3)",
+   "why": "2 IC(s) without room in round 2"
+  },
+  {
+   "edit": "H1 B weight x1.16 (round 3)",
+   "why": "2 IC(s) without room in round 2"
+  },
+  {
+   "edit": "O4 F weight x1.08 (round 3)",
+   "why": "1 IC(s) without room in round 2"
+  }
+ ],
+ "hand_fixed": {
+  "U6101": {
+   "x": 278.0,
+   "y": 24.5,
+   "rot": 0.0,
+   "face": "B",
+   "note": "DIP-8 on the rear beside N1; pins + 0.30 mm marked as front obstacles before planning"
+  }
+ },
+ "not_run": {
+  "native_drc": "NOT RUN: the run stopped before a board was made",
+  "parity": "NOT RUN: no board",
+  "metrics": "NOT RUN: no board"
+ },
+ "fixed_inputs_changed": false,
+ "reproducibility": {
+  "run2": "k_rows --run2 on run2/area-plan-final.json gives byte-identical poses.json",
+  "run2b": "KR_RUN2B=1 on run2b/area-plan-d.json gives the same stop.json except the message text, now naming 2b/2c"
+ },
+ "assumed": "5 %, 0.95, 1.5 mm and 15 are ASSUMED designer allowances (DS-245)",
+ "status_note": "unvalidated draft study; nothing here is validated, qualified or released",
+ "per_face_basis": "round 3 plan (area-plan-r3), the plan the final placement attempt used"
+}

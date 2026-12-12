@@ -1,0 +1,5409 @@
+{
+ "status": "LINK CHECK on the K run 2c fixed candidate; courtyard level on unvalidated drafts; no routing; physical fit NOT RUN; nothing adopted",
+ "inputs": {
+  "gate": "design/stack/geometry/links/link-gate.json",
+  "resite": "scripts/stack/studies/mc04_k_replace/link-resite-run2.json",
+  "stack_planes": "design/stack/geometry/stack-candidate.json",
+  "K": ".circuit-cache/mc04-k-replace/run2c/fixed/board/k-candidate.kicad_pcb",
+  "front_boards": {
+   "JL": "boards/osc-jack-left/osc-jack-left.kicad_pcb",
+   "JR": "boards/osc-jack-right/osc-jack-right.kicad_pcb",
+   "P": "boards/osc-control/osc-control-routed-draft.kicad_pcb",
+   "O1": "boards/osc-octave-1/osc-octave-1.kicad_pcb",
+   "O3": "boards/osc-octave-3/osc-octave-3.kicad_pcb",
+   "O5": "boards/osc-octave-5/osc-octave-5.kicad_pcb"
+  }
+ },
+ "figures": {
+  "latch_margin_mm": {
+   "value": 1.0,
+   "source": "link-gate.json parameters.latch_margin_mm (rule of DS-88); no FH12 drawing behind it (Hirose FH12 catalogue UNAVAILABLE, flex-links.json sources_unavailable)"
+  },
+  "latch_exempt_packages": "link-gate.json parameters.latch_exempt (ASSUMED lower than the 2.0 mm connector body)",
+  "finger_band_mm": {
+   "value": 3.0,
+   "status": "ASSUMED",
+   "rule": "a free band of this width along the full connector length on the actuator side, courtyards and through-hole pads of every package (no exemption); the actuator side is ASSUMED to be the long side away from the cable opening (back flip), as the FH12 drawing is UNAVAILABLE"
+  },
+  "vertical_access_mm": {
+   "front_rear_to_K_front": {
+    "JL": 19.0,
+    "JR": 19.0,
+    "P": 17.0,
+    "O1": 13.0,
+    "O3": 13.0,
+    "O5": 13.0
+   },
+   "K_rear_to_case_rear": 7.8,
+   "note": "from the stack candidate planes and the 40 mm case; the open actuator height is UNSOURCED"
+  },
+  "insertion_mm": {
+   "value": 4.0,
+   "source": "link-options.json insertion_depth_mm (DERIVED)"
+  },
+  "stiffened_straight_mm": {
+   "value": 4.0,
+   "source": "link-options.json straight_stiffened_outside_mm (DERIVED)"
+  },
+  "bend_radius_mm": {
+   "value": 2.4,
+   "source": "link-options.json bend_radius_mm (DERIVED for a 2-layer custom flex); no minimum bend radius is SOURCED for the stock cables C26618 or C32128, so the bend verdict is NOT ESTABLISHED for them"
+  },
+  "length_rule": "needed = 2 x insertion + a + b + V + (pi - 4) x R (link-options.json length_rule); V = front board rear face to K rear face (stack candidate planes); the cable passes through K at the slot",
+  "cable_circuits": {
+   "C26618": 40,
+   "C32128": 26,
+   "C68390": 14,
+   "C29534": 8,
+   "C81339": 8
+  },
+  "cable_circuits_source": "link-gate-options.json sizes (SOURCED st01h item5_cables)",
+  "net_rule": "each signal net of a link position is present on a pad, track or zone of the K candidate and of the front board (net names of the KiCad files, or their project_boards.net_token hashes); this shows the boards carry the nets, not a schematic connection; the per-pin pad check is NOT RUN because no FH12 footprint is placed on any board"
+ },
+ "summary": {
+  "links": 62,
+  "connectors": 124,
+  "links_with_a_failure": 61,
+  "cable_mismatch": [
+   "JL-K-JL-L03"
+  ],
+  "cable_short": [
+   "JL-K-JL-L07",
+   "JL-K-JL-L08"
+  ],
+  "tail_too_short": [],
+  "twist": [
+   "JL-K-JL-L07",
+   "JL-K-JL-L08"
+  ],
+  "latch_margin_front": [
+   "O-K-O1",
+   "O-K-O5",
+   "JL-K-JL-L01",
+   "JL-K-JL-L02",
+   "JL-K-JL-L03",
+   "JL-K-JL-L04",
+   "JL-K-JL-L05",
+   "JL-K-JL-L07",
+   "JL-K-JL-L08",
+   "JR-K-JR-L01",
+   "JR-K-JR-L02",
+   "JR-K-JR-L03",
+   "JR-K-JR-L04",
+   "JR-K-JR-L05",
+   "JR-K-JR-L07",
+   "P-K-P-L01.01.01",
+   "P-K-P-L03.01",
+   "P-K-P-L03.02.01",
+   "P-K-P-L04.01.01.01",
+   "P-K-P-L04.01.01.02",
+   "P-K-P-L04.01.02.01",
+   "P-K-P-L04.02.01.01",
+   "P-K-P-L04.02.01.02",
+   "P-K-P-L05.01.01",
+   "P-K-P-L06.01.02.01",
+   "P-K-P-L06.02",
+   "P-K-P-L06.03.01",
+   "P-K-P-L07",
+   "P-K-P-L10.01.01.01",
+   "P-K-P-L10.01.02",
+   "P-K-P-L10.02",
+   "P-K-P-L11.01.01.01",
+   "P-K-P-L12.01.01.02",
+   "P-K-P-L12.01.02.02",
+   "P-K-P-L12.02.01.01",
+   "P-K-P-L12.02.01.02",
+   "P-K-P-L13.01.01.01",
+   "P-K-P-L13.01.01.02",
+   "P-K-P-L13.01.02.01",
+   "P-K-P-L14.01.01.02",
+   "P-K-P-L14.01.02.01",
+   "P-K-P-L14.01.02.02",
+   "P-K-P-L14.02.01.02",
+   "P-K-P-L15.01.01.01",
+   "P-K-P-L15.01.01.02",
+   "P-K-P-L15.01.02.01",
+   "P-K-P-L15.01.02.02",
+   "P-K-P-L15.02.01.01",
+   "JL-P-K-JL-L01",
+   "JL-P-K-P-L01.01.01.01",
+   "JL-P-K-P-L01.01.01.02"
+  ],
+  "latch_margin_K": [],
+  "finger_front": [
+   "O-K-O1",
+   "O-K-O3",
+   "O-K-O5",
+   "JL-K-JL-L01",
+   "JL-K-JL-L02",
+   "JL-K-JL-L03",
+   "JL-K-JL-L04",
+   "JL-K-JL-L05",
+   "JL-K-JL-L06",
+   "JL-K-JL-L07",
+   "JL-K-JL-L08",
+   "JL-K-JL-L09",
+   "JR-K-JR-L01",
+   "JR-K-JR-L02",
+   "JR-K-JR-L03",
+   "JR-K-JR-L04",
+   "JR-K-JR-L05",
+   "JR-K-JR-L06",
+   "JR-K-JR-L07",
+   "P-K-P-L01.01.01",
+   "P-K-P-L01.01.02",
+   "P-K-P-L01.02.01",
+   "P-K-P-L02.01.01",
+   "P-K-P-L03.01",
+   "P-K-P-L03.02.01",
+   "P-K-P-L04.01.01.01",
+   "P-K-P-L04.01.01.02",
+   "P-K-P-L04.01.02.01",
+   "P-K-P-L04.02.01.01",
+   "P-K-P-L04.02.01.02",
+   "P-K-P-L05.01.01",
+   "P-K-P-L06.01.01",
+   "P-K-P-L06.01.02.01",
+   "P-K-P-L06.02",
+   "P-K-P-L06.03.01",
+   "P-K-P-L07",
+   "P-K-P-L08",
+   "P-K-P-L10.01.01.01",
+   "P-K-P-L10.01.02",
+   "P-K-P-L10.02",
+   "P-K-P-L11.01.01.01",
+   "P-K-P-L12.01.01.02",
+   "P-K-P-L12.01.02.02",
+   "P-K-P-L12.02.01.01",
+   "P-K-P-L12.02.01.02",
+   "P-K-P-L13.01.01.02",
+   "P-K-P-L13.01.02.01",
+   "P-K-P-L14.01.01.02",
+   "P-K-P-L14.01.02.01",
+   "P-K-P-L14.01.02.02",
+   "P-K-P-L14.02.01.02",
+   "P-K-P-L15.01.01.01",
+   "P-K-P-L15.01.01.02",
+   "P-K-P-L15.01.02.01",
+   "P-K-P-L15.01.02.02",
+   "P-K-P-L15.02.01.01",
+   "JL-P-K-JL-L01",
+   "JL-P-K-P-L01.01.01.01",
+   "JL-P-K-P-L01.01.01.02"
+  ],
+  "finger_K": [
+   "O-K-O1",
+   "O-K-O3",
+   "JL-K-JL-L02",
+   "JL-K-JL-L03",
+   "JL-K-JL-L04",
+   "JL-K-JL-L06",
+   "JL-K-JL-L08",
+   "JL-K-JL-L09",
+   "JR-K-JR-L01",
+   "JR-K-JR-L02",
+   "JR-K-JR-L04",
+   "JR-K-JR-L05",
+   "JR-K-JR-L06",
+   "JR-K-JR-L07",
+   "P-K-P-L01.01.02",
+   "P-K-P-L02.01.01",
+   "P-K-P-L03.01",
+   "P-K-P-L06.01.01",
+   "P-K-P-L06.02",
+   "P-K-P-L06.03.01",
+   "P-K-P-L07",
+   "P-K-P-L08",
+   "P-K-P-L10.01.02",
+   "P-K-P-L10.02",
+   "P-K-P-L11.01.01.01",
+   "P-K-P-L11.01.02.01",
+   "P-K-P-L12.02.01.02",
+   "P-K-P-L13.01.01.02",
+   "P-K-P-L13.01.02.01",
+   "P-K-P-L15.01.02.02",
+   "JL-P-K-JL-L01"
+  ],
+  "nets": [
+   "P-K-P-L01.01.02",
+   "P-K-P-L01.02.01",
+   "P-K-P-L03.01",
+   "P-K-P-L08",
+   "JL-P-K-JL-L01",
+   "JL-P-K-P-L01.01.01.01",
+   "JL-P-K-P-L01.01.01.02"
+  ],
+  "resited_JL_not_fitting": [
+   "JL-K-JL-L03",
+   "JL-K-JL-L05",
+   "JL-K-JL-L06",
+   "JL-K-JL-L07",
+   "JL-K-JL-L08"
+  ],
+  "bend_verdict": "NOT ESTABLISHED for the stock cables (no minimum bend radius on record); room for two bends of 2.4 mm exists where bend_room_ok",
+  "physical_fit": "NOT RUN"
+ },
+ "links": [
+  {
+   "id": "O-K-O1",
+   "joint": "O-K",
+   "front": "O1",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C81339",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 40.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 14.6,
+    "needed_mm": 33.34,
+    "loop_mm": 6.66,
+    "needed_on_record_mm": 33.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900114 (JST_GH7_BM_TopEntry)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     9.7,
+     177.5,
+     19.3,
+     180.5
+    ],
+    "finger_band_hits": [
+     "J900114 (JST_GH7_BM_TopEntry)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     9.7,
+     205.5,
+     19.3,
+     208.5
+    ],
+    "finger_band_hits": [
+     "R1495 (R0603)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 7,
+    "grounds": 1,
+    "missing_on_K": [],
+    "missing_on_O1": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "O1 latch margin: J900114 (JST_GH7_BM_TopEntry)",
+    "O1 finger band: J900114 (JST_GH7_BM_TopEntry)",
+    "K finger band: R1495 (R0603)"
+   ]
+  },
+  {
+   "id": "O-K-O3",
+   "joint": "O-K",
+   "front": "O3",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C81339",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 40.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 14.6,
+    "needed_mm": 33.34,
+    "loop_mm": 6.66,
+    "needed_on_record_mm": 33.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     53.0,
+     180.2,
+     56.0,
+     189.8
+    ],
+    "finger_band_hits": [
+     "J900122 (JST_GH7_BM_TopEntry)",
+     "J900124 (JST_GH7_BM_TopEntry)",
+     "SW301 (SRBV160803)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     25.0,
+     180.2,
+     28.0,
+     189.8
+    ],
+    "finger_band_hits": [
+     "C1433 (C0603)",
+     "RB1401 (R0603)",
+     "RB1414 (R0603)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 7,
+    "grounds": 1,
+    "missing_on_K": [],
+    "missing_on_O3": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "O3 finger band: J900122 (JST_GH7_BM_TopEntry), J900124 (JST_GH7_BM_TopEntry), SW301 (SRBV160803)",
+    "K finger band: C1433 (C0603), RB1401 (R0603), RB1414 (R0603)"
+   ]
+  },
+  {
+   "id": "O-K-O5",
+   "joint": "O-K",
+   "front": "O5",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C81339",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 40.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 14.6,
+    "needed_mm": 33.34,
+    "loop_mm": 6.66,
+    "needed_on_record_mm": 33.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900130 (JST_GH7_BM_TopEntry)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     77.7,
+     175.5,
+     87.3,
+     178.5
+    ],
+    "finger_band_hits": [
+     "J900130 (JST_GH7_BM_TopEntry)",
+     "SW501 (SRBV160803)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     77.7,
+     203.5,
+     87.3,
+     206.5
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 7,
+    "grounds": 1,
+    "missing_on_K": [],
+    "missing_on_O5": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "O5 latch margin: J900130 (JST_GH7_BM_TopEntry)",
+    "O5 finger band: J900130 (JST_GH7_BM_TopEntry), SW501 (SRBV160803)"
+   ]
+  },
+  {
+   "id": "JL-K-JL-L01",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": false,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "needed_on_record_mm": 39.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C8218 (C0603, exempt)",
+     "D2238 (SOD-123, exempt)",
+     "RB2214 (R0603, exempt)",
+     "U2217 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     118.0,
+     29.2,
+     121.0,
+     54.8
+    ],
+    "finger_band_hits": [
+     "D2228 (SOD-123)",
+     "D2238 (SOD-123)",
+     "J900013 (JST_GH8_BM_TopEntry)",
+     "R2208 (R0603)",
+     "RB2214 (R0603)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     146.0,
+     29.2,
+     149.0,
+     54.8
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 16,
+    "grounds": 15,
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "JL latch margin: U2217 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "JL finger band: D2228 (SOD-123), D2238 (SOD-123), J900013 (JST_GH8_BM_TopEntry), R2208 (R0603), RB2214 (R0603)"
+   ]
+  },
+  {
+   "id": "JL-K-JL-L02",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": false,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 10.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 43.34,
+    "loop_mm": 6.66,
+    "needed_on_record_mm": 43.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C2124 (C0603, exempt)",
+     "D2232 (SOD-123, exempt)",
+     "D2237 (SOD-123, exempt)",
+     "D2243 (SOD-123, exempt)",
+     "RB2113 (R_1210_3225Metric)",
+     "RB2212 (R_1210_3225Metric)",
+     "U2105 (TI_RRP0016A)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     102.0,
+     67.2,
+     105.0,
+     92.8
+    ],
+    "finger_band_hits": [
+     "C2123 (C0603)",
+     "D2243 (SOD-123)",
+     "J900029 (JST_GH8_BM_TopEntry)",
+     "RB2113 (R_1210_3225Metric)",
+     "RB2212 (R_1210_3225Metric)",
+     "U2105 (TI_RRP0016A)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     134.0,
+     67.2,
+     137.0,
+     92.8
+    ],
+    "finger_band_hits": [
+     "C225 (C0603)",
+     "C242 (C0603)",
+     "C244 (C0603)",
+     "C248 (C0805)",
+     "DH212 (SOD-123)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 16,
+    "grounds": 15,
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "JL latch margin: RB2113 (R_1210_3225Metric), RB2212 (R_1210_3225Metric), U2105 (TI_RRP0016A)",
+    "JL finger band: C2123 (C0603), D2243 (SOD-123), J900029 (JST_GH8_BM_TopEntry), RB2113 (R_1210_3225Metric), RB2212 (R_1210_3225Metric), U2105 (TI_RRP0016A)",
+    "K finger band: C225 (C0603), C242 (C0603), C244 (C0603), C248 (C0805), DH212 (SOD-123)"
+   ]
+  },
+  {
+   "id": "JL-K-JL-L03",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": true,
+   "cable": {
+    "cable": "C32128",
+    "cable_circuits": 26,
+    "connector_circuits": 40,
+    "cable_matches_connector": false,
+    "length_mm": 60.0,
+    "a_mm": 24.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 57.34,
+    "loop_mm": 2.66,
+    "needed_on_record_mm": 57.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C5143 (C0603, exempt)",
+     "DH114 (SOD-123, exempt)",
+     "DO1503 (SOT-23, exempt)",
+     "R1501 (R0603, exempt)",
+     "R1506 (R0603, exempt)",
+     "R1510 (R0603, exempt)",
+     "RB1505 (R_1210_3225Metric)",
+     "RB1509 (R_1210_3225Metric)",
+     "RB2312 (R_1210_3225Metric)",
+     "U1503 (TI_RRP0016A)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     84.0,
+     99.2,
+     87.0,
+     124.8
+    ],
+    "finger_band_hits": [
+     "C5143 (C0603)",
+     "J900045 (JST_GH8_BM_TopEntry)",
+     "R1506 (R0603)",
+     "R1510 (R0603)",
+     "RB1503 (R_1210_3225Metric)",
+     "RB1505 (R_1210_3225Metric)",
+     "RB1509 (R_1210_3225Metric)",
+     "RB2312 (R_1210_3225Metric)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     130.0,
+     99.2,
+     133.0,
+     124.8
+    ],
+    "finger_band_hits": [
+     "C8111 (C0603)",
+     "C8112 (C0603)",
+     "C8135 (C0603)",
+     "R8149 (R0603)",
+     "R8150 (R0603)",
+     "R8166 (R0603)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 16,
+    "grounds": 15,
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "cable C32128 has 26 circuits for a 40-circuit connector",
+    "JL latch margin: RB1505 (R_1210_3225Metric), RB1509 (R_1210_3225Metric), RB2312 (R_1210_3225Metric), U1503 (TI_RRP0016A)",
+    "JL finger band: C5143 (C0603), J900045 (JST_GH8_BM_TopEntry), R1506 (R0603), R1510 (R0603), RB1503 (R_1210_3225Metric), RB1505 (R_1210_3225Metric), RB1509 (R_1210_3225Metric), RB2312 (R_1210_3225Metric)",
+    "K finger band: C8111 (C0603), C8112 (C0603), C8135 (C0603), R8149 (R0603), R8150 (R0603), R8166 (R0603)"
+   ]
+  },
+  {
+   "id": "JL-K-JL-L04",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": false,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 16.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 49.34,
+    "loop_mm": 0.66,
+    "needed_on_record_mm": 49.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "U3102 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     44.5,
+     107.2,
+     47.5,
+     132.8
+    ],
+    "finger_band_hits": [
+     "J307 (Jack_3.5mm_QingPu_WQP518MA)",
+     "J308 (Jack_3.5mm_QingPu_WQP518MA)",
+     "J900039 (JST_GH8_BM_TopEntry)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     6.5,
+     107.2,
+     9.5,
+     132.8
+    ],
+    "finger_band_hits": [
+     "R2252 (R0603)",
+     "R2278 (R0603)",
+     "RV2107 (Potentiometer_Bourns_TC33X_Vertical)",
+     "RV2110 (Potentiometer_Bourns_TC33X_Vertical)",
+     "RV2112 (Potentiometer_Bourns_TC33X_Vertical)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 12,
+    "grounds": 11,
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "JL latch margin: U3102 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "JL finger band: J307 (Jack_3.5mm_QingPu_WQP518MA), J308 (Jack_3.5mm_QingPu_WQP518MA), J900039 (JST_GH8_BM_TopEntry)",
+    "K finger band: R2252 (R0603), R2278 (R0603), RV2107 (Potentiometer_Bourns_TC33X_Vertical), RV2110 (Potentiometer_Bourns_TC33X_Vertical), RV2112 (Potentiometer_Bourns_TC33X_Vertical)"
+   ]
+  },
+  {
+   "id": "JL-K-JL-L05",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": true,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "needed_on_record_mm": 39.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C2121 (C0603, exempt)",
+     "C2122 (C0603, exempt)",
+     "C8223 (C0603, exempt)",
+     "D2201 (SOT-23, exempt)",
+     "D2204 (SOT-23, exempt)",
+     "D8210 (SOT-23, exempt)",
+     "D8211 (SOT-23, exempt)",
+     "R2118 (R0603, exempt)",
+     "RB2206 (R_1210_3225Metric)",
+     "RB2207 (R_1210_3225Metric)",
+     "U2104 (TI_RRP0016A)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     102.0,
+     25.2,
+     105.0,
+     50.8
+    ],
+    "finger_band_hits": [
+     "C2121 (C0603)",
+     "D2204 (SOT-23)",
+     "D2301 (SOT-23)",
+     "D8211 (SOT-23)",
+     "J900011 (JST_GH8_BM_TopEntry)",
+     "R2118 (R0603)",
+     "R8167 (R_1210_3225Metric)",
+     "RB2206 (R_1210_3225Metric)",
+     "U2104 (TI_RRP0016A)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     130.0,
+     25.2,
+     133.0,
+     50.8
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 16,
+    "grounds": 15,
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "JL latch margin: RB2206 (R_1210_3225Metric), RB2207 (R_1210_3225Metric), U2104 (TI_RRP0016A)",
+    "JL finger band: C2121 (C0603), D2204 (SOT-23), D2301 (SOT-23), D8211 (SOT-23), J900011 (JST_GH8_BM_TopEntry), R2118 (R0603), R8167 (R_1210_3225Metric), RB2206 (R_1210_3225Metric), U2104 (TI_RRP0016A)"
+   ]
+  },
+  {
+   "id": "JL-K-JL-L06",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": true,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "needed_on_record_mm": 39.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C2348 (C0603, exempt)",
+     "C8246 (C0603, exempt)",
+     "D8113 (SOD-123, exempt)",
+     "D8114 (SOD-123, exempt)",
+     "D8116 (SOD-123, exempt)",
+     "D8117 (SOD-123, exempt)",
+     "R2312 (R0603, exempt)"
+    ],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     133.5,
+     25.2,
+     136.5,
+     50.8
+    ],
+    "finger_band_hits": [
+     "C8217 (C0603)",
+     "D8113 (SOD-123)",
+     "D8114 (SOD-123)",
+     "D8116 (SOD-123)",
+     "D8117 (SOD-123)",
+     "J801 (Jack_3.5mm_QingPu_WQP518MA)",
+     "J802 (Jack_3.5mm_QingPu_WQP518MA)",
+     "J803 (Jack_3.5mm_QingPu_WQP518MA)",
+     "J900015 (JST_GH8_BM_TopEntry)",
+     "R8169 (R0603)",
+     "U2317 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     161.5,
+     25.2,
+     164.5,
+     50.8
+    ],
+    "finger_band_hits": [
+     "U116 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 4,
+    "grounds": 3,
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "JL finger band: C8217 (C0603), D8113 (SOD-123), D8114 (SOD-123), D8116 (SOD-123), D8117 (SOD-123), J801 (Jack_3.5mm_QingPu_WQP518MA), J802 (Jack_3.5mm_QingPu_WQP518MA), J803 (Jack_3.5mm_QingPu_WQP518MA), J900015 (JST_GH8_BM_TopEntry), R8169 (R0603), U2317 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "K finger band: U116 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ]
+  },
+  {
+   "id": "JL-K-JL-L07",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": true,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 12.8,
+    "b_mm": 12.8,
+    "vertical_mm": 20.6,
+    "needed_mm": 52.14,
+    "loop_mm": -2.14,
+    "needed_on_record_mm": 39.3398,
+    "length_ok": false,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 7.15,
+    "twist_ok": false
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C1327 (C0603, exempt)",
+     "J206 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J306 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "R1210 (R0603, exempt)",
+     "R1212 (R0603, exempt)",
+     "R1310 (R0603, exempt)",
+     "R1413 (R0603, exempt)",
+     "RB1106 (R_1210_3225Metric)",
+     "RB1205 (R_1210_3225Metric)",
+     "RB1308 (R_1210_3225Metric)",
+     "RB1309 (R_1210_3225Metric)",
+     "U1117 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U1217 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U1317 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     23.25,
+     93.95,
+     26.25,
+     100.05
+    ],
+    "finger_band_hits": [
+     "DO1104 (SOT-23)",
+     "DO1201 (SOT-23)",
+     "R1209 (R0603)",
+     "RB1106 (R_1210_3225Metric)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     51.85,
+     112.85,
+     54.85,
+     118.95
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 16,
+    "grounds": 15,
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "cable short by 2.14 mm",
+    "tails offset sideways by 7.15 mm (needs a fold or a twist)",
+    "JL latch margin: J206 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad), J306 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad), RB1106 (R_1210_3225Metric), RB1205 (R_1210_3225Metric), RB1308 (R_1210_3225Metric), RB1309 (R_1210_3225Metric), U1117 (SOIC-14_3.9x8.7mm_P1.27mm), U1217 (SOIC-14_3.9x8.7mm_P1.27mm), U1317 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "JL finger band: DO1104 (SOT-23), DO1201 (SOT-23), R1209 (R0603), RB1106 (R_1210_3225Metric)"
+   ]
+  },
+  {
+   "id": "JL-K-JL-L08",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": true,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 12.8,
+    "b_mm": 12.8,
+    "vertical_mm": 20.6,
+    "needed_mm": 52.14,
+    "loop_mm": -2.14,
+    "needed_on_record_mm": 39.3398,
+    "length_ok": false,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 7.15,
+    "twist_ok": false
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "DO1303 (SOT-23, exempt)",
+     "DO1404 (SOT-23, exempt)",
+     "DO1502 (SOT-23, exempt)",
+     "J406 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "J407 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+     "R1405 (R0603, exempt)",
+     "R1406 (R0603, exempt)",
+     "R1409 (R0603, exempt)",
+     "R1410 (R0603, exempt)",
+     "R1415 (R0603, exempt)",
+     "R1505 (R0603, exempt)",
+     "RB1406 (R_1210_3225Metric)",
+     "RB1407 (R_1210_3225Metric)",
+     "RB1507 (R_1210_3225Metric)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     51.75,
+     103.95,
+     54.75,
+     110.05
+    ],
+    "finger_band_hits": [
+     "R1414 (R0603)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     80.35,
+     122.85,
+     83.35,
+     128.95
+    ],
+    "finger_band_hits": [
+     "D2221 (SOD-123)",
+     "D2222 (SOD-123)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 4,
+    "grounds": 3,
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "cable short by 2.14 mm",
+    "tails offset sideways by 7.15 mm (needs a fold or a twist)",
+    "JL latch margin: J406 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad), J407 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad), RB1406 (R_1210_3225Metric), RB1407 (R_1210_3225Metric), RB1507 (R_1210_3225Metric)",
+    "JL finger band: R1414 (R0603)",
+    "K finger band: D2221 (SOD-123), D2222 (SOD-123)"
+   ]
+  },
+  {
+   "id": "JL-K-JL-L09",
+   "joint": "JL-K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": false,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "needed_on_record_mm": 39.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C3308 (C0603, exempt)",
+     "C5122 (C0603, exempt)",
+     "C5124 (C0603, exempt)",
+     "D3313 (SOD-123, exempt)",
+     "D3315 (SOD-123, exempt)",
+     "D3316 (SOD-123, exempt)",
+     "D3416 (SOD-123, exempt)",
+     "R5108 (R0603, exempt)",
+     "R5112 (R0603, exempt)",
+     "R5173 (R0603, exempt)"
+    ],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     165.0,
+     113.2,
+     168.0,
+     138.8
+    ],
+    "finger_band_hits": [
+     "D3313 (SOD-123)",
+     "D3314 (SOD-123)",
+     "D3316 (SOD-123)",
+     "J1007 (Jack_3.5mm_QingPu_WQP518MA)",
+     "J1008 (Jack_3.5mm_QingPu_WQP518MA)",
+     "J1009 (Jack_3.5mm_QingPu_WQP518MA)",
+     "J900392 (JST_GH8_BM_TopEntry)",
+     "R5116 (R0603)",
+     "R5173 (R0603)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     137.0,
+     113.2,
+     140.0,
+     138.8
+    ],
+    "finger_band_hits": [
+     "C8113 (C0603)",
+     "C8138 (C0603)",
+     "R8120 (R0603)",
+     "R8157 (R0603)",
+     "R8161 (R0603)",
+     "R8162 (R0603)",
+     "R8163 (R0603)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 8,
+    "grounds": 7,
+    "missing_on_K": [],
+    "missing_on_JL": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "JL finger band: D3313 (SOD-123), D3314 (SOD-123), D3316 (SOD-123), J1007 (Jack_3.5mm_QingPu_WQP518MA), J1008 (Jack_3.5mm_QingPu_WQP518MA), J1009 (Jack_3.5mm_QingPu_WQP518MA), J900392 (JST_GH8_BM_TopEntry), R5116 (R0603), R5173 (R0603)",
+    "K finger band: C8113 (C0603), C8138 (C0603), R8120 (R0603), R8157 (R0603), R8161 (R0603), R8162 (R0603), R8163 (R0603)"
+   ]
+  },
+  {
+   "id": "JR-K-JR-L01",
+   "joint": "JR-K",
+   "front": "JR",
+   "size": "FH12-N40",
+   "resited": false,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 14.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 47.34,
+    "loop_mm": 2.66,
+    "needed_on_record_mm": 47.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C4675 (C0603, exempt)",
+     "D4514 (SOD-123, exempt)",
+     "D4601 (SOT-23, exempt)",
+     "J900395 (JST_GH8_BM_TopEntry)",
+     "R4612 (R0603, exempt)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     299.1,
+     26.4,
+     302.1,
+     52.0
+    ],
+    "finger_band_hits": [
+     "D4514 (SOD-123)",
+     "D4601 (SOT-23)",
+     "J900071 (JST_GH8_BM_TopEntry)",
+     "J900395 (JST_GH8_BM_TopEntry)",
+     "RB4611 (R_1210_3225Metric)",
+     "U4647 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     263.1,
+     26.4,
+     266.1,
+     52.0
+    ],
+    "finger_band_hits": [
+     "RV4302 (Potentiometer_Bourns_TC33X_Vertical)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 20,
+    "grounds": 19,
+    "missing_on_K": [],
+    "missing_on_JR": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "JR latch margin: J900395 (JST_GH8_BM_TopEntry)",
+    "JR finger band: D4514 (SOD-123), D4601 (SOT-23), J900071 (JST_GH8_BM_TopEntry), J900395 (JST_GH8_BM_TopEntry), RB4611 (R_1210_3225Metric), U4647 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "K finger band: RV4302 (Potentiometer_Bourns_TC33X_Vertical)"
+   ]
+  },
+  {
+   "id": "JR-K-JR-L02",
+   "joint": "JR-K",
+   "front": "JR",
+   "size": "FH12-N40",
+   "resited": false,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 10.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 43.34,
+    "loop_mm": 6.66,
+    "needed_on_record_mm": 43.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C8316 (C0603, exempt)",
+     "C8317 (C0603, exempt)",
+     "C8325 (C0603, exempt)",
+     "D8321 (SOD-123, exempt)",
+     "U8302 (TI_RRP0016A)",
+     "U8306 (TI_RRP0016A)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     186.5,
+     21.6,
+     189.5,
+     47.2
+    ],
+    "finger_band_hits": [
+     "C8316 (C0603)",
+     "C8324 (C0603)",
+     "D8321 (SOD-123)",
+     "J900059 (JST_GH8_BM_TopEntry)",
+     "J900393 (JST_GH8_BM_TopEntry)",
+     "U8306 (TI_RRP0016A)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     218.5,
+     21.6,
+     221.5,
+     47.2
+    ],
+    "finger_band_hits": [
+     "U4114 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U4124 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U4129 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 20,
+    "grounds": 19,
+    "missing_on_K": [],
+    "missing_on_JR": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "JR latch margin: U8302 (TI_RRP0016A), U8306 (TI_RRP0016A)",
+    "JR finger band: C8316 (C0603), C8324 (C0603), D8321 (SOD-123), J900059 (JST_GH8_BM_TopEntry), J900393 (JST_GH8_BM_TopEntry), U8306 (TI_RRP0016A)",
+    "K finger band: U4114 (SOIC-14_3.9x8.7mm_P1.27mm), U4124 (SOIC-14_3.9x8.7mm_P1.27mm), U4129 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ]
+  },
+  {
+   "id": "JR-K-JR-L03",
+   "joint": "JR-K",
+   "front": "JR",
+   "size": "FH12-N40",
+   "resited": false,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "needed_on_record_mm": 39.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C4316 (C0603, exempt)",
+     "C4673 (C0603, exempt)",
+     "D4501 (SOT-23, exempt)",
+     "RB4311 (R_1210_3225Metric)",
+     "RB4312 (R_1210_3225Metric)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     266.0,
+     67.2,
+     269.0,
+     92.8
+    ],
+    "finger_band_hits": [
+     "C4415 (C0603)",
+     "J1604 (Jack_3.5mm_QingPu_WQP518MA)",
+     "J1605 (Jack_3.5mm_QingPu_WQP518MA)",
+     "J1606 (Jack_3.5mm_QingPu_WQP518MA)",
+     "J900081 (JST_GH8_BM_TopEntry)",
+     "RB4311 (R_1210_3225Metric)",
+     "RB4312 (R_1210_3225Metric)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     238.0,
+     67.2,
+     241.0,
+     92.8
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 16,
+    "grounds": 15,
+    "missing_on_K": [],
+    "missing_on_JR": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "JR latch margin: RB4311 (R_1210_3225Metric), RB4312 (R_1210_3225Metric)",
+    "JR finger band: C4415 (C0603), J1604 (Jack_3.5mm_QingPu_WQP518MA), J1605 (Jack_3.5mm_QingPu_WQP518MA), J1606 (Jack_3.5mm_QingPu_WQP518MA), J900081 (JST_GH8_BM_TopEntry), RB4311 (R_1210_3225Metric), RB4312 (R_1210_3225Metric)"
+   ]
+  },
+  {
+   "id": "JR-K-JR-L04",
+   "joint": "JR-K",
+   "front": "JR",
+   "size": "FH12-N40",
+   "resited": false,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 12.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 45.34,
+    "loop_mm": 4.66,
+    "needed_on_record_mm": 45.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "R8389 (R0603, exempt)",
+     "U8319 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     186.5,
+     67.2,
+     189.5,
+     92.8
+    ],
+    "finger_band_hits": [
+     "C8344 (C0603)",
+     "J900073 (JST_GH8_BM_TopEntry)",
+     "U8314 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     220.5,
+     67.2,
+     223.5,
+     92.8
+    ],
+    "finger_band_hits": [
+     "C4155 (C0603)",
+     "U4105 (SOIC-16_3.9x9.9mm_P1.27mm)",
+     "U4123 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 12,
+    "grounds": 11,
+    "missing_on_K": [],
+    "missing_on_JR": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "JR latch margin: U8319 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "JR finger band: C8344 (C0603), J900073 (JST_GH8_BM_TopEntry), U8314 (TSSOP-14_4.4x5mm_P0.65mm)",
+    "K finger band: C4155 (C0603), U4105 (SOIC-16_3.9x9.9mm_P1.27mm), U4123 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ]
+  },
+  {
+   "id": "JR-K-JR-L05",
+   "joint": "JR-K",
+   "front": "JR",
+   "size": "FH12-N40",
+   "resited": false,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "needed_on_record_mm": 39.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900111 (JST_GH8_BM_TopEntry)",
+     "U7307 (SOIC-8_3.9x4.9mm_P1.27mm)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     271.1,
+     120.4,
+     274.1,
+     146.0
+    ],
+    "finger_band_hits": [
+     "C7423 (C0603)",
+     "J900097 (JST_GH8_BM_TopEntry)",
+     "R7426 (R0603)",
+     "U7307 (SOIC-8_3.9x4.9mm_P1.27mm)",
+     "U7409 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     299.1,
+     120.4,
+     302.1,
+     146.0
+    ],
+    "finger_band_hits": [
+     "R4469 (R0603)",
+     "U4418 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U4444 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 18,
+    "grounds": 17,
+    "missing_on_K": [],
+    "missing_on_JR": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "JR latch margin: J900111 (JST_GH8_BM_TopEntry), U7307 (SOIC-8_3.9x4.9mm_P1.27mm)",
+    "JR finger band: C7423 (C0603), J900097 (JST_GH8_BM_TopEntry), R7426 (R0603), U7307 (SOIC-8_3.9x4.9mm_P1.27mm), U7409 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "K finger band: R4469 (R0603), U4418 (SOIC-14_3.9x8.7mm_P1.27mm), U4444 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ]
+  },
+  {
+   "id": "JR-K-JR-L06",
+   "joint": "JR-K",
+   "front": "JR",
+   "size": "FH12-N40",
+   "resited": false,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "needed_on_record_mm": 39.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C5223 (C0603, exempt)",
+     "C6117 (C0603, exempt)",
+     "D7114 (SOD-123, exempt)"
+    ],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     199.1,
+     126.4,
+     202.1,
+     152.0
+    ],
+    "finger_band_hits": [
+     "C5223 (C0603)",
+     "D7114 (SOD-123)",
+     "J1208 (Jack_3.5mm_QingPu_WQP518MA)",
+     "J1209 (Jack_3.5mm_QingPu_WQP518MA)",
+     "J1210 (Jack_3.5mm_QingPu_WQP518MA)",
+     "J900101 (JST_GH8_BM_TopEntry)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     171.1,
+     126.4,
+     174.1,
+     152.0
+    ],
+    "finger_band_hits": [
+     "C4521 (C0603)",
+     "U4505 (SOIC-16_3.9x9.9mm_P1.27mm)",
+     "U4532 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 20,
+    "grounds": 19,
+    "missing_on_K": [],
+    "missing_on_JR": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "JR finger band: C5223 (C0603), D7114 (SOD-123), J1208 (Jack_3.5mm_QingPu_WQP518MA), J1209 (Jack_3.5mm_QingPu_WQP518MA), J1210 (Jack_3.5mm_QingPu_WQP518MA), J900101 (JST_GH8_BM_TopEntry)",
+    "K finger band: C4521 (C0603), U4505 (SOIC-16_3.9x9.9mm_P1.27mm), U4532 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ]
+  },
+  {
+   "id": "JR-K-JR-L07",
+   "joint": "JR-K",
+   "front": "JR",
+   "size": "FH12-N40",
+   "resited": false,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 8.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 41.34,
+    "loop_mm": 8.66,
+    "needed_on_record_mm": 41.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C7223 (C0603, exempt)",
+     "J900093 (JST_GH8_BM_TopEntry)",
+     "U7207 (SOIC-8_3.9x4.9mm_P1.27mm)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     236.83,
+     125.87,
+     239.83,
+     151.47
+    ],
+    "finger_band_hits": [
+     "C7223 (C0603)",
+     "J900107 (JST_GH8_BM_TopEntry)",
+     "R7226 (R0603)",
+     "U7207 (SOIC-8_3.9x4.9mm_P1.27mm)",
+     "U7209 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     266.83,
+     125.87,
+     269.83,
+     151.47
+    ],
+    "finger_band_hits": [
+     "R4447 (R0603)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 12,
+    "grounds": 11,
+    "missing_on_K": [],
+    "missing_on_JR": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "JR latch margin: J900093 (JST_GH8_BM_TopEntry), U7207 (SOIC-8_3.9x4.9mm_P1.27mm)",
+    "JR finger band: C7223 (C0603), J900107 (JST_GH8_BM_TopEntry), R7226 (R0603), U7207 (SOIC-8_3.9x4.9mm_P1.27mm), U7209 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "K finger band: R4447 (R0603)"
+   ]
+  },
+  {
+   "id": "P-K-P-L01.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 10.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 41.34,
+    "loop_mm": 8.66,
+    "needed_on_record_mm": 41.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "SW1801 (Toggle_Dailywell_2MS_T1B1M2, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     301.03,
+     183.79,
+     313.63,
+     186.79
+    ],
+    "finger_band_hits": [
+     "SW1801 (Toggle_Dailywell_2MS_T1B1M2)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     301.03,
+     215.79,
+     313.63,
+     218.79
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 10,
+    "grounds": 4,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: SW1801 (Toggle_Dailywell_2MS_T1B1M2, through-hole pad)",
+    "P finger band: SW1801 (Toggle_Dailywell_2MS_T1B1M2)"
+   ]
+  },
+  {
+   "id": "P-K-P-L01.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "needed_on_record_mm": 37.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     280.7,
+     196.5,
+     293.3,
+     199.5
+    ],
+    "finger_band_hits": [
+     "SW1702 (Toggle_Dailywell_2MS_T1B1M2)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     280.7,
+     168.5,
+     293.3,
+     171.5
+    ],
+    "finger_band_hits": [
+     "RB4428 (R0603)",
+     "U4417 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 6,
+    "grounds": 5,
+    "missing_on_K": [],
+    "missing_on_P": [
+     "/E5/ENV_BUFFER",
+     "/E5/NOT_FALL",
+     "/E5/NOT_RISE",
+     "/E6/ENV_BUFFER",
+     "/E6/NOT_FALL",
+     "/E6/NOT_RISE"
+    ],
+    "ground_net_on_both": true,
+    "ok": false,
+    "causes": {
+     "/E5/ENV_BUFFER": "on K but not on P: the link-gate site does not match the current P board",
+     "/E5/NOT_FALL": "on K but not on P: the link-gate site does not match the current P board",
+     "/E5/NOT_RISE": "on K but not on P: the link-gate site does not match the current P board",
+     "/E6/ENV_BUFFER": "on K but not on P: the link-gate site does not match the current P board",
+     "/E6/NOT_FALL": "on K but not on P: the link-gate site does not match the current P board",
+     "/E6/NOT_RISE": "on K but not on P: the link-gate site does not match the current P board"
+    }
+   },
+   "fails": [
+    "P finger band: SW1702 (Toggle_Dailywell_2MS_T1B1M2)",
+    "K finger band: RB4428 (R0603), U4417 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "nets missing on P: /E5/ENV_BUFFER, /E5/NOT_FALL, /E5/NOT_RISE, /E6/ENV_BUFFER, /E6/NOT_FALL, /E6/NOT_RISE"
+   ]
+  },
+  {
+   "id": "P-K-P-L01.02.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "needed_on_record_mm": 37.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "R4528 (R0603, exempt)"
+    ],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     246.95,
+     197.94,
+     259.55,
+     200.94
+    ],
+    "finger_band_hits": [
+     "R4526 (R0603)",
+     "R4528 (R0603)",
+     "R4529 (R0603)",
+     "SW1502 (Toggle_Dailywell_2MS_T1B1M2)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     246.95,
+     225.94,
+     259.55,
+     228.94
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 9,
+    "grounds": 5,
+    "missing_on_K": [],
+    "missing_on_P": [
+     "/E4/ENV_BUFFER",
+     "/E4/NOT_FALL",
+     "/E4/NOT_RISE"
+    ],
+    "ground_net_on_both": true,
+    "ok": false,
+    "causes": {
+     "/E4/ENV_BUFFER": "on K but not on P: the link-gate site does not match the current P board",
+     "/E4/NOT_FALL": "on K but not on P: the link-gate site does not match the current P board",
+     "/E4/NOT_RISE": "on K but not on P: the link-gate site does not match the current P board"
+    }
+   },
+   "fails": [
+    "P finger band: R4526 (R0603), R4528 (R0603), R4529 (R0603), SW1502 (Toggle_Dailywell_2MS_T1B1M2)",
+    "nets missing on P: /E4/ENV_BUFFER, /E4/NOT_FALL, /E4/NOT_RISE"
+   ]
+  },
+  {
+   "id": "P-K-P-L02.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 12.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 43.34,
+    "loop_mm": 6.66,
+    "needed_on_record_mm": 43.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     280.45,
+     198.19,
+     293.05,
+     201.19
+    ],
+    "finger_band_hits": [
+     "SW1702 (Toggle_Dailywell_2MS_T1B1M2)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     280.45,
+     232.19,
+     293.05,
+     235.19
+    ],
+    "finger_band_hits": [
+     "U4426 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 8,
+    "grounds": 2,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P finger band: SW1702 (Toggle_Dailywell_2MS_T1B1M2)",
+    "K finger band: U4426 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ]
+  },
+  {
+   "id": "P-K-P-L03.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N26",
+   "resited": false,
+   "cable": {
+    "cable": "C32128",
+    "cable_circuits": 26,
+    "connector_circuits": 26,
+    "cable_matches_connector": true,
+    "length_mm": 60.0,
+    "a_mm": 12.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 43.34,
+    "loop_mm": 16.66,
+    "needed_on_record_mm": 43.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900290 (JST_GH3_BM_TopEntry)",
+     "RV1202 (PTV09A-4020F, through-hole pad)",
+     "RV1203 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     205.37,
+     210.83,
+     223.97,
+     213.83
+    ],
+    "finger_band_hits": [
+     "RV1203 (PTV09A-4020F)",
+     "SW1303 (Toggle_Dailywell_2MS_T1B1M2)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     205.37,
+     176.83,
+     223.97,
+     179.83
+    ],
+    "finger_band_hits": [
+     "R2337 (R0603)",
+     "R2338 (R0603)",
+     "R2379 (R0603)",
+     "R2389 (R0603)",
+     "R2396 (R0603)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 15,
+    "grounds": 11,
+    "missing_on_K": [],
+    "missing_on_P": [
+     "/E1/ENV_BUFFER",
+     "/E1/NOT_FALL",
+     "/E1/NOT_RISE",
+     "/E2/ENV_BUFFER",
+     "/E2/NOT_FALL",
+     "/E2/NOT_RISE",
+     "/E3/ENV_BUFFER",
+     "/E3/NOT_FALL",
+     "/E3/NOT_RISE"
+    ],
+    "ground_net_on_both": true,
+    "ok": false,
+    "causes": {
+     "/E1/ENV_BUFFER": "on K but not on P: the link-gate site does not match the current P board",
+     "/E1/NOT_FALL": "on K but not on P: the link-gate site does not match the current P board",
+     "/E1/NOT_RISE": "on K but not on P: the link-gate site does not match the current P board",
+     "/E2/ENV_BUFFER": "on K but not on P: the link-gate site does not match the current P board",
+     "/E2/NOT_FALL": "on K but not on P: the link-gate site does not match the current P board",
+     "/E2/NOT_RISE": "on K but not on P: the link-gate site does not match the current P board",
+     "/E3/ENV_BUFFER": "on K but not on P: the link-gate site does not match the current P board",
+     "/E3/NOT_FALL": "on K but not on P: the link-gate site does not match the current P board",
+     "/E3/NOT_RISE": "on K but not on P: the link-gate site does not match the current P board"
+    }
+   },
+   "fails": [
+    "P latch margin: J900290 (JST_GH3_BM_TopEntry), RV1202 (PTV09A-4020F, through-hole pad), RV1203 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV1203 (PTV09A-4020F), SW1303 (Toggle_Dailywell_2MS_T1B1M2)",
+    "K finger band: R2337 (R0603), R2338 (R0603), R2379 (R0603), R2389 (R0603), R2396 (R0603)",
+    "nets missing on P: /E1/ENV_BUFFER, /E1/NOT_FALL, /E1/NOT_RISE, /E2/ENV_BUFFER, /E2/NOT_FALL, /E2/NOT_RISE, /E3/ENV_BUFFER, /E3/NOT_FALL, /E3/NOT_RISE"
+   ]
+  },
+  {
+   "id": "P-K-P-L03.02.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "needed_on_record_mm": 37.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "R4128 (R0603, exempt)",
+     "SW1402 (Toggle_Dailywell_2MS_T1B1M2, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     228.95,
+     197.38,
+     241.55,
+     200.38
+    ],
+    "finger_band_hits": [
+     "R4128 (R0603)",
+     "R4129 (R0603)",
+     "SW1402 (Toggle_Dailywell_2MS_T1B1M2)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     228.95,
+     225.38,
+     241.55,
+     228.38
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 9,
+    "grounds": 4,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: SW1402 (Toggle_Dailywell_2MS_T1B1M2, through-hole pad)",
+    "P finger band: R4128 (R0603), R4129 (R0603), SW1402 (Toggle_Dailywell_2MS_T1B1M2)"
+   ]
+  },
+  {
+   "id": "P-K-P-L04.01.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 18.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 49.34,
+    "loop_mm": 0.66,
+    "needed_on_record_mm": 49.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "U108 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     213.7,
+     228.5,
+     223.3,
+     231.5
+    ],
+    "finger_band_hits": [
+     "SW1304 (Button_Omron_B3F_6x6_P6.5x4.5)",
+     "U108 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     213.7,
+     268.5,
+     223.3,
+     271.5
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 5,
+    "grounds": 3,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: U108 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "P finger band: SW1304 (Button_Omron_B3F_6x6_P6.5x4.5), U108 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ]
+  },
+  {
+   "id": "P-K-P-L04.01.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 18.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 49.34,
+    "loop_mm": 0.66,
+    "needed_on_record_mm": 49.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C130 (C0603, exempt)",
+     "U108 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U208 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     230.7,
+     228.5,
+     240.3,
+     231.5
+    ],
+    "finger_band_hits": [
+     "C130 (C0603)",
+     "SW1404 (Button_Omron_B3F_6x6_P6.5x4.5)",
+     "U208 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     230.7,
+     268.5,
+     240.3,
+     271.5
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 5,
+    "grounds": 3,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: U108 (SOIC-14_3.9x8.7mm_P1.27mm), U208 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "P finger band: C130 (C0603), SW1404 (Button_Omron_B3F_6x6_P6.5x4.5), U208 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ]
+  },
+  {
+   "id": "P-K-P-L04.01.02.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 18.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 49.34,
+    "loop_mm": 0.66,
+    "needed_on_record_mm": 49.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900242 (JST_GH3_BM_TopEntry)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     206.03,
+     212.83,
+     215.63,
+     215.83
+    ],
+    "finger_band_hits": [
+     "RV1203 (PTV09A-4020F)",
+     "SW1303 (Toggle_Dailywell_2MS_T1B1M2)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     206.03,
+     252.83,
+     215.63,
+     255.83
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 7,
+    "grounds": 1,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900242 (JST_GH3_BM_TopEntry)",
+    "P finger band: RV1203 (PTV09A-4020F), SW1303 (Toggle_Dailywell_2MS_T1B1M2)"
+   ]
+  },
+  {
+   "id": "P-K-P-L04.02.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 18.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 49.34,
+    "loop_mm": 0.66,
+    "needed_on_record_mm": 49.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C230 (C0603, exempt)",
+     "C4203 (C0603, exempt)",
+     "C4204 (C0603, exempt)",
+     "R4222 (R0603, exempt)",
+     "R4223 (R0603, exempt)",
+     "R4224 (R0603, exempt)",
+     "R4225 (R0603, exempt)",
+     "R4226 (R0603, exempt)",
+     "U208 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U4211 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     247.7,
+     228.5,
+     257.3,
+     231.5
+    ],
+    "finger_band_hits": [
+     "C230 (C0603)",
+     "C4204 (C0603)",
+     "R4226 (R0603)",
+     "R4227 (R0603)",
+     "SW1504 (Button_Omron_B3F_6x6_P6.5x4.5)",
+     "U4211 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     247.7,
+     268.5,
+     257.3,
+     271.5
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 5,
+    "grounds": 3,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: U208 (SOIC-14_3.9x8.7mm_P1.27mm), U4211 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "P finger band: C230 (C0603), C4204 (C0603), R4226 (R0603), R4227 (R0603), SW1504 (Button_Omron_B3F_6x6_P6.5x4.5), U4211 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ]
+  },
+  {
+   "id": "P-K-P-L04.02.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "needed_on_record_mm": 37.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900142 (JST_GH3_BM_TopEntry)",
+     "J900152 (JST_GH3_BM_TopEntry)",
+     "RV1407 (PTV09A-4020F, through-hole pad)",
+     "RV1408 (PTV09A-4020F, through-hole pad)",
+     "RV1507 (PTV09A-4020F, through-hole pad)",
+     "RV1508 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     239.2,
+     281.0,
+     248.8,
+     284.0
+    ],
+    "finger_band_hits": [
+     "RV1408 (PTV09A-4020F)",
+     "RV1508 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     239.2,
+     253.0,
+     248.8,
+     256.0
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 4,
+    "grounds": 3,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900142 (JST_GH3_BM_TopEntry), J900152 (JST_GH3_BM_TopEntry), RV1407 (PTV09A-4020F, through-hole pad), RV1408 (PTV09A-4020F, through-hole pad), RV1507 (PTV09A-4020F, through-hole pad), RV1508 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV1408 (PTV09A-4020F), RV1508 (PTV09A-4020F)"
+   ]
+  },
+  {
+   "id": "P-K-P-L05.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "needed_on_record_mm": 37.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C4105 (C0603, exempt)",
+     "C4506 (C0603, exempt)",
+     "U4111 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U4511 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     246.2,
+     184.25,
+     258.8,
+     187.25
+    ],
+    "finger_band_hits": [
+     "SW1501 (Toggle_Dailywell_2MS_T1B1M2)",
+     "U4111 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U4511 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     246.2,
+     212.25,
+     258.8,
+     215.25
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 4,
+    "grounds": 3,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: U4111 (SOIC-14_3.9x8.7mm_P1.27mm), U4511 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "P finger band: SW1501 (Toggle_Dailywell_2MS_T1B1M2), U4111 (SOIC-14_3.9x8.7mm_P1.27mm), U4511 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ]
+  },
+  {
+   "id": "P-K-P-L06.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 18.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 49.34,
+    "loop_mm": 0.66,
+    "needed_on_record_mm": 49.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     26.4,
+     212.3,
+     39.0,
+     215.3
+    ],
+    "finger_band_hits": [
+     "J900320 (JST_GH3_BM_TopEntry)",
+     "SW203 (Toggle_Dailywell_2MS_T1B1M2)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     26.4,
+     252.3,
+     39.0,
+     255.3
+    ],
+    "finger_band_hits": [
+     "R1366 (R0603)",
+     "U1311 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U1313 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 10,
+    "grounds": 4,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P finger band: J900320 (JST_GH3_BM_TopEntry), SW203 (Toggle_Dailywell_2MS_T1B1M2)",
+    "K finger band: R1366 (R0603), U1311 (SOIC-14_3.9x8.7mm_P1.27mm), U1313 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ]
+  },
+  {
+   "id": "P-K-P-L06.01.02.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 12.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 43.34,
+    "loop_mm": 6.66,
+    "needed_on_record_mm": 43.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900312 (JST_GH3_BM_TopEntry)",
+     "J900326 (JST_GH3_BM_TopEntry)",
+     "RV206 (PTV09A-4020F, through-hole pad)",
+     "RV306 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     35.2,
+     254.0,
+     44.8,
+     257.0
+    ],
+    "finger_band_hits": [
+     "RV206 (PTV09A-4020F)",
+     "RV306 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     35.2,
+     288.0,
+     44.8,
+     291.0
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 7,
+    "grounds": 1,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900312 (JST_GH3_BM_TopEntry), J900326 (JST_GH3_BM_TopEntry), RV206 (PTV09A-4020F, through-hole pad), RV306 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV206 (PTV09A-4020F), RV306 (PTV09A-4020F)"
+   ]
+  },
+  {
+   "id": "P-K-P-L06.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N26",
+   "resited": false,
+   "cable": {
+    "cable": "C32128",
+    "cable_circuits": 26,
+    "connector_circuits": 26,
+    "cable_matches_connector": true,
+    "length_mm": 60.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 22.66,
+    "needed_on_record_mm": 37.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "SW103 (Toggle_Dailywell_2MS_T1B1M2, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     6.2,
+     211.5,
+     24.8,
+     214.5
+    ],
+    "finger_band_hits": [
+     "SW103 (Toggle_Dailywell_2MS_T1B1M2)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     6.2,
+     239.5,
+     24.8,
+     242.5
+    ],
+    "finger_band_hits": [
+     "C1311 (C0603)",
+     "R1380 (R0603)",
+     "U1305 (SOIC-16_3.9x9.9mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 4,
+    "grounds": 3,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: SW103 (Toggle_Dailywell_2MS_T1B1M2, through-hole pad)",
+    "P finger band: SW103 (Toggle_Dailywell_2MS_T1B1M2)",
+    "K finger band: C1311 (C0603), R1380 (R0603), U1305 (SOIC-16_3.9x9.9mm_P1.27mm)"
+   ]
+  },
+  {
+   "id": "P-K-P-L06.03.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 18.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 49.34,
+    "loop_mm": 0.66,
+    "needed_on_record_mm": 49.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900348 (JST_GH3_BM_TopEntry)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     59.2,
+     214.5,
+     71.8,
+     217.5
+    ],
+    "finger_band_hits": [
+     "J900348 (JST_GH3_BM_TopEntry)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     59.2,
+     254.5,
+     71.8,
+     257.5
+    ],
+    "finger_band_hits": [
+     "U1603 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 9,
+    "grounds": 2,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900348 (JST_GH3_BM_TopEntry)",
+    "P finger band: J900348 (JST_GH3_BM_TopEntry)",
+    "K finger band: U1603 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ]
+  },
+  {
+   "id": "P-K-P-L07",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N40",
+   "resited": false,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "needed_on_record_mm": 37.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900314 (JST_GH3_BM_TopEntry)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     34.58,
+     198.44,
+     60.17,
+     201.44
+    ],
+    "finger_band_hits": [
+     "SW202 (Toggle_Dailywell_2MS_T1B1M2)",
+     "SW302 (Toggle_Dailywell_2MS_T1B1M2)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     34.58,
+     226.44,
+     60.17,
+     229.44
+    ],
+    "finger_band_hits": [
+     "C1306 (C0603)",
+     "U1307 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U1309 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 16,
+    "grounds": 13,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900314 (JST_GH3_BM_TopEntry)",
+    "P finger band: SW202 (Toggle_Dailywell_2MS_T1B1M2), SW302 (Toggle_Dailywell_2MS_T1B1M2)",
+    "K finger band: C1306 (C0603), U1307 (SOIC-14_3.9x8.7mm_P1.27mm), U1309 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ]
+  },
+  {
+   "id": "P-K-P-L08",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N40",
+   "resited": false,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "needed_on_record_mm": 37.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     60.59,
+     198.11,
+     86.19,
+     201.11
+    ],
+    "finger_band_hits": [
+     "SW402 (Toggle_Dailywell_2MS_T1B1M2)",
+     "SW502 (Toggle_Dailywell_2MS_T1B1M2)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     60.59,
+     226.11,
+     86.19,
+     229.11
+    ],
+    "finger_band_hits": [
+     "R1558 (R0603)",
+     "R1614 (R0603)",
+     "RV2310 (Potentiometer_Bourns_TC33X_Vertical)",
+     "U1307 (SOIC-14_3.9x8.7mm_P1.27mm)",
+     "U1601 (SOIC-8_3.9x4.9mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 18,
+    "grounds": 14,
+    "missing_on_K": [
+     "O2:SUB_SEL_A (planning)",
+     "O2:SUB_SEL_B (planning)",
+     "O4:SUB_SEL_A (planning)",
+     "O4:SUB_SEL_B (planning)"
+    ],
+    "missing_on_P": [
+     "O2:SUB_SEL_A (planning)",
+     "O2:SUB_SEL_B (planning)",
+     "O4:SUB_SEL_A (planning)",
+     "O4:SUB_SEL_B (planning)"
+    ],
+    "ground_net_on_both": true,
+    "ok": false,
+    "causes": {
+     "O2:SUB_SEL_A (planning)": "planning placeholder in link-gate, not a net of any board",
+     "O2:SUB_SEL_B (planning)": "planning placeholder in link-gate, not a net of any board",
+     "O4:SUB_SEL_A (planning)": "planning placeholder in link-gate, not a net of any board",
+     "O4:SUB_SEL_B (planning)": "planning placeholder in link-gate, not a net of any board"
+    }
+   },
+   "fails": [
+    "P finger band: SW402 (Toggle_Dailywell_2MS_T1B1M2), SW502 (Toggle_Dailywell_2MS_T1B1M2)",
+    "K finger band: R1558 (R0603), R1614 (R0603), RV2310 (Potentiometer_Bourns_TC33X_Vertical), U1307 (SOIC-14_3.9x8.7mm_P1.27mm), U1601 (SOIC-8_3.9x4.9mm_P1.27mm)",
+    "nets missing on K: O2:SUB_SEL_A (planning), O2:SUB_SEL_B (planning), O4:SUB_SEL_A (planning), O4:SUB_SEL_B (planning)",
+    "nets missing on P: O2:SUB_SEL_A (planning), O2:SUB_SEL_B (planning), O4:SUB_SEL_A (planning), O4:SUB_SEL_B (planning)"
+   ]
+  },
+  {
+   "id": "P-K-P-L10.01.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "needed_on_record_mm": 37.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C3406 (C0603, exempt)",
+     "U3403 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     110.33,
+     282.03,
+     113.33,
+     291.63
+    ],
+    "finger_band_hits": [
+     "C221 (C0603)",
+     "SW708 (Toggle_Dailywell_2MS_T1B1M2)",
+     "U3403 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     82.33,
+     282.03,
+     85.33,
+     291.63
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 6,
+    "grounds": 2,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: U3403 (TSSOP-14_4.4x5mm_P0.65mm)",
+    "P finger band: C221 (C0603), SW708 (Toggle_Dailywell_2MS_T1B1M2), U3403 (TSSOP-14_4.4x5mm_P0.65mm)"
+   ]
+  },
+  {
+   "id": "P-K-P-L10.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N14",
+   "resited": false,
+   "cable": {
+    "cable": "C68390",
+    "cable_circuits": 14,
+    "connector_circuits": 14,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 16.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 47.34,
+    "loop_mm": 2.66,
+    "needed_on_record_mm": 47.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C121 (C0603, exempt)",
+     "C3407 (C0603, exempt)",
+     "SW607 (Button_Omron_B3F_6x6_P6.5x4.5, through-hole pad)",
+     "SW707 (Button_Omron_B3F_6x6_P6.5x4.5, through-hole pad)",
+     "U102 (TSSOP-14_4.4x5mm_P0.65mm)",
+     "U3403 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     101.45,
+     279.0,
+     114.05,
+     282.0
+    ],
+    "finger_band_hits": [
+     "U3403 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     101.45,
+     241.0,
+     114.05,
+     244.0
+    ],
+    "finger_band_hits": [
+     "RB1526 (R0603)",
+     "RVO1508 (Potentiometer_Bourns_TC33X_Vertical)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 11,
+    "grounds": 2,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: SW607 (Button_Omron_B3F_6x6_P6.5x4.5, through-hole pad), SW707 (Button_Omron_B3F_6x6_P6.5x4.5, through-hole pad), U102 (TSSOP-14_4.4x5mm_P0.65mm), U3403 (TSSOP-14_4.4x5mm_P0.65mm)",
+    "P finger band: U3403 (TSSOP-14_4.4x5mm_P0.65mm)",
+    "K finger band: RB1526 (R0603), RVO1508 (Potentiometer_Bourns_TC33X_Vertical)"
+   ]
+  },
+  {
+   "id": "P-K-P-L10.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N26",
+   "resited": false,
+   "cable": {
+    "cable": "C32128",
+    "cable_circuits": 26,
+    "connector_circuits": 26,
+    "cable_matches_connector": true,
+    "length_mm": 60.0,
+    "a_mm": 20.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 51.34,
+    "loop_mm": 8.66,
+    "needed_on_record_mm": 51.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "SW503 (Toggle_Dailywell_2MS_T1B1M2, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     72.2,
+     211.5,
+     90.8,
+     214.5
+    ],
+    "finger_band_hits": [
+     "SW503 (Toggle_Dailywell_2MS_T1B1M2)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     72.2,
+     253.5,
+     90.8,
+     256.5
+    ],
+    "finger_band_hits": [
+     "R1595 (R0603)",
+     "R1599 (R0603)",
+     "U1603 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 3,
+    "grounds": 2,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: SW503 (Toggle_Dailywell_2MS_T1B1M2, through-hole pad)",
+    "P finger band: SW503 (Toggle_Dailywell_2MS_T1B1M2)",
+    "K finger band: R1595 (R0603), R1599 (R0603), U1603 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ]
+  },
+  {
+   "id": "P-K-P-L11.01.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "needed_on_record_mm": 37.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900224 (JST_GH3_BM_TopEntry)",
+     "J900362 (JST_GH3_BM_TopEntry)",
+     "RV602 (PTV09A-4020F, through-hole pad)",
+     "RV603 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     86.2,
+     211.0,
+     95.8,
+     214.0
+    ],
+    "finger_band_hits": [
+     "RV603 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     86.2,
+     183.0,
+     95.8,
+     186.0
+    ],
+    "finger_band_hits": [
+     "C1233 (C0603)",
+     "U1208 (SOIC-8_3.9x4.9mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 4,
+    "grounds": 3,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900224 (JST_GH3_BM_TopEntry), J900362 (JST_GH3_BM_TopEntry), RV602 (PTV09A-4020F, through-hole pad), RV603 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV603 (PTV09A-4020F)",
+    "K finger band: C1233 (C0603), U1208 (SOIC-8_3.9x4.9mm_P1.27mm)"
+   ]
+  },
+  {
+   "id": "P-K-P-L11.01.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "needed_on_record_mm": 37.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C103 (C0603, exempt)"
+    ],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     127.2,
+     173.5,
+     136.8,
+     176.5
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     127.2,
+     201.5,
+     136.8,
+     204.5
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 4,
+    "grounds": 3,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": []
+  },
+  {
+   "id": "P-K-P-L11.01.02.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "needed_on_record_mm": 37.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     145.7,
+     173.5,
+     155.3,
+     176.5
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     145.7,
+     201.5,
+     155.3,
+     204.5
+    ],
+    "finger_band_hits": [
+     "R2321 (R0603)",
+     "R2324 (R0603)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 6,
+    "grounds": 2,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "K finger band: R2321 (R0603), R2324 (R0603)"
+   ]
+  },
+  {
+   "id": "P-K-P-L12.01.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 14.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 45.34,
+    "loop_mm": 4.66,
+    "needed_on_record_mm": 45.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900222 (JST_GH3_BM_TopEntry)",
+     "J900232 (JST_GH3_BM_TopEntry)",
+     "RV702 (PTV09A-4020F, through-hole pad)",
+     "RV802 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     120.37,
+     197.5,
+     129.97,
+     200.5
+    ],
+    "finger_band_hits": [
+     "RV702 (PTV09A-4020F)",
+     "RV802 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     120.37,
+     233.5,
+     129.97,
+     236.5
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 6,
+    "grounds": 2,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900222 (JST_GH3_BM_TopEntry), J900232 (JST_GH3_BM_TopEntry), RV702 (PTV09A-4020F, through-hole pad), RV802 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV702 (PTV09A-4020F), RV802 (PTV09A-4020F)"
+   ]
+  },
+  {
+   "id": "P-K-P-L12.01.02.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 18.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 49.34,
+    "loop_mm": 0.66,
+    "needed_on_record_mm": 49.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C107 (C1206)",
+     "C210 (C1206)",
+     "R224 (R0603, exempt)",
+     "U102 (TSSOP-14_4.4x5mm_P0.65mm)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     118.95,
+     280.0,
+     128.55,
+     283.0
+    ],
+    "finger_band_hits": [
+     "C210 (C1206)",
+     "R224 (R0603)",
+     "RV808 (PTV09A-4020F)",
+     "SW708 (Toggle_Dailywell_2MS_T1B1M2)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     118.95,
+     240.0,
+     128.55,
+     243.0
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 6,
+    "grounds": 1,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: C107 (C1206), C210 (C1206), U102 (TSSOP-14_4.4x5mm_P0.65mm)",
+    "P finger band: C210 (C1206), R224 (R0603), RV808 (PTV09A-4020F), SW708 (Toggle_Dailywell_2MS_T1B1M2)"
+   ]
+  },
+  {
+   "id": "P-K-P-L12.02.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 10.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 41.34,
+    "loop_mm": 8.66,
+    "needed_on_record_mm": 41.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900154 (JST_GH3_BM_TopEntry)",
+     "J900274 (JST_GH3_BM_TopEntry)",
+     "RV805 (PTV09A-4020F, through-hole pad)",
+     "RV905 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     137.2,
+     252.75,
+     146.8,
+     255.75
+    ],
+    "finger_band_hits": [
+     "RV806 (PTV09A-4020F)",
+     "RV906 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     137.2,
+     220.75,
+     146.8,
+     223.75
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 5,
+    "grounds": 3,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900154 (JST_GH3_BM_TopEntry), J900274 (JST_GH3_BM_TopEntry), RV805 (PTV09A-4020F, through-hole pad), RV905 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV806 (PTV09A-4020F), RV906 (PTV09A-4020F)"
+   ]
+  },
+  {
+   "id": "P-K-P-L12.02.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 16.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 47.34,
+    "loop_mm": 2.66,
+    "needed_on_record_mm": 47.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900234 (JST_GH3_BM_TopEntry)",
+     "J900288 (JST_GH3_BM_TopEntry)",
+     "RV1003 (PTV09A-4020F, through-hole pad)",
+     "RV903 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     154.2,
+     211.5,
+     163.8,
+     214.5
+    ],
+    "finger_band_hits": [
+     "RV1003 (PTV09A-4020F)",
+     "RV903 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     154.2,
+     249.5,
+     163.8,
+     252.5
+    ],
+    "finger_band_hits": [
+     "C5118 (C0603)",
+     "R5156 (R0603)",
+     "U5111 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 5,
+    "grounds": 1,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900234 (JST_GH3_BM_TopEntry), J900288 (JST_GH3_BM_TopEntry), RV1003 (PTV09A-4020F, through-hole pad), RV903 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV1003 (PTV09A-4020F), RV903 (PTV09A-4020F)",
+    "K finger band: C5118 (C0603), R5156 (R0603), U5111 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ]
+  },
+  {
+   "id": "P-K-P-L13.01.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 14.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 45.34,
+    "loop_mm": 4.66,
+    "needed_on_record_mm": 45.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "RV1201 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     196.37,
+     173.92,
+     205.97,
+     176.92
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     196.37,
+     209.92,
+     205.97,
+     212.92
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 5,
+    "grounds": 3,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: RV1201 (PTV09A-4020F, through-hole pad)"
+   ]
+  },
+  {
+   "id": "P-K-P-L13.01.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 8.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "needed_on_record_mm": 39.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900256 (JST_GH3_BM_TopEntry)",
+     "J900288 (JST_GH3_BM_TopEntry)",
+     "RV1002 (PTV09A-4020F, through-hole pad)",
+     "RV1102 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     171.2,
+     210.75,
+     180.8,
+     213.75
+    ],
+    "finger_band_hits": [
+     "RV1003 (PTV09A-4020F)",
+     "RV1103 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     171.2,
+     180.75,
+     180.8,
+     183.75
+    ],
+    "finger_band_hits": [
+     "D2312 (SOD-123)",
+     "D2313 (SOD-123)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 4,
+    "grounds": 3,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900256 (JST_GH3_BM_TopEntry), J900288 (JST_GH3_BM_TopEntry), RV1002 (PTV09A-4020F, through-hole pad), RV1102 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV1003 (PTV09A-4020F), RV1103 (PTV09A-4020F)",
+    "K finger band: D2312 (SOD-123), D2313 (SOD-123)"
+   ]
+  },
+  {
+   "id": "P-K-P-L13.01.02.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 12.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 43.34,
+    "loop_mm": 6.66,
+    "needed_on_record_mm": 43.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900234 (JST_GH3_BM_TopEntry)",
+     "J900288 (JST_GH3_BM_TopEntry)",
+     "RV1002 (PTV09A-4020F, through-hole pad)",
+     "RV1003 (PTV09A-4020F, through-hole pad)",
+     "RV902 (PTV09A-4020F, through-hole pad)",
+     "RV903 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     154.2,
+     211.5,
+     163.8,
+     214.5
+    ],
+    "finger_band_hits": [
+     "RV1003 (PTV09A-4020F)",
+     "RV903 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     154.2,
+     177.5,
+     163.8,
+     180.5
+    ],
+    "finger_band_hits": [
+     "R2390 (R0603)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 6,
+    "grounds": 2,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900234 (JST_GH3_BM_TopEntry), J900288 (JST_GH3_BM_TopEntry), RV1002 (PTV09A-4020F, through-hole pad), RV1003 (PTV09A-4020F, through-hole pad), RV902 (PTV09A-4020F, through-hole pad), RV903 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV1003 (PTV09A-4020F), RV903 (PTV09A-4020F)",
+    "K finger band: R2390 (R0603)"
+   ]
+  },
+  {
+   "id": "P-K-P-L14.01.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 14.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 45.34,
+    "loop_mm": 4.66,
+    "needed_on_record_mm": 45.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900154 (JST_GH3_BM_TopEntry)",
+     "J900274 (JST_GH3_BM_TopEntry)",
+     "RV806 (PTV09A-4020F, through-hole pad)",
+     "RV906 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     137.2,
+     253.5,
+     146.8,
+     256.5
+    ],
+    "finger_band_hits": [
+     "RV806 (PTV09A-4020F)",
+     "RV906 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     137.2,
+     289.5,
+     146.8,
+     292.5
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 7,
+    "grounds": 1,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900154 (JST_GH3_BM_TopEntry), J900274 (JST_GH3_BM_TopEntry), RV806 (PTV09A-4020F, through-hole pad), RV906 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV806 (PTV09A-4020F), RV906 (PTV09A-4020F)"
+   ]
+  },
+  {
+   "id": "P-K-P-L14.01.02.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 16.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 47.34,
+    "loop_mm": 2.66,
+    "needed_on_record_mm": 47.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900274 (JST_GH3_BM_TopEntry)",
+     "J900286 (JST_GH3_BM_TopEntry)",
+     "RV1006 (PTV09A-4020F, through-hole pad)",
+     "RV906 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     154.2,
+     253.5,
+     163.8,
+     256.5
+    ],
+    "finger_band_hits": [
+     "RV1006 (PTV09A-4020F)",
+     "RV906 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     154.2,
+     291.5,
+     163.8,
+     294.5
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 4,
+    "grounds": 3,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900274 (JST_GH3_BM_TopEntry), J900286 (JST_GH3_BM_TopEntry), RV1006 (PTV09A-4020F, through-hole pad), RV906 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV1006 (PTV09A-4020F), RV906 (PTV09A-4020F)"
+   ]
+  },
+  {
+   "id": "P-K-P-L14.01.02.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 8.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "needed_on_record_mm": 39.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900252 (JST_GH3_BM_TopEntry)",
+     "J900286 (JST_GH3_BM_TopEntry)",
+     "RV1006 (PTV09A-4020F, through-hole pad)",
+     "RV1106 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     171.2,
+     253.5,
+     180.8,
+     256.5
+    ],
+    "finger_band_hits": [
+     "RV1006 (PTV09A-4020F)",
+     "RV1106 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     171.2,
+     283.5,
+     180.8,
+     286.5
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 5,
+    "grounds": 3,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900252 (JST_GH3_BM_TopEntry), J900286 (JST_GH3_BM_TopEntry), RV1006 (PTV09A-4020F, through-hole pad), RV1106 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV1006 (PTV09A-4020F), RV1106 (PTV09A-4020F)"
+   ]
+  },
+  {
+   "id": "P-K-P-L14.02.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 8.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "needed_on_record_mm": 39.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900166 (JST_GH3_BM_TopEntry)",
+     "J900252 (JST_GH3_BM_TopEntry)",
+     "RV1106 (PTV09A-4020F, through-hole pad)",
+     "RV1206 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     188.2,
+     254.0,
+     197.8,
+     257.0
+    ],
+    "finger_band_hits": [
+     "RV1106 (PTV09A-4020F)",
+     "RV1206 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     188.2,
+     284.0,
+     197.8,
+     287.0
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 4,
+    "grounds": 2,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900166 (JST_GH3_BM_TopEntry), J900252 (JST_GH3_BM_TopEntry), RV1106 (PTV09A-4020F, through-hole pad), RV1206 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV1106 (PTV09A-4020F), RV1206 (PTV09A-4020F)"
+   ]
+  },
+  {
+   "id": "P-K-P-L15.01.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "needed_on_record_mm": 37.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900138 (JST_GH3_BM_TopEntry)",
+     "J900148 (JST_GH3_BM_TopEntry)",
+     "RV1207 (PTV09A-4020F, through-hole pad)",
+     "RV1208 (PTV09A-4020F, through-hole pad)",
+     "RV1307 (PTV09A-4020F, through-hole pad)",
+     "RV1308 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     205.2,
+     280.83,
+     214.8,
+     283.83
+    ],
+    "finger_band_hits": [
+     "RV1208 (PTV09A-4020F)",
+     "RV1308 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     205.2,
+     252.83,
+     214.8,
+     255.83
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 6,
+    "grounds": 2,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900138 (JST_GH3_BM_TopEntry), J900148 (JST_GH3_BM_TopEntry), RV1207 (PTV09A-4020F, through-hole pad), RV1208 (PTV09A-4020F, through-hole pad), RV1307 (PTV09A-4020F, through-hole pad), RV1308 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV1208 (PTV09A-4020F), RV1308 (PTV09A-4020F)"
+   ]
+  },
+  {
+   "id": "P-K-P-L15.01.01.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "needed_on_record_mm": 37.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900248 (JST_GH3_BM_TopEntry)",
+     "J900260 (JST_GH3_BM_TopEntry)",
+     "RV1104 (PTV09A-4020F, through-hole pad)",
+     "RV1204 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     188.2,
+     225.5,
+     197.8,
+     228.5
+    ],
+    "finger_band_hits": [
+     "RV1104 (PTV09A-4020F)",
+     "RV1204 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     188.2,
+     253.5,
+     197.8,
+     256.5
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 6,
+    "grounds": 2,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900248 (JST_GH3_BM_TopEntry), J900260 (JST_GH3_BM_TopEntry), RV1104 (PTV09A-4020F, through-hole pad), RV1204 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV1104 (PTV09A-4020F), RV1204 (PTV09A-4020F)"
+   ]
+  },
+  {
+   "id": "P-K-P-L15.01.02.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "needed_on_record_mm": 37.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900256 (JST_GH3_BM_TopEntry)",
+     "J900290 (JST_GH3_BM_TopEntry)",
+     "RV1103 (PTV09A-4020F, through-hole pad)",
+     "RV1203 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     188.2,
+     211.5,
+     197.8,
+     214.5
+    ],
+    "finger_band_hits": [
+     "RV1103 (PTV09A-4020F)",
+     "RV1203 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     188.2,
+     239.5,
+     197.8,
+     242.5
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 4,
+    "grounds": 3,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900256 (JST_GH3_BM_TopEntry), J900290 (JST_GH3_BM_TopEntry), RV1103 (PTV09A-4020F, through-hole pad), RV1203 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV1103 (PTV09A-4020F), RV1203 (PTV09A-4020F)"
+   ]
+  },
+  {
+   "id": "P-K-P-L15.01.02.02",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 10.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 41.34,
+    "loop_mm": 8.66,
+    "needed_on_record_mm": 41.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900256 (JST_GH3_BM_TopEntry)",
+     "J900288 (JST_GH3_BM_TopEntry)",
+     "RV1003 (PTV09A-4020F, through-hole pad)",
+     "RV1103 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     171.2,
+     212.0,
+     180.8,
+     215.0
+    ],
+    "finger_band_hits": [
+     "RV1003 (PTV09A-4020F)",
+     "RV1103 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     171.2,
+     244.0,
+     180.8,
+     247.0
+    ],
+    "finger_band_hits": [
+     "D5108 (SOD-123)",
+     "D5110 (SOD-123)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 4,
+    "grounds": 3,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900256 (JST_GH3_BM_TopEntry), J900288 (JST_GH3_BM_TopEntry), RV1003 (PTV09A-4020F, through-hole pad), RV1103 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV1003 (PTV09A-4020F), RV1103 (PTV09A-4020F)",
+    "K finger band: D5108 (SOD-123), D5110 (SOD-123)"
+   ]
+  },
+  {
+   "id": "P-K-P-L15.02.01.01",
+   "joint": "P-K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "needed_on_record_mm": 37.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900246 (JST_GH3_BM_TopEntry)",
+     "J900258 (JST_GH3_BM_TopEntry)",
+     "RV1102 (PTV09A-4020F, through-hole pad)",
+     "RV1202 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     188.2,
+     197.5,
+     197.8,
+     200.5
+    ],
+    "finger_band_hits": [
+     "RV1102 (PTV09A-4020F)",
+     "RV1202 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     188.2,
+     225.5,
+     197.8,
+     228.5
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 6,
+    "grounds": 1,
+    "missing_on_K": [],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": true
+   },
+   "fails": [
+    "P latch margin: J900246 (JST_GH3_BM_TopEntry), J900258 (JST_GH3_BM_TopEntry), RV1102 (PTV09A-4020F, through-hole pad), RV1202 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV1102 (PTV09A-4020F), RV1202 (PTV09A-4020F)"
+   ]
+  },
+  {
+   "id": "JL-P-K-JL-L01",
+   "joint": "JL-P via K",
+   "front": "JL",
+   "size": "FH12-N40",
+   "resited": false,
+   "cable": {
+    "cable": "C26618",
+    "cable_circuits": 40,
+    "connector_circuits": 40,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 20.6,
+    "needed_mm": 39.34,
+    "loop_mm": 10.66,
+    "needed_on_record_mm": 39.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "C3201 (C0603, exempt)",
+     "C3205 (C0603, exempt)",
+     "C3208 (C0603, exempt)",
+     "J900041 (JST_GH8_BM_TopEntry)",
+     "U3201 (TI_RRP0016A)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     60.0,
+     125.2,
+     63.0,
+     150.8
+    ],
+    "finger_band_hits": [
+     "C3201 (C0603)",
+     "C3203 (C0603)",
+     "C3205 (C0603)",
+     "C3208 (C0603)",
+     "J900053 (JST_GH3_BM_TopEntry)",
+     "R3207 (R0603)",
+     "U3203 (SOIC-14_3.9x8.7mm_P1.27mm)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     32.0,
+     125.2,
+     35.0,
+     150.8
+    ],
+    "finger_band_hits": [
+     "C2230 (C0603)",
+     "D2207 (SOT-23)",
+     "R2203 (R0603)",
+     "R2249 (R0603)",
+     "RV2212 (Potentiometer_Bourns_TC33X_Vertical)"
+    ],
+    "finger_access_ok": false
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 8,
+    "grounds": 7,
+    "missing_on_K": [
+     "/H1/SLEW_BUFFERED",
+     "/H2/SLEW_BUFFERED",
+     "/X1/A_BUFFER",
+     "/X1/B_BUFFER",
+     "/X1/SELECTOR_REMOTE",
+     "/X2/A_BUFFER",
+     "/X2/B_BUFFER",
+     "/X2/SELECTOR_REMOTE"
+    ],
+    "missing_on_JL": [],
+    "ground_net_on_both": true,
+    "ok": false,
+    "causes": {
+     "/H1/SLEW_BUFFERED": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/H2/SLEW_BUFFERED": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X1/A_BUFFER": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X1/B_BUFFER": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X1/SELECTOR_REMOTE": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X2/A_BUFFER": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X2/B_BUFFER": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X2/SELECTOR_REMOTE": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track"
+    }
+   },
+   "fails": [
+    "JL latch margin: J900041 (JST_GH8_BM_TopEntry), U3201 (TI_RRP0016A)",
+    "JL finger band: C3201 (C0603), C3203 (C0603), C3205 (C0603), C3208 (C0603), J900053 (JST_GH3_BM_TopEntry), R3207 (R0603), U3203 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "K finger band: C2230 (C0603), D2207 (SOT-23), R2203 (R0603), R2249 (R0603), RV2212 (Potentiometer_Bourns_TC33X_Vertical)",
+    "nets missing on K: /H1/SLEW_BUFFERED, /H2/SLEW_BUFFERED, /X1/A_BUFFER, /X1/B_BUFFER, /X1/SELECTOR_REMOTE, /X2/A_BUFFER, /X2/B_BUFFER, /X2/SELECTOR_REMOTE"
+   ]
+  },
+  {
+   "id": "JL-P-K-P-L01.01.01.01",
+   "joint": "JL-P via K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 6.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 37.34,
+    "loop_mm": 12.66,
+    "needed_on_record_mm": 37.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900322 (JST_GH3_BM_TopEntry)",
+     "J900336 (JST_GH3_BM_TopEntry)",
+     "RV307 (PTV09A-4020F, through-hole pad)",
+     "RV308 (PTV09A-4020F, through-hole pad)",
+     "RV407 (PTV09A-4020F, through-hole pad)",
+     "RV408 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     52.2,
+     281.5,
+     61.8,
+     284.5
+    ],
+    "finger_band_hits": [
+     "RV308 (PTV09A-4020F)",
+     "RV408 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     52.2,
+     253.5,
+     61.8,
+     256.5
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 4,
+    "grounds": 3,
+    "missing_on_K": [
+     "/H1/SLEW_BUFFERED",
+     "/H2/SLEW_BUFFERED",
+     "/X1/A_BUFFER",
+     "/X1/B_BUFFER"
+    ],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": false,
+    "causes": {
+     "/H1/SLEW_BUFFERED": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/H2/SLEW_BUFFERED": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X1/A_BUFFER": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X1/B_BUFFER": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track"
+    }
+   },
+   "fails": [
+    "P latch margin: J900322 (JST_GH3_BM_TopEntry), J900336 (JST_GH3_BM_TopEntry), RV307 (PTV09A-4020F, through-hole pad), RV308 (PTV09A-4020F, through-hole pad), RV407 (PTV09A-4020F, through-hole pad), RV408 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV308 (PTV09A-4020F), RV408 (PTV09A-4020F)",
+    "nets missing on K: /H1/SLEW_BUFFERED, /H2/SLEW_BUFFERED, /X1/A_BUFFER, /X1/B_BUFFER"
+   ]
+  },
+  {
+   "id": "JL-P-K-P-L01.01.01.02",
+   "joint": "JL-P via K",
+   "front": "P",
+   "size": "FH12-N8",
+   "resited": false,
+   "cable": {
+    "cable": "C29534",
+    "cable_circuits": 8,
+    "connector_circuits": 8,
+    "cable_matches_connector": true,
+    "length_mm": 50.0,
+    "a_mm": 12.4,
+    "b_mm": 6.4,
+    "vertical_mm": 18.6,
+    "needed_mm": 43.34,
+    "loop_mm": 6.66,
+    "needed_on_record_mm": 43.3398,
+    "length_ok": true,
+    "bend_radius_mm": 2.4,
+    "bends": 2,
+    "bend_room_ok": true,
+    "stiffened_straight_ok": true,
+    "twist_deg": 0,
+    "lateral_offset_mm": 0.0,
+    "twist_ok": true
+   },
+   "latch_front": {
+    "latch_margin_hits": [
+     "J900340 (JST_GH3_BM_TopEntry)",
+     "J900354 (JST_GH3_BM_TopEntry)",
+     "RV406 (PTV09A-4020F, through-hole pad)",
+     "RV506 (PTV09A-4020F, through-hole pad)"
+    ],
+    "latch_margin_ok": false,
+    "actuator_band": [
+     69.2,
+     254.0,
+     78.8,
+     257.0
+    ],
+    "finger_band_hits": [
+     "RV406 (PTV09A-4020F)",
+     "RV506 (PTV09A-4020F)"
+    ],
+    "finger_access_ok": false
+   },
+   "latch_K": {
+    "latch_margin_hits": [],
+    "latch_margin_ok": true,
+    "actuator_band": [
+     69.2,
+     288.0,
+     78.8,
+     291.0
+    ],
+    "finger_band_hits": [],
+    "finger_access_ok": true
+   },
+   "nets": {
+    "pad_level_pin_check": "NOT RUN: no FH12 footprint is placed on K or on any front board yet",
+    "signals": 4,
+    "grounds": 3,
+    "missing_on_K": [
+     "/X1/SELECTOR_REMOTE",
+     "/X2/A_BUFFER",
+     "/X2/B_BUFFER",
+     "/X2/SELECTOR_REMOTE"
+    ],
+    "missing_on_P": [],
+    "ground_net_on_both": true,
+    "ok": false,
+    "causes": {
+     "/X1/SELECTOR_REMOTE": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X2/A_BUFFER": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X2/B_BUFFER": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track",
+     "/X2/SELECTOR_REMOTE": "JL-P pass-through via K: both front boards carry it, the K candidate carries no pass-through net or track"
+    }
+   },
+   "fails": [
+    "P latch margin: J900340 (JST_GH3_BM_TopEntry), J900354 (JST_GH3_BM_TopEntry), RV406 (PTV09A-4020F, through-hole pad), RV506 (PTV09A-4020F, through-hole pad)",
+    "P finger band: RV406 (PTV09A-4020F), RV506 (PTV09A-4020F)",
+    "nets missing on K: /X1/SELECTOR_REMOTE, /X2/A_BUFFER, /X2/B_BUFFER, /X2/SELECTOR_REMOTE"
+   ]
+  }
+ ],
+ "resited_JL": [
+  {
+   "id": "JL-K-JL-L03",
+   "JL_connector_moved_mm": 0.0,
+   "front_connector": [
+    87.0,
+    99.2,
+    93.1,
+    124.8
+   ],
+   "zone": [
+    87.0,
+    99.2,
+    116.75,
+    124.8
+   ],
+   "fits": false,
+   "hits": [
+    "C3410 (C0603)",
+    "C5140 (C0603)",
+    "C5141 (C0603)",
+    "C5142 (C0603)",
+    "C5143 (C0603)",
+    "D2203 (SOT-23)",
+    "D3302 (SOT-23)",
+    "D5101 (SOT-23)",
+    "D5102 (SOT-23)",
+    "D8109 (SOT-23)",
+    "D8110 (SOT-23)",
+    "D8111 (SOT-23)",
+    "DH114 (SOD-123)",
+    "DO1503 (SOT-23)",
+    "J606 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+    "J607 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+    "J608 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+    "J706 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+    "J707 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+    "J708 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+    "J900045 (JST_GH8_BM_TopEntry)",
+    "J900047 (JST_GH8_BM_TopEntry)",
+    "R1501 (R0603)",
+    "R1502 (R0603)",
+    "R1506 (R0603)",
+    "R1510 (R0603)",
+    "R2205 (R0603)",
+    "R8147 (R0603)",
+    "RB1505 (R_1210_3225Metric)",
+    "RB1508 (R_1210_3225Metric)",
+    "RB1509 (R_1210_3225Metric)",
+    "RB2311 (R_1210_3225Metric)",
+    "RB2312 (R_1210_3225Metric)",
+    "U1503 (TI_RRP0016A)",
+    "U5112 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "U5113 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ],
+   "smd_parts": [
+    "C3410",
+    "C5140",
+    "C5141",
+    "C5142",
+    "C5143",
+    "D2203",
+    "D3302",
+    "D5101",
+    "D5102",
+    "D8109",
+    "D8110",
+    "D8111",
+    "DH114",
+    "DO1503",
+    "J900045",
+    "J900047",
+    "R1501",
+    "R1502",
+    "R1506",
+    "R1510",
+    "R2205",
+    "R8147",
+    "RB1505",
+    "RB1508",
+    "RB1509",
+    "RB2311",
+    "RB2312",
+    "U1503",
+    "U5112",
+    "U5113"
+   ],
+   "through_hole_parts": [
+    "J606",
+    "J607",
+    "J608",
+    "J706",
+    "J707",
+    "J708"
+   ],
+   "JL_edit_needed": "move or re-place 30 rear-face part(s) out of the connector field, tail and 1 mm latch margin; 6 through-hole part(s) (J606, J607, J608, J706, J707, J708) reach the rear face and cannot be moved there: the connector must move off their pins"
+  },
+  {
+   "id": "JL-K-JL-L05",
+   "JL_connector_moved_mm": 69.0,
+   "front_connector": [
+    105.0,
+    25.2,
+    111.1,
+    50.8
+   ],
+   "zone": [
+    105.0,
+    25.2,
+    116.75,
+    50.8
+   ],
+   "fits": false,
+   "hits": [
+    "C2121 (C0603)",
+    "C2122 (C0603)",
+    "C8223 (C0603)",
+    "C8224 (C0603)",
+    "D2201 (SOT-23)",
+    "D2204 (SOT-23)",
+    "D2227 (SOD-123)",
+    "D2228 (SOD-123)",
+    "D8208 (SOT-23)",
+    "D8210 (SOT-23)",
+    "D8211 (SOT-23)",
+    "J701 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+    "J702 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+    "J900011 (JST_GH8_BM_TopEntry)",
+    "R2118 (R0603)",
+    "RB2206 (R_1210_3225Metric)",
+    "RB2207 (R_1210_3225Metric)",
+    "U2104 (TI_RRP0016A)",
+    "U8206 (TI_RRP0016A)"
+   ],
+   "smd_parts": [
+    "C2121",
+    "C2122",
+    "C8223",
+    "C8224",
+    "D2201",
+    "D2204",
+    "D2227",
+    "D2228",
+    "D8208",
+    "D8210",
+    "D8211",
+    "J900011",
+    "R2118",
+    "RB2206",
+    "RB2207",
+    "U2104",
+    "U8206"
+   ],
+   "through_hole_parts": [
+    "J701",
+    "J702"
+   ],
+   "JL_edit_needed": "move or re-place 17 rear-face part(s) out of the connector field, tail and 1 mm latch margin; 2 through-hole part(s) (J701, J702) reach the rear face and cannot be moved there: the connector must move off their pins"
+  },
+  {
+   "id": "JL-K-JL-L06",
+   "JL_connector_moved_mm": 52.04,
+   "front_connector": [
+    136.5,
+    25.2,
+    142.6,
+    50.8
+   ],
+   "zone": [
+    136.5,
+    25.2,
+    148.25,
+    50.8
+   ],
+   "fits": false,
+   "hits": [
+    "C2348 (C0603)",
+    "C8246 (C0603)",
+    "D8113 (SOD-123)",
+    "D8114 (SOD-123)",
+    "D8116 (SOD-123)",
+    "D8117 (SOD-123)",
+    "D8118 (SOD-123)",
+    "D8119 (SOD-123)",
+    "D8221 (SOD-123)",
+    "J900015 (JST_GH8_BM_TopEntry)",
+    "R2311 (R0603)",
+    "R2312 (R0603)",
+    "U2317 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "U8217 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ],
+   "smd_parts": [
+    "C2348",
+    "C8246",
+    "D8113",
+    "D8114",
+    "D8116",
+    "D8117",
+    "D8118",
+    "D8119",
+    "D8221",
+    "J900015",
+    "R2311",
+    "R2312",
+    "U2317",
+    "U8217"
+   ],
+   "through_hole_parts": [],
+   "JL_edit_needed": "move or re-place 14 rear-face part(s) out of the connector field, tail and 1 mm latch margin"
+  },
+  {
+   "id": "JL-K-JL-L07",
+   "JL_connector_moved_mm": 19.0,
+   "front_connector": [
+    26.25,
+    93.95,
+    51.85,
+    100.05
+   ],
+   "zone": [
+    26.25,
+    93.95,
+    51.85,
+    105.7
+   ],
+   "fits": false,
+   "hits": [
+    "C1327 (C0603)",
+    "DO1201 (SOT-23)",
+    "DO1202 (SOT-23)",
+    "DO1203 (SOT-23)",
+    "DO1304 (SOT-23)",
+    "J206 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+    "J207 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+    "J306 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+    "J307 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+    "R1207 (R0603)",
+    "R1208 (R0603)",
+    "R1210 (R0603)",
+    "R1211 (R0603)",
+    "R1212 (R0603)",
+    "R1310 (R0603)",
+    "R1313 (R0603)",
+    "R1314 (R0603)",
+    "R1413 (R0603)",
+    "RB1106 (R_1210_3225Metric)",
+    "RB1205 (R_1210_3225Metric)",
+    "RB1308 (R_1210_3225Metric)",
+    "RB1309 (R_1210_3225Metric)",
+    "U1117 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "U1217 (SOIC-14_3.9x8.7mm_P1.27mm)",
+    "U1317 (SOIC-14_3.9x8.7mm_P1.27mm)"
+   ],
+   "smd_parts": [
+    "C1327",
+    "DO1201",
+    "DO1202",
+    "DO1203",
+    "DO1304",
+    "R1207",
+    "R1208",
+    "R1210",
+    "R1211",
+    "R1212",
+    "R1310",
+    "R1313",
+    "R1314",
+    "R1413",
+    "RB1106",
+    "RB1205",
+    "RB1308",
+    "RB1309",
+    "U1117",
+    "U1217",
+    "U1317"
+   ],
+   "through_hole_parts": [
+    "J206",
+    "J207",
+    "J306",
+    "J307"
+   ],
+   "JL_edit_needed": "move or re-place 21 rear-face part(s) out of the connector field, tail and 1 mm latch margin; 4 through-hole part(s) (J206, J207, J306, J307) reach the rear face and cannot be moved there: the connector must move off their pins"
+  },
+  {
+   "id": "JL-K-JL-L08",
+   "JL_connector_moved_mm": 29.61,
+   "front_connector": [
+    54.75,
+    103.95,
+    80.35,
+    110.05
+   ],
+   "zone": [
+    54.75,
+    103.95,
+    80.35,
+    115.7
+   ],
+   "fits": false,
+   "hits": [
+    "DO1303 (SOT-23)",
+    "DO1404 (SOT-23)",
+    "DO1502 (SOT-23)",
+    "J406 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+    "J407 (Jack_3.5mm_QingPu_WQP518MA, through-hole pad)",
+    "R1405 (R0603)",
+    "R1406 (R0603)",
+    "R1409 (R0603)",
+    "R1410 (R0603)",
+    "R1415 (R0603)",
+    "R1505 (R0603)",
+    "RB1406 (R_1210_3225Metric)",
+    "RB1407 (R_1210_3225Metric)",
+    "RB1507 (R_1210_3225Metric)"
+   ],
+   "smd_parts": [
+    "DO1303",
+    "DO1404",
+    "DO1502",
+    "R1405",
+    "R1406",
+    "R1409",
+    "R1410",
+    "R1415",
+    "R1505",
+    "RB1406",
+    "RB1407",
+    "RB1507"
+   ],
+   "through_hole_parts": [
+    "J406",
+    "J407"
+   ],
+   "JL_edit_needed": "move or re-place 12 rear-face part(s) out of the connector field, tail and 1 mm latch margin; 2 through-hole part(s) (J406, J407) reach the rear face and cannot be moved there: the connector must move off their pins"
+  }
+ ]
+}

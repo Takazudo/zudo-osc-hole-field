@@ -37,6 +37,8 @@ CATEGORY = {
     'LM13700M_NOPB': Q_IC, 'LM393BIDR': Q_IC, 'AS3340D core': Q_IC,
     'LF398M_NOPB': Q_IC, 'NOISE2 filtered digital supply': Q_IC,
     'SN74HC00DR': Q_LOGIC, 'SN74HC74DR': Q_LOGIC, 'SN74HC14DR': Q_LOGIC, 'CD74HC221M96': Q_LOGIC,
+    # FA stage 1b (DS-358, DS-364 (b)): the SUB worksheet rows O2:9/10 and O4:9/10 are fixed-logic quiescent loads.
+    'SN74HC14DR (SUB)': Q_LOGIC, 'SN74HC74DR (SUB)': Q_LOGIC,
     'REF5050 local generator and rail ladder': S_STATIC, 'REF5050 allocation': S_STATIC,
     'Offset trim track': S_STATIC, 'Manual control tracks': S_STATIC, 'one manual offset pot': S_STATIC,
     'Offset/input low-side divider loads': S_STATIC, '10 MΩ selector-common bias load': S_STATIC,
@@ -77,7 +79,9 @@ ONE_RAIL_AT_A_TIME = {
 NOMINAL_V = {'+12V': 12, '-12V': 12, '+5V': 5}
 # Fitted downstream capacitance reported by the OSC owner from source at e1969027
 # (answer to Q6, relayed by the coordinator; all MLCC, +5 V includes NOISE_VDD 4.7 uF).
-FITTED_UF = {'+12V': 49.9, '-12V': 42.2, '+5V': 24.5}
+# FA stage 1b (DS-364 (b)): +5 V 24.5 -> 25.1 uF, the six 100 nF decouplers of the SUB logic ICs on K
+# (design/power/supply-architecture.json actual_fitted_capacitor_inventory).
+FITTED_UF = {'+12V': 49.9, '-12V': 42.2, '+5V': 25.1}
 
 
 def require(ok, msg):
@@ -235,7 +239,7 @@ def build():
             add(canonical, ramp), 'Canonical planning plus the full-capacitance ramp at the 10 ms minimum soft start (capacitance ceiling +20 %). Loads draw less at reduced voltage, so this overstates a real ramp; the 20 ms transient requirement covers it with the one-fault increment.', rule=False),
         'startup_envelope_fitted_capacitance': level(
             'CALCULATED from OSC-owner-reported fitted capacitance; UNVERIFIED; not a contract value',
-            add(canonical, ramp_fitted), 'Canonical planning plus the ramp of the fitted 49.9 / 42.2 / 24.5 uF (+20 %) at the 10 ms minimum soft start. The contract keeps the 150 / 150 / 100 uF ceiling and the transient requirement unchanged; a later capacitance addition up to the ceiling stays allowed.', rule=False),
+            add(canonical, ramp_fitted), 'Canonical planning plus the ramp of the fitted 49.9 / 42.2 / 25.1 uF (+20 %) at the 10 ms minimum soft start. The contract keeps the 150 / 150 / 100 uF ceiling and the transient requirement unchanged; a later capacitance addition up to the ceiling stays allowed.', rule=False),
         'transient_requirement_20ms': level(
             'CONTRACT REQUIREMENT (unchanged)', CONTRACT_TRANSIENT_mA,
             'fixed contract; covers canonical + ramp + one external-forcing fault (supply-architecture.json requirement is at or below it)', rule=False),
@@ -302,7 +306,7 @@ def build():
         'model': 'steady = heavy realistic patch; charge = C x 1.2 x upper load-band V / ramp time; valid for a linear monotonic ramp whose maximum dV/dt is V/T. A non-linear soft start must be judged by its maximum slew, not its total time.',
         'rows': ramp_rows,
         'min_ramp_ms_for_plus12_cap_1600mA_fitted': min_ramp_ms(1600),
-        'fitted_basis_holds_only_while': 'fitted downstream capacitance stays at or below 49.9 / 42.2 / 24.5 uF; the contract ceiling 150 / 150 / 100 uF still governs a full-OSC source',
+        'fitted_basis_holds_only_while': 'fitted downstream capacitance stays at or below 49.9 / 42.2 / 25.1 uF; the contract ceiling 150 / 150 / 100 uF still governs a full-OSC source',
         'not_changed': ['20 ms transient requirement 2000 / 1900 / 400 mA', 'continuous requirement and the x1.1 reserve with 100 mA rounding', 'source bands, 1 mVpp ripple, 2 mV / 1 mV precision', 'interface maximum 2100 / 2000 / 500 mA'],
     }
 

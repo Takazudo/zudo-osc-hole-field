@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict, Counter
 import json
+import os
 import re
 from pathlib import Path
 import subprocess
@@ -18,10 +19,13 @@ from scripts.schgen.verify_netlist import exported_pin_nets
 from scripts.pcbgen.netlist import Component, is_abstract_boundary
 
 
-def export_netlist(board_id):
-    out = ROOT/'schematic/boards'/f'{board_id}.net'
+def export_netlist(board_id, out_dir=None, board_dir=None):
+    """Defaults export the tracked boards into schematic/boards; a variant passes its ignored tree for both."""
+    out_dir = out_dir or ROOT/'schematic/boards'
+    out = out_dir/f'{board_id}.net'
     out.parent.mkdir(parents=True, exist_ok=True)
-    source = ROOT/'boards'/board_id/f'{board_id}.kicad_sch'
+    board_dir = board_dir or ROOT/'boards'/board_id
+    source = board_dir/f'{board_id}.kicad_sch'
     subprocess.run(['bash', str(ROOT/'scripts/kicad/run.sh'), 'kicad-cli', 'sch', 'export', 'netlist',
                     '--format', 'kicadsexpr', '-o', str(out.relative_to(ROOT)), str(source.relative_to(ROOT))],
                    cwd=ROOT, check=True)
@@ -31,8 +35,9 @@ def export_netlist(board_id):
     if count != 1:
         raise ValueError(f'{board_id}: expected one export timestamp, found {count}')
     out.write_text(normalized)
-    copy = ROOT/'schematic/boards'/f'{board_id}.kicad_sch'
-    copy.write_text(source.read_text().replace('(property "Sheetfile" "sheets/', f'(property "Sheetfile" "../../boards/{board_id}/sheets/'))
+    copy = out_dir/f'{board_id}.kicad_sch'
+    sheets = Path(os.path.relpath(board_dir/'sheets', out_dir)).as_posix()
+    copy.write_text(source.read_text().replace('(property "Sheetfile" "sheets/', f'(property "Sheetfile" "{sheets}/'))
     return out
 
 
@@ -46,6 +51,27 @@ def components(netlist):
         if ref in result: raise ValueError(f'duplicate export component {ref}')
         result[ref] = comp
     return result
+
+
+def panel_tie_nets(partition):
+    """Harness nets whose crossing kind is a DS-346 panel tie (io_partition60.PANEL_TIE_KINDS)."""
+    from scripts.checks.io_partition60 import PANEL_TIE_KINDS
+    return {s['net'] for h in partition.get('harnesses', []) for s in h.get('signals', []) if s.get('kind') in PANEL_TIE_KINDS}
+
+
+def interface_net_error(net, sensitive, ties):
+    """Why `net` may not cross a board interface, or None. Matches io_partition60.crossing_kind: a raw `_TIP` net is
+    refused unless the partition admitted it as a panel tie; storage and summing nets always are."""
+    if net in sensitive:
+        return f'Sensitive net on interface: {net}'
+    if not net:
+        return None
+    upper = net.upper()
+    if any(x in upper for x in ('RAW_TIP', 'SLEW_STORAGE', 'HOLD_CAP', 'SUMMING')):
+        return f'raw/storage/summing net on interface: {net}'
+    if upper.endswith('_TIP') and net not in ties:
+        return f'raw/storage/summing net on interface: {net}'
+    return None
 
 
 def assert_partition(partition, assignment):
@@ -79,11 +105,10 @@ def assert_partition(partition, assignment):
     if Counter(used_terminals)!=Counter(terminals.keys()):raise ValueError('every load terminal must appear in exactly one wire')
     audit=json.loads((ROOT/'design/reports/master-audit.json').read_text())
     sensitive={x['net'] for x in audit['sensitive_nets']}
-    def check_interface_net(label,net):
-        if net in sensitive:raise ValueError(f'{label}: Sensitive net on interface: {net}')
-        # Match the captured raw-TIP naming rule in io_partition60.crossing_kind().
-        if net and (net.upper().endswith('_TIP') or any(x in net.upper() for x in ('RAW_TIP','SLEW_STORAGE','HOLD_CAP','SUMMING'))):
-            raise ValueError(f'{label}: raw/storage/summing net on interface: {net}')
+    ties=panel_tie_nets(partition)
+    def check_interface_net(label,net,ties=ties):
+        error=interface_net_error(net,sensitive,ties)
+        if error:raise ValueError(f'{label}: {error}')
     for c in connectors.values():
         for net in c['pin_map'].values():check_interface_net(c['id'],net)
     # The independent source contract defines these as regulated main-power
@@ -95,7 +120,7 @@ def assert_partition(partition, assignment):
     allowed_load_nets=set(net_order)
     for terminal in terminals.values():
         net=terminal['net']
-        check_interface_net(terminal['reference'],net)
+        check_interface_net(terminal['reference'],net,ties=frozenset())
         if net not in allowed_load_nets:
             raise ValueError(f'{terminal["reference"]}: net outside source load-distribution rails: {net}')
     islands=audit['islands']
@@ -170,7 +195,7 @@ def verify_header_identity(connector, node, catalogue):
         raise ValueError(f'{ref}: fitted interface header identity differs from declared/audited GH source')
 
 
-def verify(partition, board_netlists, master_netlist):
+def verify(partition, board_netlists, master_netlist, header_record=None):
     assignment = {x['ref']: x for x in partition['assignment']['components']}
     if len(assignment) != len(partition['assignment']['components']): raise ValueError('duplicate component assignment')
     edges = assert_partition(partition, assignment)
@@ -192,7 +217,7 @@ def verify(partition, board_netlists, master_netlist):
     interface_maps=interface_pin_maps(partition)
     headers={c['pcb_reference']:c for c in partition['connectors']}
     catalogue={row['positions']:row['header_mpn'] for row in json.loads(
-        (ROOT/'design/connectors/jst-gh.json').read_text())['sizes']}
+        (header_record or ROOT/'design/connectors/jst-gh.json').read_text())['sizes']}
     if set(assignment).intersection(ref for pins in interface_maps.values() for ref,pin in pins):
         raise ValueError('interface reference collides with a master physical component')
     projected = {}
@@ -278,17 +303,231 @@ def verify(partition, board_netlists, master_netlist):
             'load_side_terminals': len(partition['load_side_terminals']), 'load_side_wires': len(partition['load_side_wires'])}
 
 
+
+def verify_variant(variant, board_netlists, master_netlist, expected_pass_throughs=None, joint_identity=None, joint_pairs=None):
+    """Variant check (FH12 source task, DS-285): native board exports against the master netlist, with three interface
+    classes in place of the GH harnesses (flat links with a per-link pin order, pass-throughs, the rigid joint pin n
+    to pin n) and a retired list that must account for every difference, exactly.
+
+    Every non-rail net that sits on a board on interface pins only must be a declared pass-through. When
+    expected_pass_throughs (pairs of board key and net, derived by the caller from its own source) is given, the
+    declared pass-throughs must equal it.
+
+    joint_identity(connector, node) replaces the placeholder identity check of the joint parts, and joint_pairs[site id]
+    lists the (EL pin, P pin) pairs that meet at each joint hole in place of pin n to pin n; both default to the
+    placeholder joint of DS-285 (brief C stage 3, DS-297)."""
+    assignment = {x['ref']: x for x in variant['assignment']['components']}
+    retired = variant['retired']
+    retired_refs = set(retired['components'])
+    retired_boards = set(retired['boards'])
+    master_pins = exported_pin_nets(master_netlist)
+    master_components = components(master_netlist)
+    native_master = {ref: native_component(ref, node) for ref, node in master_components.items()}
+    abstract = {ref for ref, c in native_master.items() if is_abstract_boundary(c)}
+    if set(variant['assignment']['abstract_boundaries']) != abstract:
+        raise ValueError('declared abstract boundaries differ from validated master boundaries')
+    physical_master = set(master_components) - abstract
+    if set(assignment) | retired_refs != physical_master or set(assignment) & retired_refs:
+        raise ValueError('variant assignment plus retired packages differ from the master physical packages')
+    original_board = {**{r: a['board'] for r, a in assignment.items()}, **retired['component_boards']}
+    # Under SUB (DS-354) O2 and O4 keep no package (the toggle moves to P), so a retired board may hold none; every
+    # retired package still lies on a retired board and no assigned package does.
+    if {original_board[r] for r in retired_refs} - retired_boards or any(a['board'] in retired_boards for a in assignment.values()):
+        raise ValueError('retired packages are not exactly the packages of the retired boards')
+    master = {k: n for k, n in master_pins.items() if k[0] not in abstract}
+    audit = json.loads((ROOT/'design/reports/master-audit.json').read_text())
+    sensitive = {x['net'] for x in audit['sensitive_nets']}
+    interfaces = {c['pcb_reference']: c for c in variant['connectors']}
+    terminals = {t['reference']: t for t in variant['load_side_terminals']}
+    board_by_id = {b['id']: b['board_key'] for b in variant['boards']}
+    if set(board_netlists) != set(board_by_id) or retired_boards & set(board_by_id.values()):
+        raise ValueError('board export set differs from the variant boards')
+    expected_iface = defaultdict(dict)
+    for c in interfaces.values():
+        pins = {str(p): (net_token(n) if n not in (None, 'NC') else None) for p, n in c['pin_map'].items()}
+        pins.update(dict.fromkeys(c['mechanical_pads']))
+        expected_iface[c['board']].update({(c['pcb_reference'], p): n for p, n in pins.items()})
+        for n in c['pin_map'].values():
+            if n in sensitive:
+                raise ValueError(f'{c["id"]}: Sensitive net on interface: {n}')
+    for t in terminals.values():
+        expected_iface[t['board']][(t['reference'], t['manufacturer_pin'])] = net_token(t['net'])
+    actual_all = {}
+    projected = {}
+    net_boards = defaultdict(set)
+    counts = Counter()
+    for board_id, data in board_netlists.items():
+        board = board_by_id[board_id]
+        comp = components(data)
+        actual = exported_pin_nets(data)
+        physical = set(comp) & set(assignment)
+        if physical != {r for r, a in assignment.items() if a['board'] == board}:
+            raise ValueError(f'{board_id}: component set mismatch')
+        refs_iface = {r for r, _ in expected_iface[board]}
+        if set(comp) != physical | refs_iface:
+            raise ValueError(f'{board_id}: interface component set mismatch: {sorted(set(comp) ^ (physical | refs_iface))[:8]}')
+        got = {k: n for k, n in actual.items() if k[0] in refs_iface}
+        if got != expected_iface[board]:
+            bad = sorted(k for k in set(got) | set(expected_iface[board]) if got.get(k, '<absent>') != expected_iface[board].get(k, '<absent>'))
+            raise ValueError(f'{board_id}: interface pin map mismatch: {bad[:8]}')
+        for ref in refs_iface & interfaces.keys():
+            c = interfaces[ref]
+            node = native_component(ref, comp[ref])
+            fields = dict(node.fields)
+            if c['kind'] == 'fh12':
+                ok = (node.value == c['mpn'] and fields.get('MPN') == c['mpn'] and fields.get('Manufacturer') == 'Hirose'
+                      and node.footprint == c['footprint'] and 'dnp' not in fields)
+                counts['fh12'] += 1
+            elif joint_identity is not None:
+                ok = joint_identity(c, node)
+                counts['joint_parts'] += 1
+            else:
+                ok = node.footprint == '' and node.value == c['value']
+                counts['joint_placeholders'] += 1
+            if not ok:
+                raise ValueError(f'{ref}: interface identity differs from the variant declaration')
+        counts['gh_headers'] += sum(1 for r in comp if re.fullmatch(r'J9\d{5}', r))
+        for ref in physical:
+            for field in ('value', 'footprint'):
+                if children(comp[ref], field) != children(master_components[ref], field):
+                    raise ValueError(f'{ref}: {field} differs from master')
+        for key, token in actual.items():
+            actual_all[key] = (board, token)
+            if key[0] in assignment:
+                projected[key] = token
+                if token is not None:
+                    net_boards[master[key]].add(board)
+    expected_master = {k: n for k, n in master.items() if k[0] not in retired_refs}
+    if set(projected) != set(expected_master):
+        raise ValueError('physical pin set differs from the master less the retired packages')
+    for key, net in expected_master.items():
+        if projected[key] != (net_token(net) if net is not None else None):
+            raise ValueError(f'{key}: master={net}, board={projected[key]}')
+    inverse = {}
+    for key, net in expected_master.items():
+        if net is not None:
+            inverse[net_token(net)] = net
+    edges = defaultdict(set)
+    riders = defaultdict(set)
+
+    def pin_net(ref, pin):
+        return actual_all[(ref, str(pin))][1]
+    for link in variant['links']:
+        a, b = link['front_ref'], link['K_ref']
+        for fp, kp in link['pin_order'].items():
+            na, nb = pin_net(a, fp), pin_net(b, kp)
+            if na != nb:
+                raise ValueError(f'{link["id"]}: front pin {fp} {na} meets K pin {kp} {nb}')
+            if na is not None:
+                net = inverse.get(na, na)
+                edges[net].add(frozenset((link['front_board'], 'K')))
+                if net not in RAILS_AND_RETURN:
+                    riders[(net, frozenset((link['front_board'], 'K')))].add(link['id'])
+    for site in variant['joint']:
+        pairs = joint_pairs[site['id']] if joint_pairs is not None else [(p, p) for p in range(1, site['contacts'] + 1)]
+        for ep, pp in pairs:
+            na, nb = pin_net(site['EL_ref'], ep), pin_net(site['P_ref'], pp)
+            if na != nb:
+                raise ValueError(f'{site["id"]}: EL pin {ep} {na} meets P pin {pp} {nb}')
+            if na is not None:
+                net = inverse.get(na, na)
+                edges[net].add(frozenset(('EL', 'P')))
+                if net not in RAILS_AND_RETURN:
+                    riders[(net, frozenset(('EL', 'P')))].add(site['id'])
+    for w in variant['load_side_wires']:
+        x, y = (terminals[r] for r in w['terminal_refs'])
+        if x['net'] != w['net'] or y['net'] != w['net']:
+            raise ValueError(f'{w["id"]}: wire net mismatch')
+        edges[w['net']].add(frozenset((x['board'], y['board'])))
+    doubled = sorted(f'{n} {sorted(p)}: {sorted(v)}' for (n, p), v in riders.items() if len(v) > 1)
+    if doubled:
+        raise ValueError(f'a net rides two links between the same boards: {doubled[:4]}')
+    for pt in variant['pass_throughs']:
+        board = pt['board']
+        holders = {(r, p) for (r, p), (b, t) in actual_all.items() if b == board and t == net_token(pt['net'])}
+        if holders != {tuple(x) for x in pt['pins']} or any(r in assignment for r, _ in holders):
+            raise ValueError(f'{pt["net"]}: pass-through on {board} joins {sorted(holders)}, declared {pt["pins"]}')
+    declared_pt = {(pt['board'], net_token(pt['net'])) for pt in variant['pass_throughs']}
+    iface_only = defaultdict(set)
+    other = set()
+    for (ref, _pin), (board, token) in actual_all.items():
+        if token is None:
+            continue
+        if ref in assignment:
+            other.add((board, token))
+        else:
+            iface_only[(board, token)].add(ref)
+    found_pt = {k for k, refs in iface_only.items() if k not in other and len(refs) > 1
+                and inverse.get(k[1], k[1]) not in RAILS_AND_RETURN}
+    if found_pt != declared_pt:
+        raise ValueError(f'pass-throughs in the netlists differ from the declaration: undeclared='
+                         f'{sorted((b, inverse.get(t, t)) for b, t in found_pt - declared_pt)[:6]} '
+                         f'not found={sorted((b, inverse.get(t, t)) for b, t in declared_pt - found_pt)[:6]}')
+    if expected_pass_throughs is not None:
+        expected_pt = {(b, net_token(n)) for b, n in expected_pass_throughs}
+        if expected_pt != declared_pt:
+            raise ValueError(f'declared pass-throughs differ from the expected set: missing='
+                             f'{sorted((b, inverse.get(t, t)) for b, t in expected_pt - declared_pt)[:6]} '
+                             f'extra={sorted((b, inverse.get(t, t)) for b, t in declared_pt - expected_pt)[:6]}')
+    for net, boards in net_boards.items():
+        if len(boards) < 2:
+            continue
+        reached = {next(iter(boards))}
+        while True:
+            new = {b for pair in edges.get(net, ()) if pair & reached for b in pair}
+            if new <= reached:
+                break
+            reached |= new
+        if not boards <= reached:
+            raise ValueError(f'{net}: link, pass-through and joint graph disconnects {sorted(boards - reached)}')
+    master_boards = defaultdict(set)
+    for key, net in master.items():
+        if net is not None:
+            master_boards[net].add(original_board[key[0]])
+    lost = {(n, b) for n, bs in master_boards.items() for b in bs - net_boards.get(n, set())}
+    declared = {(n, b) for b, ns in retired['nets'].items() for n in ns}
+    if lost != declared:
+        raise ValueError(f'differences from the master are not the retired list: extra={sorted(lost - declared)[:6]} '
+                         f'missing={sorted(declared - lost)[:6]}')
+    result = {'status': 'PASS - variant links, pass-throughs and joint against the master netlist; only the retired list '
+                      'differs; unvalidated draft',
+            'boards': len(board_netlists), 'physical_components': len(set(k[0] for k in projected)),
+            'physical_pins': len(projected), 'retired_components': sorted(retired_refs),
+            'retired_board_net_pairs': len(declared), 'links': len(variant['links']), 'fh12_parts': counts['fh12'],
+            'joint_sites': len(variant['joint']), 'joint_placeholders': counts['joint_placeholders'],
+            'gh_headers': counts['gh_headers'], 'pass_through_nets': len(variant['pass_throughs']),
+            'pass_through_nets_derived_from_netlists': len(found_pt),
+            'cross_board_nets': sum(len(v) > 1 for v in net_boards.values())}
+    if joint_identity is not None:
+        result['joint_parts'] = counts['joint_parts']
+    return result
+
+
+RAILS_AND_RETURN = {'AGND', '+12V', '-12V', '+5V', '+12V_IN', '-12V_IN', '+5V_IN'}
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--export', action='store_true')
     args = parser.parse_args()
-    partition = load_partition()
+    from scripts.schgen.project_boards import board_partition
+    chosen = board_partition()
+    partition = chosen['partition']
     data = {}
     for b in partition['boards']:
         path = export_netlist(b['id']) if args.export else ROOT/'schematic/boards'/f'{b["id"]}.net'
         data[b['id']] = path.read_text()
     master = (ROOT/'.circuit-cache/partition/master.net').read_text()
-    result = verify(partition, data, master)
+    if chosen['family'] == 'fh12_flat_link':
+        # DS-359: the flat-link check with the tracked builder's own helpers; O2 and O4 are retired, not exported.
+        from scripts.partition import flat_links
+        result = verify_variant(partition, data, master,
+                                expected_pass_throughs=flat_links.expected_pass_throughs(chosen['allocation']),
+                                joint_identity=flat_links.joint_identity,
+                                joint_pairs=flat_links.joint_pairs(chosen['tables']))
+        result = {'family': 'fh12_flat_link (DS-353, DS-359)', 'allocation': chosen['allocation'],
+                  'retired_boards': partition['retired']['boards'], **result}
+    else:
+        result = verify(partition, data, master)
     report = ROOT/'design/reports/board-projection.json'
     report.write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result, indent=2))

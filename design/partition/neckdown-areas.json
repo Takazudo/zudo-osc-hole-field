@@ -432,5 +432,32 @@
    "U8412",
    "U8413"
   ]
+ },
+ "fh12_escape": {
+  "decision": "DS-388",
+  "status": "Planning basis for unvalidated adapter drafts only; electrical/physical qualification NOT RUN; nothing ordered.",
+  "netclass": "Default",
+  "track_width_mm": 0.15,
+  "outside_track_width_mm": 0.2,
+  "courtyard_growth_mm": 0.5,
+  "courtyard_growth_basis": "ASSUMED (DS-388)",
+  "board_min_track_width_mm": {
+   "old": 0.2,
+   "new": 0.15,
+   "reason": "DS-388 step B: the finishing pass found no path for net XFE31B748A31181E56A8B (FH12 pin 6) at 0.20 mm on O1, O3 and O5; Default-class tracks may neck to 0.15 mm only inside the FH12 escape area, and a generated rule keeps 0.20 mm everywhere else"
+  },
+  "fabricator_basis": "circuit-dev-resources:distributor-captures/jlcpcb-web/zudo-led-block-a7-20261122/jlc-pcb-capabilities.html.gz SHA-256 e968a533fbf4aaadd2ac86f1db320a09eda3b1f86ed8fd20b95a42e81267a2bb, row \"Min. track width and spacing (1 oz): 1- and 2-layer: 0.10 / 0.10 mm (4 / 4 mil)\", matching the adapters' 2 layers and 1 oz copper (design/boards/osc-octave-N.json stackup); a planning basis, no fabricator selected",
+  "unchanged": "Rails and Ground net classes, the two DS-290 FH12 land rules, every clearance and via size",
+  "boards": {
+   "osc-octave-1": [
+    "J702001"
+   ],
+   "osc-octave-3": [
+    "J702101"
+   ],
+   "osc-octave-5": [
+    "J702201"
+   ]
+  }
  }
 }

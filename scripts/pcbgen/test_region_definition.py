@@ -27,4 +27,26 @@ class RegionDefinitionTest(unittest.TestCase):
                 path.write_text(json.dumps(data))
                 with self.subTest(change=change),self.assertRaises(ValueError):load_definition(path)
 
+    def test_keepout_allow_is_an_optional_subset(self):
+        # DS-376 (2): a keep-out may name the items it admits; anything else is rejected.
+        original=json.loads((ROOT/'design/boards/fixture-place-one.json').read_text())
+        if not original['keepouts']:original['keepouts']=[{'id':'K1','polygon':[[1,1],[2,1],[2,2]],'layers':['B.Cu']}]
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'fixture-place-one.json'
+            for allow,ok in ((['vias','pads','footprints'],True),(['vias'],True),([],False),(['tracks'],False),
+                             (['vias','vias'],False),('vias',False)):
+                data=json.loads(json.dumps(original));data['keepouts'][0]['allow']=allow
+                path.write_text(json.dumps(data))
+                with self.subTest(allow=allow):
+                    if ok:self.assertEqual(load_definition(path).keepouts[0]['allow'],allow)
+                    else:
+                        with self.assertRaises(ValueError):load_definition(path)
+
+    def test_sync_keeps_tracks_and_fills_out_of_every_keepout(self):
+        source=(ROOT/'scripts/pcbgen/sync.py').read_text()
+        self.assertIn('zone.SetDoNotAllowTracks(True)',source)
+        self.assertIn('zone.SetDoNotAllowZoneFills(True)',source)
+        for item,setter in (('vias','Vias'),('pads','Pads'),('footprints','Footprints')):
+            self.assertIn(f"zone.SetDoNotAllow{setter}('{item}' not in allow)",source)
+
 if __name__=='__main__':unittest.main()

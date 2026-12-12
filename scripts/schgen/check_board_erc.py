@@ -51,14 +51,15 @@ def schematic_tree_digest(root):
     return digest.hexdigest()
 
 
-def inspect(board):
+def inspect(board, directory=None, cache_dir=None):
+    """Defaults read boards/<id>; a variant passes its board directory in the ignored tree and a cache directory."""
     identity = board['id']
-    directory = ROOT/'boards'/identity
-    target = ROOT/'.circuit-cache/board-erc'/f'{identity}.json'
+    directory = directory or ROOT/'boards'/identity
+    target = (cache_dir or ROOT/'.circuit-cache/board-erc')/f'{identity}.json'
     target.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(['bash', 'scripts/kicad/run.sh', 'kicad-cli', 'sch', 'erc',
                     '--format', 'json', '--severity-all', '-o', str(target.relative_to(ROOT)),
-                    f'boards/{identity}/{identity}.kicad_sch'], cwd=ROOT, check=True,
+                    str((directory/f'{identity}.kicad_sch').relative_to(ROOT))], cwd=ROOT, check=True,
                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     native = json.loads(target.read_text())
     violations = [item for sheet in native['sheets'] for item in sheet['violations']]
@@ -75,13 +76,15 @@ def inspect(board):
 
 
 HEADER_REF=re.compile(r'^J9\d{5}$')
+# FH12 ends J7nnn01/J7nnn02 and the EL-P joint parts J6nn01/J6nn02 (scripts/partition/flat_links.py, DS-359).
+FLAT_LINK_REF=re.compile(r'^(J7\d{5}|J6\d{4})$')
 
 
 def item_ref(item):
     return item.split()[1]
 
 
-def projected_identities(projected,baseline,board_of,identity):
+def projected_identities(projected,baseline,board_of,identity,header_ref=HEADER_REF):
     """Multisets of warning identities, projected and master. A master warning whose two pins now sit on different
     boards (a net that crosses, such as a moved indicator bridge, MC04-S7) is projected on the board of each pin
     with a GH header pin as the other item; both sides compare with the off-board item replaced by one marker.
@@ -91,7 +94,7 @@ def projected_identities(projected,baseline,board_of,identity):
         return identity({**w,'items':sorted(i if i==keep else marker for i in w['items'])})
     actual=Counter();expected=Counter();split=0
     for w in projected:
-        heads=[i for i in w['items'] if HEADER_REF.match(item_ref(i))]
+        heads=[i for i in w['items'] if header_ref.match(item_ref(i))]
         others=[i for i in w['items'] if i not in heads]
         actual[norm(w,others[0]) if len(heads)==1 and len(others)==1 else identity(w)]+=1
     for w in baseline:
@@ -112,29 +115,47 @@ def projected_identities(projected,baseline,board_of,identity):
     return actual,expected,split
 
 
-def main():
+def header_pattern(family, header_ref=None):
+    """The interface reference pattern: the caller's, else the one of the declared link family."""
+    if header_ref is not None:
+        return header_ref
+    return FLAT_LINK_REF if family == 'fh12_flat_link' else HEADER_REF
+
+
+def main(argv=None, *, target=None, header_ref=None):
+    """Defaults write design/reports/board-erc.json with the interface reference pattern of the declared link family
+    (header_pattern); a caller's header_ref takes precedence."""
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
-    args = parser.parse_args()
-    manifest = json.loads((ROOT/'design/partition/partition.json').read_text())
+    args = parser.parse_args(argv)
+    from scripts.schgen.project_boards import board_partition
+    chosen = board_partition()
+    manifest = chosen['partition']
+    header_ref = header_pattern(chosen['family'], header_ref)
     with ThreadPoolExecutor(max_workers=2) as pool:
         rows = list(pool.map(inspect, manifest['boards']))
     errors = sum(len(r['errors']) for r in rows)
     baseline=json.loads((ROOT/'design/reports/master-erc-warning-baseline.json').read_text())
     identity=lambda w:json.dumps({k:w[k] for k in ('type','description','items')},sort_keys=True)
     board_of={c['ref']:c['board'] for c in manifest['assignment']['components']}
+    retired=set(chosen['retired_refs'])
+    # Master warnings on a retired package (O2, O4; DS-359) have no projected board: counted, not compared.
+    retired_warnings=[w for w in baseline['warnings'] if any(item_ref(i) in retired for i in w['items'])]
     actual,expected,split=projected_identities([w for r in rows for w in r['warnings'] if w['type']=='pin_to_pin'],
-                                               baseline['warnings'],board_of,identity)
+                                               [w for w in baseline['warnings'] if w not in retired_warnings],
+                                               board_of,identity,header_ref)
     if actual!=expected:raise SystemExit('projected pin-to-pin warnings differ from master baseline identities')
 
     report = {'schema_version': 1, 'status': 'FAIL' if errors else 'PASS - native ERC errors zero; warnings retained; unvalidated drafts',
               'oracle': 'Pinned KiCad 10.0.6 via scripts/kicad/run.sh', 'boards': rows,
               'pin_to_pin_master_identity_parity':'PASS;%d original warning identities preserved, sheet paths projected; '
-                                                  '%d of them split across boards, where the off-board pin is a GH header pin'
+                                                  '%d of them split across boards, where the off-board pin is an interface pin'
                                                   %(sum(expected.values()),split),
               'errors': errors, 'warnings': sum(r['warning_count'] for r in rows),
+              **({'link_family': chosen['family'], 'master_warnings_on_retired_packages': len(retired_warnings)}
+                 if chosen['family'] != 'gh_wire_harness' else {}),
               'scope': 'Active manifest schematics only. No routed PCB or physical qualification.'}
-    target = ROOT/'design/reports/board-erc.json'
+    target = target or ROOT/'design/reports/board-erc.json'
     text = dumps(report)+'\n'
     if args.check:
         if not target.exists() or target.read_text() != text:

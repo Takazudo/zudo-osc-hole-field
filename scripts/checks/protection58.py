@@ -222,7 +222,9 @@ def build(contract=None):
         packages += math.ceil(channels / 4)
         if base_family(instance.family) == 'oscillator':
             refs = sorted(n for n in family.global_nets if n.startswith('OSC_OCT'))
-            demand(len(refs) == 6, 'Octave reference boundary changed')
+            # DS-354: a SUB oscillator (O2, O4) has no octave selector and declares no OSC_OCT reference.
+            from design.spec.modules.sub_toggle import FAMILIES as SUB_FAMILIES
+            demand(len(refs) == (0 if instance.family in SUB_FAMILIES else 6), 'Octave reference boundary changed')
             for net in refs:
                 pins = [{'ref': designator(p, instance), 'pin': pin, 'role': p.attributes.get('Role')} for p in family.parts for pin, n in p.pins.items() if n == net]
                 demand(pins, f'Declared reference has no actual receiver pin: {instance.name}/{net}')

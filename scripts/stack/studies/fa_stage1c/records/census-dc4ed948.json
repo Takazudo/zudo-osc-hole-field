@@ -1,0 +1,522 @@
+{
+ "record": "DS-377 census at dc4ed948 against the DS-376 census at 21c01c64, and against the fixed-recorder census at 19f3ced9",
+ "recorder": "scripts/stack/studies/fa_stage1b/census.py (DS-374)",
+ "command": "heavy-guard --max-run 7000 -- python3 census.py run <scratch worktree at dc4ed948> OUT --jobs 3 (1117 s); census.py compare",
+ "summary_head": {
+  "summary": {
+   "current": {
+    "error": 125,
+    "fail": 101,
+    "pass": 4565,
+    "skip": 39
+   },
+   "pinned_current_tree": {
+    "error": 32,
+    "fail": 52,
+    "pass": 395
+   }
+  }
+ },
+ "against_21c01c64": {
+  "rows": 60,
+  "counts": {
+   "nondeterministic: the same test flips both ways in its two discovery roots (design/spec and design/spec/cells); reads no DS-377 input": 2,
+   "stale at both commits; signature follows the DS-377 partition.json (54fc2fda) or K board (a6519366) bytes": 14,
+   "fixed: instrument-readiness.json regenerated after the DS-377 re-sync": 1,
+   "error at both commits; signature carries the scratch worktree path": 4,
+   "new DS-377 test, passes": 19,
+   "renamed DS-377: test_fifteen_links_and_the_collar (15 links cut the future-rail reserve after the re-site)": 1,
+   "DS-377 defect at dc4ed948 (k_bulk_resite.py and test_ds377_generators.py unregistered readers); fixed in the next commit (both registered in link-family.json)": 1,
+   "subtest name carries the scratch path of the run; same outcomes": 16,
+   "error at both commits: was KeyError J900001; at dc4ed948 the explicit removed-header KeyError of check.py; after the next commit the SUB pair fit search on the re-placed K (FA7 row 1)": 2
+  },
+  "unclassified": 0,
+  "rows_detail": [
+   {
+    "group": "current",
+    "directory": "design/spec",
+    "test": "cells.test_sweep_precision_vendor.PrecisionVendorSweepGate.test_original_network_returns_nonzero_for_supported_failure",
+    "base": "fail",
+    "head": "pass",
+    "class": "nondeterministic: the same test flips both ways in its two discovery roots (design/spec and design/spec/cells); reads no DS-377 input"
+   },
+   {
+    "group": "current",
+    "directory": "design/spec/cells",
+    "test": "test_sweep_precision_vendor.PrecisionVendorSweepGate.test_original_network_returns_nonzero_for_supported_failure",
+    "base": "pass",
+    "head": "fail",
+    "class": "nondeterministic: the same test flips both ways in its two discovery roots (design/spec and design/spec/cells); reads no DS-377 input"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/checks",
+    "test": "test_family_reuse.FamilyReuse.test_determinism",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits; signature follows the DS-377 partition.json (54fc2fda) or K board (a6519366) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/checks",
+    "test": "test_instrument_readiness.ReadinessTests.test_saved_report_hashes_detect_input_drift",
+    "base": "fail",
+    "head": "pass",
+    "class": "fixed: instrument-readiness.json regenerated after the DS-377 re-sync"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/checks",
+    "test": "test_mult_common_board.MultCommon.test_deterministic_artifacts",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits; signature follows the DS-377 partition.json (54fc2fda) or K board (a6519366) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/checks",
+    "test": "test_osc_pcb_checkpoint.OscPcbCheckpoint.test_metadata_successor_keeps_adoption_bound_to_adopted_bytes",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits; signature follows the DS-377 partition.json (54fc2fda) or K board (a6519366) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/checks/mc02_height",
+    "test": "test_audit.HeightAuditTests.test_input_pins_at_candidate_tree",
+    "base": "error",
+    "head": "error",
+    "class": "error at both commits; signature carries the scratch worktree path"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/checks/mc02_molex_candidate",
+    "test": "test_audit.CandidateTests.test_actual_source_comparison_never_qualifies",
+    "base": "error",
+    "head": "error",
+    "class": "error at both commits; signature carries the scratch worktree path"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/panel",
+    "test": "test_component_preview.ComponentPreviewSourceTest.test_receipts_and_deterministic_builds",
+    "base": "error",
+    "head": "error",
+    "class": "error at both commits; signature carries the scratch worktree path"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/partition",
+    "test": "test_k_bulk_resite.KBulkResite.test_a_blocked_start_moves_to_the_nearest_free_site",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/partition",
+    "test": "test_k_bulk_resite.KBulkResite.test_new_sites_are_free",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/partition",
+    "test": "test_k_bulk_resite.KBulkResite.test_power_rectangles_follow_and_figures_hold",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/partition",
+    "test": "test_k_bulk_resite.KBulkResite.test_sites_keep_size_within_the_limit",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/partition",
+    "test": "test_k_bulk_resite.KBulkResite.test_stored_sites_and_receipt_are_current",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/partition",
+    "test": "test_k_reserve_cuts.KReserveCuts.test_fifteen_links_and_the_collar",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/partition",
+    "test": "test_k_reserve_cuts.KReserveCuts.test_sixteen_links_and_the_collar",
+    "base": "pass",
+    "head": "absent",
+    "class": "renamed DS-377: test_fifteen_links_and_the_collar (15 links cut the future-rail reserve after the re-site)"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/partition",
+    "test": "test_link_family.LinkFamily.test_every_reader_is_registered",
+    "base": "pass",
+    "head": "fail",
+    "class": "DS-377 defect at dc4ed948 (k_bulk_resite.py and test_ds377_generators.py unregistered readers); fixed in the next commit (both registered in link-family.json)"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_copper_identity.NormalizationTests.test_cli_writes_only_into_out_and_never_under_boards[out=PosixPath('/tmp/tmp0afxk4tm/repo/boards')]",
+    "base": "pass",
+    "head": "absent",
+    "class": "subtest name carries the scratch path of the run; same outcomes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_copper_identity.NormalizationTests.test_cli_writes_only_into_out_and_never_under_boards[out=PosixPath('/tmp/tmp0afxk4tm/repo/boards/x/../y')]",
+    "base": "pass",
+    "head": "absent",
+    "class": "subtest name carries the scratch path of the run; same outcomes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_copper_identity.NormalizationTests.test_cli_writes_only_into_out_and_never_under_boards[out=PosixPath('/tmp/tmp0afxk4tm/repo/boards/x/proposal')]",
+    "base": "pass",
+    "head": "absent",
+    "class": "subtest name carries the scratch path of the run; same outcomes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_copper_identity.NormalizationTests.test_cli_writes_only_into_out_and_never_under_boards[out=PosixPath('/tmp/tmpf82ikmr1/repo/boards')]",
+    "base": "absent",
+    "head": "pass",
+    "class": "subtest name carries the scratch path of the run; same outcomes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_copper_identity.NormalizationTests.test_cli_writes_only_into_out_and_never_under_boards[out=PosixPath('/tmp/tmpf82ikmr1/repo/boards/x/../y')]",
+    "base": "absent",
+    "head": "pass",
+    "class": "subtest name carries the scratch path of the run; same outcomes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_copper_identity.NormalizationTests.test_cli_writes_only_into_out_and_never_under_boards[out=PosixPath('/tmp/tmpf82ikmr1/repo/boards/x/proposal')]",
+    "base": "absent",
+    "head": "pass",
+    "class": "subtest name carries the scratch path of the run; same outcomes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('/tmp/tmp_jwfi5zy/boards/fixture-native-gate/fixture-native-gate.kicad_pcb')]",
+    "base": "absent",
+    "head": "pass",
+    "class": "subtest name carries the scratch path of the run; same outcomes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('/tmp/tmp_jwfi5zy/boards/fixture-native-gate/fixture-native-gate.kicad_pro')]",
+    "base": "absent",
+    "head": "pass",
+    "class": "subtest name carries the scratch path of the run; same outcomes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('/tmp/tmp_jwfi5zy/boards/fixture-native-gate/fixture-native-gate.kicad_sch')]",
+    "base": "absent",
+    "head": "pass",
+    "class": "subtest name carries the scratch path of the run; same outcomes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('/tmp/tmp_jwfi5zy/boards/fixture-native-gate/fixture-native-gate.net')]",
+    "base": "absent",
+    "head": "pass",
+    "class": "subtest name carries the scratch path of the run; same outcomes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('/tmp/tmp_jwfi5zy/design/boards/fixture-native-gate.json')]",
+    "base": "absent",
+    "head": "pass",
+    "class": "subtest name carries the scratch path of the run; same outcomes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('/tmp/tmpyxp2upcu/boards/fixture-native-gate/fixture-native-gate.kicad_pcb')]",
+    "base": "pass",
+    "head": "absent",
+    "class": "subtest name carries the scratch path of the run; same outcomes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('/tmp/tmpyxp2upcu/boards/fixture-native-gate/fixture-native-gate.kicad_pro')]",
+    "base": "pass",
+    "head": "absent",
+    "class": "subtest name carries the scratch path of the run; same outcomes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('/tmp/tmpyxp2upcu/boards/fixture-native-gate/fixture-native-gate.kicad_sch')]",
+    "base": "pass",
+    "head": "absent",
+    "class": "subtest name carries the scratch path of the run; same outcomes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('/tmp/tmpyxp2upcu/boards/fixture-native-gate/fixture-native-gate.net')]",
+    "base": "pass",
+    "head": "absent",
+    "class": "subtest name carries the scratch path of the run; same outcomes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('/tmp/tmpyxp2upcu/design/boards/fixture-native-gate.json')]",
+    "base": "pass",
+    "head": "absent",
+    "class": "subtest name carries the scratch path of the run; same outcomes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_sync_fixed_point.FixedPointTest.test_board_settles_on_the_second_change",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_sync_fixed_point.FixedPointTest.test_copper_census_counts_what_sync_must_keep",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_sync_fixed_point.FixedPointTest.test_failed_pass_restores_the_original",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_sync_fixed_point.FixedPointTest.test_settled_board_takes_one_pass",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_sync_fixed_point.FixedPointTest.test_sync_refuses_before_saving_when_copper_drops",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_sync_fixed_point.FixedPointTest.test_unsettled_board_is_restored_and_refused",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/fixings",
+    "test": "test_fixings.RuledList.test_the_ruled_list_passes_the_checker",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits; signature follows the DS-377 partition.json (54fc2fda) or K board (a6519366) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/fixings",
+    "test": "test_fixings.Staleness.test_regenerated_json_equals_the_retained_file",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits; signature follows the DS-377 partition.json (54fc2fda) or K board (a6519366) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/geometry",
+    "test": "setUpModule (test_fixing_reach_exceptions)",
+    "base": "error",
+    "head": "error",
+    "class": "error at both commits: was KeyError J900001; at dc4ed948 the explicit removed-header KeyError of check.py; after the next commit the SUB pair fit search on the re-placed K (FA7 row 1)"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/geometry",
+    "test": "setUpModule (test_stack_geometry)",
+    "base": "error",
+    "head": "error",
+    "class": "error at both commits: was KeyError J900001; at dc4ed948 the explicit removed-header KeyError of check.py; after the next commit the SUB pair fit search on the re-placed K (FA7 row 1)"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/geometry",
+    "test": "test_ds377_generators.GhFallback.test_generate_reads_no_removed_header",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/geometry",
+    "test": "test_ds377_generators.GhFallback.test_partition_land_courtyards_equal_the_ruled_board_courtyards",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/geometry",
+    "test": "test_ds377_generators.LinkParts.test_pre_sync_boards_carry_none",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/geometry",
+    "test": "test_ds377_generators.LinkParts.test_synced_boards_carry_the_link_parts",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/geometry",
+    "test": "test_links.GatePart2.test_review_3_outside_figure_counts_against_the_active_fixings",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits; signature follows the DS-377 partition.json (54fc2fda) or K board (a6519366) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/geometry",
+    "test": "test_links.RetainedFiles.test_p_small_best_option_equals_a_fresh_generation",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits; signature follows the DS-377 partition.json (54fc2fda) or K board (a6519366) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/geometry",
+    "test": "test_links.RetainedFiles.test_retained_files_equal_a_fresh_generation",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits; signature follows the DS-377 partition.json (54fc2fda) or K board (a6519366) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/mechanics",
+    "test": "test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits; signature follows the DS-377 partition.json (54fc2fda) or K board (a6519366) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/power_posts",
+    "test": "test_power_posts.AttemptA2.test_repository_sources_are_current",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits; signature follows the DS-377 partition.json (54fc2fda) or K board (a6519366) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/power_posts",
+    "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits; signature follows the DS-377 partition.json (54fc2fda) or K board (a6519366) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_fa7_consumers.Fa7Consumers.test_one_row_per_entry_in_order[row=16]",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_fa7_consumers.Fa7Consumers.test_one_row_per_entry_in_order[row=17]",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_fa7_consumers.Fa7Consumers.test_one_row_per_entry_in_order[row=18]",
+    "base": "absent",
+    "head": "pass",
+    "class": "new DS-377 test, passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/mc04_e5_exchange",
+    "test": "test_study.ExchangeTests.test_all_seven_frozen_anchors_match_actual_source_representation",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits; signature follows the DS-377 partition.json (54fc2fda) or K board (a6519366) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/mc04_e5_original_face",
+    "test": "test_study.OriginalFaceTests.test_source_geometry_binding_is_actual_F_not_B_relabel",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits; signature follows the DS-377 partition.json (54fc2fda) or K board (a6519366) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/trimmers",
+    "test": "test_trimmers.CandidateChecks.test_recorded_candidate",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits; signature follows the DS-377 partition.json (54fc2fda) or K board (a6519366) bytes"
+   },
+   {
+    "group": "pinned_current_tree",
+    "directory": "scripts/checks",
+    "test": "test_protection_study_applicability.ProtectionStudyApplicability.test_direct_script_runs_without_pythonpath_from_another_directory",
+    "base": "error",
+    "head": "error",
+    "class": "error at both commits; signature carries the scratch worktree path"
+   }
+  ]
+ },
+ "against_19f3ced9": {
+  "rows": 320,
+  "note": "every row outside the 60-row DS-377 delta has the outcome and signature it had at 21c01c64, so the DS-376 classification (records/census-21c01c64.json, no unclassified row) carries; the delta rows are classified above"
+ },
+ "verdict": "no unclassified row; one DS-377 defect found (two unregistered readers in link-family.json), fixed in the commit after dc4ed948 and re-run (scripts.partition.test_link_family passes)"
+}

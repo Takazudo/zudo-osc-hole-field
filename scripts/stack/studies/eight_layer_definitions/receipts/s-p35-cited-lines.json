@@ -1,0 +1,97 @@
+{
+ "source": "scripts/checks/partition35.py",
+ "before": {
+  "commit": "39b23683",
+  "sha256": "ddd50c69747ae9badcc9b16803b7516e08f933ad5bce92128eceb421285d082f",
+  "locator": "build(), lines 247 and 252-260",
+  "lines": [
+   [
+    247,
+    "    rwire=d['hot_resistance_requirement_ohm_per_m']*d['max_wire_length_mm']/1000+d['combined_termination_resistance_ohm'];rp=rwire+d['rail_plane_resistance_ceiling_ohm'];rg=rwire+d['return_plane_resistance_ceiling_ohm'];drop={rail:(amps*rp+d['single_return_max_A']*rg)*1000 for rail,amps in d['rail_max_A'].items()}"
+   ],
+   [
+    252,
+    "        hs=[h for h in ports['harnesses'] if set(h['boards'])=={board,'K'}];n=sum(h['return_contacts'] for h in hs);minimum=min(looms[h['id']]['centreline_length_mm'] for h in hs)/1000*wire_requirements['wire_minimum_resistance_for_parallel_path_bounds_ohm_per_m'];maximum=max(looms[h['id']]['cut_length_max_mm'] for h in hs)/1000*wire_requirements['wire_hot_resistance_ceiling_ohm_per_m']+.1"
+   ],
+   [
+    253,
+    "        # Candidate GH return has zero contact/PCB resistance. All alternatives"
+   ],
+   [
+    254,
+    "        # have maximum wire/contact resistance AND the entire common PCB neck."
+   ],
+   [
+    255,
+    "        # Independent dedicated ground wires are parallel before that neck."
+   ],
+   [
+    256,
+    "        ground_count=d['net_order'].count('AGND')"
+   ],
+   [
+    257,
+    "        alternative=d['return_plane_resistance_ceiling_ohm']+1/((n-1)/maximum+ground_count/rwire)"
+   ],
+   [
+    258,
+    "        amps=d['single_return_max_A']*alternative/(minimum+alternative)"
+   ],
+   [
+    259,
+    "        if amps>.5:errors.append('GH return derating exceeded '+board)"
+   ],
+   [
+    260,
+    "        return_bounds[board]={'return_contact_count':n,'minimum_single_path_ohm':minimum,'maximum_other_path_ohm':maximum,'dedicated_ground_wire_count':ground_count,'dedicated_ground_wire_max_ohm':rwire,'common_PCB_neck_max_ohm':d['return_plane_resistance_ceiling_ohm'],'all_alternative_returns_max_equivalent_ohm':alternative,'worst_single_contact_A':amps,'equal_sharing_assumed':False,'routing_acceptance':d['ground_routing_requirement'],'wire_lower_bound_status':'0.1 ohm/m is an assembled acceptance condition, not a manufacturer guaranteed minimum; cold resistance qualification #65','status':'DERIVED conditional all-mates-present normal case; patch fault/main-return-open OPEN #59/#65'}"
+   ]
+  ]
+ },
+ "after": {
+  "sha256": "4a7347e6a0201a6b19b9d48e79544098e6c192f1fc1e7d382b168a73692596da",
+  "locator": "build(), lines 252 and 257-265",
+  "lines": [
+   [
+    252,
+    "    rwire=d['hot_resistance_requirement_ohm_per_m']*d['max_wire_length_mm']/1000+d['combined_termination_resistance_ohm'];rp=rwire+d['rail_plane_resistance_ceiling_ohm'];rg=rwire+d['return_plane_resistance_ceiling_ohm'];drop={rail:(amps*rp+d['single_return_max_A']*rg)*1000 for rail,amps in d['rail_max_A'].items()}"
+   ],
+   [
+    257,
+    "        hs=[h for h in ports['harnesses'] if set(h['boards'])=={board,'K'}];n=sum(h['return_contacts'] for h in hs);minimum=min(looms[h['id']]['centreline_length_mm'] for h in hs)/1000*wire_requirements['wire_minimum_resistance_for_parallel_path_bounds_ohm_per_m'];maximum=max(looms[h['id']]['cut_length_max_mm'] for h in hs)/1000*wire_requirements['wire_hot_resistance_ceiling_ohm_per_m']+.1"
+   ],
+   [
+    258,
+    "        # Candidate GH return has zero contact/PCB resistance. All alternatives"
+   ],
+   [
+    259,
+    "        # have maximum wire/contact resistance AND the entire common PCB neck."
+   ],
+   [
+    260,
+    "        # Independent dedicated ground wires are parallel before that neck."
+   ],
+   [
+    261,
+    "        ground_count=d['net_order'].count('AGND')"
+   ],
+   [
+    262,
+    "        alternative=d['return_plane_resistance_ceiling_ohm']+1/((n-1)/maximum+ground_count/rwire)"
+   ],
+   [
+    263,
+    "        amps=d['single_return_max_A']*alternative/(minimum+alternative)"
+   ],
+   [
+    264,
+    "        if amps>.5:errors.append('GH return derating exceeded '+board)"
+   ],
+   [
+    265,
+    "        return_bounds[board]={'return_contact_count':n,'minimum_single_path_ohm':minimum,'maximum_other_path_ohm':maximum,'dedicated_ground_wire_count':ground_count,'dedicated_ground_wire_max_ohm':rwire,'common_PCB_neck_max_ohm':d['return_plane_resistance_ceiling_ohm'],'all_alternative_returns_max_equivalent_ohm':alternative,'worst_single_contact_A':amps,'equal_sharing_assumed':False,'routing_acceptance':d['ground_routing_requirement'],'wire_lower_bound_status':'0.1 ohm/m is an assembled acceptance condition, not a manufacturer guaranteed minimum; cold resistance qualification #65','status':'DERIVED conditional all-mates-present normal case; patch fault/main-return-open OPEN #59/#65'}"
+   ]
+  ]
+ },
+ "identical_text": true
+}

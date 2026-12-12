@@ -1,0 +1,166 @@
+{
+ "kicad_version": "10.0.6",
+ "rounds": [
+  [
+   1,
+   186,
+   0
+  ],
+  [
+   2,
+   186,
+   0
+  ],
+  [
+   3,
+   186,
+   0
+  ],
+  {
+   "kept_round": 1,
+   "rule": "the round with the fewest unplaced parts, then the fewest parts outside their area"
+  }
+ ],
+ "placement_how": {
+  "fixed (locked)": 50,
+  "in its area": 3082,
+  "in its area (row)": 294,
+  "outside its area (nearest free spot)": 156,
+  "loose parts row": 31,
+  "kept face, next to its block": 26,
+  "kept face, next to its block, outside its area": 24,
+  "loose parts row, outside its area": 6
+ },
+ "parts_posed": 3669,
+ "unplaced": [],
+ "flipped": 1402,
+ "unlocked": 11,
+ "drc_violation_types": {
+  "silk_edge_clearance": 20,
+  "text_height": 4,
+  "silk_overlap": 199,
+  "silk_over_copper": 199
+ },
+ "drc_unconnected_items": 499,
+ "drc_schematic_parity_items": 0,
+ "courtyards_overlap": [],
+ "pth_inside_courtyard": 0,
+ "pose_verify": {
+  "pads_compared": 12598,
+  "worst_mm": 0.0,
+  "mismatches": 0,
+  "pass": true
+ },
+ "C1": {
+  "expected_components": 3669,
+  "on_board": 3669,
+  "missing": 0,
+  "duplicates": 0,
+  "outside_outline_or_in_cut_out": 0,
+  "dropped_headers": 196,
+  "dropped_K_SERVICE_holes": 196,
+  "extra_on_board": 0,
+  "pass": true
+ },
+ "C3": {
+  "hits": 0,
+  "load_wire_terminals_at_their_own_power_post": 16,
+  "k_connector_strip_entries": 3,
+  "in_cut_out": 0,
+  "pass": true
+ },
+ "C3_hits": [],
+ "C4": {
+  "netlist_components": 3865,
+  "component_differences": 196,
+  "only_dropped_headers": true,
+  "pads_compared": 12598,
+  "pad_partition_differences": 0,
+  "pad_partition_difference_count": 0,
+  "netlist_pads_absent_on_board": 0,
+  "todays_board": {
+   "pads_compared": 12598,
+   "differences": 0,
+   "absent": 0
+  },
+  "rule": "each board net maps to exactly one netlist net and back, over every pad of every non-header part",
+  "pass": true
+ },
+ "M1": {
+  "pairs": 629,
+  "met": 513
+ },
+ "M2": {
+  "pads": 988,
+  "met": 564
+ },
+ "today": {
+  "M1_met": 628,
+  "M2_met": 19
+ },
+ "C7": {
+  "before": {
+   "signals_mm": 73800.1,
+   "AGND_mm": 7191.4,
+   "rails_mm": {
+    "+12V": 3629.3,
+    "-12V": 2722.9,
+    "+5V": 2925.4
+   },
+   "signal_nets": 2954
+  },
+  "after": {
+   "signals_mm": 74719.2,
+   "AGND_mm": 7440.8,
+   "rails_mm": {
+    "+12V": 3738.7,
+    "-12V": 2973.4,
+    "+5V": 3206.7
+   },
+   "signal_nets": 2954
+  },
+  "rule": "sum over nets of the minimum spanning tree of pad centres; GH header pads left out on both sides; rails and AGND apart"
+ },
+ "PD20": {
+  "goal_mm": 15.0,
+  "nearest_ds97_package": {
+   "ref": "U2201",
+   "distance_mm": 15.17
+  },
+  "nearest_protected_net_pad": {
+   "ref": "U8209",
+   "net": "X449B5773413913967757",
+   "distance_mm": 41.29
+  }
+ },
+ "protected": {
+  "grow": 1,
+  "over_C_lim": 8
+ },
+ "goals_roles": {
+  "R_W": {
+   "count": 99,
+   "max": 17.22,
+   "mean": 7.27,
+   "over_5mm": 84
+  },
+  "C_W": {
+   "count": 48,
+   "max": 14.01,
+   "mean": 4.96,
+   "over_5mm": 21
+  },
+  "R_FAIL": {
+   "count": 99,
+   "max": 17.88,
+   "mean": 8.1,
+   "over_5mm": 94
+  },
+  "R_ISO": {
+   "count": 51,
+   "max": 18.6,
+   "mean": 6.73,
+   "over_5mm": 31
+  }
+ }
+}

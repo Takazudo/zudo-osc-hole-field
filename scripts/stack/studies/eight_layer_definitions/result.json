@@ -1,0 +1,288 @@
+{
+ "brief": "DS-318, DS-319, DS-320 stages 1 to 3; DS-322 stage 4",
+ "status": "unvalidated draft",
+ "commits": [
+  "5158b789",
+  "eec546cf",
+  "a835f16f",
+  "e61379ab",
+  "bc604c46",
+  "8cc8f7d3",
+  "4d546859",
+  "ebd006a5",
+  "4bbc4ba8",
+  "9742a4df",
+  "7404c161",
+  "b065dbb9",
+  "b560b768",
+  "c14d2c5b",
+  "1488da0d",
+  "8148e4db",
+  "08f72d65",
+  "786a6833",
+  "bfda57ee",
+  "151ffe65",
+  "82b15985"
+ ],
+ "note_field": "stackup[].material",
+ "lock_sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+ "boards": {
+  "osc-jack-right": {
+   "accepted": "draft result (DS-320)",
+   "placement": true,
+   "copper": true,
+   "layer_table": true,
+   "rails": true,
+   "planes": true,
+   "drc_new_errors": 0,
+   "parity": [
+    0,
+    0
+   ]
+  },
+  "osc-jack-left": {
+   "accepted": "DS-320",
+   "placement": true,
+   "copper": true,
+   "layer_table": true,
+   "planes": true,
+   "drc_new_errors": 0,
+   "parity": [
+    0,
+    0
+   ],
+   "rails": "not higher apart from this listed pair, no pad affected",
+   "rails_open_edges_minus12V": [
+    23,
+    24
+   ],
+   "for_jl_routing": [
+    {
+     "uuid": "ecfc245a",
+     "layer": "In3.Cu",
+     "net": "-12V",
+     "from": [
+      202.55,
+      150.65
+     ],
+     "to": [
+      205.35,
+      150.65
+     ]
+    },
+    {
+     "uuid": "55788bb9",
+     "layer": "In3.Cu",
+     "net": "-12V",
+     "from": [
+      205.35,
+      150.65
+     ],
+     "to": [
+      206.2,
+      151.5
+     ]
+    }
+   ],
+   "stage0_correction": "the pair touches no pad and no via; stage 0 wrongly said it ends on vias"
+  },
+  "osc-core": {
+   "uuid_repair": {
+    "groups": 6,
+    "removed": 0,
+    "re_identified": 6,
+    "drc_equal": true,
+    "ratsnest_equal": true,
+    "emitted_by": "agnd-stitch-1 at 9a44e8bc"
+   },
+   "placement": true,
+   "copper": true,
+   "layer_table": true,
+   "rails": true,
+   "planes": true,
+   "drc_new_errors": 0,
+   "parity": [
+    0,
+    0
+   ],
+   "rails_open_edges": {
+    "AGND": [
+     22,
+     22
+    ],
+    "+12V": [
+     27,
+     27
+    ],
+    "-12V": [
+     28,
+     28
+    ]
+   }
+  }
+ },
+ "records": {
+  "class_A_committed": [
+   "stack-candidate.json",
+   "check-report.json",
+   "link-candidate.json",
+   "link-candidate-p-small.json",
+   "link-gate.json",
+   "fixing-sites.json",
+   "design/stack/fixings/README.md",
+   "threading-procedure.json",
+   "threading-procedure.md",
+   "relocation-plan.json",
+   "stackups.json",
+   "joint-design.json S-GEOM S-PART",
+   "footprint-load-wire-terminal-4x4mm.receipt.json",
+   "instrument-readiness.json",
+   "link-net-allocation.json (stage 4)"
+  ],
+  "committed_stage4": [
+   "thermal-screen.json (B)",
+   "design/stack/thermal/README.md (brief step 1, with caveat)",
+   "joint-design.json S-P35 hash and locator"
+  ],
+  "class_C_stop": [
+   "instrument-preview files and configuration board pins (receipts/preview-class-c.json)"
+  ]
+ },
+ "stack_tests": {
+  "base_failures": 0,
+  "now_failures": 0,
+  "now_errors": 0,
+  "tests": 525
+ },
+ "circuit_check": "PASS before and after stage 4",
+ "reproducibility": {
+  "commit": "82b15985",
+  "tracked_files_compared": 8977,
+  "outputs_hashed": 951,
+  "boards_byte_identical": true,
+  "records_byte_identical": true,
+  "untracked_new": 0,
+  "not_byte_identical": [
+   "3 x reports/drc.json (date; endpoint choice of some unconnected items; violations and unconnected equal as multisets)",
+   "osc-jack-left top/bottom and osc-jack-right top renders"
+  ],
+  "receipt": "receipts/reproducibility.json",
+  "generator_exit_codes": "not recorded in the 82b15985 receipt (old line discarded exit codes); reproduce.sh now records them and fails on a crash; a 2026-12-05 rerun of the chain in wt-b exited 0 apart from check.py designed exit 1"
+ },
+ "not_run": [
+  "thermal measurement or model",
+  "dielectric stackup, via aspect ratio, fabricator review, cost",
+  "neck-down areas on In6.Cu and the neck-down source lists (stale: JR U4347, U4348, U8318; JL U2119, U2218)",
+  "electrical checks; routing of any board; FH12 variant rebuild on eight layers",
+  "instrument preview commit (class C STOP; stale by DS-324 until the 3D preview rebuild); viewer.js",
+  "merge into the first worktree"
+ ],
+ "stage4": {
+  "thermal": {
+   "caveat": "Recomputed for eight copper layers under the screen's existing assumption that every copper layer spreads heat. In6.Cu is a signal layer, not a sheet, and the eight-layer dielectric stack is not modelled. MET ON PAPER is not a measured or qualified result.",
+   "changes": [
+    "screen JR/JL/K layers 6->8; partition pin 7005df7c->3e1b0f71",
+    "CL10A105KB8NNNC 120 mm NOT SHOWN->MET ON PAPER",
+    "SN74HC74DR 120 mm NOT SHOWN->MET ON PAPER",
+    "K warm region 6.4-8.9 K -> 5.6-7.7 K",
+    "K part sensor U4538->U4530"
+   ],
+   "receipt": "receipts/thermal-changes.json"
+  },
+  "k_seeds": "receipts/k-candidate-seeds.json: run2h from /mnt/project-files/osc-k-replace by hash; run2c was a manager-authorised one-time manual seed from the wt-a cache (2026-12-04, after hash match), superseded by the durable copy /mnt/project-files/osc-k-replace/run2c/candidate-board/k-candidate.kicad_pcb with k-candidate.sha256",
+  "link_net_allocation": {
+   "class": "A",
+   "candidate_8c1bee03_byte_equal": true,
+   "patch": "receipts/link-net-allocation-class-a.patch"
+  },
+  "instrument_preview": {
+   "class": "C",
+   "stop": true,
+   "extra_changes": [
+    "extracted_utc",
+    "base_commit",
+    "order of JL/JR parts and npth lists: JL follows its board file order; JR unconfirmed, left to the preview rebuild"
+   ],
+   "restored": true,
+   "test_extract": "stale since stage 2 on old JR/JL pins; outside run-python-tests.sh"
+  },
+  "s_p35": {
+   "sha256": [
+    "ddd50c69",
+    "4a7347e6"
+   ],
+   "locator": [
+    "build(), lines 247 and 252-260",
+    "build(), lines 252 and 257-265"
+   ],
+   "cited_text_identical": true,
+   "receipt": "receipts/s-p35-cited-lines.json"
+  },
+  "speed_fix": {
+   "byte_identical": {
+    "JR": "1dc55099",
+    "JL": "94d79e3d",
+    "K": "e866406a"
+   },
+   "old_outputs_recorded_in": [
+    "receipts/osc-jack-right-planes.json (e61379ab)",
+    "receipts/osc-jack-left-planes.json (e61379ab)",
+    "receipts/osc-core-planes.json (4d546859)"
+   ],
+   "receipt": "receipts/speed-fix-proof.json"
+  },
+  "refresh_pins": {
+   "mode": "explicit pin list only, reason required",
+   "pins": [
+    "stackups.json S-GEOM",
+    "stackups.json S-PART",
+    "joint-design.json S-GEOM",
+    "joint-design.json S-PART",
+    "joint-design.json S-P35 (rewritten c14d2c5b)"
+   ],
+   "held": [
+    "instrument-preview configuration JL and JR board pins"
+   ],
+   "reason_rule": "non-empty, not a placeholder, at least 40 characters, naming the source file or a commit; test_refresh_pins.py"
+  },
+  "fallback": {
+   "was": "link_net_allocation.py line 44 fell back to the tracked K",
+   "fix": "08f72d65 one-line refusal guard and test"
+  },
+  "copper_identity_test": "re-pinned to K e866406a (bfda57ee)",
+  "drc_warnings": {
+   "JR": [
+    886,
+    687
+   ],
+   "JL": [
+    882,
+    683
+   ],
+   "K": [
+    600,
+    600
+   ],
+   "explanation": "JR/JL drop is lib_footprint_issues 199->0 (library not enabled in the git-archive before run); all other types equal",
+   "receipt": "receipts/drc-warnings-by-type.json",
+   "note": "JR 886 and JL 882 include 199 environment lib_footprint_issues each; also noted in README and the acceptance receipts"
+  }
+ },
+ "stale_until_preview_rebuild": {
+  "ruling": "DS-324",
+  "files": [
+   "project/osc-hole-field/instrument-preview data (view-data.json, data/)",
+   "project/osc-hole-field/instrument-preview/configuration.json JL and JR board pins",
+   "doc/public/assets/osc-hole-field/instrument-3d.html and screenshots",
+   "project/osc-hole-field/instrument-preview/test_extract.py"
+  ],
+  "receipt": "receipts/preview-class-c.json",
+  "observed_differences": [
+   "extracted_utc 2026-11-30 -> 2026-12-04",
+   "base_commit 8a44e899 -> c14d2c5baf",
+   "order of JL/JR parts and npth lists (same entries): JL follows its eight-layer board footprint order; JR reorder unconfirmed, left to the preview rebuild"
+  ],
+  "test_extract": "pins old JR/JL hashes since stage 2; outside the stack runner and run-python-tests.sh",
+  "site_build": "does not read the preview data and would not fail (inspection, not run): pnpm build and check:site serve the committed instrument-3d.html (6.7 MB < 25 MiB); no build, check:site or CI step runs extract.py, build.py --check or test_extract.py"
+ }
+}

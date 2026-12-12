@@ -1,0 +1,256 @@
+{
+ "status": "ROWS-LEVEL EVIDENCE ONLY, STUDY, NOT ADOPTED, UNVALIDATED DRAFT",
+ "scene": {
+  "id": "S2-004",
+  "stage": 2,
+  "kind": "per-IC",
+  "arm": "A",
+  "ics": [
+   "U5110"
+  ],
+  "moves": {
+   "P-K-P-L12.02.01.02": "A|P-K-P-L12.02.01.02|S|13.75"
+  },
+  "cost": 2.2375,
+  "idx": [
+   3
+  ],
+  "replayed": true,
+  "rows_pass": true,
+  "a0": {
+   "U1415": false,
+   "U5110": true,
+   "U8409": false,
+   "U5209": false,
+   "U5210": false
+  },
+  "digest": "31964f267c4dfda82f9ea34ca321618c3ce661801b80d53fcf1578ef18e46a1c"
+ },
+ "judge": {
+  "scene": "S2-004",
+  "status": "judged",
+  "wall_s": 8.3,
+  "passes": {
+   "A1": true,
+   "A2": true,
+   "A3": true,
+   "A4": true,
+   "A5": true,
+   "A6": true,
+   "A7": true,
+   "A8": true,
+   "A9": true,
+   "A10": true,
+   "A11": true
+  },
+  "fails": {},
+  "link_figures": {
+   "P-K-P-L12.02.01.02": {
+    "arm": "A",
+    "path": "S",
+    "offset": 13.75,
+    "cable": "C51068",
+    "compliance_mm_per_N": 0.0888,
+    "hold_K_by_hand": false,
+    "class_distances": [
+     {
+      "kind": "member",
+      "site": "K-P-74",
+      "net": null,
+      "distance_mm": 9.2309,
+      "limit_mm": 45.0,
+      "ok": true
+     },
+     {
+      "kind": "rider",
+      "site": "K-P-67",
+      "net": "/M4B/C75c2e7_W",
+      "distance_mm": 27.5392,
+      "limit_mm": 55.0,
+      "ok": true
+     },
+     {
+      "kind": "rider",
+      "site": "K-P-61",
+      "net": "/M4A/C75c2e7_W",
+      "distance_mm": 35.2932,
+      "limit_mm": 55.0,
+      "ok": true
+     },
+     {
+      "kind": "rider",
+      "site": "K-P-50",
+      "net": "/F3/C14689f_W",
+      "distance_mm": 46.0957,
+      "limit_mm": 55.0,
+      "ok": true
+     }
+    ],
+    "leads_to_trim_under_front_run": {
+     "trim_leads": [
+      "RV1004",
+      "RV904"
+     ],
+     "footprints_under_front_run": []
+    },
+    "front_opening_from_centre_mm": null
+   }
+  },
+  "overlay_blocks": [],
+  "block_rule": [],
+  "pass": true
+ },
+ "records": [
+  {
+   "id": "P-K-P-L12.02.01.02",
+   "joint": "P-K",
+   "front_board": "P",
+   "members": [
+    "K-P-74"
+   ],
+   "signals": 5,
+   "grounds": 1,
+   "unused": 2,
+   "circuits_needed": 6,
+   "size": "FH12-N8",
+   "circuits": 8,
+   "connector": "FH12-8S-0.5SH(55), C597995",
+   "cable": "C29534",
+   "cable_length_mm": 50.0,
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/M5A/Ce67982_W",
+     "class": "WIPER",
+     "site": "K-P-74"
+    },
+    {
+     "pos": 2,
+     "kind": "signal",
+     "net": "/M4B/C75c2e7_W",
+     "class": "WIPER",
+     "site": "K-P-67",
+     "rider_from": "P-K-P-L12.01.02.01"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/M4A/C75c2e7_W",
+     "class": "WIPER",
+     "site": "K-P-61",
+     "rider_from": "P-K-P-L12.01.01.01"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/F3/C14689f_W",
+     "class": "WIPER",
+     "site": "K-P-50",
+     "rider_from": "P-K-P-L12.01.01.01"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/M5A/LEVEL_REMOTE",
+     "class": "ANALOGUE",
+     "site": "K-P-74"
+    },
+    {
+     "pos": 7,
+     "kind": "unused"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    }
+   ],
+   "placed": true,
+   "centre": [
+    150.5,
+    241.0
+   ],
+   "sizes_tried": [
+    40,
+    26,
+    14,
+    8
+   ],
+   "direction": "+y",
+   "geometry": {
+    "front_connector": [
+     154.2,
+     214.5,
+     163.8,
+     220.6
+    ],
+    "front_run": [
+     156.75,
+     220.6,
+     161.25,
+     227.475
+    ],
+    "KF_connector": [
+     154.2,
+     234.35,
+     163.8,
+     240.45
+    ],
+    "KF_run": [
+     156.75,
+     227.475,
+     161.25,
+     234.35
+    ]
+   },
+   "displaced": {
+    "front B": [],
+    "K F (field)": [
+     "D5106"
+    ],
+    "K F (run)": [
+     "C5215"
+    ],
+    "K F (latch)": []
+   },
+   "riders_in": [
+    {
+     "net": "/M4B/C75c2e7_W",
+     "class": "WIPER",
+     "site": "K-P-67",
+     "from": "P-K-P-L12.01.02.01",
+     "distance_mm": 32.0711
+    },
+    {
+     "net": "/M4A/C75c2e7_W",
+     "class": "WIPER",
+     "site": "K-P-61",
+     "from": "P-K-P-L12.01.01.01",
+     "distance_mm": 42.0613
+    },
+    {
+     "net": "/F3/C14689f_W",
+     "class": "WIPER",
+     "site": "K-P-50",
+     "from": "P-K-P-L12.01.01.01",
+     "distance_mm": 53.8679
+    }
+   ],
+   "front_face": {
+    "arm": "A",
+    "path": "S",
+    "offset": 13.75,
+    "cable": "C51068",
+    "opening": [
+     159.0,
+     220.6
+    ],
+    "direction": "+y"
+   }
+  }
+ ]
+}

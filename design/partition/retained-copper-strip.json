@@ -1,0 +1,17 @@
+{
+ "schema_version": 1,
+ "kind": "retained copper strip",
+ "status": "FA stage 1c (DS-350 Addendum 7, DS-374): wire-harness-era copper removed from the boards before the retained placement is applied; unvalidated drafts",
+ "rule": "the FA1 targets carry no routed copper on K, JL and JR, and no copper zones on K; the strip removes exactly those item kinds, so each stripped board holds the copper kinds of its target; EL, the O boards and the P layout board already hold their targets' copper kinds and are not stripped",
+ "boards": {
+  "osc-core": {"path": "boards/osc-core/osc-core.kicad_pcb", "tracks": true, "vias": true,
+               "zone_prefixes": ["pcbgen:osc-core:neckdown", "pcbgen:osc-core:pour:"],
+               "target_copper": "v8-osc-core 2d6ddeaa: 0 tracks, 0 vias, 0 zones"},
+  "osc-jack-left": {"path": "boards/osc-jack-left/osc-jack-left.kicad_pcb", "tracks": true, "vias": true,
+                    "zone_prefixes": [],
+                    "target_copper": "v8r2-osc-jack-left 4035ce51: 0 tracks, 0 vias, the same 128 zones by name"},
+  "osc-jack-right": {"path": "boards/osc-jack-right/osc-jack-right.kicad_pcb", "tracks": true, "vias": true,
+                     "zone_prefixes": [],
+                     "target_copper": "v8r2-osc-jack-right fb58d7d5: 0 tracks, 0 vias, the same 159 zones by name"}
+ }
+}

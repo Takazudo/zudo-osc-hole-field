@@ -1,0 +1,343 @@
+{
+ "allow": "each POWER-* zone that holds one P load land (partition-input load_distribution.branches.P) admits vias, pads and footprints; tracks and fills stay out, as on the target zones",
+ "decision": "DS-376 (2)",
+ "fa4": {
+  "compared_types": [
+   "items_not_allowed",
+   "lib_footprint_issues",
+   "silk_edge_clearance",
+   "silk_over_copper",
+   "silk_overlap"
+  ],
+  "equal": true,
+  "excluded_target": {
+   "clearance": 70,
+   "hole_clearance": 20,
+   "shorting_items": 83,
+   "solder_mask_bridge": 142,
+   "track_dangling": 199,
+   "via_dangling": 25
+  },
+  "excluded_types": [
+   "clearance",
+   "hole_clearance",
+   "shorting_items",
+   "solder_mask_bridge",
+   "track_dangling",
+   "via_dangling",
+   "copper_edge_clearance",
+   "starved_thermal",
+   "isolated_copper",
+   "tracks_crossing",
+   "track_width",
+   "via_diameter",
+   "annular_width",
+   "connection_width",
+   "zones_intersect",
+   "unconnected_items (reported only)"
+  ],
+  "parity_run": 0,
+  "run": {
+   "items_not_allowed": 1,
+   "lib_footprint_issues": 199,
+   "silk_edge_clearance": 7,
+   "silk_over_copper": 148,
+   "silk_overlap": 91
+  },
+  "target": {
+   "items_not_allowed": 1,
+   "lib_footprint_issues": 199,
+   "silk_edge_clearance": 7,
+   "silk_over_copper": 148,
+   "silk_overlap": 91
+  },
+  "tool": "scripts/stack/studies/fa_stage1c/drc_compare.py --no-copper"
+ },
+ "inside_outline": "every definition zone lies inside the P outline (scripts/partition/test_p_zones.py)",
+ "pours": "the control-layout routing.zones agnd_feasibility pours are copper (control_copper_draft) and are not emitted by sync; stage 1c imports no routed copper",
+ "run": "tracked P layout board at 6e131406 (copy in .circuit-cache/fa1c/run4)",
+ "target_items_not_allowed": {
+  "count": 1,
+  "item": "Footprint J702501",
+  "reproduced_on_run": true,
+  "zone": "COLLAR-P-OPT-17 (B.Cu)"
+ },
+ "unconnected": {
+  "netlist_basis": "schematic/boards/osc-control.net: sum over the 370 nets with two or more nodes of (nodes - 1)",
+  "netlist_connections": 1115,
+  "reported_not_compared": true,
+  "run_exact": 1115,
+  "target_routed_exact": 451
+ },
+ "verdict": "pass: the copper-independent DRC types equal the target (items_not_allowed 1 = 1, J702501 in COLLAR-P-OPT-17 on both), parity 0, and the 1115 unconnected items equal the netlist connection count",
+ "zones": 87,
+ "zones_owner": "design/partition/control-layout/osc-control.json (six POWER-* terminal reservations, UNSELECTED-BULK-1/2/3); collars from the P holes; outline, tabs, notch, holes and assignment from design/partition/partition-input.json; no load-power keep-out",
+ "zones_with_items": [
+  {
+   "flags": [
+    "tracks",
+    "zone_fills"
+   ],
+   "inside": [
+    {
+     "item": "TP990025",
+     "kind": "courtyard",
+     "overlap_mm2": 20.1601
+    },
+    {
+     "item": "TP990025.1",
+     "kind": "pad",
+     "overlap_mm2": 16.0
+    }
+   ],
+   "items": [
+    "TP990025"
+   ],
+   "zone": "pcbgen:osc-control:keepout:POWER-+12V-142-179:B.Cu"
+  },
+  {
+   "flags": [
+    "tracks",
+    "zone_fills"
+   ],
+   "inside": [
+    {
+     "item": "TP990035",
+     "kind": "courtyard",
+     "overlap_mm2": 20.1601
+    },
+    {
+     "item": "TP990035.1",
+     "kind": "pad",
+     "overlap_mm2": 16.0
+    }
+   ],
+   "items": [
+    "TP990035"
+   ],
+   "zone": "pcbgen:osc-control:keepout:POWER-AGND-227-179:B.Cu"
+  },
+  {
+   "flags": [
+    "tracks",
+    "zone_fills"
+   ],
+   "inside": [
+    {
+     "item": "TP990033",
+     "kind": "courtyard",
+     "overlap_mm2": 20.1601
+    },
+    {
+     "item": "TP990033.1",
+     "kind": "pad",
+     "overlap_mm2": 16.0
+    }
+   ],
+   "items": [
+    "TP990033"
+   ],
+   "zone": "pcbgen:osc-control:keepout:POWER-AGND-210-179:B.Cu"
+  },
+  {
+   "flags": [],
+   "inside": [
+    {
+     "item": "TP990025",
+     "kind": "courtyard",
+     "overlap_mm2": 16.0
+    },
+    {
+     "item": "TP990025.1",
+     "kind": "pad",
+     "overlap_mm2": 16.0
+    }
+   ],
+   "items": [
+    "TP990025"
+   ],
+   "zone": "pcbgen:osc-control:own-land-via:TP990025"
+  },
+  {
+   "flags": [
+    "tracks",
+    "zone_fills"
+   ],
+   "inside": [
+    {
+     "item": "TP990031",
+     "kind": "courtyard",
+     "overlap_mm2": 20.1601
+    },
+    {
+     "item": "TP990031.1",
+     "kind": "pad",
+     "overlap_mm2": 16.0
+    }
+   ],
+   "items": [
+    "TP990031"
+   ],
+   "zone": "pcbgen:osc-control:keepout:POWER-AGND-193-179:B.Cu"
+  },
+  {
+   "flags": [],
+   "inside": [
+    {
+     "item": "TP990033",
+     "kind": "courtyard",
+     "overlap_mm2": 16.0
+    },
+    {
+     "item": "TP990033.1",
+     "kind": "pad",
+     "overlap_mm2": 16.0
+    }
+   ],
+   "items": [
+    "TP990033"
+   ],
+   "zone": "pcbgen:osc-control:own-land-via:TP990033"
+  },
+  {
+   "flags": [
+    "tracks",
+    "zone_fills"
+   ],
+   "inside": [
+    {
+     "item": "TP990029",
+     "kind": "courtyard",
+     "overlap_mm2": 20.1601
+    },
+    {
+     "item": "TP990029.1",
+     "kind": "pad",
+     "overlap_mm2": 16.0
+    }
+   ],
+   "items": [
+    "TP990029"
+   ],
+   "zone": "pcbgen:osc-control:keepout:POWER-+5V-176-179:B.Cu"
+  },
+  {
+   "flags": [],
+   "inside": [
+    {
+     "item": "TP990027",
+     "kind": "courtyard",
+     "overlap_mm2": 16.0
+    },
+    {
+     "item": "TP990027.1",
+     "kind": "pad",
+     "overlap_mm2": 16.0
+    }
+   ],
+   "items": [
+    "TP990027"
+   ],
+   "zone": "pcbgen:osc-control:own-land-via:TP990027"
+  },
+  {
+   "flags": [],
+   "inside": [
+    {
+     "item": "TP990031",
+     "kind": "courtyard",
+     "overlap_mm2": 16.0
+    },
+    {
+     "item": "TP990031.1",
+     "kind": "pad",
+     "overlap_mm2": 16.0
+    }
+   ],
+   "items": [
+    "TP990031"
+   ],
+   "zone": "pcbgen:osc-control:own-land-via:TP990031"
+  },
+  {
+   "flags": [],
+   "inside": [
+    {
+     "item": "TP990035",
+     "kind": "courtyard",
+     "overlap_mm2": 16.0
+    },
+    {
+     "item": "TP990035.1",
+     "kind": "pad",
+     "overlap_mm2": 16.0
+    }
+   ],
+   "items": [
+    "TP990035"
+   ],
+   "zone": "pcbgen:osc-control:own-land-via:TP990035"
+  },
+  {
+   "flags": [],
+   "inside": [
+    {
+     "item": "TP990029",
+     "kind": "courtyard",
+     "overlap_mm2": 16.0
+    },
+    {
+     "item": "TP990029.1",
+     "kind": "pad",
+     "overlap_mm2": 16.0
+    }
+   ],
+   "items": [
+    "TP990029"
+   ],
+   "zone": "pcbgen:osc-control:own-land-via:TP990029"
+  },
+  {
+   "flags": [
+    "footprints",
+    "pads",
+    "tracks",
+    "vias",
+    "zone_fills"
+   ],
+   "inside": [
+    {
+     "item": "J702501",
+     "kind": "courtyard",
+     "overlap_mm2": 0.236712
+    }
+   ],
+   "items": [
+    "J702501"
+   ],
+   "zone": "pcbgen:osc-control:keepout:COLLAR-P-OPT-17:B.Cu"
+  },
+  {
+   "flags": [
+    "tracks",
+    "zone_fills"
+   ],
+   "inside": [
+    {
+     "item": "TP990027",
+     "kind": "courtyard",
+     "overlap_mm2": 20.1601
+    },
+    {
+     "item": "TP990027.1",
+     "kind": "pad",
+     "overlap_mm2": 16.0
+    }
+   ],
+   "items": [
+    "TP990027"
+   ],
+   "zone": "pcbgen:osc-control:keepout:POWER--12V-159-179:B.Cu"
+  }
+ ]
+}

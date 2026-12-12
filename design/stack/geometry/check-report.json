@@ -2,8 +2,8 @@
  "schema_version": 1,
  "status": "COURTYARD-AND-PAD-LEVEL PLANNING SCREEN; not a copper clearance, tolerance result or physical fit; unvalidated draft",
  "verdict": "FAIL",
- "candidate_sha256": "22e817eae2af189119ff0a751a8f08099edd735b690954f7c3fbe6e66ff4004d",
- "canonical_input_digest": "f1d71c0bc28e0c8ca2ce197f163befd819a913a8a06e15ba941eecb067336161",
+ "candidate_sha256": "502a3726e9b164b1b0864fe3e2f76ca95f56762aed92d9af5ffea568ac59cb18",
+ "canonical_input_digest": "11b47fd261b24455e135ccee4dd07ae1c8261ef4e295e7ba180095da38060973",
  "errors": [
   "fixing_reach: pair JL-K-9 at [159, 38] misses the 40 mm reach on the K and front side (K side [126.649, 'POWER-JL-AGND3'], front side [126.649, 'POWER-JL-AGND3'])",
   "fixing_reach: pair JL-K-8 at [142, 38] misses the 40 mm reach on the K and front side (K side [123.179, 'POWER-JL-AGND3'], front side [123.179, 'POWER-JL-AGND3'])",
@@ -727,6 +727,25 @@
     "NOT_RUN": "P body-carrier envelope: no carrier geometry is recorded in the sources (text only in partition load paths)"
    }
   },
+  "p_outline_composition": {
+   "status": "PASS",
+   "errors": [],
+   "detail": {
+    "areas_mm2": {
+     "boards.P": 36709.1476,
+     "body": 34982.0,
+     "tabs_and_notch": 1727.1477
+    },
+    "parts": [
+     "TAB-EL",
+     "TAB-CONTROL-O2",
+     "TAB-CONTROL-O4",
+     "TAB-POWER",
+     "TAB-POWER-AGND",
+     "RV601 notch"
+    ]
+   }
+  },
   "retired_items": {
    "status": "PASS",
    "errors": [],
@@ -751,10 +770,10 @@
     "gaps": {
      "JL/K": {
       "gap_mm": 19.0,
-      "overlapping_pairs_with_known_heights": 92,
-      "overlapping_pairs_with_an_unretained_height": 774,
-      "front_items": 698,
-      "front_items_with_height": 199,
+      "overlapping_pairs_with_known_heights": 75,
+      "overlapping_pairs_with_an_unretained_height": 579,
+      "front_items": 468,
+      "front_items_with_height": 162,
       "back_items": 384,
       "back_items_with_height": 91,
       "tallest_front_mm": 5,
@@ -811,7 +830,7 @@
        "kind": "body",
        "members_on_face": 25
       },
-      "front_items_without_height": 499,
+      "front_items_without_height": 306,
       "back_items_without_height": 293,
       "stacker": {
        "gap_mm": 19.0,
@@ -899,7 +918,7 @@
       "overlapping_pairs_with_an_unretained_height": 693,
       "front_items": 262,
       "front_items_with_height": 106,
-      "back_items": 685,
+      "back_items": 694,
       "back_items_with_height": 126,
       "tallest_front_mm": 5,
       "tallest_back_mm": 1.75,
@@ -956,7 +975,7 @@
        "members_on_face": 41
       },
       "front_items_without_height": 156,
-      "back_items_without_height": 559,
+      "back_items_without_height": 568,
       "stacker": {
        "gap_mm": 17.0,
        "stacker_A_mm": 11.684,
@@ -1117,7 +1136,7 @@
       "collisions": []
      }
     },
-    "facing_pairs_without_a_retained_height": 2417,
+    "facing_pairs_without_a_retained_height": 2222,
     "height_source": "design/mechanical/ic-envelope-native-report.json native display-model z bounds (not seated heights), selector-assembly.json tails, partition bulk reserves; every other part height is unretained and counted as unknown"
    }
   },
@@ -5870,7 +5889,7 @@
    "status": "PASS",
    "errors": [],
    "detail": {
-    "digest": "f1d71c0bc28e0c8ca2ce197f163befd819a913a8a06e15ba941eecb067336161"
+    "digest": "11b47fd261b24455e135ccee4dd07ae1c8261ef4e295e7ba180095da38060973"
    }
   }
  },
@@ -6554,9 +6573,9 @@
   },
   "K_footprints": 4069,
   "K_free_area": {
-   "cells_mm2": 84280,
-   "free_F_percent": 34.5,
-   "free_B_percent": 38.9,
+   "cells_mm2": 73940,
+   "free_F_percent": 30.3,
+   "free_B_percent": 34.6,
    "scope": "1 mm cells inside the partition K outline less the board-edge margin; obstacle model with every K hole retained"
   },
   "K_fragmentation": {
@@ -6568,8 +6587,8 @@
    "B": 56,
    "relocatable_in_pm30mm_square_window": 42,
    "search": "centre shifts dx, dy each within +-30 mm on a 0.5 mm grid, nearest first; greedy in reference order",
-   "median_move_mm": 9.1,
-   "longest_move_mm": 31.0,
+   "median_move_mm": 9.2,
+   "longest_move_mm": 34.1,
    "test_pads_F": [
     "TP301",
     "TP302"
@@ -6577,9 +6596,9 @@
   },
   "interior_fastener_sites": {
    "sites_8mm_apart": {
-    "JL": 38,
+    "JL": 7,
     "JR": 1,
-    "P": 26
+    "P": 28
    },
    "rule": "front B.Cu and K F.Cu clear within 3.0 mm, K B.Cu within 2.6 mm, 3 mm inside both outlines, 0.5 mm grid, greedy 8 mm thinning",
    "coordinates": "stack-candidate.json fixings, kind \"interior candidate\""

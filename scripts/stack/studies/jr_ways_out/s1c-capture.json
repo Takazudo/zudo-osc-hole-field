@@ -1,0 +1,34 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "rule": "JR ways out (DS-342) stage 1c: option 3 (10 layers at 2 oz), what the fabricator capture states. Host python, desk only.\n\nUsage: s1c_capture.py CAPTURE.zip OUT.json\nCAPTURE.zip is the owner's save of the JLCPCB rigid PCB capabilities page (circuit-dev-resources\ndistributor-captures/jlcpcb-web/zudo-osc-hole-field-pcb-capabilities-20261201/, archive sha256 abbf2c1e...). The archive\nand main page hashes are checked; the page text (scripts and styles removed, cells joined) is searched for each row label\nand the row text up to the next label is quoted. Nothing else is read; no contact, no quote. Unvalidated draft tooling.\n",
+ "archive_sha256": "abbf2c1e99547294cbdac0ddf2817495741b7e57c6fbfceff9310c5fa3521f55",
+ "main_html_sha256": "dd1c1999962631f40303100913a76e5ce677448083b07609d5e471dafa8d6242",
+ "nature": "published fabricator capability page; a capability observation, not a quote, design review or acceptance",
+ "rows": {
+  "layer count": "Layer count | 1-32 Layers | The number of copper layers in the PCB | |",
+  "thickness": "| Thickness | 0.4 – 4.5 mm | Thickness for FR4 are: 0.4/0.6/0.8/1.0/1.2/1.6/2.0 mm (2.5 mm and above are for 12+ layer PCBs only) | |",
+  "thickness tolerance": "Thickness Tolerance (Thickness≥1.0mm) | ± 10% | e.g. For the 1.6mm board thickness, the finished board thickness ranges from 1.44mm(T-1.6×10%) to 1.76mm(T+1.6×10%) | |",
+  "outer copper": "Finished Outer Layer Copper | 2-layer: 1 oz / 2 oz / 2.5 oz / 3.5 oz / 4.5oz Multi-layer: 1 oz / 2 oz | | |",
+  "inner copper": "Finished Inner Layer Copper | 0.5 oz / 1 oz / 2 oz | Finished copper weight of inner layer is 0.5oz by default. | |",
+  "track and space at 2 oz": "Min. track width and spacing (2 oz) | 0.16 / 0.16 mm (6.5 / 6.5 mil) | 2-layer: 0.16 / 0.16 mm (6.5 / 6.5 mil) Multilayer: 0.15 / 0.15 mm (6 / 6 mil) |",
+  "drill": "| Drill Diameter | 1-layer: 0.3 – 6.3 mm 2-layer: 0.15 – 6.3 mm (0.1mm microvias only available for board thickness ≤1mm; ENIG/OSP surface finish required) Multilayer: 0.15 – 6.3 mm (0.1mm microvias only available for board thickness ≤1mm; ENIG/OSP surface finish required) | Holes with diameter ≥ 6.3 mm are CNC routed from a smaller drilled hole. Min. drill diameter for 2- or more-layer PCBs is 0.1 mm (more costly!) Min. drill diameter for aluminum-core PCBs is 0.65 mm Min. drill diameter for copper-core PCBs is 1.0 mm Countersink Hole, Blind Slots, and Backdrill processes are now available. | |",
+  "via": "Min. Via hole size/diameter | 0.15/0.25mm (0.1mm/0.2mm only available for board thickness ≤1mm; ENIG/OSP surface finish required) | 1-layer (NPTH only): 0.3 mm hole size / 0.5 mm via diameter 2-layer: 0.15mm hole size / 0.25mm via diameter (0.1mm hole size / 0.2mm via diameter only available for board thickness ≤1mm; ENIG/OSP surface finish required) Multilayer: 0.15 mm hole size / 0.25 mm via diameter (0.1mm hole size / 0.2mm via diameter only available for board thickness ≤1mm; ENIG/OSP surface finish required) ① Via diameter should be 0.1mm(0.15mm preferred) larger than Via hole size. ② Preferred Min. Via hole size: 0.2mm ③ 0.1mm or 0.15mm hole size with any size via diameter, and 0.2mm or 0.25mm hole size with via diameter less than 0.45mm, will cost more. Please select corresponding via size option when placing order. | |",
+  "PTH annular ring": "PTH annular ring | ≧0.20mm | 2-layer: 1 oz: Recommended 0.25 mm or above; absolute minimum 0.18 mm 2 oz: 0.254 mm or above Multilayer: 1 oz: Recommended 0.20 mm or above; absolute minimum 0.15 mm 2 oz: 0.254 mm or above | |",
+  "inner via hole to copper": "Inner layer via hole to copper clearance | 0.2mm | | |",
+  "inner PTH hole to copper": "Inner layer PTH pad hole to copper clearance | 0.3mm | | |",
+  "soldermask bridge": "Soldermask bridge | 0.10mm | 1oz: Min. pad spacing: 0.10 mm (green, red, yellow, blue, purple) Min. pad spacing: 0.13 mm (black, white) 2oz: Min. pad spacing: 0.20 mm (any color) | |",
+  "via in pad": "JLCPCB Via-in-Pad Process | Epoxy Filled & Capped Copper paste Filled&Capped | Vias are filled with epoxy resin or copper paste and then plated over to achieve an opaque and smooth finish. Click for detailed explanation ① Vias are filled and plated over. Choose copper paste filling for applications requiring high thermal conductivity. ② This process is the default for 6-layer and above multilayer boards. ③ Compatible with via diameters from 0.15 to 0.55 mm. | |",
+  "HDI and buried vias": "| HDI | Currently support (1-step / 2-step / 3-step) ① Blind Via Diameter: 0.075mm-0.15 mm (fabricated by laser drilling and copper-filled electroplating process) ② Buried Via Diameter: - Standard range: 0.15 mm – 0.55 mm (fabricated by mechanical drilling with Epoxy Filled & Capped) - Extreme capability: Minimum buried via down to 0.10 mm, applicable only when the dielectric thickness penetrated by mechanical buried via ≤ 1.0 mm. ③ Minimum trace width / space: 3 mil / 3 mil; Extreme capability: 2.7 mil / 2.7 mil. ④ Minimum dimension: 5 × 5 mm; Maximum dimension: 576 × 469 mm. ⑤ HDI base material: Nan Ya NP-175F TG170/Shengyi S1000-2M TG170.",
+  "FAQ: layers and stack-up review": "What is the maximum number of layers supported by JLCPCB for standard production? JLCPCB supports up to 32 layers in standard production. Layers from 1 to 6 offer the optimal balance between cost, lead time, and reliability. For designs exceeding 10 layers, we recommend submitting the stack-up diagram for engineering review prior to ordering to ensure manufacturability and controlled impedance performance. Does JLCPCB provide impedance control, and what tolerance can be achieved?",
+  "FAQ: thickness": "Board thickness is primarily determined by the number of layers, copper weight, core and prepreg thickness, and surface finish. JLCPCB offers standard thicknesses from 0.4 mm to 3.2 mm."
+ },
+ "missing_rows": [],
+ "not_stated_owner_questions": [
+  "a 10-layer stack-up (core and prepreg thicknesses, copper per layer) and whether it is built at 1.6 mm with 2 oz outer and inner copper",
+  "the smallest finished thickness offered for 10 layers, and for 10 layers with 2 oz inner copper",
+  "the drill aspect ratio limit (hole size against board thickness), hence the smallest through via for a thicker 10-layer board",
+  "whether the 2 oz track and space row (multilayer 0.15/0.15 mm) holds on inner layers at 2 oz",
+  "the 10-layer price and lead time (a quote, not asked)",
+  "whether the default via-in-pad fill (6 layers and above) applies to 0.6/0.3 mm vias at 2 oz and its assembly effect"
+ ]
+}

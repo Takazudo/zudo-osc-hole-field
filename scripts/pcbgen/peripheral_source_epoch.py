@@ -95,6 +95,11 @@ def prove_octave_routing_only(old_bytes, new_bytes, routing):
     old,new=json.loads(old_bytes),json.loads(new_bytes)
     if old.get('routing') is not None or old['board_id'] not in {f'osc-octave-{n}' for n in range(1,6)}:
         raise ValueError('unexpected octave routing transition base')
+    # DS-388 old: only the shared octave routing; new: also the declared FH12 escape board minimum (0.2 -> 0.15 mm on
+    # O1/O3/O5, design/partition/neckdown-areas.json fh12_escape); reason: KiCad's board minimum overrides the custom rules
+    escape=json.loads(Path('design/partition/neckdown-areas.json').read_text()).get('fh12_escape',{})
+    if old['board_id'] in escape.get('boards',{}):
+        routing={**routing,'min_track_width_mm':escape['board_min_track_width_mm']['new']}
     if new != {**old,'routing':routing}:
         raise ValueError('octave definition changed beyond declared routing')
 

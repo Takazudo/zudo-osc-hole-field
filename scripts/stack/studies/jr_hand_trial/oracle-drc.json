@@ -1,0 +1,35 @@
+{
+ "oracle": "scripts/kicad/run.sh kicad-cli pcb drc --schematic-parity --refill-zones --severity-all --format json (pinned image)",
+ "schematic": "boards/osc-jack-right at 97292711; project and rules files from the trial bundle",
+ "start": {
+  "kicad_version": "10.0.6",
+  "board_sha256": "909bc917f849d8edbde58937f748598c81ea5dced81c0c646c59ed4fd94ed19a",
+  "violations_by_severity": {
+   "warning": 861
+  },
+  "error_types": {},
+  "unconnected": 282,
+  "schematic_parity_items": 43,
+  "parity_types": {
+   "missing_footprint": 30,
+   "footprint_symbol_field_mismatch": 6,
+   "extra_footprint": 7
+  }
+ },
+ "final": {
+  "kicad_version": "10.0.6",
+  "board_sha256": "b7c9d1f015d63db05f6b67a92d2446acd069f445bddf2b26ed96074917331f26",
+  "violations_by_severity": {
+   "warning": 861
+  },
+  "error_types": {},
+  "unconnected": 247,
+  "schematic_parity_items": 43,
+  "parity_types": {
+   "missing_footprint": 30,
+   "footprint_symbol_field_mismatch": 6,
+   "extra_footprint": 7
+  }
+ },
+ "parity_items_identical_start_vs_final": true
+}

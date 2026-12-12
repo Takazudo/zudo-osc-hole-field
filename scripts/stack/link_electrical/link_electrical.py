@@ -226,6 +226,12 @@ def victim_peak(par, agg, vic, inp, edge_index=None, r_index=None):
         tr = a['edge_s'][a['nominal_index'] if edge_index is None else edge_index]
         va = a['swing_V']
         didt = 2 * a['load_F'] * va / tr ** 2
+    elif 'edge_s' in a:
+        # DS-351: an edge of stated time into a resistive and capacitive load (the CLIP comparator output)
+        tr = a['edge_s'][a['nominal_index'] if edge_index is None else edge_index]
+        va = a['swing_V']
+        i = va / a['load_ohm'] + a['load_F'] * va / tr
+        didt = 2 * i / tr
     else:
         slew = a['slew_V_per_s'][a['nominal_index'] if edge_index is None else edge_index]
         va = a['swing_V']
@@ -236,7 +242,7 @@ def victim_peak(par, agg, vic, inp, edge_index=None, r_index=None):
     v_c = va * r * par['Cm_F'] / tr * (1 - math.exp(-tr / tau))
     v_l = abs(par['M_eff_H']) * didt
     out = {'edge_V': v_c + v_l, 'capacitive_V': v_c, 'inductive_V': v_l, 'swing_V': va}
-    if agg == 'ANALOGUE':
+    if 'sine_Hz' in a:
         wr = 2 * math.pi * a['sine_Hz'] * r
         out['sine_V'] = a['sine_peak_V'] * wr * par['Cm_F'] / math.hypot(1, wr * ctot)
     out['dB'] = 20 * math.log10(out['edge_V'] / va)
@@ -274,7 +280,7 @@ def sensitivity(inp, pitch=SENSITIVITY_CASE[0], length=None):
     for rule, pair in (('A', 'adjacent'), ('A', 'across_ground'), ('B', 'across_ground')):
         par = pair_parameters(inp, pitch, length, e, rule, pair)
         for agg in AGGRESSORS:
-            n_e = len(inp['aggressors'][agg]['edge_s' if agg == 'LOGIC' else 'slew_V_per_s'])
+            n_e = len(inp['aggressors'][agg]['edge_s' if 'edge_s' in inp['aggressors'][agg] else 'slew_V_per_s'])
             for vic in VICTIMS:
                 n_r = len(inp['victims'][vic]['source_ohm'])
                 grid = [[victim_peak(par, agg, vic, inp, ie, ir)['edge_V'] for ir in range(n_r)] for ie in range(n_e)]

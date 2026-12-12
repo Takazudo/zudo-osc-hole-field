@@ -1,0 +1,4832 @@
+{
+ "status": "SCRATCH STUDY (DS-352, Addendum 9; first run DS-351, Addendum 8); paper bounds on ASSUMED terms; nothing measured; unvalidated",
+ "override": "inputs-override.json (this directory)",
+ "tie_input_victim_cases": {
+  "0": {
+   "source_ohm": 0.05,
+   "case": "unpatched, TN to AGND (DS-352 fix, owner's answer pending)"
+  },
+  "1": {
+   "source_ohm": 1000.0,
+   "case": "patched, 1 kOhm (gate)"
+  },
+  "2": {
+   "source_ohm": 10000.0,
+   "case": "patched, 10 kOhm (reported)"
+  },
+  "3": {
+   "source_ohm": 25000.0,
+   "case": "patched, 25 kOhm (reported)"
+  },
+  "4": {
+   "source_ohm": 100000.0,
+   "case": "unpatched with TN open, 100 kOhm (DS-351; the term stands)"
+  }
+ },
+ "gate": "every pair <= 1.0 in cases 0, 1 at the nominal CLIP edge (0.3 us), on the final scenario",
+ "baseline_reproduces": true,
+ "baseline_links": 62,
+ "baseline_not_equal": {},
+ "rule_errors_a7_order": {
+  "JR-K-JR-L04": [
+   "T5: /M4A/C8321d8_CLIP_N (CLIP) has 1 ground or unused positions to /A06/SUM_NEG (ANALOGUE)",
+   "T5: /M4A/C8321d8_LED_A (CLIP) has 1 ground or unused positions to /A06/SUM_NEG (ANALOGUE)"
+  ],
+  "JR-K-JR-L06": [
+   "T5: /M4B/C8321d8_CLIP_N (CLIP) has 2 ground or unused positions to /E4/SIG_BUFFER (ANALOGUE)",
+   "T5: /M4B/C8321d8_CLIP_N (CLIP) has 1 ground or unused positions to /M4A/SUM_TIP (TIE_OUTPUT)",
+   "T5: /M4B/C8321d8_LED_A (CLIP) has 2 ground or unused positions to /E4/SIG_BUFFER (ANALOGUE)",
+   "T5: /M4B/C8321d8_LED_A (CLIP) has 1 ground or unused positions to /M4A/SUM_TIP (TIE_OUTPUT)"
+  ]
+ },
+ "scenarios": {
+  "clip_to_L07_from_L06": {
+   "moves": [
+    "CLIP nets of JR-K-JR-L06 to L07; their JR-K-JR-L06 places become grounds"
+   ],
+   "orders": {
+    "JR-K-JR-L04": "S_SS_SS_SS__S_S_S_S_S_S__S_S_S_S_S_S_S_S",
+    "JR-K-JR-L06": "S_S____SS_SS_SS_SS_SS_SS_SS_SS__S_S_S__S",
+    "JR-K-JR-L07": "S_S_S_S...SS............................"
+   },
+   "clip_positions_L07": [
+    11,
+    12
+   ],
+   "ds78_preference_not_met_by_the_move": [
+    "outer signal positions carry ANALOGUE and CLIP, the preference of DS-78 asks for ranks [2, 2]"
+   ],
+   "rule_errors": {
+    "JR-K-JR-L04": [
+     "T5: /M4A/C8321d8_CLIP_N (CLIP) has 1 ground or unused positions to /A06/SUM_NEG (ANALOGUE)",
+     "T5: /M4A/C8321d8_LED_A (CLIP) has 1 ground or unused positions to /A06/SUM_NEG (ANALOGUE)"
+    ],
+    "JR-K-JR-L07": [
+     "outer signal positions carry ANALOGUE and CLIP, the preference of DS-78 asks for ranks [2, 2]"
+    ]
+   },
+   "new_rule_errors_vs_a7": {
+    "JR-K-JR-L07": [
+     "outer signal positions carry ANALOGUE and CLIP, the preference of DS-78 asks for ranks [2, 2]"
+    ]
+   },
+   "t5_clear": false,
+   "gate4_clip_0.3us": {
+    "0": {
+     "JR-K-JR-L01": {
+      "ratio": 0.8376176524441024,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/A03/SUM_NEG",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009339657636619478,
+       "ratio": 0.8376176524441024,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 304,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E5/FALL_TIP",
+       "aggressor_pos": 14,
+       "victim": "/E3/SIG_TIP",
+       "victim_pos": 12,
+       "lies": "across one ground",
+       "bound_V": 1.2816377868009813e-05,
+       "ratio": 0.0012816377868009813,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E5/FALL_TIP",
+       "aggressor_pos": 14,
+       "victim": "/E3/SIG_TIP",
+       "victim_pos": 12,
+       "lies": "across one ground",
+       "bound_V": 1.2816377868009813e-05,
+       "ratio": 0.0012816377868009813,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "victim": "/A03/SUM_NEG",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09339657636619478
+      }
+     },
+     "JR-K-JR-L02": {
+      "ratio": 0.8379200118124743,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/A01/IN_BUFFER",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009343029023284479,
+       "ratio": 0.8379200118124743,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 252,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/2_TIP",
+       "aggressor_pos": 21,
+       "victim": "/M4B/1_TIP",
+       "victim_pos": 23,
+       "lies": "across one ground",
+       "bound_V": 1.2751401436682914e-05,
+       "ratio": 0.0012751401436682914,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/2_TIP",
+       "aggressor_pos": 21,
+       "victim": "/M4B/1_TIP",
+       "victim_pos": 23,
+       "lies": "across one ground",
+       "bound_V": 1.2751401436682914e-05,
+       "ratio": 0.0012751401436682914,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "victim": "/A01/IN_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09343029023284478
+      }
+     },
+     "JR-K-JR-L03": {
+      "ratio": 0.8378934931905042,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/E2/FALL_BUFFER",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009342733333658702,
+       "ratio": 0.8378934931905042,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 1.2473779410638163e-05,
+       "ratio": 0.0012473779410638163,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 1.2473779410638163e-05,
+       "ratio": 0.0012473779410638163,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "victim": "/E2/FALL_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09342733333658701
+      }
+     },
+     "JR-K-JR-L04": {
+      "ratio": 0.8286222914319991,
+      "pair": {
+       "pair": "ANALOGUE>ANALOGUE",
+       "aggressor": "/E2/EOC",
+       "aggressor_pos": 38,
+       "victim": "/E1/BIP_CORE",
+       "victim_pos": 40,
+       "lies": "across one ground",
+       "bound_V": 0.0009239356989987098,
+       "ratio": 0.8286222914319991
+      },
+      "pairs": 300,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "CLIP>TIE_INPUT",
+       "aggressor": "/M4A/C8321d8_LED_A",
+       "aggressor_pos": 4,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "farther, with a signal between",
+       "bound_V": 1.788308707261891e-05,
+       "ratio": 0.001788308707261891,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>ANALOGUE",
+       "aggressor": "/M4A/C8321d8_CLIP_N",
+       "aggressor_pos": 3,
+       "victim": "/A06/SUM_NEG",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0038703218902141536,
+       "ratio": 0.38703218902141534,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "CLIP>ANALOGUE",
+       "aggressor": "/M4A/C8321d8_CLIP_N",
+       "aggressor_pos": 3,
+       "victim": "/A06/SUM_NEG",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0038703218902141536,
+       "ratio": 0.38703218902141534,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_INPUT>ANALOGUE",
+       "aggressor": "/M4B/ATTEN_TIP",
+       "victim": "/E1/EOC",
+       "lies": "across 2 grounds",
+       "ratio_vs_limit": 0.025935808974190934
+      }
+     },
+     "JR-K-JR-L05": {
+      "ratio": 0.8977317237990412,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/E3/BIP_TIP",
+       "victim": "/N1/PINK_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238805894274442
+      }
+     },
+     "JR-K-JR-L06": {
+      "ratio": 0.8976690777223444,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/E4/SIG_BUFFER",
+       "aggressor_pos": 1,
+       "victim": "/M4A/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008976690777223444,
+       "ratio": 0.8976690777223444,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 126,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "ANALOGUE>TIE_INPUT",
+       "aggressor": "/E4/STAGE_HIGH",
+       "aggressor_pos": 40,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across 2 grounds",
+       "bound_V": 1.470656711422517e-05,
+       "ratio": 0.001470656711422517,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/E4/SIG_BUFFER",
+       "aggressor_pos": 1,
+       "victim": "/M4A/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008976690777223444,
+       "ratio": 0.8976690777223444,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4A/SUM_TIP",
+       "victim": "/E4/SIG_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09232541286604756
+      }
+     },
+     "JR-K-JR-L07": {
+      "ratio": 0.8977244738154515,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977244738154515,
+       "ratio": 0.8977244738154515,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 20,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>TIE_OUTPUT",
+       "aggressor": "/M4B/C8321d8_CLIP_N",
+       "aggressor_pos": 11,
+       "victim": "/W1/OUT_TIP",
+       "victim_pos": 5,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.002793525982763898,
+       "ratio": 0.2793525982763898,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977244738154515,
+       "ratio": 0.8977244738154515,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4B/SUM_TIP",
+       "victim": "/N1/BLUE_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238080895915474
+      }
+     }
+    },
+    "1": {
+     "JR-K-JR-L01": {
+      "ratio": 0.8376176524441024,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/A03/SUM_NEG",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009339657636619478,
+       "ratio": 0.8376176524441024,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 304,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.006004299652780598,
+       "ratio": 0.6004299652780598,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.006004299652780598,
+       "ratio": 0.6004299652780598,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "victim": "/A03/SUM_NEG",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09339657636619478
+      }
+     },
+     "JR-K-JR-L02": {
+      "ratio": 0.8379200118124743,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/A01/IN_BUFFER",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009343029023284479,
+       "ratio": 0.8379200118124743,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 252,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.005986675601111248,
+       "ratio": 0.5986675601111248,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.005986675601111248,
+       "ratio": 0.5986675601111248,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "victim": "/A01/IN_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09343029023284478
+      }
+     },
+     "JR-K-JR-L03": {
+      "ratio": 0.8378934931905042,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/E2/FALL_BUFFER",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009342733333658702,
+       "ratio": 0.8378934931905042,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.005985635870222498,
+       "ratio": 0.5985635870222498,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.005985635870222498,
+       "ratio": 0.5985635870222498,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "victim": "/E2/FALL_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09342733333658701
+      }
+     },
+     "JR-K-JR-L04": {
+      "ratio": 0.8286222914319991,
+      "pair": {
+       "pair": "ANALOGUE>ANALOGUE",
+       "aggressor": "/E2/EOC",
+       "aggressor_pos": 38,
+       "victim": "/E1/BIP_CORE",
+       "victim_pos": 40,
+       "lies": "across one ground",
+       "bound_V": 0.0009239356989987098,
+       "ratio": 0.8286222914319991
+      },
+      "pairs": 300,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.005992124460763799,
+       "ratio": 0.5992124460763799,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>ANALOGUE",
+       "aggressor": "/M4A/C8321d8_CLIP_N",
+       "aggressor_pos": 3,
+       "victim": "/A06/SUM_NEG",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0038703218902141536,
+       "ratio": 0.38703218902141534,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.005992124460763799,
+       "ratio": 0.5992124460763799,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_INPUT>ANALOGUE",
+       "aggressor": "/M4B/ATTEN_TIP",
+       "victim": "/E1/EOC",
+       "lies": "across 2 grounds",
+       "ratio_vs_limit": 0.025935808974190934
+      }
+     },
+     "JR-K-JR-L05": {
+      "ratio": 0.8977317237990412,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/E3/BIP_TIP",
+       "victim": "/N1/PINK_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238805894274442
+      }
+     },
+     "JR-K-JR-L06": {
+      "ratio": 0.8976690777223444,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/E4/SIG_BUFFER",
+       "aggressor_pos": 1,
+       "victim": "/M4A/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008976690777223444,
+       "ratio": 0.8976690777223444,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 126,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.006149629566222325,
+       "ratio": 0.6149629566222325,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/E4/SIG_BUFFER",
+       "aggressor_pos": 1,
+       "victim": "/M4A/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008976690777223444,
+       "ratio": 0.8976690777223444,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4A/SUM_TIP",
+       "victim": "/E4/SIG_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09232541286604756
+      }
+     },
+     "JR-K-JR-L07": {
+      "ratio": 0.8977244738154515,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977244738154515,
+       "ratio": 0.8977244738154515,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 20,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>TIE_OUTPUT",
+       "aggressor": "/M4B/C8321d8_CLIP_N",
+       "aggressor_pos": 11,
+       "victim": "/W1/OUT_TIP",
+       "victim_pos": 5,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.002793525982763898,
+       "ratio": 0.2793525982763898,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977244738154515,
+       "ratio": 0.8977244738154515,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4B/SUM_TIP",
+       "victim": "/N1/BLUE_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238080895915474
+      }
+     }
+    },
+    "2": {
+     "JR-K-JR-L01": {
+      "ratio": 5.993061732158253,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.05993061732158253,
+       "ratio": 5.993061732158253,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 304,
+      "above_1": 25,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.05993061732158253,
+       "ratio": 5.993061732158253,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.05993061732158253,
+       "ratio": 5.993061732158253,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "victim": "/A03/SUM_NEG",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09339657636619478
+      }
+     },
+     "JR-K-JR-L02": {
+      "ratio": 5.975578952304971,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.05975578952304972,
+       "ratio": 5.975578952304971,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 252,
+      "above_1": 13,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.05975578952304972,
+       "ratio": 5.975578952304971,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.05975578952304972,
+       "ratio": 5.975578952304971,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "victim": "/A01/IN_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09343029023284478
+      }
+     },
+     "JR-K-JR-L03": {
+      "ratio": 5.974646905080043,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.05974646905080043,
+       "ratio": 5.974646905080043,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 5,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.05974646905080043,
+       "ratio": 5.974646905080043,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.05974646905080043,
+       "ratio": 5.974646905080043,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "victim": "/E2/FALL_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09342733333658701
+      }
+     },
+     "JR-K-JR-L04": {
+      "ratio": 5.980929609141244,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.05980929609141244,
+       "ratio": 5.980929609141244,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 300,
+      "above_1": 23,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.05980929609141244,
+       "ratio": 5.980929609141244,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>TIE_INPUT",
+       "aggressor": "/M4A/C8321d8_LED_A",
+       "aggressor_pos": 4,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.013689935223375242,
+       "ratio": 1.3689935223375242,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.05980929609141244,
+       "ratio": 5.980929609141244,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_INPUT>ANALOGUE",
+       "aggressor": "/M4B/ATTEN_TIP",
+       "victim": "/E1/EOC",
+       "lies": "across 2 grounds",
+       "ratio_vs_limit": 0.025935808974190934
+      }
+     },
+     "JR-K-JR-L05": {
+      "ratio": 0.8977317237990412,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/E3/BIP_TIP",
+       "victim": "/N1/PINK_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238805894274442
+      }
+     },
+     "JR-K-JR-L06": {
+      "ratio": 6.137921455095098,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.06137921455095098,
+       "ratio": 6.137921455095098,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 126,
+      "above_1": 11,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.06137921455095098,
+       "ratio": 6.137921455095098,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.06137921455095098,
+       "ratio": 6.137921455095098,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4A/SUM_TIP",
+       "victim": "/E4/SIG_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09232541286604756
+      }
+     },
+     "JR-K-JR-L07": {
+      "ratio": 0.8977244738154515,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977244738154515,
+       "ratio": 0.8977244738154515,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 20,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>TIE_OUTPUT",
+       "aggressor": "/M4B/C8321d8_CLIP_N",
+       "aggressor_pos": 11,
+       "victim": "/W1/OUT_TIP",
+       "victim_pos": 5,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.002793525982763898,
+       "ratio": 0.2793525982763898,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977244738154515,
+       "ratio": 0.8977244738154515,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4B/SUM_TIP",
+       "victim": "/N1/BLUE_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238080895915474
+      }
+     }
+    },
+    "3": {
+     "JR-K-JR-L01": {
+      "ratio": 14.865159447254628,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.14865159447254628,
+       "ratio": 14.865159447254628,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 304,
+      "above_1": 48,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.14865159447254628,
+       "ratio": 14.865159447254628,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.14865159447254628,
+       "ratio": 14.865159447254628,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "victim": "/A03/SUM_NEG",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09339657636619478
+      }
+     },
+     "JR-K-JR-L02": {
+      "ratio": 14.821748254313738,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.14821748254313738,
+       "ratio": 14.821748254313738,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 252,
+      "above_1": 26,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.14821748254313738,
+       "ratio": 14.821748254313738,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.14821748254313738,
+       "ratio": 14.821748254313738,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "victim": "/A01/IN_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09343029023284478
+      }
+     },
+     "JR-K-JR-L03": {
+      "ratio": 14.819450198166475,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.14819450198166476,
+       "ratio": 14.819450198166475,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 13,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.14819450198166476,
+       "ratio": 14.819450198166475,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.14819450198166476,
+       "ratio": 14.819450198166475,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "victim": "/E2/FALL_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09342733333658701
+      }
+     },
+     "JR-K-JR-L04": {
+      "ratio": 14.835025231195214,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.14835025231195215,
+       "ratio": 14.835025231195214,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 300,
+      "above_1": 48,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.14835025231195215,
+       "ratio": 14.835025231195214,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>TIE_INPUT",
+       "aggressor": "/M4A/C8321d8_LED_A",
+       "aggressor_pos": 4,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.025272923836452844,
+       "ratio": 2.5272923836452845,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.14835025231195215,
+       "ratio": 14.835025231195214,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_INPUT>ANALOGUE",
+       "aggressor": "/M4B/ATTEN_TIP",
+       "victim": "/E1/EOC",
+       "lies": "across 2 grounds",
+       "ratio_vs_limit": 0.025935808974190934
+      }
+     },
+     "JR-K-JR-L05": {
+      "ratio": 0.8977317237990412,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/E3/BIP_TIP",
+       "victim": "/N1/PINK_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238805894274442
+      }
+     },
+     "JR-K-JR-L06": {
+      "ratio": 15.22514044872766,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.1522514044872766,
+       "ratio": 15.22514044872766,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 126,
+      "above_1": 17,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.1522514044872766,
+       "ratio": 15.22514044872766,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.1522514044872766,
+       "ratio": 15.22514044872766,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4A/SUM_TIP",
+       "victim": "/E4/SIG_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09232541286604756
+      }
+     },
+     "JR-K-JR-L07": {
+      "ratio": 0.8977244738154515,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977244738154515,
+       "ratio": 0.8977244738154515,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 20,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>TIE_OUTPUT",
+       "aggressor": "/M4B/C8321d8_CLIP_N",
+       "aggressor_pos": 11,
+       "victim": "/W1/OUT_TIP",
+       "victim_pos": 5,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.002793525982763898,
+       "ratio": 0.2793525982763898,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977244738154515,
+       "ratio": 0.8977244738154515,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4B/SUM_TIP",
+       "victim": "/N1/BLUE_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238080895915474
+      }
+     }
+    },
+    "4": {
+     "JR-K-JR-L01": {
+      "ratio": 42.156400147952674,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.4215640014795268,
+       "ratio": 42.156400147952674,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 304,
+      "above_1": 95,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.4215640014795268,
+       "ratio": 42.156400147952674,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.4215640014795268,
+       "ratio": 42.156400147952674,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "victim": "/A03/SUM_NEG",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09339657636619478
+      }
+     },
+     "JR-K-JR-L02": {
+      "ratio": 42.03100313577743,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.42031003135777434,
+       "ratio": 42.03100313577743,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 252,
+      "above_1": 64,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.42031003135777434,
+       "ratio": 42.03100313577743,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.42031003135777434,
+       "ratio": 42.03100313577743,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "victim": "/A01/IN_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09343029023284478
+      }
+     },
+     "JR-K-JR-L03": {
+      "ratio": 42.024378098514475,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.42024378098514475,
+       "ratio": 42.024378098514475,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 32,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.42024378098514475,
+       "ratio": 42.024378098514475,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.42024378098514475,
+       "ratio": 42.024378098514475,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "victim": "/E2/FALL_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09342733333658701
+      }
+     },
+     "JR-K-JR-L04": {
+      "ratio": 42.06934026403721,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.4206934026403721,
+       "ratio": 42.06934026403721,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 300,
+      "above_1": 95,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.4206934026403721,
+       "ratio": 42.06934026403721,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>TIE_INPUT",
+       "aggressor": "/M4A/C8321d8_LED_A",
+       "aggressor_pos": 4,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.0376529152916936,
+       "ratio": 3.7652915291693603,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.4206934026403721,
+       "ratio": 42.06934026403721,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_INPUT>ANALOGUE",
+       "aggressor": "/M4B/ATTEN_TIP",
+       "victim": "/E1/EOC",
+       "lies": "across 2 grounds",
+       "ratio_vs_limit": 0.025935808974190934
+      }
+     },
+     "JR-K-JR-L05": {
+      "ratio": 0.8977317237990412,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/E3/BIP_TIP",
+       "victim": "/N1/PINK_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238805894274442
+      }
+     },
+     "JR-K-JR-L06": {
+      "ratio": 43.20237835336005,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.4320237835336005,
+       "ratio": 43.20237835336005,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 126,
+      "above_1": 33,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.4320237835336005,
+       "ratio": 43.20237835336005,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.4320237835336005,
+       "ratio": 43.20237835336005,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4A/SUM_TIP",
+       "victim": "/E4/SIG_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09232541286604756
+      }
+     },
+     "JR-K-JR-L07": {
+      "ratio": 0.8977244738154515,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977244738154515,
+       "ratio": 0.8977244738154515,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 20,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>TIE_OUTPUT",
+       "aggressor": "/M4B/C8321d8_CLIP_N",
+       "aggressor_pos": 11,
+       "victim": "/W1/OUT_TIP",
+       "victim_pos": 5,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.002793525982763898,
+       "ratio": 0.2793525982763898,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977244738154515,
+       "ratio": 0.8977244738154515,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4B/SUM_TIP",
+       "victim": "/N1/BLUE_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238080895915474
+      }
+     }
+    }
+   },
+   "gate4_clip_0.1us": {
+    "0": {
+     "JR-K-JR-L01": {
+      "ratio": 0.8376176524441024,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/A03/SUM_NEG",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009339657636619478,
+       "ratio": 0.8376176524441024,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 304,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E5/FALL_TIP",
+       "aggressor_pos": 14,
+       "victim": "/E3/SIG_TIP",
+       "victim_pos": 12,
+       "lies": "across one ground",
+       "bound_V": 1.2816377868009813e-05,
+       "ratio": 0.0012816377868009813,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E5/FALL_TIP",
+       "aggressor_pos": 14,
+       "victim": "/E3/SIG_TIP",
+       "victim_pos": 12,
+       "lies": "across one ground",
+       "bound_V": 1.2816377868009813e-05,
+       "ratio": 0.0012816377868009813,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "victim": "/A03/SUM_NEG",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09339657636619478
+      }
+     },
+     "JR-K-JR-L02": {
+      "ratio": 0.8379200118124743,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/A01/IN_BUFFER",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009343029023284479,
+       "ratio": 0.8379200118124743,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 252,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/2_TIP",
+       "aggressor_pos": 21,
+       "victim": "/M4B/1_TIP",
+       "victim_pos": 23,
+       "lies": "across one ground",
+       "bound_V": 1.2751401436682914e-05,
+       "ratio": 0.0012751401436682914,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/2_TIP",
+       "aggressor_pos": 21,
+       "victim": "/M4B/1_TIP",
+       "victim_pos": 23,
+       "lies": "across one ground",
+       "bound_V": 1.2751401436682914e-05,
+       "ratio": 0.0012751401436682914,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "victim": "/A01/IN_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09343029023284478
+      }
+     },
+     "JR-K-JR-L03": {
+      "ratio": 0.8378934931905042,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/E2/FALL_BUFFER",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009342733333658702,
+       "ratio": 0.8378934931905042,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 1.2473779410638163e-05,
+       "ratio": 0.0012473779410638163,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 1.2473779410638163e-05,
+       "ratio": 0.0012473779410638163,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "victim": "/E2/FALL_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09342733333658701
+      }
+     },
+     "JR-K-JR-L04": {
+      "ratio": 1.3106255060958447,
+      "pair": {
+       "pair": "CLIP>ANALOGUE",
+       "aggressor": "/M4A/C8321d8_CLIP_N",
+       "aggressor_pos": 3,
+       "victim": "/A06/SUM_NEG",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.013106255060958447,
+       "ratio": 1.3106255060958447,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 300,
+      "above_1": 1,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "CLIP>TIE_INPUT",
+       "aggressor": "/M4A/C8321d8_LED_A",
+       "aggressor_pos": 4,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.0001477439640724127,
+       "ratio": 0.01477439640724127,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>ANALOGUE",
+       "aggressor": "/M4A/C8321d8_CLIP_N",
+       "aggressor_pos": 3,
+       "victim": "/A06/SUM_NEG",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.013106255060958447,
+       "ratio": 1.3106255060958447,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "CLIP>ANALOGUE",
+       "aggressor": "/M4A/C8321d8_CLIP_N",
+       "aggressor_pos": 3,
+       "victim": "/A06/SUM_NEG",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.013106255060958447,
+       "ratio": 1.3106255060958447,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_INPUT>ANALOGUE",
+       "aggressor": "/M4B/ATTEN_TIP",
+       "victim": "/E1/EOC",
+       "lies": "across 2 grounds",
+       "ratio_vs_limit": 0.025935808974190934
+      }
+     },
+     "JR-K-JR-L05": {
+      "ratio": 0.8977317237990412,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/E3/BIP_TIP",
+       "victim": "/N1/PINK_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238805894274442
+      }
+     },
+     "JR-K-JR-L06": {
+      "ratio": 0.8976690777223444,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/E4/SIG_BUFFER",
+       "aggressor_pos": 1,
+       "victim": "/M4A/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008976690777223444,
+       "ratio": 0.8976690777223444,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 126,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "ANALOGUE>TIE_INPUT",
+       "aggressor": "/E4/STAGE_HIGH",
+       "aggressor_pos": 40,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across 2 grounds",
+       "bound_V": 1.470656711422517e-05,
+       "ratio": 0.001470656711422517,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/E4/SIG_BUFFER",
+       "aggressor_pos": 1,
+       "victim": "/M4A/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008976690777223444,
+       "ratio": 0.8976690777223444,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4A/SUM_TIP",
+       "victim": "/E4/SIG_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09232541286604756
+      }
+     },
+     "JR-K-JR-L07": {
+      "ratio": 0.8977244738154515,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977244738154515,
+       "ratio": 0.8977244738154515,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 20,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>TIE_OUTPUT",
+       "aggressor": "/M4B/C8321d8_CLIP_N",
+       "aggressor_pos": 11,
+       "victim": "/W1/OUT_TIP",
+       "victim_pos": 5,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.008501424967809992,
+       "ratio": 0.8501424967809992,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977244738154515,
+       "ratio": 0.8977244738154515,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4B/SUM_TIP",
+       "victim": "/N1/BLUE_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238080895915474
+      }
+     }
+    },
+    "1": {
+     "JR-K-JR-L01": {
+      "ratio": 0.8376176524441024,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/A03/SUM_NEG",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009339657636619478,
+       "ratio": 0.8376176524441024,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 304,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.006004299652780598,
+       "ratio": 0.6004299652780598,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.006004299652780598,
+       "ratio": 0.6004299652780598,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "victim": "/A03/SUM_NEG",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09339657636619478
+      }
+     },
+     "JR-K-JR-L02": {
+      "ratio": 0.8379200118124743,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/A01/IN_BUFFER",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009343029023284479,
+       "ratio": 0.8379200118124743,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 252,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.005986675601111248,
+       "ratio": 0.5986675601111248,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.005986675601111248,
+       "ratio": 0.5986675601111248,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "victim": "/A01/IN_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09343029023284478
+      }
+     },
+     "JR-K-JR-L03": {
+      "ratio": 0.8378934931905042,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/E2/FALL_BUFFER",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009342733333658702,
+       "ratio": 0.8378934931905042,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.005985635870222498,
+       "ratio": 0.5985635870222498,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.005985635870222498,
+       "ratio": 0.5985635870222498,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "victim": "/E2/FALL_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09342733333658701
+      }
+     },
+     "JR-K-JR-L04": {
+      "ratio": 1.3106255060958447,
+      "pair": {
+       "pair": "CLIP>ANALOGUE",
+       "aggressor": "/M4A/C8321d8_CLIP_N",
+       "aggressor_pos": 3,
+       "victim": "/A06/SUM_NEG",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.013106255060958447,
+       "ratio": 1.3106255060958447,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 300,
+      "above_1": 1,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.005992124460763799,
+       "ratio": 0.5992124460763799,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>ANALOGUE",
+       "aggressor": "/M4A/C8321d8_CLIP_N",
+       "aggressor_pos": 3,
+       "victim": "/A06/SUM_NEG",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.013106255060958447,
+       "ratio": 1.3106255060958447,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "CLIP>ANALOGUE",
+       "aggressor": "/M4A/C8321d8_CLIP_N",
+       "aggressor_pos": 3,
+       "victim": "/A06/SUM_NEG",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.013106255060958447,
+       "ratio": 1.3106255060958447,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_INPUT>ANALOGUE",
+       "aggressor": "/M4B/ATTEN_TIP",
+       "victim": "/E1/EOC",
+       "lies": "across 2 grounds",
+       "ratio_vs_limit": 0.025935808974190934
+      }
+     },
+     "JR-K-JR-L05": {
+      "ratio": 0.8977317237990412,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/E3/BIP_TIP",
+       "victim": "/N1/PINK_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238805894274442
+      }
+     },
+     "JR-K-JR-L06": {
+      "ratio": 0.8976690777223444,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/E4/SIG_BUFFER",
+       "aggressor_pos": 1,
+       "victim": "/M4A/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008976690777223444,
+       "ratio": 0.8976690777223444,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 126,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.006149629566222325,
+       "ratio": 0.6149629566222325,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/E4/SIG_BUFFER",
+       "aggressor_pos": 1,
+       "victim": "/M4A/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008976690777223444,
+       "ratio": 0.8976690777223444,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4A/SUM_TIP",
+       "victim": "/E4/SIG_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09232541286604756
+      }
+     },
+     "JR-K-JR-L07": {
+      "ratio": 0.8977244738154515,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977244738154515,
+       "ratio": 0.8977244738154515,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 20,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>TIE_OUTPUT",
+       "aggressor": "/M4B/C8321d8_CLIP_N",
+       "aggressor_pos": 11,
+       "victim": "/W1/OUT_TIP",
+       "victim_pos": 5,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.008501424967809992,
+       "ratio": 0.8501424967809992,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977244738154515,
+       "ratio": 0.8977244738154515,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4B/SUM_TIP",
+       "victim": "/N1/BLUE_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238080895915474
+      }
+     }
+    }
+   },
+   "max_ratio_clip_0.3us": {
+    "0": 0.8977317237990412,
+    "1": 0.8977317237990412,
+    "2": 6.137921455095098,
+    "3": 15.22514044872766,
+    "4": 43.20237835336005
+   },
+   "max_ratio_clip_0.1us": {
+    "0": 1.3106255060958447,
+    "1": 1.3106255060958447
+   },
+   "gate_pass": true,
+   "spacing": {
+    "0": {},
+    "1": {}
+   }
+  },
+  "clip_to_L07_from_L06_L04": {
+   "moves": [
+    "CLIP nets of JR-K-JR-L06 to L07; their JR-K-JR-L06 places become grounds",
+    "CLIP nets of JR-K-JR-L04 to L07; their JR-K-JR-L04 places become grounds"
+   ],
+   "orders": {
+    "JR-K-JR-L04": "S____SS_SS__S_S_S_S_S_S__S_S_S_S_S_S_S_S",
+    "JR-K-JR-L06": "S_S____SS_SS_SS_SS_SS_SS_SS_SS__S_S_S__S",
+    "JR-K-JR-L07": "S_S_S_S...SS.SS........................."
+   },
+   "clip_positions_L07": [
+    11,
+    12,
+    14,
+    15
+   ],
+   "ds78_preference_not_met_by_the_move": [
+    "outer signal positions carry ANALOGUE and CLIP, the preference of DS-78 asks for ranks [2, 2]"
+   ],
+   "rule_errors": {
+    "JR-K-JR-L07": [
+     "outer signal positions carry ANALOGUE and CLIP, the preference of DS-78 asks for ranks [2, 2]"
+    ]
+   },
+   "new_rule_errors_vs_a7": {
+    "JR-K-JR-L07": [
+     "outer signal positions carry ANALOGUE and CLIP, the preference of DS-78 asks for ranks [2, 2]"
+    ]
+   },
+   "t5_clear": true,
+   "gate4_clip_0.3us": {
+    "0": {
+     "JR-K-JR-L01": {
+      "ratio": 0.8376176524441024,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/A03/SUM_NEG",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009339657636619478,
+       "ratio": 0.8376176524441024,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 304,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E5/FALL_TIP",
+       "aggressor_pos": 14,
+       "victim": "/E3/SIG_TIP",
+       "victim_pos": 12,
+       "lies": "across one ground",
+       "bound_V": 1.2816377868009813e-05,
+       "ratio": 0.0012816377868009813,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E5/FALL_TIP",
+       "aggressor_pos": 14,
+       "victim": "/E3/SIG_TIP",
+       "victim_pos": 12,
+       "lies": "across one ground",
+       "bound_V": 1.2816377868009813e-05,
+       "ratio": 0.0012816377868009813,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "victim": "/A03/SUM_NEG",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09339657636619478
+      }
+     },
+     "JR-K-JR-L02": {
+      "ratio": 0.8379200118124743,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/A01/IN_BUFFER",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009343029023284479,
+       "ratio": 0.8379200118124743,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 252,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/2_TIP",
+       "aggressor_pos": 21,
+       "victim": "/M4B/1_TIP",
+       "victim_pos": 23,
+       "lies": "across one ground",
+       "bound_V": 1.2751401436682914e-05,
+       "ratio": 0.0012751401436682914,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/2_TIP",
+       "aggressor_pos": 21,
+       "victim": "/M4B/1_TIP",
+       "victim_pos": 23,
+       "lies": "across one ground",
+       "bound_V": 1.2751401436682914e-05,
+       "ratio": 0.0012751401436682914,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "victim": "/A01/IN_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09343029023284478
+      }
+     },
+     "JR-K-JR-L03": {
+      "ratio": 0.8378934931905042,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/E2/FALL_BUFFER",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009342733333658702,
+       "ratio": 0.8378934931905042,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 1.2473779410638163e-05,
+       "ratio": 0.0012473779410638163,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 1.2473779410638163e-05,
+       "ratio": 0.0012473779410638163,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "victim": "/E2/FALL_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09342733333658701
+      }
+     },
+     "JR-K-JR-L04": {
+      "ratio": 0.8286046859121384,
+      "pair": {
+       "pair": "ANALOGUE>ANALOGUE",
+       "aggressor": "/E2/EOC",
+       "aggressor_pos": 38,
+       "victim": "/E1/BIP_CORE",
+       "victim_pos": 40,
+       "lies": "across one ground",
+       "bound_V": 0.0009239160683799505,
+       "ratio": 0.8286046859121384
+      },
+      "pairs": 270,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/ATTEN_TIP",
+       "victim_pos": 17,
+       "lies": "across one ground",
+       "bound_V": 1.2776718584043805e-05,
+       "ratio": 0.0012776718584043805,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/ATTEN_TIP",
+       "victim_pos": 17,
+       "lies": "across one ground",
+       "bound_V": 1.2776718584043805e-05,
+       "ratio": 0.0012776718584043805,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_INPUT>ANALOGUE",
+       "aggressor": "/M4B/ATTEN_TIP",
+       "victim": "/E1/EOC",
+       "lies": "across 2 grounds",
+       "ratio_vs_limit": 0.025935449798357966
+      }
+     },
+     "JR-K-JR-L05": {
+      "ratio": 0.8977317237990412,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/E3/BIP_TIP",
+       "victim": "/N1/PINK_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238805894274442
+      }
+     },
+     "JR-K-JR-L06": {
+      "ratio": 0.8976690777223444,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/E4/SIG_BUFFER",
+       "aggressor_pos": 1,
+       "victim": "/M4A/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008976690777223444,
+       "ratio": 0.8976690777223444,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 126,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "ANALOGUE>TIE_INPUT",
+       "aggressor": "/E4/STAGE_HIGH",
+       "aggressor_pos": 40,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across 2 grounds",
+       "bound_V": 1.470656711422517e-05,
+       "ratio": 0.001470656711422517,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/E4/SIG_BUFFER",
+       "aggressor_pos": 1,
+       "victim": "/M4A/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008976690777223444,
+       "ratio": 0.8976690777223444,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4A/SUM_TIP",
+       "victim": "/E4/SIG_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09232541286604756
+      }
+     },
+     "JR-K-JR-L07": {
+      "ratio": 0.8977275010062834,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977275010062834,
+       "ratio": 0.8977275010062834,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 28,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>TIE_OUTPUT",
+       "aggressor": "/M4B/C8321d8_CLIP_N",
+       "aggressor_pos": 11,
+       "victim": "/W1/OUT_TIP",
+       "victim_pos": 5,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.00279464647092105,
+       "ratio": 0.279464647092105,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977275010062834,
+       "ratio": 0.8977275010062834,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4B/SUM_TIP",
+       "victim": "/N1/BLUE_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238383614998646
+      }
+     }
+    },
+    "1": {
+     "JR-K-JR-L01": {
+      "ratio": 0.8376176524441024,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/A03/SUM_NEG",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009339657636619478,
+       "ratio": 0.8376176524441024,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 304,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.006004299652780598,
+       "ratio": 0.6004299652780598,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.006004299652780598,
+       "ratio": 0.6004299652780598,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "victim": "/A03/SUM_NEG",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09339657636619478
+      }
+     },
+     "JR-K-JR-L02": {
+      "ratio": 0.8379200118124743,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/A01/IN_BUFFER",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009343029023284479,
+       "ratio": 0.8379200118124743,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 252,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.005986675601111248,
+       "ratio": 0.5986675601111248,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.005986675601111248,
+       "ratio": 0.5986675601111248,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "victim": "/A01/IN_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09343029023284478
+      }
+     },
+     "JR-K-JR-L03": {
+      "ratio": 0.8378934931905042,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/E2/FALL_BUFFER",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009342733333658702,
+       "ratio": 0.8378934931905042,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.005985635870222498,
+       "ratio": 0.5985635870222498,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.005985635870222498,
+       "ratio": 0.5985635870222498,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "victim": "/E2/FALL_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09342733333658701
+      }
+     },
+     "JR-K-JR-L04": {
+      "ratio": 0.8286046859121384,
+      "pair": {
+       "pair": "ANALOGUE>ANALOGUE",
+       "aggressor": "/E2/EOC",
+       "aggressor_pos": 38,
+       "victim": "/E1/BIP_CORE",
+       "victim_pos": 40,
+       "lies": "across one ground",
+       "bound_V": 0.0009239160683799505,
+       "ratio": 0.8286046859121384
+      },
+      "pairs": 270,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.005992103684508977,
+       "ratio": 0.5992103684508977,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.005992103684508977,
+       "ratio": 0.5992103684508977,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_INPUT>ANALOGUE",
+       "aggressor": "/M4B/ATTEN_TIP",
+       "victim": "/E1/EOC",
+       "lies": "across 2 grounds",
+       "ratio_vs_limit": 0.025935449798357966
+      }
+     },
+     "JR-K-JR-L05": {
+      "ratio": 0.8977317237990412,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/E3/BIP_TIP",
+       "victim": "/N1/PINK_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238805894274442
+      }
+     },
+     "JR-K-JR-L06": {
+      "ratio": 0.8976690777223444,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/E4/SIG_BUFFER",
+       "aggressor_pos": 1,
+       "victim": "/M4A/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008976690777223444,
+       "ratio": 0.8976690777223444,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 126,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.006149629566222325,
+       "ratio": 0.6149629566222325,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/E4/SIG_BUFFER",
+       "aggressor_pos": 1,
+       "victim": "/M4A/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008976690777223444,
+       "ratio": 0.8976690777223444,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4A/SUM_TIP",
+       "victim": "/E4/SIG_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09232541286604756
+      }
+     },
+     "JR-K-JR-L07": {
+      "ratio": 0.8977275010062834,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977275010062834,
+       "ratio": 0.8977275010062834,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 28,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>TIE_OUTPUT",
+       "aggressor": "/M4B/C8321d8_CLIP_N",
+       "aggressor_pos": 11,
+       "victim": "/W1/OUT_TIP",
+       "victim_pos": 5,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.00279464647092105,
+       "ratio": 0.279464647092105,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977275010062834,
+       "ratio": 0.8977275010062834,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4B/SUM_TIP",
+       "victim": "/N1/BLUE_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238383614998646
+      }
+     }
+    },
+    "2": {
+     "JR-K-JR-L01": {
+      "ratio": 5.993061732158253,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.05993061732158253,
+       "ratio": 5.993061732158253,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 304,
+      "above_1": 25,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.05993061732158253,
+       "ratio": 5.993061732158253,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.05993061732158253,
+       "ratio": 5.993061732158253,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "victim": "/A03/SUM_NEG",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09339657636619478
+      }
+     },
+     "JR-K-JR-L02": {
+      "ratio": 5.975578952304971,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.05975578952304972,
+       "ratio": 5.975578952304971,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 252,
+      "above_1": 13,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.05975578952304972,
+       "ratio": 5.975578952304971,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.05975578952304972,
+       "ratio": 5.975578952304971,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "victim": "/A01/IN_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09343029023284478
+      }
+     },
+     "JR-K-JR-L03": {
+      "ratio": 5.974646905080043,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.05974646905080043,
+       "ratio": 5.974646905080043,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 5,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.05974646905080043,
+       "ratio": 5.974646905080043,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.05974646905080043,
+       "ratio": 5.974646905080043,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "victim": "/E2/FALL_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09342733333658701
+      }
+     },
+     "JR-K-JR-L04": {
+      "ratio": 5.9809275315157615,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.05980927531515762,
+       "ratio": 5.9809275315157615,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 270,
+      "above_1": 21,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.05980927531515762,
+       "ratio": 5.9809275315157615,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.05980927531515762,
+       "ratio": 5.9809275315157615,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_INPUT>ANALOGUE",
+       "aggressor": "/M4B/ATTEN_TIP",
+       "victim": "/E1/EOC",
+       "lies": "across 2 grounds",
+       "ratio_vs_limit": 0.025935449798357966
+      }
+     },
+     "JR-K-JR-L05": {
+      "ratio": 0.8977317237990412,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/E3/BIP_TIP",
+       "victim": "/N1/PINK_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238805894274442
+      }
+     },
+     "JR-K-JR-L06": {
+      "ratio": 6.137921455095098,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.06137921455095098,
+       "ratio": 6.137921455095098,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 126,
+      "above_1": 11,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.06137921455095098,
+       "ratio": 6.137921455095098,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.06137921455095098,
+       "ratio": 6.137921455095098,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4A/SUM_TIP",
+       "victim": "/E4/SIG_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09232541286604756
+      }
+     },
+     "JR-K-JR-L07": {
+      "ratio": 0.8977275010062834,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977275010062834,
+       "ratio": 0.8977275010062834,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 28,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>TIE_OUTPUT",
+       "aggressor": "/M4B/C8321d8_CLIP_N",
+       "aggressor_pos": 11,
+       "victim": "/W1/OUT_TIP",
+       "victim_pos": 5,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.00279464647092105,
+       "ratio": 0.279464647092105,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977275010062834,
+       "ratio": 0.8977275010062834,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4B/SUM_TIP",
+       "victim": "/N1/BLUE_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238383614998646
+      }
+     }
+    },
+    "3": {
+     "JR-K-JR-L01": {
+      "ratio": 14.865159447254628,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.14865159447254628,
+       "ratio": 14.865159447254628,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 304,
+      "above_1": 48,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.14865159447254628,
+       "ratio": 14.865159447254628,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.14865159447254628,
+       "ratio": 14.865159447254628,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "victim": "/A03/SUM_NEG",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09339657636619478
+      }
+     },
+     "JR-K-JR-L02": {
+      "ratio": 14.821748254313738,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.14821748254313738,
+       "ratio": 14.821748254313738,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 252,
+      "above_1": 26,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.14821748254313738,
+       "ratio": 14.821748254313738,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.14821748254313738,
+       "ratio": 14.821748254313738,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "victim": "/A01/IN_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09343029023284478
+      }
+     },
+     "JR-K-JR-L03": {
+      "ratio": 14.819450198166475,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.14819450198166476,
+       "ratio": 14.819450198166475,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 13,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.14819450198166476,
+       "ratio": 14.819450198166475,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.14819450198166476,
+       "ratio": 14.819450198166475,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "victim": "/E2/FALL_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09342733333658701
+      }
+     },
+     "JR-K-JR-L04": {
+      "ratio": 14.83502315356973,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.14835023153569732,
+       "ratio": 14.83502315356973,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 270,
+      "above_1": 39,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.14835023153569732,
+       "ratio": 14.83502315356973,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.14835023153569732,
+       "ratio": 14.83502315356973,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_INPUT>ANALOGUE",
+       "aggressor": "/M4B/ATTEN_TIP",
+       "victim": "/E1/EOC",
+       "lies": "across 2 grounds",
+       "ratio_vs_limit": 0.025935449798357966
+      }
+     },
+     "JR-K-JR-L05": {
+      "ratio": 0.8977317237990412,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/E3/BIP_TIP",
+       "victim": "/N1/PINK_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238805894274442
+      }
+     },
+     "JR-K-JR-L06": {
+      "ratio": 15.22514044872766,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.1522514044872766,
+       "ratio": 15.22514044872766,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 126,
+      "above_1": 17,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.1522514044872766,
+       "ratio": 15.22514044872766,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.1522514044872766,
+       "ratio": 15.22514044872766,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4A/SUM_TIP",
+       "victim": "/E4/SIG_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09232541286604756
+      }
+     },
+     "JR-K-JR-L07": {
+      "ratio": 0.8977275010062834,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977275010062834,
+       "ratio": 0.8977275010062834,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 28,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>TIE_OUTPUT",
+       "aggressor": "/M4B/C8321d8_CLIP_N",
+       "aggressor_pos": 11,
+       "victim": "/W1/OUT_TIP",
+       "victim_pos": 5,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.00279464647092105,
+       "ratio": 0.279464647092105,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977275010062834,
+       "ratio": 0.8977275010062834,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4B/SUM_TIP",
+       "victim": "/N1/BLUE_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238383614998646
+      }
+     }
+    },
+    "4": {
+     "JR-K-JR-L01": {
+      "ratio": 42.156400147952674,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.4215640014795268,
+       "ratio": 42.156400147952674,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 304,
+      "above_1": 95,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.4215640014795268,
+       "ratio": 42.156400147952674,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.4215640014795268,
+       "ratio": 42.156400147952674,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "victim": "/A03/SUM_NEG",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09339657636619478
+      }
+     },
+     "JR-K-JR-L02": {
+      "ratio": 42.03100313577743,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.42031003135777434,
+       "ratio": 42.03100313577743,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 252,
+      "above_1": 64,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.42031003135777434,
+       "ratio": 42.03100313577743,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.42031003135777434,
+       "ratio": 42.03100313577743,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "victim": "/A01/IN_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09343029023284478
+      }
+     },
+     "JR-K-JR-L03": {
+      "ratio": 42.024378098514475,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.42024378098514475,
+       "ratio": 42.024378098514475,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 32,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.42024378098514475,
+       "ratio": 42.024378098514475,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.42024378098514475,
+       "ratio": 42.024378098514475,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "victim": "/E2/FALL_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09342733333658701
+      }
+     },
+     "JR-K-JR-L04": {
+      "ratio": 42.06933818641173,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.42069338186411726,
+       "ratio": 42.06933818641173,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 270,
+      "above_1": 83,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.42069338186411726,
+       "ratio": 42.06933818641173,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.42069338186411726,
+       "ratio": 42.06933818641173,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_INPUT>ANALOGUE",
+       "aggressor": "/M4B/ATTEN_TIP",
+       "victim": "/E1/EOC",
+       "lies": "across 2 grounds",
+       "ratio_vs_limit": 0.025935449798357966
+      }
+     },
+     "JR-K-JR-L05": {
+      "ratio": 0.8977317237990412,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/E3/BIP_TIP",
+       "victim": "/N1/PINK_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238805894274442
+      }
+     },
+     "JR-K-JR-L06": {
+      "ratio": 43.20237835336005,
+      "pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.4320237835336005,
+       "ratio": 43.20237835336005,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 126,
+      "above_1": 33,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.4320237835336005,
+       "ratio": 43.20237835336005,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.4320237835336005,
+       "ratio": 43.20237835336005,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4A/SUM_TIP",
+       "victim": "/E4/SIG_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09232541286604756
+      }
+     },
+     "JR-K-JR-L07": {
+      "ratio": 0.8977275010062834,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977275010062834,
+       "ratio": 0.8977275010062834,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 28,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>TIE_OUTPUT",
+       "aggressor": "/M4B/C8321d8_CLIP_N",
+       "aggressor_pos": 11,
+       "victim": "/W1/OUT_TIP",
+       "victim_pos": 5,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.00279464647092105,
+       "ratio": 0.279464647092105,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977275010062834,
+       "ratio": 0.8977275010062834,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4B/SUM_TIP",
+       "victim": "/N1/BLUE_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238383614998646
+      }
+     }
+    }
+   },
+   "gate4_clip_0.1us": {
+    "0": {
+     "JR-K-JR-L01": {
+      "ratio": 0.8376176524441024,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/A03/SUM_NEG",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009339657636619478,
+       "ratio": 0.8376176524441024,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 304,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E5/FALL_TIP",
+       "aggressor_pos": 14,
+       "victim": "/E3/SIG_TIP",
+       "victim_pos": 12,
+       "lies": "across one ground",
+       "bound_V": 1.2816377868009813e-05,
+       "ratio": 0.0012816377868009813,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E5/FALL_TIP",
+       "aggressor_pos": 14,
+       "victim": "/E3/SIG_TIP",
+       "victim_pos": 12,
+       "lies": "across one ground",
+       "bound_V": 1.2816377868009813e-05,
+       "ratio": 0.0012816377868009813,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "victim": "/A03/SUM_NEG",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09339657636619478
+      }
+     },
+     "JR-K-JR-L02": {
+      "ratio": 0.8379200118124743,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/A01/IN_BUFFER",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009343029023284479,
+       "ratio": 0.8379200118124743,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 252,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/2_TIP",
+       "aggressor_pos": 21,
+       "victim": "/M4B/1_TIP",
+       "victim_pos": 23,
+       "lies": "across one ground",
+       "bound_V": 1.2751401436682914e-05,
+       "ratio": 0.0012751401436682914,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/2_TIP",
+       "aggressor_pos": 21,
+       "victim": "/M4B/1_TIP",
+       "victim_pos": 23,
+       "lies": "across one ground",
+       "bound_V": 1.2751401436682914e-05,
+       "ratio": 0.0012751401436682914,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "victim": "/A01/IN_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09343029023284478
+      }
+     },
+     "JR-K-JR-L03": {
+      "ratio": 0.8378934931905042,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/E2/FALL_BUFFER",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009342733333658702,
+       "ratio": 0.8378934931905042,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 1.2473779410638163e-05,
+       "ratio": 0.0012473779410638163,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 1.2473779410638163e-05,
+       "ratio": 0.0012473779410638163,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "victim": "/E2/FALL_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09342733333658701
+      }
+     },
+     "JR-K-JR-L04": {
+      "ratio": 0.8286046859121384,
+      "pair": {
+       "pair": "ANALOGUE>ANALOGUE",
+       "aggressor": "/E2/EOC",
+       "aggressor_pos": 38,
+       "victim": "/E1/BIP_CORE",
+       "victim_pos": 40,
+       "lies": "across one ground",
+       "bound_V": 0.0009239160683799505,
+       "ratio": 0.8286046859121384
+      },
+      "pairs": 270,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/ATTEN_TIP",
+       "victim_pos": 17,
+       "lies": "across one ground",
+       "bound_V": 1.2776718584043805e-05,
+       "ratio": 0.0012776718584043805,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/ATTEN_TIP",
+       "victim_pos": 17,
+       "lies": "across one ground",
+       "bound_V": 1.2776718584043805e-05,
+       "ratio": 0.0012776718584043805,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_INPUT>ANALOGUE",
+       "aggressor": "/M4B/ATTEN_TIP",
+       "victim": "/E1/EOC",
+       "lies": "across 2 grounds",
+       "ratio_vs_limit": 0.025935449798357966
+      }
+     },
+     "JR-K-JR-L05": {
+      "ratio": 0.8977317237990412,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/E3/BIP_TIP",
+       "victim": "/N1/PINK_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238805894274442
+      }
+     },
+     "JR-K-JR-L06": {
+      "ratio": 0.8976690777223444,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/E4/SIG_BUFFER",
+       "aggressor_pos": 1,
+       "victim": "/M4A/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008976690777223444,
+       "ratio": 0.8976690777223444,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 126,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "ANALOGUE>TIE_INPUT",
+       "aggressor": "/E4/STAGE_HIGH",
+       "aggressor_pos": 40,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across 2 grounds",
+       "bound_V": 1.470656711422517e-05,
+       "ratio": 0.001470656711422517,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/E4/SIG_BUFFER",
+       "aggressor_pos": 1,
+       "victim": "/M4A/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008976690777223444,
+       "ratio": 0.8976690777223444,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4A/SUM_TIP",
+       "victim": "/E4/SIG_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09232541286604756
+      }
+     },
+     "JR-K-JR-L07": {
+      "ratio": 0.8977275010062834,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977275010062834,
+       "ratio": 0.8977275010062834,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 28,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>TIE_OUTPUT",
+       "aggressor": "/M4B/C8321d8_CLIP_N",
+       "aggressor_pos": 11,
+       "victim": "/W1/OUT_TIP",
+       "victim_pos": 5,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.008510705823900507,
+       "ratio": 0.8510705823900507,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977275010062834,
+       "ratio": 0.8977275010062834,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4B/SUM_TIP",
+       "victim": "/N1/BLUE_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238383614998646
+      }
+     }
+    },
+    "1": {
+     "JR-K-JR-L01": {
+      "ratio": 0.8376176524441024,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/A03/SUM_NEG",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009339657636619478,
+       "ratio": 0.8376176524441024,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 304,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.006004299652780598,
+       "ratio": 0.6004299652780598,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/SIG_TIP",
+       "aggressor_pos": 12,
+       "victim": "/E3/RISE_TIP",
+       "victim_pos": 10,
+       "lies": "across one ground",
+       "bound_V": 0.006004299652780598,
+       "ratio": 0.6004299652780598,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/M4A/C2169e5_LED_A",
+       "victim": "/A03/SUM_NEG",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09339657636619478
+      }
+     },
+     "JR-K-JR-L02": {
+      "ratio": 0.8379200118124743,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/A01/IN_BUFFER",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009343029023284479,
+       "ratio": 0.8379200118124743,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 252,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.005986675601111248,
+       "ratio": 0.5986675601111248,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4B/1_TIP",
+       "aggressor_pos": 23,
+       "victim": "/M4B/2_TIP",
+       "victim_pos": 25,
+       "lies": "across one ground",
+       "bound_V": 0.005986675601111248,
+       "ratio": 0.5986675601111248,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E3/C8c002f_LED_A",
+       "victim": "/A01/IN_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09343029023284478
+      }
+     },
+     "JR-K-JR-L03": {
+      "ratio": 0.8378934931905042,
+      "pair": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "aggressor_pos": 3,
+       "victim": "/E2/FALL_BUFFER",
+       "victim_pos": 1,
+       "lies": "across one ground",
+       "bound_V": 0.0009342733333658702,
+       "ratio": 0.8378934931905042,
+       "reference": "harness ANALOGUE>ANALOGUE"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.005985635870222498,
+       "ratio": 0.5985635870222498,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/E3/FALL_TIP",
+       "aggressor_pos": 22,
+       "victim": "/E6/SIG_TIP",
+       "victim_pos": 24,
+       "lies": "across one ground",
+       "bound_V": 0.005985635870222498,
+       "ratio": 0.5985635870222498,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "LED>ANALOGUE",
+       "aggressor": "/E5/C8c002f_LED_A",
+       "victim": "/E2/FALL_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09342733333658701
+      }
+     },
+     "JR-K-JR-L04": {
+      "ratio": 0.8286046859121384,
+      "pair": {
+       "pair": "ANALOGUE>ANALOGUE",
+       "aggressor": "/E2/EOC",
+       "aggressor_pos": 38,
+       "victim": "/E1/BIP_CORE",
+       "victim_pos": 40,
+       "lies": "across one ground",
+       "bound_V": 0.0009239160683799505,
+       "ratio": 0.8286046859121384
+      },
+      "pairs": 270,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.005992103684508977,
+       "ratio": 0.5992103684508977,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/M4A/4_TIP",
+       "aggressor_pos": 15,
+       "victim": "/M4A/3_TIP",
+       "victim_pos": 13,
+       "lies": "across one ground",
+       "bound_V": 0.005992103684508977,
+       "ratio": 0.5992103684508977,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_INPUT>ANALOGUE",
+       "aggressor": "/M4B/ATTEN_TIP",
+       "victim": "/E1/EOC",
+       "lies": "across 2 grounds",
+       "ratio_vs_limit": 0.025935449798357966
+      }
+     },
+     "JR-K-JR-L05": {
+      "ratio": 0.8977317237990412,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 210,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/PINK_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/E3/BIP_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977317237990412,
+       "ratio": 0.8977317237990412,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/E3/BIP_TIP",
+       "victim": "/N1/PINK_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238805894274442
+      }
+     },
+     "JR-K-JR-L06": {
+      "ratio": 0.8976690777223444,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/E4/SIG_BUFFER",
+       "aggressor_pos": 1,
+       "victim": "/M4A/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008976690777223444,
+       "ratio": 0.8976690777223444,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 126,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": {
+       "pair": "TIE_INPUT>TIE_INPUT",
+       "aggressor": "/W1/FOLD_TIP",
+       "aggressor_pos": 35,
+       "victim": "/W1/IN_TIP",
+       "victim_pos": 37,
+       "lies": "across one ground",
+       "bound_V": 0.006149629566222325,
+       "ratio": 0.6149629566222325,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_clip_aggressor_pair": null,
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/E4/SIG_BUFFER",
+       "aggressor_pos": 1,
+       "victim": "/M4A/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008976690777223444,
+       "ratio": 0.8976690777223444,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4A/SUM_TIP",
+       "victim": "/E4/SIG_BUFFER",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09232541286604756
+      }
+     },
+     "JR-K-JR-L07": {
+      "ratio": 0.8977275010062834,
+      "pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977275010062834,
+       "ratio": 0.8977275010062834,
+       "reference": "victim limit (DS-351)"
+      },
+      "pairs": 28,
+      "above_1": 0,
+      "missing": [],
+      "worst_tie_input_victim_pair": null,
+      "worst_clip_aggressor_pair": {
+       "pair": "CLIP>TIE_OUTPUT",
+       "aggressor": "/M4B/C8321d8_CLIP_N",
+       "aggressor_pos": 11,
+       "victim": "/W1/OUT_TIP",
+       "victim_pos": 5,
+       "lies": "farther, with a signal between",
+       "bound_V": 0.008510705823900507,
+       "ratio": 0.8510705823900507,
+       "reference": "victim limit (DS-351)"
+      },
+      "worst_limit_scored_pair": {
+       "pair": "ANALOGUE>TIE_OUTPUT",
+       "aggressor": "/N1/BLUE_LEVEL",
+       "aggressor_pos": 1,
+       "victim": "/M4B/SUM_TIP",
+       "victim_pos": 3,
+       "lies": "across one ground",
+       "bound_V": 0.008977275010062834,
+       "ratio": 0.8977275010062834,
+       "reference": "victim limit (DS-351)",
+       "limit_V": 0.01
+      },
+      "info_tie_aggressor_vs_victim_limit": {
+       "pair": "TIE_OUTPUT>ANALOGUE",
+       "aggressor": "/M4B/SUM_TIP",
+       "victim": "/N1/BLUE_LEVEL",
+       "lies": "across one ground",
+       "ratio_vs_limit": 0.09238383614998646
+      }
+     }
+    }
+   },
+   "max_ratio_clip_0.3us": {
+    "0": 0.8977317237990412,
+    "1": 0.8977317237990412,
+    "2": 6.137921455095098,
+    "3": 15.22514044872766,
+    "4": 43.20237835336005
+   },
+   "max_ratio_clip_0.1us": {
+    "0": 0.8977317237990412,
+    "1": 0.8977317237990412
+   },
+   "gate_pass": true,
+   "spacing": {
+    "0": {},
+    "1": {}
+   }
+  }
+ },
+ "final_scenario": "clip_to_L07_from_L06_L04",
+ "gate_pass": true,
+ "relocated_route": {
+  "route": "build(assignments=S3 non-panel jack parts on core); source rows unchanged; ties admitted for S3",
+  "jr_k_crossings_by_kind": {
+   "buffered signal/reference": 40,
+   "indicator_led_bridge_one_span": 44,
+   "panel_tie_clip_pair": 4,
+   "panel_tie_input": 22,
+   "panel_tie_led_pair": 4,
+   "panel_tie_output": 15
+  },
+  "forbidden": [],
+  "errors_by_kind": {
+   "split/swapped package": 357,
+   "split island": 7
+  },
+  "a7_jr_k_crossings_by_kind": {
+   "buffered signal/reference": 40,
+   "indicator_led_bridge_one_span": 44,
+   "panel_tie_clip_pair": 4,
+   "panel_tie_input": 22,
+   "panel_tie_led_pair": 4,
+   "panel_tie_output": 15
+  },
+  "same_counts_as_a7": true,
+  "same_nets_as_a7": true
+ },
+ "stop": []
+}

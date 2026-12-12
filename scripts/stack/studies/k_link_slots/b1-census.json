@@ -1,0 +1,3007 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "rule": "Usage: b1_census.py OUT.json   (repository root; study venv python with shapely)\nSlots: the effective slot rectangles of b0-slots.json (link-gate.json with the run 2e re-sites), panel frame.\nK candidate: the run 2h fixed board's oracle extract .circuit-cache/mc04-k-replace/run2h/fixed/board/k-after.json and its\nEdge.Cuts (the one light oracle read the brief allows; KiCad frame, panel = KiCad - (100, 50)). Footprint courtyards and\npad boxes go to the board by xy + rot(local, angle), checked against every pad's oracle world position.\nPer slot:\n  parts     candidate footprints whose courtyard overlaps the slot, per face (a slot goes through both faces), and the pads\n            (copper) inside the slot or within the fabricator copper clearance of 0.2 mm from a routed slot;\n  links     K connector rectangles of other links (link-gate.json) the slot overlaps; the gap from the slot to its own\n            K connector; and candidate B.Cu courtyards the own K connector rectangle overlaps (the FH12 sits on B.Cu);\n  holes     plated or plain holes of candidate pads and definition mounting holes (design/boards/osc-core.json) within\n            the slot or within 0.2 mm; a definition hole with no candidate hole within 0.5 mm of its centre is marked\n            not in the candidate (the run 2h candidate dropped the K-SERVICE holes, mc04_k_replace apply_k.py Ruling 3);\n            and definition keep-outs the slot meets;\n  planes    every continuous plane of the osc-core.json stackup is cut (the slot is a through cut); the candidate holds no\n            zones, so no filled copper is measured; the slot's area per plane, and the web to the nearest other slot;\n  edge      distance from the slot to the candidate outline (Edge.Cuts with the DS-256 cut-out); inside or not;\n  width     the JLCPCB capability capture of 2026-12-01 (circuit-dev-resources distributor-captures/jlcpcb-web/\n            zudo-osc-hole-field-pcb-capabilities-20261201, main html dd1c1999...): non-plated slot width at least 1.0 mm,\n            non-plated slot tolerance +/-0.2 mm, rectangular slots without rounded corners not supported, copper clearance\n            from routed slots at least 0.2 mm; the project slot rule (flex-land-patterns.json slot_rule, ASSUMED) and the\n            search web 2.0 mm (link-candidate.json search_parameters).",
+ "inputs": {
+  "k_candidate_extract": {
+   "path": ".circuit-cache/mc04-k-replace/run2h/fixed/board/k-after.json",
+   "sha256": "c12d080a3446ee77fae44b20205d0f0952081294d5a49daa7ed55090bd1d4c3e"
+  },
+  "k_candidate_board": {
+   "path": ".circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb",
+   "sha256": "c12c16161c26b7686b1bbc8baa32d5262c3a9cdd795ce68ebf8bf7b015e3f21f"
+  },
+  "b0": {
+   "path": "scripts/stack/studies/k_link_slots/b0-slots.json",
+   "sha256": "1f1d726b53ffe1588f5da25d1c7710b5977c1c43c732b769f343b71e34ddf9c3"
+  },
+  "definition": {
+   "path": "design/boards/osc-core.json",
+   "sha256": "9f874ffbf4450b3c53882efbf043f10441c9bf5ec709969f53f24d0149cdacef"
+  },
+  "capture": {
+   "path": "circuit-dev-resources/distributor-captures/jlcpcb-web/zudo-osc-hole-field-pcb-capabilities-20261201/jlcpcb-pcb-capabilities-owner-browser-save-20261201.zip",
+   "archive_sha256": "abbf2c1e99547294cbdac0ddf2817495741b7e57c6fbfceff9310c5fa3521f55",
+   "main_html_sha256": "dd1c1999962631f40303100913a76e5ce677448083b07609d5e471dafa8d6242",
+   "rows": {
+    "Min. Non-Plated Slots": "1.0mm; draw the slot outline in the mechanical layer (GM1 or GKO)",
+    "Slot Hole size Tolerance": "Plated +0.13/-0.08 mm; Non-plated +/-0.2mm; non-plated slot is made by CNC",
+    "Rectangular Holes / Slots": "Not supported: rectangular holes and slots without rounded corners",
+    "Outline, Routed": "copper clearance from routed board edges >= 0.2 mm; from routed slots >= 0.2 mm; routed edge tolerance +/-0.2 mm regular, +/-0.1 mm high precision",
+    "Min. Plated Slots Width": "slot length at least 2 x width (stated for plated slots)"
+   },
+   "not_stated": "router tool diameter, hence the inside corner radius of a non-plated slot"
+  }
+ },
+ "transform_check_worst_pad_mm": 0.0,
+ "edge_cuts_file_check": {
+  "file_loops": 1,
+  "equal_to_extract": true
+ },
+ "candidate": {
+  "footprints": 3677,
+  "counts": {
+   "tracks": 0,
+   "vias": 0,
+   "zones": 0
+  },
+  "outline_panel": [
+   [
+    4.0,
+    118.5
+   ],
+   [
+    98.0,
+    118.5
+   ],
+   [
+    98.0,
+    8.0
+   ],
+   [
+    314.0,
+    8.0
+   ],
+   [
+    314.0,
+    246.0
+   ],
+   [
+    258.0,
+    246.0
+   ],
+   [
+    258.0,
+    292.0
+   ],
+   [
+    4.0,
+    292.0
+   ]
+  ],
+  "outline_area_mm2": 75077.0,
+  "definition_outline": [
+   [
+    4,
+    8
+   ],
+   [
+    314,
+    8
+   ],
+   [
+    314,
+    246
+   ],
+   [
+    258,
+    246
+   ],
+   [
+    258,
+    292
+   ],
+   [
+    4,
+    292
+   ]
+  ],
+  "definition_outline_area_mm2": 85464.0,
+  "outline_differs_from_definition": true,
+  "cut_out_vs_definition": [
+   4.0,
+   8.0,
+   98.0,
+   118.5
+  ]
+ },
+ "summary": {
+  "slots": 62,
+  "with_courtyard_F": 0,
+  "with_courtyard_B": 0,
+  "with_courtyard_any": 0,
+  "courtyard_parts": 0,
+  "with_pads_in_slot": 0,
+  "with_copper_within_0p2": 0,
+  "with_candidate_hole_within_0p2": 0,
+  "with_definition_only_hole_within_0p2": 16,
+  "definition_holes_not_in_candidate": 197,
+  "definition_holes_not_in_candidate_kinds": [
+   "K-SERVICE",
+   "K-SUP"
+  ],
+  "with_keepout": 9,
+  "own_connector_meets_B_courtyard": 0,
+  "with_other_link_connector": 0,
+  "outside_candidate_outline": 0,
+  "outside_definition_outline": 0,
+  "edge_under_2p0": 1,
+  "min_edge_mm": 0.38,
+  "web_under_2p0": 0,
+  "min_web_mm": 3.905,
+  "width_npth_min_pass": 62,
+  "width_at_minus_tol_pass": 62,
+  "length_ge_2x_width": 62,
+  "planes_cut_by_every_slot": [
+   "In1.Cu",
+   "In4.Cu",
+   "In5.Cu"
+  ],
+  "local_fills_cut_by_every_slot": [
+   "F.Cu",
+   "B.Cu"
+  ],
+  "plane_area_cut_mm2_total": 1048.5,
+  "without_conflict": 40,
+  "conflict_counts": {
+   "courtyard": 0,
+   "copper within 0.2 mm": 0,
+   "hole": 0,
+   "definition hole not in candidate": 16,
+   "keep-out": 9,
+   "other link connector": 0,
+   "edge": 1,
+   "web": 0,
+   "width": 0
+  }
+ },
+ "slots": [
+  {
+   "link": "O-K-O1",
+   "joint": "O-K",
+   "size": "FH12-N8",
+   "slot": [
+    11.75,
+    192.25,
+    17.25,
+    193.75
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 7.75,
+   "inside_definition_outline": true,
+   "nearest_slot": "O-K-O3",
+   "web_mm": 22.946,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "O-K-O3",
+   "joint": "O-K",
+   "size": "FH12-N8",
+   "slot": [
+    39.75,
+    182.25,
+    41.25,
+    187.75
+   ],
+   "w_mm": 1.5,
+   "h_mm": 5.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [
+    {
+     "hole": "K-SERVICE-60",
+     "distance_mm": 0.0,
+     "in_candidate": false
+    },
+    {
+     "hole": "K-SERVICE-61",
+     "distance_mm": 0.0,
+     "in_candidate": false
+    }
+   ],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 35.75,
+   "inside_definition_outline": true,
+   "nearest_slot": "O-K-O1",
+   "web_mm": 22.946,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "definition hole not in candidate"
+   ]
+  },
+  {
+   "link": "O-K-O5",
+   "joint": "O-K",
+   "size": "FH12-N8",
+   "slot": [
+    79.75,
+    190.25,
+    85.25,
+    191.75
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 71.75,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L11.01.01.01",
+   "web_mm": 6.708,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "JL-K-JL-L01",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "slot": [
+    132.75,
+    31.25,
+    134.25,
+    52.75
+   ],
+   "w_mm": 1.5,
+   "h_mm": 21.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 23.25,
+   "inside_definition_outline": true,
+   "nearest_slot": "JL-K-JL-L06",
+   "web_mm": 15.0,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "JL-K-JL-L02",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "slot": [
+    120.75,
+    69.25,
+    122.25,
+    90.75
+   ],
+   "w_mm": 1.5,
+   "h_mm": 21.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 22.75,
+   "inside_definition_outline": true,
+   "nearest_slot": "JL-K-JL-L08",
+   "web_mm": 7.579,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "JL-K-JL-L03",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "slot": [
+    100.37,
+    110.1,
+    101.87,
+    131.6
+   ],
+   "w_mm": 1.5,
+   "h_mm": 21.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 6.15,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 2.37,
+   "inside_definition_outline": true,
+   "nearest_slot": "JL-K-JL-L08",
+   "web_mm": 21.47,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "JL-K-JL-L04",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "slot": [
+    31.12,
+    122.25,
+    32.62,
+    143.75
+   ],
+   "w_mm": 1.5,
+   "h_mm": 21.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 3.75,
+   "inside_definition_outline": true,
+   "nearest_slot": "JL-P-K-JL-L01",
+   "web_mm": 14.13,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "JL-K-JL-L05",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "slot": [
+    98.38,
+    33.24,
+    99.88,
+    54.74
+   ],
+   "w_mm": 1.5,
+   "h_mm": 21.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 8.15,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 0.38,
+   "inside_definition_outline": true,
+   "nearest_slot": "JL-K-JL-L06",
+   "web_mm": 16.37,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "edge"
+   ]
+  },
+  {
+   "link": "JL-K-JL-L06",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "slot": [
+    116.25,
+    25.25,
+    117.75,
+    46.75
+   ],
+   "w_mm": 1.5,
+   "h_mm": 21.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 17.25,
+   "inside_definition_outline": true,
+   "nearest_slot": "JL-K-JL-L01",
+   "web_mm": 15.0,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "JL-K-JL-L07",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "slot": [
+    53.07,
+    122.46,
+    74.57,
+    123.96
+   ],
+   "w_mm": 21.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 3.96,
+   "inside_definition_outline": true,
+   "nearest_slot": "JL-P-K-JL-L01",
+   "web_mm": 5.836,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "JL-K-JL-L08",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "slot": [
+    123.34,
+    98.25,
+    124.84,
+    119.75
+   ],
+   "w_mm": 1.5,
+   "h_mm": 21.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 25.34,
+   "inside_definition_outline": true,
+   "nearest_slot": "JL-K-JL-L02",
+   "web_mm": 7.579,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "JL-K-JL-L09",
+   "joint": "JL-K",
+   "size": "FH12-N40",
+   "slot": [
+    151.75,
+    115.25,
+    153.25,
+    136.75
+   ],
+   "w_mm": 1.5,
+   "h_mm": 21.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 53.75,
+   "inside_definition_outline": true,
+   "nearest_slot": "JL-K-JL-L08",
+   "web_mm": 26.91,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "JR-K-JR-L01",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "slot": [
+    277.85,
+    28.45,
+    279.35,
+    49.95
+   ],
+   "w_mm": 1.5,
+   "h_mm": 21.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [
+    {
+     "hole": "K-SERVICE-33",
+     "distance_mm": 0.0,
+     "in_candidate": false
+    }
+   ],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 20.45,
+   "inside_definition_outline": true,
+   "nearest_slot": "JR-K-JR-L03",
+   "web_mm": 30.487,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "definition hole not in candidate"
+   ]
+  },
+  {
+   "link": "JR-K-JR-L02",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "slot": [
+    205.25,
+    23.65,
+    206.75,
+    45.15
+   ],
+   "w_mm": 1.5,
+   "h_mm": 21.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 15.65,
+   "inside_definition_outline": true,
+   "nearest_slot": "JR-K-JR-L04",
+   "web_mm": 24.105,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "JR-K-JR-L03",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "slot": [
+    252.75,
+    69.25,
+    254.25,
+    90.75
+   ],
+   "w_mm": 1.5,
+   "h_mm": 21.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 59.75,
+   "inside_definition_outline": true,
+   "nearest_slot": "JR-K-JR-L01",
+   "web_mm": 30.487,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "JR-K-JR-L04",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "slot": [
+    207.25,
+    69.25,
+    208.75,
+    90.75
+   ],
+   "w_mm": 1.5,
+   "h_mm": 21.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [
+    {
+     "hole": "K-SERVICE-36",
+     "distance_mm": 0.15,
+     "in_candidate": false
+    }
+   ],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 61.25,
+   "inside_definition_outline": true,
+   "nearest_slot": "JR-K-JR-L02",
+   "web_mm": 24.105,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "definition hole not in candidate"
+   ]
+  },
+  {
+   "link": "JR-K-JR-L05",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "slot": [
+    285.85,
+    122.45,
+    287.35,
+    143.95
+   ],
+   "w_mm": 1.5,
+   "h_mm": 21.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 26.65,
+   "inside_definition_outline": true,
+   "nearest_slot": "JR-K-JR-L07",
+   "web_mm": 30.767,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "JR-K-JR-L06",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "slot": [
+    185.85,
+    128.45,
+    187.35,
+    149.95
+   ],
+   "w_mm": 1.5,
+   "h_mm": 21.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 88.412,
+   "inside_definition_outline": true,
+   "nearest_slot": "JL-K-JL-L09",
+   "web_mm": 32.6,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "JR-K-JR-L07",
+   "joint": "JR-K",
+   "size": "FH12-N40",
+   "slot": [
+    253.5833,
+    127.9167,
+    255.0833,
+    149.4167
+   ],
+   "w_mm": 1.5,
+   "h_mm": 21.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 58.917,
+   "inside_definition_outline": true,
+   "nearest_slot": "JR-K-JR-L05",
+   "web_mm": 30.767,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "slot": [
+    303.0833,
+    202.5417,
+    311.5833,
+    204.0417
+   ],
+   "w_mm": 8.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 8.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 2.417,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L02.01.01",
+   "web_mm": 19.18,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 12.75,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "slot": [
+    282.75,
+    183.25,
+    291.25,
+    184.75
+   ],
+   "w_mm": 8.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 8.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 22.75,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L01.01.01",
+   "web_mm": 21.368,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 12.75,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "slot": [
+    249.0,
+    212.6875,
+    257.5,
+    214.1875
+   ],
+   "w_mm": 8.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 8.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 31.816,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L03.02.01",
+   "web_mm": 9.5,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 12.75,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L02.01.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "slot": [
+    282.5,
+    218.9375,
+    291.0,
+    220.4375
+   ],
+   "w_mm": 8.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 8.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [
+    {
+     "hole": "K-SERVICE-98",
+     "distance_mm": 0.0,
+     "in_candidate": false
+    }
+   ],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 23.0,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L01.01.01",
+   "web_mm": 19.18,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 12.75,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "definition hole not in candidate"
+   ]
+  },
+  {
+   "link": "P-K-P-L03.01",
+   "joint": "P-K",
+   "size": "FH12-N26",
+   "slot": [
+    207.4167,
+    191.5833,
+    221.9167,
+    193.0833
+   ],
+   "w_mm": 14.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 14.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 64.048,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L13.01.01.01",
+   "web_mm": 5.009,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 21.75,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L03.02.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "slot": [
+    231.0,
+    212.125,
+    239.5,
+    213.625
+   ],
+   "w_mm": 8.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 8.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 37.288,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L01.02.01",
+   "web_mm": 9.5,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 12.75,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L04.01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    215.75,
+    255.25,
+    221.25,
+    256.75
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [
+    "future-rail-and-octave-protection"
+   ],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 35.25,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L15.01.01.01",
+   "web_mm": 11.241,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "keep-out"
+   ]
+  },
+  {
+   "link": "P-K-P-L04.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    232.75,
+    255.25,
+    238.25,
+    256.75
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [
+    "future-rail-and-octave-protection"
+   ],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 19.75,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L04.02.01.02",
+   "web_mm": 11.402,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "keep-out"
+   ]
+  },
+  {
+   "link": "P-K-P-L04.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    208.0833,
+    239.5833,
+    213.5833,
+    241.0833
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [
+    "future-rail-and-octave-protection"
+   ],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 44.688,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L15.01.01.02",
+   "web_mm": 12.333,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "keep-out"
+   ]
+  },
+  {
+   "link": "P-K-P-L04.02.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    249.75,
+    255.25,
+    255.25,
+    256.75
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [
+    "future-rail-and-octave-protection"
+   ],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 2.75,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L04.02.01.02",
+   "web_mm": 11.402,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "keep-out"
+   ]
+  },
+  {
+   "link": "P-K-P-L04.02.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    241.25,
+    267.75,
+    246.75,
+    269.25
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [
+    {
+     "hole": "K-SERVICE-71",
+     "distance_mm": 0.0,
+     "in_candidate": false
+    },
+    {
+     "hole": "K-SERVICE-73",
+     "distance_mm": 0.0,
+     "in_candidate": false
+    }
+   ],
+   "keepouts_met": [
+    "future-rail-and-octave-protection"
+   ],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 11.25,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L04.01.01.02",
+   "web_mm": 11.402,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "definition hole not in candidate",
+    "keep-out"
+   ]
+  },
+  {
+   "link": "P-K-P-L05.01.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "slot": [
+    248.25,
+    199.0,
+    256.75,
+    200.5
+   ],
+   "w_mm": 8.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 8.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 45.517,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L01.02.01",
+   "web_mm": 12.188,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 12.75,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L06.01.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "slot": [
+    28.45,
+    239.05,
+    36.95,
+    240.55
+   ],
+   "w_mm": 8.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 8.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [
+    {
+     "hole": "K-SERVICE-159",
+     "distance_mm": 0.0,
+     "in_candidate": false
+    }
+   ],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 24.45,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L06.02",
+   "web_mm": 12.656,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 12.75,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "definition hole not in candidate"
+   ]
+  },
+  {
+   "link": "P-K-P-L06.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    37.25,
+    274.75,
+    42.75,
+    276.25
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 15.75,
+   "inside_definition_outline": true,
+   "nearest_slot": "JL-P-K-P-L01.01.01.01",
+   "web_mm": 12.54,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L06.02",
+   "joint": "P-K",
+   "size": "FH12-N26",
+   "slot": [
+    8.25,
+    226.25,
+    22.75,
+    227.75
+   ],
+   "w_mm": 14.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 14.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [
+    {
+     "hole": "K-SERVICE-160",
+     "distance_mm": 0.0,
+     "in_candidate": false
+    }
+   ],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 4.25,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L06.01.01",
+   "web_mm": 12.656,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 21.75,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "definition hole not in candidate"
+   ]
+  },
+  {
+   "link": "P-K-P-L06.03.01",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "slot": [
+    61.25,
+    241.25,
+    69.75,
+    242.75
+   ],
+   "w_mm": 8.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 8.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [
+    {
+     "hole": "K-SERVICE-173",
+     "distance_mm": 0.0,
+     "in_candidate": false
+    }
+   ],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 49.25,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L10.02",
+   "web_mm": 4.5,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 12.75,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "definition hole not in candidate"
+   ]
+  },
+  {
+   "link": "P-K-P-L07",
+   "joint": "P-K",
+   "size": "FH12-N40",
+   "slot": [
+    36.625,
+    213.1875,
+    58.125,
+    214.6875
+   ],
+   "w_mm": 21.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 32.625,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L08",
+   "web_mm": 4.514,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L08",
+   "joint": "P-K",
+   "size": "FH12-N40",
+   "slot": [
+    62.6389,
+    212.8556,
+    84.1389,
+    214.3556
+   ],
+   "w_mm": 21.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 58.639,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L07",
+   "web_mm": 4.514,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L10.01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    97.0833,
+    284.0833,
+    98.5833,
+    289.5833
+   ],
+   "w_mm": 1.5,
+   "h_mm": 5.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 2.417,
+   "inside_definition_outline": true,
+   "nearest_slot": "JL-P-K-P-L01.01.01.02",
+   "web_mm": 21.79,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L10.01.02",
+   "joint": "P-K",
+   "size": "FH12-N14",
+   "slot": [
+    103.5,
+    255.75,
+    112.0,
+    257.25
+   ],
+   "w_mm": 8.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 8.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [
+    {
+     "hole": "K-SERVICE-109",
+     "distance_mm": 0.0,
+     "in_candidate": false
+    }
+   ],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 34.75,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L12.01.02.02",
+   "web_mm": 9.0,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 12.75,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "definition hole not in candidate"
+   ]
+  },
+  {
+   "link": "P-K-P-L10.02",
+   "joint": "P-K",
+   "size": "FH12-N26",
+   "slot": [
+    74.25,
+    240.25,
+    88.75,
+    241.75
+   ],
+   "w_mm": 14.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 14.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [
+    {
+     "hole": "K-SERVICE-177",
+     "distance_mm": 0.0,
+     "in_candidate": false
+    }
+   ],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 50.25,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L06.03.01",
+   "web_mm": 4.5,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 21.75,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "definition hole not in candidate"
+   ]
+  },
+  {
+   "link": "P-K-P-L11.01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    88.25,
+    197.75,
+    93.75,
+    199.25
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 79.25,
+   "inside_definition_outline": true,
+   "nearest_slot": "O-K-O5",
+   "web_mm": 6.708,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L11.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    129.25,
+    188.25,
+    134.75,
+    189.75
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 76.431,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L11.01.02.01",
+   "web_mm": 13.0,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L11.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    147.75,
+    188.25,
+    153.25,
+    189.75
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 85.675,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L13.01.02.01",
+   "web_mm": 3.905,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L12.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    122.4167,
+    220.25,
+    127.9167,
+    221.75
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 70.25,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L12.02.01.01",
+   "web_mm": 17.819,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L12.01.02.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    121.0,
+    254.75,
+    126.5,
+    256.25
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [
+    {
+     "hole": "K-SERVICE-68",
+     "distance_mm": 0.0,
+     "in_candidate": false
+    }
+   ],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 35.75,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L10.01.02",
+   "web_mm": 9.0,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "definition hole not in candidate"
+   ]
+  },
+  {
+   "link": "P-K-P-L12.02.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    139.25,
+    235.5,
+    144.75,
+    237.0
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 55.0,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L12.02.01.02",
+   "web_mm": 11.5,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L12.02.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    156.25,
+    236.25,
+    161.75,
+    237.75
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 54.25,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L12.02.01.01",
+   "web_mm": 11.5,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L13.01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    198.4167,
+    196.6667,
+    203.9167,
+    198.1667
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 72.201,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L03.01",
+   "web_mm": 5.009,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L13.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    173.25,
+    195.5,
+    178.75,
+    197.0
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 93.175,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L13.01.02.01",
+   "web_mm": 11.632,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L13.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    156.25,
+    192.25,
+    161.75,
+    193.75
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 93.979,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L11.01.02.01",
+   "web_mm": 3.905,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L14.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    139.25,
+    276.25,
+    144.75,
+    277.75
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 14.25,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L14.01.02.01",
+   "web_mm": 11.511,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L14.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    156.25,
+    278.25,
+    161.75,
+    279.75
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 12.25,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L14.01.01.02",
+   "web_mm": 11.511,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L14.01.02.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    173.25,
+    270.25,
+    178.75,
+    271.75
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 20.25,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L14.02.01.02",
+   "web_mm": 11.5,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L14.02.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    190.25,
+    270.75,
+    195.75,
+    272.25
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [
+    "future-rail-and-octave-protection"
+   ],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 19.75,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L14.01.02.02",
+   "web_mm": 11.5,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "keep-out"
+   ]
+  },
+  {
+   "link": "P-K-P-L15.01.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    207.25,
+    267.5833,
+    212.75,
+    269.0833
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [
+    {
+     "hole": "K-SERVICE-76",
+     "distance_mm": 0.0,
+     "in_candidate": false
+    }
+   ],
+   "keepouts_met": [
+    "future-rail-and-octave-protection"
+   ],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 22.917,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L04.01.01.01",
+   "web_mm": 11.241,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "definition hole not in candidate",
+    "keep-out"
+   ]
+  },
+  {
+   "link": "P-K-P-L15.01.01.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    190.25,
+    240.25,
+    195.75,
+    241.75
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [
+    {
+     "hole": "K-SERVICE-126",
+     "distance_mm": 0.0,
+     "in_candidate": false
+    }
+   ],
+   "keepouts_met": [
+    "future-rail-and-octave-protection"
+   ],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 50.25,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L04.01.02.01",
+   "web_mm": 12.333,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "definition hole not in candidate",
+    "keep-out"
+   ]
+  },
+  {
+   "link": "P-K-P-L15.01.02.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    190.25,
+    226.25,
+    195.75,
+    227.75
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [
+    {
+     "hole": "K-SERVICE-125",
+     "distance_mm": 0.0,
+     "in_candidate": false
+    }
+   ],
+   "keepouts_met": [
+    "future-rail-and-octave-protection"
+   ],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 64.25,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L15.01.02.02",
+   "web_mm": 11.885,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "definition hole not in candidate",
+    "keep-out"
+   ]
+  },
+  {
+   "link": "P-K-P-L15.01.02.02",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    173.25,
+    230.75,
+    178.75,
+    232.25
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 59.75,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L15.01.02.01",
+   "web_mm": 11.885,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "P-K-P-L15.02.01.01",
+   "joint": "P-K",
+   "size": "FH12-N8",
+   "slot": [
+    190.25,
+    212.25,
+    195.75,
+    213.75
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [
+    {
+     "hole": "K-SERVICE-129",
+     "distance_mm": 0.0,
+     "in_candidate": false
+    }
+   ],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 70.108,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L15.01.02.01",
+   "web_mm": 12.5,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "definition hole not in candidate"
+   ]
+  },
+  {
+   "link": "JL-P-K-JL-L01",
+   "joint": "JL-P via K",
+   "size": "FH12-N40",
+   "slot": [
+    46.75,
+    127.25,
+    48.25,
+    148.75
+   ],
+   "w_mm": 1.5,
+   "h_mm": 21.5,
+   "narrow_mm": 1.5,
+   "long_mm": 21.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 8.75,
+   "inside_definition_outline": true,
+   "nearest_slot": "JL-K-JL-L07",
+   "web_mm": 5.836,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 32.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  },
+  {
+   "link": "JL-P-K-P-L01.01.01.01",
+   "joint": "JL-P via K",
+   "size": "FH12-N8",
+   "slot": [
+    54.25,
+    268.25,
+    59.75,
+    269.75
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [
+    {
+     "hole": "K-SERVICE-163",
+     "distance_mm": 0.0,
+     "in_candidate": false
+    }
+   ],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 22.25,
+   "inside_definition_outline": true,
+   "nearest_slot": "P-K-P-L06.01.02.01",
+   "web_mm": 12.54,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": [
+    "definition hole not in candidate"
+   ]
+  },
+  {
+   "link": "JL-P-K-P-L01.01.01.02",
+   "joint": "JL-P via K",
+   "size": "FH12-N8",
+   "slot": [
+    71.25,
+    274.75,
+    76.75,
+    276.25
+   ],
+   "w_mm": 5.5,
+   "h_mm": 1.5,
+   "narrow_mm": 1.5,
+   "long_mm": 5.5,
+   "courtyards_F": [],
+   "courtyards_B": [],
+   "pads_in_slot": [],
+   "pads_within_0p2": [],
+   "holes_within_0p2": [],
+   "keepouts_met": [],
+   "other_link_connectors": [],
+   "own_connector_gap_mm": 5.65,
+   "own_connector_B_courtyards": [],
+   "inside_candidate_outline": true,
+   "edge_mm": 15.75,
+   "inside_definition_outline": true,
+   "nearest_slot": "JL-P-K-P-L01.01.01.01",
+   "web_mm": 12.54,
+   "planes_cut": [
+    "In1.Cu",
+    "In4.Cu",
+    "In5.Cu"
+   ],
+   "plane_area_cut_mm2": 8.25,
+   "width_rule": {
+    "npth_min_1p0": true,
+    "narrow_at_minus_tol_mm": 1.3,
+    "npth_min_at_minus_tol": true,
+    "length_ge_2x_width": true,
+    "record_corners": "sharp rectangle; the capture does not support it as drawn"
+   },
+   "conflicts": []
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "rule": "Usage: s0_classes.py DUMP.json STAGE2_DIR PRO.kicad_pro OUT.json\nSTAGE2_DIR holds pilot 6's class 1 to 9 proposals and pilot 6b's swap proposal (prop-s-swap.json, with removed_uuids).\nKept: every item of classes 1 to 6 and 8. Free: the Default-class copper of classes 7 and 9 (not lifted by the swap pass)\nand of the swap pass. The Rails and Ground copper of classes 7 and 9 and of the swap pass is not Default-class copper,\nso it is not free; it is counted as kept (never changed). Writes STAGE2_DIR/prop-79-not-lifted.json (classes 7 and 9\ncopper the swap pass did not lift) and checks that every track and via of the board is in exactly one proposal.\nUnvalidated draft tooling.",
+ "board_sha256": "909bc917f849d8edbde58937f748598c81ea5dced81c0c646c59ed4fd94ed19a",
+ "board_items": 32513,
+ "kept_items": 13981,
+ "free_items": 18532,
+ "by_class_proposal_net_class": {
+  "free": {
+   "prop-79-not-lifted.json": {
+    "Default": {
+     "segment": 16934,
+     "via": 717
+    }
+   },
+   "prop-s-swap.json": {
+    "Default": {
+     "segment": 838,
+     "via": 43
+    }
+   }
+  },
+  "kept": {
+   "prop-1-escapes.json": {
+    "Default": {
+     "segment": 141,
+     "via": 118
+    },
+    "Ground": {
+     "segment": 176,
+     "via": 161
+    }
+   },
+   "prop-2-m1.json": {
+    "Rails": {
+     "segment": 443,
+     "via": 198
+    }
+   },
+   "prop-3-m2.json": {
+    "Default": {
+     "segment": 990,
+     "via": 155
+    }
+   },
+   "prop-4-m3.json": {
+    "Default": {
+     "segment": 26,
+     "via": 1
+    }
+   },
+   "prop-5-local.json": {
+    "Default": {
+     "segment": 347
+    },
+    "Rails": {
+     "segment": 16
+    }
+   },
+   "prop-6-fanout.json": {
+    "Default": {
+     "segment": 912,
+     "via": 912
+    },
+    "Ground": {
+     "segment": 877,
+     "via": 615
+    },
+    "Rails": {
+     "segment": 137,
+     "via": 136
+    }
+   },
+   "prop-79-not-lifted.json": {
+    "Ground": {
+     "segment": 2958,
+     "via": 52
+    },
+    "Rails": {
+     "segment": 2412,
+     "via": 61
+    }
+   },
+   "prop-8-dist.json": {
+    "Default": {
+     "segment": 800,
+     "via": 35
+    },
+    "Ground": {
+     "segment": 12,
+     "via": 9
+    },
+    "Rails": {
+     "segment": 1264,
+     "via": 14
+    }
+   },
+   "prop-s-swap.json": {
+    "Ground": {
+     "segment": 2,
+     "via": 1
+    }
+   }
+  }
+ },
+ "items_in_two_proposals": [],
+ "proposal_items_not_on_board": [],
+ "board_items_in_no_proposal": [],
+ "every_item_classed_once": true
+}

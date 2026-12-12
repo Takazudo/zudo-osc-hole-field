@@ -690,10 +690,18 @@ class Gate(unittest.TestCase):
         self.assertTrue(any(r['id'] in e and 'first 4.0 mm of the front tail on panel hardware' in e for e in errs), errs)
 
     def test_tail_rule_is_a_screen_not_a_listing(self):
+        # expectation change (FA step 6, DS-369, DS-370): old: every placed link clears the tail screen; new: a link
+        # with listed open findings meets it at exactly its listed panel parts and depths, and no other link meets it.
+        # Reason: DS-369 and DS-370 rebind the 13 links to the target boards and carry their screen failures as open
+        # findings keyed by link, screen and pad (never accepted exceptions)
         model, _ = gctx()
+        findings = links_gate.open_findings(json.loads(links_gate.GATE_OPTIONS.read_text()))
         for r in GDOC['links']:
             if r['placed']:
-                self.assertIsNone(model.forbidden(r['front_board'], 'B', r['geometry']['front_tail_first']), r['id'])
+                tail = [(f['screen'][len('first 4.0 mm of the front tail on '):], f['depth_mm'])
+                        for f in findings.get(r['id'], []) if f['screen'].startswith('first 4.0 mm of the front tail')]
+                self.assertEqual(links_gate.panel_hits(model, r['front_board'], r['geometry']['front_tail_first']), tail,
+                                 r['id'])
 
 
 class GatePart2(unittest.TestCase):

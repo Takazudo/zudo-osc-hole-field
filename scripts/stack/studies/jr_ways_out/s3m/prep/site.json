@@ -1,0 +1,126 @@
+{
+ "status": "UNVALIDATED DRAFT; scratch study site, not a proposal",
+ "rule": "Usage: s3m_site.py SITE_INPUT.json OUT_SITE.json   (repository root; the input from s3m_make.py remove)\nRule: J702001 is a copy of J701301 (FH12-40S-0.5SH, B.Cu, the same orientation as the seven links), translated only. A\nsite on the 0.25 mm grid is legal when its B.CrtYd lies inside the board outline, its B.Cu pads lie at least 0.5 mm inside\nthe outline (the edge clearance the class scripts use, 0.51 mm, rounded down), its courtyard overlaps no other B.CrtYd,\nits pads (bounding boxes grown by 0.25 mm) touch no other footprint's B.Cu pad, no other footprint's B.Cu pad (through-hole\npads included, as bounding boxes) touches its courtyard, and its courtyard touches no rule area\non B.Cu that disallows footprints or pads. Among legal sites the chosen one has the smallest sum of centre distances from\neach tie land to the hardware pad its net reaches (the eight LED nets of the added link); ties by y, then x. The site is\non the S3-removed board before re-placement; the K side and its slot are listed, not placed.",
+ "ref": "J702001",
+ "copy_of": "J701301",
+ "layer": "B.Cu",
+ "rot_deg": 90.0,
+ "xy": [
+  408.0,
+  87.25
+ ],
+ "offset_from_J701301_mm": [
+  11.65,
+  -1.95
+ ],
+ "reason": "the legal site nearest the eight LED pads its ties reach: sum of land-to-pad distances 103.857 mm (the most distant land 20.559 mm)",
+ "tie_lands": {
+  "D1703.1": {
+   "land": "2",
+   "land_xy": [
+    409.85,
+    96.5
+   ],
+   "pad_xy": [
+    392.175,
+    107.0
+   ],
+   "distance_mm": 20.559
+  },
+  "D1703.2": {
+   "land": "3",
+   "land_xy": [
+    409.85,
+    96.0
+   ],
+   "pad_xy": [
+    393.125,
+    107.0
+   ],
+   "distance_mm": 20.018
+  },
+  "D1801.1": {
+   "land": "6",
+   "land_xy": [
+    409.85,
+    94.5
+   ],
+   "pad_xy": [
+    409.175,
+    79.0
+   ],
+   "distance_mm": 15.515
+  },
+  "D1801.2": {
+   "land": "5",
+   "land_xy": [
+    409.85,
+    95.0
+   ],
+   "pad_xy": [
+    410.125,
+    79.0
+   ],
+   "distance_mm": 16.002
+  },
+  "D1802.1": {
+   "land": "9",
+   "land_xy": [
+    409.85,
+    93.0
+   ],
+   "pad_xy": [
+    409.175,
+    93.0
+   ],
+   "distance_mm": 0.675
+  },
+  "D1802.2": {
+   "land": "8",
+   "land_xy": [
+    409.85,
+    93.5
+   ],
+   "pad_xy": [
+    410.125,
+    93.0
+   ],
+   "distance_mm": 0.571
+  },
+  "D1803.1": {
+   "land": "11",
+   "land_xy": [
+    409.85,
+    92.0
+   ],
+   "pad_xy": [
+    409.175,
+    107.0
+   ],
+   "distance_mm": 15.015
+  },
+  "D1803.2": {
+   "land": "12",
+   "land_xy": [
+    409.85,
+    91.5
+   ],
+   "pad_xy": [
+    410.125,
+    107.0
+   ],
+   "distance_mm": 15.502
+  }
+ },
+ "sites_checked_in_cost_order": 136,
+ "rejects_before_the_site": {
+  "outline": 0,
+  "edge": 0,
+  "courtyard": 0,
+  "pad": 121,
+  "pad inside courtyard": 14,
+  "rule area": 0
+ },
+ "k_side": "NOT PLACED: the mating K connector and its slot are listed, not placed (Addendum 1)",
+ "stop": false
+}

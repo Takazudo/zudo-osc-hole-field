@@ -1,0 +1,37 @@
+[
+ {
+  "what": "Development run 1 of the new class 6 (6L copy, .circuit-cache/jr-pilot5-dev6l/)",
+  "detail": "the first s2_fanout.py, on a copy of the 6L board after class 5, host python only, while 8L classes 1 to 5 ran. Stopped by hand: rung b never ended on a pad at its part's centre (TMUX7412FRRPR pad 17), whose away direction is zero, so the second segment search stood still. Its log is dev-6l-fanout-1.log (empty: the run was stopped before printing). No record kept.",
+  "cost": "about 1,805 s of process time (30 min 5 s at the stop)"
+ },
+ {
+  "what": "Development run 2 of the same script (6L copy), started before the fix",
+  "detail": "the same zero-direction loop; stopped by hand. No record kept.",
+  "cost": "about 2,400 s of wall time"
+ },
+ {
+  "what": "Four bounded profiles of class 6 (6L copy)",
+  "detail": "cProfile for 240, 150, 400 and 300 s, to find the cost: rung b repeated every check in each reach band and searched second segments from every neck length; the cause record (the relief analysis's ring) costs about 1.5 s a pin. Changes after them: rung b caches its tests, starts second segments from the first legal neck end and every 0.25 mm beyond, and has no neck for a pad at its part's centre; rung c cuts the surface fill into 5 mm tiles and skips targets by their bounds; the cause is computed only for pins with no legal rung and for rung c joins; class 6 process time excludes the cause record, which is timed apart.",
+  "cost": "1,090 s of process time"
+ },
+ {
+  "what": "Development checks 3 and 4 of class 6 on the 6L copy, with apply, native DRC and the join check (wrappers/dev6.sh)",
+  "detail": "check 3: 0 error and 0 parity items; rung b took a second segment on all 100 necked stubs because second segments were tried before a via at a longer neck end. The order was changed to: a via at the neck end for every neck length first, then second segments. Check 4: the same counts (rung a 603, b 100, c 205, d 7), 0 error and 0 parity items, rung b 33 straight necks and 67 with a second segment. Logs dev-6l-fanout-2.log and dev-6l-fanout-3.log. These copies are not records; the 6L record is the run in .circuit-cache/jr-pilot5-6l/.",
+  "cost": "520 s and 518 s of wall time for the fan-out, plus about 150 s each for apply, DRC and the join check"
+ },
+ {
+  "what": "The first 6L record run of classes 6 to 9 (superseded in class 7)",
+  "detail": "class 6 passed its gate (rung a 603, b 100, c 205, d 7; 0 error and 0 parity items). One rung b stub left an exposed pad (U7403.17) in a direction taken from rounding noise: pilot 4's out_axis normalises the tiny vector from the centre of the part's other pads to a pad that sits at that centre. Away from the part's centre has no direction for such a pad, so applying rung b there changed the term's meaning. Stopped by hand at the start of class 7; class 6 kept in .circuit-cache/jr-pilot5-6l-superseded-class6/ (log s2-6l-from6-superseded.log). s2_fanout.py then treats a pad within 0.01 mm of that centre as having no away direction (no neck; a rung c join from it is never tested without margin). A relaunch was stopped after 2 s when its runner would have ended it at a 2-hour limit (log s2-6l-from6-stopped-2s.log); the record run then ran detached. The rerun gives rung a 603, b 99, c 206, d 7.",
+  "cost": "627 s of wall time (heavy-guard), of which class 6 used 100 s of process time and 426 s for its cause record; plus 2 s"
+ },
+ {
+  "what": "The 6L record run of classes 6 to 9 that ended in the class 9 STOP (classes 7 to 9 superseded; class 6 kept)",
+  "detail": "class 6 passed its gate and is the 6L class 6 record. Classes 7, 8, 8a passed their gates; class 9 ended with one clearance error: AGND track 56836089 (F.Cu, 0.50 mm, 0.1 mm long) at 0.2495 mm from U8402 pad 15 against Ground 0.25 mm, the grid router's raster of the pad's 0.05 mm corner radius (stop-6l-class9.json; committed as 037dac7a). Nothing was widened or removed. After the manager's ruling the exact clearance check (s2_exactclr.py) was added and classes 7 to 9 rerun from the class 6 board; the stopped classes 7 to 9 are kept in .circuit-cache/jr-pilot5-6l-stopped-class9/ and in the durable copy; log s2-6l-from6.log.",
+  "cost": "5,824 s of wall time (heavy-guard) for classes 6 to 9; process time class 6 95.5 s plus 419.8 s for its cause record, class 7 275.2 s, class 8 2,082.6 s, class 8a 148.0 s, class 9 2,368.3 s"
+ },
+ {
+  "what": "Development and test of the exact clearance fix",
+  "detail": "pilot 4's final boards of both branches dumped through the oracle (grid_dump.py) and the true pad shapes of both branches' boards after class 5 extracted (s2_padshapes.py), in .circuit-cache/jr-pilot5-exactclr-test/; a first test that held every pad at its polygon less 0.005 mm wrongly refused one pilot 4 track per branch beside FH12 land J701401.39 (exact gap 0.250 mm to a straight edge), so the check uses the true shapes; a first test also had the arc allowance with the wrong sign (the STOP track passed). A smoke run of class 9 on the 6L dump after class 8a to connection 60 (no path refused). The recorded test is exactclr-test.json.",
+  "cost": "about 186 s, 166 s and 170 s of process time for three test runs, 79 s for the smoke run, and four oracle calls of about 30 s each"
+ }
+]

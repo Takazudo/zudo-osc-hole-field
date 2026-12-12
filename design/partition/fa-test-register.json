@@ -1,0 +1,1192 @@
+{
+ "decision": "DS-362 (1)",
+ "status": "unvalidated draft; nothing adopted, validated or released; #318 HOLD",
+ "purpose": "tests that fail on the projected flat-link netlists after FA step 4b.2 (396998c3, DS-359), registered as superseded until stage 1c with pinned failure signatures; no expectation is changed. Each row closes at stage 1c by a rebind to FH12 values (old, new, reason) or by a retirement ruling; none stays open past FA10.",
+ "signature_form": "exception type and the first line of its message (scripts/stack/studies/fa_stage1b/census.py signature())",
+ "pre_fa_commit": "ff82869c",
+ "test": "scripts/partition/test_fa_test_register.py",
+ "modules": [
+  {
+   "module": "scripts.pcbgen.test_core_package_fields",
+   "discovery": "current (scripts/pcbgen)",
+   "expected": {}
+  },
+  {
+   "module": "scripts.pcbgen.test_prerequisite_package_fields",
+   "discovery": "current (scripts/pcbgen)",
+   "expected": {}
+  },
+  {
+   "module": "scripts.pcbgen.test_peripheral_ground_source",
+   "discovery": "pinned frozen study: scripts/checks/frozen-studies.json replays it at 539ff382; current-tree discovery leaves it out, so these outcomes are the current-tree run of the module",
+   "expected": {
+    "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_all_fixed_sources_and_independent_contacts": {
+     "row": "baseline",
+     "outcome": "error",
+     "signature": "ValueError: complete peripheral source inventory count changed",
+     "pre_fa": {
+      "outcome": "fail",
+      "signature": "AssertionError: '6ceef0de4aab4f1e7f52f1d1aba34efd22833638881a9b9c92a1a84950fa9d54' != '42b3f6391fba779b6c4473a1e9c5e0e332970f774ed969b513199866f0f7beec'"
+     },
+     "cause": "baseline failure before FA (hash mismatch); after the projection the inventory count check fires first, because the peripheral component sets changed by the GH to FH12 swap. Stays outside FA10."
+    },
+    "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_stage_optical_layout_transition_rejects_other_changes": {
+     "row": "baseline",
+     "outcome": "error",
+     "signature": "ValueError: stage-optical definition changed beyond declared routing and regions",
+     "pre_fa": {
+      "outcome": "error",
+      "signature": "ValueError: stage-optical netlist changed beyond free-part layout fields: RB4116"
+     },
+     "cause": "found by the DS-362 (2) census, not named in the ruling: baseline failure before FA; schematic/boards/osc-stage-optical.net now carries six CLT-104-02-L-D-BE-K-TR joint sockets in place of six BM08B-GHS-TBT(LF)(SN) headers (DS-359), so the connectivity check fires before the layout-field check. Stays outside FA10. FA step 5 (DS-363, DS-366): design/boards/osc-stage-optical.json keepouts UNSELECTED-BULK-2/3 follow the tier A EL cut to x 214.5, so the definition check now fires first."
+    },
+    "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_epoch_chain_is_reproducible_and_display_proof_rejects_geometry_changes": {
+     "row": "baseline_unchanged",
+     "outcome": "error",
+     "signature": "KeyError: 'RB1122'",
+     "pre_fa": {
+      "outcome": "error",
+      "signature": "KeyError: 'RB1122'"
+     }
+    },
+    "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_metadata_epoch_requires_unchanged_supply_source": {
+     "row": "baseline_unchanged",
+     "outcome": "error",
+     "signature": "KeyError: 'RB1122'",
+     "pre_fa": {
+      "outcome": "error",
+      "signature": "KeyError: 'RB1122'"
+     }
+    },
+    "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_feedback_epoch_rejects_changes_beyond_named_identities": {
+     "row": "baseline_unchanged",
+     "outcome": "error",
+     "signature": "ValueError: IO report changed beyond the exact feedback identities/netlist hash",
+     "pre_fa": {
+      "outcome": "error",
+      "signature": "ValueError: IO report changed beyond the exact feedback identities/netlist hash"
+     }
+    }
+   },
+   "other_tests": "pass",
+   "retired_tests": [
+    "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_netclass_transition_rejects_any_other_netlist_change",
+    "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_source_bridge_accounting_and_invalid_declaration"
+   ]
+  },
+  {
+   "module": "scripts.pcbgen.test_native_component_fields",
+   "discovery": "current (scripts/pcbgen)",
+   "expected": {
+    "scripts.pcbgen.test_native_component_fields.NativeComponentFieldsTests.test_complete_inventory_and_distinct_native_properties": {
+     "row": "baseline",
+     "outcome": "fail",
+     "signature": "AssertionError: 3765 != 3787",
+     "pre_fa": {
+      "outcome": "fail",
+      "signature": "AssertionError: 3865 != 3787"
+     },
+     "cause": "found by the DS-362 (2) census, not named in the ruling: baseline failure before FA (K rows 3865 against the expectation 3787); the flat-link projection (396998c3, DS-359) removes 196 GH headers from osc-core.net (123 BM03B, 63 BM08B, 10 BM07B) and adds 62 FH12 links, so the count is 3731. Stays outside FA10. Step 2 (DS-363) adds the 34 SUB K parts: 3765."
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "step": "2+3",
+   "decision": "DS-363",
+   "change": "test_gh_stable moved from passes_by_construction to a superseded row with its step 2 signature; the test is unchanged",
+   "old": [
+    {
+     "module": "scripts.checks.test_gh_stable",
+     "decision": "DS-362 (4)",
+     "row": "passes by construction under fh12_flat_link; the test is unchanged",
+     "basis": "under fh12_flat_link connector_packing35.main() keeps the retained GH packing (85b90f23, DS-361), and the freeze test scripts/checks/test_connector_packing35.py FlatLinkFreeze pins design/partition/connector-packing-candidate.json to its pre-FA sha256 67708752064be35ba4443de5352cb90519bc5a39ab5d9559608481d02fbff27a (all bytes except partition_source_digest, which DS-361 lets refresh)",
+     "premise_check": "read, not assumed: connector_packing35.candidate() is not frozen; it packs from design/reports/io-partition.json, and test_gh_stable compares it and the retained file with the live crossing set of io-partition.json. It passes at HEAD because that crossing set is unchanged since ff82869c. A step that changes the crossing set (step 2 frees OSC_OCT on O2/O4 and adds four SUB nets, DS-358) changes this outcome; the step 2 probe (records/step2-probe-regen.txt) already showed candidate() stopping with 'GH header slots run short for /O2/SUB_SEL_A'. That change returns for a ruling (DS-362 return conditions).",
+     "expected": "pass"
+    }
+   ],
+   "new": "modules[scripts.checks.test_gh_stable]"
+  },
+  {
+   "step": "2+3",
+   "decision": "DS-363",
+   "test": "scripts.pcbgen.test_prerequisite_package_fields.PrerequisitePackageFieldsTests.test_control_all_packages_units_and_fixed_panel_hardware",
+   "field": "signature and control_packages.now",
+   "old": [
+    "AssertionError: 339 != 418",
+    339
+   ],
+   "new": [
+    "AssertionError: 341 != 418",
+    341
+   ],
+   "reason": "the SUB port assigns SW201 and SW401 (2MS3T1B1M2QES) to P (DS-354, DS-363 domain exception); no other P reference changes"
+  },
+  {
+   "step": "2+3",
+   "decision": "DS-363",
+   "test": "scripts.pcbgen.test_native_component_fields.NativeComponentFieldsTests.test_complete_inventory_and_distinct_native_properties",
+   "field": "signature",
+   "old": "AssertionError: 3731 != 3787",
+   "new": "AssertionError: 3765 != 3787",
+   "reason": "the SUB port adds 34 K parts (17 per O2/O4 family) to osc-core.net; baseline failure, signature only"
+  },
+  {
+   "step": "5",
+   "decision": "DS-366",
+   "test": "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_stage_optical_layout_transition_rejects_other_changes",
+   "field": "signature",
+   "old": "ValueError: stage-optical netlist connectivity changed",
+   "new": "ValueError: stage-optical definition changed beyond declared routing and regions",
+   "reason": "the EL cut (tier A boards/EL/reserves and board_bulk_reserve) changes the UNSELECTED-BULK-2/3 keepouts of design/boards/osc-stage-optical.json; baseline failure, signature only"
+  },
+  {
+   "step": "6",
+   "decision": "DS-362 (3)",
+   "test": "test_stack_mechanics.TestAttemptA3.test_pins_are_current",
+   "field": "signature",
+   "old": "AssertionError: False is not true : S-GEOM",
+   "new": "AssertionError: False is not true : S-FIX",
+   "reason": "S-GEOM refreshed through refresh_pins (scripts/stack/studies/fa_stage1b/pins.json, cited fields unchanged); the next stale pin is S-FIX: fixing-sites.json fixings now carry the SLV-U1 and sleeve board-edge findings of the cut K (DS-372 open findings), cited content changed, not refreshed"
+  },
+  {
+   "step": "6",
+   "decision": "DS-362 (3)",
+   "test": "test_stack_mechanics.TestReviewFindings.test_f2_candidate_hash_is_recorded_and_current",
+   "field": "outcome",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: 'a1cfa01538aad4a5bd7ca641dde6f385bef726579885e51f16a6f8fd55876ea9' != '502a3726e9b164b1b0864fe3e2f76ca95f56762aed92d9af5ffea568ac59cb18'"
+   },
+   "new": {
+    "outcome": "pass"
+   },
+   "reason": "the S-GEOM pin is refreshed through refresh_pins to the current stack-candidate.json; the row leaves the register"
+  },
+  {
+   "step": "6",
+   "decision": "DS-362 (3)",
+   "test": "test_stack_mechanics.TestTerms.test_repository_sources_unchanged",
+   "field": "signature",
+   "old": "AssertionError: False is not true : S-PART",
+   "new": "AssertionError: False is not true : S-MECH",
+   "reason": "S-PART refreshed through refresh_pins (cited fields unchanged); the next stale pin is S-MECH: mechanical-candidate.json changed in 73771f3f with K-SUP-1 and the DS-363 report-only block; its cited content is not re-checked in DS-362 (3), so it is held"
+  },
+  {
+   "step": "1c",
+   "decision": "DS-362 (1), DS-375",
+   "test": "scripts.pcbgen.test_core_package_fields.CorePackageFieldsTests.test_source_rotations_distinguish_master_header_and_library_terminal",
+   "field": "row",
+   "old": {
+    "row": "superseded",
+    "outcome": "error",
+    "signature": "KeyError: 'J900002'",
+    "pre_fa": {
+     "outcome": "pass"
+    },
+    "cause": "J900002 is the K master header BM08B-GHS-TBT(LF)(SN) (JST_GH8_BM_TopEntry) in schematic/boards/osc-core.net at ff82869c; the flat-link projection (396998c3, DS-359) emits FH12 links and no GH header, so the reference no longer exists",
+    "closes": "stage 1c: rebind to the FH12 master link part (old, new, reason) or retirement ruling"
+   },
+   "new": {
+    "outcome": "pass"
+   },
+   "reason": "rebound to FH12 values: J900002 (K master GH header, source angle 180) is absent after the flat-link projection (DS-359); the 62 K FH12 link connectors carry no source angle (pose from the retained placement, DS-350) and are added to the expected set of references without one"
+  },
+  {
+   "step": "1c",
+   "decision": "DS-362 (1), DS-375",
+   "test": "scripts.pcbgen.test_prerequisite_package_fields.PrerequisitePackageFieldsTests.test_control_all_packages_units_and_fixed_panel_hardware",
+   "field": "row",
+   "old": {
+    "row": "superseded",
+    "outcome": "fail",
+    "signature": "AssertionError: 341 != 418",
+    "pre_fa": {
+     "outcome": "pass"
+    },
+    "cause": "control (P) packages fall from 418 to 339, a net change of 79: 127 GH headers BM03B-GHS-TBT(LF)(SN) leave and 48 flat-link parts enter (42 FH12, 6 TW-04-02-L-D-170-SM-P-TR joint stackers, DS-359). No non-GH reference is missing. The ruling's wording '79 missing references' is the net figure; the reference lists below are the evidence. Step 2 (DS-363) then adds the two SUB toggles SW201 and SW401 to P: 341.",
+    "control_packages": {
+     "pre_fa": 418,
+     "now": 341,
+     "removed_gh_headers": [
+      "J900052",
+      "J900054",
+      "J900056",
+      "J900058",
+      "J900134",
+      "J900136",
+      "J900138",
+      "J900140",
+      "J900142",
+      "J900144",
+      "J900146",
+      "J900148",
+      "J900150",
+      "J900152",
+      "J900154",
+      "J900156",
+      "J900158",
+      "J900160",
+      "J900162",
+      "J900164",
+      "J900166",
+      "J900168",
+      "J900170",
+      "J900172",
+      "J900174",
+      "J900176",
+      "J900178",
+      "J900180",
+      "J900182",
+      "J900184",
+      "J900186",
+      "J900188",
+      "J900190",
+      "J900192",
+      "J900194",
+      "J900196",
+      "J900198",
+      "J900200",
+      "J900202",
+      "J900204",
+      "J900206",
+      "J900208",
+      "J900210",
+      "J900212",
+      "J900214",
+      "J900216",
+      "J900218",
+      "J900220",
+      "J900222",
+      "J900224",
+      "J900226",
+      "J900228",
+      "J900230",
+      "J900232",
+      "J900234",
+      "J900236",
+      "J900238",
+      "J900240",
+      "J900242",
+      "J900244",
+      "J900246",
+      "J900248",
+      "J900250",
+      "J900252",
+      "J900254",
+      "J900256",
+      "J900258",
+      "J900260",
+      "J900262",
+      "J900264",
+      "J900266",
+      "J900268",
+      "J900270",
+      "J900272",
+      "J900274",
+      "J900276",
+      "J900278",
+      "J900280",
+      "J900282",
+      "J900284",
+      "J900286",
+      "J900288",
+      "J900290",
+      "J900292",
+      "J900294",
+      "J900296",
+      "J900298",
+      "J900300",
+      "J900302",
+      "J900304",
+      "J900306",
+      "J900308",
+      "J900310",
+      "J900312",
+      "J900314",
+      "J900316",
+      "J900318",
+      "J900320",
+      "J900322",
+      "J900324",
+      "J900326",
+      "J900328",
+      "J900330",
+      "J900332",
+      "J900334",
+      "J900336",
+      "J900338",
+      "J900340",
+      "J900342",
+      "J900344",
+      "J900346",
+      "J900348",
+      "J900350",
+      "J900352",
+      "J900354",
+      "J900356",
+      "J900358",
+      "J900360",
+      "J900362",
+      "J900364",
+      "J900366",
+      "J900368",
+      "J900370",
+      "J900372",
+      "J900374",
+      "J900376",
+      "J900378"
+     ],
+     "removed_mpn": "BM03B-GHS-TBT(LF)(SN)",
+     "added_flat_link_parts": {
+      "J60102": "TW-04-02-L-D-170-SM-P-TR",
+      "J60202": "TW-04-02-L-D-170-SM-P-TR",
+      "J60302": "TW-04-02-L-D-170-SM-P-TR",
+      "J60402": "TW-04-02-L-D-170-SM-P-TR",
+      "J60502": "TW-04-02-L-D-170-SM-P-TR",
+      "J60602": "TW-04-02-L-D-170-SM-P-TR",
+      "J701101": "FH12-8S-0.5SH(55)",
+      "J701201": "FH12-8S-0.5SH(55)",
+      "J702301": "FH12-14S-0.5SH(55)",
+      "J702401": "FH12-14S-0.5SH(55)",
+      "J702501": "FH12-14S-0.5SH(55)",
+      "J702601": "FH12-14S-0.5SH(55)",
+      "J702701": "FH12-26S-0.5SH(55)",
+      "J702801": "FH12-14S-0.5SH(55)",
+      "J702901": "FH12-8S-0.5SH(55)",
+      "J703001": "FH12-8S-0.5SH(55)",
+      "J703101": "FH12-8S-0.5SH(55)",
+      "J703201": "FH12-8S-0.5SH(55)",
+      "J703301": "FH12-8S-0.5SH(55)",
+      "J703401": "FH12-14S-0.5SH(55)",
+      "J703501": "FH12-14S-0.5SH(55)",
+      "J703601": "FH12-8S-0.5SH(55)",
+      "J703701": "FH12-26S-0.5SH(55)",
+      "J703801": "FH12-14S-0.5SH(55)",
+      "J703901": "FH12-40S-0.5SH(55)",
+      "J704001": "FH12-40S-0.5SH(55)",
+      "J704101": "FH12-8S-0.5SH(55)",
+      "J704201": "FH12-14S-0.5SH(55)",
+      "J704301": "FH12-26S-0.5SH(55)",
+      "J704401": "FH12-8S-0.5SH(55)",
+      "J704501": "FH12-8S-0.5SH(55)",
+      "J704601": "FH12-8S-0.5SH(55)",
+      "J704701": "FH12-8S-0.5SH(55)",
+      "J704801": "FH12-8S-0.5SH(55)",
+      "J704901": "FH12-8S-0.5SH(55)",
+      "J705001": "FH12-8S-0.5SH(55)",
+      "J705101": "FH12-8S-0.5SH(55)",
+      "J705201": "FH12-8S-0.5SH(55)",
+      "J705301": "FH12-8S-0.5SH(55)",
+      "J705401": "FH12-8S-0.5SH(55)",
+      "J705501": "FH12-8S-0.5SH(55)",
+      "J705601": "FH12-8S-0.5SH(55)",
+      "J705701": "FH12-8S-0.5SH(55)",
+      "J705801": "FH12-8S-0.5SH(55)",
+      "J705901": "FH12-8S-0.5SH(55)",
+      "J706001": "FH12-8S-0.5SH(55)",
+      "J706101": "FH12-8S-0.5SH(55)",
+      "J706201": "FH12-8S-0.5SH(55)"
+     },
+     "added_sub_toggles": {
+      "SW201": "2MS3T1B1M2QES",
+      "SW401": "2MS3T1B1M2QES"
+     }
+    },
+    "closes": "stage 1c: rebind to the flat-link package count (old, new, reason) or retirement ruling"
+   },
+   "new": {
+    "outcome": "pass"
+   },
+   "reason": "rebound to the flat-link package count: 418 to 341 (127 BM03B GH headers leave, 42 FH12 and 6 TW-04-02 stackers enter, SW201 and SW401 move to P by DS-365); fixed hardware 139 to 141 (SW201, SW401; rotation by lock exception, DS-355, DS-375); parts without a source angle add the 48 flat-link parts"
+  },
+  {
+   "step": "1c",
+   "decision": "DS-376 (4)",
+   "test": "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_netclass_transition_rejects_any_other_netlist_change",
+   "field": "row",
+   "old": {
+    "row": "superseded",
+    "outcome": "error",
+    "signature": "ValueError: octave netlist changed beyond the AGND class declaration",
+    "pre_fa": {
+     "outcome": "pass"
+    },
+    "cause": "schematic/boards/osc-octave-1.net: two BM07B-GHS-TBT(LF)(SN) headers are replaced by one FH12-8S-0.5SH(55) link (DS-359); no other component or value changes",
+    "closes": "stage 1c: rebind or retirement ruling"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-376",
+    "label": "historical, wire-harness design",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/pcbgen/test_peripheral_ground_source.py",
+     "commit": "539ff382dc5d4490f20603033e2940f768f349a0",
+     "superseded_by": "0bf32f593b6136feb64c47725d2bc813cc80d661",
+     "command": "scripts/checks/frozen_studies.py replay",
+     "result": "pass (10 tests of the module)"
+    }
+   },
+   "reason": "the test belongs to the wire-harness (GH) design; it replays unchanged and passes at the parent of the commit that superseded it, and current-tree discovery and every gate leave the module out"
+  },
+  {
+   "step": "1c",
+   "decision": "DS-376 (4)",
+   "test": "scripts.pcbgen.test_peripheral_ground_source.PeripheralGroundSourceTests.test_source_bridge_accounting_and_invalid_declaration",
+   "field": "row",
+   "old": {
+    "row": "superseded",
+    "outcome": "error",
+    "signature": "ValueError: netlist ground contacts differ from independent partition/io source",
+    "pre_fa": {
+     "outcome": "pass"
+    },
+    "cause": "the netlist ground contacts now come from FH12 links and CLT/TW joint parts, while partition.json connectors (tier C, DS-361) keeps the GH contacts; the independent source and the projected netlist therefore differ by design",
+    "decisions": [
+     "DS-362",
+     "DS-361"
+    ],
+    "closes": "stage 1c: rebind or retirement ruling"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-376",
+    "label": "historical, wire-harness design",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/pcbgen/test_peripheral_ground_source.py",
+     "commit": "539ff382dc5d4490f20603033e2940f768f349a0",
+     "superseded_by": "0bf32f593b6136feb64c47725d2bc813cc80d661",
+     "command": "scripts/checks/frozen_studies.py replay",
+     "result": "pass (10 tests of the module)"
+    }
+   },
+   "reason": "the test belongs to the wire-harness (GH) design; it replays unchanged and passes at the parent of the commit that superseded it, and current-tree discovery and every gate leave the module out"
+  },
+  {
+   "step": "1c",
+   "decision": "DS-376 (4)",
+   "test": "scripts.checks.test_connector_packing35.Fixings.test_every_current_site_clears_the_fixings",
+   "field": "row",
+   "old": {
+    "row": "superseded",
+    "outcome": "error",
+    "signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A",
+    "pre_fa": {
+     "outcome": "pass"
+    },
+    "cause": "FA stage 1b step 2 (DS-358) frees OSC_OCT on O2/O4 and adds the four SUB crossing nets to design/reports/io-partition.json; connector_packing35.candidate() packs the live crossing set into the GH header slots and stops at /O2/SUB_SEL_A. DS-363 rules that no GH output is refreshed from the SUB crossing set: under fh12_flat_link the retained packing stays frozen (test_connector_packing35 FlatLinkFreeze) and link coverage is owned by test_link_coverage",
+    "closes": "stage 1c: retire with the GH packing, or rebind to the FH12 link slots (old, new, reason)",
+    "decisions": [
+     "DS-363",
+     "DS-358"
+    ]
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-376",
+    "label": "historical, wire-harness design",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_connector_packing35.py",
+     "commit": "24f0c6afaf840375e0b6844d632445bec1f6fdf7",
+     "superseded_by": "628ca9e891c9face1f6dac3081a8f8695c641f63",
+     "command": "scripts/checks/frozen_studies.py replay",
+     "result": "pass (11 tests of the module)"
+    }
+   },
+   "reason": "the test belongs to the wire-harness (GH) design; it replays unchanged and passes at the parent of the commit that superseded it, and current-tree discovery and every gate leave the module out"
+  },
+  {
+   "step": "1c",
+   "decision": "DS-376 (4)",
+   "test": "scripts.checks.test_connector_packing35.Fixings.test_only_the_recorded_pre_existing_conflict_is_listed",
+   "field": "row",
+   "old": {
+    "row": "superseded",
+    "outcome": "error",
+    "signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A",
+    "pre_fa": {
+     "outcome": "pass"
+    },
+    "cause": "FA stage 1b step 2 (DS-358) frees OSC_OCT on O2/O4 and adds the four SUB crossing nets to design/reports/io-partition.json; connector_packing35.candidate() packs the live crossing set into the GH header slots and stops at /O2/SUB_SEL_A. DS-363 rules that no GH output is refreshed from the SUB crossing set: under fh12_flat_link the retained packing stays frozen (test_connector_packing35 FlatLinkFreeze) and link coverage is owned by test_link_coverage",
+    "closes": "stage 1c: retire with the GH packing, or rebind to the FH12 link slots (old, new, reason)",
+    "decisions": [
+     "DS-363",
+     "DS-358"
+    ]
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-376",
+    "label": "historical, wire-harness design",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_connector_packing35.py",
+     "commit": "24f0c6afaf840375e0b6844d632445bec1f6fdf7",
+     "superseded_by": "628ca9e891c9face1f6dac3081a8f8695c641f63",
+     "command": "scripts/checks/frozen_studies.py replay",
+     "result": "pass (11 tests of the module)"
+    }
+   },
+   "reason": "the test belongs to the wire-harness (GH) design; it replays unchanged and passes at the parent of the commit that superseded it, and current-tree discovery and every gate leave the module out"
+  },
+  {
+   "step": "1c",
+   "decision": "DS-376 (4)",
+   "test": "scripts.checks.test_connector_packing35.JackSites.test_current_packing_uses_every_site",
+   "field": "row",
+   "old": {
+    "row": "superseded",
+    "outcome": "error",
+    "signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A",
+    "pre_fa": {
+     "outcome": "pass"
+    },
+    "cause": "FA stage 1b step 2 (DS-358) frees OSC_OCT on O2/O4 and adds the four SUB crossing nets to design/reports/io-partition.json; connector_packing35.candidate() packs the live crossing set into the GH header slots and stops at /O2/SUB_SEL_A. DS-363 rules that no GH output is refreshed from the SUB crossing set: under fh12_flat_link the retained packing stays frozen (test_connector_packing35 FlatLinkFreeze) and link coverage is owned by test_link_coverage",
+    "closes": "stage 1c: retire with the GH packing, or rebind to the FH12 link slots (old, new, reason)",
+    "decisions": [
+     "DS-363",
+     "DS-358"
+    ]
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-376",
+    "label": "historical, wire-harness design",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_connector_packing35.py",
+     "commit": "24f0c6afaf840375e0b6844d632445bec1f6fdf7",
+     "superseded_by": "628ca9e891c9face1f6dac3081a8f8695c641f63",
+     "command": "scripts/checks/frozen_studies.py replay",
+     "result": "pass (11 tests of the module)"
+    }
+   },
+   "reason": "the test belongs to the wire-harness (GH) design; it replays unchanged and passes at the parent of the commit that superseded it, and current-tree discovery and every gate leave the module out"
+  },
+  {
+   "step": "1c",
+   "decision": "DS-376 (4)",
+   "test": "setUpClass (scripts.checks.test_gh_stable.StableHeaders)",
+   "field": "row",
+   "old": {
+    "row": "superseded",
+    "outcome": "error",
+    "signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A",
+    "pre_fa": {
+     "outcome": "pass"
+    },
+    "cause": "FA stage 1b step 2 (DS-358) frees OSC_OCT on O2/O4 and adds the four SUB crossing nets to design/reports/io-partition.json; connector_packing35.candidate() packs the live crossing set into the GH header slots and stops at /O2/SUB_SEL_A. DS-363 rules that no GH output is refreshed from the SUB crossing set: under fh12_flat_link the retained packing stays frozen (test_connector_packing35 FlatLinkFreeze) and link coverage is owned by test_link_coverage",
+    "closes": "stage 1c: retire with the GH packing, or rebind to the FH12 link slots (old, new, reason)",
+    "decisions": [
+     "DS-363",
+     "DS-362 (4)"
+    ],
+    "module_row": {
+     "module": "scripts.checks.test_gh_stable",
+     "discovery": "current (scripts/checks)",
+     "step": "2+3",
+     "whole_module": true,
+     "note": "the module has one class whose setUpClass calls candidate(); the class error is its only outcome, so no other test of the module runs"
+    }
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-376",
+    "label": "historical, wire-harness design",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_gh_stable.py",
+     "commit": "24f0c6afaf840375e0b6844d632445bec1f6fdf7",
+     "superseded_by": "628ca9e891c9face1f6dac3081a8f8695c641f63",
+     "command": "scripts/checks/frozen_studies.py replay",
+     "result": "pass (10 tests of the module)"
+    }
+   },
+   "reason": "the test belongs to the wire-harness (GH) design; it replays unchanged and passes at the parent of the commit that superseded it, and current-tree discovery and every gate leave the module out"
+  },
+  {
+   "step": "1c",
+   "decision": "DS-376 (1)",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+   "field": "signature",
+   "old": "AssertionError: 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b82f973eda91ba5c906ec521a' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "new": "AssertionError: '0f3f131e8afbce25a51a676ff1009fd32d5218d0dd9bba954b77042c18a7c1df' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "reason": "the K reserve cuts (tier A boards.K.reserves, scripts/partition/k_reserve_cuts.py) change design/partition/partition.json; the source-pin subtest quotes its sha256; signature only, the row stays pending re-evaluation"
+  },
+  {
+   "step": "1c",
+   "decision": "DS-376 (1), (2)",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-P35']",
+   "field": "signature",
+   "old": "AssertionError: 'a2fd4fc47e7c0d62456345b423945aa6559bd6e37aec5805fff939c5c29c06b8' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "new": "AssertionError: 'f1c429e6679704de92a521eccb42149cfdd721b141f5419b2c5de5269fa88548' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "reason": "scripts/checks/partition35.py now writes cut K reserves as pieces and reads the P zones from the control layout; the source-pin subtest quotes its sha256; signature only, the row stays pending re-evaluation"
+  },
+  {
+   "step": "1c",
+   "decision": "DS-377 (1)",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+   "field": "signature",
+   "old": "AssertionError: '0f3f131e8afbce25a51a676ff1009fd32d5218d0dd9bba954b77042c18a7c1df' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "new": "AssertionError: '54fc2fda96a0b241f07db61c9248910b05bc6b037e7aa10cdb25dc37698cff6d' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "reason": "the K bulk re-site (tier A boards.K reserves and board_bulk_reserve, scripts/partition/k_bulk_resite.py) changes design/partition/partition.json; the source-pin subtest quotes its sha256; signature only, the row stays pending re-evaluation"
+  },
+  {
+   "step": "1c",
+   "decision": "DS-378 (2)",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+   "field": "signature",
+   "old": "AssertionError: '54fc2fda96a0b241f07db61c9248910b05bc6b037e7aa10cdb25dc37698cff6d' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "new": "AssertionError: '4036639278cf11321bd1d694952e7d117bc0ea97f82c63d1557fc5b6579242e6' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "reason": "the second K bulk re-site without the service-aperture term (DS-378 (2), scripts/partition/k_bulk_resite.py) moves UNSELECTED-BULK-3 and changes design/partition/partition.json; the source-pin subtest quotes its sha256; signature only, the row stays pending re-evaluation"
+  },
+  {
+   "step": "bridge",
+   "decision": "DS-379 (a)",
+   "commit": "628ca9e891c9face1f6dac3081a8f8695c641f63",
+   "test": "scripts.stack.power_posts.test_power_posts.AttemptA2.test_repository_sources_are_current",
+   "field": "intermediate signature",
+   "outcome": "fail",
+   "signature": "AssertionError: 'b88c61417b4327d3d3f33dcb2959be2a2d76684b8bf72779576045ccbd97723d' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "source_pin": "from its failing source-pin subtests only",
+   "cause": "stale source pins of stackups and power posts; joint-design re-evaluation pending (DS-362 (3))",
+   "scope": "this commit only; the current row (stale_pending_reevaluation) accepts only its registered signatures at HEAD"
+  },
+  {
+   "step": "bridge",
+   "decision": "DS-379 (a)",
+   "commit": "628ca9e891c9face1f6dac3081a8f8695c641f63",
+   "test": "scripts.stack.power_posts.test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-P35']",
+   "field": "intermediate signature",
+   "outcome": "fail",
+   "signature": "AssertionError: '2a91b6a3ee8312635dc0e36918a2f5f38c276bba7c4261ea03344531953a69e0' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "source_pin": "S-P35 (design/stack/power-posts/joint-design.json sources)",
+   "cause": "stale source pins of stackups and power posts; joint-design re-evaluation pending (DS-362 (3))",
+   "scope": "this commit only; the current row (stale_pending_reevaluation) accepts only its registered signatures at HEAD"
+  },
+  {
+   "step": "bridge",
+   "decision": "DS-379 (a)",
+   "commit": "628ca9e891c9face1f6dac3081a8f8695c641f63",
+   "test": "scripts.stack.power_posts.test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+   "field": "intermediate signature",
+   "outcome": "fail",
+   "signature": "AssertionError: 'b88c61417b4327d3d3f33dcb2959be2a2d76684b8bf72779576045ccbd97723d' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "source_pin": "S-PART (design/stack/power-posts/joint-design.json sources)",
+   "cause": "stale source pins of stackups and power posts; joint-design re-evaluation pending (DS-362 (3))",
+   "scope": "this commit only; the current row (stale_pending_reevaluation) accepts only its registered signatures at HEAD"
+  },
+  {
+   "step": "bridge",
+   "decision": "DS-379 (a)",
+   "commit": "628ca9e891c9face1f6dac3081a8f8695c641f63",
+   "test": "scripts.stack.power_posts.test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-SUPPLY']",
+   "field": "intermediate signature",
+   "outcome": "fail",
+   "signature": "AssertionError: 'b6a2d0290f27193c0eeb4ed62483aaa60007938242101c55b4060e851eee2294' != 'db3aa8a6b91aca6eb107d42c0bc5f0fbfa83c28373c4d17488a3c6a204b8f8e9'",
+   "source_pin": "S-SUPPLY (design/stack/power-posts/joint-design.json sources)",
+   "cause": "stale source pins of stackups and power posts; joint-design re-evaluation pending (DS-362 (3))",
+   "scope": "this commit only; the current row (stale_pending_reevaluation) accepts only its registered signatures at HEAD"
+  },
+  {
+   "step": "bridge",
+   "decision": "DS-379 (a)",
+   "commit": "628ca9e891c9face1f6dac3081a8f8695c641f63",
+   "test": "scripts.stack.power_posts.test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-SUPPLY-PAGE']",
+   "field": "intermediate signature",
+   "outcome": "fail",
+   "signature": "AssertionError: '05c66fc33f5a00619f0173e054762b2ba4e37b0b7350e828f0773c3b2c2f91ca' != 'dae3d14086ab9bdc692062fa97a7541c6896d93740ef7d02867cbe579cd21d58'",
+   "source_pin": "S-SUPPLY-PAGE (design/stack/power-posts/joint-design.json sources)",
+   "cause": "stale source pins of stackups and power posts; joint-design re-evaluation pending (DS-362 (3))",
+   "scope": "this commit only; the current row (stale_pending_reevaluation) accepts only its registered signatures at HEAD"
+  },
+  {
+   "step": "bridge",
+   "decision": "DS-379 (a)",
+   "commit": "9b2721066d2522dcc72da7bc3de2eb916ffbc39a",
+   "test": "scripts.stack.power_posts.test_power_posts.AttemptA2.test_repository_sources_are_current",
+   "field": "intermediate signature",
+   "outcome": "fail",
+   "signature": "AssertionError: 'fbfd6125456387f4a104a8ab93efa5ebc73e4c9d32c98ad2ca1f4310fdd8ead7' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "source_pin": "from its failing source-pin subtests only",
+   "cause": "stale source pins of stackups and power posts; joint-design re-evaluation pending (DS-362 (3))",
+   "scope": "this commit only; the current row (stale_pending_reevaluation) accepts only its registered signatures at HEAD"
+  },
+  {
+   "step": "bridge",
+   "decision": "DS-379 (a)",
+   "commit": "9b2721066d2522dcc72da7bc3de2eb916ffbc39a",
+   "test": "scripts.stack.power_posts.test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-GEOM']",
+   "field": "intermediate signature",
+   "outcome": "fail",
+   "signature": "AssertionError: 'a1cfa01538aad4a5bd7ca641dde6f385bef726579885e51f16a6f8fd55876ea9' != '837d15da606c14a605db646c1a6b1f8915d88b65cf35e4e0320ebef6a89bb0a9'",
+   "source_pin": "S-GEOM (design/stack/power-posts/joint-design.json sources)",
+   "cause": "stale source pins of stackups and power posts; joint-design re-evaluation pending (DS-362 (3))",
+   "scope": "this commit only; the current row (stale_pending_reevaluation) accepts only its registered signatures at HEAD"
+  },
+  {
+   "step": "bridge",
+   "decision": "DS-379 (a)",
+   "commit": "9b2721066d2522dcc72da7bc3de2eb916ffbc39a",
+   "test": "scripts.stack.power_posts.test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-P35']",
+   "field": "intermediate signature",
+   "outcome": "fail",
+   "signature": "AssertionError: 'a2fd4fc47e7c0d62456345b423945aa6559bd6e37aec5805fff939c5c29c06b8' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "source_pin": "S-P35 (design/stack/power-posts/joint-design.json sources)",
+   "cause": "stale source pins of stackups and power posts; joint-design re-evaluation pending (DS-362 (3))",
+   "scope": "this commit only; the current row (stale_pending_reevaluation) accepts only its registered signatures at HEAD"
+  },
+  {
+   "step": "bridge",
+   "decision": "DS-379 (a)",
+   "commit": "9b2721066d2522dcc72da7bc3de2eb916ffbc39a",
+   "test": "scripts.stack.power_posts.test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+   "field": "intermediate signature",
+   "outcome": "fail",
+   "signature": "AssertionError: 'fbfd6125456387f4a104a8ab93efa5ebc73e4c9d32c98ad2ca1f4310fdd8ead7' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "source_pin": "S-PART (design/stack/power-posts/joint-design.json sources)",
+   "cause": "stale source pins of stackups and power posts; joint-design re-evaluation pending (DS-362 (3))",
+   "scope": "this commit only; the current row (stale_pending_reevaluation) accepts only its registered signatures at HEAD"
+  },
+  {
+   "step": "bridge",
+   "decision": "DS-379 (a)",
+   "commit": "9b2721066d2522dcc72da7bc3de2eb916ffbc39a",
+   "test": "scripts.stack.power_posts.test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-SUPPLY']",
+   "field": "intermediate signature",
+   "outcome": "fail",
+   "signature": "AssertionError: 'b6a2d0290f27193c0eeb4ed62483aaa60007938242101c55b4060e851eee2294' != 'db3aa8a6b91aca6eb107d42c0bc5f0fbfa83c28373c4d17488a3c6a204b8f8e9'",
+   "source_pin": "S-SUPPLY (design/stack/power-posts/joint-design.json sources)",
+   "cause": "stale source pins of stackups and power posts; joint-design re-evaluation pending (DS-362 (3))",
+   "scope": "this commit only; the current row (stale_pending_reevaluation) accepts only its registered signatures at HEAD"
+  },
+  {
+   "step": "bridge",
+   "decision": "DS-379 (a)",
+   "commit": "9b2721066d2522dcc72da7bc3de2eb916ffbc39a",
+   "test": "scripts.stack.power_posts.test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-SUPPLY-PAGE']",
+   "field": "intermediate signature",
+   "outcome": "fail",
+   "signature": "AssertionError: '05c66fc33f5a00619f0173e054762b2ba4e37b0b7350e828f0773c3b2c2f91ca' != 'dae3d14086ab9bdc692062fa97a7541c6896d93740ef7d02867cbe579cd21d58'",
+   "source_pin": "S-SUPPLY-PAGE (design/stack/power-posts/joint-design.json sources)",
+   "cause": "stale source pins of stackups and power posts; joint-design re-evaluation pending (DS-362 (3))",
+   "scope": "this commit only; the current row (stale_pending_reevaluation) accepts only its registered signatures at HEAD"
+  },
+  {
+   "step": "bridge",
+   "decision": "DS-379 (a), DS-376",
+   "commit": "21c01c64c8e2a19aac7ad3c4129d2ee565cb7d06",
+   "test": "scripts.checks.test_metadata_successor.MetadataSuccessorTests.test_committed_receipts_verify_against_git",
+   "field": "intermediate signature",
+   "outcome": "fail",
+   "signature": "SuccessorError: boards/osc-core/osc-core.kicad_pcb: working board bytes are not the receipt successor",
+   "cause": "DS-376 FA cause: the parts439 metadata-successor receipts bind the pre-sync board bytes, which the FA stage 1c tracked sync replaces (scripts/stack/studies/fa_stage1c/records/census-21c01c64.json; FA7 rows 16 to 18)",
+   "scope": "this commit only; no current register row"
+  },
+  {
+   "step": "bridge",
+   "decision": "DS-379 (a), DS-376",
+   "commit": "21c01c64c8e2a19aac7ad3c4129d2ee565cb7d06",
+   "test": "scripts.checks.test_metadata_successor.MetadataSuccessorTests.test_committed_receipts_verify_against_git[receipt='circuit/reviews/metadata-successors/osc-stage-optical-parts439.json']",
+   "field": "intermediate signature",
+   "outcome": "error",
+   "signature": "SuccessorError: boards/osc-stage-optical/osc-stage-optical.kicad_pcb: working board bytes are not the receipt successor",
+   "cause": "DS-376 FA cause: the parts439 metadata-successor receipts bind the pre-sync board bytes, which the FA stage 1c tracked sync replaces (scripts/stack/studies/fa_stage1c/records/census-21c01c64.json; FA7 rows 16 to 18)",
+   "scope": "this commit only; no current register row"
+  },
+  {
+   "step": "bridge",
+   "decision": "DS-379 (a), DS-376",
+   "commit": "dc4ed948bd754ab6c69f8281c4667ec101cc3f8c",
+   "test": "scripts.checks.test_metadata_successor.MetadataSuccessorTests.test_committed_receipts_verify_against_git",
+   "field": "intermediate signature",
+   "outcome": "fail",
+   "signature": "SuccessorError: boards/osc-core/osc-core.kicad_pcb: working board bytes are not the receipt successor",
+   "cause": "DS-376 FA cause: the parts439 metadata-successor receipts bind the pre-sync board bytes, which the FA stage 1c tracked sync replaces (scripts/stack/studies/fa_stage1c/records/census-21c01c64.json; FA7 rows 16 to 18)",
+   "scope": "this commit only; no current register row"
+  },
+  {
+   "step": "bridge",
+   "decision": "DS-379 (a), DS-376",
+   "commit": "dc4ed948bd754ab6c69f8281c4667ec101cc3f8c",
+   "test": "scripts.checks.test_metadata_successor.MetadataSuccessorTests.test_committed_receipts_verify_against_git[receipt='circuit/reviews/metadata-successors/osc-stage-optical-parts439.json']",
+   "field": "intermediate signature",
+   "outcome": "error",
+   "signature": "SuccessorError: boards/osc-stage-optical/osc-stage-optical.kicad_pcb: working board bytes are not the receipt successor",
+   "cause": "DS-376 FA cause: the parts439 metadata-successor receipts bind the pre-sync board bytes, which the FA stage 1c tracked sync replaces (scripts/stack/studies/fa_stage1c/records/census-21c01c64.json; FA7 rows 16 to 18)",
+   "scope": "this commit only; no current register row"
+  },
+  {
+   "step": "merge census",
+   "decision": "DS-380, DS-379 (b)",
+   "test": "test_stack_mechanics.TestTerms.test_repository_sources_unchanged",
+   "field": "signature",
+   "old": "AssertionError: False is not true : S-MECH",
+   "new": "AssertionError: False is not true : S-PART",
+   "reason": "partition.json changed after the DS-362 (3) S-PART refresh (FA stage 1c sync, DS-377 re-site and DS-378 (2) BULK-3 re-site, now 4036639278cf...); design/stack/mechanics/stackups.json is FA7 row 7 (stale, not refreshed in FA; scripts/stack/studies/fa_stage1c/records/fa7-consumers.json), so its S-PART pin and geometry block are stale ahead of S-MECH. Found by the exact-signature check of the merge census at bd99788b (uv numerical environment); the 21c01c64 and dc4ed948 census records classified both rows as registered / FA7 row 7 without an exact signature"
+  },
+  {
+   "step": "merge census",
+   "decision": "DS-380, DS-379 (b)",
+   "test": "test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+   "field": "row",
+   "old": "not registered (pass at 19f3ced9; fail since 21c01c64)",
+   "new": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'sta[320 chars]6': '4036639278cf11321bd1d694952e7d117bc0ea97f[66152 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}"
+   },
+   "reason": "partition.json changed after the DS-362 (3) S-PART refresh (FA stage 1c sync, DS-377 re-site and DS-378 (2) BULK-3 re-site, now 4036639278cf...); design/stack/mechanics/stackups.json is FA7 row 7 (stale, not refreshed in FA; scripts/stack/studies/fa_stage1c/records/fa7-consumers.json), so its S-PART pin and geometry block are stale ahead of S-MECH. Found by the exact-signature check of the merge census at bd99788b (uv numerical environment); the 21c01c64 and dc4ed948 census records classified both rows as registered / FA7 row 7 without an exact signature"
+  },
+  {
+   "step": "JR CI repair",
+   "decision": "DS-382",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+   "field": "signature",
+   "old": "AssertionError: '4036639278cf11321bd1d694952e7d117bc0ea97f82c63d1557fc5b6579242e6' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "new": "AssertionError: 'ee0094e852f54c48a7a1c35f762f1132ecb5df0f8abda297a902d0a2cc19502b' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "reason": "the DS-382 JR CI repair cuts the JR future-output-protection reserve around the FH12 link fields, which changes jack_reservation_receipt in design/partition/partition.json; the source-pin subtest quotes its sha256; signature only, the row stays pending re-evaluation"
+  },
+  {
+   "step": "JR CI repair",
+   "decision": "DS-382",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-P35']",
+   "field": "signature",
+   "old": "AssertionError: 'f1c429e6679704de92a521eccb42149cfdd721b141f5419b2c5de5269fa88548' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "new": "AssertionError: '48278e8f4c85ef0d0264cb45b7c84fe24ea0b1c837813b876bfd84ccbb191860' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "reason": "the DS-382 JR CI repair adds the FH12 link-field cut to scripts/checks/partition35.py jack_reservation_keepouts; the source-pin subtest quotes its sha256; signature only, the row stays pending re-evaluation"
+  },
+  {
+   "step": "JR CI repair",
+   "decision": "DS-382",
+   "test": "test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+   "field": "signature",
+   "old": "AssertionError: {'sta[320 chars]6': '4036639278cf11321bd1d694952e7d117bc0ea97f[66152 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "new": "AssertionError: {'sta[320 chars]6': 'ee0094e852f54c48a7a1c35f762f1132ecb5df0f8[66152 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "reason": "the geometry block quotes the partition.json sha256, which the DS-382 JR reserve cut changes (4036639278cf... -> ee0094e852f5...); signature only, stackups.json stays FA7 row 7 (stale)"
+  },
+  {
+   "step": "T11 octave mutation fixture",
+   "decision": "DS-388",
+   "test": "bash scripts/kicad/run.sh python3 scripts/pcbgen/fixtures/check_octave_mutations.py",
+   "field": "row",
+   "old": "ValueError: native DRC incomplete",
+   "new": "pass; row retired",
+   "reason": "the fixture checks O1 only; O1 regenerated under the DS-388 FH12 escape neck-down passes its unmutated check (0 DRC errors, 0 unconnected, parity 0) and all 14 rejection controls, including the three DS-388 cases; the verifier requires a passing row to be retired"
+  },
+  {
+   "step": "T11 EL regeneration",
+   "decision": "DS-388",
+   "test": "bash scripts/kicad/run.sh python3 scripts/pcbgen/check_stage_optical.py --disposable",
+   "field": "signature",
+   "old": "ValueError: native DRC gate failed: 181 errors, 22 unconnected, 0 parity",
+   "new": "ValueError: native DRC gate failed: 0 errors, 14 unconnected, 0 parity",
+   "reason": "DS-388 allows committing a regenerated EL with 0 DRC errors and parity 0 with open edges; it replaces the pre-FA copper that shorted the new FH12 lands, so 181 errors become 0 and 22 unconnected become 14"
+  },
+  {
+   "step": "T11 octave check",
+   "decision": "DS-388",
+   "test": "bash scripts/kicad/run.sh python3 scripts/pcbgen/check_octave.py --disposable",
+   "field": "cause",
+   "old": "class A DRC errors at all three FH12 parts",
+   "new": "O1 and O3 pass; O5 keeps one open edge on XFE31B748A31181E56A8B",
+   "reason": "signature unchanged (ValueError: native DRC incomplete); DS-388 step B passed on O1 and O3 and failed on O5"
+  },
+  {
+   "step": "T11 FH12 escape",
+   "decision": "DS-388",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-P35']",
+   "field": "signature",
+   "old": "AssertionError: '48278e8f4c85ef0d0264cb45b7c84fe24ea0b1c837813b876bfd84ccbb191860' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "new": "AssertionError: '5545857459326254d4b6dde1797b35062154f286572afb70db1fbcf3c1363f45' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "reason": "DS-388 step B adds the declared FH12 escape board minimum (0.2 -> 0.15 mm on O1, O3 and O5) to scripts/checks/partition35.py; the source-pin subtest quotes its sha256; signature only, the row stays pending re-evaluation"
+  }
+ ],
+ "stale_study_evidence": [
+  {
+   "module": "scripts.stack.studies.mc04_s8_replacement.test_replacement",
+   "test": "test_replacement.Study.test_result_is_a_fresh_build",
+   "decision": "DS-364 (a)",
+   "outcome": "fail",
+   "signature": "AssertionError: '{\\n [55247 chars]     10.95,\\n     84.95,\\n     87.12,\\n     23[2917 chars]n}\\n' != '{\\n [55247 chars]     34.11,\\n     84.95,\\n     87.12,\\n     23[2916 chars]n}\\n'",
+   "pre_fa": {
+    "outcome": "pass"
+   },
+   "cause": "the MC04-S8 replacement study rebuilds its result from design/partition/partition.json and floorplan-candidate.json, which steps 2 and 3 change (SUB K parts); the study record is historical evidence and keeps its pin",
+   "checked_by": "the DS-362 (2) census (scripts/stack/studies/fa_stage1b/census.py); not rerun by test_fa_test_register because the module takes about 1050 s"
+  },
+  {
+   "module": "design/architecture-278/implementation/stage36/whole-layout-review (pinned in scripts/checks/frozen-studies.json; current-tree census group only)",
+   "test": "test_source.ReviewSource.test_incumbent_polygons_exact_sign_conversion",
+   "decision": "DS-366",
+   "outcome": "fail",
+   "signature_prefix": "AssertionError: Lists differ: [[1, 194], [94, 194], [94, 176], [317, 176], [317, 292], [1, 292]] != [[1, 194], [24.55, 194], [24.55, 176.98], [38.45, 176",
+   "pre_fa": {
+    "outcome": "pass"
+   },
+   "cause": "the stage 36 review compares its incumbent P polygon with the live partition P outline, which step 5 changes (tier A boards/P/outline: tabs and RV601 notch); its gate is the replay at the pinned commit, which FA does not change; the study keeps its pin",
+   "checked_by": "the DS-362 (2) census pinned_current_tree group"
+  }
+ ],
+ "baseline_check_failures": [
+  {
+   "check": "scripts/stack/geometry/check.py",
+   "report": "design/stack/geometry/check-report.json",
+   "decision": "DS-366",
+   "verdict": "FAIL",
+   "error_count": 112,
+   "by_check": {
+    "fixing_reach": 112
+   },
+   "errors_sha256": "c3a715be1d089941e7c33a5be8914a5c49e701300cd78d7e0022963c1ce4ed5f",
+   "errors_sha256_form": "sha256 of json.dumps(sorted('<check>: <error>' for every error of every check))",
+   "pre_fa": "the same 112 errors with the same digest at ff82869c and at e650ae56",
+   "cause": "baseline: fixing_reach pairs that miss the 40 mm reach on the K and front side; not an FA cause; FA step 5 leaves the set unchanged"
+  }
+ ],
+ "stale_after_cutout": {
+  "decision": "DS-372, DS-373",
+  "rule": "FA step 6: tests whose analysis case has no target position on the cut K (DS-256 cut-out x 4..98, y 8..118.5) are registered stale with their pinned signatures; no expectation is changed; they close at stage 1c (the 252 registered cut-out parts) or step 5d (SLV-U1 and the mechanics sleeve sets)",
+  "modules": [
+   {
+    "module": "scripts.stack.thermal.test_thermal",
+    "discovery": "current (python3, repository root)",
+    "pre_fa": {
+     "outcome": "pass"
+    },
+    "cause": "the 40 mm cell variant of finding 03 puts K power points of GH-era floorplan parts inside the cut-out into cell (1, 1) (x 40..80, y 40..80), which lies wholly in the cut-out; those parts are among the 252 registered in fa8-gate.json step 6 cutout_placements",
+    "closes": "stage 1c: retained placement replaces the 252 cut-out parts",
+    "expected": {
+     "scripts.stack.thermal.test_thermal.Findings.test_finding_03_cells_follow_k_and_the_cell_term": {
+      "outcome": "error",
+      "signature": "ValueError: K power in cells outside K: {(1, 1): 0.16799999999999998}"
+     }
+    }
+   },
+   {
+    "module": "test_stack_mechanics",
+    "discovery": "scripts/stack/mechanics as working directory, throwaway uv environment from scripts/pcbgen/numerical-requirements.txt (scipy is not installed in the base interpreter, so the plain-python census records an import error before and after FA)",
+    "pre_fa": {
+     "outcome": "pass"
+    },
+    "cause": "DS-73 and the DS-256 cut-out: the a5 st08_a1_sleeves case (JL-SUP-1 at (6.5, 22.5)) and the unchanged a6 sets (SLV-U1 at (74, 28)) hold fixings off the cut K, which the grillage refuses; the regions, corners and farthest points follow the cut K outline; S-GEOM and S-PART are refreshed under DS-362 (3), S-FIX and S-MECH stay stale (S-PART and the geometry block are stale again after the later partition.json changes; merge-census history rows); stackups.json a5 case and design/stack/mechanics/README.md are registered stale in design/partition/fa-open-findings.json",
+    "closes": "step 5d: SLV-U1 site and the ST-03 and ST-08 mechanics on the cut K (DS-372)",
+    "expected": {
+     "setUpClass (test_stack_mechanics.TestAttemptA6)": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA3.test_item1_regions_reach_no_point_outside_k": {
+      "outcome": "fail",
+      "signature": "AssertionError: False is not true"
+     },
+     "test_stack_mechanics.TestAttemptA3.test_pins_are_current": {
+      "outcome": "fail",
+      "signature": "AssertionError: False is not true : S-FIX"
+     },
+     "test_stack_mechanics.TestAttemptA5.test_farthest_points_match_st08": {
+      "outcome": "fail",
+      "signature": "AssertionError: 156.0905 != 156.2 within 1 places (0.10949999999999704 difference)"
+     },
+     "test_stack_mechanics.TestAttemptA5.test_list_figures": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (6.5, 22.5) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA5.test_push_bounds": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (6.5, 22.5) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA7.test_f10_one_model_per_key_and_a_bounded_cache": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA7.test_f1_corners_keyed_by_coordinates": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (6.5, 22.5) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA7.test_f2_grid_heading_and_labels_are_computed": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA7.test_f5_stale_map_is_not_published": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA7.test_f6_snap_bounded_for_every_set_and_outside_fails": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA7.test_f7_push_load_and_reading_share_their_nodes": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA7.test_f8_empty_region_and_rows_per_set": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA7.test_f9_map_pitch_is_a_whole_multiple_of_the_grid": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA8.test_f10_one_render_builds_each_distinct_model_once": {
+      "outcome": "fail",
+      "signature": "AssertionError: False is not true"
+     },
+     "test_stack_mechanics.TestAttemptA8.test_f1_thresholds_and_corners_make_the_map_current": {
+      "outcome": "fail",
+      "signature": "AssertionError: False is not true"
+     },
+     "test_stack_mechanics.TestAttemptA8.test_f2_point_in_a_dropped_strip_is_na_off_cover_only": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA8.test_f3_needs_design_heading_names_a_stale_map": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA8.test_f4_threshold_and_corner_word_are_computed": {
+      "outcome": "fail",
+      "signature": "AssertionError: False is not true"
+     },
+     "test_stack_mechanics.TestAttemptA8.test_f5_one_tolerance_on_both_sides_of_a_node_line": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA8.test_f6_strain_clause_is_computed": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (74.0, 28.0) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestAttemptA8.test_f7_repeated_corner_names_carry_coordinates": {
+      "outcome": "fail",
+      "signature": "AssertionError: Lists differ: ['notch corner on the left edge', 'notch co[191 chars]ner'] != ['upper left corner', 'upper right corner',[100 chars]ner']"
+     },
+     "test_stack_mechanics.TestGeometry.test_geometry_block_is_current": {
+      "outcome": "fail",
+      "signature": "AssertionError: {'sta[320 chars]6': 'ee0094e852f54c48a7a1c35f762f1132ecb5df0f8[66152 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}"
+     },
+     "test_stack_mechanics.TestReadmeIsRecomputed.test_every_block_matches_calculator": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (6.5, 22.5) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestReadmeIsRecomputed.test_rendering_is_deterministic": {
+      "outcome": "error",
+      "signature": "ValueError: fixing at (6.5, 22.5) lies outside the outline (review a6 finding 6)"
+     },
+     "test_stack_mechanics.TestTerms.test_repository_sources_unchanged": {
+      "outcome": "fail",
+      "signature": "AssertionError: False is not true : S-PART"
+     }
+    }
+   }
+  ]
+ },
+ "stale_pending_reevaluation": {
+  "decision": "DS-362 (3)",
+  "rule": "power-posts/joint-design.json is re-evaluated against the new K, P and EL geometry before any of its pins is refreshed; until then its source-pin test is registered stale with one pinned signature per failing source, and no pin is refreshed",
+  "rows": [
+   {
+    "module": "test_power_posts",
+    "directory": "scripts/stack/power_posts",
+    "test": "test_power_posts.AttemptA2.test_repository_sources_are_current",
+    "pre_fa": {
+     "outcome": "pass"
+    },
+    "outcome": "fail in subtests",
+    "subtest_signatures": {
+     "S-PART": "AssertionError: 'ee0094e852f54c48a7a1c35f762f1132ecb5df0f8abda297a902d0a2cc19502b' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+     "S-P35": "AssertionError: '5545857459326254d4b6dde1797b35062154f286572afb70db1fbcf3c1363f45' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+     "S-SUPPLY": "AssertionError: 'b6a2d0290f27193c0eeb4ed62483aaa60007938242101c55b4060e851eee2294' != 'db3aa8a6b91aca6eb107d42c0bc5f0fbfa83c28373c4d17488a3c6a204b8f8e9'",
+     "S-SUPPLY-PAGE": "AssertionError: '05c66fc33f5a00619f0173e054762b2ba4e37b0b7350e828f0773c3b2c2f91ca' != 'dae3d14086ab9bdc692062fa97a7541c6896d93740ef7d02867cbe579cd21d58'",
+     "S-GEOM": "AssertionError: '502a3726e9b164b1b0864fe3e2f76ca95f56762aed92d9af5ffea568ac59cb18' != '837d15da606c14a605db646c1a6b1f8915d88b65cf35e4e0320ebef6a89bb0a9'"
+    },
+    "source_changes": {
+     "S-PART": "design/partition/partition.json: FA steps 2 and 3 (628ca9e8), step 5 (e650ae56, 9b272106) and step 6 K outline and supports (73771f3f); DS-382 JR reserve cut (jack_reservation_receipt)",
+     "S-P35": "scripts/checks/partition35.py: DS-363 flat-link snapshot and report-only terms (396998c3, 628ca9e8, e650ae56); DS-382 FH12 link-field cut in jack_reservation_keepouts",
+     "S-SUPPLY": "design/power/supply-architecture.json: DS-364 (b) +5 V capacitance 24.5 to 25.1 uF (628ca9e8)",
+     "S-SUPPLY-PAGE": "doc/src/content/docs/decisions/osc-supply-architecture.mdx: regenerated with S-SUPPLY (628ca9e8)",
+     "S-GEOM": "design/stack/geometry/stack-candidate.json: step 5 (e650ae56, 9b272106) and step 6 K outline (73771f3f)"
+    },
+    "cause": "the record reads board geometry and the GH-era return model that FA changes; it also carries the accepted ST-04 and TAB-POWER re-sites that no target board carries (design/partition/fa-open-findings.json ahead_of_target), so a pin refresh would assert content that is not current",
+    "closes": "the P re-site step after stage 1c and step 5d (DS-373): joint-design.json re-evaluated against the target K, P and EL geometry, then its pins refreshed with reasons",
+    "census_note": "census.Recorder records no subtest outcome, so census-step2-3 listed this test as renamed with no after outcome; the failure was not visible in the census"
+   }
+  ]
+ },
+ "baseline_native_steps": [
+  {
+   "step": "Rebuild and check the control layout and partial copper",
+   "job": "Python and native checks (.github/workflows/check.yml)",
+   "command": "bash scripts/kicad/run.sh python3 scripts/pcbgen/check_control_copper.py",
+   "decision": "DS-384 (4)",
+   "outcome": "fail",
+   "signature": "ValueError: Original P outline differs from the reviewed conflict",
+   "signature_form": "the last non-empty line of the step's output (exception type and message); the step must exit non-zero with exactly this line",
+   "raised_by": "scripts/pcbgen/control_geometry_replan.py revise(), called by generate_control_ground_feasibility.generate() from check_control_layout.check()",
+   "pre_fa": {
+    "commit": "e6241072",
+    "outcome": "fail",
+    "signature": "ValueError: Control layout definition or source receipt drift: .receipt.json"
+   },
+   "cause": "the reviewed conflict pins the pre-FA P outline; the FA P outline in design/boards/osc-control.json (step 5, 9b272106, DS-366: tabs and RV601 notch; stage 1c K-side cuts) differs from it, so the disposable control-layout rebuild stops before its native checks; not repaired under DS-384",
+   "closes": "T4 or T6 (DS-384): a rebind of the reviewed conflict to the FA outline (old, new, reason) or a retirement ruling",
+   "checked_by": [
+    "scripts/checks/ci_native_baseline.py --check (native: runs the step)",
+    "scripts/checks/test_ci_native_baseline.py (pure: the canonical outline raises the registered signature)"
+   ]
+  },
+  {
+   "step": "Check five current octave PCB drafts and rejection controls",
+   "job": "Python and native checks (.github/workflows/check.yml)",
+   "command": "bash scripts/kicad/run.sh python3 scripts/pcbgen/check_octave.py --disposable",
+   "decision": "DS-386 (T11)",
+   "outcome": "fail",
+   "signature": "ValueError: native DRC incomplete",
+   "signature_form": "the last non-empty line of the step's output (exception type and message); the step must exit non-zero with exactly this line",
+   "raised_by": "scripts/pcbgen/check_octave.py check() after a fresh native DRC",
+   "cause": "DS-388: O1 and O3 were regenerated under the DS-388 FH12 escape neck-down (sync, place, route.sh with fanout, finish_routes.py, neckdown_areas.py --fh12-escape, route.sh) and pass with 0 DRC errors, 0 unconnected and parity 0. O5 does not: with fanout, finish_routes.py found no path for AGND at J702201.7 and Freerouting left a 0.15 mm neck on net XFE31B748A31181E56A8B outside the escape area; the committed O5 is the no-fanout regeneration (0 DRC errors, parity 0, 1 open edge on XFE31B748A31181E56A8B, FH12 pin 6 to switch pin 7), so fresh native DRC reports one unconnected item",
+   "closes": "T11 (DS-386): a completed regeneration of O5 with 0 DRC errors, 0 unconnected and parity 0",
+   "checked_by": [
+    "scripts/checks/ci_native_baseline.py --check (native: runs the step)",
+    "scripts/pcbgen/test_octave_rules.py (pure: active boards, inventory and declared rules)"
+   ],
+   "pre_fa": {
+    "commit": "e6241072",
+    "outcome": "pass",
+    "signature": null
+   },
+   "merge_base": {
+    "commit": "da04f759",
+    "outcome": "fail",
+    "signature": "ValueError: undeclared custom rules or root library table"
+   }
+  },
+  {
+   "step": "Check the routed stage-optical PCB draft",
+   "job": "Python and native checks (.github/workflows/check.yml)",
+   "command": "bash scripts/kicad/run.sh python3 scripts/pcbgen/check_stage_optical.py --disposable",
+   "decision": "DS-386 (T11)",
+   "outcome": "fail",
+   "signature": "ValueError: native DRC gate failed: 0 errors, 14 unconnected, 0 parity",
+   "signature_form": "the last non-empty line of the step's output (exception type and message); the step must exit non-zero with exactly this line",
+   "raised_by": "scripts/pcbgen/check_stage_optical.py after a fresh native DRC",
+   "cause": "DS-388: the committed EL is a regeneration with 0 DRC errors and parity 0 that replaces the shorted pre-FA copper at J60101-J60601 (sync, place, route.sh --no-fanout --max-passes 60, finish_routes.py, route.sh, then finish_routes.py --nets AGND, route.sh). Fresh native DRC reports 14 unconnected items on 10 signal nets; the DS-388 ladder (higher pass limit, open nets first, AGND closed by the finishing pass) did not close them. Not repaired under T11",
+   "closes": "T11 (DS-386): a completed EL regeneration with 0 DRC errors, 0 unconnected items and parity 0",
+   "checked_by": [
+    "scripts/checks/ci_native_baseline.py --check (native: runs the step)"
+   ],
+   "pre_fa": {
+    "commit": "e6241072",
+    "outcome": "pass",
+    "signature": null
+   },
+   "merge_base": {
+    "commit": "da04f759",
+    "outcome": "fail",
+    "signature": "ValueError: native DRC gate failed: 181 errors, 22 unconnected, 0 parity"
+   }
+  }
+ ]
+}

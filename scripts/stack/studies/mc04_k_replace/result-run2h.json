@@ -1,0 +1,899 @@
+{
+ "status": "K CANDIDATE run 2h (DS-266): replaces run 2g; unvalidated draft; #318 stays HOLD; physical fit NOT RUN",
+ "decision": "DS-264, DS-265, DS-266",
+ "switch": "KR_RUN2H=1 with KR_RUN2G, KR_RUN2F and KR_RUN2E; the pipeline is run2h.sh (tail_zone_fix.py and bypass_nudge.py use exact_fit.py)",
+ "c1607_move_ds254": {
+  "pose_before_board": [
+   135.46,
+   264.39,
+   90.0,
+   true
+  ],
+  "pose_after_board": [
+   121.55,
+   264.55,
+   180.0,
+   true
+  ],
+  "moved_mm": 13.911,
+  "pin_distance_mm_after": {
+   "U1602 pin 11": 4.927,
+   "U1603 pin 11": 62.712,
+   "U1604 pin 11": 4.858
+  },
+  "clearance_test": "DS-266: exact_fit.py (exact rectangles; face-aware link keep-outs) and, as before, the courtyard clear of every K connector body, tail zone and latch margin",
+  "check_after": "clear"
+ },
+ "outside_area_geometric": {
+  "ics": 0,
+  "parts_other_than_ics": 37,
+  "total": 37,
+  "more_than_5mm_away": 25,
+  "ic_refs": [],
+  "part_refs": [
+   "C2101",
+   "D2140",
+   "D2142",
+   "Q2102",
+   "R2127",
+   "R2128",
+   "R2129",
+   "R2153",
+   "RV2207",
+   "RV2209",
+   "RV2310",
+   "RV4103",
+   "RV4104",
+   "RV4107",
+   "RV4402",
+   "RV4406",
+   "RV4407",
+   "RV4503",
+   "RV4506",
+   "RV4507",
+   "RV4508",
+   "RV5204",
+   "RV6102",
+   "RV6104",
+   "RV8307",
+   "RV8308",
+   "RVO1211",
+   "RVO1307",
+   "RVO1309",
+   "RVO1311",
+   "RVO1406",
+   "RVO1409",
+   "RVO1410",
+   "RVO1506",
+   "RVO1507",
+   "RVO1509",
+   "RVO1510"
+  ],
+  "ic_depth_outside_mm": {},
+  "face_kept_parts_without_area": 19,
+  "parts_of_functions_without_area": 6,
+  "rule": "courtyard (no clearance) wholly inside the plan rectangle of its own function on its own face; locked parts left out; hand-placed parts counted (DS-264 (2))"
+ },
+ "bypass_nudge_ds265": {
+  "rule": "DS-265 (1) step: nudge the bypass capacitors that miss the 3 mm M1 limit narrowly (C4123/U4106 and any other pair\nwhose rail pad is more than 3.0 and at most 3.2 mm from the IC supply pad). Each capacitor moves at most 0.5 mm, keeps\nits face and angle, keeps its courtyard inside its own function rectangle, and must clear every courtyard (grown by\nGROW, through-hole pads on the opposite face as in hand_fix.py), every reservation and every K connector body, tail\nzone and latch margin (as tail_zone_fix.py). The pose taken is the smallest move that brings the rail pad within\nTARGET_MM of the supply pad; TARGET_MM sits below 3.0 mm so the extracted board, rounded on apply, still meets 3.0 mm.\nA pair with no such pose keeps its pose and is recorded. Every other part keeps its pose. Under DS-266 (run 2h) the clearance test is exact_fit.py: exact, face-aware clearance test for the hand steps (tail_zone_fix.py, bypass_nudge.py).\nA candidate pose of one part is tested on real rectangles, not on the outward-rounded 0.1 mm occupancy cells:\n  - its courtyard grown by GROW lies inside the K outline less EDGE and clear of the cut-out grown by EDGE;\n  - it does not overlap a reservation of its own face (setup's list, the rail-protection reserve included);\n  - it does not overlap another courtyard on its face grown by GROW (a gap of at least 2 x GROW = 0.35 mm), a\n    through-hole pad box (TH_GROW) of a part on the other face, or the courtyard of a hand-placed through-hole part\n    on the other face (DS-264 (2));\n  - its own through-hole pad boxes do not overlap a courtyard on the other face;\n  - link keep-outs by face: a rear part is tested against every placed link's K connector body, tail zone and latch\n    margin (the K connectors are rear parts); a front part against every slot (no front part over a slot).\nRectangles that only touch do not overlap.",
+  "target_mm": 2.98,
+  "max_move_mm": 0.5,
+  "pairs": [
+   {
+    "cap": "C4123",
+    "ic": "U4106",
+    "net": "-12V",
+    "before_mm": 3.018,
+    "moved": true,
+    "moved_mm": 0.04,
+    "after_mm_board": 2.978,
+    "smallest_courtyard_gap_after_mm": 0.39,
+    "reason": null,
+    "refused_poses_by_reason": null
+   },
+   {
+    "cap": "C4127",
+    "ic": "U4108",
+    "net": "-12V",
+    "before_mm": 3.018,
+    "moved": true,
+    "moved_mm": 0.04,
+    "after_mm_board": 2.978,
+    "smallest_courtyard_gap_after_mm": 0.39,
+    "reason": null,
+    "refused_poses_by_reason": null
+   },
+   {
+    "cap": "C4223",
+    "ic": "U4206",
+    "net": "-12V",
+    "before_mm": 3.038,
+    "moved": true,
+    "moved_mm": 0.06,
+    "after_mm_board": 2.978,
+    "smallest_courtyard_gap_after_mm": 0.41,
+    "reason": null,
+    "refused_poses_by_reason": null
+   },
+   {
+    "cap": "C4227",
+    "ic": "U4208",
+    "net": "-12V",
+    "before_mm": 3.118,
+    "moved": true,
+    "moved_mm": 0.14,
+    "after_mm_board": 2.978,
+    "smallest_courtyard_gap_after_mm": 0.39,
+    "reason": null,
+    "refused_poses_by_reason": null
+   },
+   {
+    "cap": "C4327",
+    "ic": "U4308",
+    "net": "-12V",
+    "before_mm": 3.038,
+    "moved": true,
+    "moved_mm": 0.06,
+    "after_mm_board": 2.978,
+    "smallest_courtyard_gap_after_mm": 0.41,
+    "reason": null,
+    "refused_poses_by_reason": null
+   },
+   {
+    "cap": "C4423",
+    "ic": "U4406",
+    "net": "-12V",
+    "before_mm": 3.038,
+    "moved": true,
+    "moved_mm": 0.06,
+    "after_mm_board": 2.978,
+    "smallest_courtyard_gap_after_mm": 0.41,
+    "reason": null,
+    "refused_poses_by_reason": null
+   },
+   {
+    "cap": "C4427",
+    "ic": "U4408",
+    "net": "-12V",
+    "before_mm": 3.038,
+    "moved": true,
+    "moved_mm": 0.06,
+    "after_mm_board": 2.978,
+    "smallest_courtyard_gap_after_mm": 0.41,
+    "reason": null,
+    "refused_poses_by_reason": null
+   },
+   {
+    "cap": "C4523",
+    "ic": "U4506",
+    "net": "-12V",
+    "before_mm": 3.118,
+    "moved": true,
+    "moved_mm": 0.14,
+    "after_mm_board": 2.978,
+    "smallest_courtyard_gap_after_mm": 0.39,
+    "reason": null,
+    "refused_poses_by_reason": null
+   },
+   {
+    "cap": "C4527",
+    "ic": "U4508",
+    "net": "-12V",
+    "before_mm": 3.038,
+    "moved": true,
+    "moved_mm": 0.06,
+    "after_mm_board": 2.978,
+    "smallest_courtyard_gap_after_mm": 0.41,
+    "reason": null,
+    "refused_poses_by_reason": null
+   }
+  ]
+ },
+ "m1_unmet_after_nudge": [],
+ "u6101": {
+  "site": {
+   "decision": "DS-264 (1), (2)",
+   "ref": "U6101",
+   "value": "NOISE2 (DIP-8, through-hole)",
+   "pose": [
+    124.0,
+    20.0,
+    0.0,
+    true
+   ],
+   "face": "B",
+   "search_rect": [
+    100.0,
+    10.0,
+    135.3,
+    96.0
+   ],
+   "search_rect_note": "N1 rear of the run 2f area plan, which the search used; the run 2g area plan gives N1 rear [100, 10, 137.8, 96] (DS-266 record correction) and U6101 lies inside both",
+   "target": [
+    124.0,
+    26.0
+   ],
+   "distance_from_target_mm": 6.0,
+   "grid_mm": 0.5,
+   "courtyard_grown": [
+    122.75,
+    10.6,
+    132.87,
+    21.78
+   ],
+   "candidates_inside_rect_tested": 324,
+   "rule": "nearest pose to the target on a 0.5 mm grid, angle 0, rear; courtyard grown by 0.175 mm inside N1 rear and clear of every reservation, locked part and fixing on both faces (run 2f setup without U6101); the courtyard is reserved on both faces before the area plan; its block is placed by the tool beside it",
+   "previous_pose": [
+    278.0,
+    24.5,
+    0.0,
+    true
+   ],
+   "previous_note": "DS-245 (1) pose inside M4A rear since DS-254 (review adee27cd, HIGH)"
+  },
+  "block": {
+   "C6110": {
+    "centre": [
+     120.84,
+     19.96
+    ],
+    "face": "B",
+    "to_U6101_centre_mm": 7.92,
+    "how": "beside its IC"
+   },
+   "C6101": {
+    "centre": [
+     120.84,
+     17.56
+    ],
+    "face": "B",
+    "to_U6101_centre_mm": 7.1,
+    "how": "in its IC cell"
+   },
+   "C6102": {
+    "centre": [
+     120.84,
+     15.16
+    ],
+    "face": "B",
+    "to_U6101_centre_mm": 7.05,
+    "how": "in its IC cell"
+   },
+   "R6101": {
+    "centre": [
+     132.44,
+     22.91
+    ],
+    "face": "B",
+    "to_U6101_centre_mm": 8.16,
+    "how": "in its IC cell"
+   },
+   "R6102": {
+    "centre": [
+     134.11,
+     15.64
+    ],
+    "face": "B",
+    "to_U6101_centre_mm": 6.32,
+    "how": "in its IC cell"
+   },
+   "C6103": {
+    "centre": [
+     118.84,
+     12.76
+    ],
+    "face": "B",
+    "to_U6101_centre_mm": 9.6,
+    "how": "in its IC cell"
+   }
+  },
+  "c6110_rail_to_supply": [
+   2.46,
+   "1",
+   "1",
+   "X03A432414CB9EEDCC93B"
+  ]
+ },
+ "hand_placements": {
+  "U6101": "DS-264 (1), inside N1 rear",
+  "U219": "tool-placed; the DS-246 hand pose is retired (DS-264 (4))"
+ },
+ "acceptance": [
+  {
+   "item": "C1 to C5 pass",
+   "value": {
+    "C1": true,
+    "C2_overlaps": 0,
+    "C3": true,
+    "C4": true,
+    "C5_fixed_inputs_equal_to_run2c_record": true
+   },
+   "pass": true
+  },
+  {
+   "item": "lock byte-equal",
+   "value": "297300b067fd6466",
+   "pass": true
+  },
+  {
+   "item": "U6101 inside N1 rear",
+   "value": {
+    "courtyard": [
+     122.92,
+     10.78,
+     132.69,
+     21.61
+    ],
+    "N1_rear": [
+     100.0,
+     10.0,
+     137.8,
+     96.0
+    ],
+    "hand_placed_check": [
+     {
+      "ref": "U6101",
+      "function": "N1 B",
+      "rect": [
+       100.0,
+       10.0,
+       137.8,
+       96.0
+      ],
+      "courtyard": [
+       122.925,
+       10.775,
+       132.695,
+       21.605
+      ],
+      "inside": true
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "item": "C6110 rail pad within 3.0 mm of the U6101 supply pad",
+   "value": [
+    2.46,
+    "1",
+    "1",
+    "X03A432414CB9EEDCC93B"
+   ],
+   "pass": true
+  },
+  {
+   "item": "no IC outside its area beyond edge overlaps of at most 1.5 mm",
+   "value": {
+    "ics_outside_their_area": [],
+    "edge_overlaps": [
+     {
+      "ic": "U7305",
+      "function": "A03",
+      "face": "F",
+      "depth_mm": 0.0
+     }
+    ]
+   },
+   "pass": true
+  },
+  {
+   "item": "M1 at least 621",
+   "value": 629,
+   "pass": true
+  },
+  {
+   "item": "M1 not below 623 (run 2g)",
+   "value": 629,
+   "pass": true
+  },
+  {
+   "item": "M2 at least 700",
+   "value": 702,
+   "pass": true
+  },
+  {
+   "item": "same-face spilled passives at most 10",
+   "value": 9,
+   "pass": true
+  },
+  {
+   "item": "ratsnest signals at most 75,000 mm",
+   "value": 74501.3,
+   "pass": true
+  },
+  {
+   "item": "C8 at least 15 mm",
+   "value": 28.28,
+   "pass": true
+  },
+  {
+   "item": "zero K-side link failures",
+   "value": 0,
+   "pass": true
+  },
+  {
+   "item": "fill at most 0.97",
+   "value": {
+    "F": 0.9647,
+    "B": 0.932
+   },
+   "pass": true
+  },
+  {
+   "item": "no function at or above 1.00 in run 2f below 1.00 (E1 front at least 1.00)",
+   "value": {
+    "fell_below_1": [],
+    "E1_F": 1.016
+   },
+   "pass": true
+  },
+  {
+   "item": "two byte-identical runs",
+   "value": {
+    "files": 97,
+    "identical": 97,
+    "differing": [],
+    "only_in_one": [],
+    "byte_identical": true
+   },
+   "pass": true
+  }
+ ],
+ "failed": [],
+ "spills": {
+  "same_face": [
+   {
+    "ref": "C2101",
+    "owner": null,
+    "owner_distance_mm": null,
+    "how": "nearest free spot on the face (spill, counted)"
+   },
+   {
+    "ref": "D2140",
+    "owner": "U2119",
+    "owner_distance_mm": 20.24,
+    "how": "nearest free spot on the face (spill, counted)"
+   },
+   {
+    "ref": "D2142",
+    "owner": "U2119",
+    "owner_distance_mm": 25.64,
+    "how": "nearest free spot on the face (spill, counted)"
+   },
+   {
+    "ref": "Q2102",
+    "owner": "U2109",
+    "owner_distance_mm": 38.81,
+    "how": "nearest free spot on the face (spill, counted)"
+   },
+   {
+    "ref": "R2127",
+    "owner": "U2110",
+    "owner_distance_mm": 11.7,
+    "how": "nearest free spot on the face (spill, counted)"
+   },
+   {
+    "ref": "R2128",
+    "owner": "U2110",
+    "owner_distance_mm": 13.31,
+    "how": "nearest free spot on the face (spill, counted)"
+   },
+   {
+    "ref": "R2129",
+    "owner": "U2110",
+    "owner_distance_mm": 14.34,
+    "how": "nearest free spot on the face (spill, counted)"
+   },
+   {
+    "ref": "R2153",
+    "owner": "U2109",
+    "owner_distance_mm": 37.99,
+    "how": "nearest free spot on the face (spill, counted)"
+   },
+   {
+    "ref": "R301",
+    "owner": null,
+    "owner_distance_mm": null,
+    "how": "nearest free spot on the face (spill, counted)"
+   }
+  ],
+  "face_kept_trimmers": [
+   {
+    "ref": "RV2107",
+    "owner": "U2108",
+    "owner_distance_mm": 22.75,
+    "how": "face-kept, beside its owner block (spill)"
+   },
+   {
+    "ref": "RV2108",
+    "owner": "U2109",
+    "owner_distance_mm": 23.08,
+    "how": "face-kept, beside its owner block (spill)"
+   },
+   {
+    "ref": "RV2111",
+    "owner": "U2108",
+    "owner_distance_mm": 28.58,
+    "how": "face-kept, beside its owner block (spill)"
+   },
+   {
+    "ref": "RV2113",
+    "owner": "U2115",
+    "owner_distance_mm": 36.62,
+    "how": "face-kept, beside its owner block (spill)"
+   },
+   {
+    "ref": "RV2207",
+    "owner": "U2208",
+    "owner_distance_mm": 19.37,
+    "how": "face-kept, beside its owner block (spill)"
+   },
+   {
+    "ref": "RV2209",
+    "owner": "U2208",
+    "owner_distance_mm": 24.14,
+    "how": "face-kept, beside its owner block (spill)"
+   },
+   {
+    "ref": "RV2310",
+    "owner": "U2308",
+    "owner_distance_mm": 14.32,
+    "how": "face-kept, beside its owner block (spill)"
+   },
+   {
+    "ref": "RV4206",
+    "owner": "U4241",
+    "owner_distance_mm": 17.6,
+    "how": "face-kept, beside its owner block (spill)"
+   },
+   {
+    "ref": "RV4506",
+    "owner": "U4541",
+    "owner_distance_mm": 23.17,
+    "how": "face-kept, beside its owner block (spill)"
+   },
+   {
+    "ref": "RV4507",
+    "owner": "U4541",
+    "owner_distance_mm": 23.76,
+    "how": "face-kept, beside its owner block (spill)"
+   },
+   {
+    "ref": "RVO1206",
+    "owner": "U1205",
+    "owner_distance_mm": 15.53,
+    "how": "face-kept, beside its owner block (spill)"
+   },
+   {
+    "ref": "RVO1207",
+    "owner": "U1205",
+    "owner_distance_mm": 19.84,
+    "how": "face-kept, beside its owner block (spill)"
+   },
+   {
+    "ref": "RVO1410",
+    "owner": "U1411",
+    "owner_distance_mm": 17.21,
+    "how": "face-kept, beside its owner block (spill)"
+   }
+  ],
+  "rule": "DS-264 (3): same-face spills (nearest free spot on the face) are gated at 10; face-kept trimmers are reported with their owner distance, not gated"
+ },
+ "run2h": {
+  "placed": 3669,
+  "unplaced": 0,
+  "courtyard_overlaps": 0,
+  "rounds": [
+   {
+    "round": 1,
+    "returncode": 3,
+    "ics": [
+     "U4505",
+     "U1417",
+     "U216",
+     "U7305"
+    ],
+    "stop": "IC with no room in its area (R4: plan change needed; run 2b/2c never spill an IC)"
+   },
+   {
+    "round": 2,
+    "returncode": 3,
+    "ics": [
+     "U7305"
+    ],
+    "stop": "IC with no room in its area (R4: plan change needed; run 2b/2c never spill an IC)"
+   },
+   {
+    "round": 3,
+    "returncode": 3,
+    "ics": [
+     "U7305"
+    ],
+    "stop": "IC with no room in its area (R4: plan change needed; run 2b/2c never spill an IC)"
+   },
+   {
+    "round": "3 with edge overlap",
+    "returncode": 0,
+    "ics": [],
+    "stop": null
+   }
+  ],
+  "face_moves": [
+   "H1"
+  ],
+  "fill": {
+   "F": 0.9647,
+   "B": 0.932
+  },
+  "M1": 629,
+  "M1_pairs": 629,
+  "M1_unmet": [],
+  "M2": 702,
+  "C7": {
+   "signals_mm": 74501.3,
+   "AGND_mm": 7658.7,
+   "rails_mm": {
+    "+12V": 3745.1,
+    "-12V": 2997.9,
+    "+5V": 3307.0
+   },
+   "signal_nets": 2954
+  },
+  "C8": {
+   "goal_mm": 15.0,
+   "nearest_ds97_package": {
+    "ref": "U2101",
+    "distance_mm": 28.28
+   },
+   "nearest_protected_net_pad": {
+    "ref": "U8208",
+    "net": "XEAF45AF487390AECB855",
+    "distance_mm": 56.07
+   }
+  },
+  "drc_violation_types": {
+   "silk_edge_clearance": 23,
+   "text_height": 4,
+   "silk_overlap": 199,
+   "silk_over_copper": 199
+  },
+  "schematic_parity_items": 0,
+  "oracle": "10.0.6",
+  "pose_verify": {
+   "pads_compared": 12598,
+   "worst_mm": 0.0,
+   "mismatches": 0,
+   "pass": true
+  },
+  "links_failing": 38,
+  "k_side_link_failures": 0,
+  "below_1_final_plan": {
+   "F1 F": 0.728,
+   "O2 F": 0.991,
+   "O5 F": 0.952,
+   "F3 F": 0.93,
+   "M5B F": 0.899,
+   "W1 F": 0.965,
+   "W2 F": 0.944,
+   "F2 B": 0.851,
+   "O4 B": 0.917,
+   "O2 B": 0.892,
+   "F3 B": 0.91,
+   "W1 B": 0.914,
+   "O3 B": 0.866,
+   "O5 B": 0.85,
+   "W2 B": 0.868
+  }
+ },
+ "run2g": {
+  "M1": 623,
+  "M2": 702,
+  "C7_signals_mm": 74501.3,
+  "board_sha256": "0d7837449a0a2720a172df7eccc6a268d9b277b4460d18f1df77bccf1a7cdc2e",
+  "status": "history (DS-266): replaced by run 2h"
+ },
+ "run2f": {
+  "M1": 620,
+  "M2": 704,
+  "C7_signals_mm": 74356.0,
+  "C8": {
+   "goal_mm": 15.0,
+   "nearest_ds97_package": {
+    "ref": "U2101",
+    "distance_mm": 28.28
+   },
+   "nearest_protected_net_pad": {
+    "ref": "U8208",
+    "net": "XEAF45AF487390AECB855",
+    "distance_mm": 53.78
+   }
+  }
+ },
+ "run2e": {
+  "M1": {
+   "pairs": 629,
+   "met": 620
+  },
+  "M2": {
+   "pads": 988,
+   "met": 666,
+   "unmet_by_class": {
+    "0603 passives": {
+     "count": 207,
+     "other_face": 1,
+     "examples": [
+      "RB1121.2 to U1111.6 5.01 mm",
+      "R4170.2 to U4144.6 5.517 mm",
+      "R7317.2 to U7305.2 5.449 mm",
+      "R7318.2 to U7305.2 7.215 mm",
+      "R7323.2 to U7305.9 10.074 mm",
+      "R7322.2 to U7305.9 6.698 mm",
+      "R7324.2 to U7305.9 10.809 mm",
+      "R4552.2 to U4543.6 5.363 mm"
+     ]
+    },
+    "trimmers": {
+     "count": 80,
+     "other_face": 46,
+     "examples": [
+      "RV6104.2 to U6104.2 6.998 mm",
+      "RV6104.3 to U6104.2 5.916 mm",
+      "RV2308.2 to U2309.2 6.081 mm",
+      "RV2308.3 to U2309.2 8.604 mm",
+      "RV4602.2 to U4640.9 11.663 mm",
+      "RV4602.3 to U4640.9 9.268 mm",
+      "RV4603.2 to U4640.13 11.427 mm",
+      "RV4603.3 to U4640.13 8.894 mm"
+     ]
+    },
+    "diodes and transistors": {
+     "count": 25,
+     "other_face": 0,
+     "examples": [
+      "Q2105.2 to U2114.6 7.365 mm",
+      "D2131.2 to U2119.6 7.835 mm",
+      "D2133.1 to U2119.6 9.178 mm",
+      "D2138.1 to U2119.9 8.636 mm",
+      "D2136.2 to U2119.9 6.195 mm",
+      "D2143.1 to U2119.13 7.985 mm",
+      "D2141.2 to U2119.13 6.633 mm",
+      "Q4101.6 to U4140.13 5.111 mm"
+     ]
+    },
+    "IC-to-IC pads": {
+     "count": 10,
+     "other_face": 3,
+     "examples": [
+      "U5105.5 to U5109.6 72.934 mm",
+      "U2307.5 to U2315.13 48.736 mm",
+      "U2307.12 to U2316.2 35.235 mm",
+      "U2207.12 to U2216.2 31.798 mm",
+      "U2107.12 to U2116.2 47.562 mm",
+      "U5205.5 to U5209.6 19.352 mm",
+      "U8307.5 to U8313.6 19.265 mm",
+      "U2107.5 to U2115.13 22.87 mm"
+     ]
+    }
+   }
+  }
+ },
+ "reproducibility": {
+  "verdict": "PASS: the run 2h candidate (DS-266), run twice, is byte-identical (97 of 97 files)",
+  "comparison_rule": "Byte-for-byte comparison of two run folders (DS-254). Every file is compared as bytes, with one exception: in a\nKiCad DRC report (drc.json) the single line that holds the report's run date (\"date\": \"...\") is removed from both\nfiles before the bytes are compared; the line must occur exactly once in each. Nothing else is removed or masked.",
+  "comparison_tool": "scripts/stack/studies/mc04_k_replace/repro_compare.py",
+  "drc_date": "KiCad report metadata: drc.json carries the DRC run time in one top-level line (\"date\": \"...\"); repro_compare.py removes exactly that one line (regex ^[ \\t]*\"date\": \"[^\"]*\",?[ \\t]*$, which must match once per file) from both files before comparing bytes; nothing else is removed or masked",
+  "fixes": "the run 2d fixes (reproducibility-run2d.json fixes) carry over unchanged",
+  "candidate": {
+   "how": "run2h.sh into .circuit-cache/mc04-k-replace/run2h, moved to run2h-A, then run2h.sh again into run2h; repro_compare.py run2h-A run2h",
+   "twice": {
+    "files": 97,
+    "identical": 97,
+    "differing": [],
+    "only_in_one": [],
+    "byte_identical": true
+   },
+   "driver_log_identical": true
+  },
+  "c5_fixed_inputs": {
+   "files": [
+    {
+     "path": "design/grid/placements.lock.json",
+     "sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
+    },
+    {
+     "path": "design/stack/geometry/links/link-gate.json",
+     "sha256": "793b7f1962a1c14855b11a36cba57f7544f20ac7c889b3d2e3135ab96be54c9d"
+    },
+    {
+     "path": "boards/osc-control/osc-control-layout.kicad_pcb",
+     "sha256": "24face0c33510e2920e3549bd3e287b900500a35630f9ce60942fde46d826087"
+    },
+    {
+     "path": "boards/osc-control/osc-control-routed-draft.kicad_pcb",
+     "sha256": "111c5af77fa5fff3ebe96de988197fac36f37eb54d332c66b36477fa3b6e7f44"
+    },
+    {
+     "path": "boards/osc-jack-left/osc-jack-left.kicad_pcb",
+     "sha256": "35a4b3430dabbd93d83b00e200757c66e878f47f067142d12fdae2d9c5403a10"
+    },
+    {
+     "path": "boards/osc-jack-right/osc-jack-right.kicad_pcb",
+     "sha256": "c235cf4f6aa7c13bf1a12e839e0b3cd049b63f1453a6a06981a2a14e4f3cfad7"
+    },
+    {
+     "path": "boards/osc-jack/osc-jack.kicad_pcb",
+     "sha256": "332d6843476cba277cbd3b0cec9c5e04024cc8a457bbdceae5ef3c977144eeb4"
+    },
+    {
+     "path": "boards/osc-octave-1/osc-octave-1.kicad_pcb",
+     "sha256": "be549b6f8ec4a64e35b22391705284b2da6929d4efe269c58291c3ed8c4c52e5"
+    },
+    {
+     "path": "boards/osc-octave-2/osc-octave-2.kicad_pcb",
+     "sha256": "c9155415b5ef6d9bd443e787aacd51aac70732fc6a5259f18107def5c4c09a0e"
+    },
+    {
+     "path": "boards/osc-octave-3/osc-octave-3.kicad_pcb",
+     "sha256": "f9e8be0e5f6d352667dd4b66f529cadb84660baec6dddd47903e2cb91eb90eb2"
+    },
+    {
+     "path": "boards/osc-octave-4/osc-octave-4.kicad_pcb",
+     "sha256": "57236f1cdff89b949d705c4ea57011bc3c885eb08770fd672c83168a88b603db"
+    },
+    {
+     "path": "boards/osc-octave-5/osc-octave-5.kicad_pcb",
+     "sha256": "5004d00f5fb85dbe47e7fd98ceda07c9a861e728bc08269e8b750e7fc4b860e1"
+    },
+    {
+     "path": "boards/osc-stage-optical/osc-stage-optical.kicad_pcb",
+     "sha256": "7e0d9a25c13a5108439d391815409ddd60cc837db0563d45adb5f5a137fa2d61"
+    }
+   ],
+   "equal_to_run2c_record": true,
+   "git_status_design_boards_footprints": "clean",
+   "zudo_pd": "read only with git show at the pins; its working checkout carries another session's edits and was not touched here"
+  },
+  "earlier_runs_after_ds266_code": {
+   "how": "with the DS-266 code in place, runs 2g and 2e were run again into their own folders (the previous outputs moved aside to run2g-ref and run2e-ref) and compared with repro_compare.py",
+   "run2g": {
+    "files": 97,
+    "identical": 97,
+    "byte_identical": true,
+    "driver_log_identical": true
+   },
+   "run2e": {
+    "files": 90,
+    "identical": 90,
+    "byte_identical": true,
+    "driver_log_identical": true
+   }
+  }
+ },
+ "run2e_history": {
+  "status": "history (DS-265): replaced by run 2g; not the K candidate",
+  "ics_outside_their_area": [
+   "U6101"
+  ],
+  "u6101_defect": "U6101 (NOISE2) keeps the DS-245 (1) hand pose (278.0, 24.5) on the rear, inside M4A rear and 141.6 mm from N1 rear; its block stands with N1, and C6110 is 143.86 mm from the U6101 supply pad (an M1 miss). It counts as an IC outside its area under DS-264 (2) (review adee27cd, finding 1)",
+  "run2g_fix": "the DS-264 site (124.0, 20.0) inside N1 rear places the whole block within 9.6 mm and C6110 at 2.46 mm"
+ },
+ "not_run": [
+  "routing",
+  "ERC",
+  "physical fit",
+  "JL re-placement for the proposed JL connector sites"
+ ],
+ "pictures": [
+  "scripts/stack/studies/mc04_k_replace/pictures/run2h/final-k-candidate-front.png",
+  "scripts/stack/studies/mc04_k_replace/pictures/run2h/final-k-candidate-rear.png",
+  "scripts/stack/studies/mc04_k_replace/pictures/run2h/fixed-k-candidate-front.png",
+  "scripts/stack/studies/mc04_k_replace/pictures/run2h/fixed-k-candidate-rear.png",
+  "scripts/stack/studies/mc04_k_replace/pictures/run2h/plan-r3.F.png",
+  "scripts/stack/studies/mc04_k_replace/pictures/run2h/plan-r3.B.png"
+ ],
+ "candidate_board": {
+  "file": ".circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb",
+  "sha256": "c12c16161c26b7686b1bbc8baa32d5262c3a9cdd795ce68ebf8bf7b015e3f21f"
+ }
+}

@@ -1,0 +1,2465 @@
+{
+ "status": "SCRATCH DRY RUN (DS-349); unvalidated; nothing adopted; no tracked output written",
+ "emulation": "S3 non-panel jack-region parts set to core at the source in memory; relocation file and K poses not used",
+ "cut": {
+  "source_cut_accepted": false,
+  "errors": [
+   "split island E3/IO_JACK:E3: ['core', 'jack']",
+   "split island E5/IO_JACK:E5: ['core', 'jack']",
+   "split island E6/IO_JACK:E6: ['core', 'jack']",
+   "split island M4A/IO_JACK:M4A: ['core', 'jack']",
+   "split island M4B/IO_JACK:M4B: ['core', 'jack']",
+   "split island W1/FOLDER_LEDS:W1: ['core', 'jack']",
+   "split island W1/IO_JACK:W1: ['core', 'jack']"
+  ],
+  "forbidden": []
+ },
+ "jr_k_crossings_by_kind": {
+  "buffered signal/reference": 40,
+  "indicator_led_bridge_one_span": 44,
+  "panel_tie_clip_pair": 4,
+  "panel_tie_input": 22,
+  "panel_tie_led_pair": 4,
+  "panel_tie_output": 15
+ },
+ "jr_k_classes": {
+  "ANALOGUE": 40,
+  "CLIP": 4,
+  "LED": 48,
+  "TIE_INPUT": 22,
+  "TIE_OUTPUT": 15
+ },
+ "gate_outputs": [
+  "/E3/EOC_TIP",
+  "/E3/STG_TIP",
+  "/E5/EOC_TIP",
+  "/E5/STG_TIP",
+  "/E6/EOC_TIP",
+  "/E6/STG_TIP"
+ ],
+ "freed_link_nets": 80,
+ "kept": 54,
+ "new": 75,
+ "kept_layout_errors_before_adding": {},
+ "moved_between_links": [
+  {
+   "net": "/M4A/C320656_LED_K",
+   "from": "JR-K-JR-L03",
+   "to": "JR-K-JR-L01",
+   "reason": "T2: joins the other net of LED D1105"
+  }
+ ],
+ "added": [
+  {
+   "net": "/E3/FALL_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L03",
+   "distance_mm": 28.6
+  },
+  {
+   "net": "/E3/RISE_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L01",
+   "distance_mm": 23.44
+  },
+  {
+   "net": "/E3/SIG_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L01",
+   "distance_mm": 22.95
+  },
+  {
+   "net": "/E5/FALL_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L01",
+   "distance_mm": 24.84
+  },
+  {
+   "net": "/E5/RISE_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L01",
+   "distance_mm": 14.23
+  },
+  {
+   "net": "/E5/SIG_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L01",
+   "distance_mm": 13.42
+  },
+  {
+   "net": "/E6/FALL_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L01",
+   "distance_mm": 36.2
+  },
+  {
+   "net": "/E6/RISE_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L01",
+   "distance_mm": 29.93
+  },
+  {
+   "net": "/E6/SIG_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L03",
+   "distance_mm": 61.29
+  },
+  {
+   "net": "/M4A/1_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L02",
+   "distance_mm": 25.73
+  },
+  {
+   "net": "/M4A/2_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L02",
+   "distance_mm": 27.62
+  },
+  {
+   "net": "/M4A/3_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L04",
+   "distance_mm": 34.34
+  },
+  {
+   "net": "/M4A/4_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L04",
+   "distance_mm": 27.04
+  },
+  {
+   "net": "/M4A/ATTEN_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L04",
+   "distance_mm": 25.99
+  },
+  {
+   "net": "/M4B/1_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L02",
+   "distance_mm": 9.15
+  },
+  {
+   "net": "/M4B/2_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L02",
+   "distance_mm": 13.59
+  },
+  {
+   "net": "/M4B/3_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L04",
+   "distance_mm": 24.52
+  },
+  {
+   "net": "/M4B/4_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L04",
+   "distance_mm": 12.38
+  },
+  {
+   "net": "/M4B/ATTEN_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L04",
+   "distance_mm": 9.86
+  },
+  {
+   "net": "/W1/BIAS_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 22.95
+  },
+  {
+   "net": "/W1/FOLD_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 20.83
+  },
+  {
+   "net": "/W1/IN_TIP",
+   "class": "TIE_INPUT",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 29.94
+  },
+  {
+   "net": "/E5/C8c002f_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L03",
+   "distance_mm": 43.65,
+   "led": "D1702"
+  },
+  {
+   "net": "/E5/C8c002f_LED_K",
+   "class": "LED",
+   "link": "JR-K-JR-L03",
+   "distance_mm": 43.65,
+   "led": "D1702"
+  },
+  {
+   "net": "/E5/C9f1934_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L03",
+   "distance_mm": 32.63,
+   "led": "D1703"
+  },
+  {
+   "net": "/E5/C9f1934_LED_K",
+   "class": "LED",
+   "link": "JR-K-JR-L03",
+   "distance_mm": 32.63,
+   "led": "D1703"
+  },
+  {
+   "net": "/E5/Cae74f8_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L03",
+   "distance_mm": 56.01,
+   "led": "D1701"
+  },
+  {
+   "net": "/E5/Cae74f8_LED_K",
+   "class": "LED",
+   "link": "JR-K-JR-L03",
+   "distance_mm": 56.01,
+   "led": "D1701"
+  },
+  {
+   "net": "/E6/C8c002f_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L03",
+   "distance_mm": 54.6,
+   "led": "D1802"
+  },
+  {
+   "net": "/E6/C8c002f_LED_K",
+   "class": "LED",
+   "link": "JR-K-JR-L03",
+   "distance_mm": 54.6,
+   "led": "D1802"
+  },
+  {
+   "net": "/E6/C9f1934_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L03",
+   "distance_mm": 46.27,
+   "led": "D1803"
+  },
+  {
+   "net": "/E6/C9f1934_LED_K",
+   "class": "LED",
+   "link": "JR-K-JR-L03",
+   "distance_mm": 46.27,
+   "led": "D1803"
+  },
+  {
+   "net": "/E6/Cae74f8_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L02",
+   "distance_mm": 99.71,
+   "led": "D1801"
+  },
+  {
+   "net": "/E6/Cae74f8_LED_K",
+   "class": "LED",
+   "link": "JR-K-JR-L02",
+   "distance_mm": 99.71,
+   "led": "D1801"
+  },
+  {
+   "net": "/M4A/C412fd1_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L02",
+   "distance_mm": 19.65,
+   "led": "D1101"
+  },
+  {
+   "net": "/M4A/C412fd1_LED_K",
+   "class": "LED",
+   "link": "JR-K-JR-L02",
+   "distance_mm": 19.65,
+   "led": "D1101"
+  },
+  {
+   "net": "/M4A/C8321d8_CLIP_N",
+   "class": "CLIP",
+   "link": "JR-K-JR-L04",
+   "distance_mm": 28.59,
+   "led": "D11061"
+  },
+  {
+   "net": "/M4A/C8321d8_LED_A",
+   "class": "CLIP",
+   "link": "JR-K-JR-L04",
+   "distance_mm": 28.59,
+   "led": "D11061"
+  },
+  {
+   "net": "/M4A/C93bba0_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L04",
+   "distance_mm": 41.75,
+   "led": "D1102"
+  },
+  {
+   "net": "/M4A/C93bba0_LED_K",
+   "class": "LED",
+   "link": "JR-K-JR-L04",
+   "distance_mm": 41.75,
+   "led": "D1102"
+  },
+  {
+   "net": "/M4B/C2169e5_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L04",
+   "distance_mm": 23.12,
+   "led": "D1203"
+  },
+  {
+   "net": "/M4B/C2169e5_LED_K",
+   "class": "LED",
+   "link": "JR-K-JR-L04",
+   "distance_mm": 23.12,
+   "led": "D1203"
+  },
+  {
+   "net": "/M4B/C320656_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 48.21,
+   "led": "D1205"
+  },
+  {
+   "net": "/M4B/C320656_LED_K",
+   "class": "LED",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 48.21,
+   "led": "D1205"
+  },
+  {
+   "net": "/M4B/C412fd1_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 104.21,
+   "led": "D1201"
+  },
+  {
+   "net": "/M4B/C412fd1_LED_K",
+   "class": "LED",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 104.21,
+   "led": "D1201"
+  },
+  {
+   "net": "/M4B/C8321d8_CLIP_N",
+   "class": "CLIP",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 32.17,
+   "led": "D12061"
+  },
+  {
+   "net": "/M4B/C8321d8_LED_A",
+   "class": "CLIP",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 32.17,
+   "led": "D12061"
+  },
+  {
+   "net": "/M4B/C93bba0_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 90.21,
+   "led": "D1202"
+  },
+  {
+   "net": "/M4B/C93bba0_LED_K",
+   "class": "LED",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 90.21,
+   "led": "D1202"
+  },
+  {
+   "net": "/M4B/Cd59875_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 34.22,
+   "led": "D1206"
+  },
+  {
+   "net": "/M4B/Cd59875_LED_K",
+   "class": "LED",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 34.22,
+   "led": "D1206"
+  },
+  {
+   "net": "/M4B/Cf876de_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 62.21,
+   "led": "D1204"
+  },
+  {
+   "net": "/M4B/Cf876de_LED_K",
+   "class": "LED",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 62.21,
+   "led": "D1204"
+  },
+  {
+   "net": "/W1/C029db8_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 17.11,
+   "led": "D1108"
+  },
+  {
+   "net": "/W1/C029db8_LED_K",
+   "class": "LED",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 17.11,
+   "led": "D1108"
+  },
+  {
+   "net": "/W1/C20383d_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 25.74,
+   "led": "D1107"
+  },
+  {
+   "net": "/W1/C20383d_LED_K",
+   "class": "LED",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 25.74,
+   "led": "D1107"
+  },
+  {
+   "net": "/W1/Cb68133_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 20.23,
+   "led": "D1207"
+  },
+  {
+   "net": "/W1/Cb68133_LED_K",
+   "class": "LED",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 20.23,
+   "led": "D1207"
+  },
+  {
+   "net": "/E3/BIP_TIP",
+   "class": "TIE_OUTPUT",
+   "link": "JR-K-JR-L05",
+   "distance_mm": 53.02,
+   "gate": false
+  },
+  {
+   "net": "/E3/ENV_TIP",
+   "class": "TIE_OUTPUT",
+   "link": "JR-K-JR-L05",
+   "distance_mm": 66.01,
+   "gate": false
+  },
+  {
+   "net": "/E3/EOC_TIP",
+   "class": "TIE_OUTPUT",
+   "link": "JR-K-JR-L05",
+   "distance_mm": 40.72,
+   "gate": true
+  },
+  {
+   "net": "/E3/STG_TIP",
+   "class": "TIE_OUTPUT",
+   "link": "JR-K-JR-L05",
+   "distance_mm": 29.94,
+   "gate": true
+  },
+  {
+   "net": "/E5/BIP_TIP",
+   "class": "TIE_OUTPUT",
+   "link": "JR-K-JR-L05",
+   "distance_mm": 49.65,
+   "gate": false
+  },
+  {
+   "net": "/E5/ENV_TIP",
+   "class": "TIE_OUTPUT",
+   "link": "JR-K-JR-L05",
+   "distance_mm": 63.33,
+   "gate": false
+  },
+  {
+   "net": "/E5/EOC_TIP",
+   "class": "TIE_OUTPUT",
+   "link": "JR-K-JR-L05",
+   "distance_mm": 36.21,
+   "gate": true
+  },
+  {
+   "net": "/E5/STG_TIP",
+   "class": "TIE_OUTPUT",
+   "link": "JR-K-JR-L05",
+   "distance_mm": 23.44,
+   "gate": true
+  },
+  {
+   "net": "/E6/BIP_TIP",
+   "class": "TIE_OUTPUT",
+   "link": "JR-K-JR-L05",
+   "distance_mm": 56.2,
+   "gate": false
+  },
+  {
+   "net": "/E6/ENV_TIP",
+   "class": "TIE_OUTPUT",
+   "link": "JR-K-JR-L05",
+   "distance_mm": 68.59,
+   "gate": false
+  },
+  {
+   "net": "/E6/EOC_TIP",
+   "class": "TIE_OUTPUT",
+   "link": "JR-K-JR-L05",
+   "distance_mm": 44.78,
+   "gate": true
+  },
+  {
+   "net": "/E6/STG_TIP",
+   "class": "TIE_OUTPUT",
+   "link": "JR-K-JR-L05",
+   "distance_mm": 35.26,
+   "gate": true
+  },
+  {
+   "net": "/M4A/SUM_TIP",
+   "class": "TIE_OUTPUT",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 40.72,
+   "gate": false
+  },
+  {
+   "net": "/M4B/SUM_TIP",
+   "class": "TIE_OUTPUT",
+   "link": "JR-K-JR-L07",
+   "distance_mm": 55.61,
+   "gate": false
+  },
+  {
+   "net": "/W1/OUT_TIP",
+   "class": "TIE_OUTPUT",
+   "link": "JR-K-JR-L07",
+   "distance_mm": 39.29,
+   "gate": false
+  }
+ ],
+ "no_fit": [],
+ "allocation_errors": {
+  "JR-K-JR-L01": [],
+  "JR-K-JR-L02": [],
+  "JR-K-JR-L03": [],
+  "JR-K-JR-L04": [],
+  "JR-K-JR-L05": [],
+  "JR-K-JR-L06": [],
+  "JR-K-JR-L07": []
+ },
+ "total_allocation_errors": 0,
+ "positions_per_class": {
+  "JR-K-JR-L01": {
+   "ANALOGUE": 9,
+   "LED": 4,
+   "TIE_INPUT": 7,
+   "ground": 19,
+   "unused": 1
+  },
+  "JR-K-JR-L02": {
+   "ANALOGUE": 8,
+   "LED": 10,
+   "TIE_INPUT": 4,
+   "ground": 18,
+   "unused": 0
+  },
+  "JR-K-JR-L03": {
+   "ANALOGUE": 8,
+   "LED": 12,
+   "TIE_INPUT": 2,
+   "ground": 17,
+   "unused": 1
+  },
+  "JR-K-JR-L04": {
+   "ANALOGUE": 9,
+   "CLIP": 2,
+   "LED": 4,
+   "TIE_INPUT": 6,
+   "ground": 19,
+   "unused": 0
+  },
+  "JR-K-JR-L05": {
+   "ANALOGUE": 2,
+   "LED": 2,
+   "TIE_OUTPUT": 12,
+   "ground": 14,
+   "unused": 10
+  },
+  "JR-K-JR-L06": {
+   "ANALOGUE": 2,
+   "CLIP": 2,
+   "LED": 16,
+   "TIE_INPUT": 3,
+   "TIE_OUTPUT": 1,
+   "ground": 16,
+   "unused": 0
+  },
+  "JR-K-JR-L07": {
+   "ANALOGUE": 2,
+   "TIE_OUTPUT": 2,
+   "ground": 3,
+   "unused": 33
+  }
+ },
+ "led_pairs": {
+  "JR-K-JR-L01": [
+   "D1103",
+   "D1105"
+  ],
+  "JR-K-JR-L02": [
+   "D1101",
+   "D1501",
+   "D1502",
+   "D1503",
+   "D1801"
+  ],
+  "JR-K-JR-L03": [
+   "D1106",
+   "D1701",
+   "D1702",
+   "D1703",
+   "D1802",
+   "D1803"
+  ],
+  "JR-K-JR-L04": [
+   "D1102",
+   "D11061",
+   "D1203"
+  ],
+  "JR-K-JR-L05": [
+   "D1104"
+  ],
+  "JR-K-JR-L06": [
+   "D1107",
+   "D1108",
+   "D1201",
+   "D1202",
+   "D1204",
+   "D1205",
+   "D1206",
+   "D12061",
+   "D1207"
+  ],
+  "JR-K-JR-L07": []
+ },
+ "longest_added_distance_mm": {
+  "A7": {
+   "net": "/M4B/C412fd1_LED_A",
+   "class": "LED",
+   "link": "JR-K-JR-L06",
+   "distance_mm": 104.21,
+   "led": "D1201"
+  },
+  "stage_1d": {
+   "net": "/M4B/1_TIP",
+   "link": "JR-K-JR-L05",
+   "distance_mm": 127.28
+  },
+  "stage_1d_on_added_L08_without_centre": [
+   "/E5/C9f1934_LED_A",
+   "/E5/C9f1934_LED_K",
+   "/E6/C8c002f_LED_A",
+   "/E6/C8c002f_LED_K",
+   "/E6/C9f1934_LED_A",
+   "/E6/C9f1934_LED_K",
+   "/E6/Cae74f8_LED_A",
+   "/E6/Cae74f8_LED_K"
+  ],
+  "A7_without_locked_part": []
+ },
+ "kept_nets_whose_position_changed_within_their_link": 49,
+ "links": [
+  {
+   "id": "JR-K-JR-L01",
+   "centre": [
+    274.6,
+    35.2
+   ],
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/A03/SUM_NEG",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/M4A/C2169e5_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1103"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/M4A/C2169e5_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1103"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/M4A/C320656_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1105"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/M4A/C320656_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1105"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "ground"
+    },
+    {
+     "pos": 10,
+     "kind": "signal",
+     "net": "/E3/RISE_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 11,
+     "kind": "ground"
+    },
+    {
+     "pos": 12,
+     "kind": "signal",
+     "net": "/E3/SIG_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 13,
+     "kind": "ground"
+    },
+    {
+     "pos": 14,
+     "kind": "signal",
+     "net": "/E5/FALL_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 15,
+     "kind": "ground"
+    },
+    {
+     "pos": 16,
+     "kind": "signal",
+     "net": "/E5/RISE_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 17,
+     "kind": "ground"
+    },
+    {
+     "pos": 18,
+     "kind": "signal",
+     "net": "/E5/SIG_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 19,
+     "kind": "ground"
+    },
+    {
+     "pos": 20,
+     "kind": "signal",
+     "net": "/E6/FALL_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 21,
+     "kind": "ground"
+    },
+    {
+     "pos": 22,
+     "kind": "signal",
+     "net": "/E6/RISE_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 23,
+     "kind": "ground"
+    },
+    {
+     "pos": 24,
+     "kind": "ground"
+    },
+    {
+     "pos": 25,
+     "kind": "signal",
+     "net": "/A04/OFFSET_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 26,
+     "kind": "ground"
+    },
+    {
+     "pos": 27,
+     "kind": "signal",
+     "net": "/A04/SUM_NEG",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 28,
+     "kind": "ground"
+    },
+    {
+     "pos": 29,
+     "kind": "signal",
+     "net": "/A05/IN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 30,
+     "kind": "ground"
+    },
+    {
+     "pos": 31,
+     "kind": "signal",
+     "net": "/A05/OFFSET_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 32,
+     "kind": "ground"
+    },
+    {
+     "pos": 33,
+     "kind": "signal",
+     "net": "/A05/SUM_NEG",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 34,
+     "kind": "ground"
+    },
+    {
+     "pos": 35,
+     "kind": "signal",
+     "net": "/A06/IN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 36,
+     "kind": "ground"
+    },
+    {
+     "pos": 37,
+     "kind": "signal",
+     "net": "/A06/OFFSET_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 38,
+     "kind": "ground"
+    },
+    {
+     "pos": 39,
+     "kind": "signal",
+     "net": "/A04/IN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JR-K-JR-L02",
+   "centre": [
+    210.0,
+    32.4
+   ],
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/A01/IN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/E3/C8c002f_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1502"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/E3/C8c002f_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1502"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/E3/C9f1934_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1503"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/E3/C9f1934_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1503"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/E3/Cae74f8_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1501"
+    },
+    {
+     "pos": 10,
+     "kind": "signal",
+     "net": "/E3/Cae74f8_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1501"
+    },
+    {
+     "pos": 11,
+     "kind": "ground"
+    },
+    {
+     "pos": 12,
+     "kind": "signal",
+     "net": "/E6/Cae74f8_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1801"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/E6/Cae74f8_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1801"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/M4A/C412fd1_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1101"
+    },
+    {
+     "pos": 16,
+     "kind": "signal",
+     "net": "/M4A/C412fd1_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1101"
+    },
+    {
+     "pos": 17,
+     "kind": "ground"
+    },
+    {
+     "pos": 18,
+     "kind": "ground"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/M4A/1_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 20,
+     "kind": "ground"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/M4A/2_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/M4B/1_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 24,
+     "kind": "ground"
+    },
+    {
+     "pos": 25,
+     "kind": "signal",
+     "net": "/M4B/2_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 26,
+     "kind": "ground"
+    },
+    {
+     "pos": 27,
+     "kind": "ground"
+    },
+    {
+     "pos": 28,
+     "kind": "signal",
+     "net": "/A01/SUM_NEG",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 29,
+     "kind": "ground"
+    },
+    {
+     "pos": 30,
+     "kind": "signal",
+     "net": "/A02/IN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 31,
+     "kind": "ground"
+    },
+    {
+     "pos": 32,
+     "kind": "signal",
+     "net": "/A02/OFFSET_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 33,
+     "kind": "ground"
+    },
+    {
+     "pos": 34,
+     "kind": "signal",
+     "net": "/A02/SUM_NEG",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 35,
+     "kind": "ground"
+    },
+    {
+     "pos": 36,
+     "kind": "signal",
+     "net": "/A03/IN_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 37,
+     "kind": "ground"
+    },
+    {
+     "pos": 38,
+     "kind": "signal",
+     "net": "/A03/OFFSET_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 39,
+     "kind": "ground"
+    },
+    {
+     "pos": 40,
+     "kind": "signal",
+     "net": "/A01/OFFSET_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    }
+   ]
+  },
+  {
+   "id": "JR-K-JR-L03",
+   "centre": [
+    269.5,
+    80.0
+   ],
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/E2/FALL_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/E5/C8c002f_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1702"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/E5/C8c002f_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1702"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/E5/C9f1934_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1703"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/E5/C9f1934_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1703"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/E5/Cae74f8_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1701"
+    },
+    {
+     "pos": 10,
+     "kind": "signal",
+     "net": "/E5/Cae74f8_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1701"
+    },
+    {
+     "pos": 11,
+     "kind": "ground"
+    },
+    {
+     "pos": 12,
+     "kind": "signal",
+     "net": "/E6/C8c002f_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1802"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/E6/C8c002f_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1802"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/E6/C9f1934_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1803"
+    },
+    {
+     "pos": 16,
+     "kind": "signal",
+     "net": "/E6/C9f1934_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1803"
+    },
+    {
+     "pos": 17,
+     "kind": "ground"
+    },
+    {
+     "pos": 18,
+     "kind": "signal",
+     "net": "/M4A/Cd59875_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1106"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/M4A/Cd59875_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1106"
+    },
+    {
+     "pos": 20,
+     "kind": "ground"
+    },
+    {
+     "pos": 21,
+     "kind": "ground"
+    },
+    {
+     "pos": 22,
+     "kind": "signal",
+     "net": "/E3/FALL_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 23,
+     "kind": "ground"
+    },
+    {
+     "pos": 24,
+     "kind": "signal",
+     "net": "/E6/SIG_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 25,
+     "kind": "ground"
+    },
+    {
+     "pos": 26,
+     "kind": "ground"
+    },
+    {
+     "pos": 27,
+     "kind": "signal",
+     "net": "/E2/SIG_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 28,
+     "kind": "ground"
+    },
+    {
+     "pos": 29,
+     "kind": "signal",
+     "net": "/E2/STAGE_HIGH",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 30,
+     "kind": "ground"
+    },
+    {
+     "pos": 31,
+     "kind": "signal",
+     "net": "/E4/BIP_CORE",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 32,
+     "kind": "ground"
+    },
+    {
+     "pos": 33,
+     "kind": "signal",
+     "net": "/E4/EOC",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 34,
+     "kind": "ground"
+    },
+    {
+     "pos": 35,
+     "kind": "signal",
+     "net": "/E4/FALL_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 36,
+     "kind": "ground"
+    },
+    {
+     "pos": 37,
+     "kind": "signal",
+     "net": "/E4/RISE_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 38,
+     "kind": "ground"
+    },
+    {
+     "pos": 39,
+     "kind": "signal",
+     "net": "/E2/RISE_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JR-K-JR-L04",
+   "centre": [
+    210.0,
+    80.0
+   ],
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/A06/SUM_NEG",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/M4A/C8321d8_CLIP_N",
+     "class": "CLIP",
+     "site": "netlist",
+     "led": "D11061"
+    },
+    {
+     "pos": 4,
+     "kind": "signal",
+     "net": "/M4A/C8321d8_LED_A",
+     "class": "CLIP",
+     "site": "netlist",
+     "led": "D11061"
+    },
+    {
+     "pos": 5,
+     "kind": "ground"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/M4A/C93bba0_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1102"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/M4A/C93bba0_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1102"
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/M4B/C2169e5_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1203"
+    },
+    {
+     "pos": 10,
+     "kind": "signal",
+     "net": "/M4B/C2169e5_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1203"
+    },
+    {
+     "pos": 11,
+     "kind": "ground"
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/M4A/3_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/M4A/4_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/M4A/ATTEN_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 18,
+     "kind": "ground"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/M4B/3_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 20,
+     "kind": "ground"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/M4B/4_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/M4B/ATTEN_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 24,
+     "kind": "ground"
+    },
+    {
+     "pos": 25,
+     "kind": "ground"
+    },
+    {
+     "pos": 26,
+     "kind": "signal",
+     "net": "/E1/EOC",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 27,
+     "kind": "ground"
+    },
+    {
+     "pos": 28,
+     "kind": "signal",
+     "net": "/E1/FALL_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 29,
+     "kind": "ground"
+    },
+    {
+     "pos": 30,
+     "kind": "signal",
+     "net": "/E1/RISE_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 31,
+     "kind": "ground"
+    },
+    {
+     "pos": 32,
+     "kind": "signal",
+     "net": "/E1/SIG_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 33,
+     "kind": "ground"
+    },
+    {
+     "pos": 34,
+     "kind": "signal",
+     "net": "/E1/STAGE_HIGH",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 35,
+     "kind": "ground"
+    },
+    {
+     "pos": 36,
+     "kind": "signal",
+     "net": "/E2/BIP_CORE",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 37,
+     "kind": "ground"
+    },
+    {
+     "pos": 38,
+     "kind": "signal",
+     "net": "/E2/EOC",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 39,
+     "kind": "ground"
+    },
+    {
+     "pos": 40,
+     "kind": "signal",
+     "net": "/E1/BIP_CORE",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    }
+   ]
+  },
+  {
+   "id": "JR-K-JR-L05",
+   "centre": [
+    274.6,
+    133.2
+   ],
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/N1/PINK_LEVEL",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/E3/BIP_TIP",
+     "class": "TIE_OUTPUT",
+     "site": "netlist",
+     "gate": false
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/E3/ENV_TIP",
+     "class": "TIE_OUTPUT",
+     "site": "netlist",
+     "gate": false
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/E3/EOC_TIP",
+     "class": "TIE_OUTPUT",
+     "site": "netlist",
+     "gate": true
+    },
+    {
+     "pos": 8,
+     "kind": "ground"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/E3/STG_TIP",
+     "class": "TIE_OUTPUT",
+     "site": "netlist",
+     "gate": true
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/E5/BIP_TIP",
+     "class": "TIE_OUTPUT",
+     "site": "netlist",
+     "gate": false
+    },
+    {
+     "pos": 12,
+     "kind": "ground"
+    },
+    {
+     "pos": 13,
+     "kind": "signal",
+     "net": "/E5/ENV_TIP",
+     "class": "TIE_OUTPUT",
+     "site": "netlist",
+     "gate": false
+    },
+    {
+     "pos": 14,
+     "kind": "ground"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/E5/EOC_TIP",
+     "class": "TIE_OUTPUT",
+     "site": "netlist",
+     "gate": true
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/E5/STG_TIP",
+     "class": "TIE_OUTPUT",
+     "site": "netlist",
+     "gate": true
+    },
+    {
+     "pos": 18,
+     "kind": "ground"
+    },
+    {
+     "pos": 19,
+     "kind": "signal",
+     "net": "/E6/BIP_TIP",
+     "class": "TIE_OUTPUT",
+     "site": "netlist",
+     "gate": false
+    },
+    {
+     "pos": 20,
+     "kind": "ground"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/E6/ENV_TIP",
+     "class": "TIE_OUTPUT",
+     "site": "netlist",
+     "gate": false
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/E6/EOC_TIP",
+     "class": "TIE_OUTPUT",
+     "site": "netlist",
+     "gate": true
+    },
+    {
+     "pos": 24,
+     "kind": "ground"
+    },
+    {
+     "pos": 25,
+     "kind": "signal",
+     "net": "/E6/STG_TIP",
+     "class": "TIE_OUTPUT",
+     "site": "netlist",
+     "gate": true
+    },
+    {
+     "pos": 26,
+     "kind": "ground"
+    },
+    {
+     "pos": 27,
+     "kind": "signal",
+     "net": "/M4A/Cf876de_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1104"
+    },
+    {
+     "pos": 28,
+     "kind": "signal",
+     "net": "/M4A/Cf876de_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1104"
+    },
+    {
+     "pos": 29,
+     "kind": "ground"
+    },
+    {
+     "pos": 30,
+     "kind": "signal",
+     "net": "/N1/WHITE_LEVEL",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 31,
+     "kind": "unused"
+    },
+    {
+     "pos": 32,
+     "kind": "unused"
+    },
+    {
+     "pos": 33,
+     "kind": "unused"
+    },
+    {
+     "pos": 34,
+     "kind": "unused"
+    },
+    {
+     "pos": 35,
+     "kind": "unused"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  },
+  {
+   "id": "JR-K-JR-L06",
+   "centre": [
+    206.6,
+    133.2
+   ],
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/E4/SIG_BUFFER",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/M4A/SUM_TIP",
+     "class": "TIE_OUTPUT",
+     "site": "netlist",
+     "gate": false
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/M4B/C8321d8_CLIP_N",
+     "class": "CLIP",
+     "site": "netlist",
+     "led": "D12061"
+    },
+    {
+     "pos": 6,
+     "kind": "signal",
+     "net": "/M4B/C8321d8_LED_A",
+     "class": "CLIP",
+     "site": "netlist",
+     "led": "D12061"
+    },
+    {
+     "pos": 7,
+     "kind": "ground"
+    },
+    {
+     "pos": 8,
+     "kind": "signal",
+     "net": "/M4B/C320656_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1205"
+    },
+    {
+     "pos": 9,
+     "kind": "signal",
+     "net": "/M4B/C320656_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1205"
+    },
+    {
+     "pos": 10,
+     "kind": "ground"
+    },
+    {
+     "pos": 11,
+     "kind": "signal",
+     "net": "/M4B/C412fd1_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1201"
+    },
+    {
+     "pos": 12,
+     "kind": "signal",
+     "net": "/M4B/C412fd1_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1201"
+    },
+    {
+     "pos": 13,
+     "kind": "ground"
+    },
+    {
+     "pos": 14,
+     "kind": "signal",
+     "net": "/M4B/C93bba0_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1202"
+    },
+    {
+     "pos": 15,
+     "kind": "signal",
+     "net": "/M4B/C93bba0_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1202"
+    },
+    {
+     "pos": 16,
+     "kind": "ground"
+    },
+    {
+     "pos": 17,
+     "kind": "signal",
+     "net": "/M4B/Cd59875_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1206"
+    },
+    {
+     "pos": 18,
+     "kind": "signal",
+     "net": "/M4B/Cd59875_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1206"
+    },
+    {
+     "pos": 19,
+     "kind": "ground"
+    },
+    {
+     "pos": 20,
+     "kind": "signal",
+     "net": "/M4B/Cf876de_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1204"
+    },
+    {
+     "pos": 21,
+     "kind": "signal",
+     "net": "/M4B/Cf876de_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1204"
+    },
+    {
+     "pos": 22,
+     "kind": "ground"
+    },
+    {
+     "pos": 23,
+     "kind": "signal",
+     "net": "/W1/C029db8_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1108"
+    },
+    {
+     "pos": 24,
+     "kind": "signal",
+     "net": "/W1/C029db8_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1108"
+    },
+    {
+     "pos": 25,
+     "kind": "ground"
+    },
+    {
+     "pos": 26,
+     "kind": "signal",
+     "net": "/W1/C20383d_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1107"
+    },
+    {
+     "pos": 27,
+     "kind": "signal",
+     "net": "/W1/C20383d_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1107"
+    },
+    {
+     "pos": 28,
+     "kind": "ground"
+    },
+    {
+     "pos": 29,
+     "kind": "signal",
+     "net": "/W1/Cb68133_LED_A",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1207"
+    },
+    {
+     "pos": 30,
+     "kind": "signal",
+     "net": "/W1/Cb68133_LED_K",
+     "class": "LED",
+     "site": "netlist",
+     "led": "D1207"
+    },
+    {
+     "pos": 31,
+     "kind": "ground"
+    },
+    {
+     "pos": 32,
+     "kind": "ground"
+    },
+    {
+     "pos": 33,
+     "kind": "signal",
+     "net": "/W1/BIAS_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 34,
+     "kind": "ground"
+    },
+    {
+     "pos": 35,
+     "kind": "signal",
+     "net": "/W1/FOLD_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 36,
+     "kind": "ground"
+    },
+    {
+     "pos": 37,
+     "kind": "signal",
+     "net": "/W1/IN_TIP",
+     "class": "TIE_INPUT",
+     "site": "netlist"
+    },
+    {
+     "pos": 38,
+     "kind": "ground"
+    },
+    {
+     "pos": 39,
+     "kind": "ground"
+    },
+    {
+     "pos": 40,
+     "kind": "signal",
+     "net": "/E4/STAGE_HIGH",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    }
+   ]
+  },
+  {
+   "id": "JR-K-JR-L07",
+   "centre": [
+    238.3333,
+    140.6667
+   ],
+   "positions": [
+    {
+     "pos": 1,
+     "kind": "signal",
+     "net": "/N1/BLUE_LEVEL",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 2,
+     "kind": "ground"
+    },
+    {
+     "pos": 3,
+     "kind": "signal",
+     "net": "/M4B/SUM_TIP",
+     "class": "TIE_OUTPUT",
+     "site": "netlist",
+     "gate": false
+    },
+    {
+     "pos": 4,
+     "kind": "ground"
+    },
+    {
+     "pos": 5,
+     "kind": "signal",
+     "net": "/W1/OUT_TIP",
+     "class": "TIE_OUTPUT",
+     "site": "netlist",
+     "gate": false
+    },
+    {
+     "pos": 6,
+     "kind": "ground"
+    },
+    {
+     "pos": 7,
+     "kind": "signal",
+     "net": "/N1/BROWN_LEVEL",
+     "class": "ANALOGUE",
+     "site": "netlist"
+    },
+    {
+     "pos": 8,
+     "kind": "unused"
+    },
+    {
+     "pos": 9,
+     "kind": "unused"
+    },
+    {
+     "pos": 10,
+     "kind": "unused"
+    },
+    {
+     "pos": 11,
+     "kind": "unused"
+    },
+    {
+     "pos": 12,
+     "kind": "unused"
+    },
+    {
+     "pos": 13,
+     "kind": "unused"
+    },
+    {
+     "pos": 14,
+     "kind": "unused"
+    },
+    {
+     "pos": 15,
+     "kind": "unused"
+    },
+    {
+     "pos": 16,
+     "kind": "unused"
+    },
+    {
+     "pos": 17,
+     "kind": "unused"
+    },
+    {
+     "pos": 18,
+     "kind": "unused"
+    },
+    {
+     "pos": 19,
+     "kind": "unused"
+    },
+    {
+     "pos": 20,
+     "kind": "unused"
+    },
+    {
+     "pos": 21,
+     "kind": "unused"
+    },
+    {
+     "pos": 22,
+     "kind": "unused"
+    },
+    {
+     "pos": 23,
+     "kind": "unused"
+    },
+    {
+     "pos": 24,
+     "kind": "unused"
+    },
+    {
+     "pos": 25,
+     "kind": "unused"
+    },
+    {
+     "pos": 26,
+     "kind": "unused"
+    },
+    {
+     "pos": 27,
+     "kind": "unused"
+    },
+    {
+     "pos": 28,
+     "kind": "unused"
+    },
+    {
+     "pos": 29,
+     "kind": "unused"
+    },
+    {
+     "pos": 30,
+     "kind": "unused"
+    },
+    {
+     "pos": 31,
+     "kind": "unused"
+    },
+    {
+     "pos": 32,
+     "kind": "unused"
+    },
+    {
+     "pos": 33,
+     "kind": "unused"
+    },
+    {
+     "pos": 34,
+     "kind": "unused"
+    },
+    {
+     "pos": 35,
+     "kind": "unused"
+    },
+    {
+     "pos": 36,
+     "kind": "unused"
+    },
+    {
+     "pos": 37,
+     "kind": "unused"
+    },
+    {
+     "pos": 38,
+     "kind": "unused"
+    },
+    {
+     "pos": 39,
+     "kind": "unused"
+    },
+    {
+     "pos": 40,
+     "kind": "unused"
+    }
+   ]
+  }
+ ],
+ "check4": {
+  "proxy_ASSUMED": {
+   "LED": "ANALOGUE",
+   "CLIP": "ANALOGUE",
+   "TIE_OUTPUT": "ANALOGUE",
+   "TIE_INPUT": "WIPER"
+  },
+  "baseline": {
+   "JR-K-JR-L01": {
+    "ratio": 0.8285841441173721,
+    "recorded": 0.828584
+   },
+   "JR-K-JR-L02": {
+    "ratio": 0.8285841441173721,
+    "recorded": 0.828584
+   },
+   "JR-K-JR-L03": {
+    "ratio": 0.8285706119857141,
+    "recorded": 0.828571
+   },
+   "JR-K-JR-L04": {
+    "ratio": 0.828562302360614,
+    "recorded": 0.828562
+   },
+   "JR-K-JR-L05": {
+    "ratio": 0.8285749262420113,
+    "recorded": 0.828575
+   },
+   "JR-K-JR-L06": {
+    "ratio": 0.8285841441173721,
+    "recorded": 0.828584
+   },
+   "JR-K-JR-L07": {
+    "ratio": 0.828562302360614,
+    "recorded": 0.828562
+   }
+  },
+  "a7_screen": {
+   "JR-K-JR-L01": {
+    "ratio": 0.8376176524441024,
+    "largest_pair": {
+     "pair": "ANALOGUE>ANALOGUE",
+     "aggressor": "/M4A/C2169e5_LED_A",
+     "aggressor_pos": 3,
+     "victim": "/A03/SUM_NEG",
+     "victim_pos": 1,
+     "lies": "across one ground",
+     "ratio": 0.8376176524441024
+    },
+    "pairs_above_1": 0,
+    "pairs_without_reference": []
+   },
+   "JR-K-JR-L02": {
+    "ratio": 0.8379200118124743,
+    "largest_pair": {
+     "pair": "ANALOGUE>ANALOGUE",
+     "aggressor": "/E3/C8c002f_LED_A",
+     "aggressor_pos": 3,
+     "victim": "/A01/IN_BUFFER",
+     "victim_pos": 1,
+     "lies": "across one ground",
+     "ratio": 0.8379200118124743
+    },
+    "pairs_above_1": 0,
+    "pairs_without_reference": []
+   },
+   "JR-K-JR-L03": {
+    "ratio": 0.8378934931905042,
+    "largest_pair": {
+     "pair": "ANALOGUE>ANALOGUE",
+     "aggressor": "/E5/C8c002f_LED_A",
+     "aggressor_pos": 3,
+     "victim": "/E2/FALL_BUFFER",
+     "victim_pos": 1,
+     "lies": "across one ground",
+     "ratio": 0.8378934931905042
+    },
+    "pairs_above_1": 0,
+    "pairs_without_reference": []
+   },
+   "JR-K-JR-L04": {
+    "ratio": 0.8378290374705473,
+    "largest_pair": {
+     "pair": "ANALOGUE>ANALOGUE",
+     "aggressor": "/M4A/C8321d8_CLIP_N",
+     "aggressor_pos": 3,
+     "victim": "/A06/SUM_NEG",
+     "victim_pos": 1,
+     "lies": "across one ground",
+     "ratio": 0.8378290374705473
+    },
+    "pairs_above_1": 0,
+    "pairs_without_reference": []
+   },
+   "JR-K-JR-L05": {
+    "ratio": 0.8285728669760857,
+    "largest_pair": {
+     "pair": "ANALOGUE>ANALOGUE",
+     "aggressor": "/E3/BIP_TIP",
+     "aggressor_pos": 3,
+     "victim": "/N1/PINK_LEVEL",
+     "victim_pos": 1,
+     "lies": "across one ground",
+     "ratio": 0.8285728669760857
+    },
+    "pairs_above_1": 0,
+    "pairs_without_reference": []
+   },
+   "JR-K-JR-L06": {
+    "ratio": 0.829381492501257,
+    "largest_pair": {
+     "pair": "ANALOGUE>ANALOGUE",
+     "aggressor": "/M4A/SUM_TIP",
+     "aggressor_pos": 3,
+     "victim": "/E4/SIG_BUFFER",
+     "victim_pos": 1,
+     "lies": "across one ground",
+     "ratio": 0.829381492501257
+    },
+    "pairs_above_1": 0,
+    "pairs_without_reference": []
+   },
+   "JR-K-JR-L07": {
+    "ratio": 0.8284617334890508,
+    "largest_pair": {
+     "pair": "ANALOGUE>ANALOGUE",
+     "aggressor": "/M4B/SUM_TIP",
+     "aggressor_pos": 3,
+     "victim": "/N1/BLUE_LEVEL",
+     "victim_pos": 1,
+     "lies": "across one ground",
+     "ratio": 0.8284617334890508
+    },
+    "pairs_above_1": 0,
+    "pairs_without_reference": []
+   }
+  }
+ }
+}

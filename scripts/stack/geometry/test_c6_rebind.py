@@ -45,16 +45,15 @@ class C6Rebind(unittest.TestCase):
             self.assertTrue(all(row.values()), name)
         self.assertEqual(r13['hold_errors'], [])
 
-    def test_pins_are_the_s10_rebind(self):
+    def test_s10_rebind_follows_revision_13(self):
+        # the current pins moved to FaStep6Rebind (DS-369), as each earlier rebind's pin check moved to its successor
         r13, s10 = json.loads(R13.read_text()), json.loads(S10.read_text())
         # MC04-S10 Revision 1 (DS-148, four slot holds) rebinds the geometry and output pins only
         self.assertEqual(s10['old_source_pins'], r13['new_source_pins'])
         self.assertEqual(s10['old_output_links_sha256'], r13['new_output_links_sha256'])
         self.assertTrue(s10['signal_and_positions_unchanged'])
-        self.assertEqual(s10['new_source_pins'], {'geometry': c6.SOURCE_GEOMETRY_SHA256,
-                                                  'signal': c6.SOURCE_SIGNAL_SHA256,
-                                                  'positions': c6.SOURCE_POSITIONS_SHA256})
-        self.assertEqual(c6.OUTPUT_LINKS_SHA256, s10['new_output_links_sha256'])
+        self.assertEqual(s10['new_source_pins']['signal'], c6.SOURCE_SIGNAL_SHA256)
+        self.assertEqual(s10['new_source_pins']['positions'], c6.SOURCE_POSITIONS_SHA256)
         self.assertEqual(s10['historical_source'], {'source_sha256': c6.SOURCE_SHA256, 'source_object_sha256': c6.SOURCE_OBJECT_SHA256})
         for name, row in s10['c6_links'].items():
             self.assertTrue(all(row.values()), name)
@@ -81,3 +80,41 @@ class C6Rebind(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+FA = ROOT / 'scripts/stack/studies/fa_stage1b/records/c6-rebind.json'
+GATE = ROOT / 'design/stack/geometry/links/link-gate.json'
+
+
+class FaStep6Rebind(unittest.TestCase):
+    """DS-369: the FA step 6 rebind follows the S10 rebind; its pins are copied from the replay record, which is
+    recomputed here from link-gate.json (link by link and in whole)."""
+
+    def test_follows_s10_and_keeps_signal_and_positions(self):
+        s10, fa = json.loads(S10.read_text()), json.loads(FA.read_text())
+        self.assertEqual(fa['old_source_pins'], s10['new_source_pins'])
+        self.assertEqual(fa['old_output_links_sha256'], s10['new_output_links_sha256'])
+        self.assertTrue(fa['signal_and_positions_unchanged'])
+        for name, row in fa['c6_links'].items():
+            self.assertTrue(all(row.values()), name)
+
+    def test_pins_equal_the_record_and_the_gate(self):
+        fa, gate = json.loads(FA.read_text()), json.loads(GATE.read_text())
+        self.assertEqual(fa['new_source_pins'], {'geometry': c6.SOURCE_GEOMETRY_SHA256, 'signal': c6.SOURCE_SIGNAL_SHA256,
+                                                 'positions': c6.SOURCE_POSITIONS_SHA256})
+        self.assertEqual(c6.OUTPUT_LINKS_SHA256, fa['new_output_links_sha256'])
+        self.assertEqual(c6.geometry_digest(gate), c6.SOURCE_GEOMETRY_SHA256)
+        self.assertEqual(c6.digest(gate['links']), c6.OUTPUT_LINKS_SHA256)
+        self.assertTrue(c6.valid_record(gate))
+
+    def test_per_link_digests_recompute(self):
+        sys.path.insert(0, str(ROOT / 'scripts/stack/studies/fa_stage1b'))
+        import c6_rebind as cr
+        fa, gate = json.loads(FA.read_text()), json.loads(GATE.read_text())
+        by = {x['id']: x for x in gate['links']}
+        rows = dict(fa['rebound_links'], **fa['other_links_changed'])
+        self.assertEqual(len(fa['rebound_links']), 13)
+        for lid, row in rows.items():
+            self.assertEqual(cr.link_digest(by[lid]), row['link_geometry_digest']['new'], lid)
+            self.assertNotEqual(row['link_geometry_digest']['old'], row['link_geometry_digest']['new'], lid)
+            self.assertTrue(row['cause'], lid)

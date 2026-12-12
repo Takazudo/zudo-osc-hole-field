@@ -1,0 +1,149 @@
+{
+ "brief": "mc04-variant-rebuild-8l-brief-20261204.md Revision 1 (DS-321 step 3, DS-323)",
+ "start_commit": "1229b1e1 (wt-b fast-forwarded to the DS-322 merge; regen-all clean, nothing to commit; pnpm circuit:check PASS)",
+ "verdict": "STOP at stage 0: the chain does not take the tracked boards; run on them it would need a script change, and its output could not meet the placement row",
+ "chain": [
+  {
+   "step": 1,
+   "name": "variant schematics and netlists (DS-285 stage 2)",
+   "command": "bash scripts/stack/studies/fh12_variant/run_variant.sh --variant [.circuit-cache/fh12-variant/run]",
+   "writes": ".circuit-cache/fh12v-<id>/ for K, JL, JR, P, EL, O1, O3, O5; link-gate-variant.json",
+   "boards_read": "none"
+  },
+  {
+   "step": 2,
+   "name": "stage 3 placement and FH12 parts",
+   "command": "bash scripts/stack/studies/fh12_variant/run_s3.sh --stage3 [OUT] [VARIANT_RUN] [REF]",
+   "writes": ".circuit-cache/fh12s3-<id>/ and fh12s3base-<id>/ for K, JL, JR, P, EL, O1, O3, O5",
+   "source_boards": {
+    "K": ".circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb (c12c1616\u2026)",
+    "JL": ".circuit-cache/front-replace/run282/JL/board/osc-jack-left.kicad_pcb (b219e112\u2026)",
+    "JR": ".circuit-cache/front-replace/run282/JR/board/osc-jack-right.kicad_pcb (ac724e99\u2026)",
+    "P": ".circuit-cache/front-replace/run282/P/board/osc-control-routed-draft.kicad_pcb (40c306e1\u2026)",
+    "EL, O1, O3, O5": "tracked boards"
+   },
+   "source_lines": "run_s3.sh lines 18, 19, 21-24 (FR=, K=, BOARDS=)"
+  },
+  {
+   "step": 3,
+   "name": "rule copies with land rules 1 and 2",
+   "command": "python3 scripts/stack/studies/fh12_variant/rules_s3.py --stage3 OUT_JSON",
+   "writes": ".circuit-cache/fh12s3r-<id>/ for all eight boards; fh12s3r-boards.sha256 (178 entries)"
+  },
+  {
+   "step": 4,
+   "name": "K: SUB core stage 3",
+   "command": "bash scripts/stack/studies/sub_toggle_variant/run_sub_s3.sh --stage3 [OUT]",
+   "writes": ".circuit-cache/subs3-osc-core/, subs3-osc-control/, subs3base-*, subs3refill-osc-control/",
+   "source_boards": "K from the durable fh12s3r-osc-core; P from .circuit-cache/eljs4-osc-control/"
+  },
+  {
+   "step": 5,
+   "name": "mounting pads on AGND (DS-304)",
+   "command": "bash scripts/stack/studies/fh12_mount_agnd/run_mount.sh --stage2 [OUT]",
+   "writes": ".circuit-cache/mntb-, mnta-<id>/ for K, JL, JR, P, O1, O3, O5; mntrb-, mntra- refill copies (not K); mntp-osc-stage-optical/",
+   "source_boards": "K, P from subs3-<id>; JL, JR, O1, O3, O5 from the durable fh12s3r-<id>"
+  }
+ ],
+ "other_boards_written": {
+  "P": "steps 2, 3, 4, 5",
+  "EL": "steps 2, 3; step 5 parity copy mntp",
+  "O1, O3, O5": "steps 2, 3, 5"
+ },
+ "tracked_boards": {
+  "osc-jack-right": {
+   "sha256": "1dc550996816da9f03815230de811fb47dea5b1f3a615f49a75637c5ee0bb423",
+   "copper_layers": 8,
+   "equals_definitions_hash": true
+  },
+  "osc-jack-left": {
+   "sha256": "94d79e3d0b5db1ea7209eb4034c9e6206f8f96d5fe2afc73c92802adffc3e53b",
+   "copper_layers": 8,
+   "equals_definitions_hash": true
+  },
+  "osc-core": {
+   "sha256": "e866406a65645fb0cc3a126b63c55172b0a8e5a1af2808132dd7665f1f1aa2f1",
+   "copper_layers": 8,
+   "equals_definitions_hash": true
+  }
+ },
+ "tracked_vs_chain_source_placement": {
+  "method": "footprint reference, footprint name, (at x y rot) and layer parsed from the board text; tracked board at 39b23683 (six-layer; placement identical to the eight-layer tracked board, JR checked: 0 of 1,027 differ) against the six-layer stage 3 reference fh12s3-<id> (durable stage3/boards)",
+  "JR": {
+   "tracked_footprints": 1027,
+   "reference_footprints": 1004,
+   "same_reference_different_pose_or_face": 782,
+   "only_tracked": 30,
+   "only_reference": 7,
+   "only_reference_non_FH12": 0
+  },
+  "JL": {
+   "tracked_footprints": 1081,
+   "reference_footprints": 1060,
+   "same_reference_different_pose_or_face": 839,
+   "only_tracked": 31,
+   "only_reference": 10,
+   "only_reference_non_FH12": 0
+  },
+  "K": {
+   "tracked_footprints": 4069,
+   "reference_footprints": 3739,
+   "same_reference_different_pose_or_face": 3625,
+   "only_tracked": 392,
+   "only_reference": 62,
+   "only_reference_non_FH12": 0,
+   "against_run2h_source": {
+    "reference_footprints": 3677,
+    "same_reference_different_pose_or_face": 3625,
+    "only_tracked": 392
+   }
+  },
+  "reading": "the six-layer variant line was built from the K placement candidate (run2h) and the front-replace candidates (run282), not from the tracked boards; the tracked boards keep the older placement with the J9 link connectors"
+ },
+ "switch_off": {
+  "result": "PASS",
+  "detail": "run_variant.sh, run_s3.sh, rules_s3.py, run_sub_s3.sh and run_mount.sh with no argument each print \"nothing run\" and exit; git status empty afterwards"
+ },
+ "layer_names_in_chain_scripts": {
+  "result": "no inner-layer name and no six-layer table",
+  "found": [
+   "variant.py:131, 149 B.Cu (link faces)",
+   "place_s3.py:153 B.Cu (FH12 face check)",
+   "place_sub.py:5, 176 F.Cu/B.Cu; :69 reads zone layer sets",
+   "plan_sub.py:98, 177, 291, 370 F.Cu/B.Cu",
+   "check_sub_s3.py:296-297 F.Cu"
+  ],
+  "note": "outer faces exist on eight layers; none of these needs a change for the layer count"
+ },
+ "planes_and_fills": {
+  "where": "zones enter each copy with its source board: run_s3.sh copies the source board and place_s3.py adds parts; rules_s3.py byte-copies the board; run_sub_s3.sh and run_mount.sh copy and re-net without refilling (refills only in the scratch subs3refill-, mntrb-, mntra- copies). No chain step creates or changes a plane specification.",
+  "mnta_zones": {
+   "mnta-osc-jack-right": "159 zones, 6 copper layers (In1, In3, In4 one zone each; 44 keep-outs on F, B, In2, In3)",
+   "mnta-osc-jack-left": "128 zones, 6 copper layers (same pattern; 46 keep-outs)",
+   "mnta-osc-core": "0 zones (the run2h K candidate carries none)"
+  },
+  "tracked_zones": {
+   "osc-jack-right": 159,
+   "osc-jack-left": 128,
+   "osc-core": 351
+  }
+ },
+ "stop": [
+  {
+   "condition": "a chain script needs a change to run on eight layers",
+   "where": "fh12_variant/run_s3.sh lines 18-24",
+   "why": "the stage 3 sources of K, JL, JR and P are fixed paths to the six-layer candidate boards (run2h K, front-replace run282 JL, JR, P); no argument passes another source. To run on the tracked eight-layer boards these lines must change. Downstream steps 3 to 5 read only step 2 output and the durable six-layer copies (run_sub_s3.sh --rules-dir, run_mount.sh RULES_DIR fixed to /mnt/project-files/osc-fh12-variant/stage3-rules/boards)."
+  },
+  {
+   "condition": "a footprint differs from the reference outside the layer table, zones and layer lists (would follow)",
+   "why": "the tracked boards and the chain sources differ in placement (JR 782, JL 839, K 3,625 footprints with another pose or face; 30, 31, 392 tracked-only references), so a rebuild from the tracked boards cannot meet the Placement row"
+  }
+ ],
+ "inputs_absent_in_wt_b": [
+  ".circuit-cache/front-replace/run282/{JL,JR,P}/board/ (the JL, JR, P stage 3 sources)"
+ ],
+ "not_checked": [
+  "master.net dateless hash by the brief's method (stopped before stage 1)"
+ ],
+ "route_for_the_design_authority": "JR pilot 4 built its eight-layer copy by transforming the six-layer variant copy mnta-osc-jack-right (s8_make.py), not by rerunning the chain on the tracked board. A rebuild that keeps the variant placement would apply the DS-318 eight-layer transform to each six-layer variant copy (or seed the chain with eight-layer versions of the run2h and run282 candidates); either is a new brief decision."
+}

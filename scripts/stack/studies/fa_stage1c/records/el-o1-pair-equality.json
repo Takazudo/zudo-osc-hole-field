@@ -1,0 +1,219 @@
+{
+ "boards": {
+  "EL": {
+   "pairs_equal": true,
+   "rows": [
+    {
+     "items": [
+      "Track [+12V] on B.Cu, length 1.3017 mm",
+      "footprint J60101"
+     ],
+     "run_types": [
+      "clearance",
+      "clearance"
+     ],
+     "target_types": [
+      "clearance",
+      "hole_clearance"
+     ]
+    },
+    {
+     "items": [
+      "Track [+12V] on B.Cu, length 1.6151 mm",
+      "footprint J60201"
+     ],
+     "run_types": [
+      "hole_clearance"
+     ],
+     "target_types": [
+      "clearance"
+     ]
+    },
+    {
+     "items": [
+      "Track [+12V] on B.Cu, length 8.0231 mm",
+      "footprint J60201"
+     ],
+     "run_types": [
+      "hole_clearance"
+     ],
+     "target_types": [
+      "clearance"
+     ]
+    },
+    {
+     "items": [
+      "Track [AGND] on B.Cu, length 1.3017 mm",
+      "footprint J60301"
+     ],
+     "run_types": [
+      "hole_clearance"
+     ],
+     "target_types": [
+      "shorting_items"
+     ]
+    },
+    {
+     "items": [
+      "Track [AGND] on B.Cu, length 1.3017 mm",
+      "footprint J60401"
+     ],
+     "run_types": [
+      "shorting_items"
+     ],
+     "target_types": [
+      "hole_clearance"
+     ]
+    },
+    {
+     "items": [
+      "Track [AGND] on B.Cu, length 5.5154 mm",
+      "footprint J60301"
+     ],
+     "run_types": [
+      "hole_clearance"
+     ],
+     "target_types": [
+      "shorting_items"
+     ]
+    },
+    {
+     "items": [
+      "Track [AGND] on B.Cu, length 5.5498 mm",
+      "footprint J60401"
+     ],
+     "run_types": [
+      "hole_clearance"
+     ],
+     "target_types": [
+      "shorting_items"
+     ]
+    },
+    {
+     "items": [
+      "Track [X1BBA3C5B996B98DC88F4] on B.Cu, length 4.0862 mm",
+      "footprint J60301"
+     ],
+     "run_types": [
+      "hole_clearance"
+     ],
+     "target_types": [
+      "shorting_items"
+     ]
+    },
+    {
+     "items": [
+      "Track [X8A939B676B6F87E5F9A3] on B.Cu, length 14.5411 mm",
+      "footprint J60301"
+     ],
+     "run_types": [
+      "shorting_items"
+     ],
+     "target_types": [
+      "hole_clearance"
+     ]
+    },
+    {
+     "items": [
+      "Track [XB7C2F315B2A72C7196F7] on B.Cu, length 20.6799 mm",
+      "footprint J60101"
+     ],
+     "run_types": [
+      "hole_clearance"
+     ],
+     "target_types": [
+      "shorting_items"
+     ]
+    },
+    {
+     "items": [
+      "Track [XB8D83C764066FEA571D7] on B.Cu, length 3.8323 mm",
+      "footprint J60201"
+     ],
+     "run_types": [
+      "hole_clearance"
+     ],
+     "target_types": [
+      "shorting_items"
+     ]
+    }
+   ],
+   "run_pairs": 152,
+   "target_pairs": 152,
+   "type_names_differing": [
+    {
+     "run": [
+      "clearance",
+      "clearance"
+     ],
+     "target": [
+      "clearance",
+      "hole_clearance"
+     ]
+    },
+    {
+     "run": [
+      "hole_clearance"
+     ],
+     "target": [
+      "clearance"
+     ]
+    },
+    {
+     "run": [
+      "hole_clearance"
+     ],
+     "target": [
+      "shorting_items"
+     ]
+    },
+    {
+     "run": [
+      "shorting_items"
+     ],
+     "target": [
+      "hole_clearance"
+     ]
+    }
+   ]
+  },
+  "O1": {
+   "pairs_equal": true,
+   "rows": [
+    {
+     "items": [
+      "Track [X5CF52A5D3BDB84554948] on B.Cu, length 1.7092 mm",
+      "footprint J702001"
+     ],
+     "run_types": [
+      "shorting_items"
+     ],
+     "target_types": [
+      "clearance"
+     ]
+    }
+   ],
+   "run_pairs": 6,
+   "target_pairs": 6,
+   "type_names_differing": [
+    {
+     "run": [
+      "shorting_items"
+     ],
+     "target": [
+      "clearance"
+     ]
+    }
+   ]
+  }
+ },
+ "copper": "the conflicts are listed defects of the DS-305 pre-rip-up copper, on the run and on the target alike; they are not fixed in stage 1c",
+ "decision": "DS-376 (3)",
+ "key": "sorted item descriptions of each clearance/hole_clearance/shorting_items violation; a pad (copper or NPTH) as its footprint reference (type, UUIDs, pad number, layer and net ignored)",
+ "parity": {
+  "EL": 0,
+  "O1": 0
+ },
+ "tool": "scripts/stack/studies/fa_stage1c/drc_compare.py --pairs",
+ "verdict": "pass on pair equality: EL 152/152, O1 6/6; KiCad names the same pad-copper conflict as clearance, hole_clearance or shorting_items depending on item order and footprint UUIDs"
+}

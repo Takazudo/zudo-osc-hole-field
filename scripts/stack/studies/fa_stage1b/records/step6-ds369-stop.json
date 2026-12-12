@@ -1,0 +1,93 @@
+{
+ "record": "FA stage 1b step 6 under DS-369: STOP, two listed open findings have an unlisted deeper screen",
+ "status": "unvalidated draft; courtyard level; nothing adopted; nothing moved; #318 HOLD",
+ "base": "merge of wt-a b7b7b5bc (DS-369)",
+ "source_change": "records/step6-rebind-ds369-wip.patch (not applied): the 13 rebinds and the DS-369 open-findings table in link-gate-options.json; links_gate.py apply_rebinds, open_findings/open_finding_errors (a listed link passes only at its listed screen and depth; deeper, other or unlisted screens fail; a stale row fails), panel_screens (every panel-hardware screen of the front field and the first 4.0 mm of the tail, not only the first one the search meets), a rebind-aware checker (no grid, radius or 2.0 mm extension step for a ruled rebind; exact distance) and part 2 checks (replacement scope and consolidation riders) read the searched positions; links_gate_c6.py pins copied from records/c6-rebind.json; test_c6_rebind.py FaStep6Rebind; test_position_rebinds.py (listed passes, deeper fails, other screen fails, unlisted fails, stale row fails); test_links tail-rule expectation change",
+ "what_ran_before_the_stop": {
+  "replay": "records/c6-rebind.json: geometry pin e24b9c0c6e2079a8a7f437bc6e590eabad7de4b2f8c368b50838a0e5d3ad2364, output pin ec20ec95f14c7ecfa30e3d691bc96341331123aa5652bbdd0ddb6a8c341e8fe9; signal and positions pins unchanged; c6 eight links unchanged; per-link old/new digests with cause; second replay --check byte-identical",
+  "link_gate": "regenerated with the four listed findings printed as OPEN FINDING",
+  "regen_all": "exit 0 on the rebound gate (only instrument-readiness source hash changed)",
+  "readers_pinning_link_gate_sha": {
+   "design/reports/instrument-readiness.json": "regen-all refreshes it (source hash only)",
+   "design/stack/trimmers/relocation-plan.json": "trimmers/generate.py refreshes it: source hashes and the relocation proposals that follow the rebound links"
+  },
+  "stack_chain": "fixings, procedure (throwaway uv), trimmers, thermal, link_electrical, fa_contact_bounds and gate_a_open_items ran with exit 0; threading-procedure (holding hand, latch counts, lead entries follow the rebound links), gate-a-open-items (slot drift 7 -> 13; the JL-K-JL-L08 keep-out overlap is gone) and relocation-plan changed; link-ratios, fixing-sites and thermal unchanged; fa_contact_bounds none over limit",
+  "tests": "test_c6_rebind, test_position_rebinds, test_slot_holds, links_gate_c6_test and the other link-gate readers pass; mc02_connector_mapping, mc02_height, mc02_passive_options and test_link_electrical fail exactly as at HEAD (baseline); test_links fails only on the stop below"
+ },
+ "stop_reason": "With every panel-hardware screen evaluated (the search stops at the first), JL-K-JL-L07 and JL-K-JL-L08 also put the first 4.0 mm of their front tails over the same jack pads, deeper than their listed field depths. DS-369 lists one screen per link; the gate refuses an unlisted or deeper screen, so these two fail. The DS-369 re-site candidates (L07 about 0.5 mm, L08 about 0.3 mm along the row) were sized on the field depths 0.275 and 0.055 mm.",
+ "stop_items": [
+  {
+   "link": "JL-K-JL-L07",
+   "listed": [
+    "front field on panel hardware J407",
+    0.275
+   ],
+   "screen": "first 4.0 mm of the front tail on panel hardware J407",
+   "depth_mm": 2.475,
+   "front_tail_first": [
+    53.57,
+    116.81,
+    74.07,
+    120.81
+   ],
+   "front_tail": [
+    53.57,
+    116.81,
+    74.07,
+    122.46
+   ],
+   "pads_met": [
+    {
+     "rect": [
+      64.135,
+      116.555,
+      66.865,
+      119.285
+     ],
+     "overlap_x_mm": 2.73,
+     "overlap_y_mm": 2.475
+    }
+   ]
+  },
+  {
+   "link": "JL-K-JL-L08",
+   "listed": [
+    "front field on panel hardware J706",
+    0.055
+   ],
+   "screen": "first 4.0 mm of the front tail on panel hardware J706",
+   "depth_mm": 2.675,
+   "front_tail_first": [
+    115.19,
+    98.75,
+    119.19,
+    119.25
+   ],
+   "front_tail": [
+    115.19,
+    98.75,
+    123.34,
+    119.25
+   ],
+   "pads_met": [
+    {
+     "rect": [
+      115.135,
+      102.555,
+      117.865,
+      105.285
+     ],
+     "overlap_x_mm": 2.675,
+     "overlap_y_mm": 2.73
+    }
+   ]
+  }
+ ],
+ "question_for_ruling": "List the second screen of JL-K-JL-L07 (tail, J407, 2.475 mm) and JL-K-JL-L08 (tail, J706, 2.675 mm) as open findings beside the field rows, or rule otherwise. The other two findings have one screen each (L03 tail J607 0.585 mm; P-K-P-L06.01.01 tail RV204 1.15 mm), and the 9 other rebinds meet no panel-hardware screen.",
+ "not_run": [
+  "commit of the rebind (patch kept, tree at the gate record)",
+  "step 6: K cut-out, K-SUP-1 (15.5, 121), 252-part registration, FA8 step 6 record, stack chain, regen-all twice, census, reader table",
+  "DS-362 (3)"
+ ],
+ "collar_expectation_finding": "test_foil_collar_geometry holds no COLLAR-K-SUP-1 coordinate; it fails on the gh-foil-collar-proposal.json partition hash (DS-347). COLLAR-K-SUP-1 is drawn from partition.json supports (K-SUP-1 position_mm, collar_diameter_mm 3.2) into the K board keep-outs, so it follows the hole through the generator. The step 6 expectation change to make is still to be identified against the regenerated partition"
+}

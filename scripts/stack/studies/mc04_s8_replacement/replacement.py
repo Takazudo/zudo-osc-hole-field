@@ -48,7 +48,7 @@ EVICTABLE_MAX_AREA_MM2 = 12.0
 # set `snapshot = None` and read the current files.
 SNAPSHOT = '8243acdf'
 SNAPSHOT_PATHS = ('design/partition', 'design/grid', 'design/mechanical', 'design/stack', 'design/power', 'design/reports',
-                  'circuit/routing/osc-pcb-current-checkpoint.json') + tuple(sg.BOARD_FILES.values())
+                  'circuit/routing/osc-pcb-current-checkpoint.json') + tuple(sg.BOARD_FILES.values()) + (sg.ROUTED_DRAFT_P,)
 
 
 def snapshot_root(rev=SNAPSHOT):

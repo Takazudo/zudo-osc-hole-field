@@ -103,7 +103,9 @@ class PartitionTests(unittest.TestCase):
             self.assertIn(ref,{s['ref'] for s in power[f'POWER-JR-{index}']['subtractions']})
         protection=next(r for r in receipts if r['reserve_id']=='future-output-protection' and r['side']=='B.Cu')
         self.assertEqual(protection['original_area_mm2'],2385)
-        self.assertEqual(protection['remaining_area_mm2'],494.28)
+        # DS-382. Old value: 494.28. New value: 415.94. Reason: under fh12_flat_link the reserve is also cut around the
+        # front connector and tail (grown 0.3 mm) of the placed JR links; L05, L06 and L07 remove 78.34 mm2.
+        self.assertEqual(protection['remaining_area_mm2'],415.94)
         # MC04-S7 Revision 9: site-stable refdes, so the y = 150 row keeps its baseline references
         self.assertTrue({'J900101','J900103','J900105','J900107','J900109','J900111'} <= {s['ref'] for s in protection['subtractions']})
         self.assertEqual(len([r for r in definitions['osc-jack-right']['keepouts'] if r['id'].startswith('UNSELECTED-BULK-')]),3)
@@ -112,6 +114,25 @@ class PartitionTests(unittest.TestCase):
                 points=keepout['polygon']
                 self.assertGreater(max(p[0] for p in points)-min(p[0] for p in points),1e-7,keepout['id'])
                 self.assertGreater(max(p[1] for p in points)-min(p[1] for p in points),1e-7,keepout['id'])
+
+    def test_jr_link_fields_cut_the_protection_reserve(self):
+        """DS-382: the FH12 front connectors and tails of the placed JR links are receipted subtractions; JL is unchanged."""
+        report,definitions=partition35.build()
+        receipts=report['jack_reservation_receipt']
+        jr=next(r for r in receipts['JR'] if r['reserve_id']=='future-output-protection' and r['side']=='B.Cu')
+        cuts=[s for s in jr['subtractions'] if 'link' in s]
+        self.assertEqual(sorted({s['link'] for s in cuts}),['JR-K-JR-L05','JR-K-JR-L06','JR-K-JR-L07'])
+        self.assertEqual({s['field'] for s in cuts},{'front_connector','front_tail'})
+        self.assertAlmostEqual(sum(s['area_removed_mm2'] for s in cuts),78.34,places=6)
+        self.assertEqual(len([k for k in definitions['osc-jack-right']['keepouts'] if k['id'].startswith('future-output-protection')]),42)
+        jl=next(r for r in receipts['JL'] if r['reserve_id']=='future-output-protection' and r['side']=='B.Cu')
+        self.assertEqual((jl['remaining_area_mm2'],[s for s in jl['subtractions'] if 'link' in s]),(330.6,[]))
+        for board_id in ('osc-jack-left','osc-jack-right'):
+            text=(ROOT/'boards'/board_id/f'{board_id}.kicad_pcb').read_text()
+            for block in text.split('\n\t(footprint "')[1:]:
+                head=block.split('\n\t\t(pad ',1)[0]
+                if '(property "LinkId"' in head:
+                    self.assertIn(f'(layer "{partition35.JACK_LINK_SIDE}")',head,board_id)
 
     def test_exact_selector_contact_choice(self):
         gh=json.loads((ROOT/'design/connectors/jst-gh.json').read_text())

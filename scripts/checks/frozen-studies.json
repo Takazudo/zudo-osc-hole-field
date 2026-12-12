@@ -122,6 +122,18 @@
    "commit": "05b149862dbacb34af275995cc891bae18f0bb20",
    "superseded_by": "58d6b5814186c4f3f6e0f9c18fa1b53267ed4e0c",
    "reason": "The parts-439-with-324 identity packet (#21/#324) renamed eleven part_id leaves in design/standard/electrical-standard.json and added passive identity roles to design/spec/cells/_builder.py; both are bytes-bound inputs of the retained protection studies, so the #317 live bridge correctly refuses the current tree. Replay its every assertion unchanged at the packet parent. The new reviewed study scripts/checks/protection_study_parts439.py (record design/power/protection-study-parts439.json) re-derives current applicability: exact recorded delta, consumed standard fields and the precision model source projection equal to base, unchanged obligations and full arithmetic. No historical report, hash or test byte is rewritten."
+  },
+  {
+   "path": "scripts/checks/test_connector_packing35.py",
+   "commit": "24f0c6afaf840375e0b6844d632445bec1f6fdf7",
+   "superseded_by": "628ca9e891c9face1f6dac3081a8f8695c641f63",
+   "reason": "Historical, wire-harness design (DS-376 (4)): the GH header packer study. FA stage 1b steps 2 and 3 (628ca9e8, DS-358/DS-363) add the four SUB crossing nets to design/reports/io-partition.json, and connector_packing35.candidate() then stops with 'ValueError: GH header slots run short for /O2/SUB_SEL_A'. DS-363 rules that no GH output is refreshed from the SUB crossing set; the FH12 flat links own coverage (test_link_coverage). The module replays unchanged at the parent of that commit; its FlatLinkFreeze guard stays current as scripts/checks/test_gh_packing_freeze.py"
+  },
+  {
+   "path": "scripts/checks/test_gh_stable.py",
+   "commit": "24f0c6afaf840375e0b6844d632445bec1f6fdf7",
+   "superseded_by": "628ca9e891c9face1f6dac3081a8f8695c641f63",
+   "reason": "Historical, wire-harness design (DS-376 (4)): the GH header packer study. FA stage 1b steps 2 and 3 (628ca9e8, DS-358/DS-363) add the four SUB crossing nets to design/reports/io-partition.json, and connector_packing35.candidate() then stops with 'ValueError: GH header slots run short for /O2/SUB_SEL_A'. DS-363 rules that no GH output is refreshed from the SUB crossing set; the FH12 flat links own coverage (test_link_coverage). The module replays unchanged at the parent of that commit; its setUpClass calls candidate(), so the whole module is the study"
   }
  ]
 }

@@ -1,0 +1,1480 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "run": "D",
+ "rule": "Usage: a2_check.py RUN OUT.json   (repository root; study venv python)\nFrom run/RUN/levels.json and moves-jr/moves-L2.json against the base (rb_lib.Board):\n  STOP 1  a fixed part moves: a moved part that rb_lib.Board.movable refuses (lock, FH12, joint, hole, terminal);\n  STOP 2  a part enters another instance's region: a moved part whose courtyard area inside the regions of other\n          instances less its own instance's regions (same face) is larger than on the base. Instance regions of the\n          definition overlap (their sum is two to three times their union per face), so area that is both its own and\n          another instance's region is its own region; entries into that shared area are listed apart, not a STOP;\n  reports seats rejected per row group (the 'rule' and 'rule (pad centres)' rejections of every searched part, and\n          per part the group that last stopped it), parts without a seat with their courtyard area and count, other-\n          instance moves, face changes, and the unassigned area the moved courtyards use per face (against A0's free\n          area: 770.1 mm2 F, 1,142.0 mm2 B).",
+ "stop": false,
+ "fixed_parts_moved": [],
+ "entered_other_instance_region": [],
+ "entered_area_shared_with_own_region": [
+  {
+   "part": "C8344",
+   "instance": "M4A",
+   "move": {
+    "dx": 0.625,
+    "dy": 0.0,
+    "flip": false,
+    "family": "mix4_vca",
+    "instance": "M4A"
+   },
+   "base_mm2": 2.3588,
+   "now_mm2": 3.5526
+  },
+  {
+   "part": "D5224",
+   "instance": "W1",
+   "move": {
+    "dx": 12.375,
+    "dy": 3.5,
+    "flip": false,
+    "family": "wavefolder",
+    "instance": "W1"
+   },
+   "base_mm2": 0.0,
+   "now_mm2": 4.4944
+  },
+  {
+   "part": "D7203",
+   "instance": "A02",
+   "move": {
+    "dx": 0.125,
+    "dy": -0.625,
+    "flip": false,
+    "family": "offset",
+    "instance": "A02"
+   },
+   "base_mm2": 3.9353,
+   "now_mm2": 4.554
+  },
+  {
+   "part": "D7204",
+   "instance": "A02",
+   "move": {
+    "dx": 7.875,
+    "dy": 12.5,
+    "flip": false,
+    "family": "offset",
+    "instance": "A02"
+   },
+   "base_mm2": 3.735,
+   "now_mm2": 12.3255
+  },
+  {
+   "part": "D7411",
+   "instance": "A04",
+   "move": {
+    "dx": -21.25,
+    "dy": 0.25,
+    "flip": true,
+    "family": "offset",
+    "instance": "A04"
+   },
+   "base_mm2": 12.2508,
+   "now_mm2": 12.3255
+  },
+  {
+   "part": "RB4407",
+   "instance": "E4",
+   "move": {
+    "dx": -16.75,
+    "dy": 0.75,
+    "flip": false,
+    "family": "envelope",
+    "instance": "E4"
+   },
+   "base_mm2": 14.2912,
+   "now_mm2": 14.4507
+  }
+ ],
+ "region_overlap_mm2": {
+  "F.Cu": 20287.9,
+  "B.Cu": 30439.0
+ },
+ "moves": 180,
+ "face_changes": 2,
+ "seated_entries": 178,
+ "flip_entries": 2,
+ "other_instance_moves": 29,
+ "moves_over_10mm": [
+  {
+   "part": "D7405",
+   "instance": "A04",
+   "move_mm": 32.702,
+   "flip": false
+  },
+  {
+   "part": "R4111",
+   "instance": "E1",
+   "move_mm": 22.589,
+   "flip": false
+  },
+  {
+   "part": "R7631",
+   "instance": "A06",
+   "move_mm": 21.927,
+   "flip": false
+  },
+  {
+   "part": "D4603",
+   "instance": "E6",
+   "move_mm": 21.889,
+   "flip": false
+  },
+  {
+   "part": "D7411",
+   "instance": "A04",
+   "move_mm": 21.251,
+   "flip": true
+  },
+  {
+   "part": "R7529",
+   "instance": "A05",
+   "move_mm": 19.975,
+   "flip": false
+  },
+  {
+   "part": "R8418",
+   "instance": "M4B",
+   "move_mm": 18.31,
+   "flip": false
+  },
+  {
+   "part": "RB4207",
+   "instance": "E2",
+   "move_mm": 18.125,
+   "flip": false
+  },
+  {
+   "part": "R7334",
+   "instance": "A03",
+   "move_mm": 17.44,
+   "flip": false
+  },
+  {
+   "part": "R7106",
+   "instance": "A01",
+   "move_mm": 17.125,
+   "flip": false
+  },
+  {
+   "part": "D7315",
+   "instance": "A03",
+   "move_mm": 16.949,
+   "flip": false
+  },
+  {
+   "part": "RB4407",
+   "instance": "E4",
+   "move_mm": 16.767,
+   "flip": false
+  },
+  {
+   "part": "R8438",
+   "instance": "M4B",
+   "move_mm": 16.752,
+   "flip": false
+  },
+  {
+   "part": "R4608",
+   "instance": "E6",
+   "move_mm": 15.988,
+   "flip": false
+  },
+  {
+   "part": "R7406",
+   "instance": "A04",
+   "move_mm": 15.629,
+   "flip": false
+  },
+  {
+   "part": "R4506",
+   "instance": "E5",
+   "move_mm": 15.0,
+   "flip": false
+  },
+  {
+   "part": "R5214",
+   "instance": "W1",
+   "move_mm": 15.0,
+   "flip": false
+  },
+  {
+   "part": "R5215",
+   "instance": "W1",
+   "move_mm": 15.0,
+   "flip": false
+  },
+  {
+   "part": "D7204",
+   "instance": "A02",
+   "move_mm": 14.774,
+   "flip": false
+  },
+  {
+   "part": "R8416",
+   "instance": "M4B",
+   "move_mm": 14.152,
+   "flip": false
+  },
+  {
+   "part": "R4210",
+   "instance": "E2",
+   "move_mm": 14.0,
+   "flip": false
+  },
+  {
+   "part": "R4316",
+   "instance": "E3",
+   "move_mm": 13.75,
+   "flip": false
+  },
+  {
+   "part": "D5224",
+   "instance": "W1",
+   "move_mm": 12.86,
+   "flip": false
+  },
+  {
+   "part": "RB4409",
+   "instance": "E4",
+   "move_mm": 12.375,
+   "flip": false
+  },
+  {
+   "part": "R8327",
+   "instance": "M4A",
+   "move_mm": 11.75,
+   "flip": false
+  },
+  {
+   "part": "D7115",
+   "instance": "A01",
+   "move_mm": 11.649,
+   "flip": false
+  },
+  {
+   "part": "R4207",
+   "instance": "E2",
+   "move_mm": 11.577,
+   "flip": false
+  },
+  {
+   "part": "RB4209",
+   "instance": "E2",
+   "move_mm": 11.5,
+   "flip": false
+  },
+  {
+   "part": "R4607",
+   "instance": "E6",
+   "move_mm": 11.159,
+   "flip": false
+  },
+  {
+   "part": "R7230",
+   "instance": "A02",
+   "move_mm": 10.875,
+   "flip": false
+  },
+  {
+   "part": "RB4610",
+   "instance": "E6",
+   "move_mm": 10.875,
+   "flip": false
+  },
+  {
+   "part": "RB4107",
+   "instance": "E1",
+   "move_mm": 10.5,
+   "flip": false
+  },
+  {
+   "part": "R8405",
+   "instance": "M4B",
+   "move_mm": 10.057,
+   "flip": false
+  }
+ ],
+ "seats_rejected_by_row_group": {
+  "rule (pad centres): C1 at or under cap": 284655054,
+  "rule (pad centres): C1 over cap": 2522738,
+  "rule (pad centres): C2 at or under cap": 22603927,
+  "rule (pad centres): C2 over cap, other face": 2455504,
+  "rule (pad centres): C2 over cap, same face": 9989200,
+  "rule: C1 at or under cap": 340,
+  "rule: C2 at or under cap": 689,
+  "rule: C2 over cap, same face": 2450
+ },
+ "unseated_parts_with_a_rejection_of_group": {
+  "rule (pad centres): C1 at or under cap": 226,
+  "rule (pad centres): C1 over cap": 2,
+  "rule (pad centres): C2 at or under cap": 31,
+  "rule (pad centres): C2 over cap, other face": 7,
+  "rule (pad centres): C2 over cap, same face": 12,
+  "rule: C1 at or under cap": 5,
+  "rule: C2 at or under cap": 1,
+  "rule: C2 over cap, same face": 2
+ },
+ "unseated": {
+  "parts": 127,
+  "courtyard_mm2": 2112.829,
+  "reasons": {
+   "no legal seat on either face": 120,
+   "pad in the reserve; part already moved once in this run (not moved again)": 7
+  },
+  "rows": {
+   "C8321": {
+    "family": "envelope",
+    "instance": "E1",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": true,
+    "owner": "U4104"
+   },
+   "U4147": {
+    "family": "envelope",
+    "instance": "E1",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 71.0918,
+    "other_instance": null,
+    "owner": "U4103"
+   },
+   "C4117": {
+    "family": "envelope",
+    "instance": "E1",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4103"
+   },
+   "C8416": {
+    "family": "envelope",
+    "instance": "E1",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": true,
+    "owner": "U4102"
+   },
+   "C4116": {
+    "family": "envelope",
+    "instance": "E1",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4102"
+   },
+   "C4118": {
+    "family": "envelope",
+    "instance": "E1",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4103"
+   },
+   "D8422": {
+    "family": "mix4_vca",
+    "instance": "M4A",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 12.3255,
+    "other_instance": true,
+    "owner": "U8304"
+   },
+   "C4120": {
+    "family": "mix4_vca",
+    "instance": "M4A",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": true,
+    "owner": "U8304"
+   },
+   "U8304": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 23.9121,
+    "other_instance": true,
+    "owner": "U8417"
+   },
+   "U4246": {
+    "family": "envelope",
+    "instance": "E2",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 71.0918,
+    "other_instance": null,
+    "owner": "U4204"
+   },
+   "U4247": {
+    "family": "envelope",
+    "instance": "E2",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 71.0918,
+    "other_instance": null,
+    "owner": "U4203"
+   },
+   "C4218": {
+    "family": "envelope",
+    "instance": "E2",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4203"
+   },
+   "C4217": {
+    "family": "envelope",
+    "instance": "E2",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4203"
+   },
+   "C4220": {
+    "family": "envelope",
+    "instance": "E2",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4204"
+   },
+   "C4219": {
+    "family": "envelope",
+    "instance": "E2",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4204"
+   },
+   "C4673": {
+    "family": "envelope",
+    "instance": "E3",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": true,
+    "owner": "U4303"
+   },
+   "C4319": {
+    "family": "envelope",
+    "instance": "E3",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4346"
+   },
+   "C4317": {
+    "family": "envelope",
+    "instance": "E3",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4303"
+   },
+   "C4315": {
+    "family": "envelope",
+    "instance": "E3",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4302"
+   },
+   "C4320": {
+    "family": "envelope",
+    "instance": "E3",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4304"
+   },
+   "C4316": {
+    "family": "envelope",
+    "instance": "E3",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4302"
+   },
+   "U4646": {
+    "family": "envelope",
+    "instance": "E3",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 71.0918,
+    "other_instance": true,
+    "owner": "U4303"
+   },
+   "U4446": {
+    "family": "envelope",
+    "instance": "E4",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 71.0918,
+    "other_instance": null,
+    "owner": "U4404"
+   },
+   "U4447": {
+    "family": "envelope",
+    "instance": "E4",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 71.0918,
+    "other_instance": null,
+    "owner": "U4403"
+   },
+   "C4418": {
+    "family": "envelope",
+    "instance": "E4",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4403"
+   },
+   "C4417": {
+    "family": "envelope",
+    "instance": "E4",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4403"
+   },
+   "C4419": {
+    "family": "envelope",
+    "instance": "E4",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4404"
+   },
+   "C4420": {
+    "family": "envelope",
+    "instance": "E4",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4404"
+   },
+   "C4416": {
+    "family": "envelope",
+    "instance": "E4",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4402"
+   },
+   "C4415": {
+    "family": "envelope",
+    "instance": "E4",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4402"
+   },
+   "U4547": {
+    "family": "envelope",
+    "instance": "E5",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 71.0918,
+    "other_instance": null,
+    "owner": "U4503"
+   },
+   "C4619": {
+    "family": "envelope",
+    "instance": "E5",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": true,
+    "owner": "U4502"
+   },
+   "C4517": {
+    "family": "envelope",
+    "instance": "E5",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4503"
+   },
+   "C4519": {
+    "family": "envelope",
+    "instance": "E5",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4504"
+   },
+   "C4518": {
+    "family": "envelope",
+    "instance": "E5",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4503"
+   },
+   "C4520": {
+    "family": "envelope",
+    "instance": "E5",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4504"
+   },
+   "C4515": {
+    "family": "envelope",
+    "instance": "E5",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4502"
+   },
+   "C4516": {
+    "family": "envelope",
+    "instance": "E5",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4502"
+   },
+   "R4508": {
+    "family": "envelope",
+    "instance": "E6",
+    "reason": "pad in the reserve; part already moved once in this run (not moved again)",
+    "courtyard_mm2": null,
+    "other_instance": true,
+    "owner": "U4604"
+   },
+   "C4620": {
+    "family": "envelope",
+    "instance": "E6",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4604"
+   },
+   "R4507": {
+    "family": "envelope",
+    "instance": "E6",
+    "reason": "pad in the reserve; part already moved once in this run (not moved again)",
+    "courtyard_mm2": null,
+    "other_instance": true,
+    "owner": "U4604"
+   },
+   "C4615": {
+    "family": "envelope",
+    "instance": "E6",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4602"
+   },
+   "C4616": {
+    "family": "envelope",
+    "instance": "E6",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U4602"
+   },
+   "U5204": {
+    "family": "offset",
+    "instance": "A01",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 23.9121,
+    "other_instance": true,
+    "owner": "U7103"
+   },
+   "C5224": {
+    "family": "wavefolder",
+    "instance": "W1",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U5204"
+   },
+   "C7108": {
+    "family": "offset",
+    "instance": "A01",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7102"
+   },
+   "C7109": {
+    "family": "offset",
+    "instance": "A01",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7102"
+   },
+   "C7111": {
+    "family": "wavefolder",
+    "instance": "W1",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": true,
+    "owner": "U5204"
+   },
+   "C7110": {
+    "family": "wavefolder",
+    "instance": "W1",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": true,
+    "owner": "U5204"
+   },
+   "C7121": {
+    "family": "offset",
+    "instance": "A01",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7106"
+   },
+   "U7107": {
+    "family": "offset",
+    "instance": "A01",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 43.2315,
+    "other_instance": null,
+    "owner": "U7102"
+   },
+   "C7120": {
+    "family": "offset",
+    "instance": "A01",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7106"
+   },
+   "D7109": {
+    "family": "offset",
+    "instance": "A01",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 12.3255,
+    "other_instance": null,
+    "owner": "U7106"
+   },
+   "U7109": {
+    "family": "offset",
+    "instance": "A01",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 71.0918,
+    "other_instance": null,
+    "owner": "U7106"
+   },
+   "C7209": {
+    "family": "offset",
+    "instance": "A02",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7202"
+   },
+   "C7208": {
+    "family": "offset",
+    "instance": "A02",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7202"
+   },
+   "C7211": {
+    "family": "offset",
+    "instance": "A02",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7203"
+   },
+   "C7221": {
+    "family": "offset",
+    "instance": "A02",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7206"
+   },
+   "C7220": {
+    "family": "offset",
+    "instance": "A02",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7206"
+   },
+   "U7209": {
+    "family": "offset",
+    "instance": "A02",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 71.0918,
+    "other_instance": null,
+    "owner": "U7202"
+   },
+   "C7309": {
+    "family": "offset",
+    "instance": "A03",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7302"
+   },
+   "C7308": {
+    "family": "offset",
+    "instance": "A03",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7302"
+   },
+   "C7311": {
+    "family": "offset",
+    "instance": "A03",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7303"
+   },
+   "C7321": {
+    "family": "offset",
+    "instance": "A03",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7306"
+   },
+   "C7322": {
+    "family": "offset",
+    "instance": "A03",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7306"
+   },
+   "C7320": {
+    "family": "offset",
+    "instance": "A03",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7306"
+   },
+   "D7306": {
+    "family": "offset",
+    "instance": "A03",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 12.3255,
+    "other_instance": null,
+    "owner": "U7306"
+   },
+   "R7325": {
+    "family": "offset",
+    "instance": "A03",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 5.9187,
+    "other_instance": null,
+    "owner": "U7306"
+   },
+   "D7304": {
+    "family": "offset",
+    "instance": "A03",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 12.3255,
+    "other_instance": null,
+    "owner": "U7306"
+   },
+   "C7411": {
+    "family": "offset",
+    "instance": "A04",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7402"
+   },
+   "C7514": {
+    "family": "offset",
+    "instance": "A04",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": true,
+    "owner": "U7403"
+   },
+   "C7421": {
+    "family": "offset",
+    "instance": "A04",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7406"
+   },
+   "C7420": {
+    "family": "offset",
+    "instance": "A04",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7406"
+   },
+   "U7508": {
+    "family": "offset",
+    "instance": "A04",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 43.2315,
+    "other_instance": true,
+    "owner": "U7403"
+   },
+   "D7614": {
+    "family": "offset",
+    "instance": "A05",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 12.3255,
+    "other_instance": true,
+    "owner": "U7502"
+   },
+   "D7403": {
+    "family": "offset",
+    "instance": "A05",
+    "reason": "pad in the reserve; part already moved once in this run (not moved again)",
+    "courtyard_mm2": null,
+    "other_instance": true,
+    "owner": "U7503"
+   },
+   "C7509": {
+    "family": "offset",
+    "instance": "A05",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7502"
+   },
+   "C7510": {
+    "family": "offset",
+    "instance": "A05",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7503"
+   },
+   "C7623": {
+    "family": "offset",
+    "instance": "A05",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": true,
+    "owner": "U7502"
+   },
+   "U7609": {
+    "family": "offset",
+    "instance": "A05",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 71.0918,
+    "other_instance": true,
+    "owner": "U7502"
+   },
+   "C7521": {
+    "family": "offset",
+    "instance": "A05",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7506"
+   },
+   "C7520": {
+    "family": "offset",
+    "instance": "A05",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7506"
+   },
+   "R7526": {
+    "family": "offset",
+    "instance": "A05",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 5.9187,
+    "other_instance": null,
+    "owner": "U7506"
+   },
+   "D7504": {
+    "family": "offset",
+    "instance": "A05",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 12.3255,
+    "other_instance": null,
+    "owner": "U7506"
+   },
+   "U7509": {
+    "family": "offset",
+    "instance": "A05",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 71.0918,
+    "other_instance": null,
+    "owner": "U7506"
+   },
+   "C4676": {
+    "family": "offset",
+    "instance": "A06",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": true,
+    "owner": "U7603"
+   },
+   "C7610": {
+    "family": "offset",
+    "instance": "A06",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7603"
+   },
+   "U4648": {
+    "family": "offset",
+    "instance": "A06",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 71.0918,
+    "other_instance": true,
+    "owner": "U7603"
+   },
+   "C7621": {
+    "family": "offset",
+    "instance": "A06",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7606"
+   },
+   "C7606": {
+    "family": "offset",
+    "instance": "A06",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U7606"
+   },
+   "D8322": {
+    "family": "mix4_vca",
+    "instance": "M4A",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 12.3255,
+    "other_instance": null,
+    "owner": "U8303"
+   },
+   "R8484": {
+    "family": "mix4_vca",
+    "instance": "M4A",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 5.9187,
+    "other_instance": true,
+    "owner": "U8304"
+   },
+   "C8319": {
+    "family": "mix4_vca",
+    "instance": "M4A",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U8303"
+   },
+   "C8346": {
+    "family": "mix4_vca",
+    "instance": "M4A",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U8302"
+   },
+   "C8323": {
+    "family": "mix4_vca",
+    "instance": "M4A",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U8305"
+   },
+   "C8318": {
+    "family": "mix4_vca",
+    "instance": "M4A",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U8303"
+   },
+   "C8320": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": true,
+    "owner": "U8417"
+   },
+   "U8417": {
+    "family": "mix4_vca",
+    "instance": "M4A",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 45.9862,
+    "other_instance": true,
+    "owner": "U8304"
+   },
+   "U4104": {
+    "family": "mix4_vca",
+    "instance": "M4A",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 23.9121,
+    "other_instance": true,
+    "owner": "U8304"
+   },
+   "U8317": {
+    "family": "mix4_vca",
+    "instance": "M4A",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 71.0918,
+    "other_instance": null,
+    "owner": "U8303"
+   },
+   "C8316": {
+    "family": "mix4_vca",
+    "instance": "M4A",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U8302"
+   },
+   "C8317": {
+    "family": "mix4_vca",
+    "instance": "M4A",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U8302"
+   },
+   "C8447": {
+    "family": "mix4_vca",
+    "instance": "M4A",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": true,
+    "owner": "U8302"
+   },
+   "U8405": {
+    "family": "mix4_vca",
+    "instance": "M4A",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 23.9121,
+    "other_instance": true,
+    "owner": "U8306"
+   },
+   "C8421": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U8405"
+   },
+   "U4146": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 71.0918,
+    "other_instance": true,
+    "owner": "U8403"
+   },
+   "D4120": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "pad in the reserve; part already moved once in this run (not moved again)",
+    "courtyard_mm2": null,
+    "other_instance": true,
+    "owner": "U8402"
+   },
+   "U4148": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 71.0918,
+    "other_instance": true,
+    "owner": "U8406"
+   },
+   "C8417": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U8402"
+   },
+   "C8423": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U8404"
+   },
+   "C8425": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U8406"
+   },
+   "C8420": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U8404"
+   },
+   "C8422": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U8405"
+   },
+   "C8419": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U8403"
+   },
+   "C8418": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U8403"
+   },
+   "D4117": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "pad in the reserve; part already moved once in this run (not moved again)",
+    "courtyard_mm2": null,
+    "other_instance": true,
+    "owner": "U8402"
+   },
+   "C8324": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "pad in the reserve; part already moved once in this run (not moved again)",
+    "courtyard_mm2": null,
+    "other_instance": true,
+    "owner": "U8405"
+   },
+   "R8488": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 5.9187,
+    "other_instance": null,
+    "owner": "U8417"
+   },
+   "U8306": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 23.9121,
+    "other_instance": true,
+    "owner": "U8405"
+   },
+   "U8414": {
+    "family": "mix4_vca",
+    "instance": "M4B",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 71.0918,
+    "other_instance": null,
+    "owner": "U8406"
+   },
+   "U7103": {
+    "family": "wavefolder",
+    "instance": "W1",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 23.9121,
+    "other_instance": true,
+    "owner": "U5204"
+   },
+   "C5221": {
+    "family": "wavefolder",
+    "instance": "W1",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U5202"
+   },
+   "C5220": {
+    "family": "wavefolder",
+    "instance": "W1",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U5202"
+   },
+   "C5225": {
+    "family": "wavefolder",
+    "instance": "W1",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U5204"
+   },
+   "R7110": {
+    "family": "wavefolder",
+    "instance": "W1",
+    "reason": "pad in the reserve; part already moved once in this run (not moved again)",
+    "courtyard_mm2": null,
+    "other_instance": true,
+    "owner": "U5204"
+   },
+   "C5222": {
+    "family": "wavefolder",
+    "instance": "W1",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 6.2457,
+    "other_instance": null,
+    "owner": "U5204"
+   },
+   "U5212": {
+    "family": "wavefolder",
+    "instance": "W1",
+    "reason": "no legal seat on either face",
+    "courtyard_mm2": 71.0918,
+    "other_instance": null,
+    "owner": "U5202"
+   }
+  }
+ },
+ "unassigned_area_used_mm2": {
+  "F.Cu": {
+   "moved_parts_now": 2.603,
+   "moved_parts_on_base": 0.952,
+   "added": 1.651,
+   "free_on_base": 770.1
+  },
+  "B.Cu": {
+   "moved_parts_now": 1.946,
+   "moved_parts_on_base": 0.0,
+   "added": 1.946,
+   "free_on_base": 1142.0
+  }
+ },
+ "families": {
+  "envelope": {
+   "parts_moved": 81,
+   "largest_move_mm": 22.5887,
+   "face_changes": 0,
+   "instances_with_moves": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+   ],
+   "fine_pitch_parts": 19,
+   "owners_without_ring": {},
+   "parts_without_seat": 43,
+   "fits": false,
+   "level3_area_mm2": {
+    "E1": 144.8036,
+    "E2": 167.1664,
+    "E3": 108.566,
+    "E4": 179.6578,
+    "E5": 114.8117,
+    "E6": 18.7371
+   },
+   "level3_area_sum_mm2": 733.7426,
+   "verdict": "accepted as partial: 43 parts found no seat; level 3 area measured",
+   "guard_breaches": {}
+  },
+  "offset": {
+   "parts_moved": 59,
+   "largest_move_mm": 32.7025,
+   "face_changes": 2,
+   "instances_with_moves": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+   ],
+   "fine_pitch_parts": 18,
+   "owners_without_ring": {},
+   "parts_without_seat": 47,
+   "fits": false,
+   "level3_area_mm2": {
+    "A01": 194.2808,
+    "A02": 102.3203,
+    "A03": 68.0439,
+    "A04": 68.2143,
+    "A05": 203.9818,
+    "A06": 96.0746
+   },
+   "level3_area_sum_mm2": 732.9157,
+   "verdict": "accepted as partial: 47 parts found no seat; level 3 area measured",
+   "guard_breaches": {}
+  },
+  "mix4_vca": {
+   "parts_moved": 29,
+   "largest_move_mm": 18.3098,
+   "face_changes": 0,
+   "instances_with_moves": [
+    "M4A",
+    "M4B"
+   ],
+   "fine_pitch_parts": 12,
+   "owners_without_ring": {},
+   "parts_without_seat": 34,
+   "fits": false,
+   "level3_area_mm2": {
+    "M4A": 251.6832,
+    "M4B": 323.2296
+   },
+   "level3_area_sum_mm2": 574.9128,
+   "verdict": "accepted as partial: 34 parts found no seat; level 3 area measured",
+   "guard_breaches": {}
+  },
+  "wavefolder": {
+   "parts_moved": 11,
+   "largest_move_mm": 15.0,
+   "face_changes": 0,
+   "instances_with_moves": [
+    "W1"
+   ],
+   "fine_pitch_parts": 3,
+   "owners_without_ring": {},
+   "parts_without_seat": 10,
+   "fits": false,
+   "level3_area_mm2": {
+    "W1": 138.7238
+   },
+   "level3_area_sum_mm2": 138.7238,
+   "verdict": "accepted as partial: 10 parts found no seat; level 3 area measured",
+   "guard_breaches": {}
+  },
+  "noise": {
+   "parts_moved": 0,
+   "largest_move_mm": 0.0,
+   "face_changes": 0,
+   "instances_with_moves": [],
+   "fine_pitch_parts": 0,
+   "owners_without_ring": {},
+   "parts_without_seat": 0,
+   "fits": false,
+   "level3_area_mm2": {},
+   "level3_area_sum_mm2": 0,
+   "verdict": "no fine-pitch part in the family: level 2 does not apply",
+   "guard_breaches": {}
+  }
+ },
+ "guards_written": {
+  "ok": true,
+  "figures": {
+   "M1_met": 189,
+   "M1_pairs": 194,
+   "M2_met": 72,
+   "M2_pads": 156,
+   "M2_over_10mm": 39,
+   "M3_met_movable": 5,
+   "M3_counted_movable": 43
+  },
+  "failures": []
+ }
+}

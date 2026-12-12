@@ -1,0 +1,364 @@
+diff --git a/design/stack/geometry/links/link-gate-options.json b/design/stack/geometry/links/link-gate-options.json
+index d6e0a150..0b808edb 100644
+--- a/design/stack/geometry/links/link-gate-options.json
++++ b/design/stack/geometry/links/link-gate-options.json
+@@ -464,5 +464,244 @@
+    }
+   ],
+   "status": "REVIEWED GATE INPUT (MC04-S7 Revision 2): a held link searches its held slot only; a hold whose link, front or search centre no longer matches fails the gate; every other link keeps the general rule"
++ },
++ "position_rebinds": {
++  "value": [
++   {
++    "link": "JL-K-JL-L03",
++    "front_board": "JL",
++    "centre": [
++     99.5,
++     122.0
++    ],
++    "slot_centre": [
++     101.12,
++     120.85
++    ],
++    "direction": "+x",
++    "front_extension_mm": 0.0,
++    "K_extension_mm": 0.5,
++    "cause": "DS-256 K cut-out (x 4..98, y 8..118.5): the recorded position predates the cut-out. Target K J700302 and target JL J700301 (v8 boards) and the slot record (k_link_slots_prep s2, merged at d5bd128a)",
++    "ruling": "DS-367 (2)",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "JL-K-JL-L04",
++    "front_board": "JL",
++    "centre": [
++     40.0,
++     122.0
++    ],
++    "slot_centre": [
++     31.87,
++     133.0
++    ],
++    "direction": "-x",
++    "front_extension_mm": 0.0,
++    "K_extension_mm": 0.0,
++    "cause": "DS-256 K cut-out (x 4..98, y 8..118.5): the recorded position predates the cut-out. Target K J700402 and target JL J700401 (v8 boards) and the slot record (k_link_slots_prep s2, merged at d5bd128a)",
++    "ruling": "DS-367 (2)",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "JL-K-JL-L05",
++    "front_board": "JL",
++    "centre": [
++     48.5,
++     38.0
++    ],
++    "slot_centre": [
++     99.13,
++     43.99
++    ],
++    "direction": "+x",
++    "front_extension_mm": 2.5,
++    "K_extension_mm": 2.5,
++    "cause": "DS-256 K cut-out (x 4..98, y 8..118.5): the recorded position predates the cut-out. Target K J700502 and target JL J700501 (v8 boards) and the slot record (k_link_slots_prep s2, merged at d5bd128a)",
++    "ruling": "DS-367 (2)",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "JL-K-JL-L06",
++    "front_board": "JL",
++    "centre": [
++     91.0,
++     38.0
++    ],
++    "slot_centre": [
++     117.0,
++     36.0
++    ],
++    "direction": "+x",
++    "front_extension_mm": 2.5,
++    "K_extension_mm": 0.0,
++    "cause": "DS-256 K cut-out (x 4..98, y 8..118.5): the recorded position predates the cut-out. Target K J700602 and target JL J700601 (v8 boards) and the slot record (k_link_slots_prep s2, merged at d5bd128a)",
++    "ruling": "DS-367 (2)",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "JL-K-JL-L07",
++    "front_board": "JL",
++    "centre": [
++     48.5,
++     80.0
++    ],
++    "slot_centre": [
++     63.82,
++     123.21
++    ],
++    "direction": "+y",
++    "front_extension_mm": 0.0,
++    "K_extension_mm": 0.0,
++    "cause": "DS-256 K cut-out (x 4..98, y 8..118.5): the recorded position predates the cut-out. Target K J700702 and target JL J700701 (v8 boards) and the slot record (k_link_slots_prep s2, merged at d5bd128a)",
++    "ruling": "DS-367 (2)",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "JL-K-JL-L08",
++    "front_board": "JL",
++    "centre": [
++     91.0,
++     80.0
++    ],
++    "slot_centre": [
++     124.09,
++     109.0
++    ],
++    "direction": "+x",
++    "front_extension_mm": 2.5,
++    "K_extension_mm": 0.0,
++    "cause": "DS-256 K cut-out (x 4..98, y 8..118.5): the recorded position predates the cut-out. Target K J700802 and target JL J700801 (v8 boards) and the slot record (k_link_slots_prep s2, merged at d5bd128a)",
++    "ruling": "DS-367 (2)",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "P-K-P-L04.01.01.01",
++    "front_board": "P",
++    "centre": [
++     218.5,
++     276.0
++    ],
++    "slot_centre": [
++     218.5,
++     256.0
++    ],
++    "direction": "+y",
++    "front_extension_mm": 10.6,
++    "K_extension_mm": 0.0,
++    "cause": "Target P J702901 differs from the gate front field by 1.4 mm in y (three-way table, 96b52611); K end J702902 and slot agree",
++    "ruling": "DS-367 (1) as applied by DS-368",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "P-K-P-L04.01.01.02",
++    "front_board": "P",
++    "centre": [
++     235.5,
++     276.0
++    ],
++    "slot_centre": [
++     235.5,
++     256.0
++    ],
++    "direction": "+y",
++    "front_extension_mm": 10.6,
++    "K_extension_mm": 0.0,
++    "cause": "Target P J703001 differs from the gate front field by 1.4 mm in y (three-way table, 96b52611); K end J703002 and slot agree",
++    "ruling": "DS-367 (1) as applied by DS-368",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "P-K-P-L04.01.02.01",
++    "front_board": "P",
++    "centre": [
++     212.8333,
++     250.3333
++    ],
++    "slot_centre": [
++     210.8333,
++     240.3333
++    ],
++    "direction": "+y",
++    "front_extension_mm": 10.6,
++    "K_extension_mm": 0.0,
++    "cause": "Target P J703101 differs from the gate front field by 1.4 mm in y (three-way table, 96b52611); K end J703102 and slot agree",
++    "ruling": "DS-367 (1) as applied by DS-368",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "P-K-P-L04.02.01.01",
++    "front_board": "P",
++    "centre": [
++     252.5,
++     276.0
++    ],
++    "slot_centre": [
++     252.5,
++     256.0
++    ],
++    "direction": "+y",
++    "front_extension_mm": 10.6,
++    "K_extension_mm": 0.0,
++    "cause": "Target P J703201 differs from the gate front field by 1.4 mm in y (three-way table, 96b52611); K end J703202 and slot agree",
++    "ruling": "DS-367 (1) as applied by DS-368",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "P-K-P-L06.01.01",
++    "front_board": "P",
++    "centre": [
++     24.7,
++     257.8
++    ],
++    "slot_centre": [
++     32.7,
++     239.8
++    ],
++    "direction": "+y",
++    "front_extension_mm": 10.6,
++    "K_extension_mm": 0.0,
++    "cause": "Target P J703501 differs from the gate front field by 1.4 mm in y (three-way table, 96b52611); K end J703502 and slot agree",
++    "ruling": "DS-367 (1) as applied by DS-368",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "P-K-P-L06.03.01",
++    "front_board": "P",
++    "centre": [
++     65.5,
++     262.0
++    ],
++    "slot_centre": [
++     65.5,
++     242.0
++    ],
++    "direction": "+y",
++    "front_extension_mm": 10.6,
++    "K_extension_mm": 0.0,
++    "cause": "Target P J703801 differs from the gate front field by 1.4 mm in y (three-way table, 96b52611); K end J703802 and slot agree",
++    "ruling": "DS-367 (1) as applied by DS-368",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "P-K-P-L12.01.02.02",
++    "front_board": "P",
++    "centre": [
++     137.75,
++     237.5
++    ],
++    "slot_centre": [
++     123.75,
++     255.5
++    ],
++    "direction": "-y",
++    "front_extension_mm": 10.6,
++    "K_extension_mm": 0.0,
++    "cause": "Target P J704801 differs from the gate front field by 1.4 mm in y (three-way table, 96b52611); K end J704802 and slot agree",
++    "ruling": "DS-367 (1) as applied by DS-368",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   }
++  ],
++  "status": "RULED (DS-367, DS-368): positions of the target boards (v8 K and JL, mnta P); the gate builds these links at these values and does not search them; old and new rectangles in scripts/stack/studies/fa_stage1b/records/c6-rebind.json"
+  }
+ }
+diff --git a/scripts/stack/geometry/links_gate.py b/scripts/stack/geometry/links_gate.py
+index 0725ca3f..c9709761 100644
+--- a/scripts/stack/geometry/links_gate.py
++++ b/scripts/stack/geometry/links_gate.py
+@@ -1132,6 +1132,89 @@ def hold_errors(gopts, links_out):
+     return errs
+ 
+ 
++REBIND_KEYS = {'link', 'front_board', 'centre', 'slot_centre', 'direction', 'front_extension_mm', 'K_extension_mm',
++               'cause', 'ruling'}
++
++
++def position_rebinds(gopts):
++    """The ruled position rebinds of link-gate-options.json (DS-367, DS-368): each names one placed link by id, front
++    board and search centre, and the slot centre, direction and tail extensions of its target boards. A rebound link
++    is not searched: its geometry is built at those values after the search and part 2, which are unchanged."""
++    rebinds = (gopts.get('position_rebinds') or {}).get('value', [])
++    seen = set()
++    for b in rebinds:
++        missing = REBIND_KEYS - set(b)
++        if missing:
++            raise ValueError('position rebind %s lacks %s' % (b.get('link'), sorted(missing)))
++        if b['direction'] not in set(DIR_NAMES.values()):
++            raise ValueError('position rebind %s: unknown direction %s' % (b['link'], b['direction']))
++        if b['link'] in seen:
++            raise ValueError('position rebind %s: listed twice' % b['link'])
++        if min(b['front_extension_mm'], b['K_extension_mm']) < 0:
++            raise ValueError('position rebind %s: negative tail extension' % b['link'])
++        seen.add(b['link'])
++    return rebinds
++
++
++def apply_rebinds(ctx, out):
++    """Build each rebound link at its ruled position (no search) and record the searched geometry it replaces. A
++    rebind whose link is missing, unplaced or at another search centre is stale; a rebind whose cable is too short
++    for its tails is refused. The gate screens are recorded, not used to move the link."""
++    by = {x['id']: x for x in out}
++    names = {v: k for k, v in DIR_NAMES.items()}
++    for b in position_rebinds(ctx.gopts):
++        rec = by.get(b['link'])
++        if rec is None or not rec.get('placed') or rec.get('gone'):
++            raise ValueError('position rebind %s: link missing or not placed' % b['link'])
++        if rec['front_board'] != b['front_board'] or [r4(v) for v in rec['centre']] != [r4(v) for v in b['centre']]:
++            raise ValueError('position rebind %s: the link search centre changed (%s %s); the rebind is stale'
++                             % (b['link'], rec['front_board'], rec['centre']))
++        size = rec_size(ctx, rec)
++        (sx, sy), d = b['slot_centre'], names[b['direction']]
++        ef, ek = r4(b['front_extension_mm']), r4(b['K_extension_mm'])
++        geo = GeoMaker(size, ctx.opts, ctx.hard).full(sx, sy, d, ef, ek)
++        front = rec['front_board']
++        need = ctx.need(front, geo['a_mm'], geo['b_mm'])
++        if need > size['cable_length_mm'] + 1e-9:
++            raise ValueError('position rebind %s: cable %g mm is short of the %g mm its tails need'
++                             % (b['link'], size['cable_length_mm'], need))
++        ctx.model.memo_for(rec['id'])
++        disp = displaced(ctx.model, front, geo, ctx.latch)
++        dist = math.hypot(sx - rec['centre'][0], sy - rec['centre'][1])
++        cost = len(disp['front B']) + len(k_union(disp)) + ctx.w * (dist + ef + ek)
++        ctx.model.drop_memo(rec['id'])
++        searched = {k: rec[k] for k in ('slot_centre', 'direction', 'geometry')}
++        rec.update({'slot_centre': [sx, sy], 'direction': b['direction'], 'slot_distance_from_centre_mm': r4(dist),
++                    'geometry': geo, 'displaced': disp, 'lengthened_tail': ef > 0 or ek > 0,
++                    'trim_leads': trim_list(ctx.model, front, geo),
++                    'under_tails': links.under_tails(ctx.model, front, geo),
++                    'cable_needed_mm': need, 'loop_mm': r4(size['cable_length_mm'] - need), 'cost': r4(cost),
++                    'compliance_mm_per_N': cvalue(ctx.cmap, geo['K_connector']),
++                    'position_rebind': {'ruling': b['ruling'], 'cause': b['cause'], 'searched': searched,
++                                        'gate_screen': None}})
++    # the screens read the final placed set, with every rebind applied
++    for b in position_rebinds(ctx.gopts):
++        rec = by[b['link']]
++        ctx.model.memo_for(rec['id'])
++        screen = ctx.evaluate(placed_index(out, skip=(rec['id'],)), rec['front_board'], rec['geometry'], rec_own(rec))
++        ctx.model.drop_memo(rec['id'])
++        rec['position_rebind']['gate_screen'] = list(screen) if screen else None
++    ctx.model.memo_for(None)
++
++
++def rebind_errors(gopts, links_out):
++    """A rebind whose link does not carry it at the ruled slot is stale or unmatched."""
++    by = {x['id']: x for x in links_out}
++    errs = []
++    for b in position_rebinds(gopts):
++        r = by.get(b['link'])
++        if r is None or 'position_rebind' not in r:
++            errs.append('position rebind %s: not applied' % b['link'])
++        elif r['slot_centre'] != b['slot_centre'] or r['direction'] != b['direction']:
++            errs.append('position rebind %s: placed at %s %s, not the ruled slot' % (b['link'], r['slot_centre'], r['direction']))
++    return errs
++
++
+ def search(ctx, placed, front, centre, size, own, lengthen=True, offsets=None, limit=None, collect=None, accept=None):
+     """The cheapest legal candidate (cost, key, geo, disp, d, slot, dist) or None, and the rejection tally.
+     `limit`: a candidate costing more is not legal (the improvement pass). `collect`: return up to that many legal
+@@ -1823,6 +1906,11 @@ def generate(root=sg.ROOT):
+     ref = [r for r in out if 'refinement' in r]
+     refinement = refinement_block(rg, ref, out)
+     part2 = p2.run(ctx, inp, out, {x['id']: x for x in sites})
++    if position_rebinds(inp['gopts']):
++        # DS-367, DS-368: after the unchanged search and part 2 (ways out, consolidation, replacement), which stay the
++        # record of the searched positions; the rebound links' latch reach is read at their ruled positions
++        apply_rebinds(ctx, out)
++        _latch(ctx, out)
+     s, refs = summarise(ctx, out)
+     hashes = input_hashes(inp)
+     hashes.update(p2.part2_hashes(inp))
+@@ -1863,7 +1951,7 @@ def generate(root=sg.ROOT):
+             'part_2_of_a7': json.loads(A7_FILE.read_text())['record_totals'] if A7_FILE.exists() else None,
+             'refs': refs,
+             'links': out}
+-    errs = hold_errors(inp['gopts'], out)
++    errs = hold_errors(inp['gopts'], out) + rebind_errors(inp['gopts'], out)
+     if errs:
+         raise ValueError('; '.join(errs))
+     import links_gate_c6 as c6

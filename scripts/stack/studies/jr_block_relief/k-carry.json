@@ -1,0 +1,3789 @@
+{
+ "schema_version": 1,
+ "brief": "DS-327 Revision 1, stage 4 carry-over to K",
+ "status": "UNVALIDATED DRAFT; scratch, not a candidate",
+ "levels": {
+  "schema_version": 1,
+  "brief": "DS-327 Revision 1, JR block relief study, stage 2 (stage 4 carry-over to K)",
+  "status": "UNVALIDATED DRAFT; scratch placements only, not candidates",
+  "board": "osc-core",
+  "board_sha256": "2d6ddeaacd1d6c048613113638b78172d5ddea625810867702c25d2828ab87b2",
+  "rule": "Usage: levels.py jr WORK_BASE_DIR - DEMAND.json OUT_LEVELS.json MOVES_DIR\n       levels.py k  WORK_BASE_DIR - -           OUT_KCARRY_LEVELS.json MOVES_DIR\nReads the oracle records of the unchanged base (rb_lib.Board), stage 1's demand and the relief\nanalysis shifts.json at c01732d1 (git show). Writes the level record and, per level, the move list a scratch board is\nwritten from (apply_moves.py). Writes no board.\n\nMoves. Only parts that rb_lib.Board.movable admits (generator-owned free footprints of the five families, not in the lock,\nnot FH12, joint parts, holes or terminals) move, translated on the placer grid (0.125 mm, front_replace place_277.GRID;\nlevel 1 in 0.25 mm steps), inside their own region instance. A seat is legal (rb_lib.State.legal) when no courtyard\noverlaps another beyond the base overlap, the part's courtyard area outside its region instance is not larger than on\nthe base, no pad enters a pad keep-out of its layer and no pad enters a reserve; and (guard filter) when, for the part and\nthe parts it is measured against, no M1 bypass distance and no M2 node-pad distance grows, no M1 or M2 same-face \"met\"\nis lost and no M3 met flag changes (front_evict/metrics_front.py measure and front_replace/metrics.py m3 on those parts).\nLevel 1 (shifts). The 8L rows of shifts.json (brief and extension scopes) whose unsited pin's role is unsited after\npilot 6's class 6 in some instance. Per instance, the rows of that instance that are legal alone are combined into the\nlargest mutually compatible set (exact maximum independent set over the pairwise conflicts: two rows moving one part, or\ntwo moved courtyards or pads that conflict). Generalised: a row is kept for the family only when the same move of the\nsame role (the blocking part's role; the board-frame vector, since no family is congruent, stage 0 item 2) is legal in\nevery instance where the pin role is unsited; the kept rows are applied to each such instance.\nLevel 2 (fan-out reserve). For each fine-pitch part (pitch 0.65 mm or less, 6 or more SMD pads) of the family, in\nreference order: the ring is the smallest reach r from 1.0 to 3.0 mm in 0.25 mm steps for which the census greedy search\n(via_legality.Site.greedy at reach r, the fan-out legality of the pilot) places a via for every pin of the part in the\ncensus set when the pads of the instance's other free parts within the reserve (the part's pads grown by r plus 0.56 mm:\nthe largest class via radius 0.35 mm, the 0.20 mm class clearance and the 0.01 mm margin) are removed. Pins that get no\nsite even at 3.0 mm with the reserve cleared are blocked by the part itself or by fixed parts; they are excluded from\nthe ring requirement and counted apart. Every free part with a pad in a reserve of its instance is then re-seated,\nnearest to its reserve owner first (ties by reference), at the nearest legal seat (displacement, then dy, then dx) inside\nits region. A part with no seat on its face is tried on the other face (left-right flip at its position, counted apart).\nLevel 3 (measurement). For a family whose level 2 leaves parts without a seat, the courtyard area of those parts, per\ninstance and summed: the extra region area level 2 would need. No placement is written for level 3.\nFamily verdict. After a level, the full guards of stage 3 item 2 (rb_lib.guards) are evaluated per instance; a breach on\none instance rejects the level for the family, whose moves are then left out of the scratch board. Level 2 starts from\nthe base, not from level 1.",
+  "grid_mm": 0.125,
+  "levels": {
+   "1": {
+    "status": "NOT APPLICABLE",
+    "reason": "level 1's rules are keyed by JR roles (relief analysis shifts of JR pins); stage 0 item 3 shows JR and K hold different parts of the shared instances, so no JR role exists on K"
+   },
+   "2": {
+    "detail": {
+     "envelope": {
+      "instances": {
+       "E1": {
+        "owners": [
+         {
+          "owner": "Q4101",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "R4157",
+           "RV4103",
+           "U4140"
+          ],
+          "excluded_pins": [
+           "Q4101.2"
+          ],
+          "pins": 6
+         },
+         {
+          "owner": "Q4104",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4124",
+           "U4107"
+          ],
+          "excluded_pins": [
+           "Q4104.2"
+          ],
+          "pins": 6
+         },
+         {
+          "owner": "U4106",
+          "pitch_mm": 0.65,
+          "face": "B.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4122",
+           "C4334",
+           "RB4133",
+           "U4112",
+           "U4317",
+           "U4320",
+           "U4332",
+           "U4333"
+          ],
+          "excluded_pins": [
+           "U4106.4",
+           "U4106.5",
+           "U4106.13"
+          ],
+          "pins": 15
+         },
+         {
+          "owner": "U4108",
+          "pitch_mm": 0.65,
+          "face": "B.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4126",
+           "C4341",
+           "D4134",
+           "D4135",
+           "D4136",
+           "RB4135",
+           "RB4136",
+           "U4324"
+          ],
+          "excluded_pins": [
+           "U4108.4",
+           "U4108.5",
+           "U4108.11",
+           "U4108.13",
+           "U4108.15"
+          ],
+          "pins": 15
+         }
+        ],
+        "evicted": 21,
+        "seated": {
+         "R4157": {
+          "dx": 5.5,
+          "dy": 1.875,
+          "flip": false,
+          "move_mm": 5.8108,
+          "owner": "Q4101",
+          "seats_tried": 282
+         },
+         "RB4133": {
+          "dx": -27.625,
+          "dy": -2.25,
+          "flip": false,
+          "move_mm": 27.7165,
+          "owner": "U4106",
+          "seats_tried": 36
+         },
+         "D4134": {
+          "dx": -28.125,
+          "dy": 0.0,
+          "flip": false,
+          "move_mm": 28.125,
+          "owner": "U4108",
+          "seats_tried": 1
+         },
+         "D4135": {
+          "dx": -32.5,
+          "dy": 3.625,
+          "flip": false,
+          "move_mm": 32.7015,
+          "owner": "U4108",
+          "seats_tried": 94
+         },
+         "RB4136": {
+          "dx": -32.875,
+          "dy": 0.0,
+          "flip": false,
+          "move_mm": 32.875,
+          "owner": "U4108",
+          "seats_tried": 1
+         },
+         "RB4135": {
+          "dx": -27.125,
+          "dy": 3.375,
+          "flip": false,
+          "move_mm": 27.3342,
+          "owner": "U4108",
+          "seats_tried": 90
+         },
+         "D4136": {
+          "dx": -39.0,
+          "dy": 0.0,
+          "flip": false,
+          "move_mm": 39.0,
+          "owner": "U4108",
+          "seats_tried": 3507
+         }
+        },
+        "face_changes": {},
+        "unseated": {
+         "C4124": {
+          "reason": "no legal seat on either face",
+          "owner": "Q4104",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 717808,
+           "guard (pad centres)": 717662,
+           "courtyard, region or reserve": 146
+          },
+          "rejections_other_face": {
+           "seats": 717809,
+           "courtyard, region or reserve": 147,
+           "guard (pad centres)": 717662
+          },
+          "guard_bound": true
+         },
+         "U4324": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4108"
+         },
+         "C4334": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4106"
+         },
+         "RV4103": {
+          "reason": "no legal seat on either face",
+          "owner": "Q4101",
+          "courtyard_mm2": 20.5781,
+          "rejections_own_face": {
+           "seats": 716095,
+           "guard (pad centres)": 716095
+          },
+          "rejections_other_face": {
+           "seats": 716096,
+           "guard (pad centres)": 716096
+          },
+          "guard_bound": true
+         },
+         "C4341": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4108"
+         },
+         "U4107": {
+          "reason": "no legal seat on either face",
+          "owner": "Q4104",
+          "courtyard_mm2": 80.4771,
+          "rejections_own_face": {
+           "seats": 717808,
+           "guard (pad centres)": 717808
+          },
+          "rejections_other_face": {
+           "seats": 717809,
+           "guard (pad centres)": 717808,
+           "courtyard, region or reserve": 1
+          },
+          "guard_bound": true
+         },
+         "C4122": {
+          "reason": "no legal seat on either face",
+          "owner": "U4106",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 716822,
+           "guard (pad centres)": 716822
+          },
+          "rejections_other_face": {
+           "seats": 716823,
+           "guard (pad centres)": 716823
+          },
+          "guard_bound": true
+         },
+         "C4126": {
+          "reason": "no legal seat on either face",
+          "owner": "U4108",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 716822,
+           "guard (pad centres)": 716822
+          },
+          "rejections_other_face": {
+           "seats": 716823,
+           "guard (pad centres)": 716823
+          },
+          "guard_bound": true
+         },
+         "U4140": {
+          "reason": "no legal seat on either face",
+          "owner": "Q4101",
+          "courtyard_mm2": 71.0918,
+          "rejections_own_face": {
+           "seats": 716095,
+           "guard (pad centres)": 716095
+          },
+          "rejections_other_face": {
+           "seats": 716096,
+           "guard (pad centres)": 716096
+          },
+          "guard_bound": true
+         },
+         "U4333": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4106"
+         },
+         "U4112": {
+          "reason": "no legal seat on either face",
+          "owner": "U4106",
+          "courtyard_mm2": 71.0918,
+          "rejections_own_face": {
+           "seats": 716095,
+           "guard (pad centres)": 716095
+          },
+          "rejections_other_face": {
+           "seats": 716096,
+           "guard (pad centres)": 716096
+          },
+          "guard_bound": true
+         },
+         "U4332": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4106"
+         },
+         "U4320": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4106"
+         },
+         "U4317": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4106"
+         }
+        },
+        "level3_area_mm2": 261.9759
+       },
+       "E2": {
+        "owners": [
+         {
+          "owner": "Q4201",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "R5158",
+           "R5159",
+           "R5160",
+           "RV4203",
+           "U5110"
+          ],
+          "excluded_pins": [
+           "Q4201.2"
+          ],
+          "pins": 6
+         },
+         {
+          "owner": "Q4204",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C5115",
+           "C5133",
+           "R4298",
+           "RV4207"
+          ],
+          "excluded_pins": [
+           "Q4204.2"
+          ],
+          "pins": 6
+         },
+         {
+          "owner": "U4206",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4222",
+           "D4228",
+           "D4232",
+           "R4291",
+           "RB4231"
+          ],
+          "excluded_pins": [
+           "U4206.4",
+           "U4206.5",
+           "U4206.13"
+          ],
+          "pins": 15
+         },
+         {
+          "owner": "U4208",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4226",
+           "RB4235",
+           "RB4236",
+           "RV4208"
+          ],
+          "excluded_pins": [
+           "U4208.4",
+           "U4208.5",
+           "U4208.11",
+           "U4208.13",
+           "U4208.15"
+          ],
+          "pins": 15
+         },
+         {
+          "owner": "U4240",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4260",
+           "C4261",
+           "C5136",
+           "C5137",
+           "R4237",
+           "R4239",
+           "R4257",
+           "R5156",
+           "R5157",
+           "R5159",
+           "R5160",
+           "RV4202",
+           "U5110"
+          ],
+          "excluded_pins": [
+           "U4240.4",
+           "U4240.10",
+           "U4240.11",
+           "U4240.12"
+          ],
+          "pins": 14
+         },
+         {
+          "owner": "U4241",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4213",
+           "C4262",
+           "C4263",
+           "C5113",
+           "C5115",
+           "R4287",
+           "R5118"
+          ],
+          "excluded_pins": [
+           "U4241.3",
+           "U4241.4",
+           "U4241.5",
+           "U4241.11",
+           "U4241.12"
+          ],
+          "pins": 14
+         }
+        ],
+        "evicted": 34,
+        "seated": {
+         "R4298": {
+          "dx": 27.625,
+          "dy": -12.125,
+          "flip": false,
+          "move_mm": 30.1688,
+          "owner": "Q4204",
+          "seats_tried": 4231
+         },
+         "R4291": {
+          "dx": 0.0,
+          "dy": -0.125,
+          "flip": false,
+          "move_mm": 0.125,
+          "owner": "U4206",
+          "seats_tried": 1
+         },
+         "RB4236": {
+          "dx": 0.0,
+          "dy": -0.25,
+          "flip": false,
+          "move_mm": 0.25,
+          "owner": "U4208",
+          "seats_tried": 9
+         },
+         "RB4235": {
+          "dx": 0.0,
+          "dy": -0.25,
+          "flip": false,
+          "move_mm": 0.25,
+          "owner": "U4208",
+          "seats_tried": 9
+         },
+         "D4232": {
+          "dx": 0.0,
+          "dy": -0.125,
+          "flip": false,
+          "move_mm": 0.125,
+          "owner": "U4206",
+          "seats_tried": 1
+         },
+         "R4287": {
+          "dx": 15.25,
+          "dy": -7.5,
+          "flip": false,
+          "move_mm": 16.9945,
+          "owner": "U4241",
+          "seats_tried": 4446
+         },
+         "RB4231": {
+          "dx": 0.5,
+          "dy": 0.0,
+          "flip": false,
+          "move_mm": 0.5,
+          "owner": "U4206",
+          "seats_tried": 47
+         },
+         "R4239": {
+          "dx": 4.625,
+          "dy": 7.125,
+          "flip": false,
+          "move_mm": 8.4945,
+          "owner": "U4240",
+          "seats_tried": 3247
+         },
+         "D4228": {
+          "dx": 0.375,
+          "dy": 0.0,
+          "flip": false,
+          "move_mm": 0.375,
+          "owner": "U4206",
+          "seats_tried": 27
+         },
+         "C4213": {
+          "dx": 17.75,
+          "dy": -11.375,
+          "flip": false,
+          "move_mm": 21.0821,
+          "owner": "U4241",
+          "seats_tried": 17420
+         },
+         "RV4208": {
+          "dx": 0.25,
+          "dy": -0.25,
+          "flip": false,
+          "move_mm": 0.3536,
+          "owner": "U4208",
+          "seats_tried": 22
+         }
+        },
+        "face_changes": {},
+        "unseated": {
+         "R5160": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "Q4201"
+         },
+         "R5158": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "Q4201"
+         },
+         "C5133": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "Q4204"
+         },
+         "U5110": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4240"
+         },
+         "R5159": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "Q4201"
+         },
+         "C5115": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "Q4204"
+         },
+         "R5118": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4241"
+         },
+         "C5113": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4241"
+         },
+         "RV4207": {
+          "reason": "no legal seat on either face",
+          "owner": "Q4204",
+          "courtyard_mm2": 20.5781,
+          "rejections_own_face": {
+           "seats": 1191282,
+           "guard (pad centres)": 1191282
+          },
+          "rejections_other_face": {
+           "seats": 1191283,
+           "guard (pad centres)": 1191283
+          },
+          "guard_bound": true
+         },
+         "RV4203": {
+          "reason": "no legal seat on either face",
+          "owner": "Q4201",
+          "courtyard_mm2": 20.5781,
+          "rejections_own_face": {
+           "seats": 1191261,
+           "guard (pad centres)": 1189397,
+           "courtyard, region or reserve": 1864
+          },
+          "rejections_other_face": {
+           "seats": 1191262,
+           "guard (pad centres)": 1189391,
+           "courtyard, region or reserve": 1871
+          },
+          "guard_bound": true
+         },
+         "R5157": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4240"
+         },
+         "R5156": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4240"
+         },
+         "C4263": {
+          "reason": "no legal seat on either face",
+          "owner": "U4241",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 1191262,
+           "guard (pad centres)": 1191262
+          },
+          "rejections_other_face": {
+           "seats": 1191263,
+           "guard (pad centres)": 1191263
+          },
+          "guard_bound": true
+         },
+         "C5136": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4240"
+         },
+         "C4222": {
+          "reason": "no legal seat on either face",
+          "owner": "U4206",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 1190180,
+           "guard (pad centres)": 1189080,
+           "courtyard, region or reserve": 1100
+          },
+          "rejections_other_face": {
+           "seats": 1190181,
+           "guard (pad centres)": 1189080,
+           "courtyard, region or reserve": 1101
+          },
+          "guard_bound": true
+         },
+         "C4226": {
+          "reason": "no legal seat on either face",
+          "owner": "U4208",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 1191281,
+           "guard (pad centres)": 1190181,
+           "courtyard, region or reserve": 1100
+          },
+          "rejections_other_face": {
+           "seats": 1191282,
+           "guard (pad centres)": 1190181,
+           "courtyard, region or reserve": 1101
+          },
+          "guard_bound": true
+         },
+         "C4260": {
+          "reason": "no legal seat on either face",
+          "owner": "U4240",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 1192364,
+           "courtyard, region or reserve": 176,
+           "guard (pad centres)": 1192188
+          },
+          "rejections_other_face": {
+           "seats": 1192365,
+           "guard (pad centres)": 1191791,
+           "courtyard, region or reserve": 574
+          },
+          "guard_bound": true
+         },
+         "C4261": {
+          "reason": "no legal seat on either face",
+          "owner": "U4240",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 1191261,
+           "courtyard, region or reserve": 1186,
+           "guard (pad centres)": 1190075
+          },
+          "rejections_other_face": {
+           "seats": 1191262,
+           "guard (pad centres)": 1190074,
+           "courtyard, region or reserve": 1188
+          },
+          "guard_bound": true
+         },
+         "RV4202": {
+          "reason": "no legal seat on either face",
+          "owner": "U4240",
+          "courtyard_mm2": 20.5781,
+          "rejections_own_face": {
+           "seats": 1191281,
+           "courtyard, region or reserve": 5124,
+           "guard (pad centres)": 1186157
+          },
+          "rejections_other_face": {
+           "seats": 1191282,
+           "guard (pad centres)": 1186124,
+           "courtyard, region or reserve": 5158
+          },
+          "guard_bound": true
+         },
+         "C4262": {
+          "reason": "no legal seat on either face",
+          "owner": "U4241",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 1192364,
+           "guard (pad centres)": 1192364
+          },
+          "rejections_other_face": {
+           "seats": 1192365,
+           "guard (pad centres)": 1192365
+          },
+          "guard_bound": true
+         },
+         "R4237": {
+          "reason": "no legal seat on either face",
+          "owner": "U4240",
+          "courtyard_mm2": 5.9187,
+          "rejections_own_face": {
+           "seats": 1191282,
+           "courtyard, region or reserve": 211,
+           "guard (pad centres)": 1191071
+          },
+          "rejections_other_face": {
+           "seats": 1191283,
+           "guard (pad centres)": 1190614,
+           "courtyard, region or reserve": 669
+          },
+          "guard_bound": true
+         },
+         "C5137": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4240"
+         },
+         "R4257": {
+          "reason": "no legal seat on either face",
+          "owner": "U4240",
+          "courtyard_mm2": 5.9187,
+          "rejections_own_face": {
+           "seats": 1191261,
+           "courtyard, region or reserve": 1370,
+           "guard (pad centres)": 1189891
+          },
+          "rejections_other_face": {
+           "seats": 1191262,
+           "guard (pad centres)": 1189891,
+           "courtyard, region or reserve": 1371
+          },
+          "guard_bound": true
+         }
+        },
+        "level3_area_mm2": 111.0459
+       },
+       "E3": {
+        "owners": [
+         {
+          "owner": "Q4301",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "R4343",
+           "U4340"
+          ],
+          "excluded_pins": [
+           "Q4301.2"
+          ],
+          "pins": 6
+         },
+         {
+          "owner": "Q4304",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "R4398",
+           "R4399",
+           "RV4306",
+           "U4115"
+          ],
+          "excluded_pins": [
+           "Q4304.2"
+          ],
+          "pins": 6
+         },
+         {
+          "owner": "U4306",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4322",
+           "D4328",
+           "U4122"
+          ],
+          "excluded_pins": [
+           "U4306.4",
+           "U4306.5",
+           "U4306.13"
+          ],
+          "pins": 15
+         },
+         {
+          "owner": "U4308",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4171",
+           "C4326",
+           "D4335",
+           "D4336",
+           "D4337",
+           "RB4101",
+           "RB4102",
+           "RB4336",
+           "U4145"
+          ],
+          "excluded_pins": [
+           "U4308.4",
+           "U4308.5",
+           "U4308.11",
+           "U4308.13",
+           "U4308.15"
+          ],
+          "pins": 15
+         },
+         {
+          "owner": "U4341",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4313",
+           "C4362",
+           "C4363",
+           "R4374",
+           "R4395",
+           "RV4307",
+           "U4114"
+          ],
+          "excluded_pins": [
+           "U4341.3",
+           "U4341.4",
+           "U4341.5",
+           "U4341.11",
+           "U4341.12"
+          ],
+          "pins": 14
+         }
+        ],
+        "evicted": 25,
+        "seated": {
+         "R4398": {
+          "dx": 15.125,
+          "dy": 0.0,
+          "flip": false,
+          "move_mm": 15.125,
+          "owner": "Q4304",
+          "seats_tried": 32
+         },
+         "R4343": {
+          "dx": 0.0,
+          "dy": -0.125,
+          "flip": false,
+          "move_mm": 0.125,
+          "owner": "Q4301",
+          "seats_tried": 1
+         },
+         "R4399": {
+          "dx": 19.875,
+          "dy": 1.625,
+          "flip": false,
+          "move_mm": 19.9413,
+          "owner": "Q4304",
+          "seats_tried": 1372
+         },
+         "RB4336": {
+          "dx": -0.125,
+          "dy": 0.0,
+          "flip": false,
+          "move_mm": 0.125,
+          "owner": "U4308",
+          "seats_tried": 2
+         },
+         "D4335": {
+          "dx": -0.125,
+          "dy": -0.125,
+          "flip": false,
+          "move_mm": 0.1768,
+          "owner": "U4308",
+          "seats_tried": 5
+         },
+         "R4395": {
+          "dx": 3.125,
+          "dy": -1.125,
+          "flip": false,
+          "move_mm": 3.3213,
+          "owner": "U4341",
+          "seats_tried": 29
+         },
+         "D4337": {
+          "dx": 0.75,
+          "dy": 0.0,
+          "flip": false,
+          "move_mm": 0.75,
+          "owner": "U4308",
+          "seats_tried": 111
+         },
+         "D4328": {
+          "dx": -0.375,
+          "dy": 0.0,
+          "flip": false,
+          "move_mm": 0.375,
+          "owner": "U4306",
+          "seats_tried": 26
+         },
+         "D4336": {
+          "dx": 0.125,
+          "dy": -0.25,
+          "flip": false,
+          "move_mm": 0.2795,
+          "owner": "U4308",
+          "seats_tried": 14
+         },
+         "C4313": {
+          "dx": 6.75,
+          "dy": 17.375,
+          "flip": false,
+          "move_mm": 18.6401,
+          "owner": "U4341",
+          "seats_tried": 30320
+         }
+        },
+        "face_changes": {},
+        "unseated": {
+         "U4122": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4306"
+         },
+         "C4171": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4308"
+         },
+         "RB4102": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4308"
+         },
+         "RB4101": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4308"
+         },
+         "RV4306": {
+          "reason": "no legal seat on either face",
+          "owner": "Q4304",
+          "courtyard_mm2": 20.5781,
+          "rejections_own_face": {
+           "seats": 794976,
+           "guard (pad centres)": 794976
+          },
+          "rejections_other_face": {
+           "seats": 794977,
+           "guard (pad centres)": 794977
+          },
+          "guard_bound": true
+         },
+         "U4114": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4341"
+         },
+         "C4363": {
+          "reason": "no legal seat on either face",
+          "owner": "U4341",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 794976,
+           "guard (pad centres)": 794976
+          },
+          "rejections_other_face": {
+           "seats": 794977,
+           "guard (pad centres)": 794977
+          },
+          "guard_bound": true
+         },
+         "C4326": {
+          "reason": "no legal seat on either face",
+          "owner": "U4308",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 794975,
+           "guard (pad centres)": 793875,
+           "courtyard, region or reserve": 1100
+          },
+          "rejections_other_face": {
+           "seats": 794976,
+           "guard (pad centres)": 793875,
+           "courtyard, region or reserve": 1101
+          },
+          "guard_bound": true
+         },
+         "C4362": {
+          "reason": "no legal seat on either face",
+          "owner": "U4341",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 794976,
+           "guard (pad centres)": 794976
+          },
+          "rejections_other_face": {
+           "seats": 794977,
+           "guard (pad centres)": 794977
+          },
+          "guard_bound": true
+         },
+         "C4322": {
+          "reason": "no legal seat on either face",
+          "owner": "U4306",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 794299,
+           "guard (pad centres)": 793189,
+           "courtyard, region or reserve": 1110
+          },
+          "rejections_other_face": {
+           "seats": 794300,
+           "guard (pad centres)": 793191,
+           "courtyard, region or reserve": 1109
+          },
+          "guard_bound": true
+         },
+         "RV4307": {
+          "reason": "no legal seat on either face",
+          "owner": "U4341",
+          "courtyard_mm2": 20.5781,
+          "rejections_own_face": {
+           "seats": 794976,
+           "guard (pad centres)": 794976
+          },
+          "rejections_other_face": {
+           "seats": 794977,
+           "courtyard, region or reserve": 1,
+           "guard (pad centres)": 794976
+          },
+          "guard_bound": true
+         },
+         "R4374": {
+          "reason": "no legal seat on either face",
+          "owner": "U4341",
+          "courtyard_mm2": 5.9187,
+          "rejections_own_face": {
+           "seats": 794300,
+           "guard (pad centres)": 794300
+          },
+          "rejections_other_face": {
+           "seats": 794301,
+           "guard (pad centres)": 794301
+          },
+          "guard_bound": true
+         },
+         "U4340": {
+          "reason": "no legal seat on either face",
+          "owner": "Q4301",
+          "courtyard_mm2": 71.0918,
+          "rejections_own_face": {
+           "seats": 794975,
+           "guard (pad centres)": 794975
+          },
+          "rejections_other_face": {
+           "seats": 794976,
+           "guard (pad centres)": 794976
+          },
+          "guard_bound": true
+         },
+         "U4115": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "Q4304"
+         },
+         "U4145": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4308"
+         }
+        },
+        "level3_area_mm2": 143.1495
+       },
+       "E4": {
+        "owners": [
+         {
+          "owner": "Q4401",
+          "pitch_mm": 0.65,
+          "face": "B.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4461",
+           "C7607",
+           "U7601"
+          ],
+          "excluded_pins": [
+           "Q4401.2"
+          ],
+          "pins": 6
+         },
+         {
+          "owner": "Q4404",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "D5211",
+           "R4497",
+           "RV4407"
+          ],
+          "excluded_pins": [
+           "Q4404.2"
+          ],
+          "pins": 6
+         },
+         {
+          "owner": "U4406",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 2.0,
+          "evict": [
+           "C4422",
+           "C4423",
+           "D4426",
+           "D4427",
+           "D4432",
+           "R4491",
+           "R4493",
+           "RB4431",
+           "RB4432",
+           "RB4433",
+           "RB4434"
+          ],
+          "excluded_pins": [
+           "U4406.4",
+           "U4406.5",
+           "U4406.13"
+          ],
+          "pins": 15
+         },
+         {
+          "owner": "U4408",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4426",
+           "D4434",
+           "D4436",
+           "R5239",
+           "R5242"
+          ],
+          "excluded_pins": [
+           "U4408.4",
+           "U4408.5",
+           "U4408.11",
+           "U4408.13",
+           "U4408.15"
+          ],
+          "pins": 15
+         },
+         {
+          "owner": "U4439",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4458",
+           "C4459",
+           "D4405",
+           "R4401",
+           "R4435"
+          ],
+          "excluded_pins": [
+           "U4439.4",
+           "U4439.5",
+           "U4439.11"
+          ],
+          "pins": 14
+         },
+         {
+          "owner": "U4440",
+          "pitch_mm": 0.65,
+          "face": "B.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4460",
+           "C4461",
+           "R4437",
+           "RV4402",
+           "U7601"
+          ],
+          "excluded_pins": [
+           "U4440.4",
+           "U4440.10",
+           "U4440.11",
+           "U4440.12"
+          ],
+          "pins": 14
+         },
+         {
+          "owner": "U4441",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4462",
+           "C4463",
+           "D5210",
+           "R4474",
+           "R4495",
+           "RV4406",
+           "RV4407",
+           "U4435"
+          ],
+          "excluded_pins": [
+           "U4441.3",
+           "U4441.4",
+           "U4441.5",
+           "U4441.11",
+           "U4441.12"
+          ],
+          "pins": 14
+         }
+        ],
+        "evicted": 37,
+        "seated": {
+         "R4497": {
+          "dx": -0.5,
+          "dy": 0.0,
+          "flip": false,
+          "move_mm": 0.5,
+          "owner": "Q4404",
+          "seats_tried": 46
+         },
+         "RB4433": {
+          "dx": 10.0,
+          "dy": 1.5,
+          "flip": false,
+          "move_mm": 10.1119,
+          "owner": "U4406",
+          "seats_tried": 25
+         },
+         "RB4431": {
+          "dx": 7.0,
+          "dy": -2.25,
+          "flip": false,
+          "move_mm": 7.3527,
+          "owner": "U4406",
+          "seats_tried": 223
+         },
+         "RB4432": {
+          "dx": 6.25,
+          "dy": 3.375,
+          "flip": false,
+          "move_mm": 7.103,
+          "owner": "U4406",
+          "seats_tried": 275
+         },
+         "R4491": {
+          "dx": 11.875,
+          "dy": 8.25,
+          "flip": false,
+          "move_mm": 14.4595,
+          "owner": "U4406",
+          "seats_tried": 3703
+         },
+         "D4434": {
+          "dx": 0.0,
+          "dy": -0.125,
+          "flip": false,
+          "move_mm": 0.125,
+          "owner": "U4408",
+          "seats_tried": 1
+         },
+         "R4495": {
+          "dx": 0.375,
+          "dy": 0.0,
+          "flip": false,
+          "move_mm": 0.375,
+          "owner": "U4441",
+          "seats_tried": 27
+         },
+         "D4436": {
+          "dx": 2.875,
+          "dy": 1.25,
+          "flip": false,
+          "move_mm": 3.135,
+          "owner": "U4408",
+          "seats_tried": 1988
+         },
+         "D4427": {
+          "dx": 5.75,
+          "dy": 3.5,
+          "flip": false,
+          "move_mm": 6.7315,
+          "owner": "U4406",
+          "seats_tried": 2813
+         },
+         "D4405": {
+          "dx": 3.375,
+          "dy": -1.125,
+          "flip": false,
+          "move_mm": 3.5576,
+          "owner": "U4439",
+          "seats_tried": 348
+         },
+         "R4493": {
+          "dx": 15.0,
+          "dy": 7.5,
+          "flip": false,
+          "move_mm": 16.7705,
+          "owner": "U4406",
+          "seats_tried": 1209
+         },
+         "RB4434": {
+          "dx": 17.125,
+          "dy": 4.75,
+          "flip": false,
+          "move_mm": 17.7716,
+          "owner": "U4406",
+          "seats_tried": 4052
+         },
+         "D4426": {
+          "dx": 12.125,
+          "dy": 0.75,
+          "flip": false,
+          "move_mm": 12.1482,
+          "owner": "U4406",
+          "seats_tried": 11466
+         },
+         "D4432": {
+          "dx": 22.25,
+          "dy": 10.375,
+          "flip": false,
+          "move_mm": 24.55,
+          "owner": "U4406",
+          "seats_tried": 17363
+         },
+         "U4435": {
+          "dx": -0.125,
+          "dy": 0.75,
+          "flip": false,
+          "move_mm": 0.7603,
+          "owner": "U4441",
+          "seats_tried": 119
+         }
+        },
+        "face_changes": {},
+        "unseated": {
+         "D5211": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "Q4404"
+         },
+         "C7607": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "Q4401"
+         },
+         "RV4406": {
+          "reason": "no legal seat on either face",
+          "owner": "U4441",
+          "courtyard_mm2": 20.5781,
+          "rejections_own_face": {
+           "seats": 616452,
+           "guard (pad centres)": 614741,
+           "courtyard, region or reserve": 1711
+          },
+          "rejections_other_face": {
+           "seats": 616453,
+           "guard (pad centres)": 614743,
+           "courtyard, region or reserve": 1710
+          },
+          "guard_bound": true
+         },
+         "RV4402": {
+          "reason": "no legal seat on either face",
+          "owner": "U4440",
+          "courtyard_mm2": 20.5781,
+          "rejections_own_face": {
+           "seats": 616452,
+           "guard (pad centres)": 616353,
+           "courtyard, region or reserve": 99
+          },
+          "rejections_other_face": {
+           "seats": 616453,
+           "guard (pad centres)": 616353,
+           "courtyard, region or reserve": 100
+          },
+          "guard_bound": true
+         },
+         "U7601": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4440"
+         },
+         "C4461": {
+          "reason": "no legal seat on either face",
+          "owner": "Q4401",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 616452,
+           "guard (pad centres)": 615250,
+           "courtyard, region or reserve": 1202
+          },
+          "rejections_other_face": {
+           "seats": 616453,
+           "courtyard, region or reserve": 1203,
+           "guard (pad centres)": 615250
+          },
+          "guard_bound": true
+         },
+         "RV4407": {
+          "reason": "no legal seat on either face",
+          "owner": "U4441",
+          "courtyard_mm2": 20.5781,
+          "rejections_own_face": {
+           "seats": 616452,
+           "courtyard, region or reserve": 788,
+           "guard (pad centres)": 615664
+          },
+          "rejections_other_face": {
+           "seats": 616453,
+           "guard (pad centres)": 615664,
+           "courtyard, region or reserve": 789
+          },
+          "guard_bound": true
+         },
+         "C4459": {
+          "reason": "no legal seat on either face",
+          "owner": "U4439",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 617294,
+           "guard (pad centres)": 617294
+          },
+          "rejections_other_face": {
+           "seats": 617295,
+           "guard (pad centres)": 617295
+          },
+          "guard_bound": true
+         },
+         "C4463": {
+          "reason": "no legal seat on either face",
+          "owner": "U4441",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 616452,
+           "courtyard, region or reserve": 1089,
+           "guard (pad centres)": 615363
+          },
+          "rejections_other_face": {
+           "seats": 616453,
+           "guard (pad centres)": 615363,
+           "courtyard, region or reserve": 1090
+          },
+          "guard_bound": true
+         },
+         "C4422": {
+          "reason": "no legal seat on either face",
+          "owner": "U4406",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 617294,
+           "guard (pad centres)": 617294
+          },
+          "rejections_other_face": {
+           "seats": 617295,
+           "guard (pad centres)": 617295
+          },
+          "guard_bound": true
+         },
+         "C4426": {
+          "reason": "no legal seat on either face",
+          "owner": "U4408",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 616452,
+           "guard (pad centres)": 615352,
+           "courtyard, region or reserve": 1100
+          },
+          "rejections_other_face": {
+           "seats": 616453,
+           "guard (pad centres)": 615352,
+           "courtyard, region or reserve": 1101
+          },
+          "guard_bound": true
+         },
+         "C4460": {
+          "reason": "no legal seat on either face",
+          "owner": "U4440",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 616452,
+           "guard (pad centres)": 615343,
+           "courtyard, region or reserve": 1109
+          },
+          "rejections_other_face": {
+           "seats": 616453,
+           "guard (pad centres)": 615348,
+           "courtyard, region or reserve": 1105
+          },
+          "guard_bound": true
+         },
+         "C4458": {
+          "reason": "no legal seat on either face",
+          "owner": "U4439",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 616453,
+           "guard (pad centres)": 616453
+          },
+          "rejections_other_face": {
+           "seats": 616454,
+           "guard (pad centres)": 616454
+          },
+          "guard_bound": true
+         },
+         "C4462": {
+          "reason": "no legal seat on either face",
+          "owner": "U4441",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 617293,
+           "courtyard, region or reserve": 1204,
+           "guard (pad centres)": 616089
+          },
+          "rejections_other_face": {
+           "seats": 617294,
+           "guard (pad centres)": 616088,
+           "courtyard, region or reserve": 1206
+          },
+          "guard_bound": true
+         },
+         "R4435": {
+          "reason": "no legal seat on either face",
+          "owner": "U4439",
+          "courtyard_mm2": 5.9187,
+          "rejections_own_face": {
+           "seats": 616453,
+           "guard (pad centres)": 616453
+          },
+          "rejections_other_face": {
+           "seats": 616454,
+           "courtyard, region or reserve": 1,
+           "guard (pad centres)": 616453
+          },
+          "guard_bound": true
+         },
+         "R5242": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4408"
+         },
+         "R4437": {
+          "reason": "no legal seat on either face",
+          "owner": "U4440",
+          "courtyard_mm2": 5.9187,
+          "rejections_own_face": {
+           "seats": 616452,
+           "courtyard, region or reserve": 1283,
+           "guard (pad centres)": 615169
+          },
+          "rejections_other_face": {
+           "seats": 616453,
+           "guard (pad centres)": 615169,
+           "courtyard, region or reserve": 1284
+          },
+          "guard_bound": true
+         },
+         "R4401": {
+          "reason": "no legal seat on either face",
+          "owner": "U4439",
+          "courtyard_mm2": 5.9187,
+          "rejections_own_face": {
+           "seats": 616453,
+           "guard (pad centres)": 616453
+          },
+          "rejections_other_face": {
+           "seats": 616454,
+           "guard (pad centres)": 616454
+          },
+          "guard_bound": true
+         },
+         "R4474": {
+          "reason": "no legal seat on either face",
+          "owner": "U4441",
+          "courtyard_mm2": 5.9187,
+          "rejections_own_face": {
+           "seats": 617293,
+           "guard (pad centres)": 615885,
+           "courtyard, region or reserve": 1408
+          },
+          "rejections_other_face": {
+           "seats": 617294,
+           "guard (pad centres)": 615885,
+           "courtyard, region or reserve": 1409
+          },
+          "guard_bound": true
+         },
+         "C4423": {
+          "reason": "no legal seat on either face",
+          "owner": "U4406",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 616453,
+           "guard (pad centres)": 616453
+          },
+          "rejections_other_face": {
+           "seats": 616454,
+           "guard (pad centres)": 616454
+          },
+          "guard_bound": true
+         },
+         "D5210": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4441"
+         },
+         "R5239": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4408"
+         }
+        },
+        "level3_area_mm2": 141.6204
+       },
+       "E5": {
+        "owners": [
+         {
+          "owner": "Q4501",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "R4555",
+           "R4582"
+          ],
+          "excluded_pins": [
+           "Q4501.2"
+          ],
+          "pins": 6
+         },
+         {
+          "owner": "Q4504",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 2.5,
+          "evict": [
+           "C4529",
+           "R4599",
+           "RB4528",
+           "U4533"
+          ],
+          "excluded_pins": [
+           "Q4504.2"
+          ],
+          "pins": 6
+         },
+         {
+          "owner": "U4506",
+          "pitch_mm": 0.65,
+          "face": "B.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4522",
+           "C4670",
+           "D4526",
+           "D4527",
+           "R4593",
+           "R4685",
+           "R4689",
+           "U4538",
+           "U4620",
+           "U4645"
+          ],
+          "excluded_pins": [
+           "U4506.4",
+           "U4506.5",
+           "U4506.13"
+          ],
+          "pins": 15
+         },
+         {
+          "owner": "U4508",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.25,
+          "evict": [
+           "C4526",
+           "D4534",
+           "U4525"
+          ],
+          "excluded_pins": [
+           "U4508.4",
+           "U4508.5",
+           "U4508.11",
+           "U4508.13",
+           "U4508.15"
+          ],
+          "pins": 15
+         },
+         {
+          "owner": "U4539",
+          "pitch_mm": 0.65,
+          "face": "B.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4502",
+           "C4558",
+           "C4559",
+           "R4535",
+           "R4536",
+           "R4642",
+           "R4646",
+           "U4610",
+           "U4613"
+          ],
+          "excluded_pins": [
+           "U4539.4",
+           "U4539.5",
+           "U4539.11"
+          ],
+          "pins": 14
+         },
+         {
+          "owner": "U4540",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4560",
+           "C4561",
+           "R4537",
+           "R4557"
+          ],
+          "excluded_pins": [
+           "U4540.4",
+           "U4540.10",
+           "U4540.11",
+           "U4540.12"
+          ],
+          "pins": 14
+         },
+         {
+          "owner": "U4541",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4562",
+           "C4563",
+           "R4597"
+          ],
+          "excluded_pins": [
+           "U4541.3",
+           "U4541.4",
+           "U4541.5",
+           "U4541.11",
+           "U4541.12"
+          ],
+          "pins": 14
+         }
+        ],
+        "evicted": 35,
+        "seated": {
+         "R4555": {
+          "dx": 0.0,
+          "dy": -0.125,
+          "flip": false,
+          "move_mm": 0.125,
+          "owner": "Q4501",
+          "seats_tried": 1
+         },
+         "R4582": {
+          "dx": 0.375,
+          "dy": 0.25,
+          "flip": false,
+          "move_mm": 0.4507,
+          "owner": "Q4501",
+          "seats_tried": 42
+         },
+         "C4529": {
+          "dx": -1.125,
+          "dy": -2.125,
+          "flip": false,
+          "move_mm": 2.4044,
+          "owner": "Q4504",
+          "seats_tried": 1163
+         },
+         "R4599": {
+          "dx": -0.25,
+          "dy": -9.375,
+          "flip": false,
+          "move_mm": 9.3783,
+          "owner": "Q4504",
+          "seats_tried": 10408
+         },
+         "RB4528": {
+          "dx": -3.625,
+          "dy": -12.125,
+          "flip": false,
+          "move_mm": 12.6553,
+          "owner": "Q4504",
+          "seats_tried": 14390
+         },
+         "R4593": {
+          "dx": 0.0,
+          "dy": -0.125,
+          "flip": false,
+          "move_mm": 0.125,
+          "owner": "U4506",
+          "seats_tried": 1
+         },
+         "R4536": {
+          "dx": 0.5,
+          "dy": 0.375,
+          "flip": false,
+          "move_mm": 0.625,
+          "owner": "U4539",
+          "seats_tried": 77
+         },
+         "R4597": {
+          "dx": 0.375,
+          "dy": 0.0,
+          "flip": false,
+          "move_mm": 0.375,
+          "owner": "U4541",
+          "seats_tried": 27
+         },
+         "C4502": {
+          "dx": -0.375,
+          "dy": 0.0,
+          "flip": false,
+          "move_mm": 0.375,
+          "owner": "U4539",
+          "seats_tried": 26
+         },
+         "D4526": {
+          "dx": -15.125,
+          "dy": 0.25,
+          "flip": false,
+          "move_mm": 15.1271,
+          "owner": "U4506",
+          "seats_tried": 45993
+         },
+         "D4527": {
+          "dx": 0.0,
+          "dy": 0.125,
+          "flip": false,
+          "move_mm": 0.125,
+          "owner": "U4506",
+          "seats_tried": 4
+         },
+         "D4534": {
+          "dx": 0.0,
+          "dy": -0.25,
+          "flip": false,
+          "move_mm": 0.25,
+          "owner": "U4508",
+          "seats_tried": 9
+         },
+         "U4525": {
+          "dx": 0.125,
+          "dy": -0.375,
+          "flip": false,
+          "move_mm": 0.3953,
+          "owner": "U4508",
+          "seats_tried": 30
+         },
+         "U4538": {
+          "dx": -0.125,
+          "dy": 0.125,
+          "flip": false,
+          "move_mm": 0.1768,
+          "owner": "U4506",
+          "seats_tried": 7
+         }
+        },
+        "face_changes": {},
+        "unseated": {
+         "C4670": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4506"
+         },
+         "R4642": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4539"
+         },
+         "R4646": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4539"
+         },
+         "U4645": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4506"
+         },
+         "R4689": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4506"
+         },
+         "U4613": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4539"
+         },
+         "R4685": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4506"
+         },
+         "C4558": {
+          "reason": "no legal seat on either face",
+          "owner": "U4539",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 662606,
+           "guard (pad centres)": 661422,
+           "courtyard, region or reserve": 1184
+          },
+          "rejections_other_face": {
+           "seats": 662607,
+           "courtyard, region or reserve": 1185,
+           "guard (pad centres)": 661422
+          },
+          "guard_bound": true
+         },
+         "C4561": {
+          "reason": "no legal seat on either face",
+          "owner": "U4540",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 662606,
+           "guard (pad centres)": 661398,
+           "courtyard, region or reserve": 1208
+          },
+          "rejections_other_face": {
+           "seats": 662607,
+           "courtyard, region or reserve": 1209,
+           "guard (pad centres)": 661398
+          },
+          "guard_bound": true
+         },
+         "C4563": {
+          "reason": "no legal seat on either face",
+          "owner": "U4541",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 663365,
+           "guard (pad centres)": 662157,
+           "courtyard, region or reserve": 1208
+          },
+          "rejections_other_face": {
+           "seats": 663366,
+           "courtyard, region or reserve": 1209,
+           "guard (pad centres)": 662157
+          },
+          "guard_bound": true
+         },
+         "C4559": {
+          "reason": "no legal seat on either face",
+          "owner": "U4539",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 663365,
+           "guard (pad centres)": 662278,
+           "courtyard, region or reserve": 1087
+          },
+          "rejections_other_face": {
+           "seats": 663366,
+           "guard (pad centres)": 662273,
+           "courtyard, region or reserve": 1093
+          },
+          "guard_bound": true
+         },
+         "C4522": {
+          "reason": "no legal seat on either face",
+          "owner": "U4506",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 663365,
+           "guard (pad centres)": 662267,
+           "courtyard, region or reserve": 1098
+          },
+          "rejections_other_face": {
+           "seats": 663366,
+           "guard (pad centres)": 662267,
+           "courtyard, region or reserve": 1099
+          },
+          "guard_bound": true
+         },
+         "C4526": {
+          "reason": "no legal seat on either face",
+          "owner": "U4508",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 662606,
+           "guard (pad centres)": 661506,
+           "courtyard, region or reserve": 1100
+          },
+          "rejections_other_face": {
+           "seats": 662607,
+           "guard (pad centres)": 661506,
+           "courtyard, region or reserve": 1101
+          },
+          "guard_bound": true
+         },
+         "C4562": {
+          "reason": "no legal seat on either face",
+          "owner": "U4541",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 663365,
+           "courtyard, region or reserve": 1109,
+           "guard (pad centres)": 662256
+          },
+          "rejections_other_face": {
+           "seats": 663366,
+           "guard (pad centres)": 662255,
+           "courtyard, region or reserve": 1111
+          },
+          "guard_bound": true
+         },
+         "C4560": {
+          "reason": "no legal seat on either face",
+          "owner": "U4540",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 662607,
+           "guard (pad centres)": 662607
+          },
+          "rejections_other_face": {
+           "seats": 662608,
+           "guard (pad centres)": 662608
+          },
+          "guard_bound": true
+         },
+         "R4557": {
+          "reason": "no legal seat on either face",
+          "owner": "U4540",
+          "courtyard_mm2": 5.9187,
+          "rejections_own_face": {
+           "seats": 662606,
+           "courtyard, region or reserve": 1644,
+           "guard (pad centres)": 660962
+          },
+          "rejections_other_face": {
+           "seats": 662607,
+           "courtyard, region or reserve": 1645,
+           "guard (pad centres)": 660962
+          },
+          "guard_bound": true
+         },
+         "R4535": {
+          "reason": "no legal seat on either face",
+          "owner": "U4539",
+          "courtyard_mm2": 5.9187,
+          "rejections_own_face": {
+           "seats": 663365,
+           "courtyard, region or reserve": 1264,
+           "guard (pad centres)": 662101
+          },
+          "rejections_other_face": {
+           "seats": 663366,
+           "guard (pad centres)": 662101,
+           "courtyard, region or reserve": 1265
+          },
+          "guard_bound": true
+         },
+         "R4537": {
+          "reason": "no legal seat on either face",
+          "owner": "U4540",
+          "courtyard_mm2": 5.9187,
+          "rejections_own_face": {
+           "seats": 662607,
+           "guard (pad centres)": 662607
+          },
+          "rejections_other_face": {
+           "seats": 662608,
+           "guard (pad centres)": 662580,
+           "courtyard, region or reserve": 28
+          },
+          "guard_bound": true
+         },
+         "U4610": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4539"
+         },
+         "U4620": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4506"
+         },
+         "U4533": {
+          "reason": "no legal seat on either face",
+          "owner": "Q4504",
+          "courtyard_mm2": 71.0918,
+          "rejections_own_face": {
+           "seats": 662607,
+           "guard (pad centres)": 662301,
+           "courtyard, region or reserve": 306
+          },
+          "rejections_other_face": {
+           "seats": 662608,
+           "guard (pad centres)": 662303,
+           "courtyard, region or reserve": 305
+          },
+          "guard_bound": true
+         }
+        },
+        "level3_area_mm2": 138.8135
+       },
+       "E6": {
+        "owners": [
+         {
+          "owner": "Q4601",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "R4545",
+           "R4653",
+           "U4640"
+          ],
+          "excluded_pins": [
+           "Q4601.2"
+          ],
+          "pins": 6
+         },
+         {
+          "owner": "Q4604",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "D4530",
+           "D4531",
+           "R4696",
+           "U4641"
+          ],
+          "excluded_pins": [
+           "Q4604.2"
+          ],
+          "pins": 6
+         },
+         {
+          "owner": "U4606",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4553",
+           "C4622",
+           "D4629",
+           "D4631",
+           "R4691",
+           "U4536"
+          ],
+          "excluded_pins": [
+           "U4606.4",
+           "U4606.5",
+           "U4606.13"
+          ],
+          "pins": 15
+         },
+         {
+          "owner": "U4608",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4521",
+           "C4626",
+           "R4517",
+           "R4521",
+           "R4534",
+           "U4505"
+          ],
+          "excluded_pins": [
+           "U4608.4",
+           "U4608.5",
+           "U4608.11",
+           "U4608.13",
+           "U4608.15"
+          ],
+          "pins": 15
+         }
+        ],
+        "evicted": 19,
+        "seated": {
+         "R4696": {
+          "dx": 54.875,
+          "dy": -21.125,
+          "flip": false,
+          "move_mm": 58.8008,
+          "owner": "Q4604",
+          "seats_tried": 7303
+         },
+         "R4691": {
+          "dx": 0.0,
+          "dy": 0.25,
+          "flip": false,
+          "move_mm": 0.25,
+          "owner": "U4606",
+          "seats_tried": 12
+         },
+         "D4631": {
+          "dx": 0.0,
+          "dy": -0.125,
+          "flip": false,
+          "move_mm": 0.125,
+          "owner": "U4606",
+          "seats_tried": 1
+         },
+         "D4629": {
+          "dx": 0.0,
+          "dy": -0.5,
+          "flip": false,
+          "move_mm": 0.5,
+          "owner": "U4606",
+          "seats_tried": 45
+         }
+        },
+        "face_changes": {
+         "R4653": {
+          "dx": 10.5,
+          "dy": 0.0,
+          "flip": true,
+          "move_mm": 10.5,
+          "owner": "Q4601",
+          "rejections_on_own_face": {
+           "seats": 438600,
+           "courtyard, region or reserve": 704,
+           "guard (pad centres)": 437896
+          }
+         }
+        },
+        "unseated": {
+         "C4521": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4608"
+         },
+         "C4553": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4606"
+         },
+         "D4531": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "Q4604"
+         },
+         "D4530": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "Q4604"
+         },
+         "R4517": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4608"
+         },
+         "R4534": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4608"
+         },
+         "R4545": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "Q4601"
+         },
+         "R4521": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4608"
+         },
+         "C4622": {
+          "reason": "no legal seat on either face",
+          "owner": "U4606",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 438599,
+           "courtyard, region or reserve": 1186,
+           "guard (pad centres)": 437413
+          },
+          "rejections_other_face": {
+           "seats": 438600,
+           "courtyard, region or reserve": 1187,
+           "guard (pad centres)": 437413
+          },
+          "guard_bound": true
+         },
+         "C4626": {
+          "reason": "no legal seat on either face",
+          "owner": "U4608",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 438600,
+           "guard (pad centres)": 438600
+          },
+          "rejections_other_face": {
+           "seats": 438601,
+           "courtyard, region or reserve": 1,
+           "guard (pad centres)": 438600
+          },
+          "guard_bound": true
+         },
+         "U4505": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4608"
+         },
+         "U4641": {
+          "reason": "no legal seat on either face",
+          "owner": "Q4604",
+          "courtyard_mm2": 71.0918,
+          "rejections_own_face": {
+           "seats": 438600,
+           "guard (pad centres)": 438600
+          },
+          "rejections_other_face": {
+           "seats": 438601,
+           "guard (pad centres)": 438601
+          },
+          "guard_bound": true
+         },
+         "U4640": {
+          "reason": "no legal seat on either face",
+          "owner": "Q4601",
+          "courtyard_mm2": 71.0918,
+          "rejections_own_face": {
+           "seats": 437869,
+           "guard (pad centres)": 437869
+          },
+          "rejections_other_face": {
+           "seats": 437870,
+           "guard (pad centres)": 437870
+          },
+          "guard_bound": true
+         },
+         "U4536": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U4606"
+         }
+        },
+        "level3_area_mm2": 154.675
+       }
+      }
+     },
+     "offset": {
+      "instances": {
+       "A01": {
+        "owners": [],
+        "evicted": 0,
+        "seated": {},
+        "face_changes": {},
+        "unseated": {},
+        "level3_area_mm2": 0
+       },
+       "A02": {
+        "owners": [],
+        "evicted": 0,
+        "seated": {},
+        "face_changes": {},
+        "unseated": {},
+        "level3_area_mm2": 0
+       },
+       "A03": {
+        "owners": [],
+        "evicted": 0,
+        "seated": {},
+        "face_changes": {},
+        "unseated": {},
+        "level3_area_mm2": 0
+       },
+       "A04": {
+        "owners": [
+         {
+          "owner": "U7404",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4447",
+           "C7403",
+           "C7416",
+           "C7417",
+           "R7401",
+           "R7402",
+           "R7404",
+           "U4430"
+          ],
+          "excluded_pins": [
+           "U7404.4",
+           "U7404.5",
+           "U7404.11"
+          ],
+          "pins": 14
+         },
+         {
+          "owner": "U7405",
+          "pitch_mm": 0.65,
+          "face": "F.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C4401",
+           "C7404",
+           "C7405",
+           "C7418",
+           "C7419",
+           "R7421",
+           "R7422",
+           "U4433"
+          ],
+          "excluded_pins": [
+           "U7405.4",
+           "U7405.10",
+           "U7405.11",
+           "U7405.12"
+          ],
+          "pins": 14
+         }
+        ],
+        "evicted": 16,
+        "seated": {
+         "R7402": {
+          "dx": 0.375,
+          "dy": -0.375,
+          "flip": false,
+          "move_mm": 0.5303,
+          "owner": "U7404",
+          "seats_tried": 58
+         },
+         "R7422": {
+          "dx": 0.375,
+          "dy": 0.375,
+          "flip": false,
+          "move_mm": 0.5303,
+          "owner": "U7405",
+          "seats_tried": 60
+         },
+         "R7404": {
+          "dx": -0.375,
+          "dy": 0.0,
+          "flip": false,
+          "move_mm": 0.375,
+          "owner": "U7404",
+          "seats_tried": 26
+         },
+         "C7405": {
+          "dx": -0.25,
+          "dy": 0.125,
+          "flip": false,
+          "move_mm": 0.2795,
+          "owner": "U7405",
+          "seats_tried": 17
+         }
+        },
+        "face_changes": {},
+        "unseated": {
+         "C4447": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U7404"
+         },
+         "C4401": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U7405"
+         },
+         "U4430": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U7404"
+         },
+         "C7417": {
+          "reason": "no legal seat on either face",
+          "owner": "U7404",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 594697,
+           "guard (pad centres)": 593588,
+           "courtyard, region or reserve": 1109
+          },
+          "rejections_other_face": {
+           "seats": 594698,
+           "guard (pad centres)": 593593,
+           "courtyard, region or reserve": 1105
+          },
+          "guard_bound": true
+         },
+         "C7418": {
+          "reason": "no legal seat on either face",
+          "owner": "U7405",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 594697,
+           "courtyard, region or reserve": 1109,
+           "guard (pad centres)": 593588
+          },
+          "rejections_other_face": {
+           "seats": 594698,
+           "guard (pad centres)": 593587,
+           "courtyard, region or reserve": 1111
+          },
+          "guard_bound": true
+         },
+         "C7416": {
+          "reason": "no legal seat on either face",
+          "owner": "U7404",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 594697,
+           "guard (pad centres)": 593515,
+           "courtyard, region or reserve": 1182
+          },
+          "rejections_other_face": {
+           "seats": 594698,
+           "guard (pad centres)": 593513,
+           "courtyard, region or reserve": 1185
+          },
+          "guard_bound": true
+         },
+         "C7419": {
+          "reason": "no legal seat on either face",
+          "owner": "U7405",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 594697,
+           "courtyard, region or reserve": 1186,
+           "guard (pad centres)": 593511
+          },
+          "rejections_other_face": {
+           "seats": 594698,
+           "guard (pad centres)": 593510,
+           "courtyard, region or reserve": 1188
+          },
+          "guard_bound": true
+         },
+         "C7403": {
+          "reason": "no legal seat on either face",
+          "owner": "U7404",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 594697,
+           "courtyard, region or reserve": 1347,
+           "guard (pad centres)": 593350
+          },
+          "rejections_other_face": {
+           "seats": 594698,
+           "guard (pad centres)": 593348,
+           "courtyard, region or reserve": 1350
+          },
+          "guard_bound": true
+         },
+         "C7404": {
+          "reason": "no legal seat on either face",
+          "owner": "U7405",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 594697,
+           "guard (pad centres)": 593311,
+           "courtyard, region or reserve": 1386
+          },
+          "rejections_other_face": {
+           "seats": 594698,
+           "guard (pad centres)": 593314,
+           "courtyard, region or reserve": 1384
+          },
+          "guard_bound": true
+         },
+         "R7401": {
+          "reason": "no legal seat on either face",
+          "owner": "U7404",
+          "courtyard_mm2": 5.9187,
+          "rejections_own_face": {
+           "seats": 594697,
+           "guard (pad centres)": 593341,
+           "courtyard, region or reserve": 1356
+          },
+          "rejections_other_face": {
+           "seats": 594698,
+           "guard (pad centres)": 593341,
+           "courtyard, region or reserve": 1357
+          },
+          "guard_bound": true
+         },
+         "R7421": {
+          "reason": "no legal seat on either face",
+          "owner": "U7405",
+          "courtyard_mm2": 5.9187,
+          "rejections_own_face": {
+           "seats": 594697,
+           "courtyard, region or reserve": 1370,
+           "guard (pad centres)": 593327
+          },
+          "rejections_other_face": {
+           "seats": 594698,
+           "guard (pad centres)": 593327,
+           "courtyard, region or reserve": 1371
+          },
+          "guard_bound": true
+         },
+         "U4433": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U7405"
+         }
+        },
+        "level3_area_mm2": 49.3116
+       },
+       "A05": {
+        "owners": [],
+        "evicted": 0,
+        "seated": {},
+        "face_changes": {},
+        "unseated": {},
+        "level3_area_mm2": 0
+       },
+       "A06": {
+        "owners": [],
+        "evicted": 0,
+        "seated": {},
+        "face_changes": {},
+        "unseated": {},
+        "level3_area_mm2": 0
+       }
+      }
+     },
+     "mix4_vca": {
+      "instances": {
+       "M4A": {
+        "owners": [],
+        "evicted": 0,
+        "seated": {},
+        "face_changes": {},
+        "unseated": {},
+        "level3_area_mm2": 0
+       },
+       "M4B": {
+        "owners": [],
+        "evicted": 0,
+        "seated": {},
+        "face_changes": {},
+        "unseated": {},
+        "level3_area_mm2": 0
+       }
+      }
+     },
+     "wavefolder": {
+      "instances": {
+       "W1": {
+        "owners": [
+         {
+          "owner": "U5206",
+          "pitch_mm": 0.65,
+          "face": "B.Cu",
+          "ring_mm": 1.0,
+          "evict": [
+           "C5202",
+           "C5228",
+           "C5229",
+           "D4433",
+           "R5201",
+           "R5204",
+           "RV5204"
+          ],
+          "excluded_pins": [
+           "U5206.4",
+           "U5206.5",
+           "U5206.11",
+           "U5206.12"
+          ],
+          "pins": 14
+         }
+        ],
+        "evicted": 7,
+        "seated": {
+         "RV5204": {
+          "dx": 0.0,
+          "dy": 10.25,
+          "flip": false,
+          "move_mm": 10.25,
+          "owner": "U5206",
+          "seats_tried": 11284
+         },
+         "R5204": {
+          "dx": -4.5,
+          "dy": 1.875,
+          "flip": false,
+          "move_mm": 4.875,
+          "owner": "U5206",
+          "seats_tried": 74
+         },
+         "C5202": {
+          "dx": -0.25,
+          "dy": 0.125,
+          "flip": false,
+          "move_mm": 0.2795,
+          "owner": "U5206",
+          "seats_tried": 17
+         }
+        },
+        "face_changes": {},
+        "unseated": {
+         "D4433": {
+          "reason": "pad in the reserve but the part belongs to another instance",
+          "owner": "U5206"
+         },
+         "C5228": {
+          "reason": "no legal seat on either face",
+          "owner": "U5206",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 636639,
+           "guard (pad centres)": 635530,
+           "courtyard, region or reserve": 1109
+          },
+          "rejections_other_face": {
+           "seats": 636640,
+           "guard (pad centres)": 635535,
+           "courtyard, region or reserve": 1105
+          },
+          "guard_bound": true
+         },
+         "C5229": {
+          "reason": "no legal seat on either face",
+          "owner": "U5206",
+          "courtyard_mm2": 6.2457,
+          "rejections_own_face": {
+           "seats": 635775,
+           "courtyard, region or reserve": 49,
+           "guard (pad centres)": 635726
+          },
+          "rejections_other_face": {
+           "seats": 635776,
+           "guard (pad centres)": 635371,
+           "courtyard, region or reserve": 405
+          },
+          "guard_bound": true
+         },
+         "R5201": {
+          "reason": "no legal seat on either face",
+          "owner": "U5206",
+          "courtyard_mm2": 5.9187,
+          "rejections_own_face": {
+           "seats": 636639,
+           "guard (pad centres)": 635315,
+           "courtyard, region or reserve": 1324
+          },
+          "rejections_other_face": {
+           "seats": 636640,
+           "guard (pad centres)": 635315,
+           "courtyard, region or reserve": 1325
+          },
+          "guard_bound": true
+         }
+        },
+        "level3_area_mm2": 18.4101
+       },
+       "W2": {
+        "owners": [],
+        "evicted": 0,
+        "seated": {},
+        "face_changes": {},
+        "unseated": {},
+        "level3_area_mm2": 0
+       }
+      }
+     },
+     "noise": {
+      "instances": {
+       "N1": {
+        "owners": [],
+        "evicted": 0,
+        "seated": {},
+        "face_changes": {},
+        "unseated": {},
+        "level3_area_mm2": 0
+       }
+      }
+     }
+    },
+    "families": {
+     "envelope": {
+      "parts_moved": 62,
+      "largest_move_mm": 58.8008,
+      "face_changes": 1,
+      "instances_with_moves": [
+       "E1",
+       "E2",
+       "E3",
+       "E4",
+       "E5",
+       "E6"
+      ],
+      "guard_breaches": {},
+      "fine_pitch_parts": 33,
+      "owners_without_ring": {},
+      "parts_without_seat": 109,
+      "fits": false,
+      "level3_area_mm2": {
+       "E1": 261.9759,
+       "E2": 111.0459,
+       "E3": 143.1495,
+       "E4": 141.6204,
+       "E5": 138.8135,
+       "E6": 154.675
+      },
+      "level3_area_sum_mm2": 951.2802,
+      "verdict": "accepted as partial: 109 parts found no seat; level 3 area measured"
+     },
+     "offset": {
+      "parts_moved": 4,
+      "largest_move_mm": 0.5303,
+      "face_changes": 0,
+      "instances_with_moves": [
+       "A04"
+      ],
+      "guard_breaches": {},
+      "fine_pitch_parts": 2,
+      "owners_without_ring": {},
+      "parts_without_seat": 12,
+      "fits": false,
+      "level3_area_mm2": {
+       "A04": 49.3116
+      },
+      "level3_area_sum_mm2": 49.3116,
+      "verdict": "accepted as partial: 12 parts found no seat; level 3 area measured"
+     },
+     "mix4_vca": {
+      "parts_moved": 0,
+      "largest_move_mm": 0.0,
+      "face_changes": 0,
+      "instances_with_moves": [],
+      "guard_breaches": {},
+      "fine_pitch_parts": 0,
+      "owners_without_ring": {},
+      "parts_without_seat": 0,
+      "fits": false,
+      "level3_area_mm2": {},
+      "level3_area_sum_mm2": 0,
+      "verdict": "no fine-pitch part in the family: level 2 does not apply"
+     },
+     "wavefolder": {
+      "parts_moved": 3,
+      "largest_move_mm": 10.25,
+      "face_changes": 0,
+      "instances_with_moves": [
+       "W1"
+      ],
+      "guard_breaches": {},
+      "fine_pitch_parts": 1,
+      "owners_without_ring": {},
+      "parts_without_seat": 4,
+      "fits": false,
+      "level3_area_mm2": {
+       "W1": 18.4101
+      },
+      "level3_area_sum_mm2": 18.4101,
+      "verdict": "accepted as partial: 4 parts found no seat; level 3 area measured"
+     },
+     "noise": {
+      "parts_moved": 0,
+      "largest_move_mm": 0.0,
+      "face_changes": 0,
+      "instances_with_moves": [],
+      "guard_breaches": {},
+      "fine_pitch_parts": 0,
+      "owners_without_ring": {},
+      "parts_without_seat": 0,
+      "fits": false,
+      "level3_area_mm2": {},
+      "level3_area_sum_mm2": 0,
+      "verdict": "no fine-pitch part in the family: level 2 does not apply"
+     }
+    },
+    "guards_before_rejection": {
+     "ok": true,
+     "figures": {
+      "M1_met": 629,
+      "M1_pairs": 629,
+      "M2_met": 703,
+      "M2_pads": 988,
+      "M2_over_10mm": 64,
+      "M3_met_movable": 0,
+      "M3_counted_movable": 0
+     },
+     "failures": []
+    },
+    "guards_written": {
+     "ok": true,
+     "figures": {
+      "M1_met": 629,
+      "M1_pairs": 629,
+      "M2_met": 703,
+      "M2_pads": 988,
+      "M2_over_10mm": 64,
+      "M3_met_movable": 0,
+      "M3_counted_movable": 0
+     },
+     "failures": []
+    },
+    "moves_written": 69
+   },
+   "3": {
+    "rule": "measurement only: courtyard area of the parts level 2 found no seat for, per instance and summed",
+    "families": {
+     "envelope": {
+      "needed": true,
+      "per_instance_mm2": {
+       "E1": 261.9759,
+       "E2": 111.0459,
+       "E3": 143.1495,
+       "E4": 141.6204,
+       "E5": 138.8135,
+       "E6": 154.675
+      },
+      "sum_mm2": 951.2802
+     },
+     "offset": {
+      "needed": true,
+      "per_instance_mm2": {
+       "A04": 49.3116
+      },
+      "sum_mm2": 49.3116
+     },
+     "mix4_vca": {
+      "needed": false,
+      "per_instance_mm2": {},
+      "sum_mm2": 0
+     },
+     "wavefolder": {
+      "needed": true,
+      "per_instance_mm2": {
+       "W1": 18.4101
+      },
+      "sum_mm2": 18.4101
+     },
+     "noise": {
+      "needed": false,
+      "per_instance_mm2": {},
+      "sum_mm2": 0
+     }
+    },
+    "board_sum_mm2": 1019.0019
+   }
+  }
+ },
+ "proof": {
+  "schema_version": 1,
+  "brief": "DS-327 stage 4, K carry-over",
+  "status": "UNVALIDATED DRAFT; scratch boards, not candidates",
+  "rule": "Usage: proof.py KEY BASE_PROOF_DIR LEVELS.json DEMAND.json|- OUT.json LEVEL:PROOF_DIR:APPLY_RECORD|-[:TRIAL_DIR] ...\n(level 0 with APPLY_RECORD - is the base itself, which carries the base trial)\nKEY jr or k. BASE_PROOF_DIR and each PROOF_DIR hold proof_oracle.sh's records of one board folder (fp.json,\noracle.json, extract.json, metrics.json, drc/drc-summary.json, census.json). Host python (study venv). Per level:\n 1 Geometry. Courtyard overlaps between parts on one face (KiCad's courtyards of the scratch board, shapely; and the\n   native DRC courtyards_overlap count); every moved part's courtyard area outside its region instance not larger than on\n   the base; every footprint not in the move list at the base pose, and no fixed part (lock, FH12, joint parts, holes,\n   terminals, parts outside the five families) in the list; apply_moves.py's comparison (nets, pads, rules, zones and rule\n   areas identical); the FH12 footprints identical to the base in pose, courtyard and pads, so that T1 to T3 (which read\n   only FH12 courtyards and pads between FH12 parts) are as on the base; native DRC with 0 parity items and no\n   error-severity item that the base does not have (type and item descriptions).\n 2 Guards (rb_lib.guards on KiCad's own extracts of the scratch board and the base), per instance.\n 3 Via sites: the census totals (free and greedy at 1.0, 2.0 and 3.0 mm), the set pins with no site alone (no free site)\n   at each reach, stacked different-net pairs.\n 4 Free area: per 5 mm cell (board frame, floor) and face, inside the regions that hold \"no channel\" edges (stage 1), the\n   share of the cell-and-region area not covered by a courtyard or a pad of that face.\n 5 The fan-out trial figures (trial_figures in proof): escapes, M1 pairs, M2 nodes, class 6 connections and the pins left\n   unsited by class and cause.",
+  "base": {
+   "board_sha256": "2d6ddeaacd1d6c048613113638b78172d5ddea625810867702c25d2828ab87b2",
+   "courtyard_overlaps": 0,
+   "drc": {
+    "rule_errors": 0,
+    "schematic_parity_issues": 0,
+    "per_type": {
+     "lib_footprint_issues/warning": 199,
+     "silk_edge_clearance/warning": 23,
+     "silk_over_copper/warning": 199,
+     "silk_overlap/warning": 199,
+     "text_height/warning": 4
+    }
+   },
+   "census": {
+    "set_pins": 13677,
+    "free": {
+     "1.0": 12303,
+     "2.0": 12786,
+     "3.0": 12923
+    },
+    "greedy": {
+     "1.0": 11523,
+     "2.0": 11874,
+     "3.0": 11978
+    },
+    "no_site_alone": {
+     "1.0": 1374,
+     "2.0": 891,
+     "3.0": 754
+    },
+    "stacked_pairs": 2983,
+    "stacked_different_net": 2857,
+    "board_sha256": "2d6ddeaacd1d6c048613113638b78172d5ddea625810867702c25d2828ab87b2",
+    "consistency": {
+     "greedy_le_free_each_reach": true,
+     "pins_greedy_without_free": [],
+     "free_monotone": true,
+     "greedy_monotone": true,
+     "every_pin_in_one_region_or_none": true
+    }
+   },
+   "metrics": {
+    "M1": "629 of 629",
+    "M2": "702 of 988",
+    "M3": "0 of 0"
+   },
+   "free_area_regions": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "F1",
+    "F2",
+    "F3",
+    "H1",
+    "H2",
+    "M4A",
+    "M4B",
+    "M5A",
+    "M5B",
+    "N1",
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "O5",
+    "OCTAVE_REF",
+    "POWER",
+    "W1",
+    "W2"
+   ],
+   "free_area_by_region_and_face": {
+    "A01 B.Cu": {
+     "cells": 144,
+     "area_mm2": 3073.155,
+     "free_mm2": 2347.698
+    },
+    "A01 F.Cu": {
+     "cells": 357,
+     "area_mm2": 7955.762,
+     "free_mm2": 5031.007
+    },
+    "A02 B.Cu": {
+     "cells": 255,
+     "area_mm2": 5486.978,
+     "free_mm2": 3114.032
+    },
+    "A02 F.Cu": {
+     "cells": 112,
+     "area_mm2": 2197.975,
+     "free_mm2": 984.083
+    },
+    "A03 B.Cu": {
+     "cells": 161,
+     "area_mm2": 3301.375,
+     "free_mm2": 1883.335
+    },
+    "A03 F.Cu": {
+     "cells": 88,
+     "area_mm2": 1684.605,
+     "free_mm2": 902.41
+    },
+    "A04 B.Cu": {
+     "cells": 81,
+     "area_mm2": 1622.988,
+     "free_mm2": 986.895
+    },
+    "A04 F.Cu": {
+     "cells": 266,
+     "area_mm2": 6105.79,
+     "free_mm2": 3874.914
+    },
+    "A05 B.Cu": {
+     "cells": 480,
+     "area_mm2": 11093.91,
+     "free_mm2": 6966.558
+    },
+    "A05 F.Cu": {
+     "cells": 340,
+     "area_mm2": 7790.882,
+     "free_mm2": 4192.065
+    },
+    "A06 B.Cu": {
+     "cells": 400,
+     "area_mm2": 9017.709,
+     "free_mm2": 5447.276
+    },
+    "A06 F.Cu": {
+     "cells": 24,
+     "area_mm2": 354.794,
+     "free_mm2": 212.546
+    },
+    "E1 B.Cu": {
+     "cells": 252,
+     "area_mm2": 6044.634,
+     "free_mm2": 3707.998
+    },
+    "E1 F.Cu": {
+     "cells": 475,
+     "area_mm2": 11115.836,
+     "free_mm2": 6943.987
+    },
+    "E2 B.Cu": {
+     "cells": 551,
+     "area_mm2": 12639.022,
+     "free_mm2": 9149.018
+    },
+    "E2 F.Cu": {
+     "cells": 702,
+     "area_mm2": 15767.253,
+     "free_mm2": 9397.722
+    },
+    "E3 B.Cu": {
+     "cells": 360,
+     "area_mm2": 8186.738,
+     "free_mm2": 5298.984
+    },
+    "E3 F.Cu": {
+     "cells": 558,
+     "area_mm2": 12364.094,
+     "free_mm2": 6524.476
+    },
+    "E4 B.Cu": {
+     "cells": 380,
+     "area_mm2": 8400.588,
+     "free_mm2": 5372.794
+    },
+    "E4 F.Cu": {
+     "cells": 315,
+     "area_mm2": 7429.958,
+     "free_mm2": 4573.588
+    },
+    "E5 B.Cu": {
+     "cells": 361,
+     "area_mm2": 8769.362,
+     "free_mm2": 5385.157
+    },
+    "E5 F.Cu": {
+     "cells": 300,
+     "area_mm2": 6434.723,
+     "free_mm2": 3861.977
+    },
+    "E6 B.Cu": {
+     "cells": 285,
+     "area_mm2": 6473.07,
+     "free_mm2": 4097.11
+    },
+    "E6 F.Cu": {
+     "cells": 270,
+     "area_mm2": 5703.107,
+     "free_mm2": 3389.198
+    },
+    "F1 B.Cu": {
+     "cells": 256,
+     "area_mm2": 5383.675,
+     "free_mm2": 2720.521
+    },
+    "F1 F.Cu": {
+     "cells": 329,
+     "area_mm2": 7232.873,
+     "free_mm2": 4087.157
+    },
+    "F2 B.Cu": {
+     "cells": 171,
+     "area_mm2": 3481.89,
+     "free_mm2": 2231.104
+    },
+    "F2 F.Cu": {
+     "cells": 168,
+     "area_mm2": 3114.444,
+     "free_mm2": 1980.973
+    },
+    "F3 B.Cu": {
+     "cells": 299,
+     "area_mm2": 6299.985,
+     "free_mm2": 3434.687
+    },
+    "F3 F.Cu": {
+     "cells": 187,
+     "area_mm2": 4107.984,
+     "free_mm2": 2504.038
+    },
+    "H1 B.Cu": {
+     "cells": 99,
+     "area_mm2": 1862.512,
+     "free_mm2": 1202.42
+    },
+    "H1 F.Cu": {
+     "cells": 49,
+     "area_mm2": 879.124,
+     "free_mm2": 469.447
+    },
+    "H2 B.Cu": {
+     "cells": 108,
+     "area_mm2": 2285.654,
+     "free_mm2": 1581.412
+    },
+    "H2 F.Cu": {
+     "cells": 63,
+     "area_mm2": 1195.411,
+     "free_mm2": 763.59
+    },
+    "M4A B.Cu": {
+     "cells": 391,
+     "area_mm2": 8451.322,
+     "free_mm2": 5060.526
+    },
+    "M4A F.Cu": {
+     "cells": 720,
+     "area_mm2": 16346.898,
+     "free_mm2": 9298.454
+    },
+    "M4B B.Cu": {
+     "cells": 176,
+     "area_mm2": 3863.81,
+     "free_mm2": 2094.598
+    },
+    "M4B F.Cu": {
+     "cells": 187,
+     "area_mm2": 3968.379,
+     "free_mm2": 2305.828
+    },
+    "M5A B.Cu": {
+     "cells": 320,
+     "area_mm2": 6867.842,
+     "free_mm2": 3987.652
+    },
+    "M5A F.Cu": {
+     "cells": 227,
+     "area_mm2": 4893.43,
+     "free_mm2": 3027.541
+    },
+    "M5B B.Cu": {
+     "cells": 330,
+     "area_mm2": 7358.494,
+     "free_mm2": 4463.224
+    },
+    "M5B F.Cu": {
+     "cells": 108,
+     "area_mm2": 2298.598,
+     "free_mm2": 1430.863
+    },
+    "N1 B.Cu": {
+     "cells": 64,
+     "area_mm2": 1117.675,
+     "free_mm2": 496.691
+    },
+    "N1 F.Cu": {
+     "cells": 24,
+     "area_mm2": 339.23,
+     "free_mm2": 91.407
+    },
+    "O1 B.Cu": {
+     "cells": 252,
+     "area_mm2": 5683.45,
+     "free_mm2": 2958.833
+    },
+    "O1 F.Cu": {
+     "cells": 260,
+     "area_mm2": 5593.011,
+     "free_mm2": 2532.198
+    },
+    "O2 B.Cu": {
+     "cells": 285,
+     "area_mm2": 6529.47,
+     "free_mm2": 3433.838
+    },
+    "O2 F.Cu": {
+     "cells": 141,
+     "area_mm2": 2808.6,
+     "free_mm2": 1504.084
+    },
+    "O3 B.Cu": {
+     "cells": 209,
+     "area_mm2": 4683.106,
+     "free_mm2": 2461.789
+    },
+    "O3 F.Cu": {
+     "cells": 160,
+     "area_mm2": 3526.976,
+     "free_mm2": 2031.185
+    },
+    "O4 B.Cu": {
+     "cells": 338,
+     "area_mm2": 7714.653,
+     "free_mm2": 3974.906
+    },
+    "O4 F.Cu": {
+     "cells": 300,
+     "area_mm2": 6367.561,
+     "free_mm2": 3272.065
+    },
+    "O5 B.Cu": {
+     "cells": 216,
+     "area_mm2": 4384.33,
+     "free_mm2": 2374.72
+    },
+    "O5 F.Cu": {
+     "cells": 221,
+     "area_mm2": 4622.29,
+     "free_mm2": 2781.13
+    },
+    "OCTAVE_REF B.Cu": {
+     "cells": 238,
+     "area_mm2": 5391.117,
+     "free_mm2": 2864.129
+    },
+    "OCTAVE_REF F.Cu": {
+     "cells": 15,
+     "area_mm2": 245.7,
+     "free_mm2": 133.942
+    },
+    "POWER B.Cu": {
+     "cells": 330,
+     "area_mm2": 7422.34,
+     "free_mm2": 4722.678
+    },
+    "POWER F.Cu": {
+     "cells": 9,
+     "area_mm2": 87.685,
+     "free_mm2": 51.715
+    },
+    "W1 B.Cu": {
+     "cells": 300,
+     "area_mm2": 6742.814,
+     "free_mm2": 4090.145
+    },
+    "W1 F.Cu": {
+     "cells": 361,
+     "area_mm2": 7635.767,
+     "free_mm2": 4405.76
+    },
+    "W2 B.Cu": {
+     "cells": 171,
+     "area_mm2": 3804.746,
+     "free_mm2": 2026.382
+    },
+    "W2 F.Cu": {
+     "cells": 171,
+     "area_mm2": 3622.74,
+     "free_mm2": 2121.441
+    }
+   },
+   "free_area_cells": "per 5 mm cell in the durable copy, records/proof-k.json"
+  },
+  "levels": {
+   "2": {
+    "geometry": {
+     "courtyard_overlaps": 0,
+     "new_courtyard_overlaps": [],
+     "drc_courtyards_overlap": 0,
+     "base_drc_courtyards_overlap": 0,
+     "moved_parts": 69,
+     "face_changes": 1,
+     "moved_parts_region_worse": [],
+     "fixed_parts_in_move_list": [],
+     "unmoved_parts_changed": [],
+     "apply_record_verdict": "PASS",
+     "apply_unchanged": {
+      "nets": true,
+      "edge": true,
+      "zones": true,
+      "tracks": true,
+      "rules": true
+     },
+     "fh12_identical_to_base": true,
+     "fh12_parts": 62,
+     "T1_T3": "as on the base: T1 to T3 read only FH12 courtyards and pads between FH12 parts, identical to the base",
+     "drc": {
+      "parity_items": 0,
+      "error_items": 0,
+      "base_error_items": 0,
+      "new_error_items": [],
+      "per_type": {
+       "lib_footprint_issues/warning": 199,
+       "silk_edge_clearance/warning": 23,
+       "silk_over_copper/warning": 199,
+       "silk_overlap/warning": 199,
+       "text_height/warning": 4
+      }
+     },
+     "pass": true
+    },
+    "guards": {
+     "pass": true,
+     "figures": {
+      "M1_met": 629,
+      "M1_pairs": 629,
+      "M2_met": 703,
+      "M2_pads": 988,
+      "M2_over_10mm": 64,
+      "M3_met_movable": 0,
+      "M3_counted_movable": 0
+     },
+     "failures_by_instance": {},
+     "failures": []
+    },
+    "census": {
+     "set_pins": 13677,
+     "free": {
+      "1.0": 12302,
+      "2.0": 12783,
+      "3.0": 12924
+     },
+     "greedy": {
+      "1.0": 11518,
+      "2.0": 11872,
+      "3.0": 11983
+     },
+     "no_site_alone": {
+      "1.0": 1375,
+      "2.0": 894,
+      "3.0": 753
+     },
+     "stacked_pairs": 2980,
+     "stacked_different_net": 2854,
+     "board_sha256": "4684f7720925a81143f64b8c8f99ba29603b6605d8524cbcb2df3a71e1cfb2ef",
+     "consistency": {
+      "greedy_le_free_each_reach": true,
+      "pins_greedy_without_free": [],
+      "free_monotone": true,
+      "greedy_monotone": true,
+      "every_pin_in_one_region_or_none": true
+     }
+    },
+    "census_delta": {
+     "free": {
+      "1.0": -1,
+      "2.0": -3,
+      "3.0": 1
+     },
+     "greedy": {
+      "1.0": -5,
+      "2.0": -2,
+      "3.0": 5
+     },
+     "no_site_alone": {
+      "1.0": 1,
+      "2.0": 3,
+      "3.0": -1
+     },
+     "stacked_different_net": -3
+    },
+    "free_area_cells_changed": 636,
+    "free_area_by_region_and_face": {
+     "A01 B.Cu": {
+      "cells": 144,
+      "area_mm2": 3073.155,
+      "free_mm2": 2347.698
+     },
+     "A01 F.Cu": {
+      "cells": 357,
+      "area_mm2": 7955.762,
+      "free_mm2": 5025.088
+     },
+     "A02 B.Cu": {
+      "cells": 255,
+      "area_mm2": 5486.978,
+      "free_mm2": 3114.032
+     },
+     "A02 F.Cu": {
+      "cells": 112,
+      "area_mm2": 2197.975,
+      "free_mm2": 1020.68
+     },
+     "A03 B.Cu": {
+      "cells": 161,
+      "area_mm2": 3301.375,
+      "free_mm2": 1883.335
+     },
+     "A03 F.Cu": {
+      "cells": 88,
+      "area_mm2": 1684.605,
+      "free_mm2": 902.41
+     },
+     "A04 B.Cu": {
+      "cells": 81,
+      "area_mm2": 1622.988,
+      "free_mm2": 982.646
+     },
+     "A04 F.Cu": {
+      "cells": 266,
+      "area_mm2": 6105.79,
+      "free_mm2": 3874.914
+     },
+     "A05 B.Cu": {
+      "cells": 480,
+      "area_mm2": 11093.91,
+      "free_mm2": 6960.64
+     },
+     "A05 F.Cu": {
+      "cells": 340,
+      "area_mm2": 7790.882,
+      "free_mm2": 4192.065
+     },
+     "A06 B.Cu": {
+      "cells": 400,
+      "area_mm2": 9017.709,
+      "free_mm2": 5471.933
+     },
+     "A06 F.Cu": {
+      "cells": 24,
+      "area_mm2": 354.794,
+      "free_mm2": 212.546
+     },
+     "E1 B.Cu": {
+      "cells": 252,
+      "area_mm2": 6044.634,
+      "free_mm2": 3674.192
+     },
+     "E1 F.Cu": {
+      "cells": 475,
+      "area_mm2": 11115.836,
+      "free_mm2": 6952.158
+     },
+     "E2 B.Cu": {
+      "cells": 551,
+      "area_mm2": 12639.022,
+      "free_mm2": 9147.816
+     },
+     "E2 F.Cu": {
+      "cells": 702,
+      "area_mm2": 15767.253,
+      "free_mm2": 9386.868
+     },
+     "E3 B.Cu": {
+      "cells": 360,
+      "area_mm2": 8186.738,
+      "free_mm2": 5333.414
+     },
+     "E3 F.Cu": {
+      "cells": 558,
+      "area_mm2": 12364.094,
+      "free_mm2": 6499.648
+     },
+     "E4 B.Cu": {
+      "cells": 380,
+      "area_mm2": 8400.588,
+      "free_mm2": 5372.794
+     },
+     "E4 F.Cu": {
+      "cells": 315,
+      "area_mm2": 7429.958,
+      "free_mm2": 4573.996
+     },
+     "E5 B.Cu": {
+      "cells": 361,
+      "area_mm2": 8769.362,
+      "free_mm2": 5385.157
+     },
+     "E5 F.Cu": {
+      "cells": 300,
+      "area_mm2": 6434.723,
+      "free_mm2": 3867.414
+     },
+     "E6 B.Cu": {
+      "cells": 285,
+      "area_mm2": 6473.07,
+      "free_mm2": 4145.167
+     },
+     "E6 F.Cu": {
+      "cells": 270,
+      "area_mm2": 5703.107,
+      "free_mm2": 3389.198
+     },
+     "F1 B.Cu": {
+      "cells": 256,
+      "area_mm2": 5383.675,
+      "free_mm2": 2720.521
+     },
+     "F1 F.Cu": {
+      "cells": 329,
+      "area_mm2": 7232.873,
+      "free_mm2": 4087.157
+     },
+     "F2 B.Cu": {
+      "cells": 171,
+      "area_mm2": 3481.89,
+      "free_mm2": 2231.104
+     },
+     "F2 F.Cu": {
+      "cells": 168,
+      "area_mm2": 3114.444,
+      "free_mm2": 1980.973
+     },
+     "F3 B.Cu": {
+      "cells": 299,
+      "area_mm2": 6299.985,
+      "free_mm2": 3434.687
+     },
+     "F3 F.Cu": {
+      "cells": 187,
+      "area_mm2": 4107.984,
+      "free_mm2": 2504.038
+     },
+     "H1 B.Cu": {
+      "cells": 99,
+      "area_mm2": 1862.512,
+      "free_mm2": 1202.42
+     },
+     "H1 F.Cu": {
+      "cells": 49,
+      "area_mm2": 879.124,
+      "free_mm2": 469.447
+     },
+     "H2 B.Cu": {
+      "cells": 108,
+      "area_mm2": 2285.654,
+      "free_mm2": 1581.412
+     },
+     "H2 F.Cu": {
+      "cells": 63,
+      "area_mm2": 1195.411,
+      "free_mm2": 763.59
+     },
+     "M4A B.Cu": {
+      "cells": 391,
+      "area_mm2": 8451.322,
+      "free_mm2": 5060.526
+     },
+     "M4A F.Cu": {
+      "cells": 720,
+      "area_mm2": 16346.898,
+      "free_mm2": 9350.84
+     },
+     "M4B B.Cu": {
+      "cells": 176,
+      "area_mm2": 3863.81,
+      "free_mm2": 2094.598
+     },
+     "M4B F.Cu": {
+      "cells": 187,
+      "area_mm2": 3968.379,
+      "free_mm2": 2341.772
+     },
+     "M5A B.Cu": {
+      "cells": 320,
+      "area_mm2": 6867.842,
+      "free_mm2": 3987.652
+     },
+     "M5A F.Cu": {
+      "cells": 227,
+      "area_mm2": 4893.43,
+      "free_mm2": 3027.541
+     },
+     "M5B B.Cu": {
+      "cells": 330,
+      "area_mm2": 7358.494,
+      "free_mm2": 4463.224
+     },
+     "M5B F.Cu": {
+      "cells": 108,
+      "area_mm2": 2298.598,
+      "free_mm2": 1430.863
+     },
+     "N1 B.Cu": {
+      "cells": 64,
+      "area_mm2": 1117.675,
+      "free_mm2": 494.868
+     },
+     "N1 F.Cu": {
+      "cells": 24,
+      "area_mm2": 339.23,
+      "free_mm2": 92.322
+     },
+     "O1 B.Cu": {
+      "cells": 252,
+      "area_mm2": 5683.45,
+      "free_mm2": 2958.833
+     },
+     "O1 F.Cu": {
+      "cells": 260,
+      "area_mm2": 5593.011,
+      "free_mm2": 2532.198
+     },
+     "O2 B.Cu": {
+      "cells": 285,
+      "area_mm2": 6529.47,
+      "free_mm2": 3433.838
+     },
+     "O2 F.Cu": {
+      "cells": 141,
+      "area_mm2": 2808.6,
+      "free_mm2": 1504.084
+     },
+     "O3 B.Cu": {
+      "cells": 209,
+      "area_mm2": 4683.106,
+      "free_mm2": 2461.789
+     },
+     "O3 F.Cu": {
+      "cells": 160,
+      "area_mm2": 3526.976,
+      "free_mm2": 2031.185
+     },
+     "O4 B.Cu": {
+      "cells": 338,
+      "area_mm2": 7714.653,
+      "free_mm2": 3974.906
+     },
+     "O4 F.Cu": {
+      "cells": 300,
+      "area_mm2": 6367.561,
+      "free_mm2": 3272.065
+     },
+     "O5 B.Cu": {
+      "cells": 216,
+      "area_mm2": 4384.33,
+      "free_mm2": 2374.72
+     },
+     "O5 F.Cu": {
+      "cells": 221,
+      "area_mm2": 4622.29,
+      "free_mm2": 2781.13
+     },
+     "OCTAVE_REF B.Cu": {
+      "cells": 238,
+      "area_mm2": 5391.117,
+      "free_mm2": 2864.129
+     },
+     "OCTAVE_REF F.Cu": {
+      "cells": 15,
+      "area_mm2": 245.7,
+      "free_mm2": 133.942
+     },
+     "POWER B.Cu": {
+      "cells": 330,
+      "area_mm2": 7422.34,
+      "free_mm2": 4722.678
+     },
+     "POWER F.Cu": {
+      "cells": 9,
+      "area_mm2": 87.685,
+      "free_mm2": 51.715
+     },
+     "W1 B.Cu": {
+      "cells": 300,
+      "area_mm2": 6742.814,
+      "free_mm2": 4090.145
+     },
+     "W1 F.Cu": {
+      "cells": 361,
+      "area_mm2": 7635.767,
+      "free_mm2": 4399.841
+     },
+     "W2 B.Cu": {
+      "cells": 171,
+      "area_mm2": 3804.746,
+      "free_mm2": 2026.382
+     },
+     "W2 F.Cu": {
+      "cells": 171,
+      "area_mm2": 3622.74,
+      "free_mm2": 2137.613
+     }
+    },
+    "free_area_cells": "per 5 mm cell in the durable copy, records/proof-k.json"
+   }
+  }
+ },
+ "source_would_need": {
+  "where_the_rule_enters": "the front-board re-placement placer (front_replace place_277.py and its repair and tidy steps), which sets every free pose of the five families; the generator placement (pcbgen/place.py) only seeds it. The FH12 and conversion steps move no free part, so a relief made in the placer passes through them unchanged.",
+  "role_key": "relief analysis (blocks.py): the symbol placement (library symbol, sheet x, y, unit of every unit) in the instance sheet",
+  "st11_first": "On JR all 987 family parts have an empty Role, Island and LogicalCellKey field; Block equals the sheet instance on 987 of them. On K Role is filled, but 26 of 549 role keys carry more than one Role value across their instances (DS-302: KiCad's field pick for multi-unit packages with mixed roles). The relief role key reads no netlist field (it comes from the instance sheets), so it is derivable on both boards without ST-11; a placer that keys on the netlist Role or Island (pcbgen/place.py role(), normalize_island()) needs ST-11 first.",
+  "statement": "A family rule cannot be a part-by-part template: no family is congruent on JR (stage 0 item 2) and JR and K hold different parts of the same instances. What carries is the level 2 rule itself: a reserve ring around each fine-pitch part (smallest ring that gives every pin a site), entered in the front-board placer (front_replace place_277 seating and rounds) as a keep-out for other parts' pads before free parts are placed, with the guard filter (M1, M2, M3 not worse) as a seat condition. It keys on the fine-pitch part itself (pad pitch) and on the instance named in the sheet file, so it needs neither the relief role key nor ST-11; a role-keyed level 1 rule would need a role key read from the sheets (stable on both boards) or ST-11 fixed first if it is read from the netlist Role field. No source is edited (NOT RUN)."
+ },
+ "per_family": {
+  "envelope": {
+   "level2": "accepted as partial: 109 parts found no seat; level 3 area measured",
+   "parts_moved": 62,
+   "face_changes": 1,
+   "parts_without_seat": 109,
+   "level3_area_sum_mm2": 951.2802,
+   "instances_without_full_reserve": {
+    "E1": 14,
+    "E2": 23,
+    "E3": 15,
+    "E4": 22,
+    "E5": 21,
+    "E6": 14
+   },
+   "guard_breaches_by_instance": {}
+  },
+  "offset": {
+   "level2": "accepted as partial: 12 parts found no seat; level 3 area measured",
+   "parts_moved": 4,
+   "face_changes": 0,
+   "parts_without_seat": 12,
+   "level3_area_sum_mm2": 49.3116,
+   "instances_without_full_reserve": {
+    "A04": 12
+   },
+   "guard_breaches_by_instance": {}
+  },
+  "mix4_vca": {
+   "level2": "no fine-pitch part in the family: level 2 does not apply",
+   "parts_moved": 0,
+   "face_changes": 0,
+   "parts_without_seat": 0,
+   "level3_area_sum_mm2": 0,
+   "instances_without_full_reserve": {},
+   "guard_breaches_by_instance": {}
+  },
+  "wavefolder": {
+   "level2": "accepted as partial: 4 parts found no seat; level 3 area measured",
+   "parts_moved": 3,
+   "face_changes": 0,
+   "parts_without_seat": 4,
+   "level3_area_sum_mm2": 18.4101,
+   "instances_without_full_reserve": {
+    "W1": 4
+   },
+   "guard_breaches_by_instance": {}
+  },
+  "noise": {
+   "level2": "no fine-pitch part in the family: level 2 does not apply",
+   "parts_moved": 0,
+   "face_changes": 0,
+   "parts_without_seat": 0,
+   "level3_area_sum_mm2": 0,
+   "instances_without_full_reserve": {},
+   "guard_breaches_by_instance": {}
+  }
+ }
+}

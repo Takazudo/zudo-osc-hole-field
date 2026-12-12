@@ -1,0 +1,864 @@
+diff --git a/design/stack/geometry/links/link-gate-options.json b/design/stack/geometry/links/link-gate-options.json
+index d6e0a150..d4180049 100644
+--- a/design/stack/geometry/links/link-gate-options.json
++++ b/design/stack/geometry/links/link-gate-options.json
+@@ -464,5 +464,392 @@
+    }
+   ],
+   "status": "REVIEWED GATE INPUT (MC04-S7 Revision 2): a held link searches its held slot only; a hold whose link, front or search centre no longer matches fails the gate; every other link keeps the general rule"
++ },
++ "position_rebinds": {
++  "value": [
++   {
++    "link": "JL-K-JL-L03",
++    "front_board": "JL",
++    "centre": [
++     99.5,
++     122.0
++    ],
++    "slot_centre": [
++     101.12,
++     120.85
++    ],
++    "direction": "+x",
++    "front_extension_mm": 0.0,
++    "K_extension_mm": 0.5,
++    "cause": "DS-256 K cut-out (x 4..98, y 8..118.5): the recorded position predates the cut-out. Target K J700302 and target JL J700301 (v8 boards) and the slot record (k_link_slots_prep s2, merged at d5bd128a)",
++    "ruling": "DS-367 (2)",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "JL-K-JL-L04",
++    "front_board": "JL",
++    "centre": [
++     40.0,
++     122.0
++    ],
++    "slot_centre": [
++     31.87,
++     133.0
++    ],
++    "direction": "-x",
++    "front_extension_mm": 0.0,
++    "K_extension_mm": 0.0,
++    "cause": "DS-256 K cut-out (x 4..98, y 8..118.5): the recorded position predates the cut-out. Target K J700402 and target JL J700401 (v8 boards) and the slot record (k_link_slots_prep s2, merged at d5bd128a)",
++    "ruling": "DS-367 (2)",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "JL-K-JL-L05",
++    "front_board": "JL",
++    "centre": [
++     48.5,
++     38.0
++    ],
++    "slot_centre": [
++     99.13,
++     43.99
++    ],
++    "direction": "+x",
++    "front_extension_mm": 2.5,
++    "K_extension_mm": 2.5,
++    "cause": "DS-256 K cut-out (x 4..98, y 8..118.5): the recorded position predates the cut-out. Target K J700502 and target JL J700501 (v8 boards) and the slot record (k_link_slots_prep s2, merged at d5bd128a)",
++    "ruling": "DS-367 (2)",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "JL-K-JL-L06",
++    "front_board": "JL",
++    "centre": [
++     91.0,
++     38.0
++    ],
++    "slot_centre": [
++     117.0,
++     36.0
++    ],
++    "direction": "+x",
++    "front_extension_mm": 2.5,
++    "K_extension_mm": 0.0,
++    "cause": "DS-256 K cut-out (x 4..98, y 8..118.5): the recorded position predates the cut-out. Target K J700602 and target JL J700601 (v8 boards) and the slot record (k_link_slots_prep s2, merged at d5bd128a)",
++    "ruling": "DS-367 (2)",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "JL-K-JL-L07",
++    "front_board": "JL",
++    "centre": [
++     48.5,
++     80.0
++    ],
++    "slot_centre": [
++     63.82,
++     123.21
++    ],
++    "direction": "+y",
++    "front_extension_mm": 0.0,
++    "K_extension_mm": 0.0,
++    "cause": "DS-256 K cut-out (x 4..98, y 8..118.5): the recorded position predates the cut-out. Target K J700702 and target JL J700701 (v8 boards) and the slot record (k_link_slots_prep s2, merged at d5bd128a)",
++    "ruling": "DS-367 (2)",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "JL-K-JL-L08",
++    "front_board": "JL",
++    "centre": [
++     91.0,
++     80.0
++    ],
++    "slot_centre": [
++     124.09,
++     109.0
++    ],
++    "direction": "+x",
++    "front_extension_mm": 2.5,
++    "K_extension_mm": 0.0,
++    "cause": "DS-256 K cut-out (x 4..98, y 8..118.5): the recorded position predates the cut-out. Target K J700802 and target JL J700801 (v8 boards) and the slot record (k_link_slots_prep s2, merged at d5bd128a)",
++    "ruling": "DS-367 (2)",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "P-K-P-L04.01.01.01",
++    "front_board": "P",
++    "centre": [
++     218.5,
++     276.0
++    ],
++    "slot_centre": [
++     218.5,
++     256.0
++    ],
++    "direction": "+y",
++    "front_extension_mm": 10.6,
++    "K_extension_mm": 0.0,
++    "cause": "Target P J702901 differs from the gate front field by 1.4 mm in y (three-way table, 96b52611); K end J702902 and slot agree",
++    "ruling": "DS-367 (1) as applied by DS-368",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "P-K-P-L04.01.01.02",
++    "front_board": "P",
++    "centre": [
++     235.5,
++     276.0
++    ],
++    "slot_centre": [
++     235.5,
++     256.0
++    ],
++    "direction": "+y",
++    "front_extension_mm": 10.6,
++    "K_extension_mm": 0.0,
++    "cause": "Target P J703001 differs from the gate front field by 1.4 mm in y (three-way table, 96b52611); K end J703002 and slot agree",
++    "ruling": "DS-367 (1) as applied by DS-368",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "P-K-P-L04.01.02.01",
++    "front_board": "P",
++    "centre": [
++     212.8333,
++     250.3333
++    ],
++    "slot_centre": [
++     210.8333,
++     240.3333
++    ],
++    "direction": "+y",
++    "front_extension_mm": 10.6,
++    "K_extension_mm": 0.0,
++    "cause": "Target P J703101 differs from the gate front field by 1.4 mm in y (three-way table, 96b52611); K end J703102 and slot agree",
++    "ruling": "DS-367 (1) as applied by DS-368",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "P-K-P-L04.02.01.01",
++    "front_board": "P",
++    "centre": [
++     252.5,
++     276.0
++    ],
++    "slot_centre": [
++     252.5,
++     256.0
++    ],
++    "direction": "+y",
++    "front_extension_mm": 10.6,
++    "K_extension_mm": 0.0,
++    "cause": "Target P J703201 differs from the gate front field by 1.4 mm in y (three-way table, 96b52611); K end J703202 and slot agree",
++    "ruling": "DS-367 (1) as applied by DS-368",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "P-K-P-L06.01.01",
++    "front_board": "P",
++    "centre": [
++     24.7,
++     257.8
++    ],
++    "slot_centre": [
++     32.7,
++     239.8
++    ],
++    "direction": "+y",
++    "front_extension_mm": 10.6,
++    "K_extension_mm": 0.0,
++    "cause": "Target P J703501 differs from the gate front field by 1.4 mm in y (three-way table, 96b52611); K end J703502 and slot agree",
++    "ruling": "DS-367 (1) as applied by DS-368",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "P-K-P-L06.03.01",
++    "front_board": "P",
++    "centre": [
++     65.5,
++     262.0
++    ],
++    "slot_centre": [
++     65.5,
++     242.0
++    ],
++    "direction": "+y",
++    "front_extension_mm": 10.6,
++    "K_extension_mm": 0.0,
++    "cause": "Target P J703801 differs from the gate front field by 1.4 mm in y (three-way table, 96b52611); K end J703802 and slot agree",
++    "ruling": "DS-367 (1) as applied by DS-368",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   },
++   {
++    "link": "P-K-P-L12.01.02.02",
++    "front_board": "P",
++    "centre": [
++     137.75,
++     237.5
++    ],
++    "slot_centre": [
++     123.75,
++     255.5
++    ],
++    "direction": "-y",
++    "front_extension_mm": 10.6,
++    "K_extension_mm": 0.0,
++    "cause": "Target P J704801 differs from the gate front field by 1.4 mm in y (three-way table, 96b52611); K end J704802 and slot agree",
++    "ruling": "DS-367 (1) as applied by DS-368",
++    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
++   }
++  ],
++  "status": "RULED (DS-367, DS-368, DS-369): positions of the target boards (v8 K and JL, mnta P); the gate builds these links at these values and does not search them; old and new rectangles in scripts/stack/studies/fa_stage1b/records/c6-rebind.json",
++  "open_findings": [
++   {
++    "link": "JL-K-JL-L03",
++    "screen": "first 4.0 mm of the front tail on panel hardware J607",
++    "depth_mm": 0.585,
++    "board": "JL",
++    "link_rect": {
++     "front_tail_first": [
++      94.72,
++      110.6,
++      98.72,
++      131.1
++     ]
++    },
++    "panel_hardware_rects": [
++     [
++      98.135,
++      108.255,
++      100.865,
++      110.985
++     ],
++     [
++      98.135,
++      116.555,
++      100.865,
++      119.285
++     ]
++    ],
++    "record_rect": {
++     "front_tail_first": [
++      93.1,
++      101.75,
++      97.1,
++      122.25
++     ]
++    },
++    "cause": "DS-61 tail rule: the target JL connector J700301 (v8 DS-248 re-site) puts the first 4.0 mm of the front tail over J607 pads",
++    "status": "OPEN FINDING (DS-369): not an accepted exception; counts in FA10; must be 0 before any E20 package"
++   },
++   {
++    "link": "JL-K-JL-L07",
++    "screen": "front field on panel hardware J407",
++    "depth_mm": 0.275,
++    "board": "JL",
++    "link_rect": {
++     "front_connector": [
++      51.02,
++      110.71,
++      76.62,
++      116.81
++     ]
++    },
++    "panel_hardware_rects": [
++     [
++      64.135,
++      108.255,
++      66.865,
++      110.985
++     ],
++     [
++      64.135,
++      116.555,
++      66.865,
++      119.285
++     ]
++    ],
++    "record_rect": {
++     "front_connector": [
++      36.0,
++      65.2,
++      42.1,
++      90.8
++     ]
++    },
++    "cause": "the target JL connector J700701 (v8 DS-248 re-site) puts the front field over J407 pads",
++    "status": "OPEN FINDING (DS-369): not an accepted exception; counts in FA10; must be 0 before any E20 package"
++   },
++   {
++    "link": "JL-K-JL-L08",
++    "screen": "front field on panel hardware J706",
++    "depth_mm": 0.055,
++    "board": "JL",
++    "link_rect": {
++     "front_connector": [
++      109.09,
++      96.2,
++      115.19,
++      121.8
++     ]
++    },
++    "panel_hardware_rects": [
++     [
++      115.135,
++      94.255,
++      117.865,
++      96.985
++     ],
++     [
++      115.135,
++      102.555,
++      117.865,
++      105.285
++     ]
++    ],
++    "record_rect": {
++     "front_connector": [
++      70.5,
++      65.2,
++      76.6,
++      90.8
++     ]
++    },
++    "cause": "the target JL connector J700801 (v8 DS-248 re-site) puts the front field over J706 pads",
++    "status": "OPEN FINDING (DS-369): not an accepted exception; counts in FA10; must be 0 before any E20 package"
++   },
++   {
++    "link": "P-K-P-L06.01.01",
++    "screen": "first 4.0 mm of the front tail on panel hardware RV204",
++    "depth_mm": 1.15,
++    "board": "P",
++    "link_rect": {
++     "front_tail_first": [
++      28.95,
++      222.8,
++      36.45,
++      226.8
++     ]
++    },
++    "panel_hardware_rects": [
++     [
++      35.3,
++      225.5,
++      38.3,
++      228.5
++     ]
++    ],
++    "record_rect": {
++     "front_tail_first": [
++      28.95,
++      221.4,
++      36.45,
++      225.4
++     ]
++    },
++    "cause": "DS-61 tail rule: the target P connector J703501 sits 1.4 mm nearer the slot than the gate record, putting the first 4.0 mm of the front tail over an RV204 pad",
++    "status": "OPEN FINDING (DS-369): not an accepted exception; counts in FA10; must be 0 before any E20 package"
++   }
++  ]
+  }
+ }
+diff --git a/scripts/stack/geometry/links_gate.py b/scripts/stack/geometry/links_gate.py
+index 0725ca3f..b8a6f7f7 100644
+--- a/scripts/stack/geometry/links_gate.py
++++ b/scripts/stack/geometry/links_gate.py
+@@ -1132,6 +1132,154 @@ def hold_errors(gopts, links_out):
+     return errs
+ 
+ 
++REBIND_KEYS = {'link', 'front_board', 'centre', 'slot_centre', 'direction', 'front_extension_mm', 'K_extension_mm',
++               'cause', 'ruling'}
++
++
++def position_rebinds(gopts):
++    """The ruled position rebinds of link-gate-options.json (DS-367, DS-368): each names one placed link by id, front
++    board and search centre, and the slot centre, direction and tail extensions of its target boards. A rebound link
++    is not searched: its geometry is built at those values after the search and part 2, which are unchanged."""
++    rebinds = (gopts.get('position_rebinds') or {}).get('value', [])
++    seen = set()
++    for b in rebinds:
++        missing = REBIND_KEYS - set(b)
++        if missing:
++            raise ValueError('position rebind %s lacks %s' % (b.get('link'), sorted(missing)))
++        if b['direction'] not in set(DIR_NAMES.values()):
++            raise ValueError('position rebind %s: unknown direction %s' % (b['link'], b['direction']))
++        if b['link'] in seen:
++            raise ValueError('position rebind %s: listed twice' % b['link'])
++        if min(b['front_extension_mm'], b['K_extension_mm']) < 0:
++            raise ValueError('position rebind %s: negative tail extension' % b['link'])
++        seen.add(b['link'])
++    return rebinds
++
++
++def apply_rebinds(ctx, out):
++    """Build each rebound link at its ruled position (no search) and record the searched geometry it replaces. A
++    rebind whose link is missing, unplaced or at another search centre is stale; a rebind whose cable is too short
++    for its tails is refused. The gate screens are recorded, not used to move the link."""
++    by = {x['id']: x for x in out}
++    names = {v: k for k, v in DIR_NAMES.items()}
++    for b in position_rebinds(ctx.gopts):
++        rec = by.get(b['link'])
++        if rec is None or not rec.get('placed') or rec.get('gone'):
++            raise ValueError('position rebind %s: link missing or not placed' % b['link'])
++        if rec['front_board'] != b['front_board'] or [r4(v) for v in rec['centre']] != [r4(v) for v in b['centre']]:
++            raise ValueError('position rebind %s: the link search centre changed (%s %s); the rebind is stale'
++                             % (b['link'], rec['front_board'], rec['centre']))
++        size = rec_size(ctx, rec)
++        (sx, sy), d = b['slot_centre'], names[b['direction']]
++        ef, ek = r4(b['front_extension_mm']), r4(b['K_extension_mm'])
++        geo = GeoMaker(size, ctx.opts, ctx.hard).full(sx, sy, d, ef, ek)
++        front = rec['front_board']
++        need = ctx.need(front, geo['a_mm'], geo['b_mm'])
++        if need > size['cable_length_mm'] + 1e-9:
++            raise ValueError('position rebind %s: cable %g mm is short of the %g mm its tails need'
++                             % (b['link'], size['cable_length_mm'], need))
++        ctx.model.memo_for(rec['id'])
++        disp = displaced(ctx.model, front, geo, ctx.latch)
++        dist = math.hypot(sx - rec['centre'][0], sy - rec['centre'][1])
++        cost = len(disp['front B']) + len(k_union(disp)) + ctx.w * (dist + ef + ek)
++        ctx.model.drop_memo(rec['id'])
++        searched = {k: rec[k] for k in ('slot_centre', 'direction', 'geometry', 'displaced')}
++        rec.update({'slot_centre': [sx, sy], 'direction': b['direction'], 'slot_distance_from_centre_mm': r4(dist),
++                    'geometry': geo, 'displaced': disp, 'lengthened_tail': ef > 0 or ek > 0,
++                    'trim_leads': trim_list(ctx.model, front, geo),
++                    'under_tails': links.under_tails(ctx.model, front, geo),
++                    'cable_needed_mm': need, 'loop_mm': r4(size['cable_length_mm'] - need), 'cost': r4(cost),
++                    'compliance_mm_per_N': cvalue(ctx.cmap, geo['K_connector']),
++                    'position_rebind': {'ruling': b['ruling'], 'cause': b['cause'], 'searched': searched,
++                                        'gate_screen': None}})
++    # the screens read the final placed set, with every rebind applied
++    for b in position_rebinds(ctx.gopts):
++        rec = by[b['link']]
++        ctx.model.memo_for(rec['id'])
++        screen = ctx.evaluate(placed_index(out, skip=(rec['id'],)), rec['front_board'], rec['geometry'], rec_own(rec))
++        ctx.model.drop_memo(rec['id'])
++        rec['position_rebind']['gate_screen'] = list(screen) if screen else None
++        errs = open_finding_errors(rec['id'], screen, open_findings(ctx.gopts),
++                                   panel_screens(ctx.model, rec['front_board'], rec['geometry']))
++        if errs:
++            raise ValueError('; '.join(errs))
++        if screen:
++            rec['position_rebind']['open_finding'] = True
++            print('OPEN FINDING (DS-369): %s: %s, depth %g mm' % (rec['id'], screen[0], screen[1]), file=sys.stderr)
++    ctx.model.memo_for(None)
++
++
++def open_findings(gopts):
++    """DS-369: the listed open findings of the position rebinds, by link."""
++    return {f['link']: f for f in (gopts.get('position_rebinds') or {}).get('open_findings', [])}
++
++
++def panel_screens(model, front, geo):
++    """Every panel-hardware screen of the front field and of the first 4.0 mm of the front tail, not only the first
++    one the search meets (DS-369: a listed link passes only at its listed screen and depth)."""
++    out = []
++    h = model.forbidden(front, 'B', geo['front_connector'])
++    if h:
++        out.append(('front field on %s' % h[0], h[1]))
++    if geo.get('front_tail_first'):
++        h = model.forbidden(front, 'B', geo['front_tail_first'])
++        if h:
++            out.append(('first %.1f mm of the front tail on %s' % (geo['tail_rule_hard_mm'], h[0]), h[1]))
++    return out
++
++
++def open_finding_errors(lid, screen, findings, extra=()):
++    """DS-369: a rebound link that a gate screen refuses passes only when it is listed with exactly that screen and
++    depth; a deeper (or any other) overlap or an unlisted link fails, and a listed link the screens no longer refuse is
++    a stale row. Open findings are never accepted exceptions."""
++    f = findings.get(lid)
++    if screen is None:
++        return ['open finding %s: listed, but no gate screen refuses the link; the row is stale' % lid] if f else []
++    if f is None:
++        return ['position rebind %s: %s, depth %s mm, is not a listed open finding' % (lid, screen[0], screen[1])]
++    errs = []
++    for s in [tuple(screen)] + [tuple(x) for x in extra]:
++        if f['screen'] != s[0] or abs(f['depth_mm'] - s[1]) > 1e-9:
++            errs.append('open finding %s: screen %s at %s mm, not the listed %s at %s mm'
++                        % (lid, s[0], s[1], f['screen'], f['depth_mm']))
++    return sorted(set(errs))
++
++
++def searched_links(links_):
++    """The link records as part 2 saw them: each rebound link at its searched slot, geometry and displaced lists
++    (part 2 stays the record of the searched positions, DS-367 to DS-369)."""
++    out = []
++    for r in links_:
++        s = (r.get('position_rebind') or {}).get('searched')
++        out.append(dict(r, **s) if s else r)
++    return out
++
++
++def rebound_record(gopts, r):
++    """The ruled rebind a link record carries at its ruled slot, direction and extensions, else None."""
++    if 'position_rebind' not in r:
++        return None
++    b = next((x for x in position_rebinds(gopts) if x['link'] == r['id']), None)
++    g = r['geometry']
++    if b is None or r['slot_centre'] != b['slot_centre'] or r['direction'] != b['direction'] or \
++            abs(g['front_extension_mm'] - b['front_extension_mm']) > 1e-9 or abs(g['K_extension_mm'] - b['K_extension_mm']) > 1e-9:
++        return None
++    return b
++
++
++def rebind_errors(gopts, links_out):
++    """A rebind whose link does not carry it at the ruled slot is stale or unmatched."""
++    by = {x['id']: x for x in links_out}
++    errs = []
++    for b in position_rebinds(gopts):
++        r = by.get(b['link'])
++        if r is None or 'position_rebind' not in r:
++            errs.append('position rebind %s: not applied' % b['link'])
++        elif r['slot_centre'] != b['slot_centre'] or r['direction'] != b['direction']:
++            errs.append('position rebind %s: placed at %s %s, not the ruled slot' % (b['link'], r['slot_centre'], r['direction']))
++    return errs
++
++
+ def search(ctx, placed, front, centre, size, own, lengthen=True, offsets=None, limit=None, collect=None, accept=None):
+     """The cheapest legal candidate (cost, key, geo, disp, d, slot, dist) or None, and the rejection tally.
+     `limit`: a candidate costing more is not legal (the improvement pass). `collect`: return up to that many legal
+@@ -1823,6 +1971,11 @@ def generate(root=sg.ROOT):
+     ref = [r for r in out if 'refinement' in r]
+     refinement = refinement_block(rg, ref, out)
+     part2 = p2.run(ctx, inp, out, {x['id']: x for x in sites})
++    if position_rebinds(inp['gopts']):
++        # DS-367, DS-368: after the unchanged search and part 2 (ways out, consolidation, replacement), which stay the
++        # record of the searched positions; the rebound links' latch reach is read at their ruled positions
++        apply_rebinds(ctx, out)
++        _latch(ctx, out)
+     s, refs = summarise(ctx, out)
+     hashes = input_hashes(inp)
+     hashes.update(p2.part2_hashes(inp))
+@@ -1863,7 +2016,7 @@ def generate(root=sg.ROOT):
+             'part_2_of_a7': json.loads(A7_FILE.read_text())['record_totals'] if A7_FILE.exists() else None,
+             'refs': refs,
+             'links': out}
+-    errs = hold_errors(inp['gopts'], out)
++    errs = hold_errors(inp['gopts'], out) + rebind_errors(inp['gopts'], out)
+     if errs:
+         raise ValueError('; '.join(errs))
+     import links_gate_c6 as c6
+@@ -2071,8 +2224,10 @@ def check(doc, inp, sites=None):
+         g0 = r['geometry']
+         spare = ctx.spare(r['front_board'], size)
+         ef, ek = g0['front_extension_mm'], g0['K_extension_mm']
++        rebound = rebound_record(gopts, r)
+         for nm, e in (('front', ef), ('K', ek)):
+-            if e < -1e-9 or abs(e / ctx.step - round(e / ctx.step)) > 1e-6:
++            # DS-367 to DS-369: a rebound link's extensions are the target boards', not a search step
++            if e < -1e-9 or (not rebound and abs(e / ctx.step - round(e / ctx.step)) > 1e-6):
+                 errs.append('%s: %s tail extension %s mm is not a non-negative multiple of %s mm' % (tag, nm, e, ctx.step))
+         if ef + ek > spare + 1e-9:
+             errs.append('%s: tail extensions %s + %s mm exceed the spare %s mm of the cable' % (tag, ef, ek, spare))
+@@ -2101,6 +2256,12 @@ def check(doc, inp, sites=None):
+         elif 'field_growth_against_panel_pads_mm' in r:
+             errs.append('%s: a reduced field growth on a link that does not take way 4' % tag)
+         why = ctx.evaluate(others, r['front_board'], geo, rec_own(r), shrink)
++        if rebound:
++            # DS-369: a listed open finding passes only at exactly its recorded screen and depth
++            listed = open_finding_errors(r['id'], why, open_findings(gopts), panel_screens(model, r['front_board'], geo))
++            errs += ['%s: %s' % (tag, e) for e in listed]
++            if not listed and why:
++                why = None
+         if why:
+             errs.append('%s: %s%s' % (tag, why[0], '' if why[1] is None else ' (%.4f mm)' % why[1]))
+         elif displaced(model, r['front_board'], geo, ctx.latch) != r['displaced']:
+@@ -2118,6 +2279,7 @@ def check(doc, inp, sites=None):
+         if need > r['cable_length_mm'] + 1e-9:
+             errs.append('%s: tails longer than the cable allows, needs %.2f mm against %.2f mm'
+                         % (tag, need, r['cable_length_mm']))
++    errs += rebind_errors(gopts, doc['links'])
+     errs += check_placement_terms(ctx, doc, site_by)
+     if sorted(seen_sites) != sorted(site_by):
+         errs.append('sites not covered exactly once')
+@@ -2168,16 +2330,22 @@ def check_placement_terms(ctx, doc, site_by):
+             errs.append('%s: recorded centre %s is not the centroid %s of its sites' % (r['id'], r['centre'], c))
+         if not r['placed']:
+             continue
+-        radius = val(wo['way_2_radius_mm']) if ways.get(r['id']) == 2 else ctx.radius
+-        g = r['grid_mm']
+-        off = [r['slot_centre'][i] - r['centre'][i] for i in (0, 1)]
+-        if any(abs(o / g - round(o / g)) > 1e-3 for o in off):
+-            errs.append('%s: slot centre %s is not on the %s mm grid around its centre' % (r['id'], r['slot_centre'], g))
+-        dist = math.hypot(round(off[0] / g) * g, round(off[1] / g) * g)
+-        if dist > radius + 1e-6:
+-            errs.append('%s: slot centre %.4f mm from its centre, beyond the radius %s mm' % (r['id'], dist, radius))
+-        if abs(r4(dist) - r['slot_distance_from_centre_mm']) > 1e-3:
+-            errs.append('%s: recorded slot distance differs from the recomputed %.4f mm' % (r['id'], dist))
++        if rebound_record(ctx.gopts, r):
++            # DS-367 to DS-369: a rebound link is not searched; no grid or radius, the exact distance
++            dist = math.hypot(r['slot_centre'][0] - r['centre'][0], r['slot_centre'][1] - r['centre'][1])
++            if abs(r4(dist) - r['slot_distance_from_centre_mm']) > 1e-3:
++                errs.append('%s: recorded slot distance differs from the recomputed %.4f mm' % (r['id'], dist))
++        else:
++            radius = val(wo['way_2_radius_mm']) if ways.get(r['id']) == 2 else ctx.radius
++            g = r['grid_mm']
++            off = [r['slot_centre'][i] - r['centre'][i] for i in (0, 1)]
++            if any(abs(o / g - round(o / g)) > 1e-3 for o in off):
++                errs.append('%s: slot centre %s is not on the %s mm grid around its centre' % (r['id'], r['slot_centre'], g))
++            dist = math.hypot(round(off[0] / g) * g, round(off[1] / g) * g)
++            if dist > radius + 1e-6:
++                errs.append('%s: slot centre %.4f mm from its centre, beyond the radius %s mm' % (r['id'], dist, radius))
++            if abs(r4(dist) - r['slot_distance_from_centre_mm']) > 1e-3:
++                errs.append('%s: recorded slot distance differs from the recomputed %.4f mm' % (r['id'], dist))
+         geo = r['geometry']
+         cost = len(r['displaced']['front B']) + len(k_union(r['displaced'])) + ctx.w * (
+             dist + geo['front_extension_mm'] + geo['K_extension_mm'])
+diff --git a/scripts/stack/geometry/links_gate_c6.py b/scripts/stack/geometry/links_gate_c6.py
+index f44b7a07..93db62a8 100644
+--- a/scripts/stack/geometry/links_gate_c6.py
++++ b/scripts/stack/geometry/links_gate_c6.py
+@@ -38,7 +38,11 @@ SOURCE_OBJECT_SHA256 = 'a555e65e9a61617ebe9e7c10656722ac0f25f80f7abef0a3d193bc7b
+ # hold L15.02.01.01 at its record): signal, positions, c6's eight links and their riders unchanged; see
+ # circuit/orchestration/campaigns/osc-stack-20261114/mc04-s10-c6-rebind-check-20261122.json
+ # (scripts/stack/studies/mc04_s10_l13/c6_rebind.py). Previous geometry pin: 466a9e4ccb00339db0e1ec87ab3d3b8e398a482b232d05816327b93273887aed
+-SOURCE_GEOMETRY_SHA256 = 'c9da0a3ddda1e426737e67974e4f9b8a321602c6efc5bd1258075cecd7581709'
++# FA stage 1b step 6 rebind (DS-367, DS-368, DS-369): 13 position rebinds to the target boards (link-gate-options.json
++# position_rebinds, four listed open findings); signal, positions, c6's eight links and their riders unchanged; pins
++# copied from scripts/stack/studies/fa_stage1b/records/c6-rebind.json (c6_rebind.py).
++# Previous geometry pin: c9da0a3ddda1e426737e67974e4f9b8a321602c6efc5bd1258075cecd7581709
++SOURCE_GEOMETRY_SHA256 = 'e24b9c0c6e2079a8a7f437bc6e590eabad7de4b2f8c368b50838a0e5d3ad2364'
+ SOURCE_SIGNAL_SHA256 = '70335b6d45781946dddabeb3fbdb86dcf0924c2dd79355dd4e7f08443f5c584b'
+ SOURCE_POSITIONS_SHA256 = 'f1d03b6ab6aadfc2530d6e22b0596598d51a468bdcaff978152f5ec85acd94a6'
+ # Previous output pin: 81400a28b258fc0002bbe05f451e9237aeb9ab5ad9b2719cbaa2e4416522e94a (MC04-S6 revision 4 rebind)
+@@ -46,7 +50,8 @@ SOURCE_POSITIONS_SHA256 = 'f1d03b6ab6aadfc2530d6e22b0596598d51a468bdcaff978152f5
+ # Previous output pin: 7f7fb47c58b32d7267008c6cc610174d03749b7389599d7e77eeff0714b4f907 (MC04-S7 Revision 2 rebind)
+ # Previous output pin: 5c4a7e27f13b2697e26f852d563693a9c609e198734f5d36b3b0b7b8a1e9fbd1 (MC04-S7 Revision 11 fresh attempt)
+ # Previous output pin: 44cff1e4c0b377d435c46cbb7533bb58041f733d01679287f86593bdb82b2dbb (MC04-S7 Revision 13 rebind)
+-OUTPUT_LINKS_SHA256 = '07c2932a96d94941bc9be25b9e9c26dfdc47406075eb2cc6e487fb447cdf6bd6'
++# Previous output pin: 07c2932a96d94941bc9be25b9e9c26dfdc47406075eb2cc6e487fb447cdf6bd6 (MC04-S10 Revision 1 rebind)
++OUTPUT_LINKS_SHA256 = 'ec20ec95f14c7ecfa30e3d691bc96341331123aa5652bbdd0ddb6a8c341e8fe9'
+ L01 = 'P-K-P-L01.01.01'
+ L01B = 'P-K-P-L01.02.01'
+ L03 = 'P-K-P-L03.01'
+diff --git a/scripts/stack/geometry/links_gate_part2.py b/scripts/stack/geometry/links_gate_part2.py
+index 5183fc6c..4d593bdc 100644
+--- a/scripts/stack/geometry/links_gate_part2.py
++++ b/scripts/stack/geometry/links_gate_part2.py
+@@ -762,8 +762,9 @@ def check_riders(ctx, doc, site_by):
+     checked with every other link by links_gate.check (every signal on exactly one link, DS-62/77/78)."""
+     errs = []
+     limits = limits_of(ctx.gopts)
+-    by = {r['id']: r for r in doc['links']}
+-    for r in doc['links']:
++    links_ = lg.searched_links(doc['links'])  # the consolidation riders are part 2's, at the searched positions
++    by = {r['id']: r for r in links_}
++    for r in links_:
+         for x in r.get('riders_out', []):
+             h = by.get(x['host'])
+             tag = '%s: rider %s of %s' % (r['id'], x['net'], x['site'])
+@@ -863,7 +864,7 @@ def check_replacement(ctx, inp, doc):
+     load_part2_inputs(inp)
+     errs = []
+     rows = doc['replacement']['footprints']
+-    links_ = doc['links']
++    links_ = lg.searched_links(doc['links'])
+     scope = replacement_scope(ctx, inp, links_)
+     if sorted(scope) != sorted((r['board'], r['ref']) for r in rows):
+         errs.append('re-placement scope differs from the displaced footprints of the record')
+diff --git a/scripts/stack/geometry/test_c6_rebind.py b/scripts/stack/geometry/test_c6_rebind.py
+index e28cf9bf..7e5a3656 100755
+--- a/scripts/stack/geometry/test_c6_rebind.py
++++ b/scripts/stack/geometry/test_c6_rebind.py
+@@ -45,16 +45,15 @@ class C6Rebind(unittest.TestCase):
+             self.assertTrue(all(row.values()), name)
+         self.assertEqual(r13['hold_errors'], [])
+ 
+-    def test_pins_are_the_s10_rebind(self):
++    def test_s10_rebind_follows_revision_13(self):
++        # the current pins moved to FaStep6Rebind (DS-369), as each earlier rebind's pin check moved to its successor
+         r13, s10 = json.loads(R13.read_text()), json.loads(S10.read_text())
+         # MC04-S10 Revision 1 (DS-148, four slot holds) rebinds the geometry and output pins only
+         self.assertEqual(s10['old_source_pins'], r13['new_source_pins'])
+         self.assertEqual(s10['old_output_links_sha256'], r13['new_output_links_sha256'])
+         self.assertTrue(s10['signal_and_positions_unchanged'])
+-        self.assertEqual(s10['new_source_pins'], {'geometry': c6.SOURCE_GEOMETRY_SHA256,
+-                                                  'signal': c6.SOURCE_SIGNAL_SHA256,
+-                                                  'positions': c6.SOURCE_POSITIONS_SHA256})
+-        self.assertEqual(c6.OUTPUT_LINKS_SHA256, s10['new_output_links_sha256'])
++        self.assertEqual(s10['new_source_pins']['signal'], c6.SOURCE_SIGNAL_SHA256)
++        self.assertEqual(s10['new_source_pins']['positions'], c6.SOURCE_POSITIONS_SHA256)
+         self.assertEqual(s10['historical_source'], {'source_sha256': c6.SOURCE_SHA256, 'source_object_sha256': c6.SOURCE_OBJECT_SHA256})
+         for name, row in s10['c6_links'].items():
+             self.assertTrue(all(row.values()), name)
+@@ -81,3 +80,41 @@ class C6Rebind(unittest.TestCase):
+ 
+ if __name__ == '__main__':
+     unittest.main()
++
++
++FA = ROOT / 'scripts/stack/studies/fa_stage1b/records/c6-rebind.json'
++GATE = ROOT / 'design/stack/geometry/links/link-gate.json'
++
++
++class FaStep6Rebind(unittest.TestCase):
++    """DS-369: the FA step 6 rebind follows the S10 rebind; its pins are copied from the replay record, which is
++    recomputed here from link-gate.json (link by link and in whole)."""
++
++    def test_follows_s10_and_keeps_signal_and_positions(self):
++        s10, fa = json.loads(S10.read_text()), json.loads(FA.read_text())
++        self.assertEqual(fa['old_source_pins'], s10['new_source_pins'])
++        self.assertEqual(fa['old_output_links_sha256'], s10['new_output_links_sha256'])
++        self.assertTrue(fa['signal_and_positions_unchanged'])
++        for name, row in fa['c6_links'].items():
++            self.assertTrue(all(row.values()), name)
++
++    def test_pins_equal_the_record_and_the_gate(self):
++        fa, gate = json.loads(FA.read_text()), json.loads(GATE.read_text())
++        self.assertEqual(fa['new_source_pins'], {'geometry': c6.SOURCE_GEOMETRY_SHA256, 'signal': c6.SOURCE_SIGNAL_SHA256,
++                                                 'positions': c6.SOURCE_POSITIONS_SHA256})
++        self.assertEqual(c6.OUTPUT_LINKS_SHA256, fa['new_output_links_sha256'])
++        self.assertEqual(c6.geometry_digest(gate), c6.SOURCE_GEOMETRY_SHA256)
++        self.assertEqual(c6.digest(gate['links']), c6.OUTPUT_LINKS_SHA256)
++        self.assertTrue(c6.valid_record(gate))
++
++    def test_per_link_digests_recompute(self):
++        sys.path.insert(0, str(ROOT / 'scripts/stack/studies/fa_stage1b'))
++        import c6_rebind as cr
++        fa, gate = json.loads(FA.read_text()), json.loads(GATE.read_text())
++        by = {x['id']: x for x in gate['links']}
++        rows = dict(fa['rebound_links'], **fa['other_links_changed'])
++        self.assertEqual(len(fa['rebound_links']), 13)
++        for lid, row in rows.items():
++            self.assertEqual(cr.link_digest(by[lid]), row['link_geometry_digest']['new'], lid)
++            self.assertNotEqual(row['link_geometry_digest']['old'], row['link_geometry_digest']['new'], lid)
++            self.assertTrue(row['cause'], lid)
+diff --git a/scripts/stack/geometry/test_links.py b/scripts/stack/geometry/test_links.py
+index 53f98aa8..66eba396 100644
+--- a/scripts/stack/geometry/test_links.py
++++ b/scripts/stack/geometry/test_links.py
+@@ -690,10 +690,20 @@ class Gate(unittest.TestCase):
+         self.assertTrue(any(r['id'] in e and 'first 4.0 mm of the front tail on panel hardware' in e for e in errs), errs)
+ 
+     def test_tail_rule_is_a_screen_not_a_listing(self):
++        # expectation change (FA step 6, DS-369): old: every placed link clears the tail screen; new: a link listed as
++        # an open finding of the position rebinds meets it at exactly its listed panel part and depth, and no other
++        # link meets it. Reason: DS-369 rebinds the 13 links to the target boards and carries their screen failures
++        # as open findings (never accepted exceptions)
+         model, _ = gctx()
++        findings = links_gate.open_findings(json.loads(links_gate.GATE_OPTIONS.read_text()))
+         for r in GDOC['links']:
+             if r['placed']:
+-                self.assertIsNone(model.forbidden(r['front_board'], 'B', r['geometry']['front_tail_first']), r['id'])
++                h = model.forbidden(r['front_board'], 'B', r['geometry']['front_tail_first'])
++                f = findings.get(r['id'])
++                if f and f['screen'].startswith('first 4.0 mm of the front tail'):
++                    self.assertEqual(('panel hardware ' + f['screen'].split()[-1], f['depth_mm']), h, r['id'])
++                else:
++                    self.assertIsNone(h, r['id'])
+ 
+ 
+ class GatePart2(unittest.TestCase):
+diff --git a/scripts/stack/geometry/test_position_rebinds.py b/scripts/stack/geometry/test_position_rebinds.py
+new file mode 100644
+index 00000000..bf963ca0
+--- /dev/null
++++ b/scripts/stack/geometry/test_position_rebinds.py
+@@ -0,0 +1,70 @@
++"""DS-367 to DS-369: the position rebinds of link-gate-options.json and their listed open findings (no KiCad, no
++network). The gate passes a listed link only at exactly its recorded screen and depth; a deeper overlap or an unlisted
++link fails."""
++import copy
++import json
++import sys
++import unittest
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++
++import links_gate as lg  # noqa: E402
++
++ROOT = Path(__file__).resolve().parents[3]
++GOPTS = json.loads((ROOT / 'design/stack/geometry/links/link-gate-options.json').read_text())
++GATE = json.loads((ROOT / 'design/stack/geometry/links/link-gate.json').read_text())
++FOUR = {'JL-K-JL-L03', 'JL-K-JL-L07', 'JL-K-JL-L08', 'P-K-P-L06.01.01'}
++
++
++class PositionRebinds(unittest.TestCase):
++    def setUp(self):
++        self.findings = lg.open_findings(GOPTS)
++        self.row = self.findings['JL-K-JL-L08']
++        self.screen = (self.row['screen'], self.row['depth_mm'])
++
++    def test_thirteen_rebinds_and_four_open_findings(self):
++        self.assertEqual(len(lg.position_rebinds(GOPTS)), 13)
++        self.assertEqual(set(self.findings), FOUR)
++        for f in self.findings.values():
++            self.assertIn('OPEN FINDING', f['status'])
++            self.assertNotIn('accepted', f['status'].replace('not an accepted', ''))
++
++    def test_listed_link_passes_at_its_recorded_depth(self):
++        self.assertEqual(lg.open_finding_errors('JL-K-JL-L08', self.screen, self.findings), [])
++
++    def test_deeper_overlap_fails(self):
++        deeper = (self.screen[0], self.screen[1] + 0.01)
++        self.assertTrue(lg.open_finding_errors('JL-K-JL-L08', deeper, self.findings))
++
++    def test_other_screen_fails(self):
++        self.assertTrue(lg.open_finding_errors('JL-K-JL-L08', ('front field on panel hardware J707', self.screen[1]),
++                                               self.findings))
++
++    def test_unlisted_link_fails(self):
++        self.assertTrue(lg.open_finding_errors('JL-K-JL-L04', ('front field on panel hardware J1', 0.01), self.findings))
++
++    def test_stale_row_fails(self):
++        self.assertTrue(lg.open_finding_errors('JL-K-JL-L08', None, self.findings))
++
++    def test_unlisted_link_with_clear_screen_passes(self):
++        self.assertEqual(lg.open_finding_errors('JL-K-JL-L04', None, self.findings), [])
++
++    def test_gate_record_carries_the_rebinds_and_findings(self):
++        by = {x['id']: x for x in GATE['links']}
++        for b in lg.position_rebinds(GOPTS):
++            r = by[b['link']]
++            self.assertEqual((r['slot_centre'], r['direction']), (b['slot_centre'], b['direction']))
++            self.assertEqual(bool(r['position_rebind'].get('open_finding')), b['link'] in FOUR)
++            screen = r['position_rebind']['gate_screen']
++            self.assertEqual(lg.open_finding_errors(b['link'], tuple(screen) if screen else None, self.findings), [])
++
++    def test_rebind_validation(self):
++        bad = copy.deepcopy(GOPTS)
++        del bad['position_rebinds']['value'][0]['cause']
++        with self.assertRaises(ValueError):
++            lg.position_rebinds(bad)
++
++
++if __name__ == '__main__':
++    unittest.main()

@@ -1,0 +1,83 @@
+{
+ "record": "FA stage 1b step 6: K cut-out, K-SUP-1 at (15.5, 121) (DS-256, DS-363, DS-366, DS-372, DS-373)",
+ "status": "unvalidated draft; nothing adopted, validated or released; #318 HOLD",
+ "base": "22707fb6 (merge of wt-a 2ff736f6, DS-373)",
+ "fa8": {
+  "step_record": "design/partition/fa8-gate.json steps[step 6]",
+  "changed_partition_paths": {
+   "boards/K/outline": "tier A: DS-256 cut-out x 4..98, y 8..118.5; 6 -> 8 vertices",
+   "boards/K/supports_mm": "tier A: K-SUP-1 (6.5, 10.5) -> (15.5, 121)",
+   "supports/K-SUP-1": "tier A: follows"
+  },
+  "tier_C": "byte-equal",
+  "cutout_placements": "252 K floorplan courtyards meet the cut-out; registered with refs sha256; stage 1c gate 0"
+ },
+ "generator_changes": {
+  "partition35_mechanical.py": "GH-header terms report-only under fh12_flat_link, listed in mechanical-candidate.json gh_header_terms_report_only (1 term: support/header K JL-K-19-K); outline, support, hole and service-aperture terms gate (DS-363 STOP 3)",
+  "parameters.json k_body_outline, links.py Model": "K slots and K fields searched on the pre-cut-out K body (DS-366 step 6 rule)",
+  "links_gate.py": "k_body_composition (boards.K = body less cut-out) and k_outline_legality (every placed link on the real boards.K: slot web 2.0, K field margin 0.3, K tail on board material, support collars; DS-345 notch for JL-K-JL-L05 only)",
+  "instrument_readiness.py": "lists the FA10 open findings of design/partition/fa-open-findings.json (24 rows) and its stale registrations",
+  "scripts/stack/studies/fa_stage1b/ds76_holes.py, ds76_compare.py": "oracle hole and power-land extract of the four target boards and the DS-76 comparison (records/ds76-comparison.json)"
+ },
+ "link_gate": "every link byte-equal to 8caf87a0 (equal to its rebound c6 source); provenance digests and the new k_outline_legality block only; 62 links legal on the real K, notch exception JL-K-JL-L05 (slot 0.38 mm from x 98); the 10 open-finding rows unchanged; link option study (links.py) digests only",
+ "k_support": "COLLAR-K-SUP-1 [[13.9,119.4],[17.1,119.4],[17.1,122.6],[13.9,122.6]] follows its hole in osc-core.json; target K MH_K-SUP-1 at (15.5, 121) (oracle extract); collar copper on the target K NOT RUN",
+ "ds76_comparison": "records/ds76-comparison.json: 8 present, 10 power posts displaced against the list (all have target lands; DS-373 compares against the lands), 4 sleeves absent; no DS-76 sleeve exists on any target board; MH_P-OPT-12 is not SLV-L2",
+ "open_findings": "design/partition/fa-open-findings.json (FA10): 10 link rows, 4 sleeve rows (SLV-U1 with dimensions), 10 power-post rows \"accepted, not applied\" (ST-04 item 4 on JR, TAB-POWER on four P posts flagged \"lands 4.0 mm off axis, blocks assembly\", ST-04 item 6 on P-AGND2 and P-AGND3); joint-design.json, stack-candidate.json candidate.posts proposed lands and fixing-sites.json posts registered ahead of the target; pinned by scripts/partition/test_fa_open_findings.py",
+ "return_current": {
+  "fa11_4c": "fa-contact-bounds.json reads no post position (post counts 3, 2, 0 and post length); unchanged, --check passes; worst 0.1674 A against 0.35 A; no rerun needed",
+  "partition35_P_main_return": "computed from partition-input load_distribution, which is the target (P x 142..227, P pad y 179, K pad y 175 x4 and 179 x2): P worst single GH contact 0.4792 A, all alternative returns 0.8437 mOhm, dedicated ground wire 1.63 mOhm; partition.json power byte-equal before and after step 6",
+  "joint_design_P_spreading": "GH-era power_posts.p_share_with_spreading: target (210, 179)/(227, 179) 0.5813 A, list (98.5, 175)/(110.0, 174.5) 0.5857 A, against the DA-02 1.0 A working limit; joint-design.json stays stale (DS-362 (3))",
+  "verdict": "no figure over a DS-360 limit on target positions"
+ },
+ "stack_candidate": {
+  "candidate.planes.K.outline": "6 -> 8 vertices",
+  "candidate.interior_candidate_sites.sites.JL": "listed value change: 8 mm-apart sites 38 -> 7 (JL sites need K material behind them)"
+ },
+ "check_report": "FAIL, 112 fixing_reach errors, error-set sha256 c3a715be... unchanged (registered baseline); value changes follow the K outline: K free area 84280 -> 73940 mm2 (F 34.5 -> 30.3 %, B 38.9 -> 34.6 %), JL/K facing front items 698 -> 468, K trimmer moves longest 31.0 -> 34.1 mm, median 9.1 -> 9.2 mm",
+ "stack_chain": {
+  "fixings": "NEEDS_DESIGN with one ruled finding SLV-U1 board edge of K within 3.80 mm (DS-372 open finding); JL-SUP-1/-2 dropped-sleeve reasons gain board edge of K; JL region scan all_parts_free 138 -> 0; posts-only farthest K point 156.205 mm at (4, 8) -> 156.091 mm at (314, 8)",
+  "procedure (throwaway uv)": "DONE; pins only",
+  "trimmers": "relocation-plan RV2109 -> NO_COURTYARD_POSITION_WITHIN_30MM_NEEDS_DESIGN, RV2207 (76.35, 51.05) -> (101.35, 65.55), RV2209 (98.6, 85.55) -> (101.6, 85.55); among the 252",
+  "gate_a_open_items": "unchanged",
+  "mechanics (throwaway uv)": "--refresh-geometry writes stackups.json geometry (K outline, regions, corner sleeves); refresh_pins NOT RUN because the cited content (K outline) changes; README rendering refuses the off-outline a5 fixing (6.5, 22.5): a5 st08_a1_sleeves and design/stack/mechanics/README.md registered stale (DS-372); a6 sets unchanged",
+  "thermal": "K outline 6 -> 8 vertices; K area 854.6 -> 750.8 cm2; value changes follow boards/K/outline with the 252 cut-out parts still powered in the floorplan: P 58.7..75.6 -> 59.4..76.5 C at 40 mm; K board at part 68.8..94.0 -> 69.6..95.6 C at 40 mm; bleeder body 108..116 -> 110..123 C against the 110 C solder joint (already over before)",
+  "fa_contact_bounds": "unchanged (--check passes)",
+  "instrument_readiness": "adds the FA open findings list; link-family digest row"
+ },
+ "expectation_changes": [
+  {
+   "test": "scripts/stack/fixings/test_fixings.py RuledList.test_the_ruled_list_passes_the_checker",
+   "old": "checker [], verdict DONE, no ruled findings",
+   "new": "exactly [(site, SLV-U1: board edge of K within 3.80 mm)], NEEDS_DESIGN, one ruled finding",
+   "reason": "DS-372: SLV-U1 is an open finding, not retired or moved"
+  },
+  {
+   "test": "scripts/stack/fixings/test_fixings.py RuledList.test_reproduced_scans_that_match_the_authority",
+   "old": "JL all_parts_free 138",
+   "new": "0",
+   "reason": "the JL scan region y 24..70 lies over the DS-256 cut-out"
+  }
+ ],
+ "register_changes": [
+  "fa-test-register.json stale_after_cutout (DS-372): test_thermal finding 03 (1) and test_stack_mechanics (26, throwaway uv env) with exact signatures; test_fa_test_register checks them (mechanics skipped without scipy)",
+  "link-family.json: mechanical-candidate.json recorded digest 1688080a -> 929ae69d (link_family_digests.py); cause: tier A K-SUP-1 and the DS-363 report-only block"
+ ],
+ "throwaway_uv_environments": [
+  "uv run --no-project --python 3.13 --with-requirements scripts/pcbgen/numerical-requirements.txt python scripts/stack/fixings/procedure.py",
+  "... python scripts/stack/mechanics/stack_mechanics.py --refresh-geometry",
+  "... python -m unittest (scripts/stack/* per directory, test_stack_mechanics signatures, test_fa_test_register stale_after_cutout)"
+ ],
+ "chain_fixed_point": "the stack chain run three times; passes 2 and 3 byte-identical (pass 1 refreshed two readers that pin the link-gate hash)",
+ "regen_all": {
+  "pass_1": "exit 0",
+  "pass_2": "exit 0, git diff and status byte-identical to pass 1",
+  "extra_over_chain": "circuit/cad-receipts/footprint-load-wire-terminal-4x4mm.receipt.json partition-input digest"
+ },
+ "census": "records/census-step6.json: 31 changed outcomes against 22707fb6, all classified; one defect fixed",
+ "reader_table": "records/reader-table.json step6 predictions hold as upper bounds: values changed only in readers of boards.K outline, supports or holes (partition.json, osc-core.json, floorplan area, mechanical-candidate supports, stack-candidate, check-report, fixing-sites, relocation-plan, thermal, stackups geometry); digest-only predictions held (link option study, threading-procedure, connector packing, loom, fa_contact_bounds; gate-a unchanged). One prediction corrected: test_foil_collar_geometry holds no COLLAR-K-SUP-1 expectation; it stops at partition.json hash drift in both trees, unchanged",
+ "not_run": [
+  "collar copper at (15.5, 121) on the target K (oracle copper check)",
+  "mechanics README regeneration on the cut K (registered stale until step 5d)",
+  "refresh_pins for stackups S-GEOM and S-PART (cited content changes)"
+ ]
+}

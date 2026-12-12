@@ -1,0 +1,16 @@
+PASS - conservative courtyard capacity proposal only {'JL': {'F.Cu': 445, 'B.Cu': 595}, 'JR': {'B.Cu': 525, 'F.Cu': 462}, 'P': {'B.Cu': 146, 'F.Cu': 141}, 'K': {'F.Cu': 1618, 'B.Cu': 2067}, 'EL': {'F.Cu': 138}, 'O1': {'F.Cu': 1}, 'O2': {}, 'O3': {'F.Cu': 1}, 'O4': {}, 'O5': {'F.Cu': 1}}
+PASS - nominal controlled ribbon corridor geometry only harnesses 200 max cut 204
+PASS - nominal reservation checks; hardware seating/tolerances NOT RUN 87 support/pass-through locations
+Traceback (most recent call last):
+  File "scripts/checks/partition35.py", line 349, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "scripts/checks/partition35.py", line 339, in main
+    parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args();report,defs=build();outputs={ROOT/'design/partition/partition.json':report};outputs.update({ROOT/'design/boards'/(name+'.json'):v for name,v in defs.items()})
+                                                                                                                             ~~~~~^^
+  File "scripts/checks/partition35.py", line 172, in build
+    r=pairrefs[net];direction=r['direction'];v=[-13.2,13.2];current=r['current_mA'].get('panel_connector_branch_bound',r['current_mA']['design_limit']);basis=r['current_mA']['status']
+      ~~~~~~~~^^^^^
+KeyError: '/O2/OCT_SELECTED'
+heavy-guard: verdict=FAIL exit=1 secs=135 min_mem_mb=14639 reason=-
+rc=1

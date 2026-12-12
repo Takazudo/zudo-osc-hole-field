@@ -66,9 +66,12 @@ class ProtectionAuditTests(unittest.TestCase):
         candidate = report['historical_candidate_switch_sensitivity']
         self.assertEqual(candidate['assumed_pre_S2b_ADG_package_count'], 110)
         self.assertEqual(candidate['current_ADG_package_count'], 0)
-        self.assertEqual(candidate['new_module_and_receiver_local_quads'], 45)
-        self.assertEqual(candidate['replace_existing_and_add_count'], 155)
-        self.assertEqual(candidate['delta_to_existing_ADG_planning_mA'], {'+12V': -50.0, '-12V': .5})
+        # FA stage 1b steps 2 and 3 (DS-358 (2)). Old values: 45 quads, 155, {+12V: -50.0, -12V: 0.5}. New values: 41,
+        # 151, {+12V: -52.4, -12V: -1.5}. Reason: O2 and O4 declare no OSC_OCT reference, so the reference receivers go
+        # from 30 to 18 and the receiver-local quads of this historical sensitivity fall by 4.
+        self.assertEqual(candidate['new_module_and_receiver_local_quads'], 41)
+        self.assertEqual(candidate['replace_existing_and_add_count'], 151)
+        self.assertEqual(candidate['delta_to_existing_ADG_planning_mA'], {'+12V': -52.4, '-12V': -1.5})
         self.assertIn('HISTORICAL', candidate['status'])
         self.assertEqual(candidate['project_verdict'], 'UNSOURCED')
         self.assertIsNone(report['selected_topology'])

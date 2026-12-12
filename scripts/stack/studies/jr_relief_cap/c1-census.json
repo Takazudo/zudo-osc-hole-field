@@ -1,0 +1,6821 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "rule": "Usage: c1_census.py OUT.json LABEL:TRIAL_DIR[:DUMP6] [...]   (repository root; study venv python)\nPer trial: the pins class 6 left without a site (route/stage2/rec-6-fanout.json, sited false), on the board as it stands\nafter class 6 (route/stage2/dump-6.json, or DUMP6: grid_dump.py of board-after-6 when the trial copy holds no dump). For each pin and each via size, 0.6/0.3 mm\n(the standard via) and 0.45/0.20 mm (counted only, never routed): is there a site whose hole lies wholly inside the\npin's own pad and that passes every test of s2_exact.inpad_via_ok (the class 6 exact checks with its 0.01 mm margin:\nnet-class clearance to every other pad, track and via on every layer, no touch of another SMD pad, hole to hole and\nhole clearance, via rule areas, outline; not an FH12 land, a through-hole pad, a locked footprint or a part in the\nplacement lock; its copper disk clear of the FH12 land rows). Sites: the pad centre, then a 0.05 mm grid within 1.0 mm,\nnearest first. Results by part type (footprint) and pad size.",
+ "runs": {
+  "base": {
+   "trial_dir": ".circuit-cache/jr-relief-cap/base/trial",
+   "dump": ".circuit-cache/jr-relief-cap/c1/base-dump-6.json",
+   "unsited_pins": 259,
+   "unsited_signal_pins": 229,
+   "legal_signal": {
+    "0.6/0.3": 46,
+    "0.45/0.20": 77
+   },
+   "legal_all": {
+    "0.6/0.3": 55,
+    "0.45/0.20": 87
+   },
+   "legal_0p45_only_signal": 31,
+   "excluded": 26,
+   "by_part_type_signal": {
+    "TI_RRP0016A": {
+     "pins": 72,
+     "0.6/0.3": 0,
+     "0.45/0.20": 18
+    },
+    "SOIC-14_3.9x8.7mm_P1.27mm": {
+     "pins": 58,
+     "0.6/0.3": 32,
+     "0.45/0.20": 37
+    },
+    "TSSOP-14_4.4x5mm_P0.65mm": {
+     "pins": 29,
+     "0.6/0.3": 0,
+     "0.45/0.20": 7
+    },
+    "LED0402-Kingbright-White": {
+     "pins": 18,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    },
+    "R0603": {
+     "pins": 18,
+     "0.6/0.3": 4,
+     "0.45/0.20": 4
+    },
+    "SOIC-8_3.9x4.9mm_P1.27mm": {
+     "pins": 14,
+     "0.6/0.3": 7,
+     "0.45/0.20": 7
+    },
+    "SOD-123": {
+     "pins": 10,
+     "0.6/0.3": 2,
+     "0.45/0.20": 3
+    },
+    "LED0402-Kingbright-Red": {
+     "pins": 5,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    },
+    "R_1210_3225Metric": {
+     "pins": 3,
+     "0.6/0.3": 1,
+     "0.45/0.20": 1
+    },
+    "C0603": {
+     "pins": 2,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    }
+   },
+   "by_pad_size_signal": {
+    "1.95 x 0.6": {
+     "pins": 44,
+     "0.6/0.3": 23,
+     "0.45/0.20": 27
+    },
+    "0.6 x 0.3": {
+     "pins": 41,
+     "0.6/0.3": 0,
+     "0.45/0.20": 8
+    },
+    "0.3 x 0.6": {
+     "pins": 31,
+     "0.6/0.3": 0,
+     "0.45/0.20": 10
+    },
+    "0.6 x 1.95": {
+     "pins": 28,
+     "0.6/0.3": 16,
+     "0.45/0.20": 17
+    },
+    "0.65 x 0.5": {
+     "pins": 18,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    },
+    "0.4 x 1.475": {
+     "pins": 16,
+     "0.6/0.3": 0,
+     "0.45/0.20": 4
+    },
+    "1.475 x 0.4": {
+     "pins": 13,
+     "0.6/0.3": 0,
+     "0.45/0.20": 3
+    },
+    "0.81 x 0.86": {
+     "pins": 11,
+     "0.6/0.3": 1,
+     "0.45/0.20": 1
+    },
+    "0.9 x 1.2": {
+     "pins": 9,
+     "0.6/0.3": 2,
+     "0.45/0.20": 3
+    },
+    "0.86 x 0.81": {
+     "pins": 7,
+     "0.6/0.3": 3,
+     "0.45/0.20": 3
+    },
+    "0.7 x 0.5": {
+     "pins": 5,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    },
+    "0.9 x 0.8": {
+     "pins": 2,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    },
+    "1.125 x 2.65": {
+     "pins": 2,
+     "0.6/0.3": 1,
+     "0.45/0.20": 1
+    },
+    "1.2 x 0.9": {
+     "pins": 1,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    },
+    "2.65 x 1.125": {
+     "pins": 1,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    }
+   },
+   "by_class": {
+    "Default": {
+     "pins": 229,
+     "0.6/0.3": 46,
+     "0.45/0.20": 77
+    },
+    "Ground": {
+     "pins": 28,
+     "0.6/0.3": 9,
+     "0.45/0.20": 10
+    },
+    "Rails": {
+     "pins": 2,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    }
+   },
+   "pins": [
+    {
+     "pin": "C7121.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.8,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "C7122.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "C7123.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "D7103.2",
+     "net": "X91032BFFF8B0DB27166D",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "D7108.2",
+     "net": "X6B33772BC30314E16C07",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D7110.2",
+     "net": "X573E9BEEAC5B20D2A93C",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D13101.2",
+     "net": "X79BBA97430A80FDDA90D",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-Red",
+     "pad_mm": [
+      0.7,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R7106.2",
+     "net": "XBFEDE8D794AEF63BC667",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.86,
+      0.81
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "R7112.2",
+     "net": "X2BEAEDDC7F43DF21AC61",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.86,
+      0.81
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R7127.1",
+     "net": "X26433C0865FB39E7CE14",
+     "class": "Default",
+     "part_type": "R_1210_3225Metric",
+     "pad_mm": [
+      2.65,
+      1.125
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7102.15",
+     "net": "XBFEDE8D794AEF63BC667",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7106.3",
+     "net": "X64E682BD189422751C61",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7106.8",
+     "net": "XCC3D11ADA365B386C3F5",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7106.10",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7106.12",
+     "net": "XCC3D11ADA365B386C3F5",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7107.6",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7109.5",
+     "net": "XB84D06156CC830BD8E3A",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7109.7",
+     "net": "X6B33772BC30314E16C07",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "C7206.1",
+     "net": "X25A978F2114D0833EE1B",
+     "class": "Default",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "C7214.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "D1409.1",
+     "net": "X45A1C764D9DFB856929B",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1409.2",
+     "net": "XFA0270EBB537DA86D487",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D7202.1",
+     "net": "-12V",
+     "class": "Rails",
+     "part_type": "SOT-23",
+     "pad_mm": [
+      0.6,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D7203.2",
+     "net": "X2CAA6F9DBFA238524FE6",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      1.2,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D14101.2",
+     "net": "X5EDF1F4CE328973511BF",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-Red",
+     "pad_mm": [
+      0.7,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R7212.1",
+     "net": "XD94F3F2DA99605B7F202",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.86,
+      0.81
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R7232.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.86,
+      0.81
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R7234.1",
+     "net": "XCCFC73EB45D48FD86BED",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R7235.2",
+     "net": "X5EDF1F4CE328973511BF",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7202.15",
+     "net": "X5D2EEDA2045AC3E70FB8",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7203.15",
+     "net": "XADC79908442DCAE9C382",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7206.3",
+     "net": "X1A2275C0E74AF26829AC",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7206.10",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7206.12",
+     "net": "XE73243717A04484132BF",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7206.14",
+     "net": "X25A978F2114D0833EE1B",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7207.3",
+     "net": "XD724017984C2562351FC",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7207.6",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7209.1",
+     "net": "X2CAA6F9DBFA238524FE6",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7209.5",
+     "net": "X5742FC5A6BE2F0A1E4D2",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7209.7",
+     "net": "X2012F931B51EE3FD487B",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7209.8",
+     "net": "X02E72A945F4AF84668B6",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "C7314.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "C7323.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.8,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1509.1",
+     "net": "X9581FB93738EE6116E52",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1509.2",
+     "net": "X4073DE4FA8B41F2B0330",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D15101.2",
+     "net": "X5C65DF1D85E024326DE6",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-Red",
+     "pad_mm": [
+      0.7,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R7326.2",
+     "net": "X6ADD434F9EB62A0584C4",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.86,
+      0.81
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7302.1",
+     "net": "XCA7657DFFDDEA47C9423",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7302.16",
+     "net": "XF03FD2ECA87430194DA9",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7303.1",
+     "net": "XC8E824A2E2E1E3D2966F",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7303.15",
+     "net": "X2AB0E286C4E0570EED48",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7306.8",
+     "net": "XC342815AAABB88EF8DB3",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7306.9",
+     "net": "X6ADD434F9EB62A0584C4",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7306.10",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7306.12",
+     "net": "XC342815AAABB88EF8DB3",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7307.6",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7308.6",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7309.3",
+     "net": "X1E1299B7B09613B0B0D3",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7309.5",
+     "net": "X73B2519EBEC246C65607",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "C7406.1",
+     "net": "XCE091C6E3F2AE27456C4",
+     "class": "Default",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1608.1",
+     "net": "XD530EC22A6F9A77BF12E",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1608.2",
+     "net": "XCD54A7C4BBFA6215E278",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1609.2",
+     "net": "XE677217D7611F2433ADA",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D7410.1",
+     "net": "X859D7287716EB27AF8CD",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D7413.1",
+     "net": "X9814078483EAE61F4C60",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D16101.2",
+     "net": "XABA30592678DB58A6D10",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-Red",
+     "pad_mm": [
+      0.7,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7402.1",
+     "net": "X39ABAC15DF7213CDF7C1",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7402.15",
+     "net": "XBA9A369952873891BD0F",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7402.16",
+     "net": "X1115019C1072C7182731",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7403.1",
+     "net": "XE22E9664C1E871199F17",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7403.15",
+     "net": "XF9382071EF8A10195FF4",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7403.16",
+     "net": "XA722A4EC7F452FB17AC1",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7406.10",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7406.14",
+     "net": "XCE091C6E3F2AE27456C4",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7408.3",
+     "net": "XC4C6D38EA76B57744A16",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7408.6",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7409.3",
+     "net": "XCD7957368B0652402848",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "C7521.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.8,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "C7522.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1710.2",
+     "net": "X61D557664E5A58C8798D",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D7510.1",
+     "net": "X64865BADC95604847F1E",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D17101.2",
+     "net": "XC502F967A400FAE36BA9",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-Red",
+     "pad_mm": [
+      0.7,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R7529.1",
+     "net": "X03669719F9215FE96413",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7502.1",
+     "net": "XE1A2FB8E8181850B3420",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7502.16",
+     "net": "X7A9492149F6CE339B4E1",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7503.1",
+     "net": "X198DA2639386D5BAC3B5",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7506.1",
+     "net": "XB94B6FA28DE6E550608C",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7506.2",
+     "net": "XB94B6FA28DE6E550608C",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7506.3",
+     "net": "X4FA43652D078D3E238FF",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7506.5",
+     "net": "X1524F8706BC5C6A26763",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7506.6",
+     "net": "X8C35A836AF988046FF6E",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7506.7",
+     "net": "X8C35A836AF988046FF6E",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7506.10",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7509.5",
+     "net": "X8C35A836AF988046FF6E",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7509.7",
+     "net": "X64865BADC95604847F1E",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7602.15",
+     "net": "X239A3DB3DF5FFCB3513F",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7603.15",
+     "net": "XBDB95A30BA3F4BFD31BC",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7603.16",
+     "net": "X0A18D4F4E7E6341EF9E0",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7606.10",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7608.1",
+     "net": "XEF89235C90F36C0CA20E",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7608.3",
+     "net": "X3B5049AB62B0895D656C",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7608.6",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7609.10",
+     "net": "X31F914D5C9FE2488242A",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7609.12",
+     "net": "X31F914D5C9FE2488242A",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "C4116.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "C4119.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.8,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "D1302.2",
+     "net": "XD2F0FF4101421C14744E",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D4107.1",
+     "net": "X6F832E65EA6B0A348C1F",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "R4109.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "R4114.1",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4102.15",
+     "net": "XAB96B847E3F1F44A0C0F",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4102.16",
+     "net": "X974D2BDA639993C1EA2D",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4103.1",
+     "net": "XBAA482587D8B41681BC9",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4103.15",
+     "net": "X7EED8E562556FA5AC693",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4104.1",
+     "net": "X24772BC467D72B9C9233",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4104.16",
+     "net": "XAC410865A5DE0E116C3E",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4146.3",
+     "net": "X16AE28550770C0B73DA6",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4147.3",
+     "net": "X6989F0D5C243DDFAAD15",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4147.5",
+     "net": "XC960027B02DECF254F85",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4147.10",
+     "net": "X21865D5691F958DB8F2D",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4147.12",
+     "net": "XCD1B35E26F74529DDE12",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4148.3",
+     "net": "X058BE71DAF00A5A01CA2",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "D1403.1",
+     "net": "X1A82EE5942868BF9A96A",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4202.1",
+     "net": "X8E1FD7D94CBDB3BA31EA",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4202.15",
+     "net": "X205D3025BB5922B0906C",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4203.1",
+     "net": "X94EC1B58A2514A69E3E2",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4203.15",
+     "net": "X593156CEB5FC768C07CB",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4203.16",
+     "net": "X228239A7CA2CB53FE2FD",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4204.15",
+     "net": "XC447C3CD1E6E6C42C636",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4204.16",
+     "net": "XCB13198F04996FF2B4BF",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4246.2",
+     "net": "X498DE6D8563260D00A21",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4246.3",
+     "net": "X45525B9822C0268DD26A",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4246.5",
+     "net": "XF7FB450C5B7D9F2B2C1B",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4247.3",
+     "net": "XFD6D3BC4F6CA8CDDDA78",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4247.5",
+     "net": "X78BDC6ABACC4E8D7872D",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4247.10",
+     "net": "XD2CD8F2DD019093785A4",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4247.12",
+     "net": "X498DE6D8563260D00A21",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4302.15",
+     "net": "XABA9DBBD58A63AED3DD4",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4303.1",
+     "net": "X745E1AA11C336F800B2C",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4303.15",
+     "net": "X921E5D6D6F789A7D16D7",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4304.15",
+     "net": "X182E740853DD371730F0",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4346.1",
+     "net": "XA92686FC9F41649DE2A6",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4346.3",
+     "net": "XD7A13A9A1EB2558C62A0",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4346.5",
+     "net": "XCD8991ED02385833E992",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4346.10",
+     "net": "X0AF4B6DFF9B2FB8891D9",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4346.12",
+     "net": "X8A939B676B6F87E5F9A3",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "C4420.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.8,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "D4407.1",
+     "net": "X01CDFB4E7B3869F0CE61",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4402.1",
+     "net": "XA9CF1D6D47ABF55AC16D",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4402.16",
+     "net": "X6646C674480F88E2960E",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4403.1",
+     "net": "XD14847F1A1881DEC0A65",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4403.15",
+     "net": "X794726368E92449E614D",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4403.16",
+     "net": "X273FE174B610F626FB54",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4404.1",
+     "net": "XEAA7B3602A3027B006EA",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4404.15",
+     "net": "XAD553017BF8DE394516A",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4446.2",
+     "net": "XA485A04AF81D21F345C4",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4446.3",
+     "net": "XBB3240BF5737C395A5A8",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4446.5",
+     "net": "X7C6C3D961AB885E85EB8",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4447.3",
+     "net": "X862B85B7365A480D1EC4",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4447.12",
+     "net": "XA485A04AF81D21F345C4",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4447.14",
+     "net": "XAA208719A889AE7B7380",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "C4516.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.8,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "RB4507.2",
+     "net": "X9581C63B8433554E321A",
+     "class": "Default",
+     "part_type": "R_1210_3225Metric",
+     "pad_mm": [
+      1.125,
+      2.65
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4502.1",
+     "net": "X5B974DFCB8CB897C1607",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4502.15",
+     "net": "X4A748B9D371AA989BA23",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4503.1",
+     "net": "XD204E90DA7A75792A8FA",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4503.15",
+     "net": "X5C5796C8494F0AF25303",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4503.16",
+     "net": "X4C1C8AC1AA6057F75422",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4504.1",
+     "net": "X3465EF35289769A01E0F",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4504.16",
+     "net": "X03597D15C9AE34DE0683",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4547.3",
+     "net": "X346DD33A417B8C52D3FF",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4547.14",
+     "net": "XC2169AD9F73DF79633F1",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4548.3",
+     "net": "XF69333997B8E2F92DE05",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "D1802.2",
+     "net": "XA687383F634885E4FAFD",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D4603.1",
+     "net": "-12V",
+     "class": "Rails",
+     "part_type": "SOT-23",
+     "pad_mm": [
+      1.475,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R4608.1",
+     "net": "X2863A5F108C23B7AE967",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R4608.2",
+     "net": "X6DE4B8CAB49CAEF04282",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "RB4610.2",
+     "net": "X6210DA653178A2C35903",
+     "class": "Default",
+     "part_type": "R_1210_3225Metric",
+     "pad_mm": [
+      1.125,
+      2.65
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "RB4614.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.86,
+      0.81
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4604.16",
+     "net": "X578DFDE256A661BD115C",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4646.3",
+     "net": "X6DE4B8CAB49CAEF04282",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4646.12",
+     "net": "X9F61A7055EEEA35F62E7",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4648.3",
+     "net": "X9B24D85652D0E6A4A818",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4648.5",
+     "net": "X15A31970A06D461453EF",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1101.1",
+     "net": "X9E2AA2C7F2AF81B87D78",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1101.2",
+     "net": "X5979BA38AAA684147397",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1102.1",
+     "net": "X69513A592205C9BBD9D1",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1102.2",
+     "net": "X20E951D88768ADB0E6E8",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1104.1",
+     "net": "X336C61AF6CF1D910255B",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R8307.1",
+     "net": "XCFB92733AF975AE666F0",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R8327.1",
+     "net": "XDF1C189412422424A497",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8302.16",
+     "net": "XCFB92733AF975AE666F0",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8303.1",
+     "net": "XDBF357245A220030C0E4",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8304.1",
+     "net": "X1995E4938E1D61389DBB",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8304.15",
+     "net": "X3D4F0A12587CE969721E",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8304.16",
+     "net": "XDF1C189412422424A497",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8305.15",
+     "net": "XE77F5723F212D8B61446",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8306.15",
+     "net": "XB3B331A64107EAE5B0EA",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8314.3",
+     "net": "X6EA77A73C015875EACFB",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8314.5",
+     "net": "X42D1CD4265A522D2E178",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8315.3",
+     "net": "X7B5C74E08F15CF029DD6",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8316.3",
+     "net": "X5DB9828BBCE66C2EFCBF",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8316.6",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8317.2",
+     "net": "X7B545BC6CA49A1F0FF11",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8317.3",
+     "net": "X7F36BD27DD544C4481DB",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8317.10",
+     "net": "X22673737DADEA6D168CE",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8317.14",
+     "net": "X0257BF44A829B219FC24",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "C8428.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.8,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "C8448.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1206.2",
+     "net": "X6F1C7D017419A25C479B",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D8437.1",
+     "net": "XBBD59402DD97868CDFB7",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "R8405.1",
+     "net": "X1797BCAB44E8DAA4DE00",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.86,
+      0.81
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R8406.2",
+     "net": "X1797BCAB44E8DAA4DE00",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.86,
+      0.81
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "R8418.1",
+     "net": "X5B649BA93422930DBFBB",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R8438.1",
+     "net": "X93E0C7A3D557814C9868",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R8451.1",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8402.15",
+     "net": "X1797BCAB44E8DAA4DE00",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8403.1",
+     "net": "X9317FC4CD3F615874A59",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8403.15",
+     "net": "X53BC41BA1A885E119B5E",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8403.16",
+     "net": "X5B649BA93422930DBFBB",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8404.1",
+     "net": "X709B2897E7BF763D05B2",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8404.15",
+     "net": "XB1BBEEA77EE7384F92A0",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8405.1",
+     "net": "X3F46AC77F9918D83949D",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8405.16",
+     "net": "X93E0C7A3D557814C9868",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8406.15",
+     "net": "X10DAB70D94A40175C4B0",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8414.2",
+     "net": "X6A41CB366F009D32C578",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8414.5",
+     "net": "X134E4973705132A84C3F",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8415.2",
+     "net": "X9FB7DB33D0774EE87032",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8417.1",
+     "net": "XE31A80290D2BC578861C",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8417.3",
+     "net": "XCAC4B4296175F52A9D9E",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8417.5",
+     "net": "XF12351C36A39088567FF",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8417.10",
+     "net": "X010BBC55D32CBEB7B85A",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8417.12",
+     "net": "X2BA1EDE6C92351885A00",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8417.14",
+     "net": "XADC6FB2E431DEB5C2F15",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8418.1",
+     "net": "X94FAB4314EC47063EA90",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8418.3",
+     "net": "X159FBF6DE77D7E9413DA",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8418.5",
+     "net": "X7A887447F4726336445D",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8418.7",
+     "net": "X80903D5031278C4090D3",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8418.10",
+     "net": "XE31A80290D2BC578861C",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8419.3",
+     "net": "X9476738BD551C8789386",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U6105.5",
+     "net": "XECCA0B06CABC23AB233D",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U6105.10",
+     "net": "XE429289AAEFEAA3661F7",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "C5222.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.8,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "D1107.2",
+     "net": "X7869E410BCFBF31274F7",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R5206.1",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.86,
+      0.81
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "R5275.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U5202.15",
+     "net": "X096EB2BB6C4582126081",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U5203.15",
+     "net": "X42AB31B056A587431435",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U5204.1",
+     "net": "X7CECDABD050C672FAF40",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U5204.15",
+     "net": "XE46CE7581822EEEFE313",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U5204.16",
+     "net": "XB6B3721B1D3C60F78457",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U5212.5",
+     "net": "X605FBF8F4CF49FAC742E",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U5212.9",
+     "net": "X1D6CB2C11B96B64481EB",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U5212.10",
+     "net": "XC1B28A40D99EA41E0F58",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U5212.12",
+     "net": "XBA4A69FA6E9B2B2B3585",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U5213.5",
+     "net": "XB1B3A0103F218310D268",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "TP990019.1",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "LoadWireTerminal_4x4mm",
+     "pad_mm": [
+      4.0,
+      4.0
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "TP990021.1",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "LoadWireTerminal_4x4mm",
+     "pad_mm": [
+      4.0,
+      4.0
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "TP990023.1",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "LoadWireTerminal_4x4mm",
+     "pad_mm": [
+      4.0,
+      4.0
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    }
+   ]
+  },
+  "C": {
+   "trial_dir": ".circuit-cache/jr-relief-cap/trial/C/jr-L2",
+   "dump": ".circuit-cache/jr-relief-cap/trial/C/jr-L2/route/stage2/dump-6.json",
+   "unsited_pins": 240,
+   "unsited_signal_pins": 212,
+   "legal_signal": {
+    "0.6/0.3": 50,
+    "0.45/0.20": 83
+   },
+   "legal_all": {
+    "0.6/0.3": 59,
+    "0.45/0.20": 93
+   },
+   "legal_0p45_only_signal": 33,
+   "excluded": 26,
+   "by_part_type_signal": {
+    "TI_RRP0016A": {
+     "pins": 61,
+     "0.6/0.3": 0,
+     "0.45/0.20": 21
+    },
+    "SOIC-14_3.9x8.7mm_P1.27mm": {
+     "pins": 60,
+     "0.6/0.3": 33,
+     "0.45/0.20": 39
+    },
+    "TSSOP-14_4.4x5mm_P0.65mm": {
+     "pins": 25,
+     "0.6/0.3": 0,
+     "0.45/0.20": 6
+    },
+    "LED0402-Kingbright-White": {
+     "pins": 18,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    },
+    "SOD-123": {
+     "pins": 13,
+     "0.6/0.3": 4,
+     "0.45/0.20": 4
+    },
+    "SOIC-8_3.9x4.9mm_P1.27mm": {
+     "pins": 13,
+     "0.6/0.3": 9,
+     "0.45/0.20": 9
+    },
+    "R0603": {
+     "pins": 11,
+     "0.6/0.3": 2,
+     "0.45/0.20": 2
+    },
+    "LED0402-Kingbright-Red": {
+     "pins": 5,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    },
+    "R_1210_3225Metric": {
+     "pins": 4,
+     "0.6/0.3": 2,
+     "0.45/0.20": 2
+    },
+    "C0603": {
+     "pins": 2,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    }
+   },
+   "by_pad_size_signal": {
+    "1.95 x 0.6": {
+     "pins": 47,
+     "0.6/0.3": 26,
+     "0.45/0.20": 30
+    },
+    "0.6 x 0.3": {
+     "pins": 37,
+     "0.6/0.3": 0,
+     "0.45/0.20": 10
+    },
+    "0.6 x 1.95": {
+     "pins": 26,
+     "0.6/0.3": 16,
+     "0.45/0.20": 18
+    },
+    "0.3 x 0.6": {
+     "pins": 24,
+     "0.6/0.3": 0,
+     "0.45/0.20": 11
+    },
+    "0.65 x 0.5": {
+     "pins": 18,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    },
+    "0.4 x 1.475": {
+     "pins": 17,
+     "0.6/0.3": 0,
+     "0.45/0.20": 5
+    },
+    "0.9 x 1.2": {
+     "pins": 9,
+     "0.6/0.3": 4,
+     "0.45/0.20": 4
+    },
+    "1.475 x 0.4": {
+     "pins": 8,
+     "0.6/0.3": 0,
+     "0.45/0.20": 1
+    },
+    "0.81 x 0.86": {
+     "pins": 7,
+     "0.6/0.3": 1,
+     "0.45/0.20": 1
+    },
+    "0.7 x 0.5": {
+     "pins": 5,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    },
+    "0.86 x 0.81": {
+     "pins": 4,
+     "0.6/0.3": 1,
+     "0.45/0.20": 1
+    },
+    "1.2 x 0.9": {
+     "pins": 4,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    },
+    "1.125 x 2.65": {
+     "pins": 3,
+     "0.6/0.3": 2,
+     "0.45/0.20": 2
+    },
+    "0.9 x 0.8": {
+     "pins": 2,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    },
+    "2.65 x 1.125": {
+     "pins": 1,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    }
+   },
+   "by_class": {
+    "Default": {
+     "pins": 212,
+     "0.6/0.3": 50,
+     "0.45/0.20": 83
+    },
+    "Ground": {
+     "pins": 26,
+     "0.6/0.3": 9,
+     "0.45/0.20": 10
+    },
+    "Rails": {
+     "pins": 2,
+     "0.6/0.3": 0,
+     "0.45/0.20": 0
+    }
+   },
+   "pins": [
+    {
+     "pin": "C7121.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.8,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "C7122.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "C7123.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "D7108.2",
+     "net": "X6B33772BC30314E16C07",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D7110.2",
+     "net": "X573E9BEEAC5B20D2A93C",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D7115.1",
+     "net": "XC842433CF2A2DFDA9DEA",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      1.2,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D7115.2",
+     "net": "X77C75EFA6DF86E664B62",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      1.2,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D13101.2",
+     "net": "X79BBA97430A80FDDA90D",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-Red",
+     "pad_mm": [
+      0.7,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R7127.1",
+     "net": "X26433C0865FB39E7CE14",
+     "class": "Default",
+     "part_type": "R_1210_3225Metric",
+     "pad_mm": [
+      2.65,
+      1.125
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7102.15",
+     "net": "XBFEDE8D794AEF63BC667",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7103.15",
+     "net": "X6860FFC83C73387D35AD",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7106.3",
+     "net": "X64E682BD189422751C61",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7106.8",
+     "net": "XCC3D11ADA365B386C3F5",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7106.10",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7106.12",
+     "net": "XCC3D11ADA365B386C3F5",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7107.6",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7109.5",
+     "net": "XB84D06156CC830BD8E3A",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7109.7",
+     "net": "X6B33772BC30314E16C07",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "C7206.1",
+     "net": "X25A978F2114D0833EE1B",
+     "class": "Default",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "C7214.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "D1409.1",
+     "net": "X45A1C764D9DFB856929B",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1409.2",
+     "net": "XFA0270EBB537DA86D487",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D7202.1",
+     "net": "-12V",
+     "class": "Rails",
+     "part_type": "SOT-23",
+     "pad_mm": [
+      0.6,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D14101.2",
+     "net": "X5EDF1F4CE328973511BF",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-Red",
+     "pad_mm": [
+      0.7,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R7205.1",
+     "net": "X5D2EEDA2045AC3E70FB8",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R7212.1",
+     "net": "XD94F3F2DA99605B7F202",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.86,
+      0.81
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R7235.2",
+     "net": "X5EDF1F4CE328973511BF",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7202.1",
+     "net": "X511BE6E3731D0F49BA34",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7202.15",
+     "net": "X5D2EEDA2045AC3E70FB8",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7203.15",
+     "net": "XADC79908442DCAE9C382",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7206.10",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7206.12",
+     "net": "XE73243717A04484132BF",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7206.14",
+     "net": "X25A978F2114D0833EE1B",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7207.3",
+     "net": "XD724017984C2562351FC",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7207.6",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7208.3",
+     "net": "XCCFC73EB45D48FD86BED",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7209.1",
+     "net": "X2CAA6F9DBFA238524FE6",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7209.5",
+     "net": "X5742FC5A6BE2F0A1E4D2",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7209.7",
+     "net": "X2012F931B51EE3FD487B",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7209.8",
+     "net": "X02E72A945F4AF84668B6",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "C7314.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "C7323.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.8,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1509.1",
+     "net": "X9581FB93738EE6116E52",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1509.2",
+     "net": "X4073DE4FA8B41F2B0330",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D15101.2",
+     "net": "X5C65DF1D85E024326DE6",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-Red",
+     "pad_mm": [
+      0.7,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R7326.2",
+     "net": "X6ADD434F9EB62A0584C4",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.86,
+      0.81
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7303.15",
+     "net": "X2AB0E286C4E0570EED48",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7306.8",
+     "net": "XC342815AAABB88EF8DB3",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7306.9",
+     "net": "X6ADD434F9EB62A0584C4",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7306.10",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7306.12",
+     "net": "XC342815AAABB88EF8DB3",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7307.6",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7308.6",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7309.3",
+     "net": "X1E1299B7B09613B0B0D3",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7309.5",
+     "net": "X73B2519EBEC246C65607",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "C7406.1",
+     "net": "XCE091C6E3F2AE27456C4",
+     "class": "Default",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1608.1",
+     "net": "XD530EC22A6F9A77BF12E",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1608.2",
+     "net": "XCD54A7C4BBFA6215E278",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1609.2",
+     "net": "XE677217D7611F2433ADA",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D7410.1",
+     "net": "X859D7287716EB27AF8CD",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D7413.1",
+     "net": "X9814078483EAE61F4C60",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D16101.2",
+     "net": "XABA30592678DB58A6D10",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-Red",
+     "pad_mm": [
+      0.7,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7402.15",
+     "net": "XBA9A369952873891BD0F",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7403.1",
+     "net": "XE22E9664C1E871199F17",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7403.15",
+     "net": "XF9382071EF8A10195FF4",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7403.16",
+     "net": "XA722A4EC7F452FB17AC1",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7406.8",
+     "net": "XBE3241EF1397E686932F",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7406.9",
+     "net": "XC8A3BB52F6673CB5AA53",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7406.10",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7406.12",
+     "net": "XBE3241EF1397E686932F",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7408.3",
+     "net": "XC4C6D38EA76B57744A16",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7408.6",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7409.3",
+     "net": "XCD7957368B0652402848",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "C7508.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.8,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "C7521.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.8,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "C7522.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1710.2",
+     "net": "X61D557664E5A58C8798D",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D7510.1",
+     "net": "X64865BADC95604847F1E",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D17101.2",
+     "net": "XC502F967A400FAE36BA9",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-Red",
+     "pad_mm": [
+      0.7,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R7530.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.86,
+      0.81
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7502.16",
+     "net": "X7A9492149F6CE339B4E1",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7503.1",
+     "net": "X198DA2639386D5BAC3B5",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7506.2",
+     "net": "XB94B6FA28DE6E550608C",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7506.3",
+     "net": "X4FA43652D078D3E238FF",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7506.5",
+     "net": "X1524F8706BC5C6A26763",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7506.6",
+     "net": "X8C35A836AF988046FF6E",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7506.7",
+     "net": "X8C35A836AF988046FF6E",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7506.10",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7506.14",
+     "net": "X1B1E576DA5F6E4F74650",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7509.1",
+     "net": "X131DA2BDE717092520E2",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7509.5",
+     "net": "X8C35A836AF988046FF6E",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7509.7",
+     "net": "X64865BADC95604847F1E",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "C7623.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.8,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "D7614.1",
+     "net": "XFD7017F491F8A4B24A6A",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      1.2,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R7635.2",
+     "net": "X5B28C0D29FDDD6266AC1",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.86,
+      0.81
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7602.15",
+     "net": "X239A3DB3DF5FFCB3513F",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7603.15",
+     "net": "XBDB95A30BA3F4BFD31BC",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7603.16",
+     "net": "X0A18D4F4E7E6341EF9E0",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7606.10",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      0.4,
+      1.475
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U7607.2",
+     "net": "X3B5049AB62B0895D656C",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7609.5",
+     "net": "XC504154F084880E31BD0",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U7609.8",
+     "net": "XC6E6336509BF35CE7C7F",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "C4116.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "C4120.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.8,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "D1302.2",
+     "net": "XD2F0FF4101421C14744E",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D4107.1",
+     "net": "X6F832E65EA6B0A348C1F",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4102.15",
+     "net": "XAB96B847E3F1F44A0C0F",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4103.15",
+     "net": "X7EED8E562556FA5AC693",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4103.16",
+     "net": "X23C8D684CACF7477EEE8",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4104.15",
+     "net": "XEFDF8E2F2B5816ACF122",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4104.16",
+     "net": "XAC410865A5DE0E116C3E",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4147.3",
+     "net": "X6989F0D5C243DDFAAD15",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4147.5",
+     "net": "XC960027B02DECF254F85",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4147.12",
+     "net": "XCD1B35E26F74529DDE12",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4148.3",
+     "net": "X058BE71DAF00A5A01CA2",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4202.15",
+     "net": "X205D3025BB5922B0906C",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4203.15",
+     "net": "X593156CEB5FC768C07CB",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4203.16",
+     "net": "X228239A7CA2CB53FE2FD",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4204.15",
+     "net": "XC447C3CD1E6E6C42C636",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4246.1",
+     "net": "X498DE6D8563260D00A21",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4246.2",
+     "net": "X498DE6D8563260D00A21",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4246.3",
+     "net": "X45525B9822C0268DD26A",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4246.5",
+     "net": "XF7FB450C5B7D9F2B2C1B",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4247.3",
+     "net": "XFD6D3BC4F6CA8CDDDA78",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4247.5",
+     "net": "X78BDC6ABACC4E8D7872D",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4247.12",
+     "net": "X498DE6D8563260D00A21",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "RB4305.1",
+     "net": "XB890CF12B3417893A29A",
+     "class": "Default",
+     "part_type": "R_1210_3225Metric",
+     "pad_mm": [
+      1.125,
+      2.65
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4302.15",
+     "net": "XABA9DBBD58A63AED3DD4",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4303.15",
+     "net": "X921E5D6D6F789A7D16D7",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4304.15",
+     "net": "X182E740853DD371730F0",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4346.3",
+     "net": "XD7A13A9A1EB2558C62A0",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4346.5",
+     "net": "XCD8991ED02385833E992",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4346.10",
+     "net": "X0AF4B6DFF9B2FB8891D9",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4346.12",
+     "net": "X8A939B676B6F87E5F9A3",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D4407.1",
+     "net": "X01CDFB4E7B3869F0CE61",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4403.15",
+     "net": "X794726368E92449E614D",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4403.16",
+     "net": "X273FE174B610F626FB54",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4404.15",
+     "net": "XAD553017BF8DE394516A",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4446.2",
+     "net": "XA485A04AF81D21F345C4",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4446.3",
+     "net": "XBB3240BF5737C395A5A8",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4446.5",
+     "net": "X7C6C3D961AB885E85EB8",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4447.3",
+     "net": "X862B85B7365A480D1EC4",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4447.5",
+     "net": "X9D53207805B8DB8B6983",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4447.12",
+     "net": "XA485A04AF81D21F345C4",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4447.14",
+     "net": "XAA208719A889AE7B7380",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "R4506.2",
+     "net": "X4A748B9D371AA989BA23",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "RB4507.2",
+     "net": "X9581C63B8433554E321A",
+     "class": "Default",
+     "part_type": "R_1210_3225Metric",
+     "pad_mm": [
+      1.125,
+      2.65
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4502.15",
+     "net": "X4A748B9D371AA989BA23",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4503.15",
+     "net": "X5C5796C8494F0AF25303",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4503.16",
+     "net": "X4C1C8AC1AA6057F75422",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4504.1",
+     "net": "X3465EF35289769A01E0F",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4504.15",
+     "net": "X36F94B4A688508955B7D",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4504.16",
+     "net": "X03597D15C9AE34DE0683",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4547.3",
+     "net": "X346DD33A417B8C52D3FF",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4547.5",
+     "net": "X7A60CDBDD22898ADD05B",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4547.14",
+     "net": "XC2169AD9F73DF79633F1",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4548.3",
+     "net": "XF69333997B8E2F92DE05",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "D1802.2",
+     "net": "XA687383F634885E4FAFD",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "RB4609.2",
+     "net": "XDC7E85A00103FFCA3401",
+     "class": "Default",
+     "part_type": "R_1210_3225Metric",
+     "pad_mm": [
+      1.125,
+      2.65
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4603.16",
+     "net": "X2F13D2752E29C14C1184",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4604.15",
+     "net": "X6F134B8FE55409E97507",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4646.3",
+     "net": "X6DE4B8CAB49CAEF04282",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U4646.12",
+     "net": "X9F61A7055EEEA35F62E7",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4648.3",
+     "net": "X9B24D85652D0E6A4A818",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4648.5",
+     "net": "X15A31970A06D461453EF",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U4648.7",
+     "net": "XD19E3DF4C6F678143E34",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1101.1",
+     "net": "X9E2AA2C7F2AF81B87D78",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1101.2",
+     "net": "X5979BA38AAA684147397",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1102.1",
+     "net": "X69513A592205C9BBD9D1",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1102.2",
+     "net": "X20E951D88768ADB0E6E8",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1104.1",
+     "net": "X336C61AF6CF1D910255B",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D8312.1",
+     "net": "-12V",
+     "class": "Rails",
+     "part_type": "SOT-23",
+     "pad_mm": [
+      1.475,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R8307.1",
+     "net": "XCFB92733AF975AE666F0",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8302.15",
+     "net": "XFB3F24FB86B3AED03F57",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8303.1",
+     "net": "XDBF357245A220030C0E4",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8303.15",
+     "net": "X0D3CA3FFD3971631929E",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8304.1",
+     "net": "X1995E4938E1D61389DBB",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8304.15",
+     "net": "X3D4F0A12587CE969721E",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8304.16",
+     "net": "XDF1C189412422424A497",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8305.15",
+     "net": "XE77F5723F212D8B61446",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8306.15",
+     "net": "XB3B331A64107EAE5B0EA",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8315.3",
+     "net": "X7B5C74E08F15CF029DD6",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8316.3",
+     "net": "X5DB9828BBCE66C2EFCBF",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8316.6",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8317.1",
+     "net": "X7B545BC6CA49A1F0FF11",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8317.2",
+     "net": "X7B545BC6CA49A1F0FF11",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8317.3",
+     "net": "X7F36BD27DD544C4481DB",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8317.10",
+     "net": "X22673737DADEA6D168CE",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8317.14",
+     "net": "X0257BF44A829B219FC24",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "C8428.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.8,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "C8448.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "C0603",
+     "pad_mm": [
+      0.9,
+      0.8
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1202.2",
+     "net": "X051EE90A8E9FA28DD365",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D1206.2",
+     "net": "X6F1C7D017419A25C479B",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D8422.2",
+     "net": "XB73928ACF46629267BE1",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "D8437.1",
+     "net": "XBBD59402DD97868CDFB7",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      0.9,
+      1.2
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "R8438.1",
+     "net": "X93E0C7A3D557814C9868",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R8451.1",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R8484.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.86,
+      0.81
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8402.1",
+     "net": "XFD120F047C85D15988DA",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8402.15",
+     "net": "X1797BCAB44E8DAA4DE00",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8403.1",
+     "net": "X9317FC4CD3F615874A59",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8403.15",
+     "net": "X53BC41BA1A885E119B5E",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8403.16",
+     "net": "X5B649BA93422930DBFBB",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8404.1",
+     "net": "X709B2897E7BF763D05B2",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8404.15",
+     "net": "XB1BBEEA77EE7384F92A0",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8405.1",
+     "net": "X3F46AC77F9918D83949D",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8405.16",
+     "net": "X93E0C7A3D557814C9868",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8406.15",
+     "net": "X10DAB70D94A40175C4B0",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8414.2",
+     "net": "X6A41CB366F009D32C578",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8414.5",
+     "net": "X134E4973705132A84C3F",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8415.1",
+     "net": "X48FC475AAE14A24EF72C",
+     "class": "Default",
+     "part_type": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8417.3",
+     "net": "XCAC4B4296175F52A9D9E",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8417.10",
+     "net": "X010BBC55D32CBEB7B85A",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8417.12",
+     "net": "X2BA1EDE6C92351885A00",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8417.14",
+     "net": "XADC6FB2E431DEB5C2F15",
+     "class": "Default",
+     "part_type": "TSSOP-14_4.4x5mm_P0.65mm",
+     "pad_mm": [
+      1.475,
+      0.4
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8418.1",
+     "net": "X94FAB4314EC47063EA90",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8418.5",
+     "net": "X7A887447F4726336445D",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U8418.7",
+     "net": "X80903D5031278C4090D3",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8418.10",
+     "net": "XE31A80290D2BC578861C",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U8419.3",
+     "net": "X9476738BD551C8789386",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U6105.5",
+     "net": "XECCA0B06CABC23AB233D",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U6105.10",
+     "net": "XE429289AAEFEAA3661F7",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      0.6,
+      1.95
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "D1107.2",
+     "net": "X7869E410BCFBF31274F7",
+     "class": "Default",
+     "part_type": "LED0402-Kingbright-White",
+     "pad_mm": [
+      0.65,
+      0.5
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "D5224.2",
+     "net": "XF000B7BEC700117F17B0",
+     "class": "Default",
+     "part_type": "SOD-123",
+     "pad_mm": [
+      1.2,
+      0.9
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "R5206.1",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.86,
+      0.81
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "R5214.1",
+     "net": "+5V",
+     "class": "Default",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "R5275.2",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "R0603",
+     "pad_mm": [
+      0.81,
+      0.86
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U5202.15",
+     "net": "X096EB2BB6C4582126081",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U5203.15",
+     "net": "X42AB31B056A587431435",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U5204.1",
+     "net": "X7CECDABD050C672FAF40",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.6,
+      0.3
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U5204.15",
+     "net": "XE46CE7581822EEEFE313",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U5204.16",
+     "net": "XB6B3721B1D3C60F78457",
+     "class": "Default",
+     "part_type": "TI_RRP0016A",
+     "pad_mm": [
+      0.3,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "U5212.5",
+     "net": "X605FBF8F4CF49FAC742E",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U5212.9",
+     "net": "X1D6CB2C11B96B64481EB",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U5212.10",
+     "net": "XC1B28A40D99EA41E0F58",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U5212.12",
+     "net": "XBA4A69FA6E9B2B2B3585",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": true,
+     "0.45/0.20": true
+    },
+    {
+     "pin": "U5213.5",
+     "net": "XB1B3A0103F218310D268",
+     "class": "Default",
+     "part_type": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "pad_mm": [
+      1.95,
+      0.6
+     ],
+     "excluded": null,
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "TP990019.1",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "LoadWireTerminal_4x4mm",
+     "pad_mm": [
+      4.0,
+      4.0
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "TP990021.1",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "LoadWireTerminal_4x4mm",
+     "pad_mm": [
+      4.0,
+      4.0
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    },
+    {
+     "pin": "TP990023.1",
+     "net": "AGND",
+     "class": "Ground",
+     "part_type": "LoadWireTerminal_4x4mm",
+     "pad_mm": [
+      4.0,
+      4.0
+     ],
+     "excluded": "FH12 land, through-hole pad, locked footprint or placement lock",
+     "0.6/0.3": false,
+     "0.45/0.20": false
+    }
+   ]
+  }
+ }
+}

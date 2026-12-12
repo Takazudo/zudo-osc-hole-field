@@ -1,0 +1,259 @@
+{
+ "changed_code": [
+  "scripts/pcbgen/prepare_source_planes.py prepare() (a7649204 and the DS-328 guard)",
+  "scripts/pcbgen/sexpr_canonical.py (new; used only by prepare())"
+ ],
+ "footprint_order_note": "Before DS-326 the step sorted owned footprints by reference after its save; since a7649204 it writes every source footprint block back in source order. An output can therefore differ from an older run of the same caller in footprint order only, never in a footprint block, which both versions require byte-equal to the source.",
+ "callers": [
+  {
+   "caller": "scripts/stack/studies/eight_layer_definitions/stage2_boards.sh (script entry; JR, JL, K)",
+   "class": "A",
+   "tracked_output": [
+    "boards/osc-jack-right/osc-jack-right.kicad_pcb",
+    "boards/osc-jack-left/osc-jack-left.kicad_pcb",
+    "boards/osc-core/osc-core.kicad_pcb",
+    "scripts/stack/studies/eight_layer_definitions/receipts/<board>-planes.json"
+   ],
+   "evidence": {
+    "reproduce.sh_commit": "161e74191094367053dbb04bc577fc7fd1676817",
+    "boards_byte_identical": true,
+    "planes_receipts_byte_identical": true,
+    "differing": [
+     "boards/osc-core/reports/drc.json",
+     "boards/osc-jack-left/reports/bottom.png",
+     "boards/osc-jack-left/reports/drc.json",
+     "boards/osc-jack-left/reports/top.png",
+     "boards/osc-jack-right/reports/bottom.png",
+     "boards/osc-jack-right/reports/drc.json",
+     "boards/osc-jack-right/reports/top.png"
+    ],
+    "untracked_new": [],
+    "drc_ds287_equal": {
+     "osc-jack-right": true,
+     "osc-jack-left": true,
+     "osc-core": true
+    }
+   },
+   "footprint_order": "byte-identical boards: source order equals the earlier reference order on all three"
+  },
+  {
+   "caller": "study scratch run (guard_check.sh, script entry) on .circuit-cache/v8r2-osc-jack-right",
+   "class": "B",
+   "tracked_output": null,
+   "output": ".circuit-cache/guard-osc-jack-right/osc-jack-right.kicad_pcb",
+   "output_sha256": "8c28906c5306e600e325b33283a40792eeeda0f2edf8b63f40711c074fbcfef9",
+   "evidence": "byte-identical to the a7649204 step's output (8c28906c5306e600e325b33283a40792eeeda0f2edf8b63f40711c074fbcfef9): True"
+  },
+  {
+   "caller": "study scratch run (guard_check.sh, script entry) on .circuit-cache/v8r2-osc-jack-left",
+   "class": "B",
+   "tracked_output": null,
+   "output": ".circuit-cache/guard-osc-jack-left/osc-jack-left.kicad_pcb",
+   "output_sha256": "068182762d23060f93c3bb155e80115149de3d406d89b0a12bf3d7125491df9d",
+   "evidence": "byte-identical to the a7649204 step's output (068182762d23060f93c3bb155e80115149de3d406d89b0a12bf3d7125491df9d): True"
+  },
+  {
+   "caller": "study scratch run (guard_check.sh, script entry) on .circuit-cache/v8-osc-core",
+   "class": "B",
+   "tracked_output": null,
+   "output": ".circuit-cache/guard-osc-core/osc-core.kicad_pcb",
+   "output_sha256": "70b7fe4887329a5b6d674bac328f9e4313b49841b7f71f9d28a683d775756184",
+   "evidence": "byte-identical to the a7649204 step's output (70b7fe4887329a5b6d674bac328f9e4313b49841b7f71f9d28a683d775756184): True"
+  },
+  {
+   "caller": "scripts/pcbgen/prepare_zones_only_check.py via test_prepare_zones_only.sh (oracle regression test)",
+   "class": "B",
+   "tracked_output": null,
+   "output": "test verdict only (temporary directory)",
+   "evidence": {
+    "exit": 0,
+    "log": [
+     "PASS: guard refused footprint C4115 moved in memory before the save",
+     "PASS: planes added (agnd_plane:In1.Cu, -12V_plane:In4.Cu, +12V_plane:In5.Cu); 1027 footprints byte-identical; swapped children of C4115"
+    ]
+   }
+  },
+  {
+   "caller": "scripts/stack/studies/variant_rebuild_8l/r2_check.sh, psf_check.sh, v8_run.sh (study scratch runs)",
+   "class": "B",
+   "tracked_output": [
+    "r2.json (r2_check.sh)"
+   ],
+   "evidence": "r2_check.sh ran the a7649204 step on v8r2 JR and JL (r2.json); psf_check.sh (psf.json) and v8_run.sh (K prepare row) are the DS-326 and DS-325 records on v8 K. guard_check.sh reran the hardened step on the same inputs (v8r2 JR, v8r2 JL, v8 K): each output byte-identical to the earlier output, so those records stand unchanged"
+  },
+  {
+   "caller": "scripts/pcbgen/build_control_ground_feasibility.py",
+   "class": "C",
+   "tracked_output": null,
+   "reason": "issue-38 disposable P candidate written to a fresh argument path and cache; nothing tracked. Its pinned inputs no longer match this tree, so it refuses before the plane step.",
+   "preconditions": {
+    "design/partition/control-ground-feasibility/candidate.json": {
+     "inputs_matching": 3,
+     "inputs_changed_or_absent": [
+      "bare_board",
+      "bare_drc",
+      "bare_geometry",
+      "bare_receipt"
+     ]
+    },
+    "design/partition/control-ground-feasibility/candidate-v4.json": {
+     "inputs_matching": 3,
+     "inputs_changed_or_absent": [
+      "bare_board",
+      "bare_drc",
+      "bare_geometry",
+      "bare_receipt"
+     ]
+    }
+   },
+   "why_unaltered": "Before DS-326 the step sorted owned footprints by reference after its save; since a7649204 it writes every source footprint block back in source order. An output can therefore differ from an older run of the same caller in footprint order only, never in a footprint block, which both versions require byte-equal to the source."
+  },
+  {
+   "caller": "scripts/pcbgen/build_core_ground_feasibility.py",
+   "class": "C",
+   "tracked_output": null,
+   "reason": "issue-43 disposable K ground prototype at a fresh argument path; nothing tracked. Its pinned inputs no longer match this tree (six-layer era), so it refuses before the plane step.",
+   "preconditions": {
+    "proposal_pin": true,
+    "definition_pin": true,
+    "main_via_plan_pin": true,
+    "header_stitch_plan_pin": true,
+    "stitch_unresolved": false,
+    "native_basis": {
+     ".circuit-cache/issue38-recovery/core-feasibility-v5/ground-feasibility-geometry.json": false
+    }
+   },
+   "why_unaltered": "Before DS-326 the step sorted owned footprints by reference after its save; since a7649204 it writes every source footprint block back in source order. An output can therefore differ from an older run of the same caller in footprint order only, never in a footprint block, which both versions require byte-equal to the source."
+  },
+  {
+   "caller": "scripts/pcbgen/build_peripheral_ground.py",
+   "class": "C",
+   "tracked_output": null,
+   "reason": "disposable O/EL candidates; it refuses whenever a canonical PCB exists or a pinned dependency changed, before the plane step.",
+   "preconditions": {
+    "osc-octave-1": {
+     "canonical_pcb_exists": true,
+     "definition_pin": true,
+     "dependencies_changed_or_absent": [
+      "design/boards/osc-octave-1.json",
+      "design/partition/partition.json",
+      "design/reports/io-partition.json",
+      "schematic/boards/osc-octave-1.net"
+     ]
+    },
+    "osc-octave-2": {
+     "canonical_pcb_exists": true,
+     "definition_pin": true,
+     "dependencies_changed_or_absent": [
+      "design/boards/osc-octave-2.json",
+      "design/partition/partition.json",
+      "design/reports/io-partition.json",
+      "schematic/boards/osc-octave-2.net"
+     ]
+    },
+    "osc-octave-3": {
+     "canonical_pcb_exists": true,
+     "definition_pin": true,
+     "dependencies_changed_or_absent": [
+      "design/boards/osc-octave-3.json",
+      "design/partition/partition.json",
+      "design/reports/io-partition.json",
+      "schematic/boards/osc-octave-3.net"
+     ]
+    },
+    "osc-octave-4": {
+     "canonical_pcb_exists": true,
+     "definition_pin": true,
+     "dependencies_changed_or_absent": [
+      "design/boards/osc-octave-4.json",
+      "design/partition/partition.json",
+      "design/reports/io-partition.json",
+      "schematic/boards/osc-octave-4.net"
+     ]
+    },
+    "osc-octave-5": {
+     "canonical_pcb_exists": true,
+     "definition_pin": true,
+     "dependencies_changed_or_absent": [
+      "design/boards/osc-octave-5.json",
+      "design/partition/partition.json",
+      "design/reports/io-partition.json",
+      "schematic/boards/osc-octave-5.net"
+     ]
+    },
+    "osc-stage-optical": {
+     "canonical_pcb_exists": true,
+     "definition_pin": true,
+     "dependencies_changed_or_absent": [
+      "design/boards/osc-stage-optical.json",
+      "design/partition/partition.json",
+      "design/reports/io-partition.json",
+      "schematic/boards/osc-stage-optical.net"
+     ]
+    }
+   },
+   "why_unaltered": "Before DS-326 the step sorted owned footprints by reference after its save; since a7649204 it writes every source footprint block back in source order. An output can therefore differ from an older run of the same caller in footprint order only, never in a footprint block, which both versions require byte-equal to the source."
+  },
+  {
+   "caller": "scripts/pcbgen/replay_power_candidate.py",
+   "class": "C",
+   "tracked_output": null,
+   "reason": "issue-38 power replay into a disposable argument path; its checkpoint board (sha256 pinned in design/partition/power-candidate/<board>.json) is neither tracked nor present, so it cannot be rerun.",
+   "preconditions": {
+    "osc-jack-left": {
+     "replay_checkpoint_sha256": "b0d3fc3e127a7f761c66e0324446c0826cdcc51ed0328c0ce829703c7d08695e",
+     "replay_checkpoint_tracked": false,
+     "parallel_source_sha256": "6bbef1c773b8365cb39cb26b51ead0f8f691b8bfe23f3742a663fd0f3961b4cb",
+     "parallel_source_tracked": false,
+     "checkpoint_paths_named": [
+      "boards/osc-jack-left/osc-jack-left.kicad_pcb",
+      "boards/osc-jack-left/osc-jack-left-surface140-clean.kicad_pcb"
+     ],
+     "checkpoint_paths_present": [
+      "boards/osc-jack-left/osc-jack-left.kicad_pcb"
+     ]
+    },
+    "osc-jack-right": {
+     "replay_checkpoint_sha256": "7ae9771554337af003432133b10a84f5206ac25cc865eb9699a47a4f3c02ac73",
+     "replay_checkpoint_tracked": false,
+     "parallel_source_sha256": "cad58ab0e3b0df930d5ba2e8653570cc05b62312d77f632586457aeab375954a",
+     "parallel_source_tracked": false,
+     "checkpoint_paths_named": [
+      "boards/osc-jack-right/osc-jack-right.kicad_pcb",
+      "boards/osc-jack-right/osc-jack-right-surface140-clean.kicad_pcb"
+     ],
+     "checkpoint_paths_present": [
+      "boards/osc-jack-right/osc-jack-right.kicad_pcb"
+     ]
+    }
+   },
+   "why_unaltered": "Before DS-326 the step sorted owned footprints by reference after its save; since a7649204 it writes every source footprint block back in source order. An output can therefore differ from an older run of the same caller in footprint order only, never in a footprint block, which both versions require byte-equal to the source."
+  },
+  {
+   "caller": "scripts/pcbgen/apply_parallel_feeds.py",
+   "class": "C",
+   "tracked_output": null,
+   "reason": "parallel-feed candidate into a fresh argument path and cache; its source board (sha256 pinned in <board>-parallel-feeds.json) is neither tracked nor present, so it cannot be rerun.",
+   "preconditions": {
+    "osc-jack-left": {
+     "parallel_source_sha256": "6bbef1c773b8365cb39cb26b51ead0f8f691b8bfe23f3742a663fd0f3961b4cb",
+     "parallel_source_tracked": false
+    },
+    "osc-jack-right": {
+     "parallel_source_sha256": "cad58ab0e3b0df930d5ba2e8653570cc05b62312d77f632586457aeab375954a",
+     "parallel_source_tracked": false
+    }
+   },
+   "why_unaltered": "Before DS-326 the step sorted owned footprints by reference after its save; since a7649204 it writes every source footprint block back in source order. An output can therefore differ from an older run of the same caller in footprint order only, never in a footprint block, which both versions require byte-equal to the source."
+  },
+  {
+   "caller": "design/partition/model-history/** (three archived builder sources importing prepare)",
+   "class": "C",
+   "tracked_output": null,
+   "reason": "archived source bytes kept for hash identity (historical_model_test_view.py reads them as bytes); never executed, so they produce no output.",
+   "why_unaltered": "not executed"
+  }
+ ],
+ "tracked_output_in_class_c": [],
+ "pass": true
+}

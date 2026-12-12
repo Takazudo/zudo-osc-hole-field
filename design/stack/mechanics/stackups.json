@@ -13,11 +13,11 @@
   "sources": {
     "S-PLAN": {
       "path": "doc/src/content/docs/decisions/osc-direct-stack-plan.mdx",
-      "sha256": "18eb6e60d81c45df0a594f464e5fb6fb6faac900e589934086af7947cc968ff4"
+      "sha256": "5df53b2e8c9dd4b255021a10d3f6477fdb1d456ac2b7a6db1267b6df257a1c1d"
     },
     "S-PART": {
       "path": "design/partition/partition.json",
-      "sha256": "7e3f5a39b001f80f38572c837a60e197fbb08ae588296e1d3bcb1339718db48f"
+      "sha256": "f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b82f973eda91ba5c906ec521a"
     },
     "S-MECH": {
       "path": "design/partition/mechanical-candidate.json",
@@ -131,7 +131,7 @@
     },
     "S-GEOM": {
       "path": "design/stack/geometry/stack-candidate.json",
-      "sha256": "9bd03493c0a98c36357c90ee56e86dec57eb3dd5d0793a84f49f34f1c5d25f54",
+      "sha256": "502a3726e9b164b1b0864fe3e2f76ca95f56762aed92d9af5ffea568ac59cb18",
       "note": "XY only. The candidate still holds the plan-page heights; the mechanics take heights from parameters.da01."
     },
     "S-DS": {
@@ -1248,11 +1248,11 @@
     "sources": {
       "stack_candidate": {
         "path": "design/stack/geometry/stack-candidate.json",
-        "sha256": "9bd03493c0a98c36357c90ee56e86dec57eb3dd5d0793a84f49f34f1c5d25f54"
+        "sha256": "502a3726e9b164b1b0864fe3e2f76ca95f56762aed92d9af5ffea568ac59cb18"
       },
       "partition": {
         "path": "design/partition/partition.json",
-        "sha256": "7e3f5a39b001f80f38572c837a60e197fbb08ae588296e1d3bcb1339718db48f"
+        "sha256": "f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b82f973eda91ba5c906ec521a"
       },
       "placements_lock": {
         "path": "design/grid/placements.lock.json",
@@ -1340,7 +1340,7 @@
       "P": {
         "bbox_mm": [
           1.0,
-          176.0,
+          167.465,
           317.0,
           292.0
         ],
@@ -1973,6 +1973,36 @@
         "d_K_plus": 38.0
       },
       {
+        "id": "JL-K-26",
+        "family": "JL/K",
+        "board": "JL",
+        "joint": "JL",
+        "xy": [
+          142,
+          122
+        ],
+        "positions_candidate": 6,
+        "d_front_base": 41.6293,
+        "d_K_base": 41.6293,
+        "d_front_plus": 41.6293,
+        "d_K_plus": 41.6293
+      },
+      {
+        "id": "JL-K-27",
+        "family": "JL/K",
+        "board": "JL",
+        "joint": "JL",
+        "xy": [
+          159,
+          122
+        ],
+        "positions_candidate": 6,
+        "d_front_base": 50.9902,
+        "d_K_base": 50.9902,
+        "d_front_plus": 50.9902,
+        "d_K_plus": 50.9902
+      },
+      {
         "id": "JL-K-3",
         "family": "JL/K",
         "board": "JL",
@@ -2438,6 +2468,36 @@
         "d_K_plus": 10.0
       },
       {
+        "id": "JR-K-28",
+        "family": "JR/K",
+        "board": "JR",
+        "joint": "JR",
+        "xy": [
+          193,
+          24
+        ],
+        "positions_candidate": 6,
+        "d_front_base": 118.5095,
+        "d_K_base": 118.5095,
+        "d_front_plus": 36.7696,
+        "d_K_plus": 36.7696
+      },
+      {
+        "id": "JR-K-29",
+        "family": "JR/K",
+        "board": "JR",
+        "joint": "JR",
+        "xy": [
+          227,
+          24
+        ],
+        "positions_candidate": 6,
+        "d_front_base": 84.5133,
+        "d_K_base": 84.5133,
+        "d_front_plus": 14.0,
+        "d_K_plus": 14.0
+      },
+      {
         "id": "JR-K-3",
         "family": "JR/K",
         "board": "JR",
@@ -2451,6 +2511,21 @@
         "d_K_base": 85.9098,
         "d_front_plus": 0.0,
         "d_K_plus": 0.0
+      },
+      {
+        "id": "JR-K-30",
+        "family": "JR/K",
+        "board": "JR",
+        "joint": "JR",
+        "xy": [
+          295,
+          24
+        ],
+        "positions_candidate": 6,
+        "d_front_base": 16.568,
+        "d_K_base": 16.568,
+        "d_front_plus": 16.568,
+        "d_K_plus": 16.568
       },
       {
         "id": "JR-K-4",
@@ -4656,6 +4731,8 @@
           "JL-K-23",
           "JL-K-24",
           "JL-K-25",
+          "JL-K-26",
+          "JL-K-27",
           "JL-K-3",
           "JL-K-4",
           "JL-K-5",
@@ -4675,6 +4752,8 @@
           "JR-K-2",
           "JR-K-22",
           "JR-K-23",
+          "JR-K-28",
+          "JR-K-29",
           "JR-K-3",
           "JR-K-4",
           "JR-K-5",
@@ -4813,10 +4892,10 @@
       "k_regions": {
         "posts_and_sleeves": {
           "interior_bay": {
-            "radius_mm": 79.6241,
+            "radius_mm": 77.0,
             "centre_xy": [
-              159.0,
-              88.0
+              175.0,
+              85.0
             ]
           },
           "edge_region_low_y": {
@@ -4840,16 +4919,16 @@
         },
         "posts_only": {
           "interior_bay": {
-            "radius_mm": 79.6241,
+            "radius_mm": 77.0,
             "centre_xy": [
-              159.0,
-              88.0
+              175.0,
+              85.0
             ]
           },
           "edge_region_low_y": {
-            "span_mm": 156.205,
+            "span_mm": 155.9776,
             "point_xy": [
-              4.0,
+              314.0,
               8.0
             ]
           },
@@ -5260,6 +5339,14 @@
       "k_outline": [
         [
           4,
+          118.5
+        ],
+        [
+          98,
+          118.5
+        ],
+        [
+          98,
           8
         ],
         [
@@ -5286,16 +5373,16 @@
       "regions": {
         "posts_only": {
           "interior_bay": {
-            "radius_mm": 79.6241,
+            "radius_mm": 77.0,
             "centre_xy": [
-              159.0,
-              88.0
+              175.0,
+              85.0
             ]
           },
           "edge_region_low_y": {
-            "span_mm": 156.205,
+            "span_mm": 156.0905,
             "point_xy": [
-              4.0,
+              314.0,
               8.0
             ]
           },
@@ -5312,9 +5399,9 @@
             175.0
           ],
           "farthest": {
-            "span_mm": 156.205,
+            "span_mm": 156.0905,
             "point_xy": [
-              4.0,
+              314.0,
               8.0
             ]
           }
@@ -5323,7 +5410,7 @@
           "interior_bay": {
             "radius_mm": 76.0,
             "centre_xy": [
-              80.0,
+              220.0,
               84.0
             ]
           },
@@ -5358,7 +5445,7 @@
           "interior_bay": {
             "radius_mm": 76.0,
             "centre_xy": [
-              80.0,
+              220.0,
               84.0
             ]
           },
@@ -5478,7 +5565,7 @@
             ],
             "footprints_within_8_mm": [],
             "board_file": "boards/osc-core/osc-core.kicad_pcb",
-            "board_sha256": "7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22"
+            "board_sha256": "e866406a65645fb0cc3a126b63c55172b0a8e5a1af2808132dd7665f1f1aa2f1"
           },
           "JL": {
             "edge_distances_mm": [
@@ -5509,7 +5596,7 @@
             ],
             "footprints_within_8_mm": [],
             "board_file": "boards/osc-jack-left/osc-jack-left.kicad_pcb",
-            "board_sha256": "2cd30044054fcdbf8c94de27515a5bc763e98de12c0f3df212cf5d84ded1ee19"
+            "board_sha256": "94d79e3d0b5db1ea7209eb4034c9e6206f8f96d5fe2afc73c92802adffc3e53b"
           }
         },
         "JR-SUP-1": {
@@ -5542,7 +5629,7 @@
             ],
             "footprints_within_8_mm": [],
             "board_file": "boards/osc-core/osc-core.kicad_pcb",
-            "board_sha256": "7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22"
+            "board_sha256": "e866406a65645fb0cc3a126b63c55172b0a8e5a1af2808132dd7665f1f1aa2f1"
           },
           "JR": {
             "edge_distances_mm": [
@@ -5634,17 +5721,25 @@
               }
             ],
             "board_file": "boards/osc-jack-right/osc-jack-right.kicad_pcb",
-            "board_sha256": "653b20312851fad1dcf1a90806c1fdc558edf32dfc25d6675b43bb100ff9b3c1"
+            "board_sha256": "1dc550996816da9f03815230de811fb47dea5b1f3a615f49a75637c5ee0bb423"
           }
         }
       }
     },
     "a6": {
       "fixing_file": "design/stack/fixings/fixing-sites.json",
-      "fixings_array_sha256": "8ed2b59d2d1fe81afac5e23c3846dce39256903dd6a612e80d461b1049f51293",
+      "fixings_array_sha256": "9f7aba5ef5d805144d0de7c81fe5ee16476af0c94ddd635a755f201ede006f23",
       "k_outline": [
         [
           4,
+          118.5
+        ],
+        [
+          98,
+          118.5
+        ],
+        [
+          98,
           8
         ],
         [
@@ -5918,10 +6013,10 @@
           ],
           "regions": {
             "interior_bay": {
-              "radius_mm": 79.6241,
+              "radius_mm": 77.0,
               "centre_xy": [
-                159.0,
-                88.0
+                175.0,
+                85.0
               ]
             },
             "edge_region_low_y": {
@@ -6450,10 +6545,10 @@
           ],
           "regions": {
             "interior_bay": {
-              "radius_mm": 79.6241,
+              "radius_mm": 77.0,
               "centre_xy": [
-                159.0,
-                88.0
+                175.0,
+                85.0
               ]
             },
             "edge_region_low_y": {
@@ -6709,10 +6804,10 @@
           ],
           "regions": {
             "interior_bay": {
-              "radius_mm": 79.6241,
+              "radius_mm": 77.0,
               "centre_xy": [
-                159.0,
-                88.0
+                175.0,
+                85.0
               ]
             },
             "edge_region_low_y": {
@@ -6968,10 +7063,10 @@
           ],
           "regions": {
             "interior_bay": {
-              "radius_mm": 79.6241,
+              "radius_mm": 77.0,
               "centre_xy": [
-                159.0,
-                88.0
+                175.0,
+                85.0
               ]
             },
             "edge_region_low_y": {
@@ -7391,6 +7486,13 @@
         "P": "unchanged: compliant take-up, P free in Z"
       },
       "joint_chain": "Selector row: K against panel + two SMT floats + leg float + hole and aperture positions, against 0.2 mm"
+    }
+  ],
+  "source_refreshes": [
+    {
+      "date": "2026-11-27",
+      "base": "80569b5375087df519b79ead67d1bf56c16301e6",
+      "reason": "Inherited stale pins. S-GEOM: geometry block re-derived with --refresh-geometry (MC04-S7 rev 13 adds JL-K-26/27 and JR-K-28..30; 197 -> 202 rigid K pairs); every pass/miss word unchanged. S-PART: the six cited terms (panel 2.0 mm, boards 1.6 mm, EL 0.4 mm, jack shoulder 8 mm, toggle body 8.64 mm, P face z -11.8 mm) equal the current file. S-PLAN: only the heat row changed (thermal refresh); the cited 5.2 mm SUB toggle hole is unchanged."
     }
   ]
 }

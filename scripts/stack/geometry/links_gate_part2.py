@@ -50,7 +50,13 @@ def limits_of(gopts):
 
 
 def link_signals(r):
-    return [(p['net'], p['class'], p['site']) for p in r['positions'] if p['kind'] == 'signal']
+    """(net, class, site, fields) of each signal; fields keep the panel LED of an LED or CLIP line."""
+    return [(p['net'], p['class'], p['site'], lg.led_field(p['class'], p.get('led')))
+            for p in r['positions'] if p['kind'] == 'signal']
+
+
+def leds_of(sigs):
+    return [s[3].get('led') if len(s) > 3 else None for s in sigs]
 
 
 def live(out):
@@ -83,7 +89,7 @@ def ride(ctx, link, signals, hosts, state, site_by, limits, why=None):
             if d > limits[sig[1]] + 1e-9:
                 break
             cur = tmp.get(hid, state[hid])
-            need = lg.circuits_needed([s[1] for s in cur] + [sig[1]], ctx.rule)
+            need = lg.circuits_needed([s[1] for s in cur] + [sig[1]], ctx.rule, leds_of(cur + [sig]))
             if need is not None and need <= h['circuits']:
                 host = (hid, d, cur)
                 break
@@ -108,7 +114,7 @@ def reallocate(ctx, host, sigs, origin):
             p['rider_from'] = origin[(p['site'], p['net'])]
     host.update({'positions': pos, 'signals': len(sigs), 'grounds': sum(1 for p in pos if p['kind'] == 'ground'),
                  'unused': sum(1 for p in pos if p['kind'] == 'unused'),
-                 'circuits_needed': lg.circuits_needed([s[1] for s in sigs], ctx.rule)})
+                 'circuits_needed': lg.circuits_needed([s[1] for s in sigs], ctx.rule, leds_of(sigs))})
 
 
 def apply_ride(ctx, out, link, plan, tmp, origin, gone):
@@ -756,8 +762,9 @@ def check_riders(ctx, doc, site_by):
     checked with every other link by links_gate.check (every signal on exactly one link, DS-62/77/78)."""
     errs = []
     limits = limits_of(ctx.gopts)
-    by = {r['id']: r for r in doc['links']}
-    for r in doc['links']:
+    links_ = lg.searched_links(doc['links'])  # the consolidation riders are part 2's, at the searched positions
+    by = {r['id']: r for r in links_}
+    for r in links_:
         for x in r.get('riders_out', []):
             h = by.get(x['host'])
             tag = '%s: rider %s of %s' % (r['id'], x['net'], x['site'])
@@ -857,7 +864,7 @@ def check_replacement(ctx, inp, doc):
     load_part2_inputs(inp)
     errs = []
     rows = doc['replacement']['footprints']
-    links_ = doc['links']
+    links_ = lg.searched_links(doc['links'])
     scope = replacement_scope(ctx, inp, links_)
     if sorted(scope) != sorted((r['board'], r['ref']) for r in rows):
         errs.append('re-placement scope differs from the displaced footprints of the record')

@@ -1,0 +1,645 @@
+{
+ "schema_version": 1,
+ "brief": "DS-327 Revision 1, JR block relief study (mc04-jr-block-relief-study-brief-20261205.md)",
+ "status": "UNVALIDATED DRAFT; scratch placements only, nothing adopted; #318 stays HOLD",
+ "start_commit": "dc054ef9",
+ "scratch_boards": {
+  "jr-L1": {
+   "path": ".circuit-cache/jr-relief2-scratch/run1/jr-L1/",
+   "label": "scratch, not a candidate"
+  },
+  "jr-L2": {
+   "path": ".circuit-cache/jr-relief2-scratch/run1/jr-L2/",
+   "label": "scratch, not a candidate"
+  },
+  "k-L2": {
+   "path": ".circuit-cache/jr-relief2-scratch/run1/k-L2/",
+   "label": "scratch, not a candidate"
+  }
+ },
+ "acceptance": {
+  "Inputs": {
+   "pass": true,
+   "inputs_before_all_equal": true,
+   "inputs_after_all_equal": true,
+   "lock_sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8",
+   "lock_byte_equal": true,
+   "git_status_outside_folder": [],
+   "start_commit": "dc054ef9"
+  },
+  "Fixed parts": {
+   "pass": true,
+   "rows": {
+    "1": {
+     "fixed_parts_in_move_list": [],
+     "unmoved_parts_changed": [],
+     "apply_record_verdict": "PASS",
+     "apply_unchanged": {
+      "nets": true,
+      "edge": true,
+      "zones": true,
+      "tracks": true,
+      "rules": true
+     },
+     "fh12_identical_to_base": true
+    },
+    "2": {
+     "fixed_parts_in_move_list": [],
+     "unmoved_parts_changed": [],
+     "apply_record_verdict": "PASS",
+     "apply_unchanged": {
+      "nets": true,
+      "edge": true,
+      "zones": true,
+      "tracks": true,
+      "rules": true
+     },
+     "fh12_identical_to_base": true
+    },
+    "K 2": {
+     "fixed_parts_in_move_list": [],
+     "unmoved_parts_changed": [],
+     "apply_record_verdict": "PASS",
+     "apply_unchanged": {
+      "nets": true,
+      "edge": true,
+      "zones": true,
+      "tracks": true,
+      "rules": true
+     },
+     "fh12_identical_to_base": true
+    }
+   }
+  },
+  "Congruence": {
+   "envelope": "not congruent",
+   "offset": "not congruent",
+   "mix4_vca": "not congruent",
+   "wavefolder": "one instance on JR: congruence cannot be tested; a family rule is its instance rule",
+   "noise": "one instance on JR: congruence cannot be tested; a family rule is its instance rule"
+  },
+  "Demand": {
+   "unsited_pins": 259,
+   "in_families": 256,
+   "outside_the_families": 3,
+   "open_edges": 282,
+   "edges_by_family_and_sort": {
+    "envelope": {
+     "no via site": 61,
+     "no channel": 45
+    },
+    "offset": {
+     "no via site": 65,
+     "no channel": 21
+    },
+    "mix4_vca": {
+     "no via site": 37,
+     "no channel": 23
+    },
+    "wavefolder": {
+     "no via site": 10,
+     "no channel": 6
+    },
+    "noise": {
+     "no via site": 1
+    },
+    "outside the families": {
+     "no channel": 12,
+     "no via site": 1
+    }
+   },
+   "all_assigned": true
+  },
+  "Levels": {
+   "L1 envelope": {
+    "parts_moved": 1,
+    "largest_move_mm": 0.25,
+    "face_changes": 0,
+    "verdict": "accepted",
+    "parts_without_seat": null,
+    "level3_area_sum_mm2": null
+   },
+   "L1 offset": {
+    "parts_moved": 0,
+    "largest_move_mm": 0.0,
+    "face_changes": 0,
+    "verdict": "no relief: no shift is legal in every instance where its pin role is unsited",
+    "parts_without_seat": null,
+    "level3_area_sum_mm2": null
+   },
+   "L1 mix4_vca": {
+    "parts_moved": 2,
+    "largest_move_mm": 1.0,
+    "face_changes": 0,
+    "verdict": "accepted",
+    "parts_without_seat": null,
+    "level3_area_sum_mm2": null
+   },
+   "L1 wavefolder": {
+    "parts_moved": 0,
+    "largest_move_mm": 0.0,
+    "face_changes": 0,
+    "verdict": "no relief: no shift is legal in every instance where its pin role is unsited",
+    "parts_without_seat": null,
+    "level3_area_sum_mm2": null
+   },
+   "L1 noise": {
+    "parts_moved": 0,
+    "largest_move_mm": 0.0,
+    "face_changes": 0,
+    "verdict": "no relief: no shift is legal in every instance where its pin role is unsited",
+    "parts_without_seat": null,
+    "level3_area_sum_mm2": null
+   },
+   "L2 envelope": {
+    "parts_moved": 55,
+    "largest_move_mm": 21.8893,
+    "face_changes": 0,
+    "verdict": "accepted as partial: 66 parts found no seat; level 3 area measured",
+    "parts_without_seat": 66,
+    "level3_area_sum_mm2": 695.1159
+   },
+   "L2 offset": {
+    "parts_moved": 42,
+    "largest_move_mm": 32.7025,
+    "face_changes": 4,
+    "verdict": "accepted as partial: 70 parts found no seat; level 3 area measured",
+    "parts_without_seat": 70,
+    "level3_area_sum_mm2": 579.6339
+   },
+   "L2 mix4_vca": {
+    "parts_moved": 15,
+    "largest_move_mm": 16.375,
+    "face_changes": 0,
+    "verdict": "accepted as partial: 57 parts found no seat; level 3 area measured",
+    "parts_without_seat": 57,
+    "level3_area_sum_mm2": 322.489
+   },
+   "L2 wavefolder": {
+    "parts_moved": 2,
+    "largest_move_mm": 2.136,
+    "face_changes": 0,
+    "verdict": "accepted as partial: 11 parts found no seat; level 3 area measured",
+    "parts_without_seat": 11,
+    "level3_area_sum_mm2": 102.3203
+   },
+   "L2 noise": {
+    "parts_moved": 0,
+    "largest_move_mm": 0.0,
+    "face_changes": 0,
+    "verdict": "no fine-pitch part in the family: level 2 does not apply",
+    "parts_without_seat": 0,
+    "level3_area_sum_mm2": 0
+   }
+  },
+  "Level 3 board sum mm2": 1699.5591,
+  "Geometry and guards": {
+   "1": {
+    "geometry_pass": true,
+    "guards_pass": true,
+    "new_drc_errors": 0,
+    "parity": 0,
+    "courtyard_overlaps": 0,
+    "guard_failures_by_instance": {}
+   },
+   "2": {
+    "geometry_pass": true,
+    "guards_pass": true,
+    "new_drc_errors": 0,
+    "parity": 0,
+    "courtyard_overlaps": 0,
+    "guard_failures_by_instance": {}
+   }
+  },
+  "Via sites": [
+   {
+    "board": "base",
+    "census_free": {
+     "1.0": 1983,
+     "2.0": 2081,
+     "3.0": 2122
+    },
+    "census_greedy": {
+     "1.0": 1862,
+     "2.0": 1940,
+     "3.0": 1972
+    },
+    "pins_with_no_site_alone": {
+     "1.0": 297,
+     "2.0": 199,
+     "3.0": 158
+    },
+    "stacked_different_net_pairs": 549,
+    "trial_unsited_signal_pins": 229,
+    "trial_unsited_pins": 259,
+    "trial_unsited_by_class": {
+     "Default": 229,
+     "Ground": 28,
+     "Rails": 2
+    },
+    "trial_escapes": "280 of 280",
+    "trial_m1": "194 of 194",
+    "trial_class6_connections": "1869 of 2128",
+    "trial_m2_nodes_complete": "53 of 56",
+    "trial_status": "COMPLETE"
+   },
+   {
+    "board": "level 1",
+    "census_free": {
+     "1.0": 1985,
+     "2.0": 2082,
+     "3.0": 2122
+    },
+    "census_greedy": {
+     "1.0": 1862,
+     "2.0": 1941,
+     "3.0": 1974
+    },
+    "pins_with_no_site_alone": {
+     "1.0": 295,
+     "2.0": 198,
+     "3.0": 158
+    },
+    "stacked_different_net_pairs": 550,
+    "trial_unsited_signal_pins": 226,
+    "trial_unsited_pins": 256,
+    "trial_unsited_by_class": {
+     "Default": 226,
+     "Ground": 28,
+     "Rails": 2
+    },
+    "trial_escapes": "280 of 280",
+    "trial_m1": "194 of 194",
+    "trial_class6_connections": "1872 of 2128",
+    "trial_m2_nodes_complete": "53 of 56",
+    "trial_status": "COMPLETE"
+   },
+   {
+    "board": "level 2",
+    "census_free": {
+     "1.0": 2003,
+     "2.0": 2105,
+     "3.0": 2141
+    },
+    "census_greedy": {
+     "1.0": 1880,
+     "2.0": 1963,
+     "3.0": 1993
+    },
+    "pins_with_no_site_alone": {
+     "1.0": 277,
+     "2.0": 175,
+     "3.0": 139
+    },
+    "stacked_different_net_pairs": 535,
+    "trial_unsited_signal_pins": 222,
+    "trial_unsited_pins": 247,
+    "trial_unsited_by_class": {
+     "Default": 222,
+     "Ground": 23,
+     "Rails": 2
+    },
+    "trial_escapes": "280 of 280",
+    "trial_m1": "194 of 194",
+    "trial_class6_connections": "1916 of 2163",
+    "trial_m2_nodes_complete": "53 of 56",
+    "trial_status": "COMPLETE"
+   }
+  ],
+  "K carry-over": {
+   "envelope": {
+    "level2": "accepted as partial: 109 parts found no seat; level 3 area measured",
+    "parts_moved": 62,
+    "face_changes": 1,
+    "parts_without_seat": 109,
+    "level3_area_sum_mm2": 951.2802,
+    "instances_without_full_reserve": {
+     "E1": 14,
+     "E2": 23,
+     "E3": 15,
+     "E4": 22,
+     "E5": 21,
+     "E6": 14
+    },
+    "guard_breaches_by_instance": {}
+   },
+   "offset": {
+    "level2": "accepted as partial: 12 parts found no seat; level 3 area measured",
+    "parts_moved": 4,
+    "face_changes": 0,
+    "parts_without_seat": 12,
+    "level3_area_sum_mm2": 49.3116,
+    "instances_without_full_reserve": {
+     "A04": 12
+    },
+    "guard_breaches_by_instance": {}
+   },
+   "mix4_vca": {
+    "level2": "no fine-pitch part in the family: level 2 does not apply",
+    "parts_moved": 0,
+    "face_changes": 0,
+    "parts_without_seat": 0,
+    "level3_area_sum_mm2": 0,
+    "instances_without_full_reserve": {},
+    "guard_breaches_by_instance": {}
+   },
+   "wavefolder": {
+    "level2": "accepted as partial: 4 parts found no seat; level 3 area measured",
+    "parts_moved": 3,
+    "face_changes": 0,
+    "parts_without_seat": 4,
+    "level3_area_sum_mm2": 18.4101,
+    "instances_without_full_reserve": {
+     "W1": 4
+    },
+    "guard_breaches_by_instance": {}
+   },
+   "noise": {
+    "level2": "no fine-pitch part in the family: level 2 does not apply",
+    "parts_moved": 0,
+    "face_changes": 0,
+    "parts_without_seat": 0,
+    "level3_area_sum_mm2": 0,
+    "instances_without_full_reserve": {},
+    "guard_breaches_by_instance": {}
+   }
+  },
+  "Reproducibility": {
+   "pass": true,
+   "files_compared": 560,
+   "byte_identical": 449,
+   "equal_after_named_terms": 111,
+   "differences": []
+  },
+  "Base trial against pilot 6": {
+   "reproduces_figures": true,
+   "records_equal_less_timing": true,
+   "per_class": {
+    "1": {
+     "class": "escapes",
+     "record_equal_less_timing": true,
+     "keys_differing": [],
+     "pilot6": {
+      "segments": 317,
+      "vias": 279
+     },
+     "base_trial": {
+      "segments": 317,
+      "vias": 279
+     },
+     "drc_pilot6": {
+      "errors": 0,
+      "parity": 0,
+      "unconnected": 499
+     },
+     "drc_base_trial": {
+      "errors": 0,
+      "parity": 0,
+      "unconnected": 499
+     }
+    },
+    "2": {
+     "class": "m1",
+     "record_equal_less_timing": true,
+     "keys_differing": [],
+     "pilot6": {
+      "segments": 443,
+      "vias": 198
+     },
+     "base_trial": {
+      "segments": 443,
+      "vias": 198
+     },
+     "drc_pilot6": {
+      "errors": 0,
+      "parity": 0,
+      "unconnected": 499
+     },
+     "drc_base_trial": {
+      "errors": 0,
+      "parity": 0,
+      "unconnected": 499
+     }
+    },
+    "3": {
+     "class": "m2",
+     "record_equal_less_timing": true,
+     "keys_differing": [],
+     "pilot6": {
+      "segments": 990,
+      "vias": 155
+     },
+     "base_trial": {
+      "segments": 990,
+      "vias": 155
+     },
+     "drc_pilot6": {
+      "errors": 0,
+      "parity": 0,
+      "unconnected": 499
+     },
+     "drc_base_trial": {
+      "errors": 0,
+      "parity": 0,
+      "unconnected": 499
+     }
+    },
+    "4": {
+     "class": "m3",
+     "record_equal_less_timing": true,
+     "keys_differing": [],
+     "pilot6": {
+      "segments": 26,
+      "vias": 1
+     },
+     "base_trial": {
+      "segments": 26,
+      "vias": 1
+     },
+     "drc_pilot6": {
+      "errors": 0,
+      "parity": 0,
+      "unconnected": 499
+     },
+     "drc_base_trial": {
+      "errors": 0,
+      "parity": 0,
+      "unconnected": 499
+     }
+    },
+    "5": {
+     "class": "local",
+     "record_equal_less_timing": true,
+     "keys_differing": [],
+     "pilot6": {
+      "segments": 363,
+      "vias": 0
+     },
+     "base_trial": {
+      "segments": 363,
+      "vias": 0
+     },
+     "drc_pilot6": {
+      "errors": 0,
+      "parity": 0,
+      "unconnected": 499
+     },
+     "drc_base_trial": {
+      "errors": 0,
+      "parity": 0,
+      "unconnected": 499
+     }
+    },
+    "6": {
+     "class": "fanout",
+     "record_equal_less_timing": true,
+     "keys_differing": [],
+     "pilot6": {
+      "segments": 1926,
+      "vias": 1663
+     },
+     "base_trial": {
+      "segments": 1926,
+      "vias": 1663
+     },
+     "drc_pilot6": {
+      "errors": 0,
+      "parity": 0,
+      "unconnected": 499
+     },
+     "drc_base_trial": {
+      "errors": 0,
+      "parity": 0,
+      "unconnected": 499
+     }
+    }
+   },
+   "pilot6_figures": {
+    "escapes": "280 of 280",
+    "m1": "194 of 194",
+    "class6_connections": 2128,
+    "class6_completed": 1869,
+    "unsited_by_class": {
+     "Default": 229,
+     "Ground": 28,
+     "Rails": 2
+    },
+    "unsited_pins": 259
+   },
+   "base_trial_figures": {
+    "escapes": "280 of 280",
+    "escape_signal_vias": 118,
+    "m1": "194 of 194",
+    "m1_via_failed": 0,
+    "m2_nodes": 56,
+    "m2_nodes_complete": 53,
+    "class6_connections": 2128,
+    "class6_completed": 1869,
+    "unsited_pins": 259,
+    "unsited_signal_pins": 229,
+    "unsited_by_class": {
+     "Default": 229,
+     "Ground": 28,
+     "Rails": 2
+    },
+    "unsited_by_cause": {
+     "earlier copper": 74,
+     "inverting-node copper": 5,
+     "keep-out": 15,
+     "opposite-face pad": 20,
+     "same-face pad (own part)": 145
+    }
+   },
+   "brief_baseline_note": "the brief's baseline of 234 unsited signal pins is pilot 5's figure; pilot 6's class 6 record gives 229 unsited Default (signal) pins"
+  },
+  "Exit": {
+   "code": 0,
+   "stops": []
+  },
+  "Durable copy": {
+   "path": "/mnt/project-files/osc-fh12-variant/jr-block-relief/",
+   "hash_list": "SHA256SUMS",
+   "status": "see durable-files.sha256 and the README"
+  }
+ },
+ "attempts": [
+  {
+   "id": 1,
+   "when": "2026-12-05 01:58 to 02:04 UTC",
+   "what": "regen-all at the start",
+   "outcome": "the first call ran past the Bash timeout into the background and a second copy was started while it still ran; the second was stopped; the first ended rc 0 with circuit:check PASS; regen-all was then rerun alone for a clean log (rc 0, no tracked change)",
+   "cost": "about 6 min",
+   "reused": "only the clean rerun's log"
+  },
+  {
+   "id": 2,
+   "when": "2026-12-05 02:00",
+   "what": "seed.py inputs-before check",
+   "outcome": "board definitions were first pinned at d23e1bc1; a later verify found them changed since (a835f16f, the eight-layer definitions, DS-319 stage 2) and the pin was moved to the start commit dc054ef9, which matches the v8 base; the before-record of that first check is kept as it was",
+   "cost": "none"
+  },
+  {
+   "id": 3,
+   "when": "2026-12-05 02:12 to 02:32",
+   "what": "first level script runs (development)",
+   "outcome": "two runs stopped by hand because the seat search was too slow (about 15 CPU minutes without finishing); a courtyard prefilter and a pad-centre guard prefilter were added (necessary conditions only, same results)",
+   "cost": "about 25 min",
+   "reused": "nothing"
+  },
+  {
+   "id": 4,
+   "when": "2026-12-05 02:48",
+   "what": "queued base proof read (heavy-guard)",
+   "outcome": "stopped while still queued behind another worktree's heavy run, before it started; its work was folded into run 1",
+   "cost": "none (never started)"
+  },
+  {
+   "id": 5,
+   "when": "2026-12-05 02:48 to 03:00",
+   "what": "run 1 of stages 2 and 3, first launch",
+   "outcome": "STOPPED by the executor: the level 1 scratch board's native DRC showed a new error-severity item, shorting_items between U5203 pad 5 (AGND, moved 2.0 mm by a level 1 shift) and the TN through-hole pad of J1208. The legality test checked courtyards, regions, pad keep-outs and reserves, but not pad-to-pad, pad-to-hole or pad-to-edge clearance. Fix: rb_lib.State.legal now keeps the class clearance between pads sharing a copper layer, the hole clearance to every drill, hole to hole, and the copper-to-edge clearance, each with the census margin of 0.01 mm, unless the base pair was already closer. The stopped run's outputs (levels, moves, scratch boards, the base and L1 proof reads) were deleted and are not reused",
+   "cost": "about 12 min"
+  },
+  {
+   "id": 6,
+   "when": "2026-12-05 03:02 to 04:22 UTC",
+   "what": "run 1, second launch (after the clearance fix)",
+   "outcome": "the base proof reads and the base trial completed (the base trial equals pilot 6: records of classes 1 to 6 equal apart from process time, board after class 6 and class 6 proposal byte-identical); the level 1 trial completed; the level 2 scratch board showed six new DRC error-severity items (two courtyards_overlap where a moved courtyard touched a jack courtyard edge, three pth_inside_courtyard where a moved courtyard held a jack's plated hole, one items_not_allowed where a moved courtyard entered a POWER keep-out), so the trial gate gave it no trial, and proof.py then failed on a path. Fix: legality now treats a touching courtyard as an overlap (KiCad's test), refuses a courtyard holding another part's hole and a hole inside another courtyard, and refuses a courtyard entering a keep-out that forbids pads (all generator keep-outs forbid pads, tracks and vias together), each unless the base already had it. The levels, moves, scratch boards and level proof reads and the level 1 trial of this launch are deleted and not reused; the base proof reads and the base trial are kept (their inputs and scripts do not depend on the levels) and the run is completed with KEEP_BASE=1",
+   "cost": "about 80 min, of which the level 1 trial 28 min"
+  },
+  {
+   "id": 7,
+   "when": "2026-12-05 03:24 to 04:22 UTC",
+   "what": "run 2, first launch (started early to overlap)",
+   "outcome": "stopped by the executor after the run 1 level 2 finding, during its proof reads; all its output is deleted and not reused",
+   "cost": "queue time and about 5 min of proof reads"
+  },
+  {
+   "id": 8,
+   "when": "2026-12-05 06:52 UTC",
+   "what": "run 1 step 5 (proof.py) in the chained launch",
+   "outcome": "proof.py failed (rc 1) on the class 2 record: it subtracted the M1 pair and failure lists instead of their lengths; the figure was fixed to use list lengths and step 5 alone was rerun on the unchanged run 1 trees (rc 0, log run1-step5-rerun.log); run 2, started by the same chain before the fix, reaches step 5 with the fixed script",
+   "cost": "about 2 min",
+   "reused": "all run 1 outputs of steps 1 to 4 (step 5 only reads them)"
+  },
+  {
+   "id": 9,
+   "when": "2026-12-05 07:45 UTC",
+   "what": "first Reproducibility compare (repro.py)",
+   "outcome": "4 of 560 files differed: proof-jr.json in the trial wall time string only, and the three trial hash lists (files.sha256) in the rows of the class 2 to 6 records, which differ only in process_sec; repro.py's timing terms were widened to the 'wall' field and to hash-list rows of records that are themselves equal after the timing fields, and the compare was rerun (0 differ); every board, move list and picture is byte-identical in both compares",
+   "cost": "about 5 min",
+   "reused": "both runs' outputs unchanged"
+  }
+ ],
+ "not_run": [
+  "classes 7 to 9 and any estimate of channels gained (pilot 7 measures them)",
+  "changing the placement source, rerunning the variant chain, the link re-check on a new placement",
+  "any electrical check beyond the M1, M2 and M3 distance guards: loop areas, stability, crosstalk",
+  "a smaller signal via, via in the pad for signal pins, hand finishing",
+  "board outline or region changes (level 3 is a measurement only)",
+  "assembly effects of a face change, the fabricator's review, physical fit and any first article",
+  "JL, P and EL",
+  "the fan-out trial on K (brief: no trial on K)",
+  "FH12 terms T1 to T3 recomputed on the scratch boards: shown as on the base by identical FH12 footprints (the only inputs of T1 to T3)"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "schema_version": 1,
+ "brief": "DS-327 Revision 1, JR block relief study",
+ "attempts": [
+  {
+   "id": 1,
+   "when": "2026-12-05 01:58 to 02:04 UTC",
+   "what": "regen-all at the start",
+   "outcome": "the first call ran past the Bash timeout into the background and a second copy was started while it still ran; the second was stopped; the first ended rc 0 with circuit:check PASS; regen-all was then rerun alone for a clean log (rc 0, no tracked change)",
+   "cost": "about 6 min",
+   "reused": "only the clean rerun's log"
+  },
+  {
+   "id": 2,
+   "when": "2026-12-05 02:00",
+   "what": "seed.py inputs-before check",
+   "outcome": "board definitions were first pinned at d23e1bc1; a later verify found them changed since (a835f16f, the eight-layer definitions, DS-319 stage 2) and the pin was moved to the start commit dc054ef9, which matches the v8 base; the before-record of that first check is kept as it was",
+   "cost": "none"
+  },
+  {
+   "id": 3,
+   "when": "2026-12-05 02:12 to 02:32",
+   "what": "first level script runs (development)",
+   "outcome": "two runs stopped by hand because the seat search was too slow (about 15 CPU minutes without finishing); a courtyard prefilter and a pad-centre guard prefilter were added (necessary conditions only, same results)",
+   "cost": "about 25 min",
+   "reused": "nothing"
+  },
+  {
+   "id": 4,
+   "when": "2026-12-05 02:48",
+   "what": "queued base proof read (heavy-guard)",
+   "outcome": "stopped while still queued behind another worktree's heavy run, before it started; its work was folded into run 1",
+   "cost": "none (never started)"
+  },
+  {
+   "id": 5,
+   "when": "2026-12-05 02:48 to 03:00",
+   "what": "run 1 of stages 2 and 3, first launch",
+   "outcome": "STOPPED by the executor: the level 1 scratch board's native DRC showed a new error-severity item, shorting_items between U5203 pad 5 (AGND, moved 2.0 mm by a level 1 shift) and the TN through-hole pad of J1208. The legality test checked courtyards, regions, pad keep-outs and reserves, but not pad-to-pad, pad-to-hole or pad-to-edge clearance. Fix: rb_lib.State.legal now keeps the class clearance between pads sharing a copper layer, the hole clearance to every drill, hole to hole, and the copper-to-edge clearance, each with the census margin of 0.01 mm, unless the base pair was already closer. The stopped run's outputs (levels, moves, scratch boards, the base and L1 proof reads) were deleted and are not reused",
+   "cost": "about 12 min"
+  },
+  {
+   "id": 6,
+   "when": "2026-12-05 03:02 to 04:22 UTC",
+   "what": "run 1, second launch (after the clearance fix)",
+   "outcome": "the base proof reads and the base trial completed (the base trial equals pilot 6: records of classes 1 to 6 equal apart from process time, board after class 6 and class 6 proposal byte-identical); the level 1 trial completed; the level 2 scratch board showed six new DRC error-severity items (two courtyards_overlap where a moved courtyard touched a jack courtyard edge, three pth_inside_courtyard where a moved courtyard held a jack's plated hole, one items_not_allowed where a moved courtyard entered a POWER keep-out), so the trial gate gave it no trial, and proof.py then failed on a path. Fix: legality now treats a touching courtyard as an overlap (KiCad's test), refuses a courtyard holding another part's hole and a hole inside another courtyard, and refuses a courtyard entering a keep-out that forbids pads (all generator keep-outs forbid pads, tracks and vias together), each unless the base already had it. The levels, moves, scratch boards and level proof reads and the level 1 trial of this launch are deleted and not reused; the base proof reads and the base trial are kept (their inputs and scripts do not depend on the levels) and the run is completed with KEEP_BASE=1",
+   "cost": "about 80 min, of which the level 1 trial 28 min"
+  },
+  {
+   "id": 7,
+   "when": "2026-12-05 03:24 to 04:22 UTC",
+   "what": "run 2, first launch (started early to overlap)",
+   "outcome": "stopped by the executor after the run 1 level 2 finding, during its proof reads; all its output is deleted and not reused",
+   "cost": "queue time and about 5 min of proof reads"
+  },
+  {
+   "id": 8,
+   "when": "2026-12-05 06:52 UTC",
+   "what": "run 1 step 5 (proof.py) in the chained launch",
+   "outcome": "proof.py failed (rc 1) on the class 2 record: it subtracted the M1 pair and failure lists instead of their lengths; the figure was fixed to use list lengths and step 5 alone was rerun on the unchanged run 1 trees (rc 0, log run1-step5-rerun.log); run 2, started by the same chain before the fix, reaches step 5 with the fixed script",
+   "cost": "about 2 min",
+   "reused": "all run 1 outputs of steps 1 to 4 (step 5 only reads them)"
+  },
+  {
+   "id": 9,
+   "when": "2026-12-05 07:45 UTC",
+   "what": "first Reproducibility compare (repro.py)",
+   "outcome": "4 of 560 files differed: proof-jr.json in the trial wall time string only, and the three trial hash lists (files.sha256) in the rows of the class 2 to 6 records, which differ only in process_sec; repro.py's timing terms were widened to the 'wall' field and to hash-list rows of records that are themselves equal after the timing fields, and the compare was rerun (0 differ); every board, move list and picture is byte-identical in both compares",
+   "cost": "about 5 min",
+   "reused": "both runs' outputs unchanged"
+  }
+ ]
+}

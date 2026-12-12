@@ -1,0 +1,282 @@
+{
+ "record": "DS-362 (2) census repeat after FA step 5 (DS-366)",
+ "status": "unvalidated draft; nothing adopted; #318 HOLD",
+ "compared": {
+  "before": "e650ae56 in a scratch worktree (census.py run --jobs 3, heavy-guard --max-run 7000)",
+  "after": "step 5 working tree before commit"
+ },
+ "totals_before": {
+  "current": {
+   "error": 119,
+   "fail": 45,
+   "pass": 2891,
+   "skip": 39
+  },
+  "pinned_current_tree": {
+   "error": 28,
+   "fail": 37,
+   "pass": 120
+  }
+ },
+ "totals_after": {
+  "current": {
+   "error": 119,
+   "fail": 46,
+   "pass": 2894,
+   "skip": 39
+  },
+  "pinned_current_tree": {
+   "error": 28,
+   "fail": 38,
+   "pass": 119
+  }
+ },
+ "counts": {
+  "order_dependent": 2,
+  "baseline_changed_signature": 4,
+  "path_only": 4,
+  "new_test_passes": 4,
+  "defect_fixed": 1,
+  "registered_fa_cause": 1,
+  "registered_baseline_changed_signature": 1
+ },
+ "verdict": "no unclassified outcome; the one defect (trimmers regenerated before fixings in the census tree) is fixed and the test passes",
+ "earlier_run": "a first repeat (before the snapshot fallback) found KeyError p_body_outline in studies that load pre-step-5 snapshots (mc04_s8, s9, s12, s16, s17) and two test_stack_geometry expectations; fixed by the fallback in links.py and stackgeom.py and by two recorded expectation changes; not counted here",
+ "changed_outcomes": [
+  {
+   "group": "current",
+   "directory": "design/spec",
+   "test": "cells.test_sweep_precision_vendor.PrecisionVendorSweepGate.test_original_network_returns_nonzero_for_supported_failure",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '0/1 pass; 1 fail' not found in '' : Traceback (most recent call last):"
+   },
+   "class": "order_dependent",
+   "cause": "the same test passes in one discovery root and fails in the other, swapped between runs; no FA input"
+  },
+  {
+   "group": "current",
+   "directory": "design/spec/cells",
+   "test": "test_sweep_precision_vendor.PrecisionVendorSweepGate.test_original_network_returns_nonzero_for_supported_failure",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: '0/1 pass; 1 fail' not found in '' : Traceback (most recent call last):"
+   },
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "order_dependent",
+   "cause": "the same test passes in one discovery root and fails in the other, swapped between runs; no FA input"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_family_reuse.FamilyReuse.test_determinism",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[119186 chars]n': 'df98f98f13cd6f4853e23d369c6245303d098d04b[11164 chars]83'}} != {'bas[119186 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[10702 chars]83'}}"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[119186 chars]n': 'fbfd6125456387f4a104a8ab93efa5ebc73e4c9d3[11164 chars]83'}} != {'bas[119186 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[10702 chars]83'}}"
+   },
+   "class": "baseline_changed_signature",
+   "cause": "baseline failure; the signature embeds the partition.json sha256 (df98f98f -> fbfd6125, step 5 tier A paths)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_mult_common_board.MultCommon.test_deterministic_artifacts",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[95308 chars]n': 'df98f98f13cd6f4853e23d369c6245303d098d04b[13651 chars]ce']} != {'bas[95308 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[13189 chars]ce']}"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[95308 chars]n': 'fbfd6125456387f4a104a8ab93efa5ebc73e4c9d3[13651 chars]ce']} != {'bas[95308 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[13189 chars]ce']}"
+   },
+   "class": "baseline_changed_signature",
+   "cause": "baseline failure; the signature embeds the partition.json sha256 (df98f98f -> fbfd6125, step 5 tier A paths)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks/mc02_height",
+   "test": "test_audit.HeightAuditTests.test_input_pins_at_candidate_tree",
+   "base": {
+    "outcome": "error",
+    "signature": "ValueError: source drift: <base worktree>/design/stack/fixings/threading-procedure.json"
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "ValueError: source drift: /home/user/wt-b/design/stack/fixings/threading-procedure.json"
+   },
+   "class": "path_only",
+   "cause": "the signature differs only by the worktree path of the baseline run"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks/mc02_molex_candidate",
+   "test": "test_audit.CandidateTests.test_actual_source_comparison_never_qualifies",
+   "base": {
+    "outcome": "error",
+    "signature": "FileNotFoundError: [Errno 2] No such file or directory: '<base worktree>/.circuit-cache/sources/manufacturer-transfer-20261118/fh12-retained-catalog.pdf'"
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/wt-b/.circuit-cache/sources/manufacturer-transfer-20261118/fh12-retained-catalog.pdf'"
+   },
+   "class": "path_only",
+   "cause": "the signature differs only by the worktree path of the baseline run"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/panel",
+   "test": "test_component_preview.ComponentPreviewSourceTest.test_receipts_and_deterministic_builds",
+   "base": {
+    "outcome": "error",
+    "signature": "CalledProcessError: Command '['python3', '<base worktree>/project/osc-hole-field/workbench/component-preview/build.py', '--check']' returned non-zero exit status 1."
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "CalledProcessError: Command '['python3', '/home/user/wt-b/project/osc-hole-field/workbench/component-preview/build.py', '--check']' returned non-zero exit status 1."
+   },
+   "class": "path_only",
+   "cause": "the signature differs only by the worktree path of the baseline run"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_fa_step5_p_body.PBody.test_check_errors_stay_the_registered_baseline",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new_test_passes",
+   "cause": "DS-366 step 5 test"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_fa_step5_p_body.PBody.test_every_p_front_field_is_inside_the_real_p_outline",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new_test_passes",
+   "cause": "DS-366 step 5 test"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_fa_step5_p_body.PBody.test_p_outline_composition_passes",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new_test_passes",
+   "cause": "DS-366 step 5 test"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_fa_step5_p_body.PBody.test_the_body_is_read_from_parameters_only",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "class": "new_test_passes",
+   "cause": "DS-366 step 5 test"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/studies/mc04_c3_latch_heights",
+   "test": "test_heights.Heights.test_matches_retained_result",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'sta[53 chars]6': 'a87bfca693ac02de05dddfb94e6546fd8e5d2619c[21451 chars]ge.'} != {'sta[53 chars]6': '1c091c1d6d4b9c000f770a0e604cb986d5c55e44c[19895 chars]ge.'}"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'sta[53 chars]6': 'acdf68a7d57a5bafaa5b64deff8ad248bb4cf8fb3[21451 chars]ge.'} != {'sta[53 chars]6': '1c091c1d6d4b9c000f770a0e604cb986d5c55e44c[19895 chars]ge.'}"
+   },
+   "class": "baseline_changed_signature",
+   "cause": "baseline failure; the signature embeds the link-gate.json sha256, which changes in provenance digests only (links byte-equal)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/trimmers",
+   "test": "test_trimmers.CandidateChecks.test_recorded_candidate",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: Lists differ: ['stale source: design/stack/fixings/fixing-sites.json'] != []"
+   },
+   "class": "defect_fixed",
+   "cause": "the census tree regenerated trimmers before fixings (fixing-sites.json pin stale); trimmers regenerated after fixings, test passes"
+  },
+  {
+   "group": "pinned_current_tree",
+   "directory": "design/architecture-278/implementation/stage36/whole-layout-review",
+   "test": "test_source.ReviewSource.test_incumbent_polygons_exact_sign_conversion",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: Lists differ: [[1, 194], [94, 194], [94, 176], [317, 176], [317, 292], [1, 292]] != [[1, 194], [24.55, 194], [24.55, 176.98], [38.45, 176[360 chars]292]]"
+   },
+   "class": "registered_fa_cause",
+   "cause": "fa-test-register.json stale_study_evidence row (boards/P/outline)"
+  },
+  {
+   "group": "pinned_current_tree",
+   "directory": "scripts/checks",
+   "test": "test_mult_substrate_comparison.MultSubstrate.test_determinism_and_source_bindings",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[6071 chars]'U3102': {'ref': 'U3102', 'B2_ref': 'U3202', '[132632 chars]on']} != {'bas[6071 chars]'U3103': {'ref': 'U3103', 'B2_ref': 'U3203', '[129096 chars]on']}"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[6071 chars]'U3102': {'ref': 'U3102', 'B2_ref': 'U3202', '[133844 chars]on']} != {'bas[6071 chars]'U3103': {'ref': 'U3103', 'B2_ref': 'U3203', '[129096 chars]on']}"
+   },
+   "class": "baseline_changed_signature",
+   "cause": "pinned-tree baseline failure; its gate is the replay at the pinned commit; the current-tree diff text grows with the current sources"
+  },
+  {
+   "group": "pinned_current_tree",
+   "directory": "scripts/checks",
+   "test": "test_protection_study_applicability.ProtectionStudyApplicability.test_direct_script_runs_without_pythonpath_from_another_directory",
+   "base": {
+    "outcome": "error",
+    "signature": "CalledProcessError: Command '['/usr/local/bin/python3', '<base worktree>/scripts/checks/protection_study_applicability.py']' returned non-zero exit status 1."
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "CalledProcessError: Command '['/usr/local/bin/python3', '/home/user/wt-b/scripts/checks/protection_study_applicability.py']' returned non-zero exit status 1."
+   },
+   "class": "path_only",
+   "cause": "the signature differs only by the worktree path of the baseline run"
+  },
+  {
+   "group": "pinned_current_tree",
+   "directory": "scripts/pcbgen",
+   "test": "test_peripheral_ground_source.PeripheralGroundSourceTests.test_stage_optical_layout_transition_rejects_other_changes",
+   "base": {
+    "outcome": "error",
+    "signature": "ValueError: stage-optical netlist connectivity changed"
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "ValueError: stage-optical definition changed beyond declared routing and regions"
+   },
+   "class": "registered_baseline_changed_signature",
+   "cause": "fa-test-register.json row and history entry (EL cut, DS-366)"
+  }
+ ]
+}

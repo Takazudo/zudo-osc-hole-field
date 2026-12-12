@@ -1,0 +1,404 @@
+{
+ "status": "UNVALIDATED DRAFT",
+ "rule": "Usage: named_pins.py RESULTS.md OUT.json   (repository root; host python)\nPins: every part pin named in a From or To cell of a RESULTS.md per-edge row whose Result is FAILED, kept when its part's\nfootprint (fpid in the base proof's fp.json) is a QFN (fpid with QFN, or TI_RRP0016A, the 16-pad QFN the trial calls\n\"QFN\") and the pad is 15 or 16, or is a SOIC (fpid with SOIC, or TSSOP: the trial calls U8314, a TSSOP-14, \"SOIC\"; any pad). Per run with a\nclass 6 record (base trial, R0, R1, R3): the pin's class 6 entry (sited, skipped, or not in the class 6 pin list). A run\nwith no class 6 record is NOT RUN, with the reason from its stop note.",
+ "results_md": "scripts/stack/studies/jr_hand_trial/RESULTS.md",
+ "named_pins": {
+  "U4104.16": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "E019"
+   ]
+  },
+  "U4204.15": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "E005"
+   ]
+  },
+  "U4204.16": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "E017"
+   ]
+  },
+  "U4246.3": {
+   "package": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "kind": "SOIC",
+   "edges": [
+    "E015",
+    "E024"
+   ]
+  },
+  "U4302.15": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "E048"
+   ]
+  },
+  "U4303.15": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "B2-13"
+   ]
+  },
+  "U4402.16": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "E021"
+   ]
+  },
+  "U4403.15": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "E014"
+   ]
+  },
+  "U4404.15": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "E016",
+    "E020"
+   ]
+  },
+  "U4446.5": {
+   "package": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "kind": "SOIC",
+   "edges": [
+    "E035"
+   ]
+  },
+  "U4447.2": {
+   "package": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "kind": "SOIC",
+   "edges": [
+    "B2-25"
+   ]
+  },
+  "U4447.3": {
+   "package": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "kind": "SOIC",
+   "edges": [
+    "E060"
+   ]
+  },
+  "U4502.15": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "B2-11"
+   ]
+  },
+  "U4503.15": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "E007"
+   ]
+  },
+  "U4547.14": {
+   "package": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "kind": "SOIC",
+   "edges": [
+    "E013"
+   ]
+  },
+  "U5202.15": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "B4-20"
+   ]
+  },
+  "U5204.16": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "B4-09"
+   ]
+  },
+  "U7109.5": {
+   "package": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "kind": "SOIC",
+   "edges": [
+    "E027"
+   ]
+  },
+  "U7109.7": {
+   "package": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "kind": "SOIC",
+   "edges": [
+    "E044"
+   ]
+  },
+  "U7202.15": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "B2-27"
+   ]
+  },
+  "U7209.7": {
+   "package": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "kind": "SOIC",
+   "edges": [
+    "E069"
+   ]
+  },
+  "U7302.16": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "E010"
+   ]
+  },
+  "U7303.15": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "B2-12"
+   ]
+  },
+  "U7306.12": {
+   "package": "zudo-osc-hole-field:TSSOP-14_4.4x5mm_P0.65mm",
+   "kind": "SOIC",
+   "edges": [
+    "B2-29"
+   ]
+  },
+  "U7308.6": {
+   "package": "zudo-osc-hole-field:SOIC-8_3.9x4.9mm_P1.27mm",
+   "kind": "SOIC",
+   "edges": [
+    "B3-08"
+   ]
+  },
+  "U7403.16": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "E018"
+   ]
+  },
+  "U7506.3": {
+   "package": "zudo-osc-hole-field:TSSOP-14_4.4x5mm_P0.65mm",
+   "kind": "SOIC",
+   "edges": [
+    "E028"
+   ]
+  },
+  "U7509.5": {
+   "package": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "kind": "SOIC",
+   "edges": [
+    "E026"
+   ]
+  },
+  "U7602.15": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "B2-23"
+   ]
+  },
+  "U7603.15": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "E022"
+   ]
+  },
+  "U7603.16": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "E041"
+   ]
+  },
+  "U7609.10": {
+   "package": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "kind": "SOIC",
+   "edges": [
+    "B2-16"
+   ]
+  },
+  "U7609.12": {
+   "package": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "kind": "SOIC",
+   "edges": [
+    "B2-16"
+   ]
+  },
+  "U8302.16": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "B4-16"
+   ]
+  },
+  "U8314.3": {
+   "package": "zudo-osc-hole-field:TSSOP-14_4.4x5mm_P0.65mm",
+   "kind": "SOIC",
+   "edges": [
+    "B1-09",
+    "E025"
+   ]
+  },
+  "U8317.14": {
+   "package": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "kind": "SOIC",
+   "edges": [
+    "E042"
+   ]
+  },
+  "U8402.15": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "B1-02",
+    "E001"
+   ]
+  },
+  "U8403.16": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "E012"
+   ]
+  },
+  "U8406.15": {
+   "package": "zudo-osc-hole-field:TI_RRP0016A",
+   "kind": "QFN",
+   "edges": [
+    "E008"
+   ]
+  },
+  "U8417.3": {
+   "package": "zudo-osc-hole-field:TSSOP-14_4.4x5mm_P0.65mm",
+   "kind": "SOIC",
+   "edges": [
+    "E073"
+   ]
+  },
+  "U8418.1": {
+   "package": "zudo-osc-hole-field:SOIC-14_3.9x8.7mm_P1.27mm",
+   "kind": "SOIC",
+   "edges": [
+    "E083"
+   ]
+  }
+ },
+ "per_run": {
+  "base": {
+   "status": "COMPLETE",
+   "sited": 0,
+   "unsited": 40,
+   "pins": {
+    "U4104.16": "unsited",
+    "U4204.15": "unsited",
+    "U4204.16": "unsited",
+    "U4246.3": "unsited",
+    "U4302.15": "unsited",
+    "U4303.15": "unsited",
+    "U4402.16": "unsited",
+    "U4403.15": "unsited",
+    "U4404.15": "unsited",
+    "U4446.5": "unsited",
+    "U4447.2": "not in the class 6 pin list",
+    "U4447.3": "unsited",
+    "U4502.15": "unsited",
+    "U4503.15": "unsited",
+    "U4547.14": "unsited",
+    "U5202.15": "unsited",
+    "U5204.16": "unsited",
+    "U7109.5": "unsited",
+    "U7109.7": "unsited",
+    "U7202.15": "unsited",
+    "U7209.7": "unsited",
+    "U7302.16": "unsited",
+    "U7303.15": "unsited",
+    "U7306.12": "unsited",
+    "U7308.6": "unsited",
+    "U7403.16": "unsited",
+    "U7506.3": "unsited",
+    "U7509.5": "unsited",
+    "U7602.15": "unsited",
+    "U7603.15": "unsited",
+    "U7603.16": "unsited",
+    "U7609.10": "unsited",
+    "U7609.12": "unsited",
+    "U8302.16": "unsited",
+    "U8314.3": "unsited",
+    "U8317.14": "unsited",
+    "U8402.15": "unsited",
+    "U8403.16": "unsited",
+    "U8406.15": "unsited",
+    "U8417.3": "unsited",
+    "U8418.1": "unsited"
+   }
+  },
+  "R0": {
+   "status": "COMPLETE",
+   "sited": 6,
+   "unsited": 33,
+   "pins": {
+    "U4104.16": "unsited",
+    "U4204.15": "unsited",
+    "U4204.16": "sited",
+    "U4246.3": "unsited",
+    "U4302.15": "unsited",
+    "U4303.15": "unsited",
+    "U4402.16": "sited",
+    "U4403.15": "unsited",
+    "U4404.15": "unsited",
+    "U4446.5": "unsited",
+    "U4447.2": "not in the class 6 pin list",
+    "U4447.3": "unsited",
+    "U4502.15": "unsited",
+    "U4503.15": "unsited",
+    "U4547.14": "unsited",
+    "U5202.15": "unsited",
+    "U5204.16": "unsited",
+    "U7109.5": "unsited",
+    "U7109.7": "unsited",
+    "U7202.15": "unsited",
+    "U7209.7": "unsited",
+    "U7302.16": "sited",
+    "U7303.15": "unsited",
+    "U7306.12": "unsited",
+    "U7308.6": "unsited",
+    "U7403.16": "unsited",
+    "U7506.3": "unsited",
+    "U7509.5": "unsited",
+    "U7602.15": "unsited",
+    "U7603.15": "unsited",
+    "U7603.16": "sited",
+    "U7609.10": "unsited",
+    "U7609.12": "unsited",
+    "U8302.16": "sited",
+    "U8314.3": "unsited",
+    "U8317.14": "unsited",
+    "U8402.15": "not in the class 6 pin list",
+    "U8403.16": "unsited",
+    "U8406.15": "unsited",
+    "U8417.3": "unsited",
+    "U8418.1": "sited"
+   }
+  },
+  "R1": {
+   "status": "NOT RUN",
+   "reason": "STOPPED R1: stage 2 gate failed (see stage2-gate.json)"
+  },
+  "R3": {
+   "status": "NOT RUN",
+   "reason": "STOPPED R3: stage 2 gate failed (see stage2-gate.json)"
+  }
+ }
+}

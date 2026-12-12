@@ -1,0 +1,1031 @@
+{
+ "status": "CANDIDATE area plan for K (panel frame = board frame - (100, 50)); drafted by k_rows.py (treemap of each face by free area, functions ordered by where they stand today) and edited by the executor; unvalidated draft; not adopted",
+ "frame": "panel mm (board = panel + (100, 50))",
+ "candidate_outline_panel": [
+  [
+   116,
+   8
+  ],
+  [
+   314,
+   8
+  ],
+  [
+   314,
+   246
+  ],
+  [
+   258,
+   246
+  ],
+  [
+   258,
+   292
+  ],
+  [
+   4,
+   292
+  ],
+  [
+   4,
+   98
+  ],
+  [
+   116,
+   98
+  ]
+ ],
+ "cut_out": [
+  4.0,
+  8.0,
+  116.0,
+  98.0
+ ],
+ "pd20_in_cut_out": {
+  "transform": "X = x_B20 + 1, Y = 93 - y_B20 (B20 seen from its back, mirrored in y; USB edge at the left wall)",
+  "B20_outline_panel": [
+   1,
+   8,
+   111,
+   93
+  ],
+  "envelope_with_leg_bases_panel": [
+   -2,
+   5,
+   114,
+   96
+  ],
+  "usb_opening_panel": [
+   0.5,
+   67.49
+  ],
+  "J6_origin_panel": [
+   8.0,
+   45.0
+  ],
+  "J7_origin_panel": [
+   8.0,
+   32.0
+  ],
+  "note": "J6/J7 wire entries face the left wall today (conflict 2, requirement P1)"
+ },
+ "parameters": {
+  "clearance_mm": 0.35,
+  "edge_margin_mm": 0.3,
+  "routing_allowance": 1.6,
+  "row_channel_mm": 2.0,
+  "function_channel_mm": 2.0,
+  "k_connector_strip_mm": 10.0,
+  "pd20_goal_mm": 15.0
+ },
+ "sizing": {
+  "moved_functions": {
+   "from": "B",
+   "to": "F",
+   "functions": [
+    "A01",
+    "A06",
+    "E2",
+    "A05",
+    "O1",
+    "E3",
+    "F1",
+    "E6",
+    "A03",
+    "A04",
+    "M4B",
+    "A02"
+   ]
+  },
+  "F": {
+   "need_mm2": 57426.3,
+   "free_mm2": 72104.0,
+   "fill": 0.796
+  },
+  "B": {
+   "need_mm2": 42614.2,
+   "free_mm2": 52571.2,
+   "fill": 0.811
+  }
+ },
+ "rail_protection_reserve": {
+  "id": "future-rail-and-octave-protection",
+  "rect": [
+   180,
+   220,
+   256,
+   290
+  ],
+  "moved": false,
+  "note": "no free 76 x 70 site beside the cut-out; kept on record"
+ },
+ "drafted_from": ".circuit-cache/mc04-k-replace/dev8/plan-draft.json (round 1 kept)",
+ "edits": [
+  {
+   "function": "F2",
+   "face": "B",
+   "draft_rect": [
+    5.0,
+    9.0,
+    129.7,
+    141.3
+   ],
+   "rect": [
+    5.0,
+    99.0,
+    129.7,
+    141.3
+   ],
+   "edit": "hand-set: the draft rectangle ran over the PD20 cut-out (x 4-116, y 8-98), where nothing can be placed; the area now starts at y 99, below the cut-out and clear of its 0.30 mm edge margin, and keeps the draft width"
+  }
+ ],
+ "functions": [
+  {
+   "function": "A01",
+   "face": "F",
+   "rect": [
+    118.3,
+    143.2,
+    144.6,
+    173.9
+   ],
+   "need_mm2": 674.2,
+   "target": [
+    161.5,
+    116.5
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "A02",
+   "face": "F",
+   "rect": [
+    146.6,
+    143.2,
+    171.6,
+    173.9
+   ],
+   "need_mm2": 674.2,
+   "target": [
+    209.0,
+    150.0
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "A03",
+   "face": "F",
+   "rect": [
+    303.8,
+    9.0,
+    313.0,
+    86.6
+   ],
+   "need_mm2": 674.2,
+   "target": [
+    297.8,
+    86.2
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "A04",
+   "face": "F",
+   "rect": [
+    249.4,
+    241.5,
+    313.0,
+    291.0
+   ],
+   "need_mm2": 589.5,
+   "target": [
+    281.8,
+    235.9
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "A05",
+   "face": "F",
+   "rect": [
+    303.2,
+    88.6,
+    313.0,
+    161.8
+   ],
+   "need_mm2": 674.2,
+   "target": [
+    292.9,
+    103.6
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "A06",
+   "face": "F",
+   "rect": [
+    265.5,
+    163.8,
+    313.0,
+    179.1
+   ],
+   "need_mm2": 674.2,
+   "target": [
+    299.3,
+    159.4
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "E1",
+   "face": "B",
+   "rect": [
+    246.8,
+    11.5,
+    313.0,
+    96.5
+   ],
+   "need_mm2": 4164.9,
+   "target": [
+    199.6,
+    86.1
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "E1",
+   "face": "F",
+   "rect": [
+    118.3,
+    22.1,
+    171.6,
+    104.2
+   ],
+   "need_mm2": 3437.5,
+   "target": [
+    199.9,
+    81.9
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "E2",
+   "face": "B",
+   "rect": [
+    266.3,
+    245.7,
+    313.0,
+    245.8
+   ],
+   "need_mm2": 39.2,
+   "target": [
+    263.0,
+    243.3
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "E2",
+   "face": "F",
+   "rect": [
+    173.6,
+    163.8,
+    247.4,
+    291.0
+   ],
+   "need_mm2": 7478.4,
+   "target": [
+    218.8,
+    242.6
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "E3",
+   "face": "B",
+   "rect": [
+    246.8,
+    9.0,
+    309.8,
+    9.5
+   ],
+   "need_mm2": 117.6,
+   "target": [
+    263.2,
+    58.5
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "E3",
+   "face": "F",
+   "rect": [
+    173.6,
+    9.0,
+    301.8,
+    86.6
+   ],
+   "need_mm2": 8085.0,
+   "target": [
+    265.8,
+    54.4
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "E4",
+   "face": "B",
+   "rect": [
+    218.0,
+    118.4,
+    313.0,
+    187.5
+   ],
+   "need_mm2": 4390.6,
+   "target": [
+    276.9,
+    197.8
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "E4",
+   "face": "F",
+   "rect": [
+    249.4,
+    181.1,
+    313.0,
+    239.5
+   ],
+   "need_mm2": 3084.7,
+   "target": [
+    270.7,
+    198.3
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "E5",
+   "face": "B",
+   "rect": [
+    171.3,
+    37.5,
+    244.8,
+    116.4
+   ],
+   "need_mm2": 4300.1,
+   "target": [
+    181.2,
+    153.7
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "E5",
+   "face": "F",
+   "rect": [
+    89.2,
+    175.9,
+    171.6,
+    223.2
+   ],
+   "need_mm2": 3175.1,
+   "target": [
+    178.4,
+    155.8
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "E6",
+   "face": "B",
+   "rect": [
+    304.9,
+    98.5,
+    313.0,
+    116.4
+   ],
+   "need_mm2": 156.9,
+   "target": [
+    274.9,
+    103.2
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "E6",
+   "face": "F",
+   "rect": [
+    173.6,
+    88.6,
+    301.2,
+    161.8
+   ],
+   "need_mm2": 7445.5,
+   "target": [
+    277.8,
+    121.7
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "F1",
+   "face": "B",
+   "rect": [
+    5.0,
+    143.3,
+    19.8,
+    159.3
+   ],
+   "need_mm2": 235.3,
+   "target": [
+    53.4,
+    118.1
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "F1",
+   "face": "F",
+   "rect": [
+    5.0,
+    118.7,
+    107.4,
+    173.9
+   ],
+   "need_mm2": 4456.5,
+   "target": [
+    57.0,
+    112.6
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "F2",
+   "face": "B",
+   "rect": [
+    5.0,
+    99.0,
+    129.7,
+    141.3
+   ],
+   "need_mm2": 2915.6,
+   "target": [
+    91.6,
+    80.5
+   ],
+   "rows": "rows (nearest slot long side along x)",
+   "draft_rect": [
+    5.0,
+    9.0,
+    129.7,
+    141.3
+   ],
+   "edit": "hand-set: the draft rectangle ran over the PD20 cut-out (x 4-116, y 8-98), where nothing can be placed; the area now starts at y 99, below the cut-out and clear of its 0.30 mm edge margin, and keeps the draft width"
+  },
+  {
+   "function": "F2",
+   "face": "F",
+   "rect": [
+    5.0,
+    98.3,
+    104.3,
+    116.7
+   ],
+   "need_mm2": 1326.0,
+   "target": [
+    86.9,
+    74.1
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "F3",
+   "face": "B",
+   "rect": [
+    94.7,
+    173.6,
+    169.3,
+    240.2
+   ],
+   "need_mm2": 3278.1,
+   "target": [
+    120.3,
+    194.3
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "F3",
+   "face": "F",
+   "rect": [
+    88.8,
+    225.2,
+    128.7,
+    247.5
+   ],
+   "need_mm2": 811.0,
+   "target": [
+    127.8,
+    192.0
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "H1",
+   "face": "B",
+   "rect": [
+    171.3,
+    9.0,
+    244.8,
+    35.5
+   ],
+   "need_mm2": 1480.3,
+   "target": [
+    146.1,
+    77.0
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "H1",
+   "face": "F",
+   "rect": [
+    118.3,
+    9.0,
+    171.6,
+    20.1
+   ],
+   "need_mm2": 562.6,
+   "target": [
+    140.8,
+    76.1
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "H2",
+   "face": "B",
+   "rect": [
+    131.7,
+    9.0,
+    169.3,
+    71.9
+   ],
+   "need_mm2": 1351.0,
+   "target": [
+    133.5,
+    114.7
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "H2",
+   "face": "F",
+   "rect": [
+    118.3,
+    106.2,
+    139.7,
+    141.2
+   ],
+   "need_mm2": 691.8,
+   "target": [
+    129.5,
+    110.6
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "M4A",
+   "face": "B",
+   "rect": [
+    171.3,
+    118.4,
+    216.0,
+    187.5
+   ],
+   "need_mm2": 1996.9,
+   "target": [
+    230.2,
+    161.8
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "M4A",
+   "face": "F",
+   "rect": [
+    141.7,
+    106.2,
+    171.6,
+    141.2
+   ],
+   "need_mm2": 914.5,
+   "target": [
+    196.5,
+    84.0
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "M4B",
+   "face": "B",
+   "rect": [
+    266.3,
+    189.5,
+    313.0,
+    188.5
+   ],
+   "need_mm2": 39.2,
+   "target": [
+    204.6,
+    203.0
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "M4B",
+   "face": "F",
+   "rect": [
+    130.7,
+    225.2,
+    171.6,
+    291.0
+   ],
+   "need_mm2": 2269.5,
+   "target": [
+    211.4,
+    190.9
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "M5A",
+   "face": "B",
+   "rect": [
+    131.7,
+    73.9,
+    169.3,
+    123.7
+   ],
+   "need_mm2": 1414.7,
+   "target": [
+    98.7,
+    128.3
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "M5A",
+   "face": "F",
+   "rect": [
+    106.3,
+    98.3,
+    116.3,
+    116.7
+   ],
+   "need_mm2": 218.4,
+   "target": [
+    92.1,
+    108.8
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "M5B",
+   "face": "B",
+   "rect": [
+    131.7,
+    125.7,
+    169.3,
+    169.6
+   ],
+   "need_mm2": 1269.1,
+   "target": [
+    120.2,
+    146.9
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "M5B",
+   "face": "F",
+   "rect": [
+    109.4,
+    118.7,
+    116.3,
+    173.9
+   ],
+   "need_mm2": 364.0,
+   "target": [
+    120.3,
+    142.7
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "N1",
+   "face": "B",
+   "rect": [
+    246.8,
+    98.5,
+    302.9,
+    116.4
+   ],
+   "need_mm2": 936.3,
+   "target": [
+    219.4,
+    124.3
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  },
+  {
+   "function": "N1",
+   "face": "F",
+   "rect": [
+    249.4,
+    163.8,
+    263.5,
+    179.1
+   ],
+   "need_mm2": 217.9,
+   "target": [
+    221.4,
+    129.4
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O1",
+   "face": "B",
+   "rect": [
+    5.0,
+    161.3,
+    19.8,
+    171.6
+   ],
+   "need_mm2": 156.9,
+   "target": [
+    23.9,
+    164.6
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O1",
+   "face": "F",
+   "rect": [
+    5.0,
+    175.9,
+    64.5,
+    246.1
+   ],
+   "need_mm2": 3367.9,
+   "target": [
+    31.5,
+    172.0
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O2",
+   "face": "B",
+   "rect": [
+    21.8,
+    143.3,
+    129.7,
+    171.6
+   ],
+   "need_mm2": 2296.4,
+   "target": [
+    79.5,
+    161.9
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O2",
+   "face": "F",
+   "rect": [
+    66.5,
+    175.9,
+    86.8,
+    246.1
+   ],
+   "need_mm2": 1228.4,
+   "target": [
+    73.7,
+    161.2
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O3",
+   "face": "B",
+   "rect": [
+    5.0,
+    236.7,
+    92.7,
+    291.0
+   ],
+   "need_mm2": 2772.7,
+   "target": [
+    32.6,
+    241.2
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O3",
+   "face": "F",
+   "rect": [
+    5.0,
+    248.1,
+    24.6,
+    291.0
+   ],
+   "need_mm2": 752.1,
+   "target": [
+    29.7,
+    253.2
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O4",
+   "face": "B",
+   "rect": [
+    10.5,
+    173.6,
+    92.7,
+    234.7
+   ],
+   "need_mm2": 2693.1,
+   "target": [
+    67.0,
+    210.3
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O4",
+   "face": "F",
+   "rect": [
+    26.6,
+    248.1,
+    52.5,
+    291.0
+   ],
+   "need_mm2": 984.2,
+   "target": [
+    59.0,
+    198.6
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O5",
+   "face": "B",
+   "rect": [
+    94.7,
+    242.2,
+    169.3,
+    291.0
+   ],
+   "need_mm2": 2323.2,
+   "target": [
+    100.2,
+    240.3
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "O5",
+   "face": "F",
+   "rect": [
+    54.5,
+    248.1,
+    86.8,
+    291.0
+   ],
+   "need_mm2": 1201.5,
+   "target": [
+    98.8,
+    249.5
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "OCTAVE_REF",
+   "face": "B",
+   "rect": [
+    5.0,
+    173.6,
+    8.5,
+    234.7
+   ],
+   "need_mm2": 230.6,
+   "target": [
+    36.2,
+    206.4
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "POWER",
+   "face": "B",
+   "rect": [
+    131.7,
+    171.6,
+    169.3,
+    171.6
+   ],
+   "need_mm2": 49.6,
+   "target": [
+    134.5,
+    156.8
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "POWER",
+   "face": "F",
+   "rect": [
+    88.8,
+    175.9,
+    87.2,
+    223.2
+   ],
+   "need_mm2": 22.9,
+   "target": [
+    161.2,
+    178.7
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "W1",
+   "face": "B",
+   "rect": [
+    266.3,
+    190.5,
+    313.0,
+    243.7
+   ],
+   "need_mm2": 1776.6,
+   "target": [
+    167.2,
+    210.1
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "W1",
+   "face": "F",
+   "rect": [
+    88.8,
+    249.5,
+    128.7,
+    275.5
+   ],
+   "need_mm2": 890.4,
+   "target": [
+    172.7,
+    211.5
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "W2",
+   "face": "B",
+   "rect": [
+    171.3,
+    189.5,
+    264.3,
+    291.0
+   ],
+   "need_mm2": 2229.2,
+   "target": [
+    148.0,
+    257.1
+   ],
+   "rows": "rows (nearest slot long side along x)"
+  },
+  {
+   "function": "W2",
+   "face": "F",
+   "rect": [
+    88.8,
+    277.5,
+    128.7,
+    291.0
+   ],
+   "need_mm2": 480.1,
+   "target": [
+    150.5,
+    251.8
+   ],
+   "rows": "columns (nearest slot long side along y)"
+  }
+ ]
+}

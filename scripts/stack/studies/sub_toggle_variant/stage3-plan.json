@@ -1,0 +1,942 @@
+{
+ "status": "hand placement plan on an unvalidated draft; courtyard level; no routing; nothing adopted; #318 HOLD",
+ "rules": {
+  "cut_out_margin_mm": 2.0,
+  "hole_gap_mm": 0.25,
+  "courtyard_gap_mm": 0.02,
+  "M1_mm": 3.0,
+  "face_penalty_mm": 5.0,
+  "grid_mm": 0.25,
+  "regions": 249,
+  "region_kinds": [
+   "K latch margin",
+   "K tail zone",
+   "PD20 cut-out + 2.0 mm",
+   "front tail zone",
+   "slot"
+  ]
+ },
+ "boards": {
+  "K": {
+   "parts": [
+    {
+     "ref": "U1221",
+     "core": "O2",
+     "group": "logic",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "layer": "F.Cu",
+     "rot": 90,
+     "x": 216.957,
+     "y": 226.712,
+     "courtyard": [
+      212.012,
+      223.017,
+      221.632,
+      230.407
+     ],
+     "distance_to_pulse_cmp_mm": 9.213,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": false,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 0.066,
+     "compromises": [
+      "on F.Cu, the face opposite U1208"
+     ]
+    },
+    {
+     "ref": "C1258",
+     "core": "O2",
+     "group": "bypass:U1221",
+     "lib": "C0603",
+     "layer": "F.Cu",
+     "rot": 90,
+     "x": 210.897,
+     "y": 223.487,
+     "courtyard": [
+      209.942,
+      221.852,
+      211.852,
+      225.122
+     ],
+     "distance_to_pulse_cmp_mm": 8.193,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": false,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 0,
+     "M1": {
+      "ic": "U1221",
+      "rail_pad": "1",
+      "distance_mm": 2.2506,
+      "met": true
+     },
+     "compromises": [
+      "on F.Cu, the face opposite U1208"
+     ]
+    },
+    {
+     "ref": "U1220",
+     "core": "O2",
+     "group": "logic",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "layer": "B.Cu",
+     "rot": 90,
+     "x": 197.074,
+     "y": 224.387,
+     "courtyard": [
+      192.399,
+      220.692,
+      202.019,
+      228.082
+     ],
+     "distance_to_pulse_cmp_mm": 20.607,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": true,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 85.894,
+     "compromises": []
+    },
+    {
+     "ref": "C1257",
+     "core": "O2",
+     "group": "bypass:U1220",
+     "lib": "C0603",
+     "layer": "B.Cu",
+     "rot": 180,
+     "x": 200.134,
+     "y": 219.662,
+     "courtyard": [
+      198.499,
+      218.707,
+      201.769,
+      220.617
+     ],
+     "distance_to_pulse_cmp_mm": 16.507,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": true,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 0,
+     "M1": {
+      "ic": "U1220",
+      "rail_pad": "1",
+      "distance_mm": 2.2506,
+      "met": true
+     },
+     "compromises": []
+    },
+    {
+     "ref": "U1219",
+     "core": "O2",
+     "group": "logic",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "layer": "B.Cu",
+     "rot": 90,
+     "x": 197.078,
+     "y": 214.853,
+     "courtyard": [
+      192.403,
+      211.158,
+      202.023,
+      218.548
+     ],
+     "distance_to_pulse_cmp_mm": 19.603,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": true,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 98.925,
+     "compromises": []
+    },
+    {
+     "ref": "C1256",
+     "core": "O2",
+     "group": "bypass:U1219",
+     "lib": "C0603",
+     "layer": "B.Cu",
+     "rot": 90,
+     "x": 203.138,
+     "y": 211.628,
+     "courtyard": [
+      202.183,
+      209.993,
+      204.093,
+      213.263
+     ],
+     "distance_to_pulse_cmp_mm": 14.599,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": true,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 0,
+     "M1": {
+      "ic": "U1219",
+      "rail_pad": "1",
+      "distance_mm": 2.2506,
+      "met": true
+     },
+     "compromises": []
+    },
+    {
+     "ref": "RB1240",
+     "core": "O2",
+     "group": "comparator",
+     "lib": "R0603",
+     "layer": "F.Cu",
+     "rot": 0,
+     "x": 218.238,
+     "y": 215.558,
+     "courtyard": [
+      216.603,
+      214.653,
+      219.873,
+      216.463
+     ],
+     "distance_to_pulse_cmp_mm": 2.614,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": false,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 0.049,
+     "compromises": [
+      "on F.Cu, the face opposite U1208"
+     ]
+    },
+    {
+     "ref": "RB1241",
+     "core": "O2",
+     "group": "comparator",
+     "lib": "R0603",
+     "layer": "F.Cu",
+     "rot": 180,
+     "x": 217.741,
+     "y": 217.546,
+     "courtyard": [
+      216.106,
+      216.641,
+      219.376,
+      218.451
+     ],
+     "distance_to_pulse_cmp_mm": 1.242,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": false,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 2.025,
+     "compromises": [
+      "on F.Cu, the face opposite U1208"
+     ]
+    },
+    {
+     "ref": "RB1242",
+     "core": "O2",
+     "group": "comparator",
+     "lib": "R0603",
+     "layer": "F.Cu",
+     "rot": 90,
+     "x": 217.373,
+     "y": 220.18,
+     "courtyard": [
+      216.468,
+      218.545,
+      218.278,
+      221.815
+     ],
+     "distance_to_pulse_cmp_mm": 2.809,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": false,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 15.958,
+     "compromises": [
+      "on F.Cu, the face opposite U1208"
+     ]
+    },
+    {
+     "ref": "RB1239",
+     "core": "O2",
+     "group": "comparator",
+     "lib": "R0603",
+     "layer": "B.Cu",
+     "rot": 270,
+     "x": 213.37,
+     "y": 225.564,
+     "courtyard": [
+      212.465,
+      223.929,
+      214.275,
+      227.199
+     ],
+     "distance_to_pulse_cmp_mm": 8.641,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": true,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 2.463,
+     "compromises": []
+    },
+    {
+     "ref": "RB1243",
+     "core": "O2",
+     "group": "logic",
+     "lib": "R0603",
+     "layer": "F.Cu",
+     "rot": 0,
+     "x": 202.855,
+     "y": 236.156,
+     "courtyard": [
+      201.22,
+      235.251,
+      204.49,
+      237.061
+     ],
+     "distance_to_pulse_cmp_mm": 23.105,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": false,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 15.122,
+     "compromises": [
+      "on F.Cu, the face opposite U1208"
+     ]
+    },
+    {
+     "ref": "RB1236",
+     "core": "O2",
+     "group": "debounce",
+     "lib": "R0603",
+     "layer": "F.Cu",
+     "rot": 0,
+     "x": 197.862,
+     "y": 228.258,
+     "courtyard": [
+      196.227,
+      227.353,
+      199.497,
+      229.163
+     ],
+     "distance_to_pulse_cmp_mm": 21.515,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": false,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 73.888,
+     "compromises": [
+      "on F.Cu, the face opposite U1208"
+     ]
+    },
+    {
+     "ref": "C1254",
+     "core": "O2",
+     "group": "debounce",
+     "lib": "C0603",
+     "layer": "B.Cu",
+     "rot": 0,
+     "x": 208.276,
+     "y": 228.516,
+     "courtyard": [
+      206.641,
+      227.561,
+      209.911,
+      229.471
+     ],
+     "distance_to_pulse_cmp_mm": 13.739,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": true,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 12.248,
+     "compromises": []
+    },
+    {
+     "ref": "RB1235",
+     "core": "O2",
+     "group": "debounce",
+     "lib": "R0603",
+     "layer": "F.Cu",
+     "rot": 270,
+     "x": 195.19,
+     "y": 226.631,
+     "courtyard": [
+      194.285,
+      224.996,
+      196.095,
+      228.266
+     ],
+     "distance_to_pulse_cmp_mm": 23.18,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": false,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 26.851,
+     "compromises": [
+      "on F.Cu, the face opposite U1208"
+     ]
+    },
+    {
+     "ref": "RB1238",
+     "core": "O2",
+     "group": "debounce",
+     "lib": "R0603",
+     "layer": "F.Cu",
+     "rot": 0,
+     "x": 208.766,
+     "y": 231.515,
+     "courtyard": [
+      207.131,
+      230.61,
+      210.401,
+      232.42
+     ],
+     "distance_to_pulse_cmp_mm": 15.999,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": false,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 73.989,
+     "compromises": [
+      "on F.Cu, the face opposite U1208"
+     ]
+    },
+    {
+     "ref": "C1255",
+     "core": "O2",
+     "group": "debounce",
+     "lib": "C0603",
+     "layer": "F.Cu",
+     "rot": 0,
+     "x": 212.221,
+     "y": 231.512,
+     "courtyard": [
+      210.586,
+      230.557,
+      213.856,
+      232.467
+     ],
+     "distance_to_pulse_cmp_mm": 14.641,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": false,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 9.253,
+     "compromises": [
+      "on F.Cu, the face opposite U1208"
+     ]
+    },
+    {
+     "ref": "RB1237",
+     "core": "O2",
+     "group": "debounce",
+     "lib": "R0603",
+     "layer": "F.Cu",
+     "rot": 270,
+     "x": 200.669,
+     "y": 227.573,
+     "courtyard": [
+      199.764,
+      225.938,
+      201.574,
+      229.208
+     ],
+     "distance_to_pulse_cmp_mm": 18.759,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": false,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 27.59,
+     "compromises": [
+      "on F.Cu, the face opposite U1208"
+     ]
+    },
+    {
+     "ref": "U1421",
+     "core": "O4",
+     "group": "logic",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "layer": "B.Cu",
+     "rot": 180,
+     "x": 111.85,
+     "y": 261.56,
+     "courtyard": [
+      108.155,
+      256.615,
+      115.545,
+      266.235
+     ],
+     "distance_to_pulse_cmp_mm": 25.458,
+     "within_25mm_of_pulse_cmp": false,
+     "face_of_pulse_cmp": true,
+     "search_stage": 2,
+     "signal_length_estimate_mm": 38.464,
+     "compromises": [
+      "25.46 mm from U1408 (no free room within 25 mm)"
+     ]
+    },
+    {
+     "ref": "C1458",
+     "core": "O4",
+     "group": "bypass:U1421",
+     "lib": "C0603",
+     "layer": "B.Cu",
+     "rot": 90,
+     "x": 107.125,
+     "y": 257.0,
+     "courtyard": [
+      106.17,
+      255.365,
+      108.08,
+      258.635
+     ],
+     "distance_to_pulse_cmp_mm": 26.492,
+     "within_25mm_of_pulse_cmp": false,
+     "face_of_pulse_cmp": true,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 0,
+     "M1": {
+      "ic": "U1421",
+      "rail_pad": "1",
+      "distance_mm": 2.2506,
+      "met": true
+     },
+     "compromises": [
+      "26.49 mm from U1408 (no free room within 25 mm)"
+     ]
+    },
+    {
+     "ref": "U1420",
+     "core": "O4",
+     "group": "logic",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "layer": "B.Cu",
+     "rot": 270,
+     "x": 134.1,
+     "y": 212.06,
+     "courtyard": [
+      129.155,
+      208.365,
+      138.775,
+      215.755
+     ],
+     "distance_to_pulse_cmp_mm": 32.001,
+     "within_25mm_of_pulse_cmp": false,
+     "face_of_pulse_cmp": true,
+     "search_stage": 2,
+     "signal_length_estimate_mm": 123.39,
+     "compromises": [
+      "32.00 mm from U1408 (no free room within 25 mm)"
+     ]
+    },
+    {
+     "ref": "C1457",
+     "core": "O4",
+     "group": "bypass:U1420",
+     "lib": "C0603",
+     "layer": "B.Cu",
+     "rot": 180,
+     "x": 127.29,
+     "y": 214.035,
+     "courtyard": [
+      125.655,
+      213.08,
+      128.925,
+      214.99
+     ],
+     "distance_to_pulse_cmp_mm": 29.907,
+     "within_25mm_of_pulse_cmp": false,
+     "face_of_pulse_cmp": true,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 0,
+     "M1": {
+      "ic": "U1420",
+      "rail_pad": "1",
+      "distance_mm": 2.3537,
+      "met": true
+     },
+     "compromises": [
+      "29.91 mm from U1408 (no free room within 25 mm)"
+     ]
+    },
+    {
+     "ref": "U1419",
+     "core": "O4",
+     "group": "logic",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "layer": "B.Cu",
+     "rot": 90,
+     "x": 143.6,
+     "y": 211.56,
+     "courtyard": [
+      138.925,
+      207.865,
+      148.545,
+      215.255
+     ],
+     "distance_to_pulse_cmp_mm": 34.962,
+     "within_25mm_of_pulse_cmp": false,
+     "face_of_pulse_cmp": true,
+     "search_stage": 2,
+     "signal_length_estimate_mm": 94.975,
+     "compromises": [
+      "34.96 mm from U1408 (no free room within 25 mm)"
+     ]
+    },
+    {
+     "ref": "C1456",
+     "core": "O4",
+     "group": "bypass:U1419",
+     "lib": "C0603",
+     "layer": "B.Cu",
+     "rot": 270,
+     "x": 149.66,
+     "y": 211.085,
+     "courtyard": [
+      148.705,
+      209.45,
+      150.615,
+      212.72
+     ],
+     "distance_to_pulse_cmp_mm": 38.125,
+     "within_25mm_of_pulse_cmp": false,
+     "face_of_pulse_cmp": true,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 0,
+     "M1": {
+      "ic": "U1419",
+      "rail_pad": "1",
+      "distance_mm": 2.5986,
+      "met": true
+     },
+     "compromises": [
+      "38.13 mm from U1408 (no free room within 25 mm)"
+     ]
+    },
+    {
+     "ref": "RB1440",
+     "core": "O4",
+     "group": "comparator",
+     "lib": "R0603",
+     "layer": "B.Cu",
+     "rot": 90,
+     "x": 134.837,
+     "y": 242.858,
+     "courtyard": [
+      133.932,
+      241.223,
+      135.742,
+      244.493
+     ],
+     "distance_to_pulse_cmp_mm": 4.832,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": true,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 2.271,
+     "compromises": []
+    },
+    {
+     "ref": "RB1441",
+     "core": "O4",
+     "group": "comparator",
+     "lib": "R0603",
+     "layer": "B.Cu",
+     "rot": 0,
+     "x": 137.403,
+     "y": 241.408,
+     "courtyard": [
+      135.768,
+      240.503,
+      139.038,
+      242.313
+     ],
+     "distance_to_pulse_cmp_mm": 7.688,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": true,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 3.007,
+     "compromises": []
+    },
+    {
+     "ref": "RB1442",
+     "core": "O4",
+     "group": "comparator",
+     "lib": "R0603",
+     "layer": "B.Cu",
+     "rot": 270,
+     "x": 125.916,
+     "y": 235.347,
+     "courtyard": [
+      125.011,
+      233.712,
+      126.821,
+      236.982
+     ],
+     "distance_to_pulse_cmp_mm": 9.441,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": true,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 12.7,
+     "compromises": []
+    },
+    {
+     "ref": "RB1439",
+     "core": "O4",
+     "group": "comparator",
+     "lib": "R0603",
+     "layer": "F.Cu",
+     "rot": 90,
+     "x": 123.544,
+     "y": 235.492,
+     "courtyard": [
+      122.639,
+      233.857,
+      124.449,
+      237.127
+     ],
+     "distance_to_pulse_cmp_mm": 10.591,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": false,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 1.102,
+     "compromises": [
+      "on F.Cu, the face opposite U1408"
+     ]
+    },
+    {
+     "ref": "RB1443",
+     "core": "O4",
+     "group": "logic",
+     "lib": "R0603",
+     "layer": "F.Cu",
+     "rot": 180,
+     "x": 164.725,
+     "y": 236.05,
+     "courtyard": [
+      163.09,
+      235.145,
+      166.36,
+      236.955
+     ],
+     "distance_to_pulse_cmp_mm": 35.484,
+     "within_25mm_of_pulse_cmp": false,
+     "face_of_pulse_cmp": false,
+     "search_stage": "DS-302 tidy",
+     "signal_length_estimate_mm": 39.139,
+     "compromises": [
+      "35.48 mm from U1408 (no free room within 25 mm)",
+      "on F.Cu, the face opposite U1408"
+     ]
+    },
+    {
+     "ref": "RB1436",
+     "core": "O4",
+     "group": "debounce",
+     "lib": "R0603",
+     "layer": "F.Cu",
+     "rot": 180,
+     "x": 139.832,
+     "y": 250.228,
+     "courtyard": [
+      138.197,
+      249.323,
+      141.467,
+      251.133
+     ],
+     "distance_to_pulse_cmp_mm": 11.658,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": false,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 76.584,
+     "compromises": [
+      "on F.Cu, the face opposite U1408"
+     ]
+    },
+    {
+     "ref": "C1454",
+     "core": "O4",
+     "group": "debounce",
+     "lib": "C0603",
+     "layer": "F.Cu",
+     "rot": 180,
+     "x": 122.803,
+     "y": 238.239,
+     "courtyard": [
+      121.168,
+      237.284,
+      124.438,
+      239.194
+     ],
+     "distance_to_pulse_cmp_mm": 9.181,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": false,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 1.291,
+     "compromises": [
+      "on F.Cu, the face opposite U1408"
+     ]
+    },
+    {
+     "ref": "RB1435",
+     "core": "O4",
+     "group": "debounce",
+     "lib": "R0603",
+     "layer": "B.Cu",
+     "rot": 0,
+     "x": 146.175,
+     "y": 256.375,
+     "courtyard": [
+      144.54,
+      255.47,
+      147.81,
+      257.28
+     ],
+     "distance_to_pulse_cmp_mm": 20.403,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": true,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 10.158,
+     "compromises": []
+    },
+    {
+     "ref": "RB1438",
+     "core": "O4",
+     "group": "debounce",
+     "lib": "R0603",
+     "layer": "B.Cu",
+     "rot": 180,
+     "x": 135.832,
+     "y": 245.458,
+     "courtyard": [
+      134.197,
+      244.553,
+      137.467,
+      246.363
+     ],
+     "distance_to_pulse_cmp_mm": 5.964,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": true,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 77.914,
+     "compromises": []
+    },
+    {
+     "ref": "C1455",
+     "core": "O4",
+     "group": "debounce",
+     "lib": "C0603",
+     "layer": "F.Cu",
+     "rot": 180,
+     "x": 121.803,
+     "y": 232.834,
+     "courtyard": [
+      120.168,
+      231.879,
+      123.438,
+      233.789
+     ],
+     "distance_to_pulse_cmp_mm": 13.759,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": false,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 1.001,
+     "compromises": [
+      "on F.Cu, the face opposite U1408"
+     ]
+    },
+    {
+     "ref": "RB1437",
+     "core": "O4",
+     "group": "debounce",
+     "lib": "R0603",
+     "layer": "F.Cu",
+     "rot": 0,
+     "x": 143.698,
+     "y": 256.511,
+     "courtyard": [
+      142.063,
+      255.606,
+      145.333,
+      257.416
+     ],
+     "distance_to_pulse_cmp_mm": 18.607,
+     "within_25mm_of_pulse_cmp": true,
+     "face_of_pulse_cmp": false,
+     "search_stage": 1,
+     "signal_length_estimate_mm": 9.012,
+     "compromises": [
+      "on F.Cu, the face opposite U1408"
+     ]
+    }
+   ]
+  },
+  "P": {
+   "parts": [
+    {
+     "ref": "SW201",
+     "layer": "F.Cu",
+     "rot": 0,
+     "x": 131.5,
+     "y": 235.0,
+     "lock_row": {
+      "uid": "C:O2.OCT",
+      "x_mm": 31.5,
+      "y_mm": 185.0,
+      "rot_deg": 180,
+      "hole_d_mm": 7.0,
+      "component": "alps-srbv160803"
+     },
+     "rotation_difference": "lock row rotation 180 belongs to the selector; the toggle is placed at 0 (DS-300); the lock is not changed"
+    },
+    {
+     "ref": "SW401",
+     "layer": "F.Cu",
+     "rot": 0,
+     "x": 165.5,
+     "y": 235.0,
+     "lock_row": {
+      "uid": "C:O4.OCT",
+      "x_mm": 65.5,
+      "y_mm": 185.0,
+      "rot_deg": 180,
+      "hole_d_mm": 7.0,
+      "component": "alps-srbv160803"
+     },
+     "rotation_difference": "lock row rotation 180 belongs to the selector; the toggle is placed at 0 (DS-300); the lock is not changed"
+    }
+   ]
+  }
+ },
+ "compromises": [
+  "U1221: on F.Cu, the face opposite U1208",
+  "C1258: on F.Cu, the face opposite U1208",
+  "RB1240: on F.Cu, the face opposite U1208",
+  "RB1241: on F.Cu, the face opposite U1208",
+  "RB1242: on F.Cu, the face opposite U1208",
+  "RB1243: on F.Cu, the face opposite U1208",
+  "RB1236: on F.Cu, the face opposite U1208",
+  "RB1235: on F.Cu, the face opposite U1208",
+  "RB1238: on F.Cu, the face opposite U1208",
+  "C1255: on F.Cu, the face opposite U1208",
+  "RB1237: on F.Cu, the face opposite U1208",
+  "U1421: 25.46 mm from U1408 (no free room within 25 mm)",
+  "C1458: 26.49 mm from U1408 (no free room within 25 mm)",
+  "U1420: 32.00 mm from U1408 (no free room within 25 mm)",
+  "C1457: 29.91 mm from U1408 (no free room within 25 mm)",
+  "U1419: 34.96 mm from U1408 (no free room within 25 mm)",
+  "C1456: 38.13 mm from U1408 (no free room within 25 mm)",
+  "RB1439: on F.Cu, the face opposite U1408",
+  "RB1443: 35.48 mm from U1408 (no free room within 25 mm)",
+  "RB1443: on F.Cu, the face opposite U1408",
+  "RB1436: on F.Cu, the face opposite U1408",
+  "C1454: on F.Cu, the face opposite U1408",
+  "C1455: on F.Cu, the face opposite U1408",
+  "RB1437: on F.Cu, the face opposite U1408"
+ ],
+ "tidy_DS302": {
+  "RB1443": {
+   "ref": "RB1443",
+   "pin": "RB1443.2",
+   "to": "U1414.12",
+   "limit_mm": 5.0,
+   "before": {
+    "layer": "F.Cu",
+    "rot": 0,
+    "x": 150.494,
+    "y": 229.519,
+    "pad_to_pin_mm": 14.308
+   },
+   "moved": true,
+   "after": {
+    "layer": "F.Cu",
+    "rot": 180,
+    "x": 164.725,
+    "y": 236.05,
+    "pad_to_pin_mm": 0.0
+   },
+   "stub_mm": 0.0
+  }
+ }
+}

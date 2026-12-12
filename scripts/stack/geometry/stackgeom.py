@@ -6,6 +6,7 @@ clearance, a tolerance result or a physical fit.
 import copy
 import hashlib
 import json
+import re
 import math
 from pathlib import Path
 
@@ -26,7 +27,8 @@ BOARD_FILES = {
     'K': 'boards/osc-core/osc-core.kicad_pcb',
     'JL': 'boards/osc-jack-left/osc-jack-left.kicad_pcb',
     'JR': 'boards/osc-jack-right/osc-jack-right.kicad_pcb',
-    'P': 'boards/osc-control/osc-control-routed-draft.kicad_pcb',
+    # DS-350 (3), review of e1b21029 item A: the FA board of P is the synced layout board, not the routed draft
+    'P': 'boards/osc-control/osc-control-layout.kicad_pcb',
     'EL': 'boards/osc-stage-optical/osc-stage-optical.kicad_pcb',
     'O1': 'boards/osc-octave-1/osc-octave-1.kicad_pcb',
     'O2': 'boards/osc-octave-2/osc-octave-2.kicad_pcb',
@@ -34,6 +36,7 @@ BOARD_FILES = {
     'O4': 'boards/osc-octave-4/osc-octave-4.kicad_pcb',
     'O5': 'boards/osc-octave-5/osc-octave-5.kicad_pcb',
 }
+ROUTED_DRAFT_P = 'boards/osc-control/osc-control-routed-draft.kicad_pcb'
 JSON_FILES = {
     'partition': 'design/partition/partition.json',
     'lock': 'design/grid/placements.lock.json',
@@ -118,13 +121,25 @@ def load_raw(root=ROOT):
     return {k: json.loads((Path(root) / p).read_text()) for k, p in JSON_FILES.items()}
 
 
-def load_boards(raw, root=ROOT, files=BOARD_FILES):
+def board_files(root=ROOT):
+    """BOARD_FILES as read at `root`. P is the synced layout board only where that board carries the FA LinkId parts
+    (DS-350 (3)); a snapshot root from before the FA sync (the mc04 studies) has no such board and reads the routed
+    draft, the P board those studies recorded."""
+    files = dict(BOARD_FILES)
+    layout = Path(root) / files['P']
+    if not layout.is_file() or not link_part_refs(layout):
+        files['P'] = ROUTED_DRAFT_P
+    return files
+
+
+def load_boards(raw, root=ROOT, files=None):
     t = raw['lock']['frame']['kicad_translation_mm']
+    files = board_files(root) if files is None else files
     return {k: kicad_extract.parse_board(Path(root) / p, (t['x'], t['y'])) for k, p in files.items()}
 
 
 def input_hashes(root=ROOT):
-    paths = list(JSON_FILES.values()) + list(BOARD_FILES.values()) + PROGRAM_FILES
+    paths = list(JSON_FILES.values()) + list(board_files(root).values()) + PROGRAM_FILES
     return {p: sha256_file(Path(root) / p) for p in sorted(paths)}
 
 
@@ -277,6 +292,24 @@ class Obstacles:
                        if payload[0] not in skip and inter(rect, r)})
 
 
+LINK_ID_RE = re.compile(r'\(property "LinkId" "([^"]*)"')
+REFERENCE_RE = re.compile(r'\(property "Reference" "([^"]*)"')
+
+
+def link_part_refs(path):
+    """References of the footprints that carry a LinkId field: the FH12 parts of the links themselves, which the FA
+    sync places on the boards (DS-377 (2)). Boards from before the sync carry none."""
+    text = Path(path).read_text(encoding='utf-8')
+    out = set()
+    for block in text.split('\n\t(footprint "')[1:]:
+        head = block.split('\n\t\t(pad ', 1)[0]
+        if LINK_ID_RE.search(head):
+            m = REFERENCE_RE.search(head)
+            if m:
+                out.add(m.group(1))
+    return frozenset(out)
+
+
 def retired_k_headers(ci):
     """K-side headers of harnesses that end on a retired board."""
     retired = set(ci['parameters']['retired_boards'])
@@ -421,19 +454,29 @@ def _interior_sites(ci, edge, step):
         poly = ol[front]
         xs = [q[0] for q in poly]
         ys = [q[1] for q in poly]
+        # DS-366: the P grid stays anchored to the P body, so adopting the tabs only adds sites
+        body = ci['parameters'].get('p_body_outline')  # absent in snapshots from before step 5, where P is the body
+        anchor = body['outline'] if front == 'P' and body else poly
+        x0 = min(q[0] for q in anchor) + edge
+        y0 = min(q[1] for q in anchor) + edge
+        x0 -= step * math.floor((x0 - min(xs) - edge) / step + 1e-9)
+        y0 -= step * math.floor((y0 - min(ys) - edge) / step + 1e-9)
         pts = []
-        x = min(xs) + edge
+        x = x0
         while x <= max(xs) - edge:
-            y = min(ys) + edge
+            y = y0
             while y <= max(ys) - edge:
                 if all(point_in_poly(x + dx, y + dy, poly) and point_in_poly(x + dx, y + dy, ol['K'])
                        for dx, dy in ((0, 0), (edge, 0), (-edge, 0), (0, edge), (0, -edge))):
                     if free(fidx, 'B', x, y, 3.0) and free(kidx, 'F', x, y, 3.0) and free(kidx, 'B', x, y, 2.6):
-                        pts.append((x, y))
+                        in_body = all(point_in_poly(x + dx, y + dy, anchor)
+                                      for dx, dy in ((0, 0), (edge, 0), (-edge, 0), (0, edge), (0, -edge)))
+                        pts.append((not in_body, x, y))
                 y += step
             x += step
         kept = []
-        for p in pts:
+        # body sites are thinned first, so sites that only the adopted tabs allow are additions (DS-366)
+        for _, *p in sorted(pts, key=lambda q: q[0]):
             if all((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 >= 64 for q in kept):
                 kept.append(p)
         out[front] = [[round(p[0], 4), round(p[1], 4)] for p in kept]
@@ -443,7 +486,7 @@ def _interior_sites(ci, edge, step):
 def interior_fastener_sites(ci, edge=3.0, step=0.5):
     """Interior tie-post candidate sites per front board (JL, JR, P) under the ST-02 planning screen; cached per input."""
     key = canonical_digest([ci['boards'][k] for k in ('K', 'JL', 'JR', 'P')] +
-                           [b['outline'] for b in ci['partition']['boards']] + [edge, step])
+                           [b['outline'] for b in ci['partition']['boards']] + [ci['parameters'].get('p_body_outline'), edge, step])
     if key not in _INTERIOR_CACHE:
         _INTERIOR_CACHE[key] = _interior_sites(ci, edge, step)
     return copy.deepcopy(_INTERIOR_CACHE[key])

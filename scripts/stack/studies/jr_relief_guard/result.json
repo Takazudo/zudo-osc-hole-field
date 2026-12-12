@@ -1,0 +1,534 @@
+{
+ "status": "UNVALIDATED DRAFT; scratch boards, not candidates",
+ "brief": "DS-337 Revision 2, JR relaxed-guard relief study",
+ "rule": "Usage: result.py OUT_DIR   (host python; reads .circuit-cache/jr-relief-guard/run/R*/ and the run logs)\nWrites OUT_DIR/result.json and OUT_DIR/attempts.json. Per run: the settings; level search wall seconds (step 1) and its\ncap state; the stage 1 figures (cost.json); the stage 2 figures (proof-jr.json level 2: geometry, guards at the run's\nslack, native DRC against the base); the stage 3 trial figures (escapes, M1, M2 nodes, class 6, unsited pins by class,\nDRC after each class); the heavy-guard run seconds and queue wait seconds taken from the run logs. Run time is the level\nsearch plus the heavy-guard run seconds; wait time is reported apart. The owner sentence uses the largest slack whose\nrun completed its trial. Unsited pins are class 6 pins with no via site, not open connections.",
+ "base_unsited_signal_pins": 229,
+ "level2_unsited_signal_pins": 222,
+ "connection_set_note": "class 6 works on a different connection count when parts move, so the unsited figures are not on one set",
+ "figure_is": "unsited signal pins (class 6 pins with no via site), not open connections",
+ "table": [
+  {
+   "run": "R0",
+   "slack_mm": 0.0,
+   "other_instances": false,
+   "parts_moved": 114,
+   "without_seat_entries": 204,
+   "without_seat_distinct": 191,
+   "unsited_signal_pins": 222,
+   "change_vs_229": -7,
+   "m1_grown": 0,
+   "m2_grown": 0,
+   "largest_growth_mm": 0.0
+  },
+  {
+   "run": "R1",
+   "slack_mm": 0.0,
+   "other_instances": true,
+   "parts_moved": 133,
+   "without_seat_entries": 181,
+   "without_seat_distinct": 168,
+   "unsited_signal_pins": null,
+   "change_vs_229": null,
+   "m1_grown": 0,
+   "m2_grown": 0,
+   "largest_growth_mm": 0.0
+  },
+  {
+   "run": "R2",
+   "slack_mm": 0.5,
+   "other_instances": true,
+   "parts_moved": 152,
+   "without_seat_entries": 162,
+   "without_seat_distinct": 150,
+   "unsited_signal_pins": null,
+   "change_vs_229": null,
+   "m1_grown": 18,
+   "m2_grown": 10,
+   "largest_growth_mm": 0.483
+  },
+  {
+   "run": "R3",
+   "slack_mm": 1.0,
+   "other_instances": true,
+   "parts_moved": 179,
+   "without_seat_entries": 135,
+   "without_seat_distinct": 128,
+   "unsited_signal_pins": null,
+   "change_vs_229": null,
+   "m1_grown": 42,
+   "m2_grown": 12,
+   "largest_growth_mm": 0.944
+  },
+  {
+   "run": "R4",
+   "slack_mm": 2.0,
+   "other_instances": true,
+   "parts_moved": 181,
+   "without_seat_entries": 133,
+   "without_seat_distinct": 126,
+   "unsited_signal_pins": null,
+   "change_vs_229": null,
+   "m1_grown": 44,
+   "m2_grown": 13,
+   "largest_growth_mm": 1.992
+  }
+ ],
+ "owner_sentence": null,
+ "owner_sentence_run": null,
+ "run_time_total_sec": 2807,
+ "wait_total_sec": 300,
+ "budget_sec": 21600,
+ "runs": [
+  {
+   "run": "R0",
+   "guard_slack_mm": 0.0,
+   "search_other_instances": false,
+   "level_search": {
+    "rc": 0,
+    "wall_sec": 221,
+    "cap_sec": 2700,
+    "within_cap": true
+   },
+   "parts_moved": 114,
+   "face_changes": 4,
+   "other_instance_parts_moved": 0,
+   "without_seat": {
+    "entries": 204,
+    "distinct_parts": 191,
+    "searched_no_legal_seat": {
+     "entries": 135,
+     "distinct_parts": 135
+    },
+    "unsearched_other_instance": {
+     "entries": 69,
+     "distinct_parts": 67
+    },
+    "already_moved_still_in_a_reserve": {
+     "entries": 0,
+     "distinct_parts": 0
+    }
+   },
+   "searched_no_seat_guard_only": {
+    "parts": 12,
+    "of": 135,
+    "list": [
+     "U4147",
+     "U4246",
+     "U4247",
+     "U4446",
+     "U4447",
+     "U4547",
+     "U5212",
+     "U7109",
+     "U7209",
+     "U7509",
+     "U8317",
+     "U8414"
+    ]
+   },
+   "courtyard_area_searched_no_seat_mm2": {
+    "area": 1699.5591,
+    "parts": 135
+   },
+   "distance_cost": {
+    "m1_grown": 0,
+    "m2_grown": 0,
+    "grown_total": 0,
+    "median_growth_mm": 0.0,
+    "largest_growth_mm": 0.0,
+    "largest_m1_mm_all": 8.882,
+    "largest_m2_mm_all": 35.77,
+    "largest_m1_mm_grown": null,
+    "largest_m2_mm_grown": null,
+    "base_largest_m1_mm": 8.987,
+    "base_largest_m2_mm": 35.77
+   },
+   "met_flags_lost": 0,
+   "m3_changes": 0,
+   "stage2": {
+    "geometry_new_overlaps": 0,
+    "fixed_parts_in_move_list": [],
+    "unmoved_parts_changed": [],
+    "fh12_identical_to_base": true,
+    "drc_new_error_items": 0,
+    "drc_parity_items": 0,
+    "guards_pass_at_slack": true,
+    "guards_figures": {
+     "M1_met": 189,
+     "M1_pairs": 194,
+     "M2_met": 71,
+     "M2_pads": 156,
+     "M2_over_10mm": 39,
+     "M3_met_movable": 5,
+     "M3_counted_movable": 43
+    },
+    "guards_failures": []
+   },
+   "trial": {
+    "status": "COMPLETE",
+    "escapes": "280 of 280",
+    "m1": "194 of 194",
+    "m2_nodes": 56,
+    "m2_nodes_complete": 53,
+    "class6_connections": 2163,
+    "class6_completed": 1916,
+    "unsited_by_class": {
+     "Default": 222,
+     "Ground": 23,
+     "Rails": 2
+    },
+    "unsited_signal_pins": 222,
+    "unsited_by_cause": {
+     "board edge": 1,
+     "earlier copper": 69,
+     "inverting-node copper": 5,
+     "keep-out": 14,
+     "opposite-face pad": 21,
+     "same-face pad (own part)": 137
+    }
+   },
+   "trial_drc_0_errors_0_parity_each_class": true,
+   "unsited_signal_change_vs_229": -7,
+   "run_time_sec": 1713,
+   "wait_sec": 300,
+   "heavy_steps": [
+    {
+     "verdict": "PASS",
+     "exit": 0,
+     "run_sec": 68,
+     "wait_sec_at_least": 300
+    },
+    {
+     "verdict": "PASS",
+     "exit": 0,
+     "run_sec": 1424,
+     "wait_sec_at_least": 0
+    }
+   ],
+   "notes": {}
+  },
+  {
+   "run": "R1",
+   "guard_slack_mm": 0.0,
+   "search_other_instances": true,
+   "level_search": {
+    "rc": 0,
+    "wall_sec": 296,
+    "cap_sec": 2700,
+    "within_cap": true
+   },
+   "parts_moved": 133,
+   "face_changes": 5,
+   "other_instance_parts_moved": 21,
+   "without_seat": {
+    "entries": 181,
+    "distinct_parts": 168,
+    "searched_no_legal_seat": {
+     "entries": 175,
+     "distinct_parts": 162
+    },
+    "unsearched_other_instance": {
+     "entries": 0,
+     "distinct_parts": 0
+    },
+    "already_moved_still_in_a_reserve": {
+     "entries": 6,
+     "distinct_parts": 6
+    }
+   },
+   "searched_no_seat_guard_only": {
+    "parts": 20,
+    "of": 162,
+    "list": [
+     "U4146",
+     "U4147",
+     "U4148",
+     "U4246",
+     "U4247",
+     "U4446",
+     "U4447",
+     "U4546",
+     "U4547",
+     "U4648",
+     "U5212",
+     "U7109",
+     "U7209",
+     "U7509",
+     "U7609",
+     "U8306",
+     "U8317",
+     "U8405",
+     "U8414",
+     "U8417"
+    ]
+   },
+   "courtyard_area_searched_no_seat_mm2": {
+    "area": 2528.8993,
+    "parts": 162
+   },
+   "distance_cost": {
+    "m1_grown": 0,
+    "m2_grown": 0,
+    "grown_total": 0,
+    "median_growth_mm": 0.0,
+    "largest_growth_mm": 0.0,
+    "largest_m1_mm_all": 8.882,
+    "largest_m2_mm_all": 35.77,
+    "largest_m1_mm_grown": null,
+    "largest_m2_mm_grown": null,
+    "base_largest_m1_mm": 8.987,
+    "base_largest_m2_mm": 35.77
+   },
+   "met_flags_lost": 0,
+   "m3_changes": 0,
+   "stage2": {
+    "geometry_new_overlaps": null,
+    "fixed_parts_in_move_list": null,
+    "unmoved_parts_changed": null,
+    "fh12_identical_to_base": null,
+    "drc_new_error_items": null,
+    "drc_parity_items": null,
+    "guards_pass_at_slack": null,
+    "guards_figures": null,
+    "guards_failures": null
+   },
+   "trial": null,
+   "trial_drc_0_errors_0_parity_each_class": null,
+   "unsited_signal_change_vs_229": null,
+   "run_time_sec": 296,
+   "wait_sec": 0,
+   "heavy_steps": [],
+   "notes": {}
+  },
+  {
+   "run": "R2",
+   "guard_slack_mm": 0.5,
+   "search_other_instances": true,
+   "level_search": {
+    "rc": 0,
+    "wall_sec": 291,
+    "cap_sec": 2700,
+    "within_cap": true
+   },
+   "parts_moved": 152,
+   "face_changes": 5,
+   "other_instance_parts_moved": 29,
+   "without_seat": {
+    "entries": 162,
+    "distinct_parts": 150,
+    "searched_no_legal_seat": {
+     "entries": 156,
+     "distinct_parts": 144
+    },
+    "unsearched_other_instance": {
+     "entries": 0,
+     "distinct_parts": 0
+    },
+    "already_moved_still_in_a_reserve": {
+     "entries": 6,
+     "distinct_parts": 6
+    }
+   },
+   "searched_no_seat_guard_only": {
+    "parts": 0,
+    "of": 144,
+    "list": []
+   },
+   "courtyard_area_searched_no_seat_mm2": {
+    "area": 2263.0526,
+    "parts": 144
+   },
+   "distance_cost": {
+    "m1_grown": 18,
+    "m2_grown": 10,
+    "grown_total": 28,
+    "median_growth_mm": 0.179,
+    "largest_growth_mm": 0.483,
+    "largest_m1_mm_all": 9.159,
+    "largest_m2_mm_all": 35.77,
+    "largest_m1_mm_grown": 9.159,
+    "largest_m2_mm_grown": 24.522,
+    "base_largest_m1_mm": 8.987,
+    "base_largest_m2_mm": 35.77
+   },
+   "met_flags_lost": 0,
+   "m3_changes": 0,
+   "stage2": {
+    "geometry_new_overlaps": null,
+    "fixed_parts_in_move_list": null,
+    "unmoved_parts_changed": null,
+    "fh12_identical_to_base": null,
+    "drc_new_error_items": null,
+    "drc_parity_items": null,
+    "guards_pass_at_slack": null,
+    "guards_figures": null,
+    "guards_failures": null
+   },
+   "trial": null,
+   "trial_drc_0_errors_0_parity_each_class": null,
+   "unsited_signal_change_vs_229": null,
+   "run_time_sec": 291,
+   "wait_sec": 0,
+   "heavy_steps": [],
+   "notes": {}
+  },
+  {
+   "run": "R3",
+   "guard_slack_mm": 1.0,
+   "search_other_instances": true,
+   "level_search": {
+    "rc": 0,
+    "wall_sec": 250,
+    "cap_sec": 2700,
+    "within_cap": true
+   },
+   "parts_moved": 179,
+   "face_changes": 4,
+   "other_instance_parts_moved": 29,
+   "without_seat": {
+    "entries": 135,
+    "distinct_parts": 128,
+    "searched_no_legal_seat": {
+     "entries": 128,
+     "distinct_parts": 121
+    },
+    "unsearched_other_instance": {
+     "entries": 0,
+     "distinct_parts": 0
+    },
+    "already_moved_still_in_a_reserve": {
+     "entries": 7,
+     "distinct_parts": 7
+    }
+   },
+   "searched_no_seat_guard_only": {
+    "parts": 0,
+    "of": 121,
+    "list": []
+   },
+   "courtyard_area_searched_no_seat_mm2": {
+    "area": 2119.7285,
+    "parts": 121
+   },
+   "distance_cost": {
+    "m1_grown": 42,
+    "m2_grown": 12,
+    "grown_total": 54,
+    "median_growth_mm": 0.6225,
+    "largest_growth_mm": 0.944,
+    "largest_m1_mm_all": 9.159,
+    "largest_m2_mm_all": 35.77,
+    "largest_m1_mm_grown": 9.159,
+    "largest_m2_mm_grown": 24.619,
+    "base_largest_m1_mm": 8.987,
+    "base_largest_m2_mm": 35.77
+   },
+   "met_flags_lost": 0,
+   "m3_changes": 0,
+   "stage2": {
+    "geometry_new_overlaps": null,
+    "fixed_parts_in_move_list": null,
+    "unmoved_parts_changed": null,
+    "fh12_identical_to_base": null,
+    "drc_new_error_items": null,
+    "drc_parity_items": null,
+    "guards_pass_at_slack": null,
+    "guards_figures": null,
+    "guards_failures": null
+   },
+   "trial": null,
+   "trial_drc_0_errors_0_parity_each_class": null,
+   "unsited_signal_change_vs_229": null,
+   "run_time_sec": 250,
+   "wait_sec": 0,
+   "heavy_steps": [],
+   "notes": {}
+  },
+  {
+   "run": "R4",
+   "guard_slack_mm": 2.0,
+   "search_other_instances": true,
+   "level_search": {
+    "rc": 0,
+    "wall_sec": 257,
+    "cap_sec": 2700,
+    "within_cap": true
+   },
+   "parts_moved": 181,
+   "face_changes": 4,
+   "other_instance_parts_moved": 29,
+   "without_seat": {
+    "entries": 133,
+    "distinct_parts": 126,
+    "searched_no_legal_seat": {
+     "entries": 126,
+     "distinct_parts": 119
+    },
+    "unsearched_other_instance": {
+     "entries": 0,
+     "distinct_parts": 0
+    },
+    "already_moved_still_in_a_reserve": {
+     "entries": 7,
+     "distinct_parts": 7
+    }
+   },
+   "searched_no_seat_guard_only": {
+    "parts": 0,
+    "of": 119,
+    "list": []
+   },
+   "courtyard_area_searched_no_seat_mm2": {
+    "area": 2107.2371,
+    "parts": 119
+   },
+   "distance_cost": {
+    "m1_grown": 44,
+    "m2_grown": 13,
+    "grown_total": 57,
+    "median_growth_mm": 0.624,
+    "largest_growth_mm": 1.992,
+    "largest_m1_mm_all": 9.159,
+    "largest_m2_mm_all": 35.77,
+    "largest_m1_mm_grown": 9.159,
+    "largest_m2_mm_grown": 26.001,
+    "base_largest_m1_mm": 8.987,
+    "base_largest_m2_mm": 35.77
+   },
+   "met_flags_lost": 0,
+   "m3_changes": 0,
+   "stage2": {
+    "geometry_new_overlaps": null,
+    "fixed_parts_in_move_list": null,
+    "unmoved_parts_changed": null,
+    "fh12_identical_to_base": null,
+    "drc_new_error_items": null,
+    "drc_parity_items": null,
+    "guards_pass_at_slack": null,
+    "guards_figures": null,
+    "guards_failures": null
+   },
+   "trial": null,
+   "trial_drc_0_errors_0_parity_each_class": null,
+   "unsited_signal_change_vs_229": null,
+   "run_time_sec": 257,
+   "wait_sec": 0,
+   "heavy_steps": [],
+   "notes": {}
+  }
+ ],
+ "study_state": "STOPPED: the owner chose option 0 (\"Route the rest by hand\") on the DS-336 card; under DS-337's reverse clause the study stopped at the stage boundary after stage 1 of R1 to R4. No further heavy step was run.",
+ "owner_sentence_note": "No relaxed run reached its trial, so the owner sentence cannot be written: unsited signal pins for R1 to R4 are NOT RUN.",
+ "ds338_resume": {
+  "R1": "stopped at stage 2 (DS-338 stop rule: new DRC error); not repaired; stage 3 NOT RUN",
+  "R3": "stopped at stage 2 (DS-338 stop rule: new DRC error); not repaired; stage 3 NOT RUN",
+  "cause": "R8405 (M4B) moved by (5.375, 8.375) mm lands with its F.Cu courtyard touching U8402's (gap 2.8e-14 mm in the search model, 0 on the board). rb_lib.touch counts a gap up to 1e-4 mm as an overlap, but the seat test only checks parts returned by the courtyard STRtree query, whose envelopes miss by 2e-14 mm (129.66500000000002 against 129.665), so the touch was never tested. The same R8405 seat is chosen in R1 and R3. Not repaired (DS-338).",
+  "unsited_signal_pins_after_class6": {
+   "R1": "NOT RUN (stopped at stage 2)",
+   "R3": "NOT RUN (stopped at stage 2)",
+   "R0": 222,
+   "base": 229
+  },
+  "named_pins": "named-pins-ds338.json"
+ }
+}

@@ -1,0 +1,8 @@
+test_foil_collar_geometry: partition.json hash drift evidence (S2, DS-345)
+bound hash in design/partition/gh-foil-collar-proposal.json source_files: d84b710ec5b6fe134ace159c4e3b4088c86f2cda658a5d386b23d9d540a48de1 (bound at dd6c5ff6, 2026-10-05)
+current partition.json: fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa
+first commit whose partition.json differs from the bound hash: 22380b91 (2026-11-01, circuit: regenerate outputs for the S2b adoption prep); 17 partition.json commits dd6c5ff6..41d80b57
+dd6c5ff6: OK ; drift messages 0
+41d80b57: FAILED (failures=26, errors=2) ; drift messages 54
+branch-5f53aca3+S1: FAILED (failures=26, errors=2) ; drift messages 54
+runs at dd6c5ff6 and 41d80b57 used git archive exports of scripts/pcbgen, design/partition, design/grid and the JST GH8 footprint; failing test ids at 41d80b57 and on the branch are identical

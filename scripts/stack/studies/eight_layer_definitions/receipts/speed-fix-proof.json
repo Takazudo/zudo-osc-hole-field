@@ -1,0 +1,26 @@
+{
+ "fix": "8cc8f7d3 prepare_source_planes.py: replace_spans in place of the per-block restore loop",
+ "old_path_runs": "JR and JL in DS-319 stage 2 run 5; K in DS-320 step 2 (plane step about 3 h 45 min)",
+ "new_path_run": "reproduce.sh at 7404c161 in a clean worktree, same inputs (JR, JL from 5158b789; K from bc604c46); the board after the plane step is the committed board (neck-down not applied, DRC does not save)",
+ "boards": {
+  "osc-jack-right": {
+   "input_sha256": "27481656fdd5c7817a6002f01b8ec4ea21bae3da9743103337e07f2512ceed03",
+   "old_path_output_sha256": "1dc550996816da9f03815230de811fb47dea5b1f3a615f49a75637c5ee0bb423",
+   "old_path_recorded_in": "receipts/osc-jack-right-planes.json (prepare_source_planes receipt, committed in e61379ab)",
+   "new_path_output_equal": true
+  },
+  "osc-jack-left": {
+   "input_sha256": "6faa8e62eb753d7de77640d9655cbcf502fe5a32b5c9fb1c900c1188ef7328a5",
+   "old_path_output_sha256": "94d79e3d0b5db1ea7209eb4034c9e6206f8f96d5fe2afc73c92802adffc3e53b",
+   "old_path_recorded_in": "receipts/osc-jack-left-planes.json (prepare_source_planes receipt, committed in e61379ab)",
+   "new_path_output_equal": true
+  },
+  "osc-core": {
+   "input_sha256": "a38b820a285532f5e772d0e73a174432c2da93b398c824f6b24d5be8237319fd",
+   "old_path_output_sha256": "e866406a65645fb0cc3a126b63c55172b0a8e5a1af2808132dd7665f1f1aa2f1",
+   "old_path_recorded_in": "receipts/osc-core-planes.json (prepare_source_planes receipt, committed in 4d546859)",
+   "new_path_output_equal": true
+  }
+ },
+ "test": "scripts/pcbgen/test_prepare_restore.py (one pass equals the per-block loop on 200 random cases; the generator uses the one-pass restore)"
+}

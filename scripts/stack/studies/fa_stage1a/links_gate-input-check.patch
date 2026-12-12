@@ -1,0 +1,61 @@
+diff --git a/scripts/stack/geometry/links_gate.py b/scripts/stack/geometry/links_gate.py
+index ec86faa2..e0015e3b 100644
+--- a/scripts/stack/geometry/links_gate.py
++++ b/scripts/stack/geometry/links_gate.py
+@@ -2015,7 +2015,56 @@ def readme(doc):
+     return links_gate_readme.render(doc)
+ 
+ 
++# FA stage 1a (DS-350): every file a run reads, all tracked (traced from a --stdout run); a missing one stops the run.
++REQUIRED_INPUTS = (
++    'boards/osc-control/osc-control-routed-draft.kicad_pcb',
++    'boards/osc-core/osc-core.kicad_pcb',
++    'boards/osc-jack-left/osc-jack-left.kicad_pcb',
++    'boards/osc-jack-right/osc-jack-right.kicad_pcb',
++    'boards/osc-octave-1/osc-octave-1.kicad_pcb',
++    'boards/osc-octave-3/osc-octave-3.kicad_pcb',
++    'boards/osc-octave-5/osc-octave-5.kicad_pcb',
++    'circuit/routing/osc-pcb-current-checkpoint.json',
++    'design/grid/placements.lock.json',
++    'design/mechanical/core-rear-allowance.json',
++    'design/mechanical/ic-envelope-native-report.json',
++    'design/mechanical/selector-assembly.json',
++    'design/partition/floorplan-candidate.json',
++    'design/partition/partition.json',
++    'design/power/rail-ledger.json',
++    'design/stack/fixings/fixing-sites.json',
++    'design/stack/geometry/check-report.json',
++    'design/stack/geometry/land-pattern.json',
++    'design/stack/geometry/links/link-cluster-baseline.json',
++    'design/stack/geometry/links/link-era-replacements.json',
++    'design/stack/geometry/links/link-gate-a7-comparisons.json',
++    'design/stack/geometry/links/link-gate-options.json',
++    'design/stack/geometry/links/link-options.json',
++    'design/stack/geometry/parameters.json',
++    'design/stack/geometry/stack-candidate.json',
++    'design/stack/link-electrical/inputs.json',
++    'design/stack/mechanics/k-compliance-map.json',
++    'scripts/stack/studies/mc04_s10_l13/overlay.json',
++    'scripts/stack/studies/mc04_s8_replacement/board-conflicts.json',
++    'scripts/stack/studies/mc04_s8_replacement/member-faces.json',
++    'scripts/stack/studies/mc04_s8_replacement/result-a2.json',
++    'scripts/stack/studies/mc04_s8_replacement/result-a3.json',
++    'scripts/stack/studies/mc04_s8_replacement/result-a4.json',
++    'scripts/stack/studies/mc04_s8_replacement/result-a5.json',
++    'scripts/stack/studies/mc04_s8_replacement/result-r7.json',
++    'scripts/stack/studies/mc04_s8_replacement/result.json',
++)
++
++
++def missing_inputs(root=sg.ROOT):
++    return [p for p in REQUIRED_INPUTS if not (Path(root) / p).is_file()]
++
++
+ def main(argv):
++    missing = missing_inputs()
++    if missing:
++        print('links_gate: missing input ' + ', '.join(missing), file=sys.stderr)
++        return 2
+     if '--stdout' in argv:
+         sys.stdout.write(render(generate()))
+         return 0

@@ -13,9 +13,18 @@ from scripts.pcbgen.place import place
 from scripts.pcbgen.netlist import read_netlist
 
 
+def link_reference(components):
+    # The fixed-only board's single flat-link part (FA stage 1a replaced the GH header J900114 with it).
+    refs=[c.ref for c in components if dict(c.fields).get('LinkId')]
+    if len(refs)!=1:raise ValueError(f'expected one flat-link part, found {refs}')
+    return refs[0]
+
+
 def run():
     bid='osc-octave-1'
     source=ROOT/'boards'/bid/(bid+'.kicad_pcb')
+    components,pin_nets=read_netlist(ROOT/'schematic/boards'/f'{bid}.net')
+    link=link_reference(components)
     with tempfile.TemporaryDirectory(prefix='fixed-only-',dir=ROOT/'.circuit-cache') as folder:
         folder=Path(folder)
         board_path=folder/(bid+'.kicad_pcb');report_path=folder/'placement.json'
@@ -24,7 +33,7 @@ def run():
             shutil.copyfile(source,board_path)
             board=pcbnew.LoadBoard(str(board_path))
             fps={p.GetReference():p for p in board.GetFootprints()}
-            header=fps['J900114'];fixed=fps['SW101']
+            header=fps[link];fixed=fps['SW101']
             if mutation=='unlock':header.SetLocked(False)
             elif mutation=='extra':
                 extra=pcbnew.FOOTPRINT(header);extra.SetReference('EXTRA');extra.SetLocked(False);board.Add(extra)
@@ -48,14 +57,13 @@ def run():
                 else:raise AssertionError('accepted mutation '+mutation)
             assert board_path.read_bytes()==before,mutation+' changed board bytes'
             count+=1
-        components,pin_nets=read_netlist(ROOT/'schematic/boards'/f'{bid}.net')
         for field,value in [('FootprintOriginMm','nan,179.55'),('FootprintOriginMm','14.5,inf'),
                 ('KiCadOrientationDeg','nan'),('KiCadOrientationDeg',''),('BoardSide','')]:
             shutil.copyfile(source,board_path)
             before=board_path.read_bytes()
             changed=[]
             for component in components:
-                if component.ref=='J900114':
+                if component.ref==link:
                     fields=dict(component.fields);fields[field]=value
                     component=replace(component,fields=tuple(fields.items()))
                 changed.append(component)

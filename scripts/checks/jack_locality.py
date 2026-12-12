@@ -255,7 +255,9 @@ def prove_jack_locality_transition(old,new):
     current_boards={b['id']:b for b in new['boards']}
     for board in expected['boards']:
         if board['id'] in jack_ids:
-            board['layers']=6;board['layer_reason']=current_boards[board['id']]['layer_reason']
+            # The jack-half layer count follows the current definition source (six layers #38; eight DS-316).
+            if current_boards[board['id']]['layers'] not in (6,8):raise ValueError('jack half must keep the six-layer (#38) or eight-layer (DS-316) stack')
+            board['layers']=current_boards[board['id']]['layers'];board['layer_reason']=current_boards[board['id']]['layer_reason']
     old_rows={r['ref']:r for r in expected['assignment']['components']}
     for row in new['assignment']['components']:
         before=old_rows.get(row['ref'])
@@ -263,4 +265,4 @@ def prove_jack_locality_transition(old,new):
     expected['checks']['J_bypass_proximity']=new['checks']['J_bypass_proximity']
     if any(p['board'] not in ('JL','JR') for p in new['checks']['J_bypass_proximity']['pairs']):
         raise ValueError('bypass proximity rows outside the jack halves')
-    if expected!=new:raise ValueError('Partition changed beyond the jack-half locality placement and six-layer stack')
+    if expected!=new:raise ValueError('Partition changed beyond the jack-half locality placement and layer stack')

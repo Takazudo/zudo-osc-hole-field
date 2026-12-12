@@ -1,0 +1,102 @@
+{
+ "decision": "DS-294 (2): land clearance P scratch check, rule 1 shown on P with tracks, vias and zones removed; unvalidated draft; Limits ASSUMED; nothing adopted; #318 HOLD",
+ "stop": null,
+ "acceptance": {
+  "same_footprint_389_without": true,
+  "same_footprint_0_with": true,
+  "clearance_under_cap_both": true,
+  "other_types_same_count": true,
+  "unconnected_and_parity_same": true,
+  "remaining_clearance_listed_with_kind": true
+ },
+ "scratch": {
+  "source": ".circuit-cache/fh12s3r-osc-control/osc-control.kicad_pcb (not written; checked against fh12s3r-boards.sha256 before and after)",
+  "removed": {
+   "arcs": 0,
+   "drawings": 10,
+   "footprints": 369,
+   "tracks": 3978,
+   "vias": 526,
+   "zones_copper": 3,
+   "zones_rule_area": 87
+  },
+  "without_rules": ".circuit-cache/fh12pstrip-without/ (stage 3 rule file)",
+  "with_rules": ".circuit-cache/fh12pstrip-with/ (rule copy rule file)"
+ },
+ "without_rules": {
+  "types": {
+   "clearance": 389,
+   "silk_edge_clearance": 1,
+   "silk_over_copper": 148,
+   "silk_overlap": 91
+  },
+  "clearance_at_cap": false,
+  "same_footprint_items": 389,
+  "clearance_by_kind": {
+   "two pads of one FH12": 389
+  },
+  "clearance_items": [],
+  "unconnected": 499,
+  "parity": 0
+ },
+ "with_rules": {
+  "types": {
+   "silk_edge_clearance": 1,
+   "silk_over_copper": 148,
+   "silk_overlap": 91
+  },
+  "clearance_at_cap": false,
+  "same_footprint_items": 0,
+  "clearance_by_kind": {},
+  "clearance_items": [],
+  "unconnected": 499,
+  "parity": 0
+ },
+ "p_rule_copy_void_copper": {
+  "shorting_items": {
+   "stage3": 77,
+   "rules": 85,
+   "new": [
+    "Track [-12V] on B.Cu, length 0.7071 mm / Pad 2 [XCEE2A45C975E1AFE65D9] of J704101 on B.Cu",
+    "Pad 2 [XCEE2A45C975E1AFE65D9] of J704101 on B.Cu / Track [-12V] on B.Cu, length 3.0000 mm",
+    "Pad 3 [X144C922A18FA87072963] of J704101 on B.Cu / Track [-12V] on B.Cu, length 2.0000 mm",
+    "Track [X32DCB2CFC06DB06B386F] on B.Cu, length 0.7071 mm / Pad 3 [XED165ED96D75C15A85C4] of J702801 on B.Cu",
+    "Pad 4 [AGND] of J702801 on B.Cu / Track [X32DCB2CFC06DB06B386F] on B.Cu, length 2.0000 mm",
+    "Track [X92F7EC5BF13E7E12AB51] on B.Cu, length 1.2000 mm / Pad 6 [X741DF1C2056440887FCB] of J703501 on B.Cu",
+    "Track [XED165ED96D75C15A85C4] on B.Cu, length 4.2426 mm / Pad MP1 [unconnected-(J702501-MOUNT-PadMP1)] of J702501 on B.Cu",
+    "Track [X46270C135ACB2EB383FC] on B.Cu, length 13.8381 mm / Pad MP1 [unconnected-(J706101-MOUNT-PadMP1)] of J706101 on B.Cu"
+   ]
+  },
+  "relaxed_by_rule_2_not_same_footprint": [
+   "Clearance violation ( clearance 0.2500 mm; actual 0.2217 mm) | Pad 9 [X57434BF4C4A2400D5FF7] of J702801 on B.Cu / Track [X32DCB2CFC06DB06B386F] on B.Cu, length 2.0000 mm",
+   "Clearance violation ( clearance 0.2500 mm; actual 0.2000 mm) | Track [X92F7EC5BF13E7E12AB51] on B.Cu, length 1.2000 mm / Pad 5 [X04EB6B3DC069E08BFECF] of J703501 on B.Cu",
+   "Clearance violation ( clearance 0.2500 mm; actual 0.2333 mm) | Track [-12V] on B.Cu, length 3.0000 mm / Pad 1 [XEC29CCFBAB51F823DB99] of J704101 on B.Cu",
+   "Clearance violation ( clearance 0.2500 mm; actual 0.2333 mm) | Pad 2 [XCEE2A45C975E1AFE65D9] of J704101 on B.Cu / Track [-12V] on B.Cu, length 2.0000 mm",
+   "Clearance violation ( clearance 0.2500 mm; actual 0.2333 mm) | Track [-12V] on B.Cu, length 0.7071 mm / Pad 1 [XEC29CCFBAB51F823DB99] of J704101 on B.Cu",
+   "Clearance violation ( clearance 0.2500 mm; actual 0.2000 mm) | Pad 1 [X95E38523BB35DF833AE9] of J702501 on B.Cu / Track [XED165ED96D75C15A85C4] on B.Cu, length 0.5000 mm",
+   "Clearance violation ( clearance 0.2500 mm; actual 0.2301 mm) | Pad 1 [X95E38523BB35DF833AE9] of J702501 on B.Cu / Track [XED165ED96D75C15A85C4] on B.Cu, length 0.7071 mm",
+   "Clearance violation ( clearance 0.2500 mm; actual 0.2000 mm) | Track [XED165ED96D75C15A85C4] on B.Cu, length 4.2426 mm / Pad 1 [X95E38523BB35DF833AE9] of J702501 on B.Cu",
+   "Clearance violation ( clearance 0.2500 mm; actual 0.2174 mm) | Track [X46270C135ACB2EB383FC] on B.Cu, length 13.8381 mm / Pad MP2 [unconnected-(J706001-MOUNT-PadMP2)] of J706001 on B.Cu",
+   "Clearance violation ( clearance 0.2500 mm; actual 0.2000 mm) | Track [X32DCB2CFC06DB06B386F] on B.Cu, length 0.5000 mm / Pad 1 [X65E4D2E1B5D6DE7493A2] of J702801 on B.Cu",
+   "Clearance violation ( clearance 0.2500 mm; actual 0.2000 mm) | Track [X32DCB2CFC06DB06B386F] on B.Cu, length 0.7071 mm / Pad 2 [AGND] of J702801 on B.Cu"
+  ],
+  "clearance": {
+   "stage3": "at the 499 cap",
+   "rules": "at the 499 cap",
+   "rules_by_kind": {
+    "Pad / Via": 14,
+    "Pad / Track": 54,
+    "Pad / Zone": 431
+   }
+  },
+  "connectors": [
+   "J702501",
+   "J702801",
+   "J703501",
+   "J704101",
+   "J706001",
+   "J706101"
+  ],
+  "reading": "void-copper effects (DS-294): old track copper whose net changed lies against FH12 pads; rule 2 relaxes 11 pad-to-track items at 0.200-0.233 mm, which had masked 8 overlaps now listed as shorting items; the capped clearance is pad-to-zone and void-copper items. Recorded against the P rip-up at the start of the P routing brief; nothing changed here"
+ }
+}

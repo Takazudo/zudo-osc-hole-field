@@ -1,0 +1,2295 @@
+{
+ "decision": "DS-269 (DS-248 step 5)",
+ "status": "NOT ACCEPTED: JL and JR STOP in the screen (no free rear-face room for parts in the way within the DS-269 limits); P clears every body, latch-margin, tail-zone and loop failure but fails M1 (16 to 15, C122/U102). Unvalidated draft; nothing adopted; #318 stays HOLD; limits ASSUMED",
+ "inputs": [
+  {
+   "path": "design/grid/placements.lock.json",
+   "sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
+  },
+  {
+   "path": "design/stack/geometry/links/link-gate.json",
+   "sha256": "793b7f1962a1c14855b11a36cba57f7544f20ac7c889b3d2e3135ab96be54c9d"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_k_replace/link-resite-run2e.json",
+   "sha256": "1bdd7248387c2bc2a4a424bb2ddad0e0b17fbe54b44e3b7b187a16d052269519"
+  },
+  {
+   "path": "design/reports/io-partition.json",
+   "sha256": "235277959121d8599cbe1b6c6ae65ed4cd3fd3813cf2a8db05d2951ce5b633ce"
+  },
+  {
+   "path": ".circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb",
+   "sha256": "c12c16161c26b7686b1bbc8baa32d5262c3a9cdd795ce68ebf8bf7b015e3f21f"
+  },
+  {
+   "path": "design/stack/geometry/stack-candidate.json",
+   "sha256": "22e817eae2af189119ff0a751a8f08099edd735b690954f7c3fbe6e66ff4004d"
+  },
+  {
+   "path": "boards/osc-jack-left/osc-jack-left.kicad_pcb",
+   "sha256": "35a4b3430dabbd93d83b00e200757c66e878f47f067142d12fdae2d9c5403a10"
+  },
+  {
+   "path": "boards/osc-jack-right/osc-jack-right.kicad_pcb",
+   "sha256": "c235cf4f6aa7c13bf1a12e839e0b3cd049b63f1453a6a06981a2a14e4f3cfad7"
+  },
+  {
+   "path": "boards/osc-control/osc-control-routed-draft.kicad_pcb",
+   "sha256": "111c5af77fa5fff3ebe96de988197fac36f37eb54d332c66b36477fa3b6e7f44"
+  },
+  {
+   "path": "boards/osc-jack-left/osc-jack-left.kicad_sch",
+   "sha256": "2f6607daf2167115f00d97a6fbe353d3290ec2c367f12dab754fdc81b51a4218"
+  },
+  {
+   "path": "boards/osc-jack-right/osc-jack-right.kicad_sch",
+   "sha256": "eb5d78b8783d9479d47596a4c5534df4f5c2a20ee388590e14b31a2134f83c73"
+  },
+  {
+   "path": "boards/osc-control/osc-control-routed-draft.kicad_sch",
+   "sha256": "729fafa37ca2e93e17b92ac52e126ee3b79333b77e78a9857562bcc55f8c0ace"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_k_replace/link_check_ds249.py",
+   "sha256": "0a2d57854ff8abd852f5b0206f016e57b979f5e3023a32ce4d60662d3d0e0ffe"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_k_replace/link_check_2c.py",
+   "sha256": "fa162d5592a2bbaca591b7fafcd7ff683a268abc12c4bcd1bf68013eaf9f7f39"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_k_replace/extract_k.py",
+   "sha256": "32a2d79021c2916a2247ca4713a885ccaaed5eeafc0a8e287848a4a9a9ca3d70"
+  }
+ ],
+ "screen_rule": "each evicted part tested alone with every evicted part (and, for an IC, its block) out of the way: free rear-face room for its courtyard (grown by GAP) with its centre at most 15 mm (a member of an evicted IC block: 25 mm) from where it stands, within 15 mm of its owner IC courtyard where such room exists, or for an IC within 25 mm of where it stands; clear of every rear courtyard, through-hole pad box, link keep-out and the outline less 0.3 mm; four angles on a 0.25 mm grid",
+ "screen_constants": {
+  "GAP": 0.05,
+  "TH_GROW": 0.2,
+  "EDGE": 0.3,
+  "STEP": 0.25
+ },
+ "boards": {
+  "JL": {
+   "screen": {
+    "links_with_parts_in_the_way": 9,
+    "distinct_parts": 112,
+    "ics": [
+     "U2104",
+     "U2105",
+     "U2204",
+     "U2217",
+     "U2219",
+     "U3102",
+     "U3201",
+     "U3203",
+     "U3305",
+     "U3404",
+     "U5104",
+     "U5112",
+     "U5113",
+     "U8106",
+     "U8203",
+     "U8206"
+    ],
+    "verdict": "STOP: no room for JL-K-JL-L01, JL-K-JL-L03, JL-K-JL-L05, JL-K-JL-L08, JL-K-JL-L09",
+    "no_room": [
+     {
+      "link": "JL-K-JL-L01",
+      "ref": "D8117",
+      "owner": "U8115",
+      "rule": "shared signal net",
+      "how": null,
+      "diagnosis": {
+       "candidates": 45161,
+       "clear_of_courtyards": 9271,
+       "clear_of_through_hole_pads": 33063,
+       "clear_of_link_keep_outs_and_rule_areas": 22758,
+       "inside_outline": 45161,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JL-K-JL-L01",
+      "ref": "U8203",
+      "owner": "U8203",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125464,
+       "clear_of_courtyards": 49548,
+       "clear_of_through_hole_pads": 86712,
+       "clear_of_link_keep_outs_and_rule_areas": 64344,
+       "inside_outline": 87576,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JL-K-JL-L03",
+      "ref": "DH110",
+      "owner": "U106",
+      "rule": "shared signal net",
+      "how": null,
+      "diagnosis": {
+       "candidates": 45175,
+       "clear_of_courtyards": 7259,
+       "clear_of_through_hole_pads": 33681,
+       "clear_of_link_keep_outs_and_rule_areas": 21579,
+       "inside_outline": 45175,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JL-K-JL-L03",
+      "ref": "DH113",
+      "owner": "U110",
+      "rule": "shared signal net",
+      "how": null,
+      "diagnosis": {
+       "candidates": 45153,
+       "clear_of_courtyards": 5684,
+       "clear_of_through_hole_pads": 28907,
+       "clear_of_link_keep_outs_and_rule_areas": 27558,
+       "inside_outline": 45153,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JL-K-JL-L03",
+      "ref": "DH114",
+      "owner": "U110",
+      "rule": "shared signal net",
+      "how": null,
+      "diagnosis": {
+       "candidates": 45161,
+       "clear_of_courtyards": 8549,
+       "clear_of_through_hole_pads": 29129,
+       "clear_of_link_keep_outs_and_rule_areas": 21713,
+       "inside_outline": 45161,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JL-K-JL-L03",
+      "ref": "DH116",
+      "owner": "U110",
+      "rule": "shared signal net",
+      "how": null,
+      "diagnosis": {
+       "candidates": 45175,
+       "clear_of_courtyards": 5753,
+       "clear_of_through_hole_pads": 30559,
+       "clear_of_link_keep_outs_and_rule_areas": 26310,
+       "inside_outline": 45175,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JL-K-JL-L03",
+      "ref": "R125",
+      "owner": "U104",
+      "rule": "shared signal net",
+      "how": null,
+      "diagnosis": {
+       "candidates": 45180,
+       "clear_of_courtyards": 7544,
+       "clear_of_through_hole_pads": 27150,
+       "clear_of_link_keep_outs_and_rule_areas": 20552,
+       "inside_outline": 45180,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JL-K-JL-L03",
+      "ref": "U5113",
+      "owner": "U5113",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125437,
+       "clear_of_courtyards": 7006,
+       "clear_of_through_hole_pads": 47008,
+       "clear_of_link_keep_outs_and_rule_areas": 34211,
+       "inside_outline": 125437,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JL-K-JL-L05",
+      "ref": "RB2108",
+      "owner": "U2118",
+      "rule": "shared signal net",
+      "how": null,
+      "diagnosis": {
+       "candidates": 45136,
+       "clear_of_courtyards": 17684,
+       "clear_of_through_hole_pads": 27028,
+       "clear_of_link_keep_outs_and_rule_areas": 7218,
+       "inside_outline": 45136,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JL-K-JL-L08",
+      "ref": "U3404",
+      "owner": "U3404",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125460,
+       "clear_of_courtyards": 9094,
+       "clear_of_through_hole_pads": 46949,
+       "clear_of_link_keep_outs_and_rule_areas": 57125,
+       "inside_outline": 125460,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JL-K-JL-L08",
+      "ref": "U5112",
+      "owner": "U5112",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125459,
+       "clear_of_courtyards": 10535,
+       "clear_of_through_hole_pads": 47025,
+       "clear_of_link_keep_outs_and_rule_areas": 30505,
+       "inside_outline": 125459,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JL-K-JL-L08",
+      "ref": "U8106",
+      "owner": "U8106",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125484,
+       "clear_of_courtyards": 26536,
+       "clear_of_through_hole_pads": 76712,
+       "clear_of_link_keep_outs_and_rule_areas": 61144,
+       "inside_outline": 125484,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JL-K-JL-L09",
+      "ref": "U3305",
+      "owner": "U3305",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125454,
+       "clear_of_courtyards": 55540,
+       "clear_of_through_hole_pads": 62922,
+       "clear_of_link_keep_outs_and_rule_areas": 27787,
+       "inside_outline": 102342,
+       "clear_of_all": 0
+      }
+     }
+    ]
+   }
+  },
+  "JR": {
+   "screen": {
+    "links_with_parts_in_the_way": 7,
+    "distinct_parts": 76,
+    "ics": [
+     "U4302",
+     "U4548",
+     "U4647",
+     "U5203",
+     "U6105",
+     "U7207",
+     "U7208",
+     "U7209",
+     "U7307",
+     "U7409",
+     "U8302",
+     "U8306",
+     "U8314",
+     "U8319",
+     "U8405",
+     "U8414",
+     "U8418"
+    ],
+    "verdict": "STOP: no room for JR-K-JR-L01, JR-K-JR-L02, JR-K-JR-L03, JR-K-JR-L04, JR-K-JR-L05, JR-K-JR-L06, JR-K-JR-L07",
+    "no_room": [
+     {
+      "link": "JR-K-JR-L01",
+      "ref": "U4548",
+      "owner": "U4548",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125437,
+       "clear_of_courtyards": 27975,
+       "clear_of_through_hole_pads": 62913,
+       "clear_of_link_keep_outs_and_rule_areas": 78938,
+       "inside_outline": 77735,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JR-K-JR-L01",
+      "ref": "U4647",
+      "owner": "U4647",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125447,
+       "clear_of_courtyards": 9700,
+       "clear_of_through_hole_pads": 57691,
+       "clear_of_link_keep_outs_and_rule_areas": 81436,
+       "inside_outline": 100935,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JR-K-JR-L02",
+      "ref": "U8306",
+      "owner": "U8306",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125484,
+       "clear_of_courtyards": 64104,
+       "clear_of_through_hole_pads": 93960,
+       "clear_of_link_keep_outs_and_rule_areas": 65072,
+       "inside_outline": 64368,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JR-K-JR-L02",
+      "ref": "U8405",
+      "owner": "U8405",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125484,
+       "clear_of_courtyards": 32772,
+       "clear_of_through_hole_pads": 85884,
+       "clear_of_link_keep_outs_and_rule_areas": 82360,
+       "inside_outline": 88812,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JR-K-JR-L03",
+      "ref": "RB4311",
+      "owner": null,
+      "rule": "no IC",
+      "how": null,
+      "diagnosis": {
+       "candidates": 45104,
+       "clear_of_courtyards": 9492,
+       "clear_of_through_hole_pads": 29648,
+       "clear_of_link_keep_outs_and_rule_areas": 20124,
+       "inside_outline": 45104,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JR-K-JR-L03",
+      "ref": "U4302",
+      "owner": "U4302",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125496,
+       "clear_of_courtyards": 10104,
+       "clear_of_through_hole_pads": 76116,
+       "clear_of_link_keep_outs_and_rule_areas": 87836,
+       "inside_outline": 125496,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JR-K-JR-L04",
+      "ref": "U8414",
+      "owner": "U8414",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125409,
+       "clear_of_courtyards": 4641,
+       "clear_of_through_hole_pads": 47815,
+       "clear_of_link_keep_outs_and_rule_areas": 77476,
+       "inside_outline": 125409,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JR-K-JR-L05",
+      "ref": "U7307",
+      "owner": "U7307",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125422,
+       "clear_of_courtyards": 12185,
+       "clear_of_through_hole_pads": 59765,
+       "clear_of_link_keep_outs_and_rule_areas": 58855,
+       "inside_outline": 125422,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JR-K-JR-L05",
+      "ref": "U7409",
+      "owner": "U7409",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125460,
+       "clear_of_courtyards": 12125,
+       "clear_of_through_hole_pads": 47836,
+       "clear_of_link_keep_outs_and_rule_areas": 29780,
+       "inside_outline": 122227,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JR-K-JR-L06",
+      "ref": "U6105",
+      "owner": "U6105",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125460,
+       "clear_of_courtyards": 42200,
+       "clear_of_through_hole_pads": 54416,
+       "clear_of_link_keep_outs_and_rule_areas": 33773,
+       "inside_outline": 92878,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JR-K-JR-L07",
+      "ref": "U7207",
+      "owner": "U7207",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125422,
+       "clear_of_courtyards": 11600,
+       "clear_of_through_hole_pads": 59765,
+       "clear_of_link_keep_outs_and_rule_areas": 72104,
+       "inside_outline": 125422,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JR-K-JR-L07",
+      "ref": "U7208",
+      "owner": "U7208",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125422,
+       "clear_of_courtyards": 16344,
+       "clear_of_through_hole_pads": 59765,
+       "clear_of_link_keep_outs_and_rule_areas": 54896,
+       "inside_outline": 125422,
+       "clear_of_all": 0
+      }
+     },
+     {
+      "link": "JR-K-JR-L07",
+      "ref": "U7209",
+      "owner": "U7209",
+      "rule": "IC",
+      "how": "IC alone, its block to follow",
+      "diagnosis": {
+       "candidates": 125460,
+       "clear_of_courtyards": 8814,
+       "clear_of_through_hole_pads": 47836,
+       "clear_of_link_keep_outs_and_rule_areas": 41312,
+       "inside_outline": 122227,
+       "clear_of_all": 0
+      }
+     }
+    ]
+   }
+  },
+  "P": {
+   "screen": {
+    "links_with_parts_in_the_way": 14,
+    "distinct_parts": 44,
+    "ics": [
+     "U102",
+     "U108",
+     "U208",
+     "U3303",
+     "U3403",
+     "U4111",
+     "U4211",
+     "U4511"
+    ],
+    "verdict": "room found for every evicted part",
+    "no_room": []
+   },
+   "run": {
+    "moved_parts": 54,
+    "passes_used": 1,
+    "stop": null,
+    "face_changes": 0,
+    "face_change_note": "none possible on P: its front face carries no SMD package",
+    "remaining_in_the_way": [],
+    "moves": [
+     {
+      "ref": "U102",
+      "package": "TSSOP-14_4.4x5mm_P0.65mm",
+      "pass": 1,
+      "how": "IC alone (no clear block translation); block parts follow where needed",
+      "owner": "U102",
+      "owner_rule": "IC",
+      "from_board": [
+       217.62,
+       325.63,
+       180.0
+      ],
+      "to_board": [
+       209.0,
+       310.0,
+       180.0
+      ],
+      "moved_mm": 17.849
+     },
+     {
+      "ref": "C121",
+      "package": "C0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U102",
+      "owner_rule": "decoupling",
+      "from_board": [
+       212.46,
+       324.93,
+       90.0
+      ],
+      "to_board": [
+       204.0,
+       309.25,
+       90.0
+      ],
+      "moved_mm": 17.817,
+      "to_owner_courtyard_mm": 1.125
+     },
+     {
+      "ref": "C122",
+      "package": "C0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U102",
+      "owner_rule": "decoupling",
+      "from_board": [
+       222.78,
+       324.93,
+       90.0
+      ],
+      "to_board": [
+       215.75,
+       314.25,
+       0.0
+      ],
+      "moved_mm": 12.786,
+      "to_owner_courtyard_mm": 3.183
+     },
+     {
+      "ref": "U108",
+      "package": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "pass": 1,
+      "how": "IC alone (no clear block translation); block parts follow where needed",
+      "owner": "U108",
+      "owner_rule": "IC",
+      "from_board": [
+       326.7,
+       277.68,
+       0.0
+      ],
+      "to_board": [
+       326.75,
+       277.5,
+       0.0
+      ],
+      "moved_mm": 0.187
+     },
+     {
+      "ref": "U208",
+      "package": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "pass": 1,
+      "how": "IC alone (no clear block translation); block parts follow where needed",
+      "owner": "U208",
+      "owner_rule": "IC",
+      "from_board": [
+       343.7,
+       277.68,
+       0.0
+      ],
+      "to_board": [
+       343.75,
+       277.5,
+       0.0
+      ],
+      "moved_mm": 0.187
+     },
+     {
+      "ref": "U3303",
+      "package": "TSSOP-14_4.4x5mm_P0.65mm",
+      "pass": 1,
+      "how": "IC alone (no clear block translation); block parts follow where needed",
+      "owner": "U3303",
+      "owner_rule": "IC",
+      "from_board": [
+       199.62,
+       337.11,
+       0.0
+      ],
+      "to_board": [
+       192.5,
+       335.5,
+       90.0
+      ],
+      "moved_mm": 7.2
+     },
+     {
+      "ref": "C3306",
+      "package": "C0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U3303",
+      "owner_rule": "decoupling",
+      "from_board": [
+       194.46,
+       337.81,
+       -90.0
+      ],
+      "to_board": [
+       193.25,
+       340.5,
+       0.0
+      ],
+      "moved_mm": 2.95,
+      "to_owner_courtyard_mm": 1.125
+     },
+     {
+      "ref": "C3307",
+      "package": "C0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U3303",
+      "owner_rule": "decoupling",
+      "from_board": [
+       204.78,
+       337.81,
+       -90.0
+      ],
+      "to_board": [
+       193.25,
+       330.5,
+       0.0
+      ],
+      "moved_mm": 13.652,
+      "to_owner_courtyard_mm": 1.125
+     },
+     {
+      "ref": "C3406",
+      "package": "C0603",
+      "pass": 1,
+      "how": "block of U3403",
+      "owner": "U3403",
+      "owner_rule": "decoupling",
+      "from_board": [
+       208.06,
+       336.78,
+       0.0
+      ],
+      "to_board": [
+       192.56,
+       318.78,
+       0.0
+      ],
+      "moved_mm": 23.754,
+      "to_owner_courtyard_mm": 14.911,
+      "block_translation_mm": 23.754
+     },
+     {
+      "ref": "C3407",
+      "package": "C0603",
+      "pass": 1,
+      "how": "block of U3403",
+      "owner": "U3403",
+      "owner_rule": "decoupling",
+      "from_board": [
+       208.06,
+       326.46,
+       0.0
+      ],
+      "to_board": [
+       192.56,
+       308.46,
+       0.0
+      ],
+      "moved_mm": 23.754,
+      "to_owner_courtyard_mm": 22.669,
+      "block_translation_mm": 23.754
+     },
+     {
+      "ref": "U3403",
+      "package": "TSSOP-14_4.4x5mm_P0.65mm",
+      "pass": 1,
+      "how": "IC with its block",
+      "owner": "U3403",
+      "owner_rule": "IC",
+      "from_board": [
+       207.36,
+       331.62,
+       90.0
+      ],
+      "to_board": [
+       191.86,
+       313.62,
+       90.0
+      ],
+      "moved_mm": 23.754,
+      "block_translation_mm": 23.754
+     },
+     {
+      "ref": "U4111",
+      "package": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "pass": 1,
+      "how": "IC alone (no clear block translation); block parts follow where needed",
+      "owner": "U4111",
+      "owner_rule": "IC",
+      "from_board": [
+       343.22,
+       235.9,
+       180.0
+      ],
+      "to_board": [
+       343.25,
+       231.75,
+       0.0
+      ],
+      "moved_mm": 3.88
+     },
+     {
+      "ref": "C4156",
+      "package": "C0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U4111",
+      "owner_rule": "decoupling",
+      "from_board": [
+       338.21,
+       231.39,
+       90.0
+      ],
+      "to_board": [
+       345.0,
+       238.5,
+       270.0
+      ],
+      "moved_mm": 9.831,
+      "to_owner_courtyard_mm": 1.775
+     },
+     {
+      "ref": "C4103",
+      "package": "C0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U4111",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       345.0,
+       229.25,
+       180.0
+      ],
+      "to_board": [
+       340.75,
+       238.5,
+       270.0
+      ],
+      "moved_mm": 10.18,
+      "to_owner_courtyard_mm": 1.775
+     },
+     {
+      "ref": "C4104",
+      "package": "C0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U4111",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       342.0,
+       228.5,
+       90.0
+      ],
+      "to_board": [
+       338.25,
+       232.0,
+       90.0
+      ],
+      "moved_mm": 5.13,
+      "to_owner_courtyard_mm": 1.275
+     },
+     {
+      "ref": "C4106",
+      "package": "C0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U4111",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       340.5,
+       243.0,
+       -90.0
+      ],
+      "to_board": [
+       338.25,
+       228.5,
+       90.0
+      ],
+      "moved_mm": 14.674,
+      "to_owner_courtyard_mm": 1.275
+     },
+     {
+      "ref": "R4125",
+      "package": "R0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U4111",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       338.5,
+       227.5,
+       0.0
+      ],
+      "to_board": [
+       342.75,
+       238.5,
+       90.0
+      ],
+      "moved_mm": 11.792,
+      "to_owner_courtyard_mm": 1.775
+     },
+     {
+      "ref": "U4211",
+      "package": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "pass": 1,
+      "how": "IC alone (no clear block translation); block parts follow where needed",
+      "owner": "U4211",
+      "owner_rule": "IC",
+      "from_board": [
+       360.7,
+       277.68,
+       0.0
+      ],
+      "to_board": [
+       360.75,
+       277.5,
+       0.0
+      ],
+      "moved_mm": 0.187
+     },
+     {
+      "ref": "U4511",
+      "package": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "pass": 1,
+      "how": "IC alone (no clear block translation); block parts follow where needed",
+      "owner": "U4511",
+      "owner_rule": "IC",
+      "from_board": [
+       361.22,
+       235.9,
+       180.0
+      ],
+      "to_board": [
+       361.25,
+       231.75,
+       0.0
+      ],
+      "moved_mm": 3.88
+     },
+     {
+      "ref": "C4556",
+      "package": "C0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U4511",
+      "owner_rule": "decoupling",
+      "from_board": [
+       356.21,
+       231.39,
+       90.0
+      ],
+      "to_board": [
+       363.75,
+       238.5,
+       270.0
+      ],
+      "moved_mm": 10.364,
+      "to_owner_courtyard_mm": 1.775
+     },
+     {
+      "ref": "C4503",
+      "package": "C0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U4511",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       363.0,
+       229.25,
+       180.0
+      ],
+      "to_board": [
+       360.0,
+       238.5,
+       270.0
+      ],
+      "moved_mm": 9.724,
+      "to_owner_courtyard_mm": 1.775
+     },
+     {
+      "ref": "C4504",
+      "package": "C0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U4511",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       367.5,
+       232.5,
+       0.0
+      ],
+      "to_board": [
+       356.25,
+       232.0,
+       90.0
+      ],
+      "moved_mm": 11.261,
+      "to_owner_courtyard_mm": 1.275
+     },
+     {
+      "ref": "C4506",
+      "package": "C0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U4511",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       358.0,
+       243.0,
+       -90.0
+      ],
+      "to_board": [
+       366.25,
+       230.0,
+       270.0
+      ],
+      "moved_mm": 15.397,
+      "to_owner_courtyard_mm": 1.275
+     },
+     {
+      "ref": "R4523",
+      "package": "R0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U4511",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       366.0,
+       228.5,
+       -90.0
+      ],
+      "to_board": [
+       356.5,
+       228.5,
+       270.0
+      ],
+      "moved_mm": 9.5,
+      "to_owner_courtyard_mm": 1.025
+     },
+     {
+      "ref": "C111",
+      "package": "C1206",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U102",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       226.5,
+       311.5,
+       180.0
+      ],
+      "to_board": [
+       208.25,
+       303.75,
+       90.0
+      ],
+      "moved_mm": 19.827,
+      "to_owner_courtyard_mm": 3.095
+     },
+     {
+      "ref": "C108",
+      "package": "C1206",
+      "pass": 1,
+      "how": "beside its owner",
+      "owner": "U102",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       239.0,
+       314.0,
+       90.0
+      ],
+      "to_board": [
+       224.5,
+       310.75,
+       0.0
+      ],
+      "moved_mm": 14.86,
+      "to_owner_courtyard_mm": 11.625
+     },
+     {
+      "ref": "C109",
+      "package": "C1206",
+      "pass": 1,
+      "how": "beside its owner; no room within 15 mm of the owner, nearest the owner within the move limit",
+      "owner": "U102",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       239.0,
+       324.0,
+       90.0
+      ],
+      "to_board": [
+       240.0,
+       324.0,
+       0.0
+      ],
+      "moved_mm": 1.0,
+      "to_owner_courtyard_mm": 29.314
+     },
+     {
+      "ref": "C107",
+      "package": "C1206",
+      "pass": 1,
+      "how": "beside its owner",
+      "owner": "U102",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       228.0,
+       324.0,
+       90.0
+      ],
+      "to_board": [
+       215.75,
+       318.25,
+       270.0
+      ],
+      "moved_mm": 13.532,
+      "to_owner_courtyard_mm": 6.087
+     },
+     {
+      "ref": "C110",
+      "package": "C1206",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U102",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       224.75,
+       317.5,
+       90.0
+      ],
+      "to_board": [
+       211.5,
+       300.75,
+       90.0
+      ],
+      "moved_mm": 21.357,
+      "to_owner_courtyard_mm": 6.095
+     },
+     {
+      "ref": "C210",
+      "package": "C1206",
+      "pass": 1,
+      "how": "beside its owner",
+      "owner": "U202",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       224.75,
+       331.25,
+       90.0
+      ],
+      "to_board": [
+       223.0,
+       332.0,
+       90.0
+      ],
+      "moved_mm": 1.904,
+      "to_owner_courtyard_mm": 2.686
+     },
+     {
+      "ref": "C4203",
+      "package": "C0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U4211",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       354.5,
+       285.5,
+       180.0
+      ],
+      "to_board": [
+       355.25,
+       281.5,
+       180.0
+      ],
+      "moved_mm": 4.07,
+      "to_owner_courtyard_mm": 1.775
+     },
+     {
+      "ref": "C103",
+      "package": "C0603",
+      "pass": 1,
+      "how": "beside its owner",
+      "owner": "U108",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       235.89,
+       227.46,
+       180.0
+      ],
+      "to_board": [
+       244.0,
+       240.0,
+       180.0
+      ],
+      "moved_mm": 14.934,
+      "to_owner_courtyard_mm": 85.56
+     },
+     {
+      "ref": "C130",
+      "package": "C0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U108",
+      "owner_rule": "decoupling",
+      "from_board": [
+       331.71,
+       282.19,
+       -90.0
+      ],
+      "to_board": [
+       332.25,
+       281.5,
+       0.0
+      ],
+      "moved_mm": 0.876,
+      "to_owner_courtyard_mm": 1.775
+     },
+     {
+      "ref": "C230",
+      "package": "C0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U208",
+      "owner_rule": "decoupling",
+      "from_board": [
+       348.71,
+       282.19,
+       -90.0
+      ],
+      "to_board": [
+       349.25,
+       281.5,
+       0.0
+      ],
+      "moved_mm": 0.876,
+      "to_owner_courtyard_mm": 1.775
+     },
+     {
+      "ref": "C4105",
+      "package": "C0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U4111",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       347.0,
+       243.0,
+       -90.0
+      ],
+      "to_board": [
+       340.5,
+       241.25,
+       180.0
+      ],
+      "moved_mm": 6.731,
+      "to_owner_courtyard_mm": 4.525
+     },
+     {
+      "ref": "C4204",
+      "package": "C0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U4211",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       355.5,
+       282.5,
+       -90.0
+      ],
+      "to_board": [
+       353.0,
+       274.75,
+       180.0
+      ],
+      "moved_mm": 8.143,
+      "to_owner_courtyard_mm": 4.025
+     },
+     {
+      "ref": "R124",
+      "package": "R0603",
+      "pass": 1,
+      "how": "beside its owner",
+      "owner": "U102",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       228.5,
+       315.25,
+       90.0
+      ],
+      "to_board": [
+       214.75,
+       310.0,
+       0.0
+      ],
+      "moved_mm": 14.718,
+      "to_owner_courtyard_mm": 1.875
+     },
+     {
+      "ref": "R224",
+      "package": "R0603",
+      "pass": 1,
+      "how": "beside its owner",
+      "owner": "U202",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       228.5,
+       329.25,
+       90.0
+      ],
+      "to_board": [
+       223.25,
+       339.5,
+       0.0
+      ],
+      "moved_mm": 11.516,
+      "to_owner_courtyard_mm": 1.755
+     },
+     {
+      "ref": "R4224",
+      "package": "R0603",
+      "pass": 1,
+      "how": "near where it stood (no IC owner)",
+      "owner": null,
+      "owner_rule": "no IC",
+      "from_board": [
+       358.5,
+       288.0,
+       180.0
+      ],
+      "to_board": [
+       358.25,
+       287.75,
+       90.0
+      ],
+      "moved_mm": 0.354
+     },
+     {
+      "ref": "R4228",
+      "package": "R0603",
+      "pass": 1,
+      "how": "near where it stood (no IC owner)",
+      "owner": null,
+      "owner_rule": "no IC",
+      "from_board": [
+       358.5,
+       263.5,
+       180.0
+      ],
+      "to_board": [
+       360.5,
+       263.0,
+       90.0
+      ],
+      "moved_mm": 2.062
+     },
+     {
+      "ref": "R4328",
+      "package": "R0603",
+      "pass": 1,
+      "how": "near where it stood (no IC owner)",
+      "owner": null,
+      "owner_rule": "no IC",
+      "from_board": [
+       380.0,
+       263.5,
+       0.0
+      ],
+      "to_board": [
+       379.5,
+       263.0,
+       90.0
+      ],
+      "moved_mm": 0.707
+     },
+     {
+      "ref": "R4427",
+      "package": "R0603",
+      "pass": 1,
+      "how": "beside its owner",
+      "owner": "U4411",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       392.5,
+       267.5,
+       180.0
+      ],
+      "to_board": [
+       387.0,
+       275.0,
+       0.0
+      ],
+      "moved_mm": 9.301,
+      "to_owner_courtyard_mm": 3.975
+     },
+     {
+      "ref": "R4528",
+      "package": "R0603",
+      "pass": 1,
+      "how": "near where it stood (no IC owner)",
+      "owner": null,
+      "owner_rule": "no IC",
+      "from_board": [
+       358.5,
+       250.0,
+       180.0
+      ],
+      "to_board": [
+       360.5,
+       250.0,
+       0.0
+      ],
+      "moved_mm": 2.0
+     },
+     {
+      "ref": "R119",
+      "package": "R0603",
+      "pass": 1,
+      "how": "beside its owner",
+      "owner": "U108",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       255.64,
+       245.16,
+       180.0
+      ],
+      "to_board": [
+       267.5,
+       254.0,
+       0.0
+      ],
+      "moved_mm": 14.792,
+      "to_owner_courtyard_mm": 58.62
+     },
+     {
+      "ref": "R218",
+      "package": "R0603",
+      "pass": 1,
+      "how": "near where it stood (no IC owner)",
+      "owner": null,
+      "owner_rule": "no IC",
+      "from_board": [
+       272.64,
+       245.16,
+       180.0
+      ],
+      "to_board": [
+       272.75,
+       244.5,
+       0.0
+      ],
+      "moved_mm": 0.669
+     },
+     {
+      "ref": "R219",
+      "package": "R0603",
+      "pass": 1,
+      "how": "beside its owner",
+      "owner": "U208",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       276.39,
+       245.16,
+       180.0
+      ],
+      "to_board": [
+       286.5,
+       254.0,
+       0.0
+      ],
+      "moved_mm": 13.43,
+      "to_owner_courtyard_mm": 56.729
+     },
+     {
+      "ref": "R4127",
+      "package": "R0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U4111",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       346.0,
+       246.0,
+       0.0
+      ],
+      "to_board": [
+       348.0,
+       231.25,
+       90.0
+      ],
+      "moved_mm": 14.885,
+      "to_owner_courtyard_mm": 1.025
+     },
+     {
+      "ref": "R4128",
+      "package": "R0603",
+      "pass": 1,
+      "how": "near where it stood (no IC owner)",
+      "owner": null,
+      "owner_rule": "no IC",
+      "from_board": [
+       341.5,
+       250.0,
+       180.0
+      ],
+      "to_board": [
+       342.5,
+       250.5,
+       90.0
+      ],
+      "moved_mm": 1.118
+     },
+     {
+      "ref": "R4222",
+      "package": "R0603",
+      "pass": 1,
+      "how": "near where it stood (no IC owner)",
+      "owner": null,
+      "owner_rule": "no IC",
+      "from_board": [
+       347.5,
+       286.0,
+       90.0
+      ],
+      "to_board": [
+       346.75,
+       286.0,
+       90.0
+      ],
+      "moved_mm": 0.75
+     },
+     {
+      "ref": "R4223",
+      "package": "R0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U4211",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       350.5,
+       285.5,
+       0.0
+      ],
+      "to_board": [
+       358.25,
+       284.25,
+       90.0
+      ],
+      "moved_mm": 7.85,
+      "to_owner_courtyard_mm": 1.775
+     },
+     {
+      "ref": "R4225",
+      "package": "R0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U4211",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       358.0,
+       285.0,
+       90.0
+      ],
+      "to_board": [
+       351.0,
+       277.25,
+       0.0
+      ],
+      "moved_mm": 10.443,
+      "to_owner_courtyard_mm": 6.025
+     },
+     {
+      "ref": "R4226",
+      "package": "R0603",
+      "pass": 1,
+      "how": "near where it stood (no IC owner)",
+      "owner": null,
+      "owner_rule": "no IC",
+      "from_board": [
+       352.5,
+       282.0,
+       180.0
+      ],
+      "to_board": [
+       344.75,
+       288.5,
+       90.0
+      ],
+      "moved_mm": 10.115
+     },
+     {
+      "ref": "R4329",
+      "package": "R0603",
+      "pass": 1,
+      "how": "beside its owner",
+      "owner": "U4311",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       381.0,
+       266.5,
+       -90.0
+      ],
+      "to_board": [
+       383.25,
+       276.75,
+       180.0
+      ],
+      "moved_mm": 10.494,
+      "to_owner_courtyard_mm": 1.825
+     },
+     {
+      "ref": "R4529",
+      "package": "R0603",
+      "pass": 1,
+      "how": "follows its IC (block)",
+      "owner": "U4511",
+      "owner_rule": "shared signal net",
+      "from_board": [
+       357.5,
+       247.0,
+       90.0
+      ],
+      "to_board": [
+       366.75,
+       232.75,
+       180.0
+      ],
+      "moved_mm": 16.989,
+      "to_owner_courtyard_mm": 1.775
+     }
+    ],
+    "p_connector_shifts": [
+     {
+      "id": "P-K-P-L04.01.01.01",
+      "shift_mm": 1.4,
+      "loop_before_mm": 0.66,
+      "loop_after_mm": 2.06,
+      "a_before_mm": 18.4,
+      "a_after_mm": 17.0
+     },
+     {
+      "id": "P-K-P-L04.01.01.02",
+      "shift_mm": 1.4,
+      "loop_before_mm": 0.66,
+      "loop_after_mm": 2.06,
+      "a_before_mm": 18.4,
+      "a_after_mm": 17.0
+     },
+     {
+      "id": "P-K-P-L04.01.02.01",
+      "shift_mm": 1.4,
+      "loop_before_mm": 0.66,
+      "loop_after_mm": 2.06,
+      "a_before_mm": 18.4,
+      "a_after_mm": 17.0
+     },
+     {
+      "id": "P-K-P-L04.02.01.01",
+      "shift_mm": 1.4,
+      "loop_before_mm": 0.66,
+      "loop_after_mm": 2.06,
+      "a_before_mm": 18.4,
+      "a_after_mm": 17.0
+     },
+     {
+      "id": "P-K-P-L06.01.01",
+      "shift_mm": 1.4,
+      "loop_before_mm": 0.66,
+      "loop_after_mm": 2.06,
+      "a_before_mm": 18.4,
+      "a_after_mm": 17.0
+     },
+     {
+      "id": "P-K-P-L06.03.01",
+      "shift_mm": 1.4,
+      "loop_before_mm": 0.66,
+      "loop_after_mm": 2.06,
+      "a_before_mm": 18.4,
+      "a_after_mm": 17.0
+     },
+     {
+      "id": "P-K-P-L12.01.02.02",
+      "shift_mm": 1.4,
+      "loop_before_mm": 0.66,
+      "loop_after_mm": 2.06,
+      "a_before_mm": 18.4,
+      "a_after_mm": 17.0
+     }
+    ],
+    "voided_copper": {
+     "copper_before": {
+      "tracks": 4140,
+      "arcs": 0,
+      "vias": 527
+     },
+     "voided": {
+      "tracks": 157,
+      "arcs": 0,
+      "vias": 1
+     },
+     "voided_total": 158,
+     "other_net_copper_under_moved_pads": {
+      "tracks": 28,
+      "arcs": 0,
+      "vias": 8
+     },
+     "other_net_copper_under_moved_pads_total": 36,
+     "note": "zones are not refilled; the routing of every net that touched a moved pad is incomplete (NOT RUN)"
+    },
+    "drc_before": {
+     "kicad_version": "10.0.6",
+     "source": "osc-control-routed-draft.kicad_pcb",
+     "violations_by_type": {},
+     "courtyard_violations": [],
+     "schematic_parity_items": 0,
+     "schematic_parity_types": {},
+     "unconnected_items": 0
+    },
+    "drc_after": {
+     "kicad_version": "10.0.6",
+     "source": "osc-control-routed-draft.kicad_pcb",
+     "violations_by_type": {
+      "clearance": 184,
+      "hole_clearance": 8,
+      "isolated_copper": 1,
+      "shorting_items": 28,
+      "silk_over_copper": 53,
+      "silk_overlap": 72,
+      "solder_mask_bridge": 156,
+      "track_dangling": 45,
+      "via_dangling": 25
+     },
+     "courtyard_violations": [],
+     "schematic_parity_items": 0,
+     "schematic_parity_types": {},
+     "unconnected_items": 136
+    },
+    "metrics": {
+     "board": "P",
+     "rule": "DS-269 per-board metrics from two oracle extracts (before, after), the same tool for the baseline and the candidate.\n  C1  footprint count and references unchanged\n  C2  own courtyard box test: rear and front courtyard boxes (bare outline) that overlap, before and after\n  C4  pad-net parity: every pad of every footprint keeps its net\n  M1  decoupling pairs on the board (io-partition decouples_ref): rail pad within 3.0 mm of the IC pad on that net, same face\n  M2  amplifier inverting-input pads (k_rows AMP_PINS, followers left out): every other pad on the net within 5.0 mm, same face\n  C7  ratsnest: sum of per-net minimum spanning trees over pad centres (signals; rails and ground apart)\n  PV  pose verification: native pad positions of the moved parts against the placement model",
+     "C1": {
+      "before": 454,
+      "after": 454,
+      "refs_equal": true,
+      "pass": true
+     },
+     "C2_box_test": {
+      "before": 0,
+      "after": 0,
+      "new_after": [],
+      "pass": true,
+      "pairs_after": []
+     },
+     "C4_pad_net_parity": {
+      "pads": 1740,
+      "differences": 0,
+      "first": [],
+      "pass": true
+     },
+     "M1": {
+      "pairs": 16,
+      "before": 16,
+      "after": 15,
+      "lost": [
+       "C122"
+      ],
+      "gained": [],
+      "pass": false
+     },
+     "M2": {
+      "pads": 0,
+      "before": 0,
+      "after": 0,
+      "change_pct": 0.0,
+      "lost": [],
+      "gained": [],
+      "pass": true
+     },
+     "C7_ratsnest": {
+      "signals_before_mm": 11555.0,
+      "signals_after_mm": 11703.0,
+      "signals_change_pct": 1.28,
+      "rails_and_ground_before_mm": 3135.6,
+      "rails_and_ground_after_mm": 3157.4,
+      "pass": true
+     },
+     "pose_verify": {
+      "moved": 54,
+      "worst_mm": 0.0,
+      "mismatches": 0,
+      "first": [],
+      "pass": true
+     }
+    },
+    "link_check": {
+     "links_failing_on_this_board": [
+      "P-K-P-L01.01.02",
+      "P-K-P-L01.02.01",
+      "P-K-P-L03.01",
+      "P-K-P-L08",
+      "JL-P-K-P-L01.01.01.01",
+      "JL-P-K-P-L01.01.01.02"
+     ],
+     "goal_beyond_slot": {
+      "P-K-P-L01.01.02": [
+       "R3312 (R_1210_3225Metric)"
+      ],
+      "P-K-P-L03.02.01": [
+       "SW1403 (Toggle_Dailywell_2MS_T1B1M2, through-hole pad)"
+      ],
+      "P-K-P-L06.02": [
+       "RV104 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L10.01.01.01": [
+       "SW608 (Toggle_Dailywell_2MS_T1B1M2, through-hole pad)",
+       "U3303 (TSSOP-14_4.4x5mm_P0.65mm)"
+      ],
+      "P-K-P-L11.01.01.02": [
+       "RV801 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L11.01.02.01": [
+       "RV901 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L15.01.01.02": [
+       "RV1105 (PTV09A-4020F, through-hole pad)",
+       "RV1205 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L15.01.02.01": [
+       "RV1104 (PTV09A-4020F, through-hole pad)",
+       "RV1204 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L15.02.01.01": [
+       "RV1103 (PTV09A-4020F, through-hole pad)",
+       "RV1203 (PTV09A-4020F, through-hole pad)"
+      ],
+      "JL-P-K-P-L01.01.01.01": [
+       "RV307 (PTV09A-4020F, through-hole pad)",
+       "RV407 (PTV09A-4020F, through-hole pad)"
+      ]
+     },
+     "goal_short_ends": {
+      "P-K-P-L03.01": [
+       "RV1202 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L04.01.02.01": [
+       "RV1203 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L04.02.01.02": [
+       "RV1407 (PTV09A-4020F, through-hole pad)",
+       "RV1507 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L06.01.02.01": [
+       "RV206 (PTV09A-4020F, through-hole pad)",
+       "RV306 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L11.01.01.01": [
+       "RV602 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L11.01.01.02": [
+       "TP990025 (LoadWireTerminal_4x4mm)"
+      ],
+      "P-K-P-L11.01.02.01": [
+       "TP990025 (LoadWireTerminal_4x4mm)",
+       "TP990027 (LoadWireTerminal_4x4mm)"
+      ],
+      "P-K-P-L12.01.01.02": [
+       "RV702 (PTV09A-4020F, through-hole pad)",
+       "RV802 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L12.01.02.02": [
+       "RV807 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L12.02.01.01": [
+       "RV805 (PTV09A-4020F, through-hole pad)",
+       "RV905 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L12.02.01.02": [
+       "RV1003 (PTV09A-4020F, through-hole pad)",
+       "RV903 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L13.01.01.01": [
+       "R3412 (R_1210_3225Metric)",
+       "TP990031 (LoadWireTerminal_4x4mm)",
+       "TP990033 (LoadWireTerminal_4x4mm)"
+      ],
+      "P-K-P-L13.01.01.02": [
+       "RV1002 (PTV09A-4020F, through-hole pad)",
+       "RV1102 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L13.01.02.01": [
+       "RV1002 (PTV09A-4020F, through-hole pad)",
+       "RV902 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L14.01.01.02": [
+       "RV806 (PTV09A-4020F, through-hole pad)",
+       "RV906 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L14.01.02.01": [
+       "RV1006 (PTV09A-4020F, through-hole pad)",
+       "RV906 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L14.01.02.02": [
+       "RV1006 (PTV09A-4020F, through-hole pad)",
+       "RV1106 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L14.02.01.02": [
+       "RV1106 (PTV09A-4020F, through-hole pad)",
+       "RV1206 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L15.01.01.01": [
+       "RV1207 (PTV09A-4020F, through-hole pad)",
+       "RV1307 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L15.01.01.02": [
+       "RV1104 (PTV09A-4020F, through-hole pad)",
+       "RV1204 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L15.01.02.01": [
+       "RV1103 (PTV09A-4020F, through-hole pad)",
+       "RV1203 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L15.01.02.02": [
+       "RV1003 (PTV09A-4020F, through-hole pad)",
+       "RV1103 (PTV09A-4020F, through-hole pad)"
+      ],
+      "P-K-P-L15.02.01.01": [
+       "RV1102 (PTV09A-4020F, through-hole pad)",
+       "RV1202 (PTV09A-4020F, through-hole pad)"
+      ],
+      "JL-P-K-P-L01.01.01.01": [
+       "RV307 (PTV09A-4020F, through-hole pad)",
+       "RV407 (PTV09A-4020F, through-hole pad)"
+      ],
+      "JL-P-K-P-L01.01.01.02": [
+       "RV406 (PTV09A-4020F, through-hole pad)",
+       "RV506 (PTV09A-4020F, through-hole pad)"
+      ]
+     },
+     "leads_to_trim": [
+      "RV1002",
+      "RV1003",
+      "RV1004",
+      "RV1006",
+      "RV1007",
+      "RV104",
+      "RV1102",
+      "RV1103",
+      "RV1104",
+      "RV1105",
+      "RV1106",
+      "RV1107",
+      "RV1201",
+      "RV1202",
+      "RV1203",
+      "RV1204",
+      "RV1205",
+      "RV1206",
+      "RV1207",
+      "RV1305",
+      "RV1307",
+      "RV1405",
+      "RV1407",
+      "RV1505",
+      "RV1507",
+      "RV204",
+      "RV206",
+      "RV207",
+      "RV306",
+      "RV307",
+      "RV308",
+      "RV404",
+      "RV406",
+      "RV407",
+      "RV408",
+      "RV504",
+      "RV506",
+      "RV507",
+      "RV602",
+      "RV702",
+      "RV703",
+      "RV706",
+      "RV801",
+      "RV802",
+      "RV803",
+      "RV805",
+      "RV806",
+      "RV807",
+      "RV901",
+      "RV902",
+      "RV903",
+      "RV904",
+      "RV905",
+      "RV906",
+      "RV907",
+      "SW1302",
+      "SW1304",
+      "SW1403",
+      "SW1502",
+      "SW1503",
+      "SW1701",
+      "SW1703",
+      "SW1802",
+      "SW203",
+      "SW303",
+      "SW403",
+      "SW503",
+      "SW607",
+      "SW608",
+      "SW707"
+     ],
+     "summary": {
+      "links": 62,
+      "links_failing": 22,
+      "links_passing": [
+       "O-K-O1",
+       "O-K-O3",
+       "O-K-O5",
+       "JL-K-JL-L07",
+       "P-K-P-L01.01.01",
+       "P-K-P-L02.01.01",
+       "P-K-P-L03.02.01",
+       "P-K-P-L04.01.01.01",
+       "P-K-P-L04.01.01.02",
+       "P-K-P-L04.01.02.01",
+       "P-K-P-L04.02.01.01",
+       "P-K-P-L04.02.01.02",
+       "P-K-P-L05.01.01",
+       "P-K-P-L06.01.01",
+       "P-K-P-L06.01.02.01",
+       "P-K-P-L06.02",
+       "P-K-P-L06.03.01",
+       "P-K-P-L07",
+       "P-K-P-L10.01.01.01",
+       "P-K-P-L10.01.02",
+       "P-K-P-L10.02",
+       "P-K-P-L11.01.01.01",
+       "P-K-P-L11.01.01.02",
+       "P-K-P-L11.01.02.01",
+       "P-K-P-L12.01.01.02",
+       "P-K-P-L12.01.02.02",
+       "P-K-P-L12.02.01.01",
+       "P-K-P-L12.02.01.02",
+       "P-K-P-L13.01.01.01",
+       "P-K-P-L13.01.01.02",
+       "P-K-P-L13.01.02.01",
+       "P-K-P-L14.01.01.02",
+       "P-K-P-L14.01.02.01",
+       "P-K-P-L14.01.02.02",
+       "P-K-P-L14.02.01.02",
+       "P-K-P-L15.01.01.01",
+       "P-K-P-L15.01.01.02",
+       "P-K-P-L15.01.02.01",
+       "P-K-P-L15.01.02.02",
+       "P-K-P-L15.02.01.01"
+      ],
+      "cable_mismatch": [],
+      "loop_under_2mm": [],
+      "tail_offset": [],
+      "front_body": [
+       "JL-K-JL-L01",
+       "JL-K-JL-L02",
+       "JL-K-JL-L03",
+       "JL-K-JL-L04",
+       "JL-K-JL-L05",
+       "JL-K-JL-L06",
+       "JL-K-JL-L08",
+       "JL-K-JL-L09",
+       "JR-K-JR-L01",
+       "JR-K-JR-L02",
+       "JR-K-JR-L03",
+       "JR-K-JR-L04",
+       "JR-K-JR-L05",
+       "JR-K-JR-L06",
+       "JR-K-JR-L07",
+       "JL-P-K-JL-L01"
+      ],
+      "front_latch_margin": [
+       "JL-K-JL-L01",
+       "JL-K-JL-L06",
+       "JR-K-JR-L01",
+       "JR-K-JR-L04"
+      ],
+      "front_tail_zone": [
+       "JL-K-JL-L01",
+       "JL-K-JL-L02",
+       "JL-K-JL-L03",
+       "JL-K-JL-L04",
+       "JL-K-JL-L05",
+       "JL-K-JL-L06",
+       "JL-K-JL-L08",
+       "JL-K-JL-L09",
+       "JR-K-JR-L01",
+       "JR-K-JR-L02",
+       "JR-K-JR-L03",
+       "JR-K-JR-L04",
+       "JR-K-JR-L05",
+       "JR-K-JR-L06",
+       "JR-K-JR-L07",
+       "JL-P-K-JL-L01"
+      ],
+      "K_body": [],
+      "K_latch_margin": [],
+      "K_tail_zone": [],
+      "K_tail_zone_in_cut_out": [],
+      "K_front_over_slot": [],
+      "nets": [
+       "P-K-P-L01.01.02",
+       "P-K-P-L01.02.01",
+       "P-K-P-L03.01",
+       "P-K-P-L08",
+       "JL-P-K-JL-L01",
+       "JL-P-K-P-L01.01.01.01",
+       "JL-P-K-P-L01.01.01.02"
+      ],
+      "front_board_failures_by_board": {
+       "JL": 9,
+       "JR": 7
+      },
+      "goal_misses": {
+       "front_beyond_slot": 25,
+       "front_short_ends": 40,
+       "K_beyond_slot": 0,
+       "K_short_ends": 17
+      },
+      "physical_fit": "NOT RUN"
+     },
+     "net_only_failures_all_62": [
+      "P-K-P-L01.01.02",
+      "P-K-P-L01.02.01",
+      "P-K-P-L03.01",
+      "P-K-P-L08",
+      "JL-P-K-P-L01.01.01.01",
+      "JL-P-K-P-L01.01.01.02"
+     ]
+    },
+    "acceptance": [
+     {
+      "item": "no body, latch-margin, tail-zone or loop failure on the P links",
+      "value": [],
+      "pass": true
+     },
+     {
+      "item": "K byte-equal (run 2h)",
+      "value": "c12c16161c26b768",
+      "pass": true
+     },
+     {
+      "item": "lock byte-equal",
+      "value": "297300b067fd6466",
+      "pass": true
+     },
+     {
+      "item": "0 courtyard overlaps, own box test",
+      "value": 0,
+      "pass": true
+     },
+     {
+      "item": "0 courtyard overlaps, native DRC",
+      "value": [],
+      "pass": true
+     },
+     {
+      "item": "footprint count unchanged",
+      "value": [
+       454,
+       454
+      ],
+      "pass": true
+     },
+     {
+      "item": "schematic parity 0 (DRC) and pad-net parity",
+      "value": [
+       0,
+       0
+      ],
+      "pass": true
+     },
+     {
+      "item": "M1 not below its baseline",
+      "value": {
+       "pairs": 16,
+       "before": 16,
+       "after": 15,
+       "lost": [
+        "C122"
+       ]
+      },
+      "pass": false
+     },
+     {
+      "item": "M2 at most 2 % lower, lost pads named",
+      "value": {
+       "pads": 0,
+       "before": 0,
+       "after": 0,
+       "change_pct": 0.0,
+       "lost": []
+      },
+      "pass": true
+     },
+     {
+      "item": "ratsnest at most 3 % higher",
+      "value": {
+       "signals_before_mm": 11555.0,
+       "signals_after_mm": 11703.0,
+       "signals_change_pct": 1.28,
+       "rails_and_ground_before_mm": 3135.6,
+       "rails_and_ground_after_mm": 3157.4,
+       "pass": true
+      },
+      "pass": true
+     },
+     {
+      "item": "part cap (80)",
+      "value": 54,
+      "pass": true
+     },
+     {
+      "item": "at most three passes",
+      "value": 1,
+      "pass": true
+     },
+     {
+      "item": "pose verification",
+      "value": 0,
+      "pass": true
+     }
+    ],
+    "failed": [
+     "M1 not below its baseline"
+    ]
+   }
+  }
+ },
+ "all_62_links_after": {
+  "note": "P candidate in place, JL and JR unchanged (STOP)",
+  "links_failing": 22,
+  "loop_under_2mm": [],
+  "front_body": [
+   "JL-K-JL-L01",
+   "JL-K-JL-L02",
+   "JL-K-JL-L03",
+   "JL-K-JL-L04",
+   "JL-K-JL-L05",
+   "JL-K-JL-L06",
+   "JL-K-JL-L08",
+   "JL-K-JL-L09",
+   "JR-K-JR-L01",
+   "JR-K-JR-L02",
+   "JR-K-JR-L03",
+   "JR-K-JR-L04",
+   "JR-K-JR-L05",
+   "JR-K-JR-L06",
+   "JR-K-JR-L07",
+   "JL-P-K-JL-L01"
+  ],
+  "front_latch_margin": [
+   "JL-K-JL-L01",
+   "JL-K-JL-L06",
+   "JR-K-JR-L01",
+   "JR-K-JR-L04"
+  ],
+  "front_tail_zone": [
+   "JL-K-JL-L01",
+   "JL-K-JL-L02",
+   "JL-K-JL-L03",
+   "JL-K-JL-L04",
+   "JL-K-JL-L05",
+   "JL-K-JL-L06",
+   "JL-K-JL-L08",
+   "JL-K-JL-L09",
+   "JR-K-JR-L01",
+   "JR-K-JR-L02",
+   "JR-K-JR-L03",
+   "JR-K-JR-L04",
+   "JR-K-JR-L05",
+   "JR-K-JR-L06",
+   "JR-K-JR-L07",
+   "JL-P-K-JL-L01"
+  ],
+  "nets": [
+   "P-K-P-L01.01.02",
+   "P-K-P-L01.02.01",
+   "P-K-P-L03.01",
+   "P-K-P-L08",
+   "JL-P-K-JL-L01",
+   "JL-P-K-P-L01.01.01.01",
+   "JL-P-K-P-L01.01.01.02"
+  ],
+  "front_board_failures_by_board": {
+   "JL": 9,
+   "JR": 7
+  }
+ },
+ "reproducibility": {
+  "tool": "scripts/stack/studies/mc04_k_replace/repro_compare.py",
+  "how": "run_all.sh into .circuit-cache/front-evict/run, moved to run-A, run again, compared",
+  "result": {
+   "files": 73,
+   "identical": 73,
+   "differing": [],
+   "only_in_one": [],
+   "byte_identical": true
+  },
+  "drc_note": "raw DRC reports kept in run.raw (KiCad names a different touching item in some copper violations from run to run); the compared summaries are equal"
+ },
+ "not_run": [
+  "routing of the voided and overlapped copper",
+  "zone refill",
+  "ERC",
+  "physical fit",
+  "the independent review (DS-269)",
+  "JL and JR placement runs (STOP in the screen)"
+ ]
+}

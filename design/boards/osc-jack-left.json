@@ -3,15 +3,17 @@
   "board_id": "osc-jack-left",
   "outline": [[4,20],[176.5,20],[176.5,164],[4,164]],
   "corner_radius_mm": 0,
-  "layers": 6,
+  "layers": 8,
   "thickness_mm": 1.6,
   "stackup": [
-    {"layer":"F.Cu","role":"signals / local AGND fill","copper_oz":2},
-    {"layer":"In1.Cu","role":"continuous AGND","copper_oz":2},
-    {"layer":"In2.Cu","role":"inner signals","copper_oz":2},
-    {"layer":"In3.Cu","role":"inner signals with -12V plane fill","copper_oz":2},
-    {"layer":"In4.Cu","role":"continuous +12V plane","copper_oz":2},
-    {"layer":"B.Cu","role":"signals / local AGND fill","copper_oz":2}
+    {"layer":"F.Cu","role":"signals / local AGND fill","copper_oz":2,"material":"not modelled; no fabricator 8-layer stackup is retained"},
+    {"layer":"In1.Cu","role":"continuous AGND","copper_oz":2,"material":"not modelled; no fabricator 8-layer stackup is retained"},
+    {"layer":"In2.Cu","role":"inner signals","copper_oz":2,"material":"not modelled; no fabricator 8-layer stackup is retained"},
+    {"layer":"In3.Cu","role":"inner signals","copper_oz":2,"material":"not modelled; no fabricator 8-layer stackup is retained"},
+    {"layer":"In4.Cu","role":"continuous -12V plane","copper_oz":2,"material":"not modelled; no fabricator 8-layer stackup is retained"},
+    {"layer":"In5.Cu","role":"continuous +12V plane","copper_oz":2,"material":"not modelled; no fabricator 8-layer stackup is retained"},
+    {"layer":"In6.Cu","role":"inner signals","copper_oz":2,"material":"not modelled; no fabricator 8-layer stackup is retained"},
+    {"layer":"B.Cu","role":"signals / local AGND fill","copper_oz":2,"material":"not modelled; no fabricator 8-layer stackup is retained"}
   ],
   "mounting_holes": [
     {"id":"JL-SUP-1","center":[6.5,22.5],"diameter_mm":2.2},
@@ -144,8 +146,8 @@
     "zones": [
       {"name":"agnd_plane","net":"AGND","layers":["In1.Cu"],"clearance_mm":0.25,"min_thickness_mm":0.15,"pad_connection":"full"},
       {"name":"agnd_surface","net":"AGND","layers":["F.Cu","B.Cu"],"clearance_mm":0.25,"min_thickness_mm":0.15,"pad_connection":"full"},
-      {"name":"-12V_plane","net":"-12V","layers":["In3.Cu"],"clearance_mm":0.25,"min_thickness_mm":0.15,"pad_connection":"full"},
-      {"name":"+12V_plane","net":"+12V","layers":["In4.Cu"],"clearance_mm":0.25,"min_thickness_mm":0.15,"pad_connection":"full"}
+      {"name":"-12V_plane","net":"-12V","layers":["In4.Cu"],"clearance_mm":0.25,"min_thickness_mm":0.15,"pad_connection":"full"},
+      {"name":"+12V_plane","net":"+12V","layers":["In5.Cu"],"clearance_mm":0.25,"min_thickness_mm":0.15,"pad_connection":"full"}
     ],
     "load_terminal_transfer": {
       "status": "PROPOSAL #38; conditional manufacturing acceptance, not selected service or qualification",

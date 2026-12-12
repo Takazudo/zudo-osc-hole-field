@@ -1,0 +1,82 @@
+{
+ "record": "FA stage 1b step 5: P tabs, RV601 notch and EL cut (DS-363, DS-364, DS-366)",
+ "status": "unvalidated draft; nothing adopted, validated or released; #318 HOLD",
+ "base": "91e1c2a4 (e650ae56 plus the DS-366 decisions row)",
+ "fa8": {
+  "step_record": "design/partition/fa8-gate.json steps[5]",
+  "changed_partition_paths_vs_base": {
+   "boards/P/outline": "tier A: five stack-candidate tabs and the RV601 notch (666c755b) adopted into partition-input.json boards.P; 6 -> 30 vertices",
+   "boards/EL/reserves": "tier A: UNSELECTED-BULK-2/3 x 215.5 -> 214.5",
+   "boards/EL/board_bulk_reserve": "tier A: the same cut",
+   "power": "tier B, follows boards/EL/board_bulk_reserve: finite_bulk_reservations EL rects only; no figure changes"
+  },
+  "tier_C": "byte-equal"
+ },
+ "generator_changes": {
+  "design/stack/geometry/parameters.json p_body_outline": "the e650ae56 boards.P outline and the notch rect; the one source of the P body (DS-366)",
+  "scripts/stack/geometry/generate.py": "tab edge measured on the P body (the adopted outline already carries the tabs)",
+  "scripts/stack/geometry/links.py Model": "P front fields searched on the P body (DS-366 option 1)",
+  "scripts/stack/geometry/stackgeom.py _interior_sites": "P grid anchored to the P body; body sites thinned first, so tab-only sites are additions",
+  "scripts/stack/geometry/check.py": "tab overlap on the P body; every tab inside boards.P; new check p_outline_composition (boards.P = body + five tabs + notch: areas 36709.1476 = 34982.0 + 1727.1477 mm2, parts inside, disjoint from the body and each other, body inside boards.P)",
+  "scripts/stack/geometry/test_fa_step5_p_body.py": "P front fields inside the real P outline; body read from parameters only; check.py baseline error set; composition PASS",
+  "snapshot fallback": "links.py Model and stackgeom._interior_sites keep the partition P outline when parameters carry no p_body_outline (studies that load pre-step-5 snapshots, where P is the body)"
+ },
+ "link_gate": {
+  "result": "links byte-equal for all 72 links and the c6 block equal; only provenance input digests change",
+  "p_front_field_check": "every placed P front field lies inside the real boards.P outline with the gate's board-edge margin (link-options board_edge_margin_mm 0.3 mm). Under 0.5 mm: one field, P-K-P-L10.01.01.01 [104.2333, 282.0333, 110.3333, 291.6333], 0.3667 mm from the unchanged body edge y 292; the same rect at ff82869c; pinned in the test",
+  "target_p_connector": "P-K-P-L03.02.02.01 is a dissolved link in the gate's c6 consolidation (placed false, 0 signals; its two nets ride P-K-P-L13.01.01.02) and is not among the 62 FH12 links of fh12-allocation-candidate(-sub).json. The target P (mount-agnd/boards/mnta-osc-control/osc-control.kicad_pcb, sha256 e1a075eb...) carries no FH12 for it: no connector at y 176.5 or y 176.0; the 42 target FH12 include none with a front field near x 184.5, y 176..183. DS-366 STOP condition (connector at 176.0) not met",
+  "option_study": "links.py outputs change in input digests only; not frozen (nothing moves)"
+ },
+ "stack_candidate": {
+  "byte_equal": "tabs, pairs, posts, stack heights, link and slot terms",
+  "value_changes": {
+   "candidate.planes.P.outline": "6 -> 30 vertices (follows boards/P/outline)",
+   "candidate.interior_candidate_sites.sites.P": "26 existing sites byte-equal; 2 additions [100.0, 178.0] and [144.0, 176.0] in TAB-POWER-AGND and TAB-POWER; nothing selects them in FA"
+  }
+ },
+ "check_report": {
+  "verdict": "FAIL, 112 errors, all fixing_reach, error-set sha256 c3a715be...; identical at ff82869c and e650ae56; registered in fa-test-register.json baseline_check_failures",
+  "value_changes": "P/K facing back_items 685 -> 694 and back_items_without_height 559 -> 568 (larger P); interior sites P 26 -> 28; new check p_outline_composition PASS"
+ },
+ "stack_chain": {
+  "fixings": "fixing-sites.json, README, threading-procedure.json/.md: pins only",
+  "mechanics": "stackups.json geometry.outlines.P.bbox_mm y 176.0 -> 167.465, source pins; S-PART and S-GEOM pins refreshed through refresh_pins (pins.json, cited fields unchanged); README byte-equal",
+  "thermal": "P outline input 6 -> 30 vertices; value change P area 349.8 -> 367.1 cm2; K part-board range 68.7..93.9 -> 68.8..94.0 C (40 mm) and 68.5..91.7 -> 68.6..91.8 C (120 mm); lying-flat front-board delta 3.8..8.5 -> 3.8..8.2 K; all follow boards/P/outline",
+  "trimmers": "digests only",
+  "fa_contact_bounds": "unchanged (--check passes)"
+ },
+ "stage_1c_questions": [
+  "May FH12 links use the P tabs adopted into boards.P? FA stage 1b searches P front fields on the P body only (DS-366)."
+ ],
+ "throwaway_uv_environments": [
+  "uv run --no-project --python 3.13 --with-requirements scripts/pcbgen/numerical-requirements.txt python scripts/stack/mechanics/stack_mechanics.py --write-readme",
+  "uv run --no-project --python 3.13 --with-requirements scripts/pcbgen/numerical-requirements.txt python scripts/stack/fixings/procedure.py"
+ ],
+ "expectation_changes": [
+  {
+   "test": "scripts/stack/geometry/test_stack_geometry.py AttemptA2.test_e1_relief_holes_need_the_shrunk_reserves",
+   "old": "dropping reserve_overrides alone restores the 215.5 mm reserves",
+   "new": "the test also restores the uncut UNSELECTED-BULK-2/3 rects",
+   "reason": "the cut to 214.5 is adopted into boards.EL (tier A)"
+  },
+  {
+   "test": "scripts/stack/geometry/test_stack_geometry.py FaultInjection.test_tab_over_carrier",
+   "old": "no error with the cross-member removed",
+   "new": "only the tab-adoption error",
+   "reason": "the injected TAB-EL top 166.5 leaves the adopted P outline; check.py tests adoption (DS-366)"
+  }
+ ],
+ "register_changes": [
+  "fa-test-register.json baseline_check_failures: check.py 112 fixing_reach errors pinned (DS-366)",
+  "fa-test-register.json: stage-optical layout transition test signature change with history entry (EL cut)",
+  "fa-test-register.json stale_study_evidence: stage 36 whole-layout-review current-tree run (boards/P/outline)"
+ ],
+ "regen_all": {
+  "pass_1": "exit 0",
+  "pass_2": "exit 0, byte-identical to pass 1 (git diff and status compared)",
+  "check": "regen-all --check exit 0 at the commit"
+ },
+ "census": "records/census-step5.json: 17 changed outcomes against e650ae56, all classified; no open defect",
+ "reader_table": "records/reader-table.json step5 predictions confirmed as upper bounds: outputs that changed values (partition.json and the two board definitions via partition35; stack-candidate, check-report, thermal and stackups geometry via stackgeom-based readers) are rows predicted to follow boards.P or the EL reserves; every reader predicted 'digest of partition.json only' changed digests only (instrument-readiness, cad receipt, fixings, procedure, link gate, link option study, trimmers); fa_contact_bounds unchanged",
+ "trimmers_order": "trimmers/generate.py reads fixing-sites.json, so it runs after fixings.py"
+}

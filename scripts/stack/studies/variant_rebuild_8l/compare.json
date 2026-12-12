@@ -1,0 +1,1318 @@
+{
+ "JR": {
+  "placement": {
+   "footprints": 1004,
+   "pose_or_face_differ": 0,
+   "only_reference": 0,
+   "only_new": 0,
+   "other_footprint_attributes_differ": 0
+  },
+  "fields": {
+   "count": 17376,
+   "differ": 0
+  },
+  "pads": {
+   "count": 3770,
+   "differ": 0,
+   "only": [
+    0,
+    0
+   ],
+   "pad_nets_equal": true,
+   "fh12_contact_pads": 294
+  },
+  "copper": {
+   "segments": [
+    0,
+    0
+   ],
+   "vias": [
+    0,
+    0
+   ],
+   "differ": 0
+  },
+  "drawings_equal": true,
+  "zones": {
+   "reference": 159,
+   "new": 159,
+   "rule_areas": [
+    154,
+    154
+   ],
+   "only_reference": [
+    [
+     "ca6cdc49-1e72-58c8-bcf8-06c01424877b",
+     "pcbgen:osc-jack-right:pour:-12V_plane:In3.Cu",
+     "-12V",
+     [
+      "In3.Cu"
+     ]
+    ]
+   ],
+   "only_new": [
+    [
+     "bd74cd88-aac2-53fa-8cca-2e327b4c2737",
+     "pcbgen:osc-jack-right:pour:-12V_plane:In4.Cu",
+     "-12V",
+     [
+      "In4.Cu"
+     ]
+    ]
+   ],
+   "changed": [
+    {
+     "fields": [
+      "layers",
+      "name"
+     ],
+     "name": [
+      "pcbgen:osc-jack-right:pour:+12V_plane:In4.Cu",
+      "pcbgen:osc-jack-right:pour:+12V_plane:In5.Cu"
+     ],
+     "uuid": "b7143357-21bc-5a08-912f-0d11c12aac4c"
+    }
+   ],
+   "planes_after": {
+    "pcbgen:osc-jack-right:pour:+12V_plane:In5.Cu": {
+     "clearance": 250000,
+     "island_removal": 0,
+     "keepout": null,
+     "layers": [
+      "In5.Cu"
+     ],
+     "min_thickness": 150000,
+     "name": "pcbgen:osc-jack-right:pour:+12V_plane:In5.Cu",
+     "net": "+12V",
+     "outline_vertices": 4,
+     "pad_connection": 2,
+     "priority": 0,
+     "rule_area": false
+    },
+    "pcbgen:osc-jack-right:pour:-12V_plane:In4.Cu": {
+     "clearance": 250000,
+     "island_removal": 0,
+     "keepout": null,
+     "layers": [
+      "In4.Cu"
+     ],
+     "min_thickness": 150000,
+     "name": "pcbgen:osc-jack-right:pour:-12V_plane:In4.Cu",
+     "net": "-12V",
+     "outline_vertices": 4,
+     "pad_connection": 2,
+     "priority": 0,
+     "rule_area": false
+    },
+    "pcbgen:osc-jack-right:pour:agnd_plane:In1.Cu": {
+     "clearance": 250000,
+     "island_removal": 0,
+     "keepout": null,
+     "layers": [
+      "In1.Cu"
+     ],
+     "min_thickness": 150000,
+     "name": "pcbgen:osc-jack-right:pour:agnd_plane:In1.Cu",
+     "net": "AGND",
+     "outline_vertices": 4,
+     "pad_connection": 2,
+     "priority": 0,
+     "rule_area": false
+    }
+   }
+  },
+  "layers": {
+   "after": [
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu",
+    "In3.Cu",
+    "In4.Cu",
+    "In5.Cu",
+    "In6.Cu",
+    "B.Cu"
+   ],
+   "definition": [
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu",
+    "In3.Cu",
+    "In4.Cu",
+    "In5.Cu",
+    "In6.Cu",
+    "B.Cu"
+   ],
+   "equal_definition": true
+  },
+  "text_diff": {
+   "layer_table": 2,
+   "named_zones": 10,
+   "property_font_thickness": 98,
+   "other": 0
+  },
+  "text_other": [],
+  "property_font_thickness": {
+   "lines": 98,
+   "properties": [
+    "(property \"Block\" \"INTERFACES_JR\"",
+    "(property \"BoardSide\" \"B.Cu\"",
+    "(property \"Cable\" \"C26618\"",
+    "(property \"CableEntry\" \"+x\"",
+    "(property \"CableEntry\" \"-x\"",
+    "(property \"Island\" \"\"",
+    "(property \"LCSC\" \"C202114\"",
+    "(property \"LinkEnd\" \"front\"",
+    "(property \"LinkId\" \"JR-K-JR-L01\"",
+    "(property \"LinkId\" \"JR-K-JR-L02\"",
+    "(property \"LinkId\" \"JR-K-JR-L03\"",
+    "(property \"LinkId\" \"JR-K-JR-L04\"",
+    "(property \"LinkId\" \"JR-K-JR-L05\"",
+    "(property \"LinkId\" \"JR-K-JR-L06\"",
+    "(property \"LinkId\" \"JR-K-JR-L07\"",
+    "(property \"MPN\" \"FH12-40S-0.5SH(55)\"",
+    "(property \"Manufacturer\" \"Hirose\"",
+    "(property \"PanelUid\" \"\"",
+    "(property \"PinOrder\" \"DERIVED on UNSOURCED figures (FH12 cat",
+    "(property \"Role\" \"\"",
+    "(property \"Sensitive\" \"\""
+   ]
+  },
+  "non_board_files_equal": true,
+  "link_extract_equal": true,
+  "drc": {
+   "reference": {
+    "parity": 0,
+    "unconnected": 499,
+    "per_type": {
+     "isolated_copper/warning": 2,
+     "items_not_allowed/error": 14,
+     "silk_edge_clearance/warning": 5,
+     "silk_over_copper/warning": 199,
+     "silk_overlap/warning": 199,
+     "text_height/warning": 59
+    },
+    "errors": 14,
+    "courtyard_items": 0
+   },
+   "new": {
+    "parity": 0,
+    "unconnected": 499,
+    "per_type": {
+     "isolated_copper/warning": 2,
+     "items_not_allowed/error": 14,
+     "silk_edge_clearance/warning": 5,
+     "silk_over_copper/warning": 199,
+     "silk_overlap/warning": 199,
+     "text_height/warning": 59
+    },
+    "errors": 14,
+    "courtyard_items": 0
+   },
+   "courtyard_items_equal": true,
+   "unconnected_equal": true,
+   "per_type_differ": {},
+   "capped_types": [
+    "silk_over_copper/warning",
+    "silk_overlap/warning"
+   ]
+  },
+  "planes_after_refill": [
+   {
+    "zone": "pcbgen:osc-jack-right:pour:agnd_plane:In1.Cu",
+    "net": "AGND",
+    "layer": "In1.Cu",
+    "islands": 1,
+    "area_mm2": 18481.591,
+    "largest_mm2": 18481.591
+   },
+   {
+    "zone": "pcbgen:osc-jack-right:pour:-12V_plane:In4.Cu",
+    "net": "-12V",
+    "layer": "In4.Cu",
+    "islands": 1,
+    "area_mm2": 18028.112,
+    "largest_mm2": 18028.112
+   },
+   {
+    "zone": "pcbgen:osc-jack-right:pour:+12V_plane:In5.Cu",
+    "net": "+12V",
+    "layer": "In5.Cu",
+    "islands": 1,
+    "area_mm2": 18028.112,
+    "largest_mm2": 18028.112
+   }
+  ],
+  "planes_reference_after_refill": [
+   {
+    "zone": "pcbgen:osc-jack-right:pour:agnd_plane:In1.Cu",
+    "net": "AGND",
+    "layer": "In1.Cu",
+    "islands": 1,
+    "area_mm2": 18481.591,
+    "largest_mm2": 18481.591
+   },
+   {
+    "zone": "pcbgen:osc-jack-right:pour:-12V_plane:In3.Cu",
+    "net": "-12V",
+    "layer": "In3.Cu",
+    "islands": 1,
+    "area_mm2": 18028.112,
+    "largest_mm2": 18028.112
+   },
+   {
+    "zone": "pcbgen:osc-jack-right:pour:+12V_plane:In4.Cu",
+    "net": "+12V",
+    "layer": "In4.Cu",
+    "islands": 1,
+    "area_mm2": 18028.112,
+    "largest_mm2": 18028.112
+   }
+  ],
+  "planes_one_area": true,
+  "zones_row": true
+ },
+ "JL": {
+  "placement": {
+   "footprints": 1060,
+   "pose_or_face_differ": 0,
+   "only_reference": 0,
+   "only_new": 0,
+   "other_footprint_attributes_differ": 0
+  },
+  "fields": {
+   "count": 18377,
+   "differ": 0
+  },
+  "pads": {
+   "count": 4283,
+   "differ": 0,
+   "only": [
+    0,
+    0
+   ],
+   "pad_nets_equal": true,
+   "fh12_contact_pads": 450
+  },
+  "copper": {
+   "segments": [
+    0,
+    0
+   ],
+   "vias": [
+    0,
+    0
+   ],
+   "differ": 0
+  },
+  "drawings_equal": true,
+  "zones": {
+   "reference": 128,
+   "new": 128,
+   "rule_areas": [
+    123,
+    123
+   ],
+   "only_reference": [
+    [
+     "5ef02847-300d-5684-8a5b-1d757942d963",
+     "pcbgen:osc-jack-left:pour:-12V_plane:In3.Cu",
+     "-12V",
+     [
+      "In3.Cu"
+     ]
+    ]
+   ],
+   "only_new": [
+    [
+     "4b77bdce-8b9a-5c07-bcc8-02bb82fd14f0",
+     "pcbgen:osc-jack-left:pour:-12V_plane:In4.Cu",
+     "-12V",
+     [
+      "In4.Cu"
+     ]
+    ]
+   ],
+   "changed": [
+    {
+     "fields": [
+      "layers",
+      "name"
+     ],
+     "name": [
+      "pcbgen:osc-jack-left:pour:+12V_plane:In4.Cu",
+      "pcbgen:osc-jack-left:pour:+12V_plane:In5.Cu"
+     ],
+     "uuid": "90ebc320-18a8-570c-afa1-82e8c740d84e"
+    }
+   ],
+   "planes_after": {
+    "pcbgen:osc-jack-left:pour:+12V_plane:In5.Cu": {
+     "clearance": 250000,
+     "island_removal": 0,
+     "keepout": null,
+     "layers": [
+      "In5.Cu"
+     ],
+     "min_thickness": 150000,
+     "name": "pcbgen:osc-jack-left:pour:+12V_plane:In5.Cu",
+     "net": "+12V",
+     "outline_vertices": 4,
+     "pad_connection": 2,
+     "priority": 0,
+     "rule_area": false
+    },
+    "pcbgen:osc-jack-left:pour:-12V_plane:In4.Cu": {
+     "clearance": 250000,
+     "island_removal": 0,
+     "keepout": null,
+     "layers": [
+      "In4.Cu"
+     ],
+     "min_thickness": 150000,
+     "name": "pcbgen:osc-jack-left:pour:-12V_plane:In4.Cu",
+     "net": "-12V",
+     "outline_vertices": 4,
+     "pad_connection": 2,
+     "priority": 0,
+     "rule_area": false
+    },
+    "pcbgen:osc-jack-left:pour:agnd_plane:In1.Cu": {
+     "clearance": 250000,
+     "island_removal": 0,
+     "keepout": null,
+     "layers": [
+      "In1.Cu"
+     ],
+     "min_thickness": 150000,
+     "name": "pcbgen:osc-jack-left:pour:agnd_plane:In1.Cu",
+     "net": "AGND",
+     "outline_vertices": 4,
+     "pad_connection": 2,
+     "priority": 0,
+     "rule_area": false
+    }
+   }
+  },
+  "layers": {
+   "after": [
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu",
+    "In3.Cu",
+    "In4.Cu",
+    "In5.Cu",
+    "In6.Cu",
+    "B.Cu"
+   ],
+   "definition": [
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu",
+    "In3.Cu",
+    "In4.Cu",
+    "In5.Cu",
+    "In6.Cu",
+    "B.Cu"
+   ],
+   "equal_definition": true
+  },
+  "text_diff": {
+   "layer_table": 2,
+   "named_zones": 10,
+   "property_font_thickness": 140,
+   "other": 0
+  },
+  "text_other": [],
+  "property_font_thickness": {
+   "lines": 140,
+   "properties": [
+    "(property \"Block\" \"INTERFACES_JL\"",
+    "(property \"BoardSide\" \"B.Cu\"",
+    "(property \"Cable\" \"C26618\"",
+    "(property \"CableEntry\" \"+x\"",
+    "(property \"CableEntry\" \"+y\"",
+    "(property \"CableEntry\" \"-x\"",
+    "(property \"Island\" \"\"",
+    "(property \"LCSC\" \"C202114\"",
+    "(property \"LinkEnd\" \"front\"",
+    "(property \"LinkId\" \"JL-K-JL-L01\"",
+    "(property \"LinkId\" \"JL-K-JL-L02\"",
+    "(property \"LinkId\" \"JL-K-JL-L03\"",
+    "(property \"LinkId\" \"JL-K-JL-L04\"",
+    "(property \"LinkId\" \"JL-K-JL-L05\"",
+    "(property \"LinkId\" \"JL-K-JL-L06\"",
+    "(property \"LinkId\" \"JL-K-JL-L07\"",
+    "(property \"LinkId\" \"JL-K-JL-L08\"",
+    "(property \"LinkId\" \"JL-K-JL-L09\"",
+    "(property \"LinkId\" \"JL-P-K-JL-L01\"",
+    "(property \"MPN\" \"FH12-40S-0.5SH(55)\"",
+    "(property \"Manufacturer\" \"Hirose\"",
+    "(property \"PanelUid\" \"\"",
+    "(property \"PinOrder\" \"DERIVED on UNSOURCED figures (FH12 cat",
+    "(property \"Role\" \"\"",
+    "(property \"Sensitive\" \"\""
+   ]
+  },
+  "non_board_files_equal": true,
+  "link_extract_equal": true,
+  "drc": {
+   "reference": {
+    "parity": 0,
+    "unconnected": 499,
+    "per_type": {
+     "isolated_copper/warning": 2,
+     "silk_edge_clearance/warning": 4,
+     "silk_over_copper/warning": 199,
+     "silk_overlap/warning": 199,
+     "text_height/warning": 43
+    },
+    "errors": 0,
+    "courtyard_items": 0
+   },
+   "new": {
+    "parity": 0,
+    "unconnected": 499,
+    "per_type": {
+     "isolated_copper/warning": 2,
+     "silk_edge_clearance/warning": 4,
+     "silk_over_copper/warning": 199,
+     "silk_overlap/warning": 199,
+     "text_height/warning": 43
+    },
+    "errors": 0,
+    "courtyard_items": 0
+   },
+   "courtyard_items_equal": true,
+   "unconnected_equal": true,
+   "per_type_differ": {},
+   "capped_types": [
+    "silk_over_copper/warning",
+    "silk_overlap/warning"
+   ]
+  },
+  "planes_after_refill": [
+   {
+    "zone": "pcbgen:osc-jack-left:pour:agnd_plane:In1.Cu",
+    "net": "AGND",
+    "layer": "In1.Cu",
+    "islands": 1,
+    "area_mm2": 23411.64,
+    "largest_mm2": 23411.64
+   },
+   {
+    "zone": "pcbgen:osc-jack-left:pour:-12V_plane:In4.Cu",
+    "net": "-12V",
+    "layer": "In4.Cu",
+    "islands": 1,
+    "area_mm2": 22844.792,
+    "largest_mm2": 22844.792
+   },
+   {
+    "zone": "pcbgen:osc-jack-left:pour:+12V_plane:In5.Cu",
+    "net": "+12V",
+    "layer": "In5.Cu",
+    "islands": 1,
+    "area_mm2": 22844.792,
+    "largest_mm2": 22844.792
+   }
+  ],
+  "planes_reference_after_refill": [
+   {
+    "zone": "pcbgen:osc-jack-left:pour:agnd_plane:In1.Cu",
+    "net": "AGND",
+    "layer": "In1.Cu",
+    "islands": 1,
+    "area_mm2": 23411.64,
+    "largest_mm2": 23411.64
+   },
+   {
+    "zone": "pcbgen:osc-jack-left:pour:-12V_plane:In3.Cu",
+    "net": "-12V",
+    "layer": "In3.Cu",
+    "islands": 1,
+    "area_mm2": 22844.792,
+    "largest_mm2": 22844.792
+   },
+   {
+    "zone": "pcbgen:osc-jack-left:pour:+12V_plane:In4.Cu",
+    "net": "+12V",
+    "layer": "In4.Cu",
+    "islands": 1,
+    "area_mm2": 22844.792,
+    "largest_mm2": 22844.792
+   }
+  ],
+  "planes_one_area": true,
+  "zones_row": true
+ },
+ "K": {
+  "placement": {
+   "footprints": 3773,
+   "pose_or_face_differ": 0,
+   "only_reference": 0,
+   "only_new": 0,
+   "other_footprint_attributes_differ": 0
+  },
+  "fields": {
+   "count": 65668,
+   "differ": 0
+  },
+  "pads": {
+   "count": 14082,
+   "differ": 0,
+   "only": [
+    0,
+    0
+   ],
+   "pad_nets_equal": true,
+   "fh12_contact_pads": 1336
+  },
+  "copper": {
+   "segments": [
+    0,
+    0
+   ],
+   "vias": [
+    0,
+    0
+   ],
+   "differ": 0
+  },
+  "drawings_equal": true,
+  "zones": {
+   "reference": 0,
+   "new": 0,
+   "rule_areas": [
+    0,
+    0
+   ],
+   "only_reference": [],
+   "only_new": [],
+   "changed": [],
+   "planes_after": {}
+  },
+  "layers": {
+   "after": [
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu",
+    "In3.Cu",
+    "In4.Cu",
+    "In5.Cu",
+    "In6.Cu",
+    "B.Cu"
+   ],
+   "definition": [
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu",
+    "In3.Cu",
+    "In4.Cu",
+    "In5.Cu",
+    "In6.Cu",
+    "B.Cu"
+   ],
+   "equal_definition": true
+  },
+  "text_diff": {
+   "layer_table": 2,
+   "named_zones": 0,
+   "property_font_thickness": 490,
+   "other": 0
+  },
+  "text_other": [],
+  "property_font_thickness": {
+   "lines": 490,
+   "properties": [
+    "(property \"Block\" \"O2\"",
+    "(property \"Block\" \"O4\"",
+    "(property \"BoardAssignment\" \"K\"",
+    "(property \"BoardRegion\" \"core\"",
+    "(property \"BoardSide\" \"B.Cu\"",
+    "(property \"Decouples\" \"U_SUB_FF\"",
+    "(property \"Decouples\" \"U_SUB_NAND\"",
+    "(property \"Decouples\" \"U_SUB_SCHMITT1\"",
+    "(property \"FootprintOriginMm\" \"52.47,200.495\"",
+    "(property \"FootprintOriginMm\" \"70.06,150.72\"",
+    "(property \"Island\" \"OSC_CORE:O2\"",
+    "(property \"Island\" \"OSC_CORE:O4\"",
+    "(property \"KiCadOrientationDeg\" \"0\"",
+    "(property \"LCSC\" \"\"",
+    "(property \"MPN\" \"\"",
+    "(property \"MPN\" \"GRM188R71H104KA93D\"",
+    "(property \"MPN\" \"RC0603FR-0710KL\"",
+    "(property \"MPN\" \"RC0603FR-071KL\"",
+    "(property \"MPN\" \"RT0603BRD07100KL\"",
+    "(property \"MPN\" \"SN74HC00DR\"",
+    "(property \"MPN\" \"SN74HC14DR\"",
+    "(property \"MPN\" \"SN74HC74DR\"",
+    "(property \"Manufacturer\" \"\"",
+    "(property \"Manufacturer\" \"Murata\"",
+    "(property \"Manufacturer\" \"Texas Instruments\"",
+    "(property \"Manufacturer\" \"Yageo\"",
+    "(property \"PanelUid\" \"\"",
+    "(property \"Role\" \"oscillator:C_DEC_SUB_FF\"",
+    "(property \"Role\" \"oscillator:C_DEC_SUB_NAND\"",
+    "(property \"Role\" \"oscillator:C_DEC_SUB_SCHMITT\"",
+    "(property \"Role\" \"oscillator:C_SUB_A_DB\"",
+    "(property \"Role\" \"oscillator:C_SUB_B_DB\"",
+    "(property \"Role\" \"oscillator:R_SAW_PULL\"",
+    "(property \"Role\" \"oscillator:R_SUB_A_PULL\"",
+    "(property \"Role\" \"oscillator:R_SUB_A_SER\"",
+    "(property \"Role\" \"oscillator:R_SUB_B_PULL\"",
+    "(property \"Role\" \"oscillator:R_SUB_B_SER\"",
+    "(property \"Role\" \"oscillator:R_SUB_ISO\"",
+    "(property \"Role\" \"oscillator:R_SUB_TH_BOT\"",
+    "(property \"Role\" \"oscillator:R_SUB_TH_HYS\"",
+    "(property \"Role\" \"oscillator:R_SUB_TH_TOP\"",
+    "(property \"Role\" \"oscillator:U_SUB_FF\"",
+    "(property \"Role\" \"oscillator:U_SUB_NAND\"",
+    "(property \"Role\" \"oscillator:U_SUB_SCHMITT1 (pulse squaring ",
+    "(property \"Sensitive\" \"\"",
+    "(property \"SubVariant\" \"SUB variant transform (brief D, DS-2"
+   ]
+  },
+  "non_board_files_equal": true,
+  "link_extract_equal": true,
+  "drc": {
+   "reference": {
+    "parity": 0,
+    "unconnected": 499,
+    "per_type": {
+     "silk_edge_clearance/warning": 23,
+     "silk_over_copper/warning": 199,
+     "silk_overlap/warning": 199,
+     "text_height/warning": 4
+    },
+    "errors": 0,
+    "courtyard_items": 0
+   },
+   "new": {
+    "parity": 0,
+    "unconnected": 499,
+    "per_type": {
+     "silk_edge_clearance/warning": 23,
+     "silk_over_copper/warning": 199,
+     "silk_overlap/warning": 199,
+     "text_height/warning": 4
+    },
+    "errors": 0,
+    "courtyard_items": 0
+   },
+   "courtyard_items_equal": true,
+   "unconnected_equal": true,
+   "per_type_differ": {},
+   "capped_types": [
+    "silk_over_copper/warning",
+    "silk_overlap/warning"
+   ]
+  },
+  "zones_row": true,
+  "k_prepare": {
+   "status": "refused",
+   "log_tail": "ValueError: owned-plane regeneration changed footprint",
+   "planes_in_written_output_after_refill": [
+    {
+     "zone": "pcbgen:osc-core:pour:-12V_plane:In4.Cu",
+     "net": "-12V",
+     "layer": "In4.Cu",
+     "islands": 1,
+     "area_mm2": 74409.019,
+     "largest_mm2": 74409.019
+    },
+    {
+     "zone": "pcbgen:osc-core:pour:+12V_plane:In5.Cu",
+     "net": "+12V",
+     "layer": "In5.Cu",
+     "islands": 1,
+     "area_mm2": 74409.019,
+     "largest_mm2": 74409.019
+    },
+    {
+     "zone": "pcbgen:osc-core:pour:agnd_plane:In1.Cu",
+     "net": "AGND",
+     "layer": "In1.Cu",
+     "islands": 1,
+     "area_mm2": 74426.41,
+     "largest_mm2": 74426.41
+    }
+   ]
+  }
+ },
+ "JR_against_pilot4": {
+  "layers_equal": true,
+  "plane_zones_equal": {
+   "pcbgen:osc-jack-right:pour:+12V_plane:In5.Cu": true,
+   "pcbgen:osc-jack-right:pour:-12V_plane:In4.Cu": true,
+   "pcbgen:osc-jack-right:pour:agnd_plane:In1.Cu": true
+  },
+  "zones": {
+   "pilot4": 119,
+   "new": 159,
+   "only_pilot4": [
+    [
+     "01b863ba-6728-575f-94fc-0fe304b4d3e6",
+     "jr-pilot:no-signal:In1.Cu",
+     "",
+     [
+      "In1.Cu"
+     ]
+    ],
+    [
+     "482668e8-13f4-5944-aa5d-4a8d95beb8ec",
+     "jr-pilot:no-signal:In5.Cu",
+     "",
+     [
+      "In5.Cu"
+     ]
+    ],
+    [
+     "8485bde9-868a-5465-ba2a-d1bd0296f6b3",
+     "jr-pilot:future-output-protection-BCu-replacement:B.Cu",
+     "",
+     [
+      "B.Cu"
+     ]
+    ],
+    [
+     "b06e0fdc-a877-51b4-a9ce-746d74666170",
+     "jr-pilot:no-signal:In4.Cu",
+     "",
+     [
+      "In4.Cu"
+     ]
+    ]
+   ],
+   "only_new": [
+    [
+     "0813e0ce-c24e-5002-8e6c-7768f92d9f83",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "0888d379-02a4-55cd-9107-be2da3d6c551",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "0a0e294c-65e3-5f83-aa5e-7573c1cf52f7",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "0d2579e4-7307-5ca1-971c-6ffe3f5927cf",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "14337aa2-79ad-51f8-ad44-3b74b3bc7915",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "1d8c398b-38c6-55a5-9ff5-39bbc9c30aac",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "211a3123-ebd6-5dcd-bc9c-1f96af2890ee",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "25cd5071-34c4-5283-abef-ec61ac16708a",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "260dde5b-4c9a-544a-aa3d-7d6294976a82",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "29407f06-5218-528d-ae0f-302e460213b9",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "295e22af-9bb8-5901-b2ef-eb2d4c5c6928",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "35b49cd1-6395-59b6-abdf-3df2dcbf7fec",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "41286c19-61e9-57dd-ac05-e146844bc8fc",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "4dd47271-a20e-5186-b5e3-b8ae111f5e2a",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "4f7ebce1-43e7-5c69-88bd-c3c540b793df",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "588d0225-28c0-5255-92d3-b5a96f76048f",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "5baded4c-d833-5b77-b44b-07ccbf90545d",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "602d1e9c-8013-55e5-a0b1-c7ad25a239be",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "6b0565c9-5abe-5224-8687-47e02a4f323f",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "6c99f306-477b-5225-8acd-ad7b4a405438",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "6ee9f4e0-f9e9-5b8d-96ab-649fef87a8ec",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "705564b0-5090-5391-8c9b-4dfdc2947265",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "73ab82e9-6a55-5c67-9f3a-94960f44df59",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "7453446b-de73-5aee-9fd6-60314c3ccc3c",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "756d669b-bd6b-531a-bee8-77e95824d528",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "767ecabd-b096-5345-bc24-43ac7e17e30f",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "7ef7c0fc-6a00-527c-bf9f-8b36570b5e4a",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "85693458-c3a2-53a4-86c1-2efece7e8026",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "85d8ddfe-4a66-587e-a83d-ac6205b71e48",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "87218b03-be88-529d-a4bb-449d17e22a7e",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "87d0bf4a-22d0-5bb2-be3e-9911d60d1ebd",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "9c3f00dd-5e9e-5184-8466-cf7bfc08338f",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "b05576bc-1aab-55ca-9575-0bcbefdc24bd",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "b4a0c2be-1325-54b9-a614-34c622a98237",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "b7fcdd18-2199-5247-bc98-fa11eaeef68e",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "bd643bc0-a7a3-5d4b-ba0f-26dcd917c3ed",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "bfd494e4-97aa-5508-9066-aeded9d43e09",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "e279357e-b55f-553a-bdac-bfd885410167",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "e4e99a88-c442-56b3-bfd9-abfe92675ff2",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "e5e4b0f6-44d2-530e-a550-7d27b79e2d70",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "e821ecac-97ba-5c25-aac9-2513ea1ee0bd",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "f347a998-40ce-51e2-9049-c5b6cacdb4b8",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "f398530e-33cb-5851-b132-808e5825f920",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ],
+    [
+     "fdbfc08a-2113-52f2-b980-030ad2123091",
+     "pcbgen:osc-jack-right:neckdown",
+     "",
+     [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In3.Cu"
+     ]
+    ]
+   ],
+   "changed": [
+    {
+     "fields": [
+      "outline"
+     ],
+     "name": [
+      "pcbgen:osc-jack-right:keepout:future-output-protection-BCu-19:B.Cu",
+      "pcbgen:osc-jack-right:keepout:future-output-protection-BCu-19:B.Cu"
+     ],
+     "uuid": "38516e4f-16e1-56d1-aebb-c17c3009d43f"
+    },
+    {
+     "fields": [
+      "outline"
+     ],
+     "name": [
+      "pcbgen:osc-jack-right:keepout:future-output-protection-BCu-31:B.Cu",
+      "pcbgen:osc-jack-right:keepout:future-output-protection-BCu-31:B.Cu"
+     ],
+     "uuid": "3df38256-6392-5cb9-a06c-e3d3770a9280"
+    },
+    {
+     "fields": [
+      "outline"
+     ],
+     "name": [
+      "pcbgen:osc-jack-right:keepout:future-output-protection-BCu-1:B.Cu",
+      "pcbgen:osc-jack-right:keepout:future-output-protection-BCu-1:B.Cu"
+     ],
+     "uuid": "a0223cd7-30a8-5476-9502-d3504112e85f"
+    }
+   ]
+  },
+  "footprints_pose_differ": 0,
+  "pads_differ": 0
+ },
+ "reproducibility": {
+  "trees_byte_identical": true,
+  "files": 96,
+  "drc_ds287_equal": {
+   "JR": true,
+   "JL": true,
+   "K": true
+  },
+  "text_and_items_equal": true
+ }
+}

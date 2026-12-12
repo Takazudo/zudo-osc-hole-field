@@ -5,15 +5,15 @@
   "inputs_sha256": {
     "rail_ledger": {
       "path": "design/power/rail-ledger.json",
-      "sha256": "c91c1a9990e817fb5f4e422b59d72d4195fc7641991863e2ecf90cf53c222b24"
+      "sha256": "a7be69c4e514497e4b4c836ddb4a39a8c73ad3c9b2f6e0380dc74fd4f999b118"
     },
     "supply_architecture": {
       "path": "design/power/supply-architecture.json",
-      "sha256": "db3aa8a6b91aca6eb107d42c0bc5f0fbfa83c28373c4d17488a3c6a204b8f8e9"
+      "sha256": "b6a2d0290f27193c0eeb4ed62483aaa60007938242101c55b4060e851eee2294"
     },
     "supply_architecture_input": {
       "path": "design/power/supply-architecture-input.json",
-      "sha256": "86f47662de0fe90cfa3ed8ff6ef6e9746d775afbc01c07a8ca67a72e3b00a8ed"
+      "sha256": "e5e2781e2ddcb0e0b35abe6e36a48cc162ddd263728c6ba882f62885f1c81378"
     },
     "stage54_accounting": {
       "path": "design/architecture-278/implementation/stage54/power-cleanup/accounting.json",
@@ -21,7 +21,7 @@
     },
     "combined_ledger": {
       "path": "design/architecture-278/integration/power-contract/ledger.json",
-      "sha256": "7b00dc1eb8e9a5332215b30c09cbc81cdaf8b52c288686cab509d3961916c259"
+      "sha256": "47c9f990dff60b4fcbf1ad2f7f58fb9554616e6dc8f6f27be95fbb83c31a73b8"
     }
   },
   "classification_legend": {
@@ -62,19 +62,21 @@
       "planning_mA": {
         "+12V": 0.0,
         "-12V": 0.0,
-        "+5V": 87.0
+        "+5V": 87.12
       },
       "typical_mA": {
         "+12V": 0.0,
         "-12V": 0.0,
-        "+5V": 34.8
+        "+5V": 34.92
       },
-      "rows": 24,
+      "rows": 28,
       "labels": [
         "CD74HC221M96",
         "SN74HC00DR",
         "SN74HC14DR",
-        "SN74HC74DR"
+        "SN74HC14DR (SUB)",
+        "SN74HC74DR",
+        "SN74HC74DR (SUB)"
       ]
     },
     "fixed_static_resistive_reference": {
@@ -202,7 +204,7 @@
     "fixed_quiescent_and_static_planning_mA": {
       "+12V": 1267.857028,
       "-12V": 1224.674522,
-      "+5V": 183.537511
+      "+5V": 183.657511
     },
     "of_which_coarse_reserve_mA": {
       "+12V": 233.0,
@@ -222,12 +224,12 @@
     "canonical_planning_mA": {
       "+12V": 1475.895166,
       "-12V": 1432.71266,
-      "+5V": 224.286445
+      "+5V": 224.406445
     },
     "reserve_x1_1_and_100mA_rounding_mA": {
       "+12V": 224.104834,
       "-12V": 167.28734,
-      "+5V": 75.713555
+      "+5V": 75.593555
     },
     "canonical_continuous_rule_mA": {
       "+12V": 1700,
@@ -258,7 +260,7 @@
   "fixed_share_of_canonical": {
     "+12V": 0.859043,
     "-12V": 0.854794,
-    "+5V": 0.818317
+    "+5V": 0.818415
   },
   "double_counting_and_margins": {
     "per_rail_overcount_documented_mA": {
@@ -331,7 +333,7 @@
     "ramp_increment_fitted_mA": {
       "+12V": 74.73024,
       "-12V": 62.64168,
-      "+5V": 15.288
+      "+5V": 15.6624
     },
     "stage54_note": "Unadopted conditional removal of idle op-amp quads; listed separately, not applied to any level."
   },
@@ -341,10 +343,10 @@
       "mA": {
         "+12V": 832.237296,
         "-12V": 809.69879,
-        "+5V": 109.387511
+        "+5V": 109.507511
       },
-      "rail_output_W_nominal": 20.250171,
-      "rail_output_W_source_band_max": 20.67272,
+      "rail_output_W_nominal": 20.250771,
+      "rail_output_W_source_band_max": 20.673332,
       "basis": "Every row at its reported/assumed typical, plus the Stage54 clip-comparator -12 V typical correction; allowances at pre-sensitivity draft values (protection/supervision and reference/logic included, unlike the ledger reported typical subtotal).",
       "continuous_rule_result_mA": {
         "+12V": 1000,
@@ -357,27 +359,27 @@
       "mA": {
         "+12V": 1475.895166,
         "-12V": 1432.71266,
-        "+5V": 220.986445
+        "+5V": 221.106445
       },
-      "rail_output_W_nominal": 36.008226,
-      "rail_output_W_source_band_max": 36.759636,
+      "rail_output_W_nominal": 36.008826,
+      "rail_output_W_source_band_max": 36.760248,
       "basis": "Canonical planning (full-temperature maximum Iq, every output into 10 kohm at 5 V, every indicator at planning brightness, all reserves) minus only the per-rail charges whose own worksheet basis says cannot occur. Every output may hold a positive DC CV at once, so per-rail signal loads are not halved.",
       "continuous_rule_result_mA": {
         "+12V": 1700,
         "-12V": 1600,
         "+5V": 300
       },
-      "rail_output_W_nominal_one_rail_at_a_time": 34.049826
+      "rail_output_W_nominal_one_rail_at_a_time": 34.050426
     },
     "canonical_planning_all_upper_terms": {
       "classification": "PLANNING ALLOCATION (canonical; governs the current requirement)",
       "mA": {
         "+12V": 1475.895166,
         "-12V": 1432.71266,
-        "+5V": 224.286445
+        "+5V": 224.406445
       },
-      "rail_output_W_nominal": 36.024726,
-      "rail_output_W_source_band_max": 36.776466,
+      "rail_output_W_nominal": 36.025326,
+      "rail_output_W_source_band_max": 36.777078,
       "basis": "supply-architecture.json selected_requirement.normal_with_allowances_mA, reproduced row by row.",
       "continuous_rule_result_mA": {
         "+12V": 1700,
@@ -390,10 +392,10 @@
       "mA": {
         "+12V": 1327.315166,
         "-12V": 1284.13266,
-        "+5V": 203.037511
+        "+5V": 203.157511
       },
-      "rail_output_W_nominal": 32.352561,
-      "rail_output_W_source_band_max": 33.027886,
+      "rail_output_W_nominal": 32.353161,
+      "rail_output_W_source_band_max": 33.028498,
       "basis": "Fixed parts and internal signal paths at planning; external patch/indicator and operation rows held to their typical values by a stated usage limit (for example: indicators near typical brightness, outputs into typical 100 kohm loads). Shows the most any patch-based usage limit can remove; enforcement is by user instruction only.",
       "continuous_rule_result_mA": {
         "+12V": 1500,
@@ -406,10 +408,10 @@
       "mA": {
         "+12V": 1700.535166,
         "-12V": 1655.37266,
-        "+5V": 286.686445
+        "+5V": 286.806445
       },
-      "rail_output_W_nominal": 41.704326,
-      "rail_output_W_source_band_max": 42.57423,
+      "rail_output_W_nominal": 41.704926,
+      "rail_output_W_source_band_max": 42.574842,
       "basis": "Canonical planning plus the full-capacitance ramp at the 10 ms minimum soft start (capacitance ceiling +20 %). Loads draw less at reduced voltage, so this overstates a real ramp; the 20 ms transient requirement covers it with the one-fault increment."
     },
     "startup_envelope_fitted_capacitance": {
@@ -417,11 +419,11 @@
       "mA": {
         "+12V": 1550.625406,
         "-12V": 1495.35434,
-        "+5V": 239.574445
+        "+5V": 240.068845
       },
-      "rail_output_W_nominal": 37.749629,
-      "rail_output_W_source_band_max": 38.537845,
-      "basis": "Canonical planning plus the ramp of the fitted 49.9 / 42.2 / 24.5 uF (+20 %) at the 10 ms minimum soft start. The contract keeps the 150 / 150 / 100 uF ceiling and the transient requirement unchanged; a later capacitance addition up to the ceiling stays allowed."
+      "rail_output_W_nominal": 37.752101,
+      "rail_output_W_source_band_max": 38.540367,
+      "basis": "Canonical planning plus the ramp of the fitted 49.9 / 42.2 / 25.1 uF (+20 %) at the 10 ms minimum soft start. The contract keeps the 150 / 150 / 100 uF ceiling and the transient requirement unchanged; a later capacitance addition up to the ceiling stays allowed."
     },
     "transient_requirement_20ms": {
       "classification": "CONTRACT REQUIREMENT (unchanged)",
@@ -460,19 +462,19 @@
           "startup_mA": {
             "+12V": 1700.535166,
             "-12V": 1655.37266,
-            "+5V": 283.386445
+            "+5V": 283.506445
           }
         },
         "fitted_capacitance": {
           "charge_mA": {
             "+12V": 74.73024,
             "-12V": 62.64168,
-            "+5V": 15.288
+            "+5V": 15.6624
           },
           "startup_mA": {
             "+12V": 1550.625406,
             "-12V": 1495.35434,
-            "+5V": 236.274445
+            "+5V": 236.768845
           }
         }
       },
@@ -486,19 +488,19 @@
           "startup_mA": {
             "+12V": 1588.215166,
             "-12V": 1544.04266,
-            "+5V": 252.186445
+            "+5V": 252.306445
           }
         },
         "fitted_capacitance": {
           "charge_mA": {
             "+12V": 37.36512,
             "-12V": 31.32084,
-            "+5V": 7.644
+            "+5V": 7.8312
           },
           "startup_mA": {
             "+12V": 1513.260286,
             "-12V": 1464.0335,
-            "+5V": 228.630445
+            "+5V": 228.937645
           }
         }
       },
@@ -512,25 +514,25 @@
           "startup_mA": {
             "+12V": 1520.823166,
             "-12V": 1477.24466,
-            "+5V": 233.466445
+            "+5V": 233.586445
           }
         },
         "fitted_capacitance": {
           "charge_mA": {
             "+12V": 14.946048,
             "-12V": 12.528336,
-            "+5V": 3.0576
+            "+5V": 3.13248
           },
           "startup_mA": {
             "+12V": 1490.841214,
             "-12V": 1445.240996,
-            "+5V": 224.044045
+            "+5V": 224.238925
           }
         }
       }
     },
     "min_ramp_ms_for_plus12_cap_1600mA_fitted": 6.021541,
-    "fitted_basis_holds_only_while": "fitted downstream capacitance stays at or below 49.9 / 42.2 / 24.5 uF; the contract ceiling 150 / 150 / 100 uF still governs a full-OSC source",
+    "fitted_basis_holds_only_while": "fitted downstream capacitance stays at or below 49.9 / 42.2 / 25.1 uF; the contract ceiling 150 / 150 / 100 uF still governs a full-OSC source",
     "not_changed": [
       "20 ms transient requirement 2000 / 1900 / 400 mA",
       "continuous requirement and the x1.1 reserve with 100 mA rounding",
@@ -542,24 +544,24 @@
     "status": "Rail output power only. Charger input power = rail output / end-to-end efficiency (converters, LDO headroom, cable, PDO). No efficiency is booked here; the PD owner screens the supply side.",
     "levels": {
       "normal_typical": {
-        "rail_output_W_source_band_max": 20.67272,
-        "end_to_end_efficiency_needed_60W": 0.344545,
-        "end_to_end_efficiency_needed_57W_source_minus_5pct": 0.362679
+        "rail_output_W_source_band_max": 20.673332,
+        "end_to_end_efficiency_needed_60W": 0.344556,
+        "end_to_end_efficiency_needed_57W_source_minus_5pct": 0.36269
       },
       "heavy_realistic_patch": {
-        "rail_output_W_source_band_max": 36.759636,
-        "end_to_end_efficiency_needed_60W": 0.612661,
-        "end_to_end_efficiency_needed_57W_source_minus_5pct": 0.644906
+        "rail_output_W_source_band_max": 36.760248,
+        "end_to_end_efficiency_needed_60W": 0.612671,
+        "end_to_end_efficiency_needed_57W_source_minus_5pct": 0.644917
       },
       "canonical_planning_all_upper_terms": {
-        "rail_output_W_source_band_max": 36.776466,
-        "end_to_end_efficiency_needed_60W": 0.612941,
-        "end_to_end_efficiency_needed_57W_source_minus_5pct": 0.645201
+        "rail_output_W_source_band_max": 36.777078,
+        "end_to_end_efficiency_needed_60W": 0.612951,
+        "end_to_end_efficiency_needed_57W_source_minus_5pct": 0.645212
       },
       "explicit_usage_limit_candidate": {
-        "rail_output_W_source_band_max": 33.027886,
-        "end_to_end_efficiency_needed_60W": 0.550465,
-        "end_to_end_efficiency_needed_57W_source_minus_5pct": 0.579437
+        "rail_output_W_source_band_max": 33.028498,
+        "end_to_end_efficiency_needed_60W": 0.550475,
+        "end_to_end_efficiency_needed_57W_source_minus_5pct": 0.579447
       },
       "continuous_requirement": {
         "rail_output_W_source_band_max": 41.96,
@@ -574,9 +576,9 @@
     },
     "current_ldo_chain_at_60W": {
       "normal_planning": {
-        "pre_rail_W_lower_bound": 40.187174,
-        "converter_efficiency_needed_60W": 0.669786,
-        "converter_efficiency_needed_57W_source_minus_5pct": 0.705038
+        "pre_rail_W_lower_bound": 40.187901,
+        "converter_efficiency_needed_60W": 0.669798,
+        "converter_efficiency_needed_57W_source_minus_5pct": 0.705051
       },
       "continuous_requirement": {
         "pre_rail_W_lower_bound": 45.863872,
@@ -584,9 +586,9 @@
         "converter_efficiency_needed_57W_source_minus_5pct": 0.804629
       },
       "startup_envelope_10ms": {
-        "pre_rail_W_lower_bound": 46.536954,
-        "converter_efficiency_needed_60W": 0.775616,
-        "converter_efficiency_needed_57W_source_minus_5pct": 0.816438
+        "pre_rail_W_lower_bound": 46.537681,
+        "converter_efficiency_needed_60W": 0.775628,
+        "converter_efficiency_needed_57W_source_minus_5pct": 0.816451
       },
       "transient_requirement_20ms": {
         "pre_rail_W_lower_bound": 54.480384,

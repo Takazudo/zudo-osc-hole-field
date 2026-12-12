@@ -1,0 +1,206 @@
+{
+ "record": "FA stage 1b step 6, rebind commit (DS-367 to DS-371)",
+ "status": "unvalidated draft; courtyard level; nothing adopted; #318 HOLD",
+ "source": [
+  "design/stack/geometry/links/link-gate-options.json position_rebinds (13 rebinds, 10 open-finding rows on 4 links)",
+  "scripts/stack/geometry/links_gate.py: apply_rebinds after the unchanged search and part 2; all_screens (every failing screen per panel part; way-4 links screened with their DS-84 field growth, as the search does); all_screens_check over every placed link (DS-371 closing rule, recorded as link-gate.json all_screens_check); rebind-aware checker",
+  "scripts/stack/geometry/links_gate_part2.py: replacement scope and riders checked at the searched positions",
+  "scripts/stack/geometry/links_gate_c6.py: pins copied from records/c6-rebind.json (DS-369)"
+ ],
+ "closing_rule": {
+  "links_checked": 62,
+  "rows": 10,
+  "result": "the 10 listed rows on JL-K-JL-L03, L07, L08 and P-K-P-L06.01.01 at exactly their depths; no row on any other link",
+  "method_note": "P-K-P-L12.01.01.02 (way 4, DS-84) meets RV802 by 0.1167 mm at the full 0.25 mm field growth; at its ruled 0.10 mm growth (shrink 0.15 mm, as the search and the checker screen it) it is clear. A first all-links pass without the way-4 growth reported it; the check now applies the ruled growth"
+ },
+ "pins": {
+  "old": {
+   "geometry": "c9da0a3ddda1e426737e67974e4f9b8a321602c6efc5bd1258075cecd7581709",
+   "signal": "70335b6d45781946dddabeb3fbdb86dcf0924c2dd79355dd4e7f08443f5c584b",
+   "positions": "f1d03b6ab6aadfc2530d6e22b0596598d51a468bdcaff978152f5ec85acd94a6"
+  },
+  "new": {
+   "geometry": "00d406204ad5b8bee06dd4f970d4819d6fb5070598364fa3f4202e557dfaa338",
+   "signal": "70335b6d45781946dddabeb3fbdb86dcf0924c2dd79355dd4e7f08443f5c584b",
+   "positions": "f1d03b6ab6aadfc2530d6e22b0596598d51a468bdcaff978152f5ec85acd94a6"
+  },
+  "old_output": "07c2932a96d94941bc9be25b9e9c26dfdc47406075eb2cc6e487fb447cdf6bd6",
+  "new_output": "53b414a403432f78bcac14c25864b4b1500ffd6a8ed28b37ff9db21778ff9361",
+  "second_replay": "byte-identical (c6_rebind.py --check)"
+ },
+ "other_links": {
+  "JL-K-JL-L02": [
+   "latch_reach"
+  ],
+  "JL-P-K-JL-L01": [
+   "latch_reach"
+  ]
+ },
+ "readers_pinning_link_gate_sha256": {
+  "design/reports/instrument-readiness.json": "regen-all; source hash only",
+  "design/stack/trimmers/relocation-plan.json": "trimmers/generate.py; source hashes and relocation proposals that follow the rebound links"
+ },
+ "stack_chain": {
+  "ran": [
+   "fixings.py",
+   "procedure.py (throwaway uv: scripts/pcbgen/numerical-requirements.txt)",
+   "trimmers/generate.py",
+   "thermal.py",
+   "link_electrical.py",
+   "fa_contact_bounds.py",
+   "gate_a_open_items.py"
+  ],
+  "changed": {
+   "design/stack/fixings/threading-procedure.json": {
+    "counts": {
+     "changed": 479,
+     "removed": 56,
+     "added": 61
+    },
+    "path_groups": [
+     "/counts/holding_hand",
+     "/counts/latch/NOT SHOWN",
+     "/counts/latch/open",
+     "/counts/latch/open after the displacement",
+     "/counts/lead_entries_per_link",
+     "/counts/lengthened_tails",
+     "/counts/parts_with_leads_to_cut",
+     "/counts/parts_with_leads_to_cut_per_board/JL",
+     "/holding_hand/*/K_connector/control_xy/*",
+     "/holding_hand/*/K_connector/distance_mm",
+     "/holding_hand/*/K_connector/name",
+     "/holding_hand/*/K_connector/xy/*",
+     "/holding_hand/*/compliance_mm_per_N",
+     "/holding_hand/*/link",
+     "/latch/counts/NOT SHOWN",
+     "/latch/counts/open",
+     "/latch/counts/open after the displacement",
+     "/latch/not_shown/*/K_connector",
+     "/latch/not_shown/*/link",
+     "/latch/not_shown/*/neighbours/*",
+     "/links/*/K_connector/control_xy/*",
+     "/links/*/K_connector/distance_mm",
+     "/links/*/K_connector/name",
+     "/links/*/K_connector/xy/*",
+     "/links/*/cable_needed_mm",
+     "/links/*/compliance_mm_per_N",
+     "/links/*/direction",
+     "/links/*/front_connector/control_xy/*",
+     "/links/*/front_connector/distance_mm",
+     "/links/*/front_connector/name",
+     "/links/*/front_connector/xy/*",
+     "/links/*/front_extension_mm",
+     "/links/*/holding_hand",
+     "/links/*/latch",
+     "/links/*/latch_detail",
+     "/links/*/latch_neighbours_remaining/*",
+     "/links/*/leads_to_cut/*",
+     "/links/*/lengthened_tail",
+     "/links/*/meets_K_at_mm",
+     "/links/*/on_K_rear_mm",
+     "/links/*/on_front_board_mm",
+     "/links/*/slack_mm",
+     "/links/*/slot/control_xy/*",
+     "/links/*/slot/distance_mm",
+     "/links/*/slot/name",
+     "/links/*/slot/xy/*",
+     "/links/*/stand_height_mm",
+     "/links/*/through_K_when_seated_mm",
+     "/lowering/smallest_gap_between_stages_mm",
+     "/lowering/stages/*/drop_to_next_mm",
+     "/lowering/stages/*/ends",
+     "/lowering/stages/*/links/*",
+     "/lowering/stages/*/meets_K_at_mm",
+     "/lowering/stages/*/per_board/JL",
+     "/lowering/stages/*/per_board/JR",
+     "/lowering/stages/*/per_board/O1",
+     "/lowering/stages/*/per_board/O3",
+     "/lowering/stages/*/per_board/O5",
+     "/lowering/stages/*/per_board/P",
+     "/lowering/stages/*/stage",
+     "/provenance/pins/gate_record_projection/digest",
+     "/steps/*/do",
+     "/steps/*/parts",
+     "/steps/*/where"
+    ]
+   },
+   "design/stack/trimmers/relocation-plan.json": {
+    "counts": {
+     "changed": 16,
+     "removed": 0,
+     "added": 0
+    },
+    "path_groups": [
+     "/records/*/proposal/courtyard_mm/*",
+     "/records/*/proposal/distance_mm",
+     "/records/*/proposal/xy_mm/*",
+     "/source_sha256/design/stack/geometry/links/link-gate-options.json",
+     "/source_sha256/design/stack/geometry/links/link-gate.json"
+    ]
+   },
+   "design/stack/gate-a-open-items.json": {
+    "counts": {
+     "changed": 57,
+     "removed": 4,
+     "added": 78
+    },
+    "path_groups": [
+     "/counts/slot drift",
+     "/items/*/baseline/direction",
+     "/items/*/baseline/slot_centre/*",
+     "/items/*/current/direction",
+     "/items/*/current/slot_centre/*",
+     "/items/*/id",
+     "/items/*/kind",
+     "/items/*/link",
+     "/items/*/members_unchanged",
+     "/items/*/note",
+     "/items/*/overlaps/*/keepout",
+     "/items/*/overlaps/*/link",
+     "/items/*/overlaps/*/overlap_mm/*",
+     "/items/*/ruling",
+     "/items/*/source"
+    ]
+   },
+   "design/reports/instrument-readiness.json": {
+    "counts": {
+     "changed": 1,
+     "removed": 0,
+     "added": 0
+    },
+    "path_groups": [
+     "/source_sha256/design/stack/geometry/links/link-gate.json"
+    ]
+   }
+  },
+  "unchanged": "fixing-sites.json, thermal, link-electrical (link-ratios projection is positions and cable only), fa-contact-bounds (none over limit)"
+ },
+ "tests": {
+  "pass": [
+   "test_c6_rebind",
+   "test_position_rebinds",
+   "test_links",
+   "test_slot_holds",
+   "links_gate_c6_test",
+   "test_link_clusters_stable",
+   "test_link_era_replacements",
+   "test_link_inputs",
+   "test_links_gate_fixes",
+   "test_tie_terms",
+   "test_fa_step5_p_body",
+   "test_tie_pair_terms",
+   "mc02_length_sensitivity"
+  ],
+  "baseline_failures_same_as_HEAD": [
+   "mc02_connector_mapping",
+   "mc02_height",
+   "mc02_passive_options",
+   "test_link_electrical"
+  ],
+  "expectation_changes": [
+   "test_links.Gate.test_tail_rule_is_a_screen_not_a_listing (old: every placed link clears the tail screen; new: listed open-finding links meet it at exactly their listed parts and depths, no other link; DS-369 to DS-371)",
+   "test_c6_rebind.C6Rebind.test_pins_are_the_s10_rebind -> test_s10_rebind_follows_revision_13 (current pins move to FaStep6Rebind, as each earlier rebind did)"
+  ]
+ },
+ "regen_all": "exit 0 (write); --check at this commit"
+}

@@ -30,7 +30,9 @@ def verify_geometry(raw,definition):
         if one(stroke,'type')[1]!='default':raise ValueError('unexpected edge stroke')
         actual[(ends,round(float(one(stroke,'width')[1])*1e6))]+=1
     if actual!=expected:raise ValueError('native adapter outline differs from fixed source')
-    zones=many(tree,'zone');expected_zones=[]
+    # DS-388: the FH12 escape rule areas are checked natively by check_octave (escape_areas), not as pours.
+    escape=f'pcbgen:{definition.board_id}:fh12-neckdown'
+    zones=[z for z in many(tree,'zone') if not (many(z,'name') and one(z,'name')[1]==escape)];expected_zones=[]
     for spec in definition.routing['zones']:
         for layer in spec['layers']:
             expected_zones.append(['zone',['net',spec['net']],['layer',layer],['uuid',stable_uuid(definition.board_id,'pour',spec['name']+':'+layer)],

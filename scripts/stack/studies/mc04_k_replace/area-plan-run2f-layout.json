@@ -1,0 +1,680 @@
+{
+ "note": "Run 2d (DS-250): the run 2 hand layout with only the four bands that border the PD20 cut-out re-cut to it: F-upper and B-upper start at x 98.5 (gain x 98 to 116, y 8 to 97.5); F-row1-left and B-row1-left start at y 111 (lose y 105.5 to 111). The strip x 98.5 to 116.5, y 98.5 to 111 between them belongs to no band. All other bands unchanged. Earlier note: Hand layout for run 2 (DS-243, R1). The executor draws the bands inside the outline and orders the functions in each band by where they stand today; small functions are stacked in columns so every area keeps a short side of at least 12 mm. draft_plan2.py only places the cuts so that each area's free area is in proportion to its need. Run 2 input change (2026-11-30): the cut-out grows to y 105, so the first row splits at x 116.5 into a left part below the cut-out and a right part.",
+ "channel_mm": 3.0,
+ "no_area": [
+  [
+   "POWER",
+   "F"
+  ],
+  [
+   "POWER",
+   "B"
+  ]
+ ],
+ "faces": {
+  "F": [
+   {
+    "name": "F-upper",
+    "band": [
+     98.5,
+     8.5,
+     313.5,
+     97.5
+    ],
+    "split": "x",
+    "functions": [
+     "E1",
+     {
+      "split": "y",
+      "functions": [
+       "H1",
+       "M4A",
+       "H2"
+      ],
+      "weight": 1.08,
+      "weights": {
+       "H1": 1.13,
+       "M4A": 1.25
+      }
+     },
+     "E3"
+    ]
+   },
+   {
+    "name": "F-row1-left",
+    "band": [
+     4.5,
+     119.0,
+     116.5,
+     163.0
+    ],
+    "split": "x",
+    "functions": [
+     "F1",
+     "A03"
+    ],
+    "weights": {
+     "A03": 1.25
+    }
+   },
+   {
+    "name": "F-row1",
+    "band": [
+     116.5,
+     98.5,
+     313.5,
+     163.0
+    ],
+    "split": "x",
+    "functions": [
+     {
+      "split": "y",
+      "functions": [
+       "F2",
+       "M5A"
+      ],
+      "weights": {
+       "M5A": 2.0
+      },
+      "weight": 1.08
+     },
+     {
+      "split": "y",
+      "functions": [
+       "A01",
+       "N1"
+      ],
+      "weights": {
+       "N1": 1.4
+      },
+      "weight": 1.15
+     },
+     "E6"
+    ]
+   },
+   {
+    "name": "F-row2",
+    "band": [
+     4.5,
+     163.0,
+     313.5,
+     215.0
+    ],
+    "split": "x",
+    "functions": [
+     "O1",
+     "O2",
+     "E5",
+     "E4",
+     {
+      "split": "y",
+      "functions": [
+       "A02",
+       "A06"
+      ],
+      "weight": 1.08
+     }
+    ]
+   },
+   {
+    "name": "F-row3",
+    "band": [
+     4.5,
+     215.0,
+     257.5,
+     291.5
+    ],
+    "split": "x",
+    "functions": [
+     {
+      "split": "y",
+      "functions": [
+       "O4",
+       "O3"
+      ]
+     },
+     "O5",
+     {
+      "split": "y",
+      "functions": [
+       "F3",
+       "M5B"
+      ]
+     },
+     {
+      "split": "y",
+      "functions": [
+       "W1",
+       "W2"
+      ]
+     },
+     "M4B",
+     "E2"
+    ]
+   },
+   {
+    "name": "F-corner",
+    "band": [
+     257.5,
+     215.0,
+     313.5,
+     245.5
+    ],
+    "split": "x",
+    "functions": [
+     "A04",
+     "A05"
+    ]
+   }
+  ],
+  "B": [
+   {
+    "name": "B-upper",
+    "band": [
+     98.5,
+     8.5,
+     313.5,
+     97.5
+    ],
+    "split": "x",
+    "functions": [
+     "N1",
+     {
+      "split": "y",
+      "functions": [
+       "H1",
+       "H2",
+       "M5B"
+      ]
+     },
+     "E1",
+     "M4A"
+    ],
+    "weights": {
+     "N1": 1.35
+    }
+   },
+   {
+    "name": "B-right",
+    "band": [
+     265.5,
+     98.5,
+     313.5,
+     245.5
+    ],
+    "split": "y",
+    "functions": [
+     "E4"
+    ]
+   },
+   {
+    "name": "B-row1-left",
+    "band": [
+     4.5,
+     119.0,
+     116.5,
+     163.0
+    ],
+    "split": "x",
+    "functions": [
+     "F2"
+    ]
+   },
+   {
+    "name": "B-row1",
+    "band": [
+     116.5,
+     98.5,
+     265.5,
+     163.0
+    ],
+    "split": "x",
+    "functions": [
+     "M5A",
+     "E5"
+    ]
+   },
+   {
+    "name": "B-row2",
+    "band": [
+     4.5,
+     163.0,
+     265.5,
+     220.0
+    ],
+    "split": "x",
+    "functions": [
+     "O4",
+     "O2",
+     "F3",
+     "W1"
+    ]
+   },
+   {
+    "name": "B-row3",
+    "band": [
+     4.5,
+     220.0,
+     179.5,
+     291.5
+    ],
+    "split": "x",
+    "functions": [
+     "O3",
+     "OCTAVE_REF",
+     "O5",
+     "W2"
+    ],
+    "weights": {
+     "OCTAVE_REF": 1.6
+    }
+   }
+  ]
+ },
+ "edits": [
+  {
+   "edit": "first row split at x 116.5; left part starts below the grown cut-out (y 105.5)",
+   "why": "run 2 input change: cut-out to y 105"
+  },
+  {
+   "edit": "front rows: row 1 to y 161, row 2 161 to 213, row 3 from 213",
+   "why": "E6 (40 ICs) needs a fifth row of 11.8 mm cells; row 3 (E2 1.18) had the spare"
+  },
+  {
+   "edit": "A03 moved from the F-upper column to the left of row 1 beside F1; A05 to the corner beside A04",
+   "why": "F-upper (H1, M4A, H2, E1, E3) was below need with bands; F1 and A04 had spare"
+  },
+  {
+   "edit": "rear row 2 to y 212, row 3 from 212",
+   "why": "row 2 (O4, O2, F3, W1) was just below need; row 3 had spare"
+  },
+  {
+   "edit": "OCTAVE_REF weight 2.2 to 1.6",
+   "why": "still at least one 14.3 mm IC cell wide; the rest goes to O3, O5, W2"
+  },
+  {
+   "edit": "areas sized to need with bands: max(need + band area, cells / 0.72)",
+   "why": "R2 cells; run 2 trial showed IC rows overflow beyond about 72 % cell fill"
+  },
+  {
+   "edit": "A03 weight 1.25 in the left of row 1; N1 rear weight 1.15 to 1.35",
+   "why": "short side under the largest IC cell (14.3 mm)"
+  },
+  {
+   "edit": "areas sized to usable free area (free raster opened by an 8 mm square)",
+   "why": "fixing holes and through-hole pads leave slivers no IC cell can use"
+  },
+  {
+   "edit": "front H column weights H1 1.3, M4A 0.85",
+   "why": "H1 needs two rows of 10.5 mm cells (21.1 mm); M4A has two ICs and room to spare"
+  }
+ ],
+ "run2d_band_changes": [
+  {
+   "band": "F-upper",
+   "from": [
+    116.5,
+    8.5,
+    313.5,
+    97.5
+   ],
+   "to": [
+    98.5,
+    8.5,
+    313.5,
+    97.5
+   ]
+  },
+  {
+   "band": "F-row1-left",
+   "from": [
+    4.5,
+    105.5,
+    116.5,
+    161.0
+   ],
+   "to": [
+    4.5,
+    111.0,
+    116.5,
+    161.0
+   ]
+  },
+  {
+   "band": "B-upper",
+   "from": [
+    116.5,
+    8.5,
+    313.5,
+    97.5
+   ],
+   "to": [
+    98.5,
+    8.5,
+    313.5,
+    97.5
+   ]
+  },
+  {
+   "band": "B-row1-left",
+   "from": [
+    4.5,
+    105.5,
+    116.5,
+    155.0
+   ],
+   "to": [
+    4.5,
+    111.0,
+    116.5,
+    155.0
+   ]
+  }
+ ],
+ "run2d_f_upper_order": {
+  "first_pass": [
+   {
+    "split": "y",
+    "functions": [
+     "H1",
+     "M4A",
+     "H2"
+    ],
+    "weight": 1.08,
+    "weights": {
+     "H1": 1.3,
+     "M4A": 0.85
+    }
+   },
+   "E1",
+   "E3"
+  ],
+  "now": [
+   "E1",
+   {
+    "split": "y",
+    "functions": [
+     "H1",
+     "M4A",
+     "H2"
+    ],
+    "weight": 1.08,
+    "weights": {
+     "H1": 1.13,
+     "M4A": 1.25
+    }
+   },
+   "E3"
+  ],
+  "why": "E1 has no DS-97 package on the front face (its REF5050, U4101, is on the rear), and its front rectangle is wider than the 15 mm PD20 goal, so it takes the cut-out edge; H1 (U101 REF5050, U115 LF398) and the M4A/H2 column move inboard past it. M4A F and H2 F also carry no DS-97 package but share the column with H1, which does. E3 F carries U4301 (REF5050). Coordinator instruction after run 2d first pass (U101 at 2.28 mm).",
+  "second_pass": [
+   "E1",
+   {
+    "split": "y",
+    "functions": [
+     "H1",
+     "M4A",
+     "H2"
+    ],
+    "weight": 1.08,
+    "weights": {
+     "H1": 1.3,
+     "M4A": 0.85
+    }
+   },
+   "E3"
+  ],
+  "third_pass_why": "Coordinator instruction after the second pass: M4A F had 0.74 of its measured need (six diodes spilled). The column weights are re-set from H1 1.3 / M4A 0.85 to H1 1.13 / M4A 1.25 (H2 and the column weight unchanged) so M4A F gets at least its measured need plus 5 % (DS-245); a trial area plan on the second-pass round-3 layout gave M4A 1.17 and H1 1.17. E1 stays against the cut-out and the column keeps its x position, so the front 15 mm result is not touched."
+ },
+ "run2d_b_upper_order": {
+  "first_and_second_pass": [
+   {
+    "split": "y",
+    "functions": [
+     "H1",
+     "H2",
+     "M5B"
+    ]
+   },
+   "E1",
+   "N1",
+   "M4A"
+  ],
+  "now": [
+   "N1",
+   {
+    "split": "y",
+    "functions": [
+     "H1",
+     "H2",
+     "M5B"
+    ]
+   },
+   "E1",
+   "M4A"
+  ],
+  "decision": "DS-254 (hand decision 1 of 2)",
+  "why": "N1 has no DS-97 package on the rear face, so it takes the PD20 cut-out edge in B-upper; the H2/M5B column (U201 and U8201, REF5050AIDR) moves inboard past it. U8201 stood 12.28 mm from the cut-out in the second and third passes; the 15 mm DS-97 goal needs it moved. Only N1 moves; every other function keeps its order and weight."
+ },
+ "hand_face_moves": {
+  "moves": [
+   "H1"
+  ],
+  "decision": "DS-254 (hand decision 2 of 2), as the hand placements U6101 (DS-245) and U219 (DS-246); near-tie decided by hand under DS-239",
+  "why": "With N1 against the cut-out the automatic rule (take the whole-function move that lowers the higher face fill most) picks M5A on a near-tie, higher face fill 0.9419 against 0.9433 for H1, and the run then STOPs after round 3 and the edge-overlap pass on U118 (H1 B), U219 (H2 B) and U2207 (F2 F, short 397.8 mm2). With H1 moved to the front the run completes. H1 was also the automatic choice in the first and second passes.",
+  "selection_test": {
+   "second_pass_layout": {
+    "H1": {
+     "F": 0.9433,
+     "B": 0.9419
+    },
+    "M5A": {
+     "F": 0.9421,
+     "B": 0.9436
+    }
+   },
+   "N1_reorder_only": {
+    "H1": {
+     "F": 0.9433,
+     "B": 0.9416
+    },
+    "M5A": {
+     "F": 0.9421,
+     "B": 0.9419
+    }
+   },
+   "F_reweight_only": {
+    "H1": {
+     "F": 0.9434,
+     "B": 0.9419
+    },
+    "M5A": {
+     "F": 0.9422,
+     "B": 0.9436
+    }
+   },
+   "both": {
+    "H1": {
+     "F": 0.9434,
+     "B": 0.9416
+    },
+    "M5A": {
+     "F": 0.9422,
+     "B": 0.9419
+    }
+   }
+  },
+  "third_pass_stop": "stop-run2d-third.json"
+ },
+ "run2e_band_changes": [
+  {
+   "band": "F-row1-left",
+   "from": [
+    4.5,
+    111.0,
+    116.5,
+    161.0
+   ],
+   "to": [
+    4.5,
+    119.0,
+    116.5,
+    161.0
+   ]
+  },
+  {
+   "band": "B-row1-left",
+   "from": [
+    4.5,
+    111.0,
+    116.5,
+    155.0
+   ],
+   "to": [
+    4.5,
+    119.0,
+    116.5,
+    155.0
+   ]
+  }
+ ],
+ "note_run2e": "DS-256: run 2d candidate hand layout (N1 and H1 hand decisions, H1 1.13 / M4A 1.25) with only the bands at the cut-out's lower edge moved from y 111 to y 119",
+ "note_run2f": "DS-262 re-balance pass: row 1 lower edge down by 2 mm on the front and 8 mm on the rear (at most 8.0); the row 2 / row 3 edge down by 2 mm (F) and 8 mm (B); every hand decision, the cut-out, PE-J67, link sites, fixings and reserve as run 2e",
+ "run2f_band_changes": [
+  {
+   "band": "F-row1-left",
+   "from": [
+    4.5,
+    119.0,
+    116.5,
+    161.0
+   ],
+   "to": [
+    4.5,
+    119.0,
+    116.5,
+    163.0
+   ]
+  },
+  {
+   "band": "F-row1",
+   "from": [
+    116.5,
+    98.5,
+    313.5,
+    161.0
+   ],
+   "to": [
+    116.5,
+    98.5,
+    313.5,
+    163.0
+   ]
+  },
+  {
+   "band": "F-row2",
+   "from": [
+    4.5,
+    161.0,
+    313.5,
+    213.0
+   ],
+   "to": [
+    4.5,
+    163.0,
+    313.5,
+    215.0
+   ]
+  },
+  {
+   "band": "F-row3",
+   "from": [
+    4.5,
+    213.0,
+    257.5,
+    291.5
+   ],
+   "to": [
+    4.5,
+    215.0,
+    257.5,
+    291.5
+   ]
+  },
+  {
+   "band": "F-corner",
+   "from": [
+    257.5,
+    213.0,
+    313.5,
+    245.5
+   ],
+   "to": [
+    257.5,
+    215.0,
+    313.5,
+    245.5
+   ]
+  },
+  {
+   "band": "B-row1-left",
+   "from": [
+    4.5,
+    119.0,
+    116.5,
+    155.0
+   ],
+   "to": [
+    4.5,
+    119.0,
+    116.5,
+    163.0
+   ]
+  },
+  {
+   "band": "B-row1",
+   "from": [
+    116.5,
+    98.5,
+    265.5,
+    155.0
+   ],
+   "to": [
+    116.5,
+    98.5,
+    265.5,
+    163.0
+   ]
+  },
+  {
+   "band": "B-row2",
+   "from": [
+    4.5,
+    155.0,
+    265.5,
+    212.0
+   ],
+   "to": [
+    4.5,
+    163.0,
+    265.5,
+    220.0
+   ]
+  },
+  {
+   "band": "B-row3",
+   "from": [
+    4.5,
+    212.0,
+    179.5,
+    291.5
+   ],
+   "to": [
+    4.5,
+    220.0,
+    179.5,
+    291.5
+   ]
+  }
+ ]
+}

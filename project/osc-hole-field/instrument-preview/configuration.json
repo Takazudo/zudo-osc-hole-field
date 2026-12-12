@@ -1,0 +1,150 @@
+{
+ "schema": "osc-instrument-preview-configuration-1",
+ "id": "current-hand-trial-ds338",
+ "label": "Current state (DS-338): JR from the hand-routing trial batch 9 board (study evidence only), JL the tracked eight-layer board, K the run 2h fixed placement candidate (DS-266) with the 62 flat links and PD20 as in k-run2h-ds266, on the 40 mm stack planes",
+ "role": "candidate",
+ "selected_for_order": false,
+ "status": "UNVALIDATED DRAFT. CURRENT-STATE VIEW FOR OWNER CONFIRMATION (PENDING); #318 HOLD; nothing adopted. JR is the hand-routing trial batch 9 board (.circuit-cache/hand-trial-oracle/b9, DS-337, DS-338): study evidence only, 247 open edges (pinned-oracle DRC unconnected; 282 after the routers, pilot 6b), not the tracked JR board and not a routing base. JL is the tracked eight-layer board (DS-319, DS-320); no current open-edge count is recorded for it. K, links, PD20, panel trim and case are as in k-run2h-ds266: K PLACEMENT CANDIDATE (#318 HOLD). K is the run 2h fixed candidate (DS-245 to DS-266; runs 2g and 2e are history): parts placed, copper removed, routing NOT RUN; its outline has the DS-256 PD20 cut-out (panel x 4 to 98, y 8 to 118.5). The panel is drawn from y 8 to 298 by a study-local override (DS-256, DS-257); placements.lock.json, panel-params.json and partition.json are unchanged and the title at y 9.2 is an open owner item. The 62 flat links and 124 FH12 connectors come from design/stack/geometry/links/link-gate.json with the run 2d and run 2e re-sites; they are not placed on the front boards. PD20 (B20 and P r3) is drawn from zudo-pd b74a6292 as outlines and part boxes only, turned a quarter turn with its component face to the front (DS-250) at an ASSUMED depth with the DS-251 pad; J7 is drawn at B20 (81, -4), panel (90, 87.5), and J6 at its candidate B20 (94, -4), panel (90, 100.5), which is OPEN (DS-263); PE-J67 stays PROVISIONAL. The PD20 cooler plate is not drawn. Board planes and the 40 mm inner depth come from the stack candidate; O2 and O4 are retired and not drawn. The front boards are the cable-partition drafts.",
+ "source_commit": "739e6255b6b19256262ead61b79cd2927f1c4e48",
+ "board_sha256": {
+  "boards/osc-stage-optical/osc-stage-optical.kicad_pcb": "7e0d9a25c13a5108439d391815409ddd60cc837db0563d45adb5f5a137fa2d61",
+  "boards/osc-jack-left/osc-jack-left.kicad_pcb": "94d79e3d0b5db1ea7209eb4034c9e6206f8f96d5fe2afc73c92802adffc3e53b",
+  "boards/osc-control/osc-control-routed-draft.kicad_pcb": "111c5af77fa5fff3ebe96de988197fac36f37eb54d332c66b36477fa3b6e7f44",
+  "boards/osc-octave-1/osc-octave-1.kicad_pcb": "be549b6f8ec4a64e35b22391705284b2da6929d4efe269c58291c3ed8c4c52e5",
+  "boards/osc-octave-2/osc-octave-2.kicad_pcb": "c9155415b5ef6d9bd443e787aacd51aac70732fc6a5259f18107def5c4c09a0e",
+  "boards/osc-octave-3/osc-octave-3.kicad_pcb": "f9e8be0e5f6d352667dd4b66f529cadb84660baec6dddd47903e2cb91eb90eb2",
+  "boards/osc-octave-4/osc-octave-4.kicad_pcb": "57236f1cdff89b949d705c4ea57011bc3c885eb08770fd672c83168a88b603db",
+  "boards/osc-octave-5/osc-octave-5.kicad_pcb": "5004d00f5fb85dbe47e7fd98ceda07c9a861e728bc08269e8b750e7fc4b860e1",
+  "boards/panel/panel.kicad_pcb": "8584308d9b011bd9cf03f3f283d22677ba30a001fec4bb9d08cd429b695c50e5",
+  ".circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb": "c12c16161c26b7686b1bbc8baa32d5262c3a9cdd795ce68ebf8bf7b015e3f21f",
+  ".circuit-cache/hand-trial-oracle/b9/osc-jack-right.kicad_pcb": "b7c9d1f015d63db05f6b67a92d2446acd069f445bddf2b26ed96074917331f26"
+ },
+ "package_manifest": null,
+ "package_status": "No manufacturing package is emitted for this configuration. #318 is HOLD.",
+ "package_status_short": "#318 HOLD",
+ "owner_confirmation": "PENDING",
+ "confirmation_issue": "#369",
+ "stack_geometry": "design/stack/geometry/stack-candidate.json",
+ "board_files": {
+  "osc-core": {
+   "file": ".circuit-cache/mc04-k-replace/run2h/fixed/board/k-candidate.kicad_pcb",
+   "kicad_to_panel_offset_mm": [
+    100.0,
+    50.0
+   ],
+   "copper": false,
+   "note": "K run 2h fixed placement candidate (scripts/stack/studies/mc04_k_replace/result-run2h.json; bulk-manifest-run2h.json records this file). Copper removed for placement; routing NOT RUN. The file lives in the ignored .circuit-cache; its hash is pinned here.",
+   "label": "K run 2h"
+  },
+  "osc-jack-right": {
+   "file": ".circuit-cache/hand-trial-oracle/b9/osc-jack-right.kicad_pcb",
+   "kicad_to_panel_offset_mm": [
+    100.0,
+    50.0
+   ],
+   "label": "JR hand-routing trial, study evidence only (DS-338), 247 open edges, not the tracked JR board",
+   "note": "Hand-routing trial batch 9 board (scripts/stack/studies/jr_hand_trial/README.md, RESULTS.md): the pilot 6b JR board (909bc917...d19a) with 36 hand routes, 0 footprints moved. The file lives in the ignored .circuit-cache; its hash is pinned here. Study evidence only (DS-338): it does not enter the tracked JR board and is not a routing base. Footprints re-placed in the earlier JR studies keep their old FootprintOriginMm, so the panel offset (100, 50) is declared; the extractor checks it against the common offset of the other footprints.",
+   "routing_record": {
+    "open_edges": 247,
+    "source": "scripts/stack/studies/jr_hand_trial/oracle-drc.json: pinned KiCad 10.0.6 DRC unconnected 247 on this board (0 errors; 43 parity items that predate the trial); 282 on the start board, the pilot 6b router result (scripts/stack/studies/jr_pilot6b/result.json)",
+    "trail": [
+     {
+      "label": "JR pilot 6b routers",
+      "open_edges": 282,
+      "recorded": "2026-12-04"
+     },
+     {
+      "label": "JR hand trial batch 9",
+      "open_edges": 247,
+      "recorded": "2026-12-06"
+     }
+    ],
+    "trail_note": "Open edges: 282 after the routers (pilot 6b, 2026-12-04), 247 after the hand-routing trial (2026-12-06), both by pinned-oracle DRC. No total is recorded, so no percentage is shown."
+   }
+  },
+  "osc-jack-left": {
+   "label": "JL eight-layer (tracked)",
+   "routing_record": {
+    "open_edges": null,
+    "source": "No total open-edge count is recorded for the tracked eight-layer JL (94d79e3d...): the checkpoint figure JL184 belongs to an earlier six-layer revision (STALE). For this hash the after-rails receipt records rail open edges only (+12V 26, -12V 24, AGND 4; scripts/stack/studies/eight_layer_definitions/receipts/osc-jack-left-after-rails.json). The eight-layer acceptance receipt records 485 DRC unconnected items but names no board hash. A current total is NOT RUN.",
+    "trail": []
+   }
+  }
+ },
+ "links": {
+  "gate": "design/stack/geometry/links/link-gate.json",
+  "resite": "scripts/stack/studies/mc04_k_replace/link-resite-run2e.json"
+ },
+ "pd20": {
+  "repo": "../zudo-pd",
+  "commit": "b74a62922326c434ec29b13ada5c5dcde293e55a",
+  "boards": [
+   {
+    "key": "B20",
+    "title": "PD20 Board B20 (simplified)",
+    "path": "boards/board-b20-draft/board-b20-draft.kicad_pcb"
+   },
+   {
+    "key": "P20",
+    "title": "PD20 Board P r3 (simplified)",
+    "path": "boards/board-p/board-p.kicad_pcb"
+   }
+  ],
+  "transform": "B20 turned a quarter turn, seen from its front (DS-250, DS-256): panel x = 86 - y, panel y = x + 6.5. P r3: P(x, y) -> B20(y - 0.5, x + 12), face to face (zudo-pd assembly-preview pd_transform), in front of B20",
+  "depth_note": "ASSUMED depth (pd20-rotate-study-run2e.json b_depth_stack, DS-250, DS-251 pad): cooler plate on a 4.0 mm pad at 20 % compression (3.2 mm) on the case rear at -40; B20 rear -32.6, B20 component face -31.0; P r3 component face -19.9 facing B20, P back -18.3 facing the panel. Not a fit result.",
+  "cooler": "not drawn (owner decision pending)",
+  "status": "Simplified: real Edge.Cuts outlines and courtyard boxes of every footprint, no copper, illustrative heights; read-only from zudo-pd at the pinned commit with git show. J7 is drawn at B20 (81, -4) and J6 at its OPEN candidate B20 (94, -4) (DS-263, DS-264) in place of the pinned board positions (B20 (7, 48) and (7, 61)).",
+  "b20_map": {
+   "x": [
+    0,
+    -1,
+    86.0
+   ],
+   "y": [
+    1,
+    0,
+    6.5
+   ]
+  },
+  "b20_component_face": "front",
+  "b20_outline_panel": [
+   1.0,
+   6.5,
+   96.0,
+   116.5
+  ],
+  "b20_front_face_z_mm": -31.0,
+  "p_back_face_z_mm": -18.3,
+  "overrides": {
+   "J6": {
+    "x": 94.0,
+    "y": -4.0,
+    "rot": 0,
+    "note": "candidate B20 (94, -4), panel (90, 100.5), wire entry toward y -10; OPEN (DS-263, DS-264)"
+   },
+   "J7": {
+    "x": 81.0,
+    "y": -4.0,
+    "rot": 0,
+    "note": "B20 (81, -4), panel (90, 87.5), wire entry toward y -10 (DS-264)"
+   }
+  }
+ },
+ "panel_override": {
+  "y_range_mm": [
+   8,
+   298
+  ],
+  "note": "study-local DS-256/DS-257 trim: the panel outline is drawn from y 8 to 298 (290 mm tall) in the lock frame; design/panel/panel-params.json, the lock frame block and partition.json are unchanged until adoption"
+ },
+ "enclosure_override": {
+  "internal_xy_mm": [
+   -2,
+   6,
+   320,
+   300
+  ],
+  "top_wall": "case inner top wall at y 6 (DS-256, study-local); no case selected"
+ },
+ "status_note": "JR is the hand-routing trial board (study evidence only, DS-338; 247 open edges), not the tracked JR board; JL is the tracked eight-layer board."
+}

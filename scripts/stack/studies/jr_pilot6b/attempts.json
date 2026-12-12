@@ -1,0 +1,22 @@
+[
+ {
+  "what": "tooling check run in .circuit-cache/jr-pilot6b-swap-dev (swap.sh with MAX_EDGES 3), before the record run",
+  "outcome": "completed: queue equal to pilot 6 (293), 20 trials, 1 swap kept, refilled open edges 293 -> 292, DRC 0 errors and 0 parity, classes 1 to 6 and 8 unchanged; not a result",
+  "cost": "77 s process time of the swap script; 210 s under heavy-guard; 662 s wall with the queue wait"
+ },
+ {
+  "what": "record swap run in .circuit-cache/jr-pilot6b-swap",
+  "outcome": "completed at the safety stop (trial 3,920), no interruption; 11 swaps kept",
+  "cost": "14,403 s process time; heavy-guard secs 14,626; 29,471 s wall including about 14,800 s queued behind a wt-b heavy run"
+ },
+ {
+  "what": "replay in .circuit-cache/jr-pilot6b-r1 (first 50 queued edges)",
+  "outcome": "byte-identical to the record run's proposal at queue entry 50",
+  "cost": "1,300 s process time; heavy-guard secs 1,451; 4,249 s wall"
+ },
+ {
+  "what": "stage 3 of the final board (run3.sh)",
+  "outcome": "completed, no interruption",
+  "cost": "heavy-guard secs 255; 610 s wall"
+ }
+]

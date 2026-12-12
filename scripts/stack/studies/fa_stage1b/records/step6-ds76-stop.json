@@ -1,0 +1,22 @@
+{
+ "record": "FA stage 1b step 6 under DS-372: STOP on displaced power posts in the DS-76 comparison",
+ "status": "unvalidated draft; nothing moved; step 6 not committed; #318 HOLD",
+ "base": "e05796fb (merge of wt-a 557b7af2, DS-372)",
+ "comparison": "records/ds76-comparison.json (ds76_holes.py through scripts/kicad/run.sh, KiCad 10.0.6, on the four retained-placement-sources.json targets at their pinned sha256; ds76_compare.py)",
+ "counts": "22 fixings: 8 present, 10 displaced (all power posts), 4 absent (all sleeves)",
+ "stop_items": {
+  "POWER-JR-+5V, -AGND1, -AGND2, -AGND3": "fixing list x 227.5, 244.5, 261.5, 278.5 (y 160); target K and JR lands TP990017..TP990024 at x 227, 244, 261, 278: displaced 0.5 mm in -x on both boards",
+  "POWER-P-+12V, --12V, -+5V, -AGND1": "fixing list (142|159|176|193, 175); target K lands present at y 175; target P lands TP990025..TP990031 at y 179: displaced 4.0 mm in +y on P (partition-input load_distribution P pad_y_mm 179, core_pad_y_mm 175)",
+  "POWER-P-AGND2": "fixing list (98.5, 175); target K TP990034 and P TP990033 at (210, 179): displaced 111.5 mm in x, 4.0 mm in y",
+  "POWER-P-AGND3": "fixing list (110.0, 174.5); target K TP990036 and P TP990035 at (227, 179): displaced 117.0 mm in x, 4.5 mm in y"
+ },
+ "cause_read": "fixings.py takes post positions from design/stack/power-posts/joint-design.json joints K_xy/front_xy, not from the boards. stack-candidate.json candidate.posts records the present lands (equal to the targets) and accepted re-sites not applied to any target: ST-04 item 4 +1.0 mm in x on JR and K (proposed 228, 245, 262, 279; joint-design carries 227.5, 244.5, 261.5, 278.5), TAB-POWER moving the four P lands to y 175, and ST-04 item 6 moving P-AGND2 to (98.5, 175) and P-AGND3 PROVISIONAL to x 110 (NEEDS_DESIGN). joint-design.json is the record DS-362 (3) registers as stale. None of the ten is caused by the step 6 cut-out: each differs identically on the uncut outline",
+ "open_finding_rows_if_continued": {
+  "SLV-U1": "absent on target K and JL; no K material under (74, 28): 24.0 mm inside x 98, 20.0 mm inside y 8 (DS-372)",
+  "SLV-U2": "absent on target K and JR at (244, 24); no MH_ hole within 20 mm",
+  "SLV-L1": "absent on target K and P at (93, 276); no MH_ hole within 20 mm",
+  "SLV-L2": "absent on target K at (244, 230); on P the nearest MH_ hole is MH_P-OPT-12 at (244, 235), 5.0 mm away, an EL support hole, not read as this sleeve; EL has no target board"
+ },
+ "held": "records/step6-k-wip.patch (unchanged) and the DS-372 mechanics and open-finding edits are not applied",
+ "not_run": "step 6 regeneration and commit, regen-all twice, the census, the reader table and DS-362 (3): the step stops on the power posts above"
+}

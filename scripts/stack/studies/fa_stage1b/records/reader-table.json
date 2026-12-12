@@ -1,0 +1,1996 @@
+{
+ "record": "DS-364 (2) reader table of partition.json and floorplan-candidate.json, before FA step 5",
+ "status": "unvalidated draft; nothing adopted; #318 HOLD",
+ "generator": "scripts/stack/studies/fa_stage1b/reader_table.py",
+ "classes": {
+  "live": "feeds a current output, board, definition or gate; refreshed through its generator",
+  "GH-side": "reads the GH harness or retained GH PCB evidence; registered superseded, keeps its pin",
+  "study": "historical study or pilot evidence; keeps its pin; registered stale when it fails"
+ },
+ "method": "class by path (study folders; pcbgen GH evidence and GH-named checks; the rest live); expected change by whether the reader names outline, supports, reserves, bulk reserve or holes; a heuristic table, each row confirmed by the census repeat after steps 5 and 6",
+ "summary": {
+  "live": 38,
+  "GH-side": 37,
+  "study": 65
+ },
+ "readers": [
+  {
+   "path": "circuit/proposals/gh-quantity-20261029/account.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "circuit/routing/issue189/jack-post-adoption-neighbours/bundle.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "circuit/routing/issue189/jl-r8127-placement-screen/screen.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "circuit/routing/issue189/jl-r8276-placement-screen/screen.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "circuit/routing/issue189/jl118-movable-ground/screen.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "circuit/routing/issue189/jl118-r8127-placement-screen/screen.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "circuit/routing/issue189/jr-r7609-placement-2mm/screen.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "circuit/routing/issue189/jr-r7609-placement-screen/screen.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "circuit/routing/issue189/jr-rb4413-edge-bridge/pilot.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "circuit/routing/issue189/jr-rb4413-move/pilot.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "circuit/routing/issue189/jr-source-adoption/pilot.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "circuit/routing/issue189/jr134-anchored-rotation/screen.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "circuit/routing/issue189/jr134-movable-ground/screen.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "circuit/routing/issue189/jr134-paired-movement/route_screen.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "circuit/routing/issue189/jr134-paired-movement/screen.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "design/architecture-278/implementation/stage36/whole-layout-review/extract.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "design/architecture-278/implementation/stage36/whole-layout-review/test_source.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": true,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "design/architecture-278/implementation/stage37/family-reuse/generate.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "design/architecture-278/implementation/stage38/mult-common-board/generate.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "design/architecture-278/implementation/stage39/mult-substrate-comparison/generate.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "design/architecture-278/implementation/stage45/connectivity-inventory/generate.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "design/architecture-278/implementation/stage45/connectivity-inventory/test_inventory.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": true,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "design/partition/model-history/pre-two-layer/sources/46d349a98917400433f1e5dd708d816523452eec33de6d2f8bd4e6fd3d9f886f.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "design/partition/model-history/pre-two-layer/sources/5c9c342ce453fb023f7f91ff15ec3ee8a5d24d9f99834ac57da2bd68f66f9585.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "design/partition/model-history/pre-two-layer/sources/9a795b7cb3d99fcd6a9e85a667770ed3723417cf99e7d48e99bca7dd737975f1.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "design/partition/model-history/pre-two-layer/sources/cb3867114b249913fa91df4da5ff074503257c4932fea43f3ee2cdf253d0f537.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "project/osc-hole-field/instrument-preview/extract.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "",
+   "step5": "values that read boards.P outline or the EL reserves may change (P tabs and notch, EL cut to 214.5); refresh through its generator, each changed value listed",
+   "step6": "values that read boards.K outline, supports or holes may change (K cut-out, K-SUP-1 and COLLAR-K-SUP-1 at (15.5, 121)); refresh through its generator, each changed value listed"
+  },
+  {
+   "path": "scripts/architecture278/extract.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/architecture278/implementation/stage10_mechanical.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/architecture278/implementation/stage3_reservations.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/architecture278/implementation/stage4_occupied.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/architecture278/implementation/stage6_hosting.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/architecture278/implementation/stage7_mechanical.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/architecture278/ledger.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/architecture278/mechanics.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/checks/build_adopted_placement_pins.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/checks/instrument_readiness.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/checks/partition35.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "",
+   "step5": "values that read boards.P outline or the EL reserves may change (P tabs and notch, EL cut to 214.5); refresh through its generator, each changed value listed",
+   "step6": "values that read boards.K outline, supports or holes may change (K cut-out, K-SUP-1 and COLLAR-K-SUP-1 at (15.5, 121)); refresh through its generator, each changed value listed"
+  },
+  {
+   "path": "scripts/checks/partition35_diagnostic.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "",
+   "step5": "values that read boards.P outline or the EL reserves may change (P tabs and notch, EL cut to 214.5); refresh through its generator, each changed value listed",
+   "step6": "values that read boards.K outline, supports or holes may change (K cut-out, K-SUP-1 and COLLAR-K-SUP-1 at (15.5, 121)); refresh through its generator, each changed value listed"
+  },
+  {
+   "path": "scripts/checks/partition35_drawing.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/checks/partition35_floorplan.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "",
+   "step5": "values that read boards.P outline or the EL reserves may change (P tabs and notch, EL cut to 214.5); refresh through its generator, each changed value listed",
+   "step6": "values that read boards.K outline, supports or holes may change (K cut-out, K-SUP-1 and COLLAR-K-SUP-1 at (15.5, 121)); refresh through its generator, each changed value listed"
+  },
+  {
+   "path": "scripts/checks/partition35_orientation.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "",
+   "step5": "values that read boards.P outline or the EL reserves may change (P tabs and notch, EL cut to 214.5); refresh through its generator, each changed value listed",
+   "step6": "values that read boards.K outline, supports or holes may change (K cut-out, K-SUP-1 and COLLAR-K-SUP-1 at (15.5, 121)); refresh through its generator, each changed value listed"
+  },
+  {
+   "path": "scripts/checks/r_exact_candidates.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/checks/test_control_bypass_locality.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "live",
+   "test": true,
+   "note": "",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/checks/test_control_debounce_locality.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "live",
+   "test": true,
+   "note": "",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/checks/test_control_locality.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "live",
+   "test": true,
+   "note": "",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/checks/test_gh_stable.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": true,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/checks/test_partition35.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "live",
+   "test": true,
+   "note": "",
+   "step5": "values that read boards.P outline or the EL reserves may change (P tabs and notch, EL cut to 214.5); refresh through its generator, each changed value listed",
+   "step6": "values that read boards.K outline, supports or holes may change (K cut-out, K-SUP-1 and COLLAR-K-SUP-1 at (15.5, 121)); refresh through its generator, each changed value listed"
+  },
+  {
+   "path": "scripts/checks/test_partition35_evicted_cap.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "live",
+   "test": true,
+   "note": "",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/checks/test_routing_placement_translations.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "live",
+   "test": true,
+   "note": "",
+   "step5": "values that read boards.P outline or the EL reserves may change (P tabs and notch, EL cut to 214.5); refresh through its generator, each changed value listed",
+   "step6": "values that read boards.K outline, supports or holes may change (K cut-out, K-SUP-1 and COLLAR-K-SUP-1 at (15.5, 121)); refresh through its generator, each changed value listed"
+  },
+  {
+   "path": "scripts/libgen/test_kingbright_land.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": true,
+   "note": "",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/partition/fa8_gate.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "",
+   "step5": "values that read boards.P outline or the EL reserves may change (P tabs and notch, EL cut to 214.5); refresh through its generator, each changed value listed",
+   "step6": "values that read boards.K outline, supports or holes may change (K cut-out, K-SUP-1 and COLLAR-K-SUP-1 at (15.5, 121)); refresh through its generator, each changed value listed"
+  },
+  {
+   "path": "scripts/partition/flat_links.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "",
+   "step5": "values that read boards.P outline or the EL reserves may change (P tabs and notch, EL cut to 214.5); refresh through its generator, each changed value listed",
+   "step6": "values that read boards.K outline, supports or holes may change (K cut-out, K-SUP-1 and COLLAR-K-SUP-1 at (15.5, 121)); refresh through its generator, each changed value listed"
+  },
+  {
+   "path": "scripts/partition/gh_baseline.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/partition/reflow_pins.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/partition/test_reflow_pins.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "live",
+   "test": true,
+   "note": "",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/pcbgen/analyze_replication.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/audit_control_bare_conflicts.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/audit_control_replan.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/audit_power_replay.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/build_control_ground_feasibility.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/build_current_j_power_feed.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/check_control_copper.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/control_model_gate.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/control_source_epoch_bridge.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/core_full_ground_inventory.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/core_full_ground_inventory_retained_regression.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/core_ground_inventory_retained_regression.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/core_model_gate.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/current_j_rail_entry.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/current_source_boundary_manifest.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/foil_collar_geometry.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only",
+   "step6": "COLLAR-K-SUP-1 moves with K-SUP-1 to (15.5, 121) (DS-361, DS-364); other collars unchanged"
+  },
+  {
+   "path": "scripts/pcbgen/ground_load_ledger.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/ground_network_incidence.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/jack_white_current_binding.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/multi_drill_cover.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/peripheral_source_epoch.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/power_load_ledger.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/pth_source_geometry.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/refresh_white_land_retained_regression.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/single_drill_cover.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/solve_ground_interfaces.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/solve_rail_volume.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/test_control_geometry_replan.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": true,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/test_core_package_fields.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": true,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/test_foil_collar_geometry.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": true,
+   "note": "",
+   "step5": "digest of partition.json only",
+   "step6": "its single COLLAR-K-SUP-1 expectation follows the hole to (15.5, 121) in the step 6 commit"
+  },
+  {
+   "path": "scripts/pcbgen/test_ground_network_incidence.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": true,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/test_peripheral_ground_inventory.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": true,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/test_peripheral_ground_source.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": true,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/pcbgen/test_power_load_ledger.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "GH-side",
+   "test": true,
+   "note": "",
+   "step5": "digest of partition.json only; GH sections are retained byte-equal (DS-363)",
+   "step6": "digest only; GH-header mechanical terms are report-only under flat-link (DS-363)"
+  },
+  {
+   "path": "scripts/schgen/build_board_docs.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/schgen/project_boards.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/schgen/test_link_family_projection.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": true,
+   "note": "",
+   "step5": "values that read boards.P outline or the EL reserves may change (P tabs and notch, EL cut to 214.5); refresh through its generator, each changed value listed",
+   "step6": "values that read boards.K outline, supports or holes may change (K cut-out, K-SUP-1 and COLLAR-K-SUP-1 at (15.5, 121)); refresh through its generator, each changed value listed"
+  },
+  {
+   "path": "scripts/stack/geometry/link_net_allocation.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "refreshed through generate.py, check.py, links.py and links_gate.py (DS-364 (a)); digest only at steps 2 and 3",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/stack/geometry/links_gate.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "refreshed through generate.py, check.py, links.py and links_gate.py (DS-364 (a)); digest only at steps 2 and 3",
+   "step5": "values that read boards.P outline or the EL reserves may change (P tabs and notch, EL cut to 214.5); refresh through its generator, each changed value listed",
+   "step6": "values that read boards.K outline, supports or holes may change (K cut-out, K-SUP-1 and COLLAR-K-SUP-1 at (15.5, 121)); refresh through its generator, each changed value listed"
+  },
+  {
+   "path": "scripts/stack/geometry/links_gate_part2.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "refreshed through generate.py, check.py, links.py and links_gate.py (DS-364 (a)); digest only at steps 2 and 3",
+   "step5": "values that read boards.P outline or the EL reserves may change (P tabs and notch, EL cut to 214.5); refresh through its generator, each changed value listed",
+   "step6": "values that read boards.K outline, supports or holes may change (K cut-out, K-SUP-1 and COLLAR-K-SUP-1 at (15.5, 121)); refresh through its generator, each changed value listed"
+  },
+  {
+   "path": "scripts/stack/geometry/stackgeom.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "refreshed through generate.py, check.py, links.py and links_gate.py (DS-364 (a)); digest only at steps 2 and 3",
+   "step5": "values that read boards.P outline or the EL reserves may change (P tabs and notch, EL cut to 214.5); refresh through its generator, each changed value listed",
+   "step6": "values that read boards.K outline, supports or holes may change (K cut-out, K-SUP-1 and COLLAR-K-SUP-1 at (15.5, 121)); refresh through its generator, each changed value listed"
+  },
+  {
+   "path": "scripts/stack/link_electrical/fa_contact_bounds.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "fa_contact_bounds reads the allocation from link-family.json; link ratios read the link gate projection",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/stack/link_electrical/harness_baseline.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "fa_contact_bounds reads the allocation from link-family.json; link ratios read the link gate projection",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/stack/link_electrical/link_electrical.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "fa_contact_bounds reads the allocation from link-family.json; link ratios read the link gate projection",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/stack/mechanics/stack_mechanics_geometry.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "stackups pins refreshed through refresh_pins (S-PART, S-GEOM) and --refresh-geometry",
+   "step5": "values that read boards.P outline or the EL reserves may change (P tabs and notch, EL cut to 214.5); refresh through its generator, each changed value listed",
+   "step6": "values that read boards.K outline, supports or holes may change (K cut-out, K-SUP-1 and COLLAR-K-SUP-1 at (15.5, 121)); refresh through its generator, each changed value listed"
+  },
+  {
+   "path": "scripts/stack/mechanics/test_stack_mechanics.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": true,
+   "note": "stackups pins refreshed through refresh_pins (S-PART, S-GEOM) and --refresh-geometry",
+   "step5": "values that read boards.P outline or the EL reserves may change (P tabs and notch, EL cut to 214.5); refresh through its generator, each changed value listed",
+   "step6": "values that read boards.K outline, supports or holes may change (K cut-out, K-SUP-1 and COLLAR-K-SUP-1 at (15.5, 121)); refresh through its generator, each changed value listed"
+  },
+  {
+   "path": "scripts/stack/power_posts/test_power_posts.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": true,
+   "note": "joint-design registered stale until re-evaluated against the new K, P and EL geometry (DS-362 (3))",
+   "step5": "digest of partition.json only; refresh through its generator",
+   "step6": "digest of partition.json only; refresh through its generator"
+  },
+  {
+   "path": "scripts/stack/studies/eight_layer_definitions/test_refresh_pins.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": true,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/el_joint_parts/run_joint.sh",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/fh12_land_clearance/stage2.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/fh12_mount_agnd/run_mount.sh",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/fh12_variant/run_s3.sh",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/fh12_variant/run_variant.sh",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/fh12_variant/s3_check.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/fh12_variant/variant.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/front_replace/common.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/front_replace/tidy_p_282.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/link_net_alloc/stage0_gh_on_k.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_k_replace/k_rows.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_k_replace/step_ab.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_s10_l13/overlay.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_s10_r2_packet/recompute_s10.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_s10_r2_packet/rev2_verify.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_s10_r2_packet/review/r1_f2.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_s10_r2_packet/review/r3_scene.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_s10_r2_packet/review/r4_nodes.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_s10_r2_packet/review/r5_locality.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_s12_five_ic_joint/s12.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_s13_node_cap_budget/budget.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_s14_feedback_capacitor/budget.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_s7_r12/probe_defer.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_s7_r4/buffer_runs.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_s7_r4/sites.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_s7_r4/tables.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_s8_replacement/replacement_a2.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_s8_replacement/replacement_a4.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/mc04_s8_replacement/replacement_r7.py",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/s3_a7_dryrun/a7_dryrun.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/s3_gate4/gate4.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/sub_toggle_variant/run_sub.sh",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/sub_toggle_variant/run_sub_s3.sh",
+   "reads": [
+    "floorplan-candidate.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/studies/sub_toggle_variant/variant_sub.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "study",
+   "test": false,
+   "note": "",
+   "step5": "none expected: study evidence keeps its pin; a stale pin is registered, not refreshed",
+   "step6": "as step 5"
+  },
+  {
+   "path": "scripts/stack/thermal/extract_inputs.py",
+   "reads": [
+    "floorplan-candidate.json",
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "refreshed through extract_inputs.py and thermal_readme.py; SUB parts change its figures",
+   "step5": "values that read boards.P outline or the EL reserves may change (P tabs and notch, EL cut to 214.5); refresh through its generator, each changed value listed",
+   "step6": "values that read boards.K outline, supports or holes may change (K cut-out, K-SUP-1 and COLLAR-K-SUP-1 at (15.5, 121)); refresh through its generator, each changed value listed"
+  },
+  {
+   "path": "scripts/stack/trimmers/generate.py",
+   "reads": [
+    "partition.json"
+   ],
+   "class": "live",
+   "test": false,
+   "note": "refreshed through generate.py; digest only at steps 2 and 3",
+   "step5": "values that read boards.P outline or the EL reserves may change (P tabs and notch, EL cut to 214.5); refresh through its generator, each changed value listed",
+   "step6": "values that read boards.K outline, supports or holes may change (K cut-out, K-SUP-1 and COLLAR-K-SUP-1 at (15.5, 121)); refresh through its generator, each changed value listed"
+  }
+ ],
+ "pinned_current_tree": {
+  "what": "modules pinned in scripts/checks/frozen-studies.json, run in the current tree by the census; their gate is the replay at the pinned commit, which FA does not change",
+  "counts": {
+   "error": 28,
+   "fail": 37
+  },
+  "expected_change_step5_step6": "none beyond source digests: frozen replays read their pinned commit; a current-tree signature that embeds a digest of partition.json changes text only",
+  "rows": [
+   {
+    "directory": "design/architecture-278/implementation/stage36/whole-layout-review",
+    "test": "test_source.ReviewSource.test_sources",
+    "outcome": "fail",
+    "signature": "AssertionError: 'ebcad1c68b5a93a08b5b62f43f80360fa1205ef07b7bab6b678681651cf8c6b1' != 'fe6a8260eacbe70681476696a9de6a3b34c8ebbe64dae0edd9042c887c9ac0a9'"
+   },
+   {
+    "directory": "design/architecture-278/implementation/stage45/connectivity-inventory",
+    "test": "setUpClass (test_inventory.InventoryTests)",
+    "outcome": "error",
+    "signature": "ValueError: pad/netlist mismatch"
+   },
+   {
+    "directory": "design/architecture-278/implementation/stage50/assembly-specification",
+    "test": "test_evaluate.SpecificationTests.test_retained_source_and_history_bindings",
+    "outcome": "error",
+    "signature": "ValueError: binding changed: .claude/skills/component-spec-audit/references/inventory.json"
+   },
+   {
+    "directory": "design/architecture-278/implementation/stage54/power-cleanup",
+    "test": "setUpClass (test_cleanup.AccountingTests)",
+    "outcome": "error",
+    "signature": "ValueError: exact instances"
+   },
+   {
+    "directory": "design/architecture-278/implementation/stage54/power-cleanup",
+    "test": "test_cleanup.CleanupTests.test_active_input_rejects",
+    "outcome": "fail",
+    "signature": "AssertionError: \"idle follower\" does not match \"exact instances\""
+   },
+   {
+    "directory": "design/architecture-278/implementation/stage54/power-cleanup",
+    "test": "test_cleanup.CleanupTests.test_exact_scope_and_survivors",
+    "outcome": "error",
+    "signature": "ValueError: exact instances"
+   },
+   {
+    "directory": "design/architecture-278/implementation/stage54/power-cleanup",
+    "test": "test_cleanup.CleanupTests.test_external_feedback_user_rejects",
+    "outcome": "fail",
+    "signature": "AssertionError: \"external follower-net user\" does not match \"exact instances\""
+   },
+   {
+    "directory": "design/architecture-278/implementation/stage54/power-cleanup",
+    "test": "test_cleanup.CleanupTests.test_missing_channel_rejects",
+    "outcome": "fail",
+    "signature": "AssertionError: \"complete package\" does not match \"exact instances\""
+   },
+   {
+    "directory": "design/architecture-278/implementation/stage54/power-cleanup",
+    "test": "test_cleanup.CleanupTests.test_proposal_replay",
+    "outcome": "error",
+    "signature": "ValueError: exact instances"
+   },
+   {
+    "directory": "design/architecture-278/implementation/stage54/power-cleanup",
+    "test": "test_cleanup.CleanupTests.test_role_rejects",
+    "outcome": "fail",
+    "signature": "AssertionError: \"active role\" does not match \"exact instances\""
+   },
+   {
+    "directory": "design/architecture-278/implementation/stage54/power-cleanup",
+    "test": "test_cleanup.CleanupTests.test_wrong_bypass_owner_rejects",
+    "outcome": "fail",
+    "signature": "AssertionError: \"bypass ownership\" does not match \"exact instances\""
+   },
+   {
+    "directory": "design/architecture-278/implementation/stage54/power-cleanup",
+    "test": "test_cleanup.CleanupTests.test_wrong_bypass_value_rejects",
+    "outcome": "fail",
+    "signature": "AssertionError: \"exact bypass\" does not match \"exact instances\""
+   },
+   {
+    "directory": "design/architecture-278/implementation/stage54/power-cleanup",
+    "test": "test_cleanup.EvidenceTests.test_source_bindings",
+    "outcome": "fail",
+    "signature": "AssertionError: 'af7033703f1cda5e7fb31c49f6f0fa3b8519da2f888b529d6b6a20d3e2047f2f' != '8c836fd36e617d2ee0bafefd742a4cc6c4d7855feeb306feea3783211e74ae16'"
+   },
+   {
+    "directory": "scripts/architecture278",
+    "test": "test_electrical.ElectricalTest.test_no_shared_source_double_count",
+    "outcome": "fail",
+    "signature": "AssertionError: 364.4 != 339.5"
+   },
+   {
+    "directory": "scripts/architecture278",
+    "test": "test_ledger.LedgerTests.test_complete_counts",
+    "outcome": "fail",
+    "signature": "AssertionError: protected source drift: project/osc-hole-field/block-contracts.json"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "setUpClass (stage45_tests.InventoryTests)",
+    "outcome": "error",
+    "signature": "ValueError: pad/netlist mismatch"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "setUpClass (stage54_tests.AccountingTests)",
+    "outcome": "error",
+    "signature": "ValueError: exact instances"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "setUpClass (test_mult_copper_plan.MultCopperPlan)",
+    "outcome": "error",
+    "signature": "ValueError: native/source pin mismatch U3101"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "stage50_tests.SpecificationTests.test_retained_source_and_history_bindings",
+    "outcome": "error",
+    "signature": "ValueError: binding changed: .claude/skills/component-spec-audit/references/inventory.json"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "stage54_tests.CleanupTests.test_active_input_rejects",
+    "outcome": "fail",
+    "signature": "AssertionError: \"idle follower\" does not match \"exact instances\""
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "stage54_tests.CleanupTests.test_exact_scope_and_survivors",
+    "outcome": "error",
+    "signature": "ValueError: exact instances"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "stage54_tests.CleanupTests.test_external_feedback_user_rejects",
+    "outcome": "fail",
+    "signature": "AssertionError: \"external follower-net user\" does not match \"exact instances\""
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "stage54_tests.CleanupTests.test_missing_channel_rejects",
+    "outcome": "fail",
+    "signature": "AssertionError: \"complete package\" does not match \"exact instances\""
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "stage54_tests.CleanupTests.test_proposal_replay",
+    "outcome": "error",
+    "signature": "ValueError: exact instances"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "stage54_tests.CleanupTests.test_role_rejects",
+    "outcome": "fail",
+    "signature": "AssertionError: \"active role\" does not match \"exact instances\""
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "stage54_tests.CleanupTests.test_wrong_bypass_owner_rejects",
+    "outcome": "fail",
+    "signature": "AssertionError: \"bypass ownership\" does not match \"exact instances\""
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "stage54_tests.CleanupTests.test_wrong_bypass_value_rejects",
+    "outcome": "fail",
+    "signature": "AssertionError: \"exact bypass\" does not match \"exact instances\""
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "stage54_tests.EvidenceTests.test_source_bindings",
+    "outcome": "fail",
+    "signature": "AssertionError: 'af7033703f1cda5e7fb31c49f6f0fa3b8519da2f888b529d6b6a20d3e2047f2f' != '8c836fd36e617d2ee0bafefd742a4cc6c4d7855feeb306feea3783211e74ae16'"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "test_fast_disconnect_candidate.FastDisconnectCandidateTests.test_drive_bias_is_inside_feedback_but_not_free_current",
+    "outcome": "fail",
+    "signature": "AssertionError: 1498.7561956605568 != 1473.7561956605568 within 6 places (25.0 difference)"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "test_fast_disconnect_candidate.FastDisconnectCandidateTests.test_report_current_and_no_full_timing_claim",
+    "outcome": "error",
+    "signature": "ValueError: Fast-disconnect candidate report drift"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "test_full_b1_retirement.FullB1Retirement.test_exact_reviewed_rows",
+    "outcome": "error",
+    "signature": "ValueError: Stage42 retirement proof binding"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "test_integrated_output_candidate.IntegratedOutputCandidateTests.test_full_budget_retains_positive_window_requirement_and_ceilings",
+    "outcome": "fail",
+    "signature": "AssertionError: {'+12V': 1700, '-12V': 1700, '+5V': 300} != {'+12V': 1700, '-12V': 1600, '+5V': 300}"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "test_integrated_output_candidate.IntegratedOutputCandidateTests.test_report_current_and_all_guarantees_open",
+    "outcome": "error",
+    "signature": "ValueError: Integrated candidate report drift"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "test_mult_substrate_comparison.MultSubstrate.test_B_feedback_boundary_and_complete_packages",
+    "outcome": "fail",
+    "signature": "AssertionError: Tuples differ: (13, 24) != (13, 23)"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "test_mult_substrate_comparison.MultSubstrate.test_determinism_and_source_bindings",
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[6071 chars]'U3102': {'ref': 'U3102', 'B2_ref': 'U3202', '[132632 chars]on']} != {'bas[6071 chars]'U3103': {'ref': 'U3103', 'B2_ref': 'U3203', '[129096 chars]on']}"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "test_precision_output_cell.PrecisionOutputCandidateTests.test_budget_equality_is_not_a_positive_limiter_window",
+    "outcome": "fail",
+    "signature": "AssertionError: False is not true"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "test_precision_output_cell.PrecisionOutputCandidateTests.test_generated_bounds_and_model_receipt_match_inputs_without_running_oracle",
+    "outcome": "error",
+    "signature": "ValueError: Generated candidate drift: design/power/precision-output-cell-report.json"
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "test_protection_study_applicability.ProtectionStudyApplicability.test_direct_script_runs_without_pythonpath_from_another_directory",
+    "outcome": "error",
+    "signature": "CalledProcessError: Command '['/usr/local/bin/python3', '/home/user/wt-b/scripts/checks/protection_study_applicability.py']' returned non-zero exit status 1."
+   },
+   {
+    "directory": "scripts/checks",
+    "test": "test_protection_study_applicability.ProtectionStudyApplicability.test_live_inputs_and_all_arithmetic_match_the_retained_study_scope",
+    "outcome": "error",
+    "signature": "ValueError: Current study input changed; reassess applicability: design/standard/electrical-standard.json"
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_foil_collar_geometry.FoilCollarGeometryTests.test_access_must_join_actual_flare_and_via",
+    "outcome": "fail",
+    "signature": "AssertionError: \"dogleg must join\" does not match \"source file hash drift: design/partition/partition.json\""
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_foil_collar_geometry.FoilCollarGeometryTests.test_all_foreign_rail_clips_and_via_antipads_are_emitted",
+    "outcome": "error",
+    "signature": "ValueError: source file hash drift: design/partition/partition.json"
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_foil_collar_geometry.FoilCollarGeometryTests.test_any_new_barrel_through_island_is_excluded",
+    "outcome": "fail",
+    "signature": "AssertionError: \"unretired drill/barrel\" does not match \"source file hash drift: design/partition/partition.json\""
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_foil_collar_geometry.FoilCollarGeometryTests.test_full_possible_wetting_includes_copper_edge",
+    "outcome": "fail",
+    "signature": "AssertionError: \"full possible solder/mask support\" does not match \"source file hash drift: design/partition/partition.json\""
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_foil_collar_geometry.FoilCollarGeometryTests.test_larger_registration_breaks_actual_obstacle_gap",
+    "outcome": "fail",
+    "signature": "AssertionError: \"conflicts\" does not match \"source file hash drift: design/partition/partition.json\""
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_foil_collar_geometry.FoilCollarGeometryTests.test_missing_artifact_cannot_report_native_pass",
+    "outcome": "fail",
+    "signature": "AssertionError: \"artifact unavailable\" does not match \"source file hash drift: design/partition/partition.json\""
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_foil_collar_geometry.FoilCollarGeometryTests.test_native_minimum_width_is_separate_from_finished_width",
+    "outcome": "fail",
+    "signature": "AssertionError: \"native minimum track rule\" does not match \"source file hash drift: design/partition/partition.json\""
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_foil_collar_geometry.FoilCollarGeometryTests.test_nominal_clearance_is_insufficient_without_offset",
+    "outcome": "fail",
+    "signature": "AssertionError: \"conservative separation\" does not match \"source file hash drift: design/partition/partition.json\""
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_foil_collar_geometry.FoilCollarGeometryTests.test_nominal_reconnection_does_not_prove_interval_reconnection",
+    "outcome": "fail",
+    "signature": "AssertionError: \"flare cannot reach\" does not match \"source file hash drift: design/partition/partition.json\""
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_foil_collar_geometry.FoilCollarGeometryTests.test_other_foil_copper_is_conservatively_excluded",
+    "outcome": "fail",
+    "signature": "AssertionError: \"mutated-opposite-foil\" does not match \"source file hash drift: design/partition/partition.json\""
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_foil_collar_geometry.FoilCollarGeometryTests.test_priority_and_scope_are_source_checked",
+    "outcome": "fail",
+    "signature": "AssertionError: \"explicit nonnegative\" does not match \"source file hash drift: design/partition/partition.json\""
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_foil_collar_geometry.FoilCollarGeometryTests.test_projection_window_and_outline_cannot_be_ignored",
+    "outcome": "fail",
+    "signature": "AssertionError: \"projection window\" does not match \"source file hash drift: design/partition/partition.json\""
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_foil_collar_geometry.FoilCollarGeometryTests.test_rail_is_not_an_ideal_ground_landing",
+    "outcome": "fail",
+    "signature": "AssertionError: \"no retained AGND target plane\" does not match \"source file hash drift: design/partition/partition.json\""
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_foil_collar_geometry.FoilCollarGeometryTests.test_real_pair_and_finite_clearances",
+    "outcome": "error",
+    "signature": "ValueError: source file hash drift: design/partition/partition.json"
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_foil_collar_geometry.FoilCollarGeometryTests.test_retirement_cannot_remove_fixed_pad",
+    "outcome": "fail",
+    "signature": "AssertionError: \"only exact non-pad AGND\" does not match \"source file hash drift: design/partition/partition.json\""
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_foil_collar_geometry.FoilCollarGeometryTests.test_same_face_landing_requires_explicit_distinct_priority",
+    "outcome": "fail",
+    "signature": "AssertionError: \"distinct priorities\" does not match \"source file hash drift: design/partition/partition.json\""
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_foil_collar_geometry.FoilCollarGeometryTests.test_source_transition_cannot_bypass_its_proof_or_partition_binding",
+    "outcome": "fail",
+    "signature": "AssertionError: \"source transition\" does not match \"source file hash drift: design/partition/partition.json\""
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_peripheral_ground_source.PeripheralGroundSourceTests.test_all_fixed_sources_and_independent_contacts",
+    "outcome": "error",
+    "signature": "ValueError: complete peripheral source inventory count changed"
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_peripheral_ground_source.PeripheralGroundSourceTests.test_epoch_chain_is_reproducible_and_display_proof_rejects_geometry_changes",
+    "outcome": "error",
+    "signature": "KeyError: 'RB1122'"
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_peripheral_ground_source.PeripheralGroundSourceTests.test_feedback_epoch_rejects_changes_beyond_named_identities",
+    "outcome": "error",
+    "signature": "ValueError: IO report changed beyond the exact feedback identities/netlist hash"
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_peripheral_ground_source.PeripheralGroundSourceTests.test_metadata_epoch_requires_unchanged_supply_source",
+    "outcome": "error",
+    "signature": "KeyError: 'RB1122'"
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_peripheral_ground_source.PeripheralGroundSourceTests.test_netclass_transition_rejects_any_other_netlist_change",
+    "outcome": "error",
+    "signature": "ValueError: octave netlist changed beyond the AGND class declaration"
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_peripheral_ground_source.PeripheralGroundSourceTests.test_source_bridge_accounting_and_invalid_declaration",
+    "outcome": "error",
+    "signature": "ValueError: netlist ground contacts differ from independent partition/io source"
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_peripheral_ground_source.PeripheralGroundSourceTests.test_stage_optical_layout_transition_rejects_other_changes",
+    "outcome": "error",
+    "signature": "ValueError: stage-optical netlist connectivity changed"
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_reconstruct_foil_collar.ReconstructFoilCollarTests.test_refill_allowance_is_local_and_derived_before_delta",
+    "outcome": "error",
+    "signature": "ValueError: source file hash drift: design/partition/partition.json"
+   },
+   {
+    "directory": "scripts/pcbgen",
+    "test": "test_reconstruct_foil_collar.ReconstructFoilCollarTests.test_source_union_contains_full_pad_and_nominal_sections",
+    "outcome": "error",
+    "signature": "ValueError: source file hash drift: design/partition/partition.json"
+   }
+  ]
+ }
+}

@@ -34,7 +34,8 @@ def build():
                 for name in sheet['instances']:
                     rows[name]={'instance':name,'planning_typical_mA':sheet['planning_typical_mA_per_instance'],
                                 'planning_upper_mA':sheet['planning_upper_mA_per_instance'],
-                                'guaranteed_maximum_mA':sheet['guaranteed_maximum_mA_per_instance']}
+                                'guaranteed_maximum_mA':sheet['guaranteed_maximum_mA_per_instance'],
+                                'unquantified':sheet.get('unquantified',[])}
         else:rows={r['instance']:r for r in data['instances']}
         modules[module]=(path,rows)
     _,instances=specification();records=[]
@@ -53,7 +54,7 @@ def build():
         records.append({'instance':inst.name,'family':base_family(inst.family),'source':str(path.relative_to(ROOT)),
                         'reported_typical_subtotal_mA':typ,'planning_upper_subtotal_mA':upper,
                         'guaranteed_maximum_mA':maximum,
-                        'partial':base_family(inst.family)=='sample_hold',
+                        'partial':base_family(inst.family)=='sample_hold' or bool(row.get('unquantified')),
                         'source_fields':{'typical':typ_key,'planning_upper':upper_key}})
     if len(records)!=34 or len({x['instance'] for x in records})!=34:
         raise ValueError('expected 33 modules plus one shared octave reference current row')

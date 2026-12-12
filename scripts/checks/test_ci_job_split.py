@@ -17,6 +17,27 @@ WIND_AUDIT_STEP = (
 UNIT_STEP = '      - name: Run Python unit tests\n'
 UNIT_COMMAND = '        run: bash scripts/checks/run-python-tests.sh\n'
 CURRENT_COMMAND = '        run: bash scripts/checks/run-python-tests.sh current\n'
+ZONES_ONLY_STEP = (
+    '      - name: Check that the plane step writes only its zones and refuses a footprint change\n'
+    '        timeout-minutes: 10\n'
+    '        run: bash scripts/pcbgen/test_prepare_zones_only.sh\n\n')
+MONITOR_STEP = '      - name: Run native monitor/permit candidate checks\n'
+NATIVE_SETUP_STEP = '      - name: Install pinned browser test dependencies\n'
+NATIVE_SETUP_ID = '        id: native-setup\n'
+NATIVE_IF = "        if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}\n"
+NATIVE_NOTE = ('      # DS-384: the native steps run after a unit-test failure (the job still fails), '
+               'so one CI run reports them all.\n')
+
+
+def run_native_after_unit_failure(setup, checks):
+    """DS-384/DS-386 reviewed addition: python-checks names its setup step and runs every later step after a unit failure."""
+    assert setup.count(NATIVE_SETUP_STEP) == 1
+    setup = setup.replace(NATIVE_SETUP_STEP, NATIVE_SETUP_STEP + NATIVE_SETUP_ID, 1)
+    unit, rest = checks.split('\n\n', 1)
+    steps = re.findall(r'      - name: [^\n]*\n', rest)
+    for i, step in enumerate(steps):
+        rest = rest.replace(step, ('' if i else NATIVE_NOTE) + step + NATIVE_IF, 1)
+    return setup, unit + '\n\n' + rest
 REPLAY_STEP = (
     '      - name: Replay superseded studies at their pinned commits\n'
     '        run: bash scripts/checks/run-python-tests.sh frozen\n\n')
@@ -82,13 +103,20 @@ class JobSplitTests(unittest.TestCase):
         self.assertEqual(self.checks.count(UNIT_COMMAND), 1)
         self.assertEqual(self.checks.index(UNIT_COMMAND), len(UNIT_STEP))
         current_checks = self.checks.replace(UNIT_COMMAND, CURRENT_COMMAND, 1)
-        for key, name, body in (
-            ('python-checks', 'Python and native checks', current_checks),
-            ('frozen-replay', 'Superseded study replay', REPLAY_STEP),
-            ('aggregate-regeneration', 'Aggregate source regeneration', self.aggregate),
+        # One reviewed addition after the split: the plane-step zones-only
+        # regression (DS-326, DS-328). Any other change to the job still fails.
+        self.assertEqual(current_checks.count(MONITOR_STEP), 1)
+        current_checks = current_checks.replace(MONITOR_STEP, ZONES_ONLY_STEP + MONITOR_STEP, 1)
+        # A second reviewed addition (DS-384, DS-386): the native steps after the unit tests run even when
+        # the unit tests fail, the job still failing. Old: they were skipped. Reason: the skip hid regressions.
+        native_setup, native_checks = run_native_after_unit_failure(self.setup, current_checks)
+        for key, name, setup, body in (
+            ('python-checks', 'Python and native checks', native_setup, native_checks),
+            ('frozen-replay', 'Superseded study replay', self.setup, REPLAY_STEP),
+            ('aggregate-regeneration', 'Aggregate source regeneration', self.setup, self.aggregate),
         ):
             with self.subTest(job=key):
-                self.assertEqual(self.new[key], header(name) + self.setup + body)
+                self.assertEqual(self.new[key], header(name) + setup + body)
 
     def test_two_unit_commands_cover_the_pre_split_command(self):
         self.assertNotIn(UNIT_COMMAND, self.after)

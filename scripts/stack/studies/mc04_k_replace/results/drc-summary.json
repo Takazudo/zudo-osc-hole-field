@@ -1,0 +1,110 @@
+{
+ "oracle": "KiCad 10.0.6 via scripts/kicad/run.sh, kicad-cli pcb drc --format json --severity-all",
+ "candidate": {
+  "violations_by_type": {
+   "silk_edge_clearance": 20,
+   "text_height": 4,
+   "silk_overlap": 199,
+   "silk_over_copper": 199
+  },
+  "unconnected_items": 499,
+  "schematic_parity_items": 0
+ },
+ "todays_K": {
+  "violations_by_type": {
+   "track_dangling": 98,
+   "via_dangling": 16,
+   "silk_edge_clearance": 4,
+   "hole_to_hole": 80,
+   "text_height": 4,
+   "silk_overlap": 199,
+   "silk_over_copper": 199
+  },
+  "unconnected_items": 499,
+  "schematic_parity_items": 0
+ },
+ "C2_courtyards_overlap": 0,
+ "note": "199 appears to be the report cap per type for silk rows; unconnected items are expected with no copper and are counted only; schematic parity is not part of this kicad-cli DRC call (empty list on both boards); parity is C4 in metrics.json",
+ "silk_edge_clearance_items": [
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of R2290"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of C1336"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of R4341"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of D2127"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of U2206"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of RB1310"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of RVO1111"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of C2126"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of R2255"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of C1316"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of C7401"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of R4117"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of R4142"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of R1550"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of RB1327"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of R1568"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of R5176"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of R1382"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of RB1530"
+  ],
+  [
+   "Segment on Edge.Cuts",
+   "Reference field of R2201"
+  ]
+ ]
+}

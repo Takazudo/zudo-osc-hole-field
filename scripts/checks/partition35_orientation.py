@@ -11,6 +11,7 @@ import sys
 sys.path.insert(0,str(ROOT))
 from scripts.checks.partition35_json import dumps
 OUT=ROOT/'design/partition/orientation-oracle.json'
+FA_OUT=ROOT/'design/partition/orientation-oracle-flat-link.json'
 
 
 def build():
@@ -77,6 +78,12 @@ def build():
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args();r=build();text=dumps(r)+'\n'
+    from scripts.checks.connector_packing35 import flat_link_family
+    if flat_link_family():
+        # Under fh12_flat_link the registered GH-era oracle (link-family.json, DS-360) keeps its bytes; the native check
+        # of the current classes is written to an unregistered path and still gates (FA stage 1b, as DS-363 rules the
+        # drawing).
+        OUT=FA_OUT
     if args.check:
         if not OUT.exists() or OUT.read_text()!=text:raise SystemExit('orientation oracle drift')
     else:OUT.write_text(text)

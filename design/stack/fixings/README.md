@@ -5,7 +5,11 @@ Task `osc-stack-20261114/ST-08 a2 part 1`. The list is the ruled input [`ruled-l
 - [`fixing-sites.json`](fixing-sites.json): `fixings` (every fixing of K with `active`), `reserve`, `alternatives`, `access_holes`, `screw`, `region_scans`, `coverage` and the pins of every input.
 - `scripts/stack/fixings/fixings.py` writes both files (`--check` fails on a stale file or on any checker finding); `fixings_check.py` is the checker; `test_fixings.py` holds the tests.
 
-## DONE: all 4 ruled sleeves pass the hard screens
+## NEEDS_DESIGN: 1 findings on the ruled sleeves
+
+| Sleeve | Finding |
+| --- | --- |
+| SLV-U1 | board edge of K within 3.80 mm |
 
 | Result | Value |
 | --- | --- |
@@ -13,14 +17,14 @@ Task `osc-stack-20261114/ST-08 a2 part 1`. The list is the ruled input [`ruled-l
 | Fastener operations | 44 (36 post screws, 4 sleeve screws, 4 nuts; DERIVED: a post takes a screw from each board; a sleeve one screw and one nut) |
 | Delivered plate (10 long, 6 short) | covers the list |
 | Dropped sites of DS-45 | 12, none active |
-| Farthest point of K from a fixing | 95.71 mm at (160, 70) (posts only: 156.21 mm at (4, 8)) |
+| Farthest point of K from a fixing | 95.71 mm at (160, 70) (posts only: 156.09 mm at (314, 8)) |
 | Movement limit of DS-72 | NOT RUN on this list until ST-03 attempt a6 reports |
 
-## The ruled sleeves: 4 pass, 0 fail the panel-side, pad, hole, keep-out and 70 mm screens
+## The ruled sleeves: 3 pass, 1 fail the panel-side, pad, hole, keep-out and 70 mm screens
 
 | Sleeve | xy | Front board | Boards pierced | Gap, mm | Nearest other fixing | mm | Edge clearance, mm | Decision | Findings |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SLV-U1 | (74, 28) | JL | K, JL | 19.0 | POWER-JL-+5V | 132.00 | 8.00 | DS-73, DS-76 | none |
+| SLV-U1 | (74, 28) | JL | K, JL | 19.0 | POWER-JL-+5V | 132.00 | 8.00 | DS-73, DS-76 | board edge of K within 3.80 mm |
 | SLV-U2 | (244, 24) | JR | K, JR | 19.0 | POWER-JR-AGND1 | 136.00 | 4.00 | DS-73, DS-76 | none |
 | SLV-L1 | (93, 276) | P | K, P | 17.0 | POWER-P-AGND2 | 101.15 | 16.00 | DS-74, DS-76 | none |
 | SLV-L2 | (244, 230) | P | K, P, EL | 17.0 | POWER-JR-AGND1 | 70.00 | 21.26 | DS-74, DS-76 | none |
@@ -34,7 +38,7 @@ Reserve and alternatives, screened the same way against the list (an alternative
 | ALT-L1-B | alternative for SLV-L1 | (101, 276) | DS-74 | POWER-P-AGND2 | 101.03 | 0 | none | none |
 | ALT-L2-A | alternative for SLV-L2 | (261, 227) | DS-74 | POWER-JR-AGND2 | 67.00 | 11 | U4211 | POWER-JR-AGND1 within 70 mm (69.00 mm); POWER-JR-AGND2 within 70 mm (67.00 mm); POWER-JR-AGND3 within 70 mm (69.25 mm) |
 
-Dropped: JL-SUP-1 (SLV-U1 within 70 mm (67.72 mm)), JL-SUP-2 (no site conflict), JL-SUP-3 (POWER-JL-+12V within 70 mm (40.08 mm); POWER-JL--12V within 70 mm (55.08 mm)), JR-SUP-1 (SLV-U2 within 70 mm (67.52 mm)), JR-SUP-2 (no site conflict), JR-SUP-3 (POWER-JR-AGND2 within 70 mm (54.63 mm); POWER-JR-AGND3 within 70 mm (39.66 mm); panel hardware (led) D1809 on JR (courtyard 2.39 mm)), K-SUP-3 (POWER-JL-+12V within 70 mm (33.50 mm); POWER-JL-+5V within 70 mm (67.50 mm); POWER-JL--12V within 70 mm (50.50 mm); hole MH_JL-SUP-4 on JL (courtyard 0.40 mm)), K-SUP-4 (POWER-JR-AGND1 within 70 mm (67.00 mm); POWER-JR-AGND2 within 70 mm (50.00 mm); POWER-JR-AGND3 within 70 mm (33.00 mm); hole MH_JR-SUP-4 on JR (courtyard 0.40 mm); panel hardware (led) D18101 on JR (courtyard 2.58 mm)), K-SUP-5 (panel hardware (pot) RV105 on P (courtyard 1.25 mm, rear pad 1.70 mm)), K-SUP-6 (SLV-L2 within 70 mm (68.74 mm); panel hardware (led) D11805 on EL (courtyard 1.83 mm); panel hardware (pot) RV1805 on P (courtyard 1.25 mm, rear pad 1.70 mm)), K-SUP-7 (hole MH_P-SUP-3 on P (courtyard 1.90 mm); panel hardware (pot) RV108 on P (courtyard 1.25 mm, rear pad 4.65 mm)), K-SUP-8 (SLV-L2 within 70 mm (60.60 mm); panel hardware (pot) RV1508 on P (courtyard 0.00 mm, rear pad 0.00 mm)).
+Dropped: JL-SUP-1 (SLV-U1 within 70 mm (67.72 mm); board edge of K within 2.00 mm), JL-SUP-2 (board edge of K within 2.00 mm), JL-SUP-3 (POWER-JL-+12V within 70 mm (40.08 mm); POWER-JL--12V within 70 mm (55.08 mm)), JR-SUP-1 (SLV-U2 within 70 mm (67.52 mm)), JR-SUP-2 (no site conflict), JR-SUP-3 (POWER-JR-AGND2 within 70 mm (54.63 mm); POWER-JR-AGND3 within 70 mm (39.66 mm); panel hardware (led) D1809 on JR (courtyard 2.39 mm)), K-SUP-3 (POWER-JL-+12V within 70 mm (33.50 mm); POWER-JL-+5V within 70 mm (67.50 mm); POWER-JL--12V within 70 mm (50.50 mm); hole MH_JL-SUP-4 on JL (courtyard 0.40 mm)), K-SUP-4 (POWER-JR-AGND1 within 70 mm (67.00 mm); POWER-JR-AGND2 within 70 mm (50.00 mm); POWER-JR-AGND3 within 70 mm (33.00 mm); hole MH_JR-SUP-4 on JR (courtyard 0.40 mm); panel hardware (led) D18101 on JR (courtyard 2.58 mm)), K-SUP-5 (panel hardware (pot) RV105 on P (courtyard 1.25 mm, rear pad 1.70 mm)), K-SUP-6 (SLV-L2 within 70 mm (68.74 mm); panel hardware (led) D11805 on EL (courtyard 1.83 mm); panel hardware (pot) RV1805 on P (courtyard 1.25 mm, rear pad 1.70 mm)), K-SUP-7 (hole MH_P-SUP-3 on P (courtyard 1.90 mm); panel hardware (pot) RV108 on P (courtyard 1.25 mm, rear pad 4.65 mm)), K-SUP-8 (SLV-L2 within 70 mm (60.60 mm); panel hardware (pot) RV1508 on P (courtyard 0.00 mm, rear pad 0.00 mm)).
 
 ## Parts in the sleeve keep-outs: 12 movable footprints, 3 without a free position within 12 mm, 0 of them not assigned by a decision (authority: 12 and 3)
 
@@ -58,16 +62,16 @@ Method of ST-04: courtyard box against the keep-out circle (r 4.05 mm on K, r 3.
 
 **Access hole in EL at (244, 230), 7.0 mm (DS-76):** inside the 3.75 mm keep-out already applied to EL at SLV-L2 (centre offset 0.00 mm), so it displaces nothing further.
 
-## Region scans: 11 of 16 compared figures equal the authority's scratch runs; the differences are listed
+## Region scans: 9 of 16 compared figures equal the authority's scratch runs; the differences are listed
 
 Integer nodes of a 1 mm grid; a node is clear when it faces the named board, passes the edge, tab, adapter, selector and sub-toggle screens and has no locked hardware or fixed hole in its keep-out. Free positions are searched with the posts and the node as the only fixings. The node lists are in `region_scans`. A row named "y 22 to 69" or "y 176 to 291" counts the region without its last row, for comparison only.
 
 | Figure | This study | Authority (scratch run) | Comparison |
 | --- | --- | --- | --- |
-| JL clear nodes (y 22 to 70) | 327 | 322 | differs |
-| JL clear nodes, y 22 to 69 | 322 | 322 | same |
-| JL nodes with a free position for every part | 138 | 125 | differs |
-| JL columns of those nodes | [23.0, 40.0, 57.0, 74.0, 91.0] | [23.0, 40.0, 57.0, 74.0, 91.0] | same |
+| JL clear nodes (y 22 to 70) | 92 | 322 | differs |
+| JL clear nodes, y 22 to 69 | 92 | 322 | differs |
+| JL nodes with a free position for every part | 0 | 125 | differs |
+| JL columns of those nodes | [] | [23.0, 40.0, 57.0, 74.0, 91.0] | differs |
 | JR clear nodes | 176 | 176 | same |
 | JR nodes with a free position for every part | 2 | 2 | same |
 | JR those nodes | [[244.0, 24.0], [244.0, 25.0]] | [[244.0, 24.0], [244.0, 25.0]] | same |
@@ -172,7 +176,7 @@ Keys with unchanged meaning: `id`, `kind`, `xy`, `front_xy`, `front_board`, `boa
 | design/stack/geometry/links/link-options.json fixing_keepout_radius_mm, board_edge_margin_mm | e0e744f7e8e9844fe473c8da173cc8e8d2dc22e1fecf958cfb9eba2d8dafae3f |
 | design/stack/geometry/stack-candidate.json candidate.fixings (kept supports) | a795d3555182f7c54c4d7cb4eab5252839341a4a1a4d14b1b47ca6911779eeba |
 | design/stack/geometry/stack-candidate.json candidate.pairs[].sites.*.replaces | 6c9018884dea7778293c5ae90a0366c31805b7e07ea541b3a6e0a58afeffae79 |
-| design/stack/geometry/stack-candidate.json candidate.planes | 1fe42572782266ce81af20248470f6a9ba1479d0f25545ea99b2b877365e213c |
+| design/stack/geometry/stack-candidate.json candidate.planes | f0e8e254bd96756af6d7bfd16be12395057144d30b808e910151425c2e4ff52c |
 | design/stack/geometry/stack-candidate.json candidate.retired (K_headers, front_headers) | 9e1f2758fa7fe73aca0b1925b8d9446386aa69ffb465750c1f3382c06e8ac898 |
 | design/stack/geometry/stack-candidate.json candidate.selectors_kept | 8b06d74ed309428d9ccd16570c6bb198c24b2fa540aa57f418e1d5d3995340b0 |
 | design/stack/geometry/stack-candidate.json candidate.stack (K_rear_z_mm, K_rear_parts_z_mm) | d4e9d88a0e832b1e80a1e0c1de5a1f475626e3c29fe7bfcb33a88203ce6bda16 |
@@ -181,18 +185,18 @@ Keys with unchanged meaning: `id`, `kind`, `xy`, `front_xy`, `front_board`, `boa
 | design/stack/power-posts/joint-design.json joints | cb58dd654f2b169336a22d2bdef50de8448c63dca9c7dfb74e3e4d3980b0b218 |
 | design/stack/spacers/spacer-set.json sleeve, length_allowance_mm, members | fed1446f89d2345d2692e822ac0e91b228c124d880bada37fdeb3c7f9bf4c436 |
 | boards/osc-control/osc-control-routed-draft.kicad_pcb | 111c5af77fa5fff3ebe96de988197fac36f37eb54d332c66b36477fa3b6e7f44 |
-| boards/osc-core/osc-core.kicad_pcb | 2c7535d13e88a0d4b9a438d51919829708c7c5825753dad7bb3e50a660c871b3 |
-| boards/osc-jack-left/osc-jack-left.kicad_pcb | 35a4b3430dabbd93d83b00e200757c66e878f47f067142d12fdae2d9c5403a10 |
-| boards/osc-jack-right/osc-jack-right.kicad_pcb | c235cf4f6aa7c13bf1a12e839e0b3cd049b63f1453a6a06981a2a14e4f3cfad7 |
+| boards/osc-core/osc-core.kicad_pcb | e866406a65645fb0cc3a126b63c55172b0a8e5a1af2808132dd7665f1f1aa2f1 |
+| boards/osc-jack-left/osc-jack-left.kicad_pcb | 94d79e3d0b5db1ea7209eb4034c9e6206f8f96d5fe2afc73c92802adffc3e53b |
+| boards/osc-jack-right/osc-jack-right.kicad_pcb | 1dc550996816da9f03815230de811fb47dea5b1f3a615f49a75637c5ee0bb423 |
 | boards/osc-stage-optical/osc-stage-optical.kicad_pcb | 7e0d9a25c13a5108439d391815409ddd60cc837db0563d45adb5f5a137fa2d61 |
 | design/grid/placements.lock.json | 297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8 |
-| design/partition/partition.json | 09a5ae28137297458a9c36a306673b457abd4e80e4952f32914323513dc732d4 |
+| design/partition/partition.json | f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b82f973eda91ba5c906ec521a |
 | design/stack/fixings/ruled-list.json | fb18e85e1c7a9be576a5c9d5d5efd2738999a86449afeae00e8ed84d65ce234d |
 | scripts/stack/fixings/fixings.py | d1b1dbe6eaab479aa1b890c1c7fd446d03411bab3259498b750862d41eb0f48c |
 | scripts/stack/fixings/fixings_check.py | 02d565882c7211f2eebc1d36ef33d66922a04952382e30dac91d9616e46e76e7 |
 | scripts/stack/fixings/fixings_readme.py | f0e5a3a8452a51303192392a3022c93655fa9d5447e6e169deb3b3e78ae4ea62 |
 | scripts/stack/geometry/kicad_extract.py | 23093e93bf8a5c9072310531d771f9592783673c13f9a23dd70eb9272505ecdd |
-| scripts/stack/geometry/stackgeom.py | 70db6b0833512a20029b743c49d9adf0fe1b69ef8bb4d0063afc3515cb07d7ab |
+| scripts/stack/geometry/stackgeom.py | 4f802cfb20f2642e10082f0e0e64c03648d36f64f4da6b07120d5295c2624d31 |
 
 ## NOT RUN: K's movement and strain on this list, native KiCad checks, any fit, strength or creep figure
 

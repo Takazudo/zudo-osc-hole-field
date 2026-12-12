@@ -1,0 +1,68 @@
+{
+ "status": "REQUIREMENTS as in run 1; zudo-pd answered with a proposal at 3c08a805 that is not adopted there, so all items stay NOT ESTABLISHED; K is placed against that proposal",
+ "zudo_pd_commit": "b74a62922326c434ec29b13ada5c5dcde293e55a",
+ "requirements": [
+  {
+   "id": "P1",
+   "requirement": "J6 and J7 leave the USB edge (B20 x = 0). They go to one of the two B20 edges that face K in this mounting, zudo-pd's choice: the y = 0 edge (pogo row and L1, L3, L7 are there today) or the x = 110 edge. Wire entries face outward.",
+   "resolves": "conflict 2; H7 follows the choice",
+   "general_supply": "the screw terminals stay, with the same four rails and labels on both faces; a bench user wires them from a long edge, away from the USB cable",
+   "panel_frame_today": {
+    "J6_origin": [
+     8.0,
+     45.0
+    ],
+    "J7_origin": [
+     8.0,
+     32.0
+    ],
+    "B20_y0_edge_panel_y": 93.0,
+    "B20_x110_edge_panel_x": 111.0
+   }
+  },
+  {
+   "id": "P2",
+   "requirement": "No leg base or board edge stands further out than the receptacle's opening; the two wall-side leg holes move inboard or P's overhang grows by at least 2.5 mm.",
+   "resolves": "conflict 3",
+   "general_supply": "a receptacle that is the outermost point also suits any other case wall, and changes nothing on a bench. Preferred: one leg or bracket set with a standalone mount and a wall mount, as an added printed part, so the board need not differ",
+   "figures": {
+    "leg_base_overhang_mm": 3.0,
+    "P_overhang_mm": 0.5,
+    "opening_behind_wall_mm": 2.5
+   }
+  },
+  {
+   "id": "P3",
+   "requirement": "Envelope with leg bases no larger than 112 x 97 mm, set at the wall inside the run 2 cut-out (panel x 4 to 116, y 8 to 105, which keeps the 2 mm margin to K parts).",
+   "resolves": "finding 1; L02, L03",
+   "general_supply": "B20 110 x 95 mm at zudo-pd b74a6292 with the flush-base proposal 3c08a805 (envelope 110.5 x 95 mm) meets it; it is an upper bound, so the standalone board need not shrink or change shape",
+   "superseded_text": "Envelope with leg bases no larger than 118 x 93 mm, and inside x <= 118.7, y <= 96.2 when set at the wall. (Written for the 110 x 85 mm B20 of the run 1 inputs; the 95 mm board cannot meet y <= 96.2.)",
+   "corrected": "2026-11-30, result review run 2 correction 3 (DS-244)"
+  },
+  {
+   "id": "P4",
+   "requirement": "Stated maximum height on B20's back face (screw heads, through-hole tails).",
+   "resolves": "finding 6",
+   "general_supply": "a figure in PD20's mechanical record, useful to any enclosure; no part changes for it",
+   "today": "NOT ON RECORD at the pinned commit"
+  },
+  {
+   "id": "P5",
+   "requirement": "J10 and J11 (Eurorack headers) are not used by this project; whether they stay is zudo-pd's choice.",
+   "resolves": "outline room",
+   "general_supply": "they stay for the general product unless zudo-pd decides otherwise; this project asks only that they be left unused"
+  }
+ ],
+ "k_is_placed_against": "the flush-base envelope of 3c08a805: cut-out x 4 to 116, y 8 to 105 in the panel frame (upper edge 103 plus the 2 mm margin); x kept at 116 although 111 + 2 = 113 would do",
+ "zudo_pd_proposal_commit": "3c08a805bee2990d8d0c7c4df8843e093a17e521 (branch claude/project-thread-gmj204; proposal, not adopted)",
+ "zudo_pd_state": {
+  "B20_outline": "110 x 95 mm, B20 y -10 to 85 (Edge.Cuts of boards/board-b20-draft/board-b20-draft.kicad_pcb at b74a6292)",
+  "panel_frame": "panel x = B20 x + 1, panel y = 93 - B20 y; the upper edge (y = -10) is at panel y 103",
+  "P1": "proposed: J6/J7 on the upper edge (y = -10), centres (96.0, -3.5) and (83.0, -3.5), wire entries toward -y, i.e. toward K",
+  "P2": "proposed: flush-base corner support; envelope 110.5 x 95 mm, receptacle 0.5 mm proud",
+  "P3": "NOT MET by the 110 x 95 mm board (2 mm over in y); owner decision between the projects",
+  "P4": "6.35 mm nominal rear height with the PD20 cooler, proposed recorded maximum 6.6 mm",
+  "P5": "J10/J11 stay"
+ },
+ "compromise_depth_under_JL": "about 2.45 mm under JL with the PD20 cooler plate fitted (coordinator figure from 3c08a805), against the 8.8 mm of the brief; K placement unchanged by it"
+}

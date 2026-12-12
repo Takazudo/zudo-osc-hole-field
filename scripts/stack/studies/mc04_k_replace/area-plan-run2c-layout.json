@@ -1,0 +1,299 @@
+{
+ "note": "Run 2c (DS-245): the run 2 hand layout re-cut from measured need plus 5 %, after the face moves.",
+ "channel_mm": 3.0,
+ "no_area": [
+  [
+   "POWER",
+   "F"
+  ],
+  [
+   "POWER",
+   "B"
+  ]
+ ],
+ "faces": {
+  "F": [
+   {
+    "name": "F-upper",
+    "band": [
+     116.5,
+     8.5,
+     313.5,
+     97.5
+    ],
+    "split": "x",
+    "functions": [
+     {
+      "split": "y",
+      "functions": [
+       "H1",
+       "M4A",
+       "H2"
+      ],
+      "weight": 1.08,
+      "weights": {
+       "H1": 1.3,
+       "M4A": 0.85
+      }
+     },
+     "E1",
+     "E3"
+    ]
+   },
+   {
+    "name": "F-row1-left",
+    "band": [
+     4.5,
+     105.5,
+     116.5,
+     161.0
+    ],
+    "split": "x",
+    "functions": [
+     "F1",
+     "A03"
+    ],
+    "weights": {
+     "A03": 1.25
+    }
+   },
+   {
+    "name": "F-row1",
+    "band": [
+     116.5,
+     98.5,
+     313.5,
+     161.0
+    ],
+    "split": "x",
+    "functions": [
+     {
+      "split": "y",
+      "functions": [
+       "F2",
+       "M5A"
+      ],
+      "weights": {
+       "M5A": 2.0
+      },
+      "weight": 1.08
+     },
+     {
+      "split": "y",
+      "functions": [
+       "A01",
+       "N1"
+      ],
+      "weights": {
+       "N1": 1.4
+      },
+      "weight": 1.15
+     },
+     "E6"
+    ],
+    "weights": {
+     "E6": 1.253
+    },
+    "channel_mm": 2.0
+   },
+   {
+    "name": "F-row2",
+    "band": [
+     4.5,
+     161.0,
+     313.5,
+     213.0
+    ],
+    "split": "x",
+    "functions": [
+     "O1",
+     "O2",
+     "E5",
+     "E4",
+     {
+      "split": "y",
+      "functions": [
+       "A02",
+       "A06"
+      ],
+      "weight": 1.08
+     }
+    ]
+   },
+   {
+    "name": "F-row3",
+    "band": [
+     4.5,
+     213.0,
+     257.5,
+     291.5
+    ],
+    "split": "x",
+    "functions": [
+     {
+      "split": "y",
+      "functions": [
+       "O4",
+       "O3"
+      ],
+      "weights": {
+       "O4": 1.166
+      }
+     },
+     "O5",
+     {
+      "split": "y",
+      "functions": [
+       "F3",
+       "M5B"
+      ]
+     },
+     {
+      "split": "y",
+      "functions": [
+       "W1",
+       "W2"
+      ],
+      "weights": {
+       "W2": 1.08
+      }
+     },
+     "M4B",
+     "E2"
+    ],
+    "weights": {
+     "O5": 1.2
+    },
+    "channel_mm": 2.0
+   },
+   {
+    "name": "F-corner",
+    "band": [
+     257.5,
+     213.0,
+     313.5,
+     245.5
+    ],
+    "split": "x",
+    "functions": [
+     "A04",
+     "A05"
+    ]
+   }
+  ],
+  "B": [
+   {
+    "name": "B-upper",
+    "band": [
+     116.5,
+     8.5,
+     313.5,
+     97.5
+    ],
+    "split": "x",
+    "functions": [
+     {
+      "split": "y",
+      "functions": [
+       "H1",
+       "H2"
+      ],
+      "weights": {
+       "H1": 1.253,
+       "H2": 1.16
+      }
+     },
+     "E1",
+     "N1",
+     "M4A"
+    ],
+    "weights": {
+     "N1": 1.35
+    },
+    "channel_mm": 2.0
+   },
+   {
+    "name": "B-right",
+    "band": [
+     265.5,
+     98.5,
+     313.5,
+     245.5
+    ],
+    "split": "y",
+    "functions": [
+     "E4"
+    ]
+   },
+   {
+    "name": "B-row1-left",
+    "band": [
+     4.5,
+     105.5,
+     116.5,
+     155.0
+    ],
+    "split": "x",
+    "functions": [
+     "F2"
+    ]
+   },
+   {
+    "name": "B-row1",
+    "band": [
+     116.5,
+     98.5,
+     265.5,
+     155.0
+    ],
+    "split": "x",
+    "functions": [
+     "M5A",
+     "E5"
+    ],
+    "weights": {
+     "E5": 1.16
+    }
+   },
+   {
+    "name": "B-row2",
+    "band": [
+     4.5,
+     155.0,
+     265.5,
+     212.0
+    ],
+    "split": "x",
+    "functions": [
+     "O4",
+     "O2",
+     "F3",
+     "W1"
+    ],
+    "weights": {
+     "O2": 1.08
+    }
+   },
+   {
+    "name": "B-row3",
+    "band": [
+     4.5,
+     212.0,
+     179.5,
+     291.5
+    ],
+    "split": "x",
+    "functions": [
+     "O3",
+     "OCTAVE_REF",
+     "O5",
+     "W2"
+    ],
+    "weights": {
+     "OCTAVE_REF": 2.304
+    }
+   }
+  ]
+ },
+ "edits": []
+}

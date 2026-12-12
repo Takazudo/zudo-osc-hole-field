@@ -1,0 +1,620 @@
+{
+ "record": "DS-380 merge census at 241af2fa against ff82869c (pre-FA), with the fixed recorder and classifier",
+ "recorder": "scripts/stack/studies/fa_stage1b/census.py (DS-374, normalized <ROOT>/<TMP> ids, item G)",
+ "command": "heavy-guard --max-run 7000 -- python3 census.py run <scratch worktree at 241af2fa> OUT --jobs 3 (1186 s, verdict PASS); bridge.py HEAD ff82869c --rulings --register --history; census.py compare; test_stack_mechanics in the uv numerical environment (scripts/pcbgen/numerical-requirements.txt)",
+ "commit": "241af2fa4a46dcf208e84ed28585105a46d048ef",
+ "summary_head": {
+  "current": {
+   "error": 125,
+   "fail": 100,
+   "pass": 4596,
+   "skip": 39
+  },
+  "pinned_current_tree": {
+   "error": 32,
+   "fail": 52,
+   "pass": 395
+  }
+ },
+ "history": "the census at 215b5705 found two regressions (mc04 snapshot replays read a P layout board their snapshot lacks; stale mechanical-candidate.json superseded digest), fixed in bd99788b; the census at bd99788b found two test_stack_mechanics rows off their registered signature (S-PART for S-MECH; geometry block unregistered), registered in 241af2fa; this census reruns at 241af2fa",
+ "bridge_against_ff82869c": {
+  "counts": {
+   "baseline at ff82869c": 92,
+   "registered": 6,
+   "ruled, DS-376 FA cause": 2
+  },
+  "passing_subtests_newly_listed": 1975,
+  "rulings": {
+   "test_metadata_successor.MetadataSuccessorTests.test_committed_receipts_verify_against_git": {
+    "class": "ruled, DS-376 FA cause",
+    "cause": "the parts439 metadata-successor receipts bind the pre-sync board bytes, which the FA stage 1c tracked sync replaces (FA7 rows 16 to 18; same outcome and signature as the DS-379 (a) history entries at 21c01c64 and dc4ed948)",
+    "outcome": "fail",
+    "signature": "SuccessorError: boards/osc-core/osc-core.kicad_pcb: working board bytes are not the receipt successor"
+   },
+   "test_metadata_successor.MetadataSuccessorTests.test_committed_receipts_verify_against_git[receipt='circuit/reviews/metadata-successors/osc-stage-optical-parts439.json']": {
+    "class": "ruled, DS-376 FA cause",
+    "cause": "the parts439 metadata-successor receipts bind the pre-sync board bytes, which the FA stage 1c tracked sync replaces (FA7 rows 16 to 18; same outcome and signature as the DS-379 (a) history entries at 21c01c64 and dc4ed948)",
+    "outcome": "error",
+    "signature": "SuccessorError: boards/osc-stage-optical/osc-stage-optical.kicad_pcb: working board bytes are not the receipt successor"
+   }
+  },
+  "rulings_note": "the two test_metadata_successor rows carry DS-379 (a) history entries bound to 21c01c64 and dc4ed948 only; a commit-bound entry for 241af2fa cannot be added without changing the censused tree, so the bridge classifies them by these rulings, each with the exact outcome and signature of those entries (matched exactly at 241af2fa)",
+  "unclassified": 0
+ },
+ "registered_rows_exact": {
+  "plain_census": "19 of 22 registered rows present in the plain census fail on exactly their registered outcome and signature; the other 3 (and 19 absent ones) are test_stack_mechanics rows that need scipy",
+  "uv_test_stack_mechanics": "63 tests; all 26 registered rows fail on exactly their registered signature; no unregistered failing row",
+  "mismatch": 0
+ },
+ "against_dc4ed948": {
+  "rows": 68,
+  "counts": {
+   "same outcome; signature differs only by the <ROOT> path normalization (item G) or the DS-378 (2) partition.json (54fc2fda -> 40366392) or K board (a6519366 -> 3c2517d8) bytes": 10,
+   "new FA test (DS-378, review A-G, list split, board_files fallback), passes": 30,
+   "renamed with <TMP> (item G), passes": 8,
+   "fixed: link-family.json reader registration in 33f66ecd": 1,
+   "renamed: the parametrized id carries a temporary path, now normalized to <TMP> by the census recorder (item G); the <TMP> row passes": 8,
+   "stale at both commits (fixings.json FA7 stale); the stale files_sha256 list now names the P layout board, read since 5c53fafc (DS-350 (3), item A)": 1,
+   "stale at both commits; the regenerated fixings JSON reads the P layout board since 5c53fafc (item A) and the DS-378 (2) K bytes": 1,
+   "stale at both commits; follows the regenerated fixings JSON (item A, DS-378 (2))": 1,
+   "fail at both commits on the same assertion (Q4305 not in the set); the printed set follows the P layout board (item A); set print order is not deterministic (the bd99788b and 241af2fa runs differ only in this order)": 1,
+   "stale at both commits; the fresh P counts follow the P layout board (item A)": 1,
+   "stale at both commits (link-candidate.json, FA7); the fresh input pins name the P layout board (item A)": 1,
+   "registered exact (stale_pending_reevaluation, DS-362 (3)); S-PART signature 4036639278cf... recorded by the DS-378 (2) history row": 2,
+   "error at both commits; J900001 fixed in 33f66ecd (check.py removed-header fallback), the setup now stops at the O2 SUB pair window, filled by K front parts of the retained placement (README FA table, stack-candidate.json stale); reproduced at 33f66ecd, e1b21029 and 5c53fafc": 1,
+   "error at both commits; same cause as test_fixing_reach_exceptions (O2 SUB pair window, stack-candidate.json stale)": 1,
+   "error at both commits (AdmissionError stale input, as at ff82869c); the listed stale inputs follow board_files (P layout and routed draft both differ from the frozen link study) and the FA partition and K bytes": 1
+  },
+  "rows_detail": [
+   {
+    "group": "current",
+    "directory": "scripts/checks",
+    "test": "test_family_reuse.FamilyReuse.test_determinism",
+    "base": "fail",
+    "head": "fail",
+    "class": "same outcome; signature differs only by the <ROOT> path normalization (item G) or the DS-378 (2) partition.json (54fc2fda -> 40366392) or K board (a6519366 -> 3c2517d8) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/checks",
+    "test": "test_mult_common_board.MultCommon.test_deterministic_artifacts",
+    "base": "fail",
+    "head": "fail",
+    "class": "same outcome; signature differs only by the <ROOT> path normalization (item G) or the DS-378 (2) partition.json (54fc2fda -> 40366392) or K board (a6519366 -> 3c2517d8) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/checks",
+    "test": "test_osc_pcb_checkpoint.OscPcbCheckpoint.test_metadata_successor_keeps_adoption_bound_to_adopted_bytes",
+    "base": "fail",
+    "head": "fail",
+    "class": "same outcome; signature differs only by the <ROOT> path normalization (item G) or the DS-378 (2) partition.json (54fc2fda -> 40366392) or K board (a6519366 -> 3c2517d8) bytes"
+   },
+   {
+    "group": "pinned_current_tree",
+    "directory": "scripts/checks",
+    "test": "test_protection_study_applicability.ProtectionStudyApplicability.test_direct_script_runs_without_pythonpath_from_another_directory",
+    "base": "error",
+    "head": "error",
+    "class": "same outcome; signature differs only by the <ROOT> path normalization (item G) or the DS-378 (2) partition.json (54fc2fda -> 40366392) or K board (a6519366 -> 3c2517d8) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/checks/mc02_height",
+    "test": "test_audit.HeightAuditTests.test_input_pins_at_candidate_tree",
+    "base": "error",
+    "head": "error",
+    "class": "same outcome; signature differs only by the <ROOT> path normalization (item G) or the DS-378 (2) partition.json (54fc2fda -> 40366392) or K board (a6519366 -> 3c2517d8) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/checks/mc02_molex_candidate",
+    "test": "test_audit.CandidateTests.test_actual_source_comparison_never_qualifies",
+    "base": "error",
+    "head": "error",
+    "class": "same outcome; signature differs only by the <ROOT> path normalization (item G) or the DS-378 (2) partition.json (54fc2fda -> 40366392) or K board (a6519366 -> 3c2517d8) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/panel",
+    "test": "test_component_preview.ComponentPreviewSourceTest.test_receipts_and_deterministic_builds",
+    "base": "error",
+    "head": "error",
+    "class": "same outcome; signature differs only by the <ROOT> path normalization (item G) or the DS-378 (2) partition.json (54fc2fda -> 40366392) or K board (a6519366 -> 3c2517d8) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/partition",
+    "test": "test_k_bulk_resite.KBulkResite.test_service_apertures_are_report_only_under_flat_link",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/partition",
+    "test": "test_link_family.LinkFamily.test_every_reader_is_registered",
+    "base": "fail",
+    "head": "pass",
+    "class": "fixed: link-family.json reader registration in 33f66ecd"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_copper_identity.NormalizationTests.test_cli_writes_only_into_out_and_never_under_boards[out=PosixPath('/tmp/tmpf82ikmr1/repo/boards')]",
+    "base": "pass",
+    "head": null,
+    "class": "renamed: the parametrized id carries a temporary path, now normalized to <TMP> by the census recorder (item G); the <TMP> row passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_copper_identity.NormalizationTests.test_cli_writes_only_into_out_and_never_under_boards[out=PosixPath('/tmp/tmpf82ikmr1/repo/boards/x/../y')]",
+    "base": "pass",
+    "head": null,
+    "class": "renamed: the parametrized id carries a temporary path, now normalized to <TMP> by the census recorder (item G); the <TMP> row passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_copper_identity.NormalizationTests.test_cli_writes_only_into_out_and_never_under_boards[out=PosixPath('/tmp/tmpf82ikmr1/repo/boards/x/proposal')]",
+    "base": "pass",
+    "head": null,
+    "class": "renamed: the parametrized id carries a temporary path, now normalized to <TMP> by the census recorder (item G); the <TMP> row passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_copper_identity.NormalizationTests.test_cli_writes_only_into_out_and_never_under_boards[out=PosixPath('<TMP>/repo/boards')]",
+    "base": null,
+    "head": "pass",
+    "class": "renamed with <TMP> (item G), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_copper_identity.NormalizationTests.test_cli_writes_only_into_out_and_never_under_boards[out=PosixPath('<TMP>/repo/boards/x/../y')]",
+    "base": null,
+    "head": "pass",
+    "class": "renamed with <TMP> (item G), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_copper_identity.NormalizationTests.test_cli_writes_only_into_out_and_never_under_boards[out=PosixPath('<TMP>/repo/boards/x/proposal')]",
+    "base": null,
+    "head": "pass",
+    "class": "renamed with <TMP> (item G), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('/tmp/tmp_jwfi5zy/boards/fixture-native-gate/fixture-native-gate.kicad_pcb')]",
+    "base": "pass",
+    "head": null,
+    "class": "renamed: the parametrized id carries a temporary path, now normalized to <TMP> by the census recorder (item G); the <TMP> row passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('/tmp/tmp_jwfi5zy/boards/fixture-native-gate/fixture-native-gate.kicad_pro')]",
+    "base": "pass",
+    "head": null,
+    "class": "renamed: the parametrized id carries a temporary path, now normalized to <TMP> by the census recorder (item G); the <TMP> row passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('/tmp/tmp_jwfi5zy/boards/fixture-native-gate/fixture-native-gate.kicad_sch')]",
+    "base": "pass",
+    "head": null,
+    "class": "renamed: the parametrized id carries a temporary path, now normalized to <TMP> by the census recorder (item G); the <TMP> row passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('/tmp/tmp_jwfi5zy/boards/fixture-native-gate/fixture-native-gate.net')]",
+    "base": "pass",
+    "head": null,
+    "class": "renamed: the parametrized id carries a temporary path, now normalized to <TMP> by the census recorder (item G); the <TMP> row passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('/tmp/tmp_jwfi5zy/design/boards/fixture-native-gate.json')]",
+    "base": "pass",
+    "head": null,
+    "class": "renamed: the parametrized id carries a temporary path, now normalized to <TMP> by the census recorder (item G); the <TMP> row passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('<TMP>/boards/fixture-native-gate/fixture-native-gate.kicad_pcb')]",
+    "base": null,
+    "head": "pass",
+    "class": "renamed with <TMP> (item G), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('<TMP>/boards/fixture-native-gate/fixture-native-gate.kicad_pro')]",
+    "base": null,
+    "head": "pass",
+    "class": "renamed with <TMP> (item G), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('<TMP>/boards/fixture-native-gate/fixture-native-gate.kicad_sch')]",
+    "base": null,
+    "head": "pass",
+    "class": "renamed with <TMP> (item G), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('<TMP>/boards/fixture-native-gate/fixture-native-gate.net')]",
+    "base": null,
+    "head": "pass",
+    "class": "renamed with <TMP> (item G), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_route_gate.RoutingGateTests.test_report_destination_cannot_overwrite_circuit_files_or_hardlinks[path=PosixPath('<TMP>/design/boards/fixture-native-gate.json')]",
+    "base": null,
+    "head": "pass",
+    "class": "renamed with <TMP> (item G), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_sync_fixed_point.FixedPointTest.test_a_removed_and_an_added_track_are_detected_at_equal_counts",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/pcbgen",
+    "test": "test_sync_fixed_point.FixedPointTest.test_unchanged_copper_is_no_change",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/fixings",
+    "test": "test_fixings.RuledList.test_the_ruled_list_passes_the_checker",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits (fixings.json FA7 stale); the stale files_sha256 list now names the P layout board, read since 5c53fafc (DS-350 (3), item A)"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/fixings",
+    "test": "test_fixings.Staleness.test_regenerated_json_equals_the_retained_file",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits; the regenerated fixings JSON reads the P layout board since 5c53fafc (item A) and the DS-378 (2) K bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/fixings",
+    "test": "test_fixings.Staleness.test_regenerated_readme_equals_the_retained_file",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits; follows the regenerated fixings JSON (item A, DS-378 (2))"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/geometry",
+    "test": "setUpModule (test_fixing_reach_exceptions)",
+    "base": "error",
+    "head": "error",
+    "class": "error at both commits; J900001 fixed in 33f66ecd (check.py removed-header fallback), the setup now stops at the O2 SUB pair window, filled by K front parts of the retained placement (README FA table, stack-candidate.json stale); reproduced at 33f66ecd, e1b21029 and 5c53fafc"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/geometry",
+    "test": "setUpModule (test_stack_geometry)",
+    "base": "error",
+    "head": "error",
+    "class": "error at both commits; same cause as test_fixing_reach_exceptions (O2 SUB pair window, stack-candidate.json stale)"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/geometry",
+    "test": "test_links.GatePart2.test_review_3_outside_figure_counts_against_the_active_fixings",
+    "base": "fail",
+    "head": "fail",
+    "class": "fail at both commits on the same assertion (Q4305 not in the set); the printed set follows the P layout board (item A); set print order is not deterministic (the bd99788b and 241af2fa runs differ only in this order)"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/geometry",
+    "test": "test_links.RetainedFiles.test_p_small_best_option_equals_a_fresh_generation",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits; the fresh P counts follow the P layout board (item A)"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/geometry",
+    "test": "test_links.RetainedFiles.test_retained_files_equal_a_fresh_generation",
+    "base": "fail",
+    "head": "fail",
+    "class": "stale at both commits (link-candidate.json, FA7); the fresh input pins name the P layout board (item A)"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/mechanics",
+    "test": "test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+    "base": "fail",
+    "head": "fail",
+    "class": "same outcome; signature differs only by the <ROOT> path normalization (item G) or the DS-378 (2) partition.json (54fc2fda -> 40366392) or K board (a6519366 -> 3c2517d8) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/power_posts",
+    "test": "test_power_posts.AttemptA2.test_repository_sources_are_current",
+    "base": "fail",
+    "head": "fail",
+    "class": "registered exact (stale_pending_reevaluation, DS-362 (3)); S-PART signature 4036639278cf... recorded by the DS-378 (2) history row"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/power_posts",
+    "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+    "base": "fail",
+    "head": "fail",
+    "class": "registered exact (stale_pending_reevaluation, DS-362 (3)); S-PART signature 4036639278cf... recorded by the DS-378 (2) history row"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1b",
+    "test": "test_bridge.Classifier.test_a_changed_signature_is_unclassified",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1b",
+    "test": "test_bridge.Classifier.test_registered_id_and_signature",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1b",
+    "test": "test_bridge.Classifier.test_same_class_and_method_in_another_module_collides_no_more",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1b",
+    "test": "test_bridge.Classifier.test_subtest_signature",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1b",
+    "test": "test_bridge.Classifier.test_working_directory_module_and_class_fixture",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1b",
+    "test": "test_bridge.CommitBoundHistory.test_a_history_entry_matches_its_commit_only",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1b",
+    "test": "test_census_recorder.PathNormalization.test_root_and_tempfile_paths_are_normalized",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_compare.MissingTarget.test_a_run_board_without_a_target_fails",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_compare.MissingTarget.test_a_target_board_without_a_run_board_fails",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_drc_compare.DrcCompare.test_netlist_connections",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_drc_compare.DrcCompare.test_no_copper_asserts_the_unconnected_count",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_drc_compare.DrcCompare.test_pairs_compare_courtyard_items",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_drc_compare.DrcCompare.test_pairs_compare_non_copper_types",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_drc_compare.DrcCompare.test_pairs_pass",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_drc_compare.DrcCompare.test_pairs_refuse_an_empty_target",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_drc_compare.DrcCompare.test_pairs_require_parity_zero",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_list_split.Classify.test_a_listed_open_finding_is_no_stop",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_list_split.Classify.test_a_lock_placed_physical_case_is_a_stop",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_list_split.Classify.test_a_pure_rename_is_a_name_difference",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_list_split.Physical.test_a_hole_is_tested",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_list_split.Physical.test_a_k_front_slot_case",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_list_split.Physical.test_a_known_overlap_is_physical",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_list_split.Physical.test_the_latch_band_is_tested_and_exempt_packages_are_not",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_list_split.RealModel.test_main_builds_the_gate_model_with_the_real_growth",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_p_board_readers.PBoardReaders.test_a_pre_sync_snapshot_reads_the_routed_draft",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_p_board_readers.PBoardReaders.test_every_code_reference_is_registered",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/fa_stage1c",
+    "test": "test_p_board_readers.PBoardReaders.test_live_readers_point_at_the_layout_board",
+    "base": null,
+    "head": "pass",
+    "class": "new FA test (DS-378, review A-G, list split, board_files fallback), passes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/mc04_c1_capacity",
+    "test": "setUpClass (test_capacity.CurrentScene)",
+    "base": "error",
+    "head": "error",
+    "class": "error at both commits (AdmissionError stale input, as at ff82869c); the listed stale inputs follow board_files (P layout and routed draft both differ from the frozen link study) and the FA partition and K bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/mc04_e5_exchange",
+    "test": "test_study.ExchangeTests.test_all_seven_frozen_anchors_match_actual_source_representation",
+    "base": "fail",
+    "head": "fail",
+    "class": "same outcome; signature differs only by the <ROOT> path normalization (item G) or the DS-378 (2) partition.json (54fc2fda -> 40366392) or K board (a6519366 -> 3c2517d8) bytes"
+   },
+   {
+    "group": "current",
+    "directory": "scripts/stack/studies/mc04_e5_original_face",
+    "test": "test_study.OriginalFaceTests.test_source_geometry_binding_is_actual_F_not_B_relabel",
+    "base": "fail",
+    "head": "fail",
+    "class": "same outcome; signature differs only by the <ROOT> path normalization (item G) or the DS-378 (2) partition.json (54fc2fda -> 40366392) or K board (a6519366 -> 3c2517d8) bytes"
+   }
+  ]
+ },
+ "against_bd99788b": {
+  "rows": 1,
+  "class": "test_links.GatePart2.test_review_3_outside_figure_counts_against_the_active_fixings: same failure, set print order differs (not deterministic)"
+ },
+ "verdict": "PASS: 0 unclassified rows (92 baseline, 6 registered, 2 ruled DS-376 FA cause); every registered row fails on exactly its registered signature (plain census plus the uv numerical environment)"
+}

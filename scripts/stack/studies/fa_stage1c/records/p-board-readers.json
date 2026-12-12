@@ -1,0 +1,49 @@
+{
+ "decision": "review of e1b21029, item A; DS-350 (3)",
+ "rule": "the FA board of P is boards/osc-control/osc-control-layout.kicad_pcb (synced, 42 LinkId parts); code that names the routed draft is either repointed or listed here with the cause it stays",
+ "fa_board": "boards/osc-control/osc-control-layout.kicad_pcb",
+ "superseded_board": "boards/osc-control/osc-control-routed-draft.kicad_pcb",
+ "repointed": [
+  {
+   "path": "scripts/stack/geometry/stackgeom.py",
+   "what": "BOARD_FILES['P'] (read through board_files(root) by load_boards and input_hashes, and by generate.py, check.py, links.py, links_gate.py and every stack study that loads the boards through it)"
+  },
+  {
+   "path": "scripts/stack/geometry/link_net_allocation.py",
+   "what": "FRONT['P']"
+  },
+  {
+   "path": "scripts/stack/geometry/links_gate.py",
+   "what": "REQUIRED_INPUTS"
+  }
+ ],
+ "stays": [
+  {
+   "path": "scripts/stack/geometry/stackgeom.py",
+   "cause": "ROUTED_DRAFT_P, the snapshot fallback of board_files(root): a root whose layout board is absent or carries no LinkId part (a git-archive snapshot from before the FA sync, read by the mc04 studies) reads the routed draft those studies recorded; at the working tree the layout board carries the LinkId parts, so BOARD_FILES['P'] stands (merge census of 215b5705: item A had made the mc04 snapshot replays read a board their snapshot does not hold)"
+  },
+  {
+   "path": "project/osc-hole-field/instrument-preview/extract.py",
+   "cause": "FA7 row 10 (stale): the preview configuration current-hand-trial-ds338 names the pre-FA boards; it is refreshed with the preview, not in FA"
+  },
+  {
+   "path": "project/osc-hole-field/instrument-preview/test_extract.py",
+   "cause": "test of extract.py above (FA7 row 10)"
+  },
+  {
+   "path": "scripts/pcbgen/check_control_copper.py",
+   "cause": "FA7 row 14 (stale): the control copper checkpoint verifies the published routed draft and its GH-era copper; the routed draft is its subject"
+  },
+  {
+   "path": "scripts/checks/test_metadata_successor.py",
+   "cause": "the parts439 metadata-successor receipt of the routed draft binds that file's bytes; the file is the subject of the receipt"
+  },
+  {
+   "prefix": "scripts/stack/studies/",
+   "except": [
+    "scripts/stack/studies/fa_stage1c/"
+   ],
+   "cause": "historical study drivers (front_evict, front_replace, link_net_alloc, mc04_k_replace, fh12_land_clearance, fh12_variant, fa_stage1a A/B) that replay their own pinned snapshots; none is an FA gate or a regen output"
+  }
+ ]
+}

@@ -36,20 +36,40 @@ LOUD = ('ANALOGUE', 'PRECISION')
 
 # ---------------------------------------------------------------- inputs
 
+CANDIDATE_FILE = 'design/stack/geometry/stack-candidate.json'
+LINK_OPTIONS_FILE = 'design/stack/geometry/links/link-options.json'
+GATE_OPTIONS_FILE = 'design/stack/geometry/links/link-gate-options.json'
+LINK_ELECTRICAL_FILE = 'design/stack/link-electrical/inputs.json'
+
+
+def input_board_files(root=sg.ROOT):
+    files = sg.board_files(root)
+    return {k: files[k] for k in ('K',) + FRONTS + ADAPTERS}
+
+
+def load_input_files(root=sg.ROOT):
+    """Every file load_inputs() reads, so that a caller can refuse a missing one before reading anything."""
+    return list(dict.fromkeys([*sg.JSON_FILES.values(), *input_board_files(root).values(), CANDIDATE_FILE,
+                               LINK_OPTIONS_FILE, GATE_OPTIONS_FILE, LINK_ELECTRICAL_FILE, FIXING_FILE, COMPLIANCE_FILE]))
+
+
 def load_inputs(root=sg.ROOT):
     raw = sg.load_raw(root)
-    boards = sg.load_boards(raw, root, files={k: sg.BOARD_FILES[k] for k in ('K',) + FRONTS + ADAPTERS})
+    boards = sg.load_boards(raw, root, files=input_board_files(root))
     ci = sg.canonical_inputs(raw, boards)
     root = Path(root)
-    cand = json.loads((root / 'design/stack/geometry/stack-candidate.json').read_text())['candidate']
-    opts = json.loads((root / 'design/stack/geometry/links/link-options.json').read_text())
-    gopts = json.loads((root / 'design/stack/geometry/links/link-gate-options.json').read_text())
-    le = json.loads((root / 'design/stack/link-electrical/inputs.json').read_text())
+    cand = json.loads((root / CANDIDATE_FILE).read_text())['candidate']
+    opts = json.loads((root / LINK_OPTIONS_FILE).read_text())
+    gopts = json.loads((root / GATE_OPTIONS_FILE).read_text())
+    le = json.loads((root / LINK_ELECTRICAL_FILE).read_text())
     part = json.loads((root / sg.JSON_FILES['partition']).read_text())
     fl = json.loads((root / FIXING_FILE).read_text())
     cmap = json.loads((root / COMPLIANCE_FILE).read_text())
-    return {'raw': raw, 'ci': ci, 'cand': cand, 'opts': opts, 'gopts': gopts, 'class_rules': le['classes'],
+    return {'raw': raw, 'ci': ci, 'cand': cand, 'opts': opts, 'gopts': gopts, 'class_rules': le['classes'], 'tie_classes': le.get('tie_classes'),
             'partition': part, 'root': root, 'fixing_list': fl, 'compliance': cmap}
+
+
+LED_IDENTITY_KEY = 'design/spec (io_partition60.source_data)#led_identity'
 
 
 def input_hashes(inp):
@@ -57,15 +77,20 @@ def input_hashes(inp):
     paths = ['design/stack/geometry/stack-candidate.json', 'design/stack/geometry/links/link-options.json',
              'design/stack/geometry/links/link-gate-options.json', 'design/stack/geometry/check-report.json',
              'design/stack/geometry/parameters.json', sg.JSON_FILES['partition'], sg.JSON_FILES['lock']]
-    paths += [sg.BOARD_FILES[k] for k in ('K',) + FRONTS + ADAPTERS] + PROGRAM
+    paths += list(input_board_files(root).values()) + PROGRAM
     out = {p: sg.sha256_file(root / p) for p in sorted(paths)}
     # the class rules object only, so that the link-electrical results (which read this study) are not an input
     out['design/stack/link-electrical/inputs.json#classes'] = pinned_object(inp['class_rules'])
+    if inp.get('tie_classes') is not None:
+        out['design/stack/link-electrical/inputs.json#tie_classes'] = pinned_object(inp['tie_classes'])
     # the fixing list and the compliance map by the objects read, not the files (DS-89 scope a8 items 1 and 3)
     out[FIXING_FILE + '#fixings'] = pinned_object(inp['fixing_list']['fixings'])
     out[FIXING_FILE + '#access_holes'] = pinned_object(inp['fixing_list']['access_holes'])
     out[COMPLIANCE_FILE + '#inputs_sha256'] = inp['compliance']['inputs_sha256']
     out[COMPLIANCE_FILE + '#nodes'] = pinned_object(inp['compliance']['nodes'])
+    if inp.get('led_identity') is not None:
+        # DS-346 T2: the LED identity read from the specification, by the object read (gate_sites sets it)
+        out[LED_IDENTITY_KEY] = pinned_object(inp['led_identity'])
     out.update(a7_input(root))
     return out
 
@@ -144,6 +169,12 @@ def partition_kinds(part):
     return kinds
 
 
+def class_rule_list(inp):
+    """The DS-346 tie class rules (inputs.json tie_classes), then the class rules of inputs.json classes."""
+    tie = inp.get('tie_classes') or {}
+    return list(tie.get('rules', [])) + list(inp['class_rules']['rules'])
+
+
 def classify(net, kinds, rules):
     """The class rules of design/stack/link-electrical/inputs.json, first match wins (same reading as that study)."""
     ks = kinds.get(net, set())
@@ -171,10 +202,18 @@ def gate_sites(inp, rule='a8'):
     """Every site of the gate: the 191 link sites of the study and the six adapter pairs, each signal with its class.
     The adapter lines are STATIC under 'a8' (DS-79, from the schematic specification) and ANALOGUE under 'a7'."""
     kinds = partition_kinds(inp['partition'])
-    rules = inp['class_rules']['rules']
+    rules = class_rule_list(inp)
     sites = links.link_sites(inp['cand'])
     for s in sites:
         s['classes'] = [classify(n, kinds, rules) for n in s['signals']]
+    led_nets = sorted({n for s in sites for n, c in zip(s['signals'], s['classes']) if c in LED_CLASSES})
+    if led_nets:
+        # DS-346 T2: the panel LED of each LED or CLIP line, from the specification (read only when such a line exists)
+        ident = led_identity(led_nets, root=inp.get('root', sg.ROOT))
+        inp['led_identity'] = {n: ident.get(n) for n in led_nets}
+        for s in sites:
+            if any(c in LED_CLASSES for c in s['classes']):
+                s['leds'] = [ident.get(n) if c in LED_CLASSES else None for n, c in zip(s['signals'], s['classes'])]
     ad_class = inp['gopts']['adapters']['class_of_signals'][rule]
     for key, pairs in adapter_sites(inp['cand']).items():
         for p in pairs:
@@ -187,12 +226,17 @@ def gate_sites(inp, rule='a8'):
     return sites
 
 
-def circuits_needed(classes, rule='a8'):
+def circuits_needed(classes, rule='a8', leds=None):
     """Circuits a link needs, or None when LOGIC and WIPER would share it. 'a7': DS-62. 'a8': DS-62 with DS-77 (a run
     of two or more LOGIC lines takes a ground on each side and no outer position) and DS-79 (static adapter lines
-    side by side, one ground)."""
+    side by side, one ground). `leds`, parallel to classes, names the panel LED of each LED or CLIP line (None
+    elsewhere); allocation() pairs the lines by the same names, so the count and the allocation agree."""
     if 'LOGIC' in classes and 'WIPER' in classes:
         return None
+    if rule == 'a8' and any(c in TIE_CLASSES for c in classes):
+        # DS-346: the length of the tie-aware allocation sequence
+        leds = leds or [None] * len(classes)
+        return len(sequence([('n%d' % i, c, 'x', led_field(c, leds[i])) for i, c in enumerate(classes)], rule))
     if rule == 'a8' and classes and all(c == 'STATIC' for c in classes):
         return len(classes) + 1
     a = sum(1 for c in classes if c in LOUD)
@@ -203,7 +247,9 @@ def circuits_needed(classes, rule='a8'):
 
 
 # DS-78: preference for the outer signal positions; a run of two or more LOGIC lines is never outer by choice (DS-77)
-OUTER_RANK = {'WIPER': 0, 'LOGIC': 1, 'ANALOGUE': 2, 'PRECISION': 3}
+OUTER_RANK = {'WIPER': 0, 'LOGIC': 1, 'ANALOGUE': 2, 'PRECISION': 3,
+              # DS-346: tie classes never take an outer signal unit by choice (rank after a LOGIC run)
+              'TIE_INPUT': 5, 'TIE_OUTPUT': 5, 'LED': 5, 'CLIP': 5}
 LOGIC_RUN_RANK = 4
 
 
@@ -217,16 +263,82 @@ def adapter_order_key(net, order):
     return order.index(net.split('/')[-1])
 
 
+def tie_sequence(tie):
+    """DS-346: tie signals in the order TIE_OUTPUT, LED/CLIP pairs (by their 'led'), TIE_INPUT, as a list of signals
+    and None (ground); two grounds between a TIE_INPUT and any other line (T1), one elsewhere. No outer ground."""
+    extra = lambda s: s[3] if len(s) > 3 else {}  # noqa: E731
+    units = [[s] for s in tie if s[1] == 'TIE_OUTPUT']
+    pairs = {}
+    for s in tie:
+        if s[1] in LED_CLASSES:
+            pairs.setdefault(extra(s).get('led') or ('?', s[0]), []).append(s)
+    units += list(pairs.values())
+    units += [[s] for s in tie if s[1] == 'TIE_INPUT']
+    seq = []
+    for u in units:
+        if seq:
+            seq += [None] * (1 if (seq[-1][1] == 'TIE_INPUT') == (u[0][1] == 'TIE_INPUT') else 2)
+        seq += u
+    return seq
+
+
+def led_field(cls, led):
+    """The extra field of an LED or CLIP signal tuple: its panel LED, when known."""
+    return {'led': led} if cls in LED_CLASSES and led else {}
+
+
+def site_leds(site):
+    """The panel LED of each signal of a site (None for other classes or when unknown)."""
+    return site.get('leds') or [None] * len(site['classes'])
+
+
+def led_identity(names, spec_nets=None, root=sg.ROOT):
+    """{net: panel LED ref} for each net with exactly one LED member in the specification (role ending ':LED');
+    the specification is read only when called, through io_partition60.source_data(), which reads the tree it lives
+    in: another root is refused rather than read from the wrong tree."""
+    if spec_nets is None:
+        sys.path.insert(0, str(sg.ROOT / 'scripts/checks'))
+        import io_partition60 as ip
+        if Path(root).resolve() != ip.ROOT.resolve():
+            raise ValueError('led_identity: the specification is read from %s, not from %s' % (ip.ROOT, root))
+        spec_nets = ip.source_data()[1]
+    out = {}
+    for n in names:
+        leds = sorted({m['ref'] for m in spec_nets.get(n, ()) if m['role'].endswith(':LED')})
+        if len(leds) == 1:
+            out[n] = leds[0]
+    return out
+
+
 def allocation(signals, n, rule='a8', adapter_order=None):
-    """Positions 1..n: each a signal (net, class, site), a ground or unused. 'a7': DS-62 as in attempt a7. 'a8': DS-62
-    with DS-77 to DS-79 (rule text in link-gate-options.json allocation)."""
+    """Positions 1..n: each a signal (net, class, site[, fields]), a ground or unused. 'a7': DS-62 as in attempt a7.
+    'a8': DS-62 with DS-77 to DS-79 (rule text in link-gate-options.json allocation)."""
+    seq = sequence(signals, rule, adapter_order)
+    if len(seq) > n:
+        raise ValueError('allocation needs %d positions, link has %d' % (len(seq), n))
+    out = []
+    for i in range(n):
+        if i < len(seq):
+            x = seq[i]
+            out.append({'pos': i + 1, 'kind': 'ground'} if x is None else
+                       {'pos': i + 1, 'kind': 'signal', 'net': x[0], 'class': x[1], 'site': x[2],
+                        **(x[3] if len(x) > 3 else {})})
+        else:
+            out.append({'pos': i + 1, 'kind': 'unused'})
+    return out
+
+
+def sequence(signals, rule='a8', adapter_order=None):
+    """The ordered signals and grounds (None) of allocation(), without the unused tail."""
     static = rule == 'a8' and signals and all(s[1] == 'STATIC' for s in signals)
-    bad = [s for s in signals if s[1] not in LOUD + QUIET] if not static else []
+    allowed = LOUD + QUIET + (TIE_CLASSES if rule == 'a8' else ())
+    bad = [s for s in signals if s[1] not in allowed] if not static else []
     if bad:
         # review finding 9 of part 1: a class outside DS-62 (or STATIC beside other classes) is refused, not dropped
         raise ValueError('allocation: class %s of %s is not allowed on this link' % (bad[0][1], bad[0][0]))
     loud = [s for s in signals if s[1] in LOUD]
     quiet = [s for s in signals if s[1] in QUIET]
+    tie = tie_sequence([s for s in signals if s[1] in TIE_CLASSES]) if not static else []
     if static:
         by = sorted(signals, key=lambda s: adapter_order_key(s[0], adapter_order))
         seq = []
@@ -245,7 +357,16 @@ def allocation(signals, n, rule='a8', adapter_order=None):
         for i, u in enumerate(units):
             if i:
                 seq.append(None)
+                if tie and i == 1 and tie[-1][1] == 'TIE_INPUT':
+                    seq.append(None)
             seq += u
+            if tie and i == 0:
+                # DS-346: the tie part sits inside the link, after the first unit, so DS-78 still picks the outer units
+                seq += [None] * (2 if tie[0][1] == 'TIE_INPUT' else 1) + tie
+        if tie and not units:
+            seq = [None] + tie + [None]
+        elif tie and len(units) == 1:
+            seq.append(None)
         if rule == 'a8' and units:
             if unit_rank([x[1] for x in units[0]]) == LOGIC_RUN_RANK:
                 seq.insert(0, None)
@@ -253,17 +374,7 @@ def allocation(signals, n, rule='a8', adapter_order=None):
                 seq.append(None)
         if not any(x is None for x in seq):
             seq.append(None)
-    if len(seq) > n:
-        raise ValueError('allocation needs %d positions, link has %d' % (len(seq), n))
-    out = []
-    for i in range(n):
-        if i < len(seq):
-            x = seq[i]
-            out.append({'pos': i + 1, 'kind': 'ground'} if x is None else
-                       {'pos': i + 1, 'kind': 'signal', 'net': x[0], 'class': x[1], 'site': x[2]})
-        else:
-            out.append({'pos': i + 1, 'kind': 'unused'})
-    return out
+    return seq
 
 
 def signal_units(positions):
@@ -276,6 +387,64 @@ def signal_units(positions):
             out.append((cur[0]['pos'], cur[-1]['pos'], [x['class'] for x in cur]))
             cur = []
     return out
+
+
+# DS-346 (Addendum 4, 5c): panel-tie classes and the DS-343 / tie-review position terms T1 to T4. They apply only to
+# a link that carries a tie class; until the relocation file marks panel-tie blocks no net has one.
+TIE_CLASSES = ('TIE_INPUT', 'TIE_OUTPUT', 'LED', 'CLIP')
+LED_CLASSES = ('LED', 'CLIP')
+LED_KEEP_CLEAR = ('TIE_INPUT', 'PRECISION', 'ANALOGUE')
+
+
+def same_led(a, b):
+    """The two nets of one panel LED (T2): both LED or CLIP lines that name the same LED in their 'led' field."""
+    return a['class'] in LED_CLASSES and b['class'] in LED_CLASSES and bool(a.get('led')) and a.get('led') == b.get('led')
+
+
+def tie_term_errors(positions):
+    """T1 to T4 of DS-346 on one link. 'Within two positions' reads |i - j| <= 2 and 'at least two positions from'
+    reads |i - j| >= 2 (ASSUMED readings). An LED line names its LED in 'led'; a gate output carries 'gate': true,
+    taken from the specification role by the allocation step."""
+    errs = []
+    n = len(positions)
+    at = {p['pos']: p for p in positions}
+
+    def cls(i):
+        p = at.get(i)
+        return p['class'] if p is not None and p['kind'] == 'signal' else None
+
+    def clear(i):
+        p = at.get(i)
+        return p is None or p['kind'] in ('ground', 'unused', 'spare')
+
+    for p in positions:
+        if p['kind'] != 'signal' or p['class'] not in TIE_CLASSES:
+            continue
+        i, c = p['pos'], p['class']
+        if i in (1, n):
+            errs.append('T%d: %s (%s) takes outer position %d' % ({'TIE_INPUT': 1, 'TIE_OUTPUT': 4}.get(c, 2), p['net'], c, i))
+        if c == 'TIE_INPUT':
+            for j in (i - 2, i - 1, i + 1, i + 2):
+                if 1 <= j <= n and not clear(j) and cls(j) != 'TIE_INPUT':
+                    errs.append('T1: %s (TIE_INPUT) has %s (%s) within two positions' % (p['net'], at[j]['net'], cls(j)))
+        elif c in LED_CLASSES:
+            mates = [q for q in positions if q is not p and q['kind'] == 'signal' and same_led(p, q)]
+            if not p.get('led'):
+                errs.append('T2: %s (%s) names no LED' % (p['net'], c))
+            elif len(mates) != 1 or abs(mates[0]['pos'] - i) != 1:
+                errs.append('T2: %s (%s) is not adjacent to the other net of LED %s' % (p['net'], c, p['led']))
+            else:
+                outer = i - 1 if mates[0]['pos'] > i else i + 1
+                if 1 <= outer <= n and not clear(outer):
+                    errs.append('T2: %s (%s) has %s (%s) on its outer side' % (p['net'], c, at[outer]['net'], cls(outer)))
+            for j in (i - 1, i + 1):
+                if cls(j) in LED_KEEP_CLEAR:
+                    errs.append('T3: %s (%s) is beside %s (%s)' % (p['net'], c, at[j]['net'], cls(j)))
+        elif c == 'TIE_OUTPUT' and p.get('gate'):
+            for j in (i - 1, i + 1):
+                if cls(j) == 'TIE_INPUT':
+                    errs.append('T4: gate output %s is beside %s (TIE_INPUT)' % (p['net'], at[j]['net']))
+    return errs
 
 
 def allocation_errors(positions, rule='a8', adapter_order=None):
@@ -298,11 +467,14 @@ def allocation_errors(positions, rule='a8', adapter_order=None):
         if p['kind'] in gnd:
             prev = None
         elif p['kind'] == 'signal':
-            if prev is not None and not (prev['class'] == p['class'] and p['class'] in QUIET + (('STATIC',) if static else ())):
+            if prev is not None and not (prev['class'] == p['class'] and p['class'] in QUIET + (('STATIC',) if static else ())) \
+                    and not same_led(prev, p):
                 errs.append('%s (%s) beside %s (%s) without a ground' % (prev['net'], prev['class'], p['net'], p['class']))
             prev = p
     if rule != 'a8':
         return errs
+    if classes & set(TIE_CLASSES):
+        errs.extend(tie_term_errors(positions))
     if static:
         want = [x for x in adapter_order]
         got = []
@@ -340,13 +512,13 @@ def gate_cluster(sites, n, join_radius, prefix, rule='a8'):
         seed = min(rem, key=lambda s: (-round(math.hypot(s['xy'][0] - cx, s['xy'][1] - cy), 6), s['id']))
         members = [seed]
         rem.remove(seed)
-        need0 = circuits_needed(seed['classes'], rule)
+        need0 = circuits_needed(seed['classes'], rule, site_leds(seed))
         if need0 is None or need0 > n:
             k += 1
             out.append({'id': '%s%02d' % (prefix, k), 'centre': [r4(seed['xy'][0]), r4(seed['xy'][1])],
                         'members': [seed['id']], 'site_distances_mm': [0.0], 'oversize': need0})
             continue
-        cls = list(seed['classes'])
+        cls, lds = list(seed['classes']), list(site_leds(seed))
         while True:
             mx, my = links._centroid(members)
             cands = []
@@ -354,7 +526,7 @@ def gate_cluster(sites, n, join_radius, prefix, rule='a8'):
                 d = round(math.hypot(s['xy'][0] - mx, s['xy'][1] - my), 6)
                 if d > join_radius:
                     continue
-                need = circuits_needed(cls + s['classes'], rule)
+                need = circuits_needed(cls + s['classes'], rule, lds + site_leds(s))
                 if need is not None and need <= n:
                     cands.append((d, s['id'], s))
             if not cands:
@@ -363,6 +535,7 @@ def gate_cluster(sites, n, join_radius, prefix, rule='a8'):
             members.append(s)
             rem.remove(s)
             cls += s['classes']
+            lds += site_leds(s)
         k += 1
         mx, my = links._centroid(members)
         out.append({'id': '%s%02d' % (prefix, k), 'centre': [r4(mx), r4(my)], 'members': sorted(s['id'] for s in members),
@@ -406,7 +579,8 @@ def stable_clusters(sites, base, n, join_radius, prefix, rule='a8'):
             d = round(math.hypot(s['xy'][0] - cx, s['xy'][1] - cy), 6)
             if d > join_radius:
                 continue
-            need = circuits_needed([k for m in ms for k in m['classes']] + list(s['classes']), rule)
+            need = circuits_needed([k for m in ms for k in m['classes']] + list(s['classes']), rule,
+                                   [k for m in ms for k in site_leds(m)] + site_leds(s))
             if need is None or need > n:
                 continue
             if best is None or (d, cid) < best[0]:
@@ -417,7 +591,7 @@ def stable_clusters(sites, base, n, join_radius, prefix, rule='a8'):
     out = []
     for cid, ms in kept:
         c = _finish_cluster(cid, ms)
-        need = circuits_needed([k for m in ms for k in m['classes']], rule)
+        need = circuits_needed([k for m in ms for k in m['classes']], rule, [k for m in ms for k in site_leds(m)])
         if need is None or need > n:
             if len(ms) > 1:
                 raise ValueError('baseline link %s no longer fits %d circuits' % (cid, n))
@@ -549,7 +723,8 @@ class GateModel(links.Model):
             self.panel[key] = {r['ref'] for r in lock if r.get('domain') == 'O' and r['ref'] in refs}
             drop = {s['front_replaces'] for s in ad if s['front_board'] == key} if adapters else set()
             self.dropped[key] = sorted(drop)
-            obs = sg.Obstacles(ci['boards'][key], model, drop=frozenset(drop))
+            self.link_parts[key] = sg.link_part_refs(Path(inp['root']) / sg.board_files(inp['root'])[key])  # DS-377 (2)
+            obs = sg.Obstacles(ci['boards'][key], model, drop=frozenset(drop) | self.link_parts[key])
             for face in 'FB':
                 d, fb = sg.RectIndex(), sg.RectIndex()
                 for rect, (ref, kind) in obs.index[face].items:
@@ -959,6 +1134,275 @@ def hold_errors(gopts, links_out):
     return errs
 
 
+REBIND_KEYS = {'link', 'front_board', 'centre', 'slot_centre', 'direction', 'front_extension_mm', 'K_extension_mm',
+               'cause', 'ruling'}
+
+
+def position_rebinds(gopts):
+    """The ruled position rebinds of link-gate-options.json (DS-367, DS-368): each names one placed link by id, front
+    board and search centre, and the slot centre, direction and tail extensions of its target boards. A rebound link
+    is not searched: its geometry is built at those values after the search and part 2, which are unchanged."""
+    rebinds = (gopts.get('position_rebinds') or {}).get('value', [])
+    seen = set()
+    for b in rebinds:
+        missing = REBIND_KEYS - set(b)
+        if missing:
+            raise ValueError('position rebind %s lacks %s' % (b.get('link'), sorted(missing)))
+        if b['direction'] not in set(DIR_NAMES.values()):
+            raise ValueError('position rebind %s: unknown direction %s' % (b['link'], b['direction']))
+        if b['link'] in seen:
+            raise ValueError('position rebind %s: listed twice' % b['link'])
+        if min(b['front_extension_mm'], b['K_extension_mm']) < 0:
+            raise ValueError('position rebind %s: negative tail extension' % b['link'])
+        seen.add(b['link'])
+    return rebinds
+
+
+def apply_rebinds(ctx, out):
+    """Build each rebound link at its ruled position (no search) and record the searched geometry it replaces. A
+    rebind whose link is missing, unplaced or at another search centre is stale; a rebind whose cable is too short
+    for its tails is refused. The gate screens are recorded, not used to move the link."""
+    by = {x['id']: x for x in out}
+    names = {v: k for k, v in DIR_NAMES.items()}
+    for b in position_rebinds(ctx.gopts):
+        rec = by.get(b['link'])
+        if rec is None or not rec.get('placed') or rec.get('gone'):
+            raise ValueError('position rebind %s: link missing or not placed' % b['link'])
+        if rec['front_board'] != b['front_board'] or [r4(v) for v in rec['centre']] != [r4(v) for v in b['centre']]:
+            raise ValueError('position rebind %s: the link search centre changed (%s %s); the rebind is stale'
+                             % (b['link'], rec['front_board'], rec['centre']))
+        size = rec_size(ctx, rec)
+        (sx, sy), d = b['slot_centre'], names[b['direction']]
+        ef, ek = r4(b['front_extension_mm']), r4(b['K_extension_mm'])
+        geo = GeoMaker(size, ctx.opts, ctx.hard).full(sx, sy, d, ef, ek)
+        front = rec['front_board']
+        need = ctx.need(front, geo['a_mm'], geo['b_mm'])
+        if need > size['cable_length_mm'] + 1e-9:
+            raise ValueError('position rebind %s: cable %g mm is short of the %g mm its tails need'
+                             % (b['link'], size['cable_length_mm'], need))
+        ctx.model.memo_for(rec['id'])
+        disp = displaced(ctx.model, front, geo, ctx.latch)
+        dist = math.hypot(sx - rec['centre'][0], sy - rec['centre'][1])
+        cost = len(disp['front B']) + len(k_union(disp)) + ctx.w * (dist + ef + ek)
+        ctx.model.drop_memo(rec['id'])
+        searched = {k: rec[k] for k in ('slot_centre', 'direction', 'geometry', 'displaced')}
+        rec.update({'slot_centre': [sx, sy], 'direction': b['direction'], 'slot_distance_from_centre_mm': r4(dist),
+                    'geometry': geo, 'displaced': disp, 'lengthened_tail': ef > 0 or ek > 0,
+                    'trim_leads': trim_list(ctx.model, front, geo),
+                    'under_tails': links.under_tails(ctx.model, front, geo),
+                    'cable_needed_mm': need, 'loop_mm': r4(size['cable_length_mm'] - need), 'cost': r4(cost),
+                    'compliance_mm_per_N': cvalue(ctx.cmap, geo['K_connector']),
+                    'position_rebind': {'ruling': b['ruling'], 'cause': b['cause'], 'searched': searched,
+                                        'gate_screens': []}})
+    # the screens read the final placed set, with every rebind applied
+    for b in position_rebinds(ctx.gopts):
+        rec = by[b['link']]
+        ctx.model.memo_for(rec['id'])
+        screens = all_screens(ctx, placed_index(out, skip=(rec['id'],)), rec['front_board'], rec['geometry'], rec_own(rec))
+        ctx.model.drop_memo(rec['id'])
+        rec['position_rebind']['gate_screens'] = [list(s) for s in screens]
+        errs = open_finding_errors(rec['id'], screens, open_findings(ctx.gopts))
+        if errs:
+            raise ValueError('; '.join(errs))
+        if screens:
+            rec['position_rebind']['open_finding'] = True
+            for s, d in screens:
+                print('OPEN FINDING (DS-369, DS-370): %s: %s, depth %g mm' % (rec['id'], s, d), file=sys.stderr)
+    ctx.model.memo_for(None)
+
+
+def all_screens_check(ctx, out, ways=None):
+    """DS-371 closing rule: all_screens over every placed link, not only the rebound ones. The rows it finds are the
+    complete list of open findings; each must be a listed row at exactly its depth, and a listed row it does not find
+    is stale. Returns the record block; raises on any difference."""
+    findings = open_findings(ctx.gopts)
+    rows, errs, checked = [], [], 0
+    for r in out:
+        if not r.get('placed') or r.get('gone'):
+            continue
+        checked += 1
+        ctx.model.memo_for(r['id'])
+        shrink = 0.0
+        if (ways or {}).get(r['id']) == 4:
+            shrink = r4(val(ctx.gopts['field']['growth_mm']) - val(ctx.gopts['ways_out']['way_4_field_growth_mm']))
+        screens = all_screens(ctx, placed_index(out, skip=(r['id'],)), r['front_board'], r['geometry'], rec_own(r), shrink)
+        ctx.model.drop_memo(r['id'])
+        errs += open_finding_errors(r['id'], screens, findings)
+        rows += [{'link': r['id'], 'screen': s, 'depth_mm': d} for s, d in screens]
+    ctx.model.memo_for(None)
+    errs += ['open finding %s: listed, but its link is not placed' % k for k in findings
+             if k not in {r['id'] for r in out if r.get('placed') and not r.get('gone')}]
+    if errs:
+        raise ValueError('; '.join(errs))
+    return {'rule': 'DS-371: every failing screen of every placed link (links_gate.all_screens); the rows are the complete '
+                    'list of open findings and equal link-gate-options.json position_rebinds.open_findings',
+            'links_checked': checked, 'rows': rows}
+
+
+def _seg_dist(r, a, b):
+    """Distance from rect `r` to the axis-parallel segment a-b."""
+    (xa, ya), (xb, yb) = a, b
+    dx = max(min(xa, xb) - r[2], 0.0, r[0] - max(xa, xb))
+    dy = max(min(ya, yb) - r[3], 0.0, r[1] - max(ya, yb))
+    return math.hypot(dx, dy)
+
+
+def k_body_composition(params, k_real):
+    """DS-366 step 6: boards.K equals the k_body_outline body less its cut-out rect. Returns the errors."""
+    body = (params.get('k_body_outline') or {})
+    if not body:
+        return []
+    x0, y0, x1, y1 = body['cutout_rect']
+    errs = []
+    if abs(links.poly_area(body['outline']) - (x1 - x0) * (y1 - y0) - links.poly_area(k_real)) > 1e-6:
+        errs.append('boards.K area is not the K body area less the cut-out')
+    if not sg.rect_inside_poly(body['cutout_rect'], body['outline'], 0.0):
+        errs.append('the K cut-out is not inside the K body')
+    corners = {(x0, y0), (x1, y0), (x1, y1), (x0, y1)}
+    if not {tuple(v) for v in k_real} <= {tuple(v) for v in body['outline']} | corners:
+        errs.append('a boards.K vertex is neither a K body vertex nor a cut-out corner')
+    return errs
+
+
+def k_outline_legality(ctx, out, k_real, cut, supports, notch_links=()):
+    """DS-366 step 6 rule: the search runs on the pre-cut-out K body; every placed link is legal on the real boards.K
+    outline: slot inside with the slot web, K field inside with the board-edge margin, K tail on board material and no
+    K rect over a support collar. The DS-345 notch exception (as limited by DS-367) covers a listed slot whose only
+    edge inside the web is the open cut-out edge, with slot, K field and K tail on board material. Raises on an error."""
+    mg, web = ctx.model.margin, ctx.web
+    segs = [(k_real[i], k_real[(i + 1) % len(k_real)]) for i in range(len(k_real))]
+    open_edge = sorted([[cut[2], cut[1]], [cut[2], cut[3]]])
+    errs, notched, checked = [], [], 0
+    for r in out:
+        if not r.get('placed') or r.get('gone'):
+            continue
+        checked += 1
+        g, lid = r['geometry'], r['id']
+        slot_ok = sg.rect_inside_poly(g['slot'], k_real, web)
+        if not slot_ok and lid in notch_links:
+            short = [sorted([list(a), list(b)]) for a, b in segs if _seg_dist(g['slot'], a, b) < web - 1e-9]
+            on = all(sg.rect_inside_poly(g[k], k_real, 0.0) and not sg.inter(g[k], cut)
+                     for k in ('slot', 'K_connector', 'K_tail'))
+            slot_ok = short == [open_edge] and on and g['slot'][0] >= cut[2]
+            if slot_ok:
+                notched.append({'link': lid, 'gap_to_cut_out_edge_mm': r4(g['slot'][0] - cut[2])})
+        if not slot_ok:
+            errs.append('%s: slot within %.1f mm of the real K edge or outside K' % (lid, web))
+        if not sg.rect_inside_poly(g['K_connector'], k_real, mg):
+            errs.append('%s: K field outside the real K outline less %.2f mm' % (lid, mg))
+        if not sg.rect_inside_poly(g['K_tail'], k_real, 0.0):
+            errs.append('%s: K tail off the real K outline' % lid)
+        for (x, y), d in supports:
+            for k in ('slot', 'K_connector', 'K_tail'):
+                q = g[k]
+                if math.hypot(max(q[0] - x, 0, x - q[2]), max(q[1] - y, 0, y - q[3])) <= d / 2:
+                    errs.append('%s: %s meets the support collar at (%g, %g), d %g' % (lid, k, x, y, d))
+    if errs:
+        raise ValueError('K outline legality (DS-366 step 6): ' + '; '.join(errs))
+    return {'rule': 'DS-366 step 6: search on parameters.json k_body_outline; legality on the real boards.K outline '
+                    '(slot web %.1f mm, K field margin %.2f mm, K tail on board material, support collars); the DS-345 '
+                    'notch exception as limited by DS-367' % (web, mg),
+            'links_checked': checked, 'notch_exceptions': notched,
+            'composition': 'boards.K = k_body_outline less cutout_rect'}
+
+
+def open_findings(gopts):
+    """DS-369, DS-370: the listed open findings of the position rebinds, by link (one row per screen and pad)."""
+    out = {}
+    for f in (gopts.get('position_rebinds') or {}).get('open_findings', []):
+        out.setdefault(f['link'], []).append(f)
+    return out
+
+
+def panel_hits(model, key, rect):
+    """Every panel-hardware part whose rear-face pads `rect` meets, with its deepest pad penetration."""
+    hits = {}
+    for _, (kind, g, label) in model.forb[(key, 'B')].near(rect):
+        if kind == 'rect' and label.startswith('panel hardware') and sg.inter(rect, g):
+            d = r4(sg.overlap_depth(rect, g))
+            hits[label] = max(hits.get(label, d), d)
+    return sorted(hits.items())
+
+
+def all_screens(ctx, placed, front, geo, own, shrink=0.0):
+    """DS-370: every failing screen of one link, not only the first the search meets: the search screens
+    (evaluate), each panel-hardware part under the front field and under the first 4.0 mm of the front tail, and the
+    forbidden items under the front tail and the K field and tail. Sorted (screen, depth) pairs."""
+    model = ctx.model
+    out = set()
+    first = ctx.evaluate(placed, front, geo, own, shrink)
+    if first:
+        out.add((first[0], first[1]))
+    # `shrink`: way 4 of DS-84 grows the field less against panel pads, for that link alone (as the search screens it)
+    for rect, what in ((sg.grow(geo['front_connector'], -shrink) if shrink else geo['front_connector'], 'front field'),
+                       (geo.get('front_tail_first'), 'first %.1f mm of the front tail' % geo['tail_rule_hard_mm'])):
+        if rect:
+            for label, d in panel_hits(model, front, rect):
+                out.add(('%s on %s' % (what, label), d))
+    for key, rect, tail, what in ((front, geo['front_tail'], True, 'front tail'), ('K', geo['K_connector'], False, 'K field'),
+                                  ('K', geo['K_tail'], True, 'K tail')):
+        h = model.forbidden(key, 'B', rect, tail=tail)
+        if h and not h[0].startswith('panel hardware'):
+            out.add(('%s on %s' % (what, h[0]), h[1]))
+    return sorted(out, key=lambda s: (s[0], -1 if s[1] is None else s[1]))
+
+
+def open_finding_errors(lid, screens, findings):
+    """DS-369, DS-370: a rebound link passes only when each of its failing screens is a listed row (link, screen and
+    pad) at exactly its listed depth; a deeper or other screen, or an unlisted link, fails; a listed row that no
+    screen meets is stale. Open findings are never accepted exceptions."""
+    rows = findings.get(lid, [])
+    errs = []
+    seen = set()
+    for s, d in screens:
+        f = next((i for i, x in enumerate(rows) if x['screen'] == s), None)
+        if f is None:
+            errs.append('position rebind %s: %s, depth %s mm, is not a listed open finding' % (lid, s, d))
+        elif d is None or abs(rows[f]['depth_mm'] - d) > 1e-9:
+            errs.append('open finding %s: %s at %s mm, not the listed %s mm' % (lid, s, d, rows[f]['depth_mm']))
+        else:
+            seen.add(f)
+    for i, x in enumerate(rows):
+        if i not in seen and not any(x['screen'] == s for s, _ in screens):
+            errs.append('open finding %s: %s is listed, but no screen meets it; the row is stale' % (lid, x['screen']))
+    return errs
+
+
+def searched_links(links_):
+    """The link records as part 2 saw them: each rebound link at its searched slot, geometry and displaced lists
+    (part 2 stays the record of the searched positions, DS-367 to DS-369)."""
+    out = []
+    for r in links_:
+        s = (r.get('position_rebind') or {}).get('searched')
+        out.append(dict(r, **s) if s else r)
+    return out
+
+
+def rebound_record(gopts, r):
+    """The ruled rebind a link record carries at its ruled slot, direction and extensions, else None."""
+    if 'position_rebind' not in r:
+        return None
+    b = next((x for x in position_rebinds(gopts) if x['link'] == r['id']), None)
+    g = r['geometry']
+    if b is None or r['slot_centre'] != b['slot_centre'] or r['direction'] != b['direction'] or \
+            abs(g['front_extension_mm'] - b['front_extension_mm']) > 1e-9 or abs(g['K_extension_mm'] - b['K_extension_mm']) > 1e-9:
+        return None
+    return b
+
+
+def rebind_errors(gopts, links_out):
+    """A rebind whose link does not carry it at the ruled slot is stale or unmatched."""
+    by = {x['id']: x for x in links_out}
+    errs = []
+    for b in position_rebinds(gopts):
+        r = by.get(b['link'])
+        if r is None or 'position_rebind' not in r:
+            errs.append('position rebind %s: not applied' % b['link'])
+        elif r['slot_centre'] != b['slot_centre'] or r['direction'] != b['direction']:
+            errs.append('position rebind %s: placed at %s %s, not the ruled slot' % (b['link'], r['slot_centre'], r['direction']))
+    return errs
+
+
 def search(ctx, placed, front, centre, size, own, lengthen=True, offsets=None, limit=None, collect=None, accept=None):
     """The cheapest legal candidate (cost, key, geo, disp, d, slot, dist) or None, and the rejection tally.
     `limit`: a candidate costing more is not legal (the improvement pass). `collect`: return up to that many legal
@@ -1018,10 +1462,11 @@ def smallest_miss(tally):
 # ---------------------------------------------------------------- placement of the gate option
 
 def link_record(ctx, lid, joint, front, members, site_by, size):
-    sig = [(n, c, m) for m in members for n, c in zip(site_by[m]['signals'], site_by[m]['classes'])]
-    classes = [c for _, c, _ in sig]
+    sig = [(n, c, m, led_field(c, led)) for m in members
+           for n, c, led in zip(site_by[m]['signals'], site_by[m]['classes'], site_leds(site_by[m]))]
+    classes = [x[1] for x in sig]
     n = size['circuits']
-    need = circuits_needed(classes, ctx.rule)
+    need = circuits_needed(classes, ctx.rule, [x[3].get('led') for x in sig])
     pos = allocation(sig, n, ctx.rule, ctx.adapter_order) if need is not None and need <= n else []
     return {'id': lid, 'joint': joint, 'front_board': front, 'members': list(members),
             'signals': len(sig), 'grounds': sum(1 for p in pos if p['kind'] == 'ground'),
@@ -1630,6 +2075,11 @@ CHAIN_REGEN = 'python3 scripts/stack/geometry/links_gate.py --chain'
 A7_FILE = links.LINK_DIR / 'link-gate-a7-comparisons.json'
 
 
+# partition-input.json supports collar_diameter_mm; DS-345 notch as limited by DS-367 (JL-K-JL-L05 only)
+K_SUPPORT_COLLAR_MM = 3.2
+K_NOTCH_LINKS = ('JL-K-JL-L05',)
+
+
 def gate_run(inp, flags):
     flags = dict(RECORD, **flags)
     sites = gate_sites(inp, flags['allocation'])
@@ -1649,6 +2099,23 @@ def generate(root=sg.ROOT):
     ref = [r for r in out if 'refinement' in r]
     refinement = refinement_block(rg, ref, out)
     part2 = p2.run(ctx, inp, out, {x['id']: x for x in sites})
+    if position_rebinds(inp['gopts']):
+        # DS-367, DS-368: after the unchanged search and part 2 (ways out, consolidation, replacement), which stay the
+        # record of the searched positions; the rebound links' latch reach is read at their ruled positions
+        apply_rebinds(ctx, out)
+        _latch(ctx, out)
+    screens_check = all_screens_check(ctx, out, {k: w['way'] for k, w in part2['ways_out'].get('per_link', {}).items()}) \
+        if position_rebinds(inp['gopts']) else None
+    legality = None
+    if 'k_body_outline' in inp['ci']['parameters']:
+        k_real = ctx.model.real_outline['K']
+        comp = k_body_composition(inp['ci']['parameters'], k_real)
+        if comp:
+            raise ValueError('; '.join(comp))
+        k_part = [b for b in inp['ci']['partition']['boards'] if b['board_key'] == 'K'][0]
+        legality = k_outline_legality(ctx, out, k_real, inp['ci']['parameters']['k_body_outline']['cutout_rect'],
+                                      [(xy, K_SUPPORT_COLLAR_MM) for xy in k_part['supports_mm']],
+                                      K_NOTCH_LINKS)
     s, refs = summarise(ctx, out)
     hashes = input_hashes(inp)
     hashes.update(p2.part2_hashes(inp))
@@ -1689,7 +2156,11 @@ def generate(root=sg.ROOT):
             'part_2_of_a7': json.loads(A7_FILE.read_text())['record_totals'] if A7_FILE.exists() else None,
             'refs': refs,
             'links': out}
-    errs = hold_errors(inp['gopts'], out)
+    if legality is not None:
+        doc['k_outline_legality'] = legality
+    if screens_check is not None:
+        doc['all_screens_check'] = screens_check
+    errs = hold_errors(inp['gopts'], out) + rebind_errors(inp['gopts'], out)
     if errs:
         raise ValueError('; '.join(errs))
     import links_gate_c6 as c6
@@ -1789,6 +2260,13 @@ def cached_model(inp, sites, flags):
     return _MODELS[key][2]
 
 
+def led_field_errors(tag, positions, led_of):
+    """An LED or CLIP position whose recorded 'led' is not the specification's LED for its net."""
+    return ['%s: %s records LED %s, the specification gives %s' % (tag, p['net'], p.get('led'), led_of.get(p['net']))
+            for p in positions
+            if p['kind'] == 'signal' and p['class'] in LED_CLASSES and p.get('led') != led_of.get(p['net'])]
+
+
 def check(doc, inp, sites=None):
     """Errors of the gate file. Nothing recorded is trusted: the run's inputs come from the recorded flags; joint, front
     board and size are checked against the sites and the ladder; tail extensions against the step and the spare;
@@ -1800,6 +2278,7 @@ def check(doc, inp, sites=None):
     flags = dict(RECORD, **doc.get('flags', {}))
     sites = sites or gate_sites(inp, flags['allocation'])
     site_by = {s['id']: s for s in sites}
+    led_of = {n: led for s in sites for n, led in zip(s['signals'], site_leds(s)) if led}
     model = cached_model(inp, sites, flags)
     ctx = Ctx(inp, model, flags)
     gopts = inp['gopts']
@@ -1846,7 +2325,7 @@ def check(doc, inp, sites=None):
                 errs.append('%s: gone (%s) but still carries signals or a place' % (tag, r['gone']))
             continue
         classes = [x[1] for x in want]
-        need = circuits_needed(classes, ctx.rule) if want else None
+        need = circuits_needed(classes, ctx.rule, [led_of.get(x[0]) for x in want]) if want else None
         recorded_need = r.get('c6_circuits_needed', r['circuits_needed']) if c6_valid else r['circuits_needed']
         if want and need != recorded_need:
             errs.append('%s: records %s circuits needed, the rule gives %s' %
@@ -1863,6 +2342,7 @@ def check(doc, inp, sites=None):
         got = sorted((p['net'], p['class'], p['site']) for p in pos if p['kind'] == 'signal')
         if got != want:
             errs.append('%s: the order does not carry exactly the signals of its sites with their classes' % tag)
+        errs += led_field_errors(tag, pos, led_of)
         for p in pos:
             if p['kind'] == 'signal':
                 k = (p['site'], p['net'])
@@ -1888,8 +2368,10 @@ def check(doc, inp, sites=None):
         g0 = r['geometry']
         spare = ctx.spare(r['front_board'], size)
         ef, ek = g0['front_extension_mm'], g0['K_extension_mm']
+        rebound = rebound_record(gopts, r)
         for nm, e in (('front', ef), ('K', ek)):
-            if e < -1e-9 or abs(e / ctx.step - round(e / ctx.step)) > 1e-6:
+            # DS-367 to DS-369: a rebound link's extensions are the target boards', not a search step
+            if e < -1e-9 or (not rebound and abs(e / ctx.step - round(e / ctx.step)) > 1e-6):
                 errs.append('%s: %s tail extension %s mm is not a non-negative multiple of %s mm' % (tag, nm, e, ctx.step))
         if ef + ek > spare + 1e-9:
             errs.append('%s: tail extensions %s + %s mm exceed the spare %s mm of the cable' % (tag, ef, ek, spare))
@@ -1918,6 +2400,15 @@ def check(doc, inp, sites=None):
         elif 'field_growth_against_panel_pads_mm' in r:
             errs.append('%s: a reduced field growth on a link that does not take way 4' % tag)
         why = ctx.evaluate(others, r['front_board'], geo, rec_own(r), shrink)
+        if rebound:
+            # DS-369, DS-370: every failing screen must be a listed open finding at exactly its depth
+            screens = all_screens(ctx, others, r['front_board'], geo, rec_own(r))
+            listed = open_finding_errors(r['id'], screens, open_findings(gopts))
+            errs += ['%s: %s' % (tag, e) for e in listed]
+            if [list(s) for s in screens] != r['position_rebind'].get('gate_screens'):
+                errs.append('%s: recorded gate screens differ from the recomputed %s' % (tag, screens))
+            if not listed and why:
+                why = None
         if why:
             errs.append('%s: %s%s' % (tag, why[0], '' if why[1] is None else ' (%.4f mm)' % why[1]))
         elif displaced(model, r['front_board'], geo, ctx.latch) != r['displaced']:
@@ -1935,6 +2426,7 @@ def check(doc, inp, sites=None):
         if need > r['cable_length_mm'] + 1e-9:
             errs.append('%s: tails longer than the cable allows, needs %.2f mm against %.2f mm'
                         % (tag, need, r['cable_length_mm']))
+    errs += rebind_errors(gopts, doc['links'])
     errs += check_placement_terms(ctx, doc, site_by)
     if sorted(seen_sites) != sorted(site_by):
         errs.append('sites not covered exactly once')
@@ -1985,16 +2477,22 @@ def check_placement_terms(ctx, doc, site_by):
             errs.append('%s: recorded centre %s is not the centroid %s of its sites' % (r['id'], r['centre'], c))
         if not r['placed']:
             continue
-        radius = val(wo['way_2_radius_mm']) if ways.get(r['id']) == 2 else ctx.radius
-        g = r['grid_mm']
-        off = [r['slot_centre'][i] - r['centre'][i] for i in (0, 1)]
-        if any(abs(o / g - round(o / g)) > 1e-3 for o in off):
-            errs.append('%s: slot centre %s is not on the %s mm grid around its centre' % (r['id'], r['slot_centre'], g))
-        dist = math.hypot(round(off[0] / g) * g, round(off[1] / g) * g)
-        if dist > radius + 1e-6:
-            errs.append('%s: slot centre %.4f mm from its centre, beyond the radius %s mm' % (r['id'], dist, radius))
-        if abs(r4(dist) - r['slot_distance_from_centre_mm']) > 1e-3:
-            errs.append('%s: recorded slot distance differs from the recomputed %.4f mm' % (r['id'], dist))
+        if rebound_record(ctx.gopts, r):
+            # DS-367 to DS-369: a rebound link is not searched; no grid or radius, the exact distance
+            dist = math.hypot(r['slot_centre'][0] - r['centre'][0], r['slot_centre'][1] - r['centre'][1])
+            if abs(r4(dist) - r['slot_distance_from_centre_mm']) > 1e-3:
+                errs.append('%s: recorded slot distance differs from the recomputed %.4f mm' % (r['id'], dist))
+        else:
+            radius = val(wo['way_2_radius_mm']) if ways.get(r['id']) == 2 else ctx.radius
+            g = r['grid_mm']
+            off = [r['slot_centre'][i] - r['centre'][i] for i in (0, 1)]
+            if any(abs(o / g - round(o / g)) > 1e-3 for o in off):
+                errs.append('%s: slot centre %s is not on the %s mm grid around its centre' % (r['id'], r['slot_centre'], g))
+            dist = math.hypot(round(off[0] / g) * g, round(off[1] / g) * g)
+            if dist > radius + 1e-6:
+                errs.append('%s: slot centre %.4f mm from its centre, beyond the radius %s mm' % (r['id'], dist, radius))
+            if abs(r4(dist) - r['slot_distance_from_centre_mm']) > 1e-3:
+                errs.append('%s: recorded slot distance differs from the recomputed %.4f mm' % (r['id'], dist))
         geo = r['geometry']
         cost = len(r['displaced']['front B']) + len(k_union(r['displaced'])) + ctx.w * (
             dist + geo['front_extension_mm'] + geo['K_extension_mm'])
@@ -2015,7 +2513,56 @@ def readme(doc):
     return links_gate_readme.render(doc)
 
 
+# FA stage 1a (DS-350): every file a run reads, all tracked (traced from a --stdout run); a missing one stops the run.
+REQUIRED_INPUTS = (
+    'boards/osc-control/osc-control-layout.kicad_pcb',  # DS-350 (3): P is the layout board
+    'boards/osc-core/osc-core.kicad_pcb',
+    'boards/osc-jack-left/osc-jack-left.kicad_pcb',
+    'boards/osc-jack-right/osc-jack-right.kicad_pcb',
+    'boards/osc-octave-1/osc-octave-1.kicad_pcb',
+    'boards/osc-octave-3/osc-octave-3.kicad_pcb',
+    'boards/osc-octave-5/osc-octave-5.kicad_pcb',
+    'circuit/routing/osc-pcb-current-checkpoint.json',
+    'design/grid/placements.lock.json',
+    'design/mechanical/core-rear-allowance.json',
+    'design/mechanical/ic-envelope-native-report.json',
+    'design/mechanical/selector-assembly.json',
+    'design/partition/floorplan-candidate.json',
+    'design/partition/partition.json',
+    'design/power/rail-ledger.json',
+    'design/stack/fixings/fixing-sites.json',
+    'design/stack/geometry/check-report.json',
+    'design/stack/geometry/land-pattern.json',
+    'design/stack/geometry/links/link-cluster-baseline.json',
+    'design/stack/geometry/links/link-era-replacements.json',
+    'design/stack/geometry/links/link-gate-a7-comparisons.json',
+    'design/stack/geometry/links/link-gate-options.json',
+    'design/stack/geometry/links/link-options.json',
+    'design/stack/geometry/parameters.json',
+    'design/stack/geometry/stack-candidate.json',
+    'design/stack/link-electrical/inputs.json',
+    'design/stack/mechanics/k-compliance-map.json',
+    'scripts/stack/studies/mc04_s10_l13/overlay.json',
+    'scripts/stack/studies/mc04_s8_replacement/board-conflicts.json',
+    'scripts/stack/studies/mc04_s8_replacement/member-faces.json',
+    'scripts/stack/studies/mc04_s8_replacement/result-a2.json',
+    'scripts/stack/studies/mc04_s8_replacement/result-a3.json',
+    'scripts/stack/studies/mc04_s8_replacement/result-a4.json',
+    'scripts/stack/studies/mc04_s8_replacement/result-a5.json',
+    'scripts/stack/studies/mc04_s8_replacement/result-r7.json',
+    'scripts/stack/studies/mc04_s8_replacement/result.json',
+)
+
+
+def missing_inputs(root=sg.ROOT):
+    return [p for p in REQUIRED_INPUTS if not (Path(root) / p).is_file()]
+
+
 def main(argv):
+    missing = missing_inputs()
+    if missing:
+        print('links_gate: missing input ' + ', '.join(missing), file=sys.stderr)
+        return 2
     if '--stdout' in argv:
         sys.stdout.write(render(generate()))
         return 0

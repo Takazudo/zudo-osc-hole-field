@@ -1,0 +1,551 @@
+{
+ "test": "independent pad check, brief C stage 4 (DS-297)",
+ "holes": 48,
+ "pass": 48,
+ "failures": [],
+ "mutations": {
+  "two contacts swapped on one side (EL socket, holes 1 and 4 of EL-P-E1)": {
+   "fails": true,
+   "failing_holes": 2
+  },
+  "table mirrored along the row (both halves)": {
+   "fails": true,
+   "failing_holes": 48
+  },
+  "the two rows swapped (both halves)": {
+   "fails": true,
+   "failing_holes": 48
+  }
+ },
+ "rows": [
+  {
+   "site": "EL-P-E1",
+   "hole": 1,
+   "net": "/E1/ENV_BUFFER",
+   "socket_pad": "2",
+   "socket_net": "/E1/ENV_BUFFER",
+   "stacker_pad": "2",
+   "stacker_net": "/E1/ENV_BUFFER",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E1",
+   "hole": 2,
+   "net": "AGND",
+   "socket_pad": "1",
+   "socket_net": "AGND",
+   "stacker_pad": "1",
+   "stacker_net": "AGND",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E1",
+   "hole": 3,
+   "net": "AGND",
+   "socket_pad": "4",
+   "socket_net": "AGND",
+   "stacker_pad": "4",
+   "stacker_net": "AGND",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E1",
+   "hole": 4,
+   "net": "/E1/NOT_RISE",
+   "socket_pad": "3",
+   "socket_net": "/E1/NOT_RISE",
+   "stacker_pad": "3",
+   "stacker_net": "/E1/NOT_RISE",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E1",
+   "hole": 5,
+   "net": "/E1/NOT_FALL",
+   "socket_pad": "6",
+   "socket_net": "/E1/NOT_FALL",
+   "stacker_pad": "6",
+   "stacker_net": "/E1/NOT_FALL",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E1",
+   "hole": 6,
+   "net": "+12V",
+   "socket_pad": "5",
+   "socket_net": "+12V",
+   "stacker_pad": "5",
+   "stacker_net": "+12V",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E1",
+   "hole": 7,
+   "net": "-12V",
+   "socket_pad": "8",
+   "socket_net": "-12V",
+   "stacker_pad": "8",
+   "stacker_net": "-12V",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E1",
+   "hole": 8,
+   "net": "+5V",
+   "socket_pad": "7",
+   "socket_net": "+5V",
+   "stacker_pad": "7",
+   "stacker_net": "+5V",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E2",
+   "hole": 1,
+   "net": "/E2/ENV_BUFFER",
+   "socket_pad": "2",
+   "socket_net": "/E2/ENV_BUFFER",
+   "stacker_pad": "2",
+   "stacker_net": "/E2/ENV_BUFFER",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E2",
+   "hole": 2,
+   "net": "AGND",
+   "socket_pad": "1",
+   "socket_net": "AGND",
+   "stacker_pad": "1",
+   "stacker_net": "AGND",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E2",
+   "hole": 3,
+   "net": "AGND",
+   "socket_pad": "4",
+   "socket_net": "AGND",
+   "stacker_pad": "4",
+   "stacker_net": "AGND",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E2",
+   "hole": 4,
+   "net": "/E2/NOT_RISE",
+   "socket_pad": "3",
+   "socket_net": "/E2/NOT_RISE",
+   "stacker_pad": "3",
+   "stacker_net": "/E2/NOT_RISE",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E2",
+   "hole": 5,
+   "net": "/E2/NOT_FALL",
+   "socket_pad": "6",
+   "socket_net": "/E2/NOT_FALL",
+   "stacker_pad": "6",
+   "stacker_net": "/E2/NOT_FALL",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E2",
+   "hole": 6,
+   "net": "+12V",
+   "socket_pad": "5",
+   "socket_net": "+12V",
+   "stacker_pad": "5",
+   "stacker_net": "+12V",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E2",
+   "hole": 7,
+   "net": "-12V",
+   "socket_pad": "8",
+   "socket_net": "-12V",
+   "stacker_pad": "8",
+   "stacker_net": "-12V",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E2",
+   "hole": 8,
+   "net": "+5V",
+   "socket_pad": "7",
+   "socket_net": "+5V",
+   "stacker_pad": "7",
+   "stacker_net": "+5V",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E3",
+   "hole": 1,
+   "net": "/E3/ENV_BUFFER",
+   "socket_pad": "2",
+   "socket_net": "/E3/ENV_BUFFER",
+   "stacker_pad": "2",
+   "stacker_net": "/E3/ENV_BUFFER",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E3",
+   "hole": 2,
+   "net": "AGND",
+   "socket_pad": "1",
+   "socket_net": "AGND",
+   "stacker_pad": "1",
+   "stacker_net": "AGND",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E3",
+   "hole": 3,
+   "net": "AGND",
+   "socket_pad": "4",
+   "socket_net": "AGND",
+   "stacker_pad": "4",
+   "stacker_net": "AGND",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E3",
+   "hole": 4,
+   "net": "/E3/NOT_RISE",
+   "socket_pad": "3",
+   "socket_net": "/E3/NOT_RISE",
+   "stacker_pad": "3",
+   "stacker_net": "/E3/NOT_RISE",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E3",
+   "hole": 5,
+   "net": "/E3/NOT_FALL",
+   "socket_pad": "6",
+   "socket_net": "/E3/NOT_FALL",
+   "stacker_pad": "6",
+   "stacker_net": "/E3/NOT_FALL",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E3",
+   "hole": 6,
+   "net": "+12V",
+   "socket_pad": "5",
+   "socket_net": "+12V",
+   "stacker_pad": "5",
+   "stacker_net": "+12V",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E3",
+   "hole": 7,
+   "net": "-12V",
+   "socket_pad": "8",
+   "socket_net": "-12V",
+   "stacker_pad": "8",
+   "stacker_net": "-12V",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E3",
+   "hole": 8,
+   "net": "+5V",
+   "socket_pad": "7",
+   "socket_net": "+5V",
+   "stacker_pad": "7",
+   "stacker_net": "+5V",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E4",
+   "hole": 1,
+   "net": "/E4/ENV_BUFFER",
+   "socket_pad": "2",
+   "socket_net": "/E4/ENV_BUFFER",
+   "stacker_pad": "2",
+   "stacker_net": "/E4/ENV_BUFFER",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E4",
+   "hole": 2,
+   "net": "AGND",
+   "socket_pad": "1",
+   "socket_net": "AGND",
+   "stacker_pad": "1",
+   "stacker_net": "AGND",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E4",
+   "hole": 3,
+   "net": "AGND",
+   "socket_pad": "4",
+   "socket_net": "AGND",
+   "stacker_pad": "4",
+   "stacker_net": "AGND",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E4",
+   "hole": 4,
+   "net": "/E4/NOT_RISE",
+   "socket_pad": "3",
+   "socket_net": "/E4/NOT_RISE",
+   "stacker_pad": "3",
+   "stacker_net": "/E4/NOT_RISE",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E4",
+   "hole": 5,
+   "net": "/E4/NOT_FALL",
+   "socket_pad": "6",
+   "socket_net": "/E4/NOT_FALL",
+   "stacker_pad": "6",
+   "stacker_net": "/E4/NOT_FALL",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E4",
+   "hole": 6,
+   "net": "+12V",
+   "socket_pad": "5",
+   "socket_net": "+12V",
+   "stacker_pad": "5",
+   "stacker_net": "+12V",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E4",
+   "hole": 7,
+   "net": "-12V",
+   "socket_pad": "8",
+   "socket_net": "-12V",
+   "stacker_pad": "8",
+   "stacker_net": "-12V",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E4",
+   "hole": 8,
+   "net": "+5V",
+   "socket_pad": "7",
+   "socket_net": "+5V",
+   "stacker_pad": "7",
+   "stacker_net": "+5V",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E5",
+   "hole": 1,
+   "net": "/E5/ENV_BUFFER",
+   "socket_pad": "2",
+   "socket_net": "/E5/ENV_BUFFER",
+   "stacker_pad": "2",
+   "stacker_net": "/E5/ENV_BUFFER",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E5",
+   "hole": 2,
+   "net": "AGND",
+   "socket_pad": "1",
+   "socket_net": "AGND",
+   "stacker_pad": "1",
+   "stacker_net": "AGND",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E5",
+   "hole": 3,
+   "net": "AGND",
+   "socket_pad": "4",
+   "socket_net": "AGND",
+   "stacker_pad": "4",
+   "stacker_net": "AGND",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E5",
+   "hole": 4,
+   "net": "/E5/NOT_RISE",
+   "socket_pad": "3",
+   "socket_net": "/E5/NOT_RISE",
+   "stacker_pad": "3",
+   "stacker_net": "/E5/NOT_RISE",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E5",
+   "hole": 5,
+   "net": "/E5/NOT_FALL",
+   "socket_pad": "6",
+   "socket_net": "/E5/NOT_FALL",
+   "stacker_pad": "6",
+   "stacker_net": "/E5/NOT_FALL",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E5",
+   "hole": 6,
+   "net": "+12V",
+   "socket_pad": "5",
+   "socket_net": "+12V",
+   "stacker_pad": "5",
+   "stacker_net": "+12V",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E5",
+   "hole": 7,
+   "net": "-12V",
+   "socket_pad": "8",
+   "socket_net": "-12V",
+   "stacker_pad": "8",
+   "stacker_net": "-12V",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E5",
+   "hole": 8,
+   "net": "+5V",
+   "socket_pad": "7",
+   "socket_net": "+5V",
+   "stacker_pad": "7",
+   "stacker_net": "+5V",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E6",
+   "hole": 1,
+   "net": "/E6/ENV_BUFFER",
+   "socket_pad": "2",
+   "socket_net": "/E6/ENV_BUFFER",
+   "stacker_pad": "2",
+   "stacker_net": "/E6/ENV_BUFFER",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E6",
+   "hole": 2,
+   "net": "AGND",
+   "socket_pad": "1",
+   "socket_net": "AGND",
+   "stacker_pad": "1",
+   "stacker_net": "AGND",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E6",
+   "hole": 3,
+   "net": "AGND",
+   "socket_pad": "4",
+   "socket_net": "AGND",
+   "stacker_pad": "4",
+   "stacker_net": "AGND",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E6",
+   "hole": 4,
+   "net": "/E6/NOT_RISE",
+   "socket_pad": "3",
+   "socket_net": "/E6/NOT_RISE",
+   "stacker_pad": "3",
+   "stacker_net": "/E6/NOT_RISE",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E6",
+   "hole": 5,
+   "net": "/E6/NOT_FALL",
+   "socket_pad": "6",
+   "socket_net": "/E6/NOT_FALL",
+   "stacker_pad": "6",
+   "stacker_net": "/E6/NOT_FALL",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E6",
+   "hole": 6,
+   "net": "+12V",
+   "socket_pad": "5",
+   "socket_net": "+12V",
+   "stacker_pad": "5",
+   "stacker_net": "+12V",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E6",
+   "hole": 7,
+   "net": "-12V",
+   "socket_pad": "8",
+   "socket_net": "-12V",
+   "stacker_pad": "8",
+   "stacker_net": "-12V",
+   "npth_at_hole": true,
+   "ok": true
+  },
+  {
+   "site": "EL-P-E6",
+   "hole": 8,
+   "net": "+5V",
+   "socket_pad": "7",
+   "socket_net": "+5V",
+   "stacker_pad": "7",
+   "stacker_net": "+5V",
+   "npth_at_hole": true,
+   "ok": true
+  }
+ ],
+ "status": "PASS"
+}

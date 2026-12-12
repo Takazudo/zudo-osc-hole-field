@@ -914,7 +914,7 @@
   {
    "id": "clt-d-2x4",
    "half": "socket (EL B.Cu)",
-   "part_working_code": "CLT-104-02-L-D-K-TR",
+   "part_working_code": "CLT-104-02-L-D-BE-K-TR",
    "positions": "2x4",
    "copper_pattern": {
     "standard_top_entry_fig1": {
@@ -1128,9 +1128,9 @@
      }
     },
     "pass_through_relief_holes": {
-     "status": "SOURCED for -BE only; NEEDS_DESIGN for the working code",
+     "status": "SOURCED; the working code CLT-104-02-L-D-BE-K-TR is the -BE code (DS-28, DS-297)",
      "value": "layout revision J fig 5: 0.86 +0.05/-0.00 NPTH under each contact for CLT-XX-02-XX-D-BE ('BOTTOM ENTRY/PASS THROUGH'); the -D pattern without -BE (fig 1) has no such holes",
-     "superseded_reason": "ST-01b: 'Print CT shows no pass-through for the top-entry -D socket; ... NEEDS_DESIGN' - now resolved by the layout document for -BE; the D3 working code CLT-104-02-L-D-K-TR has no -BE"
+     "superseded_reason": "ST-01b: 'Print CT shows no pass-through for the top-entry -D socket; ... NEEDS_DESIGN' - now resolved by the layout document for -BE; the working code is now CLT-104-02-L-D-BE-K-TR (DS-28, brief C stage 2, DS-297); the earlier D3 code CLT-104-02-L-D-K-TR had no -BE"
     }
    },
    "courtyard_envelope_mm": {
@@ -1142,7 +1142,7 @@
     "formula": "width = 5.92 pad span + 2 x 0.25 (the 5.00 mm -K pad and 4.00 mm body lie inside); length = body 8.00 + 0.20 + 2 x 0.25 (body exceeds the 6.89 mm copper)"
    },
    "pass_through": {
-    "status": "SOURCED for -BE only",
+    "status": "SOURCED; applies to the working code CLT-104-02-L-D-BE-K-TR",
     "detail": "Layout revision J titles the -BE pattern 'BOTTOM ENTRY/PASS THROUGH' and draws a 0.86 mm NPTH under each contact; the standard -D pattern (fig 1) has no hole under the contacts. See candidates.json el_pair.pass_through."
    }
   },

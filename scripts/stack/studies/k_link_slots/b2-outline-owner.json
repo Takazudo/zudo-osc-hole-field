@@ -1,0 +1,195 @@
+{
+ "status": "UNVALIDATED DRAFT; desk record, no edit made",
+ "rule": "Usage: b2_owner.py OUT.json   (repository root; host python)\nChecks, in the files themselves: design/boards/osc-core.json (outline, corner_radius_mm, mounting_holes, keepouts, and\nthat no field holds inner cut-outs), scripts/pcbgen/definition.py (the fields it reads), scripts/pcbgen/sync.py (Edge.Cuts\ndrawn from definition.outline only, stable ids (board, 'outline', i); mounting holes from definition.mounting_holes),\nscripts/pcbgen/geometry.py outline_segments (one closed loop), and the study writer of the candidate's outline\n(scripts/stack/studies/mc04_k_replace/apply_k.py). Lists the edit, by file, that B1 and DS-256 call for; returns for a\nruling.",
+ "owners": {
+  "specification": "design/boards/osc-core.json",
+  "loader": "scripts/pcbgen/definition.py",
+  "generator": "scripts/pcbgen/sync.py",
+  "outline_geometry": "scripts/pcbgen/geometry.py",
+  "candidate_outline_writer_study_only": "scripts/stack/studies/mc04_k_replace/apply_k.py"
+ },
+ "hashes": {
+  "definition": "9f874ffbf4450b3c53882efbf043f10441c9bf5ec709969f53f24d0149cdacef",
+  "loader": "547be631ce54651ec3cbcfaa0f2d4f63718c7bbc12794c0c893989e57f7e7997",
+  "generator": "b5a4a51cfd5c639e1deeb51ac38e97ccb7a7d9fbf07ee43c5140842cb9429d78",
+  "outline_geometry": "920f3201bd9282de7d5f995aa995f84df3297c81a339baa7f0ade093f87c8d3d",
+  "study_writer": "ae496c72d1878b6f828206146cc8ccc5c2c0d41382a405dd938ff4a12a8e244b"
+ },
+ "facts": {
+  "definition_fields": [
+   "board_id",
+   "corner_radius_mm",
+   "domains",
+   "keepouts",
+   "layers",
+   "mounting_holes",
+   "netlist",
+   "outline",
+   "placement_uids",
+   "regions",
+   "routing",
+   "schema_version",
+   "schematic",
+   "stackup",
+   "thickness_mm"
+  ],
+  "definition_outline": [
+   [
+    4,
+    8
+   ],
+   [
+    314,
+    8
+   ],
+   [
+    314,
+    246
+   ],
+   [
+    258,
+    246
+   ],
+   [
+    258,
+    292
+   ],
+   [
+    4,
+    292
+   ]
+  ],
+  "corner_radius_mm": 0,
+  "definition_has_inner_cutout_field": false,
+  "loader_required_fields": [
+   "board_id",
+   "corner_radius_mm",
+   "domains",
+   "keepouts",
+   "layers",
+   "mounting_holes",
+   "netlist",
+   "outline",
+   "placement_uids",
+   "schema_version",
+   "schematic",
+   "stackup",
+   "thickness_mm"
+  ],
+  "loader_reads_inner_cutouts": false,
+  "mounting_holes": {
+   "total": 204,
+   "K-SERVICE": 196,
+   "K-SUP": 8
+  },
+  "generator_edge_cuts_lines": [
+   200,
+   202,
+   204,
+   206
+  ],
+  "generator_mounting_hole_lines": [
+   61,
+   182
+  ],
+  "outline_segments_lines": [
+   11,
+   18
+  ],
+  "study_writer_lines": [
+   5,
+   136,
+   147,
+   149
+  ],
+  "candidate_outline": [
+   [
+    4.0,
+    118.5
+   ],
+   [
+    98.0,
+    118.5
+   ],
+   [
+    98.0,
+    8.0
+   ],
+   [
+    314.0,
+    8.0
+   ],
+   [
+    314.0,
+    246.0
+   ],
+   [
+    258.0,
+    246.0
+   ],
+   [
+    258.0,
+    292.0
+   ],
+   [
+    4.0,
+    292.0
+   ]
+  ],
+  "candidate_cut_out_vs_definition": [
+   4.0,
+   8.0,
+   98.0,
+   118.5
+  ]
+ },
+ "finding": "K's outline is owned by design/boards/osc-core.json \"outline\" (with corner_radius_mm), drawn by scripts/pcbgen/sync.py through scripts/pcbgen/geometry.py outline_segments as one closed loop. The definition format has no field for inner cut-outs, so the 62 slots need a new definition field, a loader check and a generator block; the definition also still lacks the DS-256 cut-out the run 2h candidate carries (written by the study script apply_k.py, not by the generator).",
+ "edits_needed": [
+  {
+   "file": "design/boards/osc-core.json",
+   "field": "outline",
+   "edit": "DS-256 cut-out x 4 to 98, y 8 to 118.5: outline becomes [[4.0, 118.5], [98.0, 118.5], [98.0, 8.0], [314.0, 8.0], [314.0, 246.0], [258.0, 246.0], [258.0, 292.0], [4.0, 292.0]] (equal to the run 2h candidate Edge.Cuts); adopted only with the DS-256 height sources, per DS-256",
+   "needs_ruling": "DS-256 says the frame and height sources change only at adoption; whether the slot edit waits for it"
+  },
+  {
+   "file": "design/boards/osc-core.json",
+   "field": "new field for inner cut-outs (name to be ruled, for example \"slots\")",
+   "edit": "62 entries: link id, rectangle in the panel frame (b0-slots.json, link-gate.json with the run 2e resites), corner radius, source and hash of link-gate.json",
+   "needs_ruling": "corner radius: the JLCPCB capture does not support sharp rectangular slots and states no tool diameter; full round ends r = 0.75 mm on the 1.5 mm width (obround) is one option (ASSUMED)"
+  },
+  {
+   "file": "scripts/pcbgen/definition.py",
+   "field": "BoardDefinition",
+   "edit": "read and check the new field: each cut-out inside the outline, at least the ruled web from the outline and from every other cut-out, no overlap with a mounting hole or keep-out it may not meet"
+  },
+  {
+   "file": "scripts/pcbgen/sync.py",
+   "field": "Edge.Cuts block after outline_segments",
+   "edit": "draw each cut-out as its own closed Edge.Cuts loop (lines and arcs) with stable ids (board_id, \"slot\", link id, i), and remove managed slot ids that are no longer in the definition, as is done for the outline ids"
+  },
+  {
+   "file": "scripts/pcbgen/geometry.py",
+   "field": "outline_segments",
+   "edit": "none needed for the outer loop at corner_radius_mm 0; a rounded-rectangle helper for the cut-outs (the convexity check holds for a rectangle)"
+  },
+  {
+   "file": "design/boards/osc-core.json",
+   "field": "mounting_holes",
+   "edit": "drop the 196 K-SERVICE holes and re-site K-SUP-1 as the run 2h candidate did (mc04 Ruling 3, DS-256); 16 slots lie within 0.2 mm of a K-SERVICE hole the candidate no longer has: JL-P-K-P-L01.01.01.01, JR-K-JR-L01, JR-K-JR-L04, O-K-O3, P-K-P-L02.01.01, P-K-P-L04.02.01.02, P-K-P-L06.01.01, P-K-P-L06.02, P-K-P-L06.03.01, P-K-P-L10.01.02, P-K-P-L10.02, P-K-P-L12.01.02.02, P-K-P-L15.01.01.01, P-K-P-L15.01.01.02, P-K-P-L15.01.02.01, P-K-P-L15.02.01.01",
+   "needs_ruling": "part of the K candidate adoption, not of the slot edit alone"
+  },
+  {
+   "file": "design/boards/osc-core.json",
+   "field": "keepouts",
+   "edit": "9 slots cut the B.Cu keep-out future-rail-and-octave-protection (x 180 to 256, y 220 to 290): P-K-P-L04.01.01.01, P-K-P-L04.01.01.02, P-K-P-L04.01.02.01, P-K-P-L04.02.01.01, P-K-P-L04.02.01.02, P-K-P-L14.02.01.02, P-K-P-L15.01.01.01, P-K-P-L15.01.01.02, P-K-P-L15.01.02.01",
+   "needs_ruling": "allow through cuts in that keep-out, or shrink it, or re-site the links"
+  },
+  {
+   "file": "design/stack/geometry/links/link-gate.json (record; not the outline owner)",
+   "field": "JL-K-JL-L05 slot",
+   "edit": "slot x 98.38 to 99.88 leaves 0.38 mm of board to the DS-256 cut-out edge x 98 over 21.5 mm (under the 2.0 mm web; copper clearance 0.2 mm on both sides leaves no copper)",
+   "needs_ruling": "move the slot to x 100 or more, or open it into the cut-out as a notch"
+  }
+ ],
+ "returns_for_ruling": true
+}
