@@ -923,6 +923,62 @@
    "new": "pass; row retired",
    "reason": "O5 rerouted with J702201.7's AGND connection placed first in the O1/O3 construction (pin 7 joins the B.Cu AGND fill, whose island holds the pin-8-side mounting pad, which reaches the rest of AGND through 0.5 mm Ground copper and a via), protected by the generated track keepout pcbgen:osc-octave-5:fh12-agnd-guard, signals XFE31B748A31181E56A8B, X570616CB52B08D70FD0C and X9CC58764476721DDB0F8 after it; check_octave --disposable exits 0 with O1, O3 and O5 at 0 DRC errors, 0 unconnected, parity 0; the verifier requires a passing row to be retired",
    "commit": "50da46d7"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/stack/studies/mc04_s8_replacement: test_member_faces.MemberFaces.test_current",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [661 chars]s\": [\\n    {\\n     \"ref\": \"U4129\",\\n     \"othe[11671 chars]n}\\n' != '{\\n [661 chars]s\": [],\\n   \"passives\": [],\\n   \"all_clear\": t[4430 chars]n}\\n'",
+    "cause": "the S8 studies rebuild from design/partition/partition.json and floorplan-candidate.json, which FA steps 2 and 3 change (628ca9e8)",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): historical replay at 24f0c6af (frozen-studies.json)",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, MC04-S8 study",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/stack/studies/mc04_s8_replacement/test_member_faces.py",
+     "commit": "24f0c6afaf840375e0b6844d632445bec1f6fdf7",
+     "superseded_by": "628ca9e891c9face1f6dac3081a8f8695c641f63",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 4 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): historical replay at 24f0c6af (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/stack/studies/mc04_s8_replacement: test_replacement.Study.test_result_is_a_fresh_build",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [55247 chars]     10.95,\\n     84.95,\\n     87.12,\\n     23[2917 chars]n}\\n' != '{\\n [55247 chars]     34.11,\\n     84.95,\\n     87.12,\\n     23[2916 chars]n}\\n'",
+    "cause": "the S8 studies rebuild from design/partition/partition.json and floorplan-candidate.json, which FA steps 2 and 3 change (628ca9e8)",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): historical replay at 24f0c6af (frozen-studies.json)",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, MC04-S8 study",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/stack/studies/mc04_s8_replacement/test_replacement.py",
+     "commit": "24f0c6afaf840375e0b6844d632445bec1f6fdf7",
+     "superseded_by": "628ca9e891c9face1f6dac3081a8f8695c641f63",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 5 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): historical replay at 24f0c6af (scripts/checks/frozen-studies.json)"
   }
  ],
  "stale_study_evidence": [
@@ -936,7 +992,8 @@
     "outcome": "pass"
    },
    "cause": "the MC04-S8 replacement study rebuilds its result from design/partition/partition.json and floorplan-candidate.json, which steps 2 and 3 change (SUB K parts); the study record is historical evidence and keeps its pin",
-   "checked_by": "the DS-362 (2) census (scripts/stack/studies/fa_stage1b/census.py); not rerun by test_fa_test_register because the module takes about 1050 s"
+   "checked_by": "the DS-362 (2) census (scripts/stack/studies/fa_stage1b/census.py); not rerun by test_fa_test_register because the module takes about 1050 s",
+   "closed_by": "DS-398 (2): historical replay at 24f0c6af (scripts/checks/frozen-studies.json); current-tree discovery leaves the module out"
   },
   {
    "module": "design/architecture-278/implementation/stage36/whole-layout-review (pinned in scripts/checks/frozen-studies.json; current-tree census group only)",
@@ -3007,7 +3064,8 @@
     "cause": "the study reads the live link gate and osc-core sheets, which changed after its record (da84de2e)",
     "owner": "CI-green",
     "closes": "DS-398 (2): inputs read at the recorded blobs (scripts/stack/studies/pinned_inputs.py)",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): inputs read at the recorded blobs (scripts/stack/studies/pinned_inputs.py); the recorded result is checked unchanged"
    },
    {
     "directory": "scripts/stack/studies/mc04_c3_latch_heights",
@@ -3018,7 +3076,8 @@
     "cause": "the study reads the live link gate and osc-core sheets, which changed after its record (da84de2e)",
     "owner": "CI-green",
     "closes": "DS-398 (2): inputs read at the recorded blobs (scripts/stack/studies/pinned_inputs.py)",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): inputs read at the recorded blobs (scripts/stack/studies/pinned_inputs.py); the recorded result is checked unchanged"
    },
    {
     "directory": "scripts/stack/studies/mc04_e5_exchange",
@@ -3029,7 +3088,8 @@
     "cause": "the study binds the osc-core board SHA-256 7311cd8e of its record; the K board moved",
     "owner": "CI-green",
     "closes": "DS-398 (2): the K board read at the recorded blob 7161f5d2 (scripts/stack/studies/pinned_inputs.py)",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): inputs read at the recorded blobs (scripts/stack/studies/pinned_inputs.py); the recorded result is checked unchanged"
    },
    {
     "directory": "scripts/stack/studies/mc04_e5_original_face",
@@ -3040,7 +3100,8 @@
     "cause": "the study binds the osc-core board SHA-256 7311cd8e of its record; the K board moved",
     "owner": "CI-green",
     "closes": "DS-398 (2): the K board read at the recorded blob 7161f5d2 (scripts/stack/studies/pinned_inputs.py)",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): inputs read at the recorded blobs (scripts/stack/studies/pinned_inputs.py); the recorded result is checked unchanged"
    },
    {
     "directory": "scripts/stack/studies/mc04_s10_l13",
@@ -3073,7 +3134,8 @@
     "cause": "the S8 studies rebuild from design/partition/partition.json and floorplan-candidate.json, which FA steps 2 and 3 change (628ca9e8)",
     "owner": "CI-green",
     "closes": "DS-398 (2): historical replay at 24f0c6af (frozen-studies.json)",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): historical replay at 24f0c6af (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/stack/studies/mc04_s8_replacement",
@@ -3084,7 +3146,8 @@
     "cause": "the S8 studies rebuild from design/partition/partition.json and floorplan-candidate.json, which FA steps 2 and 3 change (628ca9e8)",
     "owner": "CI-green",
     "closes": "DS-398 (2): historical replay at 24f0c6af (frozen-studies.json)",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): historical replay at 24f0c6af (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/stack/thermal",

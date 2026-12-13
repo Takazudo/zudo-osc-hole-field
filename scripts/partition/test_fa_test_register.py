@@ -153,6 +153,22 @@ class FaTestRegister(unittest.TestCase):
                 self.assertIn(r['status'], ('open', 'closed'))
                 self.assertTrue(r['cause'].strip() and r['closes'].strip() and r['signature'].strip())
 
+    def test_ds398_retired_rows_replay_at_their_pins(self):
+        """DS-398 (2), (4): each retired CI baseline row is closed, labelled historical and pinned in
+        frozen-studies.json at the parent of the commit that superseded it; current-tree discovery leaves it out."""
+        studies = {s['path']: s for s in json.loads((ROOT / 'scripts/checks/frozen-studies.json').read_text())['studies']}
+        retired = [h for h in self.register['history'] if h['decision'] in ('DS-398 (2)', 'DS-398 (4)')]
+        rows = {r['directory'] + ': ' + r['test']: r for r in self.register['ci_baseline_rows']['rows']}
+        for h in retired:
+            with self.subTest(h['test']):
+                new = h['new']
+                self.assertEqual((new['row'], new['status']), ('retired', 'retired, historical, ' + h['decision']))
+                self.assertTrue(new['label'].startswith('historical, '))
+                study = studies[new['replay']['path']]
+                self.assertEqual((study['commit'], study['superseded_by']),
+                                 (new['replay']['commit'], new['replay']['superseded_by']))
+                self.assertEqual(rows[h['test']]['status'], 'closed')
+
     def test_control_package_gap_is_gh_headers_only(self):
         from scripts.pcbgen.prerequisite_package_fields import project
         # FA stage 1c (DS-362 (1), DS-375): the row is closed by its rebind and kept in history; the gap is read there.
