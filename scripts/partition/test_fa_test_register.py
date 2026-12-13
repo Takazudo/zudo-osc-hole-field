@@ -133,6 +133,26 @@ class FaTestRegister(unittest.TestCase):
                                  (new['replay']['commit'], new['replay']['superseded_by']))
                 self.assertNotIn(h['test'], open_ids)
 
+    def test_ci_baseline_rows_have_cause_owner_and_closing_step(self):
+        """DS-398 (5): every failing row of the R10 baseline census has a cause, an owner task and a closing step, and
+        the count rise from running every discovery root is recorded once as made visible, not as a regression."""
+        section = self.register['ci_baseline_rows']
+        self.assertEqual(section['decision'], 'DS-398 (5)')
+        record = json.loads((ROOT / section['baseline_census']).read_text())
+        self.assertEqual(section['made_visible'], record['made_visible'])
+        rows = section['rows']
+        self.assertEqual(len(rows), record['failing_rows']['current'])
+        self.assertEqual(len({(r['directory'], r['test']) for r in rows}), len(rows))
+        self.assertEqual(sum(r['visibility'] == 'made visible by DS-398 (5)' for r in rows),
+                         record['made_visible']['rows_made_visible'])
+        for r in rows:
+            with self.subTest(r['test']):
+                self.assertIn(r['outcome'], ('fail', 'error'))
+                self.assertIn(r['owner'], section['owners'])
+                self.assertIn(r['visibility'], ('visible before DS-398 (5)', 'made visible by DS-398 (5)'))
+                self.assertIn(r['status'], ('open', 'closed'))
+                self.assertTrue(r['cause'].strip() and r['closes'].strip() and r['signature'].strip())
+
     def test_control_package_gap_is_gh_headers_only(self):
         from scripts.pcbgen.prerequisite_package_fields import project
         # FA stage 1c (DS-362 (1), DS-375): the row is closed by its rebind and kept in history; the gap is read there.
