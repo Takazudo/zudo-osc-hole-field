@@ -2523,6 +2523,42 @@
    },
    "cause": "the historical test pins the 30-receiver replication screen (82 + 16 + 30 = 128 channels); DS-399 (2) updates precision-output-cell.json to the 18-receiver population of the regenerated protection58 audit (116 channels); its gate is the replay at 433c88b2, which is unchanged and passes; current values are in design/power/protection-study-receivers18.json",
    "checked_by": "the DS-362 (2) census pinned_current_tree group"
+  },
+  {
+   "module": "scripts/checks (pinned in scripts/checks/frozen-studies.json; current-tree census group only)",
+   "test": "test_integrated_output_candidate.IntegratedOutputCandidateTests.test_full_budget_retains_positive_window_requirement_and_ceilings",
+   "decision": "DS-399 (2)",
+   "outcome": "error",
+   "signature_prefix": "ValueError: not enough values to unpack (expected 2, got 0)",
+   "pre_fa": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'+12V': 1700, '-12V': 1700, '+5V': 300} != {'+12V': 1700, '-12V': 1600, '+5V': 300}"
+   },
+   "baseline_census": {
+    "commit": "267ffbaa",
+    "outcome": "fail",
+    "signature": "AssertionError: {'+12V': 1700, '-12V': 1700, '+5V': 300} != {'+12V': 1700, '-12V': 1600, '+5V': 300}"
+   },
+   "cause": "the historical test selects the two full-population cases by switch_packages == 112; DS-399 (2) derives the full population from the 18-receiver specification (16 + 66 + 18 = 100 packages), so no 112-package case exists and the test cannot run against the current population (it already failed on the -12 V contract before FA); it is a frozen historical diagnostic and is not adapted to 100 packages; its gate is the replay at 433c88b2, which is unchanged and passes; the 100-package values are pinned by scripts/checks/test_protection_study_receivers18.py against design/power/protection-study-receivers18.json",
+   "checked_by": "the DS-362 (2) census pinned_current_tree group"
+  },
+  {
+   "module": "scripts/checks (pinned in scripts/checks/frozen-studies.json; current-tree census group only)",
+   "test": "test_protection_study_applicability.ProtectionStudyApplicability.test_live_inputs_and_all_arithmetic_match_the_retained_study_scope",
+   "decision": "DS-399 (2)",
+   "outcome": "error",
+   "signature_prefix": "ValueError: Protection obligation changed: reference_receivers",
+   "pre_fa": {
+    "outcome": "error",
+    "signature": "ValueError: Current study input changed; reassess applicability: design/standard/electrical-standard.json"
+   },
+   "baseline_census": {
+    "commit": "267ffbaa",
+    "outcome": "error",
+    "signature": "ValueError: Current study input changed; reassess applicability: design/standard/electrical-standard.json"
+   },
+   "cause": "the historical applicability study now stops at a later guard: the regenerated protection58 audit has 18 reference receivers instead of 30 (DS-354/DS-358 remove the O2/O4 selectors, DS-399 (2)); its gate is the replay at 05b14986, which is unchanged; the current check is scripts/checks/protection_study_receivers18.py",
+   "checked_by": "the DS-362 (2) census pinned_current_tree group"
   }
  ],
  "baseline_check_failures": [
@@ -4748,5 +4784,108 @@
     "status": "open"
    }
   ]
+ },
+ "retained_record_drift": {
+  "decision": "DS-400 (5); recorded under the DS-400 review item 6",
+  "rule": "retained oracle results are not rewritten; each recorded input hash that DS-400 moved is listed with its recorded value, its current value and the cause; only a rerun of the study refreshes them",
+  "rows": [
+   {
+    "record": "scripts/stack/studies/mc04_s13_node_cap_budget/result.json",
+    "field": "/pinned_inputs/design/spec/cells/sweep_input_buffer_vendor.py",
+    "path": "design/spec/cells/sweep_input_buffer_vendor.py",
+    "recorded_sha256": "13c470004de92aeae8dbf31dc54216214b86060758884e9e2ed40e42b9cee23d",
+    "current_sha256": "29fa096b688e36cdcab87d0b86024f27b2459ae15923364734d9f3563da32f00",
+    "cause": "DS-400 (5): run_all() and run() take the worktree .spiceinit lock (d042dfb8 and the review fix)"
+   },
+   {
+    "record": "scripts/stack/studies/mc04_s13_node_cap_budget/result.json",
+    "field": "/pinned_inputs/design/spec/cells/sweep_precision_vendor.py",
+    "path": "design/spec/cells/sweep_precision_vendor.py",
+    "recorded_sha256": "31c77c207c3b3da770cbc3800c3d2c75cd96492a5a3e3c6cd246d27239d87eae",
+    "current_sha256": "637c3cbf8a04073843bd64bbccc51066ad74b7b97db3d22f2ae63f46eeb78ffb",
+    "cause": "DS-400 (5): run() takes the worktree .spiceinit lock (d042dfb8)"
+   },
+   {
+    "record": "scripts/stack/studies/mc04_s13_node_cap_budget/result.json",
+    "field": "/study_files/p4b.py",
+    "path": "scripts/stack/studies/mc04_s13_node_cap_budget/p4b.py",
+    "recorded_sha256": "80637cda77bb4df3c7a0269e862d28c355f1e2a13f3d6ea990f70511e319b130",
+    "current_sha256": "f9fffd901b4745a437181699879f277a7d95a9a06f01b4dcc35c946b0acf5e54",
+    "cause": "DS-400 (5): clear_spiceinit holds the lock through runner.hold_spiceinit_lock() (d042dfb8)"
+   },
+   {
+    "record": "scripts/stack/studies/mc04_s13_node_cap_budget/result.json",
+    "field": "/study_files/runner.py",
+    "path": "scripts/stack/studies/mc04_s13_node_cap_budget/runner.py",
+    "recorded_sha256": "225f5283c5967f12b77ad141b49119f7451ea9ebef5da9f88b991332747131c2",
+    "current_sha256": "6056b569b065b46fb5846b4a5fb0fdda49f84b53307fb35ae27bc287fa2fbc0a",
+    "cause": "DS-400 (5): ensure_spiceinit/remove_spiceinit take and release the worktree .spiceinit lock (d042dfb8)"
+   },
+   {
+    "record": "scripts/stack/studies/mc04_s14_feedback_capacitor/result.json",
+    "field": "/pinned_inputs/design/spec/cells/sweep_input_buffer_vendor.py",
+    "path": "design/spec/cells/sweep_input_buffer_vendor.py",
+    "recorded_sha256": "13c470004de92aeae8dbf31dc54216214b86060758884e9e2ed40e42b9cee23d",
+    "current_sha256": "29fa096b688e36cdcab87d0b86024f27b2459ae15923364734d9f3563da32f00",
+    "cause": "DS-400 (5): run_all() and run() take the worktree .spiceinit lock (d042dfb8 and the review fix)"
+   },
+   {
+    "record": "scripts/stack/studies/mc04_s14_feedback_capacitor/result.json",
+    "field": "/pinned_inputs/design/spec/cells/sweep_precision_vendor.py",
+    "path": "design/spec/cells/sweep_precision_vendor.py",
+    "recorded_sha256": "31c77c207c3b3da770cbc3800c3d2c75cd96492a5a3e3c6cd246d27239d87eae",
+    "current_sha256": "637c3cbf8a04073843bd64bbccc51066ad74b7b97db3d22f2ae63f46eeb78ffb",
+    "cause": "DS-400 (5): run() takes the worktree .spiceinit lock (d042dfb8)"
+   },
+   {
+    "record": "scripts/stack/studies/mc04_s14_feedback_capacitor/result.json",
+    "field": "/pinned_inputs/scripts/stack/studies/mc04_s13_node_cap_budget/runner.py",
+    "path": "scripts/stack/studies/mc04_s13_node_cap_budget/runner.py",
+    "recorded_sha256": "225f5283c5967f12b77ad141b49119f7451ea9ebef5da9f88b991332747131c2",
+    "current_sha256": "6056b569b065b46fb5846b4a5fb0fdda49f84b53307fb35ae27bc287fa2fbc0a",
+    "cause": "DS-400 (5): ensure_spiceinit/remove_spiceinit take and release the worktree .spiceinit lock (d042dfb8)"
+   },
+   {
+    "record": "scripts/stack/studies/mc04_s14_feedback_capacitor/result.json",
+    "field": "/study_files/runner.py",
+    "path": "scripts/stack/studies/mc04_s14_feedback_capacitor/runner.py",
+    "recorded_sha256": "a11830e8e4c2579157ed666299e645a740141ec2b38f417ef13408f7a0612805",
+    "current_sha256": "46133ea6d42f68ce278998c4a4132a05daab1d845b2b7b94be28a2c389a57fc8",
+    "cause": "DS-400 (5): ensure_spiceinit/remove_spiceinit take and release the worktree .spiceinit lock (d042dfb8)"
+   },
+   {
+    "record": "scripts/stack/studies/mc04_s14_feedback_capacitor/result.json",
+    "field": "/study_files/s14.py",
+    "path": "scripts/stack/studies/mc04_s14_feedback_capacitor/s14.py",
+    "recorded_sha256": "912b12436441e0ca803240fe19dfc3ca46a2598f764c9801195b88764a848a1b",
+    "current_sha256": "571b035e6b26c92109b58566e05bb1b62dcd0ef39a017e7c80bd06e356d47a09",
+    "cause": "DS-400 (5): ensure_init holds the lock through runner.hold_spiceinit_lock() (d042dfb8)"
+   },
+   {
+    "record": "scripts/stack/studies/mc04_s13_node_cap_budget/checkpoints/p4b-reuse.json",
+    "field": "/p4b_py/pinned and /p4b_py/now",
+    "path": "scripts/stack/studies/mc04_s13_node_cap_budget/p4b.py",
+    "recorded_sha256": "80637cda77bb4df3c7a0269e862d28c355f1e2a13f3d6ea990f70511e319b130",
+    "current_sha256": "f9fffd901b4745a437181699879f277a7d95a9a06f01b4dcc35c946b0acf5e54",
+    "cause": "DS-400 (5): clear_spiceinit holds the lock through runner.hold_spiceinit_lock() (d042dfb8)"
+   },
+   {
+    "record": "scripts/stack/studies/mc04_s13_node_cap_budget/checkpoints/p4b-reuse.json",
+    "field": "/checkpoint_start_pins/design/spec/cells/sweep_input_buffer_vendor.py",
+    "path": "design/spec/cells/sweep_input_buffer_vendor.py",
+    "recorded_sha256": "13c470004de92aeae8dbf31dc54216214b86060758884e9e2ed40e42b9cee23d",
+    "current_sha256": "29fa096b688e36cdcab87d0b86024f27b2459ae15923364734d9f3563da32f00",
+    "cause": "DS-400 (5): run_all() and run() take the worktree .spiceinit lock (d042dfb8 and the review fix)"
+   }
+  ],
+  "already_drifted_at_ds400_base": {
+   "commit": "c8bf6267",
+   "paths": [
+    ".claude/skills/component-spec-audit/references/inventory.json",
+    "design/partition/floorplan-candidate.json",
+    "design/reports/io-partition.json"
+   ],
+   "note": "these pinned inputs already differed from both result.json records before DS-400, so S14 check_pins (STOP 1: input drift) and the S13 pins were already stopped at the base; DS-400 adds the rows above"
+  }
  }
 }
