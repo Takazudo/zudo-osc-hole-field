@@ -1,15 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# CI runs frozen and current as separate 30-minute jobs (scripts/checks/CI-TIMEOUT-DIAGNOSIS.md).
-usage='Usage: bash scripts/checks/run-python-tests.sh [all|frozen|current]'
-if (($# > 1)); then
+# CI runs frozen and current as separate 30-minute jobs (scripts/checks/CI-TIMEOUT-DIAGNOSIS.md); DS-399: each
+# named shard of current runs in its own worker job (scripts/checks/python_test_shards.py).
+usage='Usage: bash scripts/checks/run-python-tests.sh [all|frozen|current [SHARD]]'
+if (($# > 2)) || { (($# == 2)) && [[ $1 != current ]]; }; then
   printf '%s\n' "$usage" >&2
   exit 2
 fi
 mode=all
-if (($# == 1)); then
+shard=
+if (($# >= 1)); then
   mode=$1
+fi
+if (($# == 2)); then
+  shard=$2
 fi
 case "$mode" in
   all) label='Python unit tests' ;;
@@ -20,6 +25,9 @@ case "$mode" in
     exit 2
     ;;
 esac
+if [[ -n "$shard" ]]; then
+  label="$label (shard $shard)"
+fi
 
 # Superseded studies replay unchanged at their pinned commits (scripts/checks/frozen-studies.json).
 frozen_studies=scripts/checks/frozen_studies.py
@@ -92,6 +100,14 @@ for test_file in "${test_files[@]}"; do
 done
 
 mapfile -t ordered_discovery_roots < <(printf '%s\n' "${!discovery_roots[@]}" | sort)
+if [[ -n "$shard" ]]; then
+  # Every root belongs to exactly one shard; the helper refuses an unassigned root and an unknown shard.
+  if ! shard_roots=$(printf '%s\n' "${ordered_discovery_roots[@]}" | python3 scripts/checks/python_test_shards.py roots "$shard"); then
+    printf 'Cannot select shard %s\n%s\n' "$shard" "$usage" >&2
+    exit 2
+  fi
+  mapfile -t ordered_discovery_roots < <(printf '%s\n' "$shard_roots" | sed '/^$/d')
+fi
 
 if [[ "$mode" == all && -f "$frozen_studies" ]]; then
   replay_frozen_studies

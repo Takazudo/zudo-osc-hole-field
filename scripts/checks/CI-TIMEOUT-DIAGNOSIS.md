@@ -117,3 +117,31 @@ calls of the pre-split command, and executes the gate shell over all 125 triples
 of success/failure/cancelled/skipped/missing results.
 `architecture_history.py`, `frozen_studies.py` and `frozen-studies.json` are
 byte-identical, so the replay's pinned bindings are unchanged.
+
+## 2026-12-13: the all-roots unit run outgrew the Python and native job (DS-399)
+
+Run 49071185844 (wt-a head `23f8b5af`), job 150944876098: "Run Python unit tests" ran from
+05:22:21 to 05:51:27 and was cancelled at the 30-minute job limit. Every native step after it was
+skipped. Cause: since `267ffbaa` (DS-398 (5)) the current-tree run visits all 80 discovery roots
+instead of stopping at the first failing one; the local census at `737920c0` spends 2174 s in them,
+1046 s of it in `scripts/stack/studies/mc04_s8_replacement`.
+
+Correction, following the precedents above: no timeout increase and nothing skipped. The current-tree
+run moves into four worker jobs, one per named shard of `scripts/checks/python_test_shards.py`
+(`run-python-tests.sh current SHARD`), each with the unchanged pre-split setup and its own 30-minute
+budget. Every discovery root belongs to exactly one shard; a root in no shard or in several stops the
+run, and `test_ci_job_split` checks the assignment, the shard/worker correspondence and the mutations.
+`Python and native checks` keeps every native step and no longer contains the unit step. The required
+`Python unit tests` gate requires all seven worker results to equal `success`.
+
+| Shard | Roots | Local census seconds (737920c0, `--jobs 2`) |
+| --- | ---: | ---: |
+| `checks` | 18 | 388 |
+| `stack` | 32 | 430 |
+| `stack-s8` | 1 | 1046 |
+| `other` | 29 | 309 |
+
+The 2026-11-14 run measured `scripts/checks/` at 359 s on its slower runner, against 367 s locally
+now, and runners differed by a factor of up to 1.6. On those terms `stack-s8` needs about 17 to
+28 minutes of test time plus about 2 minutes of setup; it is the shard closest to the limit, and a
+root-level shard cannot split it further. Exact-head CI supplies the measured result.
