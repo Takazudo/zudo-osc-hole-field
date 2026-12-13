@@ -4517,7 +4517,8 @@
     "cause": "the N7 vector reads the S16 stage2b bulk logs from .circuit-cache/mc04-s16, an ignored local cache absent in CI and in a fresh worktree (durable copy /mnt/project-files/osc-s16-cache)",
     "owner": "CI-green",
     "closes": "CI-green follow-up, ruling needed: retain the one N7 stage2b log the test reads, or another source for it",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-399 (4): recorded N7 log bound by its bulk-manifest SHA-256 (always run); the recomputation reads hash-checked logs and is skipped, NOT RUN, with reason 'bulk cache absent' where the cache is missing"
    },
    {
     "directory": "scripts/stack/studies/mc04_s8_replacement",
