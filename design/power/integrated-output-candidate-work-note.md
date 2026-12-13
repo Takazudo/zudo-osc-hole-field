@@ -1,5 +1,7 @@
 # ADG5401F protected output candidate — bounded issue-59 study
 
+> **Revision (DS-399, DS-400).** The reference population is 18, not 30, and the rail ledger has changed since the figures below; the full-population case is 100 packages. Current values, with old value, new value and reason, are in [the 18-receiver revision record](protection-study-receivers18.json).
+
 **ADG5401FBCPZ-RL7 provides a useful integrated main/feedback topology, but this candidate is not admissible protection.** Documented operation includes the actual ±12 V rails and the +8 V envelope outputs. The ±12 V dual-supply precision, bias and complete release limits remain unestablished. The datasheet expressly requires a ground reference for proper power-off operation, so the IC cannot independently close the local-ground-loss obligation. No installed part, source contract, current ceiling, geometry, old receipt or inventory was changed. Issue 59 stays open.
 
 The [candidate input](integrated-output-candidate.json), [source records](integrated-output-candidate-sources.json), [calculator](../../scripts/checks/integrated_output_candidate.py) and [generated report](integrated-output-candidate-report.json) retain the exact topology, conditioned calculations and unresolved requirements. The original ±5 V / 10 kΩ / 5 nF precision scenario, 1 ms settling deadline, 1 mV load-dependent error, 2 mV calibrated error, 10% overshoot, external ±12 V faults, 33 modules and 438 centres remain unchanged.

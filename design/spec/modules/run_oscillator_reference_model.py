@@ -3,6 +3,7 @@ import json, subprocess,sys,itertools
 from .oscillator import ROOT
 from .check_oscillator_reference import build
 from design.spec.cells.sweep_precision_vendor import model, deck, measure, LIB_SHA256
+from scripts.kicad.spiceinit_lock import spiceinit_lock
 OUT=ROOT/'design/reports/spice/oscillator-reference-vendor.json'
 
 
@@ -33,7 +34,7 @@ def refresh_load_bound(out,report):
     return out
 
 
-def main():
+def _main_unlocked():
     model();report=build();rows=[]
     init=ROOT/'.spiceinit';assert not init.exists();init.write_text('set ngbehavior=ps\n')
     path=ROOT/'.circuit-cache/sources/opa197-model/oscillator-fanout.cir'
@@ -58,6 +59,14 @@ def main():
     out={'schema_version':1,'status':'PASS - 24 macro-model cases; physical performance NOT RUN','model_library_sha256':LIB_SHA256,'oracle':'pinned KiCad 10.0.6 / ngspice via scripts/kicad/run.sh','nominal_feedback_ohm':100,'nominal_isolation_ohm':100,'nominal_compensation_F':1e-9,'load_current_at_5_025V_mA':1.675,'computed_max_branch_mA':max(x['maximum_mA'] for x in report['local_outputs_per_oscillator']),'runs':rows,'limits':'Nominal TI family model at 27 C. Passive/rail corners and load cover the declared powered envelope; temperature, semiconductor process, real harness/PCB, startup/partial-power and physical calibration NOT RUN. No short-circuit-current guarantee used.'}
     OUT.write_text(json.dumps(refresh_load_bound(out,report),indent=2)+'\n')
     print('PASS: 24 local reference model cases')
+
+
+# DS-400 (5): every .spiceinit writer holds the worktree lock (scripts/kicad/spiceinit_lock.py) while the file exists.
+def main(*args, **kwargs):
+    with spiceinit_lock(ROOT):
+        return _main_unlocked(*args, **kwargs)
+
+
 if __name__=='__main__':
     if '--refresh-load-bound' in sys.argv or '--check-load-bound' in sys.argv:
         body=json.dumps(refresh_load_bound(json.loads(OUT.read_text()),build()),indent=2)+'\n'

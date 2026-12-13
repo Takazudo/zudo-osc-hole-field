@@ -52,7 +52,10 @@
     "led_Vf_max_at_5mA_25C": 1.7
   },
   "limits_preserved": {"load_error_mV": 1, "calibrated_error_mV": 2, "overshoot_percent": 10, "settling_error_mV": 1, "settling_deadline_s": 0.001, "supply_protection_drop_V": 0.04},
-  "replication_screen": {"drive_channels": 82, "precision_sense_channels": 16, "reference_channels": 30, "existing_plus5_continuous_mA": 300, "unchanged_plus5_maximum_mA": 500, "scope": "Sensitivity only, copied from issue 58 channel counts and original supply contract; not a new population or power allocation"},
+  "replication_screen": {"drive_channels": 82, "precision_sense_channels": 16, "reference_channels": 18, "existing_plus5_continuous_mA": 300, "unchanged_plus5_maximum_mA": 500, "scope": "Sensitivity only, copied from issue 58 channel counts and original supply contract; not a new population or power allocation"},
+  "revisions": [
+    {"decision": "DS-399 (2)", "fields": ["replication_screen.reference_channels"], "old": 30, "new": 18, "cause": "DS-399 (2): the regenerated protection58 audit has 18 reference receivers, not 30. DS-354 and DS-358 make O2 and O4 SUB oscillators: SW201 and SW401 are SUB toggles with no octave selector, so the 12 selector receivers O2/OSC_OCT0..5 (SW201 pins 2..7) and O4/OSC_OCT0..5 (SW401 pins 2..7) are removed", "removed_receivers": ["O2/OSC_OCT0", "O2/OSC_OCT1", "O2/OSC_OCT2", "O2/OSC_OCT3", "O2/OSC_OCT4", "O2/OSC_OCT5", "O4/OSC_OCT0", "O4/OSC_OCT1", "O4/OSC_OCT2", "O4/OSC_OCT3", "O4/OSC_OCT4", "O4/OSC_OCT5"]}
+  ],
   "open_obligations": [
     "Permit source, all three rail/reference qualification, and independently observable local-GND continuity are not captured; series LEDs do not detect a fault.",
     "A voltage-only GND monitor cannot distinguish a failed return bridged by an equally low-impedance alternate return; define the monitored conductor and fault coverage explicitly.",

@@ -163,20 +163,20 @@
   "full_population_LED_screen": {
     "verdict": "BLOCKER - deterministic spec violation",
     "scope": "Only the stated +5 V LED-bias arrangements; not a universal ban on isolated relays or other bias architectures",
-    "channels": 128,
-    "independent_5mA_strings_mA": 640.0,
-    "strings_with_only_precision_drive_sense_pairs": 112,
-    "precision_paired_arrangement_mA": 560.0,
+    "channels": 116,
+    "independent_5mA_strings_mA": 580.0,
+    "strings_with_only_precision_drive_sense_pairs": 100,
+    "precision_paired_arrangement_mA": 500.0,
     "plus5_original_maximum_mA": 500,
-    "precision_paired_LED_load_alone_exceeds_entire_rail_maximum": true,
-    "all_contacts_in_pairs_mA_if_grouping_allowed": 320.0,
+    "precision_paired_LED_load_alone_exceeds_entire_rail_maximum": false,
+    "all_contacts_in_pairs_mA_if_grouping_allowed": 290.0,
     "existing_normal_with_allowances_mA": {
-      "+12V": 1450.895166,
-      "-12V": 1407.71266,
-      "+5V": 224.286445
+      "+12V": 1475.895166,
+      "-12V": 1432.71266,
+      "+5V": 224.406445
     },
     "existing_continuous_requirement_mA": {
-      "+12V": 1600,
+      "+12V": 1700,
       "-12V": 1600,
       "+5V": 300
     },
@@ -185,14 +185,14 @@
       "-12V": 20,
       "+5V": 20
     },
-    "all_paired_plus5_normal_mA_even_replacing_entire_auxiliary_allowance": 524.286445,
-    "plus12_six_LEDs_per_string_current_mA": 110.0,
-    "plus12_normal_mA_six_LED_strings_even_replacing_entire_auxiliary_allowance": 1540.895166,
-    "plus12_required_continuous_mA_with_original_reserve_and_rounding": 1700,
+    "all_paired_plus5_normal_mA_even_replacing_entire_auxiliary_allowance": 494.40644499999996,
+    "plus12_six_LEDs_per_string_current_mA": 100.0,
+    "plus12_normal_mA_six_LED_strings_even_replacing_entire_auxiliary_allowance": 1555.895166,
+    "plus12_required_continuous_mA_with_original_reserve_and_rounding": 1800,
     "normal_increment_headroom_before_original_reserve_mA": {
-      "+12V": 3.6502885454544867,
-      "-12V": 46.83279454545459,
-      "+5V": 48.440827727272705
+      "+12V": 69.55937945454525,
+      "-12V": 21.83279454545459,
+      "+5V": 48.3208277272727
     },
     "lower_IF_limit": "2 mA is recommended at 25 C, but selected G3HS Ron and timing maxima are tested at 5 mA. Do not carry those maxima to 2 mA. Input operate threshold is not a full timing/Ron guarantee.",
     "alternative_next_step": "AQY234SX has 35 ohm Ron and 2 ms release maxima at 2 mA/25 C, unlike the G3HS 5 mA test. Higher resistance is plausible inside feedback; longer release worsens collapse hold-up. Series strings across +/-12 V could reduce current, but require a captured regulator, independently safe permit, min-rail/hot-Vf compliance, shared fault grouping and complete normal/reserve ledger. No rail allocation changes."
@@ -203,13 +203,13 @@
     "string_allocation": {
       "bipolar_strings": 7,
       "LEDs_per_bipolar_string": 13,
-      "positive_strings": 7,
+      "positive_strings": 5,
       "maximum_LEDs_per_positive_string": 6,
-      "positive_string_LED_total": 37,
-      "total_LED_count": 128
+      "positive_string_LED_total": 25,
+      "total_LED_count": 116
     },
     "added_LED_bias_mA": {
-      "+12V": 70.0,
+      "+12V": 60.0,
       "-12V": 35.0,
       "+5V": 0
     },
@@ -239,23 +239,23 @@
     "minimum_positive_string_compliance_V_at_25C_Vf_bound": 1.33,
     "without_input_switch_substitution": {
       "normal_mA": {
-        "+12V": 1522.938701660557,
-        "-12V": 1444.7561956605568,
-        "+5V": 224.286445
+        "+12V": 1537.938701660557,
+        "-12V": 1469.7561956605568,
+        "+5V": 224.406445
       },
       "derived_continuous_requirement_mA": {
         "+12V": 1700,
-        "-12V": 1600,
+        "-12V": 1700,
         "+5V": 300
       },
       "unrounded_transient_demand_mA": {
         "+12V": 1949.6399999999999,
-        "-12V": 1847.66,
+        "-12V": 1947.66,
         "+5V": 362.4
       },
       "derived_transient_requirement_mA": {
         "+12V": 2000,
-        "-12V": 1900,
+        "-12V": 2000,
         "+5V": 400
       },
       "transient_rounding_allowance_mA": {
@@ -265,7 +265,7 @@
       },
       "physical_ceiling_minus_unrounded_demand_mA": {
         "+12V": 150.36000000000013,
-        "-12V": 152.33999999999992,
+        "-12V": 52.33999999999992,
         "+5V": 137.60000000000002
       },
       "maximum_delivered_mA_unchanged": {
@@ -276,35 +276,35 @@
       "transient_requirements_within_original_maxima": true,
       "positive_limiter_window_mA": {
         "+12V": 100,
-        "-12V": 100,
+        "-12V": 0,
         "+5V": 100
       },
-      "original_strict_limiter_windows_met_arithmetically": true,
+      "original_strict_limiter_windows_met_arithmetically": false,
       "protection_path_resistance_max_mohm_at_candidate_continuous": {
         "+12V": 23.529411764705884,
-        "-12V": 25.0,
+        "-12V": 23.529411764705884,
         "+5V": 133.33333333333334
       }
     },
     "with_conditioned_exact_110_input_switch_substitution": {
       "normal_mA": {
-        "+12V": 1529.862701660557,
-        "-12V": 1450.6121956605568,
-        "+5V": 224.286445
+        "+12V": 1544.862701660557,
+        "-12V": 1475.6121956605568,
+        "+5V": 224.406445
       },
       "derived_continuous_requirement_mA": {
         "+12V": 1700,
-        "-12V": 1600,
+        "-12V": 1700,
         "+5V": 300
       },
       "unrounded_transient_demand_mA": {
         "+12V": 1949.6399999999999,
-        "-12V": 1847.66,
+        "-12V": 1947.66,
         "+5V": 362.4
       },
       "derived_transient_requirement_mA": {
         "+12V": 2000,
-        "-12V": 1900,
+        "-12V": 2000,
         "+5V": 400
       },
       "transient_rounding_allowance_mA": {
@@ -314,7 +314,7 @@
       },
       "physical_ceiling_minus_unrounded_demand_mA": {
         "+12V": 150.36000000000013,
-        "-12V": 152.33999999999992,
+        "-12V": 52.33999999999992,
         "+5V": 137.60000000000002
       },
       "maximum_delivered_mA_unchanged": {
@@ -325,13 +325,13 @@
       "transient_requirements_within_original_maxima": true,
       "positive_limiter_window_mA": {
         "+12V": 100,
-        "-12V": 100,
+        "-12V": 0,
         "+5V": 100
       },
-      "original_strict_limiter_windows_met_arithmetically": true,
+      "original_strict_limiter_windows_met_arithmetically": false,
       "protection_path_resistance_max_mohm_at_candidate_continuous": {
         "+12V": 23.529411764705884,
-        "-12V": 25.0,
+        "-12V": 23.529411764705884,
         "+5V": 133.33333333333334
       }
     },
@@ -346,9 +346,9 @@
         "string_count": 10,
         "bias_mA_each_analog_rail": 50.0,
         "normal_mA": {
-          "+12V": 1502.938701660557,
-          "-12V": 1459.7561956605568,
-          "+5V": 224.286445
+          "+12V": 1527.938701660557,
+          "-12V": 1484.7561956605568,
+          "+5V": 224.406445
         },
         "derived_continuous_requirement_mA": {
           "+12V": 1700,
@@ -397,9 +397,9 @@
         "string_count": 11,
         "bias_mA_each_analog_rail": 55.0,
         "normal_mA": {
-          "+12V": 1507.938701660557,
-          "-12V": 1464.7561956605568,
-          "+5V": 224.286445
+          "+12V": 1532.938701660557,
+          "-12V": 1489.7561956605568,
+          "+5V": 224.406445
         },
         "derived_continuous_requirement_mA": {
           "+12V": 1700,
@@ -448,9 +448,9 @@
         "string_count": 12,
         "bias_mA_each_analog_rail": 60.0,
         "normal_mA": {
-          "+12V": 1512.938701660557,
-          "-12V": 1469.7561956605568,
-          "+5V": 224.286445
+          "+12V": 1537.938701660557,
+          "-12V": 1494.7561956605568,
+          "+5V": 224.406445
         },
         "derived_continuous_requirement_mA": {
           "+12V": 1700,
@@ -511,13 +511,13 @@
     "No board population or power-ledger substitution is authorized by this candidate; supply rails keep their original current and 40 mV limits."
   ],
   "input_sha256": {
-    "design/power/precision-output-cell.json": "52c63bf1d956138a68d77ad525c47d68ea4aeffe9eeb4bd65380dd5027f526c7",
+    "design/power/precision-output-cell.json": "66216e83156e2555cf98a9a0dbc6bd83afb9e1fe8363bbd3e73a2ee372eaa2f2",
     "design/power/precision-output-cell-sources.json": "3d7d7bb406a42cae97364fca8552599b02f7651bb1c88f1503816c91a6f46004",
-    "design/power/supply-architecture.json": "11de349b0c5ab2762dad8ac4d841a0705c70c7c0816dc110175bd55c739989ff",
-    "design/power/rail-ledger.json": "4a0f8fb0fc182fda637f336b34a613bb5ad578f9a3b1e9939aac0dbfda74af2b",
+    "design/power/supply-architecture.json": "b6a2d0290f27193c0eeb4ed62483aaa60007938242101c55b4060e851eee2294",
+    "design/power/rail-ledger.json": "a7be69c4e514497e4b4c836ddb4a39a8c73ad3c9b2f6e0380dc74fd4f999b118",
     "design/power/protection59-sources.json": "ba1e0f165d0ff17ba3b574a67c11f626272327d339af90f6d77959e840ea7d8f",
-    "design/standard/electrical-standard.json": "cefe02a48f9f57b13bfc01e470a60d036356aad6927bd2c5dac10438bc4e9850",
-    "design/power/protection58-audit.json": "dc4c4f5f4ab6b477d76053c7be383adfad3678653a04dea76c13cba21e7d86de",
+    "design/standard/electrical-standard.json": "0cdef30d4848414c794b7561c07bef6c5cf63a19f7f79a0fd21866412e0e40fe",
+    "design/power/protection58-audit.json": "9ace6102c7c8cce2481c6dddfb68b1a609c22d8cd1b4dc34cc38f5e08e74f8c9",
     "scripts/checks/precision_output_cell.py": "68ce4879c0472a4cd46b1ca6aa6d8b9fc52464c18a364b448d3a91f5886f590a"
   }
 }

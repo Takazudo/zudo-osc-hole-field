@@ -21,6 +21,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from scripts.kicad.spiceinit_lock import spiceinit_lock  # noqa: E402
 CACHE = ROOT / ".circuit-cache/sources/architecture278-SBOMAF9"
 ARCHIVE = CACHE / "SBOMAF9.zip"
 LIBRARY = CACHE / "OPAx196.LIB"
@@ -294,7 +296,7 @@ def analyse_tran(rail: str, case: str, inst: dict, n: int) -> dict:
     return rec
 
 
-def main() -> int:
+def _main_unlocked() -> int:
     global WORK, OUT, TEMP, CONV_AID
     ap = argparse.ArgumentParser()
     ap.add_argument("--temp", type=float, choices=PROPOSED_TEMPS,
@@ -366,6 +368,12 @@ def main() -> int:
     bad = [r for r in runs if r["exit"] != 0]
     print(f"runs={len(runs)} nonzero_exit={len(bad)} worst_pm={worst and worst['phase_margin_deg']}")
     return 1 if bad else 0
+
+
+# DS-400 (5): every .spiceinit writer holds the worktree lock (scripts/kicad/spiceinit_lock.py) while the file exists.
+def main() -> int:
+    with spiceinit_lock(ROOT):
+        return _main_unlocked()
 
 
 if __name__ == "__main__":

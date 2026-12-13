@@ -164,6 +164,12 @@
    "path": "scripts/checks/test_partition35_loom.py",
    "reason": "Historical, wire-harness design (DS-398 (4)): the GH loom study. FA stage 1b steps 2 and 3 (628ca9e8, DS-358/DS-363) add the four SUB crossing nets, and connector_packing35.candidate() then stops with 'ValueError: GH header slots run short for /O2/SUB_SEL_A'. The module replays unchanged at the parent of that commit; the 18 load power routes of the retained loom stay live in scripts/checks/test_loom_power_routes_retained.py (DS-393)",
    "superseded_by": "628ca9e891c9face1f6dac3081a8f8695c641f63"
+  },
+  {
+   "commit": "b610521d833c3106f7a6ae2dc0a470c09cdd861f",
+   "path": "scripts/checks/test_protection_study_parts439.py",
+   "reason": "Historical, protection study (DS-399 (3), DS-400): the parts-439 study binds the retained protection reports' inputs and refuses any unreviewed change. bd76809a (OPA4197IPWR input buffers, MC04-S5) regenerates design/power/supply-architecture.json and rail-ledger.json, and it stops with 'Unreviewed bound input change; a new study is required'. The module replays unchanged at the parent of that commit; its record design/power/protection-study-parts439.json stays as historical evidence. The current check is scripts/checks/protection_study_receivers18.py (record design/power/protection-study-receivers18.json)",
+   "superseded_by": "bd76809a439c6107d612ba37990aa6771a188959"
   }
  ]
 }

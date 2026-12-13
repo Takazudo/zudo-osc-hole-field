@@ -25,6 +25,7 @@ import zipfile
 
 from design.spec.modules.spice_trace import check_oracle_result
 from ._builder import ROOT
+from scripts.kicad.spiceinit_lock import spiceinit_lock
 from . import sweep_precision_vendor as opa197
 
 OPA196_URL = "https://www.ti.com/lit/zip/sbomaf9"
@@ -693,7 +694,7 @@ def evaluate(c, cols, nodes):
     return fn(w("drive"), w("sense"), led, c["amp"])
 
 
-def run_all():
+def _run_all_unlocked():
     WORK.mkdir(parents=True, exist_ok=True)
     init = ROOT / ".spiceinit"
     if init.exists():
@@ -909,8 +910,10 @@ def report(results, validation):
 
 
 def run(*, check: bool = False, offline: bool = False) -> None:
-    models(offline=offline)
-    results = run_all()
+    # DS-400 (5): models() rewrites the cached OPAx197.LIB that run_all() simulates with; both under the lock.
+    with spiceinit_lock(ROOT):
+        models(offline=offline)
+        results = run_all()
     validation = validate_loop_break()
     body = json.dumps(report(results, validation), indent=2) + "\n"
     if check:
@@ -919,6 +922,12 @@ def run(*, check: bool = False, offline: bool = False) -> None:
     else:
         OUT.write_text(body)
     print(f"Input-buffer TI-model run: {len(results)} rows; {oscillation_summary(results)['statement']}")
+
+
+# DS-400 (5): every .spiceinit writer holds the worktree lock (scripts/kicad/spiceinit_lock.py) while the file exists.
+def run_all(*args, **kwargs):
+    with spiceinit_lock(ROOT):
+        return _run_all_unlocked(*args, **kwargs)
 
 
 if __name__ == "__main__":
