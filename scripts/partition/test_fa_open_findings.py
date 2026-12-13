@@ -69,6 +69,9 @@ class FaOpenFindings(unittest.TestCase):
         moves = [m['ref'] for f in fix['fixings'] for m in f.get('part_moves', ())]
         self.assertIn('C4410', moves)
         self.assertIn('T6-FIXING-C4410', {r['id'] for r in t6['rows']})
+        # DS-405 (5): the trimmers whose face changed in step 05, listed NOT RUN for T6
+        trim = next(r for r in t6['rows'] if r['id'] == 'T6-TRIMMER-ACCESS')
+        self.assertEqual((trim['status'], trim['parts']), ('NOT RUN', ['RV2207', 'RV2308', 'RV4404', 'RV5105', 'RVO1406']))
 
     def test_post_rows_compare_against_the_target_lands(self):
         rows = self.doc['power_posts']['rows']

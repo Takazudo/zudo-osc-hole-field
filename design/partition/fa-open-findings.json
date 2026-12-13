@@ -3184,6 +3184,22 @@
     "source": "design/stack/fixings/fixing-sites.json fixings[POWER-JR-AGND3].part_moves",
     "status": "open; listed for T6",
     "closes": "T6"
+   },
+   {
+    "id": "T6-TRIMMER-ACCESS",
+    "board": "K",
+    "status": "NOT RUN",
+    "decision": "DS-405 (5)",
+    "parts": [
+     "RV2207",
+     "RV2308",
+     "RV4404",
+     "RV5105",
+     "RVO1406"
+    ],
+    "finding": "calibration access of every trimmer (Potentiometer_Bourns_TC33X) whose face changed in the 277 step 05 face changes; no access checker exists yet",
+    "source": "scripts/checks/test_floorplan_posed_lock.py T5_FACE_CHANGES, filtered by footprint library Potentiometer_Bourns_TC33X",
+    "closes": "T6 builds and runs the checker; gate E blocker"
    }
   ]
  }

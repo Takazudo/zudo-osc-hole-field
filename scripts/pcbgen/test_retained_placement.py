@@ -264,6 +264,7 @@ class Reseat(unittest.TestCase):
         self.assertEqual(seated | returned, named)
         self.assertEqual(seated & returned, set())
         self.assertLessEqual(len(doc['returned_alone']), 3)  # gate K1
+        self.assertEqual(sorted(r['part'] for r in doc['returned_alone']), doc['k1_returned'])
         for c in doc['compromises']:
             for row in c['rows_over_cap']:
                 self.assertGreater(row['distance_mm'], row['cap_mm'])
@@ -289,14 +290,35 @@ class Reseat(unittest.TestCase):
             self.assertEqual((r['vias'], r['same_face_term_waived'], r['compromise']), (1, True, 'bypass on the opposite face'))
             self.assertNotEqual(k[r['cap']]['side'], k[r['part']]['side'])
             self.assertEqual(k[r['cap']]['side'], r['cap_face'])
+        # DS-405 (2)-(4). Old: U2115 and U2316 returned, each with its open C2 rows (U2115 10, U2316 1). New: U2316
+        # is seated (C1 and C2 met, U2307 a DS-340 row) and U2115 is the one returned part; every returned part has
+        # both C1 rows met (same face <= 3.0 mm, or a recorded opposite-face row <= 3.0 mm in plane with a via), its
+        # unmet rows equal the rows measured on the synced board, and the returned count equals the K1 list. Reason:
+        # a C1 miss must not hide behind the returned flag (DS-405 (3)).
+        measured = json.loads((ROOT / doc['source']['ds404_rows']).read_text())['rows']
+        opposite = {(r['part'], r['cap']): r for r in rows}
         returned = {r['part']: r for r in doc['returned_alone']}
-        self.assertEqual(set(returned), {'U2115', 'U2316'})
-        for part, open_rows in (('U2115', 10), ('U2316', 1)):
-            ds = returned[part]['ds404']
-            self.assertTrue(ds['gate_e_blocking'])
-            self.assertEqual(len(ds['c2_rows_open']), open_rows)
-            self.assertTrue(all(c['distance_mm'] > c['cap_mm'] for c in ds['c2_rows_open']))
-        self.assertEqual({b['status'] for b in returned['U2316']['ds404']['bypass']}, {'met on the same face; unchanged'})
+        self.assertEqual(sorted(returned), doc['k1_returned'])
+        self.assertEqual(doc['k1_returned'], ['U2115'])
+        self.assertEqual(doc['counts']['returned_alone'], len(doc['k1_returned']))
+        for part, ret in returned.items():
+            mine = [r for r in measured if r['ic'] == part]
+            c1 = [r for r in mine if r['class'] == 'C1']
+            self.assertEqual(len(c1), 2, part)
+            for r in c1:
+                self.assertLessEqual(r['distance_mm'], 3.0, (part, r['part']))
+                if not r['same_face']:
+                    o = opposite[(part, r['part'])]
+                    self.assertEqual((o['in_plane_mm'], o['vias']), (r['distance_mm'], 1))
+            unmet = sorted((r['part'], r['pin'], r['distance_mm']) for r in mine if r['distance_mm'] > r['cap_mm'])
+            self.assertEqual(sorted((r['part'], r['pin'], r['distance_mm']) for r in ret['rows_open']), unmet)
+            self.assertTrue(ret['gate_e_blocking'] and 'T6' in ret['remedy'])
+        self.assertEqual(len(returned['U2115']['rows_open']), 10)
+        seated = {c['part']: c for c in doc['compromises']}
+        self.assertEqual({r['part'] for r in seated['U2316']['rows_met']}, {'C2345', 'C2346', 'RB2305'})
+        u2307 = next(r for r in doc['ds340_rows'] if r['partner'] == 'U2316')
+        self.assertEqual((u2307['part'], u2307['distance_mm'], u2307['ds340_bound_mm']), ('U2307', 46.312, 47.064))
+        self.assertEqual(k['U2316']['side'], k['C2345']['side'])
 
     def test_ds404_jr_d4415_compromise(self):
         """DS-404 (2): JR D4415 on F.Cu at (275.725, 86.875), same-face term waived, 5.533 mm against 5.0 mm."""
