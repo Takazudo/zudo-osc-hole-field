@@ -79,6 +79,13 @@ def gate_mask(ref, q, D):
     ok = np.ones(len(D), bool)
     if ref in M.CONNECTORS or ref.startswith('MH_'):
         return ok
+    b = M.cy_box(q)
+    if b is not None:
+        for _, x, y, lim in M.sleeve_limits(ref):
+            ddx = np.maximum(np.maximum(b[0] + D[:, 0] - x, 0.0), x - (b[2] + D[:, 0]))
+            ddy = np.maximum(np.maximum(b[1] + D[:, 1] - y, 0.0), y - (b[3] + D[:, 1]))
+            d = np.hypot(ddx, ddy)
+            ok &= ~((d < lim + M.SLEEVE_MARGIN_MM) | ((lim == M.CERAMIC_MM) & (d <= lim + M.SLEEVE_MARGIN_MM)))
     ex = M.latch_exempt(ref)
     for s, b in M.gate_boxes(q):
         R = _gate_rects(s, ex)

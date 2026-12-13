@@ -3,6 +3,12 @@
 Order:
 1. The two FH12 K ends whose poses differ from their link records take the record pose (origin 0.3 mm from the
    K field centre away from the tail; angle +x -90, -x 90, -y 0, +y 180).
+1a. DS-401 (2) compromise stage for the nine named parts (COMP), those without a staged S3 partner first: the part
+   takes the legal site with the smallest worst C2 overage, searched within 30 mm of its base pose and within 10 mm
+   of each C2 partner pad, on either face (its bypass capacitors move with it to the same face, C1 3.0 mm hard);
+   movable C2 partners return to their pose or follow; every C2 row of the part is at most 10.0 mm (C2_BOUND) and on
+   the same face where the base is (RV5105 waived, rear face). D5222 and D5227 (partner U5213, S3) run after step 3.
+   A part with no such site goes to step 4 and is returned alone when it stays unseated.
 2. Violators: every non-S3 part that meets a static obstacle (edge, G3 slot keep-out, rule area, hole, K field,
    actuator strip, latch band, the link gate's own slot/field/latch test), a connector, or a pre-existing courtyard
    overlap re-seats: alone (own face, other face, either face; instance region, unassigned area, anywhere), then as
@@ -13,8 +19,10 @@ Order:
 4. Second pass and local repair (evicting at most two movable blockers) over the unseated; an unseated part then
    takes a legal site with its rows not met and is listed (gate K1: target 0, at most 3).
 A re-seated K trimmer stays on the rear face (calibration access, DS-380); the O2 and O4 SUB pair sites on K F are
-kept free. Writes WORK/moves.json (oracle move list for a11_t4_feasibility/apply.py) and WORK/plan.json.
-Env: PLAN_K_DEBUG (refs), PLAN_K_RESUME (repair | final: resume from WORK/moves.json).
+kept free (moved parts only, DS-401 (3)). PLAN_K_LIST (a list_split.py output) adds the parts it names as physical
+cases on K. Writes WORK/moves.json (oracle move list for a11_t4_feasibility/apply.py) and WORK/plan.json, whose
+`compromise` holds, per seated named part, its group, followers, worst overage and every C2 row over 5.0 mm.
+Env: PLAN_K_DEBUG (refs), PLAN_K_RESUME (repair | final: resume from WORK/moves.json), PLAN_K_LIST.
 Scratch study; unvalidated draft; nothing adopted."""
 import json
 import math
@@ -125,6 +133,33 @@ for row in ALL_ROWS:
     ROWS_BY.setdefault(row[3], set()).add(row)
 
 
+# DS-401 (2): C2 rows of these nine parts are measured compromises up to C2_BOUND; RV5105 keeps the rear face
+COMP = ('U2115', 'U8110', 'U2209', 'U2216', 'U2316', 'D8414', 'RV5105', 'D5222', 'D5227')
+# DS-403 (1): the SLV-R1 keep-out ICs re-seat in their own instance region in the same compromise mode (their bypass
+# capacitors C128 and C220 travel with them; C205 re-seats as a violator)
+DS403 = ('U116', 'U213', 'U215')
+COMP = COMP + DS403
+C2_BOUND = 10.0
+FACE_WAIVED = ('RV5105',)
+DS340_C2_GROWTH = 1.0
+
+
+def comp_row(row):
+    return row[0] == 'C2' and (row[1] in COMP or row[3] in COMP)
+
+
+def row_cap(row, b, bsame, strict_cap):
+    """DS-339 cap of a row: S3 rows and strict calls at the cap; C1 may not grow past its base (DS-340); a C2 row over
+    its cap on the base may reach base + 1.0 mm (DS-340); a compromise row (DS-401) up to C2_BOUND."""
+    if comp_row(row):
+        return C2_BOUND
+    if strict_cap or row[1] in S3 or row[3] in S3:
+        return row[4]
+    if row[0] == 'C1':
+        return max(row[4], b)
+    return row[4] if (b <= row[4] + 1e-9 and bsame) else max(row[4], b + DS340_C2_GROWTH)
+
+
 def rows_ok(state, refs, base, strict_cap=False):
     for row in {r for x in refs for r in ROWS_BY.get(x, ())}:
         if row[1] not in state or row[3] not in state:
@@ -133,8 +168,9 @@ def rows_ok(state, refs, base, strict_cap=False):
             continue  # the other end is not seated yet; the row is checked when it is
         d, same = M.row_dist(state, row)
         b, bsame = M.row_dist(base, row)
-        cap = row[4] if strict_cap or row[1] in S3 or row[3] in S3 else max(row[4], b)
-        if (not same and (bsame or strict_cap or row[1] in S3)) or d > cap + 1e-9:
+        cap = row_cap(row, b, bsame, strict_cap)
+        waived = row[0] == 'C2' and (row[1] in FACE_WAIVED or row[3] in FACE_WAIVED)
+        if (not same and not waived and (bsame or strict_cap or row[1] in S3 or row[3] in S3)) or d > cap + 1e-9:
             return False
     return True
 
@@ -254,6 +290,14 @@ for s_ in 'FB':
             pair = sorted((r, o), key=lambda x: (not movable_pre(x), sum(gg.area for gg in M.parts[x]['cy'].values() if gg is not None), x))
             OVERLAP.append(pair)
 viol = sorted(set(viol) | {p_[0] for p_ in OVERLAP if movable_pre(p_[0])})
+# the physical cases of fa_stage1c/list_split.py on the base boards (K rows): each named K part re-seats
+LIST_PATH = os.environ.get('PLAN_K_LIST')
+LISTED = set()
+if LIST_PATH:
+    for _row in json.loads(Path(LIST_PATH).read_text())['physical']['rows']:
+        LISTED |= {h['part'] for h in _row['cases'] if h['board'] == 'K' and h['part'] in st and movable_pre(h['part'])}
+viol = sorted(set(viol) | (LISTED - S3))
+print('listed physical K parts', len(LISTED), 'not yet violators', len(LISTED - S3), flush=True)
 print('pre-existing overlaps', OVERLAP, flush=True)
 locked = [r for r in viol if r in M.LOCKED]
 if locked:
@@ -352,7 +396,7 @@ FAILWHY = []
 
 def leaders_of(ref):
     us = sorted({row[1] for row in ROWS_BY.get(ref, ()) if row[3] == ref and row[1] != ref and row[1] not in S3})
-    return [ref] + [u for u in us if u not in M.LOCKED and u not in M.CONNECTORS and u not in moves]
+    return [ref] + [u for u in us if u not in M.LOCKED and u not in M.CONNECTORS and u not in moves and u not in COMP]
 
 
 def follow(L, ref, cx, cy, side):
@@ -362,6 +406,8 @@ def follow(L, ref, cx, cy, side):
         return (min(caps) if caps else 99.0, -sum(g.area for g in M.parts[o]['cy'].values() if g is not None), o)
     todo = sorted({o for o in ADJ.get(L, ()) | {ref} if o != L and o not in S3}, key=tight)
     for o in todo:
+        if o in COMP and o != ref:
+            continue  # seated in the DS-401 compromise stage
         if o in moves and o != ref and rows_ok(st, [L, o], BASE):
             continue
         if o not in SKIP and o != ref and rows_ok(st, [L, o], BASE) and not violation(o, st, B):
@@ -417,10 +463,170 @@ def lead(ref, R=25.0, trials=12):
 
 DBG = os.environ.get('PLAN_K_DEBUG', '').split()
 RESUME = os.environ.get('PLAN_K_RESUME')
+
+
+def movable(o):
+    return o not in COMP and not (o in M.LOCKED or o in M.CONNECTORS or o.startswith('MH_') or o in M.parts and o in TARGETS)
+
+
+# ---------------------------------------------------------------- DS-401 (2) compromise stage
+COMPROMISE = {}
+
+
+CWHY = __import__('collections').Counter()
+
+
+def comp_eval(state, refs):
+    """(worst overage, rows over the cap) of the C2 rows of refs to seated parts, or None when a row breaks its bound,
+    its face rule, or any other row of refs breaks its own cap."""
+    over, worst = [], 0.0
+    for row in sorted({r for x in refs for r in ROWS_BY.get(x, ())}, key=str):
+        a, b_ = row[1], row[3]
+        if a not in state or b_ not in state or any(e in SKIP and e not in refs for e in (a, b_)):
+            continue
+        if not comp_row(row):
+            continue
+        d, same = M.row_dist(state, row)
+        bsame = M.row_dist(BASE, row)[1]
+        waived = a in FACE_WAIVED or b_ in FACE_WAIVED
+        face_bad = bsame and not same and not waived
+        if face_bad or d > C2_BOUND + 1e-9:
+            CWHY[('face' if face_bad else 'bound', a, row[2], b_)] += 1
+            return None
+        if d > row[4] + 1e-9:
+            worst = max(worst, d - row[4])
+            over.append({'part': b_, 'partner': a, 'pin': row[2], 'distance_mm': round(d, 3), 'cap_mm': row[4],
+                         'bound_mm': C2_BOUND, 'same_face': same, 'same_face_on_base': bsame, 'face_rule_waived': waived})
+    if not rows_ok(state, refs, BASE):
+        CWHY[('rows',)] += 1
+        return None
+    return worst, over
+
+
+def comp_seat(ref, n_try=40):
+    """DS-401 (2): the IC (or part) takes the legal site with the smallest worst C2 overage; its bypass capacitors
+    then each take the nearest legal site within their 3.0 mm C1 cap on the IC's face (C1 stays hard). Candidate
+    sites lie within 30 mm of the base pose and within 10 mm of each C2 partner pad."""
+    import numpy as np
+    caps = sorted(r[3] for r in ROWS_BY.get(ref, ()) if r[0] == 'C1' and r[1] == ref and r[3] in st
+                  and r[3] not in S3 and movable(r[3]))
+    grp = [ref] + caps
+    # C2 partners that may follow the part (planner moves, not connectors, ICs or other compromise parts)
+    fol = sorted({(r[3] if r[1] == ref else r[1]) for r in ROWS_BY.get(ref, ()) if comp_row(r)} - set(grp))
+    fol = [o for o in fol if o in st and o not in SKIP and o not in S3 and movable(o) and o[0] not in 'UJ'
+           and not o.startswith('TP')]
+    prior = {o: (st[o]['xy'], moves.get(o)) for o in fol}
+    prior_kind = {o: report.get(o, {}).get('kind', 'resumed') for o in fol}
+    TX.clear()
+
+    def lift_all():
+        for r in grp + fol:
+            lift(r)
+    lift_all()
+    x0, y0 = M.parts[ref]['xy']
+    centres = [(0.0, 0.0, 30.0, 0.5), (0.0, 0.0, 15.0, 0.25)]
+    for row in ROWS_BY.get(ref, ()):
+        if comp_row(row):
+            o = row[3] if row[1] == ref else row[1]
+            if o in SKIP or o not in st:
+                continue
+            for pd in st[o]['pads']:
+                centres.append((pd['xy'][0] - x0, pd['xy'][1] - y0, 10.0, 0.5))
+    faces = (False, True) if len(M.parts[ref]['cy']) == 1 else (False,)  # the group may change face together (C1 same face)
+    cands = {}
+    for cx, cy, R, step in centres:
+        D = np.round(F.offsets(R, step) + [cx, cy], 4)
+        for flip in faces:
+            for rot in (0, 90, 180, 270):
+                q = geo_at(ref, (0.0, 0.0), flip, rot)
+                m = F.legal_mask(B, ref, q, D, True if ref in DS403 else None)
+                CWHY[('legal', R, flip, rot)] += int(m.sum())
+                for i in np.nonzero(m)[0][:3000]:
+                    key = (round(float(D[i][0]), 4), round(float(D[i][1]), 4), flip, rot)
+                    if key in cands:
+                        continue
+                    f = full(ref, *key)
+                    f['ref'] = ref
+                    e = comp_eval({**st, ref: f}, [ref])
+                    cands[key] = None if e is None else (round(e[0], 3), float(np.hypot(key[0], key[1])))
+    order = sorted((v, k) for k, v in cands.items() if v is not None)
+
+    def build(key):
+        f = full(ref, *key)
+        f['ref'] = ref
+        commit(ref, f, key, 'DS-401 compromise')
+        for c in caps:
+            g, mv2 = place_member(c, *pin_xy(c, ref), (st[ref]['side'] != M.parts[c]['side'],), ((4.0, None), (8.0, None)))
+            if g is None:
+                CWHY[('cap', c)] += 1
+                return None
+            commit(c, g, mv2, 'DS-401 compromise (bypass of %s)' % ref)
+        for o in fol:
+            xy, mv0 = prior[o]
+            # back exactly where it was, when that pose is still legal and its rows hold
+            k0 = (mv0['dx'], mv0['dy'], mv0['flip'], mv0['rot']) if mv0 else (0.0, 0.0, False, 0)
+            g = full(o, *k0)
+            g['ref'] = o
+            if (F.legal_mask(B, o, geo_at(o, (0.0, 0.0), k0[2], k0[3]), np.array([[k0[0], k0[1]]]), None)[0]
+                    and rows_ok({**st, o: g}, [o], BASE) and comp_eval({**st, o: g}, [ref]) is not None):
+                if mv0:
+                    commit(o, g, k0, prior_kind[o])
+                else:
+                    tx_save(o)
+                    SKIP.discard(o)
+                    st[o] = g
+                    B.st[o] = g
+                    B.add(g)
+                continue
+            want = (st[ref]['side'] != M.parts[o]['side'])
+            g, mv2 = place_member(o, *pin_xy(o, ref), (want,) if M.row_dist(BASE, next(r for r in ROWS_BY[o] if ref in (r[1], r[3])))[1]
+                                  else (want, not want), ((6.0, None), (14.0, None)), strict_cap=False)
+            if g is None:
+                CWHY[('follower', o)] += 1
+                return None
+            commit(o, g, mv2, 'follows %s (DS-401 compromise)' % ref)
+        return comp_eval(st, [ref] + caps + fol)
+
+    best = None
+    for (worst, dist_), key in order[:n_try]:
+        e = build(key)
+        if e is not None and (best is None or (round(e[0], 3), dist_) < best[0]):
+            best = ((round(e[0], 3), dist_), key)
+        tx_rollback()
+        lift_all()
+    if best is not None:
+        e = build(best[1])
+        if e is not None:
+            TX.clear()
+            followed = sorted(o for o in fol if report.get(o, {}).get('kind', '').startswith('follows'))
+            COMPROMISE[ref] = {'group': grp, 'followers': followed, 'worst_overage_mm': round(e[0], 3), 'rows_over_cap': e[1]}
+            return True
+    tx_rollback()
+    return False
+
+
+# a compromise part with a staged S3 partner (D5222, D5227 and U5213) is seated after the S3 blocks, the others first
+AFTER_S3 = {ref for ref in COMP for r in ROWS_BY.get(ref, ()) if comp_row(r) and (r[1] in S3 or r[3] in S3)}
+print('compromise after the S3 blocks', sorted(AFTER_S3), flush=True)
+if not RESUME:
+    for ref in COMP:
+        if ref not in M.parts or ref in moves or ref in AFTER_S3:
+            continue
+        if ref not in SKIP and not violation(ref, st, B) and rows_ok(st, [ref], BASE):
+            continue
+        CWHY.clear()
+        ok = comp_seat(ref)
+        if not ok:
+            print('  why', ref, CWHY.most_common(8), flush=True)
+        if not ok and ref not in unseated:
+            unseated.append(ref)
+        print('compromise', ref, ok, COMPROMISE.get(ref, {}).get('worst_overage_mm'), round(time.time() - T0, 1), flush=True)
+
+
 for n_v, ref in enumerate([] if RESUME else [v for v in viol if not DBG or v in DBG]):
     if n_v % 10 == 0:
         print(' violator', n_v, ref, round(time.time() - T0, 1), flush=True)
-    if ref in moves:
+    if ref in moves or ref in COMP:
         continue
     single = len(M.parts[ref]['cy']) == 1
     done = None
@@ -446,7 +652,7 @@ for n_v, ref in enumerate([] if RESUME else [v for v in viol if not DBG or v in 
         continue
     TX.clear()
     grp = sorted({ref} | {w for w in ADJ.get(ref, ()) if w not in M.LOCKED and w not in M.CONNECTORS
-                          and not w.startswith('MH_') and w not in moves and w not in S3})
+                          and not w.startswith('MH_') and w not in moves and w not in S3 and w not in COMP})
     allsmd = all(len(M.parts[r]['cy']) == 1 for r in grp)
     for name, R, faces, strict, step in (('group own face 12 mm', 12.0, (False,), True, 0.25),
                                           ('group own face 25 mm unassigned', 25.0, (False,), False, 0.5),
@@ -487,7 +693,7 @@ def seat(blk, ic, tight, site):
     cx, cy = f['xy']
     for row in sorted(ROWS_BY.get(ic, ()), key=str):
         o = row[3] if row[1] == ic else row[1]
-        if o in S3 or o in SKIP or o not in st or o in placed:
+        if o in S3 or o in SKIP or o not in st or o in placed or o in COMP:
             continue
         if rows_ok(st, [ic, o], BASE):
             continue
@@ -521,7 +727,7 @@ BROKEN = []
 order = [] if RESUME else sorted(BLOCKS, key=lambda b: (-len(b['members']), b['ic']))
 for blk in order:
     ic = blk['ic']
-    members = [m for m in blk['members'] if m != ic]
+    members = [m for m in blk['members'] if m != ic and m not in COMP]
     caps = sorted(m for m in members if (M.IO.get(m) or {}).get('decouples_ref') == ic)
     c2 = sorted({row[3] for row in ROWS_BY.get(ic, ()) if row[0] == 'C2' and row[3] in members} - set(caps))
     tight = caps + c2
@@ -596,16 +802,14 @@ print('staged members placed', flush=True)
 
 
 # ---------------------------------------------------------------- local repair: evict up to two movable blockers
-def movable(o):
-    return not (o in M.LOCKED or o in M.CONNECTORS or o.startswith('MH_') or o in M.parts and o in TARGETS)
-
-
 def repair(ref, anchor, R=6.0, max_block=2, tries=40):
     import numpy as np
     tx, ty = pin_xy(ref, anchor)
     x0, y0 = M.parts[ref]['xy']
     D = np.round(F.offsets(R, 0.25) + [tx - x0, ty - y0], 4)
     want = st[anchor]['side'] != M.parts[ref]['side']
+    if M.is_trimmer(ref):
+        want = M.parts[ref]['side'] != 'B'  # calibration access: the rear face
     cands = []
     for k, rot in enumerate((0, 90, 180, 270)):
         q = geo(ref, want, rot)
@@ -666,6 +870,19 @@ if RESUME:
     B.rebuild(SKIP)
     if RESUME == 'repair':
         unseated_keep = list(unseated)
+if True:
+    for ref in COMP:
+        if ref not in M.parts or ref in moves or (not RESUME and ref not in AFTER_S3):
+            continue
+        if ref not in SKIP and not violation(ref, st, B) and rows_ok(st, [ref], BASE):
+            continue
+        CWHY.clear()
+        ok = comp_seat(ref)
+        if not ok:
+            print('  why', ref, CWHY.most_common(8), flush=True)
+        if not ok and ref not in unseated:
+            unseated.append(ref)
+        print('compromise', ref, ok, COMPROMISE.get(ref, {}).get('worst_overage_mm'), round(time.time() - T0, 1), flush=True)
 print('second pass', len(unseated), unseated, flush=True)
 for ref in ([] if RESUME in ('repair', 'final') else list(unseated)):
     TX.clear()
@@ -721,9 +938,19 @@ print('fallback sites', FALLBACK, flush=True)
 if DBG:
     raise SystemExit(0)
 
+# ---------------------------------------------------------------- compromise record from the final state
+for ref in COMP:
+    if ref in unseated or ref not in moves:
+        COMPROMISE.pop(ref, None)
+        continue
+    grp = COMPROMISE.get(ref, {}).get('group', [ref])
+    e = comp_eval(st, [ref])
+    COMPROMISE[ref] = {'group': grp, 'seated_by': report[ref]['kind'], 'worst_overage_mm': None if e is None else round(e[0], 3),
+                       'rows_over_cap': None if e is None else e[1], 'within_bound': e is not None}
+
 # ---------------------------------------------------------------- record
 out = {'moves': moves, 'absolute': absolute}
-plan = {'unseated': unseated, 'unseated_fallback': FALLBACK, 'broken_row_partners': BROKEN, 'report': report, 'violators': viol, 'fh12_targets': {k: list(v) for k, v in TARGETS.items()},
+plan = {'unseated': unseated, 'compromise': COMPROMISE, 'unseated_fallback': FALLBACK, 'broken_row_partners': BROKEN, 'report': report, 'violators': viol, 'fh12_targets': {k: list(v) for k, v in TARGETS.items()},
         'counts': {'moves': len(moves), 'absolute': len(absolute), 'unseated': len(unseated)}}
 (M.WORK / 'moves.json').write_text(json.dumps(out, indent=1, sort_keys=True))
 (M.WORK / 'plan.json').write_text(json.dumps(plan, indent=1, sort_keys=True))

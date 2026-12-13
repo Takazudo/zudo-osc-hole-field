@@ -29,8 +29,10 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'scripts/stack/studies/jr_ways_out'))
 import blocks  # noqa: E402
+sys.path.insert(0, str(ROOT / 'scripts/stack/studies/front_evict'))
+import metrics_front as MF  # noqa: E402
 
-WORK = ROOT / os.environ.get('A11T5_WORK', '.circuit-cache/t5')
+WORK = ROOT / os.environ.get('A11T5_WORK', '.circuit-cache/t5b')
 EX = json.loads((WORK / 'k-extract.json').read_text())
 ZONES = json.loads((WORK / 'k-zones.json').read_text())
 DEFN = json.loads((ROOT / 'design/boards/osc-core.json').read_text())
@@ -136,7 +138,8 @@ for l in GATE['links']:
 FIELD_U = unary_union([g for _, g in FIELDS])
 LATCH_U = unary_union([g for _, g in LATCHES])
 STRIP_U = unary_union([g for _, g in STRIPS])
-CONNECTORS = {r for r in parts if r.startswith('J70')}
+# fixed in T5: the FH12 link connectors and the power post lands (TP99*, T4 step 1 terminals); no connector moves
+CONNECTORS = {r for r in parts if r.startswith('J70') or r.startswith('TP99')}
 
 # ---------------------------------------------------------------- the link gate's own obstacle test (links.Model)
 # A part meets a link where its courtyard bounding box grown by own_face_courtyard_growth_mm (own face), or a
@@ -145,7 +148,20 @@ CONNECTORS = {r for r in parts if r.startswith('J70')}
 _OM = json.loads((ROOT / 'design/stack/geometry/parameters.json').read_text())['obstacle_model']
 G_CY = _OM['own_face_courtyard_growth_mm']
 G_PAD = _OM['opposite_face_through_hole_pad_growth_mm']
-GATE_RECTS = []   # (face or None for both, rect, kind, link, latch-only)
+GATE_RECTS = []   # (face or None for both, rect, kind, link)
+TAIL_HARD = 4.0   # fa_stage1c/list_split.py: the first 4.0 mm of the K tail next to its connector
+
+
+def tail_first(tail, c, hard=TAIL_HARD):
+    x0, y0, x1, y1 = tail
+    if abs(y1 - c[1]) < 1e-6:
+        return [x0, max(y0, y1 - hard), x1, y1]
+    if abs(y0 - c[3]) < 1e-6:
+        return [x0, y0, x1, min(y1, y0 + hard)]
+    if abs(x1 - c[0]) < 1e-6:
+        return [max(x0, x1 - hard), y0, x1, y1]
+    return [x0, y0, min(x1, x0 + hard), y1]
+
 for l in GATE['links']:
     if not l.get('placed') or l.get('gone'):
         continue
@@ -154,6 +170,7 @@ for l in GATE['links']:
     GATE_RECTS.append((None, tuple(g['slot']), 'slot', l['id']))
     GATE_RECTS.append(('B', tuple(c), 'K field', l['id']))
     GATE_RECTS.append(('B', (c[0] - LATCH, c[1] - LATCH, c[2] + LATCH, c[3] + LATCH), 'K latch band', l['id']))
+    GATE_RECTS.append(('B', tuple(tail_first(g['K_tail'], c)), 'K tail first 4 mm', l['id']))
 # the O2 and O4 SUB pair sites on K F (stack-candidate.json): kept free so generate.py finds its windows
 _CAND = json.loads((ROOT / 'design/stack/geometry/stack-candidate.json').read_text())['candidate']
 for _p in _CAND['pairs']:
@@ -176,15 +193,54 @@ def gate_boxes(p):
     return out
 
 
+# DS-403 (1): the sleeve keep-outs on K as fixings.py screens them (keepout_hits): a courtyard box closer than the K
+# keep-out radius to an active sleeve, or a ceramic of 0805 or larger within 5.0 mm of it (DS-42)
+_FIX = json.loads((ROOT / 'design/stack/fixings/fixing-sites.json').read_text())
+SLEEVES = [(f['id'], f['xy'][0], f['xy'][1], f['keepout_radius_mm']['K']) for f in _FIX['fixings']
+           if f.get('active') and f['id'].startswith('SLV') and 'K' in f['boards']]
+CERAMIC_MM = 5.0
+# fixings.py reads courtyard boxes rounded to 0.01 mm (kicad_extract ROUND), so a site must clear each limit by this
+SLEEVE_MARGIN_MM = 0.02
+_CASES = (('0805', '2012'), ('1206', '3216'), ('1210', '3225'), ('1812', '4532'), ('2220', '5750'))
+
+
+def ceramic_0805(ref):
+    lb = lib(ref)
+    return ref.startswith('C') and not ref.startswith('CN') and any(c in lb or m + 'Metric' in lb for c, m in _CASES)
+
+
+def sleeve_limits(ref):
+    return [(sid, x, y, max(r, CERAMIC_MM) if ceramic_0805(ref) else r) for sid, x, y, r in SLEEVES]
+
+
+def cy_box(p):
+    bs = [g.bounds for g in p['cy'].values() if g is not None]
+    return (min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)) if bs else None
+
+
+def sleeve_why(ref, p):
+    b = cy_box(p)
+    if b is None:
+        return None
+    for sid, x, y, lim in sleeve_limits(ref):
+        d = math.hypot(max(b[0] - x, 0.0, x - b[2]), max(b[1] - y, 0.0, y - b[3]))
+        if d < lim + SLEEVE_MARGIN_MM or (lim == CERAMIC_MM and d <= lim + SLEEVE_MARGIN_MM):
+            return 'sleeve keep-out ' + sid
+    return None
+
+
 def gate_why(ref, p, sub=True):
     if ref in CONNECTORS or ref.startswith('MH_'):
         return None
+    w = sleeve_why(ref, p)
+    if w:
+        return w
     ex = latch_exempt(ref)
     for s, b in gate_boxes(p):
         for face, r, kind, lid in GATE_RECTS:
             if face is not None and face != s:
                 continue
-            if kind == 'K latch band' and ex or kind == 'SUB site' and not sub:
+            if kind == 'K latch band' and ex or kind in ('SUB site', 'K tail first 4 mm') and not sub:
                 continue
             if b[0] < r[2] and r[0] < b[2] and b[1] < r[3] and r[1] < b[3]:
                 return kind + ' ' + lid
@@ -256,9 +312,8 @@ def group_rows(refs):
         for c, o in IO.items():
             if o.get('decouples_ref') == u and c in parts:
                 rows.add(('C1', u, None, c, 3.0))
-        # as front_evict/metrics_front.py M2: its LM13700 key 'LM13700M_NOPB' never matches the io MPN 'LM13700M/NOPB'
-        amp = ({'2': '1', '6': '7', '9': '8', '13': '14'} if mpn.startswith(('OPA4196IDR', 'OPA4197IDR', 'OPA4197IPWR'))
-               else ({'4': '5', '13': '12'} if mpn.startswith('LM13700M_NOPB') else None))
+        k = MF.amp_key(mpn)   # the canonical M2 measure (DS-401: LM13700M/NOPB matched)
+        amp = MF.AMP_PINS[k]['pairs'] if k else None
         if amp and u in parts:
             pn = {p['pad']: p for p in parts[u]['pads']}
             for ip, op in amp.items():
