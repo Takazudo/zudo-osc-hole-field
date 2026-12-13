@@ -2511,6 +2511,18 @@
    },
    "cause": "the stage 36 review compares its incumbent P polygon with the live partition P outline, which step 5 changes (tier A boards/P/outline: tabs and RV601 notch); its gate is the replay at the pinned commit, which FA does not change; the study keeps its pin",
    "checked_by": "the DS-362 (2) census pinned_current_tree group"
+  },
+  {
+   "module": "scripts/checks (pinned in scripts/checks/frozen-studies.json; current-tree census group only)",
+   "test": "test_precision_output_cell.PrecisionOutputCandidateTests.test_5V_relay_replication_does_not_create_a_new_power_envelope",
+   "decision": "DS-399 (2)",
+   "outcome": "fail",
+   "signature_prefix": "AssertionError: 116 != 128",
+   "pre_fa": {
+    "outcome": "pass"
+   },
+   "cause": "the historical test pins the 30-receiver replication screen (82 + 16 + 30 = 128 channels); DS-399 (2) updates precision-output-cell.json to the 18-receiver population of the regenerated protection58 audit (116 channels); its gate is the replay at 433c88b2, which is unchanged and passes; current values are in design/power/protection-study-receivers18.json",
+   "checked_by": "the DS-362 (2) census pinned_current_tree group"
   }
  ],
  "baseline_check_failures": [
