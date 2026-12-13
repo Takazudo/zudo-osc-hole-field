@@ -35,15 +35,28 @@ def lock_rows(floorplan: dict, root: Path = ROOT) -> dict:
 
 
 def face_changes(root: Path = ROOT) -> dict:
-    """DS-395 (2): {ref: (board key, side)} for every re-seated part whose pose face differs from the pose it replaced
-    (retained-placement reseated.replaced_poses). The face must be one of the board's assembly_sides (STOP otherwise)."""
+    """DS-395 (2), DS-401 (4): {ref: (board key, side)} for every part a re-seat step poses (retained-placement
+    reseated.replaced_poses and reseated.seated_refs) on a face other than its floorplan row's, the planned face that
+    the floorplan rows and the posed lock keep. On JL every re-seated part's replaced pose was on its planned face, so
+    there this is the face it re-seated from; on K a retained pose could already sit on the other face. The face must be
+    one of the board's assembly_sides (STOP otherwise)."""
     boards = json.loads((root / 'design/partition/partition-input.json').read_text())['boards']
+    planned = None
     out = {}
     for key, bid in BOARDS.items():
         data = json.loads((root / 'design/partition/retained-placement' / f'{bid}.json').read_text())
-        for ref, old in ((data.get('reseated') or {}).get('replaced_poses') or {}).items():
+        rec = data.get('reseated') or {}
+        refs = sorted(set(rec.get('replaced_poses') or {}) | set(rec.get('seated_refs') or []))
+        if not refs:
+            continue
+        if planned is None:
+            planned = {(r['board'], r['ref']): r['side'] for r in
+                       json.loads((root / 'design/partition/floorplan-candidate.json').read_text())['placements']}
+        for ref in refs:
             side = data['poses'][ref]['side']
-            if side == old['side']:
+            # a part with no floorplan row (a link connector) keeps the face of the pose it replaced
+            was = planned.get((key, ref)) or rec['replaced_poses'][ref]['side']
+            if side == was:
                 continue
             if side not in boards[key]['assembly_sides']:
                 raise ValueError('STOP (DS-395 (2)): %s on %s re-seated to %s, which assembly_sides %s does not permit'

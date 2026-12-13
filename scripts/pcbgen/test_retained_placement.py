@@ -149,14 +149,18 @@ class Reseat(unittest.TestCase):
     def test_poses_not_in_a_moves_file_are_byte_equal(self):
         for board_id, doc in self.files.items():
             base = self.rs.unseat(doc)
-            self.assertEqual(list(base['poses']), list(doc['poses']), board_id)
+            # DS-401 (4). Old: the re-seated file has the base file's references. New: it has them plus the staged S3
+            # parts a step seats (reseated.seated_refs), appended. Reason: the T5 step seats the staged S3 parts on K.
+            seated = (doc.get('reseated') or {}).get('seated_refs', [])
+            self.assertEqual(list(base['poses']) + seated, list(doc['poses']), board_id)
             named = self.named(board_id)
             for ref, pose in doc['poses'].items():
                 if ref not in named:
                     self.assertEqual(pose, base['poses'][ref], (board_id, ref))
             if named:
                 rec = doc['reseated']
-                self.assertEqual(set(rec['replaced_poses']), named)
+                # DS-401 (4). Old: replaced poses == named. New: named less the seated parts, which replace no pose.
+                self.assertEqual(set(rec['replaced_poses']), named - set(seated))
                 self.assertEqual(rec['poses_sha256_before'], self.rs.canonical(base['poses']))
                 self.assertEqual(rec['poses_sha256_after'], self.rs.canonical(doc['poses']))
                 for row in rec['steps']:
@@ -220,6 +224,58 @@ class Reseat(unittest.TestCase):
             self.assertTrue(row['same_face'])
             self.assertLessEqual(row['after_mm'], row['cap_mm'])
 
+    def test_t5_step_is_the_oracle_record_of_its_moves_files(self):
+        """DS-401 (4): step 05 holds, per board, exactly the parts of its moves file at the poses the oracle applied to
+        the scratch board; on K the staged S3 parts it seats are listed under seats; its sources match by hash."""
+        step = json.loads((ROOT / 'design/partition/retained-reseat/05-t5-k-reseat.json').read_text())
+        src = step['source']
+        for key in ('plan', 'rows_audit', 'list_split_before'):
+            self.assertEqual(hashlib.sha256((ROOT / src[key]['path']).read_bytes()).hexdigest(), src[key]['sha256'], key)
+        self.assertEqual(sorted(step['boards']), ['osc-control', 'osc-core', 'osc-jack-left', 'osc-jack-right'])
+        for board_id, poses in step['boards'].items():
+            for kind in ('moves', 'oracle'):
+                f = src[kind][board_id]
+                self.assertEqual(hashlib.sha256((ROOT / f['path']).read_bytes()).hexdigest(), f['sha256'], (board_id, kind))
+            moves = json.loads((ROOT / src['moves'][board_id]['path']).read_text())
+            rec = json.loads((ROOT / src['oracle'][board_id]['path']).read_text())
+            self.assertEqual(rec['fails'], [])
+            self.assertEqual(set(poses), set(moves['moves']) | set(moves.get('absolute', {})), board_id)
+            for ref, pose in poses.items():
+                g = rec['moved'][ref]
+                self.assertEqual(pose['side'], g['side'], (board_id, ref))
+                self.assertAlmostEqual(pose['x_mm'], g['xy'][0], places=5, msg=(board_id, ref))
+                self.assertAlmostEqual(pose['y_mm'], g['xy'][1], places=5, msg=(board_id, ref))
+                self.assertAlmostEqual(pose['kicad_orientation_deg'], g['rot'], places=3, msg=(board_id, ref))
+        base = self.rs.unseat(self.files['osc-core'])['poses']
+        seats = step['seats']['osc-core']
+        self.assertEqual(sorted(seats), sorted(set(step['boards']['osc-core']) - set(base)))
+        self.assertEqual(sorted(seats), sorted(self.rs.staged_refs('osc-core')))
+        self.assertEqual(len(seats), 357)
+        self.assertEqual(list(step['seats']), ['osc-core'])
+        self.assertEqual(self.files['osc-core']['reseated']['seated_refs'], sorted(seats))
+
+    def test_t5_compromise_record_is_complete_and_bounded(self):
+        """DS-401 (2): every named part is either a recorded compromise with each C2 row over 5.0 mm at most 10.0 mm,
+        or returned alone; RV5105 stays on the rear face with its in-plane distance recorded."""
+        doc = json.loads((ROOT / 'design/partition/t5-k-compromises.json').read_text())
+        named = {'U2115', 'U8110', 'U2209', 'U2216', 'U2316', 'D8414', 'RV5105', 'D5222', 'D5227', 'U116', 'U213', 'U215'}
+        seated = {c['part'] for c in doc['compromises']}
+        returned = {r['part'] for r in doc['returned_alone'] if r['named']}
+        self.assertEqual(seated | returned, named)
+        self.assertEqual(seated & returned, set())
+        self.assertLessEqual(len(doc['returned_alone']), 3)  # gate K1
+        for c in doc['compromises']:
+            for row in c['rows_over_cap']:
+                self.assertGreater(row['distance_mm'], row['cap_mm'])
+                self.assertLessEqual(row['distance_mm'], 10.0)
+                self.assertTrue(row['same_face'] or not row['same_face_on_base'] or row['face_rule_waived'], row)
+        self.assertEqual(doc['rv5105_in_plane']['partner'], 'U5109')
+        self.assertTrue(doc['rv5105_in_plane']['face_rule_waived'])
+        k = self.files['osc-core']['poses']
+        self.assertEqual(k['RV5105']['side'], 'B.Cu')
+        for r in doc['ds340_rows']:
+            self.assertLessEqual(r['distance_mm'], r['ds340_bound_mm'] + 1e-9)
+
     def test_jl_step_is_the_recorded_moves_file_plus_the_resited_connector(self):
         # DS-391 (2), DS-393 (3): exactly the parts in the recorded moves file plus the re-sited connectors (today
         # 24 parts and J700701), on JL only, at the poses of the oracle record that passed the JL CI gate.
@@ -258,6 +314,32 @@ class Reseat(unittest.TestCase):
         bad = [('s.json', '0' * 64, {'step': 's', 'decision': 'd', 'cause': 'c', 'boards': {'osc-test': {'R9': new}}})]
         with self.assertRaisesRegex(ValueError, 'adds no reference'):
             self.rs.reseat(doc, 'osc-test', bad)
+
+    def test_a_step_seats_only_a_listed_staged_part(self):
+        """DS-401 (4): a step adds a reference only under seats, only a staged part, and unseat removes it again."""
+        doc = pose_doc(poses={'R1': {'x_mm': 1.0, 'y_mm': 2.0, 'side': 'B.Cu', 'kicad_orientation_deg': 90.0}})
+        new = {'x_mm': 5.0, 'y_mm': 6.0, 'side': 'B.Cu', 'kicad_orientation_deg': 180.0}
+        step = lambda boards, seats: [('s.json', '0' * 64, {'step': 's', 'decision': 'd', 'cause': 'c', 'boards': boards, 'seats': seats})]  # noqa: E731
+        good = step({'osc-test': {'R1': new, 'U9': new}}, {'osc-test': ['U9']})
+        out = self.rs.reseat(doc, 'osc-test', good, seatable={'U9'})
+        self.assertEqual(list(out['poses']), ['R1', 'U9'])
+        self.assertEqual(out['reseated']['seated_refs'], ['U9'])
+        self.assertEqual(out['reseated']['count'], 1)
+        self.assertEqual(sorted(out['reseated']['replaced_poses']), ['R1'])
+        self.assertEqual(self.rs.unseat(out), doc)
+        self.assertEqual(self.rs.reseat(out, 'osc-test', good, seatable={'U9'}), out)
+        with self.assertRaisesRegex(ValueError, 'not a staged S3 part'):
+            self.rs.reseat(doc, 'osc-test', good, seatable=set())
+        with self.assertRaisesRegex(ValueError, 'already has a pose'):
+            self.rs.reseat(doc, 'osc-test', step({'osc-test': {'R1': new}}, {'osc-test': ['R1']}), seatable={'R1'})
+        with self.assertRaisesRegex(ValueError, 'gives no pose'):
+            self.rs.reseat(doc, 'osc-test', step({'osc-test': {'R1': new}}, {'osc-test': ['U9']}), seatable={'U9'})
+        self.assertEqual(self.rs.staged_refs('osc-jack-right'), set())
+
+    def test_staged_refs_is_the_k_block_poses_staged_list(self):
+        from scripts.partition import k_block_poses as kb
+        reloc = json.loads(kb.RELOCATION.read_text())
+        self.assertEqual(sorted(self.rs.staged_refs('osc-core')), kb.staged(reloc))
 
 
 class Applier(unittest.TestCase):
