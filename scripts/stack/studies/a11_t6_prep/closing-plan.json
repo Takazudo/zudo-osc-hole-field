@@ -1,0 +1,74 @@
+{
+ "task": "Addendum 11 T6 preparation: planned closing step of each T6-owned ci_baseline_rows group after the wt-b merge",
+ "status": "PLAN on unvalidated drafts; nothing closed by this record; each row closes only when its step runs on the merged tree and the register row gets status closed with closed_by and a history row",
+ "register": "design/partition/fa-test-register.json ci_baseline_rows (owner T6)",
+ "order": [
+  "merge wt-b (T4/T5) into wt-c; bash scripts/checks/regen-all.sh; commit the tracked regeneration first (project rule 3)",
+  "fixings: python3 scripts/stack/fixings/fixings.py, then the threading procedure (scripts/stack/fixings/procedure.py); ST-08 rerun (t6_prep.py st08 on the applied holes)",
+  "mechanics: ST-03 and the four-sleeve corner strain on the merged tree (t6_prep.py --grid 0.5 --grid 0.25); stack mechanics re-evaluated",
+  "joint-design re-evaluation (DS-362 (3)) on the applied lands, then its pins refreshed",
+  "pin refreshes that read the regenerated threading procedure (mc02 audits)",
+  "control_geometry_replan: rebind or retirement, which needs a ruling",
+  "census against the register baseline: 0 pass to fail; each closed row recorded with history"
+ ],
+ "groups": [
+  {
+   "directory": "scripts/stack/fixings",
+   "tests": ["test_fixings.PlantedFindings", "test_fixings.RuledList", "test_fixings.Staleness"],
+   "rows": 4,
+   "cause": "the retained fixings files are generated from the boards, which moved (T4 re-seat, FA step 5)",
+   "closing_step": "regenerate design/stack/fixings/fixing-sites.json and the README with scripts/stack/fixings/fixings.py on the merged boards (R7, DS-389); the Staleness rows close when files_sha256 matches the merged boards (P read as osc-control-layout.kicad_pcb, DS-350 (3)); RuledList closes when the ruled list carries the DS-385 set (SLV-R1, SLV-U2, SLV-L1, SLV-L2; SLV-U1 retired) and the expected findings list is updated with old value, new value and reason; PlantedFindings reruns on the regenerated list",
+   "depends_on": ["wt-b merge"],
+   "open_items": ["EL-ACCESS-SLV-L2 (DS-76, 7.0 mm) is listed in fixing-sites.json but absent from design/boards/osc-stage-optical.json mounting_holes and the EL board at wt-b 0d6ef329 (see records/dry-run-wtb-0d6ef329.json access_holes)", "movable parts still inside sleeve keep-outs at wt-b 0d6ef329 (records/dry-run-wtb-0d6ef329.json st08): K C128, C205, C220, U116, U213, U215 (SLV-R1); P C3307 (SLV-L1); EL D4225, RB4221, RB4222 and P C230, U208 (SLV-L2); fixing-sites.json goes back to DONE only after those re-seats, else the difference stays listed"]
+  },
+  {
+   "directory": "scripts/checks/mc02_access_contract",
+   "tests": ["test_audit.AccessContractTests"],
+   "rows": 8,
+   "cause": "source pin of design/stack/fixings/threading-procedure.json (and stack-candidate.json for the nut source) changed",
+   "closing_step": "after the threading procedure is regenerated on the merged tree, re-pin scripts/checks/mc02_access_contract/evidence.json sha256 for threading-procedure.json (and .md) with old value, new value and reason; rerun audit.py; the 31 not-shown rows are re-read, not assumed",
+   "depends_on": ["fixings regenerated", "threading procedure regenerated"]
+  },
+  {
+   "directory": "scripts/checks/mc02_fastener_stack",
+   "tests": ["test_audit.FastenerTests"],
+   "rows": 5,
+   "cause": "source pin of design/stack/fixings/threading-procedure.json and design/stack/geometry/stack-candidate.json changed",
+   "closing_step": "re-pin scripts/checks/mc02_fastener_stack/evidence.json sha256 for threading-procedure.json and stack-candidate.json (the canonical nut source) with old value, new value and reason after the merge; rerun audit.py; the 'canonical nut source differs' expectation is checked against the merged candidate, not edited to pass",
+   "depends_on": ["threading procedure regenerated", "stack-candidate.json at its merged state (T7 owns stack geometry)"]
+  },
+  {
+   "directory": "scripts/checks/mc02_passive_options",
+   "tests": ["test_audit.PassiveOptionTests"],
+   "rows": 6,
+   "cause": "source pins changed: design/partition/precision-tssop-retention.json (b610521d); the pin set holds io-partition.json and threading-procedure.json, which wt-b rewrites",
+   "closing_step": "re-pin scripts/checks/mc02_passive_options/source-pins.json as one set (precision-tssop-retention.json, io-partition.json, threading-procedure.json) with old value, new value and reason, then rerun audit.py; a changed derived row is listed, not absorbed",
+   "depends_on": ["threading procedure regenerated", "io-partition.json at its merged state"]
+  },
+  {
+   "directory": "scripts/stack/mechanics",
+   "tests": ["setUpClass (test_stack_mechanics.TestAttemptA6)", "test_stack_mechanics.TestAttemptA3", "test_stack_mechanics.TestAttemptA5", "test_stack_mechanics.TestAttemptA7", "test_stack_mechanics.TestAttemptA8", "test_stack_mechanics.TestGeometry", "test_stack_mechanics.TestReadmeIsRecomputed", "test_stack_mechanics.TestTerms"],
+   "rows": 26,
+   "cause": "registered in stale_after_cutout (DS-372, DS-373): mechanics cases with no target position on the cut K",
+   "closing_step": "re-evaluate the mechanics cases on the cut K with the applied fixing set (step 5d): the a6 sleeve sets take the DS-385 set in place of SLV-U1 (74, 28), the a5 st08_a1 case drops JL-SUP-1 (6.5, 22.5), with each changed case listed with old value, new value and reason; regenerate design/stack/mechanics outputs and README; TestGeometry and the input pins follow the regenerated stackups.json; the corner-strain convergence (t6_prep.py) is reported with them, and growth over 10 % returns for a ruling on an inner corner radius before any mechanics row closes",
+   "depends_on": ["wt-b merge", "ST-03 on the applied holes", "corner-strain convergence or its ruling"]
+  },
+  {
+   "directory": "scripts/stack/power_posts",
+   "tests": ["test_power_posts.AttemptA2"],
+   "rows": 6,
+   "cause": "registered in stale_pending_reevaluation (DS-362 (3)): stale source pins of stackups and power posts",
+   "closing_step": "re-evaluate design/stack/power-posts/joint-design.json on the applied post lands (T1 site plan: P lands at y 175, AGND2 (98.5, 175), AGND3 (110, 175); JR lands as listed) through scripts/stack/power_posts; then refresh the five source pins S-PART, S-P35, S-SUPPLY, S-SUPPLY-PAGE and S-GEOM with old value, new value and reason (DS-362 (3)); the 10 power-post register rows and the 4 sleeve rows reach 0 (T6 gate)",
+   "depends_on": ["wt-b merge", "fixings regenerated"]
+  },
+  {
+   "directory": "scripts/pcbgen",
+   "tests": ["test_control_geometry_replan.ControlGeometryRevisionTests"],
+   "rows": 3,
+   "cause": "the reviewed conflict pins the pre-FA P outline; same cause as the control-copper native baseline row (DS-384 (4))",
+   "closing_step": "needs a ruling first (DS-384): either rebind the reviewed conflict in scripts/pcbgen/control_geometry_replan.py from the pre-FA outline [[1,194],[94,194],[94,176],[317,176],[317,292],[1,292]] to the FA outline of design/boards/osc-control.json (old value, new value, reason) and rerun check_control_copper.py natively, or retire the replan with its tests; closes together with the baseline_native_steps row 'Rebuild and check the control layout and partial copper'",
+   "depends_on": ["ruling on rebind or retirement"],
+   "returns_for_ruling": true
+  }
+ ]
+}
