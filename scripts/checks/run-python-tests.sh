@@ -98,6 +98,11 @@ if [[ "$mode" == all && -f "$frozen_studies" ]]; then
   total_tests=$((total_tests + ${count:-0}))
 fi
 
+# DS-398 (5): every root runs and every failing root is reported; the exit status stays nonzero if any root fails.
+# A root whose test modules cannot be imported is reported NOT RUN, which also fails the run.
+failed_roots=()
+not_run_roots=()
+first_status=0
 for directory in "${ordered_discovery_roots[@]}"; do
   printf 'Discovering tests under %s/\n' "$directory"
   command=(python3 -m unittest discover --start-directory "$directory" --pattern 'test_*.py')
@@ -111,7 +116,14 @@ for directory in "${ordered_discovery_roots[@]}"; do
   else
     status=$?
     printf '%s\n' "$output" >&2
-    exit "$status"
+    failed_roots+=("$directory")
+    if ((first_status == 0)); then
+      first_status=$status
+    fi
+    missing=$(printf '%s\n' "$output" | sed -nE "s/^ModuleNotFoundError: No module named '([^']+)'.*/\1/p" | sort -u | paste -sd, -)
+    if [[ -n "$missing" ]]; then
+      not_run_roots+=("$directory/ (cannot import: $missing)")
+    fi
   fi
 
   count=$(printf '%s\n' "$output" | sed -nE 's/^Ran ([0-9]+) tests?.*/\1/p' | tail -n 1)
@@ -121,3 +133,12 @@ done
 printf '%s: %d tests ran.\n' "$label" "$total_tests"
 
 printf "%s\n" "NOT RUN: retained-artifact integration requires preserved local issue-38 artifacts; run bash scripts/checks/run-retained-artifact-tests.sh separately."
+
+if ((${#failed_roots[@]} > 0)); then
+  for root in "${not_run_roots[@]}"; do
+    printf 'NOT RUN: %s\n' "$root" >&2
+  done
+  printf '%s: %d of %d discovery roots failed:\n' "$label" "${#failed_roots[@]}" "${#ordered_discovery_roots[@]}" >&2
+  printf '  %s/\n' "${failed_roots[@]}" >&2
+  exit "$first_status"
+fi

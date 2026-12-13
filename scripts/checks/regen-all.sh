@@ -63,6 +63,11 @@ python3 scripts/checks/monitor_reference_compatibility.py
 python3 scripts/checks/monitor_fault_retiming.py
 python3 scripts/checks/monitor_permit_rc.py
 python3 scripts/checks/monitor_permit_native.py
+# DS-398 (7): generated records that drifted outside this script (DS-384).
+python3 scripts/checks/negative_monitor_network.py
+python3 scripts/checks/rail_monitor_candidate.py
+python3 design/architecture-278/implementation/stage37/family-reuse/generate.py
+python3 design/architecture-278/implementation/stage38/mult-common-board/generate.py > /dev/null
 bash scripts/kicad/run.sh python3 scripts/libgen/fixtures/check_wrl_dimensions.py
 
 # Derive coverage after every source/native generator has settled.

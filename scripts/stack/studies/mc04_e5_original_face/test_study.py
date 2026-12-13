@@ -9,6 +9,12 @@ from types import SimpleNamespace
 import unittest
 from unittest import mock
 import study as s
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import pinned_inputs  # noqa: E402
+
+# DS-398 (2): git blob of boards/osc-core/osc-core.kicad_pcb at the hash this study's spec.json records (7311cd8e...).
+K_BOARD_BLOB = '7161f5d23de520d749c8660cb959fb65b1e6c30d'
 
 
 def body(ref,x=0,y=0):
@@ -44,10 +50,14 @@ class OriginalFaceTests(unittest.TestCase):
         self.assertEqual(len({p[0] for p in domain}),1248)
 
     def test_source_geometry_binding_is_actual_F_not_B_relabel(self):
+        # DS-398 (2). Old: the K board was read from the working tree. New: it is read at the blob whose SHA-256
+        # spec.json records, and U4517 is checked on it. Reason: later K syncs rewrote the board; the study is
+        # historical evidence of the board it was made on and is not rerun or rewritten.
         spec=json.loads(s.SPEC.read_text());relative=s.sg.BOARD_FILES['K']
-        self.assertEqual(hashlib.sha256((s.ROOT/relative).read_bytes()).hexdigest(),spec['sha256'][relative])
         lock=json.loads((s.ROOT/'design/grid/placements.lock.json').read_text())['frame']['kicad_translation_mm']
-        fps=s.sg.kicad_extract.parse_board(s.ROOT/relative,(lock['x'],lock['y']))
+        with pinned_inputs.pinned_tree({relative:(K_BOARD_BLOB,spec['sha256'][relative])}) as root:
+            self.assertEqual(hashlib.sha256((root/relative).read_bytes()).hexdigest(),spec['sha256'][relative])
+            fps=s.sg.kicad_extract.parse_board(root/relative,(lock['x'],lock['y']))
         actual=next(fp for fp in fps if fp['ref']=='U4517')
         self.assertEqual(actual,spec['original_U4517'])
         self.assertEqual((actual['side'],actual['angle'],actual['origin']),('F',0,[185.95,140.7]))

@@ -134,6 +134,36 @@
    "commit": "24f0c6afaf840375e0b6844d632445bec1f6fdf7",
    "superseded_by": "628ca9e891c9face1f6dac3081a8f8695c641f63",
    "reason": "Historical, wire-harness design (DS-376 (4)): the GH header packer study. FA stage 1b steps 2 and 3 (628ca9e8, DS-358/DS-363) add the four SUB crossing nets to design/reports/io-partition.json, and connector_packing35.candidate() then stops with 'ValueError: GH header slots run short for /O2/SUB_SEL_A'. DS-363 rules that no GH output is refreshed from the SUB crossing set; the FH12 flat links own coverage (test_link_coverage). The module replays unchanged at the parent of that commit; its setUpClass calls candidate(), so the whole module is the study"
+  },
+  {
+   "commit": "24f0c6afaf840375e0b6844d632445bec1f6fdf7",
+   "path": "scripts/stack/studies/mc04_s8_replacement/test_member_faces.py",
+   "reason": "Historical, MC04-S8 study (DS-398 (2)): the replacement and member-face studies rebuild their results from design/partition/partition.json and floorplan-candidate.json, which FA stage 1b steps 2 and 3 (628ca9e8, DS-358/DS-363) change with the SUB K parts (register stale_study_evidence, DS-364 (a)). The study records are historical evidence and are not rewritten; the modules replay unchanged at the parent of that commit",
+   "superseded_by": "628ca9e891c9face1f6dac3081a8f8695c641f63"
+  },
+  {
+   "commit": "24f0c6afaf840375e0b6844d632445bec1f6fdf7",
+   "path": "scripts/stack/studies/mc04_s8_replacement/test_replacement.py",
+   "reason": "Historical, MC04-S8 study (DS-398 (2)): the replacement and member-face studies rebuild their results from design/partition/partition.json and floorplan-candidate.json, which FA stage 1b steps 2 and 3 (628ca9e8, DS-358/DS-363) change with the SUB K parts (register stale_study_evidence, DS-364 (a)). The study records are historical evidence and are not rewritten; the modules replay unchanged at the parent of that commit",
+   "superseded_by": "628ca9e891c9face1f6dac3081a8f8695c641f63"
+  },
+  {
+   "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+   "path": "scripts/checks/test_metadata_successor.py",
+   "reason": "Historical, PCB checkpoint (DS-398 (2)): the checkpoint and its parts439 metadata-successor receipts bind the board bytes adopted at e820e3ae; the first board change after them, 0805e6b2 (MC04-S6 JL/JR), moves the boards, and every check stops at the board-bytes guard. The modules replay unchanged at the parent of that commit; T10 makes one new checkpoint at the package commit as a record of bytes",
+   "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184"
+  },
+  {
+   "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+   "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+   "reason": "Historical, PCB checkpoint (DS-398 (2)): the checkpoint and its parts439 metadata-successor receipts bind the board bytes adopted at e820e3ae; the first board change after them, 0805e6b2 (MC04-S6 JL/JR), moves the boards, and every check stops at the board-bytes guard. The modules replay unchanged at the parent of that commit; T10 makes one new checkpoint at the package commit as a record of bytes",
+   "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184"
+  },
+  {
+   "commit": "24f0c6afaf840375e0b6844d632445bec1f6fdf7",
+   "path": "scripts/checks/test_partition35_loom.py",
+   "reason": "Historical, wire-harness design (DS-398 (4)): the GH loom study. FA stage 1b steps 2 and 3 (628ca9e8, DS-358/DS-363) add the four SUB crossing nets, and connector_packing35.candidate() then stops with 'ValueError: GH header slots run short for /O2/SUB_SEL_A'. The module replays unchanged at the parent of that commit; the 18 load power routes of the retained loom stay live in scripts/checks/test_loom_power_routes_retained.py (DS-393)",
+   "superseded_by": "628ca9e891c9face1f6dac3081a8f8695c641f63"
   }
  ]
 }

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fresh pinned ngspice diagnostics of the candidate's passive timing chain."""
 import argparse
+import contextlib
 import hashlib
 import json
 import math
@@ -226,71 +227,78 @@ def inspect(case,p,rows,step):
     return result
 
 
-def run(check=False):
+def run(check=False, retain_evidence=False):
     snapshot=snapshot_sources()
     before=source_hashes(snapshot)
     p,paths=source_parameters(snapshot)
     verify_unchanged(snapshot)
     cache=ROOT/'.circuit-cache';cache.mkdir(exist_ok=True)
-    directory=Path(tempfile.mkdtemp(prefix='monitor-rc-',dir=cache))
-    manifest=[];definitions=cases(p);hashes={}
-    for case in definitions:
-        for i,step in enumerate(STEPS):
-            name=case['name']+'_'+str(i);manifest.append(name)
-            case_dir=directory/name;case_dir.mkdir()
-            text=deck(case,p,step);(case_dir/'model.cir').write_text(text)
-            hashes[name]=hashlib.sha256(text.encode()).hexdigest()
-    (directory/'manifest.json').write_text(json.dumps(manifest)+'\n')
-    subprocess.run(['bash',str(ROOT/'scripts/kicad/run.sh'),'python3',str(Path(__file__).relative_to(ROOT)),
-                    '--native-worker',str(directory.relative_to(ROOT))],cwd=ROOT,check=True)
-    results={}
-    for case in definitions:
-        resolutions=[]
-        for i,step in enumerate(STEPS):
-            rows=read_waveform(directory/(case['name']+'_'+str(i))/'waveform.dat',4 if case['mode']!='forced_clamp' else 5)
-            resolutions.append(inspect(case,p,rows,step))
-        if case['mode']!='forced_clamp':
-            a,b=[row['ideal_observer']['crossings'] for row in resolutions]
-            if [e['transition'] for e in a]!=[e['transition'] for e in b]:raise ValueError('observer changed with timestep refinement')
-            if any(abs(x['linear_interpolation_s']-y['linear_interpolation_s'])>CROSSING_REFINEMENT_TOLERANCE for x,y in zip(a,b)):
-                raise ValueError('crossing time fails timestep refinement')
-        results[case['name']]=resolutions
-    verify_unchanged(snapshot)
-    data={'status':'CONDITIONAL PASSIVE RC DIAGNOSTICS; NOT IC OR PHYSICAL QUALIFICATION',
-          'qualification_accepted':False,'physical_permit_release_bound_s':None,
-          'oracle':'ngspice44.2 through pinned KiCad10.0.6 scripts/kicad/run.sh',
-          'parameters':p,'voltage_comparison_tolerance_V':VOLTAGE_TOLERANCE,
-          'charge_balance_tolerance_C':CHARGE_TOLERANCE,
-          'crossing_refinement_tolerance_s':CROSSING_REFINEMENT_TOLERANCE,
-          'cases':definitions,'results':results,'input_sha256':before,'deck_sha256':hashes,
-          'limitations':['GOOD_FAST is a prescribed ideal source, not an external rail fault or an actual LVC output.',
-             '4.5pF is a3.3V/25C typical input sensitivity, not a maximum or an unpowered nonlinear pin-network bound.',
-             'Nominal C109 uses its retained capacitance test conditions; this does not qualify installed transient capacitance.',
-             'Observer fractions are illustrative; no LVC latch pulse capture, reset-removal, NPN release or startup guarantee.',
-             'Open-drive cases use zero or assumed20uA injection; neither qualifies device leakage, partial-power states or a restart interval.',
-             'Forced zero endpoints do not model die clamps, surviving control power, other stored capacitors or a charged pin-capacitance impulse.']}
-    # Acceptance uses full precision. Absolute physical-unit display grids
-    # suppress insignificant host-libm cancellation noise in small residuals.
-    def rounded(value,key=''):
-        if isinstance(value,float):
-            digits=9 if key.endswith('_V') else 15 if key.endswith('_C') else 12
-            return round(value,digits)
-        if isinstance(value,list):return [rounded(v,key) for v in value]
-        if isinstance(value,dict):return {k:rounded(v,k) for k,v in value.items()}
-        return value
-    data['display_quantization']={'voltage_V':1e-9,'charge_C':1e-15,'time_s':1e-12,'current_A':1e-12,
-                                  'scope':'Display metrics only; zero residual means below display resolution.'}
-    data['results']=rounded(results)
-    text=json.dumps(data,indent=2)+'\n'
-    if check:
-        if not REPORT.exists() or REPORT.read_text()!=text:raise ValueError('native RC report drift')
-    else:REPORT.write_text(text)
-    print('PASS: fresh passive RC waveforms and independent equations; physical permit OPEN')
-    print('Raw native evidence retained locally at '+str(directory.relative_to(ROOT)))
+    # DS-398 (6): the raw native evidence directory is temporary unless --retain-evidence asks to keep it.
+    if retain_evidence:
+        evidence=contextlib.nullcontext(tempfile.mkdtemp(prefix='monitor-rc-',dir=cache))
+    else:
+        evidence=tempfile.TemporaryDirectory(prefix='monitor-rc-',dir=cache)
+    with evidence as raw:
+        directory=Path(raw)
+        manifest=[];definitions=cases(p);hashes={}
+        for case in definitions:
+            for i,step in enumerate(STEPS):
+                name=case['name']+'_'+str(i);manifest.append(name)
+                case_dir=directory/name;case_dir.mkdir()
+                text=deck(case,p,step);(case_dir/'model.cir').write_text(text)
+                hashes[name]=hashlib.sha256(text.encode()).hexdigest()
+        (directory/'manifest.json').write_text(json.dumps(manifest)+'\n')
+        subprocess.run(['bash',str(ROOT/'scripts/kicad/run.sh'),'python3',str(Path(__file__).relative_to(ROOT)),
+                        '--native-worker',str(directory.relative_to(ROOT))],cwd=ROOT,check=True)
+        results={}
+        for case in definitions:
+            resolutions=[]
+            for i,step in enumerate(STEPS):
+                rows=read_waveform(directory/(case['name']+'_'+str(i))/'waveform.dat',4 if case['mode']!='forced_clamp' else 5)
+                resolutions.append(inspect(case,p,rows,step))
+            if case['mode']!='forced_clamp':
+                a,b=[row['ideal_observer']['crossings'] for row in resolutions]
+                if [e['transition'] for e in a]!=[e['transition'] for e in b]:raise ValueError('observer changed with timestep refinement')
+                if any(abs(x['linear_interpolation_s']-y['linear_interpolation_s'])>CROSSING_REFINEMENT_TOLERANCE for x,y in zip(a,b)):
+                    raise ValueError('crossing time fails timestep refinement')
+            results[case['name']]=resolutions
+        verify_unchanged(snapshot)
+        data={'status':'CONDITIONAL PASSIVE RC DIAGNOSTICS; NOT IC OR PHYSICAL QUALIFICATION',
+              'qualification_accepted':False,'physical_permit_release_bound_s':None,
+              'oracle':'ngspice44.2 through pinned KiCad10.0.6 scripts/kicad/run.sh',
+              'parameters':p,'voltage_comparison_tolerance_V':VOLTAGE_TOLERANCE,
+              'charge_balance_tolerance_C':CHARGE_TOLERANCE,
+              'crossing_refinement_tolerance_s':CROSSING_REFINEMENT_TOLERANCE,
+              'cases':definitions,'results':results,'input_sha256':before,'deck_sha256':hashes,
+              'limitations':['GOOD_FAST is a prescribed ideal source, not an external rail fault or an actual LVC output.',
+                 '4.5pF is a3.3V/25C typical input sensitivity, not a maximum or an unpowered nonlinear pin-network bound.',
+                 'Nominal C109 uses its retained capacitance test conditions; this does not qualify installed transient capacitance.',
+                 'Observer fractions are illustrative; no LVC latch pulse capture, reset-removal, NPN release or startup guarantee.',
+                 'Open-drive cases use zero or assumed20uA injection; neither qualifies device leakage, partial-power states or a restart interval.',
+                 'Forced zero endpoints do not model die clamps, surviving control power, other stored capacitors or a charged pin-capacitance impulse.']}
+        # Acceptance uses full precision. Absolute physical-unit display grids
+        # suppress insignificant host-libm cancellation noise in small residuals.
+        def rounded(value,key=''):
+            if isinstance(value,float):
+                digits=9 if key.endswith('_V') else 15 if key.endswith('_C') else 12
+                return round(value,digits)
+            if isinstance(value,list):return [rounded(v,key) for v in value]
+            if isinstance(value,dict):return {k:rounded(v,k) for k,v in value.items()}
+            return value
+        data['display_quantization']={'voltage_V':1e-9,'charge_C':1e-15,'time_s':1e-12,'current_A':1e-12,
+                                      'scope':'Display metrics only; zero residual means below display resolution.'}
+        data['results']=rounded(results)
+        text=json.dumps(data,indent=2)+'\n'
+        if check:
+            if not REPORT.exists() or REPORT.read_text()!=text:raise ValueError('native RC report drift')
+        else:REPORT.write_text(text)
+        print('PASS: fresh passive RC waveforms and independent equations; physical permit OPEN')
+        if retain_evidence:print('Raw native evidence retained locally at '+str(directory.relative_to(ROOT)))
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');parser.add_argument('--native-worker')
+    parser.add_argument('--retain-evidence',action='store_true',help='keep the raw native evidence directory under .circuit-cache')
     args=parser.parse_args()
     if args.native_worker:native_worker(args.native_worker)
-    else:run(args.check)
+    else:run(args.check,args.retain_evidence)
