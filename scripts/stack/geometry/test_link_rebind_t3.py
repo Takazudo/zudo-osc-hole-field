@@ -190,7 +190,7 @@ class FixedPoint(unittest.TestCase):
     def test_board_derived_differences_are_listed(self):
         diff = {}
         for old, new in zip(self.stored['links'], self.doc['links']):
-            changed = {k: {'old': old.get(k), 'new': new.get(k), 'cause': 'boards moved in T4'}
+            changed = {k: {'old': old.get(k), 'new': new.get(k), 'cause': 'boards moved in T4 and T5'}
                        for k in BOARD_DERIVED if old.get(k) != new.get(k)}
             if changed:
                 diff[old['id']] = changed

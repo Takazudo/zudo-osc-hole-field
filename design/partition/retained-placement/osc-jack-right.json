@@ -2182,13 +2182,57 @@
      "TP990021",
      "TP990023"
     ]
+   },
+   {
+    "step": "T5 step 5: K re-seat with the DS-401 compromises, the S3 seats and the front-field re-seats",
+    "file": "design/partition/retained-reseat/05-t5-k-reseat.json",
+    "sha256": "a2a33e0036c1d4ad97f37188f6429f8a643e92b2caed85f27e80f335360df2b3",
+    "decision": "DS-381, DS-387 (4), DS-395 (1), DS-397, DS-401 (1)-(4)",
+    "cause": "T5 K re-seat (DS-401): the K parts off the slots, latch bands, K connector fields and the first 4.0 mm of the K tails, the ten trimmers on the rear face for calibration access, the staged S3 parts seated at C1 3.0 mm / C2 5.0 mm on the same face, the O2 and O4 SUB windows kept free for moved parts, and the nine named parts as measured C2 compromises within 10.0 mm (bypass capacitors with their IC, C1 hard); with the front-board parts on JL, JR and P that list_split names in a front connector field or the first 4.0 mm of a front tail; poses as applied by the oracle (apply.py) to the scratch boards",
+    "refs": [
+     "D4418",
+     "D7113",
+     "D7311",
+     "D7409",
+     "R7411"
+    ]
    }
   ],
-  "count": 4,
+  "count": 9,
   "poses_sha256_before": "0a64fccb1866a63d6f5b97a7c10302485ff023846ec974e9892bf5be4304c38c",
-  "poses_sha256_after": "0132c0feb6b3b341f544687e56f7a845931282f0dd818d94e794c3ea14a67796",
+  "poses_sha256_after": "64c4472e88e6e43f9e8fb9ce407823a9985457746414933e10d644372ff1fa0b",
   "poses_sha256_form": "sha256 of the poses object as compact sorted-key JSON",
   "replaced_poses": {
+   "D4418": {
+    "x_mm": 268.775,
+    "y_mm": 84.675,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D7113": {
+    "x_mm": 237.375,
+    "y_mm": 140.25,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D7311": {
+    "x_mm": 271.55,
+    "y_mm": 140.25,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D7409": {
+    "x_mm": 263.3,
+    "y_mm": 94.35,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R7411": {
+    "x_mm": 267.25,
+    "y_mm": 93.975,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
    "TP990017": {
     "x_mm": 227.0,
     "y_mm": 160.0,
@@ -3165,10 +3209,10 @@
    "kicad_orientation_deg": 0.0
   },
   "D4418": {
-   "x_mm": 268.775,
-   "y_mm": 84.675,
+   "x_mm": 272.025,
+   "y_mm": 81.175,
    "side": "B.Cu",
-   "kicad_orientation_deg": 0.0
+   "kicad_orientation_deg": -90.0
   },
   "D4419": {
    "x_mm": 277.225,
@@ -3243,10 +3287,10 @@
    "kicad_orientation_deg": 180.0
   },
   "D7113": {
-   "x_mm": 237.375,
-   "y_mm": 140.25,
+   "x_mm": 237.875,
+   "y_mm": 140.75,
    "side": "B.Cu",
-   "kicad_orientation_deg": 0.0
+   "kicad_orientation_deg": 90.0
   },
   "D7114": {
    "x_mm": 230.75,
@@ -3405,10 +3449,10 @@
    "kicad_orientation_deg": 90.0
   },
   "D7311": {
-   "x_mm": 271.55,
-   "y_mm": 140.25,
+   "x_mm": 270.8,
+   "y_mm": 141.5,
    "side": "B.Cu",
-   "kicad_orientation_deg": 0.0
+   "kicad_orientation_deg": -90.0
   },
   "D7313": {
    "x_mm": 262.1,
@@ -3477,10 +3521,10 @@
    "kicad_orientation_deg": -90.0
   },
   "D7409": {
-   "x_mm": 263.3,
-   "y_mm": 94.35,
+   "x_mm": 255.8,
+   "y_mm": 98.35,
    "side": "B.Cu",
-   "kicad_orientation_deg": 180.0
+   "kicad_orientation_deg": 0.0
   },
   "D7410": {
    "x_mm": 276.875,
@@ -4371,10 +4415,10 @@
    "kicad_orientation_deg": 0.0
   },
   "R7411": {
-   "x_mm": 267.25,
-   "y_mm": 93.975,
+   "x_mm": 266.5,
+   "y_mm": 94.225,
    "side": "B.Cu",
-   "kicad_orientation_deg": 90.0
+   "kicad_orientation_deg": 180.0
   },
   "R7412": {
    "x_mm": 272.825,
