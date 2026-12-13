@@ -58,13 +58,19 @@ class FaOpenFindings(unittest.TestCase):
         """DS-404 (4): the four P collar rows equal the measured courtyard overlaps; C4410 stays listed for T6."""
         t6 = self.doc['t6_open']
         overlap = {r['part']: r for r in load(t6['source']['overlap'])}
+        # DS-405 (1). Old: four open P collar rows. New: J702501 (support collar COLLAR-P-OPT-17) open; the three sleeve
+        # rows closed. Reason: the sleeve zones are now the ruled keep-out circle, which those courtyards clear.
         collar = [r for r in t6['rows'] if r['id'].startswith('T6-COLLAR-')]
-        self.assertEqual(sorted((r['part'], r['zone']) for r in collar),
-                         [('J702501', 'COLLAR-P-OPT-17'), ('J703001', 'COLLAR-P-SLV-L2'), ('J703201', 'COLLAR-P-SLV-L2'),
-                          ('SW607', 'COLLAR-P-SLV-L1')])
-        for r in collar:
+        self.assertEqual([(r['part'], r['zone']) for r in collar], [('J702501', 'COLLAR-P-OPT-17')])
+        closed = t6['closed']
+        self.assertEqual(sorted((r['part'], r['zone']) for r in closed),
+                         [('J703001', 'COLLAR-P-SLV-L2'), ('J703201', 'COLLAR-P-SLV-L2'), ('SW607', 'COLLAR-P-SLV-L1')])
+        self.assertTrue(all('DS-405' in r['closed_by'] for r in closed))
+        for r in collar + closed:
             self.assertEqual((r['overlap_mm'], r['face']), (overlap[r['part']]['overlap_mm'], overlap[r['part']]['face']))
             self.assertTrue(r['drc_rule'].startswith('items_not_allowed') and r['fixing'] and r['closes'] == 'T6')
+        rec = load('scripts/stack/studies/a11_t5_k/records/ds405-collars.json')
+        self.assertEqual(rec['counts']['drc_errors_in_sleeve_zones'], 0)
         fix = load('design/stack/fixings/fixing-sites.json')
         moves = [m['ref'] for f in fix['fixings'] for m in f.get('part_moves', ())]
         self.assertIn('C4410', moves)

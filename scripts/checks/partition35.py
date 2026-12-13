@@ -31,6 +31,21 @@ def sleeve_holes(sites,board):
     return [({'id':board+'-'+f['id'],'center':f['xy'],'diameter_mm':bore},f['keepout_radius_mm'][board])
             for f in sites['fixings'] if f['active'] and f['kind']=='sleeve added' and board in f['boards']]
 
+SLEEVE_COLLAR_SIDES=128
+SLEEVE_COLLAR_MARGIN_MM=2e-6
+
+
+def sleeve_collar(x,y,r,n=SLEEVE_COLLAR_SIDES):
+    """DS-405 (1): a sleeve collar is the ruled keep-out circle of radius r (DS-76; design/stack/fixings/README.md,
+    keep-out circle), drawn as a regular n-gon circumscribed on it: apothem r, edge midpoints on the axes, excess over
+    the circle r/cos(pi/n)-r. Old value "square, side 2r"; new value "circumscribed polygon, r unchanged"; reason
+    "square over-states the ruled circle". Support collars keep their square."""
+    # apothem r + 2 nm and each vertex rounded away from the centre onto the 1 nm grid: the board writer's own nm
+    # conversion can move a vertex 1 nm inward, and the board polygon must never fall inside the circle
+    R=(r+SLEEVE_COLLAR_MARGIN_MM)/math.cos(math.pi/n)
+    out=lambda c,d:round(c+math.copysign(math.ceil(abs(d)*1e6-1e-6)/1e6,d),6)
+    return [[out(x,R*math.cos((j+.5)*2*math.pi/n)),out(y,R*math.sin((j+.5)*2*math.pi/n))] for j in range(n)]
+
 def k_slots_field(slot_list,outline,keepouts):
     """Addendum 11 T3 (DS-389): the K slots field from the slot list the link rebind exports from the gate record
     (61 slots and the JL-K-JL-L05 notch); every keep-out a slot meets is its listed exception (gate G2)."""
@@ -330,7 +345,8 @@ def build():
         for hole in holes:
             if '-SERVICE-' in hole['id'] or '-PASSAGE-' in hole['id']:continue
             x,y=hole['center'];r=collar_r.get(hole['id'],1.6)
-            keepouts.append({'id':'COLLAR-'+hole['id'],'polygon':[[x-r,y-r],[x+r,y-r],[x+r,y+r],[x-r,y+r]],'layers':['F.Cu'] if b=='EL' else ['F.Cu','B.Cu']})
+            polygon=sleeve_collar(x,y,r) if hole['id'] in collar_r else [[x-r,y-r],[x+r,y-r],[x+r,y+r],[x-r,y+r]]
+            keepouts.append({'id':'COLLAR-'+hole['id'],'polygon':polygon,'layers':['F.Cu'] if b=='EL' else ['F.Cu','B.Cu']})
         definition={'schema_version':1,'board_id':s['id'],'outline':s['outline'],'corner_radius_mm':0,'layers':s['layers'],'thickness_mm':s['thickness_mm'],'stackup':stack,'mounting_holes':holes,'keepouts':keepouts,'domains':sorted({lock_domain({'panel_uid':p['uid'],'ref':p['ref']},locked,domain_exceptions) for p in lock if p['uid'] in uids}),'placement_uids':uids,'netlist':'schematic/boards/'+s['id']+'.net','schematic':'schematic/boards/'+s['id']+'.kicad_sch','regions':regions}
         if b in ('O1','O2','O3','O4','O5'):
             # Passive adapter draft: no physical stack/material or ground-

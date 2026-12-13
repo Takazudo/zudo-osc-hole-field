@@ -179,7 +179,13 @@ class SleeveHolesAndSlots(unittest.TestCase):
                 self.assertEqual(holes[hid]['center'],f['xy'])
                 self.assertEqual(holes[hid]['diameter_mm'],sites['parameters']['sleeve_bore_mm']['value'])
                 xs=[p[0] for p in keep['COLLAR-'+hid]['polygon']]
-                self.assertAlmostEqual((max(xs)-min(xs))/2,f['keepout_radius_mm'][b])
+                # DS-405 (1). Old: half the x extent equals the radius to 7 places (square, side 2r). New: it equals
+                # the radius within 0.01 mm and is not below it. Reason: the sleeve collar is a 128-gon circumscribed on
+                # the ruled circle with a 2 nm outward margin for the board writer's nm conversion.
+                half=(max(xs)-min(xs))/2
+                self.assertGreaterEqual(half,f['keepout_radius_mm'][b])
+                self.assertLessEqual(half-f['keepout_radius_mm'][b],0.01)
+                self.assertGreaterEqual(len(keep['COLLAR-'+hid]['polygon']),64)
         self.assertIn('COLLAR-K-SUP-1',{k['id'] for k in partition35.read('design/boards/osc-core.json')['keepouts']})
         self.assertFalse([s for s in partition35.read('design/partition/partition.json')['supports'] if '-SLV-' in s['id']])
 
