@@ -57,6 +57,25 @@ class CiNativeBaseline(unittest.TestCase):
             revise(original, proposal, lands)
         self.assertEqual(f'{type(caught.exception).__name__}: {caught.exception}', self.row['signature'])
 
+    def test_only_created_and_announced_evidence_is_removed(self):
+        # DS-398 (6): a pre-existing directory, an unannounced new directory and a path outside the cache are kept.
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cache = root / '.circuit-cache'
+            (cache / 'control-copper-old').mkdir(parents=True)
+            outside = root / 'elsewhere'
+            outside.mkdir()
+            with cnb.removes_created_evidence(root) as outputs:
+                for name in ('control-layout-new', 'control-copper-new', 'unannounced-new'):
+                    (cache / name).mkdir()
+                outputs.append('Failed native evidence retained at /work/.circuit-cache/control-layout-new\n'
+                               'Failed partial copper evidence retained at ' + str(cache / 'control-copper-new') + '\n'
+                               'Failed native evidence retained at /work/.circuit-cache/control-copper-old\n'
+                               'Failed native evidence retained at ' + str(outside) + '\n')
+            self.assertEqual(sorted(p.name for p in cache.iterdir()), ['control-copper-old', 'unannounced-new'])
+            self.assertTrue(outside.is_dir())
+
     def test_verdict_accepts_only_the_registered_failure(self):
         trace = 'Traceback (most recent call last):\n  File "x.py"\n' + self.row['signature'] + '\n\n'
         self.assertEqual(cnb.verdict(self.row, 1, trace), self.row['signature'])
