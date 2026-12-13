@@ -910,8 +910,10 @@ def report(results, validation):
 
 
 def run(*, check: bool = False, offline: bool = False) -> None:
-    models(offline=offline)
-    results = run_all()
+    # DS-400 (5): models() rewrites the cached OPAx197.LIB that run_all() simulates with; both under the lock.
+    with spiceinit_lock(ROOT):
+        models(offline=offline)
+        results = run_all()
     validation = validate_loop_break()
     body = json.dumps(report(results, validation), indent=2) + "\n"
     if check:

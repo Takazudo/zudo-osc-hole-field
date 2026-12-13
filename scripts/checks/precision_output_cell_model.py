@@ -10,7 +10,6 @@ import hashlib
 import json
 import math
 import re
-import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -71,16 +70,18 @@ def run(check: bool = False) -> None:
     frozen_inputs = input_hashes()
     spec = json.loads(SPEC.read_text())
     validate(spec, json.loads(SOURCES.read_text()))
-    # DS-400 (5): model() rewrites the cached library that a ROOT/.spiceinit writer may be simulating with.
+    # DS-400 (5): model() rewrites the cached library that a ROOT/.spiceinit writer may be simulating with; the
+    # library bytes for this run are read under the same lock.
     with spiceinit_lock(ROOT):
         model(offline=True)
+        library_bytes = LIBRARY.read_bytes()
     cache = ROOT / ".circuit-cache/sources/precision-output-cell"
     cache.mkdir(parents=True, exist_ok=True)
     rows = []
     with TemporaryDirectory(prefix="diagnostic-", dir=cache) as directory:
         workdir = Path(directory)
         (workdir / ".spiceinit").write_text("set ngbehavior=ps\n")
-        shutil.copyfile(LIBRARY, workdir / "OPAx197.LIB")
+        (workdir / "OPAx197.LIB").write_bytes(library_bytes)
         for label, contact, cap in [("25C_table_Ron_Cminus5pct", spec["conditions"]["relay_on_ohm_at_25C"], 9.5e-9),
                                     ("sensitivity_Ron_0p5_Cplus5pct", 0.5, 10.5e-9)]:
             for load in LOADS:

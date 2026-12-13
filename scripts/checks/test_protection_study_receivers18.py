@@ -1,5 +1,7 @@
 """The 18-receiver protection revision records true values, refuses unreviewed changes and keeps the gate OPEN."""
+import contextlib
 import copy
+import io
 import json
 import unittest
 from unittest import mock
@@ -119,7 +121,7 @@ class ProtectionStudyReceivers18(unittest.TestCase):
         for added, stop in ((40, False), (60, True)):
             more = copy.deepcopy(now)
             more['fast']['hybrid_power_sensitivity']['sixteen_precision_at_current_ramp']['unrounded_transient_mA']['+12V'] += added
-            result = study.headroom(base, more, maximum)
+            result = study.headroom(base, more, maximum, maximum)
             self.assertEqual(bool(result['stops']), stop, added)
             self.assertAlmostEqual(result['by_rail_minimum_mA']['+12V'], 50.36 - added, places=6)
 
@@ -171,6 +173,57 @@ class ProtectionStudyReceivers18(unittest.TestCase):
         report['population_and_budget']['reference_connections'] = 30
         with self.assertRaisesRegex(ValueError, 'Producer report is not a fresh derivation'):
             study.derive(current_bytes=replaced(study.REPORTS['integrated'], json_bytes(report)))
+
+    def test_headroom_command_reports_both_values_and_no_stop(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = study.main(['--headroom'])
+        text = out.getvalue()
+        self.assertEqual(code, 0, text)
+        self.assertNotIn('STOP', text)
+        self.assertIn("by rail {'+12V': 50.36, '-12V': 52.34, '+5V': 137.6}", text)
+        self.assertIn('Candidate headroom to the physical ceiling: 50.36 mA (fast sixteen_precision_at_current_ramp, +12V)',
+                      text)
+        adopted = self.record['adopted_design']
+        self.assertIn(f"Adopted design headroom to the physical ceiling (mA): {adopted['headroom_to_physical_ceiling_mA']}",
+                      text)
+        self.assertIn(f"strict window (mA): {adopted['strict_window_mA']}", text)
+        self.assertIn('Protection gate OPEN; nothing release-ready; physical qualification NOT RUN', text)
+
+    def test_study_base_is_scored_against_the_study_base_maximum(self):
+        base = {n: json.loads(study.at(study.BASE, p)) for n, p in study.REPORTS.items()}
+        now = {n: json.loads(current(p)) for n, p in study.REPORTS.items()}
+        maximum = json.loads(current(study.SUPPLY))['contract']['source_requirement']['maximum_delivered_current_mA']
+        self.assertEqual(study.base_maximum(lambda p: study.at(study.BASE, p)), maximum)
+        lower = dict(maximum, **{'+12V': maximum['+12V'] - 1000})
+        result = study.headroom(base, now, maximum, lower)
+        self.assertIn(('fast sixteen_precision_at_current_ramp', '+12V'),
+                      {(e['case'], e['rail']) for e in result['negative_at_study_base']})
+        self.assertEqual(result['stops'], [])
+
+    def test_e20_pullup_headroom_equals_its_derivation(self):
+        row = next(r for r in self.record['candidate_acceptance'][study.REPORTS['fast']]
+                   if r['case'] == 'fast sixteen_resistive_pullups_at_negative_signal_sensitivity')
+        item = next(r for r in self.record['e20_open_items'] if r['item'].startswith('sixteen_resistive_pullups'))
+        self.assertEqual(item['headroom_to_physical_ceiling_mA'], {'+12V': -74.76, '-12V': -73.44})
+        self.assertEqual({r: round(v, 2) for r, v in row['headroom_to_physical_ceiling_mA'].items() if r != '+5V'},
+                         item['headroom_to_physical_ceiling_mA'])
+        report = json.loads(current(study.REPORTS['fast']))['hybrid_power_sensitivity'][
+            'sixteen_resistive_pullups_at_negative_signal_sensitivity']
+        maximum = json.loads(current(study.SUPPLY))['contract']['source_requirement']['maximum_delivered_current_mA']
+        for rail, value in item['headroom_to_physical_ceiling_mA'].items():
+            self.assertAlmostEqual(maximum[rail] - report['unrounded_transient_mA'][rail], value, places=2)
+        self.assertEqual(item['strict_window_mA'], report['strict_limiter_window_mA']['+12V'])
+        self.assertEqual(report['strict_limiter_window_mA']['-12V'], item['strict_window_mA'])
+
+    def test_adopted_switch_population_change_is_rejected(self):
+        audit = json.loads(current(study.AUDIT))
+        self.assertEqual(study.switch_population(audit), {'TMUX7412FRRPR': 98, 'TMUX6112PWR': 12})
+        for mpn, count in (('TMUX7412FRRPR', 97), ('TMUX6112PWR', 13)):
+            mutated = copy.deepcopy(audit)
+            next(g for g in mutated['current_switch_population']['groups'] if g['mpn'] == mpn)['count'] = count
+            with self.assertRaisesRegex(ValueError, 'Adopted switch population changed'):
+                study.derive(current_bytes=replaced(study.AUDIT, json_bytes(mutated)))
 
 
 if __name__ == '__main__':

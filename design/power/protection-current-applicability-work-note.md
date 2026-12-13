@@ -84,10 +84,19 @@ NOT RUN; the historical 110-ADG sensitivity remains inapplicable.
 
 ## 18-receiver revision (DS-399, DS-400)
 
-The parts-439 study now refuses the current tree: bd76809a (OPA4197IPWR input
-buffers) and e650ae56 (SW201/SW401) change the rail ledger, raising normal current
-by 25 mA on each analog rail and 0.12 mA on +5 V, and DS-354/DS-358 remove the
-O2/O4 octave selectors, so the regenerated protection58 audit has 18 reference
+The parts-439 study now refuses the current tree. Three commits change its inputs:
+
+- bd76809a (OPA4197IPWR input buffers) raises normal current by 25 mA on each
+  analog rail and sets the +12 V continuous contract to 1700 mA (1600 mA up to
+  and including b610521d).
+- 628ca9e8 (SUB port, DS-363) raises the +5 V requirement in
+  `supply-architecture.json` by 0.12 mA, from 224.286 to 224.406 mA, with the
+  +5 V capacitance-budget fields.
+- e650ae56 (SW201/SW401) rewrites the rail-ledger rows. Its ledger +5 V lines
+  carry the same 0.12 mA, and the producers read the ledger only through the
+  supply architecture.
+
+DS-354/DS-358 also remove the O2/O4 octave selectors, so the regenerated protection58 audit has 18 reference
 receivers instead of 30. The parts-439 test replays unchanged at b610521d, the
 parent of bd76809a.
 
