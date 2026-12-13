@@ -2267,6 +2267,62 @@
     }
    },
    "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (4)",
+   "test": "scripts/checks: test_partition35_loom.ArchitectureMarginTests.test_full_endpoint_volume_collisions_are_not_omitted",
+   "field": "row",
+   "old": {
+    "outcome": "error",
+    "signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A",
+    "cause": "connector_packing35.candidate() stops at 'GH header slots run short for /O2/SUB_SEL_A' after FA steps 2 and 3 (628ca9e8, DS-363), as for test_connector_packing35",
+    "owner": "CI-green",
+    "closes": "DS-398 (4): retired as a historical replay at 24f0c6af with a live retained-mode test of the 18 load power routes (DS-393)",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (4)",
+    "label": "historical, wire-harness design",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_partition35_loom.py",
+     "commit": "24f0c6afaf840375e0b6844d632445bec1f6fdf7",
+     "superseded_by": "628ca9e891c9face1f6dac3081a8f8695c641f63",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 11 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (4): retired as a historical replay at 24f0c6af; the 18 load power routes stay live in scripts/checks/test_loom_power_routes_retained.py"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (4)",
+   "test": "scripts/checks: test_partition35_loom.ArchitectureMarginTests.test_generated_depth_receipts_follow_a_changed_plane",
+   "field": "row",
+   "old": {
+    "outcome": "error",
+    "signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A",
+    "cause": "connector_packing35.candidate() stops at 'GH header slots run short for /O2/SUB_SEL_A' after FA steps 2 and 3 (628ca9e8, DS-363), as for test_connector_packing35",
+    "owner": "CI-green",
+    "closes": "DS-398 (4): retired as a historical replay at 24f0c6af with a live retained-mode test of the 18 load power routes (DS-393)",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (4)",
+    "label": "historical, wire-harness design",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_partition35_loom.py",
+     "commit": "24f0c6afaf840375e0b6844d632445bec1f6fdf7",
+     "superseded_by": "628ca9e891c9face1f6dac3081a8f8695c641f63",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 11 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (4): retired as a historical replay at 24f0c6af; the 18 load power routes stay live in scripts/checks/test_loom_power_routes_retained.py"
   }
  ],
  "stale_study_evidence": [
@@ -3145,7 +3201,8 @@
     "cause": "connector_packing35.candidate() stops at 'GH header slots run short for /O2/SUB_SEL_A' after FA steps 2 and 3 (628ca9e8, DS-363), as for test_connector_packing35",
     "owner": "CI-green",
     "closes": "DS-398 (4): retired as a historical replay at 24f0c6af with a live retained-mode test of the 18 load power routes (DS-393)",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (4): retired as a historical replay at 24f0c6af; the 18 load power routes stay live in scripts/checks/test_loom_power_routes_retained.py"
    },
    {
     "directory": "scripts/checks",
@@ -3156,7 +3213,8 @@
     "cause": "connector_packing35.candidate() stops at 'GH header slots run short for /O2/SUB_SEL_A' after FA steps 2 and 3 (628ca9e8, DS-363), as for test_connector_packing35",
     "owner": "CI-green",
     "closes": "DS-398 (4): retired as a historical replay at 24f0c6af with a live retained-mode test of the 18 load power routes (DS-393)",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (4): retired as a historical replay at 24f0c6af; the 18 load power routes stay live in scripts/checks/test_loom_power_routes_retained.py"
    },
    {
     "directory": "scripts/checks",
