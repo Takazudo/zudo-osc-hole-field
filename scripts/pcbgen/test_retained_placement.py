@@ -276,6 +276,38 @@ class Reseat(unittest.TestCase):
         for r in doc['ds340_rows']:
             self.assertLessEqual(r['distance_mm'], r['ds340_bound_mm'] + 1e-9)
 
+    def test_ds404_bypass_on_the_opposite_face_and_gate_e_items(self):
+        """DS-404 (1): U2115 and U2316 stay at their fallback site; a bypass capacitor not met on the same face sits on
+        the opposite face within 3.0 mm in plane of its supply pad with one via (same-face term waived for these rows
+        only); each returned part's open C2 rows are named blocking items for gate E."""
+        doc = json.loads((ROOT / 'design/partition/t5-k-compromises.json').read_text())
+        k = self.files['osc-core']['poses']
+        rows = doc['bypass_opposite_face']
+        self.assertEqual(sorted((r['part'], r['cap']) for r in rows), [('U2115', 'C2143'), ('U2115', 'C2144')])
+        for r in rows:
+            self.assertLessEqual(r['in_plane_mm'], 3.0)
+            self.assertEqual((r['vias'], r['same_face_term_waived'], r['compromise']), (1, True, 'bypass on the opposite face'))
+            self.assertNotEqual(k[r['cap']]['side'], k[r['part']]['side'])
+            self.assertEqual(k[r['cap']]['side'], r['cap_face'])
+        returned = {r['part']: r for r in doc['returned_alone']}
+        self.assertEqual(set(returned), {'U2115', 'U2316'})
+        for part, open_rows in (('U2115', 10), ('U2316', 1)):
+            ds = returned[part]['ds404']
+            self.assertTrue(ds['gate_e_blocking'])
+            self.assertEqual(len(ds['c2_rows_open']), open_rows)
+            self.assertTrue(all(c['distance_mm'] > c['cap_mm'] for c in ds['c2_rows_open']))
+        self.assertEqual({b['status'] for b in returned['U2316']['ds404']['bypass']}, {'met on the same face; unchanged'})
+
+    def test_ds404_jr_d4415_compromise(self):
+        """DS-404 (2): JR D4415 on F.Cu at (275.725, 86.875), same-face term waived, 5.533 mm against 5.0 mm."""
+        doc = json.loads((ROOT / 'design/partition/t5-jr-compromises.json').read_text())
+        (c,) = doc['compromises']
+        self.assertEqual((c['part'], c['partner'], c['distance_mm'], c['cap_mm'], c['face_rule_waived']),
+                         ('D4415', 'U4448', 5.533, 5.0, True))
+        pose = self.files['osc-jack-right']['poses']['D4415']
+        self.assertEqual((pose['x_mm'], pose['y_mm'], pose['side']), (275.725, 86.875, 'F.Cu'))
+        self.assertIn('F.Cu', json.loads((ROOT / 'design/partition/partition-input.json').read_text())['boards']['JR']['assembly_sides'])
+
     def test_jl_step_is_the_recorded_moves_file_plus_the_resited_connector(self):
         # DS-391 (2), DS-393 (3): exactly the parts in the recorded moves file plus the re-sited connectors (today
         # 24 parts and J700701), on JL only, at the poses of the oracle record that passed the JL CI gate.

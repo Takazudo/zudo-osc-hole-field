@@ -1,5 +1,12 @@
 {
  "schema_version": 1,
+ "scope": "the floorplan posed-part lock: the floorplan-candidate rows of the K, JL, JR and P parts that have a retained pose, held fixed by the floorplan step; it is not design/grid/placements.lock.json, the panel hardware lock, which stays byte-equal (SHA-256 prefix 297300b0)",
+ "land_change_baseline": {
+  "commit": "0c1a20381afa",
+  "old": "the land-change test compared against the commit this lock records",
+  "new": "the land-change test compares against 0c1a20381afa, the commit the T4 lock recorded before the post lands",
+  "reason": "T5 rewrote the lock at 1d9e05c8 to add the 357 seated S3 rows; that commit already carries the T4 lands, and the earlier rows and their order are unchanged"
+ },
  "decision": "DS-393 (1)",
  "rule": "parts with a retained pose keep their floorplan row in T4; the floorplan step holds them as fixed obstacles and decides only for parts without a pose",
  "source": {

@@ -54,6 +54,22 @@ class FaOpenFindings(unittest.TestCase):
         self.assertEqual(fix['ruled_findings'], [])
         self.assertEqual(fix['ruled_move_findings'], [])
 
+    def test_t6_rows_are_the_p_collar_errors_and_c4410(self):
+        """DS-404 (4): the four P collar rows equal the measured courtyard overlaps; C4410 stays listed for T6."""
+        t6 = self.doc['t6_open']
+        overlap = {r['part']: r for r in load(t6['source']['overlap'])}
+        collar = [r for r in t6['rows'] if r['id'].startswith('T6-COLLAR-')]
+        self.assertEqual(sorted((r['part'], r['zone']) for r in collar),
+                         [('J702501', 'COLLAR-P-OPT-17'), ('J703001', 'COLLAR-P-SLV-L2'), ('J703201', 'COLLAR-P-SLV-L2'),
+                          ('SW607', 'COLLAR-P-SLV-L1')])
+        for r in collar:
+            self.assertEqual((r['overlap_mm'], r['face']), (overlap[r['part']]['overlap_mm'], overlap[r['part']]['face']))
+            self.assertTrue(r['drc_rule'].startswith('items_not_allowed') and r['fixing'] and r['closes'] == 'T6')
+        fix = load('design/stack/fixings/fixing-sites.json')
+        moves = [m['ref'] for f in fix['fixings'] for m in f.get('part_moves', ())]
+        self.assertIn('C4410', moves)
+        self.assertIn('T6-FIXING-C4410', {r['id'] for r in t6['rows']})
+
     def test_post_rows_compare_against_the_target_lands(self):
         rows = self.doc['power_posts']['rows']
         self.assertEqual(sorted(r['id'] for r in rows), sorted(self.cmp['posts_absent_or_displaced']))

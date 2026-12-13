@@ -2196,13 +2196,29 @@
      "D7409",
      "R7411"
     ]
+   },
+   {
+    "step": "T5 step 6: DS-404 bypass capacitors of U2115 on the opposite face and JR D4415 on F.Cu",
+    "file": "design/partition/retained-reseat/06-t5-ds404.json",
+    "sha256": "0918f64f7dc2b29ceb6539093814f91021ab20ed8cee20b775d2d74a76e19b69",
+    "decision": "DS-404 (1), DS-404 (2)",
+    "cause": "DS-404 (1): U2115 stays at its fallback site; its bypass capacitors C2143 (+12V) and C2144 (-12V) move to the face opposite the IC, each within 3.0 mm in plane of its supply pad and joined by one via (recorded compromise \"bypass on the opposite face\"); U2316 keeps its bypass capacitors, already met on the same face. DS-404 (2): JR D4415 leaves the JR-K-JR-L03 front connector field for (275.725, 86.875) on F.Cu (recorded JR compromise, same-face term waived, 5.533 mm to the U4448 pin against 5.0 mm); poses as applied by the oracle (apply.py) to the scratch boards",
+    "refs": [
+     "D4415"
+    ]
    }
   ],
-  "count": 9,
+  "count": 10,
   "poses_sha256_before": "0a64fccb1866a63d6f5b97a7c10302485ff023846ec974e9892bf5be4304c38c",
-  "poses_sha256_after": "64c4472e88e6e43f9e8fb9ce407823a9985457746414933e10d644372ff1fa0b",
+  "poses_sha256_after": "7f2791fbc42779b4b54a632074d34b1624692cf9bb970c867873214df09a45c5",
   "poses_sha256_form": "sha256 of the poses object as compact sorted-key JSON",
   "replaced_poses": {
+   "D4415": {
+    "x_mm": 268.475,
+    "y_mm": 87.375,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
    "D4418": {
     "x_mm": 268.775,
     "y_mm": 84.675,
@@ -3197,10 +3213,10 @@
    "kicad_orientation_deg": 0.0
   },
   "D4415": {
-   "x_mm": 268.475,
-   "y_mm": 87.375,
-   "side": "B.Cu",
-   "kicad_orientation_deg": 180.0
+   "x_mm": 275.725,
+   "y_mm": 86.875,
+   "side": "F.Cu",
+   "kicad_orientation_deg": -90.0
   },
   "D4417": {
    "x_mm": 277.225,

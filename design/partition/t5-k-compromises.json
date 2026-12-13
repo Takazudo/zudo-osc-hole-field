@@ -1,13 +1,14 @@
 {
  "schema_version": 1,
  "kind": "T5 compromise record",
- "decision": "DS-401 (1), DS-401 (2), DS-340",
+ "decision": "DS-401 (1), DS-401 (2), DS-340, DS-404 (1)",
  "status": "recorded compromises for the E20 package; electrical effect NOT RUN; T9 reports the routed lengths; unvalidated draft; #318 HOLD",
  "package": "E20",
  "rule": "C1 stays hard (bypass capacitors with their IC, within 3.0 mm, same face); for the nine named parts each C2 row over 5.0 mm is recorded up to the 10.0 mm bound, a row beyond it returns that part alone; RV5105 stays on the rear face with its same-face term waived and its in-plane distance to the U5109 pin measured against 5.0 mm",
  "source": {
   "plan": "scripts/stack/studies/a11_t5_k/records/plan-k.json",
-  "rows_audit": "scripts/stack/studies/a11_t5_k/records/audit-rows-k.json"
+  "rows_audit": "scripts/stack/studies/a11_t5_k/records/audit-rows-k.json",
+  "bypass_opposite": "scripts/stack/studies/a11_t5_k/records/bypass-opposite.json"
  },
  "compromises": [
   {
@@ -285,7 +286,102 @@
     "('C2', 'U2115', '9', 'D2108', 5.0)",
     "('C2', 'U2115', '9', 'Q2106', 5.0)",
     "('C2', 'U2115', '9', 'R2199', 5.0)"
-   ]
+   ],
+   "ds404": {
+    "decision": "DS-404 (1)",
+    "status": "returned part at its fallback site; counts under gate K1",
+    "bypass": [
+     {
+      "cap": "C2143",
+      "net": "+12V",
+      "status": "bypass on the opposite face",
+      "in_plane_mm": 0.25,
+      "vias": 1
+     },
+     {
+      "cap": "C2144",
+      "net": "-12V",
+      "status": "bypass on the opposite face",
+      "in_plane_mm": 1.75,
+      "vias": 1
+     }
+    ],
+    "c2_rows_open": [
+     {
+      "partner": "D2116",
+      "pin": "13",
+      "distance_mm": 24.427,
+      "cap_mm": 5.0,
+      "same_face": false
+     },
+     {
+      "partner": "D2124",
+      "pin": "13",
+      "distance_mm": 26.48,
+      "cap_mm": 5.0,
+      "same_face": false
+     },
+     {
+      "partner": "RV2113",
+      "pin": "13",
+      "distance_mm": 26.294,
+      "cap_mm": 5.0,
+      "same_face": true
+     },
+     {
+      "partner": "U2107",
+      "pin": "13",
+      "distance_mm": 43.294,
+      "cap_mm": 5.0,
+      "same_face": false
+     },
+     {
+      "partner": "R2197",
+      "pin": "6",
+      "distance_mm": 38.921,
+      "cap_mm": 5.0,
+      "same_face": false
+     },
+     {
+      "partner": "R2198",
+      "pin": "6",
+      "distance_mm": 43.366,
+      "cap_mm": 5.0,
+      "same_face": false
+     },
+     {
+      "partner": "C2115",
+      "pin": "9",
+      "distance_mm": 37.88,
+      "cap_mm": 5.0,
+      "same_face": false
+     },
+     {
+      "partner": "D2108",
+      "pin": "9",
+      "distance_mm": 32.735,
+      "cap_mm": 5.0,
+      "same_face": false
+     },
+     {
+      "partner": "Q2106",
+      "pin": "9",
+      "distance_mm": 36.873,
+      "cap_mm": 5.0,
+      "same_face": false
+     },
+     {
+      "partner": "R2199",
+      "pin": "9",
+      "distance_mm": 43.976,
+      "cap_mm": 5.0,
+      "same_face": false
+     }
+    ],
+    "c2_rows_met": [],
+    "gate_e_blocking": true,
+    "gate_e_item": "U2115: open C2 rows at the fallback site (DS-404 (1)); named blocking item for gate E"
+   }
   },
   {
    "part": "U2316",
@@ -297,7 +393,43 @@
     "('C1', 'U2316', None, 'C2346', 3.0)",
     "('C2', 'U2316', '2', 'RB2305', 5.0)",
     "('C2', 'U2316', '2', 'U2307', 5.0)"
-   ]
+   ],
+   "ds404": {
+    "decision": "DS-404 (1)",
+    "status": "returned part at its fallback site; counts under gate K1",
+    "bypass": [
+     {
+      "cap": "C2345",
+      "net": "+12V",
+      "status": "met on the same face; unchanged",
+      "distance_mm": 2.579
+     },
+     {
+      "cap": "C2346",
+      "net": "-12V",
+      "status": "met on the same face; unchanged",
+      "distance_mm": 2.681
+     }
+    ],
+    "c2_rows_open": [
+     {
+      "partner": "U2307",
+      "pin": "2",
+      "distance_mm": 46.312,
+      "cap_mm": 5.0,
+      "same_face": true
+     }
+    ],
+    "c2_rows_met": [
+     {
+      "partner": "RB2305",
+      "pin": "2",
+      "distance_mm": 2.528
+     }
+    ],
+    "gate_e_blocking": true,
+    "gate_e_item": "U2316: open C2 rows at the fallback site (DS-404 (1)); named blocking item for gate E"
+   }
   }
  ],
  "ds340_rows": [
@@ -933,6 +1065,37 @@
   "rows_over_cap": 12,
   "max_row_mm": 9.678,
   "returned_alone": 2,
-  "ds340_rows": 50
- }
+  "ds340_rows": 50,
+  "bypass_opposite_face": 2,
+  "gate_e_blocking": 2
+ },
+ "bypass_opposite_face": [
+  {
+   "part": "U2115",
+   "cap": "C2143",
+   "net": "+12V",
+   "ic_face": "B.Cu",
+   "cap_face": "F.Cu",
+   "in_plane_mm": 0.25,
+   "cap_mm": 3.0,
+   "vias": 1,
+   "before_mm": 34.042,
+   "same_face_term_waived": true,
+   "compromise": "bypass on the opposite face"
+  },
+  {
+   "part": "U2115",
+   "cap": "C2144",
+   "net": "-12V",
+   "ic_face": "B.Cu",
+   "cap_face": "F.Cu",
+   "in_plane_mm": 1.75,
+   "cap_mm": 3.0,
+   "vias": 1,
+   "before_mm": 32.889,
+   "same_face_term_waived": true,
+   "compromise": "bypass on the opposite face"
+  }
+ ],
+ "bypass_opposite_face_rule": "DS-404 (1): at the fallback site of a returned part, a bypass capacitor whose C1 row is not met may sit on the opposite face within 3.0 mm in plane of its IC supply pad, joined by one via; the same-face term is waived for these rows only"
 }

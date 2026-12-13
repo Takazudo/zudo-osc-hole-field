@@ -8,6 +8,7 @@ writes the lock from a floorplan candidate and records the commit and the SHA-25
 well formed and covers exactly the posed parts the candidate holds on those boards.
 Usage (repository root):
   python3 scripts/checks/floorplan_posed_lock.py --write FLOORPLAN.json COMMIT
+  python3 scripts/checks/floorplan_posed_lock.py --note   (adds the scope and land baseline; rows unchanged)
   python3 scripts/checks/floorplan_posed_lock.py --check
 Unvalidated draft tooling; nothing is adopted.
 """
@@ -19,6 +20,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCK = ROOT / 'design/partition/floorplan-posed-lock.json'
+# DS-404 (3): the lock names its own scope, so it is not read as the panel hardware lock
+SCOPE = ('the floorplan posed-part lock: the floorplan-candidate rows of the K, JL, JR and P parts that have a retained '
+         'pose, held fixed by the floorplan step; it is not design/grid/placements.lock.json, the panel hardware lock, '
+         'which stays byte-equal (SHA-256 prefix 297300b0)')
+LAND_BASELINE = {'commit': '0c1a20381afa',
+                 'old': 'the land-change test compared against the commit this lock records',
+                 'new': 'the land-change test compares against 0c1a20381afa, the commit the T4 lock recorded before the '
+                        'post lands',
+                 'reason': 'T5 rewrote the lock at 1d9e05c8 to add the 357 seated S3 rows; that commit already carries '
+                           'the T4 lands, and the earlier rows and their order are unchanged'}
 BOARDS = {'K': 'osc-core', 'JL': 'osc-jack-left', 'JR': 'osc-jack-right', 'P': 'osc-control'}
 
 
@@ -85,6 +96,8 @@ def write(floorplan_path: Path, commit: str) -> dict:
     data = Path(floorplan_path).read_bytes()
     rows = lock_rows(json.loads(data))
     doc = {'schema_version': 1,
+           'scope': SCOPE,
+           'land_change_baseline': LAND_BASELINE,
            'decision': 'DS-393 (1)',
            'rule': 'parts with a retained pose keep their floorplan row in T4; the floorplan step holds them as fixed '
                    'obstacles and decides only for parts without a pose',
@@ -98,9 +111,20 @@ def write(floorplan_path: Path, commit: str) -> dict:
     return doc
 
 
+def note() -> dict:
+    """Add the scope and land-change baseline to the tracked lock without changing its rows, order or source."""
+    doc = json.loads(LOCK.read_text())
+    out = {'schema_version': doc['schema_version'], 'scope': SCOPE, 'land_change_baseline': LAND_BASELINE}
+    out.update({k: v for k, v in doc.items() if k not in out})
+    LOCK.write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n')
+    return out
+
+
 def check(root: Path = ROOT) -> list:
     errors = []
     doc = json.loads((root / 'design/partition/floorplan-posed-lock.json').read_text())
+    if doc.get('scope') != SCOPE or doc.get('land_change_baseline') != LAND_BASELINE:
+        errors.append('the lock does not state its scope (floorplan posed-part lock, not placements.lock.json) and land baseline')
     posed = posed_refs(root)
     for ref, row in doc['rows'].items():
         if row['ref'] != ref or row['board'] not in posed or ref not in posed[row['board']]:
@@ -119,6 +143,10 @@ def main(argv) -> int:
     if argv[:1] == ['--write'] and len(argv) == 3:
         doc = write(Path(argv[1]), argv[2])
         print('wrote', LOCK.relative_to(ROOT), doc['boards'])
+        return 0
+    if argv == ['--note']:
+        note()
+        print('noted', LOCK.relative_to(ROOT))
         return 0
     if argv == ['--check']:
         errors = check()

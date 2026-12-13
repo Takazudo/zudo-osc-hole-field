@@ -39,6 +39,9 @@ T5_FACE_CHANGES = (
     'U4646', 'U4648', 'U5203', 'U5212', 'U8304', 'U8305', 'U8315', 'U8316', 'U8319', 'U8402', 'U8405', 'U8414',
     'U8415', 'U8417', 'U8419',
 )
+# A11 T5 (DS-404 (1), (2)): the step 06 face changes: the U2115 bypass capacitors on the face opposite the IC (K) and
+# D4415 on F.Cu (JR)
+DS404_FACE_CHANGES = ('C2143', 'C2144', 'D4415')
 
 
 def power_reservations(text):
@@ -66,6 +69,13 @@ class PosedLock(unittest.TestCase):
         self.assertEqual({row['board'] for row in lock.values()}, set(fpl.BOARDS))
         for ref, row in lock.items():
             self.assertIn(ref, posed[row['board']])
+
+    def test_lock_states_its_scope_and_land_baseline(self):
+        # DS-404 (3): the lock is the floorplan's posed-part lock, not design/grid/placements.lock.json
+        doc = json.loads((ROOT / 'design/partition/floorplan-posed-lock.json').read_text())
+        self.assertIn('not design/grid/placements.lock.json', doc['scope'])
+        self.assertEqual(doc['land_change_baseline']['commit'], '0c1a20381afa')
+        self.assertEqual(set(doc['land_change_baseline']), {'commit', 'old', 'new', 'reason'})
 
     def test_a_land_change_leaves_every_posed_side_unchanged(self):
         # The lock holds the floorplan rows of the commit it records; the tracked source carries the T4 post lands.
@@ -107,14 +117,18 @@ class ReseatFaces(unittest.TestCase):
                         self.assertEqual(side[(key, ref)], data['poses'][ref]['side'], (key, ref, step['file']))
         self.assertGreater(checked, 0)
 
-    def test_the_face_changes_are_the_eight_of_steps_02_04_and_those_of_step_05(self):
+    def test_the_face_changes_are_the_eight_of_steps_02_04_and_those_of_steps_05_06(self):
         # step 02 (L07 re-seat): six posed parts B -> F; step 04 (SLV-R1 hole, DS-395 (1)): R8105 and R8106 F -> B, their
         # nearer passing face in M5A. Expectation change (A11 T5): old, exactly these eight; new, these eight plus the
         # 277 of T5_FACE_CHANGES. Reason: step 05 (DS-401 (4), DS-403) re-seats K and JR parts on either face and seats
         # the staged S3 parts, whose floorplan rows were planned without the board poses; the floorplan rows and the
-        # lock keep their planned face (DS-395 (2)).
+        # lock keep their planned face (DS-395 (2)). Expectation change (DS-404): old, the eight plus the 277; new, also
+        # the three of DS404_FACE_CHANGES (288 in all). Reason: step 06 poses C2143 and C2144 on F.Cu, opposite U2115,
+        # and D4415 on F.Cu; their floorplan rows are planned on B.Cu.
         self.assertEqual(sorted(fpl.face_changes(ROOT)),
-                         sorted(['DH117', 'R3201', 'R3206', 'R3208', 'R8105', 'R8106', 'RB1406', 'RB1408', *T5_FACE_CHANGES]))
+                         sorted(['DH117', 'R3201', 'R3206', 'R3208', 'R8105', 'R8106', 'RB1406', 'RB1408', *T5_FACE_CHANGES,
+                                 *DS404_FACE_CHANGES]))
+        self.assertEqual(len(fpl.face_changes(ROOT)), 288)
         self.assertEqual(len(T5_FACE_CHANGES), 277)
 
     def test_lock_file_keeps_the_old_face_of_each_change(self):

@@ -42,8 +42,23 @@ class Poses(unittest.TestCase):
         self.assertEqual({b['ic'] for b in self.reloc['blocks'] if b['ic'] not in self.out},
                          {b['ic'] for b in self.reloc['blocks'] if b.get('panel_tie')})
 
-    def test_staged_list_is_empty_after_t5(self):
-        """After the T5 re-seat every block is placed and carries no staged members: the staged list is empty."""
+    def test_every_relocated_part_has_exactly_one_pose_in_the_pose_chain_after_t5(self):
+        """DS-387 (4), DS-404 (3). Old: after T5 the staged list is empty (a synthetic copy of the relocation file with
+        panel_tie and staged_members removed). New: after T5 every relocated part has exactly one pose, in the pose
+        chain (design/partition/retained-placement/osc-core.json); each staged S3 part is seated by exactly one
+        re-seat step, and k_poses is not a pose source for S3 parts. Reason: T5 seats the S3 parts through the pose
+        chain (step 05) and leaves the relocation file unchanged, so the staged list still names the 357 parts."""
+        chain = json.loads((kb.ROOT / 'design/partition/retained-placement/osc-core.json').read_text())
+        members = {m for b in self.reloc['blocks'] for m in b['members']}
+        self.assertEqual(members - set(chain['poses']), set())
+        staged = set(kb.staged(self.reloc))
+        self.assertEqual(set(chain['reseated']['seated_refs']), staged)
+        seats = [r for step in chain['reseated']['steps'] for r in step.get('seats', ())]
+        self.assertEqual(sorted(seats), sorted(staged))
+        k_poses = {r for b in self.reloc['blocks'] for r in b.get('k_poses', {})}
+        self.assertEqual(staged & k_poses, set())
+
+    def test_staged_list_is_empty_once_the_relocation_file_drops_the_stages(self):
         after = copy.deepcopy(self.reloc)
         for b in after['blocks']:
             b.pop('panel_tie', None)

@@ -1,7 +1,8 @@
 """Addendum 11 T5 (DS-401 (4)): write the retained re-seat step 05 from the oracle records of the scratch boards.
 
 Usage (repository root):
-  python3 write_step.py OUT_STEP.json SOURCE_JSON  BOARD_ID=MOVES.json:RECORD.json ...
+  python3 write_step.py [--meta=META.json] OUT_STEP.json SOURCE_JSON  BOARD_ID=MOVES.json:RECORD.json ...
+META.json, when given, supplies the step's `step`, `decision` and `cause` texts (later steps, such as step 06).
 For each board, the step pose of every moved part is the pose the oracle (a11_t4_feasibility/apply.py) applied to the
 scratch board: x and y in the panel frame, face and KiCad angle, rounded to 1e-6 mm and 1e-4 degree. On K a moved part
 without a retained pose is a staged S3 part and is listed under seats (retained_reseat.staged_refs). SOURCE_JSON is the
@@ -15,7 +16,11 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 from scripts.pcbgen import retained_reseat as rs  # noqa: E402
 
-out_path, source_path, *pairs = sys.argv[1:]
+args = sys.argv[1:]
+meta = {}
+if args and args[0].startswith('--meta='):
+    meta = json.loads(Path(args.pop(0).split('=', 1)[1]).read_text())
+out_path, source_path, *pairs = args
 boards, seats = {}, {}
 for pair in pairs:
     board_id, files = pair.split('=', 1)
@@ -55,5 +60,6 @@ doc = {
     'boards': dict(sorted(boards.items())),
     'seats': {k: sorted(v) for k, v in sorted(seats.items())},
 }
+doc.update({k: meta[k] for k in ('step', 'decision', 'cause') if k in meta})
 Path(out_path).write_text(json.dumps(doc, indent=1) + '\n')
 print({k: len(v) for k, v in boards.items()}, 'seats', {k: len(v) for k, v in seats.items()})
