@@ -18,6 +18,7 @@ from pathlib import Path
 from design.spec.modules.spice_trace import check_oracle_result
 from ._builder import ROOT
 from design.spec.model_contracts import current_precision_contract, fingerprint, snapshot_sources, verify_snapshot
+from scripts.kicad.spiceinit_lock import spiceinit_lock
 
 URL = "https://www.ti.com/lit/zip/sboma34"
 ZIP_SHA256 = "9e55fcaa23d54cee025dda3fa9872b11c41c531f82e0802c2b93d51e943666e5"
@@ -150,7 +151,7 @@ def check_retained(report):
         raise ValueError('precision retained count drift')
 
 
-def run(*, check: bool = False, offline: bool = False, fixture_original: bool = False) -> None:
+def _run_unlocked(*, check: bool = False, offline: bool = False, fixture_original: bool = False) -> None:
     projection = None if fixture_original else current_precision_contract()
     evaluated = None if fixture_original else fingerprint(projection)
     snapshot = snapshot_sources()
@@ -226,6 +227,12 @@ def run(*, check: bool = False, offline: bool = False, fixture_original: bool = 
     print(f"Precision TI-model sweep: {len(rows) - failures}/{len(rows)} pass; {failures} fail")
     if failures:
         raise SystemExit(1)
+
+
+# DS-400 (5): every .spiceinit writer holds the worktree lock (scripts/kicad/spiceinit_lock.py) while the file exists.
+def run(*args, **kwargs):
+    with spiceinit_lock(ROOT):
+        return _run_unlocked(*args, **kwargs)
 
 
 if __name__ == "__main__":

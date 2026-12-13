@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from design.spec.cells.sweep_precision_vendor import model, measure, LOADS, CAPS, LIBRARY, LIB_SHA256, ZIP_SHA256
 from scripts.checks.precision_output_cell import SPEC, SOURCES, STANDARD, SUPPLY, PROTECTION_AUDIT, validate, digest
+from scripts.kicad.spiceinit_lock import spiceinit_lock
 
 OUT = ROOT / "design/power/precision-output-cell-model.json"
 
@@ -70,7 +71,9 @@ def run(check: bool = False) -> None:
     frozen_inputs = input_hashes()
     spec = json.loads(SPEC.read_text())
     validate(spec, json.loads(SOURCES.read_text()))
-    model(offline=True)
+    # DS-400 (5): model() rewrites the cached library that a ROOT/.spiceinit writer may be simulating with.
+    with spiceinit_lock(ROOT):
+        model(offline=True)
     cache = ROOT / ".circuit-cache/sources/precision-output-cell"
     cache.mkdir(parents=True, exist_ok=True)
     rows = []

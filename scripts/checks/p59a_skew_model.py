@@ -16,6 +16,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from design.spec.cells.sweep_precision_vendor import model
+from scripts.kicad.spiceinit_lock import spiceinit_lock
 
 # (VF_max_k, I_{k-1}) from fact-clamp-diode-forward-voltage: 0.1/1/10/30/100 mA at
 # 0.24/0.32/0.40/0.50/0.80 V. Pairing each VF maximum with the previous test current
@@ -83,7 +84,7 @@ def measure(text):
     return out
 
 
-def run(selected):
+def _run_unlocked(selected):
     model()
     CACHE.mkdir(parents=True, exist_ok=True)
     init = ROOT / '.spiceinit'
@@ -129,6 +130,12 @@ def run(selected):
     OUT.write_text(json.dumps(report, indent=2) + '\n')
     ok = [r for r in rows if r.get('inside_as3340_vee_limits_diagnostic')]
     print(f'DIAGNOSTIC: {len(ok)}/{len(rows)} cases inside VEE limits; NOT RUN {sum(r.get("status") == "NOT RUN" for r in rows)}')
+
+
+# DS-400 (5): every .spiceinit writer holds the worktree lock (scripts/kicad/spiceinit_lock.py) while the file exists.
+def run(*args, **kwargs):
+    with spiceinit_lock(ROOT):
+        return _run_unlocked(*args, **kwargs)
 
 
 if __name__ == '__main__':

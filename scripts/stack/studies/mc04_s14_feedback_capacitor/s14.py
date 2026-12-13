@@ -1430,6 +1430,7 @@ def drive(slice_min, slice_id):
 
 def ensure_init():
     """`.spiceinit`: one with the exact content is removed and recreated; one with other content is a stop."""
+    runner.hold_spiceinit_lock()  # DS-400 (5): no other writer of this worktree is mid-run when the file is removed
     init = ROOT / ".spiceinit"
     if init.exists():
         if init.read_text() != "set ngbehavior=ps\n":

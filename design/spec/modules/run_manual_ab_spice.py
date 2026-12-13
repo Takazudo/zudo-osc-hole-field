@@ -11,6 +11,7 @@ import sys
 from design.spec.cells.sweep_precision_vendor import model, measure, LIB_SHA256, deck
 from design.spec.modules.manual_ab import ROOT, family
 from design.spec.modules.io_partition import AMP_MAPS
+from scripts.kicad.spiceinit_lock import spiceinit_lock
 
 CACHE=ROOT/'.circuit-cache/manual-ab-spice'
 OUT=ROOT/'design/reports/spice/manual_ab.json'
@@ -43,7 +44,7 @@ def make_deck(load, cable, harness):
     return body.replace('.control','\n'.join(extra)+'\n.control')
 
 
-def main():
+def _main_unlocked():
     model();CACHE.mkdir(parents=True,exist_ok=True)
     init=ROOT/'.spiceinit'
     if init.exists():raise RuntimeError('refusing to overwrite .spiceinit')
@@ -78,5 +79,12 @@ def main():
     target=ROOT/'design/reports/spice/manual-ab-rejected-remote.json' if '--diagnostic-original' in sys.argv else CACHE/'probe.json' if '--probe' in sys.argv else OUT
     target.write_text(json.dumps(report,indent=2)+'\n');print(report['status'],len(rows),'cases')
     if not all(r['pass'] for r in rows):raise SystemExit(1)
+
+
+# DS-400 (5): every .spiceinit writer holds the worktree lock (scripts/kicad/spiceinit_lock.py) while the file exists.
+def main(*args, **kwargs):
+    with spiceinit_lock(ROOT):
+        return _main_unlocked(*args, **kwargs)
+
 
 if __name__=='__main__':main()

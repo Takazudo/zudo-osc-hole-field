@@ -12,9 +12,10 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from design.spec.cells.sweep_precision_vendor import model, deck, measure, LOADS, CAPS
+from scripts.kicad.spiceinit_lock import spiceinit_lock
 
 
-def run():
+def _run_unlocked():
     model()
     cache = ROOT / '.circuit-cache/sources/protection-58'
     cache.mkdir(parents=True, exist_ok=True)
@@ -48,6 +49,12 @@ def run():
     out = ROOT / 'design/power/protection58-output-model.json'
     out.write_text(json.dumps(report, indent=2) + '\n')
     print(f"DIAGNOSTIC: {sum(r['diagnostic_targets_met'] for r in rows)}/{len(rows)} targets met; not protection proof")
+
+
+# DS-400 (5): every .spiceinit writer holds the worktree lock (scripts/kicad/spiceinit_lock.py) while the file exists.
+def run(*args, **kwargs):
+    with spiceinit_lock(ROOT):
+        return _run_unlocked(*args, **kwargs)
 
 
 if __name__ == '__main__':

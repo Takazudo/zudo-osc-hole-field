@@ -145,8 +145,8 @@ def child(directory, group):
         if any('runner' in e and (root / e['path']).resolve() == target for e in entries):
             suite = unittest.TestSuite()
         else:
-            suite = frozen_studies.CurrentLoader(pinned).discover(str(target), pattern='test_*.py',
-                                                                  top_level_dir=str(target))
+            suite = frozen_studies.CurrentLoader(pinned, root=target).discover(str(target), pattern='test_*.py',
+                                                                               top_level_dir=str(target))
     result = Recorder()
     suite.run(result)
     print('CENSUS-JSON ' + json.dumps(result.rows, sort_keys=True), flush=True)

@@ -28,6 +28,7 @@ STUDY = Path(__file__).resolve().parent
 sys.path[:0] = [str(STUDY), str(STUDY.parents[3])]
 
 import budget  # noqa: E402
+import runner  # noqa: E402
 from cells import ROOT  # noqa: E402
 from guard import kill_pinned_containers  # noqa: E402
 
@@ -150,6 +151,7 @@ def now():
 
 def clear_spiceinit():
     """Addendum A4: a killed run_all() leaves .spiceinit; delete it only if untracked and exactly the PSpice line."""
+    runner.hold_spiceinit_lock()  # DS-400 (5): a live writer's file is not a leftover; wait for it first
     init = ROOT / ".spiceinit"
     if not init.exists():
         return None
