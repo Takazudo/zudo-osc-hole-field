@@ -1555,8 +1555,20 @@
       ],
       "face_z_mm": -4.2,
       "thickness_mm": 0.4,
-      "layers": 2,
+      "layers": 4,
+      "layer_reason": "Four layers by owner decision (DS-402, DS-403): F.Cu signals and local AGND fill, In1.Cu continuous AGND plane, In2.Cu inner signals, B.Cu signals and local AGND fill; no rail plane; through vias only; inner layers clear of the optical passages. EL stays 0.4 mm (ASSUMED planning value); dielectric stack not modelled",
       "copper_oz": 1,
+      "inner_copper_oz": 0.5,
+      "stack_basis": {
+        "status": "ASSUMED planning value (DS-403); not a fabricator stackup",
+        "capture": "circuit-dev-resources@17ed358 distributor-captures/jlcpcb-web/zudo-osc-hole-field-pcb-capabilities-20261201/jlcpcb-pcb-capabilities-owner-browser-save-20261201.zip (sha256 abbf2c1e99547294cbdac0ddf2817495741b7e57c6fbfceff9310c5fa3521f55), page \"PCB Manufacturing & Assembly Capabilities - JLCPCB.html\" (sha256 dd1c1999962631f40303100913a76e5ce677448083b07609d5e471dafa8d6242)",
+        "thickness_row": "Rigid PCB Capabilities > PCB Specifications > Thickness: 0.4 - 4.5 mm; Thickness for FR4 are: 0.4/0.6/0.8/1.0/1.2/1.6/2.0 mm (2.5 mm and above are for 12+ layer PCBs only). The row restricts thickness by layer count only from 2.5 mm up; it does not state a four-layer minimum.",
+        "thickness_tolerance_row": "Thickness Tolerance (Thickness<1.0mm) +/- 0.1mm",
+        "outer_copper_row": "Finished Outer Layer Copper, Multi-layer: 1 oz / 2 oz (EL outer copper 1 oz)",
+        "inner_copper_row": "Finished Inner Layer Copper: 0.5 oz / 1 oz / 2 oz; Finished copper weight of inner layer is 0.5oz by default (EL inner copper 0.5 oz)",
+        "release_gate": "four layers at 0.4 mm finished thickness confirmed by the fabricator's own data before any order",
+        "outward_action": "none; no quote was requested and no supplier was contacted"
+      },
       "assembly_sides": [
         "F.Cu",
         "B.Cu"

@@ -335,7 +335,31 @@
     "fixed_part_clearance_mm": 1.5,
     "scan_from": "bottom",
     "decoupling": "nearest",
-    "support_head_diameter_mm": 3.2
+    "support_head_diameter_mm": 3.2,
+    "reseat_basis": "DS-403 (b): parts re-seated out of the EL-ACCESS-SLV-L2 keep-out (fixing-sites.json access_holes, 7.0 mm, keep-out radius 3.75 mm) after packing, under the DS-339 block rule; poses from scripts/stack/studies/el_four_layer/reseat_plan.py; stage_optical35.py validates them. None is a lock row.",
+    "reseat": [
+      {
+        "ref": "D4225",
+        "x_mm": 236.25,
+        "y_mm": 274.5,
+        "rotation_deg": 0,
+        "decision": "DS-403 (b)"
+      },
+      {
+        "ref": "RB4221",
+        "x_mm": 249.5,
+        "y_mm": 233.5,
+        "rotation_deg": 0,
+        "decision": "DS-403 (b)"
+      },
+      {
+        "ref": "RB4222",
+        "x_mm": 242.75,
+        "y_mm": 224.5,
+        "rotation_deg": 0,
+        "decision": "DS-403 (b)"
+      }
+    ]
   },
   "maximum_nonpassing_pot_body_front_z_mm": -5.0,
   "bulk_reservation_rectangles_mm": [
