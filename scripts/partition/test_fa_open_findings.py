@@ -45,11 +45,14 @@ class FaOpenFindings(unittest.TestCase):
         self.assertEqual(sorted(r['id'] for r in self.doc['fixings']['rows']), sorted(self.cmp['sleeves_absent']))
         self.assertEqual(self.cmp['counts'], {'present': 8, 'displaced': 10, 'absent': 4})
         fix = load('design/stack/fixings/fixing-sites.json')
-        self.assertEqual(fix['verdict'], 'NEEDS_DESIGN')
+        # Addendum 11 T5 (DS-401 (4), DS-403). Old: verdict NEEDS_DESIGN with SLV-R1 move findings. New: verdict DONE
+        # with no move finding. Reason: step 05 re-seats the parts of the SLV-R1 keep-out on K and of the SLV-L1/SLV-L2
+        # keep-outs on P; fixings.py shows 0 checker findings (R4).
+        self.assertEqual(fix['verdict'], 'DONE')
         # Addendum 11 T3 (DS-385, DS-389): old [['SLV-U1', 'board edge of K within 3.80 mm']], new []; SLV-U1 is
-        # retired for SLV-R1, whose undecided part moves keep the verdict until the T4 move of U8103.
+        # retired for SLV-R1.
         self.assertEqual(fix['ruled_findings'], [])
-        self.assertEqual({r[0] for r in fix['ruled_move_findings']}, {'SLV-R1'})
+        self.assertEqual(fix['ruled_move_findings'], [])
 
     def test_post_rows_compare_against_the_target_lands(self):
         rows = self.doc['power_posts']['rows']

@@ -113,8 +113,11 @@ class KeepoutLast(unittest.TestCase):
         # DS-393 (1). Old: ['D4101', 'D4102', 'R8425', 'R8426']. New: ['R8425', 'R8426']. Reason: D4101 and D4102 have
         # retained poses, so the floorplan holds them at their locked rows (floorplan-posed-lock.json) and places only
         # the staged S3 parts R8425 and R8426 after the sleeve keep-outs.
-        self.assertEqual(rep['adopted_placement_pins']['boards']['JR'].get('placed_after_sleeve_keepouts'),
-                         ['R8425', 'R8426'])
+        # A11 T5 (DS-401 (4)). Old: ['R8425', 'R8426']. New: None, with R8425 and R8426 held as posed-lock rows on K.
+        # Reason: step 05 seats the staged S3 parts, so the floorplan places no part after the sleeve keep-outs.
+        self.assertIsNone(rep['adopted_placement_pins']['boards']['JR'].get('placed_after_sleeve_keepouts'))
+        rows = json.loads((fp.ROOT / 'design/partition/floorplan-posed-lock.json').read_text())['rows']
+        self.assertEqual([rows[r]['board'] for r in ('R8425', 'R8426')], ['K', 'K'])
         for p in rep['placements']:
             if p.get('evicted_near_slot'):
                 for c, r in fp.sleeve_keepouts(p['board']):
