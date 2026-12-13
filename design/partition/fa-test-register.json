@@ -3868,7 +3868,8 @@
     "cause": "sync.discard() frees removed items with BOARD.Delete since 19ce68f2 (KiCad 10.0.6 SWIG quirk); the test's fake board offers only Remove",
     "owner": "CI-green",
     "closes": "CI-green follow-up, ruling needed: rebind the fake board to Delete with a one-line why",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-399 (4): the fake board implements and records BOARD.Delete (sync.discard since 19ce68f2); the asserted stale deletions are unchanged"
    },
    {
     "directory": "scripts/pcbgen/uuid305",
