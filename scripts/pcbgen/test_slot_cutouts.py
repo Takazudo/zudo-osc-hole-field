@@ -187,7 +187,9 @@ class SyncEdgeTests(unittest.TestCase):
         foreign = [f'foreign-{i}' for i in range(200)]
         shapes = [Shape(u) for u in current + stale + foreign]
         removed = []
-        board = types.SimpleNamespace(GetDrawings=lambda: shapes, Remove=removed.append, Add=lambda s: None)
+        # DS-399 (4). Old: the fake board recorded Remove. New: it records Delete and has no Remove. Reason: sync.discard()
+        # frees removed items with BOARD.Delete since 19ce68f2 (KiCad 10.0.6 SWIG quirk); the stale set asserted below is unchanged.
+        board = types.SimpleNamespace(GetDrawings=lambda: shapes, Delete=removed.append, Add=lambda s: None)
         calls = []
 
         def counted(*args):

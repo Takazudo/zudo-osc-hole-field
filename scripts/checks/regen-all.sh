@@ -68,6 +68,9 @@ python3 scripts/checks/negative_monitor_network.py
 python3 scripts/checks/rail_monitor_candidate.py
 python3 design/architecture-278/implementation/stage37/family-reuse/generate.py
 python3 design/architecture-278/implementation/stage38/mult-common-board/generate.py > /dev/null
+# DS-399 (4): deterministic offline panel previews (no oracle); both bundle circuit_bindings() into their index.html.
+python3 project/osc-hole-field/workbench/component-preview/build.py > /dev/null
+node project/osc-hole-field/workbench/current-editor/build.cjs > /dev/null
 bash scripts/kicad/run.sh python3 scripts/libgen/fixtures/check_wrl_dimensions.py
 
 # Derive coverage after every source/native generator has settled.
