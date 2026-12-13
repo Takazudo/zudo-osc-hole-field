@@ -2344,6 +2344,146 @@
     "closes": "T7 (DS-399 (4)): re-pin after the single link-gate regeneration and the merged link inputs"
    },
    "reason": "the missing local PDF no longer hides the tracked pin drift; the PDF comparison is NOT RUN where the retained PDFs are absent"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-399 (3)",
+   "test": "scripts/checks: test_protection_study_parts439.ProtectionStudyParts439.test_changed_model_projection_is_rejected",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"Precision model source projection changed\" does not match \"Unreviewed bound input change; a new study is required: design/power/rail-ledger.json\"",
+    "cause": "the parts439 study guard refuses the rail-ledger change of bd76809a and e650ae56 as an unreviewed bound input",
+    "owner": "CI-green",
+    "closes": "DS-398 (3): new protection study revision; parts439 then becomes a historical replay, after independent review",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-399 (3)",
+    "label": "historical, protection study",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_protection_study_parts439.py",
+     "commit": "b610521d833c3106f7a6ae2dc0a470c09cdd861f",
+     "superseded_by": "bd76809a439c6107d612ba37990aa6771a188959",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 8 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-399 (3), DS-400: the parts-439 study becomes a historical replay; the 18-receiver revision replaces it as the current check"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-399 (3)",
+   "test": "scripts/checks: test_protection_study_parts439.ProtectionStudyParts439.test_consumed_cell_part_id_change_is_rejected",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"Consumed standard field changed: cells\\[id=precision_output\\]\" does not match \"Unreviewed bound input change; a new study is required: design/power/rail-ledger.json\"",
+    "cause": "the parts439 study guard refuses the rail-ledger change of bd76809a and e650ae56 as an unreviewed bound input",
+    "owner": "CI-green",
+    "closes": "DS-398 (3): new protection study revision; parts439 then becomes a historical replay, after independent review",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-399 (3)",
+    "label": "historical, protection study",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_protection_study_parts439.py",
+     "commit": "b610521d833c3106f7a6ae2dc0a470c09cdd861f",
+     "superseded_by": "bd76809a439c6107d612ba37990aa6771a188959",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 8 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-399 (3), DS-400: the parts-439 study becomes a historical replay; the 18-receiver revision replaces it as the current check"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-399 (3)",
+   "test": "scripts/checks: test_protection_study_parts439.ProtectionStudyParts439.test_consumed_standard_field_change_is_rejected",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"Electrical standard changed beyond a cell part_id|Consumed standard field changed\" does not match \"Unreviewed bound input change; a new study is required: design/power/rail-ledger.jso",
+    "cause": "the parts439 study guard refuses the rail-ledger change of bd76809a and e650ae56 as an unreviewed bound input",
+    "owner": "CI-green",
+    "closes": "DS-398 (3): new protection study revision; parts439 then becomes a historical replay, after independent review",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-399 (3)",
+    "label": "historical, protection study",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_protection_study_parts439.py",
+     "commit": "b610521d833c3106f7a6ae2dc0a470c09cdd861f",
+     "superseded_by": "bd76809a439c6107d612ba37990aa6771a188959",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 8 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-399 (3), DS-400: the parts-439 study becomes a historical replay; the 18-receiver revision replaces it as the current check"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-399 (3)",
+   "test": "scripts/checks: test_protection_study_parts439.ProtectionStudyParts439.test_non_identity_standard_change_is_rejected",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"beyond a cell part_id\" does not match \"Unreviewed bound input change; a new study is required: design/power/rail-ledger.json\"",
+    "cause": "the parts439 study guard refuses the rail-ledger change of bd76809a and e650ae56 as an unreviewed bound input",
+    "owner": "CI-green",
+    "closes": "DS-398 (3): new protection study revision; parts439 then becomes a historical replay, after independent review",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-399 (3)",
+    "label": "historical, protection study",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_protection_study_parts439.py",
+     "commit": "b610521d833c3106f7a6ae2dc0a470c09cdd861f",
+     "superseded_by": "bd76809a439c6107d612ba37990aa6771a188959",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 8 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-399 (3), DS-400: the parts-439 study becomes a historical replay; the 18-receiver revision replaces it as the current check"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-399 (3)",
+   "test": "scripts/checks: test_protection_study_parts439.ProtectionStudyParts439.test_record_equals_a_fresh_derivation_including_the_base_worktree",
+   "field": "row",
+   "old": {
+    "outcome": "error",
+    "signature": "ValueError: Unreviewed bound input change; a new study is required: design/power/rail-ledger.json",
+    "cause": "the parts439 study guard refuses the rail-ledger change of bd76809a and e650ae56 as an unreviewed bound input",
+    "owner": "CI-green",
+    "closes": "DS-398 (3): new protection study revision; parts439 then becomes a historical replay, after independent review",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-399 (3)",
+    "label": "historical, protection study",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_protection_study_parts439.py",
+     "commit": "b610521d833c3106f7a6ae2dc0a470c09cdd861f",
+     "superseded_by": "bd76809a439c6107d612ba37990aa6771a188959",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 8 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-399 (3), DS-400: the parts-439 study becomes a historical replay; the 18-receiver revision replaces it as the current check"
   }
  ],
  "stale_study_evidence": [
@@ -2633,7 +2773,7 @@
     "owner": "CI-green",
     "closes": "CI-green follow-up: find the cause of the empty subprocess output and fix it; never quarantined",
     "status": "closed",
-    "closed_by": "DS-399 (4): concurrent runs collided on the fixed ROOT/.spiceinit and deck paths (this module is discovered under design/spec and design/spec/cells); the test now holds a per-worktree lock; no tolerance added"
+    "closed_by": "DS-399 (4): concurrent runs collided on the fixed ROOT/.spiceinit and deck paths; DS-400 (5): every .spiceinit writer now holds one worktree lock (scripts/kicad/spiceinit_lock.py) and each discovery root loads only its own modules, so the module runs once per CI run; no tolerance added"
    },
    {
     "directory": "scripts/checks",
@@ -3247,7 +3387,8 @@
     "cause": "the protection58 audit is not regenerated alone (DS-398 (3)); the selector receivers go from 30 to 18 after the SUB toggles (DS-358, DS-363) and the rail ledger changed (bd76809a, e650ae56)",
     "owner": "CI-green",
     "closes": "DS-398 (3): new protection study revision on the current base, regenerated with the audit, after independent review",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-399 (3), DS-400: the protection58 audit is regenerated with the revision (scripts/checks/protection_study_receivers18.py); it drops the 12 O2/O4 OSC_OCT0..5 selector receivers (30 -> 18) and the historical sensitivity counts follow (45 -> 41 quads, 155 -> 151)"
    },
    {
     "directory": "scripts/checks",
@@ -3258,7 +3399,8 @@
     "cause": "the protection58 audit is not regenerated alone (DS-398 (3)); the selector receivers go from 30 to 18 after the SUB toggles (DS-358, DS-363) and the rail ledger changed (bd76809a, e650ae56)",
     "owner": "CI-green",
     "closes": "DS-398 (3): new protection study revision on the current base, regenerated with the audit, after independent review",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-399 (3), DS-400: the protection58 audit is regenerated with the revision (scripts/checks/protection_study_receivers18.py); it drops the 12 O2/O4 OSC_OCT0..5 selector receivers (30 -> 18) and the historical sensitivity counts follow (45 -> 41 quads, 155 -> 151)"
    },
    {
     "directory": "scripts/checks",
@@ -3269,7 +3411,8 @@
     "cause": "the parts439 study guard refuses the rail-ledger change of bd76809a and e650ae56 as an unreviewed bound input",
     "owner": "CI-green",
     "closes": "DS-398 (3): new protection study revision; parts439 then becomes a historical replay, after independent review",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-399 (3), DS-400: historical replay at b610521d (scripts/checks/frozen-studies.json); the current check is the 18-receiver revision scripts/checks/protection_study_receivers18.py"
    },
    {
     "directory": "scripts/checks",
@@ -3280,7 +3423,8 @@
     "cause": "the parts439 study guard refuses the rail-ledger change of bd76809a and e650ae56 as an unreviewed bound input",
     "owner": "CI-green",
     "closes": "DS-398 (3): new protection study revision; parts439 then becomes a historical replay, after independent review",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-399 (3), DS-400: historical replay at b610521d (scripts/checks/frozen-studies.json); the current check is the 18-receiver revision scripts/checks/protection_study_receivers18.py"
    },
    {
     "directory": "scripts/checks",
@@ -3291,7 +3435,8 @@
     "cause": "the parts439 study guard refuses the rail-ledger change of bd76809a and e650ae56 as an unreviewed bound input",
     "owner": "CI-green",
     "closes": "DS-398 (3): new protection study revision; parts439 then becomes a historical replay, after independent review",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-399 (3), DS-400: historical replay at b610521d (scripts/checks/frozen-studies.json); the current check is the 18-receiver revision scripts/checks/protection_study_receivers18.py"
    },
    {
     "directory": "scripts/checks",
@@ -3302,7 +3447,8 @@
     "cause": "the parts439 study guard refuses the rail-ledger change of bd76809a and e650ae56 as an unreviewed bound input",
     "owner": "CI-green",
     "closes": "DS-398 (3): new protection study revision; parts439 then becomes a historical replay, after independent review",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-399 (3), DS-400: historical replay at b610521d (scripts/checks/frozen-studies.json); the current check is the 18-receiver revision scripts/checks/protection_study_receivers18.py"
    },
    {
     "directory": "scripts/checks",
@@ -3313,7 +3459,8 @@
     "cause": "the parts439 study guard refuses the rail-ledger change of bd76809a and e650ae56 as an unreviewed bound input",
     "owner": "CI-green",
     "closes": "DS-398 (3): new protection study revision; parts439 then becomes a historical replay, after independent review",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-399 (3), DS-400: historical replay at b610521d (scripts/checks/frozen-studies.json); the current check is the 18-receiver revision scripts/checks/protection_study_receivers18.py"
    },
    {
     "directory": "scripts/checks/mc02_access_contract",

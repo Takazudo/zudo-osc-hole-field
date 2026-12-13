@@ -81,3 +81,23 @@ bound inputs, the #317 obligation projection and each producer's complete
 calculate() output are unchanged. No retained report, hash or test byte is
 rewritten. The ngspice model sweep and physical protection qualification are
 NOT RUN; the historical 110-ADG sensitivity remains inapplicable.
+
+## 18-receiver revision (DS-399, DS-400)
+
+The parts-439 study now refuses the current tree: bd76809a (OPA4197IPWR input
+buffers) and e650ae56 (SW201/SW401) change the rail ledger, raising normal current
+by 25 mA on each analog rail and 0.12 mA on +5 V, and DS-354/DS-358 remove the
+O2/O4 octave selectors, so the regenerated protection58 audit has 18 reference
+receivers instead of 30. The parts-439 test replays unchanged at b610521d, the
+parent of bd76809a.
+
+`scripts/checks/protection_study_receivers18.py` is the current revision; it
+writes `design/power/protection-study-receivers18.json` and `--check` re-derives
+it. It refuses any bound input change it does not list with a cause, records every
+boolean and limiter window at its old and new value with the reason, and records
+each candidate case with a window of 0 or below as failing the instrument's source
+acceptance (`current_limit_contract`) in that case. The adopted design still has a
+100 mA window on every rail. `--headroom` is the standing check: headroom to the
+physical ceiling is 50.36 mA (+12 V) and 52.34 mA (−12 V) for the current
+candidates, and negative headroom where the study base had none is a STOP. The
+protection gate stays OPEN; physical qualification is NOT RUN.

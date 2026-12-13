@@ -55,7 +55,7 @@ def validate(spec):
         raise ValueError('Missing project guarantees cannot become table/typical guarantees')
     p = spec['population']
     counts = tuple(p[k] for k in ('precision_outputs', 'general_outputs', 'reference_connections', 'assumed_packages_per_reference'))
-    if any(type(v) is not int for v in counts) or counts != (16, 66, 30, 1):
+    if any(type(v) is not int for v in counts) or counts != (16, 66, 18, 1):  # 30 before DS-399 (2): SUB removes the O2/O4 octave selectors (12 receivers)
         raise ValueError('Full original population must remain explicit')
     sensitivity = spec['sensitivity']
     if set(sensitivity) != {'assumed_complete_release_s', 'diagnostic_rail_excursion_V', 'future_soft_start_ms'}:
@@ -106,6 +106,7 @@ def dc_nodes(signal, drive_R, feedback_R, local_R, load_R, fb_bias_A=0):
 
 def calculate(spec):
     validate(spec)
+    p = spec['population']
     standard = json.loads(STANDARD.read_text())
     arch = json.loads(SUPPLY.read_text())
     audit = json.loads(AUDIT.read_text())
@@ -114,9 +115,10 @@ def calculate(spec):
     signal = standard['signals']
     if signal['bipolar_cv_nominal_V'] != [-5, 5] or signal['input_continuous_fault_V'] != [-12, 12] or signal['minimum_output_load_ohm'] != 10000 or signal['output_series_ohm'] != 998:
         raise ValueError('Original signal/load/fault scenario changed')
-    if (audit['output_count'], audit['precision_count'], len(audit['reference_receivers'])) != (82, 16, 30):
+    if (audit['output_count'], audit['precision_count'], len(audit['reference_receivers'])) != (82, 16, p['reference_connections']):
         raise ValueError('Original channel obligations changed')
     c = arch['contract']; source = c['source_requirement']; env = c['load_envelope']
+    full = p['precision_outputs'] + p['general_outputs'] + p['reference_connections'] * p['assumed_packages_per_reference']
     rail = source['required_load_voltage_magnitude_V']; obs = spec['observed_datasheet_conditions']; d = spec['sensitivity']
     if d['future_soft_start_ms'] < source['soft_start_min_ms']:
         raise ValueError('Future startup duration cannot weaken the original minimum')
@@ -214,13 +216,13 @@ def calculate(spec):
         'collapse_sensitivity': {'verdict': 'UNSOURCED', 'diagnostic_guard_V_not_original_limit': d['diagnostic_rail_excursion_V'],
             'optimistic_reachable_C_F_not_fitted_proof': available_C, 'cases': collapse,
             'timing_boundary': '220ns tOFF and1.2us negative tRESPONSE are conditioned observations at15V. tRESPONSE ends when drain falls to90% ofrail, not guaranteed full isolation. Listed COMPLETE release delays are hypothetical, not renamed datasheet guarantees.',
-            'missing': 'Actual12V release/detector, source slew, amplifier rail-clamp injection, partial-rail transition,30 reference paths, other input backfeed and physically reachable capacitors remain open.'},
-        'population_and_budget': {'precision_outputs': 16, 'general_outputs': 66, 'reference_connections': 30,
+            'missing': 'Actual12V release/detector, source slew, amplifier rail-clamp injection, partial-rail transition,' + str(p['reference_connections']) + ' reference paths, other input backfeed and physically reachable capacitors remain open.'},
+        'population_and_budget': {'precision_outputs': 16, 'general_outputs': 66, 'reference_connections': p['reference_connections'],
             'existing_110_input_ICs_unchanged': True, 'original_maximum_return_A': sum(source['maximum_delivered_current_mA'].values()) / 1000,
             'general_0to8V_outputs': [r['uid'] for r in audit['outputs'] if r['kind'] == 'general' and r['uid'].endswith('.ENV')],
             'general_connection': 'One package perdrive: tieS/SFB andD/DFB as recommended for single-channel use; retain amplifier local feedback and external998ohm. No general-output fault exemption.',
-            'reference_connection': '30 one-package receiver-side placements are a budget sensitivity only. Source-facing orientation and protection of source/receiver during every partial connector state need a separate circuit.',
-            'cases': [budget(n, start) for n in (16, 82, 112) for start in (source['soft_start_min_ms'], d['future_soft_start_ms'])],
+            'reference_connection': str(p['reference_connections']) + ' one-package receiver-side placements are a budget sensitivity only. Source-facing orientation and protection of source/receiver during every partial connector state need a separate circuit.',
+            'cases': [budget(n, start) for n in (16, 82, full) for start in (source['soft_start_min_ms'], d['future_soft_start_ms'])],
             'scope': 'Every modeled package includes own rail bleeders,100k IN pull-down and100k FF pull-up. FF pull-up counted fully conducting as a conservative demand allowance, not claimed normal state. No LED current and no current credit for removal of installed parts.'},
         'logic_and_bypass': {'conditional_IN_resistor_drop_at_table_max_input_V': logic_r_max * obs['input_max_A_at_0or5V_table_supplies'],
             'maximum_FF_resistor_current_A_at_supply_ceiling': rail['+5V'][1] / logic_r_min,
