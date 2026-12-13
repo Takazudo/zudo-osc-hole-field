@@ -53,10 +53,13 @@ class RuledList(unittest.TestCase):
         # Addendum 11 T4 JL moves chain step 3 (DS-385, DS-395 (1)). Old value: the five parts above. New value: U215 on
         # K only. Reason: the step 3 re-seat moves U8103, C8117, R8105, R8106 (and D8223) off the SLV-R1 keep-out on JL,
         # so the checker shows 0 findings on JL; U215 joins the T5 K re-seat list under K1 and keeps its finding.
-        moves = ['U215 on K']
+        # Addendum 11 T5 (DS-401 (4), DS-403). Old value: U215 on K and verdict NEEDS_DESIGN. New value: no move finding
+        # and verdict DONE. Reason: step 05 re-seats C128, C205, C220, U116, U213 and U215 off the SLV-R1 keep-out on K,
+        # and C3307, C230 and U208 off the SLV-L1 and SLV-L2 keep-outs on P.
+        moves = []
         want = [('moves', 'SLV-R1: %s has no free position and no decision assigns it' % m) for m in moves]
         self.assertEqual(fixings_check.check(RETAINED, INP), want)
-        self.assertEqual(RETAINED['verdict'], 'NEEDS_DESIGN')
+        self.assertEqual(RETAINED['verdict'], 'DONE')
         self.assertEqual(RETAINED['ruled_findings'], [])
         self.assertEqual(RETAINED['ruled_move_findings'],
                          [['SLV-R1', '%s has no free position and no decision assigns it' % m] for m in moves])
