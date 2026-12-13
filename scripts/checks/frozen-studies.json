@@ -146,6 +146,18 @@
    "path": "scripts/stack/studies/mc04_s8_replacement/test_replacement.py",
    "reason": "Historical, MC04-S8 study (DS-398 (2)): the replacement and member-face studies rebuild their results from design/partition/partition.json and floorplan-candidate.json, which FA stage 1b steps 2 and 3 (628ca9e8, DS-358/DS-363) change with the SUB K parts (register stale_study_evidence, DS-364 (a)). The study records are historical evidence and are not rewritten; the modules replay unchanged at the parent of that commit",
    "superseded_by": "628ca9e891c9face1f6dac3081a8f8695c641f63"
+  },
+  {
+   "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+   "path": "scripts/checks/test_metadata_successor.py",
+   "reason": "Historical, PCB checkpoint (DS-398 (2)): the checkpoint and its parts439 metadata-successor receipts bind the board bytes adopted at e820e3ae; the first board change after them, 0805e6b2 (MC04-S6 JL/JR), moves the boards, and every check stops at the board-bytes guard. The modules replay unchanged at the parent of that commit; T10 makes one new checkpoint at the package commit as a record of bytes",
+   "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184"
+  },
+  {
+   "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+   "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+   "reason": "Historical, PCB checkpoint (DS-398 (2)): the checkpoint and its parts439 metadata-successor receipts bind the board bytes adopted at e820e3ae; the first board change after them, 0805e6b2 (MC04-S6 JL/JR), moves the boards, and every check stops at the board-bytes guard. The modules replay unchanged at the parent of that commit; T10 makes one new checkpoint at the package commit as a record of bytes",
+   "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184"
   }
  ]
 }

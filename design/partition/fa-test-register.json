@@ -979,6 +979,1294 @@
     }
    },
    "reason": "DS-398 (2): historical replay at 24f0c6af (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_metadata_successor.MetadataSuccessorTests.test_committed_receipts_verify_against_git",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "SuccessorError: boards/osc-core/osc-core.kicad_pcb: working board bytes are not the receipt successor",
+    "cause": "the parts439 metadata-successor receipts bind board bytes that the boards no longer have (first board change 0805e6b2)",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json)",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_metadata_successor.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 13 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_metadata_successor.MetadataSuccessorTests.test_committed_receipts_verify_against_git[receipt='circuit/reviews/metadata-successors/osc-core-parts439.json']",
+   "field": "row",
+   "old": {
+    "outcome": "error",
+    "signature": "SuccessorError: boards/osc-core/osc-core.kicad_pcb: working board bytes are not the receipt successor",
+    "cause": "the parts439 metadata-successor receipts bind board bytes that the boards no longer have (first board change 0805e6b2)",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json)",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_metadata_successor.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 13 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_metadata_successor.MetadataSuccessorTests.test_committed_receipts_verify_against_git[receipt='circuit/reviews/metadata-successors/osc-jack-left-parts439.json']",
+   "field": "row",
+   "old": {
+    "outcome": "error",
+    "signature": "SuccessorError: boards/osc-jack-left/osc-jack-left.kicad_pcb: working board bytes are not the receipt successor",
+    "cause": "the parts439 metadata-successor receipts bind board bytes that the boards no longer have (first board change 0805e6b2)",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json)",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_metadata_successor.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 13 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_metadata_successor.MetadataSuccessorTests.test_committed_receipts_verify_against_git[receipt='circuit/reviews/metadata-successors/osc-jack-right-parts439.json']",
+   "field": "row",
+   "old": {
+    "outcome": "error",
+    "signature": "SuccessorError: boards/osc-jack-right/osc-jack-right.kicad_pcb: working board bytes are not the receipt successor",
+    "cause": "the parts439 metadata-successor receipts bind board bytes that the boards no longer have (first board change 0805e6b2)",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json)",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_metadata_successor.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 13 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_metadata_successor.MetadataSuccessorTests.test_committed_receipts_verify_against_git[receipt='circuit/reviews/metadata-successors/osc-stage-optical-parts439.json']",
+   "field": "row",
+   "old": {
+    "outcome": "error",
+    "signature": "SuccessorError: boards/osc-stage-optical/osc-stage-optical.kicad_pcb: working board bytes are not the receipt successor",
+    "cause": "the parts439 metadata-successor receipts bind board bytes that the boards no longer have (first board change 0805e6b2)",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json)",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_metadata_successor.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 13 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_adoption_record_must_match_and_bind_the_board",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"adoption record bytes\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_agnd_islands_drift_is_rejected",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"agnd_islands\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_deeper_multi_field_forgeries_are_rejected",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"not newer\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_deeper_multi_field_forgeries_are_rejected[forgery='AGND agreement claimed for a chain receipt']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"AGND receipt agreement\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_deeper_multi_field_forgeries_are_rejected[forgery='AGND count claimed for a chain receipt']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"AGND receipt copy disagrees\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_deeper_multi_field_forgeries_are_rejected[forgery='AGND islands']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"agnd_islands\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_deeper_multi_field_forgeries_are_rejected[forgery='old timestamp']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"not newer\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_deeper_multi_field_forgeries_are_rejected[forgery='open-edge agreement']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"open-edge receipt agreement\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_deeper_multi_field_forgeries_are_rejected[forgery='receipt hash']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"accepted receipt\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_deeper_multi_field_forgeries_are_rejected[forgery='receipt path']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"accepted receipt\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_deeper_multi_field_forgeries_are_rejected[forgery='signal count']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"other_signal_open_edges\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_doc_without_current_hash_is_rejected",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"osc-pcb-core.mdx\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_forged_refresh_of_only_the_board_hash_is_rejected",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"fresh native record\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_forged_successor_receipts_are_rejected",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"derived changes differ\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_forged_successor_receipts_are_rejected[forgery='adopted bytes from a different board']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"does not start from the adopted\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the g",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_forged_successor_receipts_are_rejected[forgery='copper change']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"non-property difference\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_forged_successor_receipts_are_rejected[forgery='extra property']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"line count differs\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_forged_successor_receipts_are_rejected[forgery='listed change with a different value']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"derived changes differ\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_forged_successor_receipts_are_rejected[forgery='missing adoption evidence']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"adoption evidence\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_forged_successor_receipts_are_rejected[forgery='unlisted footprint change']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"derived changes differ\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_fresh_record_must_name_the_successor",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"does not name the checkpoint metadata successor\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do ",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_fresh_record_must_name_the_successor[value=None]",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"does not name the checkpoint metadata successor\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do ",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_fresh_record_must_name_the_successor[value={'path': 'x', 'sha256': '0000000000000000000000000000000000000000000000000000000000000000', 'adopted_board_sha256': '0000000000000000000000000000000000000000000000000000000000000000'}]",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"does not name the checkpoint metadata successor\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do ",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_genuine_fresh_records_are_accepted",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "ValueError: osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_genuine_fresh_records_are_accepted[board='osc-core']",
+   "field": "row",
+   "old": {
+    "outcome": "error",
+    "signature": "ValueError: osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_genuine_fresh_records_are_accepted[board='osc-jack-left']",
+   "field": "row",
+   "old": {
+    "outcome": "error",
+    "signature": "ValueError: osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_genuine_fresh_records_are_accepted[board='osc-jack-right']",
+   "field": "row",
+   "old": {
+    "outcome": "error",
+    "signature": "ValueError: osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_island_signature_drift_is_rejected",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"island signature\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_jack_agnd_agreement_cannot_be_null",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"AGND receipt agreement\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_live_checkpoint_matches_boards_receipts_and_docs",
+   "field": "row",
+   "old": {
+    "outcome": "error",
+    "signature": "ValueError: osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_live_fresh_records_pass",
+   "field": "row",
+   "old": {
+    "outcome": "error",
+    "signature": "ValueError: osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_metadata_successor_hash_drift_is_rejected",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"successor receipt bytes\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_metadata_successor_hash_drift_is_rejected[board='osc-jack-left', key='sha256']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"successor receipt bytes\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_metadata_successor_hash_drift_is_rejected[board='osc-jack-left', key='successor_board_sha256']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"different successor board bytes\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the g",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_metadata_successor_hash_drift_is_rejected[board='osc-jack-right', key='sha256']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"successor receipt bytes\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_metadata_successor_hash_drift_is_rejected[board='osc-jack-right', key='successor_board_sha256']",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"different successor board bytes\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the g",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_metadata_successor_keeps_adoption_bound_to_adopted_bytes",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: '3c2517d8228869fe61d37f748189737121d9045f219637b379b51aaeeb95276f' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_rail_drift_is_rejected",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"rail_open_edges\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_receipt_hash_drift_is_rejected",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"receipt bytes\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_stale_native_record_cannot_be_called_fresh",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"freshness flag\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-398 (2)",
+   "test": "scripts/checks: test_osc_pcb_checkpoint.OscPcbCheckpoint.test_unadopted_receipt_is_rejected",
+   "field": "row",
+   "old": {
+    "outcome": "fail",
+    "signature": "AssertionError: \"not an adopted gate\" does not match \"osc-core: board bytes differ from the checkpoint metadata successor; update the checkpoint from accepted evidence, do not weaken the guard\"",
+    "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
+    "owner": "CI-green",
+    "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
+    "row": "ci_baseline_rows"
+   },
+   "new": {
+    "row": "retired",
+    "status": "retired, historical, DS-398 (2)",
+    "label": "historical, PCB checkpoint",
+    "replay": {
+     "registry": "scripts/checks/frozen-studies.json",
+     "path": "scripts/checks/test_osc_pcb_checkpoint.py",
+     "commit": "3057f3fcbc6c24bf542826dd47f4475a5a6f2e4c",
+     "superseded_by": "0805e6b2b5a34b44af85fb60e51f065bac003184",
+     "command": "python3 scripts/checks/frozen_studies.py replay",
+     "result": "pass, 23 tests (local replay 2026-12-13)"
+    }
+   },
+   "reason": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
   }
  ],
  "stale_study_evidence": [
@@ -1278,7 +2566,8 @@
     "cause": "the parts439 metadata-successor receipts bind board bytes that the boards no longer have (first board change 0805e6b2)",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json)",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1290,7 +2579,8 @@
     "cause": "the parts439 metadata-successor receipts bind board bytes that the boards no longer have (first board change 0805e6b2)",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json)",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1302,7 +2592,8 @@
     "cause": "the parts439 metadata-successor receipts bind board bytes that the boards no longer have (first board change 0805e6b2)",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json)",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1314,7 +2605,8 @@
     "cause": "the parts439 metadata-successor receipts bind board bytes that the boards no longer have (first board change 0805e6b2)",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json)",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1326,7 +2618,8 @@
     "cause": "the parts439 metadata-successor receipts bind board bytes that the boards no longer have (first board change 0805e6b2)",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json)",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1337,7 +2630,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1348,7 +2642,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1359,7 +2654,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1371,7 +2667,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1383,7 +2680,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1395,7 +2693,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1407,7 +2706,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1419,7 +2719,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1431,7 +2732,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1443,7 +2745,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1455,7 +2758,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1466,7 +2770,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1477,7 +2782,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1488,7 +2794,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1500,7 +2807,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1512,7 +2820,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1524,7 +2833,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1536,7 +2846,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1548,7 +2859,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1560,7 +2872,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1571,7 +2884,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1583,7 +2897,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1595,7 +2910,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1606,7 +2922,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1618,7 +2935,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1630,7 +2948,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1642,7 +2961,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1653,7 +2973,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1664,7 +2985,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1675,7 +2997,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1686,7 +3009,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1697,7 +3021,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1709,7 +3034,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1721,7 +3047,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1733,7 +3060,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1745,7 +3073,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1756,7 +3085,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1767,7 +3097,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1778,7 +3109,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1789,7 +3121,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
@@ -1800,7 +3133,8 @@
     "cause": "the PCB checkpoint binds the board bytes of its adopted metadata successor; the boards moved from the first board change on (0805e6b2, MC04-S6 JL/JR; K at 65c8dd88), so every check stops at the board-bytes guard",
     "owner": "CI-green",
     "closes": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (frozen-studies.json); T10 makes one new checkpoint at the package commit",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-398 (2): retired as a historical replay at 3057f3fc, the parent of 0805e6b2 (scripts/checks/frozen-studies.json)"
    },
    {
     "directory": "scripts/checks",
