@@ -2632,7 +2632,8 @@
     "cause": "nondeterministic: flips both ways between runs (dc4ed948 and f48bcf50 records); reads no changed input",
     "owner": "CI-green",
     "closes": "CI-green follow-up: find the cause of the empty subprocess output and fix it; never quarantined",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-399 (4): concurrent runs collided on the fixed ROOT/.spiceinit and deck paths (this module is discovered under design/spec and design/spec/cells); the test now holds a per-worktree lock; no tolerance added"
    },
    {
     "directory": "scripts/checks",
