@@ -62,16 +62,20 @@ jobs:
     name: Python unit tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    needs: [python-checks, frozen-replay, aggregate-regeneration]
+    needs: [python-checks, frozen-replay, aggregate-regeneration, python-unit-checks, python-unit-stack, python-unit-stack-s8, python-unit-other]
     if: ${{ always() }}
     steps:
-      - name: Require all three verification jobs to succeed
+      - name: Require every verification job to succeed
         env:
           TEST_RESULT: ${{ needs.python-checks.result }}
           FROZEN_RESULT: ${{ needs.frozen-replay.result }}
           REGEN_RESULT: ${{ needs.aggregate-regeneration.result }}
+          UNIT_CHECKS_RESULT: ${{ needs.python-unit-checks.result }}
+          UNIT_STACK_RESULT: ${{ needs.python-unit-stack.result }}
+          UNIT_STACK_S8_RESULT: ${{ needs.python-unit-stack-s8.result }}
+          UNIT_OTHER_RESULT: ${{ needs.python-unit-other.result }}
         run: |
-          test "$TEST_RESULT" = success && test "$FROZEN_RESULT" = success && test "$REGEN_RESULT" = success
+          test "$TEST_RESULT" = success && test "$FROZEN_RESULT" = success && test "$REGEN_RESULT" = success && test "$UNIT_CHECKS_RESULT" = success && test "$UNIT_STACK_RESULT" = success && test "$UNIT_STACK_S8_RESULT" = success && test "$UNIT_OTHER_RESULT" = success
 
   python-checks:
     name: Python and native checks
@@ -114,10 +118,7 @@ jobs:
           # Replace the image's preinstalled launcher only on this disposable runner.
           sudo ln -sfnT "$browser_bin" /usr/bin/chromium
 
-      - name: Run Python unit tests
-        run: bash scripts/checks/run-python-tests.sh current
-
-      # DS-384: the native steps run after a unit-test failure (the job still fails), so one CI run reports them all.
+      # DS-384, DS-399: each native step runs after an earlier failure (the job still fails), so one CI run reports them all.
       - name: Check current shortlist capture and pin evidence
         if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: python3 scripts/libgen/fixtures/check_ic_evidence.py
@@ -190,6 +191,178 @@ jobs:
       - name: Rebuild and check the control layout and partial copper
         if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
         run: bash scripts/kicad/run.sh python3 scripts/pcbgen/check_control_copper.py
+
+  python-unit-checks:
+    name: "Python unit tests: checks"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js for panel regeneration
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install pinned numerical test dependencies
+        run: python -m pip install -r scripts/pcbgen/numerical-requirements.txt
+
+      - name: Install pinned browser test dependencies
+        run: |
+          python -m pip install -r scripts/checks/browser-requirements.txt
+          python -m playwright install --with-deps --no-shell chromium
+          # Preserve the retained browser harness's explicit executable path.
+          browser_bin=$(python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              print(p.chromium.executable_path)
+          PY
+          )
+          test -x "$browser_bin"
+          # Replace the image's preinstalled launcher only on this disposable runner.
+          sudo ln -sfnT "$browser_bin" /usr/bin/chromium
+
+      - name: Run Python unit tests
+        run: bash scripts/checks/run-python-tests.sh current checks
+
+  python-unit-stack:
+    name: "Python unit tests: stack"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js for panel regeneration
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install pinned numerical test dependencies
+        run: python -m pip install -r scripts/pcbgen/numerical-requirements.txt
+
+      - name: Install pinned browser test dependencies
+        run: |
+          python -m pip install -r scripts/checks/browser-requirements.txt
+          python -m playwright install --with-deps --no-shell chromium
+          # Preserve the retained browser harness's explicit executable path.
+          browser_bin=$(python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              print(p.chromium.executable_path)
+          PY
+          )
+          test -x "$browser_bin"
+          # Replace the image's preinstalled launcher only on this disposable runner.
+          sudo ln -sfnT "$browser_bin" /usr/bin/chromium
+
+      - name: Run Python unit tests
+        run: bash scripts/checks/run-python-tests.sh current stack
+
+  python-unit-stack-s8:
+    name: "Python unit tests: stack-s8"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js for panel regeneration
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install pinned numerical test dependencies
+        run: python -m pip install -r scripts/pcbgen/numerical-requirements.txt
+
+      - name: Install pinned browser test dependencies
+        run: |
+          python -m pip install -r scripts/checks/browser-requirements.txt
+          python -m playwright install --with-deps --no-shell chromium
+          # Preserve the retained browser harness's explicit executable path.
+          browser_bin=$(python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              print(p.chromium.executable_path)
+          PY
+          )
+          test -x "$browser_bin"
+          # Replace the image's preinstalled launcher only on this disposable runner.
+          sudo ln -sfnT "$browser_bin" /usr/bin/chromium
+
+      - name: Run Python unit tests
+        run: bash scripts/checks/run-python-tests.sh current stack-s8
+
+  python-unit-other:
+    name: "Python unit tests: other"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js for panel regeneration
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install pinned numerical test dependencies
+        run: python -m pip install -r scripts/pcbgen/numerical-requirements.txt
+
+      - name: Install pinned browser test dependencies
+        run: |
+          python -m pip install -r scripts/checks/browser-requirements.txt
+          python -m playwright install --with-deps --no-shell chromium
+          # Preserve the retained browser harness's explicit executable path.
+          browser_bin=$(python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              print(p.chromium.executable_path)
+          PY
+          )
+          test -x "$browser_bin"
+          # Replace the image's preinstalled launcher only on this disposable runner.
+          sudo ln -sfnT "$browser_bin" /usr/bin/chromium
+
+      - name: Run Python unit tests
+        run: bash scripts/checks/run-python-tests.sh current other
 
   frozen-replay:
     name: Superseded study replay
