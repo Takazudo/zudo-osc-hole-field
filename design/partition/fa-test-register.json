@@ -2323,6 +2323,27 @@
     }
    },
    "reason": "DS-398 (4): retired as a historical replay at 24f0c6af; the 18 load power routes stay live in scripts/checks/test_loom_power_routes_retained.py"
+  },
+  {
+   "step": "CI green",
+   "decision": "DS-399 (4)",
+   "test": "scripts/checks/mc02_molex_candidate: test_audit.CandidateTests.test_actual_source_comparison_never_qualifies",
+   "field": "row",
+   "old": {
+    "outcome": "error",
+    "signature": "FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/.circuit-cache/sources/manufacturer-transfer-20261118/fh12-retained-catalog.pdf'",
+    "cause": "reads .circuit-cache/sources/manufacturer-transfer-20261118/fh12-retained-catalog.pdf, an ignored local file absent in CI and in a fresh worktree",
+    "owner": "CI-green",
+    "closes": "CI-green follow-up, ruling needed: read the retained catalogue from circuit-dev-resources by path and SHA-256, or another source"
+   },
+   "new": {
+    "outcome": "fail",
+    "signature": "AssertionError: 'b9b5331b4745c7a7c49b7e367508f2b07294ffdb054cf270118bd5b015ac728d' != 'aeb837844dd0359fa7a08348431f633f1ce5c03e9042f143d0822f2e13b25ea1' : source pin changed: design/stack/link-electrical/inputs.json",
+    "cause": "with the local-only PDFs absent the test now checks every tracked pin by SHA-256 and skips only the PDF comparison (DS-399 (4)); tracked pins changed: design/stack/link-electrical/inputs.json, design/stack/geometry/links/link-gate.json, scripts/stack/link_electrical/link_electrical.py and link_ratios.py, which wt-b rewrites",
+    "owner": "T7",
+    "closes": "T7 (DS-399 (4)): re-pin after the single link-gate regeneration and the merged link inputs"
+   },
+   "reason": "the missing local PDF no longer hides the tracked pin drift; the PDF comparison is NOT RUN where the retained PDFs are absent"
   }
  ],
  "stale_study_evidence": [
@@ -3648,12 +3669,12 @@
    {
     "directory": "scripts/checks/mc02_molex_candidate",
     "test": "test_audit.CandidateTests.test_actual_source_comparison_never_qualifies",
-    "outcome": "error",
-    "signature": "FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/.circuit-cache/sources/manufacturer-transfer-20261118/fh12-retained-catalog.pdf'",
+    "outcome": "fail",
+    "signature": "AssertionError: 'b9b5331b4745c7a7c49b7e367508f2b07294ffdb054cf270118bd5b015ac728d' != 'aeb837844dd0359fa7a08348431f633f1ce5c03e9042f143d0822f2e13b25ea1' : source pin changed: design/stack/link-electrical/inputs.json",
     "visibility": "made visible by DS-398 (5)",
-    "cause": "reads .circuit-cache/sources/manufacturer-transfer-20261118/fh12-retained-catalog.pdf, an ignored local file absent in CI and in a fresh worktree",
-    "owner": "CI-green",
-    "closes": "CI-green follow-up, ruling needed: read the retained catalogue from circuit-dev-resources by path and SHA-256, or another source",
+    "cause": "with the local-only PDFs absent the test now checks every tracked pin by SHA-256 and skips only the PDF comparison (DS-399 (4)); tracked pins changed: design/stack/link-electrical/inputs.json, design/stack/geometry/links/link-gate.json, scripts/stack/link_electrical/link_electrical.py and link_ratios.py, which wt-b rewrites",
+    "owner": "T7",
+    "closes": "T7 (DS-399 (4)): re-pin after the single link-gate regeneration and the merged link inputs",
     "status": "open"
    },
    {
