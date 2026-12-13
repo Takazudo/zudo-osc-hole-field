@@ -637,14 +637,14 @@
       "design/spec/modules/build_mult_current.py": "e36e6845b90c66235cc87e466bc95278c982a7bfe11331a7d26e90688bf6d2eb",
       "design/spec/modules/build_noise_current.py": "b81893d1f9c8579afcdabcb6232953fd777f79e5bc84e760b26f8ce7f85639c4",
       "design/spec/modules/build_offset_current.py": "ef80f991ea9686af04a3fedfcdcd5d5a3a9b95af1a174dcaf7617cab97c99751",
-      "design/spec/modules/build_oscillator_current.py": "5597cfe2e826d2a1a645b3384f69687a4d4d2168c6abc883f94d3025b6b30173",
+      "design/spec/modules/build_oscillator_current.py": "237f1f8f0ea89a9b6356fc31dcd4380b6578c615cd0b583a2f8e80bffe8ac382",
       "design/spec/modules/build_sample_hold_current.py": "87b96af4152b4d712eb4ad14ced910e3e3f609df7faf0cf717cb9ff4764431fd",
       "design/spec/modules/build_wavefolder_current.py": "1b05de3985029fb4142551b084d55fda6e5dc45defbbc30e91fa32a5c96739f4",
       "design/spec/modules/check_oscillator_reference.py": "eb22c1d9b7b85f7357b06c538966d1ffd49728188592befe423821da865a4364",
       "design/spec/modules/envelope.py": "015b02c5d84550e19bf92b9ec838a43b255a728e02de1e562e855ba632fc2ee5",
       "design/spec/modules/envelope_logic.py": "860cb283d2712da94bca2b7e43148f0306fb6c35ba272f8efd3df947d36c6d73",
       "design/spec/modules/filter.py": "a558a91236dc020e72e2b3731556bf76585cd51208d0cbe95ddc9221e2ddc62f",
-      "design/spec/modules/io_partition.py": "6fa21bc447f62274c41831219ec7741ee65093414fa456b740fd0a4b031f069b",
+      "design/spec/modules/io_partition.py": "a4d0190b3391446b563e38cd4ec6d9cecfdfd227f38c2ed1d845f308fcbb02c0",
       "design/spec/modules/manual_ab.py": "c072c5ce20213f44da9597b5b952a862e343b6dcfef89f597929ad2dccb54ada",
       "design/spec/modules/mix4_vca.py": "46d1efae983c32e763da7d3934d7fa01a7e0473c5b0c0bd586b28c9c85cf80e2",
       "design/spec/modules/mix5.py": "037e1a79aa57f5f00044bfd5e004c0df870d72f9326f3436f22c0971544e1cc1",
@@ -671,12 +671,11 @@
       "design/spec/modules/sample_hold.py": "ac58c06f79a6b90ebbfb48c757a2f504dbfd279f4fc07fdbbb1654e446ee5be0",
       "design/spec/modules/sample_hold_model_contract.py": "8db74e99554766a4d0e124fdb32e1a9750e99bdfa1fee0e07420083273ea94da",
       "design/spec/modules/spice_trace.py": "3234148d53ec6241468e172e28340a2f0aee1acd299b68c4eea8a6cc7927f964",
-      "design/spec/modules/sub_toggle.py": "8badd67d6deaaf260800846e4934f70b090b6d737dea5d0aa96f70953f7c7fa5",
       "design/spec/modules/synthetic.py": "df5d16acc2867ca551f9701780c41e882c38dd1f48ea7373955b8313240b96cc",
       "design/spec/modules/wavefolder.py": "e3a850e841a0f597571d6550e372d337c404fe4155ede3af7372be03ace37a93",
       "design/standard/electrical-standard.json": "0cdef30d4848414c794b7561c07bef6c5cf63a19f7f79a0fd21866412e0e40fe",
       "design/standard/parts-shortlist.json": "04b4623a2962280fc13a79ec6ce77d308a3eb69cd6f2d4381a0f8dda0d8603b6",
-      "scripts/checks/protection58.py": "74ef9a6907c12d4e4a55594ff23a02017760703c27e28ae2e2658b25ce462399",
+      "scripts/checks/protection58.py": "7e851c20a650bd5d6c7d6a019835828e57b1a3d3feb3e73a3f6afbf768941a73",
       "scripts/libgen/build_symbol_lib.py": "fc919ce666a6fec4af423193e55c3d1400e544a43a48cb86af0dfa402811da76",
       "scripts/schgen/core.py": "674670237a9c41dc17f71989d0da0ef12dfe6d27186498225cdc892498fe6083",
       "symbols/src/0603WAF0000T5E.kicad_sym": "6363e4f2326441faf6c69669d0d7de359d11c7130dd23dd2119709b405e27687",
@@ -807,20 +806,20 @@
     "project_verdict": "UNSOURCED",
     "assumed_pre_S2b_ADG_package_count": 110,
     "current_ADG_package_count": 0,
-    "receiver_local_quad_minimum": 6,
-    "new_module_and_receiver_local_quads": 41,
-    "replace_existing_and_add_count": 151,
+    "receiver_local_quad_minimum": 10,
+    "new_module_and_receiver_local_quads": 45,
+    "replace_existing_and_add_count": 155,
     "existing_ADG_planning_mA": {
       "+12V": 143.0,
       "-12V": 77.0
     },
     "replacement_and_addition_sensitivity_mA": {
-      "+12V": 90.6,
-      "-12V": 75.5
+      "+12V": 93.0,
+      "-12V": 77.5
     },
     "delta_to_existing_ADG_planning_mA": {
-      "+12V": -52.4,
-      "-12V": -1.5
+      "+12V": -50.0,
+      "-12V": 0.5
     }
   },
   "prospective_current_mA": {
@@ -1725,6 +1724,78 @@
       "status": "Receiver input and source buffer require partial-connector analysis; no isolation captured"
     },
     {
+      "instance": "O2",
+      "net": "OSC_OCT0",
+      "receiver_pins": [
+        {
+          "ref": "SW201",
+          "pin": "2",
+          "role": "oscillator:OCT_SELECTOR"
+        }
+      ],
+      "status": "Receiver input and source buffer require partial-connector analysis; no isolation captured"
+    },
+    {
+      "instance": "O2",
+      "net": "OSC_OCT1",
+      "receiver_pins": [
+        {
+          "ref": "SW201",
+          "pin": "3",
+          "role": "oscillator:OCT_SELECTOR"
+        }
+      ],
+      "status": "Receiver input and source buffer require partial-connector analysis; no isolation captured"
+    },
+    {
+      "instance": "O2",
+      "net": "OSC_OCT2",
+      "receiver_pins": [
+        {
+          "ref": "SW201",
+          "pin": "4",
+          "role": "oscillator:OCT_SELECTOR"
+        }
+      ],
+      "status": "Receiver input and source buffer require partial-connector analysis; no isolation captured"
+    },
+    {
+      "instance": "O2",
+      "net": "OSC_OCT3",
+      "receiver_pins": [
+        {
+          "ref": "SW201",
+          "pin": "5",
+          "role": "oscillator:OCT_SELECTOR"
+        }
+      ],
+      "status": "Receiver input and source buffer require partial-connector analysis; no isolation captured"
+    },
+    {
+      "instance": "O2",
+      "net": "OSC_OCT4",
+      "receiver_pins": [
+        {
+          "ref": "SW201",
+          "pin": "6",
+          "role": "oscillator:OCT_SELECTOR"
+        }
+      ],
+      "status": "Receiver input and source buffer require partial-connector analysis; no isolation captured"
+    },
+    {
+      "instance": "O2",
+      "net": "OSC_OCT5",
+      "receiver_pins": [
+        {
+          "ref": "SW201",
+          "pin": "7",
+          "role": "oscillator:OCT_SELECTOR"
+        }
+      ],
+      "status": "Receiver input and source buffer require partial-connector analysis; no isolation captured"
+    },
+    {
       "instance": "O3",
       "net": "OSC_OCT0",
       "receiver_pins": [
@@ -1790,6 +1861,78 @@
       "receiver_pins": [
         {
           "ref": "SW301",
+          "pin": "7",
+          "role": "oscillator:OCT_SELECTOR"
+        }
+      ],
+      "status": "Receiver input and source buffer require partial-connector analysis; no isolation captured"
+    },
+    {
+      "instance": "O4",
+      "net": "OSC_OCT0",
+      "receiver_pins": [
+        {
+          "ref": "SW401",
+          "pin": "2",
+          "role": "oscillator:OCT_SELECTOR"
+        }
+      ],
+      "status": "Receiver input and source buffer require partial-connector analysis; no isolation captured"
+    },
+    {
+      "instance": "O4",
+      "net": "OSC_OCT1",
+      "receiver_pins": [
+        {
+          "ref": "SW401",
+          "pin": "3",
+          "role": "oscillator:OCT_SELECTOR"
+        }
+      ],
+      "status": "Receiver input and source buffer require partial-connector analysis; no isolation captured"
+    },
+    {
+      "instance": "O4",
+      "net": "OSC_OCT2",
+      "receiver_pins": [
+        {
+          "ref": "SW401",
+          "pin": "4",
+          "role": "oscillator:OCT_SELECTOR"
+        }
+      ],
+      "status": "Receiver input and source buffer require partial-connector analysis; no isolation captured"
+    },
+    {
+      "instance": "O4",
+      "net": "OSC_OCT3",
+      "receiver_pins": [
+        {
+          "ref": "SW401",
+          "pin": "5",
+          "role": "oscillator:OCT_SELECTOR"
+        }
+      ],
+      "status": "Receiver input and source buffer require partial-connector analysis; no isolation captured"
+    },
+    {
+      "instance": "O4",
+      "net": "OSC_OCT4",
+      "receiver_pins": [
+        {
+          "ref": "SW401",
+          "pin": "6",
+          "role": "oscillator:OCT_SELECTOR"
+        }
+      ],
+      "status": "Receiver input and source buffer require partial-connector analysis; no isolation captured"
+    },
+    {
+      "instance": "O4",
+      "net": "OSC_OCT5",
+      "receiver_pins": [
+        {
+          "ref": "SW401",
           "pin": "7",
           "role": "oscillator:OCT_SELECTOR"
         }
