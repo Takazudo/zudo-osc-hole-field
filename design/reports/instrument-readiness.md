@@ -8,7 +8,7 @@ Reconciliation: DISCREPANCIES; discrepancies: 189.
 
 | Unit | Disposition | Retained complete native open edges | Identity-declared fitted rows | Incomplete fitted identity rows |
 | --- | --- | ---: | ---: | ---: |
-| EL | canonical unvalidated draft | STALE/UNBOUND | 96 | 48 |
+| EL | canonical unvalidated draft | 0 | 96 | 48 |
 | JL | canonical unvalidated draft | STALE/UNBOUND | 956 | 94 |
 | JR | canonical unvalidated draft | STALE/UNBOUND | 899 | 95 |
 | K | canonical unvalidated draft | STALE/UNBOUND | 2589 | 1146 |

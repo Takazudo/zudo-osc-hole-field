@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "status": "REVIEWED SOURCE INPUT (MC04-S7 Revision 2 item 3 and Revision 6 item 4)",
- "rule": "Each entry names a package placed beyond the 24 mm locality limit, the ruling and its evidence or cause. Input buffers accepted by Revision 2 item 3 carry their routing conditions; input_buffer_beyond_locality entries (Revision 7 item 1) carry the same conditions and their run estimates; interim_gh_locality_exception entries (Revision 6 item 4) are general analog parts displaced by the interim GH header sites, to be revisited at Gate A. Decouplers move with their IC and stay within the bypass limit. The floorplan report repeats every entry and fails if the package is not on the named board. interim_gh_protection_locality entries (Revision 13 item 2) are protection diodes displaced by an interim GH header and placed after the other evicted parts because of a sleeve keep-out; each carries the net it protects, the protected pin and the distances from the diode to that pin and to the GH header contact of the buffered path it guards, and is on the Gate A open list. interim_gh_led_drive_distance entries (MC04-S8 Revision 3 item 1) record an LED driver whose LED is farther from it than before; the drive is a low-impedance output; listed for Gate A.",
+ "rule": "Each entry names a package placed beyond the 24 mm locality limit, the ruling and its evidence or cause. Input buffers accepted by Revision 2 item 3 carry their routing conditions; input_buffer_beyond_locality entries (Revision 7 item 1) carry the same conditions and their run estimates; interim_gh_locality_exception entries (Revision 6 item 4) are general analog parts displaced by the interim GH header sites, to be revisited at Gate A. Decouplers move with their IC and stay within the bypass limit. The floorplan report repeats every entry and fails if the package is not on the named board. interim_gh_protection_locality entries (Revision 13 item 2) are protection diodes displaced by an interim GH header and placed after the other evicted parts because of a sleeve keep-out; each carries the net it protects, the protected pin and the distances from the diode to that pin and to the GH header contact of the buffered path it guards, and is on the Gate A open list. interim_gh_led_drive_distance entries (MC04-S8 Revision 3 item 1) record an LED driver whose LED is farther from it than before; the drive is a low-impedance output; listed for Gate A. access_hole_reseat entries (DS-403 (b)) record a part re-seated out of a ruled access-hole keep-out under the DS-339 block rule; each carries the capped pair that bounds it.",
  "acceptances": [
   {
    "ref": "U1318",
@@ -784,6 +784,37 @@
     "route_factor": 1.5,
     "source": "scripts/stack/studies/mc04_s8_replacement/result-r7.json"
    }
+  },
+  {
+   "ref": "D4225",
+   "board": "EL",
+   "kind": "access_hole_reseat",
+   "class": "stage-indicator diode (E2)",
+   "pre_move_pose": [
+    243.61,
+    231.25,
+    "F.Cu"
+   ],
+   "pose": [
+    236.25,
+    274.5,
+    "F.Cu"
+   ],
+   "turn_deg": 0,
+   "distance_mm": 43.87,
+   "locality_limit_mm": 24.0,
+   "cause": "the EL-ACCESS-SLV-L2 keep-out (7.0 mm hole, r 3.75 mm, DS-76) covers its packed seat; re-seated in its own E2 region and unassigned board area beside U4242",
+   "capped_pair": {
+    "pad": "D4225.2",
+    "to": "U4242.6",
+    "class": "C2 (OPA4196 inverting node)",
+    "cap_mm": 5.0,
+    "base_mm": 42.731,
+    "new_mm": 2.925
+   },
+   "state": "ACCEPTED (DS-403 (b)); the move brings D4225 toward its op-amp, not away from its circuit",
+   "ruling": "DS-403 (b), coordinator ruling for the EL four-layer task",
+   "evidence": "scripts/stack/studies/el_four_layer/reseat-plan.json"
   }
  ]
 }
