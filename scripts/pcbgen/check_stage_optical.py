@@ -4,7 +4,9 @@ Run through scripts/kicad/run.sh. `--disposable` checks a temporary copy, so
 the committed board and reports stay untouched. A pass means only: every
 netlisted part sits at its source pose, every pad carries its source net, and
 native KiCad 10 DRC with schematic parity reports no error, no unconnected
-item and no parity issue. Warnings (silkscreen) are counted, not gated.
+item and no parity issue, and (DS-406 (3)) one AGND zone on In1.Cu covers the
+board, fills as one island and reaches every AGND via and through pad; its voids
+are listed. Warnings (silkscreen) are counted, not gated.
 Physical fit and electrical performance remain NOT RUN.
 """
 import json
@@ -50,6 +52,47 @@ def socket_areas(board,definition):
     return len(zones)
 
 
+def panel_mm(point):
+    # The board places panel coordinates at KiCad (x + 100, y + 50) mm, as the source-pose check below does.
+    return round(pcbnew.ToMM(point.x)-100,3),round(pcbnew.ToMM(point.y)-50,3)
+
+
+def in1_plane(board):
+    """DS-406 (3): exactly one AGND copper zone on In1.Cu whose outline covers the board outline; filled, it is one
+    island and every AGND via and through pad connects to it. Returns the island count and the voids of the fill,
+    each with its area, place and the items it clears (rule areas, other-net vias and pads, holes)."""
+    layer=board.GetLayerID('In1.Cu');agnd=board.FindNet('AGND').GetNetCode()
+    zones=[z for z in board.Zones() if not z.GetIsRuleArea() and z.IsOnLayer(layer)]
+    if len(zones)!=1 or zones[0].GetNetCode()!=agnd:raise ValueError('In1.Cu does not carry exactly one AGND zone')
+    zone=zones[0];outline=pcbnew.SHAPE_POLY_SET()
+    if not board.GetBoardPolygonOutlines(outline,True):raise ValueError('stage-optical board outline is not closed')
+    uncovered=pcbnew.SHAPE_POLY_SET(outline);uncovered.BooleanSubtract(zone.Outline())
+    if abs(uncovered.Area())>1e6:raise ValueError('In1.Cu AGND zone does not cover the board')  # 1 mm2 in nm2
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones());board.BuildConnectivity()
+    fill=pcbnew.SHAPE_POLY_SET(zone.GetFilledPolysList(layer));fill.Unfracture()
+    islands=fill.OutlineCount()
+    if islands!=1:raise ValueError(f'In1.Cu AGND fill has {islands} islands, not 1')
+    connectivity=board.GetConnectivity()
+    vias=[t for t in board.GetTracks() if t.Type()==pcbnew.PCB_VIA_T and t.GetNetCode()==agnd]
+    pads=[p for fp in board.GetFootprints() for p in fp.Pads() if p.GetNetCode()==agnd and p.GetAttribute()==pcbnew.PAD_ATTRIB_PTH]
+    loose=[('via',panel_mm(i.GetPosition())) if i.Type()==pcbnew.PCB_VIA_T else (i.GetParentFootprint().GetReference()+'.'+i.GetNumber(),None)
+           for i in vias+pads if zone not in [x for x in connectivity.GetConnectedItems(i) if x.Type()==pcbnew.PCB_ZONE_T]]
+    if loose:raise ValueError('AGND items not connected to the In1.Cu plane: '+', '.join(f'{a} {b or ""}'.strip() for a,b in loose))
+    rules=[(z.GetZoneName().split(':')[-2],z.GetBoundingBox().Centre()) for z in board.Zones() if z.GetIsRuleArea() and z.IsOnLayer(layer)]
+    others=[('via '+t.GetNetname(),t.GetPosition()) for t in board.GetTracks() if t.Type()==pcbnew.PCB_VIA_T and t.GetNetCode()!=agnd]
+    others+=[(p.GetParentFootprint().GetReference()+('.'+p.GetNumber() if p.GetNumber() else ''),p.GetPosition()) for fp in board.GetFootprints() for p in fp.Pads()
+             if p.GetNetCode()!=agnd and (p.IsOnLayer(layer) or p.GetDrillSize().x>0)]
+    voids=[]
+    for i in range(islands):
+        for j in range(fill.HoleCount(i)):
+            hole=fill.Hole(i,j);box=hole.BBox()
+            cleared=sorted({name for name,at in rules+others if hole.PointInside(at)})
+            voids.append({'area_mm2':round(abs(hole.Area())/1e12,3),'centre_mm':panel_mm(box.Centre()),
+                          'size_mm':(round(pcbnew.ToMM(box.GetWidth()),2),round(pcbnew.ToMM(box.GetHeight()),2)),'clears':cleared})
+    voids.sort(key=lambda v:(-v['area_mm2'],v['centre_mm']))
+    return {'islands':islands,'agnd_vias':len(vias),'agnd_through_pads':len(pads),'voids':voids}
+
+
 def check(folder):
     board_path=folder/(BOARD_ID+'.kicad_pcb')
     definition=load_definition(ROOT/'design/boards'/(BOARD_ID+'.json'))
@@ -81,6 +124,7 @@ def check(folder):
         expected={pad:net for (ref,pad),net in pins.items() if ref==component.ref}
         mapping={pad.GetNumber():pad.GetNetname() for pad in fp.Pads() if pad.GetNetname()}
         if mapping!=expected:raise ValueError('native pin mapping differs: '+component.ref)
+    plane=in1_plane(board)
     drc_path=folder/'reports/drc.json';drc_path.parent.mkdir(parents=True,exist_ok=True);drc_path.unlink(missing_ok=True)
     subprocess.run(['kicad-cli','pcb','drc','--schematic-parity','--refill-zones','--format','json','--severity-all','-o',str(drc_path),str(board_path)],check=True)
     raw=json.loads(drc_path.read_text())
@@ -92,6 +136,11 @@ def check(folder):
     if native['native_unconnected_edges'] or native['native_open_net_count']:raise ValueError('native connected copper incomplete')
     print(f"{BOARD_ID}: {len(components)} parts at source pose; DRC 0 errors / 0 unconnected / 0 parity "
           f"({summary['rule_warnings']} warnings); native open edges 0; DS-308/DS-392 rules {len(rules)} declared, {areas} socket areas; physical and electrical qualification NOT RUN")
+    voids=plane['voids']
+    print(f"In1.Cu AGND plane: {plane['islands']} island (pass: 1); {plane['agnd_vias']} AGND vias and {plane['agnd_through_pads']} AGND through pads "
+          f"connected; {len(voids)} voids, {sum(v['area_mm2'] for v in voids):.1f} mm2; {sum(not v['clears'] for v in voids)} clear no listed item")
+    for n,v in enumerate(voids,1):
+        print(f"  void {n}: {v['area_mm2']} mm2 at {v['centre_mm']} size {v['size_mm']} clears {', '.join(v['clears']) or 'no listed item'}")
 
 
 if __name__=='__main__':
