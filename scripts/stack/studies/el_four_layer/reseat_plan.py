@@ -1,7 +1,9 @@
 """EL access-hole re-seat plan (DS-403 (b)): poses for D4225, RB4220, RB4221 and RB4222 out of the EL-ACCESS-SLV-L2 keep-out.
 
 The keep-out is tested as the axis-aligned square scripts/pcbgen/place.py tests (stage_optical35.collar_distance); RB4220
-enters that square by 0.03 mm although it is clear of the 3.75 mm circle, so it moves as well.
+enters that square by 0.03 mm although it is clear of the 3.75 mm circle, so it moves as well. Each move records its cause
+(DS-406 (2)): a part whose packed courtyard meets the ruled circle is a DS-403 keep-out part; RB4220 is moved by the
+placer's square test only. The ruled keep-out stays the circle (DS-76, DS-405); place.py changes to box-to-circle in T6.
 
 Usage: reseat_plan.py [--check]   (host python, any directory). Writes reseat-plan.json beside this file.
 Rule (DS-339 block rule, as DS-403 states it): each part seats in its own instance region or in unassigned board
@@ -29,6 +31,24 @@ OUT = HERE / 'reseat-plan.json'
 MOVES = ('D4225', 'RB4220', 'RB4221', 'RB4222')
 OPA_INV = {'2': '1', '6': '7', '9': '8', '13': '14'}  # metrics_front.py AMP_PINS for OPA4196IDR: inverting pin -> output
 LIB = ROOT / 'footprints/kicad/zudo-osc-hole-field.pretty'
+
+
+def square_overlap_mm(box, hole):
+    # place.py's mounting-hole square: hole diameter / 2 + region.mounting 0.25 mm (scripts/pcbgen/place.py)
+    (x, y), h = hole['xy'], hole['diameter_mm'] / 2 + .25
+    return max(0.0, min(box[2] - (x - h), (x + h) - box[0], box[3] - (y - h), (y + h) - box[1]))
+
+
+def circle_gap_mm(box, hole):
+    (x, y), r = hole['xy'], hole['keepout_radius_mm']
+    return math.hypot(max(box[0] - x, 0, x - box[2]), max(box[1] - y, 0, y - box[3])) - r
+
+
+def cause(box, access):
+    if any(circle_gap_mm(box, h) < 0 for h in access):
+        return 'DS-403 keep-out part: its packed courtyard meets the ruled keep-out circle'
+    overlap = max(square_overlap_mm(box, h) for h in access)
+    return f"moved by the placer's square test ({overlap:.2f} mm), not by the ruled keep-out; not a DS-403 keep-out part (DS-406 (2))"
 
 
 def pads(footprint):
@@ -133,6 +153,7 @@ def plan():
             raise SystemExit('STOP: no legal re-seat pose for ' + ref)
         _, trial, capped = best
         out.append({'ref': ref, 'instance': inst[ref], 'side': side, 'from_mm': [row['x_mm'], row['y_mm']],
+                    'cause': cause(row['courtyard_mm'], access),
                     'x_mm': trial['x_mm'], 'y_mm': trial['y_mm'], 'rotation_deg': 0, 'courtyard_mm': trial['courtyard_mm'],
                     'seat': 'own instance region' if inside(trial['courtyard_mm'], own_rect) else 'own instance region and unassigned board area',
                     'access_collar_clearance_mm': round(min(S.collar_distance(trial['courtyard_mm'], h) for h in access), 3),
@@ -140,7 +161,7 @@ def plan():
                                       'base_mm': base[p], 'new_mm': round(d, 3),
                                       'met': d <= p[5] + 1e-9} for p, d in zip(own, capped)]})
         rows[ref] = trial
-    return {'schema_version': 1, 'decision': 'DS-403 (b)', 'status': 'UNVALIDATED DRAFT planning record',
+    return {'schema_version': 1, 'decision': 'DS-403 (b); DS-406 (1)-(2)', 'status': 'UNVALIDATED DRAFT planning record',
             'rule': 'DS-339 block rule: own instance region or unassigned board area; C1 3.0 mm, C2 5.0 mm, same face; '
                     'a pair over its cap on the base may not grow',
             'access_holes': [{k: h[k] for k in ('id', 'xy', 'diameter_mm', 'keepout_radius_mm', 'decision')} for h in access],

@@ -336,21 +336,21 @@
     "scan_from": "bottom",
     "decoupling": "nearest",
     "support_head_diameter_mm": 3.2,
-    "reseat_basis": "DS-403 (b): parts re-seated out of the EL-ACCESS-SLV-L2 keep-out (fixing-sites.json access_holes, 7.0 mm, keep-out radius 3.75 mm) after packing, under the DS-339 block rule; the keep-out is tested as the axis-aligned square that scripts/pcbgen/place.py tests, so RB4220 (courtyard 0.03 mm into that square, clear of the circle) moves with D4225, RB4221 and RB4222; poses from scripts/stack/studies/el_four_layer/reseat_plan.py; stage_optical35.py validates them. None is a lock row.",
+    "reseat_basis": "DS-403 (b): parts re-seated out of the EL-ACCESS-SLV-L2 keep-out (fixing-sites.json access_holes, 7.0 mm, keep-out radius 3.75 mm) after packing, under the DS-339 block rule; the keep-out is tested as the axis-aligned square that scripts/pcbgen/place.py tests, so RB4220 moves with D4225, RB4221 and RB4222: RB4220 was moved by the placer's square test (0.03 mm), not by the ruled keep-out, and is not a DS-403 keep-out part (DS-406 (2)); the ruled keep-out stays the circle (DS-76, DS-405) and place.py's square changes to box-to-circle in T6; poses from scripts/stack/studies/el_four_layer/reseat_plan.py; stage_optical35.py validates them. None is a lock row.",
     "reseat": [
       {
         "ref": "D4225",
         "x_mm": 236.25,
         "y_mm": 274.5,
         "rotation_deg": 0,
-        "decision": "DS-403 (b)"
+        "decision": "DS-403 (b); DS-406 (1)"
       },
       {
         "ref": "RB4220",
         "x_mm": 237.75,
         "y_mm": 233.5,
         "rotation_deg": 0,
-        "decision": "DS-403 (b)"
+        "decision": "DS-406 (2)"
       },
       {
         "ref": "RB4221",
