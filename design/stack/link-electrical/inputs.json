@@ -192,6 +192,64 @@
   "STATIC": {
    "status": "ASSUMED",
    "reason": "pot wipers move by hand and references are DC: no aggressor term; bounded by the ANALOGUE row if a wiper is ever driven"
+  },
+  "TIE_INPUT": {
+   "swing_V": 24.0,
+   "slew_V_per_s": [
+    10000000.0,
+    20000000.0,
+    40000000.0
+   ],
+   "nominal_index": 1,
+   "load_ohm": 10000.0,
+   "load_F": 1e-10,
+   "sine_Hz": 20000.0,
+   "sine_peak_V": 12.0,
+   "status": "ASSUMED",
+   "reason": "DS-351: an external signal patched into the jack, read as an ANALOGUE aggressor with a 24 V swing (+/-12 V); its source slew is unknown, so the ANALOGUE sweep and nominal stay; tracked for Addendum 11 T2 (DS-381) from scripts/stack/studies/s3_gate4/tie-terms-ds351.json"
+  },
+  "TIE_OUTPUT": {
+   "swing_V": 20.0,
+   "slew_V_per_s": [
+    10000000.0,
+    20000000.0,
+    40000000.0
+   ],
+   "nominal_index": 1,
+   "load_ohm": 10000.0,
+   "load_F": 1e-10,
+   "sine_Hz": 20000.0,
+   "sine_peak_V": 10.0,
+   "status": "ASSUMED",
+   "reason": "DS-351: an ANALOGUE aggressor. The 15 outputs are driven by OPA4196IDR (13) and OPA4197IPWR (2). Nominal 20 V/us is the larger retained typical slew: OPA4197 SR 20 V/us typ (src-op-precision-datasheet sha256 27653a7d..., PDF page index 7, printed page 8, Electrical Characteristics VS = +/-4 V to +/-18 V (continued), FREQUENCY RESPONSE, SR row, VS = +/-18 V, G = 1, 10-V step); OPA4196 SR 7.5 V/us rising and 5.5 V/us falling typ (src-op-audio-datasheet sha256 d89dd600..., same page and row). Typical values, not bounds, so 40 V/us stays as the upper sweep point; tracked for Addendum 11 T2 (DS-381) from scripts/stack/studies/s3_gate4/tie-terms-ds351.json"
+  },
+  "LED": {
+   "swing_V": 20.0,
+   "slew_V_per_s": [
+    10000000.0,
+    20000000.0,
+    40000000.0
+   ],
+   "nominal_index": 1,
+   "load_ohm": 10000.0,
+   "load_F": 1e-10,
+   "sine_Hz": 20000.0,
+   "sine_peak_V": 10.0,
+   "status": "ASSUMED",
+   "reason": "DS-351: an ANALOGUE aggressor, not a victim. The 48 LED nets sit on bridges driven by OPA4196IDR (44) and OPA4197IPWR (4); nominal slew as TIE_OUTPUT from the same retained OPA4197 and OPA4196 SR rows. The LED node swing is taken as the ANALOGUE 20 V; tracked for Addendum 11 T2 (DS-381) from scripts/stack/studies/s3_gate4/tie-terms-ds351.json"
+  },
+  "CLIP": {
+   "swing_V": 24.0,
+   "edge_s": [
+    1e-07,
+    3e-07,
+    1e-06
+   ],
+   "nominal_index": 1,
+   "load_ohm": 22100.0,
+   "load_F": 1e-10,
+   "status": "ASSUMED",
+   "reason": "DS-351: 24 V edge, not a victim. The retained LM393B datasheet (src-comparator-datasheet sha256 f28830c2..., PDF page index 6, printed page 7, section 5.7 Switching Characteristics LM393B) gives only propagation delays (300 ns TTL input, 1000 ns 5 mV overdrive, typ, CL 15 pF, RL 5.1 kOhm), no output transition time, so the assumed 0.1 / 0.3 / 1.0 us edges stay. Load: the 22.1 kOhm anode resistor (stage 1d census) and the ANALOGUE 100 pF; tracked for Addendum 11 T2 (DS-381) from scripts/stack/studies/s3_gate4/tie-terms-ds351.json"
   }
  },
  "victims": {
@@ -242,6 +300,39 @@
    "limit_V": 0.5,
    "status": "ASSUMED",
    "reason": "74HC output impedance class; 0.5 V stays inside the 74HC noise margin at 5 V (criterion)"
+  },
+  "TIE_INPUT": {
+   "source_ohm": [
+    0.05,
+    1000.0,
+    10000.0,
+    25000.0
+   ],
+   "nominal_index": 1,
+   "input_F": 5e-12,
+   "limit_V": 0.01,
+   "cases": {
+    "0": "unpatched, TN to AGND (DS-356 fix; 0.05 Ohm contact resistance ASSUMED)",
+    "1": "patched, 1 kOhm (gate)",
+    "2": "patched, 10 kOhm (reported)",
+    "3": "patched, 25 kOhm (reported)"
+   },
+   "status": "ASSUMED",
+   "reason": "DS-352, DS-356, DS-357 (Addendum 10 item 5): an unpatched input is held at AGND by its tip-normal contact (TN), source taken as the contact resistance, 0.05 Ohm ASSUMED (the WQP518MA bundle gives no figure and its TN mapping is UNSOURCED); a patched input at 1 kOhm is the gate case; 10 and 25 kOhm are reported (known limit, bench item open); 5 pF; 10 mV as ANALOGUE. The DS-351 100 kOhm open-TN case is retired by the TN fix",
+   "gate_cases": [
+    "0",
+    "1"
+   ]
+  },
+  "TIE_OUTPUT": {
+   "source_ohm": [
+    998.0
+   ],
+   "nominal_index": 0,
+   "input_F": 5e-12,
+   "limit_V": 0.01,
+   "status": "ASSUMED",
+   "reason": "DS-351: the two 499 Ohm output isolation resistors in series, 998 Ohm; 5 pF; 10 mV as ANALOGUE"
   }
  },
  "classes": {
@@ -281,6 +372,12 @@
  "tie_classes": {
   "rules": [
    {
+    "class": "LED",
+    "kind": "indicator_led_bridge_one_span",
+    "net_regex": "^/(M4A|M4B|E5|E6|E3|W1)/",
+    "reason": "DS-348 way B (Addendum 5 item 2): the one-span magnitude-indicator LED nets of the S3 instances cross JR-K as LED; the F1 one-span LED nets on JL-K keep their class"
+   },
+   {
     "class": "TIE_INPUT",
     "kind": "panel_tie_input"
    },
@@ -297,17 +394,19 @@
     "kind": "panel_tie_led_pair"
    }
   ],
-  "decision": "DS-346 (brief Addendum 4, 5c); DS-343 terms and the tie review (reviews/mc04-s3-tie-review-20261207.md)",
+  "decision": "DS-346 (brief Addendum 4, 5c); DS-343 terms and the tie review (reviews/mc04-s3-tie-review-20261207.md); DS-351, DS-352, DS-357 and DS-381 (Addendum 11 T2): T5, the extended DS-78 preference, the way B LED rule",
   "assignment": "by crossing kind of scripts/checks/io_partition60.crossing_kind; no net carries these kinds until k-block-relocation.json marks panel-tie blocks",
   "terms": {
    "T1": "a TIE_INPUT has only grounds, unused positions or TIE_INPUT within two positions, and is never at the first or last position",
    "T2": "LED and CLIP nets of one LED are adjacent, with a ground or unused position on each outer side, never at the first or last position",
    "T3": "LED and CLIP nets are at least two positions from TIE_INPUT, PRECISION and non-LED ANALOGUE lines",
-   "T4": "a TIE_OUTPUT is never at the first or last position; one that is a gate (role from the specification) is at least two positions from a TIE_INPUT"
+   "T4": "a TIE_OUTPUT is never at the first or last position; one that is a gate (role from the specification) is at least two positions from a TIE_INPUT",
+   "T5": "a CLIP net has at least three ground or unused positions between it and any signal that is neither LED nor CLIP (DS-352, DS-357)"
   },
-  "enforced_by": "scripts/stack/geometry/links_gate.py tie_term_errors, on links that carry a tie class",
+  "enforced_by": "scripts/stack/geometry/links_gate.py tie_term_errors (T1 to T5) and preference_misses, on links that carry a tie class",
   "status": "ASSUMED readings: within two positions is |i-j| <= 2; at least two positions from is |i-j| >= 2",
-  "placement": "kept outside classes so the attempt a3 class rules stay byte-identical (test_link_electrical); links_gate.class_rules applies these first"
+  "placement": "kept outside classes so the attempt a3 class rules stay byte-identical (test_link_electrical); links_gate.class_rules applies these first",
+  "outer_preference": "DS-357 (Addendum 10), extended DS-78 on a link with tie classes: the outermost signals go to LED or CLIP first, then WIPER, a single LOGIC line, ANALOGUE, PRECISION last; TIE_INPUT and TIE_OUTPUT never by choice. A miss is listed, not an error"
  },
  "ground_rules": {
   "A": {

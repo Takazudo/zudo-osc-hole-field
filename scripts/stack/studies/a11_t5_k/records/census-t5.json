@@ -1,0 +1,454 @@
+{
+ "record": "Addendum 11 T5 gate census (DS-401 (4)) at 21e8cc2c against 1d9e05c8",
+ "recorder": "scripts/stack/studies/fa_stage1b/census.py (DS-374)",
+ "commit": "21e8cc2c",
+ "base_commit": "1d9e05c8",
+ "summary_base": {
+  "current": {
+   "error": 67,
+   "fail": 111,
+   "pass": 5199,
+   "skip": 35
+  },
+  "pinned_current_tree": {
+   "error": 32,
+   "fail": 52,
+   "pass": 395
+  }
+ },
+ "summary_head": {
+  "current": {
+   "error": 68,
+   "fail": 118,
+   "pass": 5195,
+   "skip": 35
+  },
+  "pinned_current_tree": {
+   "error": 32,
+   "fail": 52,
+   "pass": 395
+  }
+ },
+ "command": "heavy-guard --max-run 7000 -- uv run (numerical requirements) census.py run ROOT OUT --jobs 2, each tree in a scratch worktree after regen-all and regen-all --check (both exit 0, tree clean); census.py compare",
+ "fixed_after_head": "the follow-up commit after 21e8cc2c",
+ "rows": 32,
+ "unclassified": 0,
+ "rows_detail": [
+  {
+   "group": "current",
+   "directory": "design/spec",
+   "test": "cells.test_sweep_precision_vendor.PrecisionVendorSweepGate.test_original_network_returns_nonzero_for_supported_failure",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: '0/1 pass; 1 fail' not found in '' : Traceback (most recent call last):"
+   },
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "nondeterministic: flips both ways in its two discovery roots, as in the T2, T3 and stage 1c records; reads no T5 input"
+  },
+  {
+   "group": "current",
+   "directory": "design/spec/cells",
+   "test": "test_sweep_precision_vendor.PrecisionVendorSweepGate.test_original_network_returns_nonzero_for_supported_failure",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '0/1 pass; 1 fail' not found in '' : Traceback (most recent call last):"
+   },
+   "classification": "nondeterministic: flips both ways in its two discovery roots, as in the T2, T3 and stage 1c records; reads no T5 input"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_family_reuse.FamilyReuse.test_determinism",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[119186 chars]n': '6e36711bb7edab5bb33b1d2f68f0e21fb10503608[11383 chars]83'}} != {'bas[119186 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[10702 chars]83'}}"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[119186 chars]n': '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7[11383 chars]83'}} != {'bas[119186 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[10702 chars]83'}}"
+   },
+   "classification": "failing at base; its determinism signature quotes the partition.json sha256, which the step 05 face changes change (6e36711bb7ed... -> 6e92dfe22788...)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_floorplan_posed_lock.ReseatFaces.test_the_face_changes_are_the_eight_of_steps_02_04_and_those_of_step_05",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "renamed test: the face-change list (old the eight of steps 02/04, new those plus the 277 of step 05, reason in the test); passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_floorplan_posed_lock.ReseatFaces.test_the_face_changes_are_the_six_of_step_02_and_two_of_step_04",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": null,
+   "classification": "renamed test: the face-change list (old the eight of steps 02/04, new those plus the 277 of step 05, reason in the test); passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_mult_common_board.MultCommon.test_deterministic_artifacts",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[95308 chars]n': '6e36711bb7edab5bb33b1d2f68f0e21fb10503608[13870 chars]ce']} != {'bas[95308 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[13189 chars]ce']}"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[95308 chars]n': '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7[13870 chars]ce']} != {'bas[95308 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[13189 chars]ce']}"
+   },
+   "classification": "failing at base; its determinism signature quotes the partition.json sha256 (6e36711bb7ed... -> 6e92dfe22788...)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_osc_pcb_checkpoint.OscPcbCheckpoint.test_metadata_successor_keeps_adoption_bound_to_adopted_bytes",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: 'f19e845db54b4c9e0d82a21c47fe4eb2366f66cdcfc4413e0ae5299d6b889316' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '8bf9321434ad2f14661f309d125fdf81cf15af0c390f8347e5905af4b8a69f08' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'"
+   },
+   "classification": "failing at base; its signature quotes the K board inventory sha256, which the step 05 K sync changes (f19e845d... -> 8bf93214...)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_partition35_evicted_cap.EmittedD4309.test_d4309_is_within_the_cap_or_reported",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "error",
+    "signature": "KeyError: 'evicted'"
+   },
+   "classification": "pass->error at the census head: JR has no adopted pins after the S3 seats, so the report has no evicted list; the follow-up commit after 21e8cc2c reads D4309 as a posed-lock row on K when the list is absent (old/new/reason in the test); passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_sleeve_eviction.KeepoutLast.test_committed_floorplan_keeps_evicted_parts_out_of_sleeve_keepouts",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: None != ['R8425', 'R8426']"
+   },
+   "classification": "pass->fail at the census head: no part is placed after the sleeve keep-outs once the S3 parts are seated; the follow-up commit after 21e8cc2c expects None and R8425/R8426 as posed-lock rows on K (old/new/reason in the test); passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_open_findings.FaOpenFindings.test_sleeve_rows_are_the_absent_sleeves",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: 'DONE' != 'NEEDS_DESIGN'"
+   },
+   "classification": "pass->fail at the census head: fixings verdict DONE with no move finding after step 05 (R4: the checker shows 0); the follow-up commit after 21e8cc2c updates the expectation (old/new/reason in the test); passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_test_register.FaTestRegister.test_joint_design_pins_fail_exactly_as_registered",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {\"tes[127 chars]: '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc749[1866 chars]nt'}} != {\"tes[127 chars]: '6e36711bb7edab5bb33b1d2f68f0e21fb105036084e[1866 chars]: 5}}"
+   },
+   "classification": "pass->fail at the census head: the registered S-PART and geometry-block signatures follow the partition.json sha256; the follow-up commit after 21e8cc2c updates them with history rows; passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_test_register.FaTestRegister.test_stale_after_cutout_fails_exactly_as_registered",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "from_subtests": 1,
+    "outcome": "fail",
+    "signature": "AssertionError: {'set[4322 chars]: '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7[6[646 chars]RT'}} != {'set[4322 chars]: '6e36711bb7edab5bb33b1d2f68f0e21fb10503608[6[646 chars]RT'}}"
+   },
+   "classification": "pass->fail at the census head: the registered S-PART and geometry-block signatures follow the partition.json sha256; the follow-up commit after 21e8cc2c updates them with history rows; passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_test_register.FaTestRegister.test_stale_after_cutout_fails_exactly_as_registered[module='test_stack_mechanics']",
+   "base": {
+    "outcome": "pass",
+    "subtest_of": "test_fa_test_register.FaTestRegister.test_stale_after_cutout_fails_exactly_as_registered"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'set[4322 chars]: '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7[6[646 chars]RT'}} != {'set[4322 chars]: '6e36711bb7edab5bb33b1d2f68f0e21fb10503608[6[646 chars]RT'}}",
+    "subtest_of": "test_fa_test_register.FaTestRegister.test_stale_after_cutout_fails_exactly_as_registered"
+   },
+   "classification": "pass->fail at the census head: the registered S-PART and geometry-block signatures follow the partition.json sha256; the follow-up commit after 21e8cc2c updates them with history rows; passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_k_bulk_resite.KBulkResite.test_stored_sites_and_receipt_are_current",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: 1 != 0"
+   },
+   "classification": "pass->fail at the census head: the stored K courtyard hash follows the step 05 K sync; the follow-up commit after 21e8cc2c reruns k_bulk_resite.py (courtyard hash 3f7a1b16 -> 7a8506b0 and obstacles_checked 2061 -> 2101 only; sites unchanged); passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_copper_identity.InventoryTests.test_canonical_k_board_carries_the_six_repaired_groups_once_each",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '8bf9321434ad2f14661f309d125fdf81cf15af0c390f8347e5905af4b8a69f08' != 'f19e845db54b4c9e0d82a21c47fe4eb2366f66cdcfc4413e0ae5299d6b889316'"
+   },
+   "classification": "pass->fail at the census head: K_SHA follows the step 05 K re-sync; the follow-up commit after 21e8cc2c updates it (old/new/reason in the test); K holds no copper; passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_local_repair_scope.LocalRepairScopeTests.test_bounded_repair_limits_victims_and_requires_a_target_inside[cut={'5', '8', '11', '7', '6', '2', '12', '0', '10', '4', '3', '9', '1'}]",
+   "base": null,
+   "head": {
+    "outcome": "pass",
+    "subtest_of": "test_local_repair_scope.LocalRepairScopeTests.test_bounded_repair_limits_victims_and_requires_a_target_inside"
+   },
+   "classification": "subtest id only: the set-valued subtest parameter prints in hash-seed order; same cut, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_local_repair_scope.LocalRepairScopeTests.test_bounded_repair_limits_victims_and_requires_a_target_inside[cut={'8', '0', '2', '6', '12', '5', '11', '10', '4', '7', '1', '9', '3'}]",
+   "base": {
+    "outcome": "pass",
+    "subtest_of": "test_local_repair_scope.LocalRepairScopeTests.test_bounded_repair_limits_victims_and_requires_a_target_inside"
+   },
+   "head": null,
+   "classification": "subtest id only: the set-valued subtest parameter prints in hash-seed order; same cut, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_retained_placement.Reseat.test_a_step_seats_only_a_listed_staged_part",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new T5 test (seat rules, staged list, step 05 oracle record, compromise record); passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_retained_placement.Reseat.test_staged_refs_is_the_k_block_poses_staged_list",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new T5 test (seat rules, staged list, step 05 oracle record, compromise record); passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_retained_placement.Reseat.test_t5_compromise_record_is_complete_and_bounded",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new T5 test (seat rules, staged list, step 05 oracle record, compromise record); passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_retained_placement.Reseat.test_t5_step_is_the_oracle_record_of_its_moves_files",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new T5 test (seat rules, staged list, step 05 oracle record, compromise record); passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_review_3_outside_figure_counts_against_the_active_fixings",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: 'Q4305' not found in {'RB1227', 'U1419', 'R4420', 'RB1221', 'R4421', 'C220', 'R2235', 'R8316', 'RB1236', 'U1221', 'R5145', 'C128', 'R1247', 'D2222', 'R2122', 'U215', 'RB1533', 'C1258', 'R2221', 'RVO1207', 'R2241', 'RB4333', 'R2164', 'R2382', 'U213', 'R2231', 'RB1239', 'R4566', 'R1246', 'C205', 'R1239', 'U1220', 'TP304', 'U116', 'C2213', 'C1210', 'C4516', 'D8423', 'RB1226', 'U1420',"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: 'Q4305' not found in {'RB1227', 'D4332', 'D8415', 'RB4506', 'C1220', 'RB4505', 'C8418', 'R2231', 'R8485', 'R4566', 'TP304', 'RB1236', 'U2209', 'U4625', 'C4572', 'R8405', 'R1247', 'R1239', 'RB1237', 'R4506', 'D8412', 'RB1221', 'D8421', 'R2382', 'U1221', 'C8417', 'RVO1207', 'U4619', 'U8417', 'D2222', 'C8416', 'R2235', 'D8437', 'U1219', 'U1419', 'R1274', 'R4421', 'C306', 'U1220', 'C12"
+   },
+   "classification": "FA7 stale rows (link-gate record staleness, closes in T7): failing at base; the signatures follow the step 05 board syncs"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.RetainedFiles.test_p_small_best_option_equals_a_fresh_generation",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\"K_[16 chars]Cu\": 58, \"F.Cu\": 51, \"by_fields_only\": 28, \"by[1590 chars] 1}}' != '{\"K_[16 chars]Cu\": 111, \"F.Cu\": 36, \"by_fields_only\": 69, \"b[1591 chars] 0}}'"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\"K_[16 chars]Cu\": 69, \"F.Cu\": 41, \"by_fields_only\": 34, \"by[1592 chars] 1}}' != '{\"K_[16 chars]Cu\": 111, \"F.Cu\": 36, \"by_fields_only\": 69, \"b[1591 chars] 0}}'"
+   },
+   "classification": "FA7 stale rows (link-gate record staleness, closes in T7): failing at base; the signatures follow the step 05 board syncs"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.RetainedFiles.test_p_small_counts_and_checker",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: Lists differ: ['P only P100-N6 G-PER-2S P-K-P-L01: recor[63391 chars]mm)'] != []"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: Lists differ: ['P only P100-N6 G-PER-2S P-K-P-L01: recor[63200 chars]mm)'] != []"
+   },
+   "classification": "FA7 stale rows (link-gate record staleness, closes in T7): failing at base; the signatures follow the step 05 board syncs"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.RetainedFiles.test_retained_files_equal_a_fresh_generation",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [179 chars]trol-layout.kicad_pcb\": \"6d5940c265e2b36365742[1095922 chars]n}\\n' != '{\\n [179 chars]trol-routed-draft.kicad_pcb\": \"111c5af77fa5fff[1194368 chars]n}\\n' : link-candidate.json is stale; regenerate with: python3 scripts/stack/geometry/links.py"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [179 chars]trol-layout.kicad_pcb\": \"9e8218281f8d4f15276ce[1092537 chars]n}\\n' != '{\\n [179 chars]trol-routed-draft.kicad_pcb\": \"111c5af77fa5fff[1194368 chars]n}\\n' : link-candidate.json is stale; regenerate with: python3 scripts/stack/geometry/links.py"
+   },
+   "classification": "FA7 stale rows (link-gate record staleness, closes in T7): failing at base; the signatures follow the step 05 board syncs"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/link_electrical",
+   "test": "test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [351 chars]6\": \"e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n' != '{\\n [351 chars]6\": \"dec43ba33862ce364c4dab6b13f9a9cd675f337c0[26157 chars]n}\\n'"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [351 chars]6\": \"e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n' != '{\\n [351 chars]6\": \"013682887e467ec79470104aacda58bf2f03e41ab[26157 chars]n}\\n'"
+   },
+   "classification": "failing at base (retained bounds stale); the fresh value follows the step 05 boards"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/mechanics",
+   "test": "test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'sta[320 chars]6': '6e36711bb7edab5bb33b1d2f68f0e21fb10503608[63460 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'sta[320 chars]6': '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7[63460 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}"
+   },
+   "classification": "registered in design/partition/fa-test-register.json (stale_after_cutout; T5 history row: partition.json sha256)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/power_posts",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current",
+   "base": {
+    "from_subtests": 5,
+    "outcome": "fail",
+    "signature": "AssertionError: '6e36711bb7edab5bb33b1d2f68f0e21fb105036084eea294f4c32fbb357e9391' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'"
+   },
+   "head": {
+    "from_subtests": 5,
+    "outcome": "fail",
+    "signature": "AssertionError: '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7491bd116589b0ed9af78723' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'"
+   },
+   "classification": "registered in fa-test-register.json (S-PART; T5 history row: partition.json sha256)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/power_posts",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: '6e36711bb7edab5bb33b1d2f68f0e21fb105036084eea294f4c32fbb357e9391' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+    "subtest_of": "test_power_posts.AttemptA2.test_repository_sources_are_current"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7491bd116589b0ed9af78723' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+    "subtest_of": "test_power_posts.AttemptA2.test_repository_sources_are_current"
+   },
+   "classification": "registered in fa-test-register.json (S-PART; T5 history row: partition.json sha256)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/studies/mc04_e5_exchange",
+   "test": "test_study.ExchangeTests.test_all_seven_frozen_anchors_match_actual_source_representation",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: 'f19e845db54b4c9e0d82a21c47fe4eb2366f66cdcfc4413e0ae5299d6b889316' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '8bf9321434ad2f14661f309d125fdf81cf15af0c390f8347e5905af4b8a69f08' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'"
+   },
+   "classification": "MC04-E5 frozen study, failing at base; its anchor quotes the K board inventory sha256 (f19e845d... -> 8bf93214...)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/studies/mc04_e5_original_face",
+   "test": "test_study.OriginalFaceTests.test_source_geometry_binding_is_actual_F_not_B_relabel",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: 'f19e845db54b4c9e0d82a21c47fe4eb2366f66cdcfc4413e0ae5299d6b889316' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '8bf9321434ad2f14661f309d125fdf81cf15af0c390f8347e5905af4b8a69f08' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'"
+   },
+   "classification": "MC04-E5 frozen study, failing at base; its anchor quotes the K board inventory sha256 (f19e845d... -> 8bf93214...)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/trimmers",
+   "test": "test_trimmers.CandidateChecks.test_recorded_candidate",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: Lists differ: ['stale source: design/stack/geometry/link[9481 chars]d')\"] != []"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: Lists differ: ['stale source: design/stack/geometry/link[10148 chars]d')\"] != []"
+   },
+   "classification": "FA7 stale trimmer candidate, failing at base on stale sources; the first stale source follows the T5 inputs"
+  }
+ ],
+ "verdict": "every difference is classified; no expectation is weakened; every board is an unvalidated draft"
+}

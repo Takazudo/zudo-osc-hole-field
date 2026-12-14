@@ -84,6 +84,8 @@ if __name__ == '__main__':
 
 FA = ROOT / 'scripts/stack/studies/fa_stage1b/records/c6-rebind.json'
 GATE = ROOT / 'design/stack/geometry/links/link-gate.json'
+T3 = ROOT / 'scripts/stack/studies/a11_t3_5b/records/link-rebind.json'
+T3_L07 = ROOT / 'scripts/stack/studies/a11_t3_5b/records/link-rebind-l07.json'
 
 
 class FaStep6Rebind(unittest.TestCase):
@@ -99,13 +101,14 @@ class FaStep6Rebind(unittest.TestCase):
             self.assertTrue(all(row.values()), name)
 
     def test_pins_equal_the_record_and_the_gate(self):
-        fa, gate = json.loads(FA.read_text()), json.loads(GATE.read_text())
-        self.assertEqual(fa['new_source_pins'], {'geometry': c6.SOURCE_GEOMETRY_SHA256, 'signal': c6.SOURCE_SIGNAL_SHA256,
-                                                 'positions': c6.SOURCE_POSITIONS_SHA256})
-        self.assertEqual(c6.OUTPUT_LINKS_SHA256, fa['new_output_links_sha256'])
-        self.assertEqual(c6.geometry_digest(gate), c6.SOURCE_GEOMETRY_SHA256)
-        self.assertEqual(c6.digest(gate['links']), c6.OUTPUT_LINKS_SHA256)
-        self.assertTrue(c6.valid_record(gate))
+        # Addendum 11 T3 (DS-389, DS-390): the current geometry and output pins moved to the T3 rebind record
+        # (test_link_rebind_t3.py); this record's new pins are the T3 record's old pins, and signal and positions stay.
+        fa, t3 = json.loads(FA.read_text()), json.loads(T3.read_text())
+        self.assertEqual(t3['old_pins'], {'geometry': fa['new_source_pins']['geometry'],
+                                          'output_links': fa['new_output_links_sha256']})
+        self.assertEqual(fa['new_source_pins']['signal'], c6.SOURCE_SIGNAL_SHA256)
+        self.assertEqual(fa['new_source_pins']['positions'], c6.SOURCE_POSITIONS_SHA256)
+        self.assertTrue(c6.valid_record(json.loads(GATE.read_text())))
 
     def test_per_link_digests_recompute(self):
         sys.path.insert(0, str(ROOT / 'scripts/stack/studies/fa_stage1b'))
@@ -114,7 +117,17 @@ class FaStep6Rebind(unittest.TestCase):
         by = {x['id']: x for x in gate['links']}
         rows = dict(fa['rebound_links'], **fa['other_links_changed'])
         self.assertEqual(len(fa['rebound_links']), 13)
+        t3 = json.loads(T3.read_text())['rebound_links']
+        l07 = json.loads(T3_L07.read_text())['rebound_links']['JL-K-JL-L07']
         for lid, row in rows.items():
-            self.assertEqual(cr.link_digest(by[lid]), row['link_geometry_digest']['new'], lid)
+            # T3 (DS-390) moved three of these links on, and its second run moved JL-K-JL-L07; their FA digest is the
+            # old digest of the record that first moved them (old: T3 record only; reason: the L07 second run)
+            if lid in t3:
+                now = t3[lid]['link_geometry_digest']['old']
+            elif lid == 'JL-K-JL-L07':
+                now = l07['link_geometry_digest']['old']
+            else:
+                now = cr.link_digest(by[lid])
+            self.assertEqual(now, row['link_geometry_digest']['new'], lid)
             self.assertNotEqual(row['link_geometry_digest']['old'], row['link_geometry_digest']['new'], lid)
             self.assertTrue(row['cause'], lid)

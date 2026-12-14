@@ -244,6 +244,8 @@ def _footprint_classes(inp):
                 continue  # the hole of one of the twelve DS-45 sleeve sites
             if ref.startswith('MH_') and (b, ref[3:]) in access_ids:
                 continue  # DS-403: a ruled access hole (DS-76) drawn on its board is the sleeve's own passage
+            if re.match(r'^MH_(JL|JR|K|P)-SLV-', ref):
+                continue  # a ruled sleeve's own hole, placed from the board definitions since T3; sleeve spacing is screened against the list
             if ref in replaced:
                 continue  # GH harness header replaced by a stack pair, now by a flat link (DS-61)
             if ref in locked:
@@ -750,12 +752,19 @@ def build(inp):
              'without_free_position': sum(1 for m in moves if m['nearest_free_origin'] is None),
              'without_free_position_not_decided': sum(1 for m in moves if m['nearest_free_origin'] is None and 'decided_by' not in m)}
     ruled_findings = [(f['id'], x) for f in act_sleeves for x in f['findings']]
+    # DS-389: a sleeve whose movable parts have no free position and no deciding ruling keeps that verdict (SLV-R1
+    # until the T4 move of U8103); the verdict counts these with the site findings.
+    move_findings = [(f['id'], '%s on %s has no free position and no decision assigns it' % (m['ref'], m['board']))
+                     for f in act_sleeves for m in f['part_moves']
+                     if m['class'] == 'movable' and m['nearest_free_origin'] is None and 'decided_by' not in m]
     return {
-        'verdict': 'DONE' if not ruled_findings else 'NEEDS_DESIGN',
+        'verdict': 'DONE' if not ruled_findings and not move_findings else 'NEEDS_DESIGN',
         'ruled_findings': [list(x) for x in ruled_findings],
+        'ruled_move_findings': [list(x) for x in move_findings],
         'parameters': prm,
         'fixings': fixings,
         'reserve': reserve,
+        'retired': ruled.get('retired', []),
         'alternatives': alternatives,
         'access_holes': holes,
         'screw': screw_figures(prm, inp),

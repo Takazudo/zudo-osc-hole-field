@@ -1,0 +1,4123 @@
+{
+ "record": "Addendum 11 T3: fixing-sites.json regenerated under R7 (DS-389)",
+ "tool": "scripts/stack/studies/a11_t3_5b/fixings_changes.py",
+ "status": "unvalidated draft; nothing adopted; #318 HOLD",
+ "retained_at": "73771f3f",
+ "base": "d874b46e",
+ "replay": {
+  "swapped_inputs": [
+   "boards/osc-core/osc-core.kicad_pcb",
+   "boards/osc-jack-left/osc-jack-left.kicad_pcb",
+   "boards/osc-jack-right/osc-jack-right.kicad_pcb",
+   "boards/osc-stage-optical/osc-stage-optical.kicad_pcb",
+   "design/partition/partition.json",
+   "boards/osc-control/osc-control-layout.kicad_pcb (from boards/osc-control/osc-control-routed-draft.kicad_pcb)"
+  ],
+  "reproduces_retained_except_provenance": true
+ },
+ "counts": {
+  "retained_to_base": 276,
+  "base_to_current": 36
+ },
+ "verdict": {
+  "retained": "NEEDS_DESIGN",
+  "current": "NEEDS_DESIGN",
+  "ruled_findings": [],
+  "ruled_move_findings": [
+   [
+    "SLV-R1",
+    "C8117 on JL has no free position and no decision assigns it"
+   ],
+   [
+    "SLV-R1",
+    "R8105 on JL has no free position and no decision assigns it"
+   ],
+   [
+    "SLV-R1",
+    "R8106 on JL has no free position and no decision assigns it"
+   ],
+   [
+    "SLV-R1",
+    "U8103 on JL has no free position and no decision assigns it"
+   ],
+   [
+    "SLV-R1",
+    "U215 on K has no free position and no decision assigns it"
+   ]
+  ]
+ },
+ "changes_from_inputs": [
+  {
+   "path": "/alternatives[ALT-L1-A]/part_moves",
+   "old": [],
+   "new": [
+    {
+     "board": "K",
+     "ref": "C1507",
+     "lib": "C0603",
+     "value": "1e-08 F",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 0.9,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      98.86,
+      276.24
+     ],
+     "nearest_free_shift_mm": 5.75,
+     "nearest_free_origin": [
+      97.372,
+      281.794
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "C1544",
+     "lib": "C0603",
+     "value": "100 nF",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 2.12,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      98.86,
+      272.44
+     ],
+     "nearest_free_shift_mm": 4.25,
+     "nearest_free_origin": [
+      95.179,
+      270.315
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "C8408",
+     "lib": "C0603",
+     "value": "1e-11 F",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.58,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      98.14,
+      271.46
+     ],
+     "nearest_free_shift_mm": 0.5,
+     "nearest_free_origin": [
+      98.011,
+      270.977
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R1533",
+     "lib": "R0603",
+     "value": "1000 Ω",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 3.342,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      100.74,
+      279.51
+     ],
+     "nearest_free_shift_mm": 0.75,
+     "nearest_free_origin": [
+      101.115,
+      280.16
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R8433",
+     "lib": "R0603",
+     "value": "100000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.9,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      98.81,
+      274.54
+     ],
+     "nearest_free_shift_mm": 5.75,
+     "nearest_free_origin": [
+      101.685,
+      279.52
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R8434",
+     "lib": "R0603",
+     "value": "100000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.5,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      101.41,
+      275.74
+     ],
+     "nearest_free_shift_mm": 3.5,
+     "nearest_free_origin": [
+      102.316,
+      279.121
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "U1513",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "OPA4196IDR",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 3.3,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      104.0,
+      273.18
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    },
+    {
+     "board": "K",
+     "ref": "U8410",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "OPA4196IDR",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.982,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      103.9,
+      268.95
+     ],
+     "nearest_free_shift_mm": 0.25,
+     "nearest_free_origin": [
+      104.15,
+      268.95
+     ]
+    }
+   ],
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/alternatives[ALT-L1-B]/part_moves",
+   "old": [],
+   "new": [
+    {
+     "board": "K",
+     "ref": "C1507",
+     "lib": "C0603",
+     "value": "1e-08 F",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 1.18,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      98.86,
+      276.24
+     ],
+     "nearest_free_shift_mm": 3.0,
+     "nearest_free_origin": [
+      95.962,
+      277.016
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "C1544",
+     "lib": "C0603",
+     "value": "100 nF",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 2.254,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      98.86,
+      272.44
+     ],
+     "nearest_free_shift_mm": 2.5,
+     "nearest_free_origin": [
+      96.36,
+      272.44
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "C8408",
+     "lib": "C0603",
+     "value": "1e-11 F",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.782,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      98.14,
+      271.46
+     ],
+     "nearest_free_shift_mm": 0.5,
+     "nearest_free_origin": [
+      97.657,
+      271.331
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R1533",
+     "lib": "R0603",
+     "value": "1000 Ω",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 2.6,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      100.74,
+      279.51
+     ],
+     "nearest_free_shift_mm": 1.5,
+     "nearest_free_origin": [
+      100.74,
+      281.01
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R1534",
+     "lib": "R0603",
+     "value": "1e+07 Ω",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 3.22,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      103.81,
+      280.24
+     ],
+     "nearest_free_shift_mm": 1.0,
+     "nearest_free_origin": [
+      104.676,
+      280.74
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R8431",
+     "lib": "R0603",
+     "value": "1000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 1.8,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      103.71,
+      275.74
+     ],
+     "nearest_free_shift_mm": 4.0,
+     "nearest_free_origin": [
+      105.71,
+      279.204
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R8433",
+     "lib": "R0603",
+     "value": "100000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 1.28,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      98.81,
+      274.54
+     ],
+     "nearest_free_shift_mm": 3.0,
+     "nearest_free_origin": [
+      95.912,
+      275.316
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R8434",
+     "lib": "R0603",
+     "value": "100000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      101.41,
+      275.74
+     ],
+     "nearest_free_shift_mm": 5.5,
+     "nearest_free_origin": [
+      95.91,
+      275.74
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "U1513",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "OPA4196IDR",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      104.0,
+      273.18
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    },
+    {
+     "board": "K",
+     "ref": "U8410",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "OPA4196IDR",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 2.37,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      103.9,
+      268.95
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    },
+    {
+     "board": "P",
+     "ref": "J704201",
+     "lib": "Hirose_FH12-14S-0.5SH_Horizontal",
+     "value": "FH12-14S-0.5SH(55)",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 0.45,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      107.75,
+      276.25
+     ],
+     "nearest_free_shift_mm": 3.5,
+     "nearest_free_origin": [
+      111.25,
+      276.25
+     ]
+    }
+   ],
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/alternatives[ALT-L2-A]/part_moves",
+   "old": [
+    {
+     "board": "EL",
+     "ref": "D4325",
+     "lib": "SOD-123",
+     "value": "BAS16GW-QX",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      260.61,
+      231.25
+     ],
+     "nearest_free_shift_mm": 0.75,
+     "nearest_free_origin": [
+      260.61,
+      232.0
+     ]
+    },
+    {
+     "board": "EL",
+     "ref": "RB4321",
+     "lib": "R0603",
+     "value": "100000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.25,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      259.64,
+      228.16
+     ],
+     "nearest_free_shift_mm": 7.25,
+     "nearest_free_origin": [
+      264.767,
+      233.287
+     ]
+    },
+    {
+     "board": "EL",
+     "ref": "RB4322",
+     "lib": "R0603",
+     "value": "150000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.68,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      259.64,
+      225.41
+     ],
+     "nearest_free_shift_mm": 6.0,
+     "nearest_free_origin": [
+      263.883,
+      221.167
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "C4237",
+     "lib": "C0603",
+     "value": "100 nF",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.79,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      265.21,
+      230.59
+     ],
+     "nearest_free_shift_mm": 0.5,
+     "nearest_free_origin": [
+      265.71,
+      230.59
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R4247",
+     "lib": "R0603",
+     "value": "4.7 kΩ",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.68,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      256.41,
+      225.64
+     ],
+     "nearest_free_shift_mm": 0.5,
+     "nearest_free_origin": [
+      255.977,
+      225.89
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R4484",
+     "lib": "R0603",
+     "value": "100 kΩ",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 3.645,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      257.41,
+      222.89
+     ],
+     "nearest_free_shift_mm": 0.5,
+     "nearest_free_origin": [
+      256.927,
+      222.761
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "U4212",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "SN74HC14DR",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 1.75,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      260.7,
+      233.43
+     ],
+     "nearest_free_shift_mm": 2.5,
+     "nearest_free_origin": [
+      260.7,
+      235.93
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "U4220",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "SN74HC00DR",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 1.75,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      260.2,
+      233.7
+     ],
+     "nearest_free_shift_mm": 2.5,
+     "nearest_free_origin": [
+      260.2,
+      236.2
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "U4221",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "SN74HC00DR",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      263.2,
+      222.18
+     ],
+     "nearest_free_shift_mm": 11.0,
+     "nearest_free_origin": [
+      252.575,
+      225.027
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "U4401",
+     "lib": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "value": "REF5050AIDR",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      261.7,
+      224.56
+     ],
+     "nearest_free_shift_mm": 7.0,
+     "nearest_free_origin": [
+      256.75,
+      219.61
+     ]
+    },
+    {
+     "board": "P",
+     "ref": "U4211",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "SN74HC14DR",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      260.7,
+      227.68
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    }
+   ],
+   "new": [
+    {
+     "board": "EL",
+     "ref": "D4325",
+     "lib": "SOD-123",
+     "value": "BAS16GW-QX",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      260.61,
+      231.25
+     ],
+     "nearest_free_shift_mm": 0.75,
+     "nearest_free_origin": [
+      260.61,
+      232.0
+     ]
+    },
+    {
+     "board": "EL",
+     "ref": "RB4321",
+     "lib": "R0603",
+     "value": "100000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.25,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      259.64,
+      228.16
+     ],
+     "nearest_free_shift_mm": 7.25,
+     "nearest_free_origin": [
+      264.767,
+      233.287
+     ]
+    },
+    {
+     "board": "EL",
+     "ref": "RB4322",
+     "lib": "R0603",
+     "value": "150000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.68,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      259.64,
+      225.41
+     ],
+     "nearest_free_shift_mm": 6.0,
+     "nearest_free_origin": [
+      263.883,
+      221.167
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "C7403",
+     "lib": "C0603",
+     "value": "1e-10 F",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.45,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      264.54,
+      223.16
+     ],
+     "nearest_free_shift_mm": 5.5,
+     "nearest_free_origin": [
+      260.651,
+      219.271
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "J702502",
+     "lib": "Hirose_FH12-14S-0.5SH_Horizontal",
+     "value": "FH12-14S-0.5SH(55)",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 1.798,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      253.25,
+      223.188
+     ],
+     "nearest_free_shift_mm": 2.5,
+     "nearest_free_origin": [
+      250.75,
+      223.188
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R7413",
+     "lib": "R0603",
+     "value": "100 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.42,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      261.31,
+      221.94
+     ],
+     "nearest_free_shift_mm": 0.75,
+     "nearest_free_origin": [
+      260.935,
+      221.29
+     ]
+    },
+    {
+     "board": "P",
+     "ref": "U4211",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "SN74HC14DR",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      260.75,
+      227.5
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    }
+   ],
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/fixings[POWER-JR-AGND3]/part_moves",
+   "old": [],
+   "new": [
+    {
+     "board": "K",
+     "ref": "C4410",
+     "lib": "C1206",
+     "value": "100 nF C0G",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 4.6,
+     "in_keepout": false,
+     "ceramic_0805_or_larger_within_5mm": true,
+     "origin": [
+      278.14,
+      167.41
+     ],
+     "nearest_free_shift_mm": 0.5,
+     "nearest_free_origin": [
+      278.39,
+      167.843
+     ]
+    }
+   ],
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/fixings[POWER-P-+5V]/part_moves",
+   "old": [
+    {
+     "board": "K",
+     "ref": "C4513",
+     "lib": "C1206",
+     "value": "100 nF C0G",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 4.13,
+     "in_keepout": false,
+     "ceramic_0805_or_larger_within_5mm": true,
+     "origin": [
+      169.06,
+      176.34
+     ],
+     "nearest_free_shift_mm": 1.5,
+     "nearest_free_origin": [
+      168.31,
+      177.639
+     ]
+    }
+   ],
+   "new": [],
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/fixings[SLV-L1]/part_moves",
+   "old": [],
+   "new": [
+    {
+     "board": "P",
+     "ref": "C3307",
+     "lib": "C0603",
+     "value": "100 nF",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 3.515,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      93.25,
+      280.475
+     ],
+     "nearest_free_shift_mm": 6.0,
+     "nearest_free_origin": [
+      98.446,
+      277.475
+     ]
+    }
+   ],
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/fixings[SLV-L2]/part_moves",
+   "old": [
+    {
+     "board": "EL",
+     "ref": "D4225",
+     "lib": "SOD-123",
+     "value": "BAS16GW-QX",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      243.61,
+      231.25
+     ],
+     "nearest_free_shift_mm": 6.25,
+     "nearest_free_origin": [
+      243.61,
+      237.5
+     ]
+    },
+    {
+     "board": "EL",
+     "ref": "RB4221",
+     "lib": "R0603",
+     "value": "100000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.93,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      242.64,
+      228.16
+     ],
+     "nearest_free_shift_mm": 4.75,
+     "nearest_free_origin": [
+      242.64,
+      223.41
+     ]
+    },
+    {
+     "board": "EL",
+     "ref": "RB4222",
+     "lib": "R0603",
+     "value": "150000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.68,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      242.64,
+      225.41
+     ],
+     "nearest_free_shift_mm": 0.25,
+     "nearest_free_origin": [
+      242.423,
+      225.285
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R4243",
+     "lib": "R0603",
+     "value": "100 kΩ",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.278,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      240.89,
+      226.16
+     ],
+     "nearest_free_shift_mm": 4.25,
+     "nearest_free_origin": [
+      237.209,
+      224.035
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "U4215",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "SN74HC00DR",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.75,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      248.45,
+      230.95
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null,
+     "decided_by": "the re-placement search of the room study at 25 mm (DS-74)"
+    },
+    {
+     "board": "K",
+     "ref": "U4226",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "SN74HC00DR",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.87,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      238.18,
+      231.95
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null,
+     "decided_by": "the re-placement search of the room study at 25 mm (DS-74)"
+    },
+    {
+     "board": "P",
+     "ref": "U208",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "SN74HC14DR",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      243.7,
+      227.68
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null,
+     "decided_by": "the re-placement search of the room study at 25 mm (DS-74)"
+    }
+   ],
+   "new": [
+    {
+     "board": "EL",
+     "ref": "D4225",
+     "lib": "SOD-123",
+     "value": "BAS16GW-QX",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      243.61,
+      231.25
+     ],
+     "nearest_free_shift_mm": 6.25,
+     "nearest_free_origin": [
+      243.61,
+      237.5
+     ]
+    },
+    {
+     "board": "EL",
+     "ref": "RB4221",
+     "lib": "R0603",
+     "value": "100000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.93,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      242.64,
+      228.16
+     ],
+     "nearest_free_shift_mm": 4.75,
+     "nearest_free_origin": [
+      242.64,
+      223.41
+     ]
+    },
+    {
+     "board": "EL",
+     "ref": "RB4222",
+     "lib": "R0603",
+     "value": "150000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.68,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      242.64,
+      225.41
+     ],
+     "nearest_free_shift_mm": 0.25,
+     "nearest_free_origin": [
+      242.423,
+      225.285
+     ]
+    },
+    {
+     "board": "P",
+     "ref": "C230",
+     "lib": "C0603",
+     "value": "100 nF",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 3.7,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      249.3,
+      231.5
+     ],
+     "nearest_free_shift_mm": 0.25,
+     "nearest_free_origin": [
+      249.55,
+      231.5
+     ]
+    },
+    {
+     "board": "P",
+     "ref": "U208",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "SN74HC14DR",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      243.75,
+      227.5
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null,
+     "decided_by": "the re-placement search of the room study at 25 mm (DS-74)"
+    }
+   ],
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/fixings[SLV-U2]/part_moves",
+   "old": [
+    {
+     "board": "JR",
+     "ref": "D4203",
+     "lib": "SOT-23",
+     "value": "BAT54S,215",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 3.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      243.23,
+      28.81
+     ],
+     "nearest_free_shift_mm": 7.25,
+     "nearest_free_origin": [
+      243.23,
+      36.06
+     ]
+    },
+    {
+     "board": "JR",
+     "ref": "R8436",
+     "lib": "R0603",
+     "value": "1000 Ω",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 0.8,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      242.34,
+      25.71
+     ],
+     "nearest_free_shift_mm": 9.5,
+     "nearest_free_origin": [
+      242.34,
+      35.21
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "Q4305",
+     "lib": "SOT-23",
+     "value": "MMBT3906,215",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 0.75,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      243.81,
+      26.68
+     ],
+     "nearest_free_shift_mm": 5.5,
+     "nearest_free_origin": [
+      238.497,
+      28.104
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "Q4306",
+     "lib": "SOT-23",
+     "value": "MMBT3906,215",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 2.372,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      248.06,
+      26.68
+     ],
+     "nearest_free_shift_mm": 8.0,
+     "nearest_free_origin": [
+      248.06,
+      18.68
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "R4380",
+     "lib": "R0603",
+     "value": "22 kΩ",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 4.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      249.64,
+      23.16
+     ],
+     "nearest_free_shift_mm": 0.25,
+     "nearest_free_origin": [
+      249.89,
+      23.16
+     ]
+    }
+   ],
+   "new": [],
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/parts/movable_in_sleeve_keepouts",
+   "old": 12,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/parts/without_free_position",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/provenance/pins/files_sha256/boards/osc-control/osc-control-layout.kicad_pcb",
+   "old": null,
+   "new": "bd4530a78f5b6ca0e66236b9e0cabacd336abedacffc917c337af6f846d0474d",
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/provenance/pins/files_sha256/boards/osc-control/osc-control-routed-draft.kicad_pcb",
+   "old": "111c5af77fa5fff3ebe96de988197fac36f37eb54d332c66b36477fa3b6e7f44",
+   "new": null,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/provenance/pins/files_sha256/boards/osc-core/osc-core.kicad_pcb",
+   "old": "e866406a65645fb0cc3a126b63c55172b0a8e5a1af2808132dd7665f1f1aa2f1",
+   "new": "1f084c1cbf893d56fc79e9fe3b887b0610278ba32954b5a35343ce77af0f347e",
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/provenance/pins/files_sha256/boards/osc-jack-left/osc-jack-left.kicad_pcb",
+   "old": "94d79e3d0b5db1ea7209eb4034c9e6206f8f96d5fe2afc73c92802adffc3e53b",
+   "new": "4c04820e2688bff1a583a829425d84891273cb3486041d729f898d31fbdac113",
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/provenance/pins/files_sha256/boards/osc-jack-right/osc-jack-right.kicad_pcb",
+   "old": "1dc550996816da9f03815230de811fb47dea5b1f3a615f49a75637c5ee0bb423",
+   "new": "40c2150cec98b0d0ca9ef68e21ed2c6a1d43ff52f61101698cca67e6101061f6",
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/provenance/pins/files_sha256/boards/osc-stage-optical/osc-stage-optical.kicad_pcb",
+   "old": "7e0d9a25c13a5108439d391815409ddd60cc837db0563d45adb5f5a137fa2d61",
+   "new": "5c5f08fcb667f94b3b5412aa319be5f8d07786bfc232b4d8bceaf2b1715b8e81",
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/provenance/pins/files_sha256/design/partition/partition.json",
+   "old": "f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b82f973eda91ba5c906ec521a",
+   "new": "58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9c312beb93daa59e1ba703c0",
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/provenance/pins/files_sha256/scripts/stack/geometry/stackgeom.py",
+   "old": "4f802cfb20f2642e10082f0e0e64c03648d36f64f4da6b07120d5295c2624d31",
+   "new": "b580e35aa4a25ce18dc84d7f9f199eb48e529d2c7775b162c07d5ae52cabe4f1",
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[0][2]",
+   "old": 5,
+   "new": 3,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[2][2]",
+   "old": 5,
+   "new": 4,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[3][2]",
+   "old": 5,
+   "new": 7,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[4][2]",
+   "old": 5,
+   "new": 3,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[5][2]",
+   "old": 4,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[7][2]",
+   "old": 6,
+   "new": 7,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[8][2]",
+   "old": 3,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[10][2]",
+   "old": 2,
+   "new": 3,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[11][2]",
+   "old": 2,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[12][2]",
+   "old": 4,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[14][2]",
+   "old": 2,
+   "new": 4,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[15][2]",
+   "old": 2,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[16][2]",
+   "old": 5,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[18][2]",
+   "old": 2,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[19][2]",
+   "old": 2,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[20][2]",
+   "old": 4,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[22][2]",
+   "old": 3,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[23][2]",
+   "old": 2,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[25][2]",
+   "old": 4,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[26][2]",
+   "old": 3,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[27][2]",
+   "old": 2,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[28][2]",
+   "old": 1,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[29][2]",
+   "old": 4,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[30][2]",
+   "old": 1,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[31][2]",
+   "old": 1,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[33][2]",
+   "old": 3,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[34][2]",
+   "old": 2,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[35][2]",
+   "old": 2,
+   "new": 8,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[36][2]",
+   "old": 1,
+   "new": 7,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[37][2]",
+   "old": 1,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[38][2]",
+   "old": 2,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[39][2]",
+   "old": 2,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[40][2]",
+   "old": 1,
+   "new": 8,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[41][2]",
+   "old": 1,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[42][2]",
+   "old": 2,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[43][2]",
+   "old": 2,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[44][2]",
+   "old": 1,
+   "new": 8,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[45][2]",
+   "old": 1,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[46][2]",
+   "old": 2,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[47][2]",
+   "old": 2,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[48][2]",
+   "old": 1,
+   "new": 8,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[49][2]",
+   "old": 1,
+   "new": 7,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[50][2]",
+   "old": 2,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[51][2]",
+   "old": 3,
+   "new": 7,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[52][2]",
+   "old": 1,
+   "new": 10,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[53][2]",
+   "old": 1,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[54][2]",
+   "old": 4,
+   "new": 7,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[55][2]",
+   "old": 3,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[56][2]",
+   "old": 2,
+   "new": 11,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[57][2]",
+   "old": 2,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[58][2]",
+   "old": 5,
+   "new": 8,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[59][2]",
+   "old": 3,
+   "new": 7,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[60][2]",
+   "old": 2,
+   "new": 9,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[61][2]",
+   "old": 2,
+   "new": 8,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[62][2]",
+   "old": 5,
+   "new": 9,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[63][2]",
+   "old": 3,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[64][2]",
+   "old": 3,
+   "new": 8,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[65][2]",
+   "old": 2,
+   "new": 7,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[66][2]",
+   "old": 2,
+   "new": 8,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[67][2]",
+   "old": 7,
+   "new": 9,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[68][2]",
+   "old": 3,
+   "new": 8,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[69][2]",
+   "old": 3,
+   "new": 8,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[70][2]",
+   "old": 4,
+   "new": 8,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[71][2]",
+   "old": 7,
+   "new": 9,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[72][2]",
+   "old": 3,
+   "new": 8,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[73][2]",
+   "old": 3,
+   "new": 8,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[74][2]",
+   "old": 3,
+   "new": 8,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[75][2]",
+   "old": 6,
+   "new": 8,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[76][2]",
+   "old": 3,
+   "new": 9,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[77][2]",
+   "old": 3,
+   "new": 7,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[78][2]",
+   "old": 3,
+   "new": 7,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[79][2]",
+   "old": 5,
+   "new": 7,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[80][2]",
+   "old": 3,
+   "new": 9,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[81][2]",
+   "old": 3,
+   "new": 7,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[82][2]",
+   "old": 3,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[83][2]",
+   "old": 4,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[84][2]",
+   "old": 4,
+   "new": 8,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[85][2]",
+   "old": 3,
+   "new": 7,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[86][2]",
+   "old": 3,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[88][2]",
+   "old": 4,
+   "new": 7,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[89][2]",
+   "old": 3,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[90][2]",
+   "old": 3,
+   "new": 4,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JL/nodes[91][2]",
+   "old": 2,
+   "new": 3,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/all_parts_free",
+   "old": 2,
+   "new": 31,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/all_parts_free_nodes",
+   "old": [
+    [
+     244.0,
+     24.0
+    ],
+    [
+     244.0,
+     25.0
+    ]
+   ],
+   "new": null,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/columns_x_of_all_parts_free",
+   "old": [
+    244.0
+   ],
+   "new": [
+    193.0,
+    210.0,
+    244.0,
+    261.0,
+    278.0,
+    295.0
+   ],
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[0][2]",
+   "old": 4,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[1][2]",
+   "old": 5,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[2][2]",
+   "old": 5,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[5][2]",
+   "old": 4,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[6][2]",
+   "old": 2,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[7][2]",
+   "old": 4,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[8][2]",
+   "old": 5,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[9][2]",
+   "old": 5,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[10][2]",
+   "old": 0,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[12][2]",
+   "old": 4,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[13][2]",
+   "old": 2,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[14][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[15][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[16][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[18][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[19][2]",
+   "old": 3,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[20][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[21][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[22][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[23][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[26][2]",
+   "old": 2,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[27][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[28][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[29][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[30][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[31][2]",
+   "old": 1,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[32][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[33][2]",
+   "old": 3,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[34][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[35][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[36][2]",
+   "old": 4,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[37][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[38][2]",
+   "old": 1,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[39][2]",
+   "old": 3,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[40][2]",
+   "old": 3,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[41][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[42][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[43][2]",
+   "old": 4,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[44][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[45][2]",
+   "old": 1,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[46][2]",
+   "old": 3,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[47][2]",
+   "old": 3,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[48][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[49][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[50][2]",
+   "old": 4,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[51][2]",
+   "old": 4,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[52][2]",
+   "old": 1,
+   "new": 4,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[53][2]",
+   "old": 1,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[54][2]",
+   "old": 1,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[56][2]",
+   "old": 5,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[57][2]",
+   "old": 5,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[58][2]",
+   "old": 5,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[59][2]",
+   "old": 4,
+   "new": 3,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[60][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[61][2]",
+   "old": 3,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[62][2]",
+   "old": 4,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[63][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[64][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[65][2]",
+   "old": 3,
+   "new": 4,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[66][2]",
+   "old": 3,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[67][2]",
+   "old": 4,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[68][2]",
+   "old": 3,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[70][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[72][2]",
+   "old": 2,
+   "new": 4,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[73][2]",
+   "old": 3,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[74][2]",
+   "old": 4,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[75][2]",
+   "old": 3,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[77][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[78][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[79][2]",
+   "old": 2,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[80][2]",
+   "old": 3,
+   "new": 4,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[81][2]",
+   "old": 4,
+   "new": 3,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[82][2]",
+   "old": 3,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[84][2]",
+   "old": 3,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[85][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[86][2]",
+   "old": 2,
+   "new": 7,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[87][2]",
+   "old": 3,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[90][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[91][2]",
+   "old": 3,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[92][2]",
+   "old": 3,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[93][2]",
+   "old": 2,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[94][2]",
+   "old": 3,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[95][2]",
+   "old": 4,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[97][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[98][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[99][2]",
+   "old": 3,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[100][2]",
+   "old": 2,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[101][2]",
+   "old": 3,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[102][2]",
+   "old": 4,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[103][2]",
+   "old": 3,
+   "new": 4,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[104][2]",
+   "old": 3,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[105][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[106][2]",
+   "old": 4,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[107][2]",
+   "old": 3,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[109][2]",
+   "old": 4,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[111][2]",
+   "old": 3,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[112][2]",
+   "old": 7,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[113][2]",
+   "old": 9,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[114][2]",
+   "old": 6,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[115][2]",
+   "old": 6,
+   "new": 8,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[116][2]",
+   "old": 4,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[117][2]",
+   "old": 7,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[118][2]",
+   "old": 7,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[119][2]",
+   "old": 8,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[120][2]",
+   "old": 9,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[121][2]",
+   "old": 4,
+   "new": 3,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[122][2]",
+   "old": 4,
+   "new": 7,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[123][2]",
+   "old": 4,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[125][2]",
+   "old": 5,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[126][2]",
+   "old": 7,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[127][2]",
+   "old": 7,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[129][2]",
+   "old": 4,
+   "new": 7,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[130][2]",
+   "old": 4,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[132][2]",
+   "old": 5,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[133][2]",
+   "old": 7,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[134][2]",
+   "old": 5,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[136][2]",
+   "old": 4,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[137][2]",
+   "old": 4,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[139][2]",
+   "old": 5,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[140][2]",
+   "old": 6,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[141][2]",
+   "old": 3,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[142][2]",
+   "old": 4,
+   "new": 3,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[143][2]",
+   "old": 4,
+   "new": 6,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[144][2]",
+   "old": 5,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[145][2]",
+   "old": 6,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[146][2]",
+   "old": 5,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[147][2]",
+   "old": 6,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[148][2]",
+   "old": 3,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[149][2]",
+   "old": 4,
+   "new": 3,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[150][2]",
+   "old": 4,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[151][2]",
+   "old": 5,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[152][2]",
+   "old": 7,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[153][2]",
+   "old": 4,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[154][2]",
+   "old": 4,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[155][2]",
+   "old": 3,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[156][2]",
+   "old": 5,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[157][2]",
+   "old": 4,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[158][2]",
+   "old": 5,
+   "new": 3,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[159][2]",
+   "old": 7,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[160][2]",
+   "old": 4,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[161][2]",
+   "old": 4,
+   "new": 3,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[162][2]",
+   "old": 4,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[163][2]",
+   "old": 4,
+   "new": 3,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[164][2]",
+   "old": 6,
+   "new": 4,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[165][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[166][2]",
+   "old": 4,
+   "new": 3,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[167][2]",
+   "old": 4,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[170][2]",
+   "old": 3,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[172][2]",
+   "old": 3,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[174][2]",
+   "old": 4,
+   "new": 5,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/JR/nodes[175][2]",
+   "old": 2,
+   "new": 0,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/lower_right/nodes[1][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/lower_right/nodes[3][2]",
+   "old": 4,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/lower_right/nodes[6][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/lower_right/nodes[8][2]",
+   "old": 4,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/lower_right/nodes[11][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/lower_right/nodes[12][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/lower_right/nodes[13][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/lower_right/nodes[16][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/lower_right/nodes[17][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/lower_right/nodes[18][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/lower_right/nodes[19][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/lower_right/nodes[21][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/lower_right/nodes[22][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/lower_right/nodes[23][2]",
+   "old": 3,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/lower_right/nodes[24][2]",
+   "old": 2,
+   "new": 1,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/lower_right/soic14_without_free_position[1]",
+   "old": 4,
+   "new": 2,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/upper_middle/all_parts_free",
+   "old": 0,
+   "new": 4,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/upper_middle/all_parts_free_nodes",
+   "old": [],
+   "new": [
+    [
+     193.0,
+     24.0
+    ],
+    [
+     193.0,
+     25.0
+    ],
+    [
+     193.0,
+     50.0
+    ],
+    [
+     193.0,
+     51.0
+    ]
+   ],
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/upper_middle/columns_x_of_all_parts_free",
+   "old": [],
+   "new": [
+    193.0
+   ],
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/region_scans/upper_middle/without_an_ic_lacking_a_free_position",
+   "old": 8,
+   "new": 21,
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  },
+  {
+   "path": "/reserve[SLV-R1]/part_moves",
+   "old": [
+    {
+     "board": "JL",
+     "ref": "C8117",
+     "lib": "C0603",
+     "value": "100 nF",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.57,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      158.405,
+      39.53
+     ],
+     "nearest_free_shift_mm": 3.75,
+     "nearest_free_origin": [
+      160.28,
+      42.778
+     ]
+    },
+    {
+     "board": "JL",
+     "ref": "D8120",
+     "lib": "SOD-123",
+     "value": "BAS16GW-QX",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 3.5,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      158.35,
+      42.75
+     ],
+     "nearest_free_shift_mm": 0.25,
+     "nearest_free_origin": [
+      158.35,
+      43.0
+     ]
+    },
+    {
+     "board": "JL",
+     "ref": "U8103",
+     "lib": "TI_RRP0016A",
+     "value": "TMUX7412FRRPR",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      158.78,
+      35.77
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    }
+   ],
+   "new": [
+    {
+     "board": "JL",
+     "ref": "C8117",
+     "lib": "C0603",
+     "value": "100 nF",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.29,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      159.75,
+      39.25
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    },
+    {
+     "board": "JL",
+     "ref": "D8223",
+     "lib": "SOD-123",
+     "value": "BAS16GW-QX",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 3.294,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      155.35,
+      33.625
+     ],
+     "nearest_free_shift_mm": 11.75,
+     "nearest_free_origin": [
+      158.391,
+      22.275
+     ]
+    },
+    {
+     "board": "JL",
+     "ref": "R8105",
+     "lib": "R0603",
+     "value": "100000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 2.368,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      161.0,
+      41.25
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    },
+    {
+     "board": "JL",
+     "ref": "R8106",
+     "lib": "R0603",
+     "value": "1000 Ω",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 2.34,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      157.5,
+      41.25
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    },
+    {
+     "board": "JL",
+     "ref": "U8103",
+     "lib": "TI_RRP0016A",
+     "value": "TMUX7412FRRPR",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      158.78,
+      35.77
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    },
+    {
+     "board": "K",
+     "ref": "C128",
+     "lib": "C0603",
+     "value": "100 nF",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 3.423,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      164.04,
+      39.36
+     ],
+     "nearest_free_shift_mm": 0.75,
+     "nearest_free_origin": [
+      164.79,
+      39.36
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "C205",
+     "lib": "C0805",
+     "value": "10 nF",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 1.58,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": true,
+     "origin": [
+      159.15,
+      34.21
+     ],
+     "nearest_free_shift_mm": 6.0,
+     "nearest_free_origin": [
+      156.15,
+      29.014
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "C220",
+     "lib": "C0603",
+     "value": "100 nF",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      159.64,
+      37.96
+     ],
+     "nearest_free_shift_mm": 5.25,
+     "nearest_free_origin": [
+      164.89,
+      37.96
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "U116",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "OPA4197IDR",
+     "class": "movable",
+     "faces": [
+      "F"
+     ],
+     "distance_mm": 0.0,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      158.3,
+      39.38
+     ],
+     "nearest_free_shift_mm": 8.5,
+     "nearest_free_origin": [
+      162.55,
+      46.741
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "U213",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "OPA4196IDR",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 2.951,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      164.7,
+      30.88
+     ],
+     "nearest_free_shift_mm": 1.25,
+     "nearest_free_origin": [
+      165.024,
+      29.673
+     ]
+    },
+    {
+     "board": "K",
+     "ref": "U215",
+     "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "value": "LF398M/NOPB",
+     "class": "movable",
+     "faces": [
+      "B"
+     ],
+     "distance_mm": 1.4,
+     "in_keepout": true,
+     "ceramic_0805_or_larger_within_5mm": false,
+     "origin": [
+      153.9,
+      36.68
+     ],
+     "nearest_free_shift_mm": null,
+     "nearest_free_origin": null
+    }
+   ],
+   "cause": "board and partition inputs changed since 73771f3f: FA stage 1c syncs of the tracked boards (DS-376, DS-377), the P reader moved to the synced layout board (5c53fafc), the Addendum 11 T2 S3 relocation of 357 JR parts to K (DS-344, DS-387); replay: these inputs at 73771f3f reproduce the retained file"
+  }
+ ],
+ "changes_from_t3": [
+  {
+   "path": "/coverage/above_post_rows/at[0]",
+   "old": 160.0,
+   "new": 314.0,
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/coverage/above_post_rows/at[1]",
+   "old": 70.0,
+   "new": 79.0,
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/coverage/above_post_rows/clusters",
+   "old": [
+    {
+     "box": [
+      152.0,
+      57.0,
+      168.0,
+      76.0
+     ],
+     "nodes": 165,
+     "farthest_mm": 95.708,
+     "at": [
+      160.0,
+      70.0
+     ]
+    }
+   ],
+   "new": [],
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/coverage/above_post_rows/farthest_mm",
+   "old": 95.708,
+   "new": 88.438,
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/coverage/above_post_rows/nodes_beyond_screen",
+   "old": 165,
+   "new": 0,
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/coverage/nearest_post_mm/SLV-R1",
+   "old": null,
+   "new": 126.649,
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/coverage/nearest_post_mm/SLV-U1",
+   "old": 132.0,
+   "new": null,
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/coverage/overall[0]",
+   "old": 95.708,
+   "new": 93.606,
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/coverage/overall[1][0]",
+   "old": 160.0,
+   "new": 4.0,
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/coverage/overall[1][1]",
+   "old": 70.0,
+   "new": 247.0,
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/fixings[JL-SUP-1]/nearest_other_fixing/distance_mm",
+   "old": 67.724,
+   "new": 141.522,
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/fixings[JL-SUP-1]/nearest_other_fixing/id",
+   "old": "SLV-U1",
+   "new": "POWER-JL-+12V",
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/fixings[JL-SUP-1]/site_conflicts",
+   "old": [
+    "SLV-U1 within 70 mm (67.72 mm)",
+    "board edge of K within 2.00 mm"
+   ],
+   "new": [
+    "board edge of K within 2.00 mm"
+   ],
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/fixings[JL-SUP-2]/nearest_other_fixing/distance_mm",
+   "old": 85.207,
+   "new": 86.731,
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/fixings[JL-SUP-2]/nearest_other_fixing/id",
+   "old": "SLV-U1",
+   "new": "POWER-JL-+12V",
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/fixings[POWER-JL-AGND2]/nearest_other_fixing/distance_mm",
+   "old": 14.637,
+   "new": 15.133,
+   "cause": "DS-385, DS-389: joint-design.json POWER-P-AGND3 at the site-plan post (110.0, 175.0), was (110.0, 174.5)"
+  },
+  {
+   "path": "/fixings[POWER-P-AGND2]/nearest_other_fixing/distance_mm",
+   "old": 11.511,
+   "new": 11.5,
+   "cause": "DS-385, DS-389: joint-design.json POWER-P-AGND3 at the site-plan post (110.0, 175.0), was (110.0, 174.5)"
+  },
+  {
+   "path": "/fixings[POWER-P-AGND3]/K_kicad_xy[1]",
+   "old": 224.5,
+   "new": 225.0,
+   "cause": "DS-385, DS-389: joint-design.json POWER-P-AGND3 at the site-plan post (110.0, 175.0), was (110.0, 174.5)"
+  },
+  {
+   "path": "/fixings[POWER-P-AGND3]/front_kicad_xy[1]",
+   "old": 224.5,
+   "new": 225.0,
+   "cause": "DS-385, DS-389: joint-design.json POWER-P-AGND3 at the site-plan post (110.0, 175.0), was (110.0, 174.5)"
+  },
+  {
+   "path": "/fixings[POWER-P-AGND3]/front_xy[1]",
+   "old": 174.5,
+   "new": 175.0,
+   "cause": "DS-385, DS-389: joint-design.json POWER-P-AGND3 at the site-plan post (110.0, 175.0), was (110.0, 174.5)"
+  },
+  {
+   "path": "/fixings[POWER-P-AGND3]/nearest_other_fixing/distance_mm",
+   "old": 11.511,
+   "new": 11.5,
+   "cause": "DS-385, DS-389: joint-design.json POWER-P-AGND3 at the site-plan post (110.0, 175.0), was (110.0, 174.5)"
+  },
+  {
+   "path": "/fixings[POWER-P-AGND3]/xy[1]",
+   "old": 174.5,
+   "new": 175.0,
+   "cause": "DS-385, DS-389: joint-design.json POWER-P-AGND3 at the site-plan post (110.0, 175.0), was (110.0, 174.5)"
+  },
+  {
+   "path": "/fixings[SLV-R1]",
+   "old": null,
+   "new": {
+    "id": "SLV-R1",
+    "kind": "sleeve added",
+    "xy": [
+     159.0,
+     38.0
+    ],
+    "front_xy": [
+     159.0,
+     38.0
+    ],
+    "front_board": "JL",
+    "boards": [
+     "K",
+     "JL"
+    ],
+    "gap_mm": 19.0,
+    "keepout_radius_mm": {
+     "K": 4.05,
+     "JL": 3.75
+    },
+    "length_class": "19.0",
+    "nearest_other_fixing": {
+     "id": "SLV-U2",
+     "distance_mm": 86.145
+    },
+    "edge_distance_mm": 17.5,
+    "findings": [],
+    "part_moves": [
+     {
+      "board": "JL",
+      "ref": "C8117",
+      "lib": "C0603",
+      "value": "100 nF",
+      "class": "movable",
+      "faces": [
+       "F"
+      ],
+      "distance_mm": 0.29,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       159.75,
+       39.25
+      ],
+      "nearest_free_shift_mm": null,
+      "nearest_free_origin": null
+     },
+     {
+      "board": "JL",
+      "ref": "D8223",
+      "lib": "SOD-123",
+      "value": "BAS16GW-QX",
+      "class": "movable",
+      "faces": [
+       "B"
+      ],
+      "distance_mm": 3.294,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       155.35,
+       33.625
+      ],
+      "nearest_free_shift_mm": 11.75,
+      "nearest_free_origin": [
+       158.391,
+       22.275
+      ]
+     },
+     {
+      "board": "JL",
+      "ref": "R8105",
+      "lib": "R0603",
+      "value": "100000 Ω",
+      "class": "movable",
+      "faces": [
+       "F"
+      ],
+      "distance_mm": 2.368,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       161.0,
+       41.25
+      ],
+      "nearest_free_shift_mm": null,
+      "nearest_free_origin": null
+     },
+     {
+      "board": "JL",
+      "ref": "R8106",
+      "lib": "R0603",
+      "value": "1000 Ω",
+      "class": "movable",
+      "faces": [
+       "F"
+      ],
+      "distance_mm": 2.34,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       157.5,
+       41.25
+      ],
+      "nearest_free_shift_mm": null,
+      "nearest_free_origin": null
+     },
+     {
+      "board": "JL",
+      "ref": "U8103",
+      "lib": "TI_RRP0016A",
+      "value": "TMUX7412FRRPR",
+      "class": "movable",
+      "faces": [
+       "F"
+      ],
+      "distance_mm": 0.0,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       158.78,
+       35.77
+      ],
+      "nearest_free_shift_mm": null,
+      "nearest_free_origin": null
+     },
+     {
+      "board": "K",
+      "ref": "C128",
+      "lib": "C0603",
+      "value": "100 nF",
+      "class": "movable",
+      "faces": [
+       "F"
+      ],
+      "distance_mm": 3.423,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       164.04,
+       39.36
+      ],
+      "nearest_free_shift_mm": 0.75,
+      "nearest_free_origin": [
+       164.79,
+       39.36
+      ]
+     },
+     {
+      "board": "K",
+      "ref": "C205",
+      "lib": "C0805",
+      "value": "10 nF",
+      "class": "movable",
+      "faces": [
+       "B"
+      ],
+      "distance_mm": 1.58,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": true,
+      "origin": [
+       159.15,
+       34.21
+      ],
+      "nearest_free_shift_mm": 6.0,
+      "nearest_free_origin": [
+       156.15,
+       29.014
+      ]
+     },
+     {
+      "board": "K",
+      "ref": "C220",
+      "lib": "C0603",
+      "value": "100 nF",
+      "class": "movable",
+      "faces": [
+       "B"
+      ],
+      "distance_mm": 0.0,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       159.64,
+       37.96
+      ],
+      "nearest_free_shift_mm": 5.25,
+      "nearest_free_origin": [
+       164.89,
+       37.96
+      ]
+     },
+     {
+      "board": "K",
+      "ref": "U116",
+      "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "value": "OPA4197IDR",
+      "class": "movable",
+      "faces": [
+       "F"
+      ],
+      "distance_mm": 0.0,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       158.3,
+       39.38
+      ],
+      "nearest_free_shift_mm": 8.5,
+      "nearest_free_origin": [
+       162.55,
+       46.741
+      ]
+     },
+     {
+      "board": "K",
+      "ref": "U213",
+      "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "value": "OPA4196IDR",
+      "class": "movable",
+      "faces": [
+       "B"
+      ],
+      "distance_mm": 2.951,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       164.7,
+       30.88
+      ],
+      "nearest_free_shift_mm": 1.25,
+      "nearest_free_origin": [
+       165.024,
+       29.673
+      ]
+     },
+     {
+      "board": "K",
+      "ref": "U215",
+      "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "value": "LF398M/NOPB",
+      "class": "movable",
+      "faces": [
+       "B"
+      ],
+      "distance_mm": 1.4,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       153.9,
+       36.68
+      ],
+      "nearest_free_shift_mm": null,
+      "nearest_free_origin": null
+     }
+    ],
+    "active": true,
+    "decision": "DS-73 (reserve); DS-383 (2), DS-385, DS-389: replaces SLV-U1",
+    "status": "ruled sleeve (DS-73 (reserve); DS-383 (2), DS-385, DS-389: replaces SLV-U1); screens pass",
+    "K_kicad_xy": [
+     259.0,
+     88.0
+    ],
+    "front_kicad_xy": [
+     259.0,
+     88.0
+    ]
+   },
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/fixings[SLV-U1]",
+   "old": {
+    "id": "SLV-U1",
+    "kind": "sleeve added",
+    "xy": [
+     74.0,
+     28.0
+    ],
+    "front_xy": [
+     74.0,
+     28.0
+    ],
+    "front_board": "JL",
+    "boards": [
+     "K",
+     "JL"
+    ],
+    "gap_mm": 19.0,
+    "keepout_radius_mm": {
+     "K": 4.05,
+     "JL": 3.75
+    },
+    "length_class": "19.0",
+    "nearest_other_fixing": {
+     "id": "POWER-JL-+5V",
+     "distance_mm": 132.0
+    },
+    "edge_distance_mm": 8.0,
+    "findings": [
+     "board edge of K within 3.80 mm"
+    ],
+    "part_moves": [],
+    "active": true,
+    "decision": "DS-73, DS-76",
+    "status": "ruled sleeve (DS-73, DS-76); screens FAIL",
+    "K_kicad_xy": [
+     174.0,
+     78.0
+    ],
+    "front_kicad_xy": [
+     174.0,
+     78.0
+    ]
+   },
+   "new": null,
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/fixings[SLV-U2]/nearest_other_fixing/distance_mm",
+   "old": 136.001,
+   "new": 86.145,
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/fixings[SLV-U2]/nearest_other_fixing/id",
+   "old": "POWER-JR-AGND1",
+   "new": "SLV-R1",
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/parts/movable_in_sleeve_keepouts",
+   "old": 6,
+   "new": 17,
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/parts/without_free_position",
+   "old": 1,
+   "new": 6,
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/parts/without_free_position_not_decided",
+   "old": 0,
+   "new": 5,
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/provenance/pins/files_sha256/design/stack/fixings/ruled-list.json",
+   "old": "fb18e85e1c7a9be576a5c9d5d5efd2738999a86449afeae00e8ed84d65ce234d",
+   "new": "da568c75f49374163eeb9d7cc1c2d2c8fea633627942d901e9e28274ca4c7c1f",
+   "cause": "pins of the changed inputs and program (fixings.py pins)"
+  },
+  {
+   "path": "/provenance/pins/files_sha256/scripts/stack/fixings/fixings.py",
+   "old": "d1b1dbe6eaab479aa1b890c1c7fd446d03411bab3259498b750862d41eb0f48c",
+   "new": "842955299e81a3d55fb0116e361e20c469ae37d7293fa197b4249efa55b84cea",
+   "cause": "pins of the changed inputs and program (fixings.py pins)"
+  },
+  {
+   "path": "/provenance/pins/objects_sha256/design/stack/power-posts/joint-design.json joints",
+   "old": "cb58dd654f2b169336a22d2bdef50de8448c63dca9c7dfb74e3e4d3980b0b218",
+   "new": "df388ed0273512f8103b98a1275de62e6ec7e0429a645d65edf518afb255ed46",
+   "cause": "pins of the changed inputs and program (fixings.py pins)"
+  },
+  {
+   "path": "/reserve[SLV-R1]",
+   "old": {
+    "id": "SLV-R1",
+    "kind": "reserve",
+    "xy": [
+     159.0,
+     38.0
+    ],
+    "front_xy": [
+     159.0,
+     38.0
+    ],
+    "front_board": "JL",
+    "boards": [
+     "K",
+     "JL"
+    ],
+    "gap_mm": 19.0,
+    "keepout_radius_mm": {
+     "K": 4.05,
+     "JL": 3.75
+    },
+    "length_class": "19.0",
+    "nearest_other_fixing": {
+     "id": "SLV-U1",
+     "distance_mm": 85.586
+    },
+    "edge_distance_mm": 17.5,
+    "findings": [],
+    "part_moves": [
+     {
+      "board": "JL",
+      "ref": "C8117",
+      "lib": "C0603",
+      "value": "100 nF",
+      "class": "movable",
+      "faces": [
+       "F"
+      ],
+      "distance_mm": 0.29,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       159.75,
+       39.25
+      ],
+      "nearest_free_shift_mm": null,
+      "nearest_free_origin": null
+     },
+     {
+      "board": "JL",
+      "ref": "D8223",
+      "lib": "SOD-123",
+      "value": "BAS16GW-QX",
+      "class": "movable",
+      "faces": [
+       "B"
+      ],
+      "distance_mm": 3.294,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       155.35,
+       33.625
+      ],
+      "nearest_free_shift_mm": 11.75,
+      "nearest_free_origin": [
+       158.391,
+       22.275
+      ]
+     },
+     {
+      "board": "JL",
+      "ref": "R8105",
+      "lib": "R0603",
+      "value": "100000 Ω",
+      "class": "movable",
+      "faces": [
+       "F"
+      ],
+      "distance_mm": 2.368,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       161.0,
+       41.25
+      ],
+      "nearest_free_shift_mm": null,
+      "nearest_free_origin": null
+     },
+     {
+      "board": "JL",
+      "ref": "R8106",
+      "lib": "R0603",
+      "value": "1000 Ω",
+      "class": "movable",
+      "faces": [
+       "F"
+      ],
+      "distance_mm": 2.34,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       157.5,
+       41.25
+      ],
+      "nearest_free_shift_mm": null,
+      "nearest_free_origin": null
+     },
+     {
+      "board": "JL",
+      "ref": "U8103",
+      "lib": "TI_RRP0016A",
+      "value": "TMUX7412FRRPR",
+      "class": "movable",
+      "faces": [
+       "F"
+      ],
+      "distance_mm": 0.0,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       158.78,
+       35.77
+      ],
+      "nearest_free_shift_mm": null,
+      "nearest_free_origin": null
+     },
+     {
+      "board": "K",
+      "ref": "C128",
+      "lib": "C0603",
+      "value": "100 nF",
+      "class": "movable",
+      "faces": [
+       "F"
+      ],
+      "distance_mm": 3.423,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       164.04,
+       39.36
+      ],
+      "nearest_free_shift_mm": 0.75,
+      "nearest_free_origin": [
+       164.79,
+       39.36
+      ]
+     },
+     {
+      "board": "K",
+      "ref": "C205",
+      "lib": "C0805",
+      "value": "10 nF",
+      "class": "movable",
+      "faces": [
+       "B"
+      ],
+      "distance_mm": 1.58,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": true,
+      "origin": [
+       159.15,
+       34.21
+      ],
+      "nearest_free_shift_mm": 6.0,
+      "nearest_free_origin": [
+       156.15,
+       29.014
+      ]
+     },
+     {
+      "board": "K",
+      "ref": "C220",
+      "lib": "C0603",
+      "value": "100 nF",
+      "class": "movable",
+      "faces": [
+       "B"
+      ],
+      "distance_mm": 0.0,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       159.64,
+       37.96
+      ],
+      "nearest_free_shift_mm": 5.25,
+      "nearest_free_origin": [
+       164.89,
+       37.96
+      ]
+     },
+     {
+      "board": "K",
+      "ref": "U116",
+      "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "value": "OPA4197IDR",
+      "class": "movable",
+      "faces": [
+       "F"
+      ],
+      "distance_mm": 0.0,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       158.3,
+       39.38
+      ],
+      "nearest_free_shift_mm": 8.5,
+      "nearest_free_origin": [
+       162.55,
+       46.741
+      ]
+     },
+     {
+      "board": "K",
+      "ref": "U213",
+      "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "value": "OPA4196IDR",
+      "class": "movable",
+      "faces": [
+       "B"
+      ],
+      "distance_mm": 2.951,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       164.7,
+       30.88
+      ],
+      "nearest_free_shift_mm": 1.25,
+      "nearest_free_origin": [
+       165.024,
+       29.673
+      ]
+     },
+     {
+      "board": "K",
+      "ref": "U215",
+      "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "value": "LF398M/NOPB",
+      "class": "movable",
+      "faces": [
+       "B"
+      ],
+      "distance_mm": 1.4,
+      "in_keepout": true,
+      "ceramic_0805_or_larger_within_5mm": false,
+      "origin": [
+       153.9,
+       36.68
+      ],
+      "nearest_free_shift_mm": null,
+      "nearest_free_origin": null
+     }
+    ],
+    "decision": "DS-73",
+    "use": "a third long sleeve, only if ST-03 finds more than 1.4 mm above the post rows"
+   },
+   "new": null,
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/retired",
+   "old": null,
+   "new": [
+    {
+     "id": "SLV-U1",
+     "xy": [
+      74,
+      28
+     ],
+     "front_board": "JL",
+     "length_class": "19.0",
+     "decision": "DS-73, DS-76",
+     "retired_by": "DS-383 (2), DS-385, DS-389",
+     "cause": "DS-256 cut-out: no K material at (74, 28) (FA step 6, DS-372); replaced by SLV-R1, the DS-385 sleeve set of the site plan (scripts/stack/studies/a11_site_plan/site-plan.json sleeves accepted)"
+    }
+   ],
+   "cause": "DS-383 (2), DS-385, DS-389: ruled-list.json sleeves are the DS-385 set; SLV-U1 retired, SLV-R1 (159, 38) active (reserve emptied)"
+  },
+  {
+   "path": "/ruled_findings",
+   "old": [
+    [
+     "SLV-U1",
+     "board edge of K within 3.80 mm"
+    ]
+   ],
+   "new": [],
+   "cause": "DS-389: SLV-R1 keeps its true verdict until the T4 move of U8103; fixings.py counts undecided part moves (ruled_move_findings) in the verdict and reports the retired list"
+  },
+  {
+   "path": "/ruled_move_findings",
+   "old": null,
+   "new": [
+    [
+     "SLV-R1",
+     "C8117 on JL has no free position and no decision assigns it"
+    ],
+    [
+     "SLV-R1",
+     "R8105 on JL has no free position and no decision assigns it"
+    ],
+    [
+     "SLV-R1",
+     "R8106 on JL has no free position and no decision assigns it"
+    ],
+    [
+     "SLV-R1",
+     "U8103 on JL has no free position and no decision assigns it"
+    ],
+    [
+     "SLV-R1",
+     "U215 on K has no free position and no decision assigns it"
+    ]
+   ],
+   "cause": "DS-389: SLV-R1 keeps its true verdict until the T4 move of U8103; fixings.py counts undecided part moves (ruled_move_findings) in the verdict and reports the retired list"
+  }
+ ]
+}

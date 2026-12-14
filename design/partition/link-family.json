@@ -5,7 +5,9 @@
  "projection": {
   "decision": "DS-359",
   "builder": "scripts/partition/flat_links.py build_with_joint()",
-  "allocation": "design/stack/geometry/links/fh12-allocation-candidate-sub.json",
+  "allocation": "design/stack/geometry/links/fh12-allocation-candidate-s3.json",
+  "allocation_sha256": "adae2d4c9988905a9b8ee782140312b488e6432f1f56ce2ce92435d6520f4cc1",
+  "allocation_writer": "scripts/stack/geometry/link_net_allocation.py --fh12-s3 (DS-387 (2); the only writer)",
   "retired_boards": [
    "O2",
    "O4"
@@ -14,7 +16,8 @@
    "path": "design/grid/lock-exceptions.json",
    "decision": "DS-355"
   },
-  "allocation_note": "FA stage 1b step 2 (DS-358, DS-363): the -sub allocation; L08 is P-K-P-L08 carrying the four SUB nets"
+  "allocation_note": "Addendum 11 T2 (DS-387 (2)): the S3 allocation; the JR-K links carry the S3 ties and every other link is the -sub allocation (FA stage 1b step 2, DS-358, DS-363: L08 is P-K-P-L08 carrying the four SUB nets), which stays byte-equal",
+  "previous_allocation": "design/stack/geometry/links/fh12-allocation-candidate-sub.json"
  },
  "status": "unvalidated draft; nothing adopted, validated or released; #318 HOLD",
  "superseded_line": "SUPERSEDED (wire-harness family, DS-353): not a check of the current design",
@@ -306,13 +309,18 @@
     {
      "path": "circuit/routing/issue189/jr-source-adoption/rejected-worker-result.json",
      "role": "frozen record (not refreshed; FA7)"
+    },
+    {
+     "path": "scripts/checks/test_status_superseded.py",
+     "role": "register test of the digest exclusion of the 18 load power routes (DS-393 (1)); reads, never rewrites"
     }
    ],
-   "sha256": "226995fd8714d72033446022e09d7b8e06be85343813df299d2ff6c2e62ce7db",
+   "sha256": "e952d98e0c3f5529791cef49df51787e5bc052dfe3064c3873f892b4f3739386",
    "digest_excludes": [
-    "partition_source_digest"
+    "partition_source_digest",
+    "load_power_routes"
    ],
-   "digest_note": "DS-363: under fh12_flat_link partition35_loom.py retains the GH loom like the packing; only partition_source_digest may refresh"
+   "digest_note": "DS-363: under fh12_flat_link partition35_loom.py retains the GH loom like the packing; only partition_source_digest may refresh. DS-393 (1): the 18 load power routes (load_power_routes) follow the post lands and are excluded; the harness sections stay byte-equal. Recorded digest 226995fd8714d72033446022e09d7b8e06be85343813df299d2ff6c2e62ce7db -> e952d98e0c3f5529791cef49df51787e5bc052dfe3064c3873f892b4f3739386: the same harness content under the extended exclusion (equal to the HEAD loom file with both keys excluded)"
   },
   {
    "path": "design/partition/mechanical-candidate.json",
@@ -401,8 +409,8 @@
      "role": "frozen record (not refreshed; FA7)"
     }
    ],
-   "sha256": "ef2131f37a524cb0b072d038c56979304b0ad485893fbe548ee20e8188410a57",
-   "digest_note": "DS-378 (2), commit f431760d: partition35_mechanical.py adds the report-only block K_service_aperture_terms_report_only; the GH-era datum table, bend and clearance content is unchanged. Recorded digest 929ae69d4778854afa86afce220d6b82a65c79bbb303c24114cfe74ab3fa116a -> ef2131f37a524cb0b072d038c56979304b0ad485893fbe548ee20e8188410a57 (merge census of 215b5705 found the stale digest)"
+   "sha256": "e9e1b42e9b1abebf486ef304189f3bd4f4c7350a9027002ae8860b368f686960",
+   "digest_note": "DS-378 (2), commit f431760d: partition35_mechanical.py adds the report-only block K_service_aperture_terms_report_only; the GH-era datum table, bend and clearance content is unchanged. Recorded digest 929ae69d4778854afa86afce220d6b82a65c79bbb303c24114cfe74ab3fa116a -> ef2131f37a524cb0b072d038c56979304b0ad485893fbe548ee20e8188410a57 (merge census of 215b5705 found the stale digest); DS-393 (1) T4 post lands: factory_load_power_pads (16 of 36 load lands: four P ends, eight JR ends, four AGND2 and AGND3 ends) follow the lands, the harness datum table, bend and clearance content is unchanged; Tier B, cause \"post land move (DS-391 (1))\", ruled DS-395 (3); refreshed by scripts/partition/link_family_digests.py. Recorded digest ef2131f37a524cb0b072d038c56979304b0ad485893fbe548ee20e8188410a57 -> e9e1b42e9b1abebf486ef304189f3bd4f4c7350a9027002ae8860b368f686960"
   },
   {
    "path": "design/partition/board-stack-candidate.svg",

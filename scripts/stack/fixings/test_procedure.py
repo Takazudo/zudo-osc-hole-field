@@ -225,7 +225,7 @@ class PrimaryActuationMethod(unittest.TestCase):
         self.assertEqual(DOC['counts']['latch']['NOT SHOWN'], 35)  # FA step 6 rebind (DS-367 to DS-371, 8caf87a0): JL-K-JL-L03 to L08 and seven P-K front ends at the target boards; MC04-S7 Revision 11: + JL-K-JL-L09 (one more link, connector pair, latch and lengthened tail); MC04-S10: + P-K-P-L13.01.01.02
         self.assertEqual(DOC['counts']['holding_hand'], 12)  # FA step 6 rebind (DS-367 to DS-371, 8caf87a0); MC04-S7 rev 13: JR-K-JR-L01 takes another slot after the JR redo
         self.assertEqual(DOC['lowering']['largest_ends'], 16)  # MC04-S10: the largest lowering stage goes from 17 to 16 ends
-        self.assertEqual(len(DOC['lowering']['stages']), 10)  # FA step 6 rebind (DS-367 to DS-371, 8caf87a0): 9 -> 10 lowering stages
+        self.assertEqual(len(DOC['lowering']['stages']), 11)  # FA step 6 rebind (DS-367 to DS-371, 8caf87a0): 9 -> 10 lowering stages; Addendum 11 rebind (DS-389, DS-390): JL-K-JL-L03's front extension of 0.6 mm puts its end at 21.03 mm, a stage of its own: 10 -> 11
         self.assertEqual(DOC['counts']['links'], 62)
         self.assertEqual(DOC['counts']['connectors'], 124)
 

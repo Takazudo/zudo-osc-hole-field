@@ -292,6 +292,9 @@ def fa_open_findings(root=ROOT):
         [('power post, ' + r['kind'], r['id']) for r in doc['power_posts']['rows']]
     return {'source': FA_OPEN_FINDINGS, 'status': doc['status'], 'count': len(rows),
             'rows': [{'kind': k, 'id': i} for k, i in rows],
+            'recorded_compromises': [{'id': r['id'], 'status': r['status'], 'package': r['package'],
+                                      'first_article_item': r['first_article_item']}
+                                     for r in doc.get('links_recorded_compromises', [])],
             'stale': [r['path'] + (' ' + r['pointer'] if r.get('pointer') else '') for r in doc['stale']]}
 
 
@@ -330,6 +333,11 @@ def markdown(report):
     fa = report['fa_open_findings']
     lines += ['', f"## FA open findings: {fa['count']} rows, none accepted ({fa['source']})", '',
               *[f"- {r['id']} ({r['kind']})" for r in fa['rows']], *[f"- stale: `{x}`" for x in fa['stale']]]
+    if fa['recorded_compromises']:
+        lines += ['', f"## Recorded compromises: {len(fa['recorded_compromises'])} rows, carried into the E20 package "
+                  '(not open findings)', '',
+                  *[f"- {r['id']}: {r['status']}; first article: {r['first_article_item']}"
+                    for r in fa['recorded_compromises']]]
     lines += ['', '## Assembly responsibility', '', *['- ' + row for row in report['assembly']], '']
     return '\n'.join(lines)
 

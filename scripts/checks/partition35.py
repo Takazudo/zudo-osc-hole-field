@@ -15,27 +15,58 @@ from scripts.partition.model import JACK_BOARDS
 from scripts.checks.connector_packing35 import board_for,partition_source_digest
 from scripts.checks.partition35_loom import power_route_errors
 from scripts.pcbgen.definition import load_definition
+from scripts.pcbgen.geometry import cutout_parts,cutout_polygon_distance
 
 
-FIXING_SITES_PATH='design/stack/fixings/fixing-sites.json'
+def read(path):return json.loads((ROOT/path).read_text())
+FIXING_SITES='design/stack/fixings/fixing-sites.json'
+K_SLOTS='design/stack/geometry/links/k-slots.json'
+SLEEVE_BOARDS=('K','JL','JR','P')
+
+def sleeve_holes(sites,board):
+    """Addendum 11 T3 (DS-389): the holes of the active ruled sleeves on one board, from fixing-sites.json, each with
+    its keep-out radius on that board (the collar). EL's access holes are not drawn here."""
+    if board not in SLEEVE_BOARDS:return []
+    bore=sites['parameters']['sleeve_bore_mm']['value']
+    return [({'id':board+'-'+f['id'],'center':f['xy'],'diameter_mm':bore},f['keepout_radius_mm'][board])
+            for f in sites['fixings'] if f['active'] and f['kind']=='sleeve added' and board in f['boards']]
 
 def access_holes(sites,board):
     """DS-403 (a): EL access holes from fixing-sites.json (EL-ACCESS-SLV-L2, 7.0 mm, DS-76), each with its keep-out
-    radius (the collar). Sleeve holes on the other boards follow DS-389 separately."""
+    radius (the collar, drawn by sleeve_collar on every copper layer, DS-405). Sleeve holes on the other boards follow
+    DS-389 separately."""
     return [({'id':h['id'],'center':h['xy'],'diameter_mm':h['diameter_mm']},h['keepout_radius_mm'])
             for h in sites['access_holes'] if h['board']==board]
 
-def circumscribed_collar(center,radius,sides=64):
-    """DS-405: a regular polygon of `sides` (at least 64) circumscribed on the ruled keep-out circle: every edge lies
-    outside the circle and the vertices exceed it by at most 0.005 mm (r/cos(pi/n) - r, plus 0.0001 mm so nanometre
-    rounding never brings an edge inside). EL use only here; wt-b changes the zone writer for the other boards to the
-    same shape, and the two must reconcile at merge."""
-    if sides<64:raise ValueError('collar polygon needs at least 64 sides')
-    x,y=center;R=radius/math.cos(math.pi/sides)+1e-4
-    if R-radius>.005:raise ValueError('collar polygon exceeds the circle by more than 0.005 mm')
-    return [[round(x+R*math.cos(2*math.pi*j/sides),6),round(y+R*math.sin(2*math.pi*j/sides),6)] for j in range(sides)]
+SLEEVE_COLLAR_SIDES=128
+SLEEVE_COLLAR_MARGIN_MM=2e-6
 
-def read(path):return json.loads((ROOT/path).read_text())
+
+def sleeve_collar(x,y,r,n=SLEEVE_COLLAR_SIDES):
+    """DS-405 (1): a sleeve collar is the ruled keep-out circle of radius r (DS-76; design/stack/fixings/README.md,
+    keep-out circle), drawn as a regular n-gon circumscribed on it: apothem r, edge midpoints on the axes, excess over
+    the circle r/cos(pi/n)-r. Old value "square, side 2r"; new value "circumscribed polygon, r unchanged"; reason
+    "square over-states the ruled circle". Support collars keep their square."""
+    # apothem r + 2 nm and each vertex rounded away from the centre onto the 1 nm grid: the board writer's own nm
+    # conversion can move a vertex 1 nm inward, and the board polygon must never fall inside the circle
+    R=(r+SLEEVE_COLLAR_MARGIN_MM)/math.cos(math.pi/n)
+    out=lambda c,d:round(c+math.copysign(math.ceil(abs(d)*1e6-1e-6)/1e6,d),6)
+    return [[out(x,R*math.cos((j+.5)*2*math.pi/n)),out(y,R*math.sin((j+.5)*2*math.pi/n))] for j in range(n)]
+
+def k_slots_field(slot_list,outline,keepouts):
+    """Addendum 11 T3 (DS-389): the K slots field from the slot list the link rebind exports from the gate record
+    (61 slots and the JL-K-JL-L05 notch); every keep-out a slot meets is its listed exception (gate G2)."""
+    terms={k:v for k,v in slot_list['terms'].items() if k not in ('width_mm','status')}
+    r=terms['end_radius_mm'];pts=[tuple(p) for p in outline];items=[]
+    for it in slot_list['items']:
+        item={k:it[k] for k in ('id','kind','start','end','width_mm','cable_width_mm')}
+        if 'open_side' in it:item['open_side']=it['open_side']
+        parts=cutout_parts(item,r,pts,terms['form'])
+        met=sorted(k['id'] for k in keepouts if cutout_polygon_distance(parts,k['polygon'])<=1e-9)
+        if met:item['keepout_exceptions']=met
+        items.append(item)
+    return dict(terms,items=items)
+
 def xy_digest(lock):return hashlib.sha256(json.dumps(sorted((p['uid'],p['x_mm'],p['y_mm']) for p in lock),separators=(',',':')).encode()).hexdigest()
 
 def subtract_rect(rect,cut):
@@ -192,6 +223,13 @@ def build():
     floor=read('design/partition/floorplan-candidate.json');ports=read('design/partition/connector-packing-candidate.json');loom=read('design/partition/loom-candidate.json');optical=read('design/partition/stage-optical-candidate.json');gh=read('design/connectors/jst-gh.json')
     parts=io['physical_packages'];byref={p['ref']:p for p in parts};loc={p['ref']:p for p in floor['placements']}
     assignment=[{'ref':p['ref'],'board':board_for(p),'side':loc[p['ref']]['side'],'fitted':not p['dnp'],'source_region':p['regions'][0],'status':'DERIVED'} for p in parts]
+    # DS-395 (2): a re-seat step that moves a part to the other face (retained-placement reseated poses) sets its side;
+    # the floorplan rows and the posed lock keep their planned face.
+    from scripts.checks.floorplan_posed_lock import face_changes
+    faces=face_changes(ROOT)
+    for row in assignment:
+        change=faces.get(row['ref'])
+        if change and change[0]==row['board']:row['side']=change[1]
     errors=validate_assignment(parts,assignment,io)
     for name,receipt in [('connectors',ports),('loom',loom)]:
         if receipt.get('partition_source_digest')!=partition_source_digest(source):errors.append(name+': partition source digest drift')
@@ -243,6 +281,7 @@ def build():
         connector.append(row)
     if flat:connector=retained['connectors']
     d=source['load_distribution'];boards=[];definitions={};supports=[];jack_reservation_receipt={}
+    fixing_sites=read(FIXING_SITES) if flat else None
     for b,s in source['boards'].items():
         selected=[p for p in parts if board_for(p)==b];uids=sorted(p['panel_uid'] for p in selected if p['panel_uid']);holes=[{'id':b+'-SUP-'+str(i+1),'center':xy,'diameter_mm':2.2} for i,xy in enumerate(s['supports_mm'])]
         if b in ('EL','P'):
@@ -251,7 +290,8 @@ def build():
                 holes.append({'id':b+'-OPT-'+str(i+1),'center':post['center_mm'],'diameter_mm':post['hole_mm']})
         # DS-359: under the FH12 flat-link family the definitions carry no K service apertures (FA stage 1b step 4b.3).
         if b=='K' and not flat:holes +=[{'id':'K-SERVICE-'+str(i+1),'center':a['center_mm'],'diameter_mm':a['diameter_mm']} for i,a in enumerate(ports['K_service_apertures'])]
-        access=access_holes(read(FIXING_SITES_PATH),b);collar_r={h['id']:r for h,r in access};holes+=[h for h,_ in access]
+        sleeves=sleeve_holes(fixing_sites,b) if flat else [];access=access_holes(fixing_sites or read(FIXING_SITES),b)
+        collar_r={h['id']:r for h,r in sleeves+access};holes+=[h for h,_ in sleeves+access];access_ids={h['id'] for h,_ in access}
         layernames=['F.Cu',*(f'In{i}.Cu' for i in range(1,s['layers']-1)),'B.Cu']
         # Owner decision 2026-10-03 (#38): six-layer jack halves are signal/AGND/signal/signal+-12V fill/+12V/signal.
         # Owner decision DS-316 (2026-12-02): eight layers give -12V its own In4 plane and +12V moves to In5.
@@ -320,13 +360,11 @@ def build():
                 holes.append({'id':'EL-PASSAGE-'+str(i+1),'center':[x,y],'diameter_mm':2*r})
         for hole in holes:
             if '-SERVICE-' in hole['id'] or '-PASSAGE-' in hole['id']:continue
-            if hole['id'] in collar_r:
-                # DS-403 (a), DS-405: the access-hole collar is the ruled keep-out circle drawn as a circumscribed
-                # 64-gon (never the bounding square) on every copper layer.
-                keepouts.append({'id':'COLLAR-'+hole['id'],'polygon':circumscribed_collar(hole['center'],collar_r[hole['id']]),'layers':layernames})
-                continue
-            x,y=hole['center'];r=1.6
-            keepouts.append({'id':'COLLAR-'+hole['id'],'polygon':[[x-r,y-r],[x+r,y-r],[x+r,y+r],[x-r,y+r]],'layers':['F.Cu'] if b=='EL' else ['F.Cu','B.Cu']})
+            x,y=hole['center'];r=collar_r.get(hole['id'],1.6)
+            polygon=sleeve_collar(x,y,r) if hole['id'] in collar_r else [[x-r,y-r],[x+r,y-r],[x+r,y+r],[x-r,y+r]]
+            # DS-403 (a), DS-405: an EL access-hole collar is drawn by the same sleeve-collar writer on every copper layer.
+            layers=layernames if hole['id'] in access_ids else ['F.Cu'] if b=='EL' else ['F.Cu','B.Cu']
+            keepouts.append({'id':'COLLAR-'+hole['id'],'polygon':polygon,'layers':layers})
         definition={'schema_version':1,'board_id':s['id'],'outline':s['outline'],'corner_radius_mm':0,'layers':s['layers'],'thickness_mm':s['thickness_mm'],'stackup':stack,'mounting_holes':holes,'keepouts':keepouts,'domains':sorted({lock_domain({'panel_uid':p['uid'],'ref':p['ref']},locked,domain_exceptions) for p in lock if p['uid'] in uids}),'placement_uids':uids,'netlist':'schematic/boards/'+s['id']+'.net','schematic':'schematic/boards/'+s['id']+'.kicad_sch','regions':regions}
         if b in ('O1','O2','O3','O4','O5'):
             # Passive adapter draft: no physical stack/material or ground-
@@ -357,6 +395,7 @@ def build():
                     for rail,polygon in jack_rail_polygons(s,d,b).items()])}
             if 'jack_terminal_transfer' in d:
                 definition['routing']['load_terminal_transfer']=d['jack_terminal_transfer']
+        if b=='K' and flat:definition['slots']=k_slots_field(read(K_SLOTS),s['outline'],keepouts)
         definitions[s['id']]=definition
         boards.append({**s,'board_key':b,'role':{'JL':'left jack interfaces, whole local islands','JR':'right jack interfaces, whole local islands','P':'all pots/toggles/buttons and complete slew/control circuits','K':'distinct rear signal core and conditional load-side power star','EL':'complete stage-indicator circuits'}.get(b,'one selected stepped octave adapter'),
                        'facing_panel':'F.Cu','status':'PROPOSAL','supply_domain':'EXT','physical_package_count':len(selected),'fitted_package_count':sum(not p['dnp'] for p in selected),'definition':'design/boards/'+s['id']+'.json',
@@ -364,6 +403,8 @@ def build():
                        'layer_reason':s['layer_reason'] if 'layer_reason' in s else 'Eight layers (owner decision DS-316, 2026-12-02): F/In2/In3/In6/B signals, In1 AGND, -12V plane on In4 and +12V plane on In5; six layers left 435 open edges and 21 open -12V edges on JR (DS-317); dielectric stack not modelled' if s['layers']==8 else 'Six layers (owner decision 2026-10-03, #38): F/In2/In3/B signals, In1 AGND, -12V fill on In3 and +12V plane on In4; four layers failed the cut-line routing bound' if s['layers']==6 and b in JACK_BOARDS else 'Six layers (#43, same stack as the jack halves): F/In2/In3/B signals, In1 AGND, -12V fill on In3 and +12V plane on In4; four layers failed the cut-line routing bound after locality placement' if s['layers']==6 else 'Four layers: inner AGND plus rail planes; 2 oz plane-resistance requirement' if s['layers']==4 else 'EL 0.4 mm two-layer exception: complete sparse local LED loops, rear AGND fill and quiet signal returns' if b=='EL' else 'Passive selector adapter; two layers with local return fill; no sensitive storage circuit',
                        'field_status':{'id':'DERIVED','physical_package_count':'DERIVED','fitted_package_count':'DERIVED','outline':'PROPOSAL','face_z_mm':'PROPOSAL','thickness_mm':'PROPOSAL','layers':'PROPOSAL','copper_oz':'PROPOSAL'}})
         for h in holes:
+            # DS-389: the sleeve holes are fixings of fixing-sites.json, not M2 support posts; partition.json supports
+            # keep the support list (R3).
             if '-SERVICE-' in h['id'] or '-PASSAGE-' in h['id'] or h['id'] in collar_r:continue
             supports.append({'id':h['id'],'board':b,'position_mm':h['center'],'pcb_hole_mm':h['diameter_mm'],'post_diameter_mm':2,'collar_diameter_mm':3.2,'status':'PROPOSAL custom captive M2 shoulder support; exact fastener order codes/strength OPEN #65; selectors #55','load_path':'enclosure side carrier to board; panel clamp/bushing/body carrier reacts operation; no connector/solder structural load'})
     rwire=d['hot_resistance_requirement_ohm_per_m']*d['max_wire_length_mm']/1000+d['combined_termination_resistance_ohm'];rp=rwire+d['rail_plane_resistance_ceiling_ohm'];rg=rwire+d['return_plane_resistance_ceiling_ohm'];drop={rail:(amps*rp+d['single_return_max_A']*rg)*1000 for rail,amps in d['rail_max_A'].items()}

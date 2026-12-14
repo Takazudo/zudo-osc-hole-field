@@ -1,0 +1,30 @@
+{
+ "schema_version": 1,
+ "kind": "retained re-seat step",
+ "step": "T4 step 3: P-K-P-L06.01.01 connector pose",
+ "decision": "DS-391 (2)",
+ "cause": "P-K-P-L06.01.01 rebound to its T1 R5 site (DS-383, DS-389, DS-390; 9fe7846b): both FH12 ends take the link-gate connector fields; the origin sits 0.3 mm from the field centre toward the tail, as for every placed FH12 end (front end angle 180, K end angle 0); side and angle unchanged",
+ "source": {
+  "path": "design/stack/geometry/links/link-gate.json",
+  "sha256": "d53f891ce8aa3eba3bbe9e70d49e1cb2fe0de56c80a8ba4f809e2386027098df",
+  "pointer": "links[id=P-K-P-L06.01.01].geometry.front_connector, .K_connector"
+ },
+ "boards": {
+  "osc-control": {
+   "J703501": {
+    "x_mm": 31.5,
+    "y_mm": 219.25,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   }
+  },
+  "osc-core": {
+   "J703502": {
+    "x_mm": 31.5,
+    "y_mm": 249.35,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   }
+  }
+ }
+}

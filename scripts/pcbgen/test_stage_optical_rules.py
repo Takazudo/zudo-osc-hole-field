@@ -77,26 +77,26 @@ class StageOpticalRules(unittest.TestCase):
         # In1.Cu carries the plane only: a power layer (no tracks, vias pass); the other layers keep the default type.
         self.assertEqual([r.get('layer_type') for r in d['stackup']],[None,'power',None,None])
 
-    def test_access_collar_is_a_circumscribed_polygon(self):
-        # DS-405: the EL-ACCESS-SLV-L2 keep-out is a regular polygon of at least 64 sides circumscribed on the ruled
-        # circle (r 3.75 mm on EL): no edge inside the circle, no vertex more than 0.01 mm beyond it (the DS-405 test
-        # limit, as wt-b's test_sleeve_collars; circumscribed_collar itself writes at most 0.005 mm).
-        import math
-        d=json.loads((ROOT/'design/boards/osc-stage-optical.json').read_text())
-        (hole,)=[h for h in d['mounting_holes'] if h['id']=='EL-ACCESS-SLV-L2']
-        (collar,)=[k for k in d['keepouts'] if k['id']=='COLLAR-EL-ACCESS-SLV-L2']
-        sites=json.loads((ROOT/'design/stack/fixings/fixing-sites.json').read_text())
-        (ruled,)=[h for h in sites['access_holes'] if h['id']=='EL-ACCESS-SLV-L2']
-        r=ruled['keepout_radius_mm'];self.assertEqual(r,3.75);(x,y)=hole['center'];pts=collar['polygon']
-        self.assertGreaterEqual(len(pts),64)
+    def test_access_collar_is_drawn_by_the_sleeve_collar_writer(self):
+        # DS-405, DS-406 (4): after the wt-b merge the EL-ACCESS-SLV-L2 keep-out is written by partition35.sleeve_collar
+        # (the one collar writer; circumscribed_collar is deleted) on every copper layer, and each zone on the EL board
+        # contains the ruled circle with at most 0.01 mm excess, the limits of scripts/checks/test_sleeve_collars.py.
+        import math,re
+        from scripts.checks.partition35 import sleeve_collar
+        from scripts.checks.test_sleeve_collars import EXCESS_MM,FLOAT_MM,OFFSET,edge_dist
+        d,hole,collar,ruled=self.collar()
+        r=ruled['keepout_radius_mm'];self.assertEqual(r,3.75);(x,y)=hole['center']
+        self.assertEqual(collar['polygon'],sleeve_collar(x,y,r))
+        self.assertGreaterEqual(len(collar['polygon']),64)
         self.assertEqual(collar['layers'],['F.Cu','In1.Cu','In2.Cu','B.Cu'])
-        for i,(px,py) in enumerate(pts):
-            qx,qy=pts[(i+1)%len(pts)]
-            self.assertLessEqual(math.hypot(px-x,py-y)-r,.01)
-            self.assertGreater(math.hypot((px+qx)/2-x,(py+qy)/2-y),r)
-        from scripts.checks.partition35 import circumscribed_collar
-        with self.assertRaises(ValueError):circumscribed_collar((0,0),r,32)
-
+        text=(ROOT/'boards/osc-stage-optical/osc-stage-optical.kicad_pcb').read_text();c=(x+OFFSET[0],y+OFFSET[1]);faces=[]
+        for m in re.finditer(r'\(name "pcbgen:osc-stage-optical:keepout:COLLAR-EL-ACCESS-SLV-L2:([^"]+)"\)',text):
+            start=text.index('(pts',m.end());end=text.index(')\n',text.index('\t\t\t)',start))
+            pts=[(float(a),float(b)) for a,b in re.findall(r'\(xy ([-\d.]+) ([-\d.]+)\)',text[start:end])]
+            self.assertGreaterEqual(min(edge_dist(c,a,b) for a,b in zip(pts,pts[1:]+pts[:1])),r-FLOAT_MM,m.group(1))
+            self.assertLessEqual(max(math.dist(c,q) for q in pts)-r,EXCESS_MM,m.group(1))
+            faces.append(m.group(1))
+        self.assertEqual(sorted(faces),['B.Cu','F.Cu','In1.Cu','In2.Cu'])
 
     def collar(self):
         d=json.loads((ROOT/'design/boards/osc-stage-optical.json').read_text())
@@ -118,18 +118,19 @@ class StageOpticalRules(unittest.TestCase):
         return gap
 
     def test_collar_holds_the_ds405_containment_rule(self):
-        # DS-405, held by DS-406 (4) until wt-b's sleeve collar writer replaces circumscribed_collar: the current EL
-        # polygon contains the ruled circle (every edge segment outside it) and exceeds it by at most 0.01 mm.
+        # DS-405, DS-406 (4): the EL polygon from the sleeve collar writer contains the ruled circle (every edge segment
+        # outside it) and exceeds it by at most 0.01 mm, the limit of scripts/checks/test_sleeve_collars.py.
         import math
+        from scripts.checks.test_sleeve_collars import EXCESS_MM
         _,hole,collar,ruled=self.collar();r=ruled['keepout_radius_mm'];c=hole['center'];pts=collar['polygon']
         def excess(pts):return max(math.hypot(px-c[0],py-c[1]) for px,py in pts)-r
         self.assertGreater(self.edge_gap(c,pts),r)
-        self.assertLessEqual(excess(pts),.01)
+        self.assertLessEqual(excess(pts),EXCESS_MM)
         # Mutations: a polygon pulled 0.01 mm inside fails containment; one pushed 0.02 mm out fails the excess bound.
         shrink=[[c[0]+(px-c[0])*(r-.01)/r,c[1]+(py-c[1])*(r-.01)/r] for px,py in pts]
         self.assertLessEqual(self.edge_gap(c,shrink),r)
         grow=[[c[0]+(px-c[0])*(r+.02)/r,c[1]+(py-c[1])*(r+.02)/r] for px,py in pts]
-        self.assertGreater(excess(grow),.01)
+        self.assertGreater(excess(grow),EXCESS_MM)
 
     def test_placement_region_contains_the_collar_zone_which_contains_the_circle(self):
         # DS-406 (2): the region scripts/pcbgen/place.py refuses on each face (the mounting-hole square of hole/2 plus

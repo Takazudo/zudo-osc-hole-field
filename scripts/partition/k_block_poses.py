@@ -59,6 +59,13 @@ def find(grid, rel, target, gap):
     return round(xx / s - rel[0], 3), round(yy / s - rel[1], 3)
 
 
+def staged(reloc):
+    """Addendum 11 T2 (DS-387 (4)): the relocated references that take no K pose until the T5 re-seat: the members of
+    a panel-tie (S3) block and the staged members of a placed block. They sit at sync staging on K."""
+    return sorted({m for b in reloc['blocks'] for m in b['members'] if b.get('panel_tie')}
+                  | {m for b in reloc['blocks'] for m in b.get('staged_members', ())})
+
+
 def poses():
     global SHAPES
     SHAPES = _Shapes()
@@ -75,6 +82,7 @@ def poses():
         nets.setdefault(u['ref'], {}).update(u['pins'])
     k_rows = {r['ref']: r for r in pins if r['board'] == 'K'}
     moved = {r for b in reloc['blocks'] for r in b['members']}
+    # S3 parts (panel-tie blocks) leave JR but take no K pose until T5; their pre-move poses are not K obstacles
     reflow = ROOT / 'design/partition/reflow-pins.json'
     if reflow.exists():
         # MC04-S7 Revision 5: every pre-move K pose of reflow-pins.json is an obstacle (the reflow pins, the swapped
@@ -103,9 +111,12 @@ def poses():
     out = {}
     pk = {p['ref']: p for p in io['physical_packages']}
     for b in reloc['blocks']:
+        if b.get('panel_tie'):
+            continue  # listed by staged(), not placed
         ic = front[(b['from_board'], b['ic'])]
         target = (ic['x_mm'], ic['y_mm'])
-        rest = [m for m in b['members'] if m != b['ic']]
+        staged = set(b.get('staged_members', ()))
+        rest = [m for m in b['members'] if m != b['ic'] and m not in staged]
         bypass = sorted(m for m in rest if owner.get(m) == b['ic'])
         best = None
         # the IC and its bypass capacitors as the floorplan's rigid cluster (bypass_cells), turned to the IC's front
@@ -165,14 +176,18 @@ def main():
     a = ap.parse_args()
     reloc, out = poses()
     for b in reloc['blocks']:
-        b['k_poses'] = out[b['ic']]
+        if b['ic'] in out:
+            b['k_poses'] = out[b['ic']]
     text = json.dumps(reloc, indent=1) + '\n'
     if a.check:
         if RELOCATION.read_text() != text:
             raise SystemExit('K block poses drift')
     else:
         RELOCATION.write_text(text)
+    print('staged until T5: %d references in %d blocks' % (len(staged(reloc)), sum(1 for b in reloc['blocks'] if 'k_poses' not in b)))
     for b in reloc['blocks']:
+        if 'k_poses' not in b:
+            continue
         ic = b['k_poses'][b['ic']]
         far = max(math.hypot(p['x_mm'] - ic['x_mm'], p['y_mm'] - ic['y_mm']) for p in b['k_poses'].values())
         print(b['ic'], ic, 'farthest member %.2f mm' % far)

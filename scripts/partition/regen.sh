@@ -17,7 +17,14 @@ done
 # MC04-S7: K poses of the moved function blocks (design/partition/k-block-relocation.json), in the floorplan model.
 python3 scripts/partition/reflow_pins.py "${args[@]}"
 python3 scripts/partition/k_block_poses.py "${args[@]}"
+# Addendum 11 T2 (DS-387 (3)): the retained poses of the parts the relocation moves off a front board are withdrawn.
+python3 scripts/pcbgen/retained_withdraw.py "${args[@]}"
+# Addendum 11 T4 (DS-391 (2)): the recorded re-seat steps (design/partition/retained-reseat/) follow the withdrawal
+# inside retained_withdraw.py. DS-393 (1): the floorplan holds the posed parts at their locked rows.
+python3 scripts/checks/floorplan_posed_lock.py --check
 for script in partition35_floorplan partition35_loom partition35_mechanical partition35 partition35_drawing; do
   python3 "scripts/checks/$script.py" "${args[@]}"
 done
+# Addendum 11 T2 (DS-387 (2)): the FH12 allocation of the S3 state, from io-partition.json and partition.json.
+python3 scripts/stack/geometry/link_net_allocation.py --fh12-s3 "${args[@]}"
 bash scripts/kicad/run.sh python3 scripts/checks/partition35_orientation.py "${args[@]}"

@@ -84,14 +84,18 @@ def obstacles(board,eligible):
    if is_through(pad):out.append((board_box(pad.GetBoundingBox()),'both','through-pad:'+fp.GetReference(),True))
  return out
 
+SLOT_KEEPOUT_GROW_MM=0.5
+
 def is_clear(box,side,region,definition,obs):
  if not (box.x0>=region.rect.x0+region.edge-1e-6 and box.x1<=region.rect.x1-region.edge+1e-6 and box.y0>=region.rect.y0+region.edge-1e-6 and box.y1<=region.rect.y1-region.edge+1e-6):return False
  if not inside_outline(box,list(definition.outline),region.edge):return False
- # Slots and notches are board edge too: the same edge clearance, and contact is rejected as for the outline.
+ # Slots and notches are board edge too, and each is a placer keep-out grown by SLOT_KEEPOUT_GROW_MM (DS-345 gate G3,
+ # Addendum 11 T3): a courtyard keeps the larger of that growth and the region's edge clearance from a cut-out.
+ slot_gap=max(region.edge,SLOT_KEEPOUT_GROW_MM)
  for (x0,y0,x1,y1),parts in slot_cutouts(definition):
-  if box.intersects(Box(x0,y0,x1,y1),region.edge+1e-6):
+  if box.intersects(Box(x0,y0,x1,y1),slot_gap+1e-6):
    d=cutout_rect_distance(parts,box.x0,box.y0,box.x1,box.y1)
-   if d<=0 or d<region.edge-1e-6:return False
+   if d<=0 or d<slot_gap-1e-6:return False
  for hole in definition.mounting_holes:
   x,y=hole['center'];r=hole['diameter_mm']/2+region.mounting
   if box.intersects(Box(x-r,y-r,x+r,y+r)):return False

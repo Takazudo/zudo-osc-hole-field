@@ -1,0 +1,664 @@
+{
+ "record": "Addendum 11 T2 (5c) census at 10c723e7 against 60530366 (da04f759 plus the DS-387 ruling and the test_ci_job_split fix)",
+ "recorder": "scripts/stack/studies/fa_stage1b/census.py (DS-374)",
+ "commit": "10c723e7",
+ "base_commit": "60530366",
+ "summary_head": {
+  "current": {
+   "error": 82,
+   "fail": 107,
+   "pass": 5116,
+   "skip": 35
+  },
+  "pinned_current_tree": {
+   "error": 32,
+   "fail": 52,
+   "pass": 395
+  }
+ },
+ "command": "heavy-guard -- uv run (numerical requirements) census.py run ROOT OUT --jobs 2, base in a scratch worktree at 60530366 after regen-all --check; census.py compare",
+ "rows": 71,
+ "unclassified": 0,
+ "rows_detail": [
+  {
+   "directory": "design/spec",
+   "test": "modules.test_jack_normals.JackNormals.test_a_shared_family_or_missing_jack_is_refused",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (jack TN to AGND, item 6); passes"
+  },
+  {
+   "directory": "design/spec",
+   "test": "modules.test_jack_normals.JackNormals.test_every_other_jack_keeps_tn_open",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (jack TN to AGND, item 6); passes"
+  },
+  {
+   "directory": "design/spec",
+   "test": "modules.test_jack_normals.JackNormals.test_exactly_the_22_s3_inputs_are_grounded",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (jack TN to AGND, item 6); passes"
+  },
+  {
+   "directory": "design/spec/cells",
+   "test": "test_sweep_precision_vendor.PrecisionVendorSweepGate.test_original_network_returns_nonzero_for_supported_failure",
+   "base": "fail",
+   "head": "pass",
+   "base_signature": "AssertionError: '0/1 pass; 1 fail' not found in '' : Traceback (most recent call last):",
+   "head_signature": null,
+   "class": "nondeterministic: flips both ways in its two discovery roots, as in the f48bcf50 and dc4ed948 records; reads no T2 input"
+  },
+  {
+   "directory": "design/spec/modules",
+   "test": "test_jack_normals.JackNormals.test_a_shared_family_or_missing_jack_is_refused",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (jack TN to AGND, item 6); passes"
+  },
+  {
+   "directory": "design/spec/modules",
+   "test": "test_jack_normals.JackNormals.test_every_other_jack_keeps_tn_open",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (jack TN to AGND, item 6); passes"
+  },
+  {
+   "directory": "design/spec/modules",
+   "test": "test_jack_normals.JackNormals.test_exactly_the_22_s3_inputs_are_grounded",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (jack TN to AGND, item 6); passes"
+  },
+  {
+   "directory": "design/standard",
+   "test": "test_check_standard_tn.TnExceptions.test_a_changed_list_or_default_is_caught",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (electrical-standard TN exception, item 5); passes"
+  },
+  {
+   "directory": "design/standard",
+   "test": "test_check_standard_tn.TnExceptions.test_tracked_standard_lists_the_22_inputs",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (electrical-standard TN exception, item 5); passes"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_family_reuse.FamilyReuse.test_determinism",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: {'bas[119186 chars]n': 'ee0094e852f54c48a7a1c35f762f1132ecb5df0f8[11164 chars]83'}} != {'bas[119186 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[10702 chars]83'}}",
+   "head_signature": "AssertionError: {'bas[119186 chars]n': '58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9[11383 chars]83'}} != {'bas[119186 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[10702 chars]83'}}",
+   "class": "baseline failure at base; its quoted partition hash follows the partition.json sha256 (ee0094e852f5... -> 58ea1afde08c...) changed by the S3 move"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_instrument_readiness.ReadinessTests.test_saved_report_hashes_detect_input_drift",
+   "base": "pass",
+   "head": "fail",
+   "base_signature": null,
+   "head_signature": "AssertionError: '4a9184ca49add199e7f9b4ae7e522dc7fbdc48e739f51c0393e028496f9cdd35' != '0f32d6419bc8f603a8c08909e377fdf5e1b49d3e99ec51d4b49ad4e4ade274ac'",
+   "class": "pass->fail at 10c723e7 only: the readiness report quotes the fa-contact-bounds.json sha256, re-run in 10c723e7; ebce7491 regenerates the report (regen-all write and --check PASS) and the module passes there (targeted run, 9 passed)"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_mult_common_board.MultCommon.test_deterministic_artifacts",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: {'bas[95308 chars]n': 'ee0094e852f54c48a7a1c35f762f1132ecb5df0f8[13651 chars]ce']} != {'bas[95308 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[13189 chars]ce']}",
+   "head_signature": "AssertionError: {'bas[95308 chars]n': '58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9[13870 chars]ce']} != {'bas[95308 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[13189 chars]ce']}",
+   "class": "baseline failure at base; its quoted partition hash follows the partition.json sha256 (ee0094e852f5... -> 58ea1afde08c...) changed by the S3 move"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_osc_pcb_checkpoint.OscPcbCheckpoint.test_metadata_successor_keeps_adoption_bound_to_adopted_bytes",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: '3c2517d8228869fe61d37f748189737121d9045f219637b379b51aaeeb95276f' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'",
+   "head_signature": "AssertionError: '1f084c1cbf893d56fc79e9fe3b887b0610278ba32954b5a35343ce77af0f347e' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'",
+   "class": "baseline failure at base; its quoted K hash follows the K board sha256 (3c2517d8... -> 1f084c1c...) changed by the S3 K re-sync (357 staged footprints)"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_panel_tie_kinds.RelocationFlags.test_current_relocation_file_admits_exactly_the_ruled_ties",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "DS-387 (4) test change in 905f9906: the relocation-flag test is rewritten for the S3 panel-tie kinds (old, new and reason in the test)"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_panel_tie_kinds.RelocationFlags.test_current_relocation_file_admits_no_unmarked_instance",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "DS-387 (4) test change in 905f9906: the relocation-flag test is rewritten for the S3 panel-tie kinds (old, new and reason in the test)"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_panel_tie_kinds.RelocationFlags.test_current_relocation_file_admits_nothing",
+   "base": "pass",
+   "head": null,
+   "base_signature": null,
+   "head_signature": null,
+   "class": "DS-387 (4) test change in 905f9906: the relocation-flag test is rewritten for the S3 panel-tie kinds (old, new and reason in the test)"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_partition35_loom.ArchitectureMarginTests.test_full_endpoint_volume_collisions_are_not_omitted",
+   "base": "error",
+   "head": "error",
+   "base_signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A",
+   "head_signature": "ValueError: GH header slots run short for /M4B/C2169e5_LED_K",
+   "class": "retired GH packer (historical, wire-harness design, DS-376 (4)); the first short net is now a T2 LED tie crossing (/M4B/C2169e5_LED_K) instead of /O2/SUB_SEL_A"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_partition35_loom.ArchitectureMarginTests.test_generated_depth_receipts_follow_a_changed_plane",
+   "base": "error",
+   "head": "error",
+   "base_signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A",
+   "head_signature": "ValueError: GH header slots run short for /M4B/C2169e5_LED_K",
+   "class": "retired GH packer (historical, wire-harness design, DS-376 (4)); the first short net is now a T2 LED tie crossing (/M4B/C2169e5_LED_K) instead of /O2/SUB_SEL_A"
+  },
+  {
+   "directory": "scripts/partition",
+   "test": "test_k_block_poses.Poses.test_staged_list_is_empty_after_t5",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "DS-387 (4) test change in 905f9906: k_block_poses staged() (old, new and reason in the test)"
+  },
+  {
+   "directory": "scripts/partition",
+   "test": "test_k_block_poses.Poses.test_staged_list_is_the_relocation_set_until_t5",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "DS-387 (4) test change in 905f9906: k_block_poses staged() (old, new and reason in the test)"
+  },
+  {
+   "directory": "scripts/partition",
+   "test": "test_link_family_allocation.LinkFamilyAllocation.test_a_changed_file_breaks_the_tie",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (DS-387 (2) allocation writer and projection hash); passes"
+  },
+  {
+   "directory": "scripts/partition",
+   "test": "test_link_family_allocation.LinkFamilyAllocation.test_only_jr_links_differ_and_link_ids_stay",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (DS-387 (2) allocation writer and projection hash); passes"
+  },
+  {
+   "directory": "scripts/partition",
+   "test": "test_link_family_allocation.LinkFamilyAllocation.test_projection_names_the_s3_file_with_its_hash",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (DS-387 (2) allocation writer and projection hash); passes"
+  },
+  {
+   "directory": "scripts/partition",
+   "test": "test_link_family_allocation.LinkFamilyAllocation.test_s3_file_names_its_writer_and_the_unchanged_sub_file",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (DS-387 (2) allocation writer and projection hash); passes"
+  },
+  {
+   "directory": "scripts/partition",
+   "test": "test_link_family_allocation.LinkFamilyAllocation.test_s3_gates_recorded",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (DS-387 (2) allocation writer and projection hash); passes"
+  },
+  {
+   "directory": "scripts/pcbgen",
+   "test": "test_local_repair_scope.LocalRepairScopeTests.test_bounded_repair_limits_victims_and_requires_a_target_inside[cut={'2', '8', '9', '5', '3', '4', '6', '10', '0', '7', '1', '11', '12'}]",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "subtest id only: the set-valued subtest parameter prints in hash-seed order; same three cuts, all pass"
+  },
+  {
+   "directory": "scripts/pcbgen",
+   "test": "test_local_repair_scope.LocalRepairScopeTests.test_bounded_repair_limits_victims_and_requires_a_target_inside[cut={'5', '3', '9', '2', '7', '6', '8', '4', '10', '11', '0', '12', '1'}]",
+   "base": "pass",
+   "head": null,
+   "base_signature": null,
+   "head_signature": null,
+   "class": "subtest id only: the set-valued subtest parameter prints in hash-seed order; same three cuts, all pass"
+  },
+  {
+   "directory": "scripts/pcbgen",
+   "test": "test_native_component_fields.NativeComponentFieldsTests.test_complete_inventory_and_distinct_native_properties",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: 3765 != 3787",
+   "head_signature": "AssertionError: 4122 != 3787",
+   "class": "registered in design/partition/fa-test-register.json (DS-387 history row: 3765 -> 4122 != 3787)"
+  },
+  {
+   "directory": "scripts/pcbgen",
+   "test": "test_retained_withdraw.Withdraw.test_357_removed_from_jr_and_remaining_poses_byte_equal",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (DS-387 (3) retained-pose withdrawal); passes"
+  },
+  {
+   "directory": "scripts/pcbgen",
+   "test": "test_retained_withdraw.Withdraw.test_check_refs_stays_strict",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (DS-387 (3) retained-pose withdrawal); passes"
+  },
+  {
+   "directory": "scripts/pcbgen",
+   "test": "test_retained_withdraw.Withdraw.test_files_are_fresh",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (DS-387 (3) retained-pose withdrawal); passes"
+  },
+  {
+   "directory": "scripts/pcbgen",
+   "test": "test_retained_withdraw.Withdraw.test_source_provenance_is_kept_and_the_file_still_loads",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (DS-387 (3) retained-pose withdrawal); passes"
+  },
+  {
+   "directory": "scripts/pcbgen",
+   "test": "test_retained_withdraw.Withdraw.test_withdraw_is_idempotent_and_touches_nothing_else",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (DS-387 (3) retained-pose withdrawal); passes"
+  },
+  {
+   "directory": "scripts/pcbgen",
+   "test": "test_retained_withdraw.Withdraw.test_withdrawn_refs_are_the_staged_s3_set",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (DS-387 (3) retained-pose withdrawal); passes"
+  },
+  {
+   "directory": "scripts/schgen",
+   "test": "test_check_board_erc.Projection.test_split_warning_with_a_non_passive_far_pin",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (split warning with a non-passive far pin); passes"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.PlantedFindings.test_ceramic_without_listed_move",
+   "base": "fail",
+   "head": "error",
+   "base_signature": "AssertionError: False is not true",
+   "head_signature": "StopIteration: ",
+   "class": "FA7 stale row design/stack/fixings/fixing-sites.json (scripts/stack/studies/fa_stage1c/records/fa7-consumers.json, closes in step 5d): the ruled SLV-U2 part move names JR R8436, which the S3 move stages on K, so the checker finds no JR footprint (StopIteration); Staleness rows were failing at base"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.PlantedFindings.test_dropped_site_made_active",
+   "base": "pass",
+   "head": "error",
+   "base_signature": null,
+   "head_signature": "StopIteration: ",
+   "class": "FA7 stale row design/stack/fixings/fixing-sites.json (scripts/stack/studies/fa_stage1c/records/fa7-consumers.json, closes in step 5d): the ruled SLV-U2 part move names JR R8436, which the S3 move stages on K, so the checker finds no JR footprint (StopIteration); Staleness rows were failing at base"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.PlantedFindings.test_free_position_inside_a_keepout",
+   "base": "pass",
+   "head": "error",
+   "base_signature": null,
+   "head_signature": "StopIteration: ",
+   "class": "FA7 stale row design/stack/fixings/fixing-sites.json (scripts/stack/studies/fa_stage1c/records/fa7-consumers.json, closes in step 5d): the ruled SLV-U2 part move names JR R8436, which the S3 move stages on K, so the checker finds no JR footprint (StopIteration); Staleness rows were failing at base"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.PlantedFindings.test_part_without_free_position_and_no_decision",
+   "base": "pass",
+   "head": "error",
+   "base_signature": null,
+   "head_signature": "StopIteration: ",
+   "class": "FA7 stale row design/stack/fixings/fixing-sites.json (scripts/stack/studies/fa_stage1c/records/fa7-consumers.json, closes in step 5d): the ruled SLV-U2 part move names JR R8436, which the S3 move stages on K, so the checker finds no JR footprint (StopIteration); Staleness rows were failing at base"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.PlantedFindings.test_part_without_listed_move",
+   "base": "pass",
+   "head": "error",
+   "base_signature": null,
+   "head_signature": "StopIteration: ",
+   "class": "FA7 stale row design/stack/fixings/fixing-sites.json (scripts/stack/studies/fa_stage1c/records/fa7-consumers.json, closes in step 5d): the ruled SLV-U2 part move names JR R8436, which the S3 move stages on K, so the checker finds no JR footprint (StopIteration); Staleness rows were failing at base"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.PlantedFindings.test_ruled_site_moved_onto_a_pad_fails",
+   "base": "pass",
+   "head": "error",
+   "base_signature": null,
+   "head_signature": "StopIteration: ",
+   "class": "FA7 stale row design/stack/fixings/fixing-sites.json (scripts/stack/studies/fa_stage1c/records/fa7-consumers.json, closes in step 5d): the ruled SLV-U2 part move names JR R8436, which the S3 move stages on K, so the checker finds no JR footprint (StopIteration); Staleness rows were failing at base"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.PlantedFindings.test_spacing",
+   "base": "pass",
+   "head": "error",
+   "base_signature": null,
+   "head_signature": "StopIteration: ",
+   "class": "FA7 stale row design/stack/fixings/fixing-sites.json (scripts/stack/studies/fa_stage1c/records/fa7-consumers.json, closes in step 5d): the ruled SLV-U2 part move names JR R8436, which the S3 move stages on K, so the checker finds no JR footprint (StopIteration); Staleness rows were failing at base"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.PlantedFindings.test_stale_pin",
+   "base": "pass",
+   "head": "error",
+   "base_signature": null,
+   "head_signature": "StopIteration: ",
+   "class": "FA7 stale row design/stack/fixings/fixing-sites.json (scripts/stack/studies/fa_stage1c/records/fa7-consumers.json, closes in step 5d): the ruled SLV-U2 part move names JR R8436, which the S3 move stages on K, so the checker finds no JR footprint (StopIteration); Staleness rows were failing at base"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.RuledList.test_the_ruled_list_passes_the_checker",
+   "base": "fail",
+   "head": "error",
+   "base_signature": "AssertionError: Lists differ: [('stale', 'files_sha256 boards/osc-control/o[1097 chars]ve')] != [('site', 'SLV-U1: board edge of K within 3.80 mm')]",
+   "head_signature": "StopIteration: ",
+   "class": "FA7 stale row design/stack/fixings/fixing-sites.json (scripts/stack/studies/fa_stage1c/records/fa7-consumers.json, closes in step 5d): the ruled SLV-U2 part move names JR R8436, which the S3 move stages on K, so the checker finds no JR footprint (StopIteration); Staleness rows were failing at base"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.Staleness.test_regenerated_json_equals_the_retained_file",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: '{\\n [439 chars]trol-layout.kicad_pcb\": \"bd4530a78f5b6ca0e6623[74934 chars]n}\\n' != '{\\n [439 chars]trol-routed-draft.kicad_pcb\": \"111c5af77fa5fff[67303 chars]n}\\n' : stale; regenerate with: python3 scripts/stack/fixings/fixings.py",
+   "head_signature": "AssertionError: '{\\n [439 chars]trol-layout.kicad_pcb\": \"bd4530a78f5b6ca0e6623[74545 chars]n}\\n' != '{\\n [439 chars]trol-routed-draft.kicad_pcb\": \"111c5af77fa5fff[67303 chars]n}\\n' : stale; regenerate with: python3 scripts/stack/fixings/fixings.py",
+   "class": "FA7 stale row design/stack/fixings/fixing-sites.json (scripts/stack/studies/fa_stage1c/records/fa7-consumers.json, closes in step 5d): the ruled SLV-U2 part move names JR R8436, which the S3 move stages on K, so the checker finds no JR footprint (StopIteration); Staleness rows were failing at base"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.Staleness.test_regenerated_readme_equals_the_retained_file",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: '# Fi[2742 chars]59 | 11 | C8117, R8105, R8106, U8103, U215 | n[14422 chars]s.\\n' != '# Fi[2742 chars]59 | 3 | U8103 | none |\\n| ALT-L1-A | alternat[14900 chars]s.\\n'",
+   "head_signature": "AssertionError: '# Fi[2742 chars]59 | 11 | C8117, R8105, R8106, U8103, U215 | n[14267 chars]s.\\n' != '# Fi[2742 chars]59 | 3 | U8103 | none |\\n| ALT-L1-A | alternat[14900 chars]s.\\n'",
+   "class": "FA7 stale row design/stack/fixings/fixing-sites.json (scripts/stack/studies/fa_stage1c/records/fa7-consumers.json, closes in step 5d): the ruled SLV-U2 part move names JR R8436, which the S3 move stages on K, so the checker finds no JR footprint (StopIteration); Staleness rows were failing at base"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_displaced_k_ic_packages_keys_are_fixed",
+   "base": "pass",
+   "head": "error",
+   "base_signature": null,
+   "head_signature": "KeyError: ('JR', 'U4647')",
+   "class": "FA7 stale row design/stack/geometry/links/link-gate.json (fa7-consumers.json, record staleness, closes in step 5d): the record keys displaced packages by (JR, U4647), which the S3 move stages on K; the other rows were failing at base with board-derived lists"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_replaced_footprint_on_an_earlier_replaced_one_fails",
+   "base": "pass",
+   "head": "error",
+   "base_signature": null,
+   "head_signature": "KeyError: ('JR', 'U4647')",
+   "class": "FA7 stale row design/stack/geometry/links/link-gate.json (fa7-consumers.json, record staleness, closes in step 5d): the record keys displaced packages by (JR, U4647), which the S3 move stages on K; the other rows were failing at base with board-derived lists"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_replaced_footprint_on_an_obstacle_fails",
+   "base": "pass",
+   "head": "error",
+   "base_signature": null,
+   "head_signature": "KeyError: ('JR', 'U4647')",
+   "class": "FA7 stale row design/stack/geometry/links/link-gate.json (fa7-consumers.json, record staleness, closes in step 5d): the record keys displaced packages by (JR, U4647), which the S3 move stages on K; the other rows were failing at base with board-derived lists"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_replacement_out_of_the_ds97_order_fails",
+   "base": "pass",
+   "head": "error",
+   "base_signature": null,
+   "head_signature": "KeyError: ('JR', 'U4647')",
+   "class": "FA7 stale row design/stack/geometry/links/link-gate.json (fa7-consumers.json, record staleness, closes in step 5d): the record keys displaced packages by (JR, U4647), which the S3 move stages on K; the other rows were failing at base with board-derived lists"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_review_3_outside_figure_counts_against_the_active_fixings",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: 'Q4305' not found in {'RB2102', 'U4122', 'U4619', 'R1239', 'D2213', 'RVO1207', 'RB1221', 'RB1239', 'R4393', 'R2231', 'U1419', 'RB1226', 'RB1237', 'C2213', 'C1256', 'R4420', 'R4421', 'C303', 'R2382', 'R2364', 'U1221', 'RB1222', 'RB1227', 'D4332', 'R2164', 'R2241', 'R2221', 'R1247', 'C1257', 'U4544', 'TP304', 'D2222', 'R1588', 'U2211', 'R1285', 'U1219', 'RB1235', 'R2381', 'TP302', 'U",
+   "head_signature": "AssertionError: 'Q4305' not found in {'R8452', 'RB2102', 'R4421', 'R1246', 'R2122', 'C4516', 'R4420', 'R2240', 'U4205', 'R1239', 'R2164', 'R2235', 'R4566', 'RB1235', 'R8485', 'C306', 'U8418', 'U1419', 'R8316', 'R2221', 'R2231', 'C1256', 'R1274', 'C1254', 'D8408', 'C1258', 'R8491', 'C303', 'RB1237', 'RB1226', 'RB1239', 'U4502', 'C2213', 'U4336', 'D4332', 'RB1236', 'R2241', 'U1219', 'U1220', 'RB4333",
+   "class": "FA7 stale row design/stack/geometry/links/link-gate.json (fa7-consumers.json, record staleness, closes in step 5d): the record keys displaced packages by (JR, U4647), which the S3 move stages on K; the other rows were failing at base with board-derived lists"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_shift_outside_its_step_fails",
+   "base": "pass",
+   "head": "error",
+   "base_signature": null,
+   "head_signature": "KeyError: ('JR', 'U4647')",
+   "class": "FA7 stale row design/stack/geometry/links/link-gate.json (fa7-consumers.json, record staleness, closes in step 5d): the record keys displaced packages by (JR, U4647), which the S3 move stages on K; the other rows were failing at base with board-derived lists"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.RetainedFiles.test_p_small_best_option_equals_a_fresh_generation",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: '{\"K_[16 chars]Cu\": 60, \"F.Cu\": 38, \"by_fields_only\": 28, \"by[1588 chars] 1}}' != '{\"K_[16 chars]Cu\": 111, \"F.Cu\": 36, \"by_fields_only\": 69, \"b[1591 chars] 0}}'",
+   "head_signature": "AssertionError: '{\"K_[16 chars]Cu\": 72, \"F.Cu\": 38, \"by_fields_only\": 37, \"by[1591 chars] 1}}' != '{\"K_[16 chars]Cu\": 111, \"F.Cu\": 36, \"by_fields_only\": 69, \"b[1591 chars] 0}}'",
+   "class": "FA7 stale row design/stack/geometry/links/link-gate.json (fa7-consumers.json, record staleness, closes in step 5d): the record keys displaced packages by (JR, U4647), which the S3 move stages on K; the other rows were failing at base with board-derived lists"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.RetainedFiles.test_retained_files_equal_a_fresh_generation",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: '{\\n [179 chars]trol-layout.kicad_pcb\": \"bd4530a78f5b6ca0e6623[1093081 chars]n}\\n' != '{\\n [179 chars]trol-routed-draft.kicad_pcb\": \"111c5af77fa5fff[1194368 chars]n}\\n' : link-candidate.json is stale; regenerate with: python3 scripts/stack/geometry/links.py",
+   "head_signature": "AssertionError: '{\\n [179 chars]trol-layout.kicad_pcb\": \"bd4530a78f5b6ca0e6623[1092866 chars]n}\\n' != '{\\n [179 chars]trol-routed-draft.kicad_pcb\": \"111c5af77fa5fff[1194368 chars]n}\\n' : link-candidate.json is stale; regenerate with: python3 scripts/stack/geometry/links.py",
+   "class": "FA7 stale row design/stack/geometry/links/link-gate.json (fa7-consumers.json, record staleness, closes in step 5d): the record keys displaced packages by (JR, U4647), which the S3 move stages on K; the other rows were failing at base with board-derived lists"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_tie_terms.T5AndPreference.test_extended_preference_is_listed_not_an_error_on_tie_links",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (links_gate T5 and the extended DS-78 preference, item 4); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_tie_terms.T5AndPreference.test_t5_clip_needs_three_clear_positions_to_other_signals",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T2 test (links_gate T5 and the extended DS-78 preference, item 4); passes"
+  },
+  {
+   "directory": "scripts/stack/mechanics",
+   "test": "test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: {'sta[320 chars]6': 'ee0094e852f54c48a7a1c35f762f1132ecb5df0f8[66152 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "head_signature": "AssertionError: {'sta[320 chars]6': '58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9[66152 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "class": "registered in fa-test-register.json stale_after_cutout (DS-387 history row: geometry-block partition hash)"
+  },
+  {
+   "directory": "scripts/stack/power_posts",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: 'ee0094e852f54c48a7a1c35f762f1132ecb5df0f8abda297a902d0a2cc19502b' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "head_signature": "AssertionError: '58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9c312beb93daa59e1ba703c0' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "class": "registered in fa-test-register.json stale_pending_reevaluation (DS-387 history row: S-PART hash)"
+  },
+  {
+   "directory": "scripts/stack/power_posts",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: 'ee0094e852f54c48a7a1c35f762f1132ecb5df0f8abda297a902d0a2cc19502b' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "head_signature": "AssertionError: '58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9c312beb93daa59e1ba703c0' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "class": "registered in fa-test-register.json stale_pending_reevaluation (DS-387 history row: S-PART hash)"
+  },
+  {
+   "directory": "scripts/stack/studies/a11_site_plan",
+   "test": "test_site_plan.Record.test_inputs_are_current",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: '5c5f08fcb667f94b3b5412aa319be5f8d07786bfc232b4d8bceaf2b1715b8e81' != '018cc3292dd9595667a78c159e59a1ffc5b9218f0f7465929c45aaccee6dd8e4'",
+   "head_signature": "AssertionError: '58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9c312beb93daa59e1ba703c0' != 'ee0094e852f54c48a7a1c35f762f1132ecb5df0f8abda297a902d0a2cc19502b'",
+   "class": "Addendum 11 site-plan study record, failing at base; its input pins quote the partition.json sha256 (ee0094e852f5... -> 58ea1afde08c...) changed by the S3 move"
+  },
+  {
+   "directory": "scripts/stack/studies/mc04_e5_exchange",
+   "test": "test_study.ExchangeTests.test_all_seven_frozen_anchors_match_actual_source_representation",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: '3c2517d8228869fe61d37f748189737121d9045f219637b379b51aaeeb95276f' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'",
+   "head_signature": "AssertionError: '1f084c1cbf893d56fc79e9fe3b887b0610278ba32954b5a35343ce77af0f347e' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'",
+   "class": "MC04-E5 study, failing at base; its frozen K anchor quotes the K board sha256 (3c2517d8... -> 1f084c1c...) changed by the S3 K re-sync (357 staged footprints)"
+  },
+  {
+   "directory": "scripts/stack/studies/mc04_e5_original_face",
+   "test": "test_study.OriginalFaceTests.test_source_geometry_binding_is_actual_F_not_B_relabel",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: '3c2517d8228869fe61d37f748189737121d9045f219637b379b51aaeeb95276f' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'",
+   "head_signature": "AssertionError: '1f084c1cbf893d56fc79e9fe3b887b0610278ba32954b5a35343ce77af0f347e' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'",
+   "class": "MC04-E5 study, failing at base; its frozen K anchor quotes the K board sha256 (3c2517d8... -> 1f084c1c...) changed by the S3 K re-sync (357 staged footprints)"
+  },
+  {
+   "directory": "scripts/stack/studies/mc04_s8_replacement",
+   "test": "test_member_faces.MemberFaces.test_current",
+   "base": "fail",
+   "head": "error",
+   "base_signature": "AssertionError: '{\\n [661 chars]s\": [\\n    {\\n     \"ref\": \"U4129\",\\n     \"othe[11671 chars]n}\\n' != '{\\n [661 chars]s\": [],\\n   \"passives\": [],\\n   \"all_clear\": t[4430 chars]n}\\n'",
+   "head_signature": "KeyError: ('JR', 'U4647')",
+   "class": "MC04-S8 study, failing at base; its record names JR U4647, which the S3 move stages on K"
+  },
+  {
+   "directory": "scripts/stack/studies/mc04_s8_replacement",
+   "test": "test_replacement.Study.test_result_is_a_fresh_build",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: '{\\n [55247 chars]     10.95,\\n     84.95,\\n     87.12,\\n     23[2917 chars]n}\\n' != '{\\n [55247 chars]     34.11,\\n     84.95,\\n     87.12,\\n     23[2916 chars]n}\\n'",
+   "head_signature": "AssertionError: '{\\n [53473 chars]     313.42,\\n     238.75\\n    ],\\n    \"area_m[4095 chars]n}\\n' != '{\\n [53473 chars]     240.12,\\n     191.6\\n    ],\\n    \"area_mm[4690 chars]n}\\n'",
+   "class": "MC04-S8 study, failing at base; the fresh build follows the S3 floorplan"
+  },
+  {
+   "directory": "scripts/stack/thermal",
+   "test": "test_thermal.Screen.test_inputs_and_pins_match_the_repository",
+   "base": "pass",
+   "head": "fail",
+   "base_signature": null,
+   "head_signature": "AssertionError: Lists differ: ['stored inputs differ from the repository[95 chars]rds'] != []",
+   "class": "registered in fa-test-register.json stale_after_cutout (DS-387 row: inputs and three pins stale after the S3 move; screen not re-run in T2)"
+  },
+  {
+   "directory": "scripts/stack/trimmers",
+   "test": "test_trimmers.CandidateChecks.test_recorded_candidate",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: Lists differ: ['stale source: design/partition/partition[9197 chars]d')\"] != []",
+   "head_signature": "AssertionError: Lists differ: ['stale source: design/partition/partition[9437 chars]d')\"] != []",
+   "class": "FA7 stale trimmer candidate, failing at base on stale partition sources; the stale list grows with the partition.json sha256 (ee0094e852f5... -> 58ea1afde08c...) changed by the S3 move"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "setUpClass (test_gh_stable.StableHeaders)",
+   "base": "error",
+   "head": "error",
+   "base_signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A",
+   "head_signature": "ValueError: GH header slots run short for /M4B/C2169e5_LED_K",
+   "class": "retired GH packer (historical, DS-376 (4)); first short net is now a T2 LED tie crossing"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_connector_packing35.Fixings.test_every_current_site_clears_the_fixings",
+   "base": "error",
+   "head": "error",
+   "base_signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A",
+   "head_signature": "ValueError: GH header slots run short for /M4B/C2169e5_LED_K",
+   "class": "retired GH packer (historical, DS-376 (4)); first short net is now a T2 LED tie crossing"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_connector_packing35.Fixings.test_only_the_recorded_pre_existing_conflict_is_listed",
+   "base": "error",
+   "head": "error",
+   "base_signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A",
+   "head_signature": "ValueError: GH header slots run short for /M4B/C2169e5_LED_K",
+   "class": "retired GH packer (historical, DS-376 (4)); first short net is now a T2 LED tie crossing"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_connector_packing35.JackSites.test_current_packing_uses_every_site",
+   "base": "error",
+   "head": "error",
+   "base_signature": "ValueError: GH header slots run short for /O2/SUB_SEL_A",
+   "head_signature": "ValueError: GH header slots run short for /M4B/C2169e5_LED_K",
+   "class": "retired GH packer (historical, DS-376 (4)); first short net is now a T2 LED tie crossing"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_protection_study_applicability.ProtectionStudyApplicability.test_direct_script_runs_without_pythonpath_from_another_directory",
+   "base": "error",
+   "head": "error",
+   "base_signature": "CalledProcessError: Command '['/root/.cache/uv/builds-v0/.tmpmIKS7T/bin/python3', '<ROOT>/scripts/checks/protection_study_applicability.py']' returned non-zero exit status 1.",
+   "head_signature": "CalledProcessError: Command '['/root/.cache/uv/builds-v0/.tmpgmV1PS/bin/python3', '<ROOT>/scripts/checks/protection_study_applicability.py']' returned non-zero exit status 1.",
+   "class": "signature carries a temporary uv interpreter path; same failure at base"
+  }
+ ],
+ "verdict": "every difference is classified; no expectation is weakened; every board is an unvalidated draft"
+}

@@ -1,0 +1,1219 @@
+{
+ "record": "A11 T4 step 1 (DS-391 (1), DS-393 (1)): power post lands with P zones; unvalidated draft; nothing adopted; #318 HOLD",
+ "base_commit": "e5a359a1af28415c338a6e2a6b874fae41954fe0",
+ "source_edits": {
+  "design/partition/partition-input.json": "JR x 227.5/244.5/261.5/278.5; P x 98.5, 110 for AGND2/3; P pad_y and core_pad_y 175; POWER-JR-3..6 +0.5 mm on JR and K; K POWER-P-5/6 to the new AGND2/3 lands; P reserves renamed POWER-AGND-98.5-175 and POWER-AGND-110-175",
+  "design/partition/control-layout/osc-control.json": "the six P POWER zones as 6 x 6 mm squares on the new lands, renamed POWER-<net>-<x>-175"
+ },
+ "pose_step": {
+  "file": "design/partition/retained-reseat/01-t4-post-lands.json",
+  "sha256": "dc2a0de5ce7f8714388a77877fb3c3d788742eeb26567ecea3aea78794fdca92",
+  "moves": {
+   "osc-control": {
+    "TP990025": [
+     142.0,
+     175.0
+    ],
+    "TP990027": [
+     159.0,
+     175.0
+    ],
+    "TP990029": [
+     176.0,
+     175.0
+    ],
+    "TP990031": [
+     193.0,
+     175.0
+    ],
+    "TP990033": [
+     98.5,
+     175.0
+    ],
+    "TP990035": [
+     110.0,
+     175.0
+    ]
+   },
+   "osc-core": {
+    "TP990018": [
+     227.5,
+     160.0
+    ],
+    "TP990020": [
+     244.5,
+     160.0
+    ],
+    "TP990022": [
+     261.5,
+     160.0
+    ],
+    "TP990024": [
+     278.5,
+     160.0
+    ],
+    "TP990034": [
+     98.5,
+     175.0
+    ],
+    "TP990036": [
+     110.0,
+     175.0
+    ]
+   },
+   "osc-jack-right": {
+    "TP990017": [
+     227.5,
+     160.0
+    ],
+    "TP990019": [
+     244.5,
+     160.0
+    ],
+    "TP990021": [
+     261.5,
+     160.0
+    ],
+    "TP990023": [
+     278.5,
+     160.0
+    ]
+   }
+  },
+  "count": 16,
+  "both_ends_in_this_commit": true
+ },
+ "partition_json": {
+  "tier_record": "design/partition/fa8-gate.json step \"Addendum 11 T4 step 1 (post lands)\"",
+  "tier_C_changed": [],
+  "jack_reservation_receipt_values": [
+   {
+    "path": "/jack_reservation_receipt/JR[0]/subtractions[30]/courtyard_mm[0]",
+    "old": 224.5,
+    "new": 225.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[0]/subtractions[30]/courtyard_mm[2]",
+    "old": 229.5,
+    "new": 230.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[0]/subtractions[31]/courtyard_mm[0]",
+    "old": 241.5,
+    "new": 242.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[0]/subtractions[31]/courtyard_mm[2]",
+    "old": 246.5,
+    "new": 247.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[0]/subtractions[32]/courtyard_mm[0]",
+    "old": 258.5,
+    "new": 259.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[0]/subtractions[32]/courtyard_mm[2]",
+    "old": 263.5,
+    "new": 264.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[0]/subtractions[33]/courtyard_mm[0]",
+    "old": 275.5,
+    "new": 276.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[0]/subtractions[33]/courtyard_mm[2]",
+    "old": 280.5,
+    "new": 281.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[0]/subtractions[36]/courtyard_mm[0]",
+    "old": 224,
+    "new": 224.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[0]/subtractions[36]/courtyard_mm[2]",
+    "old": 230,
+    "new": 230.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[0]/subtractions[37]/courtyard_mm[0]",
+    "old": 241,
+    "new": 241.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[0]/subtractions[37]/courtyard_mm[2]",
+    "old": 247,
+    "new": 247.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[0]/subtractions[38]/courtyard_mm[0]",
+    "old": 258,
+    "new": 258.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[0]/subtractions[38]/courtyard_mm[2]",
+    "old": 264,
+    "new": 264.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[0]/subtractions[39]/courtyard_mm[0]",
+    "old": 275,
+    "new": 275.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[0]/subtractions[39]/courtyard_mm[2]",
+    "old": 281,
+    "new": 281.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[10]/original_area_mm2",
+    "old": 36,
+    "new": 36.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[10]/original_rect_mm[0]",
+    "old": 224,
+    "new": 224.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[10]/original_rect_mm[2]",
+    "old": 230,
+    "new": 230.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[10]/remaining_area_mm2",
+    "old": 10.075,
+    "new": 10.325,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[10]/removed_area_mm2",
+    "old": 25.925,
+    "new": 25.675,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[10]/subtractions[0]/area_removed_mm2",
+    "old": 1.05,
+    "new": 0.75,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[10]/subtractions[1]/area_removed_mm2",
+    "old": 24.875,
+    "new": 24.925,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[10]/subtractions[1]/courtyard_mm[0]",
+    "old": 224.5,
+    "new": 225.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[10]/subtractions[1]/courtyard_mm[2]",
+    "old": 229.5,
+    "new": 230.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[11]/original_area_mm2",
+    "old": 36,
+    "new": 36.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[11]/original_rect_mm[0]",
+    "old": 224,
+    "new": 224.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[11]/original_rect_mm[2]",
+    "old": 230,
+    "new": 230.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[11]/subtractions[0]/courtyard_mm[0]",
+    "old": 224.5,
+    "new": 225.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[11]/subtractions[0]/courtyard_mm[2]",
+    "old": 229.5,
+    "new": 230.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[12]/original_area_mm2",
+    "old": 36,
+    "new": 36.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[12]/original_rect_mm[0]",
+    "old": 241,
+    "new": 241.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[12]/original_rect_mm[2]",
+    "old": 247,
+    "new": 247.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[12]/remaining_area_mm2",
+    "old": 10.075,
+    "new": 10.325,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[12]/removed_area_mm2",
+    "old": 25.925,
+    "new": 25.675,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[12]/subtractions[0]/area_removed_mm2",
+    "old": 1.05,
+    "new": 0.75,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[12]/subtractions[1]/area_removed_mm2",
+    "old": 24.875,
+    "new": 24.925,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[12]/subtractions[1]/courtyard_mm[0]",
+    "old": 241.5,
+    "new": 242.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[12]/subtractions[1]/courtyard_mm[2]",
+    "old": 246.5,
+    "new": 247.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[13]/original_area_mm2",
+    "old": 36,
+    "new": 36.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[13]/original_rect_mm[0]",
+    "old": 241,
+    "new": 241.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[13]/original_rect_mm[2]",
+    "old": 247,
+    "new": 247.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[13]/subtractions[0]/courtyard_mm[0]",
+    "old": 241.5,
+    "new": 242.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[13]/subtractions[0]/courtyard_mm[2]",
+    "old": 246.5,
+    "new": 247.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[14]/original_area_mm2",
+    "old": 36,
+    "new": 36.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[14]/original_rect_mm[0]",
+    "old": 258,
+    "new": 258.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[14]/original_rect_mm[2]",
+    "old": 264,
+    "new": 264.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[14]/remaining_area_mm2",
+    "old": 10.075,
+    "new": 10.325,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[14]/removed_area_mm2",
+    "old": 25.925,
+    "new": 25.675,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[14]/subtractions[0]/area_removed_mm2",
+    "old": 1.05,
+    "new": 0.75,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[14]/subtractions[1]/area_removed_mm2",
+    "old": 24.875,
+    "new": 24.925,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[14]/subtractions[1]/courtyard_mm[0]",
+    "old": 258.5,
+    "new": 259.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[14]/subtractions[1]/courtyard_mm[2]",
+    "old": 263.5,
+    "new": 264.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[15]/original_area_mm2",
+    "old": 36,
+    "new": 36.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[15]/original_rect_mm[0]",
+    "old": 258,
+    "new": 258.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[15]/original_rect_mm[2]",
+    "old": 264,
+    "new": 264.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[15]/subtractions[0]/courtyard_mm[0]",
+    "old": 258.5,
+    "new": 259.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[15]/subtractions[0]/courtyard_mm[2]",
+    "old": 263.5,
+    "new": 264.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[16]/original_area_mm2",
+    "old": 36,
+    "new": 36.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[16]/original_rect_mm[0]",
+    "old": 275,
+    "new": 275.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[16]/original_rect_mm[2]",
+    "old": 281,
+    "new": 281.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[16]/remaining_area_mm2",
+    "old": 10.075,
+    "new": 10.325,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[16]/removed_area_mm2",
+    "old": 25.925,
+    "new": 25.675,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[16]/subtractions[0]/area_removed_mm2",
+    "old": 1.05,
+    "new": 0.75,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[16]/subtractions[1]/area_removed_mm2",
+    "old": 24.875,
+    "new": 24.925,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[16]/subtractions[1]/courtyard_mm[0]",
+    "old": 275.5,
+    "new": 276.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[16]/subtractions[1]/courtyard_mm[2]",
+    "old": 280.5,
+    "new": 281.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[17]/original_area_mm2",
+    "old": 36,
+    "new": 36.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[17]/original_rect_mm[0]",
+    "old": 275,
+    "new": 275.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[17]/original_rect_mm[2]",
+    "old": 281,
+    "new": 281.5,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[17]/subtractions[0]/courtyard_mm[0]",
+    "old": 275.5,
+    "new": 276.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   },
+   {
+    "path": "/jack_reservation_receipt/JR[17]/subtractions[0]/courtyard_mm[2]",
+    "old": 280.5,
+    "new": 281.0,
+    "cause": "JR post lands +0.5 mm (DS-382, DS-393 (1))"
+   }
+  ],
+  "issue_59_residual_mm2": {
+   "future-output-protection remaining_area_mm2": 415.94,
+   "before": 415.94,
+   "changed": false
+  },
+  "assignment_side_changes": {
+   "posed": 0,
+   "P": 0,
+   "staged_S3": 180,
+   "cause": "T5 re-seat input (DS-393 (1))",
+   "refs": [
+    "C4315",
+    "C4316",
+    "C4319",
+    "C4320",
+    "C4515",
+    "C4516",
+    "C4572",
+    "C4573",
+    "C4615",
+    "C4616",
+    "C4617",
+    "C4618",
+    "C4676",
+    "C4677",
+    "C5222",
+    "C5223",
+    "C5242",
+    "C5243",
+    "C8316",
+    "C8317",
+    "C8322",
+    "C8323",
+    "C8324",
+    "C8325",
+    "C8346",
+    "C8347",
+    "C8416",
+    "C8417",
+    "C8420",
+    "C8421",
+    "C8424",
+    "C8425",
+    "C8446",
+    "C8447",
+    "C8448",
+    "C8449",
+    "C8450",
+    "C8451",
+    "D4301",
+    "D4303",
+    "D4509",
+    "D4512",
+    "D4513",
+    "D4514",
+    "D4515",
+    "D4517",
+    "D4518",
+    "D4519",
+    "D4601",
+    "D4607",
+    "D4608",
+    "D4609",
+    "D4610",
+    "D4612",
+    "D4615",
+    "D4617",
+    "D5201",
+    "D5203",
+    "D5215",
+    "D5216",
+    "D5219",
+    "D5221",
+    "D5224",
+    "D5225",
+    "D5226",
+    "D8308",
+    "D8310",
+    "D8315",
+    "D8317",
+    "D8318",
+    "D8319",
+    "D8320",
+    "D8321",
+    "D8408",
+    "D8409",
+    "D8415",
+    "D8417",
+    "D8420",
+    "D8426",
+    "D8428",
+    "D8429",
+    "D8430",
+    "D8433",
+    "D8434",
+    "D8436",
+    "D8438",
+    "R4306",
+    "R4307",
+    "R4308",
+    "R4309",
+    "R4310",
+    "R4316",
+    "R4507",
+    "R4509",
+    "R4512",
+    "R4514",
+    "R4516",
+    "R4608",
+    "R4609",
+    "R4614",
+    "R4615",
+    "R5206",
+    "R5208",
+    "R5209",
+    "R5211",
+    "R5212",
+    "R5213",
+    "R5214",
+    "R5215",
+    "R5216",
+    "R5271",
+    "R5273",
+    "R8308",
+    "R8316",
+    "R8317",
+    "R8325",
+    "R8327",
+    "R8328",
+    "R8336",
+    "R8338",
+    "R8351",
+    "R8352",
+    "R8382",
+    "R8384",
+    "R8390",
+    "R8405",
+    "R8406",
+    "R8407",
+    "R8408",
+    "R8425",
+    "R8428",
+    "R8437",
+    "R8438",
+    "R8450",
+    "R8453",
+    "R8481",
+    "R8482",
+    "R8483",
+    "R8485",
+    "R8488",
+    "R8490",
+    "RB4307",
+    "RB4311",
+    "RB4312",
+    "RB4505",
+    "RB4506",
+    "RB4508",
+    "RB4509",
+    "RB4512",
+    "RB4513",
+    "RB4514",
+    "RB4515",
+    "RB4605",
+    "RB4606",
+    "RB4607",
+    "RB4608",
+    "RB4609",
+    "RB4610",
+    "RB4613",
+    "RB4614",
+    "RB4615",
+    "U4302",
+    "U4304",
+    "U4502",
+    "U4546",
+    "U4602",
+    "U4603",
+    "U4648",
+    "U5203",
+    "U5213",
+    "U8302",
+    "U8305",
+    "U8306",
+    "U8317",
+    "U8402",
+    "U8404",
+    "U8406",
+    "U8417",
+    "U8418",
+    "U8419"
+   ]
+  }
+ },
+ "floorplan": {
+  "rule": "parts with a retained pose are fixed obstacles (floorplan-posed-lock.json); the step places only the staged S3 parts",
+  "posed_rows_changed": 0,
+  "P_rows_changed": 0,
+  "staged_rows_changed": 357,
+  "staged_side_changes": 180,
+  "row_order": "kept from the lock source floorplan",
+  "K_eviction": {
+   "HEAD": 179,
+   "old_code_with_new_lands": 182,
+   "added_in_old_code": [
+    "R4349",
+    "R4664",
+    "R4665"
+   ],
+   "with_the_fix": "no eviction: every evicted K part has a retained pose and is held at its locked row"
+  }
+ },
+ "loom": {
+  "load_power_routes": [
+   {
+    "id": "POWER-JL-+12V",
+    "changed": false,
+    "fields": [],
+    "endpoint_old": [
+     40,
+     160,
+     11.6
+    ],
+    "endpoint_new": [
+     40,
+     160,
+     11.6
+    ],
+    "cause": "land unchanged"
+   },
+   {
+    "id": "POWER-JL--12V",
+    "changed": false,
+    "fields": [],
+    "endpoint_old": [
+     57,
+     160,
+     11.6
+    ],
+    "endpoint_new": [
+     57,
+     160,
+     11.6
+    ],
+    "cause": "land unchanged"
+   },
+   {
+    "id": "POWER-JL-+5V",
+    "changed": false,
+    "fields": [],
+    "endpoint_old": [
+     74,
+     160,
+     11.6
+    ],
+    "endpoint_new": [
+     74,
+     160,
+     11.6
+    ],
+    "cause": "land unchanged"
+   },
+   {
+    "id": "POWER-JL-AGND1",
+    "changed": false,
+    "fields": [],
+    "endpoint_old": [
+     91,
+     160,
+     11.6
+    ],
+    "endpoint_new": [
+     91,
+     160,
+     11.6
+    ],
+    "cause": "land unchanged"
+   },
+   {
+    "id": "POWER-JL-AGND2",
+    "changed": false,
+    "fields": [],
+    "endpoint_old": [
+     108,
+     160,
+     11.6
+    ],
+    "endpoint_new": [
+     108,
+     160,
+     11.6
+    ],
+    "cause": "land unchanged"
+   },
+   {
+    "id": "POWER-JL-AGND3",
+    "changed": false,
+    "fields": [],
+    "endpoint_old": [
+     125,
+     160,
+     11.6
+    ],
+    "endpoint_new": [
+     125,
+     160,
+     11.6
+    ],
+    "cause": "land unchanged"
+   },
+   {
+    "id": "POWER-JR-+12V",
+    "changed": false,
+    "fields": [],
+    "endpoint_old": [
+     193,
+     160,
+     11.6
+    ],
+    "endpoint_new": [
+     193,
+     160,
+     11.6
+    ],
+    "cause": "land unchanged"
+   },
+   {
+    "id": "POWER-JR--12V",
+    "changed": false,
+    "fields": [],
+    "endpoint_old": [
+     210,
+     160,
+     11.6
+    ],
+    "endpoint_new": [
+     210,
+     160,
+     11.6
+    ],
+    "cause": "land unchanged"
+   },
+   {
+    "id": "POWER-JR-+5V",
+    "changed": true,
+    "fields": [
+     "points_mm_positive_rear",
+     "finite_endpoint_reference"
+    ],
+    "endpoint_old": [
+     227,
+     160,
+     11.6
+    ],
+    "endpoint_new": [
+     227.5,
+     160,
+     11.6
+    ],
+    "cause": "post land moved: POWER-JR-+5V"
+   },
+   {
+    "id": "POWER-JR-AGND1",
+    "changed": true,
+    "fields": [
+     "points_mm_positive_rear",
+     "finite_endpoint_reference"
+    ],
+    "endpoint_old": [
+     244,
+     160,
+     11.6
+    ],
+    "endpoint_new": [
+     244.5,
+     160,
+     11.6
+    ],
+    "cause": "post land moved: POWER-JR-AGND1"
+   },
+   {
+    "id": "POWER-JR-AGND2",
+    "changed": true,
+    "fields": [
+     "points_mm_positive_rear",
+     "finite_endpoint_reference"
+    ],
+    "endpoint_old": [
+     261,
+     160,
+     11.6
+    ],
+    "endpoint_new": [
+     261.5,
+     160,
+     11.6
+    ],
+    "cause": "post land moved: POWER-JR-AGND2"
+   },
+   {
+    "id": "POWER-JR-AGND3",
+    "changed": true,
+    "fields": [
+     "points_mm_positive_rear",
+     "finite_endpoint_reference"
+    ],
+    "endpoint_old": [
+     278,
+     160,
+     11.6
+    ],
+    "endpoint_new": [
+     278.5,
+     160,
+     11.6
+    ],
+    "cause": "post land moved: POWER-JR-AGND3"
+   },
+   {
+    "id": "POWER-P-+12V",
+    "changed": true,
+    "fields": [
+     "points_mm_positive_rear",
+     "centreline_length_mm",
+     "minimum_cut_length_mm",
+     "minimum_bend_radius_bound_mm",
+     "finite_endpoint_reference"
+    ],
+    "endpoint_old": [
+     142,
+     179,
+     13.4
+    ],
+    "endpoint_new": [
+     142,
+     175,
+     13.4
+    ],
+    "centreline_length_mm": {
+     "old": 89.73266392542664,
+     "new": 89.62446467670829
+    },
+    "minimum_cut_length_mm": {
+     "old": 99.76920770841971,
+     "new": 99.65271835255028
+    },
+    "minimum_bend_radius_bound_mm": {
+     "old": 28.404312259709794,
+     "new": 31.85786250615023
+    },
+    "cause": "post land moved: POWER-P-+12V"
+   },
+   {
+    "id": "POWER-P--12V",
+    "changed": true,
+    "fields": [
+     "points_mm_positive_rear",
+     "centreline_length_mm",
+     "minimum_cut_length_mm",
+     "minimum_bend_radius_bound_mm",
+     "finite_endpoint_reference"
+    ],
+    "endpoint_old": [
+     159,
+     179,
+     13.4
+    ],
+    "endpoint_new": [
+     159,
+     175,
+     13.4
+    ],
+    "centreline_length_mm": {
+     "old": 89.73266392542664,
+     "new": 89.62446467670829
+    },
+    "minimum_cut_length_mm": {
+     "old": 99.76920770841971,
+     "new": 99.65271835255028
+    },
+    "minimum_bend_radius_bound_mm": {
+     "old": 28.404312259709794,
+     "new": 31.85786250615023
+    },
+    "cause": "post land moved: POWER-P--12V"
+   },
+   {
+    "id": "POWER-P-+5V",
+    "changed": true,
+    "fields": [
+     "points_mm_positive_rear",
+     "centreline_length_mm",
+     "minimum_cut_length_mm",
+     "minimum_bend_radius_bound_mm",
+     "finite_endpoint_reference"
+    ],
+    "endpoint_old": [
+     176,
+     179,
+     13.4
+    ],
+    "endpoint_new": [
+     176,
+     175,
+     13.4
+    ],
+    "centreline_length_mm": {
+     "old": 89.73266392542664,
+     "new": 89.62446467670829
+    },
+    "minimum_cut_length_mm": {
+     "old": 99.76920770841971,
+     "new": 99.65271835255028
+    },
+    "minimum_bend_radius_bound_mm": {
+     "old": 28.404312259709794,
+     "new": 31.85786250615023
+    },
+    "cause": "post land moved: POWER-P-+5V"
+   },
+   {
+    "id": "POWER-P-AGND1",
+    "changed": true,
+    "fields": [
+     "points_mm_positive_rear",
+     "centreline_length_mm",
+     "minimum_cut_length_mm",
+     "minimum_bend_radius_bound_mm",
+     "finite_endpoint_reference"
+    ],
+    "endpoint_old": [
+     193,
+     179,
+     13.4
+    ],
+    "endpoint_new": [
+     193,
+     175,
+     13.4
+    ],
+    "centreline_length_mm": {
+     "old": 89.73266392542664,
+     "new": 89.62446467670829
+    },
+    "minimum_cut_length_mm": {
+     "old": 99.76920770841971,
+     "new": 99.65271835255028
+    },
+    "minimum_bend_radius_bound_mm": {
+     "old": 28.404312259709794,
+     "new": 31.85786250615023
+    },
+    "cause": "post land moved: POWER-P-AGND1"
+   },
+   {
+    "id": "POWER-P-AGND2",
+    "changed": true,
+    "fields": [
+     "points_mm_positive_rear",
+     "finite_endpoint_reference"
+    ],
+    "endpoint_old": [
+     210,
+     179,
+     13.4
+    ],
+    "endpoint_new": [
+     98.5,
+     175,
+     13.4
+    ],
+    "cause": "post land moved: POWER-P-AGND2"
+   },
+   {
+    "id": "POWER-P-AGND3",
+    "changed": true,
+    "fields": [
+     "points_mm_positive_rear",
+     "finite_endpoint_reference"
+    ],
+    "endpoint_old": [
+     227,
+     179,
+     13.4
+    ],
+    "endpoint_new": [
+     110,
+     175,
+     13.4
+    ],
+    "cause": "post land moved: POWER-P-AGND3"
+   }
+  ],
+  "changed": 10,
+  "harness_sections": "byte-equal (register digest e952d98e... equals HEAD with both excluded keys)"
+ },
+ "mechanical_candidate": {
+  "factory_load_power_pads_changed": 16,
+  "register": "digest refreshed with its cause in link-family.json (not ruled by DS-393; listed for confirmation)"
+ },
+ "figures": {
+  "P_main_return_worst_single_contact_A": 0.479,
+  "limit_A": 0.5,
+  "position_dependent": false,
+  "P_spreading_parallel_mOhm": 0.226,
+  "spreading_limit_mOhm": 0.5,
+  "P_share_with_spreading_A": 0.5857,
+  "share_limit_A": 1.0,
+  "source": "scripts/stack/studies/a11_site_plan/fixings_plan.py return_figures() at the applied lands; worst_load_distribution_drop_mV unchanged (+12V 15.321, -12V 15.058, +5V 11.113)",
+  "passed": true
+ },
+ "displaced_by_new_lands": {
+  "screen": "ST-08 keep-out (4.05 mm on K, 3.75 mm on a front board; 0805-or-larger ceramics within 5 mm) at each applied land, on K and on the front board, from the synced boards",
+  "K_posed_T5": {
+   "POWER-P-AGND2": [
+    "RB1235",
+    "RB1236",
+    "RB1237",
+    "U1220"
+   ],
+   "POWER-P-AGND3": [
+    "C1254",
+    "C1258",
+    "RB1239",
+    "U1221"
+   ]
+  },
+  "K_posed_ceramic_rule": {
+   "C4410": "C1206 at 4.6 mm from POWER-JR-AGND3, inside the 5 mm ceramic screen at both the old and new land; listed for T5"
+  },
+  "JR_posed_reseat": {
+   "POWER-JR-AGND2": [
+    "R7327"
+   ],
+   "POWER-JR-AGND3": [
+    "R7528"
+   ],
+   "note": "both already inside the keep-out at the old lands (3.575 and 3.025 mm)"
+  },
+  "K_staged": {
+   "POWER-JR-AGND3": [
+    "C4516 (new at the new land)",
+    "D8321",
+    "R4507",
+    "R8316",
+    "R8491"
+   ],
+   "POWER-P-+12V": [
+    "D8423",
+    "D8433",
+    "R8485"
+   ],
+   "note": "staged S3 parts; T5 re-seat input"
+  },
+  "P": [],
+  "difference_from_site_plan": "site plan: 8 K and 2 JR. Same 8 K and 2 JR posed parts here. The site plan screened the JR posts on JR only and the P posts on P only, so K parts at the JR and P posts were not listed there: C4410 (posed, ceramic rule) and the staged K parts above."
+ },
+ "boards": {
+  "synced": [
+   "osc-jack-right",
+   "osc-core",
+   "osc-control"
+  ],
+  "moved_footprints": {
+   "osc-jack-right": [
+    "TP990017",
+    "TP990019",
+    "TP990021",
+    "TP990023"
+   ],
+   "osc-control": [
+    "TP990025",
+    "TP990027",
+    "TP990029",
+    "TP990031",
+    "TP990033",
+    "TP990035"
+   ],
+   "osc-core": "TP990018, TP990020, TP990022, TP990024, TP990034, TP990036 and 266 staged S3 parts; no posed part"
+  },
+  "drc": {
+   "osc-jack-right": "errors=0, warnings=461, unconnected=499, schematic_parity=0 (JR CI gate)",
+   "osc-jack-left": "errors=0, warnings=447, unconnected=499, schematic_parity=0 (not synced in this step)",
+   "osc-core": "errors=1214 (HEAD 1022), warnings=601, unconnected=499, schematic_parity=0; K gate is T5",
+   "osc-control": "errors=18 (HEAD 1), no CI gate; all 18 come from the T3 sleeve collars COLLAR-P-SLV-L1/L2 and COLLAR-P-OPT-17 that this first sync since e01bdff7 brings in (C230, C3307, J702501, J703001, J703201, SW607, U208)"
+  },
+  "K_drc_delta": "new: 749 staged-part rows, 11 post rows (TP990024/26/34/36 against R8316, R4507, R8485, RB1237, C1258), 73 rows from the T3 definitions first synced here (K slots and sleeve holes, 8554928b: copper_edge_clearance, items_not_allowed, npth_inside_courtyard, hole_clearance); gone: 641 staged-part rows",
+  "note": "K and JR were last synced at 3b7e53a0 (T2) and P at e01bdff7, so this sync also applies the T3 definition changes (sleeve holes, collars, K slots)"
+ },
+ "stale_records_not_regenerated": {
+  "design/partition/control-layout/osc-control.receipt.json": "quotes the old P lands (y 179); no generator in regen-all; check_control_copper.py audits it outside regen-all",
+  "design/partition/control-ground-feasibility/osc-control.json and .receipt.json": "feasibility study records with the old zone ids; outside regen-all",
+  "design/architecture-278/*": "frozen architecture records",
+  "scripts/stack/studies/front_replace/tidy_p_282.py, scripts/stack/studies/fa_stage1c/records/p-keepout-check.json": "historical study inputs and records"
+ },
+ "lock": "design/grid/placements.lock.json byte-equal; no lock row in the pose step"
+}

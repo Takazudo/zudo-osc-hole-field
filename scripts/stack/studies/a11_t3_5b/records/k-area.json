@@ -1,0 +1,61 @@
+{
+ "record": "Addendum 11 T3 gates G2 and G6 (DS-345, DS-389)",
+ "tool": "scripts/stack/studies/a11_t3_5b/k_area.py",
+ "status": "unvalidated draft; courtyard level; raster areas; nothing adopted; #318 HOLD",
+ "method": "raster of 0.05 mm, cell centres; filleted slots as 32-chord arcs; the notch as its slot plus the open box to the cut-out edge",
+ "inputs": {
+  "design/boards/osc-core.json": "7a96188fbc623a1ccc63fe4b4f424126ab2ec8bdd8402cf2694b3bd3ea303716",
+  "design/stack/geometry/links/link-gate.json": "e10b0c2ae3c17281f7050744a45218f3d8bb13b1d1baa601d74a9585fb419389",
+  "boards/osc-core/osc-core.kicad_pcb": "1f084c1cbf893d56fc79e9fe3b887b0610278ba32954b5a35343ce77af0f347e",
+  "scripts/stack/studies/k_capacity_s3/records/census.json": "61d0881000d880c4abf97c6a66fe6c5a005a8838133746211f6c62d47dde889b"
+ },
+ "k_outline_mm2": 75077.0,
+ "g2": {
+  "rule": "every keep-out cut is a listed exception; lost keep-out area per cut",
+  "cuts": [],
+  "keepout_area_lost_mm2": 0,
+  "slots": 61,
+  "notches": 1
+ },
+ "g6": {
+  "k_area_lost_to_slots_mm2": 1044.1,
+  "k_area_lost_to_notch_mm2": 40.7,
+  "free_area": {
+   "F.Cu": {
+    "free_mm2": 41110.0,
+    "courtyards_mm2": 32649.7,
+    "through_hole_pads_mm2": 16.5,
+    "keepouts_mm2": 344.4,
+    "slots_mm2": 1044.1,
+    "k_link_connectors_mm2": 0.0,
+    "holes_mm2": 67.0
+   },
+   "B.Cu": {
+    "free_mm2": 40496.5,
+    "courtyards_mm2": 28997.1,
+    "through_hole_pads_mm2": 16.5,
+    "keepouts_mm2": 4479.4,
+    "slots_mm2": 1044.1,
+    "k_link_connectors_mm2": 5814.5,
+    "holes_mm2": 67.0
+   }
+  },
+  "beside_k_capacity_s3_slots_now": {
+   "F.Cu": {
+    "free_mm2": 42834.9,
+    "courtyards_mm2": 31105.4,
+    "keepouts_mm2": 71.7,
+    "slots_mm2": 1048.5,
+    "k_link_connectors_mm2": 0.0
+   },
+   "B.Cu": {
+    "free_mm2": 42091.3,
+    "courtyards_mm2": 21484.9,
+    "keepouts_mm2": 5432.3,
+    "slots_mm2": 1048.5,
+    "k_link_connectors_mm2": 5814.5
+   }
+  },
+  "note": "k_capacity_s3 counted the run 2h K candidate with the 357 S3 parts not on K and the b0 slots; this count reads the tracked K board, where the S3 parts are staged without K poses (T2, DS-387 (4)) and the slots of the T3 rebind"
+ }
+}

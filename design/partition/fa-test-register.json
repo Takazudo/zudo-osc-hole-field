@@ -81,12 +81,12 @@
     "scripts.pcbgen.test_native_component_fields.NativeComponentFieldsTests.test_complete_inventory_and_distinct_native_properties": {
      "row": "baseline",
      "outcome": "fail",
-     "signature": "AssertionError: 3765 != 3787",
+     "signature": "AssertionError: 4122 != 3787",
      "pre_fa": {
       "outcome": "fail",
       "signature": "AssertionError: 3865 != 3787"
      },
-     "cause": "found by the DS-362 (2) census, not named in the ruling: baseline failure before FA (K rows 3865 against the expectation 3787); the flat-link projection (396998c3, DS-359) removes 196 GH headers from osc-core.net (123 BM03B, 63 BM08B, 10 BM07B) and adds 62 FH12 links, so the count is 3731. Stays outside FA10. Step 2 (DS-363) adds the 34 SUB K parts: 3765."
+     "cause": "found by the DS-362 (2) census, not named in the ruling: baseline failure before FA (K rows 3865 against the expectation 3787); the flat-link projection (396998c3, DS-359) removes 196 GH headers from osc-core.net (123 BM03B, 63 BM08B, 10 BM07B) and adds 62 FH12 links, so the count is 3731. Stays outside FA10. Step 2 (DS-363) adds the 34 SUB K parts: 3765. Addendum 11 T2 (DS-387): the S3 move stages 357 JR parts on K: 4122."
     }
    }
   }
@@ -869,14 +869,84 @@
    "reason": "the geometry block quotes the partition.json sha256, which the DS-382 JR reserve cut changes (4036639278cf... -> ee0094e852f5...); signature only, stackups.json stays FA7 row 7 (stale)"
   },
   {
+   "step": "Addendum 11 T2 (5c)",
+   "decision": "DS-387",
+   "test": "scripts.pcbgen.test_native_component_fields.NativeComponentFieldsTests.test_complete_inventory_and_distinct_native_properties",
+   "field": "signature",
+   "old": "AssertionError: 3765 != 3787",
+   "new": "AssertionError: 4122 != 3787",
+   "reason": "the S3 move (DS-387 (1)) stages 357 JR parts on K: osc-core.net gains 357 rows (3765 + 357 = 4122); signature only, the row stays baseline outside FA10"
+  },
+  {
+   "step": "Addendum 11 T2 (5c)",
+   "decision": "DS-387",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+   "field": "signature",
+   "old": "AssertionError: 'ee0094e852f54c48a7a1c35f762f1132ecb5df0f8abda297a902d0a2cc19502b' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "new": "AssertionError: '58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9c312beb93daa59e1ba703c0' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "reason": "the S3 move (DS-387 (1)) reassigns 357 parts from JR to K in design/partition/partition.json; the source-pin subtest quotes its sha256; signature only, the row stays pending re-evaluation"
+  },
+  {
+   "step": "Addendum 11 T2 (5c)",
+   "decision": "DS-387",
+   "test": "scripts.stack.thermal.test_thermal.Screen.test_inputs_and_pins_match_the_repository",
+   "field": "row",
+   "old": "not registered (pass at da04f759)",
+   "new": {
+    "outcome": "fail",
+    "signature": "AssertionError: Lists differ: ['stored inputs differ from the repository[95 chars]rds'] != []"
+   },
+   "reason": "the S3 move (DS-387 (1)) changes the partition-assignment, partition-boards and floorplan-placements pins and the K power inputs of design/stack/thermal/thermal-screen.json; re-extracting the inputs moves pinned screen figures (hot set 94 against 91, A2 low heat load 20.215 against 19.493 W, README), so the screen is not re-run in T2 and the pin test is registered stale with its signature; no expectation is changed"
+  },
+  {
+   "step": "Addendum 11 T2 (5c)",
+   "decision": "DS-387",
+   "test": "test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+   "field": "signature",
+   "old": "AssertionError: {'sta[320 chars]6': 'ee0094e852f54c48a7a1c35f762f1132ecb5df0f8[66152 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "new": "AssertionError: {'sta[320 chars]6': '58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9[66152 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "reason": "the geometry block quotes the partition.json sha256, which the S3 move changes (ee0094e852f5... -> 58ea1afde08c...); signature only, stackups.json stays FA7 row 7 (stale)"
+  },
+  {
+   "step": "Addendum 11 T3 (5b)",
+   "decision": "DS-389",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-P35']",
+   "old": "AssertionError: '48278e8f4c85ef0d0264cb45b7c84fe24ea0b1c837813b876bfd84ccbb191860' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "new": "AssertionError: '2985b4fc6e9cbe2a78668ef85aa28e89411ae75b3713f7389e40468a9def5da2' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "reason": "scripts/checks/partition35.py gains the sleeve holes, their collars and the K slots field (8554928b), so its sha256 changes; signature only, joint-design.json stays stale under DS-362 (3)"
+  },
+  {
+   "step": "Addendum 11 T3 (5b)",
+   "decision": "DS-389, DS-390",
+   "test": "scripts.stack.thermal.test_thermal.Screen.test_inputs_and_pins_match_the_repository",
+   "old": "AssertionError: Lists differ: ['stored inputs differ from the repository[95 chars]rds'] != []",
+   "new": "AssertionError: Lists differ: ['stored inputs differ from the repository[154 chars]ive'] != []",
+   "reason": "Addendum 11 T3: the rebind of JL-K-JL-L03, JL-K-JL-L08 and P-K-P-L06.01.01 (9fe7846b, DS-389, DS-390) changes link-gate.json, so the link-gate-figures pin is stale; the DS-385 sleeve set (645f3f31) changes fixing-sites.json, so the fixings-active pin is stale; the module stays stale (DS-372)"
+  },
+  {
+   "step": "Addendum 11 T3 (5b)",
+   "decision": "DS-389, DS-390",
+   "test": "test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+   "old": "AssertionError: {'sta[320 chars]6': '58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9[66152 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "new": "AssertionError: {'sta[320 chars]6': '58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9[63456 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "reason": "Addendum 11 T3: the DS-385 sleeve set (645f3f31) and the rebind (9fe7846b, DS-389, DS-390) change the geometry block built from fixing-sites.json and link-gate.json (63456 against 66152 characters); signature only, the module stays stale (DS-372)"
+  },
+  {
+   "step": "Addendum 11 T4 step 1 (post lands)",
+   "decision": "DS-391 (1), DS-393 (1)",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+   "old": "AssertionError: '58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9c312beb93daa59e1ba703c0' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "new": "AssertionError: '64673c8804124000245e580748d9165a92f9a576474dac878ef32879aa19811f' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "reason": "the post lands change partition.json (load_side_terminals, JR/K/P reserves, power, jack_reservation_receipt; staged S3 sides), so its sha256 changes (58ea1afde08c... -> 64673c880412...); signature only, joint-design.json stays stale under DS-362 (3)"
+  },
+  {
    "step": "T11 octave mutation fixture",
-   "decision": "DS-388, DS-392",
+   "decision": "DS-388",
    "test": "bash scripts/kicad/run.sh python3 scripts/pcbgen/fixtures/check_octave_mutations.py",
    "field": "row",
    "old": "ValueError: native DRC incomplete",
    "new": "pass; row retired",
-   "reason": "the fixture checks O1 only; O1 regenerated under the DS-388 FH12 escape neck-down passes its unmutated check (0 DRC errors, 0 unconnected, parity 0) and all 14 rejection controls, including the three DS-388 cases; the verifier requires a passing row to be retired; retirement confirmed by DS-392 (3)",
-   "commit": "fba19876"
+   "reason": "the fixture checks O1 only; O1 regenerated under the DS-388 FH12 escape neck-down passes its unmutated check (0 DRC errors, 0 unconnected, parity 0) and all 14 rejection controls, including the three DS-388 cases; the verifier requires a passing row to be retired"
   },
   {
    "step": "T11 EL regeneration",
@@ -906,6 +976,34 @@
    "reason": "DS-388 step B adds the declared FH12 escape board minimum (0.2 -> 0.15 mm on O1, O3 and O5) to scripts/checks/partition35.py; the source-pin subtest quotes its sha256; signature only, the row stays pending re-evaluation"
   },
   {
+   "step": "Merge of wt-a d43246b2 into wt-b (DS-392)",
+   "decision": "DS-388, DS-389, DS-392",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-P35']",
+   "field": "signature",
+   "old": "AssertionError: '2985b4fc6e9cbe2a78668ef85aa28e89411ae75b3713f7389e40468a9def5da2' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f' (wt-b) and AssertionError: '5545857459326254d4b6dde1797b35062154f286572afb70db1fbcf3c1363f45' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f' (wt-a)",
+   "new": "AssertionError: '2febbb13a79576bece654f9c98d6aaacf2ee5ee47c9b6e8d8c00015187379e3e' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "reason": "scripts/checks/partition35.py carries both the T3 sleeve and slot change (8554928b) and the T11 FH12 escape minimum (DS-388) after the merge, so its sha256 is new; signature only, joint-design.json stays stale under DS-362 (3)"
+  },
+  {
+   "step": "Addendum 11 T4 (gate census)",
+   "decision": "DS-391 (1), DS-393 (1)",
+   "test": "test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+   "field": "signature",
+   "old": "AssertionError: {'sta[320 chars]6': '58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9[63456 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "new": "AssertionError: {'sta[320 chars]6': '64673c8804124000245e580748d9165a92f9a5764[63460 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "reason": "the post lands change partition.json (58ea1afde08c... -> 64673c880412...), which the geometry block quotes, and the regenerated fixing-sites.json (post lands, board hashes) changes the block length (63456 -> 63460 characters); signature only, the module stays stale (DS-372)"
+  },
+  {
+   "step": "T11 octave mutation fixture",
+   "decision": "DS-388, DS-392",
+   "test": "bash scripts/kicad/run.sh python3 scripts/pcbgen/fixtures/check_octave_mutations.py",
+   "field": "row",
+   "old": "ValueError: native DRC incomplete",
+   "new": "pass; row retired",
+   "reason": "the fixture checks O1 only; O1 regenerated under the DS-388 FH12 escape neck-down passes its unmutated check (0 DRC errors, 0 unconnected, parity 0) and all 14 rejection controls, including the three DS-388 cases; the verifier requires a passing row to be retired; retirement confirmed by DS-392 (3)",
+   "commit": "fba19876"
+  },
+  {
    "step": "T11 EL socket neck-down",
    "decision": "DS-392",
    "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-P35']",
@@ -913,6 +1011,87 @@
    "old": "AssertionError: '5545857459326254d4b6dde1797b35062154f286572afb70db1fbcf3c1363f45' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
    "new": "AssertionError: 'b500febd13aaf776bfda13517b43bda8f3fc084c0411345acac3fab8ad72f9fd' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
    "reason": "DS-392 (2) a1 adds the EL board minimum (0.2 -> 0.15 mm, el_socket_neckdown) to scripts/checks/partition35.py; the source-pin subtest quotes its sha256; signature only, the row stays pending re-evaluation"
+  },
+  {
+   "step": "merge of wt-a ade6557f into wt-b (DS-395)",
+   "decision": "DS-392, DS-394, DS-395",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-P35']",
+   "field": "signature",
+   "old": "AssertionError: '2febbb13a79576bece654f9c98d6aaacf2ee5ee47c9b6e8d8c00015187379e3e' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "new": "AssertionError: '36236ea7c9c70e25ba81a62401a0ba20f96fb25cae1b0f015164eacd3a55ef19' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "reason": "the merged scripts/checks/partition35.py (wt-a T11 octave and EL neck-down terms on top of the wt-b T3 sleeve terms) has a new sha256; signature only, joint-design.json stays stale under DS-362 (3)"
+  },
+  {
+   "step": "Addendum 11 T4 JL steps 02/04 face changes",
+   "decision": "DS-390, DS-391, DS-395 (2)",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+   "field": "signature",
+   "old": "AssertionError: '64673c8804124000245e580748d9165a92f9a576474dac878ef32879aa19811f' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "new": "AssertionError: '6e36711bb7edab5bb33b1d2f68f0e21fb105036084eea294f4c32fbb357e9391' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "reason": "the eight re-seat face changes (DH117, R3201, R3206, R3208, RB1406, RB1408 to F.Cu; R8105, R8106 to B.Cu) change assignment.components[].side in partition.json, so its sha256 changes (64673c880412... -> 6e36711bb7ed...); signature only, joint-design.json stays stale under DS-362 (3)"
+  },
+  {
+   "step": "Addendum 11 T4 JL steps 02/04 face changes",
+   "decision": "DS-390, DS-391, DS-395 (2)",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-P35']",
+   "field": "signature",
+   "old": "AssertionError: '36236ea7c9c70e25ba81a62401a0ba20f96fb25cae1b0f015164eacd3a55ef19' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "new": "AssertionError: 'a7d1d03aa15057bfbf7cbfccf2fb31abbd4995ec175b99b7873fbfee6bb1b319' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "reason": "DS-395 (2) adds the re-seated face override of the assignment side to scripts/checks/partition35.py; the source-pin subtest quotes its sha256 (36236ea7c9c7... -> a7d1d03aa150...); signature only, joint-design.json stays stale under DS-362 (3)"
+  },
+  {
+   "step": "Addendum 11 T4 JL steps 02/04 face changes",
+   "decision": "DS-390, DS-391, DS-395 (2)",
+   "test": "test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+   "field": "signature",
+   "old": "AssertionError: {'sta[320 chars]6': '64673c8804124000245e580748d9165a92f9a5764[63460 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "new": "AssertionError: {'sta[320 chars]6': '6e36711bb7edab5bb33b1d2f68f0e21fb10503608[63460 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "reason": "the geometry block quotes the partition.json sha256, which the eight face changes change (64673c880412... -> 6e36711bb7ed...); block length unchanged (63460 characters); signature only, the module stays stale (DS-372)"
+  },
+  {
+   "step": "Addendum 11 T5 step 05 face changes",
+   "decision": "DS-401 (4), DS-403, DS-395 (2)",
+   "test": "test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+   "field": "signature",
+   "old": "AssertionError: {'sta[320 chars]6': '6e36711bb7edab5bb33b1d2f68f0e21fb10503608[63460 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "new": "AssertionError: {'sta[320 chars]6': '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7[63460 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "reason": "the geometry block quotes the partition.json sha256, which the 277 step 05 face changes change (6e36711bb7ed... -> 6e92dfe22788...); signature only, the module stays stale (DS-372)"
+  },
+  {
+   "step": "Addendum 11 T5 step 05 face changes",
+   "decision": "DS-401 (4), DS-403, DS-395 (2)",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+   "field": "signature",
+   "old": "AssertionError: '6e36711bb7edab5bb33b1d2f68f0e21fb105036084eea294f4c32fbb357e9391' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "new": "AssertionError: '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7491bd116589b0ed9af78723' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "reason": "the 277 step 05 face changes change assignment.components[].side in partition.json, so its sha256 changes (6e36711bb7ed... -> 6e92dfe22788...); signature only, joint-design.json stays stale under DS-362 (3)"
+  },
+  {
+   "step": "Addendum 11 T5 DS-404 step 06 face changes",
+   "decision": "DS-404 (1), DS-404 (2), DS-395 (2)",
+   "test": "stale_after_cutout/modules/1/expected/test_stack_mechanics.TestGeometry.test_geometry_block_is_current/signature",
+   "field": "signature",
+   "old": "AssertionError: {'sta[320 chars]6': '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7[63460 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "new": "AssertionError: {'sta[320 chars]6': 'e20461554391060dd02fba11e13b865557965a1a4[63460 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "reason": "the three step 06 face changes (C2143, C2144 on K; D4415 on JR) change assignment.components[].side in partition.json, so its sha256 changes (6e92dfe22788... -> e20461554391...); signature only, the module stays stale"
+  },
+  {
+   "step": "Addendum 11 T5 DS-404 step 06 face changes",
+   "decision": "DS-404 (1), DS-404 (2), DS-395 (2)",
+   "test": "stale_pending_reevaluation/rows/0/subtest_signatures/S-PART",
+   "field": "signature",
+   "old": "AssertionError: '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7491bd116589b0ed9af78723' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "new": "AssertionError: 'e20461554391060dd02fba11e13b865557965a1a44831ab1035b8d110636bbb4' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "reason": "the three step 06 face changes (C2143, C2144 on K; D4415 on JR) change assignment.components[].side in partition.json, so its sha256 changes (6e92dfe22788... -> e20461554391...); signature only, the module stays stale"
+  },
+  {
+   "step": "Addendum 11 T5 DS-405 sleeve collars",
+   "decision": "DS-405 (1)",
+   "test": "stale_pending_reevaluation/rows/0/subtest_signatures/S-P35",
+   "field": "signature",
+   "old": "AssertionError: 'a7d1d03aa15057bfbf7cbfccf2fb31abbd4995ec175b99b7873fbfee6bb1b319' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "new": "AssertionError: 'b9759a5f490024502b63d6a79fdeb0effa52b0d1260d49a4b007aba095af6609' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "reason": "scripts/checks/partition35.py gains sleeve_collar (sleeve collars drawn as the ruled circle), so the S-P35 source sha256 changes (a7d1d03aa150... -> b9759a5f4900...); signature only, joint-design.json stays stale under DS-362 (3)"
   },
   {
    "step": "T11 O5 AGND guard",
@@ -2620,6 +2799,51 @@
    "old": "boards_sha256.EL in scripts/stack/studies/a11_site_plan/site-plan.json reads 018cc3292dd9595667a78c159e59a1ffc5b9218f0f7465929c45aaccee6dd8e4; boards/osc-stage-optical/osc-stage-optical.kicad_pcb was 225aa2e4b609c7847b822f23a5050ef8470d8f4f90506cae11c312330f72f4cf at 6c345114 (the base signature)",
    "new": "the EL board is 30e05200c99f85d551650de1b78dbdac2ebb712f9d63b251cedd33295587a5af at f8b20d85; the row's signature now stops at the earlier partition.json pin, so the EL-board pin mismatch no longer shows",
    "reason": "review of f8b20d85: the EL-board pin is also stale and stays with the partition.json pin for the a11 owner (T7, DS-398 (5)); site-plan.json is not regenerated here; record only, signature unchanged"
+  },
+  {
+   "step": "wt-b merge (DS-407)",
+   "decision": "DS-407",
+   "test": "scripts/stack/fixings: test_fixings.PlantedFindings.test_ceramic_without_listed_move",
+   "field": "status",
+   "old": "open",
+   "new": "closed",
+   "reason": "fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated)"
+  },
+  {
+   "step": "wt-b merge (DS-407)",
+   "decision": "DS-407",
+   "test": "scripts/stack/fixings: test_fixings.RuledList.test_the_ruled_list_passes_the_checker",
+   "field": "status",
+   "old": "open",
+   "new": "closed",
+   "reason": "fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated)"
+  },
+  {
+   "step": "wt-b merge (DS-407)",
+   "decision": "DS-407",
+   "test": "scripts/stack/fixings: test_fixings.Staleness.test_regenerated_json_equals_the_retained_file",
+   "field": "status",
+   "old": "open",
+   "new": "closed",
+   "reason": "fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated)"
+  },
+  {
+   "step": "wt-b merge (DS-407)",
+   "decision": "DS-407",
+   "test": "scripts/stack/fixings: test_fixings.Staleness.test_regenerated_readme_equals_the_retained_file",
+   "field": "status",
+   "old": "open",
+   "new": "closed",
+   "reason": "fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated)"
+  },
+  {
+   "step": "wt-b merge (DS-407, DS-408)",
+   "decision": "DS-407, DS-408",
+   "field": "section",
+   "test": "stale_until_t7",
+   "old": "not present",
+   "new": "six rows (five test_links.GatePart2, one test_fa_contact_bounds) with exact signatures, owner T7",
+   "reason": "the wt-b merge census (19aa4937) finds six rows that pass on the wt-a baseline and fail at the merge; the link-gate record is regenerated once in T7 (DS-378, DS-397)"
   }
  ],
  "stale_study_evidence": [
@@ -2723,12 +2947,16 @@
     "pre_fa": {
      "outcome": "pass"
     },
-    "cause": "the 40 mm cell variant of finding 03 puts K power points of GH-era floorplan parts inside the cut-out into cell (1, 1) (x 40..80, y 40..80), which lies wholly in the cut-out; those parts are among the 252 registered in fa8-gate.json step 6 cutout_placements",
+    "cause": "the 40 mm cell variant of finding 03 puts K power points of GH-era floorplan parts inside the cut-out into cell (1, 1) (x 40..80, y 40..80), which lies wholly in the cut-out; those parts are among the 252 registered in fa8-gate.json step 6 cutout_placements Addendum 11 T2 (DS-387): the S3 move makes the stored inputs and three pins stale; the screen is re-run when K placement settles.",
     "closes": "stage 1c: retained placement replaces the 252 cut-out parts",
     "expected": {
      "scripts.stack.thermal.test_thermal.Findings.test_finding_03_cells_follow_k_and_the_cell_term": {
       "outcome": "error",
       "signature": "ValueError: K power in cells outside K: {(1, 1): 0.16799999999999998}"
+     },
+     "scripts.stack.thermal.test_thermal.Screen.test_inputs_and_pins_match_the_repository": {
+      "outcome": "fail",
+      "signature": "AssertionError: Lists differ: ['stored inputs differ from the repository[154 chars]ive'] != []"
      }
     }
    },
@@ -2869,8 +3097,8 @@
      "S-GEOM": "AssertionError: '502a3726e9b164b1b0864fe3e2f76ca95f56762aed92d9af5ffea568ac59cb18' != '837d15da606c14a605db646c1a6b1f8915d88b65cf35e4e0320ebef6a89bb0a9'"
     },
     "source_changes": {
-     "S-PART": "design/partition/partition.json: FA steps 2 and 3 (628ca9e8), step 5 (e650ae56, 9b272106) and step 6 K outline and supports (73771f3f); DS-382 JR reserve cut (jack_reservation_receipt)",
-     "S-P35": "scripts/checks/partition35.py: DS-363 flat-link snapshot and report-only terms (396998c3, 628ca9e8, e650ae56); DS-382 FH12 link-field cut in jack_reservation_keepouts",
+     "S-PART": "design/partition/partition.json: FA steps 2 and 3 (628ca9e8), step 5 (e650ae56, 9b272106) and step 6 K outline and supports (73771f3f); DS-382 JR reserve cut (jack_reservation_receipt); Addendum 11 T2 S3 move, 357 parts JR to K (DS-387 (1)); Addendum 11 T4 step 1 post lands (DS-391 (1), DS-393 (1)); Addendum 11 T4 JL steps 02/04 face changes, eight assignment sides (DS-390, DS-391, DS-395 (2))",
+     "S-P35": "scripts/checks/partition35.py: DS-363 flat-link snapshot and report-only terms (396998c3, 628ca9e8, e650ae56); DS-382 FH12 link-field cut in jack_reservation_keepouts; Addendum 11 T3 (DS-389): sleeve holes, collars and K slots in the definitions (8554928b); T11 (DS-388): declared FH12 escape board minimum on O1, O3 and O5; DS-395 (2): re-seated faces set the assignment side (floorplan_posed_lock.face_changes)",
      "S-SUPPLY": "design/power/supply-architecture.json: DS-364 (b) +5 V capacitance 24.5 to 25.1 uF (628ca9e8)",
      "S-SUPPLY-PAGE": "doc/src/content/docs/decisions/osc-supply-architecture.mdx: regenerated with S-SUPPLY (628ca9e8)",
      "S-GEOM": "design/stack/geometry/stack-candidate.json: step 5 (e650ae56, 9b272106) and step 6 K outline (73771f3f)"
@@ -4220,7 +4448,8 @@
     "cause": "the retained fixings files are generated from the boards, which moved (T4 re-seat, FA step 5); the regenerated list differs",
     "owner": "T6",
     "closes": "T6 (DS-398 (5)): fixings regenerated with the threading procedure after the wt-b merge",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-407: fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated); passing in the wt-b merge census at edaacfff"
    },
    {
     "directory": "scripts/stack/fixings",
@@ -4231,7 +4460,8 @@
     "cause": "the retained fixings files are generated from the boards, which moved (T4 re-seat, FA step 5); the regenerated list differs",
     "owner": "T6",
     "closes": "T6 (DS-398 (5)): fixings regenerated with the threading procedure after the wt-b merge",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-407: fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated); passing in the wt-b merge census at edaacfff"
    },
    {
     "directory": "scripts/stack/fixings",
@@ -4242,7 +4472,8 @@
     "cause": "the retained fixings files are generated from the boards, which moved (T4 re-seat, FA step 5); the regenerated list differs",
     "owner": "T6",
     "closes": "T6 (DS-398 (5)): fixings regenerated with the threading procedure after the wt-b merge",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-407: fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated); passing in the wt-b merge census at edaacfff"
    },
    {
     "directory": "scripts/stack/fixings",
@@ -4253,7 +4484,8 @@
     "cause": "the retained fixings files are generated from the boards, which moved (T4 re-seat, FA step 5); the regenerated list differs",
     "owner": "T6",
     "closes": "T6 (DS-398 (5)): fixings regenerated with the threading procedure after the wt-b merge",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-407: fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated); passing in the wt-b merge census at edaacfff"
    },
    {
     "directory": "scripts/stack/geometry",
@@ -4893,6 +5125,75 @@
     "owner": "T7",
     "closes": "T7 (DS-398 (5)): candidate re-evaluated on the merged partition",
     "status": "open"
+   }
+  ]
+ },
+ "stale_until_t7": {
+  "decision": "DS-407, DS-408",
+  "owner": "T7",
+  "rule": "rows of the wt-b merge that pass on the wt-a baseline and fail at the merge, registered with their exact census signatures until T7; T7 closes them by the link-gate regeneration and the contact-bounds refresh, and the section is then empty with all six rows passing unchanged; a retirement or rewrite of a row is not a close",
+  "r10_clause": "a row that passes on the base may fail at a merge only if it is in stale_until_t7 with its exact signature before the merge",
+  "note": "GatePart2 errors at setup when run alone (LegalPlace: P-K-P-L13.01.01.01 has a legal candidate in why_no_place) at 819b544d, ea85b206 and the merge head: setUpGate (scripts/stack/geometry/test_links.py:273) depends on state an earlier class leaves behind; an existing defect, not a regression (open finding T7-LINK-GATE-STALE-ROWS)",
+  "scope_difference_record": "scripts/stack/studies/a11_t5_k/records/ds407-scope-difference.json",
+  "rows": [
+   {
+    "directory": "scripts/stack/geometry",
+    "test": "test_links.GatePart2.test_displaced_k_ic_packages_keys_are_fixed",
+    "outcome": "fail",
+    "signature": "AssertionError: 'displaced_k_ic_packages differs from the re-placement rows' not found in ['re-placement scope differs from the displaced footprints of the record']",
+    "cause": "wt-b fixing list (DS-385 sleeve set, T3 to T5 regenerations) against the stored link-gate record (DS-397)",
+    "owner": "T7",
+    "closes": "T7 link-gate regeneration",
+    "outcome_note": "in directory order, as the census and CI run it"
+   },
+   {
+    "directory": "scripts/stack/geometry",
+    "test": "test_links.GatePart2.test_replaced_footprint_on_an_earlier_replaced_one_fails",
+    "outcome": "fail",
+    "signature": "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']",
+    "cause": "wt-b fixing list (DS-385 sleeve set, T3 to T5 regenerations) against the stored link-gate record (DS-397)",
+    "owner": "T7",
+    "closes": "T7 link-gate regeneration",
+    "outcome_note": "in directory order, as the census and CI run it"
+   },
+   {
+    "directory": "scripts/stack/geometry",
+    "test": "test_links.GatePart2.test_replaced_footprint_on_an_obstacle_fails",
+    "outcome": "fail",
+    "signature": "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']",
+    "cause": "wt-b fixing list (DS-385 sleeve set, T3 to T5 regenerations) against the stored link-gate record (DS-397)",
+    "owner": "T7",
+    "closes": "T7 link-gate regeneration",
+    "outcome_note": "in directory order, as the census and CI run it"
+   },
+   {
+    "directory": "scripts/stack/geometry",
+    "test": "test_links.GatePart2.test_replacement_out_of_the_ds97_order_fails",
+    "outcome": "fail",
+    "signature": "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']",
+    "cause": "wt-b fixing list (DS-385 sleeve set, T3 to T5 regenerations) against the stored link-gate record (DS-397)",
+    "owner": "T7",
+    "closes": "T7 link-gate regeneration",
+    "outcome_note": "in directory order, as the census and CI run it"
+   },
+   {
+    "directory": "scripts/stack/geometry",
+    "test": "test_links.GatePart2.test_shift_outside_its_step_fails",
+    "outcome": "fail",
+    "signature": "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']",
+    "cause": "wt-b fixing list (DS-385 sleeve set, T3 to T5 regenerations) against the stored link-gate record (DS-397)",
+    "owner": "T7",
+    "closes": "T7 link-gate regeneration",
+    "outcome_note": "in directory order, as the census and CI run it"
+   },
+   {
+    "directory": "scripts/stack/link_electrical",
+    "test": "test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh",
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [351 chars]6\": \"e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n' != '{\\n [351 chars]6\": \"9b07b645931340acef1ad348534a06bd19ae3b5ab[26157 chars]n}\\n'",
+    "cause": "T2 S3 allocation hash (retained e04e22a2, fresh 9b07b645); generator reads link-gate.json; refreshed in T7 after the link-gate regeneration",
+    "owner": "T7",
+    "closes": "T7 contact-bounds refresh with its writer (old and new sha256) after the link-gate regeneration; the generator then joins regen-all"
    }
   ]
  },

@@ -394,6 +394,7 @@ def signal_units(positions):
 TIE_CLASSES = ('TIE_INPUT', 'TIE_OUTPUT', 'LED', 'CLIP')
 LED_CLASSES = ('LED', 'CLIP')
 LED_KEEP_CLEAR = ('TIE_INPUT', 'PRECISION', 'ANALOGUE')
+T5_CLEAR = 3
 
 
 def same_led(a, b):
@@ -402,7 +403,7 @@ def same_led(a, b):
 
 
 def tie_term_errors(positions):
-    """T1 to T4 of DS-346 on one link. 'Within two positions' reads |i - j| <= 2 and 'at least two positions from'
+    """T1 to T4 of DS-346 and T5 of DS-352 / DS-357 on one link. 'Within two positions' reads |i - j| <= 2 and 'at least two positions from'
     reads |i - j| >= 2 (ASSUMED readings). An LED line names its LED in 'led'; a gate output carries 'gate': true,
     taken from the specification role by the allocation step."""
     errs = []
@@ -444,7 +445,46 @@ def tie_term_errors(positions):
             for j in (i - 1, i + 1):
                 if cls(j) == 'TIE_INPUT':
                     errs.append('T4: gate output %s is beside %s (TIE_INPUT)' % (p['net'], at[j]['net']))
+        if c == 'CLIP':
+            # T5 (DS-352, DS-357): T5_CLEAR clear positions between a CLIP net and any signal that is neither LED nor CLIP
+            for q in positions:
+                if q['kind'] != 'signal' or q['class'] in LED_CLASSES:
+                    continue
+                lo, hi = sorted((i, q['pos']))
+                gap = sum(1 for j in range(lo + 1, hi) if clear(j))
+                if gap < T5_CLEAR:
+                    errs.append('T5: %s (CLIP) has %d ground or unused positions to %s (%s)' % (p['net'], gap, q['net'], q['class']))
     return errs
+
+
+# DS-357 (Addendum 10): the extended DS-78 preference on a link with tie classes. Rank 0 is preferred outermost.
+TIE_OUTER_RANK = {'LED': 0, 'CLIP': 0, 'WIPER': 1, 'LOGIC': 2, 'ANALOGUE': 3, 'PRECISION': 4,
+                  'TIE_OUTPUT': 5, 'TIE_INPUT': 5, 'STATIC': 5}
+TIE_LOGIC_RUN_RANK = 5
+
+
+def tie_outer_rank(classes, outer):
+    """Rank of one signal unit at its outer side ('first' or 'last'); a LOGIC run is never outer by choice (DS-77)."""
+    if classes[0] == 'LOGIC' and len(classes) >= 2:
+        return TIE_LOGIC_RUN_RANK
+    return TIE_OUTER_RANK.get(classes[0] if outer == 'first' else classes[-1], 5)
+
+
+def preference_misses(positions):
+    """The extended DS-78 preference on a link that carries a tie class (DS-357): the two outermost signal units take
+    the two best ranks of the link's units (LED or CLIP, then WIPER, a single LOGIC line, ANALOGUE, PRECISION last).
+    A miss is listed, not an error; a link without a tie class has none (DS-78 stays a rule error there)."""
+    if not any(p['kind'] == 'signal' and p['class'] in TIE_CLASSES for p in positions):
+        return []
+    units = signal_units(sorted(positions, key=lambda p: p['pos']))
+    if len(units) < 2:
+        return []
+    ranks = sorted(min(tie_outer_rank(cl, 'first'), tie_outer_rank(cl, 'last')) for _, _, cl in units)
+    ends = sorted((tie_outer_rank(units[0][2], 'first'), tie_outer_rank(units[-1][2], 'last')))
+    if ends == ranks[:2]:
+        return []
+    return ['extended DS-78 preference (DS-357): outer signals %s at %d and %s at %d, preferred ranks %s, got %s'
+            % (units[0][2][0], units[0][0], units[-1][2][-1], units[-1][1], ranks[:2], ends)]
 
 
 def allocation_errors(positions, rule='a8', adapter_order=None):
@@ -492,7 +532,9 @@ def allocation_errors(positions, rule='a8', adapter_order=None):
     for a, b, cl in units:
         if cl[0] == 'LOGIC' and len(cl) >= 2 and (a == 1 or b == n):
             errs.append('a run of %d LOGIC lines takes position %d, an outer position (DS-77)' % (len(cl), 1 if a == 1 else n))
-    if len(units) >= 2:
+    if len(units) >= 2 and not classes & set(TIE_CLASSES):
+        # DS-357: on a link with tie classes the extended DS-78 preference applies instead, as a listed miss
+        # (preference_misses), not an error
         ranks = sorted(unit_rank(cl) for _, _, cl in units)
         ends = sorted((unit_rank(units[0][2]), unit_rank(units[-1][2])))
         if ends != ranks[:2]:

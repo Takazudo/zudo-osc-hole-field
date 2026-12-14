@@ -44,7 +44,7 @@
     "distance_mm": 32.25
    },
    "locality_limit_mm": 24.0,
-   "state": "ACCEPTED",
+   "state": "SUPERSEDED",
    "ruling": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-s7-k-block-move-native-brief-20261121.md, Revision 2 item 3",
    "evidence": "design/reports/spice/input-buffer-vendor.json (MC04-S4 case 2: 0-50 pF on *_SENSE and *_BUFFER, no oscillation, OPA4196 and OPA4197 including the precision follower)",
    "conditions": [
@@ -52,7 +52,8 @@
     "route the lengthened run as a ground-flanked trace",
     "keep the added run capacitance under 50 pF"
    ],
-   "applies_in": "Part B board placement (the stack link gate displaces the current pose); the floorplan keeps the adopted pin"
+   "applies_in": "Part B board placement (the stack link gate displaces the current pose); the floorplan keeps the adopted pin",
+   "superseded_by": "Addendum 11 T2 (DS-381): the part moves from JR to K in the S3 block move (design/partition/k-block-relocation.json); its locality is judged again at the T5 re-seat"
   },
   {
    "ref": "U5112",
@@ -178,7 +179,7 @@
    "distance_mm": 46.89,
    "locality_limit_mm": 24.0,
    "cause": "JR-K-30-JR",
-   "state": "ACCEPTED (interim)",
+   "state": "SUPERSEDED",
    "revisit": "Gate A, when the stack links replace the GH headers",
    "ruling": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-s7-k-block-move-native-brief-20261121.md, Revision 7 item 1 (with the Revision 2 item 3 conditions; Revision 6 item 4 exception kept)",
    "evidence": "design/reports/spice/input-buffer-vendor.json (MC04-S4 case 2: 0-50 pF on *_SENSE and *_BUFFER, no oscillation, OPA4196 and OPA4197)",
@@ -227,7 +228,8 @@
     "pF_per_mm": 0.2,
     "route_factor": 1.5,
     "limit_pF": 50.0
-   }
+   },
+   "superseded_by": "Addendum 11 T2 (DS-381): the part moves from JR to K in the S3 block move (design/partition/k-block-relocation.json); its locality is judged again at the T5 re-seat"
   },
   {
    "ref": "R8381",
@@ -249,9 +251,10 @@
    "distance_mm": 33.97,
    "locality_limit_mm": 24.0,
    "cause": "JR-K-28-JR",
-   "state": "ACCEPTED (interim)",
+   "state": "SUPERSEDED",
    "revisit": "Gate A, when the stack links replace the GH headers",
-   "ruling": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-s7-k-block-move-native-brief-20261121.md, Revision 6 item 4"
+   "ruling": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-s7-k-block-move-native-brief-20261121.md, Revision 6 item 4",
+   "superseded_by": "Addendum 11 T2 (DS-381): the part moves from JR to K in the S3 block move (design/partition/k-block-relocation.json); its locality is judged again at the T5 re-seat"
   },
   {
    "ref": "R8382",
@@ -273,9 +276,10 @@
    "distance_mm": 36.49,
    "locality_limit_mm": 24.0,
    "cause": "JR-K-28-JR",
-   "state": "ACCEPTED (interim)",
+   "state": "SUPERSEDED",
    "revisit": "Gate A, when the stack links replace the GH headers",
-   "ruling": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-s7-k-block-move-native-brief-20261121.md, Revision 6 item 4"
+   "ruling": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-s7-k-block-move-native-brief-20261121.md, Revision 6 item 4",
+   "superseded_by": "Addendum 11 T2 (DS-381): the part moves from JR to K in the S3 block move (design/partition/k-block-relocation.json); its locality is judged again at the T5 re-seat"
   },
   {
    "ref": "RB2309",
@@ -613,11 +617,12 @@
      }
     ]
    },
-   "state": "ACCEPTED (interim) for the link era (MC04-S8 Revision 5; applied when the links replace the GH headers)",
+   "state": "SUPERSEDED",
    "revisit": "Gate A, when the stack links replace the GH headers",
    "ruling": "circuit/orchestration/campaigns/osc-stack-20261114/mc04-s8-open-replacement-native-brief-20261122.md, Revision 3 item 1",
    "source": "scripts/stack/studies/mc04_s8_replacement/result-a3.json",
-   "model": "link-era model (links_gate_part2.Field, GH headers dropped, gate-displaced parts at paper positions); not checked against the interim boards"
+   "model": "link-era model (links_gate_part2.Field, GH headers dropped, gate-displaced parts at paper positions); not checked against the interim boards",
+   "superseded_by": "Addendum 11 T2 (DS-381): the part moves from JR to K in the S3 block move (design/partition/k-block-relocation.json); its locality is judged again at the T5 re-seat"
   },
   {
    "ref": "U4526",

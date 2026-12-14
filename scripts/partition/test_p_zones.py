@@ -12,8 +12,11 @@ from scripts.pcbgen.definition import load_definition  # noqa: E402
 DEFINITION = ROOT / 'design/boards/osc-control.json'
 LAYOUT = ROOT / 'design/partition/control-layout/osc-control.json'
 INPUT = ROOT / 'design/partition/partition-input.json'
-TERMINALS = {'POWER-+12V-142-179', 'POWER--12V-159-179', 'POWER-+5V-176-179', 'POWER-AGND-193-179',
-             'POWER-AGND-210-179', 'POWER-AGND-227-179'}
+# DS-391 (2), DS-393 (1). Old: POWER-+12V-142-179, POWER--12V-159-179, POWER-+5V-176-179, POWER-AGND-193-179,
+# POWER-AGND-210-179, POWER-AGND-227-179. New: the ids of the same six reservations on the T4 lands. Reason: P's lands
+# move to y 175 (DS-32) and AGND2/AGND3 to x 98.5/110 (ST-04 item 6); each id names its land.
+TERMINALS = {'POWER-+12V-142-175', 'POWER--12V-159-175', 'POWER-+5V-176-175', 'POWER-AGND-193-175',
+             'POWER-AGND-98.5-175', 'POWER-AGND-110-175'}
 
 
 def on_segment(p, a, b, eps=1e-9):

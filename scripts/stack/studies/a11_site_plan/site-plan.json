@@ -419,6 +419,12 @@
    "rejections_before": {
     "k_outline_legality": 1,
     "search_screen": 127
+   },
+   "ds390_all_links": {
+    "contacts": [],
+    "other_links_screens_changed": {},
+    "passed": true,
+    "rule": "DS-390: no other link's screens change and no item meets another link's connector, field, tail or slot (closed rectangles, same board)"
    }
   },
   {
@@ -2300,7 +2306,81 @@
      ],
      "moved_with": null
     }
-   ]
+   ],
+   "ds390": {
+    "ruling": "DS-390",
+    "plan_site": {
+     "slot_centre": [
+      66.62,
+      131.61
+     ],
+     "direction": "+x",
+     "disqualified": true,
+     "cause": "its JL front connector [54.12, 118.81, 60.22, 144.41] meets that of JL-P-K-JL-L01 [53.9, 125.2, 60.0, 150.8]; JL-P-K-JL-L01 gains the screen \"front field on front field of JL-K-JL-L07\" at 5.88 mm; T1 screened only the own rows of L07",
+     "all_links": {
+      "contacts": [
+       {
+        "board": "JL",
+        "item": "front_connector",
+        "other_link": "JL-P-K-JL-L01",
+        "other_item": "front_connector"
+       }
+      ],
+      "other_links_screens_changed": {
+       "JL-P-K-JL-L01": {
+        "before": [],
+        "after": [
+         [
+          "front field on front field of JL-K-JL-L07",
+          5.88
+         ]
+        ]
+       }
+      },
+      "passed": false,
+      "rule": "DS-390: no other link's screens change and no item meets another link's connector, field, tail or slot (closed rectangles, same board)"
+     }
+    },
+    "ruled_site": {
+     "family": "translation",
+     "offset_mm": [
+      0.6,
+      8.4
+     ],
+     "slot_centre": [
+      64.42,
+      131.61
+     ],
+     "direction": "-x",
+     "front_extension_mm": 0.0,
+     "K_extension_mm": 0.0,
+     "distance_mm": 20.4848,
+     "remaining_conflict_mm": 0.045
+    },
+    "ruled_site_all_links": {
+     "contacts": [],
+     "other_links_screens_changed": {},
+     "passed": true,
+     "rule": "DS-390: no other link's screens change and no item meets another link's connector, field, tail or slot (closed rectangles, same board)"
+    },
+    "ruled_site_open_findings": [
+     {
+      "screen": "first 4.0 mm of the front tail on panel hardware J408",
+      "pad": "J408",
+      "depth_mm": 0.045,
+      "status": "pad measurement pending (T4, oracle, real pad copper)"
+     },
+     {
+      "screen": "first 4.0 mm of the front tail on panel hardware J409",
+      "pad": "J409",
+      "depth_mm": 0.045,
+      "status": "pad measurement pending (T4, oracle, real pad copper)"
+     }
+    ],
+    "ruled_site_status": "subject to the scratch JL feasibility check, first step of T4 (DS-390): U109, U3201, U3202, C118, C3204, C3206 and C3207 re-seated under DS-339; L07 keeps its current position and rows until it passes; on a fail one re-site study within 30 mm returns its best site under R6",
+    "K_part_to_T5": "C2125 under K1, with the K list recomputed for the ruled site",
+    "superseded": "chosen_site, chosen_site_check, T5_reseat and T4_front_parts describe the disqualified plan site and are kept as history; the DS-385 comparison rule is corrected by the all-links disqualifier, applied before any count"
+   }
   },
   {
    "item": "JL-K-JL-L08",
@@ -2797,6 +2877,12 @@
    ],
    "rejections_before": {
     "search_screen": 5354
+   },
+   "ds390_all_links": {
+    "contacts": [],
+    "other_links_screens_changed": {},
+    "passed": true,
+    "rule": "DS-390: no other link's screens change and no item meets another link's connector, field, tail or slot (closed rectangles, same board)"
    }
   },
   {
@@ -3100,6 +3186,12 @@
    "rejections_before": {
     "r5: displaced_free_positions": 3,
     "search_screen": 498
+   },
+   "ds390_all_links": {
+    "contacts": [],
+    "other_links_screens_changed": {},
+    "passed": true,
+    "rule": "DS-390: no other link's screens change and no item meets another link's connector, field, tail or slot (closed rectangles, same board)"
    }
   }
  ],
@@ -6229,6 +6321,25 @@
    }
   ],
   "status": "passes with two named deferrals",
-  "passed": true
- }
+  "passed": true,
+  "ds390": "the L07 deferrals now refer to the ruled 20.48 mm site (links JL-K-JL-L07 ds390)"
+ },
+ "corrections": [
+  {
+   "ruling": "DS-390",
+   "date": "2026-12-12",
+   "what": "L07 plan site disqualified by the all-links check (JL-P-K-JL-L01 conflict); L07 takes the 20.48 mm site subject to the T4 feasibility check; R5 gains the all-links check (resite.Gate.all_links, resite.link_contacts)",
+   "computed_on": {
+    "link-gate.json": "75934ad14aba882e3145295ea6dbab29810b8195b85cfef8ef82dc154f44e816"
+   }
+  },
+  {
+   "ruling": "DS-396",
+   "date": "2026-12-12",
+   "what": "plan site disqualified by DS-390; alternative taken; after the JL re-seat the count on the synced board is 2 against 2",
+   "computed_on": {
+    "boards/osc-jack-left/osc-jack-left.kicad_pcb": "0cbb1490d9b02ece463040a78b1d517d808147cf07246712541ebba18eb41efb"
+   }
+  }
+ ]
 }

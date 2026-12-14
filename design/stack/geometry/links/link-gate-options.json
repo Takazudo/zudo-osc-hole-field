@@ -479,11 +479,11 @@
      120.85
     ],
     "direction": "+x",
-    "front_extension_mm": 0.0,
+    "front_extension_mm": 0.6,
     "K_extension_mm": 0.5,
-    "cause": "DS-256 K cut-out (x 4..98, y 8..118.5): the recorded position predates the cut-out. Target K J700302 and target JL J700301 (v8 boards) and the slot record (k_link_slots_prep s2, merged at d5bd128a)",
-    "ruling": "DS-367 (2)",
-    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
+    "cause": "DS-383: T1 R5 site (front extension 0.6 mm, slot unchanged); site-plan.json links JL-K-JL-L03",
+    "ruling": "DS-389, DS-390",
+    "evidence": "scripts/stack/studies/a11_site_plan/site-plan.json"
    },
    {
     "link": "JL-K-JL-L04",
@@ -547,15 +547,15 @@
      80.0
     ],
     "slot_centre": [
-     63.82,
-     123.21
+     64.42,
+     131.61
     ],
-    "direction": "+y",
+    "direction": "-x",
     "front_extension_mm": 0.0,
     "K_extension_mm": 0.0,
-    "cause": "DS-256 K cut-out (x 4..98, y 8..118.5): the recorded position predates the cut-out. Target K J700702 and target JL J700701 (v8 boards) and the slot record (k_link_slots_prep s2, merged at d5bd128a)",
-    "ruling": "DS-367 (2)",
-    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
+    "cause": "DS-390: the plan site is disqualified (its JL front connector meets that of JL-P-K-JL-L01); the 20.48 mm site (-x), after the T4 scratch JL feasibility check; site-plan.json links JL-K-JL-L07 ds390 ruled_site",
+    "ruling": "DS-389, DS-390",
+    "evidence": "scripts/stack/studies/a11_site_plan/site-plan.json"
    },
    {
     "link": "JL-K-JL-L08",
@@ -565,15 +565,15 @@
      80.0
     ],
     "slot_centre": [
-     124.09,
+     119.99,
      109.0
     ],
     "direction": "+x",
     "front_extension_mm": 2.5,
     "K_extension_mm": 0.0,
-    "cause": "DS-256 K cut-out (x 4..98, y 8..118.5): the recorded position predates the cut-out. Target K J700802 and target JL J700801 (v8 boards) and the slot record (k_link_slots_prep s2, merged at d5bd128a)",
-    "ruling": "DS-367 (2)",
-    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
+    "cause": "DS-383: T1 R5 site (slot 4.1 mm in -x); site-plan.json links JL-K-JL-L08",
+    "ruling": "DS-389, DS-390",
+    "evidence": "scripts/stack/studies/a11_site_plan/site-plan.json"
    },
    {
     "link": "P-K-P-L04.01.01.01",
@@ -655,15 +655,15 @@
      257.8
     ],
     "slot_centre": [
-     32.7,
-     239.8
+     31.5,
+     239.6
     ],
     "direction": "+y",
     "front_extension_mm": 10.6,
     "K_extension_mm": 0.0,
-    "cause": "Target P J703501 differs from the gate front field by 1.4 mm in y (three-way table, 96b52611); K end J703502 and slot agree",
-    "ruling": "DS-367 (1) as applied by DS-368",
-    "evidence": "scripts/stack/studies/fa_stage1b/records/three-way-table.json"
+    "cause": "DS-383: T1 R5 site (slot 1.2166 mm away); site-plan.json links P-K-P-L06.01.01",
+    "ruling": "DS-389, DS-390",
+    "evidence": "scripts/stack/studies/a11_site_plan/site-plan.json"
    },
    {
     "link": "P-K-P-L06.03.01",
@@ -705,124 +705,32 @@
   "status": "RULED (DS-367, DS-368, DS-369, DS-370, DS-371): positions of the target boards (v8 K and JL, mnta P); the gate builds these links at these values and does not search them; old and new rectangles in scripts/stack/studies/fa_stage1b/records/c6-rebind.json",
   "open_findings": [
    {
-    "link": "JL-K-JL-L03",
-    "screen": "first 4.0 mm of the front tail on panel hardware J607",
-    "depth_mm": 0.585,
-    "board": "JL",
-    "link_rect": {
-     "front_tail_first": [
-      94.72,
-      110.6,
-      98.72,
-      131.1
-     ]
-    },
-    "panel_hardware_rects": [
-     [
-      98.135,
-      108.255,
-      100.865,
-      110.985
-     ],
-     [
-      98.135,
-      116.555,
-      100.865,
-      119.285
-     ]
-    ],
-    "record_rect": {
-     "front_tail_first": [
-      93.1,
-      101.75,
-      97.1,
-      122.25
-     ]
-    },
-    "cause": "DS-61 tail rule: the target JL connector J700301 (v8 DS-248 re-site) puts the first 4.0 mm of the front tail over J607 pads",
-    "status": "OPEN FINDING (DS-369): not an accepted exception; counts in FA10; must be 0 before any E20 package",
-    "pad": "J607",
-    "ruling": "DS-369"
-   },
-   {
-    "link": "JL-K-JL-L03",
-    "screen": "first 4.0 mm of the front tail on panel hardware J608",
-    "pad": "J608",
-    "depth_mm": 0.585,
-    "board": "JL",
-    "link_rect": {
-     "front_tail_first": [
-      94.72,
-      110.6,
-      98.72,
-      131.1
-     ]
-    },
-    "panel_hardware_rects": [
-     [
-      98.235,
-      119.305,
-      100.765,
-      121.735
-     ],
-     [
-      98.135,
-      122.255,
-      100.865,
-      124.985
-     ],
-     [
-      98.135,
-      130.555,
-      100.865,
-      133.285
-     ]
-    ],
-    "cause": "the target JL connector (v8 DS-248 re-site) puts the first 4.0 mm of the front tail over J608, the second jack under the listed screen",
-    "status": "OPEN FINDING (DS-371): not an accepted exception; counts in FA10; closes at the step 5d site search",
-    "ruling": "DS-371"
-   },
-   {
     "link": "JL-K-JL-L07",
-    "screen": "first 4.0 mm of the front tail on panel hardware J407",
-    "pad": "J407",
-    "depth_mm": 2.475,
+    "screen": "first 4.0 mm of the front tail on panel hardware J408",
+    "pad": "J408",
+    "depth_mm": 0.045,
     "board": "JL",
     "link_rect": {
      "front_tail_first": [
-      53.57,
-      116.81,
-      74.07,
-      120.81
+      66.82,
+      121.36,
+      70.82,
+      141.86
      ]
     },
     "panel_hardware_rects": [
      [
       64.135,
-      116.555,
+      122.255,
       66.865,
-      119.285
-     ]
-    ],
-    "cause": "DS-61 tail rule: the target JL connector (v8 DS-248 re-site) runs the first 4.0 mm of the front tail over the same J407 pad as the field",
-    "status": "OPEN FINDING (DS-370): not an accepted exception; counts in FA10; closes only by a new site (step 5d)",
-    "ruling": "DS-370"
-   },
-   {
-    "link": "JL-K-JL-L07",
-    "screen": "first 4.0 mm of the front tail on panel hardware J408",
-    "pad": "J408",
-    "depth_mm": 1.505,
-    "board": "JL",
-    "link_rect": {
-     "front_tail_first": [
-      53.57,
-      116.81,
-      74.07,
-      120.81
-     ]
-    },
-    "panel_hardware_rects": [
+      124.985
+     ],
+     [
+      64.135,
+      130.555,
+      66.865,
+      133.285
+     ],
      [
       64.235,
       119.305,
@@ -830,219 +738,47 @@
       121.735
      ]
     ],
-    "cause": "the target JL connector (v8 DS-248 re-site) puts the first 4.0 mm of the front tail over J408, the second jack under the listed screen",
-    "status": "OPEN FINDING (DS-371): not an accepted exception; counts in FA10; closes at the step 5d site search",
-    "ruling": "DS-371"
+    "cause": "DS-390: the plan site is disqualified (its JL front connector meets that of JL-P-K-JL-L01); the 20.48 mm site (-x), after the T4 scratch JL feasibility check; site-plan.json links JL-K-JL-L07 ds390 ruled_site",
+    "status": "recorded compromise: 0.255 mm measured to pad copper against the 0.3 mm screen margin, short by 0.045 mm (DS-392)",
+    "ruling": "DS-383, DS-390, DS-392"
    },
    {
     "link": "JL-K-JL-L07",
-    "screen": "front field on panel hardware J407",
-    "depth_mm": 0.275,
+    "screen": "first 4.0 mm of the front tail on panel hardware J409",
+    "pad": "J409",
+    "depth_mm": 0.045,
     "board": "JL",
     "link_rect": {
-     "front_connector": [
-      51.02,
-      110.71,
-      76.62,
-      116.81
+     "front_tail_first": [
+      66.82,
+      121.36,
+      70.82,
+      141.86
      ]
     },
     "panel_hardware_rects": [
      [
       64.135,
-      108.255,
+      136.255,
       66.865,
-      110.985
+      138.985
      ],
      [
       64.135,
-      116.555,
+      144.555,
       66.865,
-      119.285
-     ]
-    ],
-    "record_rect": {
-     "front_connector": [
-      36.0,
-      65.2,
-      42.1,
-      90.8
-     ]
-    },
-    "cause": "the target JL connector J700701 (v8 DS-248 re-site) puts the front field over J407 pads",
-    "status": "OPEN FINDING (DS-369): not an accepted exception; counts in FA10; must be 0 before any E20 package",
-    "pad": "J407",
-    "ruling": "DS-369"
-   },
-   {
-    "link": "JL-K-JL-L08",
-    "screen": "first 4.0 mm of the front tail on panel hardware J706",
-    "pad": "J706",
-    "depth_mm": 2.675,
-    "board": "JL",
-    "link_rect": {
-     "front_tail_first": [
-      115.19,
-      98.75,
-      119.19,
-      119.25
-     ]
-    },
-    "panel_hardware_rects": [
-     [
-      115.135,
-      102.555,
-      117.865,
-      105.285
-     ]
-    ],
-    "cause": "DS-61 tail rule: the target JL connector (v8 DS-248 re-site) runs the first 4.0 mm of the front tail over the same J706 pad as the field",
-    "status": "OPEN FINDING (DS-370): not an accepted exception; counts in FA10; closes only by a new site (step 5d)",
-    "ruling": "DS-370"
-   },
-   {
-    "link": "JL-K-JL-L08",
-    "screen": "first 4.0 mm of the front tail on panel hardware J707",
-    "pad": "J707",
-    "depth_mm": 2.675,
-    "board": "JL",
-    "link_rect": {
-     "front_tail_first": [
-      115.19,
-      98.75,
-      119.19,
-      119.25
-     ]
-    },
-    "panel_hardware_rects": [
-     [
-      115.235,
-      105.305,
-      117.765,
-      107.735
+      147.285
      ],
      [
-      115.135,
-      108.255,
-      117.865,
-      110.985
-     ],
-     [
-      115.135,
-      116.555,
-      117.865,
-      119.285
+      64.235,
+      133.305,
+      66.765,
+      135.735
      ]
     ],
-    "cause": "the target JL connector (v8 DS-248 re-site) puts the first 4.0 mm of the front tail over J707, the second jack under the listed screen",
-    "status": "OPEN FINDING (DS-371): not an accepted exception; counts in FA10; closes at the step 5d site search",
-    "ruling": "DS-371"
-   },
-   {
-    "link": "JL-K-JL-L08",
-    "screen": "front field on panel hardware J706",
-    "depth_mm": 0.055,
-    "board": "JL",
-    "link_rect": {
-     "front_connector": [
-      109.09,
-      96.2,
-      115.19,
-      121.8
-     ]
-    },
-    "panel_hardware_rects": [
-     [
-      115.135,
-      94.255,
-      117.865,
-      96.985
-     ],
-     [
-      115.135,
-      102.555,
-      117.865,
-      105.285
-     ]
-    ],
-    "record_rect": {
-     "front_connector": [
-      70.5,
-      65.2,
-      76.6,
-      90.8
-     ]
-    },
-    "cause": "the target JL connector J700801 (v8 DS-248 re-site) puts the front field over J706 pads",
-    "status": "OPEN FINDING (DS-369): not an accepted exception; counts in FA10; must be 0 before any E20 package",
-    "pad": "J706",
-    "ruling": "DS-369"
-   },
-   {
-    "link": "JL-K-JL-L08",
-    "screen": "front field on panel hardware J707",
-    "pad": "J707",
-    "depth_mm": 0.055,
-    "board": "JL",
-    "link_rect": {
-     "front_connector": [
-      109.09,
-      96.2,
-      115.19,
-      121.8
-     ]
-    },
-    "panel_hardware_rects": [
-     [
-      115.135,
-      108.255,
-      117.865,
-      110.985
-     ],
-     [
-      115.135,
-      116.555,
-      117.865,
-      119.285
-     ]
-    ],
-    "cause": "the target JL connector (v8 DS-248 re-site) puts the front field over J707, the second jack under the listed screen",
-    "status": "OPEN FINDING (DS-371): not an accepted exception; counts in FA10; closes at the step 5d site search",
-    "ruling": "DS-371"
-   },
-   {
-    "link": "P-K-P-L06.01.01",
-    "screen": "first 4.0 mm of the front tail on panel hardware RV204",
-    "depth_mm": 1.15,
-    "board": "P",
-    "link_rect": {
-     "front_tail_first": [
-      28.95,
-      222.8,
-      36.45,
-      226.8
-     ]
-    },
-    "panel_hardware_rects": [
-     [
-      35.3,
-      225.5,
-      38.3,
-      228.5
-     ]
-    ],
-    "record_rect": {
-     "front_tail_first": [
-      28.95,
-      221.4,
-      36.45,
-      225.4
-     ]
-    },
-    "cause": "DS-61 tail rule: the target P connector J703501 sits 1.4 mm nearer the slot than the gate record, putting the first 4.0 mm of the front tail over an RV204 pad",
-    "status": "OPEN FINDING (DS-369): not an accepted exception; counts in FA10; must be 0 before any E20 package",
-    "pad": "RV204",
-    "ruling": "DS-369"
+    "cause": "DS-390: the plan site is disqualified (its JL front connector meets that of JL-P-K-JL-L01); the 20.48 mm site (-x), after the T4 scratch JL feasibility check; site-plan.json links JL-K-JL-L07 ds390 ruled_site",
+    "status": "recorded compromise: 0.255 mm measured to pad copper against the 0.3 mm screen margin, short by 0.045 mm (DS-392)",
+    "ruling": "DS-383, DS-390, DS-392"
    }
   ]
  }

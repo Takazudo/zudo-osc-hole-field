@@ -25,8 +25,8 @@ def access_holes():
 
 def collar_distance(box,hole):
     # Axis-aligned gap between a courtyard box and the access-hole square that scripts/pcbgen/place.py tests: the
-    # bounding box of the collar (keep-out radius + 0.01 mm, which holds the DS-405 64-gon partition35 writes, vertex
-    # radius 3.7546 mm) or of the hole plus the 0.25 mm mounting clearance, whichever is larger. Negative means overlap;
+    # bounding box of the collar (keep-out radius + 0.01 mm, which holds the DS-405 128-gon partition35.sleeve_collar
+    # writes, vertex radius 3.7511 mm) or of the hole plus the 0.25 mm mounting clearance, whichever is larger. Negative means overlap;
     # the gap test matches legal()'s inflation.
     x,y=hole['xy'];r=max(hole['keepout_radius_mm']+.01,hole['diameter_mm']/2+.25)
     return max(box[0]-(x+r),(x-r)-box[2],box[1]-(y+r),(y-r)-box[3])

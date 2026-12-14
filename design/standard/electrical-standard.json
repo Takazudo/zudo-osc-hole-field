@@ -106,6 +106,36 @@
     "magnitude_5V_current_A": 0.001002004008016032,
     "no_inter_module_normals": true,
     "jack_switch_contacts": "unused",
+    "jack_switch_contacts_exceptions": {
+      "connection": "TN to AGND",
+      "decision": "DS-356, DS-357 (Addendum 10); applied in Addendum 11 T2 (DS-381)",
+      "owner": "design/spec/modules/jack_normals.py",
+      "panel_uids": [
+        "J:E3.SIG",
+        "J:E3.RISE",
+        "J:E3.FALL",
+        "J:E5.SIG",
+        "J:E5.RISE",
+        "J:E5.FALL",
+        "J:E6.SIG",
+        "J:E6.RISE",
+        "J:E6.FALL",
+        "J:M4A.1",
+        "J:M4A.2",
+        "J:M4A.3",
+        "J:M4A.4",
+        "J:M4A.ATTEN",
+        "J:M4B.1",
+        "J:M4B.2",
+        "J:M4B.3",
+        "J:M4B.4",
+        "J:M4B.ATTEN",
+        "J:W1.IN",
+        "J:W1.FOLD",
+        "J:W1.BIAS"
+      ],
+      "note": "The 22 S3 jack inputs cross a flat link to K as panel ties; with no plug TN holds the line at AGND. Every other jack keeps jack_switch_contacts unused. The WQP518MA TN mapping is UNSOURCED (release gate)."
+    },
     "output_series_ohm": 998
   },
   "pot_roles": [
@@ -459,7 +489,8 @@
         "100 kohm nominal at drain; switch on resistance adds series error. No independent 10 kohm pot may load the jack.",
         "Clamp leakage and input current, especially hot, remain part of the input error budget.",
         "Nominal accuracy limited to ±5 V; ±12 V is a continuous survival requirement, not a linear input range.",
-        "Variant precision (adopted with S2b 2026-11-01, E15; phases 24-25): D = BAV199,215 (clamp_diode_ll), a low-leakage series pair with the BAT54S pin order, plus D_BOOT = BAT54S,215 across the follower (pins 1 and 2 SENSE, pin 3 BUFFERED), on the five 1V/OCT inputs, MULT IN and S&H IN. D_BOOT holds SENSE within the BAT54S VF of the follower output, which limits at the rail, so SENSE <= V+ + 0.5 V holds beyond the declared fault range (design/readiness/s2b-protection-map.json precision_input_clamp)."
+        "Variant precision (adopted with S2b 2026-11-01, E15; phases 24-25): D = BAV199,215 (clamp_diode_ll), a low-leakage series pair with the BAT54S pin order, plus D_BOOT = BAT54S,215 across the follower (pins 1 and 2 SENSE, pin 3 BUFFERED), on the five 1V/OCT inputs, MULT IN and S&H IN. D_BOOT holds SENSE within the BAT54S VF of the follower output, which limits at the rail, so SENSE <= V+ + 0.5 V holds beyond the declared fault range (design/readiness/s2b-protection-map.json precision_input_clamp).",
+        "For the jack inputs listed in signals.jack_switch_contacts_exceptions (DS-357): Jack line crosses a flat link to K. Unpatched: held at AGND by TN. Patched from a source above about 1 kOhm: coupling exceeds the paper limit (10 kOhm 6.1, 25 kOhm 15.2 on ASSUMED terms). Known limit; bench item open."
       ],
       "uses": [
         "input_fault_switch"
@@ -1492,11 +1523,13 @@
         "At larger magnitudes amplifier clips: brightness may saturate and is not a calibrated voltmeter. At audio rates the eye averages rectified current. No polarity or plug detection.",
         "Only already buffered nodes may feed MONITOR. Hold/timing/integrator/storage nodes are forbidden.",
         "Driver stays with LED on its board; only buffered MONITOR plus adjacent analog return cross a connector.",
-        "At assumed ±13.2 V rail extremes and 1% minimum 5.6 kohm sense resistor, the ideal zero-diode-drop branch bound is 4.762 mA, below the approximate 5 mA white-LED current derating at 85 C. Exact resistor tolerance/sourcing, loop faults and hot LED ambient remain unqualified."
+        "At assumed ±13.2 V rail extremes and 1% minimum 5.6 kohm sense resistor, the ideal zero-diode-drop branch bound is 4.762 mA, below the approximate 5 mA white-LED current derating at 85 C. Exact resistor tolerance/sourcing, loop faults and hot LED ambient remain unqualified.",
+        "Exception (DS-348, owner decision 2026-12-07): both LED nets may cross a flat link when the complete bridge is on the other board and the pair is allocated under link terms T2 and T3. Unvalidated; see the bench item."
       ],
       "uses": [],
       "verification": [
-        "Capture/ERC and ideal/vendor simulation in #18; physical validation remains open."
+        "Capture/ERC and ideal/vendor simulation in #18; physical validation remains open.",
+        "Bench: LED-edge crosstalk on a flat link, at an unpatched jack input and at a mixer output, indicators driven at audio rate. OPEN."
       ]
     },
     {
@@ -1589,7 +1622,8 @@
         "reference_generator"
       ],
       "verification": [
-        "Capture/ERC and ideal/vendor simulation in #18; physical validation remains open."
+        "Capture/ERC and ideal/vendor simulation in #18; physical validation remains open.",
+        "Bench: LM393 output edge on a clip LED net (DS-352). OPEN."
       ]
     },
     {
@@ -1994,7 +2028,8 @@
     "Compensated output and harness stability across 0..5 nF loads.",
     "Magnitude LED headroom/visual visibility, stage shutoff, clip threshold under load.",
     "Exact-part sources, pin maps, availability and factory assembly acceptance.",
-    "Actual netlist current/capacitance ledger in #33/#34; startup and physical bench qualification still open."
+    "Actual netlist current/capacitance ledger in #33/#34; startup and physical bench qualification still open.",
+    "WQP518MA tip-normal contact verified as normally closed to tip, from the part's own drawing or on a physical part, before any order (DS-357)."
   ],
   "defaults_disposition": [
     {

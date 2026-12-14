@@ -22,6 +22,50 @@ HAVE_SCIPY = importlib.util.find_spec('scipy') is not None
 DOC = json.loads(site_plan.OUT.read_text())
 
 
+# DS-396: git blobs of the five boards at the record's provenance boards_sha256 (pre-T4 syncs), read from history.
+PINNED_BOARD_BLOBS = {'EL': 'd6fd02baf26b72506313e6c158cc42ba10264c05', 'JL': 'fc5dd70cfa904e12bac97290e228179e468d9631',
+                      'JR': 'a811459f8b6afb442ee782793ce93a24f01c0d39', 'K': 'ed3cd1b49d7048c177b358835f3b36ad230433ea',
+                      'P': '0540fa144d89497d622d4b3db5f1cf4c1e010f08'}
+
+
+def pinned_board_root(tmp):
+    """A tree that links every path of ROOT except the five board files, written from their pinned blobs."""
+    import os
+    import subprocess
+    files = {resite.sg.BOARD_FILES[k]: k for k in PINNED_BOARD_BLOBS}
+
+    def mirror(rel):
+        (tmp / rel).mkdir()
+        for entry in (ROOT / rel).iterdir():
+            path = rel + '/' + entry.name
+            if path in files:
+                data = subprocess.check_output(['git', '-C', str(ROOT), 'cat-file', 'blob', PINNED_BOARD_BLOBS[files[path]]])
+                if hashlib.sha256(data).hexdigest() != DOC['provenance']['boards_sha256'][files[path]]:
+                    raise AssertionError('pinned blob does not match boards_sha256 ' + files[path])
+                (tmp / path).write_bytes(data)
+            elif any(f.startswith(path + '/') for f in files):
+                mirror(path)
+            else:
+                os.symlink(entry, tmp / path)
+    for entry in ROOT.iterdir():
+        if entry.name == 'boards':
+            mirror('boards')
+        else:
+            os.symlink(entry, tmp / entry.name)
+    return tmp
+
+
+def pinned_gate(root):
+    """resite.Gate on the pinned tree; the specification is the same linked files, read from ROOT (led_identity)."""
+    lg = resite.lg
+    original = lg.led_identity
+    lg.led_identity = lambda names, spec_nets=None, root=None: original(names, spec_nets, root=ROOT)
+    try:
+        return resite.Gate(root)
+    finally:
+        lg.led_identity = original
+
+
 def setUpModule():
     global GATE
     GATE = resite.Gate(ROOT)
@@ -138,9 +182,19 @@ class LinkSites(unittest.TestCase):
             self.assertTrue(all(p['free_shift_mm'] is not None for p in r['parts_displaced']), r['item'])
 
     def test_current_sites_carry_the_listed_findings(self):
-        listed = json.loads((ROOT / site_plan.FINDINGS).read_text())['links']
+        # The T1 rows are rebuilt from the register: old, the live open rows; new, the open rows from before the rebind
+        # plus the rows the rebind closed (old depth) or replaced (the depth named in 'replaces'); reason: the DS-389/
+        # DS-390 rebind closes and replaces rows after the T1 snapshot (link_rebind_t3.py).
+        # DS-392 (3): old, the rows of doc['links']; new, doc['links'] plus doc['links_recorded_compromises']; reason: the
+        # L07 rows (J408, J409) move from the open findings to the recorded compromises with their 'replaces' entries.
+        doc = json.loads((ROOT / site_plan.FINDINGS).read_text())
+        rows_of = doc['links'] + doc.get('links_recorded_compromises', [])
+        listed = [(f['link'], f['screen'], f['replaces']['depth_mm']) for f in rows_of if f.get('replaces')]
+        listed += [(f['link'], f['screen'], f['depth_mm']) for f in rows_of
+                   if not f.get('replaces') and 'DS-390' not in f['decision']]
+        listed += [(f['link'], f['screen'], f['old_depth_mm']) for f in doc.get('links_closed', [])]
         for r in DOC['links']:
-            rows = {(f['screen'], f['depth_mm']) for f in listed if f['link'] == r['item']}
+            rows = {(s, d) for l, s, d in listed if l == r['item']}
             self.assertEqual({(s, d) for s, d in r['current']['gate_screens']}, rows, r['item'])
 
     def test_l07_plan_site_rebuilds(self):
@@ -189,6 +243,11 @@ class L07Choice(unittest.TestCase):
             self.assertEqual(v['no_position_count'], len(v['no_position']))
 
     def test_comparison_recomputes(self):
+        # DS-396. Old: the comparison recomputed on the current boards and expected 'plan'. New: it recomputes on the
+        # boards at the record's pinned pre-T4 hashes (provenance boards_sha256) and checks the recorded counts, plan 2
+        # and alternative 8. Reason: after the T4 JL re-seat the synced JL board gives 2 against 2 and the tie picks the
+        # alternative, the site DS-390 already took (64.42, 131.61); the record carries that as its DS-396 correction.
+        import tempfile
         import fixings_plan as fp
         import l07_compare as lc
         r = self.row()
@@ -196,8 +255,15 @@ class L07Choice(unittest.TestCase):
             return
         sites = {k: {x: v[x] for x in ('slot_centre', 'direction', 'distance_mm', 'remaining_conflict_mm')}
                  for k, v in r['site_comparison']['sites'].items()}
-        again = lc.compare(GATE, fp.Screens(ROOT), 'JL-K-JL-L07', sites)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pinned_board_root(Path(tmp))
+            again = lc.compare(pinned_gate(root), fp.Screens(root), 'JL-K-JL-L07', sites)
+        recorded = {k: v['no_position_count'] for k, v in r['site_comparison']['sites'].items()}
+        self.assertEqual(recorded, {'plan': 2, 'alternative': 8})
+        self.assertEqual({k: v['no_position_count'] for k, v in again['sites'].items()}, recorded)
         self.assertEqual(again['chosen'], r['site_comparison']['chosen'])
+        self.assertEqual(DOC['corrections'][-1]['what'], 'plan site disqualified by DS-390; alternative taken; after '
+                         'the JL re-seat the count on the synced board is 2 against 2')
         for k in sites:
             self.assertEqual(again['sites'][k]['no_position'], r['site_comparison']['sites'][k]['no_position'], k)
 
@@ -227,6 +293,39 @@ class L07Choice(unittest.TestCase):
             fm = r['checks']['field_margin_mm']['value'] if r['status'] == 'R5 site' else \
                 r['chosen_site_check']['other_R5_checks']['field_margin_mm']['value']
             self.assertGreaterEqual(min(fm.values()), t['margin_mm'] - 1e-9, r['item'])
+
+
+class DS390Correction(unittest.TestCase):
+    """DS-390: the plan site of L07 fails the all-links check; the 20.48 mm site is ruled with two pending rows."""
+
+    def row(self):
+        return next(r for r in DOC['links'] if r['item'] == 'JL-K-JL-L07')
+
+    def test_plan_site_disqualified_by_l01(self):
+        c = self.row()['ds390']
+        self.assertTrue(c['plan_site']['disqualified'])
+        self.assertEqual([x['other_link'] for x in c['plan_site']['all_links']['contacts']], ['JL-P-K-JL-L01'])
+        self.assertIn('JL-P-K-JL-L01', c['plan_site']['all_links']['other_links_screens_changed'])
+
+    def test_ruled_site_and_rows(self):
+        c = self.row()['ds390']
+        self.assertEqual((c['ruled_site']['slot_centre'], c['ruled_site']['direction']), ([64.42, 131.61], '-x'))
+        self.assertTrue(c['ruled_site_all_links']['passed'])
+        self.assertEqual(sorted((x['pad'], x['depth_mm'], x['status']) for x in c['ruled_site_open_findings']),
+                         [('J408', 0.045, site_plan.DS390_PENDING), ('J409', 0.045, site_plan.DS390_PENDING)])
+
+    def test_other_three_pass_all_links(self):
+        for r in DOC['links']:
+            if r['status'] == 'R5 site':
+                self.assertTrue(r['ds390_all_links']['passed'], r['item'])
+
+    def test_contact_rule(self):
+        self.assertTrue(resite.rects_meet([0, 0, 1, 1], [1, 0, 2, 1]))
+        self.assertFalse(resite.rects_meet([0, 0, 1, 1], [1.01, 0, 2, 1]))
+        rec = GATE.by['JL-K-JL-L07']
+        d = {v: k for k, v in resite.links.DIR_NAMES.items()}['+x']
+        geo = GATE.geometry(rec, (66.62, 131.61), d, 0.0, 0.0)
+        self.assertIn('JL-P-K-JL-L01', {x['other_link'] for x in resite.link_contacts(GATE.out, rec['id'], geo)})
 
 
 class Posts(unittest.TestCase):

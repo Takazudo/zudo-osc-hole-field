@@ -245,7 +245,11 @@ def validate_relocation(blocks):
             raise ValueError(f"K relocation {b.get('ic')}: missing {sorted(missing)}")
         if b['ic'] not in b['members']:
             raise ValueError(f"K relocation {b['ic']}: the IC is not among its members")
-        if 'k_poses' in b and set(b['k_poses']) != set(b['members']):
+        staged = set(b.get('staged_members', ()))
+        if staged - set(b['members']) or b['ic'] in staged:
+            raise ValueError(f"K relocation {b['ic']}: staged_members must be members other than the IC")
+        # Addendum 11 T2: a staged member takes no K pose until the T5 re-seat; it sits at sync staging on K
+        if 'k_poses' in b and set(b['k_poses']) != set(b['members']) - staged:
             raise ValueError(f"K relocation {b['ic']}: k_poses do not name exactly the members")
         for ref in b['members']:
             if (b['instance'], ref) in seen:
