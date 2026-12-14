@@ -2484,6 +2484,16 @@
     }
    },
    "reason": "DS-399 (3), DS-400: the parts-439 study becomes a historical replay; the 18-receiver revision replaces it as the current check"
+  },
+  {
+   "step": "EL four layers",
+   "decision": "DS-403 (d)",
+   "test": "bash scripts/kicad/run.sh python3 scripts/pcbgen/check_stage_optical.py --disposable",
+   "field": "row",
+   "old": "ValueError: native DRC gate failed: 0 errors, 14 unconnected, 0 parity",
+   "new": "pass; row retired",
+   "reason": "EL regenerated as four layers (In1.Cu AGND plane as a power layer, In2.Cu signals) at 0.20 mm without the DS-392 socket neck-down, which is withdrawn: fresh sync, place, route.sh --no-fanout --max-passes 8, finish_routes.py, AGND plane stitching with rip-up, route.sh refresh; check_stage_optical --disposable exits 0 with 0 DRC errors, 0 unconnected, parity 0; the verifier requires a passing row to be retired",
+   "commit": "07e1b083"
   }
  ],
  "stale_study_evidence": [
@@ -2766,31 +2776,6 @@
     "scripts/checks/ci_native_baseline.py --check (native: runs the step)",
     "scripts/checks/test_ci_native_baseline.py (pure: the canonical outline raises the registered signature)"
    ]
-  },
-  {
-   "step": "Check the routed stage-optical PCB draft",
-   "job": "Python and native checks (.github/workflows/check.yml)",
-   "command": "bash scripts/kicad/run.sh python3 scripts/pcbgen/check_stage_optical.py --disposable",
-   "decision": "DS-386 (T11)",
-   "outcome": "fail",
-   "signature": "ValueError: native DRC gate failed: 0 errors, 14 unconnected, 0 parity",
-   "signature_form": "the last non-empty line of the step's output (exception type and message); the step must exit non-zero with exactly this line",
-   "raised_by": "scripts/pcbgen/check_stage_optical.py after a fresh native DRC",
-   "cause": "DS-388: the committed EL is a regeneration with 0 DRC errors and parity 0 that replaces the shorted pre-FA copper at J60101-J60601 (sync, place, route.sh --no-fanout --max-passes 60, finish_routes.py, route.sh, then finish_routes.py --nets AGND, route.sh). Fresh native DRC reports 14 unconnected items on 10 signal nets; the DS-388 ladder (higher pass limit, open nets first, AGND closed by the finishing pass) did not close them. Not repaired under T11. DS-392 (2): a1 (CLT socket neck-down areas, Default to 0.15 mm inside, 0.20 mm outside) and a2 (0.15 mm Default-to-Default clearance inside) are declared and drawn; a regeneration with fanout necked 14 Default nets to 0.187 mm at IC pads outside the areas (37 rule errors), and one without fanout ended at 16 open edges; neither generator applies the area clearance, so a2 changes only DRC; b (6 router threads) NOT RUN: this host has 4 CPUs and route.py caps threads at half of them (2). The committed board keeps its 14 open edges DS-394 (2): step b withdrawn (NOT RUN). Step c used the router at the host's 4 threads, the finisher reading the socket-area clearance, and per-net rip-up with a 30,000,000-expansion search. c1 and c2 kept no net (each attempt reverted at 14 or more open edges). c3, a fresh route, ended at 43 open edges, 38 of them AGND. Step d, re-placing E2, E4 and E5 through the EL generator (stage_optical35.py), found no variant that holds the DS-339 caps: the region packs at the base 0.7 mm clearance and overflows at 0.8 mm, and every fitting variant (taller regions, 1.0 to 1.5 mm clearance) grows the C2 inverting-input distances by up to 65 mm. No d board was routed or adopted. The committed board and this signature stand, and EL's layer count goes to the owner.",
-   "closes": "T11 (DS-386): a completed EL regeneration with 0 DRC errors, 0 unconnected items and parity 0",
-   "checked_by": [
-    "scripts/checks/ci_native_baseline.py --check (native: runs the step)"
-   ],
-   "pre_fa": {
-    "commit": "e6241072",
-    "outcome": "pass",
-    "signature": null
-   },
-   "merge_base": {
-    "commit": "da04f759",
-    "outcome": "fail",
-    "signature": "ValueError: native DRC gate failed: 181 errors, 22 unconnected, 0 parity"
-   }
   }
  ],
  "ci_baseline_rows": {
