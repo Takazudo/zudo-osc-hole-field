@@ -2611,6 +2611,15 @@
    "old": "ValueError: netlist ground contacts differ from independent partition/io source",
    "new": "ValueError: separate two-layer source definition required",
    "reason": "retired under modules[2].retired_tests and left out of current-tree discovery; its current-tree run in the census pinned group now stops earlier because EL is four layers (generate_peripheral_ground.py requires a two-layer source); no gate reads it"
+  },
+  {
+   "step": "EL four layers",
+   "decision": "DS-406",
+   "test": "ci_baseline_rows: scripts/stack/studies/a11_site_plan: test_site_plan.Record.test_inputs_are_current",
+   "field": "hidden stale pin (record only)",
+   "old": "boards_sha256.EL in scripts/stack/studies/a11_site_plan/site-plan.json reads 018cc3292dd9595667a78c159e59a1ffc5b9218f0f7465929c45aaccee6dd8e4; boards/osc-stage-optical/osc-stage-optical.kicad_pcb was 225aa2e4b609c7847b822f23a5050ef8470d8f4f90506cae11c312330f72f4cf at 6c345114 (the base signature)",
+   "new": "the EL board is 30e05200c99f85d551650de1b78dbdac2ebb712f9d63b251cedd33295587a5af at f8b20d85; the row's signature now stops at the earlier partition.json pin, so the EL-board pin mismatch no longer shows",
+   "reason": "review of f8b20d85: the EL-board pin is also stale and stays with the partition.json pin for the a11 owner (T7, DS-398 (5)); site-plan.json is not regenerated here; record only, signature unchanged"
   }
  ],
  "stale_study_evidence": [
