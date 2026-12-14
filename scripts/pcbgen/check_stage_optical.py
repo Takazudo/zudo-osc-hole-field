@@ -11,6 +11,7 @@ Physical fit and electrical performance remain NOT RUN.
 """
 import json
 import math
+import re
 import shutil
 import subprocess
 import sys
@@ -57,9 +58,21 @@ def panel_mm(point):
     return round(pcbnew.ToMM(point.x)-100,3),round(pcbnew.ToMM(point.y)-50,3)
 
 
+KEEPOUT_NAME=re.compile(r'^pcbgen:[^:]+:keepout:([^:]+):[^:]+$')
+
+
+def touches(fill,item,layer):
+    """True when the item's copper on `layer` overlaps the filled polygon set by a positive area."""
+    shape=pcbnew.SHAPE_POLY_SET()
+    item.TransformShapeToPolygon(shape,layer,0,pcbnew.FromMM(0.005),pcbnew.ERROR_INSIDE)
+    if shape.OutlineCount()==0:return False
+    common=pcbnew.SHAPE_POLY_SET(fill);common.BooleanIntersection(shape)
+    return abs(common.Area())>0
+
+
 def in1_plane(board):
     """DS-406 (3): exactly one AGND copper zone on In1.Cu whose outline covers the board outline; filled, it is one
-    island and every AGND via and through pad connects to it. Returns the island count and the voids of the fill,
+    island and every AGND via and through pad touches its fill on In1.Cu. Returns the island count and the voids of the fill,
     each with its area, place and the items it clears (rule areas, other-net vias and pads, holes)."""
     layer=board.GetLayerID('In1.Cu');agnd=board.FindNet('AGND').GetNetCode()
     zones=[z for z in board.Zones() if not z.GetIsRuleArea() and z.IsOnLayer(layer)]
@@ -72,13 +85,17 @@ def in1_plane(board):
     fill=pcbnew.SHAPE_POLY_SET(zone.GetFilledPolysList(layer));fill.Unfracture()
     islands=fill.OutlineCount()
     if islands!=1:raise ValueError(f'In1.Cu AGND fill has {islands} islands, not 1')
-    connectivity=board.GetConnectivity()
+    # Review of c981bb3f item 1: a shared AGND cluster is not enough (a via can reach AGND through F.Cu alone); each AGND
+    # via and through pad must touch the In1.Cu fill itself, so its In1 copper shape must overlap the filled polygon.
     vias=[t for t in board.GetTracks() if t.Type()==pcbnew.PCB_VIA_T and t.GetNetCode()==agnd]
     pads=[p for fp in board.GetFootprints() for p in fp.Pads() if p.GetNetCode()==agnd and p.GetAttribute()==pcbnew.PAD_ATTRIB_PTH]
-    loose=[('via',panel_mm(i.GetPosition())) if i.Type()==pcbnew.PCB_VIA_T else (i.GetParentFootprint().GetReference()+'.'+i.GetNumber(),None)
-           for i in vias+pads if zone not in [x for x in connectivity.GetConnectedItems(i) if x.Type()==pcbnew.PCB_ZONE_T]]
-    if loose:raise ValueError('AGND items not connected to the In1.Cu plane: '+', '.join(f'{a} {b or ""}'.strip() for a,b in loose))
-    rules=[(z.GetZoneName().split(':')[-2],z.GetBoundingBox().Centre()) for z in board.Zones() if z.GetIsRuleArea() and z.IsOnLayer(layer)]
+    loose=[('via '+str(panel_mm(i.GetPosition()))) if i.Type()==pcbnew.PCB_VIA_T else i.GetParentFootprint().GetReference()+'.'+i.GetNumber()
+           for i in vias+pads if not touches(fill,i,layer)]
+    if loose:raise ValueError('AGND items not touching the In1.Cu plane fill: '+', '.join(loose))
+    # Review of c981bb3f item 3: an In1 rule area named outside the pcbgen:<board>:keepout:<id>:<layer> form is not a
+    # listed item, so a void it makes is reported as clearing no listed item.
+    rules=[(m.group(1),z.GetBoundingBox().Centre()) for z in board.Zones() if z.GetIsRuleArea() and z.IsOnLayer(layer)
+           for m in [KEEPOUT_NAME.match(z.GetZoneName())] if m]
     others=[('via '+t.GetNetname(),t.GetPosition()) for t in board.GetTracks() if t.Type()==pcbnew.PCB_VIA_T and t.GetNetCode()!=agnd]
     others+=[(p.GetParentFootprint().GetReference()+('.'+p.GetNumber() if p.GetNumber() else ''),p.GetPosition()) for fp in board.GetFootprints() for p in fp.Pads()
              if p.GetNetCode()!=agnd and (p.IsOnLayer(layer) or p.GetDrillSize().x>0)]

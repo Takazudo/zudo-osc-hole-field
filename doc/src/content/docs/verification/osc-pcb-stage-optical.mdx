@@ -42,7 +42,7 @@ Each OPA4196 now has its two 100 nF bypass pads 7.0–8.2 mm from its supply pin
 4. `route.sh` added the AGND pours, refilled them and confirmed zero open edges, errors and parity issues. It did not run the router again: `reports/routing.json`, `reports/ratsnest.json`.
 5. `check.sh` wrote `reports/drc.json` and the native views below.
 
-CI runs `scripts/pcbgen/check_stage_optical.py --disposable` on a temporary copy. The check confirms every part's source pose, the fixed-LED lockfile poses and the complete pin-to-net map, then reruns native DRC with schematic parity. It also checks the In1.Cu AGND plane (DS-406): one AGND zone covers the board, its fill is one island, every AGND via and through pad connects to it, and it lists each plane void with the items it clears. CI does not repeat the heuristic routing.
+CI runs `scripts/pcbgen/check_stage_optical.py --disposable` on a temporary copy. The check confirms every part's source pose, the fixed-LED lockfile poses and the complete pin-to-net map, then reruns native DRC with schematic parity. It also checks the In1.Cu AGND plane (DS-406): one AGND zone covers the board, its fill is one island, every AGND via and through pad touches its fill on In1.Cu, and it lists each plane void with the items it clears. `check_stage_optical_plane_mutations.py` rejects a wrong-net zone, a zone that does not cover the board, a split fill, an AGND via cleared from the fill and a duplicate zone. CI does not repeat the heuristic routing.
 
 ## Native views
 

@@ -186,7 +186,9 @@ jobs:
 
       - name: Check the routed stage-optical PCB draft
         if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
-        run: bash scripts/kicad/run.sh python3 scripts/pcbgen/check_stage_optical.py --disposable
+        run: |
+          bash scripts/kicad/run.sh python3 scripts/pcbgen/check_stage_optical.py --disposable
+          bash scripts/kicad/run.sh python3 scripts/pcbgen/check_stage_optical_plane_mutations.py
 
       - name: Rebuild and check the control layout and partial copper
         if: ${{ !cancelled() && steps.native-setup.outcome == 'success' }}
