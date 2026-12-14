@@ -15,7 +15,9 @@
   {
    "directory": "scripts/stack/fixings",
    "tests": ["test_fixings.PlantedFindings", "test_fixings.RuledList", "test_fixings.Staleness"],
-   "rows": 4,
+   "rows": 0,
+   "rows_at_plan": 4,
+   "closed": {"decision": "DS-407 (4)", "old": "4 open", "new": "0 open (4 closed)", "reason": "fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated); closed in the register with history at wt-b 298984fd, merged at 5abe0622; the open_items below stay with T6 in fa-open-findings.json"},
    "cause": "the retained fixings files are generated from the boards, which moved (T4 re-seat, FA step 5)",
    "closing_step": "regenerate design/stack/fixings/fixing-sites.json and the README with scripts/stack/fixings/fixings.py on the merged boards (R7, DS-389); the Staleness rows close when files_sha256 matches the merged boards (P read as osc-control-layout.kicad_pcb, DS-350 (3)); RuledList closes when the ruled list carries the DS-385 set (SLV-R1, SLV-U2, SLV-L1, SLV-L2; SLV-U1 retired) and the expected findings list is updated with old value, new value and reason; PlantedFindings reruns on the regenerated list",
    "depends_on": ["wt-b merge"],
