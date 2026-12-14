@@ -2918,13 +2918,21 @@
    "reason": "design/stack/geometry/links/fh12-allocation-candidate-s3.json, regenerated at the merge, follows the merged partition sources (9b07b645931... at d7cdc057 -> adae2d4c998...); signature only, the T7 refresh still closes it"
   },
   {
-   "step": "wt-a d7cdc057 merge into the EL four-layer branch",
-   "decision": "DS-406 (4); DS-407",
-   "test": "ci_baseline_rows: scripts/stack/studies/a11_site_plan: test_site_plan.Record.test_inputs_are_current",
-   "field": "signature",
-   "old": "AssertionError: '6caaa5467c4482673ce66acaceb6037d5a1cc32f53a0afbddb943b964389e187' != 'ee0094e852f54c48a7a1c35f762f1132ecb5df0f8abda297a902d0a2cc19502b'",
-   "new": "AssertionError: 'f2d4c3b6ebe68b8e6ec613aa51cb87a03cf62a3631f288d15208c4172110e12e' != 'bf09838886ee09464e1615c04fc3387fb68a738757e2b46ee1868ff529024072'",
-   "reason": "after the merge the record first stops at its design/partition/fa-open-findings.json pin (bf098388... pinned, f2d4c3b6... current, the same at d7cdc057); its partition.json pin and its EL-board pin (018cc329... pinned, 4a437958... now) are also stale; signature only, the a11 owner (T7) refreshes the record"
+   "step": "DS-409 contact-bounds signature rule",
+   "decision": "DS-409",
+   "test": "stale_until_t7: scripts/stack/link_electrical: test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh",
+   "field": "signature -> signature_rule",
+   "old": "AssertionError: '{\\n [351 chars]6\": \"e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n' != '{\\n [351 chars]6\": \"adae2d4c9988905a9b8ee782140312b488e6432f1[26157 chars]n}\\n'",
+   "new": {
+    "decision": "DS-409",
+    "outcome": "fail",
+    "differs_only_in": "link_record.allocation_sha256",
+    "retained": "e04e22a2f1c02a35781653d10a4303f59717dd1e88b50e44200f9dda2e596243",
+    "fresh": "SHA-256 of design/stack/geometry/links/fh12-allocation-candidate-s3.json, computed by the test"
+   },
+   "cause": "partition.json e2046155 to bacce71c at the merge (EL four-layer definition, sleeve collar)",
+   "reason": "the fresh hash follows fh12-allocation-candidate-s3.json, which pins partition.json; link_net_allocation.py --fh12-s3 --check passes and the file differs from d7cdc057 only in provenance.input_sha256 partition.json (144 JR-K nets, links and s3 byte-equal); the R10 clause reads \"exact signature, or a ruled signature rule holding\" (old: \"a row that passes on the base may fail at a merge only if it is in stale_until_t7 with its exact signature before the merge\")",
+   "corrects": "the c981bb3f history entry for this row cited \"DS-406 (4); DS-407\"; the ruling is DS-409"
   }
  ],
  "stale_study_evidence": [
@@ -5072,7 +5080,7 @@
     "directory": "scripts/stack/studies/a11_site_plan",
     "test": "test_site_plan.Record.test_inputs_are_current",
     "outcome": "fail",
-    "signature": "AssertionError: 'f2d4c3b6ebe68b8e6ec613aa51cb87a03cf62a3631f288d15208c4172110e12e' != 'bf09838886ee09464e1615c04fc3387fb68a738757e2b46ee1868ff529024072'",
+    "signature": "AssertionError: '225aa2e4b609c7847b822f23a5050ef8470d8f4f90506cae11c312330f72f4cf' != '018cc3292dd9595667a78c159e59a1ffc5b9218f0f7465929c45aaccee6dd8e4'",
     "visibility": "made visible by DS-398 (5)",
     "cause": "a11 study input hashes changed on the a11 branch (wt-b)",
     "owner": "T7",
@@ -5213,7 +5221,7 @@
   "decision": "DS-407, DS-408",
   "owner": "T7",
   "rule": "rows of the wt-b merge that pass on the wt-a baseline and fail at the merge, registered with their exact census signatures until T7; T7 closes them by the link-gate regeneration and the contact-bounds refresh, and the section is then empty with all six rows passing unchanged; a retirement or rewrite of a row is not a close",
-  "r10_clause": "a row that passes on the base may fail at a merge only if it is in stale_until_t7 with its exact signature before the merge",
+  "r10_clause": "a row that passes on the base may fail at a merge only if it is in stale_until_t7 with its exact signature, or a ruled signature rule holding, before the merge",
   "note": "GatePart2 errors at setup when run alone (LegalPlace: P-K-P-L13.01.01.01 has a legal candidate in why_no_place) at 819b544d, ea85b206 and the merge head: setUpGate (scripts/stack/geometry/test_links.py:273) depends on state an earlier class leaves behind; an existing defect, not a regression (open finding T7-LINK-GATE-STALE-ROWS)",
   "scope_difference_record": "scripts/stack/studies/a11_t5_k/records/ds407-scope-difference.json",
   "rows": [
@@ -5271,7 +5279,13 @@
     "directory": "scripts/stack/link_electrical",
     "test": "test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh",
     "outcome": "fail",
-    "signature": "AssertionError: '{\\n [351 chars]6\": \"e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n' != '{\\n [351 chars]6\": \"adae2d4c9988905a9b8ee782140312b488e6432f1[26157 chars]n}\\n'",
+    "signature_rule": {
+     "decision": "DS-409",
+     "outcome": "fail",
+     "differs_only_in": "link_record.allocation_sha256",
+     "retained": "e04e22a2f1c02a35781653d10a4303f59717dd1e88b50e44200f9dda2e596243",
+     "fresh": "SHA-256 of design/stack/geometry/links/fh12-allocation-candidate-s3.json, computed by the test"
+    },
     "cause": "T2 S3 allocation hash (retained e04e22a2, fresh 9b07b645); generator reads link-gate.json; refreshed in T7 after the link-gate regeneration",
     "owner": "T7",
     "closes": "T7 contact-bounds refresh with its writer (old and new sha256) after the link-gate regeneration; the generator then joins regen-all"

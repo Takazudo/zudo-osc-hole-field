@@ -16,8 +16,13 @@ import census  # noqa: E402
 GATE_CAUSE = 'wt-b fixing list (DS-385 sleeve set, T3 to T5 regenerations) against the stored link-gate record (DS-397)'
 BOUNDS_CAUSE = ('T2 S3 allocation hash (retained e04e22a2, fresh 9b07b645); generator reads link-gate.json; refreshed in '
                 'T7 after the link-gate regeneration')
-R10_CLAUSE = ('a row that passes on the base may fail at a merge only if it is in stale_until_t7 with its exact signature '
-              'before the merge')
+R10_CLAUSE = ('a row that passes on the base may fail at a merge only if it is in stale_until_t7 with its exact signature, '
+              'or a ruled signature rule holding, before the merge')
+CONTACT_FIELD = 'link_record.allocation_sha256'
+CONTACT_RETAINED = 'e04e22a2f1c02a35781653d10a4303f59717dd1e88b50e44200f9dda2e596243'
+ALLOCATION = 'design/stack/geometry/links/fh12-allocation-candidate-s3.json'
+CONTACT_RULE = {'decision': 'DS-409', 'outcome': 'fail', 'differs_only_in': CONTACT_FIELD, 'retained': CONTACT_RETAINED,
+                'fresh': f'SHA-256 of {ALLOCATION}, computed by the test'}
 STALE_UNTIL_T7 = {
     ('scripts/stack/geometry', 'test_links.GatePart2.test_displaced_k_ic_packages_keys_are_fixed'):
         ('fail', "AssertionError: 'displaced_k_ic_packages differs from the re-placement rows' not found in ['re-placement scope differs from the displaced footprints of the record']"),
@@ -29,11 +34,12 @@ STALE_UNTIL_T7 = {
         ('fail', "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']"),
     ('scripts/stack/geometry', 'test_links.GatePart2.test_shift_outside_its_step_fails'):
         ('fail', "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']"),
-    # Merge of wt-a d7cdc057 into the EL four-layer branch (DS-406 (4)). Old: ...9b07b645931340acef1ad348534a06bd19ae3b5ab.
-    # New: ...adae2d4c9988905a9b8ee782140312b488e6432f1. Reason: fh12-allocation-candidate-s3.json pins the merged
-    # partition.json sha256 (e20461554391... -> bacce71cae64...); signature only, the T7 refresh still closes the row.
+    # DS-409. Old: the literal census signature (fresh adae2d4c..., set at the d7cdc057 merge and cited there as
+    # DS-406 (4); DS-407). New: CONTACT_RULE, checked by test_contact_bounds_rule_holds. Reason: the fresh hash follows
+    # the allocation file's partition.json pin (e2046155 -> bacce71c at the merge), so a literal goes stale on each
+    # partition.json change while the row stays the same defect.
     ('scripts/stack/link_electrical', 'test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh'):
-        ('fail', 'AssertionError: \'{\\n [351 chars]6": "e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n\' != \'{\\n [351 chars]6": "adae2d4c9988905a9b8ee782140312b488e6432f1[26157 chars]n}\\n\''),
+        ('fail', CONTACT_RULE),
 }
 SCOPE_DIFFERENCE = {
     'record_not_in_scope': {('JR', 'D4203'), ('JR', 'R8436'), ('K', 'C4513'), ('K', 'Q4305'), ('K', 'Q4306'),
@@ -56,6 +62,37 @@ def scope_difference(record, fixings):
     have = {(r['board'], r['ref']) for r in rows}
     new = {(b, ref) for _, b, ref in active if b in SCOPE_BOARDS and (b, ref) not in have}
     return {'record_not_in_scope': out, 'scope_not_in_record': new}
+
+
+def leaves(value, path=''):
+    if isinstance(value, dict):
+        return {k: v for key, sub in value.items() for k, v in leaves(sub, f'{path}.{key}' if path else key).items()}
+    if isinstance(value, list):
+        return {k: v for n, sub in enumerate(value) for k, v in leaves(sub, f'{path}[{n}]').items()}
+    return {path: value}
+
+
+def contact_rule_breaks(outcome, retained_text, fresh_text, allocation_bytes):
+    """DS-409: the contact-bounds row fails, and retained and fresh differ in exactly link_record.allocation_sha256,
+    retained e04e22a2..., fresh the SHA-256 of the current allocation file."""
+    import hashlib
+    retained, fresh = leaves(json.loads(retained_text)), leaves(json.loads(fresh_text))
+    differ = {k for k in retained.keys() | fresh.keys() if retained.get(k, object()) != fresh.get(k, object())}
+    out = []
+    if outcome != CONTACT_RULE['outcome']:
+        out.append(f'outcome {outcome}')
+    if differ != {CONTACT_FIELD}:
+        out.append(f'differing fields {sorted(differ)}')
+    if retained.get(CONTACT_FIELD) != CONTACT_RETAINED:
+        out.append(f'retained {retained.get(CONTACT_FIELD)}')
+    if fresh.get(CONTACT_FIELD) != hashlib.sha256(allocation_bytes).hexdigest():
+        out.append(f'fresh {fresh.get(CONTACT_FIELD)}')
+    return out
+
+
+def stale_rows(section):
+    return {(r['directory'], r['test']): (r['outcome'], r['signature'] if 'signature' in r else r['signature_rule'])
+            for r in section['rows']}
 
 
 def outcomes(module):
@@ -233,14 +270,18 @@ class FaTestRegister(unittest.TestCase):
             self.assertEqual(h['reason'], 'fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated)')
 
     def test_stale_until_t7_rows_are_fixed(self):
-        """DS-407, DS-408: exactly the five GatePart2 rows and the contact-bounds row, with their census signatures,
-        owner T7; a sixth link row, a changed signature or another class fails here."""
+        """DS-407, DS-408, DS-409: exactly the five GatePart2 rows with their literal census signatures and the
+        contact-bounds row with its ruled signature rule, owner T7; a sixth link row, a changed signature or rule, or
+        another class fails here."""
         section = self.register['stale_until_t7']
         self.assertEqual(section['decision'], 'DS-407, DS-408')
         self.assertEqual(section['owner'], 'T7')
         self.assertEqual(section['r10_clause'], R10_CLAUSE)
-        got = {(r['directory'], r['test']): (r['outcome'], r['signature']) for r in section['rows']}
+        got = stale_rows(section)
         self.assertEqual(len(got), len(section['rows']))
+        for r in section['rows']:
+            self.assertEqual(('signature' in r) + ('signature_rule' in r), 1, r['test'])
+            self.assertEqual('signature_rule' in r, 'contact_bounds' in r['test'], r['test'])
         self.assertEqual(got, STALE_UNTIL_T7)
         for r in section['rows']:
             with self.subTest(r['test']):
@@ -251,8 +292,7 @@ class FaTestRegister(unittest.TestCase):
                                              for r in self.register['ci_baseline_rows']['rows']})
 
     def test_stale_until_t7_mutations_fail(self):
-        rows = {(r['directory'], r['test']): (r['outcome'], r['signature'])
-                for r in self.register['stale_until_t7']['rows']}
+        rows = stale_rows(self.register['stale_until_t7'])
         sixth = dict(rows)
         sixth[('scripts/stack/geometry', 'test_links.GatePart2.test_way_5_with_a_place_fails')] = ('fail', 'AssertionError: x')
         changed = dict(rows)
@@ -260,8 +300,46 @@ class FaTestRegister(unittest.TestCase):
         changed[key] = (rows[key][0], rows[key][1] + ' ')
         other = {('scripts/stack/geometry', k[1].replace('GatePart2', 'GatePart3') if 'GatePart2' in k[1] else k[1])
                  if k[0] == 'scripts/stack/geometry' else k: v for k, v in rows.items()}
-        for mutated in (sixth, changed, other):
+        contact = next(k for k in rows if 'contact_bounds' in k[1])
+        literal = dict(rows)
+        literal[contact] = ('fail', 'AssertionError: x')
+        ruled = dict(rows)
+        ruled[contact] = ('fail', dict(rows[contact][1], differs_only_in='link_record'))
+        gate_rule = dict(rows)
+        gate_rule[key] = ('fail', CONTACT_RULE)
+        for mutated in (sixth, changed, other, literal, ruled, gate_rule):
             self.assertNotEqual(mutated, STALE_UNTIL_T7)
+
+    def test_contact_bounds_rule_holds(self):
+        """DS-409: the contact-bounds row fails, retained and fresh differ in exactly link_record.allocation_sha256,
+        retained is e04e22a2... and fresh is the SHA-256 of the current allocation file."""
+        sys.path.insert(0, str(ROOT / 'scripts/stack/link_electrical'))
+        import fa_contact_bounds as fcb
+        test_id = 'test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh'
+        outcome = outcomes(test_id)[test_id]['outcome']
+        allocation = (ROOT / ALLOCATION).read_bytes()
+        self.assertEqual(contact_rule_breaks(outcome, fcb.OUT.read_text(), fcb.text(), allocation), [])
+
+    def test_contact_bounds_rule_mutations_fail(self):
+        import hashlib
+        sys.path.insert(0, str(ROOT / 'scripts/stack/link_electrical'))
+        import fa_contact_bounds as fcb
+        retained, fresh = fcb.OUT.read_text(), fcb.text()
+        allocation = (ROOT / ALLOCATION).read_bytes()
+        second = json.loads(fresh)
+        second['fh12_rating']['limit_used_A'] = 0.36
+        wrong = json.loads(fresh)
+        wrong['link_record']['allocation_sha256'] = hashlib.sha256(allocation + b' ').hexdigest()
+        old = json.loads(retained)
+        old['link_record']['allocation_sha256'] = '0' * 64
+        for case in (('pass', retained, fresh, allocation),
+                     ('fail', retained, json.dumps(second), allocation),
+                     ('fail', retained, json.dumps(wrong), allocation),
+                     ('fail', json.dumps(old), fresh, allocation),
+                     ('fail', retained, fresh, allocation + b'\n'),
+                     ('fail', retained, retained, allocation)):
+            with self.subTest(case[0], n=len(case[2])):
+                self.assertNotEqual(contact_rule_breaks(*case), [])
 
     def test_stale_until_t7_scope_difference_is_the_fixing_list_change(self):
         """DS-408: the GatePart2 scope difference is the wt-b fixing list against the stored link-gate record, exactly
