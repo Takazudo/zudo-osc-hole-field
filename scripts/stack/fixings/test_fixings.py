@@ -25,6 +25,12 @@ def by_id(doc, fid):
     return next(f for f in doc['fixings'] if f['id'] == fid)
 
 
+def with_moves(doc):
+    # DS-406: the EL re-seat (DS-403 (b)) emptied SLV-L2's part moves; the planted move findings use the first fixing that
+    # still lists one (POWER-JR-AGND3, C4410 on K).
+    return next(f for f in doc['fixings'] if f.get('part_moves'))
+
+
 def rules(errs):
     return sorted({e[0] for e in errs})
 
@@ -140,18 +146,18 @@ class PlantedFindings(unittest.TestCase):
 
     def test_part_without_listed_move(self):
         d = copy.deepcopy(RETAINED)
-        ref = by_id(d, 'SLV-L2')['part_moves'].pop(0)['ref']
+        ref = with_moves(d)['part_moves'].pop(0)['ref']
         self.assertTrue(any(ref in e[1] for e in self.found(d, 'moves')))
 
     def test_free_position_inside_a_keepout(self):
         d = copy.deepcopy(RETAINED)
-        m = by_id(d, 'SLV-L2')['part_moves'][0]
+        m = with_moves(d)['part_moves'][0]
         m['nearest_free_origin'] = list(m['origin'])
         self.assertTrue(any('free position of ' + m['ref'] in e[1] for e in self.found(d, 'moves')))
 
     def test_part_without_free_position_and_no_decision(self):
         d = copy.deepcopy(RETAINED)
-        m = by_id(d, 'SLV-L2')['part_moves'][0]
+        m = with_moves(d)['part_moves'][0]
         m['nearest_free_origin'] = None
         self.assertTrue(any(m['ref'] + ' on' in e[1] and 'no decision assigns it' in e[1] for e in self.found(d, 'moves')))
 

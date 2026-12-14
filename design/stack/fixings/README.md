@@ -35,16 +35,13 @@ Reserve and alternatives, screened the same way against the list (an alternative
 
 Dropped: JL-SUP-1 (board edge of K within 2.00 mm), JL-SUP-2 (board edge of K within 2.00 mm), JL-SUP-3 (POWER-JL-+12V within 70 mm (40.08 mm); POWER-JL--12V within 70 mm (55.08 mm)), JR-SUP-1 (SLV-U2 within 70 mm (67.52 mm)), JR-SUP-2 (no site conflict), JR-SUP-3 (POWER-JR-AGND2 within 70 mm (54.63 mm); POWER-JR-AGND3 within 70 mm (39.66 mm); panel hardware (led) D1809 on JR (courtyard 2.39 mm)), K-SUP-3 (POWER-JL-+12V within 70 mm (33.50 mm); POWER-JL-+5V within 70 mm (67.50 mm); POWER-JL--12V within 70 mm (50.50 mm); hole MH_JL-SUP-4 on JL (courtyard 0.40 mm)), K-SUP-4 (POWER-JR-AGND1 within 70 mm (67.00 mm); POWER-JR-AGND2 within 70 mm (50.00 mm); POWER-JR-AGND3 within 70 mm (33.00 mm); hole MH_JR-SUP-4 on JR (courtyard 0.40 mm); panel hardware (led) D18101 on JR (courtyard 2.58 mm)), K-SUP-5 (panel hardware (pot) RV105 on P (courtyard 1.25 mm, rear pad 1.70 mm)), K-SUP-6 (SLV-L2 within 70 mm (68.74 mm); panel hardware (led) D11805 on EL (courtyard 1.83 mm); panel hardware (pot) RV1805 on P (courtyard 1.25 mm, rear pad 1.70 mm)), K-SUP-7 (hole MH_P-SUP-3 on P (courtyard 1.90 mm); panel hardware (pot) RV108 on P (courtyard 1.25 mm, rear pad 4.65 mm)), K-SUP-8 (SLV-L2 within 70 mm (60.60 mm); panel hardware (pot) RV1508 on P (courtyard 0.00 mm, rear pad 0.00 mm)).
 
-## Parts in the sleeve keep-outs: 3 movable footprints, 0 without a free position within 12 mm, 0 of them not assigned by a decision (authority: 12 and 3)
+## Parts in the sleeve keep-outs: 0 movable footprints, 0 without a free position within 12 mm, 0 of them not assigned by a decision (authority: 12 and 3)
 
 Method of ST-04: courtyard box against the keep-out circle (r 4.05 mm on K, r 3.75 mm on a front board and on EL, both faces); the nearest free position is the smallest shift (0.25 mm steps, 24 directions, up to 12 mm) that clears every active fixing, every other footprint on its faces and the outline by 0.3 mm, tested at the rounded position that is retained.
 
 | Fixing | Board | Reference | Footprint | Courtyard from centre, mm | Origin | Nearest free origin | Shift, mm | Ceramic 0805+ within 5 mm |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | POWER-JR-AGND3 | K | C4410 | C1206 | 4.60 | (277.89, 167.41) | (278.14, 167.843) | 0.50 | yes |
-| SLV-L2 | EL | D4225 | SOD-123 | 0.00 | (243.61, 231.25) | (243.61, 237.5) | 6.25 | no |
-| SLV-L2 | EL | RB4221 | R0603 | 0.93 | (242.64, 228.16) | (242.64, 223.41) | 4.75 | no |
-| SLV-L2 | EL | RB4222 | R0603 | 3.68 | (242.64, 225.41) | (242.423, 225.285) | 0.25 | no |
 
 **Access hole in EL at (244, 230), 7.0 mm (DS-76):** inside the 3.75 mm keep-out already applied to EL at SLV-L2 (centre offset 0.00 mm), so it displaces nothing further.
 
@@ -173,11 +170,11 @@ Keys with unchanged meaning: `id`, `kind`, `xy`, `front_xy`, `front_board`, `boa
 | boards/osc-core/osc-core.kicad_pcb | 46e6ab004d7f67a1d7ca4453c18a302f035691ca4e156af4e488b2383fed3aad |
 | boards/osc-jack-left/osc-jack-left.kicad_pcb | 7f786602f892d123fb57dcd71714f5832b8f97902acd85fdfd502de5a54efdd8 |
 | boards/osc-jack-right/osc-jack-right.kicad_pcb | 23b4962fbecd8f8ccd63c95b1d142322d5877e8d7b12f3a520bb3a4ec931fab1 |
-| boards/osc-stage-optical/osc-stage-optical.kicad_pcb | 225aa2e4b609c7847b822f23a5050ef8470d8f4f90506cae11c312330f72f4cf |
+| boards/osc-stage-optical/osc-stage-optical.kicad_pcb | 4a43795892a81ef5eccd2b1c39f15a5db550b9d5bd52be36ca80e7c9eca92ba6 |
 | design/grid/placements.lock.json | 297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8 |
-| design/partition/partition.json | e20461554391060dd02fba11e13b865557965a1a44831ab1035b8d110636bbb4 |
+| design/partition/partition.json | bacce71cae6453e6c663915fefd3794d54edacbcf690b6fba2fa6264752923d4 |
 | design/stack/fixings/ruled-list.json | da568c75f49374163eeb9d7cc1c2d2c8fea633627942d901e9e28274ca4c7c1f |
-| scripts/stack/fixings/fixings.py | 1e4b5368f84a480aa55f502bfc7ae19fd9c6b2968ac57b1b10ad020fd7a7ee6d |
+| scripts/stack/fixings/fixings.py | 63bb77cf4df42fe1a4009849ae0429382133e2f9e512d5427de05dee429c3586 |
 | scripts/stack/fixings/fixings_check.py | 02d565882c7211f2eebc1d36ef33d66922a04952382e30dac91d9616e46e76e7 |
 | scripts/stack/fixings/fixings_readme.py | f0e5a3a8452a51303192392a3022c93655fa9d5447e6e169deb3b3e78ae4ea62 |
 | scripts/stack/geometry/kicad_extract.py | 23093e93bf8a5c9072310531d771f9592783673c13f9a23dd70eb9272505ecdd |
