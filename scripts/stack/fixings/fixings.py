@@ -228,6 +228,7 @@ def _footprint_classes(inp):
             if s.get('replaces'):
                 replaced.add(s['replaces'])
     sleeve_ids = {f['id'] for f in cand['fixings'] if f['kind'] == 'kept support'}
+    access_ids = {(h['board'], h['id']) for h in inp['ruled']['access_holes']}
     out = {}
     for b in BOARDS:
         fps = []
@@ -241,6 +242,8 @@ def _footprint_classes(inp):
                 continue  # retired K service apertures (stack-candidate retired.K_service_aperture_footprints)
             if ref.startswith('MH_') and ref[3:] in sleeve_ids:
                 continue  # the hole of one of the twelve DS-45 sleeve sites
+            if ref.startswith('MH_') and (b, ref[3:]) in access_ids:
+                continue  # DS-403: a ruled access hole (DS-76) drawn on its board is the sleeve's own passage
             if ref in replaced:
                 continue  # GH harness header replaced by a stack pair, now by a flat link (DS-61)
             if ref in locked:

@@ -31,8 +31,8 @@ BOARD_ID='osc-stage-optical'
 
 def socket_areas(board,definition):
     """DS-392 (2): one rule area per listed CLT socket, nothing disallowed, on the signal layers, over the courtyard
-    grown by the declared growth."""
-    spec=socket_spec();name=SOCKET_AREA.replace('{board}',BOARD_ID);refs=spec['boards'][BOARD_ID]
+    grown by the declared growth; none once DS-403 withdrew EL from neckdown-areas.json."""
+    spec=socket_spec();name=SOCKET_AREA.replace('{board}',BOARD_ID);refs=spec['boards'].get(BOARD_ID,[])
     zones=[z for z in board.Zones() if z.GetZoneName()==name]
     if len(zones)!=len(refs):raise ValueError('CLT socket area count differs')
     fps={f.GetReference():f for f in board.GetFootprints()}
@@ -60,6 +60,12 @@ def check(folder):
     areas=socket_areas(board,definition)
     if board.GetCopperLayerCount()!=definition.layers or abs(pcbnew.ToMM(board.GetDesignSettings().GetBoardThickness())-definition.thickness_mm)>1e-6:
         raise ValueError('stage-optical stack differs from its definition')
+    # DS-403: a power-type stackup row (In1.Cu, the AGND plane) is a power layer on the board and carries no track.
+    power={row['layer'] for row in definition.stackup if row.get('layer_type')=='power'}
+    if {board.GetLayerName(l) for l in board.GetEnabledLayers().CuStack() if board.GetLayerType(l)==pcbnew.LT_POWER}!=power:
+        raise ValueError('stage-optical layer types differ from the definition')
+    if any(t.Type()==pcbnew.PCB_TRACE_T and board.GetLayerName(t.GetLayer()) in power for t in board.GetTracks()):
+        raise ValueError('track on a stage-optical plane layer')
     actual={fp.GetReference():fp for fp in board.GetFootprints() if not fp.GetReference().startswith('MH_')}
     if set(actual)!={c.ref for c in components}:raise ValueError('stage-optical footprint inventory differs from the netlist')
     for component in components:

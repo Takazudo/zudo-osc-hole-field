@@ -6480,7 +6480,11 @@
   "boards/O4/board_bulk_reserve",
   "boards/O4/physical_package_count",
   "boards/O4/fitted_package_count",
-  "supports/*"
+  "supports/*",
+  "boards/EL/layers",
+  "boards/EL/layer_reason",
+  "boards/EL/inner_copper_oz",
+  "boards/EL/stack_basis"
  ],
  "tier_B": [
   "counts/physical_rows",
@@ -6633,6 +6637,17 @@
    "commit": "this commit",
    "changed_paths": {
     "jack_reservation_receipt": "DS-382: tier B (moved from tier C); no tier A path changes. Under fh12_flat_link scripts/checks/partition35.py jack_reservation_keepouts also cuts the JR future-output-protection B.Cu reserve around the front connector and tail of the placed JR links (design/stack/geometry/links/link-gate.json), grown 0.3 mm, with link id, field and area per subtraction: JR-K-JR-L05, L06 and L07 remove 78.34 mm2; the JR residual goes from 494.28 to 415.94 mm2 (43 -> 42 keep-out pieces); JL is unchanged (330.6 mm2, no link field meets its reserve)"
+   }
+  },
+  {
+   "step": "EL four layers",
+   "decision": "DS-403 (DS-402)",
+   "commit": "this commit",
+   "changed_paths": {
+    "boards/EL/layers": "DS-403: tier A (added); 2 -> 4 by owner decision through partition-input.json boards.EL.layers",
+    "boards/EL/layer_reason": "DS-403: tier A (added); new partition-input.json boards.EL.layer_reason (F signals + AGND fill, In1 continuous AGND, In2 inner signals, B signals + AGND fill, no rail plane), replacing the computed \"EL 0.4 mm two-layer exception\" text",
+    "boards/EL/inner_copper_oz": "DS-403: tier A (added); new 0.5 oz, the capture default inner-copper row",
+    "boards/EL/stack_basis": "DS-403: tier A (added); new record of the ASSUMED 0.4 mm four-layer planning value, the capture rows and the release gate"
    }
   }
  ]

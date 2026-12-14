@@ -1,4 +1,7 @@
-"""EL access-hole re-seat plan (DS-403 (b)): poses for D4225, RB4221 and RB4222 out of the EL-ACCESS-SLV-L2 keep-out.
+"""EL access-hole re-seat plan (DS-403 (b)): poses for D4225, RB4220, RB4221 and RB4222 out of the EL-ACCESS-SLV-L2 keep-out.
+
+The keep-out is tested as the axis-aligned square scripts/pcbgen/place.py tests (stage_optical35.collar_distance); RB4220
+enters that square by 0.03 mm although it is clear of the 3.75 mm circle, so it moves as well.
 
 Usage: reseat_plan.py [--check]   (host python, any directory). Writes reseat-plan.json beside this file.
 Rule (DS-339 block rule, as DS-403 states it): each part seats in its own instance region or in unassigned board
@@ -7,7 +10,7 @@ access-hole collar (courtyard clearance 0.7 mm),
 and clear of the DS-15 6.8 mm pot passages as well as the 6.3 mm ones the EL definition still writes. Capped pairs: C1 bypass to IC supply pad 3.0 mm, C2 pads on an
 op-amp inverting-input net 5.0 mm (metrics_front.py M1/M2, pad centres, same face); a pair over its cap on the base
 may not grow. Selection: a part with a capped pair takes the legal pose with the smallest capped distance; a part
-without one takes the legal pose nearest its packed pose. Ties: (x, y). None of the three is a lock row.
+without one takes the legal pose nearest its packed pose. Ties: (x, y). None of the four is a lock row.
 Unvalidated draft planning tool; it changes no source. stage_optical35.py validates the poses copied into
 stage-optical-input.json placement_proposal.reseat.
 """
@@ -23,7 +26,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.checks import stage_optical35 as S  # noqa: E402
 
 OUT = HERE / 'reseat-plan.json'
-MOVES = ('D4225', 'RB4221', 'RB4222')
+MOVES = ('D4225', 'RB4220', 'RB4221', 'RB4222')
 OPA_INV = {'2': '1', '6': '7', '9': '8', '13': '14'}  # metrics_front.py AMP_PINS for OPA4196IDR: inverting pin -> output
 LIB = ROOT / 'footprints/kicad/zudo-osc-hole-field.pretty'
 
@@ -141,7 +144,7 @@ def plan():
             'rule': 'DS-339 block rule: own instance region or unassigned board area; C1 3.0 mm, C2 5.0 mm, same face; '
                     'a pair over its cap on the base may not grow',
             'access_holes': [{k: h[k] for k in ('id', 'xy', 'diameter_mm', 'keepout_radius_mm', 'decision')} for h in access],
-            'lock_rows': 'none of D4225, RB4221, RB4222 is in design/grid/placements.lock.json',
+            'lock_rows': 'none of D4225, RB4220, RB4221, RB4222 is in design/grid/placements.lock.json',
             'moves': out}
 
 

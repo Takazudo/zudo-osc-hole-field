@@ -462,7 +462,7 @@
  },
  "el_socket_neckdown": {
   "decision": "DS-392 (2) a1, a2",
-  "status": "Planning basis for the unvalidated stage-optical draft only; electrical/physical qualification NOT RUN; nothing ordered.",
+  "status": "WITHDRAWN (DS-403): EL has no socket neck-down areas; kept as the record of the DS-392 rule. Unvalidated draft; nothing ordered.",
   "netclass": "Default",
   "track_width_mm": 0.15,
   "outside_track_width_mm": 0.2,
@@ -477,15 +477,12 @@
   },
   "fabricator_basis": "circuit-dev-resources:distributor-captures/jlcpcb-web/zudo-led-block-a7-20261122/jlc-pcb-capabilities.html.gz SHA-256 e968a533fbf4aaadd2ac86f1db320a09eda3b1f86ed8fd20b95a42e81267a2bb, row \"Min. track width and spacing (1 oz) 1- and 2-layer: 0.10 / 0.10 mm (4 / 4 mil)\", matching EL's 2 layers and 1 oz copper (design/boards/osc-stage-optical.json stackup); it covers the 0.15 mm width (a1) and the 0.15 mm Default-to-Default spacing (a2); a planning basis, no fabricator selected",
   "unchanged": "Rails and Ground net classes never neck; their clearances, every other clearance, via sizes and the DS-308 socket NPTH rule",
-  "boards": {
-   "osc-stage-optical": [
-    "J60101",
-    "J60201",
-    "J60301",
-    "J60401",
-    "J60501",
-    "J60601"
-   ]
+  "boards": {},
+  "withdrawn": {
+   "decision": "DS-403 (DS-402 brief)",
+   "old": "boards {\"osc-stage-optical\": [\"J60101\", \"J60201\", \"J60301\", \"J60401\", \"J60501\", \"J60601\"]}; rule sets el-socket-neckdown (0.15 mm Default inside, 0.20 mm outside) and el-socket-clearance (0.15 mm Default-to-Default inside); EL board minimum 0.15 mm",
+   "new": "boards {}; no EL rule sets beyond clt-socket-npth; EL board minimum 0.2 mm (scripts/checks/partition35.py takes the new value only for a listed board)",
+   "reason": "four-layer EL routed at 0.20 mm without the areas: route.sh (no fanout, 8 passes) then finish_routes.py closed every signal connection with 0 rip-ups at the class widths, and native DRC reports 0 rule errors"
   }
  },
  "fh12_agnd_guard": {

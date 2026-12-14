@@ -25,6 +25,16 @@ def access_holes(sites,board):
     return [({'id':h['id'],'center':h['xy'],'diameter_mm':h['diameter_mm']},h['keepout_radius_mm'])
             for h in sites['access_holes'] if h['board']==board]
 
+def circumscribed_collar(center,radius,sides=64):
+    """DS-405: a regular polygon of `sides` (at least 64) circumscribed on the ruled keep-out circle: every edge lies
+    outside the circle and the vertices exceed it by at most 0.005 mm (r/cos(pi/n) - r, plus 0.0001 mm so nanometre
+    rounding never brings an edge inside). EL use only here; wt-b changes the zone writer for the other boards to the
+    same shape, and the two must reconcile at merge."""
+    if sides<64:raise ValueError('collar polygon needs at least 64 sides')
+    x,y=center;R=radius/math.cos(math.pi/sides)+1e-4
+    if R-radius>.005:raise ValueError('collar polygon exceeds the circle by more than 0.005 mm')
+    return [[round(x+R*math.cos(2*math.pi*j/sides),6),round(y+R*math.sin(2*math.pi*j/sides),6)] for j in range(sides)]
+
 def read(path):return json.loads((ROOT/path).read_text())
 def xy_digest(lock):return hashlib.sha256(json.dumps(sorted((p['uid'],p['x_mm'],p['y_mm']) for p in lock),separators=(',',':')).encode()).hexdigest()
 
@@ -252,6 +262,11 @@ def build():
         # fill, no rail plane; inner copper 0.5 oz (capture default row, ASSUMED).
         if b=='EL' and s['layers']==4:roles={'In1.Cu':'continuous AGND','In2.Cu':'inner signals'}
         stack=[{'layer':n,'role':roles.get(n,'signals / local AGND fill'),'copper_oz':s['copper_oz'] if n in ('F.Cu','B.Cu') else s.get('inner_copper_oz',s['copper_oz'])} for n in layernames]
+        if b=='EL' and s['layers']==4:
+            # DS-403 (DS-402): In1.Cu is the continuous AGND plane. A power layer keeps the router's and the finisher's
+            # tracks off it while vias pass (a whole-board track keep-out also stopped Freerouting's vias).
+            for row in stack:
+                if row['layer']=='In1.Cu':row['layer_type']='power'
         if s['layers']==8:
             # DS-318: dielectric thicknesses are not modelled; the note rides in the existing stackup `material` field.
             for row in stack:row['material']='not modelled; no fabricator 8-layer stackup is retained'
@@ -306,10 +321,9 @@ def build():
         for hole in holes:
             if '-SERVICE-' in hole['id'] or '-PASSAGE-' in hole['id']:continue
             if hole['id'] in collar_r:
-                # DS-403 (a): the access-hole collar is the keep-out circle (64-gon circumscribing radius + 0.01 mm,
-                # as for the passages) on every copper layer.
-                x,y=hole['center'];r=collar_r[hole['id']]
-                keepouts.append({'id':'COLLAR-'+hole['id'],'polygon':[[x+(r+.01)*math.cos(j*math.pi/32),y+(r+.01)*math.sin(j*math.pi/32)] for j in range(64)],'layers':layernames})
+                # DS-403 (a), DS-405: the access-hole collar is the ruled keep-out circle drawn as a circumscribed
+                # 64-gon (never the bounding square) on every copper layer.
+                keepouts.append({'id':'COLLAR-'+hole['id'],'polygon':circumscribed_collar(hole['center'],collar_r[hole['id']]),'layers':layernames})
                 continue
             x,y=hole['center'];r=1.6
             keepouts.append({'id':'COLLAR-'+hole['id'],'polygon':[[x-r,y-r],[x+r,y-r],[x+r,y+r],[x-r,y+r]],'layers':['F.Cu'] if b=='EL' else ['F.Cu','B.Cu']})

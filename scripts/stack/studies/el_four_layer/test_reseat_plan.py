@@ -36,13 +36,13 @@ class ReseatPlan(unittest.TestCase):
         self.assertEqual([h['id'] for h in access], ['EL-ACCESS-SLV-L2'])
         worst = min(S.collar_distance(p['courtyard_mm'], h) for p in self.cand['placement_proposal'] for h in access)
         self.assertGreaterEqual(worst, 0)
-        self.assertEqual([r['ref'] for r in self.cand['reseated']], ['D4225', 'RB4221', 'RB4222'])
+        self.assertEqual([r['ref'] for r in self.cand['reseated']], ['D4225', 'RB4220', 'RB4221', 'RB4222'])
 
     def test_other_parts_keep_packed_poses(self):
         packed = {p['ref']: p for p in json.loads(S.build(apply_reseat=False)[0])['placement_proposal']}
         moved = {p['ref'] for p in self.cand['placement_proposal']
                  if (p['x_mm'], p['y_mm']) != (packed[p['ref']]['x_mm'], packed[p['ref']]['y_mm'])}
-        self.assertEqual(moved, {'D4225', 'RB4221', 'RB4222'})
+        self.assertEqual(moved, {'D4225', 'RB4220', 'RB4221', 'RB4222'})
 
     def test_illegal_reseat_is_refused(self):
         bad = json.loads(json.dumps(self.source))

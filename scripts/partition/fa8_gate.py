@@ -24,7 +24,9 @@ TIER_A = ('assignment/components/*',
           *(f'boards/{b}/{f}' for b in ('K', 'P', 'EL', 'O2', 'O4')
             for f in ('outline', 'supports_mm', 'reserves', 'board_bulk_reserve', 'physical_package_count',
                       'fitted_package_count')),
-          'supports/*')
+          'supports/*',
+          # DS-403 (DS-402): EL's layer count, layer reason and stack basis (inner copper and the ASSUMED 0.4 mm row)
+          'boards/EL/layers', 'boards/EL/layer_reason', 'boards/EL/inner_copper_oz', 'boards/EL/stack_basis')
 TIER_B = ('counts/physical_rows', 'counts/fitted_rows', 'counts/fitted_ICs', 'counts/fixed_UIDs', 'checks',
           'mechanical_datum_table', 'mechanical_report', 'power', 'downstream_dispositions', 'status',
           # DS-382 (corrects DS-361): the jack reservation receipt follows the placed FH12 link fields on JL and JR
