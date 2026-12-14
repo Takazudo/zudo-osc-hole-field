@@ -33,6 +33,31 @@ class StageOpticalRules(unittest.TestCase):
             self.assertEqual([r[0] for r in sor.declared_rules()],['clt socket pad to own npth','socket neck-down width',
                                                                   'track width outside socket areas','socket default-to-default clearance'])
 
+    @staticmethod
+    def necking_classes(rules):
+        # The classes a relaxing socket rule (a track width under 0.20 mm or the socket clearance) names.
+        import re
+        out=set()
+        for name,cond,kind,value in rules:
+            if (kind=='track_width' and float(value[:-2])<0.2) or kind=='clearance':
+                out|=set(re.findall(r"NetClass == '([^']+)'",cond))
+                if '!=' in cond or not re.search(r"NetClass == '",cond):out.add('unrestricted')
+        return out
+
+    def test_rails_and_ground_never_neck(self):
+        # Restored (review of f8b20d85): whenever socket neck-down rules are emitted (a board listed in
+        # el_socket_neckdown), they relax the Default class only, never Rails or Ground.
+        spec=dict(sor.socket_spec(),boards={'osc-stage-optical':['J60101']})
+        with mock.patch.object(sor,'socket_spec',return_value=spec):
+            rules=sor.declared_rules()
+            self.assertEqual(self.necking_classes(rules),{'Default'})
+            outside=[r for r in rules if r[0]=='track width outside socket areas']
+            self.assertEqual([(k,v) for _,_,k,v in outside],[('track_width','0.20mm')])
+            for bad in ('Rails','Ground'):
+                mutated=[(n,c.replace("A.NetClass == 'Default'","A.NetClass == '"+bad+"'"),k,v) for n,c,k,v in rules]
+                self.assertIn(bad,self.necking_classes(mutated))
+        self.assertEqual(self.necking_classes(sor.declared_rules()),set())
+
     def test_rails_and_ground_keep_their_classes(self):
         classes={c['name'] for c in json.loads((ROOT/'design/boards/osc-stage-optical.json').read_text())['routing']['net_classes']}
         self.assertEqual(classes,{'Default','Rails','Ground'})
@@ -54,7 +79,8 @@ class StageOpticalRules(unittest.TestCase):
 
     def test_access_collar_is_a_circumscribed_polygon(self):
         # DS-405: the EL-ACCESS-SLV-L2 keep-out is a regular polygon of at least 64 sides circumscribed on the ruled
-        # circle (r 3.75 mm on EL): no edge inside the circle, no vertex more than 0.005 mm beyond it.
+        # circle (r 3.75 mm on EL): no edge inside the circle, no vertex more than 0.01 mm beyond it (the DS-405 test
+        # limit, as wt-b's test_sleeve_collars; circumscribed_collar itself writes at most 0.005 mm).
         import math
         d=json.loads((ROOT/'design/boards/osc-stage-optical.json').read_text())
         (hole,)=[h for h in d['mounting_holes'] if h['id']=='EL-ACCESS-SLV-L2']
@@ -66,10 +92,79 @@ class StageOpticalRules(unittest.TestCase):
         self.assertEqual(collar['layers'],['F.Cu','In1.Cu','In2.Cu','B.Cu'])
         for i,(px,py) in enumerate(pts):
             qx,qy=pts[(i+1)%len(pts)]
-            self.assertLessEqual(math.hypot(px-x,py-y)-r,.005)
+            self.assertLessEqual(math.hypot(px-x,py-y)-r,.01)
             self.assertGreater(math.hypot((px+qx)/2-x,(py+qy)/2-y),r)
         from scripts.checks.partition35 import circumscribed_collar
         with self.assertRaises(ValueError):circumscribed_collar((0,0),r,32)
 
+
+    def collar(self):
+        d=json.loads((ROOT/'design/boards/osc-stage-optical.json').read_text())
+        (hole,)=[h for h in d['mounting_holes'] if h['id']=='EL-ACCESS-SLV-L2']
+        (collar,)=[k for k in d['keepouts'] if k['id']=='COLLAR-EL-ACCESS-SLV-L2']
+        sites=json.loads((ROOT/'design/stack/fixings/fixing-sites.json').read_text())
+        (ruled,)=[h for h in sites['access_holes'] if h['id']=='EL-ACCESS-SLV-L2']
+        return d,hole,collar,ruled
+
+    @staticmethod
+    def edge_gap(centre,pts):
+        # Smallest distance from the hole centre to any polygon edge segment (not only edge midpoints).
+        import math
+        (x,y)=centre;gap=math.inf
+        for i,(ax,ay) in enumerate(pts):
+            bx,by=pts[(i+1)%len(pts)];dx,dy=bx-ax,by-ay
+            t=max(0.0,min(1.0,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)))
+            gap=min(gap,math.hypot(ax+t*dx-x,ay+t*dy-y))
+        return gap
+
+    def test_collar_holds_the_ds405_containment_rule(self):
+        # DS-405, held by DS-406 (4) until wt-b's sleeve collar writer replaces circumscribed_collar: the current EL
+        # polygon contains the ruled circle (every edge segment outside it) and exceeds it by at most 0.01 mm.
+        import math
+        _,hole,collar,ruled=self.collar();r=ruled['keepout_radius_mm'];c=hole['center'];pts=collar['polygon']
+        def excess(pts):return max(math.hypot(px-c[0],py-c[1]) for px,py in pts)-r
+        self.assertGreater(self.edge_gap(c,pts),r)
+        self.assertLessEqual(excess(pts),.01)
+        # Mutations: a polygon pulled 0.01 mm inside fails containment; one pushed 0.02 mm out fails the excess bound.
+        shrink=[[c[0]+(px-c[0])*(r-.01)/r,c[1]+(py-c[1])*(r-.01)/r] for px,py in pts]
+        self.assertLessEqual(self.edge_gap(c,shrink),r)
+        grow=[[c[0]+(px-c[0])*(r+.02)/r,c[1]+(py-c[1])*(r+.02)/r] for px,py in pts]
+        self.assertGreater(excess(grow),.01)
+
+    def test_placement_region_contains_the_collar_zone_which_contains_the_circle(self):
+        # DS-406 (2): the region scripts/pcbgen/place.py refuses on each face (the mounting-hole square of hole/2 plus
+        # the region's mounting clearance, and the bounding box of each keep-out on that face) contains the drawn collar
+        # zone, which contains the ruled circle; stage_optical35's re-seat square contains the zone as well.
+        # place.py's square test itself is unchanged here (box-to-circle is T6).
+        from scripts.checks.stage_optical35 import collar_distance
+        d,hole,collar,ruled=self.collar();(x,y)=hole['center'];pts=collar['polygon']
+        def region(side,mounting,keepout):
+            h=hole['diameter_mm']/2+mounting;rects=[(x-h,y-h,x+h,y+h)]
+            if side in keepout['layers']:
+                xs=[p[0] for p in keepout['polygon']];ys=[p[1] for p in keepout['polygon']]
+                rects.append((min(xs),min(ys),max(xs),max(ys)))
+            return rects
+        def inside(p,rects):return any(a-1e-9<=p[0]<=c+1e-9 and b-1e-9<=p[1]<=e+1e-9 for a,b,c,e in rects)
+        for reg in d['regions']:
+            rects=region(reg['side'],reg['mounting_clearance_mm'],collar)
+            self.assertTrue(all(inside(p,rects) for p in pts),reg['instance'])
+        self.assertGreater(self.edge_gap(hole['center'],pts),ruled['keepout_radius_mm'])
+        self.assertEqual(ruled['xy'],hole['center'])
+        self.assertTrue(all(collar_distance([px,py,px,py],ruled)<=0 for px,py in pts))
+        # Mutation: a collar that leaves the copper faces is no longer inside place.py's region on F.Cu.
+        bare=dict(collar,layers=['In1.Cu','In2.Cu'])
+        self.assertFalse(all(inside(p,region('F.Cu',.25,bare)) for p in pts))
+
+    def test_no_el_track_is_under_0_20_mm(self):
+        # DS-406 (3): the neck-down withdrawal is a tightening, old 0.15 mm, new 0.20 mm; every EL track and arc keeps
+        # the class width or wider.
+        import re
+        text=(ROOT/'boards/osc-stage-optical/osc-stage-optical.kicad_pcb').read_text()
+        widths=[float(w) for w in re.findall(r'\(\s*(?:segment|arc)\b[^()]*(?:\([^()]*\)[^()]*)*?\(width ([\d.]+)\)',text)]
+        self.assertGreater(len(widths),1000)
+        self.assertGreaterEqual(min(widths),0.2-1e-9)
+        spec=sor.socket_spec()['withdrawn']
+        self.assertEqual((spec['minimum_track_width_mm'],spec['reason']),({'old':0.15,'new':0.2},'four-layer EL routes at class widths'))
+        self.assertTrue(spec['decision'].startswith('DS-406'))
 
 if __name__=='__main__':unittest.main()

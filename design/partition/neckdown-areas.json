@@ -462,7 +462,7 @@
  },
  "el_socket_neckdown": {
   "decision": "DS-392 (2) a1, a2",
-  "status": "WITHDRAWN (DS-403): EL has no socket neck-down areas; kept as the record of the DS-392 rule. Unvalidated draft; nothing ordered.",
+  "status": "WITHDRAWN (DS-403; confirmed as a tightening by DS-406 (3)): EL has no socket neck-down areas; kept as the record of the DS-392 rule. Unvalidated draft; nothing ordered.",
   "netclass": "Default",
   "track_width_mm": 0.15,
   "outside_track_width_mm": 0.2,
@@ -479,10 +479,15 @@
   "unchanged": "Rails and Ground net classes never neck; their clearances, every other clearance, via sizes and the DS-308 socket NPTH rule",
   "boards": {},
   "withdrawn": {
-   "decision": "DS-403 (DS-402 brief)",
+   "decision": "DS-406 (3) (withdrawal made under DS-403, DS-402 brief)",
+   "minimum_track_width_mm": {
+    "old": 0.15,
+    "new": 0.2
+   },
+   "reason": "four-layer EL routes at class widths",
    "old": "boards {\"osc-stage-optical\": [\"J60101\", \"J60201\", \"J60301\", \"J60401\", \"J60501\", \"J60601\"]}; rule sets el-socket-neckdown (0.15 mm Default inside, 0.20 mm outside) and el-socket-clearance (0.15 mm Default-to-Default inside); EL board minimum 0.15 mm",
    "new": "boards {}; no EL rule sets beyond clt-socket-npth; EL board minimum 0.2 mm (scripts/checks/partition35.py takes the new value only for a listed board)",
-   "reason": "four-layer EL routed at 0.20 mm without the areas: route.sh (no fanout, 8 passes) then finish_routes.py closed every signal connection with 0 rip-ups at the class widths, and native DRC reports 0 rule errors"
+   "evidence": "four-layer EL routed at 0.20 mm without the areas: route.sh (no fanout, 8 passes) then finish_routes.py closed every connection at the class widths (boards/osc-stage-optical/reports: finish-routes.json 3 rip-up rounds, finish-agnd.json 4, finish-routes-2.json and finish-agnd-2.json 0), and native DRC reports 0 errors and 0 unconnected; scripts/pcbgen/test_stage_optical_rules.py holds every EL track at 0.20 mm or wider; the O-board neck-down is untouched"
   }
  },
  "fh12_agnd_guard": {
