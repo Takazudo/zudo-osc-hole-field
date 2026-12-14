@@ -52,6 +52,10 @@ def load_definition(path: Path) -> BoardDefinition:
     copper=[x.get('layer') for x in stack if isinstance(x.get('layer'),str) and x['layer'].endswith('.Cu')]
     if len(copper)!=layers or len(set(copper))!=layers or 'F.Cu' not in copper or 'B.Cu' not in copper:
         raise ValueError('stackup copper layers do not match layer count')
+    # DS-403: an inner copper row may set layer_type power (a plane layer: no tracks, vias pass); outer layers stay signal.
+    for x in stack:
+        if 'layer_type' in x and (x['layer_type'] not in ('signal','power') or x.get('layer') in ('F.Cu','B.Cu') or x.get('layer') not in copper):
+            raise ValueError('invalid stackup layer type')
     for key in ('mounting_holes','keepouts','domains','placement_uids'):
         if not isinstance(data[key],list):raise ValueError(f'{key}: expected list')
     if any(not isinstance(v,str) or not v for key in ('domains','placement_uids') for v in data[key]):raise ValueError('blank domain or UID')

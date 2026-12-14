@@ -160,6 +160,10 @@ def sync(board_id:str,output:Path|None=None,netlist:Path|None=None,definition_pa
     settings=board.GetDesignSettings()
     settings.SetBoardThickness(pcbnew.FromMM(definition.thickness_mm))
     settings.SetCopperLayerCount(definition.layers)
+    # DS-403: a stackup row's layer_type (EL In1.Cu power) is set on the board, so the router and finisher keep tracks off it.
+    for row in definition.stackup:
+        if 'layer_type' in row:
+            board.SetLayerType(board.GetLayerID(row['layer']),pcbnew.LT_POWER if row['layer_type']=='power' else pcbnew.LT_SIGNAL)
     settings.SetAuxOrigin(vec(*to_kicad(0,0)))
     settings.SetGridOrigin(vec(*to_kicad(0,0)))
     # Only UUID-labelled generator items can be removed. All others are hands-off.

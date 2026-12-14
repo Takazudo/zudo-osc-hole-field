@@ -42,6 +42,22 @@ class RegionDefinitionTest(unittest.TestCase):
                     else:
                         with self.assertRaises(ValueError):load_definition(path)
 
+    def test_stackup_layer_type_is_an_inner_signal_or_power(self):
+        # DS-403: an inner copper row may name layer_type power or signal; an outer row or any other value is rejected.
+        original=json.loads((ROOT/'design/boards/osc-stage-optical.json').read_text())
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'osc-stage-optical.json'
+            for layer,value,ok in (('In1.Cu','power',True),('In2.Cu','signal',True),('In1.Cu','plane',False),('F.Cu','power',False),('B.Cu','signal',False)):
+                data=json.loads(json.dumps(original))
+                for row in data['stackup']:
+                    row.pop('layer_type',None)
+                    if row['layer']==layer:row['layer_type']=value
+                path.write_text(json.dumps(data))
+                with self.subTest(layer=layer,value=value):
+                    if ok:self.assertEqual([r.get('layer_type') for r in load_definition(path).stackup if r['layer']==layer],[value])
+                    else:
+                        with self.assertRaises(ValueError):load_definition(path)
+
     def test_sync_keeps_tracks_and_fills_out_of_every_keepout(self):
         source=(ROOT/'scripts/pcbgen/sync.py').read_text()
         self.assertIn('zone.SetDoNotAllowTracks(True)',source)
