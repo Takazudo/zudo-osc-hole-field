@@ -1,0 +1,26 @@
+{
+ "schema_version": 1,
+ "decision": "DS-403 (1)",
+ "status": "DESK NOTE for the E20 package; not blocking; no geometry changed; unvalidated draft",
+ "e20_line": "EL is four layers by owner decision; the price difference is unknown; no quote was requested. Capture row used: 'Thickness for FR4 are: 0.4/0.6/0.8/1.0/1.2/1.6/2.0 mm (2.5 mm and above are for 12+ layer PCBs only)' with inner copper 'Finished copper weight of inner layer is 0.5oz by default' (circuit-dev-resources@17ed358 jlcpcb-pcb-capabilities-owner-browser-save-20261201.zip, sha256 abbf2c1e99547294cbdac0ddf2817495741b7e57c6fbfceff9310c5fa3521f55).",
+ "planning_value": "EL 0.4 mm finished thickness with four layers is ASSUMED (the capture restricts thickness by layer count only from 2.5 mm up); release gate: four layers at 0.4 mm finished thickness confirmed by the fabricator's own data before any order",
+ "sources": [
+  "design/stack/geometry/stack-candidate.json candidate.planes (EL face -4.4, rear -4.8, 0.4 mm; P face -12.0) and candidate.stack.mated_heights_mm EL/P 7.2",
+  "design/partition/stage-optical-input.json (face_z_mm -4.2, panel_rear_z_mm -2, component_height_limit_front_mm 1.75, maximum_nonpassing_pot_body_front_z_mm -5.0) and design/partition/stage-optical-candidate.json (front_gap_mm 0.45, rear_requirement_gap_mm 0.4)",
+  ".claude/skills/component-samtec-clt-104-02-l-d-be-k-tr/facts.json fact-clt-104-be-mating (EL B.Cu socket, post passes the -BE body into the EL holes) and the 2.29 mm body height",
+  ".claude/skills/component-samtec-tw-04-02-l-d-170-sm-p-tr/facts.json fact-tw-04-170-mating and fact-tw-04-170-pin-top-datum (post top 7.85 mm above P F.Cu, DS-297 datum ASSUMED; bodies 4.32 + 2.29 = 6.61 mm)"
+ ],
+ "if_thicker": [
+  {
+   "case": "EL 0.6 mm or 0.8 mm, EL B.Cu (rear face) held at -4.8 mm",
+   "fixed": "EL-to-P mated height 7.2 mm, P plane, the CLT/TW pair and the rear clearance to the non-passing pot bodies (0.4 mm)",
+   "shifts": "EL F.Cu moves toward the panel by 0.2 / 0.4 mm. Lights: front gap between the 1.75 mm front component limit and the panel rear falls from 0.45 to 0.25 / 0.05 mm. Sockets: the stacker post top (7.85 mm above P F.Cu, 0.65 mm above EL B.Cu) now ends 0.05 mm beyond F.Cu at 0.6 mm and 0.15 mm inside the board at 0.8 mm (0.25 mm beyond F.Cu at 0.4 mm); the post still reaches into the EL holes in both cases"
+  },
+  {
+   "case": "EL 0.6 mm or 0.8 mm, EL F.Cu (front face) held at -4.4 mm",
+   "fixed": "LED-to-panel distance and the 0.45 mm front gap",
+   "shifts": "EL B.Cu moves away from the panel by 0.2 / 0.4 mm. Sockets: the 7.2 mm EL-to-P gap is a fixed stacker/socket mated height, so P (and the P/K 17.0 mm gap below it) must move back 0.2 / 0.4 mm or the stacker/socket pair must change; the rear clearance to the non-passing pot bodies falls from 0.4 to 0.2 / 0.0 mm"
+  }
+ ],
+ "observation": "fact-tw-04-170-mating still reads 'reaches 0.65 mm into the 1.6 mm EL board'; EL is 0.4 mm, so the post top is 0.25 mm beyond EL F.Cu. The owner bundle text is left for the component-audit owner."
+}
