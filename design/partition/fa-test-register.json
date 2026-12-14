@@ -2844,6 +2844,87 @@
    "old": "not present",
    "new": "six rows (five test_links.GatePart2, one test_fa_contact_bounds) with exact signatures, owner T7",
    "reason": "the wt-b merge census (19aa4937) finds six rows that pass on the wt-a baseline and fail at the merge; the link-gate record is regenerated once in T7 (DS-378, DS-397)"
+  },
+  {
+   "step": "wt-a d7cdc057 merge into the EL four-layer branch",
+   "decision": "DS-406 (4); DS-407",
+   "test": "stale_after_cutout: scripts/stack/mechanics: test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+   "field": "signature",
+   "old": "AssertionError: {'sta[320 chars]6': '6caaa5467c4482673ce66acaceb6037d5a1cc32f5[66152 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "new": "AssertionError: {'sta[320 chars]6': 'bacce71cae6453e6c663915fefd3794d54edacbcf[63460 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "reason": "design/partition/partition.json after the merge carries both the DS-403 EL sources and the wt-b T2-T5 changes (e20461554391... at d7cdc057 -> bacce71cae64...); signature only"
+  },
+  {
+   "step": "wt-a d7cdc057 merge into the EL four-layer branch",
+   "decision": "DS-406 (4); DS-407",
+   "test": "stale_pending_reevaluation: scripts/stack/power_posts: test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+   "field": "signature",
+   "old": "AssertionError: '6caaa5467c4482673ce66acaceb6037d5a1cc32f53a0afbddb943b964389e187' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "new": "AssertionError: 'bacce71cae6453e6c663915fefd3794d54edacbcf690b6fba2fa6264752923d4' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "reason": "design/partition/partition.json after the merge carries both the DS-403 EL sources and the wt-b T2-T5 changes (e20461554391... at d7cdc057 -> bacce71cae64...); signature only"
+  },
+  {
+   "step": "wt-a d7cdc057 merge into the EL four-layer branch",
+   "decision": "DS-406 (4); DS-407",
+   "test": "stale_pending_reevaluation: scripts/stack/power_posts: test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-P35']",
+   "field": "signature",
+   "old": "AssertionError: '0fe241b78eb5abacd15ec9800214bc358c28abcece6ee8168abd31f71b80591b' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "new": "AssertionError: '0e99acb2b18a9a2dac85d2d7e29e6a502060fb1f0fc9be338345c488ecfb2630' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "reason": "scripts/checks/partition35.py after the merge holds wt-b sleeve_collar and access_holes, without circumscribed_collar (b9759a5f4900... at d7cdc057 -> 0e99acb2b18a... merged); signature only"
+  },
+  {
+   "step": "wt-a d7cdc057 merge into the EL four-layer branch",
+   "decision": "DS-406 (4); DS-407",
+   "test": "ci_baseline_rows: scripts/stack/mechanics: test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+   "field": "signature",
+   "old": "AssertionError: {'sta[320 chars]6': '6caaa5467c4482673ce66acaceb6037d5a1cc32f5[66152 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "new": "AssertionError: {'sta[320 chars]6': 'bacce71cae6453e6c663915fefd3794d54edacbcf[63460 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "reason": "design/partition/partition.json after the merge carries both the DS-403 EL sources and the wt-b T2-T5 changes (e20461554391... at d7cdc057 -> bacce71cae64...); signature only"
+  },
+  {
+   "step": "wt-a d7cdc057 merge into the EL four-layer branch",
+   "decision": "DS-406 (4); DS-407",
+   "test": "ci_baseline_rows: scripts/stack/power_posts: test_power_posts.AttemptA2.test_repository_sources_are_current",
+   "field": "signature",
+   "old": "AssertionError: '6caaa5467c4482673ce66acaceb6037d5a1cc32f53a0afbddb943b964389e187' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "new": "AssertionError: 'bacce71cae6453e6c663915fefd3794d54edacbcf690b6fba2fa6264752923d4' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "reason": "design/partition/partition.json after the merge carries both the DS-403 EL sources and the wt-b T2-T5 changes (e20461554391... at d7cdc057 -> bacce71cae64...); signature only"
+  },
+  {
+   "step": "wt-a d7cdc057 merge into the EL four-layer branch",
+   "decision": "DS-406 (4); DS-407",
+   "test": "ci_baseline_rows: scripts/stack/power_posts: test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-P35']",
+   "field": "signature",
+   "old": "AssertionError: '0fe241b78eb5abacd15ec9800214bc358c28abcece6ee8168abd31f71b80591b' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "new": "AssertionError: '0e99acb2b18a9a2dac85d2d7e29e6a502060fb1f0fc9be338345c488ecfb2630' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "reason": "scripts/checks/partition35.py after the merge holds wt-b sleeve_collar and access_holes, without circumscribed_collar (b9759a5f4900... at d7cdc057 -> 0e99acb2b18a... merged); signature only"
+  },
+  {
+   "step": "wt-a d7cdc057 merge into the EL four-layer branch",
+   "decision": "DS-406 (4); DS-407",
+   "test": "ci_baseline_rows: scripts/stack/power_posts: test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+   "field": "signature",
+   "old": "AssertionError: '6caaa5467c4482673ce66acaceb6037d5a1cc32f53a0afbddb943b964389e187' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "new": "AssertionError: 'bacce71cae6453e6c663915fefd3794d54edacbcf690b6fba2fa6264752923d4' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+   "reason": "design/partition/partition.json after the merge carries both the DS-403 EL sources and the wt-b T2-T5 changes (e20461554391... at d7cdc057 -> bacce71cae64...); signature only"
+  },
+  {
+   "step": "wt-a d7cdc057 merge into the EL four-layer branch",
+   "decision": "DS-406 (4); DS-407",
+   "test": "stale_until_t7: scripts/stack/link_electrical: test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh",
+   "field": "signature",
+   "old": "AssertionError: '{\\n [351 chars]6\": \"e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n' != '{\\n [351 chars]6\": \"9b07b645931340acef1ad348534a06bd19ae3b5ab[26157 chars]n}\\n'",
+   "new": "AssertionError: '{\\n [351 chars]6\": \"e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n' != '{\\n [351 chars]6\": \"adae2d4c9988905a9b8ee782140312b488e6432f1[26157 chars]n}\\n'",
+   "reason": "design/stack/geometry/links/fh12-allocation-candidate-s3.json, regenerated at the merge, follows the merged partition sources (9b07b645931... at d7cdc057 -> adae2d4c998...); signature only, the T7 refresh still closes it"
+  },
+  {
+   "step": "wt-a d7cdc057 merge into the EL four-layer branch",
+   "decision": "DS-406 (4); DS-407",
+   "test": "ci_baseline_rows: scripts/stack/studies/a11_site_plan: test_site_plan.Record.test_inputs_are_current",
+   "field": "signature",
+   "old": "AssertionError: '6caaa5467c4482673ce66acaceb6037d5a1cc32f53a0afbddb943b964389e187' != 'ee0094e852f54c48a7a1c35f762f1132ecb5df0f8abda297a902d0a2cc19502b'",
+   "new": "AssertionError: 'f2d4c3b6ebe68b8e6ec613aa51cb87a03cf62a3631f288d15208c4172110e12e' != 'bf09838886ee09464e1615c04fc3387fb68a738757e2b46ee1868ff529024072'",
+   "reason": "after the merge the record first stops at its design/partition/fa-open-findings.json pin (bf098388... pinned, f2d4c3b6... current, the same at d7cdc057); its partition.json pin and its EL-board pin (018cc329... pinned, 4a437958... now) are also stale; signature only, the a11 owner (T7) refreshes the record"
   }
  ],
  "stale_study_evidence": [
@@ -3059,7 +3140,7 @@
      },
      "test_stack_mechanics.TestGeometry.test_geometry_block_is_current": {
       "outcome": "fail",
-      "signature": "AssertionError: {'sta[320 chars]6': '6caaa5467c4482673ce66acaceb6037d5a1cc32f5[66152 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}"
+      "signature": "AssertionError: {'sta[320 chars]6': 'bacce71cae6453e6c663915fefd3794d54edacbcf[63460 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}"
      },
      "test_stack_mechanics.TestReadmeIsRecomputed.test_every_block_matches_calculator": {
       "outcome": "error",
@@ -3090,8 +3171,8 @@
     },
     "outcome": "fail in subtests",
     "subtest_signatures": {
-     "S-PART": "AssertionError: '6caaa5467c4482673ce66acaceb6037d5a1cc32f53a0afbddb943b964389e187' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
-     "S-P35": "AssertionError: '0fe241b78eb5abacd15ec9800214bc358c28abcece6ee8168abd31f71b80591b' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+     "S-PART": "AssertionError: 'bacce71cae6453e6c663915fefd3794d54edacbcf690b6fba2fa6264752923d4' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+     "S-P35": "AssertionError: '0e99acb2b18a9a2dac85d2d7e29e6a502060fb1f0fc9be338345c488ecfb2630' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
      "S-SUPPLY": "AssertionError: 'b6a2d0290f27193c0eeb4ed62483aaa60007938242101c55b4060e851eee2294' != 'db3aa8a6b91aca6eb107d42c0bc5f0fbfa83c28373c4d17488a3c6a204b8f8e9'",
      "S-SUPPLY-PAGE": "AssertionError: '05c66fc33f5a00619f0173e054762b2ba4e37b0b7350e828f0773c3b2c2f91ca' != 'dae3d14086ab9bdc692062fa97a7541c6896d93740ef7d02867cbe579cd21d58'",
      "S-GEOM": "AssertionError: '502a3726e9b164b1b0864fe3e2f76ca95f56762aed92d9af5ffea568ac59cb18' != '837d15da606c14a605db646c1a6b1f8915d88b65cf35e4e0320ebef6a89bb0a9'"
@@ -4876,7 +4957,7 @@
     "directory": "scripts/stack/mechanics",
     "test": "test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
     "outcome": "fail",
-    "signature": "AssertionError: {'sta[320 chars]6': '6caaa5467c4482673ce66acaceb6037d5a1cc32f5[66152 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+    "signature": "AssertionError: {'sta[320 chars]6': 'bacce71cae6453e6c663915fefd3794d54edacbcf[63460 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
     "visibility": "made visible by DS-398 (5)",
     "cause": "registered in stale_after_cutout (DS-372, DS-373): mechanics cases with no target position on the cut K",
     "owner": "T6",
@@ -4920,7 +5001,7 @@
     "directory": "scripts/stack/power_posts",
     "test": "test_power_posts.AttemptA2.test_repository_sources_are_current",
     "outcome": "fail",
-    "signature": "AssertionError: '6caaa5467c4482673ce66acaceb6037d5a1cc32f53a0afbddb943b964389e187' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+    "signature": "AssertionError: 'bacce71cae6453e6c663915fefd3794d54edacbcf690b6fba2fa6264752923d4' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
     "visibility": "made visible by DS-398 (5)",
     "cause": "registered in stale_pending_reevaluation (DS-362 (3)): stale source pins of stackups and power posts",
     "owner": "T6",
@@ -4943,7 +5024,7 @@
     "directory": "scripts/stack/power_posts",
     "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-P35']",
     "outcome": "fail",
-    "signature": "AssertionError: '0fe241b78eb5abacd15ec9800214bc358c28abcece6ee8168abd31f71b80591b' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+    "signature": "AssertionError: '0e99acb2b18a9a2dac85d2d7e29e6a502060fb1f0fc9be338345c488ecfb2630' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
     "subtest_of": "test_power_posts.AttemptA2.test_repository_sources_are_current",
     "visibility": "made visible by DS-398 (5)",
     "cause": "registered in stale_pending_reevaluation (DS-362 (3)): stale source pins of stackups and power posts",
@@ -4955,7 +5036,7 @@
     "directory": "scripts/stack/power_posts",
     "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
     "outcome": "fail",
-    "signature": "AssertionError: '6caaa5467c4482673ce66acaceb6037d5a1cc32f53a0afbddb943b964389e187' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+    "signature": "AssertionError: 'bacce71cae6453e6c663915fefd3794d54edacbcf690b6fba2fa6264752923d4' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
     "subtest_of": "test_power_posts.AttemptA2.test_repository_sources_are_current",
     "visibility": "made visible by DS-398 (5)",
     "cause": "registered in stale_pending_reevaluation (DS-362 (3)): stale source pins of stackups and power posts",
@@ -4991,7 +5072,7 @@
     "directory": "scripts/stack/studies/a11_site_plan",
     "test": "test_site_plan.Record.test_inputs_are_current",
     "outcome": "fail",
-    "signature": "AssertionError: '6caaa5467c4482673ce66acaceb6037d5a1cc32f53a0afbddb943b964389e187' != 'ee0094e852f54c48a7a1c35f762f1132ecb5df0f8abda297a902d0a2cc19502b'",
+    "signature": "AssertionError: 'f2d4c3b6ebe68b8e6ec613aa51cb87a03cf62a3631f288d15208c4172110e12e' != 'bf09838886ee09464e1615c04fc3387fb68a738757e2b46ee1868ff529024072'",
     "visibility": "made visible by DS-398 (5)",
     "cause": "a11 study input hashes changed on the a11 branch (wt-b)",
     "owner": "T7",
@@ -5190,7 +5271,7 @@
     "directory": "scripts/stack/link_electrical",
     "test": "test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh",
     "outcome": "fail",
-    "signature": "AssertionError: '{\\n [351 chars]6\": \"e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n' != '{\\n [351 chars]6\": \"9b07b645931340acef1ad348534a06bd19ae3b5ab[26157 chars]n}\\n'",
+    "signature": "AssertionError: '{\\n [351 chars]6\": \"e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n' != '{\\n [351 chars]6\": \"adae2d4c9988905a9b8ee782140312b488e6432f1[26157 chars]n}\\n'",
     "cause": "T2 S3 allocation hash (retained e04e22a2, fresh 9b07b645); generator reads link-gate.json; refreshed in T7 after the link-gate regeneration",
     "owner": "T7",
     "closes": "T7 contact-bounds refresh with its writer (old and new sha256) after the link-gate regeneration; the generator then joins regen-all"

@@ -29,8 +29,11 @@ STALE_UNTIL_T7 = {
         ('fail', "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']"),
     ('scripts/stack/geometry', 'test_links.GatePart2.test_shift_outside_its_step_fails'):
         ('fail', "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']"),
+    # Merge of wt-a d7cdc057 into the EL four-layer branch (DS-406 (4)). Old: ...9b07b645931340acef1ad348534a06bd19ae3b5ab.
+    # New: ...adae2d4c9988905a9b8ee782140312b488e6432f1. Reason: fh12-allocation-candidate-s3.json pins the merged
+    # partition.json sha256 (e20461554391... -> bacce71cae64...); signature only, the T7 refresh still closes the row.
     ('scripts/stack/link_electrical', 'test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh'):
-        ('fail', 'AssertionError: \'{\\n [351 chars]6": "e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n\' != \'{\\n [351 chars]6": "9b07b645931340acef1ad348534a06bd19ae3b5ab[26157 chars]n}\\n\''),
+        ('fail', 'AssertionError: \'{\\n [351 chars]6": "e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n\' != \'{\\n [351 chars]6": "adae2d4c9988905a9b8ee782140312b488e6432f1[26157 chars]n}\\n\''),
 }
 SCOPE_DIFFERENCE = {
     'record_not_in_scope': {('JR', 'D4203'), ('JR', 'R8436'), ('K', 'C4513'), ('K', 'Q4305'), ('K', 'Q4306'),
