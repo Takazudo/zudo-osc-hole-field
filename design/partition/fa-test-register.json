@@ -2663,6 +2663,42 @@
     }
    },
    "reason": "DS-399 (3), DS-400: the parts-439 study becomes a historical replay; the 18-receiver revision replaces it as the current check"
+  },
+  {
+   "step": "wt-b merge (DS-407)",
+   "decision": "DS-407",
+   "test": "scripts/stack/fixings: test_fixings.PlantedFindings.test_ceramic_without_listed_move",
+   "field": "status",
+   "old": "open",
+   "new": "closed",
+   "reason": "fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated)"
+  },
+  {
+   "step": "wt-b merge (DS-407)",
+   "decision": "DS-407",
+   "test": "scripts/stack/fixings: test_fixings.RuledList.test_the_ruled_list_passes_the_checker",
+   "field": "status",
+   "old": "open",
+   "new": "closed",
+   "reason": "fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated)"
+  },
+  {
+   "step": "wt-b merge (DS-407)",
+   "decision": "DS-407",
+   "test": "scripts/stack/fixings: test_fixings.Staleness.test_regenerated_json_equals_the_retained_file",
+   "field": "status",
+   "old": "open",
+   "new": "closed",
+   "reason": "fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated)"
+  },
+  {
+   "step": "wt-b merge (DS-407)",
+   "decision": "DS-407",
+   "test": "scripts/stack/fixings: test_fixings.Staleness.test_regenerated_readme_equals_the_retained_file",
+   "field": "status",
+   "old": "open",
+   "new": "closed",
+   "reason": "fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated)"
   }
  ],
  "stale_study_evidence": [
@@ -4292,7 +4328,8 @@
     "cause": "the retained fixings files are generated from the boards, which moved (T4 re-seat, FA step 5); the regenerated list differs",
     "owner": "T6",
     "closes": "T6 (DS-398 (5)): fixings regenerated with the threading procedure after the wt-b merge",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-407: fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated); passing in the wt-b merge census at edaacfff"
    },
    {
     "directory": "scripts/stack/fixings",
@@ -4303,7 +4340,8 @@
     "cause": "the retained fixings files are generated from the boards, which moved (T4 re-seat, FA step 5); the regenerated list differs",
     "owner": "T6",
     "closes": "T6 (DS-398 (5)): fixings regenerated with the threading procedure after the wt-b merge",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-407: fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated); passing in the wt-b merge census at edaacfff"
    },
    {
     "directory": "scripts/stack/fixings",
@@ -4314,7 +4352,8 @@
     "cause": "the retained fixings files are generated from the boards, which moved (T4 re-seat, FA step 5); the regenerated list differs",
     "owner": "T6",
     "closes": "T6 (DS-398 (5)): fixings regenerated with the threading procedure after the wt-b merge",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-407: fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated); passing in the wt-b merge census at edaacfff"
    },
    {
     "directory": "scripts/stack/fixings",
@@ -4325,7 +4364,8 @@
     "cause": "the retained fixings files are generated from the boards, which moved (T4 re-seat, FA step 5); the regenerated list differs",
     "owner": "T6",
     "closes": "T6 (DS-398 (5)): fixings regenerated with the threading procedure after the wt-b merge",
-    "status": "open"
+    "status": "closed",
+    "closed_by": "DS-407: fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated); passing in the wt-b merge census at edaacfff"
    },
    {
     "directory": "scripts/stack/geometry",

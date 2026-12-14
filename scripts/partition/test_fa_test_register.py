@@ -169,6 +169,22 @@ class FaTestRegister(unittest.TestCase):
                                  (new['replay']['commit'], new['replay']['superseded_by']))
                 self.assertEqual(rows[h['test']]['status'], 'closed')
 
+    def test_ds407_fixings_rows_are_closed_with_history(self):
+        """DS-407 (4): the four test_fixings rows that pass after 5c047746 are closed, each with one history entry."""
+        names = {'test_fixings.PlantedFindings.test_ceramic_without_listed_move',
+                 'test_fixings.RuledList.test_the_ruled_list_passes_the_checker',
+                 'test_fixings.Staleness.test_regenerated_json_equals_the_retained_file',
+                 'test_fixings.Staleness.test_regenerated_readme_equals_the_retained_file'}
+        rows = {r['test']: r for r in self.register['ci_baseline_rows']['rows']
+                if r['directory'] == 'scripts/stack/fixings'}
+        self.assertTrue(names <= set(rows))
+        self.assertEqual({t for t in names if rows[t]['status'] != 'closed'}, set())
+        history = [h for h in self.register['history'] if h['decision'] == 'DS-407' and h.get('field') == 'status']
+        self.assertEqual(sorted(h['test'] for h in history), sorted('scripts/stack/fixings: ' + t for t in names))
+        for h in history:
+            self.assertEqual((h['old'], h['new']), ('open', 'closed'))
+            self.assertEqual(h['reason'], 'fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated)')
+
     def test_control_package_gap_is_gh_headers_only(self):
         from scripts.pcbgen.prerequisite_package_fields import project
         # FA stage 1c (DS-362 (1), DS-375): the row is closed by its rebind and kept in history; the gap is read there.
