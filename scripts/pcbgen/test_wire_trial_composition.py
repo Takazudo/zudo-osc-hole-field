@@ -74,7 +74,9 @@ class WireTrialTests(unittest.TestCase):
         self.assertIn('OPEN',r['status'])
         self.assertEqual(r['branches_not_evaluated'],{})
         p=[row for row in r['rows'] if row['branch']=='P']
-        self.assertEqual([row['endpoint_y_offset_mm'] for row in p],[-4,-4,-4,-4,0,0])
+        # Addendum 11 T4 (DS-391 (1), DS-393 (1)). Old [-4,-4,-4,-4,0,0]; new [0]*6. Reason: TAB-POWER puts the four P
+        # posts on the K axis y 175 (were y 179, 4.0 mm off axis), so every P endpoint sits over its K land.
+        self.assertEqual([row['endpoint_y_offset_mm'] for row in p],[0,0,0,0,0,0])
         self.assertEqual([row['wire_labels'][0] for row in p],['+12V','-12V','+5V','AGND1','AGND2','AGND3'])
         self.assertTrue(all(row['registered_endpoint_reference']['endpoint_reference']['registered_trial_cuts'] for row in p))
         self.assertAlmostEqual(p[0]['bulk_axial_height_mm'],79.3)

@@ -3,6 +3,7 @@
 
     .circuit-cache/ground-solver-venv/bin/python scripts/stack/studies/a11_site_plan/site_plan.py           # write
     .circuit-cache/ground-solver-venv/bin/python scripts/stack/studies/a11_site_plan/site_plan.py --check   # compare
+    .circuit-cache/ground-solver-venv/bin/python scripts/stack/studies/a11_site_plan/site_plan.py --correct # DS-390, once
 
 Rows: the re-sites of JL-K-JL-L03, L07, L08 and P-K-P-L06.01.01 under rule R5 (resite.py); the power posts of
 TAB-POWER and ST-04 items 4 and 6, with the P main-return and spreading figures (fixings_plan.py); the four sleeves on
@@ -253,6 +254,67 @@ def l07_choice(gate, scr, rows):
                              for (b, ref), r in sorted(blk.items()) if b != 'K']
 
 
+DS390_PENDING = 'pad measurement pending (T4, oracle, real pad copper)'
+
+
+def ds390_correction(gate, doc):
+    """DS-390: the record corrected. The all-links disqualifier (resite.Gate.all_links) runs on every chosen site; the
+    L07 plan site fails it (its JL front connector meets that of JL-P-K-JL-L01), so L07 takes the 20.48 mm site
+    subject to the T4 scratch JL feasibility check. The DS-385 comparison stays as recorded, as history."""
+    by = {r['item']: r for r in doc['links']}
+    for lid, r in by.items():
+        if r['status'] == 'R5 site':
+            d = {v: k for k, v in resite.links.DIR_NAMES.items()}[r['new']['direction']]
+            geo = gate.geometry(gate.by[lid], r['new']['slot_centre'], d, r['new']['front_extension_mm'],
+                                r['new']['K_extension_mm'])
+            r['ds390_all_links'] = gate.all_links(gate.by[lid], geo)
+    lid = 'JL-K-JL-L07'
+    r = by[lid]
+    if r['status'] == 'R5 site':
+        return
+    rec = gate.by[lid]
+    g0 = rec['geometry']
+    names = {v: k for k, v in resite.links.DIR_NAMES.items()}
+    plan, alt = r['plan_site'], r['best']
+    pg = gate.geometry(rec, plan['slot_centre'], names[plan['direction']], g0['front_extension_mm'], g0['K_extension_mm'])
+    ag = gate.geometry(rec, alt['slot_centre'], names[alt['direction']], alt['front_extension_mm'], alt['K_extension_mm'])
+    p_chk, a_chk = gate.all_links(rec, pg), gate.all_links(rec, ag)
+    depth = max((dd for v in p_chk['other_links_screens_changed'].values() for _, dd in v['after'] if dd is not None),
+                default=None)
+    if p_chk['passed'] or not a_chk['passed']:
+        raise SystemExit('STOP: the DS-390 all-links check does not reproduce the ruling (plan %s, 20.48 mm %s)'
+                         % (p_chk['passed'], a_chk['passed']))
+    rows = [{'screen': s, 'pad': s.split('panel hardware ')[-1], 'depth_mm': dd, 'status': DS390_PENDING}
+            for s, dd in alt['remaining_screens']]
+    r['ds390'] = {
+        'ruling': 'DS-390',
+        'plan_site': {'slot_centre': plan['slot_centre'], 'direction': plan['direction'], 'disqualified': True,
+                      'cause': 'its JL front connector %s meets that of JL-P-K-JL-L01 %s; JL-P-K-JL-L01 gains the '
+                               'screen "front field on front field of JL-K-JL-L07" at %s mm; T1 screened only the '
+                               'own rows of L07' % (pg['front_connector'],
+                                                    gate.by['JL-P-K-JL-L01']['geometry']['front_connector'], depth),
+                      'all_links': p_chk},
+        'ruled_site': {k: alt[k] for k in ('family', 'offset_mm', 'slot_centre', 'direction', 'front_extension_mm',
+                                           'K_extension_mm', 'distance_mm', 'remaining_conflict_mm')},
+        'ruled_site_all_links': a_chk,
+        'ruled_site_open_findings': rows,
+        'ruled_site_status': 'subject to the scratch JL feasibility check, first step of T4 (DS-390): U109, U3201, '
+                             'U3202, C118, C3204, C3206 and C3207 re-seated under DS-339; L07 keeps its current '
+                             'position and rows until it passes; on a fail one re-site study within 30 mm returns its '
+                             'best site under R6',
+        'K_part_to_T5': 'C2125 under K1, with the K list recomputed for the ruled site',
+        'superseded': 'chosen_site, chosen_site_check, T5_reseat and T4_front_parts describe the disqualified plan '
+                      'site and are kept as history; the DS-385 comparison rule is corrected by the all-links '
+                      'disqualifier, applied before any count',
+    }
+    doc['corrections'] = [{'ruling': 'DS-390', 'date': '2026-12-12',
+                           'what': 'L07 plan site disqualified by the all-links check (JL-P-K-JL-L01 conflict); L07 '
+                                   'takes the 20.48 mm site subject to the T4 feasibility check; R5 gains the '
+                                   'all-links check (resite.Gate.all_links, resite.link_contacts)',
+                           'computed_on': {'link-gate.json': sha('design/stack/geometry/links/link-gate.json')}}]
+    doc['gate_S']['ds390'] = 'the L07 deferrals now refer to the ruled 20.48 mm site (links JL-K-JL-L07 ds390)'
+
+
 def tightest_margin(rows):
     out = []
     for r in rows:
@@ -351,6 +413,7 @@ def build():
     }
     doc['tightest_margin'] = tightest_margin(links_)
     doc['gate_S'] = gate_s(links_, posts, sleeves, joint)
+    ds390_correction(gate, doc)
     return doc
 
 
@@ -358,7 +421,25 @@ def render(doc):
     return json.dumps(doc, indent=1, sort_keys=False) + '\n'
 
 
+def correct():
+    """Apply the DS-390 correction to the recorded T1 snapshot without the half-hour search; it runs once, on the
+    link-gate record the snapshot was screened on (a later gate record would not reproduce T1)."""
+    doc = json.loads(OUT.read_text())
+    if doc.get('corrections'):
+        print('site-plan.json already carries the DS-390 correction')
+        return 0
+    if sha('design/stack/geometry/links/link-gate.json') != doc['provenance']['inputs_sha256'][
+            'design/stack/geometry/links/link-gate.json']:
+        raise SystemExit('STOP: link-gate.json is not the record T1 screened on')
+    ds390_correction(resite.Gate(ROOT), doc)
+    OUT.write_text(render(doc))
+    print('site-plan.json corrected (DS-390)')
+    return 0
+
+
 def main(argv):
+    if '--correct' in argv:
+        return correct()
     doc = render(build())
     if '--check' in argv:
         if not OUT.exists() or OUT.read_text() != doc:

@@ -1,0 +1,506 @@
+{
+ "record": "Addendum 11 T5 DS-404 / DS-405 census at 4a7004de against 1cb8bf2b",
+ "recorder": "scripts/stack/studies/fa_stage1b/census.py (DS-374)",
+ "commit": "4a7004de",
+ "base_commit": "1cb8bf2b",
+ "summary_base": {
+  "current": {
+   "error": 67,
+   "fail": 111,
+   "pass": 5203,
+   "skip": 35
+  },
+  "pinned_current_tree": {
+   "error": 32,
+   "fail": 52,
+   "pass": 395
+  }
+ },
+ "summary_head": {
+  "current": {
+   "error": 67,
+   "fail": 118,
+   "pass": 5203,
+   "skip": 35
+  },
+  "pinned_current_tree": {
+   "error": 32,
+   "fail": 52,
+   "pass": 395
+  }
+ },
+ "command": "heavy-guard --max-run 7000 -- uv run (numerical requirements) census.py run ROOT OUT --jobs 2, each tree in a scratch worktree after regen-all and regen-all --check (both exit 0, tree clean); census.py compare",
+ "fixed_after_head": "5c047746",
+ "test_expectation_changes": [
+  {
+   "test": "test_retained_placement.Reseat.test_ds404_bypass_on_the_opposite_face_and_gate_e_items",
+   "old": "U2115 and U2316 returned, each with its open C2 rows (10 and 1)",
+   "new": "U2316 seated; returned parts (U2115) have both C1 rows met (same face <= 3.0 mm or a recorded opposite-face row <= 3.0 mm in plane with a via), unmet rows equal to the measured rows, count equal to K1",
+   "reason": "DS-405 (3): a C1 miss must not hide behind the returned flag",
+   "weakened": false
+  },
+  {
+   "test": "test_retained_placement.Reseat.test_t5_compromise_record_is_complete_and_bounded",
+   "old": "returned count <= 3",
+   "new": "returned count <= 3 and the returned parts equal k1_returned",
+   "reason": "DS-405 (3)",
+   "weakened": false
+  },
+  {
+   "test": "test_partition35.SleeveHolesAndSlots (sleeve collar half extent)",
+   "old": "half the x extent equals the radius to 7 places (square, side 2r)",
+   "new": "half the x extent >= r and <= r + 0.01 mm; at least 64 sides",
+   "reason": "DS-405 (1): the collar is a 128-gon circumscribed on the ruled circle with a 2 nm outward margin",
+   "weakened": "tolerance widened from 5e-8 mm to 0.01 mm above r, bounded below by r; the containment itself is tested more strictly by test_sleeve_collars"
+  },
+  {
+   "test": "test_fa_open_findings.test_t6_rows_are_the_p_collar_errors_and_c4410",
+   "old": "four open P collar rows",
+   "new": "J702501 open; the three sleeve rows closed (DS-405)",
+   "reason": "the sleeve zones are now the ruled circle, which those courtyards clear",
+   "weakened": false
+  }
+ ],
+ "rows": 35,
+ "unclassified": 0,
+ "unclassified_tests": [],
+ "rows_detail": [
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_family_reuse.FamilyReuse.test_determinism",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[119186 chars]n': '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7[11383 chars]83'}} != {'bas[119186 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[10702 chars]83'}}"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[119186 chars]n': 'e20461554391060dd02fba11e13b865557965a1a4[11383 chars]83'}} != {'bas[119186 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[10702 chars]83'}}"
+   },
+   "classification": "signature only: the partition.json hash follows the three step 06 face changes (6e92dfe22788... -> e20461554391...); same failure at base"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_floorplan_posed_lock.PosedLock.test_lock_states_its_scope_and_land_baseline",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new DS-404 (3) test (posed-lock scope and land baseline); passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_floorplan_posed_lock.ReseatFaces.test_the_face_changes_are_the_eight_of_steps_02_04_and_those_of_step_05",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": null,
+   "classification": "renamed to ..._steps_05_06 (old 285 face changes, new 288; reason in the test)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_floorplan_posed_lock.ReseatFaces.test_the_face_changes_are_the_eight_of_steps_02_04_and_those_of_steps_05_06",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "renamed test (see the old name); passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_mult_common_board.MultCommon.test_deterministic_artifacts",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[95308 chars]n': '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7[13870 chars]ce']} != {'bas[95308 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[13189 chars]ce']}"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'bas[95308 chars]n': 'e20461554391060dd02fba11e13b865557965a1a4[13870 chars]ce']} != {'bas[95308 chars]n': '7e3f5a39b001f80f38572c837a60e197fbb08ae58[13189 chars]ce']}"
+   },
+   "classification": "signature only: the partition.json hash follows the three step 06 face changes (6e92dfe22788... -> e20461554391...); same failure at base"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_osc_pcb_checkpoint.OscPcbCheckpoint.test_metadata_successor_keeps_adoption_bound_to_adopted_bytes",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: '8bf9321434ad2f14661f309d125fdf81cf15af0c390f8347e5905af4b8a69f08' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '46e6ab004d7f67a1d7ca4453c18a302f035691ca4e156af4e488b2383fed3aad' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'"
+   },
+   "classification": "signature only: the K board hash follows the step 06 and DS-405 K syncs (8bf93214... -> 46e6ab00...); same failure at base"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_sleeve_collars.SleeveCollars.test_each_zone_contains_its_ruled_circle",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new DS-405 (1) test (sleeve zones contain the ruled circle; fixings agree with the DRC); passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/checks",
+   "test": "test_sleeve_collars.SleeveCollars.test_fixings_verdict_agrees_with_the_board_drc",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new DS-405 (1) test (sleeve zones contain the ruled circle; fixings agree with the DRC); passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_open_findings.FaOpenFindings.test_t6_rows_are_the_p_collar_errors_and_c4410",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new DS-404 (4) / DS-405 test (T6 rows); passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_test_register.FaTestRegister.test_joint_design_pins_fail_exactly_as_registered",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {\"tes[125 chars]or: 'e20461554391060dd02fba11e13b865557965a1a4[1868 chars]nt'}} != {\"tes[125 chars]or: '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7[1868 chars]: 5}}"
+   },
+   "classification": "fixed after the head (5c047746): S-PART, geometry block and S-P35 signatures registered with history rows"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_test_register.FaTestRegister.test_stale_after_cutout_fails_exactly_as_registered",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "from_subtests": 1,
+    "outcome": "fail",
+    "signature": "AssertionError: {'set[4320 chars]6': 'e20461554391060dd02fba11e13b865557965a1a4[648 chars]RT'}} != {'set[4320 chars]6': '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7[648 chars]RT'}}"
+   },
+   "classification": "fixed after the head (5c047746): S-PART, geometry block and S-P35 signatures registered with history rows"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_fa_test_register.FaTestRegister.test_stale_after_cutout_fails_exactly_as_registered[module='test_stack_mechanics']",
+   "base": {
+    "outcome": "pass",
+    "subtest_of": "test_fa_test_register.FaTestRegister.test_stale_after_cutout_fails_exactly_as_registered"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'set[4320 chars]6': 'e20461554391060dd02fba11e13b865557965a1a4[648 chars]RT'}} != {'set[4320 chars]6': '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7[648 chars]RT'}}",
+    "subtest_of": "test_fa_test_register.FaTestRegister.test_stale_after_cutout_fails_exactly_as_registered"
+   },
+   "classification": "fixed after the head (5c047746): S-PART, geometry block and S-P35 signatures registered with history rows"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_k_block_poses.Poses.test_every_relocated_part_has_exactly_one_pose_in_the_pose_chain_after_t5",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "DS-387 (4) test as changed by DS-404 (3) (old/new/reason in the test); passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_k_block_poses.Poses.test_staged_list_is_empty_after_t5",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": null,
+   "classification": "renamed to test_staged_list_is_empty_once_the_relocation_file_drops_the_stages; the DS-387 (4) assertion moved to the pose-chain test"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/partition",
+   "test": "test_k_block_poses.Poses.test_staged_list_is_empty_once_the_relocation_file_drops_the_stages",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "renamed test (see the old name); passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_copper_identity.InventoryTests.test_canonical_k_board_carries_the_six_repaired_groups_once_each",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '46e6ab004d7f67a1d7ca4453c18a302f035691ca4e156af4e488b2383fed3aad' != '8bf9321434ad2f14661f309d125fdf81cf15af0c390f8347e5905af4b8a69f08'"
+   },
+   "classification": "fixed after the head (5c047746): K_SHA follows the step 06 and DS-405 K syncs (old/new/reason in the test)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_local_repair_scope.LocalRepairScopeTests.test_bounded_repair_limits_victims_and_requires_a_target_inside[cut={'0', '1', '2'}]",
+   "base": {
+    "outcome": "pass",
+    "subtest_of": "test_local_repair_scope.LocalRepairScopeTests.test_bounded_repair_limits_victims_and_requires_a_target_inside"
+   },
+   "head": null,
+   "classification": "subtest id only: the set-valued subtest parameter prints in hash-seed order; same cut, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_local_repair_scope.LocalRepairScopeTests.test_bounded_repair_limits_victims_and_requires_a_target_inside[cut={'0', '2', '1'}]",
+   "base": null,
+   "head": {
+    "outcome": "pass",
+    "subtest_of": "test_local_repair_scope.LocalRepairScopeTests.test_bounded_repair_limits_victims_and_requires_a_target_inside"
+   },
+   "classification": "subtest id only: the set-valued subtest parameter prints in hash-seed order; same cut, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_local_repair_scope.LocalRepairScopeTests.test_bounded_repair_limits_victims_and_requires_a_target_inside[cut={'0', '3', '11', '4', '8', '1', '5', '12', '2', '9', '6', '10', '7'}]",
+   "base": {
+    "outcome": "pass",
+    "subtest_of": "test_local_repair_scope.LocalRepairScopeTests.test_bounded_repair_limits_victims_and_requires_a_target_inside"
+   },
+   "head": null,
+   "classification": "subtest id only: the set-valued subtest parameter prints in hash-seed order; same cut, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_local_repair_scope.LocalRepairScopeTests.test_bounded_repair_limits_victims_and_requires_a_target_inside[cut={'6', '2', '5', '12', '1', '0', '7', '8', '4', '9', '10', '3', '11'}]",
+   "base": null,
+   "head": {
+    "outcome": "pass",
+    "subtest_of": "test_local_repair_scope.LocalRepairScopeTests.test_bounded_repair_limits_victims_and_requires_a_target_inside"
+   },
+   "classification": "subtest id only: the set-valued subtest parameter prints in hash-seed order; same cut, passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_retained_placement.Reseat.test_ds404_bypass_on_the_opposite_face_and_gate_e_items",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new DS-404 / DS-405 (2)-(4) compromise-record test; passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/pcbgen",
+   "test": "test_retained_placement.Reseat.test_ds404_jr_d4415_compromise",
+   "base": null,
+   "head": {
+    "outcome": "pass"
+   },
+   "classification": "new DS-404 / DS-405 (2)-(4) compromise-record test; passes"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.RuledList.test_the_ruled_list_passes_the_checker",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: Lists differ: [('stale', 'files_sha256 boards/osc-contro[500 chars]91')] != []"
+   },
+   "classification": "fixed after the head (5c047746): fixings.py and procedure.py regenerated (hash pins only; verdict DONE, 0 findings)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.Staleness.test_regenerated_json_equals_the_retained_file",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [459 chars]b\": \"760883ea71d0984aa523992b9650ea4ad329b5d26[67545 chars]n}\\n' != '{\\n [459 chars]b\": \"9e8218281f8d4f15276ce3b413012c22445ccd7b8[67545 chars]n}\\n'"
+   },
+   "classification": "fixed after the head (5c047746): fixings.py and procedure.py regenerated (hash pins only; verdict DONE, 0 findings)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.Staleness.test_regenerated_readme_equals_the_retained_file",
+   "base": {
+    "outcome": "pass"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '# Fi[14487 chars]cb | 760883ea71d0984aa523992b9650ea4ad329b5d26[1925 chars]s.\\n' != '# Fi[14487 chars]cb | 9e8218281f8d4f15276ce3b413012c22445ccd7b8[1925 chars]s.\\n'"
+   },
+   "classification": "fixed after the head (5c047746): fixings.py and procedure.py regenerated (hash pins only; verdict DONE, 0 findings)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_review_3_outside_figure_counts_against_the_active_fixings",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: 'Q4305' not found in {'R8405', 'C306', 'R4420', 'U8402', 'D8437', 'C8418', 'U4619', 'R8485', 'TP302', 'R1239', 'C1256', 'R2240', 'R8406', 'R1274', 'D2213', 'C1257', 'R8418', 'R4421', 'D8415', 'RB2102', 'R4506', 'C2213', 'R8483', 'C4572', 'R8415', 'C303', 'U1419', 'RVO1207', 'RB1237', 'RB1235', 'U4336', 'R8407', 'R1247', 'D8421', 'R4505', 'R2241', 'R8408', 'U8417', 'RB4506', 'U2115'"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: 'Q4305' not found in {'R4566', 'C303', 'RVO1207', 'U8402', 'U4122', 'U2211', 'RB1236', 'U2209', 'U4625', 'R1247', 'D4332', 'R2241', 'R2234', 'R4393', 'C8416', 'U1219', 'R8415', 'D8412', 'R2382', 'R2221', 'U1420', 'RB4505', 'U4546', 'R1274', 'C8418', 'R4506', 'D4502', 'TP302', 'U1221', 'D2213', 'R2364', 'RB1239', 'R4421', 'R4420', 'R1239', 'R2235', 'R2122', 'U1419', 'R8485', 'RB1227"
+   },
+   "classification": "FA7 stale row (link-gate.json, closes in T7): same missing Q4305 at base; the printed set of K parts follows the step 06 K poses and hash-seed order"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.RetainedFiles.test_retained_files_equal_a_fresh_generation",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [179 chars]trol-layout.kicad_pcb\": \"9e8218281f8d4f15276ce[1092537 chars]n}\\n' != '{\\n [179 chars]trol-routed-draft.kicad_pcb\": \"111c5af77fa5fff[1194368 chars]n}\\n' : link-candidate.json is stale; regenerate with: python3 scripts/stack/geometry/links.py"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [179 chars]trol-layout.kicad_pcb\": \"760883ea71d0984aa5239[1092242 chars]n}\\n' != '{\\n [179 chars]trol-routed-draft.kicad_pcb\": \"111c5af77fa5fff[1194368 chars]n}\\n' : link-candidate.json is stale; regenerate with: python3 scripts/stack/geometry/links.py"
+   },
+   "classification": "FA7 stale row (link-candidate.json, closes in T7): signature only, the P layout board hash follows the DS-405 P sync; same failure at base"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/link_electrical",
+   "test": "test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [351 chars]6\": \"e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n' != '{\\n [351 chars]6\": \"013682887e467ec79470104aacda58bf2f03e41ab[26157 chars]n}\\n'"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [351 chars]6\": \"e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n' != '{\\n [351 chars]6\": \"9b07b645931340acef1ad348534a06bd19ae3b5ab[26157 chars]n}\\n'"
+   },
+   "classification": "stale at base: signature only, the FH12 allocation hash follows the step 06 partition.json change (013682887e46... -> 9b07b6459313...)"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/mechanics",
+   "test": "test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'sta[320 chars]6': '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7[63460 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: {'sta[320 chars]6': 'e20461554391060dd02fba11e13b865557965a1a4[63460 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}"
+   },
+   "classification": "signature only: the partition.json hash follows the three step 06 face changes (6e92dfe22788... -> e20461554391...); same failure at base"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/power_posts",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current",
+   "base": {
+    "from_subtests": 5,
+    "outcome": "fail",
+    "signature": "AssertionError: '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7491bd116589b0ed9af78723' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'"
+   },
+   "head": {
+    "from_subtests": 5,
+    "outcome": "fail",
+    "signature": "AssertionError: 'e20461554391060dd02fba11e13b865557965a1a44831ab1035b8d110636bbb4' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'"
+   },
+   "classification": "signature only: the partition.json hash follows the three step 06 face changes (6e92dfe22788... -> e20461554391...); same failure at base"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/power_posts",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-P35']",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: 'a7d1d03aa15057bfbf7cbfccf2fb31abbd4995ec175b99b7873fbfee6bb1b319' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+    "subtest_of": "test_power_posts.AttemptA2.test_repository_sources_are_current"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: 'b9759a5f490024502b63d6a79fdeb0effa52b0d1260d49a4b007aba095af6609' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+    "subtest_of": "test_power_posts.AttemptA2.test_repository_sources_are_current"
+   },
+   "classification": "signature only: the partition35.py hash follows DS-405 sleeve_collar (a7d1d03a... -> b9759a5f...); same failure at base"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/power_posts",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-PART']",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: '6e92dfe22788fd1b657ab8ab90d6ad4fb313c8dc7491bd116589b0ed9af78723' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+    "subtest_of": "test_power_posts.AttemptA2.test_repository_sources_are_current"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: 'e20461554391060dd02fba11e13b865557965a1a44831ab1035b8d110636bbb4' != 'fa5a3af26afd5d5fa1d0507bad035c29d03cdeae41d3f66cc428fc7b983856fa'",
+    "subtest_of": "test_power_posts.AttemptA2.test_repository_sources_are_current"
+   },
+   "classification": "signature only: the partition.json hash follows the three step 06 face changes (6e92dfe22788... -> e20461554391...); same failure at base"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/studies/a11_site_plan",
+   "test": "test_site_plan.Record.test_inputs_are_current",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: '5b988c0398e3f2ba61f4af1333bd1a8860e286fbda895427385ceb3db560c795' != 'bf09838886ee09464e1615c04fc3387fb68a738757e2b46ee1868ff529024072'"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '279df1ecad596a8f47e3c754538d5d5f0b64f05d029221d845d3857c345165c7' != 'bf09838886ee09464e1615c04fc3387fb68a738757e2b46ee1868ff529024072'"
+   },
+   "classification": "stale at base (T1 site-plan inputs): signature only, an input hash follows the step 06 / DS-405 regeneration; same failure at base"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/studies/mc04_e5_exchange",
+   "test": "test_study.ExchangeTests.test_all_seven_frozen_anchors_match_actual_source_representation",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: '8bf9321434ad2f14661f309d125fdf81cf15af0c390f8347e5905af4b8a69f08' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '46e6ab004d7f67a1d7ca4453c18a302f035691ca4e156af4e488b2383fed3aad' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'"
+   },
+   "classification": "signature only: the K board hash follows the step 06 and DS-405 K syncs (8bf93214... -> 46e6ab00...); same failure at base"
+  },
+  {
+   "group": "current",
+   "directory": "scripts/stack/studies/mc04_e5_original_face",
+   "test": "test_study.OriginalFaceTests.test_source_geometry_binding_is_actual_F_not_B_relabel",
+   "base": {
+    "outcome": "fail",
+    "signature": "AssertionError: '8bf9321434ad2f14661f309d125fdf81cf15af0c390f8347e5905af4b8a69f08' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'"
+   },
+   "head": {
+    "outcome": "fail",
+    "signature": "AssertionError: '46e6ab004d7f67a1d7ca4453c18a302f035691ca4e156af4e488b2383fed3aad' != '7311cd8e7aabb609c0a6d1a7f2ef42324c585d0c7b51f77c6bd3fc0338c54f22'"
+   },
+   "classification": "signature only: the K board hash follows the step 06 and DS-405 K syncs (8bf93214... -> 46e6ab00...); same failure at base"
+  }
+ ],
+ "verdict": "every difference is classified; one tolerance change is recorded under test_expectation_changes with its reason; every board is an unvalidated draft"
+}

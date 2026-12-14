@@ -1,0 +1,59 @@
+{
+ "schema_version": 1,
+ "kind": "retained re-seat step",
+ "step": "T5 step 6: DS-404 bypass capacitors of U2115 on the opposite face and JR D4415 on F.Cu",
+ "decision": "DS-404 (1), DS-404 (2)",
+ "cause": "DS-404 (1): U2115 stays at its fallback site; its bypass capacitors C2143 (+12V) and C2144 (-12V) move to the face opposite the IC, each within 3.0 mm in plane of its supply pad and joined by one via (recorded compromise \"bypass on the opposite face\"); U2316 keeps its bypass capacitors, already met on the same face. DS-404 (2): JR D4415 leaves the JR-K-JR-L03 front connector field for (275.725, 86.875) on F.Cu (recorded JR compromise, same-face term waived, 5.533 mm to the U4448 pin against 5.0 mm); poses as applied by the oracle (apply.py) to the scratch boards",
+ "source": {
+  "bypass_search": "scripts/stack/studies/a11_t5_k/bypass_opposite.py",
+  "bypass_record": {
+   "path": "scripts/stack/studies/a11_t5_k/records/bypass-opposite.json",
+   "sha256": "c4ef73d5a5f37122a41941004cd9e5eac048b4ae487662f7d6ea1a5f5bd1b3d7"
+  },
+  "moves": {
+   "osc-core": {
+    "path": "scripts/stack/studies/a11_t5_k/records/moves-ds404-k.json",
+    "sha256": "8c6864d680868ebd8392aa4b3020ff820b0c3861b04b2bd65bf6fe6bbdb1b865"
+   },
+   "osc-jack-right": {
+    "path": "scripts/stack/studies/a11_t5_k/records/moves-ds404-jr.json",
+    "sha256": "66ed5a9eba45a921a016cc5b76d8f5c0d3c64cc2a69f08ac761c714d5685f554"
+   }
+  },
+  "oracle": {
+   "osc-core": {
+    "path": "scripts/stack/studies/a11_t5_k/records/oracle-ds404-k.json",
+    "sha256": "885c53b9b3620d2b4a75799f39538bf2609cd6afde801eaf27bff45cdf1c364d"
+   },
+   "osc-jack-right": {
+    "path": "scripts/stack/studies/a11_t5_k/records/oracle-ds404-jr.json",
+    "sha256": "7301c332fd56880e2b740ebd78076b1f7302c51bcaa98ce06febf143fc98645c"
+   }
+  }
+ },
+ "boards": {
+  "osc-core": {
+   "C2143": {
+    "x_mm": 60.225,
+    "y_mm": 160.68,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C2144": {
+    "x_mm": 53.775,
+    "y_mm": 160.68,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   }
+  },
+  "osc-jack-right": {
+   "D4415": {
+    "x_mm": 275.725,
+    "y_mm": 86.875,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   }
+  }
+ },
+ "seats": {}
+}

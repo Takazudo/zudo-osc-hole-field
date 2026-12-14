@@ -1,0 +1,48 @@
+{
+ "schema_version": 1,
+ "kind": "T5 compromise record",
+ "board": "JR",
+ "decision": "DS-404 (2)",
+ "status": "recorded compromise for the E20 package; electrical effect NOT RUN; T9 reports the routed lengths; unvalidated draft; #318 HOLD",
+ "package": "E20",
+ "rule": "D4415 leaves the JR-K-JR-L03 front connector field for F.Cu; its same-face term is waived and its in-plane distance to the U4448 pin is measured against 5.0 mm",
+ "source": {
+  "moves": "scripts/stack/studies/a11_t5_k/records/moves-ds404-jr.json",
+  "oracle": "scripts/stack/studies/a11_t5_k/records/oracle-ds404-jr.json",
+  "row": "scripts/stack/studies/a11_t5_k/records/jr-d4415-row.json"
+ },
+ "compromises": [
+  {
+   "part": "D4415",
+   "from": {
+    "side": "B.Cu",
+    "xy": [
+     268.475,
+     87.375
+    ],
+    "kicad_orientation_deg": 180.0
+   },
+   "to": {
+    "side": "F.Cu",
+    "xy": [
+     275.725,
+     86.875
+    ],
+    "kicad_orientation_deg": -90.0
+   },
+   "partner": "U4448",
+   "pin": "2",
+   "partner_face": "B.Cu",
+   "distance_mm": 5.533,
+   "cap_mm": 5.0,
+   "same_face": false,
+   "same_face_on_base": true,
+   "face_rule_waived": true,
+   "closes": "LIST-JR-K-JR-L03 case D4415 (front connector field)"
+  }
+ ],
+ "counts": {
+  "compromises": 1,
+  "max_row_mm": 5.533
+ }
+}

@@ -20,6 +20,23 @@ A full generation takes about half an hour; the 30 mm L07 search dominates.
 | `site_plan.py` | Builds the record, the list_physical counts, the FH12 source search and gate S |
 | `test_site_plan.py` | Rebuilds recorded sites and figures from the tree and checks the record's invariants |
 
+## DS-390 disqualifies the L07 plan site; L07 takes the 20.48 mm site after a T4 feasibility check
+
+The rebind dry run of T3 found that the plan site's JL front connector [54.12, 118.81, 60.22, 144.41] meets that of
+JL-P-K-JL-L01 [53.9, 125.2, 60.0, 150.8]. JL-P-K-JL-L01 gains the screen "front field on front field of
+JL-K-JL-L07" at 5.88 mm. T1 had screened only L07's own rows. DS-390 corrects the record:
+
+- R5 gains the all-links check (`resite.Gate.all_links`): a candidate that changes any other link's screens, or whose
+  connector, field, tail or slot meets another link's, is disqualified before any count. The full search applies its
+  contact half on every row (`all_links_contacts`); both halves run on the chosen sites.
+- The L07 row carries `ds390`: the plan site disqualified, and the ruled 20.48 mm site (64.42, 131.61, -x) with two
+  open-finding rows, tail over J408 and tail over J409 at 0.045 mm each, "pad measurement pending (T4, oracle, real
+  pad copper)". It is subject to the scratch JL feasibility check that starts T4.
+- `chosen_site`, `T5_reseat` and `T4_front_parts` describe the disqualified plan site and stay as history.
+- L03, L08 and P-K-P-L06.01.01 pass the all-links check at their sites (`ds390_all_links`).
+
+`site_plan.py --correct` applied the correction once to the T1 snapshot, on the link-gate record T1 screened on.
+
 ## Gate S passes with two named deferrals
 
 1. The L07 pad-copper measurement against J408 and J409 is deferred to T4 (DS-383).

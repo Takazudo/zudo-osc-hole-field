@@ -1,0 +1,205 @@
+{
+ "record": "Addendum 11 T4: JL re-seat for the SLV-R1 hole (DS-385, DS-395 (1))",
+ "status": "unvalidated draft; scratch JL CI gate on the oracle-applied board; physical fit NOT RUN",
+ "inputs": {
+  "base_board": {
+   "path": ".circuit-cache/t4s3/base.kicad_pcb (sync.py osc-jack-left --output, after T4 step 2 and merge c9001137)",
+   "sha256": "4dbca3b2323fd8f79a20baf744bdbe6ddf99a10e3c08b1d14c41214e9130ca18"
+  },
+  "extract_sha256": "552c8ee6967de800a2b85c47a7f628b5f04278587488d80928b5a7fe803dc1cd",
+  "zones_sha256": "c486c077ec7070fb736be18c46b2957a2feb1697af1402201a2c21869515ca4d",
+  "planner": {
+   "path": "scripts/stack/studies/a11_t4_posts/slv_r1.py",
+   "sha256": "fbdc61e0c1a288e03c713d68aac625e3143577e41ebf855646342e8074cf5dc3"
+  },
+  "model": {
+   "path": "scripts/stack/studies/a11_t4_feasibility/plan.py",
+   "sha256": "1a079cd6642ecd3e9f0d1e8702e5497bfb4b863564f367c5f7e4286e081eb74d"
+  },
+  "oracle": {
+   "path": "scripts/stack/studies/a11_t4_feasibility/apply.py",
+   "sha256": "a47a570c75a5304e597c5f38328699c890c971b6903a7805243a6803caee8b86"
+  }
+ },
+ "parts_under_hole_before": [
+  "C8117",
+  "D8223",
+  "R8105",
+  "R8106",
+  "U8103"
+ ],
+ "grouping": {
+  "rule": "T2 block definition (s3_blocks.py): a bypass capacitor joins the IC it decouples; any other part joins the IC nearest over signal nets (rails excluded)",
+  "U8103": [
+   "U8103",
+   "C8117",
+   "C8118"
+  ],
+  "R8105": "one signal hop from U8102 (M5A, net /M5A/C1cfef8_ENABLE); re-seats alone in M5A",
+  "R8106": "one signal hop from U8102 (M5A, net /M5A/C1cfef8_ENABLE); re-seats alone in M5A",
+  "D8223": "one signal hop from U8216 (M5B, nets /M5B/C6236f5_DRIVE, /M5B/C6236f5_LED_K); re-seats alone in M5B"
+ },
+ "search": "own instance region only (strict), both faces, nearest 0.25 mm translation first, radius 80 mm; the nearer passing face is used",
+ "faces_searched": {
+  "U8103": {
+   "same face": 50.7451,
+   "flip": 54.2039
+  },
+  "R8105": {
+   "same face": 8.0,
+   "flip": 3.5355
+  },
+  "R8106": {
+   "same face": 8.3104,
+   "flip": 4.0
+  },
+  "D8223": {
+   "same face": 8.9757,
+   "flip": 16.1109
+  }
+ },
+ "u8103_compromise": {
+  "decision": "DS-239, DS-385, DS-395 (1); for the E20 package",
+  "parts": {
+   "U8103": {
+    "from": [
+     158.78,
+     35.77
+    ],
+    "to": [
+     109.03,
+     25.77
+    ],
+    "face": "F.Cu -> F.Cu",
+    "move_mm": 50.745,
+    "instance": "M5A"
+   },
+   "C8117": {
+    "from": [
+     159.75,
+     39.25
+    ],
+    "to": [
+     110.0,
+     29.25
+    ],
+    "face": "F.Cu -> F.Cu",
+    "move_mm": 50.745,
+    "instance": "M5A"
+   },
+   "C8118": {
+    "from": [
+     159.75,
+     32.25
+    ],
+    "to": [
+     110.0,
+     22.25
+    ],
+    "face": "F.Cu -> F.Cu",
+    "move_mm": 50.745,
+    "instance": "M5A"
+   },
+   "R8105": {
+    "from": [
+     161.0,
+     41.25
+    ],
+    "to": [
+     164.5,
+     40.75
+    ],
+    "face": "F.Cu -> B.Cu",
+    "move_mm": 3.536,
+    "instance": "M5A"
+   },
+   "R8106": {
+    "from": [
+     157.5,
+     41.25
+    ],
+    "to": [
+     153.5,
+     41.25
+    ],
+    "face": "F.Cu -> B.Cu",
+    "move_mm": 4.0,
+    "instance": "M5A"
+   },
+   "D8223": {
+    "from": [
+     155.35,
+     33.625
+    ],
+    "to": [
+     146.6,
+     35.625
+    ],
+    "face": "B.Cu -> B.Cu",
+    "move_mm": 8.976,
+    "instance": "M5B"
+   }
+  },
+  "signal_nets_pad_to_pad_mm": {
+   "before": {
+    "X391259E9FCD73AE073BE": 16.824,
+    "X45FDB8EF5A1EA8A73540": 5.239,
+    "X8DFD2547BD3DB14A2F51": 8.752
+   },
+   "after": {
+    "X391259E9FCD73AE073BE": 47.098,
+    "X45FDB8EF5A1EA8A73540": 46.389,
+    "X8DFD2547BD3DB14A2F51": 45.823
+   }
+  },
+  "ds339_rows": [
+   {
+    "class": "C1",
+    "ic": "U8103",
+    "pin": null,
+    "part": "C8117",
+    "cap_mm": 3.0,
+    "base_mm": 1.581,
+    "after_mm": 1.581,
+    "same_face": true
+   },
+   {
+    "class": "C1",
+    "ic": "U8103",
+    "pin": null,
+    "part": "C8118",
+    "cap_mm": 3.0,
+    "base_mm": 1.621,
+    "after_mm": 1.621,
+    "same_face": true
+   }
+  ]
+ },
+ "face_changes": {
+  "R8105": "F.Cu -> B.Cu",
+  "R8106": "F.Cu -> B.Cu"
+ },
+ "host_checks": {
+  "courtyard_overlaps": [],
+  "parts_under_hole_after": [],
+  "rows_failed": []
+ },
+ "oracle_apply": {
+  "fails": [],
+  "moved": [
+   "C8117",
+   "C8118",
+   "D8223",
+   "R8105",
+   "R8106",
+   "U8103"
+  ]
+ },
+ "scratch_jl_ci_gate": {
+  "errors": 0,
+  "warnings": 445,
+  "unconnected": 499,
+  "schematic_parity": 0
+ },
+ "electrical_effect": "NOT RUN: the longer U8103 signal traces (about 46 to 47 mm pad to pad, from 5 to 17 mm) are not computed"
+}

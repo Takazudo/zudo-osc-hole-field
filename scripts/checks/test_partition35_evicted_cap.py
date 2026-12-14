@@ -48,7 +48,13 @@ class EmittedD4309(unittest.TestCase):
         if block is not None:
             ic = next(p for p in plan['placements'] if p['ref'] == block['ic'])
             self.assertIn('D4309', jr.get('released_by_k_block_move', []))
-            self.assertNotIn('D4309', jr['evicted'])
+            # A11 T5 (DS-401 (4)). Old: jr['evicted'] exists and lacks D4309. New: when JR has no adopted pins left
+            # (DS-393: every JR part and every seated S3 part is posed), the report has no 'evicted' list and D4309
+            # is a posed-lock row instead. Reason: step 05 seats the S3 parts, D4309 among them, so no JR reflow runs.
+            if 'evicted' in jr:
+                self.assertNotIn('D4309', jr['evicted'])
+            else:
+                self.assertEqual(json.loads((ROOT / 'design/partition/floorplan-posed-lock.json').read_text())['rows']['D4309']['board'], 'K')
             self.assertTrue(row.get('k_block_move'))
             self.assertEqual((row['board'], row['side']), (ic['board'], ic['side']))
             self.assertTrue(ic.get('k_block_move'))

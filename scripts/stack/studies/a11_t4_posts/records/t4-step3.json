@@ -1,0 +1,39 @@
+{
+ "record": "Addendum 11 T4 JL moves chain step 3: SLV-R1 hole re-seat (DS-385, DS-395 (1)) and the eight re-seat face changes (DS-390, DS-391, DS-395 (2))",
+ "status": "unvalidated draft; JL CI gate met on the synced JL board with the SLV-R1 hole in place; electrical effect of the U8103 move NOT RUN (no circuit simulation or bench check exists for it)",
+ "pose_step": "design/partition/retained-reseat/04-t4-jl-slv-r1-reseat.json",
+ "planner": "scripts/stack/studies/a11_t4_posts/slv_r1.py; moves file records/moves-slv-r1.json; full record records/slv-r1.json (U8103 compromise lists all six parts with from, to, face and distance)",
+ "resolves": "records/t4-step2.json blocker and face_flips finding",
+ "face_changes": {
+  "rule": "DS-395 (2): tier A assignment.components[].side, written from the re-seat poses by floorplan_posed_lock.face_changes (via partition35 and project_boards); the floorplan rows and floorplan-posed-lock.json keep their planned face; JL assembly_sides [F.Cu, B.Cu] permits both faces",
+  "B.Cu -> F.Cu (step 02, DS-390/DS-391)": [
+   "DH117",
+   "R3201",
+   "R3206",
+   "R3208",
+   "RB1406",
+   "RB1408"
+  ],
+  "F.Cu -> B.Cu (step 04, DS-385)": [
+   "R8105",
+   "R8106"
+  ],
+  "test": "scripts/checks/test_floorplan_posed_lock.py ReseatFaces: every re-seated part side equals its pose face"
+ },
+ "mechanical_digest": {
+  "decision": "DS-395 (3), tier B, cause post land move (DS-391 (1))",
+  "old": "ef2131f3",
+  "new": "e9e1b42e",
+  "tool": "scripts/stack/geometry/link_family_digests.py"
+ },
+ "s13_s14": "environment, passed on serialized rerun (DS-395 (4)); no register row",
+ "drc": {
+  "osc-jack-left (synced, boards/osc-jack-left/osc-jack-left.kicad_pcb sha256 0cbb1490d9b02ece)": "errors 0, warnings 447, unconnected 499, schematic_parity 0",
+  "osc-core, osc-control, osc-jack-right": "not synced in this step; board files byte-equal to c9001137"
+ },
+ "for_T5": {
+  "J700702": "L07 K end stays at its stale pose (63.82, 132.96); T5 sets it to the rebound-record pose (DS-395)",
+  "U215": "K, joins the T5 list under K1 (DS-395 (1))"
+ },
+ "lock_sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
+}

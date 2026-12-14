@@ -8,11 +8,14 @@ labelled spares; each newly crossing net takes a free position on one of its own
 (rule a8, links_gate.allocation_errors) still holds. A net with no such position is listed under no_free_position.
 The link sites, sizes and geometry of link-gate.json are unchanged; this writes a separate allocation record.
 Run from the repository root: python3 scripts/stack/geometry/link_net_allocation.py [--check]
+The FH12 allocation of the S3 state (DS-387 (2), section below): ... link_net_allocation.py --fh12-s3 [--check]
 Every input must exist, or the run exits non-zero before reading anything."""
 import hashlib
 import json
+import math
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -295,6 +298,8 @@ def build():
 
 
 def main():
+    if '--fh12-s3' in sys.argv[1:]:
+        return main_s3('--check' in sys.argv[1:])
     check = sys.argv[1:] == ['--check']
     res = build()
     stop = res['stop']
@@ -310,6 +315,317 @@ def main():
     for s in stop[:40]:
         print(' ', s)
     print('allocation errors:', res['links_with_allocation_errors'])
+
+
+
+# ---------------------------------------------------------------- the FH12 allocation of the S3 state (DS-387 (2))
+#
+# Addendum 11 T2: this module is the only writer of the FH12 allocation file. The S3 move (design/partition/
+# k-block-relocation.json, 357 parts JR to K) changes only the JR-K crossings; every other link is copied from the
+# pinned -sub allocation, which is not overwritten. On the seven JR-K links:
+#   - a held net that no longer crosses JR-K (all its parts now on K) is freed; its position becomes unused;
+#   - a held net that still crosses keeps its link and contact, unless a hard term forces a move; each forced move is
+#     listed with its term (the 14 existing LED nets of the S3 instances become class LED, way B, and T2 asks the two
+#     nets of one LED to be adjacent: one net moves next to the other);
+#   - each new crossing unit (one net, or the two nets of one LED) takes, in a rule-made order of classes, the first
+#     run of non-signal positions on the nearest link (straight line from its JR panel part to the link centre of
+#     link-gate.json) where the link has no hard term error: DS-62 with DS-77 to DS-79 and T1 to T5
+#     (links_gate.allocation_errors); the extended DS-78 preference is listed, not an error (DS-357);
+#   - gate check 4 (link_ratios pair terms with the tie-class terms of inputs.json) on every JR-K link: TIE_INPUT
+#     victim cases 0 (TN to AGND) and 1 (1 kOhm) at CLIP edges 0.3 and 0.1 us, every pair at or under 1.0; cases 2
+#     and 3 (10 and 25 kOhm) are reported. The reference is the recorded DS-62 baseline (ds62-table.json).
+# The first class order of S3_ORDERS whose placement has no hard error and passes gate check 4 is taken; none passing
+# is a STOP. Link ids, sizes and sites are unchanged and no link is added (L08 is not created).
+
+ALLOC_SUB = 'design/stack/geometry/links/fh12-allocation-candidate-sub.json'
+ALLOC_S3 = 'design/stack/geometry/links/fh12-allocation-candidate-s3.json'
+IO_REPORT = 'design/reports/io-partition.json'
+RELOCATION = 'design/partition/k-block-relocation.json'
+LOCK = 'design/grid/placements.lock.json'
+DS62_TABLE = 'design/stack/link-electrical/ds62-table.json'
+S3_BOARD = 'JR'
+S3_RAILS = {'AGND', '+12V', '-12V', '+5V'}
+# rule-made class orders, tried in turn; the A7 order (DS-348) first
+S3_ORDERS = (('TIE_INPUT', ('LED', 'CLIP'), 'TIE_OUTPUT'),
+             ('TIE_INPUT', 'CLIP', 'LED', 'TIE_OUTPUT'),
+             ('CLIP', 'TIE_INPUT', 'LED', 'TIE_OUTPUT'),
+             ('TIE_INPUT', 'LED', 'CLIP', 'TIE_OUTPUT'))
+GATE4_CASES = (('0', 1), ('1', 1), ('0', 0), ('1', 0))   # (TIE_INPUT victim case, CLIP edge index): 0.3 us is index 1
+GATE4_REPORTED = (('2', 1), ('3', 1))
+GATE4_LIMIT = 1.0
+
+
+def s3_inputs():
+    return [ALLOC_SUB, IO_REPORT, PARTITION, RELOCATION, LOCK, GATE, CLASSES, DS62_TABLE]
+
+
+def crossing_nets(io, part, board_key):
+    """Nets with a part on board_key and a part on K (rails and AGND excluded), from the partition assignment."""
+    board = {c['ref']: c['board'] for c in part['assignment']['components']}
+    on = {}
+    for u in io['package_units']:
+        for n in u['pins'].values():
+            if n and n not in S3_RAILS and u['ref'] in board:
+                on.setdefault(n, set()).add(board[u['ref']])
+    return sorted(n for n, b in on.items() if board_key in b and 'K' in b)
+
+
+def hard_errors(positions):
+    return [e for e in lg.allocation_errors(positions) if 'the preference of DS-78' not in e]
+
+
+def order_string(positions):
+    return ''.join({'signal': 'S', 'ground': '_', 'unused': '.', 'spare': ','}[p['kind']] for p in positions)
+
+
+def gate4(links, sub_links, base):
+    """Worst pair per link and case; gate cases must be at or under GATE4_LIMIT."""
+    sys.path.insert(0, str(ROOT / 'scripts/stack/link_electrical'))
+    import copy
+    import link_electrical as le
+    import link_ratios as lr
+    inp = le.load_inputs()
+    out = {}
+    for case, edge in GATE4_CASES + GATE4_REPORTED:
+        x = copy.deepcopy(inp)
+        x['victims']['TIE_INPUT']['nominal_index'] = int(case)
+        x['aggressors']['CLIP']['nominal_index'] = edge
+        tag = 'case %s, CLIP edge %g us' % (case, x['aggressors']['CLIP']['edge_s'][edge] * 1e6)
+        row = {}
+        for lid, ps in sorted(links.items()):
+            rows, missing = lr.link_pairs(x, {**sub_links[lid], 'positions': ps}, base)
+            w = max(rows, key=lambda r: r['ratio'], default=None)
+            row[lid] = {'ratio': w and round(w['ratio'], 6), 'pairs': len(rows), 'pairs_without_reference': missing,
+                        'pair': w and {k: w[k] for k in ('pair', 'aggressor', 'aggressor_pos', 'victim', 'victim_pos')}}
+        out[tag] = {'gate': (case, edge) in GATE4_CASES, 'links': row,
+                    'max_ratio': max((r['ratio'] for r in row.values() if r['ratio'] is not None), default=None)}
+    return out
+
+
+def place_s3(pos, new, cls, fields, dist, order):
+    """Place the new units in the class order; returns (pos, added, missing)."""
+    import copy
+    pos = copy.deepcopy(pos)
+    rank = {c: i for i, g in enumerate(order) for c in ((g,) if isinstance(g, str) else g)}
+    units, seen = [], set()
+    for n in new:
+        if n in seen:
+            continue
+        led = fields.get(n, {}).get('led') if cls[n] in lg.LED_CLASSES else None
+        u = sorted(m for m in new if led and fields.get(m, {}).get('led') == led) if led else [n]
+        seen |= set(u)
+        units.append(u)
+    units.sort(key=lambda u: (rank.get(cls[u[0]], len(order)), u[0]))
+    added, missing = [], []
+    for u in units:
+        done = False
+        for lid in sorted(pos, key=lambda l: (max(dist(n, l) for n in u), l)):
+            ps = pos[lid]
+            for start in range(1, len(ps) - len(u) + 2):
+                slots = range(start, start + len(u))
+                if any(ps[s - 1]['kind'] in ('signal', 'spare') for s in slots):
+                    continue
+                trial = [dict(p) for p in ps]
+                for s, n in zip(slots, u):
+                    trial[s - 1] = {'pos': s, 'kind': 'signal', 'net': n, 'class': cls[n], 'site': 'S3 move (DS-387)',
+                                    **fields.get(n, {})}
+                if not hard_errors(trial):
+                    pos[lid] = trial
+                    added += [{'net': n, 'class': cls[n], 'link': lid, 'pos': s, 'distance_mm': round(dist(n, lid), 2),
+                               **fields.get(n, {})} for s, n in zip(slots, u)]
+                    done = True
+                    break
+            if done:
+                break
+        if not done:
+            missing.append(u)
+    return pos, added, missing
+
+
+def build_s3(root=ROOT):
+    missing = [p for p in s3_inputs() if not (root / p).is_file()]
+    if missing:
+        raise SystemExit('S3 allocation: missing input ' + ', '.join(missing))
+    read = lambda p: json.loads((root / p).read_text())  # noqa: E731
+    sub, io, part = read(ALLOC_SUB), read(IO_REPORT), read(PARTITION)
+    gate_links = {l['id']: l for l in read(GATE)['links']}
+    lock = {p['ref']: (p['x_mm'], p['y_mm']) for p in read(LOCK)['placements']}
+    board = {c['ref']: c['board'] for c in part['assignment']['components']}
+    inp = lg.load_inputs(root)
+    rules = lg.class_rule_list(inp)
+    kinds = {}
+    for x in io['allowed_crossings']:
+        kinds.setdefault(x['net'], set()).add(x['kind'])
+    target = crossing_nets(io, part, S3_BOARD)
+    cls = {n: lg.classify(n, kinds, rules) for n in target}
+    source = spec_source()
+    fields = {n: f for n in target if (f := spec_fields(n, cls[n], *source))}
+    xing = {x['net']: x for x in io['allowed_crossings']}
+    sub_links = {l['id']: l for l in sub['links'] if l['front_board'] == S3_BOARD}
+    if sorted(sub_links) != ['JR-K-JR-L0%d' % i for i in range(1, 8)]:
+        raise SystemExit('S3 allocation: the JR-K links of the -sub allocation are not L01 to L07')
+
+    def panel(n):
+        refs = sorted({m['ref'] for m in xing[n]['members'] if m.get('uid') and board.get(m['ref']) == S3_BOARD})
+        return refs[0] if refs and refs[0] in lock else None
+
+    def dist(n, lid):
+        r = panel(n)
+        return math.dist(lock[r], gate_links[lid]['centre']) if r else 1e9
+
+    pos, freed, held = {}, [], {}
+    T = set(target)
+    for lid, l in sorted(sub_links.items()):
+        ps = [dict(p) for p in l['positions']]
+        for i, p in enumerate(ps):
+            if p['kind'] != 'signal':
+                continue
+            if p['net'] in T:
+                held[p['net']] = (lid, p['pos'])
+                p['class'] = cls[p['net']]
+                p.update(fields.get(p['net'], {}))
+            else:
+                freed.append({'net': p['net'], 'link': lid, 'pos': p['pos'],
+                              'reason': 'no part left on JR after the S3 move; the net now ends on K'})
+                ps[i] = {'pos': p['pos'], 'kind': 'unused'}
+        pos[lid] = ps
+    # hard-term moves of held nets: T2 for the LED nets reclassed by way B
+    moves = []
+    by_led = {}
+    for n in held:
+        if cls[n] in lg.LED_CLASSES and fields.get(n, {}).get('led'):
+            by_led.setdefault(fields[n]['led'], []).append(n)
+    for led, ns in sorted(by_led.items()):
+        if len(ns) != 2:
+            continue
+        a, b = sorted(ns)
+        (la, pa), (lb, pb) = held[a], held[b]
+        if la == lb and abs(pa - pb) == 1:
+            continue
+        before = {k: set(hard_errors(v)) for k, v in pos.items()}
+        done = None
+        for mover, stay in ((b, a), (a, b)):
+            ls, ps_ = held[stay]
+            lm, pm = held[mover]
+            for s in (ps_ + 1, ps_ - 1):
+                if not 1 <= s <= len(pos[ls]) or pos[ls][s - 1]['kind'] in ('signal', 'spare'):
+                    continue
+                save = (pos[lm][pm - 1], pos[ls][s - 1])
+                sig = {**pos[lm][pm - 1], 'pos': s}
+                pos[lm][pm - 1] = {'pos': pm, 'kind': 'unused'}
+                pos[ls][s - 1] = sig
+                if all(set(hard_errors(pos[k])) <= before[k] for k in pos):
+                    done = {'net': mover, 'class': cls[mover], 'led': led, 'from': {'link': lm, 'pos': pm},
+                            'to': {'link': ls, 'pos': s}, 'term': 'T2',
+                            'why': 'the two nets of LED %s are not adjacent (%s at %s.%d)' % (led, stay, ls, ps_)}
+                    held[mover] = (ls, s)
+                    break
+                pos[lm][pm - 1], pos[ls][s - 1] = save
+            if done:
+                break
+        if not done:
+            raise SystemExit('STOP (DS-387): no T2 move for the held nets of LED %s' % led)
+        moves.append(done)
+    left = {k: hard_errors(v) for k, v in pos.items() if hard_errors(v)}
+    if left:
+        raise SystemExit('STOP (DS-387): held nets keep a hard term error %s' % left)
+    new = sorted(T - set(held))
+    base = read(DS62_TABLE)['baseline_with_adapter_rule']
+    tried = []
+    chosen = None
+    for order in S3_ORDERS:
+        name = ' > '.join(g if isinstance(g, str) else '/'.join(g) for g in order)
+        trial, added, missing = place_s3(pos, new, cls, fields, dist, order)
+        if missing:
+            tried.append({'order': name, 'result': 'no place for %s' % ', '.join(n for u in missing for n in u)})
+            continue
+        g4 = gate4(trial, sub_links, base)
+        worst = max(v['max_ratio'] for v in g4.values() if v['gate'])
+        if worst > GATE4_LIMIT:
+            tried.append({'order': name, 'result': 'gate check 4 %.6f above %.1f' % (worst, GATE4_LIMIT)})
+            continue
+        tried.append({'order': name, 'result': 'taken'})
+        chosen = (name, trial, added, g4, worst)
+        break
+    if chosen is None:
+        raise SystemExit('STOP (DS-387): no rule-made JR-K order passes: %s' % tried)
+    name, final, added, g4, worst = chosen
+    kept_unmoved = sorted(n for n in held if n not in {m['net'] for m in moves})
+    sub_pos = {p['net']: (l['id'], p['pos']) for l in sub_links.values() for p in l['positions'] if p['kind'] == 'signal'}
+    contact_changes = sorted(n for n in kept_unmoved if held[n] != sub_pos[n])
+    if contact_changes:
+        raise SystemExit('held nets changed contact without a listed term: %s' % contact_changes)
+    links = []
+    for l in sub['links']:
+        if l['id'] in final:
+            links.append({**l, 'positions': final[l['id']]})
+        else:
+            links.append(l)
+    per_link = {}
+    for lid, ps in sorted(final.items()):
+        sig = [p for p in ps if p['kind'] == 'signal']
+        per_link[lid] = {
+            'order': order_string(ps),
+            'classes': dict(sorted(Counter(p['class'] for p in sig).items())),
+            'grounds': sum(p['kind'] == 'ground' for p in ps), 'unused': sum(p['kind'] == 'unused' for p in ps),
+            'led_pairs': sorted({p['led'] for p in sig if p['class'] in lg.LED_CLASSES and p.get('led')}),
+            'hard_errors': hard_errors(ps), 'preference_misses': lg.preference_misses(ps)}
+    doc = {k: v for k, v in sub.items() if k not in ('links', 'decision', 'status', 'provenance', 'summary')}
+    doc.update({
+        'decision': 'DS-381, DS-387 (2): the S3 state of the FH12 allocation (Addendum 11 T2); other links as the -sub allocation (DS-358)',
+        'status': 'candidate for the S3 state; the -sub allocation stays byte-equal; unvalidated draft; nothing adopted; #318 HOLD',
+        'provenance': {'generator': 'scripts/stack/geometry/link_net_allocation.py --fh12-s3',
+                       'input_sha256': {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in s3_inputs()},
+                       CLASSES + '#tie_classes': lg.pinned_object(inp['tie_classes']),
+                       'base_allocation_provenance': sub['provenance']},
+        'summary': {**sub['summary'], 'crossing_nets': {**sub['summary']['crossing_nets'], S3_BOARD: len(target)}},
+        's3': {
+            'rule': 'link_net_allocation.py S3 section: freed, held, forced moves by term, new units by rule; '
+                    'hard terms DS-62, DS-77 to DS-79, T1 to T5; extended DS-78 preference listed; gate check 4',
+            'jr_k_crossing_nets': len(target), 'held': len(held), 'held_unmoved_same_contact': len(kept_unmoved),
+            'freed': freed, 'moved_by_term': moves, 'new': len(new),
+            'new_by_class': dict(sorted(Counter(cls[n] for n in new).items())),
+            'class_orders_tried': tried, 'class_order': name, 'added': added,
+            'links': per_link,
+            'hard_errors_total': sum(len(v['hard_errors']) for v in per_link.values()),
+            'gate_check_4': {'reference': 'recorded DS-62 baseline (' + DS62_TABLE + ' baseline_with_adapter_rule); '
+                                          'pair terms of ' + CLASSES, 'limit': GATE4_LIMIT,
+                             'gate_max_ratio': worst, 'cases': g4},
+            'link_ids': sorted(final), 'links_added': []},
+        'links': links,
+    })
+    return doc
+
+
+LINK_FAMILY = 'design/partition/link-family.json'
+
+
+def family_with_hash(text):
+    """link-family.json with projection.allocation_sha256 set to the S3 file's hash, when it names that file."""
+    fam = json.loads((ROOT / LINK_FAMILY).read_text())
+    if fam['projection'].get('allocation') == ALLOC_S3:
+        fam['projection']['allocation_sha256'] = hashlib.sha256(text.encode()).hexdigest()
+    return json.dumps(fam, indent=1, ensure_ascii=False) + '\n'
+
+
+def main_s3(check):
+    doc = build_s3()
+    text = json.dumps(doc, indent=1, ensure_ascii=False) + '\n'
+    fam = family_with_hash(text)
+    if check:
+        if not (ROOT / ALLOC_S3).exists() or (ROOT / ALLOC_S3).read_text() != text:
+            raise SystemExit(f'drift: {ALLOC_S3}')
+        if (ROOT / LINK_FAMILY).read_text() != fam:
+            raise SystemExit(f'drift: {LINK_FAMILY} projection.allocation_sha256')
+        print('S3 allocation current')
+        return
+    (ROOT / ALLOC_S3).write_text(text)
+    # DS-387 (2): the writer records the SHA-256 of the file it wrote where the projection names it
+    (ROOT / LINK_FAMILY).write_text(fam)
+    s = doc['s3']
+    print(json.dumps({k: s[k] for k in ('jr_k_crossing_nets', 'held', 'new', 'new_by_class', 'class_order',
+                                        'hard_errors_total', 'class_orders_tried')}, indent=1))
+    print('moved by term', len(s['moved_by_term']), 'freed', len(s['freed']), 'gate 4 max', s['gate_check_4']['gate_max_ratio'])
 
 
 if __name__ == '__main__':

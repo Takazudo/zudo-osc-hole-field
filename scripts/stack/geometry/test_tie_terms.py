@@ -76,6 +76,34 @@ class TieTerms(unittest.TestCase):
         self.assertEqual(terms(lg.allocation_errors(plain), 'T4'), [])
 
 
+class T5AndPreference(unittest.TestCase):
+    """Addendum 11 T2 (DS-352, DS-357): T5 and the extended DS-78 preference."""
+
+    def test_t5_clip_needs_three_clear_positions_to_other_signals(self):
+        clip = {'led': 'D9'}
+        ok = link('G', ('A', 'ANALOGUE'), 'G', 'U', 'G', ('CN', 'CLIP', clip), ('CA', 'CLIP', clip), 'G', 'U', 'G', ('B', 'ANALOGUE'), 'G')
+        self.assertEqual(terms(lg.allocation_errors(ok), 'T5'), [])
+        near = link('G', ('A', 'ANALOGUE'), 'G', 'U', ('CN', 'CLIP', clip), ('CA', 'CLIP', clip), 'G', 'U', 'G', 'G')
+        self.assertEqual(len(terms(lg.allocation_errors(near), 'T5')), 2)  # one per CLIP net
+        beside_led = link('G', 'U', ('LA', 'LED', {'led': 'D1'}), ('LK', 'LED', {'led': 'D1'}), 'U',
+                          ('CN', 'CLIP', clip), ('CA', 'CLIP', clip), 'G', 'G')
+        self.assertEqual(terms(lg.allocation_errors(beside_led), 'T5'), [])
+
+    def test_extended_preference_is_listed_not_an_error_on_tie_links(self):
+        led = {'led': 'D1'}
+        # DS-357. Old: on every a8 link a DS-78 outer-position miss is an allocation error. New: on a link with a tie
+        # class the extended preference applies and a miss is listed by preference_misses, not an error. Reason:
+        # Addendum 10 "A miss is listed, not an error". A link without a tie class keeps the DS-78 error (below).
+        miss = link('G', ('P', 'PRECISION'), 'G', ('LA', 'LED', led), ('LK', 'LED', led), 'G', ('A', 'ANALOGUE'), 'G')
+        self.assertFalse(any('DS-78' in e for e in lg.allocation_errors(miss)))
+        self.assertEqual(len(lg.preference_misses(miss)), 1)
+        met = link('G', ('LA', 'LED', led), ('LK', 'LED', led), 'G', ('P', 'PRECISION'), 'G', ('W', 'WIPER'), 'G')
+        self.assertEqual(lg.preference_misses(met), [])
+        plain = link('G', ('P', 'PRECISION'), 'G', ('A', 'ANALOGUE'), 'G', ('W', 'WIPER'), 'G')
+        self.assertTrue(any('DS-78' in e for e in lg.allocation_errors(plain)))
+        self.assertEqual(lg.preference_misses(plain), [])
+
+
 class ReviewFindings(unittest.TestCase):
     """Code review of step 5a: findings 2 and 8."""
 
@@ -132,6 +160,10 @@ class TieClassRules(unittest.TestCase):
                 'panel_tie_clip_pair': 'CLIP', 'panel_tie_led_pair': 'LED'}
         for kind, cls in want.items():
             self.assertEqual(lg.classify('/X/NET', {'/X/NET': {kind}}, rules), cls)
+        # DS-348 way B (Addendum 11 T2): one-span indicator LED nets of the S3 instances are LED; F1 on JL-K keeps ANALOGUE
+        self.assertEqual(lg.classify('/M4A/C1_LED_A', {'/M4A/C1_LED_A': {'indicator_led_bridge_one_span'}}, rules), 'LED')
+        self.assertEqual(lg.classify('/F1/C1_LED_A', {'/F1/C1_LED_A': {'indicator_led_bridge_one_span'}}, rules), 'ANALOGUE')
+        self.assertIn('T5', le['tie_classes']['terms'])
         partition = json.loads((ROOT / 'design/partition/connector-packing-candidate.json').read_text())
         kinds = {s['kind'] for h in partition['harnesses'] for s in h['signals']}
         self.assertFalse(kinds & set(want), 'a current harness signal already carries a panel-tie kind')

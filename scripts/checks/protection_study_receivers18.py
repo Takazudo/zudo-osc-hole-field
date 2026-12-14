@@ -70,13 +70,20 @@ REVIEWED = {
                                                       'under the worktree .spiceinit lock'),
     'design/spec/cells/sweep_precision_vendor.py': 'DS-400 (5): run() holds the worktree .spiceinit lock',
     'design/standard/electrical-standard.json': ('parts-439 identity packet (58d6b581): part_id renames only, reviewed by '
-                                                 'the parts-439 study; consumed fields re-checked below'),
+                                                 'the parts-439 study; and the wt-b merge (DS-381, Addendum 11 T2): '
+                                                 'signals.jack_switch_contacts_exceptions added (jack TN to AGND), read by '
+                                                 'no producer; consumed fields re-checked below'),
     'design/spec/cells/_builder.py': ('parts-439 identity packet (58d6b581) and later passive identity roles; the '
                                       'precision model receipt cases are compared with the study base and are equal'),
 }
 # The fields the three producers read from the electrical standard (as in the parts-439 study).
 CONSUMED_STANDARD = {
-    'signals': lambda s: s['signals'],
+    # The signal fields the three producers read (fast_disconnect_candidate, integrated_output_candidate,
+    # precision_output_cell). Old: the whole signals object. New: these fields. Reason: the wt-b merge adds
+    # signals.jack_switch_contacts_exceptions (jack TN to AGND, DS-381), which no producer reads.
+    'signals': lambda s: {k: s['signals'][k] for k in ('bipolar_cv_nominal_V', 'envelope_V', 'input_continuous_fault_V',
+                                                       'minimum_output_load_ohm', 'output_series_ohm',
+                                                       'precision_load_error_max_V')},
     'supply_architecture': lambda s: s['supply_architecture'],
     'cells[id=general_output]': lambda s: next(c for c in s['cells'] if c['id'] == 'general_output'),
     'cells[id=precision_output]': lambda s: next(c for c in s['cells'] if c['id'] == 'precision_output'),

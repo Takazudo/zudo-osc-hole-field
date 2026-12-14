@@ -73,6 +73,53 @@ def power_route_errors(routes,source):
     return errors
 
 
+def power_rows(src):
+    """The 18 load-side power wire routes from the load lands of the source (rows, AABB segments, errors)."""
+    segments=[];errors=[]
+    power_routes=[]
+    power=src['load_distribution']
+    for board,branch in power['branches'].items():
+        for index,(x,net) in enumerate(zip(branch['x_mm'],power['net_order'])):
+            y=branch['pad_y_mm'];Y=branch['core_pad_y_mm'][index]
+            name='POWER-'+board+'-'+power['wire_labels'][index]
+            reference=wire_reference(src,board,index);points=reference['points_mm_positive_rear']
+            bulk_points=reference['bulk_points_mm_positive_rear'];caps=reference['endpoint_reservations_mm_positive_rear']
+            chord=reference['bulk_chord_error_upper_mm'];radius=reference['bulk_curve_bounds']['curvature_radius_lower_mm']
+            if radius<power['minimum_bend_radius_mm']:errors.append('power wire bend too tight '+name)
+            r=max(power['diameter_max_mm']/2,reference['bulk_metal_radius_mm'])+.25+chord
+            for p,q in zip(bulk_points,bulk_points[1:]):
+                b=[min(p[k],q[k])-r for k in range(3)]+[max(p[k],q[k])+r for k in range(3)]
+                segments.append((name,b))
+                if intersects(b,[260,248,45,308,293,85]):errors.append('power wire enters EXT reservation '+name)
+            for cap in caps:
+                b=[v-.25 for v in cap[:3]]+[v+.25 for v in cap[3:]]
+                segments.append((name,b))
+                if intersects(b,[260,248,45,308,293,85]):errors.append('power endpoint enters EXT reservation '+name)
+            row={'id':name,'wire_mpn':power['wire'],'net':net,'points_mm_positive_rear':points,
+                 **power_cut_requirement(points,power['max_wire_length_mm'],reference['continuous_centreline_length_upper_mm']),
+                 'minimum_bend_radius_bound_mm':radius,'status':'PROPOSAL factory-soldered existing load-side nets only; no abstract inlet bridge'}
+            row['finite_endpoint_reference']=reference
+            power_routes.append(row)
+    errors.extend(power_route_errors(power_routes,src))
+    return power_routes,segments,errors
+
+
+def support_reservations(src,service_depths):
+    """Edge supports, the J split seam carrier, optical posts and the octave carrier rails as AABB volumes."""
+    support_volumes=[]
+    for board,bs in src['boards'].items():
+        front,rear=service_depths['support_mm'] if board=='K' else (0,src['enclosure']['inside_depth_mm'])
+        for x,y in bs['supports_mm']:support_volumes.append((board+' edge support',[x-1.6,y-1.6,front,x+1.6,y+1.6,rear]))
+    carrier=src['jack_split']['carrier']
+    for rect,z in [(carrier['rear_rect_mm'],carrier['rear_z_mm']),(carrier['front_lip_rect_mm'],carrier['front_lip_z_mm'])]+[(m['rect_mm'],m['z_mm']) for m in carrier['cross_members']]:
+        support_volumes.append(('J split seam carrier',[rect[0],rect[1],-z[1],rect[2],rect[3],-z[0]]))
+    optical=json.loads((ROOT/'design/partition/stage-optical-candidate.json').read_text())
+    for post in optical['support_posts']:
+        x,y=post['center_mm'];support_volumes.append(('optical post/collar',[x-1.6,y-1.6,3.6,x+1.6,y+1.6,14.8]))
+    support_volumes.append(('selected octave carrier rails',[5.4,170,0,91.6,172,34]))
+    return support_volumes
+
+
 def build():
     src=json.loads((ROOT/'design/partition/partition-input.json').read_text());c=json.loads((ROOT/'design/partition/connector-packing-candidate.json').read_text())
     evidence=json.loads((ROOT/'design/connectors/jst-gh.json').read_text());family={r['positions']:r for r in evidence['sizes']};headers={h['id']:h for h in c['headers']}
@@ -115,42 +162,8 @@ def build():
                           'minimum_curvature_radius_bound_mm':round(min_radius,6),'ribbon_channel_width_mm':width,'ribbon_channel_depth_mm':depth,
                           'strain_relief':'Insulating combs fixed to enclosure carrier within 15 mm of each header; intermediate comb spacing <=25 mm. Unclamp with power removed before service.',
                           'capacitance':'Whole-driver aggregate <=1 nF including all branches; assembled measurement NOT RUN.'})
-    power_routes=[]
-    power=src['load_distribution']
-    for board,branch in power['branches'].items():
-        for index,(x,net) in enumerate(zip(branch['x_mm'],power['net_order'])):
-            y=branch['pad_y_mm'];Y=branch['core_pad_y_mm'][index]
-            name='POWER-'+board+'-'+power['wire_labels'][index]
-            reference=wire_reference(src,board,index);points=reference['points_mm_positive_rear']
-            bulk_points=reference['bulk_points_mm_positive_rear'];caps=reference['endpoint_reservations_mm_positive_rear']
-            chord=reference['bulk_chord_error_upper_mm'];radius=reference['bulk_curve_bounds']['curvature_radius_lower_mm']
-            if radius<power['minimum_bend_radius_mm']:errors.append('power wire bend too tight '+name)
-            r=max(power['diameter_max_mm']/2,reference['bulk_metal_radius_mm'])+.25+chord
-            for p,q in zip(bulk_points,bulk_points[1:]):
-                b=[min(p[k],q[k])-r for k in range(3)]+[max(p[k],q[k])+r for k in range(3)]
-                segments.append((name,b))
-                if intersects(b,[260,248,45,308,293,85]):errors.append('power wire enters EXT reservation '+name)
-            for cap in caps:
-                b=[v-.25 for v in cap[:3]]+[v+.25 for v in cap[3:]]
-                segments.append((name,b))
-                if intersects(b,[260,248,45,308,293,85]):errors.append('power endpoint enters EXT reservation '+name)
-            row={'id':name,'wire_mpn':power['wire'],'net':net,'points_mm_positive_rear':points,
-                 **power_cut_requirement(points,power['max_wire_length_mm'],reference['continuous_centreline_length_upper_mm']),
-                 'minimum_bend_radius_bound_mm':radius,'status':'PROPOSAL factory-soldered existing load-side nets only; no abstract inlet bridge'}
-            row['finite_endpoint_reference']=reference
-            power_routes.append(row)
-    errors.extend(power_route_errors(power_routes,src))
-    support_volumes=[]
-    for board,bs in src['boards'].items():
-        front,rear=service_depths['support_mm'] if board=='K' else (0,src['enclosure']['inside_depth_mm'])
-        for x,y in bs['supports_mm']:support_volumes.append((board+' edge support',[x-1.6,y-1.6,front,x+1.6,y+1.6,rear]))
-    carrier=src['jack_split']['carrier']
-    for rect,z in [(carrier['rear_rect_mm'],carrier['rear_z_mm']),(carrier['front_lip_rect_mm'],carrier['front_lip_z_mm'])]+[(m['rect_mm'],m['z_mm']) for m in carrier['cross_members']]:
-        support_volumes.append(('J split seam carrier',[rect[0],rect[1],-z[1],rect[2],rect[3],-z[0]]))
-    optical=json.loads((ROOT/'design/partition/stage-optical-candidate.json').read_text())
-    for post in optical['support_posts']:
-        x,y=post['center_mm'];support_volumes.append(('optical post/collar',[x-1.6,y-1.6,3.6,x+1.6,y+1.6,14.8]))
-    support_volumes.append(('selected octave carrier rails',[5.4,170,0,91.6,172,34]))
+    power_routes,power_segments,power_errors=power_rows(src);segments+=power_segments;errors+=power_errors
+    support_volumes=support_reservations(src,service_depths)
     for name,b in segments:
         for support,q in support_volumes:
             if intersects(b,q):errors.append('loom/support collision '+name+' '+support)
@@ -181,7 +194,15 @@ def retained():
     from scripts.checks.connector_packing35 import partition_source_digest
     text=OUT.read_text();report=json.loads(text)
     if dumps(report)+'\n'!=text:raise SystemExit('retained loom report is not in its generated form')
-    report['partition_source_digest']=partition_source_digest(json.loads((ROOT/'design/partition/partition-input.json').read_text()))
+    src=json.loads((ROOT/'design/partition/partition-input.json').read_text())
+    report['partition_source_digest']=partition_source_digest(src)
+    # DS-391 (1): the 18 load-side power wires are not part of the superseded GH loom; their routes follow the load
+    # lands of the source (re-sited JR and P posts), with the same bend, EXT and support screens as build().
+    rows,segments,errors=power_rows(src)
+    volumes=support_reservations(src,core_service_depths(src))
+    errors+=['loom/support collision '+name+' '+support for name,b in segments for support,q in volumes if intersects(b,q)]
+    if errors:raise SystemExit('load power routes: '+'; '.join(sorted(set(errors))))
+    report['load_power_routes']=rows
     return report
 
 

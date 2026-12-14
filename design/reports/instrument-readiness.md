@@ -10,8 +10,8 @@ Reconciliation: DISCREPANCIES; discrepancies: 189.
 | --- | --- | ---: | ---: | ---: |
 | EL | canonical unvalidated draft | 14 | 96 | 48 |
 | JL | canonical unvalidated draft | STALE/UNBOUND | 956 | 94 |
-| JR | canonical unvalidated draft | STALE/UNBOUND | 899 | 95 |
-| K | canonical unvalidated draft | STALE/UNBOUND | 2589 | 1146 |
+| JR | canonical unvalidated draft | STALE/UNBOUND | 583 | 54 |
+| K | canonical unvalidated draft | STALE/UNBOUND | 2905 | 1187 |
 | O1 | canonical unvalidated draft | 0 | 2 | 0 |
 | O2 | canonical unvalidated draft | 0 | 3 | 0 |
 | O3 | canonical unvalidated draft | 0 | 2 | 0 |
@@ -51,18 +51,8 @@ P remains a geometry candidate. The panel is a separate board-only unit. Experim
 - NOT RUN for flat links: coupled share at field positions (not required, DS-360)
 - NOT RUN for flat links: flat-link loom, mechanical and drawing analyses (DS-359)
 
-## FA open findings: 24 rows, none accepted (design/partition/fa-open-findings.json)
+## FA open findings: 14 rows, none accepted (design/partition/fa-open-findings.json)
 
-- LINK-JL-K-JL-L03-tail-J607 (link)
-- LINK-JL-K-JL-L03-tail-J608 (link)
-- LINK-JL-K-JL-L07-tail-J407 (link)
-- LINK-JL-K-JL-L07-tail-J408 (link)
-- LINK-JL-K-JL-L07-field-J407 (link)
-- LINK-JL-K-JL-L08-tail-J706 (link)
-- LINK-JL-K-JL-L08-tail-J707 (link)
-- LINK-JL-K-JL-L08-field-J706 (link)
-- LINK-JL-K-JL-L08-field-J707 (link)
-- LINK-P-K-P-L06.01.01-tail-RV204 (link)
 - SLV-U1 (fixing)
 - SLV-U2 (fixing)
 - SLV-L1 (fixing)
@@ -79,6 +69,11 @@ P remains a geometry candidate. The panel is a separate board-only unit. Experim
 - POWER-P-AGND3 (power post, accepted, not applied)
 - stale: `design/stack/mechanics/stackups.json parameters.a5.st08_a1_sleeves`
 - stale: `design/stack/mechanics/README.md`
+
+## Recorded compromises: 2 rows, carried into the E20 package (not open findings)
+
+- LINK-JL-K-JL-L07-tail-J408: recorded compromise: 0.255 mm measured to pad copper against the 0.3 mm screen margin, short by 0.045 mm (DS-392); first article: first-article check of the JL-K-JL-L07 front tail over the J408 and J409 pad copper (0.255 mm in retained CAD; physical clearance NOT RUN) (DS-392)
+- LINK-JL-K-JL-L07-tail-J409: recorded compromise: 0.255 mm measured to pad copper against the 0.3 mm screen margin, short by 0.045 mm (DS-392); first article: first-article check of the JL-K-JL-L07 front tail over the J408 and J409 pad copper (0.255 mm in retained CAD; physical clearance NOT RUN) (DS-392)
 
 ## Assembly responsibility
 

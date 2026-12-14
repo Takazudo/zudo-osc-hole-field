@@ -1,0 +1,4262 @@
+{
+ "schema_version": 1,
+ "kind": "retained re-seat step",
+ "step": "T5 step 5: K re-seat with the DS-401 compromises, the S3 seats and the front-field re-seats",
+ "decision": "DS-381, DS-387 (4), DS-395 (1), DS-397, DS-401 (1)-(4)",
+ "cause": "T5 K re-seat (DS-401): the K parts off the slots, latch bands, K connector fields and the first 4.0 mm of the K tails, the ten trimmers on the rear face for calibration access, the staged S3 parts seated at C1 3.0 mm / C2 5.0 mm on the same face, the O2 and O4 SUB windows kept free for moved parts, and the nine named parts as measured C2 compromises within 10.0 mm (bypass capacitors with their IC, C1 hard); with the front-board parts on JL, JR and P that list_split names in a front connector field or the first 4.0 mm of a front tail; poses as applied by the oracle (apply.py) to the scratch boards",
+ "source": {
+  "planner": "scripts/stack/studies/a11_t5_k/plan_k.py",
+  "front_reseat": "scripts/stack/studies/a11_t5_k/front_reseat.py",
+  "plan": {
+   "path": "scripts/stack/studies/a11_t5_k/records/plan-k.json",
+   "sha256": "e88c50efdc59394f54cbd4042cff31723afe050b0e3b4ad252aeb29fb8f01697"
+  },
+  "rows_audit": {
+   "path": "scripts/stack/studies/a11_t5_k/records/audit-rows-k.json",
+   "sha256": "e680b54d1b31f02341ecd2c0a3565b2e17ab7a70ce98524520dea3db8bb82861"
+  },
+  "list_split_before": {
+   "path": "scripts/stack/studies/a11_t5_k/records/list-split-before.json",
+   "sha256": "307790f06bb85e7b920e0a642662a1eea57553a91f39cc798e5e58c4c6d435a8"
+  },
+  "moves": {
+   "osc-core": {
+    "path": "scripts/stack/studies/a11_t5_k/records/moves-k.json",
+    "sha256": "c27639b677dd25fe72f7f30f882a3720f5c1d4637e3473910c0658f4bb7fcf92"
+   },
+   "osc-jack-right": {
+    "path": "scripts/stack/studies/a11_t5_k/records/moves-jr.json",
+    "sha256": "7937db744d94a4c35b93dbb47a8233d212a350699753c6ae3653afcb5a8182a9"
+   },
+   "osc-jack-left": {
+    "path": "scripts/stack/studies/a11_t5_k/records/moves-jl.json",
+    "sha256": "328c4e431c35cc2deb4c04f6e914c3ebaff858643e5f205dcdd7914177f53288"
+   },
+   "osc-control": {
+    "path": "scripts/stack/studies/a11_t5_k/records/moves-p.json",
+    "sha256": "7b0ab9ba8f8c202e278355eaeade6aa0cbd16b69136d61997a3b58934fb62841"
+   }
+  },
+  "oracle": {
+   "osc-core": {
+    "path": "scripts/stack/studies/a11_t5_k/records/oracle-k.json",
+    "sha256": "ad85691ce07720ed657ce77f05cf8ded07f3af8c001bddd4b9913d025f477989"
+   },
+   "osc-jack-right": {
+    "path": "scripts/stack/studies/a11_t5_k/records/oracle-jr.json",
+    "sha256": "f8f8b9811b6a7226f3f06bccb61109247a9ca606c961b64fd6b177064698b338"
+   },
+   "osc-jack-left": {
+    "path": "scripts/stack/studies/a11_t5_k/records/oracle-jl.json",
+    "sha256": "efb0a311d6227af0b774aa2e6ab3158eb53cd91ac9fd2762dced09c565364fe4"
+   },
+   "osc-control": {
+    "path": "scripts/stack/studies/a11_t5_k/records/oracle-p.json",
+    "sha256": "1bf68674395301d696c75988a9fe6962e8622d48bb07f4356b5dbf6d32c8b48e"
+   }
+  },
+  "front_p_inputs": {
+   "decision": "DS-403 (2): P moves step with 0 new copper-independent DRC rows; FRONT_EXTRA=C3307,C230,U208",
+   "skip": {
+    "path": "scripts/stack/studies/a11_t5_k/records/p-skip.json",
+    "sha256": "64deec4972ea02f21e1af6ee395d6d724d577118ad9d0a2450cb305c6a4097b6"
+   },
+   "only": {
+    "path": "scripts/stack/studies/a11_t5_k/records/p-only.json",
+    "sha256": "dad2a9f62af1dfd38b75650ab3ce533e28f08bdb1e000ec8a37f81720fc12d8a"
+   },
+   "silk_evaluation": {
+    "U208": {
+     "path": "scripts/stack/studies/a11_t5_k/records/p-u208-silk-eval.json",
+     "sha256": "5b968d470647f501611e052a36f6b3a4c5454109ab6272188e0ffa8d553603bc"
+    },
+    "C3307": {
+     "path": "scripts/stack/studies/a11_t5_k/records/p-c3307-silk-eval.json",
+     "sha256": "2d69777c4eb340158f12add231c862d91082ecb534920b0c0f9f7ba86db55cba"
+    }
+   },
+   "silk_evaluator": "scripts/stack/studies/a11_t5_k/silk_eval.py"
+  }
+ },
+ "boards": {
+  "osc-control": {
+   "C230": {
+    "x_mm": 240.25,
+    "y_mm": 214.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C3306": {
+    "x_mm": 69.95,
+    "y_mm": 279.225,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C3307": {
+    "x_mm": 80.0,
+    "y_mm": 279.225,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C4156": {
+    "x_mm": 244.75,
+    "y_mm": 188.55,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C4503": {
+    "x_mm": 260.25,
+    "y_mm": 188.55,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R219": {
+    "x_mm": 186.5,
+    "y_mm": 203.25,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U208": {
+    "x_mm": 236.25,
+    "y_mm": 220.0,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U3303": {
+    "x_mm": 74.975,
+    "y_mm": 278.475,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   }
+  },
+  "osc-core": {
+   "C1115": {
+    "x_mm": 83.84,
+    "y_mm": 195.275,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C1116": {
+    "x_mm": 72.01,
+    "y_mm": 195.275,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C1117": {
+    "x_mm": 75.01,
+    "y_mm": 203.225,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C1118": {
+    "x_mm": 81.09,
+    "y_mm": 202.475,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C1136": {
+    "x_mm": 77.55,
+    "y_mm": 193.025,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C1137": {
+    "x_mm": 77.8,
+    "y_mm": 202.475,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C1258": {
+    "x_mm": 120.767,
+    "y_mm": 181.437,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C128": {
+    "x_mm": 150.799999,
+    "y_mm": 71.605,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C129": {
+    "x_mm": 150.8,
+    "y_mm": 62.155,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C1433": {
+    "x_mm": 28.255,
+    "y_mm": 196.835,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C1519": {
+    "x_mm": 23.76,
+    "y_mm": 261.225,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C1520": {
+    "x_mm": 33.09,
+    "y_mm": 263.975,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C1538": {
+    "x_mm": 29.8,
+    "y_mm": 263.975,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C1539": {
+    "x_mm": 29.8,
+    "y_mm": 254.525,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C205": {
+    "x_mm": 161.899998,
+    "y_mm": 30.96,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C2125": {
+    "x_mm": 67.075,
+    "y_mm": 132.895,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C2126": {
+    "x_mm": 76.525,
+    "y_mm": 132.895,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C2131": {
+    "x_mm": 13.4,
+    "y_mm": 136.075,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C2132": {
+    "x_mm": 13.15,
+    "y_mm": 145.525,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C219": {
+    "x_mm": 153.17,
+    "y_mm": 34.905,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C220": {
+    "x_mm": 156.42,
+    "y_mm": 25.455,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C2229": {
+    "x_mm": 18.424999,
+    "y_mm": 151.93,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C2230": {
+    "x_mm": 29.374998,
+    "y_mm": 152.18,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C2231": {
+    "x_mm": 74.0,
+    "y_mm": 169.405,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C2232": {
+    "x_mm": 72.0,
+    "y_mm": 159.955,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C2245": {
+    "x_mm": 147.35,
+    "y_mm": 109.615,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C2246": {
+    "x_mm": 156.8,
+    "y_mm": 109.615,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C2316": {
+    "x_mm": 63.675,
+    "y_mm": 236.265,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C2331": {
+    "x_mm": 58.974,
+    "y_mm": 272.126,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C2332": {
+    "x_mm": 58.974,
+    "y_mm": 283.626,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C242": {
+    "x_mm": 168.2,
+    "y_mm": 39.655,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C243": {
+    "x_mm": 167.95,
+    "y_mm": 49.105,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C4124": {
+    "x_mm": 142.995,
+    "y_mm": 47.225,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C4125": {
+    "x_mm": 143.995,
+    "y_mm": 57.424999,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C4230": {
+    "x_mm": 171.46,
+    "y_mm": 271.54,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C4257": {
+    "x_mm": 243.44,
+    "y_mm": 266.21,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C4301": {
+    "x_mm": 212.56,
+    "y_mm": 94.59,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C4315": {
+    "x_mm": 230.07,
+    "y_mm": 85.625,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C4316": {
+    "x_mm": 237.37,
+    "y_mm": 86.875,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C4317": {
+    "x_mm": 222.32,
+    "y_mm": 78.375,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C4318": {
+    "x_mm": 229.62,
+    "y_mm": 79.875,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C4319": {
+    "x_mm": 211.57,
+    "y_mm": 112.125,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C4320": {
+    "x_mm": 219.37,
+    "y_mm": 112.625,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C4372": {
+    "x_mm": 223.38,
+    "y_mm": 30.3675,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C4373": {
+    "x_mm": 223.38,
+    "y_mm": 40.0925,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C4410": {
+    "x_mm": 277.89,
+    "y_mm": 167.41,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C4426": {
+    "x_mm": 227.1525,
+    "y_mm": 196.205,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C4427": {
+    "x_mm": 215.9275,
+    "y_mm": 195.705,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C4433": {
+    "x_mm": 301.825,
+    "y_mm": 133.32,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C4435": {
+    "x_mm": 310.06,
+    "y_mm": 132.855,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C4515": {
+    "x_mm": 247.82,
+    "y_mm": 166.125,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C4516": {
+    "x_mm": 255.12,
+    "y_mm": 166.125,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C4517": {
+    "x_mm": 310.525,
+    "y_mm": 191.37,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C4518": {
+    "x_mm": 311.025,
+    "y_mm": 184.07,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C4519": {
+    "x_mm": 246.799999,
+    "y_mm": 113.894999,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C4520": {
+    "x_mm": 254.599999,
+    "y_mm": 112.645,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C4557": {
+    "x_mm": 180.659999,
+    "y_mm": 195.64,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C4572": {
+    "x_mm": 245.455,
+    "y_mm": 154.97,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C4573": {
+    "x_mm": 254.905,
+    "y_mm": 154.97,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C4574": {
+    "x_mm": 285.43,
+    "y_mm": 235.195,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C4575": {
+    "x_mm": 285.93,
+    "y_mm": 225.745,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C4576": {
+    "x_mm": 269.995,
+    "y_mm": 208.45,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C4577": {
+    "x_mm": 279.445,
+    "y_mm": 208.2,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C4602": {
+    "x_mm": 252.01,
+    "y_mm": 133.34,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C4614": {
+    "x_mm": 249.215,
+    "y_mm": 146.325,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C4615": {
+    "x_mm": 311.025,
+    "y_mm": 141.57,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C4616": {
+    "x_mm": 311.025,
+    "y_mm": 149.37,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C4617": {
+    "x_mm": 310.774999,
+    "y_mm": 127.62,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C4618": {
+    "x_mm": 310.774999,
+    "y_mm": 120.32,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C4619": {
+    "x_mm": 312.625,
+    "y_mm": 120.979999,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C4620": {
+    "x_mm": 310.375,
+    "y_mm": 113.18,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C4672": {
+    "x_mm": 240.725,
+    "y_mm": 80.97,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C4673": {
+    "x_mm": 250.175,
+    "y_mm": 78.72,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C4674": {
+    "x_mm": 240.95,
+    "y_mm": 63.305,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C4675": {
+    "x_mm": 241.7,
+    "y_mm": 53.855,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C4676": {
+    "x_mm": 212.2,
+    "y_mm": 57.245,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C4677": {
+    "x_mm": 212.2,
+    "y_mm": 66.694999,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C5201": {
+    "x_mm": 65.91,
+    "y_mm": 239.59,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C5213": {
+    "x_mm": 64.51,
+    "y_mm": 244.64,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C5214": {
+    "x_mm": 63.84,
+    "y_mm": 249.11,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C5215": {
+    "x_mm": 85.74,
+    "y_mm": 237.11,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C5216": {
+    "x_mm": 90.94,
+    "y_mm": 240.31,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C5220": {
+    "x_mm": 189.6,
+    "y_mm": 232.645,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C5221": {
+    "x_mm": 181.8,
+    "y_mm": 230.145,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C5222": {
+    "x_mm": 160.3,
+    "y_mm": 233.545,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C5223": {
+    "x_mm": 168.6,
+    "y_mm": 230.295,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C5224": {
+    "x_mm": 170.765,
+    "y_mm": 227.395,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C5225": {
+    "x_mm": 178.065,
+    "y_mm": 227.395,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C5240": {
+    "x_mm": 156.72,
+    "y_mm": 263.905,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C5241": {
+    "x_mm": 156.72,
+    "y_mm": 254.455,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C5242": {
+    "x_mm": 186.175,
+    "y_mm": 213.72,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C5243": {
+    "x_mm": 176.725,
+    "y_mm": 213.72,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C7516": {
+    "x_mm": 292.54,
+    "y_mm": 222.159999,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C8111": {
+    "x_mm": 124.66,
+    "y_mm": 123.205,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8112": {
+    "x_mm": 131.24,
+    "y_mm": 123.205,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8113": {
+    "x_mm": 123.41,
+    "y_mm": 132.655,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C8135": {
+    "x_mm": 127.95,
+    "y_mm": 123.205,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C8136": {
+    "x_mm": 126.7,
+    "y_mm": 132.655,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8316": {
+    "x_mm": 220.545,
+    "y_mm": 95.3,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8317": {
+    "x_mm": 221.795,
+    "y_mm": 103.1,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C8318": {
+    "x_mm": 241.32,
+    "y_mm": 96.375,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C8319": {
+    "x_mm": 248.62,
+    "y_mm": 96.375,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C8320": {
+    "x_mm": 240.395,
+    "y_mm": 105.35,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8321": {
+    "x_mm": 239.395,
+    "y_mm": 97.55,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C8322": {
+    "x_mm": 206.645,
+    "y_mm": 111.8,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C8323": {
+    "x_mm": 205.395,
+    "y_mm": 119.1,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8324": {
+    "x_mm": 252.045,
+    "y_mm": 100.1,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8325": {
+    "x_mm": 254.045,
+    "y_mm": 92.8,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8328": {
+    "x_mm": 206.065,
+    "y_mm": 107.72,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C8329": {
+    "x_mm": 211.625,
+    "y_mm": 101.02,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8330": {
+    "x_mm": 259.735,
+    "y_mm": 98.574999,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C8331": {
+    "x_mm": 256.675,
+    "y_mm": 108.024999,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C8344": {
+    "x_mm": 237.7325,
+    "y_mm": 112.63,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8345": {
+    "x_mm": 227.2575,
+    "y_mm": 112.13,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C8346": {
+    "x_mm": 228.72,
+    "y_mm": 102.425,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C8347": {
+    "x_mm": 230.22,
+    "y_mm": 92.975,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8350": {
+    "x_mm": 258.97,
+    "y_mm": 92.675,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8351": {
+    "x_mm": 259.72,
+    "y_mm": 83.225,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C8401": {
+    "x_mm": 100.26,
+    "y_mm": 288.14,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C8408": {
+    "x_mm": 98.14,
+    "y_mm": 270.96,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8416": {
+    "x_mm": 179.87,
+    "y_mm": 176.775,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C8417": {
+    "x_mm": 172.57,
+    "y_mm": 176.775,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C8418": {
+    "x_mm": 257.35,
+    "y_mm": 159.895,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C8419": {
+    "x_mm": 250.05,
+    "y_mm": 159.895,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C8420": {
+    "x_mm": 156.765,
+    "y_mm": 211.545,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C8421": {
+    "x_mm": 164.065,
+    "y_mm": 211.295,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C8422": {
+    "x_mm": 147.549999,
+    "y_mm": 145.795,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C8423": {
+    "x_mm": 154.849999,
+    "y_mm": 145.795,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C8424": {
+    "x_mm": 157.875,
+    "y_mm": 140.62,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C8425": {
+    "x_mm": 155.875,
+    "y_mm": 132.82,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C8428": {
+    "x_mm": 159.645,
+    "y_mm": 152.445,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C8429": {
+    "x_mm": 165.455,
+    "y_mm": 144.495,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C8430": {
+    "x_mm": 166.645,
+    "y_mm": 143.995,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8431": {
+    "x_mm": 172.455,
+    "y_mm": 151.195,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C8444": {
+    "x_mm": 167.72,
+    "y_mm": 154.474999,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8445": {
+    "x_mm": 167.97,
+    "y_mm": 163.924999,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8446": {
+    "x_mm": 169.62,
+    "y_mm": 175.242499,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C8447": {
+    "x_mm": 168.869999,
+    "y_mm": 165.517499,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "C8448": {
+    "x_mm": 157.555,
+    "y_mm": 166.2,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C8449": {
+    "x_mm": 148.105,
+    "y_mm": 166.2,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C8450": {
+    "x_mm": 171.105,
+    "y_mm": 118.93,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C8451": {
+    "x_mm": 180.555,
+    "y_mm": 119.68,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D2106": {
+    "x_mm": 28.75,
+    "y_mm": 127.75,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D2116": {
+    "x_mm": 61.9,
+    "y_mm": 136.91,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D2124": {
+    "x_mm": 67.05,
+    "y_mm": 136.65,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D2136": {
+    "x_mm": 51.1,
+    "y_mm": 140.15,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D2138": {
+    "x_mm": 51.36,
+    "y_mm": 137.15,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D2141": {
+    "x_mm": 51.1,
+    "y_mm": 134.15,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D2143": {
+    "x_mm": 51.36,
+    "y_mm": 131.15,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D4230": {
+    "x_mm": 209.33,
+    "y_mm": 243.61,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D4233": {
+    "x_mm": 189.33,
+    "y_mm": 237.86,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D4234": {
+    "x_mm": 198.18,
+    "y_mm": 272.81,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D4236": {
+    "x_mm": 206.61,
+    "y_mm": 271.48,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D4301": {
+    "x_mm": 223.38,
+    "y_mm": 24.23,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D4302": {
+    "x_mm": 227.88,
+    "y_mm": 24.73,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D4303": {
+    "x_mm": 229.88,
+    "y_mm": 43.23,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D4434": {
+    "x_mm": 224.38,
+    "y_mm": 191.01,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D4501": {
+    "x_mm": 250.18,
+    "y_mm": 161.97,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D4502": {
+    "x_mm": 242.68,
+    "y_mm": 154.47,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D4503": {
+    "x_mm": 243.18,
+    "y_mm": 150.47,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D4507": {
+    "x_mm": 294.93,
+    "y_mm": 232.47,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D4508": {
+    "x_mm": 281.89,
+    "y_mm": 225.495,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D4509": {
+    "x_mm": 280.43,
+    "y_mm": 221.47,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D4510": {
+    "x_mm": 279.64,
+    "y_mm": 229.245,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D4512": {
+    "x_mm": 274.72,
+    "y_mm": 208.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D4513": {
+    "x_mm": 269.745,
+    "y_mm": 204.41,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D4514": {
+    "x_mm": 274.72,
+    "y_mm": 210.95,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D4515": {
+    "x_mm": 273.495,
+    "y_mm": 202.16,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D4517": {
+    "x_mm": 270.72,
+    "y_mm": 209.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D4518": {
+    "x_mm": 272.245,
+    "y_mm": 214.49,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D4519": {
+    "x_mm": 278.72,
+    "y_mm": 209.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D4520": {
+    "x_mm": 268.495,
+    "y_mm": 214.74,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D4601": {
+    "x_mm": 237.95,
+    "y_mm": 81.22,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D4602": {
+    "x_mm": 238.45,
+    "y_mm": 74.22,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D4603": {
+    "x_mm": 238.45,
+    "y_mm": 83.22,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D4607": {
+    "x_mm": 248.95,
+    "y_mm": 62.58,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D4608": {
+    "x_mm": 245.74,
+    "y_mm": 53.605,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D4609": {
+    "x_mm": 233.45,
+    "y_mm": 50.58,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D4610": {
+    "x_mm": 247.24,
+    "y_mm": 57.355,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D4612": {
+    "x_mm": 212.2,
+    "y_mm": 61.97,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D4613": {
+    "x_mm": 216.24,
+    "y_mm": 56.995,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D4614": {
+    "x_mm": 214.7,
+    "y_mm": 61.97,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D4615": {
+    "x_mm": 218.49,
+    "y_mm": 60.745,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D4617": {
+    "x_mm": 209.7,
+    "y_mm": 64.47,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D4618": {
+    "x_mm": 209.16,
+    "y_mm": 55.745,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D4619": {
+    "x_mm": 213.2,
+    "y_mm": 57.97,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D4620": {
+    "x_mm": 206.16,
+    "y_mm": 59.495,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D5201": {
+    "x_mm": 163.22,
+    "y_mm": 261.18,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D5202": {
+    "x_mm": 153.22,
+    "y_mm": 253.18,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D5203": {
+    "x_mm": 149.72,
+    "y_mm": 261.18,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D5214": {
+    "x_mm": 171.95,
+    "y_mm": 214.72,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D5215": {
+    "x_mm": 187.675,
+    "y_mm": 216.76,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D5216": {
+    "x_mm": 177.45,
+    "y_mm": 222.72,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D5217": {
+    "x_mm": 188.425,
+    "y_mm": 212.76,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D5219": {
+    "x_mm": 191.45,
+    "y_mm": 210.22,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D5220": {
+    "x_mm": 183.925,
+    "y_mm": 207.68,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D5221": {
+    "x_mm": 178.95,
+    "y_mm": 217.72,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D5222": {
+    "x_mm": 188.925,
+    "y_mm": 203.68,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D5224": {
+    "x_mm": 187.45,
+    "y_mm": 210.22,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D5225": {
+    "x_mm": 174.475,
+    "y_mm": 214.43,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D5226": {
+    "x_mm": 177.45,
+    "y_mm": 220.22,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D5227": {
+    "x_mm": 167.975,
+    "y_mm": 213.68,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D8308": {
+    "x_mm": 228.62,
+    "y_mm": 119.38,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D8309": {
+    "x_mm": 228.62,
+    "y_mm": 125.38,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D8310": {
+    "x_mm": 229.12,
+    "y_mm": 129.38,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D8311": {
+    "x_mm": 213.62,
+    "y_mm": 107.88,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D8312": {
+    "x_mm": 234.72,
+    "y_mm": 97.7,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D8315": {
+    "x_mm": 224.22,
+    "y_mm": 101.7,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D8316": {
+    "x_mm": 226.18,
+    "y_mm": 92.725,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D8317": {
+    "x_mm": 238.22,
+    "y_mm": 97.7,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D8318": {
+    "x_mm": 224.18,
+    "y_mm": 96.475,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D8319": {
+    "x_mm": 223.22,
+    "y_mm": 97.7,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D8320": {
+    "x_mm": 234.26,
+    "y_mm": 92.725,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D8321": {
+    "x_mm": 227.72,
+    "y_mm": 105.7,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D8322": {
+    "x_mm": 236.51,
+    "y_mm": 96.475,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D8408": {
+    "x_mm": 171.97,
+    "y_mm": 159.2,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D8409": {
+    "x_mm": 171.47,
+    "y_mm": 155.2,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D8410": {
+    "x_mm": 167.47,
+    "y_mm": 159.2,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D8411": {
+    "x_mm": 171.47,
+    "y_mm": 159.2,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D8412": {
+    "x_mm": 164.37,
+    "y_mm": 170.38,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D8414": {
+    "x_mm": 128.375,
+    "y_mm": 255.19,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D8415": {
+    "x_mm": 172.87,
+    "y_mm": 170.38,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D8416": {
+    "x_mm": 173.17,
+    "y_mm": 167.5175,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D8417": {
+    "x_mm": 164.87,
+    "y_mm": 165.88,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D8418": {
+    "x_mm": 170.17,
+    "y_mm": 163.2675,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D8419": {
+    "x_mm": 168.87,
+    "y_mm": 173.38,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D8420": {
+    "x_mm": 164.32,
+    "y_mm": 167.5175,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D8421": {
+    "x_mm": 163.87,
+    "y_mm": 173.88,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D8422": {
+    "x_mm": 164.57,
+    "y_mm": 163.5175,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D8423": {
+    "x_mm": 152.83,
+    "y_mm": 166.2,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D8424": {
+    "x_mm": 159.055,
+    "y_mm": 169.24,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D8425": {
+    "x_mm": 157.83,
+    "y_mm": 162.2,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D8426": {
+    "x_mm": 154.305,
+    "y_mm": 172.49,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D8427": {
+    "x_mm": 155.33,
+    "y_mm": 166.2,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D8428": {
+    "x_mm": 157.805,
+    "y_mm": 162.16,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D8429": {
+    "x_mm": 152.83,
+    "y_mm": 162.2,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D8430": {
+    "x_mm": 154.055,
+    "y_mm": 160.16,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "D8431": {
+    "x_mm": 152.83,
+    "y_mm": 170.2,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "D8432": {
+    "x_mm": 150.105,
+    "y_mm": 159.16,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D8433": {
+    "x_mm": 160.33,
+    "y_mm": 166.2,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D8434": {
+    "x_mm": 147.605,
+    "y_mm": 162.16,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D8435": {
+    "x_mm": 157.83,
+    "y_mm": 166.2,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D8436": {
+    "x_mm": 150.355,
+    "y_mm": 173.74,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D8437": {
+    "x_mm": 156.83,
+    "y_mm": 171.2,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D8438": {
+    "x_mm": 147.855,
+    "y_mm": 170.24,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "J700702": {
+    "x_mm": 54.67,
+    "y_mm": 131.61,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "J700802": {
+    "x_mm": 129.74,
+    "y_mm": 109.0,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "Q2101": {
+    "x_mm": 6.11,
+    "y_mm": 135.325,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "Q2105": {
+    "x_mm": 28.509999,
+    "y_mm": 134.63,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "Q2201": {
+    "x_mm": 82.04,
+    "y_mm": 166.655,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "Q2301": {
+    "x_mm": 55.614,
+    "y_mm": 272.246,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "Q4102": {
+    "x_mm": 130.28,
+    "y_mm": 38.21,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "Q4103": {
+    "x_mm": 130.28,
+    "y_mm": 31.61,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "Q4503": {
+    "x_mm": 148.41,
+    "y_mm": 185.78,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "Q8401": {
+    "x_mm": 118.329999,
+    "y_mm": 256.11,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R1137": {
+    "x_mm": 37.49,
+    "y_mm": 186.41,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R1195": {
+    "x_mm": 54.54,
+    "y_mm": 211.56,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R1196": {
+    "x_mm": 50.74,
+    "y_mm": 211.56,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R1255": {
+    "x_mm": 90.36,
+    "y_mm": 193.94,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R1263": {
+    "x_mm": 87.79,
+    "y_mm": 194.66,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R1382": {
+    "x_mm": 22.99,
+    "y_mm": 250.21,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R1448": {
+    "x_mm": 20.84,
+    "y_mm": 224.76,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R1588": {
+    "x_mm": 87.19,
+    "y_mm": 273.01,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R2164": {
+    "x_mm": 77.275,
+    "y_mm": 135.855,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R2165": {
+    "x_mm": 74.274999,
+    "y_mm": 124.355,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R2168": {
+    "x_mm": 67.075,
+    "y_mm": 129.605,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R2169": {
+    "x_mm": 67.075,
+    "y_mm": 126.105,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R2184": {
+    "x_mm": 29.24,
+    "y_mm": 142.51,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R2193": {
+    "x_mm": 47.94,
+    "y_mm": 125.76,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R2199": {
+    "x_mm": 62.24,
+    "y_mm": 121.209999,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R2202": {
+    "x_mm": 18.425,
+    "y_mm": 147.14,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R2237": {
+    "x_mm": 69.59,
+    "y_mm": 137.21,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R2249": {
+    "x_mm": 28.624998,
+    "y_mm": 154.97,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R2253": {
+    "x_mm": 52.81,
+    "y_mm": 145.94,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R2256": {
+    "x_mm": 122.19,
+    "y_mm": 111.51,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R2257": {
+    "x_mm": 122.19,
+    "y_mm": 114.91,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R2262": {
+    "x_mm": 122.94,
+    "y_mm": 117.56,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R2266": {
+    "x_mm": 122.19,
+    "y_mm": 107.709999,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R2270": {
+    "x_mm": 122.19,
+    "y_mm": 104.31,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R2353": {
+    "x_mm": 62.39,
+    "y_mm": 239.76,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4163": {
+    "x_mm": 131.34,
+    "y_mm": 52.259999,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R4164": {
+    "x_mm": 142.455,
+    "y_mm": 59.425,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R4165": {
+    "x_mm": 135.455,
+    "y_mm": 55.175,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R4175": {
+    "x_mm": 130.59,
+    "y_mm": 41.41,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R4176": {
+    "x_mm": 133.91,
+    "y_mm": 28.99,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R4180": {
+    "x_mm": 128.76,
+    "y_mm": 44.14,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R4194": {
+    "x_mm": 142.205,
+    "y_mm": 44.474999,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4266": {
+    "x_mm": 213.99,
+    "y_mm": 258.01,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4276": {
+    "x_mm": 167.91,
+    "y_mm": 230.039999,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R4293": {
+    "x_mm": 193.34,
+    "y_mm": 238.76,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4295": {
+    "x_mm": 168.36,
+    "y_mm": 237.24,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R4297": {
+    "x_mm": 168.459999,
+    "y_mm": 233.84,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R4299": {
+    "x_mm": 129.84,
+    "y_mm": 234.21,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R4305": {
+    "x_mm": 236.22,
+    "y_mm": 89.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4306": {
+    "x_mm": 230.22,
+    "y_mm": 82.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4307": {
+    "x_mm": 233.719999,
+    "y_mm": 82.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4308": {
+    "x_mm": 229.22,
+    "y_mm": 88.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4309": {
+    "x_mm": 222.47,
+    "y_mm": 81.7,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R4310": {
+    "x_mm": 230.47,
+    "y_mm": 78.7,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R4311": {
+    "x_mm": 225.969999,
+    "y_mm": 82.2,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4312": {
+    "x_mm": 222.97,
+    "y_mm": 75.2,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4313": {
+    "x_mm": 222.719999,
+    "y_mm": 112.7,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4314": {
+    "x_mm": 217.219999,
+    "y_mm": 122.7,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R4315": {
+    "x_mm": 224.219999,
+    "y_mm": 111.2,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R4316": {
+    "x_mm": 221.719999,
+    "y_mm": 107.2,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R4461": {
+    "x_mm": 221.61,
+    "y_mm": 195.24,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R4505": {
+    "x_mm": 246.47,
+    "y_mm": 163.95,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R4506": {
+    "x_mm": 246.47,
+    "y_mm": 163.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4507": {
+    "x_mm": 245.47,
+    "y_mm": 166.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R4508": {
+    "x_mm": 247.97,
+    "y_mm": 169.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R4509": {
+    "x_mm": 311.7,
+    "y_mm": 187.72,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R4510": {
+    "x_mm": 311.7,
+    "y_mm": 184.72,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4511": {
+    "x_mm": 311.7,
+    "y_mm": 191.22,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R4512": {
+    "x_mm": 305.7,
+    "y_mm": 186.22,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R4513": {
+    "x_mm": 247.95,
+    "y_mm": 119.72,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4514": {
+    "x_mm": 245.95,
+    "y_mm": 111.22,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4515": {
+    "x_mm": 244.95,
+    "y_mm": 117.22,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R4516": {
+    "x_mm": 247.95,
+    "y_mm": 117.72,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4538": {
+    "x_mm": 126.84,
+    "y_mm": 190.41,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4565": {
+    "x_mm": 151.71,
+    "y_mm": 186.09,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R4574": {
+    "x_mm": 164.01,
+    "y_mm": 191.94,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R4587": {
+    "x_mm": 174.31,
+    "y_mm": 190.54,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4598": {
+    "x_mm": 177.61,
+    "y_mm": 190.54,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R4605": {
+    "x_mm": 310.7,
+    "y_mm": 149.22,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R4606": {
+    "x_mm": 312.2,
+    "y_mm": 145.72,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R4607": {
+    "x_mm": 312.2,
+    "y_mm": 142.22,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R4608": {
+    "x_mm": 307.2,
+    "y_mm": 145.72,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R4609": {
+    "x_mm": 311.45,
+    "y_mm": 124.47,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R4610": {
+    "x_mm": 306.95,
+    "y_mm": 123.97,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R4611": {
+    "x_mm": 311.45,
+    "y_mm": 127.97,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R4612": {
+    "x_mm": 307.45,
+    "y_mm": 120.47,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R4613": {
+    "x_mm": 308.7,
+    "y_mm": 116.83,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R4614": {
+    "x_mm": 310.7,
+    "y_mm": 113.83,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R4615": {
+    "x_mm": 310.7,
+    "y_mm": 116.83,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R4616": {
+    "x_mm": 306.7,
+    "y_mm": 116.83,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R4620": {
+    "x_mm": 284.26,
+    "y_mm": 129.54,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R4621": {
+    "x_mm": 284.26,
+    "y_mm": 133.34,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R4645": {
+    "x_mm": 200.01,
+    "y_mm": 126.84,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R4684": {
+    "x_mm": 203.51,
+    "y_mm": 133.14,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R5145": {
+    "x_mm": 90.06,
+    "y_mm": 270.54,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R5205": {
+    "x_mm": 189.45,
+    "y_mm": 229.47,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R5206": {
+    "x_mm": 180.45,
+    "y_mm": 227.97,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R5207": {
+    "x_mm": 192.95,
+    "y_mm": 230.47,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R5208": {
+    "x_mm": 185.95,
+    "y_mm": 229.47,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R5209": {
+    "x_mm": 162.45,
+    "y_mm": 232.72,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R5210": {
+    "x_mm": 164.45,
+    "y_mm": 228.72,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R5211": {
+    "x_mm": 162.45,
+    "y_mm": 234.72,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R5212": {
+    "x_mm": 168.45,
+    "y_mm": 228.22,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R5213": {
+    "x_mm": 170.915,
+    "y_mm": 230.719999,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R5214": {
+    "x_mm": 168.915,
+    "y_mm": 226.219999,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R5215": {
+    "x_mm": 169.415,
+    "y_mm": 224.72,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R5216": {
+    "x_mm": 172.915,
+    "y_mm": 224.22,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R5271": {
+    "x_mm": 156.72,
+    "y_mm": 248.68,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R5272": {
+    "x_mm": 152.719999,
+    "y_mm": 247.68,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R5273": {
+    "x_mm": 180.675,
+    "y_mm": 219.759999,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R5274": {
+    "x_mm": 188.175,
+    "y_mm": 209.43,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R5275": {
+    "x_mm": 176.725,
+    "y_mm": 210.429999,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R7304": {
+    "x_mm": 98.51,
+    "y_mm": 129.64,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R7318": {
+    "x_mm": 98.61,
+    "y_mm": 124.74,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R7324": {
+    "x_mm": 100.34,
+    "y_mm": 133.21,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R7503": {
+    "x_mm": 290.04,
+    "y_mm": 217.11,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R8150": {
+    "x_mm": 121.91,
+    "y_mm": 125.455,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8152": {
+    "x_mm": 117.61,
+    "y_mm": 118.34,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8153": {
+    "x_mm": 133.74,
+    "y_mm": 125.955,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8154": {
+    "x_mm": 133.989999,
+    "y_mm": 122.455,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R8155": {
+    "x_mm": 133.74,
+    "y_mm": 130.405,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R8158": {
+    "x_mm": 126.74,
+    "y_mm": 134.655,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8229": {
+    "x_mm": 58.91,
+    "y_mm": 271.84,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R8305": {
+    "x_mm": 220.22,
+    "y_mm": 96.95,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8306": {
+    "x_mm": 217.22,
+    "y_mm": 98.95,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8307": {
+    "x_mm": 220.219999,
+    "y_mm": 98.95,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8308": {
+    "x_mm": 216.72,
+    "y_mm": 98.95,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R8315": {
+    "x_mm": 242.97,
+    "y_mm": 94.7,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8316": {
+    "x_mm": 244.97,
+    "y_mm": 96.7,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8317": {
+    "x_mm": 247.97,
+    "y_mm": 96.7,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R8318": {
+    "x_mm": 244.969999,
+    "y_mm": 98.7,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8325": {
+    "x_mm": 244.22,
+    "y_mm": 101.7,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R8326": {
+    "x_mm": 241.219999,
+    "y_mm": 100.2,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8327": {
+    "x_mm": 241.22,
+    "y_mm": 98.2,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8328": {
+    "x_mm": 246.22,
+    "y_mm": 101.7,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R8335": {
+    "x_mm": 202.97,
+    "y_mm": 115.95,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R8336": {
+    "x_mm": 206.969999,
+    "y_mm": 112.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R8337": {
+    "x_mm": 206.97,
+    "y_mm": 110.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8338": {
+    "x_mm": 202.97,
+    "y_mm": 111.95,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8350": {
+    "x_mm": 251.72,
+    "y_mm": 94.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R8351": {
+    "x_mm": 251.72,
+    "y_mm": 98.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R8352": {
+    "x_mm": 254.72,
+    "y_mm": 96.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R8353": {
+    "x_mm": 251.719999,
+    "y_mm": 96.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R8381": {
+    "x_mm": 226.22,
+    "y_mm": 97.699999,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R8382": {
+    "x_mm": 230.22,
+    "y_mm": 97.7,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8383": {
+    "x_mm": 227.68,
+    "y_mm": 90.475,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R8384": {
+    "x_mm": 232.76,
+    "y_mm": 90.475,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R8389": {
+    "x_mm": 210.219999,
+    "y_mm": 105.745,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8390": {
+    "x_mm": 213.22,
+    "y_mm": 104.745,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R8391": {
+    "x_mm": 206.22,
+    "y_mm": 104.245,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R8405": {
+    "x_mm": 172.72,
+    "y_mm": 176.45,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R8406": {
+    "x_mm": 176.22,
+    "y_mm": 178.45,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8407": {
+    "x_mm": 176.22,
+    "y_mm": 172.95,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R8408": {
+    "x_mm": 179.22,
+    "y_mm": 176.45,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8415": {
+    "x_mm": 257.2,
+    "y_mm": 163.22,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8416": {
+    "x_mm": 253.7,
+    "y_mm": 163.72,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8417": {
+    "x_mm": 250.199999,
+    "y_mm": 163.22,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8418": {
+    "x_mm": 247.699999,
+    "y_mm": 160.22,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8425": {
+    "x_mm": 154.415,
+    "y_mm": 211.469999,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8426": {
+    "x_mm": 163.415,
+    "y_mm": 205.47,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R8427": {
+    "x_mm": 152.415,
+    "y_mm": 211.47,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R8428": {
+    "x_mm": 150.415,
+    "y_mm": 211.47,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8435": {
+    "x_mm": 151.2,
+    "y_mm": 148.97,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8436": {
+    "x_mm": 155.7,
+    "y_mm": 145.47,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R8437": {
+    "x_mm": 152.2,
+    "y_mm": 145.47,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R8438": {
+    "x_mm": 151.2,
+    "y_mm": 141.97,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8450": {
+    "x_mm": 159.7,
+    "y_mm": 136.47,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8451": {
+    "x_mm": 153.2,
+    "y_mm": 138.97,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8452": {
+    "x_mm": 159.2,
+    "y_mm": 132.97,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8453": {
+    "x_mm": 160.2,
+    "y_mm": 139.97,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R8481": {
+    "x_mm": 168.87,
+    "y_mm": 166.88,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8482": {
+    "x_mm": 168.87,
+    "y_mm": 170.38,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R8483": {
+    "x_mm": 172.669999,
+    "y_mm": 171.7675,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R8484": {
+    "x_mm": 164.82,
+    "y_mm": 171.5175,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R8485": {
+    "x_mm": 158.305,
+    "y_mm": 171.49,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8486": {
+    "x_mm": 160.055,
+    "y_mm": 163.66,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8487": {
+    "x_mm": 146.105,
+    "y_mm": 166.16,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "R8488": {
+    "x_mm": 145.605,
+    "y_mm": 169.49,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8489": {
+    "x_mm": 161.55,
+    "y_mm": 143.97,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R8490": {
+    "x_mm": 161.55,
+    "y_mm": 146.97,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8491": {
+    "x_mm": 163.55,
+    "y_mm": 146.97,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "RB1111": {
+    "x_mm": 83.84,
+    "y_mm": 198.775,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "RB1113": {
+    "x_mm": 72.01,
+    "y_mm": 192.525,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "RB1114": {
+    "x_mm": 67.41,
+    "y_mm": 193.64,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "RB1115": {
+    "x_mm": 77.76,
+    "y_mm": 204.475,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RB1117": {
+    "x_mm": 83.84,
+    "y_mm": 202.225,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "RB1237": {
+    "x_mm": 101.168999,
+    "y_mm": 178.323,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "RB1321": {
+    "x_mm": 23.44,
+    "y_mm": 253.21,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "RB1518": {
+    "x_mm": 39.54,
+    "y_mm": 277.66,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RB1519": {
+    "x_mm": 28.26,
+    "y_mm": 265.975,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "RB1521": {
+    "x_mm": 35.84,
+    "y_mm": 263.225,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "RB1532": {
+    "x_mm": 85.41,
+    "y_mm": 279.49,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "RB1533": {
+    "x_mm": 94.29,
+    "y_mm": 269.61,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "RB2114": {
+    "x_mm": 28.74,
+    "y_mm": 137.46,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RB2115": {
+    "x_mm": 46.71,
+    "y_mm": 150.89,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "RB2116": {
+    "x_mm": 49.66,
+    "y_mm": 143.54,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "RB2117": {
+    "x_mm": 50.39,
+    "y_mm": 128.41,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "RB2205": {
+    "x_mm": 144.6,
+    "y_mm": 111.905,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "RB4128": {
+    "x_mm": 114.24,
+    "y_mm": 29.31,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "RB4130": {
+    "x_mm": 146.955,
+    "y_mm": 47.225,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "RB4234": {
+    "x_mm": 188.24,
+    "y_mm": 241.409999,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "RB4305": {
+    "x_mm": 227.88,
+    "y_mm": 38.73,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "RB4306": {
+    "x_mm": 223.38,
+    "y_mm": 27.73,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RB4307": {
+    "x_mm": 277.5,
+    "y_mm": 88.85,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "RB4308": {
+    "x_mm": 278.0,
+    "y_mm": 84.85,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RB4309": {
+    "x_mm": 276.75,
+    "y_mm": 92.85,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RB4310": {
+    "x_mm": 280.5,
+    "y_mm": 95.35,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "RB4311": {
+    "x_mm": 280.5,
+    "y_mm": 96.1,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RB4312": {
+    "x_mm": 278.5,
+    "y_mm": 81.6,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RB4333": {
+    "x_mm": 238.96,
+    "y_mm": 20.039999,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "RB4505": {
+    "x_mm": 245.68,
+    "y_mm": 154.97,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "RB4506": {
+    "x_mm": 244.68,
+    "y_mm": 158.97,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "RB4507": {
+    "x_mm": 283.43,
+    "y_mm": 235.469999,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "RB4508": {
+    "x_mm": 281.43,
+    "y_mm": 235.97,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "RB4509": {
+    "x_mm": 287.43,
+    "y_mm": 222.97,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "RB4510": {
+    "x_mm": 283.43,
+    "y_mm": 238.97,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RB4511": {
+    "x_mm": 277.43,
+    "y_mm": 225.469999,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "RB4512": {
+    "x_mm": 282.93,
+    "y_mm": 239.969999,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "RB4513": {
+    "x_mm": 283.39,
+    "y_mm": 223.245,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "RB4514": {
+    "x_mm": 267.495,
+    "y_mm": 205.91,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "RB4515": {
+    "x_mm": 267.245,
+    "y_mm": 209.24,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RB4604": {
+    "x_mm": 187.24,
+    "y_mm": 126.209999,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "RB4605": {
+    "x_mm": 245.45,
+    "y_mm": 71.719999,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "RB4606": {
+    "x_mm": 237.95,
+    "y_mm": 78.72,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "RB4607": {
+    "x_mm": 236.95,
+    "y_mm": 64.08,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RB4608": {
+    "x_mm": 244.95,
+    "y_mm": 64.08,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RB4609": {
+    "x_mm": 243.95,
+    "y_mm": 67.08,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "RB4610": {
+    "x_mm": 234.45,
+    "y_mm": 65.08,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "RB4611": {
+    "x_mm": 242.45,
+    "y_mm": 49.079999,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RB4612": {
+    "x_mm": 236.95,
+    "y_mm": 67.58,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RB4613": {
+    "x_mm": 241.74,
+    "y_mm": 51.855,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RB4614": {
+    "x_mm": 212.24,
+    "y_mm": 55.245,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RB4615": {
+    "x_mm": 206.91,
+    "y_mm": 55.495,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "RB4631": {
+    "x_mm": 255.06,
+    "y_mm": 126.04,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RV2108": {
+    "x_mm": 6.11,
+    "y_mm": 139.325,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "RV2207": {
+    "x_mm": 26.375,
+    "y_mm": 159.22,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "RV2208": {
+    "x_mm": 74.54,
+    "y_mm": 172.905,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "RV2211": {
+    "x_mm": 16.05,
+    "y_mm": 127.9,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "RV2308": {
+    "x_mm": 62.864,
+    "y_mm": 271.936,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RV2313": {
+    "x_mm": 199.85,
+    "y_mm": 213.649998,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "RV4107": {
+    "x_mm": 136.0,
+    "y_mm": 26.85,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "RV4302": {
+    "x_mm": 262.85,
+    "y_mm": 44.05,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "RV4306": {
+    "x_mm": 216.05,
+    "y_mm": 50.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "RV4404": {
+    "x_mm": 222.95,
+    "y_mm": 199.35,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "RV4503": {
+    "x_mm": 133.95,
+    "y_mm": 185.75,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RV4608": {
+    "x_mm": 264.05,
+    "y_mm": 122.55,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RV5105": {
+    "x_mm": 81.425,
+    "y_mm": 278.69,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "RVO1206": {
+    "x_mm": 82.15,
+    "y_mm": 185.25,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "RVO1406": {
+    "x_mm": 43.6,
+    "y_mm": 181.8,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "RVO1508": {
+    "x_mm": 98.95,
+    "y_mm": 254.15,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "TP303": {
+    "x_mm": 151.75,
+    "y_mm": 183.25,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U1110": {
+    "x_mm": 77.8,
+    "y_mm": 197.75,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U116": {
+    "x_mm": 150.8,
+    "y_mm": 66.88,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U1221": {
+    "x_mm": 116.957,
+    "y_mm": 176.712,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U1305": {
+    "x_mm": 15.0,
+    "y_mm": 246.26,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U1307": {
+    "x_mm": 49.95,
+    "y_mm": 277.48,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U1312": {
+    "x_mm": 49.5,
+    "y_mm": 232.63,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U1408": {
+    "x_mm": 24.1,
+    "y_mm": 199.31,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U1409": {
+    "x_mm": 19.2,
+    "y_mm": 233.2,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U1421": {
+    "x_mm": 11.85,
+    "y_mm": 212.06,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U1511": {
+    "x_mm": 29.8,
+    "y_mm": 259.25,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U1603": {
+    "x_mm": 68.48,
+    "y_mm": 265.9,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U2101": {
+    "x_mm": 52.45,
+    "y_mm": 149.61,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U2106": {
+    "x_mm": 71.8,
+    "y_mm": 130.99,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U2109": {
+    "x_mm": 13.15,
+    "y_mm": 140.8,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U2113": {
+    "x_mm": 32.6,
+    "y_mm": 148.93,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U2115": {
+    "x_mm": 58.0,
+    "y_mm": 161.38,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U213": {
+    "x_mm": 168.2,
+    "y_mm": 44.38,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U215": {
+    "x_mm": 154.4,
+    "y_mm": 30.18,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U2208": {
+    "x_mm": 23.9,
+    "y_mm": 152.18,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U2209": {
+    "x_mm": 72.0,
+    "y_mm": 164.68,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U2216": {
+    "x_mm": 152.075,
+    "y_mm": 109.615,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U2301": {
+    "x_mm": 68.4,
+    "y_mm": 235.65,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U2309": {
+    "x_mm": 58.964,
+    "y_mm": 277.886,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U2310": {
+    "x_mm": 138.6,
+    "y_mm": 207.63,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U2316": {
+    "x_mm": 212.13,
+    "y_mm": 202.9,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U4107": {
+    "x_mm": 142.09,
+    "y_mm": 52.7,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U4109": {
+    "x_mm": 117.144999,
+    "y_mm": 71.0,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U4114": {
+    "x_mm": 223.9,
+    "y_mm": 45.88,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4126": {
+    "x_mm": 126.7,
+    "y_mm": 90.15,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4127": {
+    "x_mm": 126.7,
+    "y_mm": 77.35,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4128": {
+    "x_mm": 262.4,
+    "y_mm": 58.38,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4130": {
+    "x_mm": 229.85,
+    "y_mm": 72.23,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U4141": {
+    "x_mm": 139.7,
+    "y_mm": 38.9,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U4201": {
+    "x_mm": 194.5,
+    "y_mm": 245.3,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4205": {
+    "x_mm": 239.75,
+    "y_mm": 239.46,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U4206": {
+    "x_mm": 200.039999,
+    "y_mm": 236.73,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4208": {
+    "x_mm": 198.44,
+    "y_mm": 267.23,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4209": {
+    "x_mm": 217.9,
+    "y_mm": 251.895,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4217": {
+    "x_mm": 139.9,
+    "y_mm": 282.93,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U4225": {
+    "x_mm": 212.7,
+    "y_mm": 274.48,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U4230": {
+    "x_mm": 249.1,
+    "y_mm": 274.43,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U4232": {
+    "x_mm": 237.05,
+    "y_mm": 270.95,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4235": {
+    "x_mm": 186.05,
+    "y_mm": 223.85,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4302": {
+    "x_mm": 233.72,
+    "y_mm": 85.95,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U4303": {
+    "x_mm": 225.97,
+    "y_mm": 78.7,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U4304": {
+    "x_mm": 215.22,
+    "y_mm": 114.2,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U4313": {
+    "x_mm": 213.3,
+    "y_mm": 74.45,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4317": {
+    "x_mm": 258.45,
+    "y_mm": 74.45,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4327": {
+    "x_mm": 273.65,
+    "y_mm": 31.48,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U4329": {
+    "x_mm": 248.55,
+    "y_mm": 88.88,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U4346": {
+    "x_mm": 223.38,
+    "y_mm": 35.229999,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U4408": {
+    "x_mm": 221.539999,
+    "y_mm": 196.78,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4416": {
+    "x_mm": 304.3,
+    "y_mm": 139.38,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U4418": {
+    "x_mm": 304.0,
+    "y_mm": 130.38,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U4426": {
+    "x_mm": 289.5,
+    "y_mm": 238.33,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4427": {
+    "x_mm": 298.25,
+    "y_mm": 225.08,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4444": {
+    "x_mm": 305.48,
+    "y_mm": 127.0,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U4502": {
+    "x_mm": 251.47,
+    "y_mm": 166.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U4503": {
+    "x_mm": 310.2,
+    "y_mm": 187.72,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U4504": {
+    "x_mm": 250.45,
+    "y_mm": 114.22,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U4507": {
+    "x_mm": 145.0,
+    "y_mm": 196.09,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4523": {
+    "x_mm": 157.45,
+    "y_mm": 186.35,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4531": {
+    "x_mm": 194.8,
+    "y_mm": 206.75,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4543": {
+    "x_mm": 132.4,
+    "y_mm": 182.75,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4546": {
+    "x_mm": 250.18,
+    "y_mm": 154.97,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4547": {
+    "x_mm": 285.93,
+    "y_mm": 230.47,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U4548": {
+    "x_mm": 274.72,
+    "y_mm": 208.45,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4601": {
+    "x_mm": 249.85,
+    "y_mm": 141.6,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U4602": {
+    "x_mm": 310.7,
+    "y_mm": 145.72,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U4603": {
+    "x_mm": 310.45,
+    "y_mm": 123.97,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U4604": {
+    "x_mm": 310.7,
+    "y_mm": 116.829999,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U4609": {
+    "x_mm": 291.55,
+    "y_mm": 130.745,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4616": {
+    "x_mm": 180.9,
+    "y_mm": 140.58,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U4625": {
+    "x_mm": 253.1,
+    "y_mm": 153.83,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U4646": {
+    "x_mm": 245.45,
+    "y_mm": 78.72,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U4647": {
+    "x_mm": 240.95,
+    "y_mm": 58.58,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U4648": {
+    "x_mm": 212.2,
+    "y_mm": 61.97,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U5202": {
+    "x_mm": 185.95,
+    "y_mm": 232.97,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U5203": {
+    "x_mm": 164.45,
+    "y_mm": 231.72,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U5204": {
+    "x_mm": 174.414999,
+    "y_mm": 227.72,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U5212": {
+    "x_mm": 156.72,
+    "y_mm": 259.18,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U5213": {
+    "x_mm": 181.45,
+    "y_mm": 213.72,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U8101": {
+    "x_mm": 143.1,
+    "y_mm": 104.41,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U8110": {
+    "x_mm": 127.95,
+    "y_mm": 127.93,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U8302": {
+    "x_mm": 220.22,
+    "y_mm": 98.95,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U8303": {
+    "x_mm": 244.97,
+    "y_mm": 96.7,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U8304": {
+    "x_mm": 240.72,
+    "y_mm": 101.7,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U8305": {
+    "x_mm": 206.97,
+    "y_mm": 115.45,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U8306": {
+    "x_mm": 251.72,
+    "y_mm": 96.45,
+    "side": "F.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U8314": {
+    "x_mm": 232.12,
+    "y_mm": 114.38,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U8315": {
+    "x_mm": 210.22,
+    "y_mm": 105.745,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U8316": {
+    "x_mm": 257.83,
+    "y_mm": 103.3,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U8317": {
+    "x_mm": 230.22,
+    "y_mm": 97.7,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U8319": {
+    "x_mm": 259.72,
+    "y_mm": 87.95,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U8401": {
+    "x_mm": 112.6,
+    "y_mm": 261.05,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U8402": {
+    "x_mm": 176.22,
+    "y_mm": 176.45,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U8403": {
+    "x_mm": 253.7,
+    "y_mm": 160.22,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "U8404": {
+    "x_mm": 160.415,
+    "y_mm": 210.97,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U8405": {
+    "x_mm": 151.2,
+    "y_mm": 145.47,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U8406": {
+    "x_mm": 156.2,
+    "y_mm": 136.47,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U8414": {
+    "x_mm": 165.47,
+    "y_mm": 159.2,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U8415": {
+    "x_mm": 161.55,
+    "y_mm": 146.97,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "U8416": {
+    "x_mm": 168.55,
+    "y_mm": 148.72,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U8417": {
+    "x_mm": 168.87,
+    "y_mm": 170.38,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "U8418": {
+    "x_mm": 152.83,
+    "y_mm": 166.2,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U8419": {
+    "x_mm": 175.83,
+    "y_mm": 118.93,
+    "side": "F.Cu",
+    "kicad_orientation_deg": 0.0
+   }
+  },
+  "osc-jack-left": {
+   "C3204": {
+    "x_mm": 54.25,
+    "y_mm": 153.65,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "C3205": {
+    "x_mm": 62.05,
+    "y_mm": 155.0,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "C8123": {
+    "x_mm": 116.5,
+    "y_mm": 100.75,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "C8124": {
+    "x_mm": 123.625,
+    "y_mm": 100.2,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D2103": {
+    "x_mm": 81.875,
+    "y_mm": 58.7,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D2236": {
+    "x_mm": 99.625,
+    "y_mm": 29.875,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D3201": {
+    "x_mm": 62.375,
+    "y_mm": 135.875,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D3314": {
+    "x_mm": 159.125,
+    "y_mm": 140.625,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R116": {
+    "x_mm": 85.825,
+    "y_mm": 124.4,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R2105": {
+    "x_mm": 113.125,
+    "y_mm": 68.15,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R2110": {
+    "x_mm": 103.5,
+    "y_mm": 75.1,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R3213": {
+    "x_mm": 78.375,
+    "y_mm": 151.19,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R3304": {
+    "x_mm": 167.0,
+    "y_mm": 129.625,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R5107": {
+    "x_mm": 166.3,
+    "y_mm": 112.75,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8147": {
+    "x_mm": 111.575,
+    "y_mm": 94.5,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "R8228": {
+    "x_mm": 119.5,
+    "y_mm": 50.5,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8235": {
+    "x_mm": 128.375,
+    "y_mm": 28.7,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "R8236": {
+    "x_mm": 121.95,
+    "y_mm": 27.75,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U3201": {
+    "x_mm": 57.75,
+    "y_mm": 153.75,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   },
+   "U8106": {
+    "x_mm": 120.0,
+    "y_mm": 99.0,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   }
+  },
+  "osc-jack-right": {
+   "D4418": {
+    "x_mm": 272.025,
+    "y_mm": 81.175,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D7113": {
+    "x_mm": 237.875,
+    "y_mm": 140.75,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 90.0
+   },
+   "D7311": {
+    "x_mm": 270.8,
+    "y_mm": 141.5,
+    "side": "B.Cu",
+    "kicad_orientation_deg": -90.0
+   },
+   "D7409": {
+    "x_mm": 255.8,
+    "y_mm": 98.35,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 0.0
+   },
+   "R7411": {
+    "x_mm": 266.5,
+    "y_mm": 94.225,
+    "side": "B.Cu",
+    "kicad_orientation_deg": 180.0
+   }
+  }
+ },
+ "seats": {
+  "osc-core": [
+   "C4315",
+   "C4316",
+   "C4317",
+   "C4318",
+   "C4319",
+   "C4320",
+   "C4372",
+   "C4373",
+   "C4515",
+   "C4516",
+   "C4517",
+   "C4518",
+   "C4519",
+   "C4520",
+   "C4572",
+   "C4573",
+   "C4574",
+   "C4575",
+   "C4576",
+   "C4577",
+   "C4615",
+   "C4616",
+   "C4617",
+   "C4618",
+   "C4619",
+   "C4620",
+   "C4672",
+   "C4673",
+   "C4674",
+   "C4675",
+   "C4676",
+   "C4677",
+   "C5220",
+   "C5221",
+   "C5222",
+   "C5223",
+   "C5224",
+   "C5225",
+   "C5240",
+   "C5241",
+   "C5242",
+   "C5243",
+   "C8316",
+   "C8317",
+   "C8318",
+   "C8319",
+   "C8320",
+   "C8321",
+   "C8322",
+   "C8323",
+   "C8324",
+   "C8325",
+   "C8328",
+   "C8329",
+   "C8330",
+   "C8331",
+   "C8344",
+   "C8345",
+   "C8346",
+   "C8347",
+   "C8350",
+   "C8351",
+   "C8416",
+   "C8417",
+   "C8418",
+   "C8419",
+   "C8420",
+   "C8421",
+   "C8422",
+   "C8423",
+   "C8424",
+   "C8425",
+   "C8428",
+   "C8429",
+   "C8430",
+   "C8431",
+   "C8444",
+   "C8445",
+   "C8446",
+   "C8447",
+   "C8448",
+   "C8449",
+   "C8450",
+   "C8451",
+   "D4301",
+   "D4302",
+   "D4303",
+   "D4501",
+   "D4502",
+   "D4503",
+   "D4507",
+   "D4508",
+   "D4509",
+   "D4510",
+   "D4512",
+   "D4513",
+   "D4514",
+   "D4515",
+   "D4517",
+   "D4518",
+   "D4519",
+   "D4520",
+   "D4601",
+   "D4602",
+   "D4603",
+   "D4607",
+   "D4608",
+   "D4609",
+   "D4610",
+   "D4612",
+   "D4613",
+   "D4614",
+   "D4615",
+   "D4617",
+   "D4618",
+   "D4619",
+   "D4620",
+   "D5201",
+   "D5202",
+   "D5203",
+   "D5214",
+   "D5215",
+   "D5216",
+   "D5217",
+   "D5219",
+   "D5220",
+   "D5221",
+   "D5222",
+   "D5224",
+   "D5225",
+   "D5226",
+   "D5227",
+   "D8308",
+   "D8309",
+   "D8310",
+   "D8311",
+   "D8312",
+   "D8315",
+   "D8316",
+   "D8317",
+   "D8318",
+   "D8319",
+   "D8320",
+   "D8321",
+   "D8322",
+   "D8408",
+   "D8409",
+   "D8410",
+   "D8411",
+   "D8412",
+   "D8415",
+   "D8416",
+   "D8417",
+   "D8418",
+   "D8419",
+   "D8420",
+   "D8421",
+   "D8422",
+   "D8423",
+   "D8424",
+   "D8425",
+   "D8426",
+   "D8427",
+   "D8428",
+   "D8429",
+   "D8430",
+   "D8431",
+   "D8432",
+   "D8433",
+   "D8434",
+   "D8435",
+   "D8436",
+   "D8437",
+   "D8438",
+   "R4305",
+   "R4306",
+   "R4307",
+   "R4308",
+   "R4309",
+   "R4310",
+   "R4311",
+   "R4312",
+   "R4313",
+   "R4314",
+   "R4315",
+   "R4316",
+   "R4505",
+   "R4506",
+   "R4507",
+   "R4508",
+   "R4509",
+   "R4510",
+   "R4511",
+   "R4512",
+   "R4513",
+   "R4514",
+   "R4515",
+   "R4516",
+   "R4605",
+   "R4606",
+   "R4607",
+   "R4608",
+   "R4609",
+   "R4610",
+   "R4611",
+   "R4612",
+   "R4613",
+   "R4614",
+   "R4615",
+   "R4616",
+   "R5205",
+   "R5206",
+   "R5207",
+   "R5208",
+   "R5209",
+   "R5210",
+   "R5211",
+   "R5212",
+   "R5213",
+   "R5214",
+   "R5215",
+   "R5216",
+   "R5271",
+   "R5272",
+   "R5273",
+   "R5274",
+   "R5275",
+   "R8305",
+   "R8306",
+   "R8307",
+   "R8308",
+   "R8315",
+   "R8316",
+   "R8317",
+   "R8318",
+   "R8325",
+   "R8326",
+   "R8327",
+   "R8328",
+   "R8335",
+   "R8336",
+   "R8337",
+   "R8338",
+   "R8350",
+   "R8351",
+   "R8352",
+   "R8353",
+   "R8381",
+   "R8382",
+   "R8383",
+   "R8384",
+   "R8389",
+   "R8390",
+   "R8391",
+   "R8405",
+   "R8406",
+   "R8407",
+   "R8408",
+   "R8415",
+   "R8416",
+   "R8417",
+   "R8418",
+   "R8425",
+   "R8426",
+   "R8427",
+   "R8428",
+   "R8435",
+   "R8436",
+   "R8437",
+   "R8438",
+   "R8450",
+   "R8451",
+   "R8452",
+   "R8453",
+   "R8481",
+   "R8482",
+   "R8483",
+   "R8484",
+   "R8485",
+   "R8486",
+   "R8487",
+   "R8488",
+   "R8489",
+   "R8490",
+   "R8491",
+   "RB4305",
+   "RB4306",
+   "RB4307",
+   "RB4308",
+   "RB4309",
+   "RB4310",
+   "RB4311",
+   "RB4312",
+   "RB4505",
+   "RB4506",
+   "RB4507",
+   "RB4508",
+   "RB4509",
+   "RB4510",
+   "RB4511",
+   "RB4512",
+   "RB4513",
+   "RB4514",
+   "RB4515",
+   "RB4605",
+   "RB4606",
+   "RB4607",
+   "RB4608",
+   "RB4609",
+   "RB4610",
+   "RB4611",
+   "RB4612",
+   "RB4613",
+   "RB4614",
+   "RB4615",
+   "U4302",
+   "U4303",
+   "U4304",
+   "U4346",
+   "U4502",
+   "U4503",
+   "U4504",
+   "U4546",
+   "U4547",
+   "U4548",
+   "U4602",
+   "U4603",
+   "U4604",
+   "U4646",
+   "U4647",
+   "U4648",
+   "U5202",
+   "U5203",
+   "U5204",
+   "U5212",
+   "U5213",
+   "U8302",
+   "U8303",
+   "U8304",
+   "U8305",
+   "U8306",
+   "U8314",
+   "U8315",
+   "U8316",
+   "U8317",
+   "U8319",
+   "U8402",
+   "U8403",
+   "U8404",
+   "U8405",
+   "U8406",
+   "U8414",
+   "U8415",
+   "U8416",
+   "U8417",
+   "U8418",
+   "U8419"
+  ]
+ }
+}

@@ -41,8 +41,16 @@ class TiePairTerms(unittest.TestCase):
         cls.inp = inputs()
 
     def test_tracked_inputs_refuse_a_tie_class_without_terms(self):
+        # Addendum 11 T2 item 3 (DS-387). Old: the tracked inputs.json (no tie terms) raised. New: inputs without the
+        # tie aggressor terms raise, and the tracked inputs.json, which now carries the DS-351 terms, does not.
+        # Reason: T2 adds the tie terms to inputs.json; the refusal is the same check on a copy without them.
+        bare = copy.deepcopy(le.load_inputs())
+        for cls in ('TIE_INPUT', 'TIE_OUTPUT', 'LED', 'CLIP'):
+            bare['aggressors'].pop(cls, None)
+        cells = link(('a', 'LED', 'D1'), 'G', ('b', 'ANALOGUE'), 'G', 'G', 'G', 'G', 'G')
         with self.assertRaisesRegex(ValueError, 'no aggressor terms for tie class'):
-            lr.link_pairs(le.load_inputs(), link(('a', 'LED', 'D1'), 'G', ('b', 'ANALOGUE'), 'G', 'G', 'G', 'G', 'G'), BASE)
+            lr.link_pairs(bare, cells, BASE)
+        lr.link_pairs(le.load_inputs(), cells, BASE)
 
     def test_led_and_clip_are_aggressors_only_and_one_led_is_not_a_pair(self):
         rows, _ = lr.link_pairs(self.inp, link('G', ('a', 'LED', 'D1'), ('k', 'LED', 'D1'), 'G', ('c', 'CLIP', 'D2'),

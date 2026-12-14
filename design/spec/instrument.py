@@ -12,6 +12,7 @@ from design.spec.modules.mix4_vca import specification as mix4_vca_specification
 from design.spec.modules.wavefolder import specification as wavefolder_specification
 from design.spec.modules.offset import specification as offset_specification
 from design.spec.modules.io_partition import split_tssop_instances, relocate_instances
+from design.spec.modules.jack_normals import ground_tip_normals
 
 
 def specification():
@@ -26,5 +27,6 @@ def specification():
     # F1..F3=21..23, B1/B2=31/32, X1/X2=33/34, E1..E6=41..46,
     # W2/W1=51/52, N1=61, A01..A06=71..76, M5A/B=81/82, M4A/B=83/84.
     # MC04-S7: the K block relocation (design/partition/k-block-relocation.json) follows the TSSOP retention.
-    return relocate_instances(*split_tssop_instances(tuple(f for families, _ in specs for f in families),
-                                                     tuple(i for _, instances in specs for i in instances)))
+    # Addendum 11 T2 (DS-356, DS-357): TN to AGND on the 22 S3 jack inputs (design/spec/modules/jack_normals.py).
+    return ground_tip_normals(*relocate_instances(*split_tssop_instances(tuple(f for families, _ in specs for f in families),
+                                                                         tuple(i for _, instances in specs for i in instances))))

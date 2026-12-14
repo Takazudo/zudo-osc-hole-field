@@ -1,0 +1,62 @@
+{
+ "record": "Addendum 11 T4 steps 2 and 3: JL re-seat (DS-393 (2), (3)) and the P-K-P-L06.01.01 connector pose (DS-391 (2))",
+ "status": "unvalidated draft; JL CI gate NOT MET on the synced JL board (28 errors, all SLV-R1); JL board left at its tracked state",
+ "steps": {
+  "02-t4-jl-reseat.json": "dce743d12a8f13b7f71cad1194da310168a839a0063f2fb8c206b96679509d9c",
+  "03-t4-l0601-connector-pose.json": "7a25d397e0e8f66d4f3b80c3c9845abe4e1c43a23ab6962ea6e140809607480a"
+ },
+ "reseated": {
+  "osc-jack-left": 25,
+  "osc-core": 7,
+  "osc-control": 7,
+  "note": "osc-core and osc-control counts include the step-1 posts (6 each) plus J703502 / J703501"
+ },
+ "connector_pose": {
+  "J703501 (P)": {
+   "old": [
+    32.7,
+    219.45,
+    180
+   ],
+   "new": [
+    31.5,
+    219.25,
+    180
+   ]
+  },
+  "J703502 (K)": {
+   "old": [
+    32.7,
+    249.55,
+    0
+   ],
+   "new": [
+    31.5,
+    249.35,
+    0
+   ]
+  }
+ },
+ "face_flips": {
+  "refs": [
+   "DH117",
+   "R3201",
+   "R3206",
+   "R3208",
+   "RB1406",
+   "RB1408"
+  ],
+  "finding": "the JL moves file flips these six posed parts to the other board face; partition.json keeps their assignment side B (floorplan posed lock), so pose side and partition side differ for these six; for a ruling"
+ },
+ "for_T5": {
+  "J700702": "L07 K end stays at its stale pose (63.82, 132.96); the FH12 convention gives (54.67, 131.61, -90); listed, not moved"
+ },
+ "drc": {
+  "osc-jack-left (synced, scratch copy .circuit-cache/t4s2/osc-jack-left.kicad_pcb sha256 c73f7452a886f4d5)": "errors 28, warnings 447, unconnected 499, schematic_parity 0; the 24 re-seated parts and J700701 contribute 0 rows; all 28 rows are the T3 sleeve SLV-R1 (MH_JL-SLV-R1 at (159, 38)) first synced into JL (last JL sync 6e131406): items_not_allowed 24 (C8117, D8223, R8105, R8106, U8103), hole_clearance 2 (C8117), npth_inside_courtyard 2 (U8103, C8117)",
+  "osc-core": "errors 1214 (step 1: 1214), warnings 601, unconnected 499, schematic_parity 0; 0 rows on J703502",
+  "osc-control (osc-control-layout.kicad_pcb)": "errors 18 (step 1: 18, all T3 collars), schematic_parity 0; 0 rows on J703501",
+  "osc-jack-right": "errors 0, warnings 461, unconnected 499, schematic_parity 0 (unchanged)"
+ },
+ "blocker": "DS-385 rules the U8103 group move (U8103, C8117, C8118) inside M5A as a T4 action; R8105, R8106 and D8223 are also under the SLV-R1 keep-out and no decision assigns them (fixing-sites.json ruled_move_findings); the JL gate cannot reach 0 without moving them",
+ "lock_sha256": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
+}

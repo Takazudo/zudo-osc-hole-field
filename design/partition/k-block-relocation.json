@@ -305,8 +305,7 @@
    "from_board": "JR",
    "function": "general output and one indicator unit",
    "keep_front_net_fragments": [
-    "_PROTECTED",
-    "ISO_MID"
+    "_PROTECTED"
    ],
    "members": {
     "C4374": [
@@ -326,6 +325,24 @@
     ],
     "D4310": [
      "LED_magnitude_indicator_L_E1_SIG_mag_SIG__D4.1"
+    ],
+    "RB4307": [
+     "CORE_general_output_J_E1_SIG_BIP__R_ISO_A.0"
+    ],
+    "RB4308": [
+     "CORE_general_output_J_E1_SIG_BIP__R_ISO_B.0"
+    ],
+    "RB4309": [
+     "CORE_general_output_J_E1_SIG_EOC__R_ISO_A.0"
+    ],
+    "RB4310": [
+     "CORE_general_output_J_E1_SIG_EOC__R_ISO_B.0"
+    ],
+    "RB4311": [
+     "CORE_general_output_J_E1_SIG_STG__R_ISO_A.0"
+    ],
+    "RB4312": [
+     "CORE_general_output_J_E1_SIG_STG__R_ISO_B.0"
     ],
     "RB4313": [
      "LED_magnitude_indicator_L_E1_SIG_mag_SIG__R_SENSE.0"
@@ -379,7 +396,15 @@
      "y_mm": 64.97,
      "side": "F.Cu"
     }
-   }
+   },
+   "staged_members": [
+    "RB4307",
+    "RB4308",
+    "RB4309",
+    "RB4310",
+    "RB4311",
+    "RB4312"
+   ]
   },
   {
    "instance": "E3",
@@ -704,6 +729,1729 @@
      "side": "F.Cu"
     }
    }
+  },
+  {
+   "instance": "E3",
+   "family": "envelope",
+   "ic": "U4302",
+   "package_key": "CORE_input_fault_switch_J_E1_SIG_SIG__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C4315": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_SIG__U_0.0"
+    ],
+    "C4316": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_SIG__U_1.0"
+    ],
+    "R4305": [
+     "CORE_input_fault_switch_J_E1_SIG_SIG__R_EN.0"
+    ],
+    "R4306": [
+     "CORE_input_fault_switch_J_E1_SIG_SIG__R_DRIVE.0"
+    ],
+    "R4307": [
+     "CORE_high_impedance_input_J_E1_SIG_SIG__R_PD.0"
+    ],
+    "R4308": [
+     "CORE_high_impedance_input_J_E1_SIG_SIG__R_LIMIT.0"
+    ],
+    "U4302": [
+     "CORE_input_fault_switch_J_E1_SIG_SIG__U.1",
+     "CORE_input_fault_switch_J_E1_SIG_SIG__U.2",
+     "CORE_input_fault_switch_J_E1_SIG_SIG__U.3",
+     "CORE_input_fault_switch_J_E1_SIG_SIG__U.4",
+     "CORE_input_fault_switch_J_E1_SIG_SIG__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "E3",
+   "family": "envelope",
+   "ic": "U4303",
+   "package_key": "CORE_input_fault_switch_J_E1_SIG_RISE__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C4317": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_RISE__U_0.0"
+    ],
+    "C4318": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_RISE__U_1.0"
+    ],
+    "R4309": [
+     "CORE_input_fault_switch_J_E1_SIG_RISE__R_EN.0"
+    ],
+    "R4310": [
+     "CORE_input_fault_switch_J_E1_SIG_RISE__R_DRIVE.0"
+    ],
+    "R4311": [
+     "CORE_high_impedance_input_J_E1_SIG_RISE__R_PD.0"
+    ],
+    "R4312": [
+     "CORE_high_impedance_input_J_E1_SIG_RISE__R_LIMIT.0"
+    ],
+    "U4303": [
+     "CORE_input_fault_switch_J_E1_SIG_RISE__U.1",
+     "CORE_input_fault_switch_J_E1_SIG_RISE__U.2",
+     "CORE_input_fault_switch_J_E1_SIG_RISE__U.3",
+     "CORE_input_fault_switch_J_E1_SIG_RISE__U.4",
+     "CORE_input_fault_switch_J_E1_SIG_RISE__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "E3",
+   "family": "envelope",
+   "ic": "U4304",
+   "package_key": "CORE_input_fault_switch_J_E1_SIG_FALL__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C4319": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_FALL__U_0.0"
+    ],
+    "C4320": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_FALL__U_1.0"
+    ],
+    "R4313": [
+     "CORE_input_fault_switch_J_E1_SIG_FALL__R_EN.0"
+    ],
+    "R4314": [
+     "CORE_input_fault_switch_J_E1_SIG_FALL__R_DRIVE.0"
+    ],
+    "R4315": [
+     "CORE_high_impedance_input_J_E1_SIG_FALL__R_PD.0"
+    ],
+    "R4316": [
+     "CORE_high_impedance_input_J_E1_SIG_FALL__R_LIMIT.0"
+    ],
+    "U4304": [
+     "CORE_input_fault_switch_J_E1_SIG_FALL__U.1",
+     "CORE_input_fault_switch_J_E1_SIG_FALL__U.2",
+     "CORE_input_fault_switch_J_E1_SIG_FALL__U.3",
+     "CORE_input_fault_switch_J_E1_SIG_FALL__U.4",
+     "CORE_input_fault_switch_J_E1_SIG_FALL__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "E3",
+   "family": "envelope",
+   "ic": "U4346",
+   "package_key": "CORE_PACK_OPA4196IDR_4",
+   "from_board": "JR",
+   "function": "high impedance input",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C4372": [
+     "C_DEC_CORE_PACK_OPA4196IDR_4_0.0"
+    ],
+    "C4373": [
+     "C_DEC_CORE_PACK_OPA4196IDR_4_1.0"
+    ],
+    "D4301": [
+     "CORE_high_impedance_input_J_E1_SIG_SIG__D.1"
+    ],
+    "D4302": [
+     "CORE_high_impedance_input_J_E1_SIG_RISE__D.1"
+    ],
+    "D4303": [
+     "CORE_high_impedance_input_J_E1_SIG_FALL__D.1"
+    ],
+    "RB4305": [
+     "CORE_general_output_J_E1_SIG_ENV__R_ISO_A.0"
+    ],
+    "RB4306": [
+     "CORE_general_output_J_E1_SIG_ENV__R_ISO_B.0"
+    ],
+    "U4346": [
+     "CORE_PACK_OPA4196IDR_4.1",
+     "CORE_PACK_OPA4196IDR_4.2",
+     "CORE_PACK_OPA4196IDR_4.3",
+     "CORE_PACK_OPA4196IDR_4.4",
+     "CORE_PACK_OPA4196IDR_4.5"
+    ]
+   }
+  },
+  {
+   "instance": "E5",
+   "family": "envelope",
+   "ic": "U4502",
+   "package_key": "CORE_input_fault_switch_J_E1_SIG_SIG__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C4515": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_SIG__U_0.0"
+    ],
+    "C4516": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_SIG__U_1.0"
+    ],
+    "R4505": [
+     "CORE_input_fault_switch_J_E1_SIG_SIG__R_EN.0"
+    ],
+    "R4506": [
+     "CORE_input_fault_switch_J_E1_SIG_SIG__R_DRIVE.0"
+    ],
+    "R4507": [
+     "CORE_high_impedance_input_J_E1_SIG_SIG__R_PD.0"
+    ],
+    "R4508": [
+     "CORE_high_impedance_input_J_E1_SIG_SIG__R_LIMIT.0"
+    ],
+    "U4502": [
+     "CORE_input_fault_switch_J_E1_SIG_SIG__U.1",
+     "CORE_input_fault_switch_J_E1_SIG_SIG__U.2",
+     "CORE_input_fault_switch_J_E1_SIG_SIG__U.3",
+     "CORE_input_fault_switch_J_E1_SIG_SIG__U.4",
+     "CORE_input_fault_switch_J_E1_SIG_SIG__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "E5",
+   "family": "envelope",
+   "ic": "U4503",
+   "package_key": "CORE_input_fault_switch_J_E1_SIG_RISE__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C4517": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_RISE__U_0.0"
+    ],
+    "C4518": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_RISE__U_1.0"
+    ],
+    "R4509": [
+     "CORE_input_fault_switch_J_E1_SIG_RISE__R_EN.0"
+    ],
+    "R4510": [
+     "CORE_input_fault_switch_J_E1_SIG_RISE__R_DRIVE.0"
+    ],
+    "R4511": [
+     "CORE_high_impedance_input_J_E1_SIG_RISE__R_PD.0"
+    ],
+    "R4512": [
+     "CORE_high_impedance_input_J_E1_SIG_RISE__R_LIMIT.0"
+    ],
+    "U4503": [
+     "CORE_input_fault_switch_J_E1_SIG_RISE__U.1",
+     "CORE_input_fault_switch_J_E1_SIG_RISE__U.2",
+     "CORE_input_fault_switch_J_E1_SIG_RISE__U.3",
+     "CORE_input_fault_switch_J_E1_SIG_RISE__U.4",
+     "CORE_input_fault_switch_J_E1_SIG_RISE__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "E5",
+   "family": "envelope",
+   "ic": "U4504",
+   "package_key": "CORE_input_fault_switch_J_E1_SIG_FALL__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C4519": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_FALL__U_0.0"
+    ],
+    "C4520": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_FALL__U_1.0"
+    ],
+    "R4513": [
+     "CORE_input_fault_switch_J_E1_SIG_FALL__R_EN.0"
+    ],
+    "R4514": [
+     "CORE_input_fault_switch_J_E1_SIG_FALL__R_DRIVE.0"
+    ],
+    "R4515": [
+     "CORE_high_impedance_input_J_E1_SIG_FALL__R_PD.0"
+    ],
+    "R4516": [
+     "CORE_high_impedance_input_J_E1_SIG_FALL__R_LIMIT.0"
+    ],
+    "U4504": [
+     "CORE_input_fault_switch_J_E1_SIG_FALL__U.1",
+     "CORE_input_fault_switch_J_E1_SIG_FALL__U.2",
+     "CORE_input_fault_switch_J_E1_SIG_FALL__U.3",
+     "CORE_input_fault_switch_J_E1_SIG_FALL__U.4",
+     "CORE_input_fault_switch_J_E1_SIG_FALL__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "E5",
+   "family": "envelope",
+   "ic": "U4546",
+   "package_key": "CORE_PACK_OPA4196IDR_4",
+   "from_board": "JR",
+   "function": "high impedance input",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C4572": [
+     "C_DEC_CORE_PACK_OPA4196IDR_4_0.0"
+    ],
+    "C4573": [
+     "C_DEC_CORE_PACK_OPA4196IDR_4_1.0"
+    ],
+    "D4501": [
+     "CORE_high_impedance_input_J_E1_SIG_SIG__D.1"
+    ],
+    "D4502": [
+     "CORE_high_impedance_input_J_E1_SIG_RISE__D.1"
+    ],
+    "D4503": [
+     "CORE_high_impedance_input_J_E1_SIG_FALL__D.1"
+    ],
+    "RB4505": [
+     "CORE_general_output_J_E1_SIG_ENV__R_ISO_A.0"
+    ],
+    "RB4506": [
+     "CORE_general_output_J_E1_SIG_ENV__R_ISO_B.0"
+    ],
+    "U4546": [
+     "CORE_PACK_OPA4196IDR_4.1",
+     "CORE_PACK_OPA4196IDR_4.2",
+     "CORE_PACK_OPA4196IDR_4.3",
+     "CORE_PACK_OPA4196IDR_4.4",
+     "CORE_PACK_OPA4196IDR_4.5"
+    ]
+   }
+  },
+  {
+   "instance": "E5",
+   "family": "envelope",
+   "ic": "U4547",
+   "package_key": "LED_PACK_OPA4196IDR_0",
+   "from_board": "JR",
+   "function": "general output",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C4574": [
+     "C_DEC_LED_PACK_OPA4196IDR_0_0.0"
+    ],
+    "C4575": [
+     "C_DEC_LED_PACK_OPA4196IDR_0_1.0"
+    ],
+    "D4507": [
+     "LED_magnitude_indicator_L_E1_SIG_mag_SIG__D1.1"
+    ],
+    "D4508": [
+     "LED_magnitude_indicator_L_E1_SIG_mag_SIG__D2.1"
+    ],
+    "D4509": [
+     "LED_magnitude_indicator_L_E1_SIG_mag_SIG__D3.1"
+    ],
+    "D4510": [
+     "LED_magnitude_indicator_L_E1_SIG_mag_SIG__D4.1"
+    ],
+    "RB4507": [
+     "CORE_general_output_J_E1_SIG_BIP__R_ISO_A.0"
+    ],
+    "RB4508": [
+     "CORE_general_output_J_E1_SIG_BIP__R_ISO_B.0"
+    ],
+    "RB4509": [
+     "CORE_general_output_J_E1_SIG_EOC__R_ISO_A.0"
+    ],
+    "RB4510": [
+     "CORE_general_output_J_E1_SIG_EOC__R_ISO_B.0"
+    ],
+    "RB4511": [
+     "CORE_general_output_J_E1_SIG_STG__R_ISO_A.0"
+    ],
+    "RB4512": [
+     "CORE_general_output_J_E1_SIG_STG__R_ISO_B.0"
+    ],
+    "RB4513": [
+     "LED_magnitude_indicator_L_E1_SIG_mag_SIG__R_SENSE.0"
+    ],
+    "U4547": [
+     "LED_PACK_OPA4196IDR_0.1",
+     "LED_PACK_OPA4196IDR_0.2",
+     "LED_PACK_OPA4196IDR_0.3",
+     "LED_PACK_OPA4196IDR_0.4",
+     "LED_PACK_OPA4196IDR_0.5"
+    ]
+   }
+  },
+  {
+   "instance": "E5",
+   "family": "envelope",
+   "ic": "U4548",
+   "package_key": "LED_PACK_OPA4196IDR_1",
+   "from_board": "JR",
+   "function": "magnitude indicator",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C4576": [
+     "C_DEC_LED_PACK_OPA4196IDR_1_0.0"
+    ],
+    "C4577": [
+     "C_DEC_LED_PACK_OPA4196IDR_1_1.0"
+    ],
+    "D4512": [
+     "LED_magnitude_indicator_L_E1_RISE_mag_RISE__D1.1"
+    ],
+    "D4513": [
+     "LED_magnitude_indicator_L_E1_RISE_mag_RISE__D2.1"
+    ],
+    "D4514": [
+     "LED_magnitude_indicator_L_E1_RISE_mag_RISE__D3.1"
+    ],
+    "D4515": [
+     "LED_magnitude_indicator_L_E1_RISE_mag_RISE__D4.1"
+    ],
+    "D4517": [
+     "LED_magnitude_indicator_L_E1_FALL_mag_FALL__D1.1"
+    ],
+    "D4518": [
+     "LED_magnitude_indicator_L_E1_FALL_mag_FALL__D2.1"
+    ],
+    "D4519": [
+     "LED_magnitude_indicator_L_E1_FALL_mag_FALL__D3.1"
+    ],
+    "D4520": [
+     "LED_magnitude_indicator_L_E1_FALL_mag_FALL__D4.1"
+    ],
+    "RB4514": [
+     "LED_magnitude_indicator_L_E1_RISE_mag_RISE__R_SENSE.0"
+    ],
+    "RB4515": [
+     "LED_magnitude_indicator_L_E1_FALL_mag_FALL__R_SENSE.0"
+    ],
+    "U4548": [
+     "LED_PACK_OPA4196IDR_1.1",
+     "LED_PACK_OPA4196IDR_1.2",
+     "LED_PACK_OPA4196IDR_1.3",
+     "LED_PACK_OPA4196IDR_1.4",
+     "LED_PACK_OPA4196IDR_1.5"
+    ]
+   }
+  },
+  {
+   "instance": "E6",
+   "family": "envelope",
+   "ic": "U4602",
+   "package_key": "CORE_input_fault_switch_J_E1_SIG_SIG__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C4615": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_SIG__U_0.0"
+    ],
+    "C4616": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_SIG__U_1.0"
+    ],
+    "R4605": [
+     "CORE_input_fault_switch_J_E1_SIG_SIG__R_EN.0"
+    ],
+    "R4606": [
+     "CORE_input_fault_switch_J_E1_SIG_SIG__R_DRIVE.0"
+    ],
+    "R4607": [
+     "CORE_high_impedance_input_J_E1_SIG_SIG__R_PD.0"
+    ],
+    "R4608": [
+     "CORE_high_impedance_input_J_E1_SIG_SIG__R_LIMIT.0"
+    ],
+    "U4602": [
+     "CORE_input_fault_switch_J_E1_SIG_SIG__U.1",
+     "CORE_input_fault_switch_J_E1_SIG_SIG__U.2",
+     "CORE_input_fault_switch_J_E1_SIG_SIG__U.3",
+     "CORE_input_fault_switch_J_E1_SIG_SIG__U.4",
+     "CORE_input_fault_switch_J_E1_SIG_SIG__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "E6",
+   "family": "envelope",
+   "ic": "U4603",
+   "package_key": "CORE_input_fault_switch_J_E1_SIG_RISE__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C4617": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_RISE__U_0.0"
+    ],
+    "C4618": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_RISE__U_1.0"
+    ],
+    "R4609": [
+     "CORE_input_fault_switch_J_E1_SIG_RISE__R_EN.0"
+    ],
+    "R4610": [
+     "CORE_input_fault_switch_J_E1_SIG_RISE__R_DRIVE.0"
+    ],
+    "R4611": [
+     "CORE_high_impedance_input_J_E1_SIG_RISE__R_PD.0"
+    ],
+    "R4612": [
+     "CORE_high_impedance_input_J_E1_SIG_RISE__R_LIMIT.0"
+    ],
+    "U4603": [
+     "CORE_input_fault_switch_J_E1_SIG_RISE__U.1",
+     "CORE_input_fault_switch_J_E1_SIG_RISE__U.2",
+     "CORE_input_fault_switch_J_E1_SIG_RISE__U.3",
+     "CORE_input_fault_switch_J_E1_SIG_RISE__U.4",
+     "CORE_input_fault_switch_J_E1_SIG_RISE__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "E6",
+   "family": "envelope",
+   "ic": "U4604",
+   "package_key": "CORE_input_fault_switch_J_E1_SIG_FALL__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C4619": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_FALL__U_0.0"
+    ],
+    "C4620": [
+     "C_DEC_CORE_input_fault_switch_J_E1_SIG_FALL__U_1.0"
+    ],
+    "R4613": [
+     "CORE_input_fault_switch_J_E1_SIG_FALL__R_EN.0"
+    ],
+    "R4614": [
+     "CORE_input_fault_switch_J_E1_SIG_FALL__R_DRIVE.0"
+    ],
+    "R4615": [
+     "CORE_high_impedance_input_J_E1_SIG_FALL__R_PD.0"
+    ],
+    "R4616": [
+     "CORE_high_impedance_input_J_E1_SIG_FALL__R_LIMIT.0"
+    ],
+    "U4604": [
+     "CORE_input_fault_switch_J_E1_SIG_FALL__U.1",
+     "CORE_input_fault_switch_J_E1_SIG_FALL__U.2",
+     "CORE_input_fault_switch_J_E1_SIG_FALL__U.3",
+     "CORE_input_fault_switch_J_E1_SIG_FALL__U.4",
+     "CORE_input_fault_switch_J_E1_SIG_FALL__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "E6",
+   "family": "envelope",
+   "ic": "U4646",
+   "package_key": "CORE_PACK_OPA4196IDR_4",
+   "from_board": "JR",
+   "function": "high impedance input",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C4672": [
+     "C_DEC_CORE_PACK_OPA4196IDR_4_0.0"
+    ],
+    "C4673": [
+     "C_DEC_CORE_PACK_OPA4196IDR_4_1.0"
+    ],
+    "D4601": [
+     "CORE_high_impedance_input_J_E1_SIG_SIG__D.1"
+    ],
+    "D4602": [
+     "CORE_high_impedance_input_J_E1_SIG_RISE__D.1"
+    ],
+    "D4603": [
+     "CORE_high_impedance_input_J_E1_SIG_FALL__D.1"
+    ],
+    "RB4605": [
+     "CORE_general_output_J_E1_SIG_ENV__R_ISO_A.0"
+    ],
+    "RB4606": [
+     "CORE_general_output_J_E1_SIG_ENV__R_ISO_B.0"
+    ],
+    "U4646": [
+     "CORE_PACK_OPA4196IDR_4.1",
+     "CORE_PACK_OPA4196IDR_4.2",
+     "CORE_PACK_OPA4196IDR_4.3",
+     "CORE_PACK_OPA4196IDR_4.4",
+     "CORE_PACK_OPA4196IDR_4.5"
+    ]
+   }
+  },
+  {
+   "instance": "E6",
+   "family": "envelope",
+   "ic": "U4647",
+   "package_key": "LED_PACK_OPA4196IDR_0",
+   "from_board": "JR",
+   "function": "general output",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C4674": [
+     "C_DEC_LED_PACK_OPA4196IDR_0_0.0"
+    ],
+    "C4675": [
+     "C_DEC_LED_PACK_OPA4196IDR_0_1.0"
+    ],
+    "D4607": [
+     "LED_magnitude_indicator_L_E1_SIG_mag_SIG__D1.1"
+    ],
+    "D4608": [
+     "LED_magnitude_indicator_L_E1_SIG_mag_SIG__D2.1"
+    ],
+    "D4609": [
+     "LED_magnitude_indicator_L_E1_SIG_mag_SIG__D3.1"
+    ],
+    "D4610": [
+     "LED_magnitude_indicator_L_E1_SIG_mag_SIG__D4.1"
+    ],
+    "RB4607": [
+     "CORE_general_output_J_E1_SIG_BIP__R_ISO_A.0"
+    ],
+    "RB4608": [
+     "CORE_general_output_J_E1_SIG_BIP__R_ISO_B.0"
+    ],
+    "RB4609": [
+     "CORE_general_output_J_E1_SIG_EOC__R_ISO_A.0"
+    ],
+    "RB4610": [
+     "CORE_general_output_J_E1_SIG_EOC__R_ISO_B.0"
+    ],
+    "RB4611": [
+     "CORE_general_output_J_E1_SIG_STG__R_ISO_A.0"
+    ],
+    "RB4612": [
+     "CORE_general_output_J_E1_SIG_STG__R_ISO_B.0"
+    ],
+    "RB4613": [
+     "LED_magnitude_indicator_L_E1_SIG_mag_SIG__R_SENSE.0"
+    ],
+    "U4647": [
+     "LED_PACK_OPA4196IDR_0.1",
+     "LED_PACK_OPA4196IDR_0.2",
+     "LED_PACK_OPA4196IDR_0.3",
+     "LED_PACK_OPA4196IDR_0.4",
+     "LED_PACK_OPA4196IDR_0.5"
+    ]
+   }
+  },
+  {
+   "instance": "E6",
+   "family": "envelope",
+   "ic": "U4648",
+   "package_key": "LED_PACK_OPA4196IDR_1",
+   "from_board": "JR",
+   "function": "magnitude indicator",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C4676": [
+     "C_DEC_LED_PACK_OPA4196IDR_1_0.0"
+    ],
+    "C4677": [
+     "C_DEC_LED_PACK_OPA4196IDR_1_1.0"
+    ],
+    "D4612": [
+     "LED_magnitude_indicator_L_E1_RISE_mag_RISE__D1.1"
+    ],
+    "D4613": [
+     "LED_magnitude_indicator_L_E1_RISE_mag_RISE__D2.1"
+    ],
+    "D4614": [
+     "LED_magnitude_indicator_L_E1_RISE_mag_RISE__D3.1"
+    ],
+    "D4615": [
+     "LED_magnitude_indicator_L_E1_RISE_mag_RISE__D4.1"
+    ],
+    "D4617": [
+     "LED_magnitude_indicator_L_E1_FALL_mag_FALL__D1.1"
+    ],
+    "D4618": [
+     "LED_magnitude_indicator_L_E1_FALL_mag_FALL__D2.1"
+    ],
+    "D4619": [
+     "LED_magnitude_indicator_L_E1_FALL_mag_FALL__D3.1"
+    ],
+    "D4620": [
+     "LED_magnitude_indicator_L_E1_FALL_mag_FALL__D4.1"
+    ],
+    "RB4614": [
+     "LED_magnitude_indicator_L_E1_RISE_mag_RISE__R_SENSE.0"
+    ],
+    "RB4615": [
+     "LED_magnitude_indicator_L_E1_FALL_mag_FALL__R_SENSE.0"
+    ],
+    "U4648": [
+     "LED_PACK_OPA4196IDR_1.1",
+     "LED_PACK_OPA4196IDR_1.2",
+     "LED_PACK_OPA4196IDR_1.3",
+     "LED_PACK_OPA4196IDR_1.4",
+     "LED_PACK_OPA4196IDR_1.5"
+    ]
+   }
+  },
+  {
+   "instance": "W1",
+   "family": "wavefolder",
+   "ic": "U5202",
+   "package_key": "CORE_input_fault_switch_J_W2_IN_IN__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C5220": [
+     "CORE_C_DEC_input_fault_switch_J_W2_IN_IN__U_0.0"
+    ],
+    "C5221": [
+     "CORE_C_DEC_input_fault_switch_J_W2_IN_IN__U_1.0"
+    ],
+    "R5205": [
+     "CORE_input_fault_switch_J_W2_IN_IN__R_EN.0"
+    ],
+    "R5206": [
+     "CORE_input_fault_switch_J_W2_IN_IN__R_DRIVE.0"
+    ],
+    "R5207": [
+     "CORE_high_impedance_input_J_W2_IN_IN__R_PD.0"
+    ],
+    "R5208": [
+     "CORE_high_impedance_input_J_W2_IN_IN__R_LIMIT.0"
+    ],
+    "U5202": [
+     "CORE_input_fault_switch_J_W2_IN_IN__U.1",
+     "CORE_input_fault_switch_J_W2_IN_IN__U.2",
+     "CORE_input_fault_switch_J_W2_IN_IN__U.3",
+     "CORE_input_fault_switch_J_W2_IN_IN__U.4",
+     "CORE_input_fault_switch_J_W2_IN_IN__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "W1",
+   "family": "wavefolder",
+   "ic": "U5203",
+   "package_key": "CORE_input_fault_switch_J_W2_IN_FOLD__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C5222": [
+     "CORE_C_DEC_input_fault_switch_J_W2_IN_FOLD__U_0.0"
+    ],
+    "C5223": [
+     "CORE_C_DEC_input_fault_switch_J_W2_IN_FOLD__U_1.0"
+    ],
+    "R5209": [
+     "CORE_input_fault_switch_J_W2_IN_FOLD__R_EN.0"
+    ],
+    "R5210": [
+     "CORE_input_fault_switch_J_W2_IN_FOLD__R_DRIVE.0"
+    ],
+    "R5211": [
+     "CORE_high_impedance_input_J_W2_IN_FOLD__R_PD.0"
+    ],
+    "R5212": [
+     "CORE_high_impedance_input_J_W2_IN_FOLD__R_LIMIT.0"
+    ],
+    "U5203": [
+     "CORE_input_fault_switch_J_W2_IN_FOLD__U.1",
+     "CORE_input_fault_switch_J_W2_IN_FOLD__U.2",
+     "CORE_input_fault_switch_J_W2_IN_FOLD__U.3",
+     "CORE_input_fault_switch_J_W2_IN_FOLD__U.4",
+     "CORE_input_fault_switch_J_W2_IN_FOLD__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "W1",
+   "family": "wavefolder",
+   "ic": "U5204",
+   "package_key": "CORE_input_fault_switch_J_W2_IN_BIAS__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C5224": [
+     "CORE_C_DEC_input_fault_switch_J_W2_IN_BIAS__U_0.0"
+    ],
+    "C5225": [
+     "CORE_C_DEC_input_fault_switch_J_W2_IN_BIAS__U_1.0"
+    ],
+    "R5213": [
+     "CORE_input_fault_switch_J_W2_IN_BIAS__R_EN.0"
+    ],
+    "R5214": [
+     "CORE_input_fault_switch_J_W2_IN_BIAS__R_DRIVE.0"
+    ],
+    "R5215": [
+     "CORE_high_impedance_input_J_W2_IN_BIAS__R_PD.0"
+    ],
+    "R5216": [
+     "CORE_high_impedance_input_J_W2_IN_BIAS__R_LIMIT.0"
+    ],
+    "U5204": [
+     "CORE_input_fault_switch_J_W2_IN_BIAS__U.1",
+     "CORE_input_fault_switch_J_W2_IN_BIAS__U.2",
+     "CORE_input_fault_switch_J_W2_IN_BIAS__U.3",
+     "CORE_input_fault_switch_J_W2_IN_BIAS__U.4",
+     "CORE_input_fault_switch_J_W2_IN_BIAS__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "W1",
+   "family": "wavefolder",
+   "ic": "U5212",
+   "package_key": "CORE_PACK_OPA4196IDR_5",
+   "from_board": "JR",
+   "function": "high impedance input",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C5240": [
+     "CORE_C_DEC_PACK_OPA4196IDR_5_0.0"
+    ],
+    "C5241": [
+     "CORE_C_DEC_PACK_OPA4196IDR_5_1.0"
+    ],
+    "D5201": [
+     "CORE_high_impedance_input_J_W2_IN_IN__D.1"
+    ],
+    "D5202": [
+     "CORE_high_impedance_input_J_W2_IN_FOLD__D.1"
+    ],
+    "D5203": [
+     "CORE_high_impedance_input_J_W2_IN_BIAS__D.1"
+    ],
+    "R5271": [
+     "CORE_general_output_J_W2_IN_OUT__R_ISO_A.0"
+    ],
+    "R5272": [
+     "CORE_general_output_J_W2_IN_OUT__R_ISO_B.0"
+    ],
+    "U5212": [
+     "CORE_PACK_OPA4196IDR_5.1",
+     "CORE_PACK_OPA4196IDR_5.2",
+     "CORE_PACK_OPA4196IDR_5.3",
+     "CORE_PACK_OPA4196IDR_5.4",
+     "CORE_PACK_OPA4196IDR_5.5"
+    ]
+   }
+  },
+  {
+   "instance": "W1",
+   "family": "wavefolder",
+   "ic": "U5213",
+   "package_key": "LED_PACK_OPA4196IDR_0",
+   "from_board": "JR",
+   "function": "magnitude indicator",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C5242": [
+     "LED_C_DEC_PACK_OPA4196IDR_0_0.0"
+    ],
+    "C5243": [
+     "LED_C_DEC_PACK_OPA4196IDR_0_1.0"
+    ],
+    "D5214": [
+     "LED_magnitude_indicator_L_W2_IN_mag_IN__D1.1"
+    ],
+    "D5215": [
+     "LED_magnitude_indicator_L_W2_IN_mag_IN__D2.1"
+    ],
+    "D5216": [
+     "LED_magnitude_indicator_L_W2_IN_mag_IN__D3.1"
+    ],
+    "D5217": [
+     "LED_magnitude_indicator_L_W2_IN_mag_IN__D4.1"
+    ],
+    "D5219": [
+     "LED_magnitude_indicator_L_W2_FOLD_mag_FOLD__D1.1"
+    ],
+    "D5220": [
+     "LED_magnitude_indicator_L_W2_FOLD_mag_FOLD__D2.1"
+    ],
+    "D5221": [
+     "LED_magnitude_indicator_L_W2_FOLD_mag_FOLD__D3.1"
+    ],
+    "D5222": [
+     "LED_magnitude_indicator_L_W2_FOLD_mag_FOLD__D4.1"
+    ],
+    "D5224": [
+     "LED_magnitude_indicator_L_W2_BIAS_mag_BIAS__D1.1"
+    ],
+    "D5225": [
+     "LED_magnitude_indicator_L_W2_BIAS_mag_BIAS__D2.1"
+    ],
+    "D5226": [
+     "LED_magnitude_indicator_L_W2_BIAS_mag_BIAS__D3.1"
+    ],
+    "D5227": [
+     "LED_magnitude_indicator_L_W2_BIAS_mag_BIAS__D4.1"
+    ],
+    "R5273": [
+     "LED_magnitude_indicator_L_W2_IN_mag_IN__R_SENSE.0"
+    ],
+    "R5274": [
+     "LED_magnitude_indicator_L_W2_FOLD_mag_FOLD__R_SENSE.0"
+    ],
+    "R5275": [
+     "LED_magnitude_indicator_L_W2_BIAS_mag_BIAS__R_SENSE.0"
+    ],
+    "U5213": [
+     "LED_PACK_OPA4196IDR_0.1",
+     "LED_PACK_OPA4196IDR_0.2",
+     "LED_PACK_OPA4196IDR_0.3",
+     "LED_PACK_OPA4196IDR_0.4",
+     "LED_PACK_OPA4196IDR_0.5"
+    ]
+   }
+  },
+  {
+   "instance": "M4A",
+   "family": "mix4_vca",
+   "ic": "U8302",
+   "package_key": "G1_input_fault_switch_J_M4A_1_1__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8316": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_1__U_0.0"
+    ],
+    "C8317": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_1__U_1.0"
+    ],
+    "R8305": [
+     "G1_input_fault_switch_J_M4A_1_1__R_EN.0"
+    ],
+    "R8306": [
+     "G1_input_fault_switch_J_M4A_1_1__R_DRIVE.0"
+    ],
+    "R8307": [
+     "G1_high_impedance_input_J_M4A_1_1__R_PD.0"
+    ],
+    "R8308": [
+     "G1_high_impedance_input_J_M4A_1_1__R_LIMIT.0"
+    ],
+    "U8302": [
+     "G1_input_fault_switch_J_M4A_1_1__U.1",
+     "G1_input_fault_switch_J_M4A_1_1__U.2",
+     "G1_input_fault_switch_J_M4A_1_1__U.3",
+     "G1_input_fault_switch_J_M4A_1_1__U.4",
+     "G1_input_fault_switch_J_M4A_1_1__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "M4A",
+   "family": "mix4_vca",
+   "ic": "U8303",
+   "package_key": "G1_input_fault_switch_J_M4A_1_2__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8318": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_2__U_0.0"
+    ],
+    "C8319": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_2__U_1.0"
+    ],
+    "R8315": [
+     "G1_input_fault_switch_J_M4A_1_2__R_EN.0"
+    ],
+    "R8316": [
+     "G1_input_fault_switch_J_M4A_1_2__R_DRIVE.0"
+    ],
+    "R8317": [
+     "G1_high_impedance_input_J_M4A_1_2__R_PD.0"
+    ],
+    "R8318": [
+     "G1_high_impedance_input_J_M4A_1_2__R_LIMIT.0"
+    ],
+    "U8303": [
+     "G1_input_fault_switch_J_M4A_1_2__U.1",
+     "G1_input_fault_switch_J_M4A_1_2__U.2",
+     "G1_input_fault_switch_J_M4A_1_2__U.3",
+     "G1_input_fault_switch_J_M4A_1_2__U.4",
+     "G1_input_fault_switch_J_M4A_1_2__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "M4A",
+   "family": "mix4_vca",
+   "ic": "U8304",
+   "package_key": "G1_input_fault_switch_J_M4A_1_3__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8320": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_3__U_0.0"
+    ],
+    "C8321": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_3__U_1.0"
+    ],
+    "R8325": [
+     "G1_input_fault_switch_J_M4A_1_3__R_EN.0"
+    ],
+    "R8326": [
+     "G1_input_fault_switch_J_M4A_1_3__R_DRIVE.0"
+    ],
+    "R8327": [
+     "G1_high_impedance_input_J_M4A_1_3__R_PD.0"
+    ],
+    "R8328": [
+     "G1_high_impedance_input_J_M4A_1_3__R_LIMIT.0"
+    ],
+    "U8304": [
+     "G1_input_fault_switch_J_M4A_1_3__U.1",
+     "G1_input_fault_switch_J_M4A_1_3__U.2",
+     "G1_input_fault_switch_J_M4A_1_3__U.3",
+     "G1_input_fault_switch_J_M4A_1_3__U.4",
+     "G1_input_fault_switch_J_M4A_1_3__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "M4A",
+   "family": "mix4_vca",
+   "ic": "U8305",
+   "package_key": "G1_input_fault_switch_J_M4A_1_4__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8322": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_4__U_0.0"
+    ],
+    "C8323": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_4__U_1.0"
+    ],
+    "R8335": [
+     "G1_input_fault_switch_J_M4A_1_4__R_EN.0"
+    ],
+    "R8336": [
+     "G1_input_fault_switch_J_M4A_1_4__R_DRIVE.0"
+    ],
+    "R8337": [
+     "G1_high_impedance_input_J_M4A_1_4__R_PD.0"
+    ],
+    "R8338": [
+     "G1_high_impedance_input_J_M4A_1_4__R_LIMIT.0"
+    ],
+    "U8305": [
+     "G1_input_fault_switch_J_M4A_1_4__U.1",
+     "G1_input_fault_switch_J_M4A_1_4__U.2",
+     "G1_input_fault_switch_J_M4A_1_4__U.3",
+     "G1_input_fault_switch_J_M4A_1_4__U.4",
+     "G1_input_fault_switch_J_M4A_1_4__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "M4A",
+   "family": "mix4_vca",
+   "ic": "U8306",
+   "package_key": "G1_input_fault_switch_J_M4A_1_ATTEN__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8324": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_ATTEN__U_0.0"
+    ],
+    "C8325": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_ATTEN__U_1.0"
+    ],
+    "R8350": [
+     "G1_input_fault_switch_J_M4A_1_ATTEN__R_EN.0"
+    ],
+    "R8351": [
+     "G1_input_fault_switch_J_M4A_1_ATTEN__R_DRIVE.0"
+    ],
+    "R8352": [
+     "G1_high_impedance_input_J_M4A_1_ATTEN__R_PD.0"
+    ],
+    "R8353": [
+     "G1_high_impedance_input_J_M4A_1_ATTEN__R_LIMIT.0"
+    ],
+    "U8306": [
+     "G1_input_fault_switch_J_M4A_1_ATTEN__U.1",
+     "G1_input_fault_switch_J_M4A_1_ATTEN__U.2",
+     "G1_input_fault_switch_J_M4A_1_ATTEN__U.3",
+     "G1_input_fault_switch_J_M4A_1_ATTEN__U.4",
+     "G1_input_fault_switch_J_M4A_1_ATTEN__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "M4A",
+   "family": "mix4_vca",
+   "ic": "U8314",
+   "package_key": "G1_PACK_OPA4196IDR_5",
+   "from_board": "JR",
+   "function": "high impedance input",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8344": [
+     "G2_C_DEC_clip_detector_L_M4A_SUM_clip_SUM__UN_0.0"
+    ],
+    "C8345": [
+     "G2_C_DEC_clip_detector_L_M4A_SUM_clip_SUM__UN_1.0"
+    ],
+    "D8308": [
+     "G1_high_impedance_input_J_M4A_1_1__D.1"
+    ],
+    "D8309": [
+     "G1_high_impedance_input_J_M4A_1_2__D.1"
+    ],
+    "D8310": [
+     "G1_high_impedance_input_J_M4A_1_3__D.1"
+    ],
+    "D8311": [
+     "G1_high_impedance_input_J_M4A_1_4__D.1"
+    ],
+    "U8314": [
+     "G1_PACK_OPA4196IDR_5.1",
+     "G1_PACK_OPA4196IDR_5.2",
+     "G1_PACK_OPA4196IDR_5.3",
+     "G1_PACK_OPA4196IDR_5.4",
+     "G1_PACK_OPA4196IDR_5.5"
+    ]
+   }
+  },
+  {
+   "instance": "M4A",
+   "family": "mix4_vca",
+   "ic": "U8315",
+   "package_key": "G2_clip_detector_L_M4A_SUM_clip_SUM__UP",
+   "from_board": "JR",
+   "function": "clip detector",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8328": [
+     "G1_C_DEC_PACK_OPA4197IPWR_0_0.0"
+    ],
+    "C8329": [
+     "G1_C_DEC_PACK_OPA4197IPWR_0_1.0"
+    ],
+    "R8389": [
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__R_TOP.0"
+    ],
+    "R8390": [
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__R_BOT.0"
+    ],
+    "R8391": [
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__R_LED.0"
+    ],
+    "U8315": [
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__UP.1",
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__UP.2",
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__UP.3"
+    ]
+   }
+  },
+  {
+   "instance": "M4A",
+   "family": "mix4_vca",
+   "ic": "U8316",
+   "package_key": "G2_clip_detector_L_M4A_SUM_clip_SUM__UN",
+   "from_board": "JR",
+   "function": "clip detector",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8330": [
+     "G1_C_DEC_PACK_OPA4196IDR_0_0.0"
+    ],
+    "C8331": [
+     "G1_C_DEC_PACK_OPA4196IDR_0_1.0"
+    ],
+    "U8316": [
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__UN.1",
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__UN.2",
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__UN.3"
+    ]
+   }
+  },
+  {
+   "instance": "M4A",
+   "family": "mix4_vca",
+   "ic": "U8317",
+   "package_key": "G2_PACK_OPA4196IDR_0",
+   "from_board": "JR",
+   "function": "high impedance input",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8346": [
+     "G2_C_DEC_PACK_OPA4196IDR_0_0.0"
+    ],
+    "C8347": [
+     "G2_C_DEC_PACK_OPA4196IDR_0_1.0"
+    ],
+    "D8312": [
+     "G1_high_impedance_input_J_M4A_1_ATTEN__D.1"
+    ],
+    "D8315": [
+     "G2_magnitude_indicator_L_M4A_1_mag_1__D1.1"
+    ],
+    "D8316": [
+     "G2_magnitude_indicator_L_M4A_1_mag_1__D2.1"
+    ],
+    "D8317": [
+     "G2_magnitude_indicator_L_M4A_1_mag_1__D3.1"
+    ],
+    "D8318": [
+     "G2_magnitude_indicator_L_M4A_1_mag_1__D4.1"
+    ],
+    "D8319": [
+     "G2_magnitude_indicator_L_M4A_2_mag_2__D1.1"
+    ],
+    "D8320": [
+     "G2_magnitude_indicator_L_M4A_2_mag_2__D2.1"
+    ],
+    "D8321": [
+     "G2_magnitude_indicator_L_M4A_2_mag_2__D3.1"
+    ],
+    "D8322": [
+     "G2_magnitude_indicator_L_M4A_2_mag_2__D4.1"
+    ],
+    "R8381": [
+     "G1_general_output_J_M4A_1_SUM__R_ISO_A.0"
+    ],
+    "R8382": [
+     "G1_general_output_J_M4A_1_SUM__R_ISO_B.0"
+    ],
+    "R8383": [
+     "G2_magnitude_indicator_L_M4A_1_mag_1__R_SENSE.0"
+    ],
+    "R8384": [
+     "G2_magnitude_indicator_L_M4A_2_mag_2__R_SENSE.0"
+    ],
+    "U8317": [
+     "G2_PACK_OPA4196IDR_0.1",
+     "G2_PACK_OPA4196IDR_0.2",
+     "G2_PACK_OPA4196IDR_0.3",
+     "G2_PACK_OPA4196IDR_0.4",
+     "G2_PACK_OPA4196IDR_0.5"
+    ]
+   }
+  },
+  {
+   "instance": "M4A",
+   "family": "mix4_vca",
+   "ic": "U8319",
+   "package_key": "IO_EXTRA_19",
+   "from_board": "JR",
+   "function": "clip detector",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8350": [
+     "C_DEC_IO_EXTRA_50"
+    ],
+    "C8351": [
+     "C_DEC_IO_EXTRA_51"
+    ],
+    "U8319": [
+     "IO_EXTRA_19.1",
+     "IO_EXTRA_19.2",
+     "IO_EXTRA_19.3",
+     "IO_EXTRA_19.4",
+     "IO_EXTRA_19.5"
+    ]
+   }
+  },
+  {
+   "instance": "M4B",
+   "family": "mix4_vca",
+   "ic": "U8402",
+   "package_key": "G1_input_fault_switch_J_M4A_1_1__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8416": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_1__U_0.0"
+    ],
+    "C8417": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_1__U_1.0"
+    ],
+    "R8405": [
+     "G1_input_fault_switch_J_M4A_1_1__R_EN.0"
+    ],
+    "R8406": [
+     "G1_input_fault_switch_J_M4A_1_1__R_DRIVE.0"
+    ],
+    "R8407": [
+     "G1_high_impedance_input_J_M4A_1_1__R_PD.0"
+    ],
+    "R8408": [
+     "G1_high_impedance_input_J_M4A_1_1__R_LIMIT.0"
+    ],
+    "U8402": [
+     "G1_input_fault_switch_J_M4A_1_1__U.1",
+     "G1_input_fault_switch_J_M4A_1_1__U.2",
+     "G1_input_fault_switch_J_M4A_1_1__U.3",
+     "G1_input_fault_switch_J_M4A_1_1__U.4",
+     "G1_input_fault_switch_J_M4A_1_1__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "M4B",
+   "family": "mix4_vca",
+   "ic": "U8403",
+   "package_key": "G1_input_fault_switch_J_M4A_1_2__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8418": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_2__U_0.0"
+    ],
+    "C8419": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_2__U_1.0"
+    ],
+    "R8415": [
+     "G1_input_fault_switch_J_M4A_1_2__R_EN.0"
+    ],
+    "R8416": [
+     "G1_input_fault_switch_J_M4A_1_2__R_DRIVE.0"
+    ],
+    "R8417": [
+     "G1_high_impedance_input_J_M4A_1_2__R_PD.0"
+    ],
+    "R8418": [
+     "G1_high_impedance_input_J_M4A_1_2__R_LIMIT.0"
+    ],
+    "U8403": [
+     "G1_input_fault_switch_J_M4A_1_2__U.1",
+     "G1_input_fault_switch_J_M4A_1_2__U.2",
+     "G1_input_fault_switch_J_M4A_1_2__U.3",
+     "G1_input_fault_switch_J_M4A_1_2__U.4",
+     "G1_input_fault_switch_J_M4A_1_2__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "M4B",
+   "family": "mix4_vca",
+   "ic": "U8404",
+   "package_key": "G1_input_fault_switch_J_M4A_1_3__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8420": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_3__U_0.0"
+    ],
+    "C8421": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_3__U_1.0"
+    ],
+    "R8425": [
+     "G1_input_fault_switch_J_M4A_1_3__R_EN.0"
+    ],
+    "R8426": [
+     "G1_input_fault_switch_J_M4A_1_3__R_DRIVE.0"
+    ],
+    "R8427": [
+     "G1_high_impedance_input_J_M4A_1_3__R_PD.0"
+    ],
+    "R8428": [
+     "G1_high_impedance_input_J_M4A_1_3__R_LIMIT.0"
+    ],
+    "U8404": [
+     "G1_input_fault_switch_J_M4A_1_3__U.1",
+     "G1_input_fault_switch_J_M4A_1_3__U.2",
+     "G1_input_fault_switch_J_M4A_1_3__U.3",
+     "G1_input_fault_switch_J_M4A_1_3__U.4",
+     "G1_input_fault_switch_J_M4A_1_3__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "M4B",
+   "family": "mix4_vca",
+   "ic": "U8405",
+   "package_key": "G1_input_fault_switch_J_M4A_1_4__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8422": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_4__U_0.0"
+    ],
+    "C8423": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_4__U_1.0"
+    ],
+    "R8435": [
+     "G1_input_fault_switch_J_M4A_1_4__R_EN.0"
+    ],
+    "R8436": [
+     "G1_input_fault_switch_J_M4A_1_4__R_DRIVE.0"
+    ],
+    "R8437": [
+     "G1_high_impedance_input_J_M4A_1_4__R_PD.0"
+    ],
+    "R8438": [
+     "G1_high_impedance_input_J_M4A_1_4__R_LIMIT.0"
+    ],
+    "U8405": [
+     "G1_input_fault_switch_J_M4A_1_4__U.1",
+     "G1_input_fault_switch_J_M4A_1_4__U.2",
+     "G1_input_fault_switch_J_M4A_1_4__U.3",
+     "G1_input_fault_switch_J_M4A_1_4__U.4",
+     "G1_input_fault_switch_J_M4A_1_4__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "M4B",
+   "family": "mix4_vca",
+   "ic": "U8406",
+   "package_key": "G1_input_fault_switch_J_M4A_1_ATTEN__U",
+   "from_board": "JR",
+   "function": "input fault switch",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8424": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_ATTEN__U_0.0"
+    ],
+    "C8425": [
+     "G1_C_DEC_input_fault_switch_J_M4A_1_ATTEN__U_1.0"
+    ],
+    "R8450": [
+     "G1_input_fault_switch_J_M4A_1_ATTEN__R_EN.0"
+    ],
+    "R8451": [
+     "G1_input_fault_switch_J_M4A_1_ATTEN__R_DRIVE.0"
+    ],
+    "R8452": [
+     "G1_high_impedance_input_J_M4A_1_ATTEN__R_PD.0"
+    ],
+    "R8453": [
+     "G1_high_impedance_input_J_M4A_1_ATTEN__R_LIMIT.0"
+    ],
+    "U8406": [
+     "G1_input_fault_switch_J_M4A_1_ATTEN__U.1",
+     "G1_input_fault_switch_J_M4A_1_ATTEN__U.2",
+     "G1_input_fault_switch_J_M4A_1_ATTEN__U.3",
+     "G1_input_fault_switch_J_M4A_1_ATTEN__U.4",
+     "G1_input_fault_switch_J_M4A_1_ATTEN__U.5"
+    ]
+   }
+  },
+  {
+   "instance": "M4B",
+   "family": "mix4_vca",
+   "ic": "U8414",
+   "package_key": "G1_PACK_OPA4196IDR_5",
+   "from_board": "JR",
+   "function": "high impedance input",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8444": [
+     "G2_C_DEC_clip_detector_L_M4A_SUM_clip_SUM__UN_0.0"
+    ],
+    "C8445": [
+     "G2_C_DEC_clip_detector_L_M4A_SUM_clip_SUM__UN_1.0"
+    ],
+    "D8408": [
+     "G1_high_impedance_input_J_M4A_1_1__D.1"
+    ],
+    "D8409": [
+     "G1_high_impedance_input_J_M4A_1_2__D.1"
+    ],
+    "D8410": [
+     "G1_high_impedance_input_J_M4A_1_3__D.1"
+    ],
+    "D8411": [
+     "G1_high_impedance_input_J_M4A_1_4__D.1"
+    ],
+    "U8414": [
+     "G1_PACK_OPA4196IDR_5.1",
+     "G1_PACK_OPA4196IDR_5.2",
+     "G1_PACK_OPA4196IDR_5.3",
+     "G1_PACK_OPA4196IDR_5.4",
+     "G1_PACK_OPA4196IDR_5.5"
+    ]
+   }
+  },
+  {
+   "instance": "M4B",
+   "family": "mix4_vca",
+   "ic": "U8415",
+   "package_key": "G2_clip_detector_L_M4A_SUM_clip_SUM__UP",
+   "from_board": "JR",
+   "function": "clip detector",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8428": [
+     "G1_C_DEC_PACK_OPA4197IPWR_0_0.0"
+    ],
+    "C8429": [
+     "G1_C_DEC_PACK_OPA4197IPWR_0_1.0"
+    ],
+    "R8489": [
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__R_TOP.0"
+    ],
+    "R8490": [
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__R_BOT.0"
+    ],
+    "R8491": [
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__R_LED.0"
+    ],
+    "U8415": [
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__UP.1",
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__UP.2",
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__UP.3"
+    ]
+   }
+  },
+  {
+   "instance": "M4B",
+   "family": "mix4_vca",
+   "ic": "U8416",
+   "package_key": "G2_clip_detector_L_M4A_SUM_clip_SUM__UN",
+   "from_board": "JR",
+   "function": "clip detector",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8430": [
+     "G1_C_DEC_PACK_OPA4196IDR_0_0.0"
+    ],
+    "C8431": [
+     "G1_C_DEC_PACK_OPA4196IDR_0_1.0"
+    ],
+    "U8416": [
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__UN.1",
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__UN.2",
+     "G2_clip_detector_L_M4A_SUM_clip_SUM__UN.3"
+    ]
+   }
+  },
+  {
+   "instance": "M4B",
+   "family": "mix4_vca",
+   "ic": "U8417",
+   "package_key": "G2_PACK_OPA4196IDR_0",
+   "from_board": "JR",
+   "function": "high impedance input",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8446": [
+     "G2_C_DEC_PACK_OPA4196IDR_0_0.0"
+    ],
+    "C8447": [
+     "G2_C_DEC_PACK_OPA4196IDR_0_1.0"
+    ],
+    "D8412": [
+     "G1_high_impedance_input_J_M4A_1_ATTEN__D.1"
+    ],
+    "D8415": [
+     "G2_magnitude_indicator_L_M4A_1_mag_1__D1.1"
+    ],
+    "D8416": [
+     "G2_magnitude_indicator_L_M4A_1_mag_1__D2.1"
+    ],
+    "D8417": [
+     "G2_magnitude_indicator_L_M4A_1_mag_1__D3.1"
+    ],
+    "D8418": [
+     "G2_magnitude_indicator_L_M4A_1_mag_1__D4.1"
+    ],
+    "D8419": [
+     "G2_magnitude_indicator_L_M4A_2_mag_2__D1.1"
+    ],
+    "D8420": [
+     "G2_magnitude_indicator_L_M4A_2_mag_2__D2.1"
+    ],
+    "D8421": [
+     "G2_magnitude_indicator_L_M4A_2_mag_2__D3.1"
+    ],
+    "D8422": [
+     "G2_magnitude_indicator_L_M4A_2_mag_2__D4.1"
+    ],
+    "R8481": [
+     "G1_general_output_J_M4A_1_SUM__R_ISO_A.0"
+    ],
+    "R8482": [
+     "G1_general_output_J_M4A_1_SUM__R_ISO_B.0"
+    ],
+    "R8483": [
+     "G2_magnitude_indicator_L_M4A_1_mag_1__R_SENSE.0"
+    ],
+    "R8484": [
+     "G2_magnitude_indicator_L_M4A_2_mag_2__R_SENSE.0"
+    ],
+    "U8417": [
+     "G2_PACK_OPA4196IDR_0.1",
+     "G2_PACK_OPA4196IDR_0.2",
+     "G2_PACK_OPA4196IDR_0.3",
+     "G2_PACK_OPA4196IDR_0.4",
+     "G2_PACK_OPA4196IDR_0.5"
+    ]
+   }
+  },
+  {
+   "instance": "M4B",
+   "family": "mix4_vca",
+   "ic": "U8418",
+   "package_key": "G2_PACK_OPA4196IDR_1",
+   "from_board": "JR",
+   "function": "magnitude indicator",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8448": [
+     "G2_C_DEC_PACK_OPA4196IDR_1_0.0"
+    ],
+    "C8449": [
+     "G2_C_DEC_PACK_OPA4196IDR_1_1.0"
+    ],
+    "D8423": [
+     "G2_magnitude_indicator_L_M4A_3_mag_3__D1.1"
+    ],
+    "D8424": [
+     "G2_magnitude_indicator_L_M4A_3_mag_3__D2.1"
+    ],
+    "D8425": [
+     "G2_magnitude_indicator_L_M4A_3_mag_3__D3.1"
+    ],
+    "D8426": [
+     "G2_magnitude_indicator_L_M4A_3_mag_3__D4.1"
+    ],
+    "D8427": [
+     "G2_magnitude_indicator_L_M4A_4_mag_4__D1.1"
+    ],
+    "D8428": [
+     "G2_magnitude_indicator_L_M4A_4_mag_4__D2.1"
+    ],
+    "D8429": [
+     "G2_magnitude_indicator_L_M4A_4_mag_4__D3.1"
+    ],
+    "D8430": [
+     "G2_magnitude_indicator_L_M4A_4_mag_4__D4.1"
+    ],
+    "D8431": [
+     "G2_magnitude_indicator_L_M4A_ATTEN_mag_ATTEN__D1.1"
+    ],
+    "D8432": [
+     "G2_magnitude_indicator_L_M4A_ATTEN_mag_ATTEN__D2.1"
+    ],
+    "D8433": [
+     "G2_magnitude_indicator_L_M4A_ATTEN_mag_ATTEN__D3.1"
+    ],
+    "D8434": [
+     "G2_magnitude_indicator_L_M4A_ATTEN_mag_ATTEN__D4.1"
+    ],
+    "D8435": [
+     "G2_magnitude_indicator_L_M4A_SUM_mag_SUM__D1.1"
+    ],
+    "D8436": [
+     "G2_magnitude_indicator_L_M4A_SUM_mag_SUM__D2.1"
+    ],
+    "D8437": [
+     "G2_magnitude_indicator_L_M4A_SUM_mag_SUM__D3.1"
+    ],
+    "D8438": [
+     "G2_magnitude_indicator_L_M4A_SUM_mag_SUM__D4.1"
+    ],
+    "R8485": [
+     "G2_magnitude_indicator_L_M4A_3_mag_3__R_SENSE.0"
+    ],
+    "R8486": [
+     "G2_magnitude_indicator_L_M4A_4_mag_4__R_SENSE.0"
+    ],
+    "R8487": [
+     "G2_magnitude_indicator_L_M4A_ATTEN_mag_ATTEN__R_SENSE.0"
+    ],
+    "R8488": [
+     "G2_magnitude_indicator_L_M4A_SUM_mag_SUM__R_SENSE.0"
+    ],
+    "U8418": [
+     "G2_PACK_OPA4196IDR_1.1",
+     "G2_PACK_OPA4196IDR_1.2",
+     "G2_PACK_OPA4196IDR_1.3",
+     "G2_PACK_OPA4196IDR_1.4",
+     "G2_PACK_OPA4196IDR_1.5"
+    ]
+   }
+  },
+  {
+   "instance": "M4B",
+   "family": "mix4_vca",
+   "ic": "U8419",
+   "package_key": "IO_EXTRA_19",
+   "from_board": "JR",
+   "function": "clip detector",
+   "keep_front_net_fragments": [],
+   "panel_tie": true,
+   "members": {
+    "C8450": [
+     "C_DEC_IO_EXTRA_50"
+    ],
+    "C8451": [
+     "C_DEC_IO_EXTRA_51"
+    ],
+    "U8419": [
+     "IO_EXTRA_19.1",
+     "IO_EXTRA_19.2",
+     "IO_EXTRA_19.3",
+     "IO_EXTRA_19.4",
+     "IO_EXTRA_19.5"
+    ]
+   }
   }
+ ],
+ "panel_tie_kinds": [
+  "panel_tie_input",
+  "panel_tie_output",
+  "panel_tie_clip_pair",
+  "panel_tie_led_pair"
  ]
 }

@@ -54,6 +54,37 @@ def rect_dist(a, b):
     return math.hypot(dx, dy)
 
 
+LINK_ITEMS = (('front_connector', 'front'), ('front_tail', 'front'), ('K_connector', 'K'), ('K_tail', 'K'),
+              ('slot', 'K'))
+
+
+def link_items(rec, geo=None):
+    """(board, item, rect) of one link's connector fields, tails and slot (the slot is cut through K)."""
+    g = geo if geo is not None else rec['geometry']
+    return [(rec['front_board'] if side == 'front' else 'K', name, g[name]) for name, side in LINK_ITEMS]
+
+
+def rects_meet(a, b):
+    """Closed rectangles: touching edges count as meeting (DS-390: a link may not meet another link's items)."""
+    return a[0] <= b[2] and b[0] <= a[2] and a[1] <= b[3] and b[1] <= a[3]
+
+
+def link_contacts(links_, lid, geo):
+    """DS-390 all-links disqualifier, contact half: every pair where an item of link lid (at geo) meets an item of
+    another placed link on the same board."""
+    rec = next(r for r in links_ if r['id'] == lid)
+    mine = link_items(rec, geo)
+    out = []
+    for r in links_:
+        if r['id'] == lid or not r.get('placed') or r.get('gone'):
+            continue
+        for b2, n2, q in link_items(r):
+            for b1, n1, p in mine:
+                if b1 == b2 and rects_meet(p, q):
+                    out.append({'board': b1, 'item': n1, 'other_link': r['id'], 'other_item': n2})
+    return out
+
+
 def positions_digest(rec):
     return hashlib.sha256(json.dumps(rec['positions'], sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
@@ -430,6 +461,9 @@ class Gate:
             'displaced_free_positions': {'value': sum(r['free_shift_mm'] is None for r in free),
                                          'rule': 'every displaced part has a free position (DS-60 search as ruled by DS-88: 12 mm own face, K 12 mm other face, 25 mm either face; rays %s)' % json.dumps(self.move, sort_keys=True)},
             'distance_mm': {'value': dist, 'rule': 'at most %.1f mm (ASSUMED)' % self.limit(rec)},
+            'all_links_contacts': {'value': link_contacts(self.out, rec['id'], geo),
+                                   'rule': 'DS-390: no item meets another link\'s connector, field, tail or slot (the '
+                                           'screen half of the DS-390 check runs on the chosen sites, site_plan.py)'},
         }
         fm = checks['field_margin_mm']['value']
         checks['field_margin_mm']['passed'] = min(fm.values()) >= FIELD_MARGIN_MM - 1e-9
@@ -439,6 +473,7 @@ class Gate:
         checks['lock_rows_moved']['passed'] = not checks['lock_rows_moved']['value']
         checks['displaced_free_positions']['passed'] = checks['displaced_free_positions']['value'] == 0
         checks['distance_mm']['passed'] = dist <= self.limit(rec) + 1e-9
+        checks['all_links_contacts']['passed'] = not checks['all_links_contacts']['value']
         g0 = rec['geometry']
         return {
             'family': ('translation', 'front extension', 'K extension')[fam], 'offset_mm': list(off),
@@ -452,6 +487,32 @@ class Gate:
             'displaced': disp, 'parts_displaced': free,
             'newly_displaced': [{'board': b, 'ref': r} for b, r in new_parts],
         }
+
+    def other_screens_changed(self, lid, geo):
+        """DS-390 all-links disqualifier, screen half: every other placed link whose gate screens change when link lid
+        moves to geo, with its screens before and after."""
+        moved = [dict(r, geometry=geo) if r['id'] == lid else r for r in self.out]
+        out = {}
+        for r in self.out:
+            if r['id'] == lid or not r.get('placed') or r.get('gone'):
+                continue
+            s = []
+            for links_ in (self.out, moved):
+                self.model.memo_for(None)
+                s.append([list(x) for x in lg.all_screens(self.ctx, lg.placed_index(links_, skip=(r['id'],)),
+                                                          r['front_board'], r['geometry'], lg.rec_own(r))])
+            if s[0] != s[1]:
+                out[r['id']] = {'before': s[0], 'after': s[1]}
+        return out
+
+    def all_links(self, rec, geo):
+        """DS-390: a candidate that changes any other link's screens or meets another link's connector, field, tail
+        or slot is disqualified before any count."""
+        contacts = link_contacts(self.out, rec['id'], geo)
+        changed = self.other_screens_changed(rec['id'], geo)
+        return {'contacts': contacts, 'other_links_screens_changed': changed, 'passed': not contacts and not changed,
+                'rule': 'DS-390: no other link\'s screens change and no item meets another link\'s connector, field, '
+                        'tail or slot (closed rectangles, same board)'}
 
     def conflict(self, rec, geo):
         """Remaining conflict of a failed candidate: every failing screen of the gate with its depth in mm, and the

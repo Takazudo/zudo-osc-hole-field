@@ -76,7 +76,9 @@ class BoundaryTests(unittest.TestCase):
         self.assertEqual(report['forbidden_crossings'],[])
         self.assertEqual(report['module_count'],33)
         self.assertEqual(report['fixed_uid_count'],438)
-        self.assertEqual(len([r for r in report['local_raw_sensitive_nets'] if r['net'].endswith('_TIP')]),180)
+        # Addendum 11 T2 (DS-381). Old: 180 local _TIP nets. New: 143. Reason: the 22 input and 15 output tips of the
+        # S3 instances cross JR-K as ruled panel ties (panel_tie_input, panel_tie_output) and are no longer local.
+        self.assertEqual(len([r for r in report['local_raw_sensitive_nets'] if r['net'].endswith('_TIP')]),143)
         jack=next(r for r in report['area_lower_bounds'] if r['region']=='jack')
         self.assertLess(jack['courtyard_sum_mm2'],jack['gross_face_area_mm2'])
         self.assertIsNone(jack['usable_area_mm2'])
@@ -190,6 +192,7 @@ class TssopFromMpnTests(unittest.TestCase):
                     cls.packages.setdefault(designator(p, inst), (inst, p))
 
     def test_named_input_buffer_packages_become_opa4197ipwr(self):
+        from design.spec.modules import io_partition
         from design.spec.modules.io_partition import TSSOP_INSTANCE_RETENTION
         swapped = {r for e in TSSOP_INSTANCE_RETENTION if e.get('from_mpn') == 'OPA4196IDR' for r in e['refs']}
         self.assertTrue(swapped)
@@ -197,7 +200,11 @@ class TssopFromMpnTests(unittest.TestCase):
             inst, part = self.packages[ref]
             self.assertEqual((part.value, part.attributes['MPN']), ('OPA4197IPWR', 'OPA4197IPWR'), ref)
             self.assertIn('TSSOP-14', part.footprint, ref)
-            self.assertEqual(part.attributes.get('BoardRegion'), 'jack', ref)
+            # Addendum 11 T2 (DS-381). Old: every swapped package is in the jack region. New: a swapped package that the
+            # S3 move relocates (design/partition/k-block-relocation.json) is in the core region. Reason: the S3 blocks
+            # take whole packages, retained TSSOP ones included, to K; the others stay on their jack board.
+            moved = {r for b in io_partition.K_RELOCATION for r in b['members']}
+            self.assertEqual(part.attributes.get('BoardRegion'), 'core' if ref in moved else 'jack', ref)
 
     def test_other_opa4196_packages_are_unchanged(self):
         from design.spec.modules.io_partition import TSSOP_INSTANCE_RETENTION
@@ -295,7 +302,9 @@ class IndicatorBridgeOneSpan(unittest.TestCase):
         report = build(self.families, self.instances)
         self.assertEqual(report['forbidden_crossings'], [])
         bridge = sorted(x['net'] for x in report['allowed_crossings'] if x['kind'] == INDICATOR_BRIDGE_KIND)
-        self.assertEqual(len(bridge), 22)
+        # Addendum 11 T2 (DS-381, DS-348 way B). Old: 22 one-span bridge nets. New: 52. Reason: the S3 blocks bring 15
+        # more magnitude-indicator bridges (30 nets) to K whole, each LED pair crossing JR-K as one span.
+        self.assertEqual(len(bridge), 52)
         self.assertTrue(all(n.endswith(('_LED_A', '_LED_K')) for n in bridge))
 
 

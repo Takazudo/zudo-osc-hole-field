@@ -20,6 +20,13 @@ AMP_PINS = {m: {'inv': ['2', '6', '9', '13'], 'pairs': {'2': '1', '6': '7', '9':
 AMP_PINS['LM13700M_NOPB'] = {'inv': ['4', '13'], 'pairs': {'4': '5', '13': '12'}}
 
 
+def amp_key(mpn):
+    """The AMP_PINS key of an io-partition MPN, or None. The io MPN writes '/' where the key has '_'
+    (LM13700M/NOPB); before DS-401 the LM13700 key matched no part and its inverting nodes had no M2 rows."""
+    m = (mpn or '').replace('/', '_')
+    return next((a for a in AMP_PINS if m.startswith(a)), None)
+
+
 def world(f):
     return {(p['num'], i): (p['net'], tuple(p['wxy'])) for i, p in enumerate(f['pads'])}
 
@@ -91,7 +98,7 @@ def measure(fps, io):
                 net_pads.setdefault(net, []).append((r, n, xy))
     for u in sorted(by):
         mpn = (io.get(u) or {}).get('mpn') or ''
-        k = next((a for a in AMP_PINS if mpn.startswith(a)), None)
+        k = amp_key(mpn)
         if not k:
             continue
         pn = {n: (net, xy) for n, net, xy in pads[u]}

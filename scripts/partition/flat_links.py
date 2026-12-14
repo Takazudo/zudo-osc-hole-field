@@ -18,6 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ALLOC = 'design/stack/geometry/links/fh12-allocation-candidate.json'
 ALLOC_SUB = 'design/stack/geometry/links/fh12-allocation-candidate-sub.json'
+# Addendum 11 T2 (DS-387 (2)): the S3 state, written by scripts/stack/geometry/link_net_allocation.py --fh12-s3
+ALLOC_S3 = 'design/stack/geometry/links/fh12-allocation-candidate-s3.json'
 GATE = 'design/stack/geometry/links/link-gate.json'
 RUN2E = 'design/stack/geometry/links/fh12-site-run2e.json'
 STACK = 'design/stack/geometry/stack-candidate.json'
@@ -180,6 +182,11 @@ def build(alloc_path=ALLOC, root=ROOT):
             if p['kind'] == 'signal':
                 carried[('EL' if p.get('pass_through') else x['front_board'], p['net'])].add(x['id'])
     jl_p = {pr['net'] for pr in alloc['pass_through_pairs']}
+    # DS-387 (2): a retained GH harness net the allocation freed (it no longer crosses: all its parts are on K after the
+    # S3 move) is listed as ending on K, not as a gap
+    ended = defaultdict(set)
+    for f in alloc.get('s3', {}).get('freed', []):
+        ended[next(x['front_board'] for x in links if x['id'] == f['link'])].add(f['net'])
     disposition, stops = [], []
     for h in part['harnesses']:
         nets = [s['net'] for s in h['signals']]
@@ -203,8 +210,12 @@ def build(alloc_path=ALLOC, root=ROOT):
         else:
             d = 'replaced by a named link'
             by = sorted({l for n in nets for l in carried[(other, n)]})
-            stops += [f'{h["id"]}: {n}' for n in nets if not carried[(other, n)]]
-        disposition.append({'harness': h['id'], 'boards': h['boards'], 'signal_nets': nets, 'disposition': d, 'by': by})
+            stops += [f'{h["id"]}: {n}' for n in nets if not carried[(other, n)] and n not in ended[other]]
+        row = {'harness': h['id'], 'boards': h['boards'], 'signal_nets': nets, 'disposition': d, 'by': by}
+        gone = sorted(n for n in nets if n in ended[other] and not carried[(other, n)])
+        if gone:
+            row['ends_on_K_after_the_S3_move'] = gone
+        disposition.append(row)
     if stops:
         raise Stop('a GH harness carries a signal net that no link or pass-through carries: ' + '; '.join(stops[:6]))
     variant = {'variant': 'FH12 flat links (DS-285)', 'status': 'candidate; unvalidated draft; nothing adopted',

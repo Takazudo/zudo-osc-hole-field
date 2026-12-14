@@ -1,0 +1,133 @@
+{
+ "kind": "Addendum 11 T5 K re-seat planner record (scratch; unvalidated draft; nothing adopted)",
+ "decision": "DS-381, DS-397",
+ "inputs": {
+  "K board (boards/osc-core/osc-core.kicad_pcb at the run)": "f19e845db54b4c9e0d82a21c47fe4eb2366f66cdcfc4413e0ae5299d6b889316",
+  "k-extract.json (k_link_slots_prep/k_extract.py of that board)": "3c86fb0d749aab5010b52423dda710a06ebd6d35641f000afbeb0e61840826b4",
+  "k-zones.json (a11_t4_feasibility/dump_zones.py)": "94c9c1917f809ad21a9e098f1e48bfd670781cc88234cd80d4e9c1e62ca8fd98",
+  "design/stack/geometry/links/link-gate.json": "d53f891ce8aa3eba3bbe9e70d49e1cb2fe0de56c80a8ba4f809e2386027098df",
+  "design/partition/k-block-relocation.json": "c33960690ded83b2d1a24b4411f7949974f022aa4d7c457366f4b2d2f5c1f3ce",
+  "design/reports/io-partition.json": "b63967d2f9b0487bf1b362771cb7bd7a2554f86eb07e90c4e6187e5e4a990eb8",
+  "design/grid/placements.lock.json": "297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8"
+ },
+ "head_drc_K": {
+  "errors": 1214,
+  "by_type": {
+   "items_not_allowed": 39,
+   "shorting_items": 199,
+   "clearance": 499,
+   "hole_clearance": 2,
+   "courtyards_overlap": 199,
+   "npth_inside_courtyard": 4,
+   "copper_edge_clearance": 73,
+   "solder_mask_bridge": 199
+  },
+  "warnings": 601,
+  "unconnected": 499
+ },
+ "runs": {
+  "run11": {
+   "rules": "exact courtyards vs G3 slot keep-out, rule areas, holes, K fields, latch bands, 2.0 mm actuator strips, connectors; DS-339 rows as front_evict/metrics_front.py M1/M2",
+   "moves": 549,
+   "unseated": [
+    "D8414",
+    "U2115",
+    "D5222"
+   ],
+   "scratch_drc_K_no_parity": {
+    "errors": 0,
+    "by_type": {},
+    "warnings": 724,
+    "unconnected": 499
+   },
+   "missing_rules": "the link gate own obstacle test (courtyard box + 0.35 mm, through-hole pad box + 0.3 mm opposite face), trimmer rear-face access, O2/O4 SUB sites; 31 of 33 listed K latch-band cases were not moved"
+  },
+  "run12": {
+   "rules": "run11 plus the link gate own slot/field/latch test, re-seated trimmers on K B (calibration access), O2/O4 SUB pair sites on K F kept free, pre-existing courtyard overlaps",
+   "moves": 597,
+   "violators": 180,
+   "unseated": [
+    "D8414",
+    "RV5105",
+    "U2115",
+    "U2209",
+    "U2216",
+    "U2316",
+    "U8110",
+    "D5222",
+    "D5227"
+   ],
+   "unseated_rows_not_met": {
+    "D5222": [
+     "('C2', 'U5213', '6', 'D5222', 5.0)"
+    ],
+    "D5227": [
+     "('C2', 'U5213', '9', 'D5227', 5.0)"
+    ],
+    "D8414": [
+     "('C2', 'U8413', '2', 'D8414', 5.0)"
+    ],
+    "RV5105": [
+     "('C2', 'U5109', '6', 'RV5105', 5.0)"
+    ],
+    "U2115": [
+     "('C1', 'U2115', None, 'C2143', 3.0)",
+     "('C1', 'U2115', None, 'C2144', 3.0)",
+     "('C2', 'U2115', '13', 'D2116', 5.0)",
+     "('C2', 'U2115', '13', 'D2124', 5.0)",
+     "('C2', 'U2115', '13', 'RV2113', 5.0)",
+     "('C2', 'U2115', '13', 'U2107', 5.0)",
+     "('C2', 'U2115', '6', 'R2197', 5.0)",
+     "('C2', 'U2115', '6', 'R2198', 5.0)",
+     "('C2', 'U2115', '9', 'C2115', 5.0)",
+     "('C2', 'U2115', '9', 'D2108', 5.0)",
+     "('C2', 'U2115', '9', 'Q2106', 5.0)",
+     "('C2', 'U2115', '9', 'R2199', 5.0)"
+    ],
+    "U2209": [
+     "('C1', 'U2209', None, 'C2231', 3.0)",
+     "('C1', 'U2209', None, 'C2232', 3.0)",
+     "('C2', 'U2209', '2', 'Q2201', 5.0)",
+     "('C2', 'U2209', '2', 'RV2208', 5.0)"
+    ],
+    "U2216": [
+     "('C1', 'U2216', None, 'C2245', 3.0)",
+     "('C1', 'U2216', None, 'C2246', 3.0)",
+     "('C2', 'U2216', '2', 'RB2205', 5.0)",
+     "('C2', 'U2216', '2', 'U2207', 5.0)"
+    ],
+    "U2316": [
+     "('C1', 'U2316', None, 'C2345', 3.0)",
+     "('C1', 'U2316', None, 'C2346', 3.0)",
+     "('C2', 'U2316', '2', 'RB2305', 5.0)",
+     "('C2', 'U2316', '2', 'U2307', 5.0)"
+    ],
+    "U8110": [
+     "('C1', 'U8110', None, 'C8135', 3.0)",
+     "('C1', 'U8110', None, 'C8136', 3.0)",
+     "('C2', 'U8110', '13', 'C8113', 5.0)",
+     "('C2', 'U8110', '13', 'R8162', 5.0)",
+     "('C2', 'U8110', '2', 'C8111', 5.0)",
+     "('C2', 'U8110', '2', 'R8150', 5.0)",
+     "('C2', 'U8110', '6', 'C8112', 5.0)",
+     "('C2', 'U8110', '6', 'R8153', 5.0)",
+     "('C2', 'U8110', '6', 'R8154', 5.0)",
+     "('C2', 'U8110', '9', 'R8155', 5.0)",
+     "('C2', 'U8110', '9', 'R8156', 5.0)",
+     "('C2', 'U8110', '9', 'R8157', 5.0)",
+     "('C2', 'U8110', '9', 'R8158', 5.0)",
+     "('C2', 'U8110', '9', 'R8159', 5.0)",
+     "('C2', 'U8110', '9', 'R8160', 5.0)"
+    ]
+   },
+   "scratch_drc_K_no_parity": {
+    "errors": 0,
+    "by_type": {},
+    "warnings": 727,
+    "unconnected": 499
+   },
+   "apply": "a11_t4_feasibility/apply.py through scripts/kicad/run.sh: 597 footprints moved, no other footprint, net, edge, zone or track changed"
+  }
+ },
+ "gate_K1": "NOT MET: run12 leaves 9 unseated parts (limit 3)"
+}

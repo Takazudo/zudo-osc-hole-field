@@ -16,7 +16,17 @@ K_BOARD=ROOT/'boards/osc-core/osc-core.kicad_pcb'
 # keep-out polygons on re-sync; tracks, vias and zones unchanged (K holds no copper).
 # DS-378 (2). Old value: a6519366... New value: 3c2517d8... Reason: UNSELECTED-BULK-3 is re-sited again without the
 # service-aperture term; its one K keep-out polygon moves on re-sync; nothing else in the file changes.
-K_SHA='3c2517d8228869fe61d37f748189737121d9045f219637b379b51aaeeb95276f'
+# Addendum 11 T2 (DS-387 (1)). Old value: 3c2517d8... New value: 1f084c1c... Reason: the S3 move stages 357 JR parts
+# on K and the K re-sync adds their footprints (4122 footprints); K still holds no copper (asserted below).
+# Addendum 11 T4 (DS-391 (2), DS-393 (1)). Old value: 1f084c1c... New value: f19e845d... Reason: the K re-syncs of T4
+# step 1 (post lands TP990018-24/34/36, staged S3 rows, first sync of the T3 K slots and sleeve holes) and step 3
+# (J703502 connector pose); K still holds no copper (asserted below).
+# Addendum 11 T5 (DS-401 (4), DS-403). Old value: f19e845d... New value: 8bf93214... Reason: the K re-sync of step 05
+# (245 re-seated parts and the 357 seated S3 parts at their board poses); K still holds no copper (asserted below).
+# Addendum 11 T5 (DS-404 (1), DS-405 (1)). Old value: 8bf93214... New value: 46e6ab00... Reason: the K re-syncs of step 06
+# (C2143 and C2144 on the opposite face of U2115) and of the DS-405 sleeve collars (128-gon zones); K still holds no
+# copper (asserted below).
+K_SHA='46e6ab004d7f67a1d7ca4453c18a302f035691ca4e156af4e488b2383fed3aad'
 PRE_FA_K_SHA='e866406a65645fb0cc3a126b63c55172b0a8e5a1af2808132dd7665f1f1aa2f1'
 PRE_FA_K_COMMIT='bb199faa055f2bfa7069e88989df0292ea7c3e1e'
 K_GROUPS={'5d905700-2dea-5407-bfdb-7d54a9887d2f':'via','6ad7a8ef-06c4-5daf-8c20-536f50fb0495':'segment',

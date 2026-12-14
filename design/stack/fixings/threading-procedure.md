@@ -1,4 +1,4 @@
-# Threading procedure on the record of the room study: DONE on paper, 62 links in 13 steps, K lowered in 10 stages with at most 16 ends at one height
+# Threading procedure on the record of the room study: DONE on paper, 62 links in 13 steps, K lowered in 11 stages with at most 16 ends at one height
 
 Status: paper procedure on unvalidated drafts; no fit, no strength and no proven assembly. ST-08 part 2 (DS-115), read from the record of ST-02 a8 part 2 (DS-110). Places are named by the nearest panel control of the placement lock, seen from the front of the panel, with the panel coordinates (x from the left edge, y from the top edge, mm) beside them; seen from behind, left and right are swapped. Every figure is a paper result: the page claims no fit, no strength and no proven assembly.
 
@@ -11,12 +11,12 @@ Screened per slot: the front connectors, front tails and slots of every other li
 1. Solder the parts of JL, JR, P and the three adapters. Every lead on the rear faces of JL, JR, P and the adapters is cut to 1 mm or less when the part is soldered (DS-88). (83 parts; P 49, JL 21, JR 12, O3 1, listed below)
 2. Solder the panel hardware with the panel as the fixture, and fit the P unit with EL on its six rigid pairs (DS-43).
 3. Fit the brass posts on the front boards from the panel side: JL 6, JR 6, P 6 (DS-43). (18 parts)
-4. Before the panel goes on, push an M3 × 25 mm screw (head at most 5.5 mm, not countersunk) through each sleeve hole from the front of its board and hold the head down with a strip of tape: (74, 28) on JL, (244, 24) on JR, (93, 276) on P, (244, 230) on P through the 7 mm access hole of EL (DS-76). (4 parts)
+4. Before the panel goes on, push an M3 × 25 mm screw (head at most 5.5 mm, not countersunk) through each sleeve hole from the front of its board and hold the head down with a strip of tape: (159, 38) on JL, (244, 24) on JR, (93, 276) on P, (244, 230) on P through the 7 mm access hole of EL (DS-76). (4 parts)
 5. Slip a printed sleeve over each screw: long (18.8 mm) on JL and JR, short (16.8 mm) on P. (4 parts)
 6. Put JL, JR and the P unit in the panel, and the three adapters on their selectors.
 7. Plug the front end of every cable into its front connector and close the lock by hand only at the center of the actuator. Do not insert tools or fingernails into the connector. Every front end is plugged and locked before K comes down. (62 locks; JL 10, JR 7, P 42, O1 1, O3 1, O5 1)
 8. Fold each cable upward under its slot so that its free end stands up from the board. (62 cables)
-9. Lower K over the 18 posts in 10 stages, highest end first, guiding the cable ends through their slots stage by stage (largest stage: 16 ends at 23.63 mm), then the four screw ends through K at 6.4 and 4.4 mm. (66 ends)
+9. Lower K over the 18 posts in 11 stages, highest end first, guiding the cable ends through their slots stage by stage (largest stage: 16 ends at 23.63 mm), then the four screw ends through K at 6.4 and 4.4 mm. (66 ends)
 10. Fasten K's screw at every post first. (18 parts)
 11. Put a nut on each of the four sleeve screws and turn it with the fingers until it is snug. No tool and no thread lock. A washer only where the screw end still comes through the nut with it. (4 parts)
 12. Fold each cable end onto K's rear face, insert it into its K connector and close the lock by hand only at the center of the actuator; never press K with the palm (DS-66). Do not insert tools or fingernails into the connector. At the 12 connectors named below, the other hand holds K's edge beside the connector while its lock is closed (DS-87). (62 locks)
@@ -25,13 +25,13 @@ Screened per slot: the front connectors, front tails and slots of every other li
 ## Leads are cut at 83 parts: P 49, JL 21, JR 12, O3 1
 
 - P: RV1002, RV1004, RV1007, RV104, RV1102, RV1103, RV1104, RV1105, RV1107, RV1201, RV1202, RV1203, RV1204, RV1205, RV1207, RV1305, RV1307, RV1405, RV1407, RV1505, RV1507, RV204, RV207, RV307, RV404, RV407, RV504, RV505, RV507, RV602, RV703, RV706, RV803, RV805, RV807, RV902, RV904, RV905, RV907, SW1302, SW1403, SW1502, SW1503, SW1701, SW1703, SW1802, SW303, SW403, SW503.
-- JL: J208, J209, J308, J309, J310, J407, J408, J601, J602, J603, J607, J608, J701, J702, J704, J705, J706, J707, J801, J802, J803.
+- JL: J208, J209, J308, J309, J310, J408, J409, J601, J602, J603, J607, J608, J701, J702, J704, J705, J706, J707, J801, J802, J803.
 - JR: J1201, J1202, J1204, J1205, J1508, J1509, J1510, J1701, J1702, J1703, J1708, J1709.
 - O3: SW301.
 
 The rule for the bench is the one sentence of step 1; the list says where it matters. 93 entries over the links count a part once per tail that crosses it (83 parts).
 
-## K comes down over 62 ends in 10 stages, 0.5 mm apart at the least; the largest stage guides 16 ends at 23.63 mm
+## K comes down over 62 ends in 11 stages, 0.5 mm apart at the least; the largest stage guides 16 ends at 23.63 mm
 
 Before K comes down each cable is folded upward under its slot (bend radius 2.4 mm) and stands on its front board. Its free end stands at the cable length less the 4 mm insertion, less the run to the slot, plus 1.0301 mm from the bend, R (2 - pi/2). It meets K's front face when K is that height less the gap above its seat. The heights fall into stages by themselves, because the cable lengths and the tail extensions come in steps of 2 mm. The highest end comes first; the posts meet K last, at 0 mm, after the four screw ends at 6.4 mm (short sleeves) and 4.4 mm (long sleeves).
 
@@ -40,13 +40,14 @@ Before K comes down each cable is folded upward under its slot (bend radius 2.4 
 | 1 | 33.63 | 1 | P 1 | P-K-P-L06.02 |
 | 2 | 27.63 | 1 | P 1 | P-K-P-L03.01 |
 | 3 | 23.63 | 16 | P 16 | JL-P-K-P-L01.01.01.01, P-K-P-L01.01.02, P-K-P-L01.02.01, P-K-P-L03.02.01, P-K-P-L04.02.01.02, P-K-P-L05.01.01, P-K-P-L07, P-K-P-L08, P-K-P-L10.01.01.01, P-K-P-L11.01.01.01, P-K-P-L11.01.01.02, P-K-P-L11.01.02.01, P-K-P-L15.01.01.01, P-K-P-L15.01.01.02, P-K-P-L15.01.02.01, P-K-P-L15.02.01.01 |
-| 4 | 21.63 | 12 | JL 6, JR 3, P 3 | JL-K-JL-L01, JL-K-JL-L03, JL-K-JL-L04, JL-K-JL-L07, JL-K-JL-L09, JL-P-K-JL-L01, JR-K-JR-L03, JR-K-JR-L05, JR-K-JR-L06, P-K-P-L13.01.01.02, P-K-P-L14.01.02.02, P-K-P-L14.02.01.02 |
-| 5 | 19.63 | 5 | JR 1, P 4 | JR-K-JR-L07, P-K-P-L01.01.01, P-K-P-L10.02, P-K-P-L12.02.01.01, P-K-P-L15.01.02.02 |
-| 6 | 19.13 | 3 | JL 3 | JL-K-JL-L05, JL-K-JL-L06, JL-K-JL-L08 |
-| 7 | 17.63 | 9 | JL 1, JR 1, P 4, O1 1, O3 1, O5 1 | JL-K-JL-L02, JL-P-K-P-L01.01.01.02, JR-K-JR-L02, O-K-O1, O-K-O3, O-K-O5, P-K-P-L02.01.01, P-K-P-L06.01.02.01, P-K-P-L13.01.02.01 |
-| 8 | 15.63 | 4 | JR 1, P 3 | JR-K-JR-L04, P-K-P-L12.01.01.02, P-K-P-L13.01.01.01, P-K-P-L14.01.01.02 |
-| 9 | 13.63 | 4 | JR 1, P 3 | JR-K-JR-L01, P-K-P-L10.01.02, P-K-P-L12.02.01.02, P-K-P-L14.01.02.01 |
-| 10 | 13.03 | 7 | P 7 | P-K-P-L04.01.01.01, P-K-P-L04.01.01.02, P-K-P-L04.01.02.01, P-K-P-L04.02.01.01, P-K-P-L06.01.01, P-K-P-L06.03.01, P-K-P-L12.01.02.02 |
+| 4 | 21.63 | 11 | JL 5, JR 3, P 3 | JL-K-JL-L01, JL-K-JL-L04, JL-K-JL-L07, JL-K-JL-L09, JL-P-K-JL-L01, JR-K-JR-L03, JR-K-JR-L05, JR-K-JR-L06, P-K-P-L13.01.01.02, P-K-P-L14.01.02.02, P-K-P-L14.02.01.02 |
+| 5 | 21.03 | 1 | JL 1 | JL-K-JL-L03 |
+| 6 | 19.63 | 5 | JR 1, P 4 | JR-K-JR-L07, P-K-P-L01.01.01, P-K-P-L10.02, P-K-P-L12.02.01.01, P-K-P-L15.01.02.02 |
+| 7 | 19.13 | 3 | JL 3 | JL-K-JL-L05, JL-K-JL-L06, JL-K-JL-L08 |
+| 8 | 17.63 | 9 | JL 1, JR 1, P 4, O1 1, O3 1, O5 1 | JL-K-JL-L02, JL-P-K-P-L01.01.01.02, JR-K-JR-L02, O-K-O1, O-K-O3, O-K-O5, P-K-P-L02.01.01, P-K-P-L06.01.02.01, P-K-P-L13.01.02.01 |
+| 9 | 15.63 | 4 | JR 1, P 3 | JR-K-JR-L04, P-K-P-L12.01.01.02, P-K-P-L13.01.01.01, P-K-P-L14.01.01.02 |
+| 10 | 13.63 | 4 | JR 1, P 3 | JR-K-JR-L01, P-K-P-L10.01.02, P-K-P-L12.02.01.02, P-K-P-L14.01.02.01 |
+| 11 | 13.03 | 7 | P 7 | P-K-P-L04.01.01.01, P-K-P-L04.01.01.02, P-K-P-L04.01.02.01, P-K-P-L04.02.01.01, P-K-P-L06.01.01, P-K-P-L06.03.01, P-K-P-L12.01.02.02 |
 
 ## A cable end clears its slot by 0.46 mm across and 0.585 mm along on each side at the least
 
@@ -67,7 +68,7 @@ Fold each end down onto K's rear face toward its K connector (the run on K is in
 | P-K-P-L01.01.01 | the STAGE switch of E6 | (307.333, 212.742) | 0.417 |
 | P-K-P-L02.01.01 | the TRIG button of E5 | (286.75, 229.137) | 0.3528 |
 | P-K-P-L04.02.01.01 | the ATTEN ± pot of A03 | (252.5, 265.45) | 0.2668 |
-| P-K-P-L06.01.01 | the FM ± pot of O2 | (32.7, 249.25) | 0.5271 |
+| P-K-P-L06.01.01 | the FM ± pot of O2 | (31.5, 249.05) | 0.5271 |
 | P-K-P-L06.01.02.01 | the PWM ± pot of O2 | (40, 284.95) | 0.9216 |
 | P-K-P-L06.02 | the FINE pot of O1 | (15.5, 236.45) | 0.7014 |
 | P-K-P-L14.01.01.02 | the SLEW pot of H2 | (142, 286.45) | 0.3085 |
@@ -85,7 +86,7 @@ NOT SHOWN, because no footprint height is retained; the neighbours are exempt pa
 | O-K-O5 | the RANGE switch of O5 | C1416, C1445, R1434, RB1522 |
 | JL-K-JL-L02 | the LP jack of F3 | C142, C143, R109 |
 | JL-K-JL-L03 | the OUT jack of F2 | R2230, R8110 |
-| JL-K-JL-L07 | the PUL jack of O4 | C2109, R1285, R1293 |
+| JL-K-JL-L07 | the PUL jack of O3 | C2109, R1285, R1293 |
 | JL-K-JL-L08 | the HP jack of F3 | C242 |
 | JL-K-JL-L09 | the BIAS CV jack of W2 | C232, C242, C243, D4504 |
 | JR-K-JR-L01 | the RISE jack of E4 | C4341, C4350 |
@@ -168,12 +169,12 @@ Front and K runs are plan lengths from the connector opening to the slot centre,
 | O-K-O5 | the OCT selector of O5 (82.5, 181.55) | the OCT selector of O5 (82.5, 191) | +y | C81339 40 mm | 6.4 / 6.4 | 6.6602 | no | - | 0.0288 | NOT SHOWN |
 | JL-K-JL-L01 | the FREQ CV jack of F2 (124.05, 42) | the FREQ CV jack of F3 (133.5, 42) | +x | C26618 50 mm | 6.4 / 6.4 | 10.6602 | no | J801, J802, J803 | 0.2439 | open |
 | JL-K-JL-L02 | the LP jack of F2 (108.05, 80) | the LP jack of F2 (121.5, 80) | +x | C26618 50 mm | 10.4 / 6.4 | 6.6602 | +4 mm | J704, J705 | 0.1087 | NOT SHOWN |
-| JL-K-JL-L03 | the OUT jack of F1 (91.67, 120.85) | the OUT jack of F1 (101.12, 120.85) | +x | C26618 50 mm | 6.4 / 6.9 | 10.1602 | +0 mm | J607, J608 | 0.0444 | NOT SHOWN |
+| JL-K-JL-L03 | the OUT jack of F1 (91.07, 120.85) | the OUT jack of F1 (101.12, 120.85) | +x | C26618 50 mm | 7 / 6.9 | 9.5602 | +0.6 mm | J607, J608 | 0.0444 | NOT SHOWN |
 | JL-K-JL-L04 | the PUL jack of O3 (41.32, 133) | the PUL jack of O2 (31.87, 133) | -x | C26618 50 mm | 6.4 / 6.4 | 10.6602 | no | J208, J209 | 0.1278 | open after the displacement |
 | JL-K-JL-L05 | the FM jack of O5 (87.18, 43.99) | the FREQ CV jack of F1 (99.13, 43.99) | +x | C26618 50 mm | 8.9 / 8.9 | 5.6602 | +2.5 mm | J601, J602, J603 | 0.1436 | open |
 | JL-K-JL-L06 | the FREQ CV jack of F1 (105.05, 36) | the FREQ CV jack of F2 (117, 36) | +x | C26618 50 mm | 8.9 / 6.4 | 8.1602 | +2.5 mm | J701, J702 | 0.252 (hold) | open |
-| JL-K-JL-L07 | the SAW jack of O4 (63.82, 113.76) | the PUL jack of O4 (63.82, 123.21) | +y | C26618 50 mm | 6.4 / 6.4 | 10.6602 | no | J407, J408 | 0.0363 | NOT SHOWN |
-| JL-K-JL-L08 | the HP jack of F2 (112.14, 109) | the HP jack of F2 (124.09, 109) | +x | C26618 50 mm | 8.9 / 6.4 | 8.1602 | +2.5 mm | J706, J707 | 0.0648 | NOT SHOWN |
+| JL-K-JL-L07 | the PUL jack of O4 (73.87, 131.61) | the PUL jack of O4 (64.42, 131.61) | -x | C26618 50 mm | 6.4 / 6.4 | 10.6602 | no | J408, J409 | 0.0555 | NOT SHOWN |
+| JL-K-JL-L08 | the HP jack of F2 (108.04, 109) | the HP jack of F2 (119.99, 109) | +x | C26618 50 mm | 8.9 / 6.4 | 8.1602 | +2.5 mm | J706, J707 | 0.0638 | NOT SHOWN |
 | JL-K-JL-L09 | the OUT jack of W2 (161.95, 126) | the BIAS CV jack of W2 (152.5, 126) | -x | C26618 50 mm | 6.4 / 6.4 | 10.6602 | no | - | 0.0459 | NOT SHOWN |
 | JR-K-JR-L01 | the RISE jack of E6 (296.05, 39.2) | the RISE jack of E5 (278.6, 39.2) | -x | C26618 50 mm | 14.4 / 6.4 | 2.6602 | +8 mm | J1701, J1702, J1703 | 0.1973 | NOT SHOWN |
 | JR-K-JR-L02 | the 1 jack of M4A (192.55, 34.4) | the 1 jack of M4B (206, 34.4) | +x | C26618 50 mm | 10.4 / 6.4 | 6.6602 | +4 mm | J1201, J1202 | 0.1213 | open |
@@ -194,7 +195,7 @@ Front and K runs are plan lengths from the connector opening to the slot centre,
 | P-K-P-L04.02.01.01 | the RISE pot of E3 (252.5, 235.95) | the FALL pot of E3 (252.5, 256) | +y | C29534 50 mm | 17 / 6.4 | 2.0602 | +10.6 mm | RV1505 | 0.2668 (hold) | open |
 | P-K-P-L04.02.01.02 | the OFFSET pot of A02 (244, 277.95) | the ATTEN ± pot of A02 (244, 268.5) | -y | C29534 50 mm | 6.4 / 6.4 | 12.6602 | no | RV1407, RV1507 | 0.1283 | open |
 | P-K-P-L05.01.01 | the MODE switch of E3 (252.5, 190.3) | the SHAPE switch of E3 (252.5, 199.75) | +y | C68390 50 mm | 6.4 / 6.4 | 12.6602 | no | SW1502 | 0.0238 | open |
-| P-K-P-L06.01.01 | the SYNC switch of O2 (32.7, 219.75) | the FINE pot of O2 (32.7, 239.8) | +y | C68390 50 mm | 17 / 6.4 | 2.0602 | +10.6 mm | RV204 | 0.5271 (hold) | open |
+| P-K-P-L06.01.01 | the SYNC switch of O2 (31.5, 219.55) | the FINE pot of O2 (31.5, 239.6) | +y | C68390 50 mm | 17 / 6.4 | 2.0602 | +10.6 mm | RV204 | 0.5271 (hold) | open |
 | P-K-P-L06.01.02.01 | the FM ± pot of O2 (40, 260.05) | the PW pot of O2 (40, 275.5) | +y | C29534 50 mm | 12.4 / 6.4 | 6.6602 | +6 mm | RV207, RV307 | 0.9216 (hold) | open |
 | P-K-P-L06.02 | the SYNC switch of O1 (15.5, 217.55) | the TUNE pot of O1 (15.5, 227) | +y | C32128 60 mm | 6.4 / 6.4 | 22.6602 | no | RV104 | 0.7014 (hold) | NOT SHOWN |
 | P-K-P-L06.03.01 | the TUNE pot of O4 (65.5, 221.95) | the FINE pot of O4 (65.5, 242) | +y | C68390 50 mm | 17 / 6.4 | 2.0602 | +10.6 mm | RV404 | 0.1421 | open |
@@ -228,12 +229,12 @@ Front and K runs are plan lengths from the connector opening to the slot centre,
 
 ## The record is pinned by a projection of what this page reads
 
-- `design/stack/geometry/links/link-gate.json`: digest `0d8fe97d939ed9dcd98fd5bf9124394941db0a89996bc48c525f1f8a60da7bf0` over the fields links (without gone): id, front_board, size, circuits, cable, cable_length_mm, cable_needed_mm, loop_mm, centre, slot_centre, direction, lengthened_tail, trim_leads, compliance_mm_per_N, geometry.slot, geometry.front_connector, geometry.front_tail, geometry.K_tail, geometry.K_connector, geometry.a_mm, geometry.b_mm, geometry.front_extension_mm, geometry.K_extension_mm, latch_reach.verdict, latch_reach.remaining; summary: links, placed, slots, connectors, latches, lengthened_tails, trim_leads, loop_mm, links_over_cable_length, latch_verdicts, latch_not_shown, compliance; parameters: insertion_mm, bend_radius_mm, trim_to_mm, latch_margin_mm, compliance; fixings: keepouts.
+- `design/stack/geometry/links/link-gate.json`: digest `ec4c5bf3bc95d9d78743337c3c6891ebb5b3b2aa6829946193ed1c09199da279` over the fields links (without gone): id, front_board, size, circuits, cable, cable_length_mm, cable_needed_mm, loop_mm, centre, slot_centre, direction, lengthened_tail, trim_leads, compliance_mm_per_N, geometry.slot, geometry.front_connector, geometry.front_tail, geometry.K_tail, geometry.K_connector, geometry.a_mm, geometry.b_mm, geometry.front_extension_mm, geometry.K_extension_mm, latch_reach.verdict, latch_reach.remaining; summary: links, placed, slots, connectors, latches, lengthened_tails, trim_leads, loop_mm, links_over_cable_length, latch_verdicts, latch_not_shown, compliance; parameters: insertion_mm, bend_radius_mm, trim_to_mm, latch_margin_mm, compliance; fixings: keepouts.
 - `design/stack/geometry/stack-candidate.json`: projection digest `f918aaced899d63af9e7812046f4f113c188131629b4a121fdac7d742387f4c3`.
 - `design/stack/geometry/links/link-options.json`, `design/stack/connectors/flex-links.json`, `design/stack/geometry/links/link-gate-options.json`: projection digest `b909029e2b6ee087755d47c141d709b0f3b64d6a9273e058498616addb15587b`.
 - `design/grid/placements.lock.json`: `297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8`.
-- `design/stack/fixings/fixing-sites.json`: `920a2f20942207ec067e804cee6b987d81dd67442dcec9684efa211d93990f4a`.
-- `design/stack/fixings/ruled-list.json`: `fb18e85e1c7a9be576a5c9d5d5efd2738999a86449afeae00e8ed84d65ce234d`.
+- `design/stack/fixings/fixing-sites.json`: `25a26b5aa84b1b67a3d0607dce053a874e9b44cffe9b32b0b0a12d2b2e5af44e`.
+- `design/stack/fixings/ruled-list.json`: `da568c75f49374163eeb9d7cc1c2d2c8fea633627942d901e9e28274ca4c7c1f`.
 - `scripts/stack/fixings/procedure.py`: `b271089cf0ac18f5e260fd9a841a4c656ed37c1283d9ccd5787cb9a75a439214`.
 - `scripts/stack/fixings/procedure_page.py`: `700d27b0f38eb6b6eb90e4f1bcb07bcc58f7183c3051393e83e4a3d030c5e92a`.
 

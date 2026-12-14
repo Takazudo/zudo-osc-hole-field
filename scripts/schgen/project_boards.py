@@ -81,6 +81,10 @@ def project(partition=None, retired_refs=frozenset(), transform=None, floorplan_
     floorplan.update(floorplan_overlay or {})
     floorplan = {r: x for r, x in floorplan.items() if r not in retired_refs}
     if set(floorplan) != set(assignment): raise ValueError('floorplan/assignment reference mismatch')
+    # DS-395 (2): a re-seat step that moves a part to the other face sets its assignment side; its floorplan row
+    # keeps the planned face, so the expected side is the re-seated face for exactly those parts.
+    from scripts.checks.floorplan_posed_lock import face_changes
+    reseated_faces = face_changes(ROOT)
     if len(assignment) != len(partition['assignment']['components']):
         raise ValueError('duplicate assigned package')
     boards = {b['id']: b for b in partition['boards']}
@@ -119,7 +123,9 @@ def project(partition=None, retired_refs=frozenset(), transform=None, floorplan_
                         raise ValueError(f'net-token collision: {previous} / {original}')
                     pins[pin] = token
             placement = floorplan[ref]
-            if placement['side'] != item['side'] or placement['board'] != board:
+            change = reseated_faces.get(ref)
+            expected_side = change[1] if change and change[0] == board else placement['side']
+            if expected_side != item['side'] or placement['board'] != board:
                 raise ValueError(f'{ref}: floorplan side/board mismatch')
             attrs = {**part.attributes, 'BoardSide': item['side'], 'BoardAssignment': board,
                      'KiCadOrientationDeg': str(placement['kicad_orientation_deg']),

@@ -24,7 +24,14 @@ TIER_A = ('assignment/components/*',
           *(f'boards/{b}/{f}' for b in ('K', 'P', 'EL', 'O2', 'O4')
             for f in ('outline', 'supports_mm', 'reserves', 'board_bulk_reserve', 'physical_package_count',
                       'fitted_package_count')),
-          'supports/*')
+          'supports/*',
+          # DS-387 (Addendum 11 T2): the JR package counts follow the S3 move, 357 parts JR to K
+          'boards/JR/physical_package_count', 'boards/JR/fitted_package_count',
+          # DS-393 (1) (Addendum 11 T4): the JR reserves follow the JR post lands, +0.5 mm in x
+          'boards/JR/reserves',
+          # DS-391 (1) (corrects DS-361 for this section): the position fields of the ten re-sited posts, both ends;
+          # every other field and row keeps its pre-FA value (test_fa8_gate.py, step record load_side_terminals_rows)
+          'load_side_terminals')
 TIER_B = ('counts/physical_rows', 'counts/fitted_rows', 'counts/fitted_ICs', 'counts/fixed_UIDs', 'checks',
           'mechanical_datum_table', 'mechanical_report', 'power', 'downstream_dispositions', 'status',
           # DS-382 (corrects DS-361): the jack reservation receipt follows the placed FH12 link fields on JL and JR

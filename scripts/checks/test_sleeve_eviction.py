@@ -110,8 +110,14 @@ class KeepoutLast(unittest.TestCase):
 
     def test_committed_floorplan_keeps_evicted_parts_out_of_sleeve_keepouts(self):
         rep = json.loads(fp.OUT.read_text())
-        self.assertEqual(rep['adopted_placement_pins']['boards']['JR'].get('placed_after_sleeve_keepouts'),
-                         ['D4101', 'D4102', 'R8425', 'R8426'])
+        # DS-393 (1). Old: ['D4101', 'D4102', 'R8425', 'R8426']. New: ['R8425', 'R8426']. Reason: D4101 and D4102 have
+        # retained poses, so the floorplan holds them at their locked rows (floorplan-posed-lock.json) and places only
+        # the staged S3 parts R8425 and R8426 after the sleeve keep-outs.
+        # A11 T5 (DS-401 (4)). Old: ['R8425', 'R8426']. New: None, with R8425 and R8426 held as posed-lock rows on K.
+        # Reason: step 05 seats the staged S3 parts, so the floorplan places no part after the sleeve keep-outs.
+        self.assertIsNone(rep['adopted_placement_pins']['boards']['JR'].get('placed_after_sleeve_keepouts'))
+        rows = json.loads((fp.ROOT / 'design/partition/floorplan-posed-lock.json').read_text())['rows']
+        self.assertEqual([rows[r]['board'] for r in ('R8425', 'R8426')], ['K', 'K'])
         for p in rep['placements']:
             if p.get('evicted_near_slot'):
                 for c, r in fp.sleeve_keepouts(p['board']):
@@ -126,14 +132,29 @@ class GeneratorOrder(unittest.TestCase):
         self.assertEqual(fp.dumps(fp.build()) + chr(10), fp.OUT.read_text())
 
     def test_reference_order_moves_other_evicted_parts(self):
-        committed = {p['ref']: p for p in json.loads(fp.OUT.read_text())['placements']}
+        # Addendum 11 T2 (DS-387). Old: the plain-reference-order build was compared with the committed floorplan rows.
+        # New: both sides are build() rows plus its staged S3 ghost rows (fp.GHOST_ROWS), keyed by board and reference.
+        # Reason: the other parts that reference order moves (D8311, R8381, R8382 at 60530366) are now staged S3 parts
+        # whose JR rows the committed floorplan drops; the fresh-build test still pins the committed file.
+        # DS-393 (1). Old: both builds with the posed parts placed by the floorplan. New: both builds with the posed
+        # lock lifted (floorplan_posed_lock.load and load_order return nothing). Reason: in T4 the lock holds every
+        # posed part, the keep-out-displaced D4101 and D4102 among them, so the order rule acts only without it; the
+        # rule itself and this comparison are unchanged.
+        from unittest import mock
+        import scripts.checks.floorplan_posed_lock as fpl
+
+        def rows():
+            out = fp.build()['placements']
+            return {(p['board'], p['ref']): p for p in out + list(fp.GHOST_ROWS)}
         saved = fp.evicted_order
-        fp.evicted_order = lambda evicted, keepout_last: sorted(evicted)
         try:
-            rebuilt = {p['ref']: p for p in fp.build()['placements']}
+            with mock.patch.object(fpl, 'load', lambda root=None: {}), mock.patch.object(fpl, 'load_order', lambda root=None: {}):
+                committed = rows()
+                fp.evicted_order = lambda evicted, keepout_last: sorted(evicted)
+                rebuilt = rows()
         finally:
             fp.evicted_order = saved
-        moved = sorted(r for r, p in rebuilt.items() if (p['x_mm'], p['y_mm'], p['side']) != (committed[r]['x_mm'], committed[r]['y_mm'], committed[r]['side']))
+        moved = sorted(r[1] for r, p in rebuilt.items() if (p['x_mm'], p['y_mm'], p['side']) != (committed[r]['x_mm'], committed[r]['y_mm'], committed[r]['side']))
         self.assertTrue(set(moved) - {'D4101', 'D4102', 'R8425', 'R8426'}, moved)
 
 

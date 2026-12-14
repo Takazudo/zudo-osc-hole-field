@@ -1,0 +1,633 @@
+{
+ "record": "Addendum 11 T3 gate and T4 start (DS-390) census at b297a1dc against 6643649a (the T3 base after the 6ce3fb06 merge)",
+ "recorder": "scripts/stack/studies/fa_stage1b/census.py (DS-374)",
+ "commit": "b297a1dc",
+ "base_commit": "6643649a",
+ "summary_base": {
+  "current": {
+   "error": 82,
+   "fail": 106,
+   "pass": 5128,
+   "skip": 35
+  },
+  "pinned_current_tree": {
+   "error": 32,
+   "fail": 52,
+   "pass": 395
+  }
+ },
+ "summary_head": {
+  "current": {
+   "error": 68,
+   "fail": 112,
+   "pass": 5164,
+   "skip": 35
+  },
+  "pinned_current_tree": {
+   "error": 32,
+   "fail": 52,
+   "pass": 395
+  }
+ },
+ "command": "heavy-guard --max-run 7000 -- uv run (numerical requirements) census.py run ROOT OUT --jobs 2, each tree in a scratch worktree after regen-all and regen-all --check (both exit 0, tree clean); census.py compare",
+ "fixed_after_head": "66eceb7c",
+ "rows": 66,
+ "unclassified": 0,
+ "rows_detail": [
+  {
+   "directory": "design/spec/cells",
+   "test": "test_sweep_precision_vendor.PrecisionVendorSweepGate.test_original_network_returns_nonzero_for_supported_failure",
+   "base": "pass",
+   "head": "fail",
+   "base_signature": null,
+   "head_signature": "AssertionError: '0/1 pass; 1 fail' not found in '' : Traceback (most recent call last):",
+   "class": "nondeterministic: flips both ways in its two discovery roots, as in the T2, f48bcf50 and dc4ed948 records; reads no T3 input"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_partition35.SleeveHolesAndSlots.test_a_slot_meeting_a_keepout_lists_it",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3 test (K slots and sleeve holes in the definitions, 8554928b); passes"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_partition35.SleeveHolesAndSlots.test_k_slots_are_the_rebind_slot_list",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3 test (K slots and sleeve holes in the definitions, 8554928b); passes"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_partition35.SleeveHolesAndSlots.test_sleeve_holes_follow_the_fixing_list",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3 test (K slots and sleeve holes in the definitions, 8554928b); passes"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_partition35.SleeveHolesAndSlots.test_sleeve_holes_of_a_planted_list",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3 test (K slots and sleeve holes in the definitions, 8554928b); passes"
+  },
+  {
+   "directory": "scripts/checks/mc02_fastener_stack",
+   "test": "test_audit.FastenerTests.test_canonical_nut_disagrees_with_supplement_even_after_file_repin",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: \"canonical nut source differs\" does not match \"source pin changed: design/stack/geometry/stack-candidate.json\"",
+   "head_signature": "AssertionError: \"canonical nut source differs\" does not match \"source pin changed: design/stack/fixings/ruled-list.json\"",
+   "class": "failing at base on a stale source pin (threading-procedure.json); the first stale pin is now ruled-list.json, changed by the T3 sleeve set (645f3f31)"
+  },
+  {
+   "directory": "scripts/checks/mc02_fastener_stack",
+   "test": "test_audit.FastenerTests.test_conditional_nominal_budgets",
+   "base": "error",
+   "head": "error",
+   "base_signature": "ValueError: source pin changed: design/stack/fixings/threading-procedure.json",
+   "head_signature": "ValueError: source pin changed: design/stack/fixings/ruled-list.json",
+   "class": "failing at base on a stale source pin (threading-procedure.json); the first stale pin is now ruled-list.json, changed by the T3 sleeve set (645f3f31)"
+  },
+  {
+   "directory": "scripts/checks/mc02_fastener_stack",
+   "test": "test_audit.FastenerTests.test_reviewed_source_cannot_waive_version_or_change_identity",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: \"reviewed source contract changed\" does not match \"source pin changed: design/stack/fixings/threading-procedure.json\"",
+   "head_signature": "AssertionError: \"reviewed source contract changed\" does not match \"source pin changed: design/stack/fixings/ruled-list.json\"",
+   "class": "failing at base on a stale source pin (threading-procedure.json); the first stale pin is now ruled-list.json, changed by the T3 sleeve set (645f3f31)"
+  },
+  {
+   "directory": "scripts/checks/mc02_fastener_stack",
+   "test": "test_audit.FastenerTests.test_verified_dimension_removes_only_source_gap",
+   "base": "error",
+   "head": "error",
+   "base_signature": "ValueError: source pin changed: design/stack/fixings/threading-procedure.json",
+   "head_signature": "ValueError: source pin changed: design/stack/fixings/ruled-list.json",
+   "class": "failing at base on a stale source pin (threading-procedure.json); the first stale pin is now ruled-list.json, changed by the T3 sleeve set (645f3f31)"
+  },
+  {
+   "directory": "scripts/partition",
+   "test": "test_p_zones.PZones.test_every_zone_lies_inside_the_p_outline[COLLAR-P-SLV-L1]",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new parametrised cases for the T3 sleeve collars on P (COLLAR-P-SLV-L1, -L2); pass"
+  },
+  {
+   "directory": "scripts/partition",
+   "test": "test_p_zones.PZones.test_every_zone_lies_inside_the_p_outline[COLLAR-P-SLV-L2]",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new parametrised cases for the T3 sleeve collars on P (COLLAR-P-SLV-L1, -L2); pass"
+  },
+  {
+   "directory": "scripts/pcbgen",
+   "test": "test_copper_identity.RemovalAmbiguityTests.test_repair_selection_and_bounds_refuse_an_ambiguous_cut[cut={'00000000-0000-4000-8000-000000000000', '00000000-0000-4000-8000-000000000001'}]",
+   "base": "pass",
+   "head": null,
+   "base_signature": null,
+   "head_signature": null,
+   "class": "subtest id only: the set-valued subtest parameter prints in hash-seed order; same cut, passes"
+  },
+  {
+   "directory": "scripts/pcbgen",
+   "test": "test_copper_identity.RemovalAmbiguityTests.test_repair_selection_and_bounds_refuse_an_ambiguous_cut[cut={'00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000000'}]",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "subtest id only: the set-valued subtest parameter prints in hash-seed order; same cut, passes"
+  },
+  {
+   "directory": "scripts/pcbgen",
+   "test": "test_local_repair_scope.LocalRepairScopeTests.test_bounded_repair_limits_victims_and_requires_a_target_inside[cut={'12', '6', '10', '7', '4', '0', '11', '9', '3', '8', '5', '1', '2'}]",
+   "base": "pass",
+   "head": null,
+   "base_signature": null,
+   "head_signature": null,
+   "class": "subtest id only: the set-valued subtest parameter prints in hash-seed order; same cut, passes"
+  },
+  {
+   "directory": "scripts/pcbgen",
+   "test": "test_local_repair_scope.LocalRepairScopeTests.test_bounded_repair_limits_victims_and_requires_a_target_inside[cut={'4', '9', '5', '6', '8', '11', '3', '10', '12', '0', '7', '2', '1'}]",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "subtest id only: the set-valued subtest parameter prints in hash-seed order; same cut, passes"
+  },
+  {
+   "directory": "scripts/pcbgen",
+   "test": "test_slot_cutouts.PlacerTests.test_slot_keepout_is_grown_by_half_a_millimetre_under_a_smaller_region_edge",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3 test (slot keep-out grown by 0.5 mm, 8554928b); passes"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.PlantedFindings.test_ceramic_without_listed_move",
+   "base": "error",
+   "head": "pass",
+   "base_signature": "StopIteration: ",
+   "head_signature": null,
+   "class": "fixed in T3: the DS-385 sleeve set and fixing list (645f3f31) clear the FA7 stale row; passes"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.PlantedFindings.test_dropped_site_made_active",
+   "base": "error",
+   "head": "pass",
+   "base_signature": "StopIteration: ",
+   "head_signature": null,
+   "class": "fixed in T3: the DS-385 sleeve set and fixing list (645f3f31) clear the FA7 stale row; passes"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.PlantedFindings.test_free_position_inside_a_keepout",
+   "base": "error",
+   "head": "pass",
+   "base_signature": "StopIteration: ",
+   "head_signature": null,
+   "class": "fixed in T3: the DS-385 sleeve set and fixing list (645f3f31) clear the FA7 stale row; passes"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.PlantedFindings.test_part_without_free_position_and_no_decision",
+   "base": "error",
+   "head": "pass",
+   "base_signature": "StopIteration: ",
+   "head_signature": null,
+   "class": "fixed in T3: the DS-385 sleeve set and fixing list (645f3f31) clear the FA7 stale row; passes"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.PlantedFindings.test_part_without_listed_move",
+   "base": "error",
+   "head": "pass",
+   "base_signature": "StopIteration: ",
+   "head_signature": null,
+   "class": "fixed in T3: the DS-385 sleeve set and fixing list (645f3f31) clear the FA7 stale row; passes"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.PlantedFindings.test_ruled_site_moved_onto_a_pad_fails",
+   "base": "error",
+   "head": "pass",
+   "base_signature": "StopIteration: ",
+   "head_signature": null,
+   "class": "fixed in T3: the DS-385 sleeve set and fixing list (645f3f31) clear the FA7 stale row; passes"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.PlantedFindings.test_spacing",
+   "base": "error",
+   "head": "pass",
+   "base_signature": "StopIteration: ",
+   "head_signature": null,
+   "class": "fixed in T3: the DS-385 sleeve set and fixing list (645f3f31) clear the FA7 stale row; passes"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.PlantedFindings.test_stale_pin",
+   "base": "error",
+   "head": "pass",
+   "base_signature": "StopIteration: ",
+   "head_signature": null,
+   "class": "fixed in T3: the DS-385 sleeve set and fixing list (645f3f31) clear the FA7 stale row; passes"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.RuledList.test_the_ruled_list_passes_the_checker",
+   "base": "error",
+   "head": "pass",
+   "base_signature": "StopIteration: ",
+   "head_signature": null,
+   "class": "fixed in T3: the DS-385 sleeve set and fixing list (645f3f31) clear the FA7 stale row; passes"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.Staleness.test_regenerated_json_equals_the_retained_file",
+   "base": "fail",
+   "head": "pass",
+   "base_signature": "AssertionError: '{\\n [439 chars]trol-layout.kicad_pcb\": \"bd4530a78f5b6ca0e6623[74545 chars]n}\\n' != '{\\n [439 chars]trol-routed-draft.kicad_pcb\": \"111c5af77fa5fff[67303 chars]n}\\n' : stale; regenerate with: python3 scripts/stack/fixings/fixings.py",
+   "head_signature": null,
+   "class": "fixed in T3: the DS-385 sleeve set and fixing list (645f3f31) clear the FA7 stale row; passes"
+  },
+  {
+   "directory": "scripts/stack/fixings",
+   "test": "test_fixings.Staleness.test_regenerated_readme_equals_the_retained_file",
+   "base": "fail",
+   "head": "pass",
+   "base_signature": "AssertionError: '# Fi[2742 chars]59 | 11 | C8117, R8105, R8106, U8103, U215 | n[14267 chars]s.\\n' != '# Fi[2742 chars]59 | 3 | U8103 | none |\\n| ALT-L1-A | alternat[14900 chars]s.\\n'",
+   "head_signature": null,
+   "class": "fixed in T3: the DS-385 sleeve set and fixing list (645f3f31) clear the FA7 stale row; passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_rebind_t3.FirstRun.test_applied_and_ruled",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3/T4 test (link_rebind_t3.py first run and the L07 second run); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_rebind_t3.FirstRun.test_closed_rows",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3/T4 test (link_rebind_t3.py first run and the L07 second run); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_rebind_t3.FirstRun.test_follows_the_fa_rebind",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3/T4 test (link_rebind_t3.py first run and the L07 second run); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_rebind_t3.FixedPoint.test_second_run_reproduces_every_file",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3/T4 test (link_rebind_t3.py first run and the L07 second run); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_rebind_t3.Guards.test_k_slot_list",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3/T4 test (link_rebind_t3.py first run and the L07 second run); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_rebind_t3.Guards.test_l07_expectation_is_two_rows_at_0045",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3/T4 test (link_rebind_t3.py first run and the L07 second run); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_rebind_t3.Guards.test_mutation_outside_the_rebinds_fails",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3/T4 test (link_rebind_t3.py first run and the L07 second run); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_rebind_t3.Guards.test_rebinds_outside_applied_refused",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3/T4 test (link_rebind_t3.py first run and the L07 second run); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_rebind_t3.SecondRun.test_applied_and_ruled",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3/T4 test (link_rebind_t3.py first run and the L07 second run); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_rebind_t3.SecondRun.test_feasibility_passed_first",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3/T4 test (link_rebind_t3.py first run and the L07 second run); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_rebind_t3.SecondRun.test_follows_the_first_run",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3/T4 test (link_rebind_t3.py first run and the L07 second run); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_rebind_t3.SecondRun.test_k_reseat_list",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3/T4 test (link_rebind_t3.py first run and the L07 second run); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_rebind_t3.SecondRun.test_l07_rows",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3/T4 test (link_rebind_t3.py first run and the L07 second run); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_rebind_t3.SecondRun.test_other_links_and_checks",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3/T4 test (link_rebind_t3.py first run and the L07 second run); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_rebind_t3.SecondRun.test_per_link_digests_recompute",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3/T4 test (link_rebind_t3.py first run and the L07 second run); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_link_rebind_t3.SecondRun.test_pins_equal_the_record_and_the_gate",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new T3/T4 test (link_rebind_t3.py first run and the L07 second run); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_displaced_k_ic_packages_keys_are_fixed",
+   "base": "error",
+   "head": "fail",
+   "base_signature": "KeyError: ('JR', 'U4647')",
+   "head_signature": "AssertionError: 'displaced_k_ic_packages differs from the re-placement rows' not found in ['re-placement scope differs from the displaced footprints of the record']",
+   "class": "FA7 stale row design/stack/geometry/link-gate.json (record staleness, closes in T7): failing at base on JR U4647, which the S3 move stages on K; the record now differs in re-placement scope after the T3 and L07 rebinds"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_replaced_footprint_on_an_earlier_replaced_one_fails",
+   "base": "error",
+   "head": "fail",
+   "base_signature": "KeyError: ('JR', 'U4647')",
+   "head_signature": "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']",
+   "class": "FA7 stale row design/stack/geometry/link-gate.json (record staleness, closes in T7): failing at base on JR U4647, which the S3 move stages on K; the record now differs in re-placement scope after the T3 and L07 rebinds"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_replaced_footprint_on_an_obstacle_fails",
+   "base": "error",
+   "head": "fail",
+   "base_signature": "KeyError: ('JR', 'U4647')",
+   "head_signature": "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']",
+   "class": "FA7 stale row design/stack/geometry/link-gate.json (record staleness, closes in T7): failing at base on JR U4647, which the S3 move stages on K; the record now differs in re-placement scope after the T3 and L07 rebinds"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_replacement_out_of_the_ds97_order_fails",
+   "base": "error",
+   "head": "fail",
+   "base_signature": "KeyError: ('JR', 'U4647')",
+   "head_signature": "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']",
+   "class": "FA7 stale row design/stack/geometry/link-gate.json (record staleness, closes in T7): failing at base on JR U4647, which the S3 move stages on K; the record now differs in re-placement scope after the T3 and L07 rebinds"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_review_2_a_link_recorded_without_a_place_that_has_one_is_reported",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: False is not true : ['O-K-O1: recorded displaced lists differ from the recomputed ones', 'O-K-O3: recorded displaced lists differ from the recomputed ones', 'O-K-O5: recorded displaced lists differ from the recomputed ones', 'JL-K-JL-L01: recorded displaced lists differ from the recomputed ones', 'JL-K-JL-L02: recorded displaced lists differ from the recomputed ones', 'JL-K-JL-L03:",
+   "head_signature": "AssertionError: False is not true : ['O-K-O1: recorded displaced lists differ from the recomputed ones', 'O-K-O3: recorded displaced lists differ from the recomputed ones', 'O-K-O5: recorded displaced lists differ from the recomputed ones', 'JL-K-JL-L01: recorded displaced lists differ from the recomputed ones', 'JL-K-JL-L02: recorded displaced lists differ from the recomputed ones', 'JL-K-JL-L04:",
+   "class": "FA7 stale row design/stack/geometry/link-gate.json (record staleness, closes in T7): failing at base on JR U4647, which the S3 move stages on K; the record now differs in re-placement scope after the T3 and L07 rebinds"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_review_3_outside_figure_counts_against_the_active_fixings",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: 'Q4305' not found in {'U1220', 'C303', 'U1219', 'R1246', 'R2364', 'C1257', 'RB2102', 'C1254', 'RB1239', 'R1247', 'R2381', 'R5145', 'D8433', 'U4502', 'U2211', 'R8452', 'U4544', 'R2241', 'C1256', 'C1210', 'U4619', 'TP302', 'RB1221', 'R1274', 'R1239', 'R2234', 'U4122', 'C2213', 'C1258', 'RB1533', 'RB4333', 'R2382', 'R4393', 'RB1236', 'R4507', 'R1285', 'R8316', 'D2213', 'U4205', 'RB123",
+   "head_signature": "AssertionError: 'Q4305' not found in {'RB1236', 'RB1222', 'R4421', 'R1239', 'C306', 'D2213', 'RB1237', 'U213', 'D4332', 'R1247', 'C1254', 'R2235', 'U1221', 'U4544', 'U1420', 'U4336', 'C303', 'U1220', 'C2213', 'RB1227', 'R2382', 'U2211', 'R4566', 'TP304', 'R2364', 'C220', 'C1220', 'R1246', 'RB2102', 'U4205', 'R8491', 'R4507', 'C1210', 'U4619', 'D8433', 'RB1226', 'RVO1207', 'C4516', 'R4393', 'R2231'",
+   "class": "FA7 stale row design/stack/geometry/link-gate.json (record staleness, closes in T7): failing at base on JR U4647, which the S3 move stages on K; the record now differs in re-placement scope after the T3 and L07 rebinds"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_shift_outside_its_step_fails",
+   "base": "error",
+   "head": "fail",
+   "base_signature": "KeyError: ('JR', 'U4647')",
+   "head_signature": "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']",
+   "class": "FA7 stale row design/stack/geometry/link-gate.json (record staleness, closes in T7): failing at base on JR U4647, which the S3 move stages on K; the record now differs in re-placement scope after the T3 and L07 rebinds"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_position_rebinds.PositionRebinds.test_closed_rows_no_longer_pass",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new DS-390 test (closed L07 J407 rows fail the open-finding check); passes"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_position_rebinds.PositionRebinds.test_thirteen_rebinds_and_ten_rows_on_four_links",
+   "base": "pass",
+   "head": null,
+   "base_signature": null,
+   "head_signature": null,
+   "class": "renamed by DS-390 to test_thirteen_rebinds_and_three_rows_on_one_link (old 10 rows on 4 links, new: L07 two rows after the second run, reason in the test)"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_position_rebinds.PositionRebinds.test_thirteen_rebinds_and_three_rows_on_one_link",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "renamed test (see the old name); passes"
+  },
+  {
+   "directory": "scripts/stack/link_electrical",
+   "test": "test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh",
+   "base": "pass",
+   "head": "fail",
+   "base_signature": null,
+   "head_signature": "AssertionError: '{\\n [351 chars]6\": \"d596f14aa28b773f9df8684ecb6a9f731344afc6a[26157 chars]n}\\n' != '{\\n [351 chars]6\": \"e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n'",
+   "class": "pass->fail at the census head only: the retained bounds quote the link-family allocation hash, which follows the rebinds; 66eceb7c reruns fa_contact_bounds.py (only allocation_sha256 changed, over limit none) and the module passes (targeted run, 8 passed)"
+  },
+  {
+   "directory": "scripts/stack/mechanics",
+   "test": "test_stack_mechanics.TestGeometry.test_geometry_block_is_current",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: {'sta[320 chars]6': '58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9[66152 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "head_signature": "AssertionError: {'sta[320 chars]6': '58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9[63456 chars]]}}}} != {'sta[320 chars]6': 'f4efd4d90177d8e590d173c2a3cd6d1aaa162a8b8[66612 chars]]}}}}",
+   "class": "registered in design/partition/fa-test-register.json (stale_after_cutout; T3 history row: geometry block 66152 -> 63456 chars)"
+  },
+  {
+   "directory": "scripts/stack/power_posts",
+   "test": "test_power_posts.AttemptA2.test_repository_sources_are_current[source='S-P35']",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: '48278e8f4c85ef0d0264cb45b7c84fe24ea0b1c837813b876bfd84ccbb191860' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "head_signature": "AssertionError: '2985b4fc6e9cbe2a78668ef85aa28e89411ae75b3713f7389e40468a9def5da2' != '74603d9c08503a91333d9ea0b04786afe8e0f0c5dfad1820f78d374f69cc515f'",
+   "class": "registered in fa-test-register.json (S-P35 history row: partition35.py changed in 8554928b)"
+  },
+  {
+   "directory": "scripts/stack/spacers",
+   "test": "test_spacers.AgreementWithTheStack.test_readme_places_every_ruled_sleeve",
+   "base": "pass",
+   "head": "fail",
+   "base_signature": null,
+   "head_signature": "AssertionError: 0 != 1 : SLV-R1",
+   "class": "pass->fail at the census head only: the authored spacer README placed the JL sleeve at (74, 28); 66eceb7c places SLV-R1 at (159, 38) per DS-385 and the module passes (targeted run, 27 passed)"
+  },
+  {
+   "directory": "scripts/stack/studies/a11_site_plan",
+   "test": "test_site_plan.DS390Correction.test_contact_rule",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new DS-390 test (site-plan record correction, d874b46e); passes"
+  },
+  {
+   "directory": "scripts/stack/studies/a11_site_plan",
+   "test": "test_site_plan.DS390Correction.test_other_three_pass_all_links",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new DS-390 test (site-plan record correction, d874b46e); passes"
+  },
+  {
+   "directory": "scripts/stack/studies/a11_site_plan",
+   "test": "test_site_plan.DS390Correction.test_plan_site_disqualified_by_l01",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new DS-390 test (site-plan record correction, d874b46e); passes"
+  },
+  {
+   "directory": "scripts/stack/studies/a11_site_plan",
+   "test": "test_site_plan.DS390Correction.test_ruled_site_and_rows",
+   "base": null,
+   "head": "pass",
+   "base_signature": null,
+   "head_signature": null,
+   "class": "new DS-390 test (site-plan record correction, d874b46e); passes"
+  },
+  {
+   "directory": "scripts/stack/studies/a11_site_plan",
+   "test": "test_site_plan.Record.test_inputs_are_current",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: '58ea1afde08c4f8dc1e2ec8cbd893bceb2981d7d9c312beb93daa59e1ba703c0' != 'ee0094e852f54c48a7a1c35f762f1132ecb5df0f8abda297a902d0a2cc19502b'",
+   "head_signature": "AssertionError: '412a25d25b65a55a6862a16a45d85797601de781e3148d7281ed7c148d0e5483' != 'bf09838886ee09464e1615c04fc3387fb68a738757e2b46ee1868ff529024072'",
+   "class": "Addendum 11 site-plan study record, failing at base; its input pins now quote the T3 link-gate hash"
+  },
+  {
+   "directory": "scripts/stack/studies/mc04_c3_latch_heights",
+   "test": "test_heights.Heights.test_matches_retained_result",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: {'sta[53 chars]6': '75934ad14aba882e3145295ea6dbab29810b8195b[20541 chars]ge.'} != {'sta[53 chars]6': '1c091c1d6d4b9c000f770a0e604cb986d5c55e44c[19895 chars]ge.'}",
+   "head_signature": "AssertionError: {'sta[53 chars]6': 'd53f891ce8aa3eba3bbe9e70d49e1cb2fe0de56c8[20541 chars]ge.'} != {'sta[53 chars]6': '1c091c1d6d4b9c000f770a0e604cb986d5c55e44c[19895 chars]ge.'}",
+   "class": "MC04-C3 latch-height study, failing at base on a stale retained result; the quoted input hash follows the T3 rebinds"
+  },
+  {
+   "directory": "scripts/stack/thermal",
+   "test": "test_thermal.Screen.test_inputs_and_pins_match_the_repository",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: Lists differ: ['stored inputs differ from the repository[95 chars]rds'] != []",
+   "head_signature": "AssertionError: Lists differ: ['stored inputs differ from the repository[154 chars]ive'] != []",
+   "class": "registered in fa-test-register.json (T3 history row: new stale pins link-gate-figures and fixings-active)"
+  },
+  {
+   "directory": "scripts/stack/trimmers",
+   "test": "test_trimmers.CandidateChecks.test_recorded_candidate",
+   "base": "fail",
+   "head": "fail",
+   "base_signature": "AssertionError: Lists differ: ['stale source: design/partition/partition[9437 chars]d')\"] != []",
+   "head_signature": "AssertionError: Lists differ: ['stale source: design/stack/geometry/link[9625 chars]d')\"] != []",
+   "class": "FA7 stale trimmer candidate, failing at base on stale sources; the first stale source is now the T3 link gate"
+  },
+  {
+   "directory": "scripts/checks",
+   "test": "test_protection_study_applicability.ProtectionStudyApplicability.test_direct_script_runs_without_pythonpath_from_another_directory",
+   "base": "error",
+   "head": "error",
+   "base_signature": "CalledProcessError: Command '['/root/.cache/uv/builds-v0/.tmpHXx6a9/bin/python', '<ROOT>/scripts/checks/protection_study_applicability.py']' returned non-zero exit status 1.",
+   "head_signature": "CalledProcessError: Command '['/root/.cache/uv/builds-v0/.tmpR0hSCA/bin/python', '<ROOT>/scripts/checks/protection_study_applicability.py']' returned non-zero exit status 1.",
+   "class": "signature carries a temporary uv interpreter path; same failure at base"
+  }
+ ],
+ "verdict": "every difference is classified; no expectation is weakened; every board is an unvalidated draft"
+}
