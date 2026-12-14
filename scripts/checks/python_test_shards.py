@@ -14,7 +14,7 @@ SHARDS = {
     'checks': {'include': ('scripts/checks',), 'exclude': ()},
     'stack': {'include': ('scripts/stack',), 'exclude': ('scripts/stack/studies/mc04_s8_replacement',)},
     'stack-s8': {'include': ('scripts/stack/studies/mc04_s8_replacement',), 'exclude': ()},
-    'other': {'include': ('design/architecture-278', 'design/spec', 'scripts/architecture278', 'scripts/ci',
+    'other': {'include': ('design/architecture-278', 'design/spec', 'design/standard', 'scripts/architecture278', 'scripts/ci',
                           'scripts/geometry', 'scripts/libgen', 'scripts/panel', 'scripts/partition',
                           'scripts/pcbgen', 'scripts/schgen'), 'exclude': ()},
 }
