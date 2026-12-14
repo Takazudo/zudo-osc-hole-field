@@ -1,0 +1,134 @@
+{
+ "record": "Addendum 11 T5 DS-405 merge census: wt-a 819b544d merged into wt-b (merge commit 48c9885c), census at edaacfff against the register baseline ci_baseline_rows (census-267ffbaa)",
+ "recorder": "scripts/stack/studies/fa_stage1b/census.py (DS-374)",
+ "merge_commit": "48c9885c",
+ "commit": "edaacfff",
+ "first_census_commit": "47fc9add",
+ "command": "heavy-guard --max-run 7000 -- uv run (numerical requirements) census.py run ROOT OUT --jobs 2 in a scratch worktree after regen-all and regen-all --check (both exit 0, tree clean)",
+ "summary_first_census": {
+  "current": {
+   "error": 50,
+   "fail": 66,
+   "pass": 5226,
+   "skip": 36
+  },
+  "pinned_current_tree": {
+   "error": 46,
+   "fail": 95,
+   "pass": 436
+  }
+ },
+ "summary": {
+  "current": {
+   "error": 48,
+   "fail": 60,
+   "pass": 5238,
+   "skip": 36
+  },
+  "pinned_current_tree": {
+   "error": 43,
+   "fail": 95,
+   "pass": 439
+  }
+ },
+ "fixed_between": {
+  "commit": "edaacfff",
+  "rows": [
+   "test_ci_job_split (2 rows): design/standard joins the other shard",
+   "test_protection_study_receivers18 (4 rows) and test_protection58 (2 rows, registered closed): consumed standard fields narrowed to the producer reads; protection chain regenerated in order"
+  ]
+ },
+ "counts": {
+  "registered open (ci_baseline_rows)": 101,
+  "classified: wt-b inherited": 6,
+  "registered (stale_after_cutout, exact signature)": 1
+ },
+ "rows_outside_open_ci_baseline_rows": [
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_displaced_k_ic_packages_keys_are_fixed",
+   "outcome": "fail",
+   "signature": "AssertionError: 'displaced_k_ic_packages differs from the re-placement rows' not found in ['re-placement scope differs from the displaced footprints of the record']",
+   "class": "classified: wt-b inherited",
+   "note": "wt-b inherited, made visible by the merge (FA7 link-gate staleness, closes in T7): at wt-b ea85b206 the whole GatePart2 class errors at setup (LegalPlace: P-K-P-L13.01.01.01 has a legal candidate in why_no_place); after the merge the setup runs and this test reports \"re-placement scope differs from the displaced footprints of the record\" (the T5/DS-404 K re-seats against the wt-a link-gate record); passes at wt-a 819b544d"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_replaced_footprint_on_an_earlier_replaced_one_fails",
+   "outcome": "fail",
+   "signature": "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']",
+   "class": "classified: wt-b inherited",
+   "note": "wt-b inherited, made visible by the merge (FA7 link-gate staleness, closes in T7): at wt-b ea85b206 the whole GatePart2 class errors at setup (LegalPlace: P-K-P-L13.01.01.01 has a legal candidate in why_no_place); after the merge the setup runs and this test reports \"re-placement scope differs from the displaced footprints of the record\" (the T5/DS-404 K re-seats against the wt-a link-gate record); passes at wt-a 819b544d"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_replaced_footprint_on_an_obstacle_fails",
+   "outcome": "fail",
+   "signature": "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']",
+   "class": "classified: wt-b inherited",
+   "note": "wt-b inherited, made visible by the merge (FA7 link-gate staleness, closes in T7): at wt-b ea85b206 the whole GatePart2 class errors at setup (LegalPlace: P-K-P-L13.01.01.01 has a legal candidate in why_no_place); after the merge the setup runs and this test reports \"re-placement scope differs from the displaced footprints of the record\" (the T5/DS-404 K re-seats against the wt-a link-gate record); passes at wt-a 819b544d"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_replacement_out_of_the_ds97_order_fails",
+   "outcome": "fail",
+   "signature": "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']",
+   "class": "classified: wt-b inherited",
+   "note": "wt-b inherited, made visible by the merge (FA7 link-gate staleness, closes in T7): at wt-b ea85b206 the whole GatePart2 class errors at setup (LegalPlace: P-K-P-L13.01.01.01 has a legal candidate in why_no_place); after the merge the setup runs and this test reports \"re-placement scope differs from the displaced footprints of the record\" (the T5/DS-404 K re-seats against the wt-a link-gate record); passes at wt-a 819b544d"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_shift_outside_its_step_fails",
+   "outcome": "fail",
+   "signature": "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']",
+   "class": "classified: wt-b inherited",
+   "note": "wt-b inherited, made visible by the merge (FA7 link-gate staleness, closes in T7): at wt-b ea85b206 the whole GatePart2 class errors at setup (LegalPlace: P-K-P-L13.01.01.01 has a legal candidate in why_no_place); after the merge the setup runs and this test reports \"re-placement scope differs from the displaced footprints of the record\" (the T5/DS-404 K re-seats against the wt-a link-gate record); passes at wt-a 819b544d"
+  },
+  {
+   "directory": "scripts/stack/link_electrical",
+   "test": "test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh",
+   "outcome": "fail",
+   "signature": "AssertionError: '{\\n [351 chars]6\": \"e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n' != '{\\n [351 chars]6\": \"9b07b645931340acef1ad348534a06bd19ae3b5ab[26157 chars]n}\\n'",
+   "class": "classified: wt-b inherited",
+   "note": "wt-b inherited stale row (FA7, closes in T7): fails at wt-b ea85b206 (census-ds405: stale at base, the FH12 allocation hash follows the step 06 partition.json change); passes at wt-a 819b544d"
+  },
+  {
+   "directory": "scripts/stack/thermal",
+   "test": "test_thermal.Screen.test_inputs_and_pins_match_the_repository",
+   "outcome": "fail",
+   "signature": "AssertionError: Lists differ: ['stored inputs differ from the repository[154 chars]ive'] != []",
+   "class": "registered (stale_after_cutout, exact signature)",
+   "note": ""
+  }
+ ],
+ "registered_open_rows_now_passing": {
+  "rows": [
+   {
+    "directory": "scripts/stack/fixings",
+    "test": "test_fixings.PlantedFindings.test_ceramic_without_listed_move",
+    "now": "pass",
+    "owner": "T6"
+   },
+   {
+    "directory": "scripts/stack/fixings",
+    "test": "test_fixings.RuledList.test_the_ruled_list_passes_the_checker",
+    "now": "pass",
+    "owner": "T6"
+   },
+   {
+    "directory": "scripts/stack/fixings",
+    "test": "test_fixings.Staleness.test_regenerated_json_equals_the_retained_file",
+    "now": "pass",
+    "owner": "T6"
+   },
+   {
+    "directory": "scripts/stack/fixings",
+    "test": "test_fixings.Staleness.test_regenerated_readme_equals_the_retained_file",
+    "now": "pass",
+    "owner": "T6"
+   }
+  ],
+  "note": "fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated); the rows stay open in the register for their owner (T6) to close"
+ },
+ "verdict": "0 unclassified rows; 0 registered-closed rows failing; 1 row registered through stale_after_cutout with its exact signature; 6 rows pass at the wt-a baseline and fail at the merge, are not in the register, and are inherited from wt-b (failing or erroring at setup at ea85b206): they need a registration ruling, since ci_baseline_rows is tied to the census-267ffbaa row count. All boards are unvalidated drafts."
+}
