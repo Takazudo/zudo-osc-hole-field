@@ -149,6 +149,36 @@ class PlantedFindings(unittest.TestCase):
         ref = with_moves(d)['part_moves'].pop(0)['ref']
         self.assertTrue(any(ref in e[1] for e in self.found(d, 'moves')))
 
+    def test_sleeve_part_in_its_keepout_without_listed_move(self):
+        # Review of c981bb3f item 4: the planted subject of test_part_without_listed_move is a post (C4410 is a
+        # ceramic), so the sleeve branch of the move rule (kind != 'post' and in_keepout) is planted here: SLV-L2 is moved
+        # onto the centre of a movable, non-ceramic footprint of one of its boards, which then lies in its keep-out
+        # without a listed move. A checker that drops the sleeve branch reports nothing for it.
+        d = copy.deepcopy(RETAINED)
+        s = by_id(d, 'SLV-L2')
+        self.assertEqual(s['kind'], 'sleeve added')
+        prm, fcls = fx.parameters(INP), fx.footprint_classes(INP)
+        subject = None
+        for b in s['boards']:
+            for f, cls in fcls[b]:
+                if cls != 'movable':
+                    continue
+                box = fx.box(f)
+                centre = [round((box[0] + box[2]) / 2, 3), round((box[1] + box[3]) / 2, 3)]
+                hit = next((h for h in fx.keepout_hits(centre, b, fcls, prm) if h['ref'] == f['ref']), None)
+                if hit and hit['in_keepout'] and not hit['ceramic_0805_or_larger_within_5mm']:
+                    others = [h for h in fx.keepout_hits(centre, b, fcls, prm) if h['class'] == 'movable']
+                    if all(not h['ceramic_0805_or_larger_within_5mm'] for h in others):
+                        subject = (b, f['ref'], centre)
+                        break
+            if subject:
+                break
+        self.assertIsNotNone(subject)
+        b, ref, centre = subject
+        s['xy'] = s['front_xy'] = centre
+        s['part_moves'] = []
+        self.assertTrue(any(('%s on %s has no listed move' % (ref, b)) in e[1] for e in self.found(d, 'moves')))
+
     def test_free_position_inside_a_keepout(self):
         d = copy.deepcopy(RETAINED)
         m = with_moves(d)['part_moves'][0]
