@@ -18,7 +18,7 @@ from scripts.pcbgen.pose import source_pose
 from scripts.pcbgen.octave_project import verify_project,TEMPLATE
 from scripts.pcbgen.octave_geometry import verify_geometry
 from scripts.pcbgen.octave_rules import LINK_FAMILY,FOOTPRINTS,ESCAPE_AREA,active_boards,verify_rules
-from scripts.pcbgen.neckdown_areas import SOURCE as NECKDOWN_SOURCE,escape_rect,signal_layers
+from scripts.pcbgen.neckdown_areas import SOURCE as NECKDOWN_SOURCE,escape_rect,signal_layers,guard_area_name,guard_corners
 
 
 def escape_areas(board,bid,definition,spec):
@@ -38,6 +38,22 @@ def escape_areas(board,bid,definition,spec):
         x0,y0,x1,y1=escape_rect(fps[ref],spec['courtyard_growth_mm'])
         if outline.OutlineCount()!=1 or outline.HoleCount(0) or [(v.x,v.y) for v in (outline.CVertex(i) for i in range(outline.TotalVertices()))]!=[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]:
             raise ValueError('FH12 escape area outline differs')
+
+
+def guard_areas(board,bid,spec):
+    """DS-394: exactly one track-only keepout per FH12 listed in fh12_agnd_guard (none elsewhere), on the connector's own
+    copper layer, over the pin-7 AGND fill corridor that neckdown_areas.guard_corners derives."""
+    refs=spec['boards'].get(bid,[]);name=guard_area_name(bid)
+    zones=[z for z in board.Zones() if z.GetZoneName()==name]
+    if len(zones)!=len(refs):raise ValueError('FH12 AGND guard area count differs')
+    fps={f.GetReference():f for f in board.GetFootprints()}
+    for ref,zone in zip(refs,zones):
+        flags=(zone.GetDoNotAllowTracks(),zone.GetDoNotAllowVias(),zone.GetDoNotAllowPads(),zone.GetDoNotAllowZoneFills(),zone.GetDoNotAllowFootprints())
+        if not zone.GetIsRuleArea() or flags!=(True,False,False,False,False) or list(zone.GetLayerSet().Seq())!=[fps[ref].GetLayer()] or zone.GetNetCode()!=0:
+            raise ValueError('FH12 AGND guard area kind differs')
+        outline=zone.Outline();expected=[(int(round(x)),int(round(y))) for x,y in guard_corners(fps[ref],spec)]
+        if outline.OutlineCount()!=1 or outline.HoleCount(0) or [(v.x,v.y) for v in (outline.CVertex(i) for i in range(outline.TotalVertices()))]!=expected:
+            raise ValueError('FH12 AGND guard area outline differs')
 
 
 def check(bid,folder=None):
@@ -77,7 +93,9 @@ def check(bid,folder=None):
     actual={f.GetReference():f for f in fps}
     if len(fps)!=len(FOOTPRINTS[bid]) or tuple(sorted(actual))!=FOOTPRINTS[bid] or set(actual)!={c.ref for c in components}:
         raise ValueError('adapter footprint inventory differs')
-    escape_areas(board,bid,definition,json.loads(frozen[str(NECKDOWN_SOURCE.relative_to(ROOT))])['fh12_escape'])
+    neckdown=json.loads(frozen[str(NECKDOWN_SOURCE.relative_to(ROOT))])
+    escape_areas(board,bid,definition,neckdown['fh12_escape'])
+    guard_areas(board,bid,neckdown['fh12_agnd_guard'])
     hardware={r['ref']:r for r in selected_hardware(definition,load_lock(ROOT/'design/grid/placements.lock.json'))}
     if len(hardware)!=1 or board.GetCopperLayerCount()!=2 or abs(pcbnew.ToMM(board.GetDesignSettings().GetBoardThickness())-definition.thickness_mm)>1e-6:
         raise ValueError('adapter stack or hardware differs')

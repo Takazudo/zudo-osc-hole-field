@@ -161,7 +161,6 @@ class DiscoveryBoundary(unittest.TestCase):
         runner = subprocess.check_output(
             ['git', 'show', PRE_SPLIT + ':scripts/checks/run-python-tests.sh'], cwd=ROOT, text=True)
         fixtures = (self.split_fixture(), {Path('scripts/placeholder.txt'): ''},
-                    {Path('design/other/test_broken.py'): 'import missing_discovery_dependency\n'},
                     {k: v for k, v in self.split_fixture().items() if k != FROZEN})
         for files in fixtures:
             with self.subTest(files=sorted(map(str, files))):
@@ -169,6 +168,42 @@ class DiscoveryBoundary(unittest.TestCase):
                 for args in ((), ('all',)):
                     after = self.run_fixture(files, *args)
                     self.assertEqual(normalized(after), normalized(before))
+        # DS-398 (5). Old: the failing fixture's output equalled the pre-split runner's, which stopped at the first
+        # failing root. New: the same status and failure text, followed by the run total and the failing-root summary.
+        # Reason: the runner now runs every root and reports every failure.
+        files = {Path('design/other/test_broken.py'): 'import missing_discovery_dependency\n'}
+        before = normalized(self.run_fixture(files, runner=runner))
+        for args in ((), ('all',)):
+            after = normalized(self.run_fixture(files, *args))
+            self.assertEqual(after[0], before[0])
+            self.assertNotEqual(after[0], 0)
+            self.assertTrue(after[1].startswith(before[1]), after[1])
+            self.assertTrue(after[2].startswith(before[2]), after[2])
+            self.assertIn('NOT RUN: design/other/ (cannot import: missing_discovery_dependency)', after[2])
+            self.assertIn('1 of 1 discovery roots failed', after[2])
+
+    def test_every_root_runs_after_a_failing_root(self):
+        bad = 'import unittest\nclass Check(unittest.TestCase):\n def test_bad(self): self.fail("kept failure %s")\n'
+        for args in ((), ('current',)):
+            with self.subTest(args=args):
+                result = self.run_fixture({Path('design/a/test_a.py'): bad % 'a',
+                                           Path('design/b/test_b.py'): TEST,
+                                           Path('scripts/c/test_c.py'): bad % 'c'}, *args)
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn('kept failure a', result.stderr)
+                self.assertIn('kept failure c', result.stderr)
+                self.assertIn('Discovering tests under design/b/', result.stdout)
+                self.assertIn(': 3 tests ran.', result.stdout)
+                self.assertIn('2 of 3 discovery roots failed:\n  design/a/\n  scripts/c/\n', result.stderr)
+                self.assertNotIn('NOT RUN: design/a/', result.stderr)
+
+    def test_root_that_cannot_import_is_not_run_and_fails(self):
+        result = self.run_fixture({Path('design/a/test_a.py'): 'import scipy_absent_for_this_fixture\n',
+                                   Path('design/b/test_b.py'): TEST}, 'current')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('NOT RUN: design/a/ (cannot import: scipy_absent_for_this_fixture)', result.stderr)
+        self.assertNotIn('NOT RUN: design/b/', result.stderr)
+        self.assertIn('1 of 2 discovery roots failed', result.stderr)
 
     def test_portable_parity_preserves_archived_comparator(self):
         self.assertEqual((ROOT / ARCHIVE / 'native_parity.py').read_bytes(),

@@ -1,0 +1,37 @@
+{
+ "record": "DS-398 (5) R10 baseline census at 267ffbaa (run-python-tests.sh runs every discovery root)",
+ "recorder": "scripts/stack/studies/fa_stage1b/census.py (DS-374)",
+ "commit": "267ffbaacb02df97c353c237451f0c9a2355872a",
+ "summary": {
+  "current": {
+   "error": 65,
+   "fail": 106,
+   "pass": 5134,
+   "skip": 35
+  },
+  "pinned_current_tree": {
+   "error": 32,
+   "fail": 52,
+   "pass": 395
+  }
+ },
+ "command": "heavy-guard -- census.py run <scratch worktree at 267ffbaa> OUT --jobs 2",
+ "full_census_sha256": "68102335bb15f0f97891a501e9432708a3daedc3c449aa8577daa5768ab38a01",
+ "full_census_note": "the full per-test census (1.1 MB) is a local scratch file; this record keeps its summary and SHA-256, and design/partition/fa-test-register.json ci_baseline_rows keeps every failing row",
+ "environment": {
+  "python": "3.13 (system)",
+  "numerical": "scripts/pcbgen/numerical-requirements.txt installed as CI does (numpy 2.2.6, scipy 1.15.3, shapely 2.1.2)",
+  "browser": "playwright 1.62.0 from scripts/checks/browser-requirements.txt installed after the census; whole-layout-review test_browser was an import error in the census and passes locally with it (frozen_studies.py discover exit 0); it is not a baseline row"
+ },
+ "failing_rows": {
+  "current": 170,
+  "import_error_not_baseline": 1
+ },
+ "made_visible": {
+  "before": "the runner stopped at the first failing discovery root, scripts/checks/ (21 of 80 roots ran in CI)",
+  "after": "all 80 roots run (267ffbaa)",
+  "rows_visible_before": 56,
+  "rows_made_visible": 114,
+  "class": "made visible, not a regression: the rows failed before 267ffbaa in roots CI never reached"
+ }
+}

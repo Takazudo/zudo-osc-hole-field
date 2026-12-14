@@ -34,8 +34,8 @@ class CiNativeBaseline(unittest.TestCase):
 
     def test_t11_rows_pin_their_signatures(self):
         t11 = {r['command']: r['signature'] for r in cnb.rows() if r['decision'] == 'DS-386 (T11)'}
+        # DS-394 (1): the check_octave row ('ValueError: native DRC incomplete') is retired; O5 passes with the AGND guard.
         self.assertEqual(t11, {
-            'bash scripts/kicad/run.sh python3 scripts/pcbgen/check_octave.py --disposable': 'ValueError: native DRC incomplete',
             'bash scripts/kicad/run.sh python3 scripts/pcbgen/check_stage_optical.py --disposable':
                 # DS-388: old '181 errors, 22 unconnected, 0 parity'; the regenerated EL replaces the shorted pre-FA copper
                 'ValueError: native DRC gate failed: 0 errors, 14 unconnected, 0 parity',
@@ -56,6 +56,25 @@ class CiNativeBaseline(unittest.TestCase):
         with self.assertRaises(ValueError) as caught:
             revise(original, proposal, lands)
         self.assertEqual(f'{type(caught.exception).__name__}: {caught.exception}', self.row['signature'])
+
+    def test_only_created_and_announced_evidence_is_removed(self):
+        # DS-398 (6): a pre-existing directory, an unannounced new directory and a path outside the cache are kept.
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cache = root / '.circuit-cache'
+            (cache / 'control-copper-old').mkdir(parents=True)
+            outside = root / 'elsewhere'
+            outside.mkdir()
+            with cnb.removes_created_evidence(root) as outputs:
+                for name in ('control-layout-new', 'control-copper-new', 'unannounced-new'):
+                    (cache / name).mkdir()
+                outputs.append('Failed native evidence retained at /work/.circuit-cache/control-layout-new\n'
+                               'Failed partial copper evidence retained at ' + str(cache / 'control-copper-new') + '\n'
+                               'Failed native evidence retained at /work/.circuit-cache/control-copper-old\n'
+                               'Failed native evidence retained at ' + str(outside) + '\n')
+            self.assertEqual(sorted(p.name for p in cache.iterdir()), ['control-copper-old', 'unannounced-new'])
+            self.assertTrue(outside.is_dir())
 
     def test_verdict_accepts_only_the_registered_failure(self):
         trace = 'Traceback (most recent call last):\n  File "x.py"\n' + self.row['signature'] + '\n\n'

@@ -1,15 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# CI runs frozen and current as separate 30-minute jobs (scripts/checks/CI-TIMEOUT-DIAGNOSIS.md).
-usage='Usage: bash scripts/checks/run-python-tests.sh [all|frozen|current]'
-if (($# > 1)); then
+# CI runs frozen and current as separate 30-minute jobs (scripts/checks/CI-TIMEOUT-DIAGNOSIS.md); DS-399: each
+# named shard of current runs in its own worker job (scripts/checks/python_test_shards.py).
+usage='Usage: bash scripts/checks/run-python-tests.sh [all|frozen|current [SHARD]]'
+if (($# > 2)) || { (($# == 2)) && [[ $1 != current ]]; }; then
   printf '%s\n' "$usage" >&2
   exit 2
 fi
 mode=all
-if (($# == 1)); then
+shard=
+if (($# >= 1)); then
   mode=$1
+fi
+if (($# == 2)); then
+  shard=$2
 fi
 case "$mode" in
   all) label='Python unit tests' ;;
@@ -20,6 +25,9 @@ case "$mode" in
     exit 2
     ;;
 esac
+if [[ -n "$shard" ]]; then
+  label="$label (shard $shard)"
+fi
 
 # Superseded studies replay unchanged at their pinned commits (scripts/checks/frozen-studies.json).
 frozen_studies=scripts/checks/frozen_studies.py
@@ -92,12 +100,25 @@ for test_file in "${test_files[@]}"; do
 done
 
 mapfile -t ordered_discovery_roots < <(printf '%s\n' "${!discovery_roots[@]}" | sort)
+if [[ -n "$shard" ]]; then
+  # Every root belongs to exactly one shard; the helper refuses an unassigned root and an unknown shard.
+  if ! shard_roots=$(printf '%s\n' "${ordered_discovery_roots[@]}" | python3 scripts/checks/python_test_shards.py roots "$shard"); then
+    printf 'Cannot select shard %s\n%s\n' "$shard" "$usage" >&2
+    exit 2
+  fi
+  mapfile -t ordered_discovery_roots < <(printf '%s\n' "$shard_roots" | sed '/^$/d')
+fi
 
 if [[ "$mode" == all && -f "$frozen_studies" ]]; then
   replay_frozen_studies
   total_tests=$((total_tests + ${count:-0}))
 fi
 
+# DS-398 (5): every root runs and every failing root is reported; the exit status stays nonzero if any root fails.
+# A root whose test modules cannot be imported is reported NOT RUN, which also fails the run.
+failed_roots=()
+not_run_roots=()
+first_status=0
 for directory in "${ordered_discovery_roots[@]}"; do
   printf 'Discovering tests under %s/\n' "$directory"
   command=(python3 -m unittest discover --start-directory "$directory" --pattern 'test_*.py')
@@ -111,7 +132,14 @@ for directory in "${ordered_discovery_roots[@]}"; do
   else
     status=$?
     printf '%s\n' "$output" >&2
-    exit "$status"
+    failed_roots+=("$directory")
+    if ((first_status == 0)); then
+      first_status=$status
+    fi
+    missing=$(printf '%s\n' "$output" | sed -nE "s/^ModuleNotFoundError: No module named '([^']+)'.*/\1/p" | sort -u | paste -sd, -)
+    if [[ -n "$missing" ]]; then
+      not_run_roots+=("$directory/ (cannot import: $missing)")
+    fi
   fi
 
   count=$(printf '%s\n' "$output" | sed -nE 's/^Ran ([0-9]+) tests?.*/\1/p' | tail -n 1)
@@ -121,3 +149,12 @@ done
 printf '%s: %d tests ran.\n' "$label" "$total_tests"
 
 printf "%s\n" "NOT RUN: retained-artifact integration requires preserved local issue-38 artifacts; run bash scripts/checks/run-retained-artifact-tests.sh separately."
+
+if ((${#failed_roots[@]} > 0)); then
+  for root in "${not_run_roots[@]}"; do
+    printf 'NOT RUN: %s\n' "$root" >&2
+  done
+  printf '%s: %d of %d discovery roots failed:\n' "$label" "${#failed_roots[@]}" "${#ordered_discovery_roots[@]}" >&2
+  printf '  %s/\n' "${failed_roots[@]}" >&2
+  exit "$first_status"
+fi

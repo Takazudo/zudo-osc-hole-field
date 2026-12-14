@@ -101,12 +101,20 @@ def replay(entries, root=ROOT):
 
 
 class CurrentLoader(unittest.TestLoader):
-    def __init__(self, pinned):
+    """Leaves pinned modules to their replay. With `root`, also loads only the test modules directly in that
+    directory: every directory that holds a test module is its own discovery root (run-python-tests.sh), so a
+    package root such as design/spec must not load design/spec/cells and design/spec/modules a second time (DS-400 (5))."""
+
+    def __init__(self, pinned, root=None):
         super().__init__()
         self.pinned = set(pinned)
+        self.root = None if root is None else Path(root).resolve()
 
     def _match_path(self, path, full_path, pattern):
-        return Path(full_path).resolve() not in self.pinned and super()._match_path(path, full_path, pattern)
+        resolved = Path(full_path).resolve()
+        if self.root is not None and resolved.parent != self.root:
+            return False
+        return resolved not in self.pinned and super()._match_path(path, full_path, pattern)
 
 
 def discover(directory, entries, root=ROOT):
@@ -117,12 +125,12 @@ def discover(directory, entries, root=ROOT):
             print('Ran 0 tests in 0.000s')
             return 0
     pinned = {(root / e['path']).resolve() for e in entries if 'runner' not in e}
-    remaining = [p for p in target.rglob('test_*.py') if p.resolve() not in pinned]
+    remaining = [p for p in target.glob('test_*.py') if p.resolve() not in pinned]
     if not remaining:
         print(f'All test modules under {directory} are replayed as frozen studies')
         print('Ran 0 tests in 0.000s')
         return 0
-    suite = CurrentLoader(pinned).discover(str(target), pattern='test_*.py', top_level_dir=str(target))
+    suite = CurrentLoader(pinned, root=target).discover(str(target), pattern='test_*.py', top_level_dir=str(target))
     result = unittest.TextTestRunner(verbosity=1).run(suite)
     return 0 if result.wasSuccessful() else 1
 

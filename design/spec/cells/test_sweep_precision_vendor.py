@@ -4,12 +4,18 @@ import unittest
 
 from design.spec.cells._builder import ROOT
 from design.spec.cells.sweep_precision_vendor import model, verdict
+from scripts.kicad.spiceinit_lock import spiceinit_lock
 
 
 class PrecisionVendorSweepGate(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        model()
+        # DS-400 (5). Old (DS-399 (4)): a lock private to this test around model() and the sweep subprocess, which
+        # other writers of ROOT/.spiceinit did not take. New: every writer takes the worktree lock itself
+        # (scripts/kicad/spiceinit_lock.py), so the sweep subprocess below waits in the tool; model() rewrites the
+        # cached library that a running sweep reads, so it is called under the same lock.
+        with spiceinit_lock(ROOT):
+            model()
 
     def test_original_network_returns_nonzero_for_supported_failure(self):
         result = subprocess.run(

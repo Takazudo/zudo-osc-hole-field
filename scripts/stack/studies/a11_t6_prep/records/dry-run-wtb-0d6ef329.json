@@ -1,0 +1,832 @@
+{
+ "task": "Addendum 11 T6 preparation: ST-08 and ST-03 on the applied sleeve holes; corner-strain convergence (DS-385)",
+ "status": "STUDY RECORD on unvalidated drafts; courtyard-level screens; paper figures on ASSUMED models; nothing adopted",
+ "target": {
+  "commit": "0d6ef3299a0dcee318abd9785f02a684caa0cc98",
+  "inputs_sha256": {
+   "design/stack/fixings/fixing-sites.json": "a39b9430e474867182f6406a706591b7a78d630a63f269f4439a1063e70f571e",
+   "boards/osc-core/osc-core.kicad_pcb": "f19e845db54b4c9e0d82a21c47fe4eb2366f66cdcfc4413e0ae5299d6b889316",
+   "boards/osc-jack-left/osc-jack-left.kicad_pcb": "0cbb1490d9b02ece463040a78b1d517d808147cf07246712541ebba18eb41efb",
+   "boards/osc-jack-right/osc-jack-right.kicad_pcb": "7b71dcbc413733ba8aae0b66700d31b052a7f4cc62db6453538d56bfa38f2d38",
+   "boards/osc-control/osc-control-layout.kicad_pcb": "6d5940c265e2b363657420c276c8d1f5229620dfb17a1990df733d1c1dc09046"
+  }
+ },
+ "holes": [
+  {
+   "id": "SLV-R1",
+   "holes": {
+    "K": [
+     159.0,
+     38.0
+    ],
+    "JL": [
+     159.0,
+     38.0
+    ]
+   },
+   "boards_with_hole": [
+    "JL",
+    "K"
+   ],
+   "boards_needing_a_hole": [
+    "JL",
+    "K"
+   ],
+   "boards_by_access_hole": [],
+   "all_boards_have_a_hole": true,
+   "holes_coincide": true,
+   "xy": [
+    159.0,
+    38.0
+   ],
+   "listed_xy": [
+    159.0,
+    38.0
+   ],
+   "listed_minus_applied_mm": 0.0
+  },
+  {
+   "id": "SLV-U2",
+   "holes": {
+    "K": [
+     244.0,
+     24.0
+    ],
+    "JR": [
+     244.0,
+     24.0
+    ]
+   },
+   "boards_with_hole": [
+    "JR",
+    "K"
+   ],
+   "boards_needing_a_hole": [
+    "JR",
+    "K"
+   ],
+   "boards_by_access_hole": [],
+   "all_boards_have_a_hole": true,
+   "holes_coincide": true,
+   "xy": [
+    244.0,
+    24.0
+   ],
+   "listed_xy": [
+    244.0,
+    24.0
+   ],
+   "listed_minus_applied_mm": 0.0
+  },
+  {
+   "id": "SLV-L1",
+   "holes": {
+    "K": [
+     93.0,
+     276.0
+    ],
+    "P": [
+     93.0,
+     276.0
+    ]
+   },
+   "boards_with_hole": [
+    "K",
+    "P"
+   ],
+   "boards_needing_a_hole": [
+    "K",
+    "P"
+   ],
+   "boards_by_access_hole": [],
+   "all_boards_have_a_hole": true,
+   "holes_coincide": true,
+   "xy": [
+    93.0,
+    276.0
+   ],
+   "listed_xy": [
+    93.0,
+    276.0
+   ],
+   "listed_minus_applied_mm": 0.0
+  },
+  {
+   "id": "SLV-L2",
+   "holes": {
+    "K": [
+     244.0,
+     230.0
+    ],
+    "P": [
+     244.0,
+     230.0
+    ]
+   },
+   "boards_with_hole": [
+    "K",
+    "P"
+   ],
+   "boards_needing_a_hole": [
+    "K",
+    "P"
+   ],
+   "boards_by_access_hole": [
+    "EL"
+   ],
+   "all_boards_have_a_hole": true,
+   "holes_coincide": true,
+   "xy": [
+    244.0,
+    230.0
+   ],
+   "listed_xy": [
+    244.0,
+    230.0
+   ],
+   "listed_minus_applied_mm": 0.0
+  }
+ ],
+ "holes_complete": true,
+ "access_holes": [
+  {
+   "id": "EL-ACCESS-SLV-L2",
+   "board": "EL",
+   "for": "SLV-L2",
+   "xy": [
+    244,
+    230
+   ],
+   "diameter_mm": 7.0,
+   "in_definition": [],
+   "reference_looked_for": "MH_EL-ACCESS-SLV-L2",
+   "in_board": false,
+   "applied": false
+  }
+ ],
+ "link_fields": "NOT RUN: link-field clearance is the T1 links gate (site_plan.py); not loaded by this preparation",
+ "st08": {
+  "sleeves": [
+   {
+    "id": "SLV-R1",
+    "xy": [
+     159.0,
+     38.0
+    ],
+    "front_board": "JL",
+    "boards": [
+     "K",
+     "JL"
+    ],
+    "on_material": {
+     "K": true,
+     "JL": true
+    },
+    "keepout_radius_mm": {
+     "K": 4.05,
+     "JL": 3.75
+    },
+    "nearest_other_fixing": {
+     "id": "SLV-U2",
+     "distance_mm": 86.145
+    },
+    "edge_rule_mm": 3.8,
+    "link_fields": null,
+    "ics_without_free_position": [],
+    "findings": [],
+    "edge_distance_mm": {
+     "K": 30.0,
+     "JL": 17.5
+    },
+    "panel_side": [],
+    "parts_displaced": [
+     {
+      "board": "K",
+      "ref": "C128",
+      "lib": "C0603",
+      "lock_row": false,
+      "distance_mm": 3.423,
+      "origin": [
+       164.04,
+       39.36
+      ],
+      "free_shift_mm": 0.75,
+      "free_origin": [
+       164.79,
+       39.36
+      ],
+      "free_search": "ST-04 search, 12 mm"
+     },
+     {
+      "board": "K",
+      "ref": "C205",
+      "lib": "C0805",
+      "lock_row": false,
+      "distance_mm": 1.58,
+      "origin": [
+       159.15,
+       34.21
+      ],
+      "free_shift_mm": 6.0,
+      "free_origin": [
+       156.15,
+       29.014
+      ],
+      "free_search": "ST-04 search, 12 mm"
+     },
+     {
+      "board": "K",
+      "ref": "C220",
+      "lib": "C0603",
+      "lock_row": false,
+      "distance_mm": 0.0,
+      "origin": [
+       159.64,
+       37.96
+      ],
+      "free_shift_mm": 5.25,
+      "free_origin": [
+       164.89,
+       37.96
+      ],
+      "free_search": "ST-04 search, 12 mm"
+     },
+     {
+      "board": "K",
+      "ref": "U116",
+      "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "lock_row": false,
+      "distance_mm": 0.0,
+      "origin": [
+       158.3,
+       39.38
+      ],
+      "free_shift_mm": 8.5,
+      "free_origin": [
+       162.55,
+       46.741
+      ],
+      "free_search": "ST-04 search, 12 mm"
+     },
+     {
+      "board": "K",
+      "ref": "U213",
+      "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "lock_row": false,
+      "distance_mm": 2.951,
+      "origin": [
+       164.7,
+       30.88
+      ],
+      "free_shift_mm": 1.25,
+      "free_origin": [
+       165.024,
+       29.673
+      ],
+      "free_search": "ST-04 search, 12 mm"
+     },
+     {
+      "board": "K",
+      "ref": "U215",
+      "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "lock_row": false,
+      "distance_mm": 1.4,
+      "origin": [
+       153.9,
+       36.68
+      ],
+      "free_shift_mm": 17.75,
+      "free_origin": [
+       136.15,
+       36.68
+      ],
+      "free_search": "DS-74 re-placement radius, 25 mm"
+     }
+    ],
+    "no_free_position": [],
+    "lock_rows_displaced": [],
+    "st08_passed": true
+   },
+   {
+    "id": "SLV-U2",
+    "xy": [
+     244.0,
+     24.0
+    ],
+    "front_board": "JR",
+    "boards": [
+     "K",
+     "JR"
+    ],
+    "on_material": {
+     "K": true,
+     "JR": true
+    },
+    "keepout_radius_mm": {
+     "K": 4.05,
+     "JR": 3.75
+    },
+    "nearest_other_fixing": {
+     "id": "SLV-R1",
+     "distance_mm": 86.145
+    },
+    "edge_rule_mm": 3.8,
+    "link_fields": null,
+    "ics_without_free_position": [],
+    "findings": [],
+    "edge_distance_mm": {
+     "K": 16.0,
+     "JR": 4.0
+    },
+    "panel_side": [],
+    "parts_displaced": [],
+    "no_free_position": [],
+    "lock_rows_displaced": [],
+    "st08_passed": true
+   },
+   {
+    "id": "SLV-L1",
+    "xy": [
+     93.0,
+     276.0
+    ],
+    "front_board": "P",
+    "boards": [
+     "K",
+     "P"
+    ],
+    "on_material": {
+     "K": true,
+     "P": true
+    },
+    "keepout_radius_mm": {
+     "K": 4.05,
+     "P": 3.75
+    },
+    "nearest_other_fixing": {
+     "id": "POWER-P-AGND2",
+     "distance_mm": 101.15
+    },
+    "edge_rule_mm": 3.8,
+    "link_fields": null,
+    "ics_without_free_position": [],
+    "findings": [],
+    "edge_distance_mm": {
+     "K": 16.0,
+     "P": 16.0
+    },
+    "panel_side": [],
+    "parts_displaced": [
+     {
+      "board": "P",
+      "ref": "C3307",
+      "lib": "C0603",
+      "lock_row": false,
+      "distance_mm": 3.515,
+      "origin": [
+       93.25,
+       280.475
+      ],
+      "free_shift_mm": 6.0,
+      "free_origin": [
+       98.446,
+       277.475
+      ],
+      "free_search": "ST-04 search, 12 mm"
+     }
+    ],
+    "no_free_position": [],
+    "lock_rows_displaced": [],
+    "st08_passed": true
+   },
+   {
+    "id": "SLV-L2",
+    "xy": [
+     244.0,
+     230.0
+    ],
+    "front_board": "P",
+    "boards": [
+     "K",
+     "P",
+     "EL"
+    ],
+    "on_material": {
+     "K": true,
+     "P": true,
+     "EL": true
+    },
+    "keepout_radius_mm": {
+     "K": 4.05,
+     "P": 3.75,
+     "EL": 3.75
+    },
+    "nearest_other_fixing": {
+     "id": "POWER-JR-AGND1",
+     "distance_mm": 70.002
+    },
+    "edge_rule_mm": 3.8,
+    "link_fields": null,
+    "ics_without_free_position": [],
+    "findings": [],
+    "edge_distance_mm": {
+     "K": 21.26,
+     "P": 62.0,
+     "EL": 34.0
+    },
+    "panel_side": [],
+    "parts_displaced": [
+     {
+      "board": "EL",
+      "ref": "D4225",
+      "lib": "SOD-123",
+      "lock_row": false,
+      "distance_mm": 0.0,
+      "origin": [
+       243.61,
+       231.25
+      ],
+      "free_shift_mm": 6.25,
+      "free_origin": [
+       243.61,
+       237.5
+      ],
+      "free_search": "ST-04 search, 12 mm"
+     },
+     {
+      "board": "EL",
+      "ref": "RB4221",
+      "lib": "R0603",
+      "lock_row": false,
+      "distance_mm": 0.93,
+      "origin": [
+       242.64,
+       228.16
+      ],
+      "free_shift_mm": 4.75,
+      "free_origin": [
+       242.64,
+       223.41
+      ],
+      "free_search": "ST-04 search, 12 mm"
+     },
+     {
+      "board": "EL",
+      "ref": "RB4222",
+      "lib": "R0603",
+      "lock_row": false,
+      "distance_mm": 3.68,
+      "origin": [
+       242.64,
+       225.41
+      ],
+      "free_shift_mm": 0.25,
+      "free_origin": [
+       242.423,
+       225.285
+      ],
+      "free_search": "ST-04 search, 12 mm"
+     },
+     {
+      "board": "P",
+      "ref": "C230",
+      "lib": "C0603",
+      "lock_row": false,
+      "distance_mm": 3.7,
+      "origin": [
+       249.3,
+       231.5
+      ],
+      "free_shift_mm": 0.25,
+      "free_origin": [
+       249.55,
+       231.5
+      ],
+      "free_search": "ST-04 search, 12 mm"
+     },
+     {
+      "board": "P",
+      "ref": "U208",
+      "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "lock_row": false,
+      "distance_mm": 0.0,
+      "origin": [
+       243.75,
+       227.5
+      ],
+      "free_shift_mm": 12.75,
+      "free_origin": [
+       243.75,
+       214.75
+      ],
+      "free_search": "DS-74 re-placement radius, 25 mm"
+     }
+    ],
+    "no_free_position": [],
+    "lock_rows_displaced": [],
+    "st08_passed": true
+   }
+  ],
+  "passed": true,
+  "note": "each sleeve excludes only its own MH holes; posts from fixing-sites.json"
+ },
+ "st03": {
+  "fixings_xy": [
+   [
+    40.0,
+    160.0
+   ],
+   [
+    57.0,
+    160.0
+   ],
+   [
+    74.0,
+    160.0
+   ],
+   [
+    91.0,
+    160.0
+   ],
+   [
+    108.0,
+    160.0
+   ],
+   [
+    125.0,
+    160.0
+   ],
+   [
+    193.0,
+    160.0
+   ],
+   [
+    210.0,
+    160.0
+   ],
+   [
+    227.5,
+    160.0
+   ],
+   [
+    244.5,
+    160.0
+   ],
+   [
+    261.5,
+    160.0
+   ],
+   [
+    278.5,
+    160.0
+   ],
+   [
+    142.0,
+    175.0
+   ],
+   [
+    159.0,
+    175.0
+   ],
+   [
+    176.0,
+    175.0
+   ],
+   [
+    193.0,
+    175.0
+   ],
+   [
+    98.5,
+    175.0
+   ],
+   [
+    110.0,
+    175.0
+   ],
+   [
+    159.0,
+    38.0
+   ],
+   [
+    244.0,
+    24.0
+   ],
+   [
+    93.0,
+    276.0
+   ],
+   [
+    244.0,
+    230.0
+   ]
+  ],
+  "grid_mm": 0.5,
+  "grid_of_record_mm": 2.0,
+  "grid_rule": "largest step not above the grid of record on which every cut-K vertex lies (DS-383 (2))",
+  "nodes": 301497,
+  "outline": [
+   [
+    4,
+    118.5
+   ],
+   [
+    98,
+    118.5
+   ],
+   [
+    98,
+    8
+   ],
+   [
+    314,
+    8
+   ],
+   [
+    314,
+    246
+   ],
+   [
+    258,
+    246
+   ],
+   [
+    258,
+    292
+   ],
+   [
+    4,
+    292
+   ]
+  ],
+  "grid_covers_outline": true,
+  "max_movement_mm": 0.919,
+  "at": [
+   4.0,
+   292.0
+  ],
+  "limit_mm": 1.4,
+  "movement_passed": true,
+  "points_mm": {
+   "lower_left_corner": 0.919,
+   "left_edge": 0.611,
+   "above_post_rows": 0.059,
+   "upper_edge_middle": 0.031
+  },
+  "strain_microstrain": 423.1,
+  "strain_at": [
+   98.0,
+   118.5
+  ],
+  "strain_at_fixing_node": false,
+  "strain_limit_microstrain": 592.6,
+  "strain_passed": true,
+  "largest_snap_mm": 0.0,
+  "sleeves": [
+   {
+    "id": "SLV-R1",
+    "span_mm": 86.145,
+    "nearest": "SLV-U2",
+    "strain_printer_microstrain": 129.4,
+    "strain_worst_case_microstrain": 355.7,
+    "passed": true
+   },
+   {
+    "id": "SLV-U2",
+    "span_mm": 86.145,
+    "nearest": "SLV-R1",
+    "strain_printer_microstrain": 129.4,
+    "strain_worst_case_microstrain": 355.7,
+    "passed": true
+   },
+   {
+    "id": "SLV-L1",
+    "span_mm": 101.15,
+    "nearest": "POWER-P-AGND2",
+    "strain_printer_microstrain": 93.8,
+    "strain_worst_case_microstrain": 258.0,
+    "passed": true
+   },
+   {
+    "id": "SLV-L2",
+    "span_mm": 70.002,
+    "nearest": "POWER-JR-AGND1",
+    "strain_printer_microstrain": 195.9,
+    "strain_worst_case_microstrain": 538.7,
+    "passed": true
+   }
+  ],
+  "passed": true
+ },
+ "outline": {
+  "mechanics_k_outline": [
+   [
+    4.0,
+    118.5
+   ],
+   [
+    98.0,
+    118.5
+   ],
+   [
+    98.0,
+    8.0
+   ],
+   [
+    314.0,
+    8.0
+   ],
+   [
+    314.0,
+    246.0
+   ],
+   [
+    258.0,
+    246.0
+   ],
+   [
+    258.0,
+    292.0
+   ],
+   [
+    4.0,
+    292.0
+   ]
+  ],
+  "screens_k_outline": [
+   [
+    4.0,
+    118.5
+   ],
+   [
+    98.0,
+    118.5
+   ],
+   [
+    98.0,
+    8.0
+   ],
+   [
+    314.0,
+    8.0
+   ],
+   [
+    314.0,
+    246.0
+   ],
+   [
+    258.0,
+    246.0
+   ],
+   [
+    258.0,
+    292.0
+   ],
+   [
+    4.0,
+    292.0
+   ]
+  ],
+  "same_vertex_set": true
+ },
+ "convergence": {
+  "rows": [
+   {
+    "grid_mm": 0.5,
+    "status": "RUN",
+    "nodes": 301497,
+    "grid_covers_outline": true,
+    "strain_microstrain": 423.1,
+    "strain_at": [
+     98.0,
+     118.5
+    ],
+    "strain_at_fixing_node": false,
+    "max_movement_mm": 0.919,
+    "movement_at": [
+     4.0,
+     292.0
+    ]
+   },
+   {
+    "grid_mm": 0.25,
+    "status": "NOT RUN",
+    "reason": "MemoryError: "
+   }
+  ],
+  "growth": null,
+  "limit": 0.1,
+  "verdict": "NOT RUN",
+  "returns_for_ruling": null,
+  "why": "both the 0.5 and the 0.25 mm figures are needed"
+ },
+ "reference_0_5_mm": {
+  "strain_microstrain": 423.1,
+  "max_movement_mm": 0.919,
+  "at": [
+   98.0,
+   118.5
+  ],
+  "source": "scripts/stack/studies/a11_site_plan/site-plan.json sleeves.sets[2].st03 (T1, DS-385)"
+ }
+}

@@ -5,6 +5,7 @@ shows. The vector has ten candidate tests (S1 S2 S3 R1 R2 R3 R4 R5 R6 R7), then 
 A6). N7 reads S16's cache (read-only). Scratch files go to the system temporary directory and are removed; no file
 is written under /mnt/project-files/osc-s16b-cache/stops/ (DS-218).
 """
+import hashlib
 import json
 import math
 import os
@@ -26,6 +27,8 @@ BRIEF_VECTORS = {
     'N6': 'PPPPPPPPPP ––––––', 'N7': 'PPPPPPPPPF ––––––',
 }
 N7_STRUCTURE = 'R[K-P-16,K-P-18,P-K-E2]|K-P-20+P-K-E1+P-K-E3'
+N7_LOG = 'stage2b/0001.json'
+N7_LOG_SHA256 = '122a41db58153a563a5ff208249b779724a06a2b39a2f6902810bd7031fce0da'
 
 
 def blk(w, sites, x, y, d):
@@ -95,10 +98,24 @@ class Vectors(unittest.TestCase):
         self.assertTrue(all(key(me[0]) > key(e) for e in clear))
         self.assertTrue(all(key(me[0]) > key(e) for e in surv if not e['on_parts']))
 
+    def test_n7_log_is_recorded_by_hash(self):
+        # DS-399 (4): the recorded S16 output that N7 replays is bound by SHA-256 in the committed bulk manifest.
+        files = json.loads(B.S16_MANIFEST.read_text())['files']
+        self.assertEqual(files[N7_LOG]['sha256'], N7_LOG_SHA256)
+
     def test_n7_rank1_scene_whole(self):
+        # DS-399 (4). Old: an absent ignored bulk cache read as an empty log set (KeyError). New: the recomputation is
+        # skipped, NOT RUN, with reason "bulk cache absent", and every log read must match the bulk manifest hash.
+        # Reason: .circuit-cache/mc04-s16 is a local cache that CI and fresh worktrees do not have.
+        stage2b = B.S16_BULK / 'stage2b'
+        if not stage2b.is_dir():
+            self.skipTest(f'bulk cache absent: {stage2b.relative_to(B.ROOT)} (durable copy {B.S16_DURABLE})')
+        files = json.loads(B.S16_MANIFEST.read_text())['files']
         logs = {}
-        for f in sorted((B.S16_BULK / 'stage2b').glob('*.json')):
-            d = json.loads(f.read_text())
+        for f in sorted(stage2b.glob('*.json')):
+            raw = f.read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), files['stage2b/' + f.name]['sha256'], f.name)
+            d = json.loads(raw)
             logs[d['id']] = d
         lg_ = logs[N7_STRUCTURE]
         rp = lg_['replays'][lg_['passed'] - 1]

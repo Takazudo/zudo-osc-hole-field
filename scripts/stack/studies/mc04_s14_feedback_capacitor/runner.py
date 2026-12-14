@@ -27,6 +27,7 @@ from pathlib import Path
 from cells import ROOT
 from guard import IMAGE, kill_pinned_containers, pinned_containers
 from design.spec.modules.spice_trace import check_oracle_result
+from scripts.kicad import spiceinit_lock
 
 WORK = ROOT / ".circuit-cache/sources/mc04-s14"  # S14: own working directory; the S13 cache is read only
 TIMEOUT_S = 600
@@ -134,7 +135,19 @@ def run_seed(netlist_text, method="op", src=None, value=None, nodeset=(), timeou
     return key, ref, nodeset, "Transient op" in last_log(key), wall, text
 
 
+# DS-400 (5): every .spiceinit writer holds the worktree lock (scripts/kicad/spiceinit_lock.py) while the file
+# exists. ensure_spiceinit() takes it (once per process) and remove_spiceinit() releases it; a caller that skips
+# remove_spiceinit() keeps it until the process ends.
+SPICEINIT_LOCK = {"handle": None}
+
+
+def hold_spiceinit_lock():
+    if SPICEINIT_LOCK["handle"] is None:
+        SPICEINIT_LOCK["handle"] = spiceinit_lock.acquire(ROOT)
+
+
 def ensure_spiceinit():
+    hold_spiceinit_lock()
     init = ROOT / ".spiceinit"
     if init.exists():
         if init.read_text() != "set ngbehavior=ps\n":
@@ -148,6 +161,8 @@ def remove_spiceinit():
     init = ROOT / ".spiceinit"
     if init.exists() and init.read_text() == "set ngbehavior=ps\n":
         init.unlink()
+    spiceinit_lock.release(SPICEINIT_LOCK["handle"])
+    SPICEINIT_LOCK["handle"] = None
 
 
 AMP_SUBCKTS = {"OPAX196": (1, 2), "OPAX197": (1, 2), "LM13700/NS": (3, 4)}  # input pin positions on the X line

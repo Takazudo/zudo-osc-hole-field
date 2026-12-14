@@ -82,6 +82,35 @@ class FrozenStudies(unittest.TestCase):
         suite = loader.discover(str(self.root / 'study'), top_level_dir=str(self.root / 'study'))
         self.assertEqual(suite.countTestCases(), 1)
 
+    def test_rooted_discovery_leaves_a_nested_package_to_its_own_root(self):
+        # DS-400 (5): design/spec loaded design/spec/cells and design/spec/modules a second time.
+        nested = self.root / 'study/ds400sub'
+        nested.mkdir()
+        (self.root / 'study/__init__.py').write_text('')
+        (nested / '__init__.py').write_text('')
+        (nested / 'test_ds400_nested.py').write_text(PASS)
+        (self.root / 'study/test_ds400_direct.py').write_text(PASS)
+        pinned = {(self.root / 'study/test_study.py').resolve()}
+        study = str(self.root / 'study')
+        self.assertEqual(fs.CurrentLoader(pinned).discover(study, top_level_dir=study).countTestCases(), 2)
+        self.assertEqual(fs.CurrentLoader(pinned, root=study).discover(study, top_level_dir=study).countTestCases(), 1)
+        self.assertEqual(fs.CurrentLoader(pinned, root=nested).discover(str(nested), top_level_dir=str(nested))
+                         .countTestCases(), 1)
+
+    def test_every_repository_test_module_is_matched_by_its_own_root_only(self):
+        archived = fs.ROOT / 'design/architecture-278/implementation/stage17-native-x0x-001'
+        modules = [p.resolve() for base in ('scripts', 'design') for p in (fs.ROOT / base).rglob('test_*.py')
+                   if archived not in p.parents]
+        roots = sorted({p.parent for p in modules})
+        loaders = {root: fs.CurrentLoader(set(), root=root) for root in roots}
+        nested = 0
+        for module in modules:
+            matched = [r for r in roots if r in module.parents
+                       and loaders[r]._match_path(module.name, str(module), 'test_*.py')]
+            self.assertEqual(matched, [module.parent], module)
+            nested += sum(r != module.parent and r in module.parents for r in roots)
+        self.assertGreater(nested, 0)  # design/spec holds design/spec/cells and design/spec/modules
+
     def test_repository_registry_is_bound(self):
         for entry in fs.load():
             fs.verify(entry)

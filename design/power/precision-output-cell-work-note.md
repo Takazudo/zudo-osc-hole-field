@@ -1,5 +1,7 @@
 # Precision output protection candidate — issue 59
 
+> **Revision (DS-399, DS-400).** The reference population is 18, not 30 (116 channels, not 128), and the rail ledger has changed since the figures below. Current values, with old value, new value and reason, are in [the 18-receiver revision record](protection-study-receivers18.json).
+
 This batch captures one **candidate analog cell**, exact component evidence and reproducible bounds. It does not select a protection implementation, change the installed 110 switches, close issue 59, authorize energization, or change any board/source epoch. The original 33 modules, 438 fixed centres, signal limits and supply envelopes remain unchanged.
 
 The useful result is a ground-independent contact topology with quantified remaining obstacles. Ordinary grounded CMOS switch protection cannot establish safety after its required ground disappears. Panasonic PhotoMOS output contacts have no analog ground pin. That removes this particular dependency; it does not create a ground-fault detector or guarantee immediate disconnection during a rail collapse.

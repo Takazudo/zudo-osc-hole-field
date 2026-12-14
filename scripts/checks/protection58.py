@@ -313,7 +313,7 @@ def main():
         demand(path.read_text() == content, 'Protection audit drift; regenerate')
     else:
         path.write_text(content)
-    print('PASS: protection audit consistency ONLY; 82 outputs / 16 sense paths / 30 reference receivers')
+    print(f"PASS: protection audit consistency ONLY; {report['output_count']} outputs / {report['precision_count']} sense paths / {len(report['reference_receivers'])} reference receivers")
     print('BLOCKED: exact protection implementation gate; no topology selected; physical checks NOT RUN')
     research = json.loads((ROOT / 'design/power/protection59-sources.json').read_text())
     for candidate in check_candidate_research(research):

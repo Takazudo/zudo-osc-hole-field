@@ -10,6 +10,12 @@ import unittest
 from unittest import mock
 
 import study as s
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import pinned_inputs  # noqa: E402
+
+# DS-398 (2): git blob of boards/osc-core/osc-core.kicad_pcb at the hash this study's spec.json records (7311cd8e...).
+K_BOARD_BLOB = '7161f5d23de520d749c8660cb959fb65b1e6c30d'
 
 
 def fp(ref,x=0,y=0):
@@ -27,13 +33,17 @@ def scene(blocked=None):
 
 class ExchangeTests(unittest.TestCase):
     def test_all_seven_frozen_anchors_match_actual_source_representation(self):
+        # DS-398 (2). Old: the K board was read from the working tree. New: it is read at the blob whose SHA-256
+        # spec.json records, and the recorded anchors are checked on it. Reason: later K syncs rewrote the board;
+        # the study is historical evidence of the board it was made on and is not rerun or rewritten.
         spec=json.loads(s.SPEC.read_text())
         board_path='boards/osc-core/osc-core.kicad_pcb'
         lock_path='design/grid/placements.lock.json'
-        for relative in (board_path,lock_path,'scripts/stack/studies/mc04_r1/spec.json'):
+        for relative in (lock_path,'scripts/stack/studies/mc04_r1/spec.json'):
             self.assertEqual(hashlib.sha256((s.ROOT/relative).read_bytes()).hexdigest(),spec['sha256'][relative])
         translation=json.loads((s.ROOT/lock_path).read_text())['frame']['kicad_translation_mm']
-        parsed=s.sg.kicad_extract.parse_board(s.ROOT/board_path,(translation['x'],translation['y']))
+        with pinned_inputs.pinned_tree({board_path:(K_BOARD_BLOB,spec['sha256'][board_path])}) as root:
+            parsed=s.sg.kicad_extract.parse_board(root/board_path,(translation['x'],translation['y']))
         frozen=json.loads((s.ROOT/'scripts/stack/studies/mc04_r1/spec.json').read_text())
         rows=[r for r in frozen['replacement'] if r['board']=='K']
         boards,accepted=s.r1.reconstruct({'K':parsed},rows,rows)

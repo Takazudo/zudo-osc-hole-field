@@ -6,6 +6,8 @@ import unittest
 from unittest import mock
 import audit as a
 
+LOCAL_CATALOGUE='.circuit-cache/sources/manufacturer-transfer-20261118/fh12-retained-catalog.pdf'
+
 class CandidateTests(unittest.TestCase):
     def setUp(self):
         self.e=json.loads((a.HERE/'evidence.json').read_text())
@@ -43,7 +45,22 @@ class CandidateTests(unittest.TestCase):
     def test_missing_source_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(FileNotFoundError):a.audit(Path(directory))
+    def test_retained_evidence_is_bound_by_path_and_sha256(self):
+        # DS-399 (4): every retained source is named by repository path with a full SHA-256, local-only ones included.
+        for path,sha in self.e['sha256'].items():
+            self.assertFalse(Path(path).is_absolute() or '..' in Path(path).parts, path)
+            self.assertRegex(sha,'^[0-9a-f]{64}$',path)
+        self.assertEqual(self.e['sha256'][LOCAL_CATALOGUE],'9f056f58ff000739633cc3cb7697ba185967083dcf1429b7ab10783b3f55bac5')
     def test_actual_source_comparison_never_qualifies(self):
+        # DS-399 (4). Old: an absent ignored local source stopped the module with FileNotFoundError. New: every tracked
+        # pin is still checked by SHA-256; the comparison reads the retained PDFs only when present, else it is skipped,
+        # NOT RUN, naming them. Reason: .circuit-cache/ sources are local copies that CI and fresh worktrees lack.
+        local=[p for p in self.e['sha256'] if p.startswith('.circuit-cache/')]
+        absent=[p for p in local if not (a.ROOT/p).is_file()]
+        if absent:
+            for path,sha in self.e['sha256'].items():
+                if path not in local:self.assertEqual(a.digest(a.ROOT/path),sha,'source pin changed: '+path)
+            self.skipTest('retained local source absent: '+', '.join(absent))
         r=a.audit();rows={x['field']:x for x in r['comparisons']}
         self.assertEqual(rows['tail_thickness']['comparator_class'],'requirement')
         self.assertEqual(rows['exposed_length']['lower_shortfall_mm'],'0.30')
