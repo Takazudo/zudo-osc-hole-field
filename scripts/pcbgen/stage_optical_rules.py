@@ -21,7 +21,9 @@ SOCKET_RULES=(
 
 
 def declared_rules(bid=BOARD_ID):
-    return [(name,cond.replace('{board}',bid),kind,value) for name,cond,kind,value in NPTH_RULES+SOCKET_RULES]
+    # DS-403: the socket rules apply only while neckdown-areas.json el_socket_neckdown lists the board.
+    rules=NPTH_RULES+(SOCKET_RULES if bid in socket_spec()['boards'] else ())
+    return [(name,cond.replace('{board}',bid),kind,value) for name,cond,kind,value in rules]
 
 
 def declared_rule_lines(bid=BOARD_ID):

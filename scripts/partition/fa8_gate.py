@@ -25,6 +25,8 @@ TIER_A = ('assignment/components/*',
             for f in ('outline', 'supports_mm', 'reserves', 'board_bulk_reserve', 'physical_package_count',
                       'fitted_package_count')),
           'supports/*',
+          # DS-403 (DS-402): EL's layer count, layer reason and stack basis (inner copper and the ASSUMED 0.4 mm row)
+          'boards/EL/layers', 'boards/EL/layer_reason', 'boards/EL/inner_copper_oz', 'boards/EL/stack_basis',
           # DS-387 (Addendum 11 T2): the JR package counts follow the S3 move, 357 parts JR to K
           'boards/JR/physical_package_count', 'boards/JR/fitted_package_count',
           # DS-393 (1) (Addendum 11 T4): the JR reserves follow the JR post lands, +0.5 mm in x

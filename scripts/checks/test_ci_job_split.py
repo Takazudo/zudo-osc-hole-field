@@ -54,6 +54,18 @@ def move_unit_run_to_workers(checks):
     return rest.replace(NATIVE_NOTE, WORKER_NOTE, 1)
 
 
+OPTICAL_COMMAND = '        run: bash scripts/kicad/run.sh python3 scripts/pcbgen/check_stage_optical.py --disposable\n'
+OPTICAL_BLOCK = ('        run: |\n'
+                 '          bash scripts/kicad/run.sh python3 scripts/pcbgen/check_stage_optical.py --disposable\n'
+                 '          bash scripts/kicad/run.sh python3 scripts/pcbgen/check_stage_optical_plane_mutations.py\n')
+
+
+def add_plane_mutations(checks):
+    """Review of f8b20d85 (items 1-3): the stage-optical step also runs the In1 plane mutation checks."""
+    assert checks.count(OPTICAL_COMMAND) == 1
+    return checks.replace(OPTICAL_COMMAND, OPTICAL_BLOCK, 1)
+
+
 def shard_command(name):
     return f'        run: bash scripts/checks/run-python-tests.sh current {name}\n'
 
@@ -140,6 +152,9 @@ class JobSplitTests(unittest.TestCase):
         # each with the unchanged pre-split setup and its own 30-minute budget. Reason: the all-roots run passed the
         # 30-minute limit of python-checks (run 49071185844) and every native step after it was skipped.
         native_checks = move_unit_run_to_workers(native_checks)
+        # A fourth reviewed change (review of f8b20d85, items 1-3): the stage-optical step also runs
+        # check_stage_optical_plane_mutations.py. Old: the check alone. Reason: no failing mutation covered in1_plane.
+        native_checks = add_plane_mutations(native_checks)
         for key, name, setup, body in (
             ('python-checks', 'Python and native checks', native_setup, native_checks),
             ('frozen-replay', 'Superseded study replay', self.setup, REPLAY_STEP),

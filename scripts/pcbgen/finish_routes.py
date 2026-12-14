@@ -88,6 +88,11 @@ class Maps:
 
 class Finisher:
     def __init__(self,board,definition):
+        # DS-403 (c): the maze uses every enabled copper layer (two on the octave adapters, four on EL), not F/B only;
+        # a through via must clear all of them.
+        global LAYERS
+        LAYERS=tuple(board.GetEnabledLayers().CuStack())
+        self.power={layer for layer in LAYERS if board.GetLayerType(layer)==pcbnew.LT_POWER}
         self.board=board;self.definition=definition
         settings=board.GetDesignSettings()
         self.hole_clearance=settings.m_HoleClearance;self.edge_clearance=settings.m_CopperEdgeClearance
@@ -144,9 +149,15 @@ class Finisher:
         inside=self.enclosed_class(item) if area else None
         return half_width+(clearance if inside is None else min(clearance,inside))+mm(MARGIN_MM)
 
-    def obstacle_maps(self,half_width,clearance,area=False):
+    def obstacle_maps(self,half_width,clearance,area=False,via=False):
         key=(half_width,clearance,area)
-        if key in self.maps:return self.maps[key]
+        if key+(via,) in self.maps:return self.maps[key+(via,)]
+        if not via and self.power:
+            # DS-403: a power (plane) layer takes no track; the track map is the via map with those layers blocked.
+            maps=Maps(0);base=self.obstacle_maps(half_width,clearance,area,True)
+            maps.soft=base.soft;maps.hard={layer:([BLOCKED]*len(cells) if layer in self.power else cells) for layer,cells in base.hard.items()}
+            self.maps[key+(via,)]=maps
+            return maps
         maps=Maps(self.grid.nx*self.grid.ny)
         hole_inflate=half_width+self.hole_clearance+mm(MARGIN_MM)
         for fp in self.board.GetFootprints():
@@ -181,7 +192,7 @@ class Finisher:
                 for ix in xs:maps.hard[layer][g.index(ix,iy)]=BLOCKED
             for iy in ys:
                 for ix in range(g.nx):maps.hard[layer][g.index(ix,iy)]=BLOCKED
-        self.maps[key]=maps
+        self.maps[key+(via,)]=maps
         return maps
 
     def add_item(self,maps,item,inflate,hole_inflate):
@@ -219,11 +230,11 @@ class Finisher:
         return blocked
 
     def search(self,net,source,targets,rip):
-        """A* over two layers. With rip=True, other nets' tracks/vias are passable at a cost."""
+        """A* over the enabled copper layers. With rip=True, other nets' tracks/vias are passable at a cost."""
         spec=self.spec(self.name(net))
         half=mm(spec['track_width_mm'])//2;clearance=mm(spec['clearance_mm'])
         via_radius=mm(spec['via_diameter_mm'])//2
-        track=self.obstacle_maps(half,clearance);via=self.obstacle_maps(via_radius,clearance)
+        track=self.obstacle_maps(half,clearance);via=self.obstacle_maps(via_radius,clearance,via=True)
         # Inside a clearance area, a step between two deep cells is an enclosed track and uses the area maps.
         use_area=any(cls==spec['name'] for _,_,cls in self.areas)
         inner=self.obstacle_maps(half,clearance,True) if use_area else track
@@ -259,7 +270,7 @@ class Finisher:
             expanded+=1
             if expanded>MAX_EXPANSIONS:break
             moves=[];here=grid.index(ix,iy)
-            for dx,dy,step in DIRECTIONS:
+            for dx,dy,step in (() if layer in self.power else DIRECTIONS):
                 nx,ny=ix+dx,iy+dy
                 if not(0<=nx<grid.nx and 0<=ny<grid.ny):continue
                 k=grid.index(nx,ny);enclosed=deep[here] and deep[k];maps=inner if enclosed else track
@@ -278,10 +289,10 @@ class Finisher:
                     extra+=max(side)
                 turn=TURN_COST if (pdx,pdy)!=(0,0) and (pdx,pdy)!=(dx,dy) else 0.0
                 moves.append(((layer,nx,ny,dx,dy),step+extra+turn))
-            other=LAYERS[1] if layer==LAYERS[0] else LAYERS[0]
             if (ix,iy) not in no_via:
-                k=grid.index(ix,iy);a=cost(via,layer,k);b=cost(via,other,k)
-                if a is not None and b is not None:moves.append(((other,ix,iy,0,0),VIA_COST+a+b))
+                k=grid.index(ix,iy);through=[cost(via,l,k) for l in LAYERS]
+                if None not in through:
+                    moves +=[((other,ix,iy,0,0),VIA_COST+sum(through)) for other in LAYERS if other!=layer]
             for nxt,step in moves:
                 ng=g+step
                 if ng<best.get(nxt,math.inf):
@@ -332,7 +343,7 @@ class Finisher:
                 segment.SetWidth(width);segment.SetLayer(a[0]);segment.SetNet(netinfo);self.board.Add(segment);added.append(segment)
         for key,maps in self.maps.items():
             hole_inflate=key[0]+self.hole_clearance+mm(MARGIN_MM)
-            for item in added:self.add_item(maps,item,self.inflation(key,item),hole_inflate)
+            for item in added:self.add_item(maps,item,self.inflation(key[:3],item),hole_inflate)
         return added
 
     def rip_up(self,nets,items):
@@ -373,6 +384,25 @@ class Finisher:
         for item in stale:self.board.Remove(item)
         return len(stale)
 
+    def plane_zones(self,net):
+        """DS-403: the owned plane zones of net on inner copper only (EL In1.Cu AGND), from the definition."""
+        name=self.name(net);outer={pcbnew.F_Cu,pcbnew.B_Cu}
+        wanted={'pcbgen:'+self.definition.board_id+':pour:'+z['name']+':'+layer for z in self.definition.routing['zones']
+                if z['net']==name for layer in z['layers']}
+        return [z for z in self.board.Zones() if not z.GetIsRuleArea() and z.GetZoneName() in wanted
+                and not set(z.GetLayerSet().CuStack())&outer]
+
+    def plane_targets(self,zones,window,reach):
+        """Grid cells inside the current fill of each plane zone, per layer, within reach of the window box (a
+        whole-board scan of a plane with many clearance holes is far too slow)."""
+        targets={}
+        for zone in zones:
+            for layer in zone.GetLayerSet().CuStack():
+                fill=zone.GetFilledPolysList(layer);cells=targets.setdefault(layer,set())
+                for ix,iy in self.grid.cells(window,reach):
+                    if fill.Contains(self.grid.point(ix,iy)):cells.add((ix,iy))
+        return targets
+
     def endpoints(self,groups,first=0):
         groups=sorted(groups,key=len,reverse=True);groups=[groups[first]]+groups[:first]+groups[first+1:]
         source={layer:self.own_cells(groups[0],layer) for layer in LAYERS}
@@ -393,6 +423,39 @@ def finish_pass(board_path,board_id,max_rounds,may_rip,first=None,only=None):
         progress=False
         # The net that caused the latest rip-up is routed before its victims.
         for net in sorted(open_nets,key=lambda n:(finisher.name(n)!=first,finisher.name(n))):
+            # DS-403: a net with an inner-layer plane first joins each smaller cluster to the plane's current fill
+            # (one via, refilled at once), so an outer fill island holding only pads gets its stitch.
+            planes=finisher.plane_zones(net)
+            if planes:
+                filler=pcbnew.ZONE_FILLER(board);filler.Fill(planes);tried=set()
+                while True:
+                    groups=clusters(board).get(net)
+                    if not groups:break
+                    pending=[g for g in sorted(groups,key=len,reverse=True)[1:] if min(i.m_Uuid.AsString() for i in g) not in tried]
+                    if not pending:break
+                    group=pending[0];tried.add(min(i.m_Uuid.AsString() for i in group))
+                    source={layer:finisher.own_cells(group,layer) for layer in LAYERS}
+                    window=group[0].GetBoundingBox()
+                    for item in group[1:]:window.Merge(item.GetBoundingBox())
+                    result=None
+                    for reach in (2.0,6.0,20.0):
+                        result=finisher.search(net,source,finisher.plane_targets(planes,window,mm(reach)),False)
+                        if result is not None:break
+                    if result is None and may_rip:
+                        # A cluster ringed by other copper: rip the fewest blockers of a short stitch, as below.
+                        candidate=finisher.search(net,source,finisher.plane_targets(planes,window,mm(2.0)),True)
+                        if candidate is not None and any(candidate[2]):
+                            victims,items=candidate[2]
+                            log.append({'net':finisher.name(net),'status':'RIP UP FOR PLANE STITCH','victims':sorted(finisher.name(v) for v in victims),
+                                        'removed_items':finisher.rip_up(victims,items)})
+                            pcbnew.SaveBoard(str(board_path),board)
+                            return {'log':log,'ripped':True,'first':finisher.name(net)}
+                    if result is None:
+                        log.append({'net':finisher.name(net),'status':'NO PLANE STITCH'});continue
+                    path,spec,_,deep=result;added=finisher.commit(net,path,spec,deep);progress=True
+                    filler.Fill(planes)
+                    log.append({'net':finisher.name(net),'status':'PLANE STITCH','tracks':sum(i.Type()==pcbnew.PCB_TRACE_T for i in added),
+                                'vias':sum(i.Type()==pcbnew.PCB_VIA_T for i in added)})
             while True:
                 groups=clusters(board).get(net)
                 if not groups:break

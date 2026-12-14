@@ -6481,6 +6481,10 @@
   "boards/O4/physical_package_count",
   "boards/O4/fitted_package_count",
   "supports/*",
+  "boards/EL/layers",
+  "boards/EL/layer_reason",
+  "boards/EL/inner_copper_oz",
+  "boards/EL/stack_basis",
   "boards/JR/physical_package_count",
   "boards/JR/fitted_package_count",
   "boards/JR/reserves",
@@ -7653,6 +7657,17 @@
     "assignment/components/C2143": "DS-404 (1), DS-404 (2), DS-395 (2), tier A: side B.Cu -> F.Cu on K; a U2115 bypass capacitor on the face opposite the IC, 0.25 mm in plane of its supply pad with one via; its pose (design/partition/retained-reseat/06-t5-ds404.json) is on F.Cu; written by the pose chain (floorplan_posed_lock.face_changes); K assembly_sides permits F.Cu",
     "assignment/components/C2144": "DS-404 (1), DS-404 (2), DS-395 (2), tier A: side B.Cu -> F.Cu on K; a U2115 bypass capacitor on the face opposite the IC, 1.75 mm in plane of its supply pad with one via; its pose (design/partition/retained-reseat/06-t5-ds404.json) is on F.Cu; written by the pose chain (floorplan_posed_lock.face_changes); K assembly_sides permits F.Cu",
     "assignment/components/D4415": "DS-404 (1), DS-404 (2), DS-395 (2), tier A: side B.Cu -> F.Cu on JR; D4415 leaves the JR-K-JR-L03 front connector field (recorded JR compromise, 5.533 mm against 5.0 mm); its pose (design/partition/retained-reseat/06-t5-ds404.json) is on F.Cu; written by the pose chain (floorplan_posed_lock.face_changes); JR assembly_sides permits F.Cu"
+   }
+  },
+  {
+   "step": "EL four layers",
+   "decision": "DS-403 (DS-402)",
+   "commit": "this commit",
+   "changed_paths": {
+    "boards/EL/layers": "DS-403: tier A (added); 2 -> 4 by owner decision through partition-input.json boards.EL.layers",
+    "boards/EL/layer_reason": "DS-403: tier A (added); new partition-input.json boards.EL.layer_reason (F signals + AGND fill, In1 continuous AGND, In2 inner signals, B signals + AGND fill, no rail plane), replacing the computed \"EL 0.4 mm two-layer exception\" text",
+    "boards/EL/inner_copper_oz": "DS-403: tier A (added); new 0.5 oz, the capture default inner-copper row",
+    "boards/EL/stack_basis": "DS-403: tier A (added); new record of the ASSUMED 0.4 mm four-layer planning value, the capture rows and the release gate"
    }
   }
  ]

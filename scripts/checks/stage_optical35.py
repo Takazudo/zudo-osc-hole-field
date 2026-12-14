@@ -15,9 +15,24 @@ from scripts.checks.partition35_json import dumps
 from scripts.checks.partition35_diagnostic import footprint_geometry
 OUT = ROOT/'design/partition/stage-optical-candidate.json'
 SVG = ROOT/'design/partition/stage-optical-candidate.svg'
+FIXING_SITES = ROOT/'design/stack/fixings/fixing-sites.json'
 
 
-def build():
+def access_holes():
+    """DS-403 (a): EL access holes from fixing-sites.json (EL-ACCESS-SLV-L2, 7.0 mm, DS-76)."""
+    return [h for h in json.loads(FIXING_SITES.read_text())['access_holes'] if h['board']=='EL']
+
+
+def collar_distance(box,hole):
+    # Axis-aligned gap between a courtyard box and the access-hole square that scripts/pcbgen/place.py tests: the
+    # bounding box of the collar (keep-out radius + 0.01 mm, which holds the DS-405 128-gon partition35.sleeve_collar
+    # writes, vertex radius 3.7511 mm) or of the hole plus the 0.25 mm mounting clearance, whichever is larger. Negative means overlap;
+    # the gap test matches legal()'s inflation.
+    x,y=hole['xy'];r=max(hole['keepout_radius_mm']+.01,hole['diameter_mm']/2+.25)
+    return max(box[0]-(x+r),(x-r)-box[2],box[1]-(y+r),(y-r)-box[3])
+
+
+def build(apply_reseat=True):
     source=json.loads((ROOT/'design/partition/stage-optical-input.json').read_text())
     lock=json.loads((ROOT/'design/grid/placements.lock.json').read_text())['placements']
     io=json.loads((ROOT/'design/reports/io-partition.json').read_text())
@@ -129,6 +144,26 @@ def build():
             if best is not None:found=best[1]
             if not found:raise ValueError('optical proposal OVERFLOW '+part['ref'])
             placements.append(found);boxes.append(found['courtyard_mm']);placed_box[part['ref']]=found['courtyard_mm']
+    # DS-403 (b): re-seat named parts out of the EL access-hole keep-out after packing, so every other part keeps its
+    # packed pose. A re-seat stays at rotation 0 on its own face, in its own instance region or unassigned board area
+    # (DS-339), legal against every other box, and clear of each access-hole collar by the courtyard clearance.
+    access=access_holes();reseated=[]
+    rows={p['ref']:p for p in placements};instance={p['ref']:p['instance'] for p in selected}
+    for move in proposal.get('reseat',[]) if apply_reseat else []:
+        row=rows[move['ref']]
+        if row['fixed'] or move['rotation_deg']!=0 or row['rotation_deg']!=0:raise ValueError('re-seat must keep rotation 0 on a movable part '+move['ref'])
+        local=[a-b for a,b in zip(row['courtyard_mm'],(row['x_mm'],row['y_mm'])*2)]
+        box=[round(a+b,6) for a,b in zip(local,(move['x_mm'],move['y_mm'])*2)]
+        boxes.remove(row['courtyard_mm'])
+        side=next(r['side'] for r in proposal['regions'] if r['instance']==instance[move['ref']])
+        foreign=[r['rect'] for r in proposal['regions'] if r['instance']!=instance[move['ref']] and r['side']==side]
+        if not legal(box) or any(intersects(box,r) for r in foreign) or any(collar_distance(box,h)<gap for h in access):
+            raise ValueError('re-seat pose illegal '+move['ref'])
+        reseated.append({'ref':move['ref'],'from_mm':[row['x_mm'],row['y_mm']],'to_mm':[move['x_mm'],move['y_mm']],'decision':move['decision']})
+        row.update(x_mm=move['x_mm'],y_mm=move['y_mm'],courtyard_mm=box);boxes.append(box)
+    if apply_reseat:
+        inside=sorted(p['ref'] for p in placements for h in access if collar_distance(p['courtyard_mm'],h)<0)
+        if inside:raise ValueError('access-hole keep-out conflict: '+', '.join(inside))
     result={'schema_version':1,'status':'CONDITIONAL CANDIDATE; nominal passage/port checks only; installed fit NOT RUN',
             'source':'design/partition/stage-optical-input.json','source_sha256':hashlib.sha256((ROOT/'design/partition/stage-optical-input.json').read_bytes()).hexdigest(),
             'package_count':len(refs),'component_refs':sorted(refs),'stage_uids':sorted(stage_uids),
@@ -138,19 +173,20 @@ def build():
             'fitted_courtyard_sum_mm2':round(occupied,6),
             'usable_area_mm2':None,'packing_status':'PASS - conservative source rectangle proposal only; actual KiCad PCB, soldering and routing NOT RUN',
             'placement_proposal':placements,
+            'access_holes':[{k:h[k] for k in ('id','xy','diameter_mm','keepout_radius_mm','decision')} for h in access],'reseated':reseated,
             'checks':{'roster_package_island_local_net':'PASS - source manifest','passage_count':{'switch':18,'button':6,'pot':18},
                       'nominal_passage_support_nonintersection':'PASS','rear_ports_vs_J_edge_and_control_field':'PASS - stated XY envelopes',
                       'tolerance_stack':'OPEN / NOT RUN','support_stiffness':'OPEN / NOT RUN','optical_performance':'NOT RUN',
                       'panel_artwork_and_fasteners':'NOT RUN #37','power_signal_pin_loads':'See current partition power/path bounds; partial-power protection OPEN #59'}}
     # Dimensioned top view of proposed solid passages and fixed emitters.
-    k=5;ox=35;oy=55
+    k=5;ox=35;oy=55;board=json.loads((ROOT/'design/partition/partition-input.json').read_text())['boards']['EL']
     def xy(x,y):return ox+(x-left)*k,oy+(y-top)*k
     width=(right-left)*k+70;height=(bottom-top)*k+115
     drawing=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
              '<rect width="100%" height="100%" fill="white"/>',
              '<g font-family="sans-serif" font-size="12" fill="#222">',
              '<text x="25" y="23">Stage optical candidate: 107 × 113 mm; F.Cu z = −4.2 mm</text>',
-             '<text x="25" y="41">0.4 mm / 2 layers. PROPOSAL — installed fit and stiffness NOT RUN.</text>',
+             f'<text x="25" y="41">{board["thickness_mm"]} mm / {board["layers"]} layers. PROPOSAL — installed fit and stiffness NOT RUN.</text>',
              f'<rect x="{ox}" y="{oy}" width="{(right-left)*k}" height="{(bottom-top)*k}" fill="#e9f3f2" stroke="#146158"/>']
     for hole in holes:
         x,y=xy(*hole['center_mm']);r=hole['diameter_mm']/2*k
@@ -163,11 +199,14 @@ def build():
     for part in placements:
         if part['fixed']:continue
         b=part['courtyard_mm'];x,y=xy(*b[:2]);drawing +=[f'<rect x="{x}" y="{y}" width="{(b[2]-b[0])*k}" height="{(b[3]-b[1])*k}" fill="#b2cbd3" stroke="#56707a" stroke-width="0.5"/>']
+    for h in access:
+        x,y=xy(*h['xy']);drawing +=[f'<circle cx="{x}" cy="{y}" r="{h["diameter_mm"]/2*k}" fill="white" stroke="#c0392b"/>',
+                                    f'<circle cx="{x}" cy="{y}" r="{h["keepout_radius_mm"]*k}" fill="none" stroke="#c0392b" stroke-dasharray="3 2"/>']
     for box in port_boxes:
         x,y=xy(*box['xy_mm'][:2]);w=(box['xy_mm'][2]-box['xy_mm'][0])*k;h=(box['xy_mm'][3]-box['xy_mm'][1])*k
         drawing +=[f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#2754a2" stroke-dasharray="4 2"/>']
     drawing +=[f'<text x="25" y="{height-35}">White: 42 passages; gold: 35 posts; magenta: 12 fixed LEDs; grey: courtyard proposal.</text>',
-               f'<text x="25" y="{height-17}">Blue: 6 rear GH8 envelopes. No routed PCB or physical fit result.</text>','</g></svg>']
+               f'<text x="25" y="{height-17}">Blue: 6 rear GH8 envelopes; red: access hole and keep-out. No routed PCB or physical fit result.</text>','</g></svg>']
     return dumps(result)+'\n','\n'.join(drawing)+'\n'
 
 

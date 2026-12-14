@@ -31,6 +31,13 @@ def sleeve_holes(sites,board):
     return [({'id':board+'-'+f['id'],'center':f['xy'],'diameter_mm':bore},f['keepout_radius_mm'][board])
             for f in sites['fixings'] if f['active'] and f['kind']=='sleeve added' and board in f['boards']]
 
+def access_holes(sites,board):
+    """DS-403 (a): EL access holes from fixing-sites.json (EL-ACCESS-SLV-L2, 7.0 mm, DS-76), each with its keep-out
+    radius (the collar, drawn by sleeve_collar on every copper layer, DS-405). Sleeve holes on the other boards follow
+    DS-389 separately."""
+    return [({'id':h['id'],'center':h['xy'],'diameter_mm':h['diameter_mm']},h['keepout_radius_mm'])
+            for h in sites['access_holes'] if h['board']==board]
+
 SLEEVE_COLLAR_SIDES=128
 SLEEVE_COLLAR_MARGIN_MM=2e-6
 
@@ -283,14 +290,23 @@ def build():
                 holes.append({'id':b+'-OPT-'+str(i+1),'center':post['center_mm'],'diameter_mm':post['hole_mm']})
         # DS-359: under the FH12 flat-link family the definitions carry no K service apertures (FA stage 1b step 4b.3).
         if b=='K' and not flat:holes +=[{'id':'K-SERVICE-'+str(i+1),'center':a['center_mm'],'diameter_mm':a['diameter_mm']} for i,a in enumerate(ports['K_service_apertures'])]
-        sleeves=sleeve_holes(fixing_sites,b) if flat else [];collar_r={h['id']:r for h,r in sleeves};holes+=[h for h,_ in sleeves]
+        sleeves=sleeve_holes(fixing_sites,b) if flat else [];access=access_holes(fixing_sites or read(FIXING_SITES),b)
+        collar_r={h['id']:r for h,r in sleeves+access};holes+=[h for h,_ in sleeves+access];access_ids={h['id'] for h,_ in access}
         layernames=['F.Cu',*(f'In{i}.Cu' for i in range(1,s['layers']-1)),'B.Cu']
         # Owner decision 2026-10-03 (#38): six-layer jack halves are signal/AGND/signal/signal+-12V fill/+12V/signal.
         # Owner decision DS-316 (2026-12-02): eight layers give -12V its own In4 plane and +12V moves to In5.
         roles={4:{'In1.Cu':'continuous AGND','In2.Cu':'split regulated power planes'},
                6:{'In1.Cu':'continuous AGND','In2.Cu':'inner signals','In3.Cu':'inner signals with -12V plane fill','In4.Cu':'continuous +12V plane'},
                8:{'In1.Cu':'continuous AGND','In2.Cu':'inner signals','In3.Cu':'inner signals','In4.Cu':'continuous -12V plane','In5.Cu':'continuous +12V plane','In6.Cu':'inner signals'}}.get(s['layers'],{})
-        stack=[{'layer':n,'role':roles.get(n,'signals / local AGND fill'),'copper_oz':s['copper_oz']} for n in layernames]
+        # DS-402/DS-403: four-layer EL is F signals+AGND fill, In1 continuous AGND, In2 inner signals, B signals+AGND
+        # fill, no rail plane; inner copper 0.5 oz (capture default row, ASSUMED).
+        if b=='EL' and s['layers']==4:roles={'In1.Cu':'continuous AGND','In2.Cu':'inner signals'}
+        stack=[{'layer':n,'role':roles.get(n,'signals / local AGND fill'),'copper_oz':s['copper_oz'] if n in ('F.Cu','B.Cu') else s.get('inner_copper_oz',s['copper_oz'])} for n in layernames]
+        if b=='EL' and s['layers']==4:
+            # DS-403 (DS-402): In1.Cu is the continuous AGND plane. A power layer keeps the router's and the finisher's
+            # tracks off it while vias pass (a whole-board track keep-out also stopped Freerouting's vias).
+            for row in stack:
+                if row['layer']=='In1.Cu':row['layer_type']='power'
         if s['layers']==8:
             # DS-318: dielectric thicknesses are not modelled; the note rides in the existing stackup `material` field.
             for row in stack:row['material']='not modelled; no fabricator 8-layer stackup is retained'
@@ -346,7 +362,9 @@ def build():
             if '-SERVICE-' in hole['id'] or '-PASSAGE-' in hole['id']:continue
             x,y=hole['center'];r=collar_r.get(hole['id'],1.6)
             polygon=sleeve_collar(x,y,r) if hole['id'] in collar_r else [[x-r,y-r],[x+r,y-r],[x+r,y+r],[x-r,y+r]]
-            keepouts.append({'id':'COLLAR-'+hole['id'],'polygon':polygon,'layers':['F.Cu'] if b=='EL' else ['F.Cu','B.Cu']})
+            # DS-403 (a), DS-405: an EL access-hole collar is drawn by the same sleeve-collar writer on every copper layer.
+            layers=layernames if hole['id'] in access_ids else ['F.Cu'] if b=='EL' else ['F.Cu','B.Cu']
+            keepouts.append({'id':'COLLAR-'+hole['id'],'polygon':polygon,'layers':layers})
         definition={'schema_version':1,'board_id':s['id'],'outline':s['outline'],'corner_radius_mm':0,'layers':s['layers'],'thickness_mm':s['thickness_mm'],'stackup':stack,'mounting_holes':holes,'keepouts':keepouts,'domains':sorted({lock_domain({'panel_uid':p['uid'],'ref':p['ref']},locked,domain_exceptions) for p in lock if p['uid'] in uids}),'placement_uids':uids,'netlist':'schematic/boards/'+s['id']+'.net','schematic':'schematic/boards/'+s['id']+'.kicad_sch','regions':regions}
         if b in ('O1','O2','O3','O4','O5'):
             # Passive adapter draft: no physical stack/material or ground-
@@ -382,7 +400,7 @@ def build():
         boards.append({**s,'board_key':b,'role':{'JL':'left jack interfaces, whole local islands','JR':'right jack interfaces, whole local islands','P':'all pots/toggles/buttons and complete slew/control circuits','K':'distinct rear signal core and conditional load-side power star','EL':'complete stage-indicator circuits'}.get(b,'one selected stepped octave adapter'),
                        'facing_panel':'F.Cu','status':'PROPOSAL','supply_domain':'EXT','physical_package_count':len(selected),'fitted_package_count':sum(not p['dnp'] for p in selected),'definition':'design/boards/'+s['id']+'.json',
                        'single_board_assembly': 'Standard PCBA eligible size envelope' if b in (*JACK_BOARDS,'P','K','EL') else 'PROPOSAL one adapter per 70x70 mm factory handling panel, below250x250mm delivery cap; exact tabs/tooling #39, no order files',
-                       'layer_reason':'Eight layers (owner decision DS-316, 2026-12-02): F/In2/In3/In6/B signals, In1 AGND, -12V plane on In4 and +12V plane on In5; six layers left 435 open edges and 21 open -12V edges on JR (DS-317); dielectric stack not modelled' if s['layers']==8 else 'Six layers (owner decision 2026-10-03, #38): F/In2/In3/B signals, In1 AGND, -12V fill on In3 and +12V plane on In4; four layers failed the cut-line routing bound' if s['layers']==6 and b in JACK_BOARDS else 'Six layers (#43, same stack as the jack halves): F/In2/In3/B signals, In1 AGND, -12V fill on In3 and +12V plane on In4; four layers failed the cut-line routing bound after locality placement' if s['layers']==6 else 'Four layers: inner AGND plus rail planes; 2 oz plane-resistance requirement' if s['layers']==4 else 'EL 0.4 mm two-layer exception: complete sparse local LED loops, rear AGND fill and quiet signal returns' if b=='EL' else 'Passive selector adapter; two layers with local return fill; no sensitive storage circuit',
+                       'layer_reason':s['layer_reason'] if 'layer_reason' in s else 'Eight layers (owner decision DS-316, 2026-12-02): F/In2/In3/In6/B signals, In1 AGND, -12V plane on In4 and +12V plane on In5; six layers left 435 open edges and 21 open -12V edges on JR (DS-317); dielectric stack not modelled' if s['layers']==8 else 'Six layers (owner decision 2026-10-03, #38): F/In2/In3/B signals, In1 AGND, -12V fill on In3 and +12V plane on In4; four layers failed the cut-line routing bound' if s['layers']==6 and b in JACK_BOARDS else 'Six layers (#43, same stack as the jack halves): F/In2/In3/B signals, In1 AGND, -12V fill on In3 and +12V plane on In4; four layers failed the cut-line routing bound after locality placement' if s['layers']==6 else 'Four layers: inner AGND plus rail planes; 2 oz plane-resistance requirement' if s['layers']==4 else 'EL 0.4 mm two-layer exception: complete sparse local LED loops, rear AGND fill and quiet signal returns' if b=='EL' else 'Passive selector adapter; two layers with local return fill; no sensitive storage circuit',
                        'field_status':{'id':'DERIVED','physical_package_count':'DERIVED','fitted_package_count':'DERIVED','outline':'PROPOSAL','face_z_mm':'PROPOSAL','thickness_mm':'PROPOSAL','layers':'PROPOSAL','copper_oz':'PROPOSAL'}})
         for h in holes:
             # DS-389: the sleeve holes are fixings of fixing-sites.json, not M2 support posts; partition.json supports

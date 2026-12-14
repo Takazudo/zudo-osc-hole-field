@@ -11,6 +11,19 @@ from scripts.pcbgen.extract_power_geometry import extract,enabled_copper_layers
 from scripts.pcbgen.native_stack import apply
 
 
+def two_layer_definition():
+    # DS-403: EL is four layers now; this two-layer export fixture keeps EL's definition with its former two copper
+    # foils (F.Cu/B.Cu, 1 oz labels), so the two-layer contract stays exercised.
+    definition=json.loads((ROOT/'design/boards/osc-stage-optical.json').read_text())
+    keep={'F.Cu','B.Cu'}
+    definition['layers']=2
+    definition['stackup']=[{'layer':n,'role':'signals / local AGND fill','copper_oz':1} for n in ('F.Cu','B.Cu')]
+    definition['keepouts']=[dict(k,layers=[l for l in k['layers'] if l in keep]) for k in definition['keepouts']]
+    if 'routing' in definition:
+        definition['routing']['zones']=[z for z in definition['routing']['zones'] if set(z['layers'])<=keep]
+    return definition
+
+
 def run(folder):
     folder.mkdir(parents=True,exist_ok=False)
     inputs=[Path(__file__),ROOT/'scripts/pcbgen/extract_power_geometry.py',
@@ -48,7 +61,7 @@ def run(folder):
     for a,b in zip(corners,corners[1:]+corners[:1]):
         edge=pcbnew.PCB_SHAPE(board);edge.SetShape(pcbnew.SHAPE_T_SEGMENT);edge.SetLayer(pcbnew.Edge_Cuts)
         edge.SetStart(vec(*a));edge.SetEnd(vec(*b));edge.SetWidth(pcbnew.FromMM(.05));board.Add(edge)
-    definition=json.loads((ROOT/'design/boards/osc-stage-optical.json').read_text())
+    definition=two_layer_definition()
     definition['stackup']=[{'layer':'F.Cu','copper_thickness_mm':.035,'nominal_midplane_depth_mm':.0175},
         {'layer':'dielectric-1','thickness_mm':.33},
         {'layer':'B.Cu','copper_thickness_mm':.035,'nominal_midplane_depth_mm':.3825}]
@@ -89,7 +102,8 @@ def run(folder):
         if 'native board thickness differs' not in str(error):raise
     else:raise ValueError('wrong physical native thickness was accepted')
     if (folder/'wrong-depth-export.json').exists():raise ValueError('wrong depth published an export')
-    legacy=ROOT/'design/boards/osc-stage-optical.json'
+    legacy=folder/'legacy/osc-stage-optical.json';legacy.parent.mkdir()
+    legacy.write_text(json.dumps(two_layer_definition(),indent=2)+'\n')
     legacy_output=folder/'legacy-geometry.json'
     extract('osc-stage-optical',path,legacy_output,legacy,('J900379','2'))
     legacy_data=json.loads(legacy_output.read_text())

@@ -1,0 +1,119 @@
+{
+ "schema_version": 1,
+ "decision": "DS-403 (b); DS-406 (1)-(2)",
+ "status": "UNVALIDATED DRAFT planning record",
+ "rule": "DS-339 block rule: own instance region or unassigned board area; C1 3.0 mm, C2 5.0 mm, same face; a pair over its cap on the base may not grow",
+ "access_holes": [
+  {
+   "id": "EL-ACCESS-SLV-L2",
+   "xy": [
+    244,
+    230
+   ],
+   "diameter_mm": 7.0,
+   "keepout_radius_mm": 3.75,
+   "decision": "DS-76"
+  }
+ ],
+ "lock_rows": "none of D4225, RB4220, RB4221, RB4222 is in design/grid/placements.lock.json",
+ "moves": [
+  {
+   "ref": "D4225",
+   "instance": "E2",
+   "side": "F.Cu",
+   "from_mm": [
+    243.61,
+    231.25
+   ],
+   "cause": "DS-403 keep-out part: its packed courtyard meets the ruled keep-out circle",
+   "x_mm": 236.25,
+   "y_mm": 274.5,
+   "rotation_deg": 0,
+   "courtyard_mm": [
+    233.64,
+    273.25,
+    238.6,
+    275.75
+   ],
+   "seat": "own instance region and unassigned board area",
+   "access_collar_clearance_mm": 39.49,
+   "capped_pairs": [
+    {
+     "pad": "D4225.2",
+     "to": "U4242.6",
+     "class": "C2",
+     "cap_mm": 5.0,
+     "base_mm": 42.731,
+     "new_mm": 2.925,
+     "met": true
+    }
+   ]
+  },
+  {
+   "ref": "RB4220",
+   "instance": "E2",
+   "side": "F.Cu",
+   "from_mm": [
+    238.64,
+    233.41
+   ],
+   "cause": "moved by the placer's square test (0.03 mm), not by the ruled keep-out; not a DS-403 keep-out part (DS-406 (2))",
+   "x_mm": 237.75,
+   "y_mm": 233.5,
+   "rotation_deg": 0,
+   "courtyard_mm": [
+    236.11,
+    232.59,
+    239.39,
+    234.41
+   ],
+   "seat": "own instance region and unassigned board area",
+   "access_collar_clearance_mm": 0.85,
+   "capped_pairs": []
+  },
+  {
+   "ref": "RB4221",
+   "instance": "E2",
+   "side": "F.Cu",
+   "from_mm": [
+    242.64,
+    228.16
+   ],
+   "cause": "DS-403 keep-out part: its packed courtyard meets the ruled keep-out circle",
+   "x_mm": 250.25,
+   "y_mm": 233.5,
+   "rotation_deg": 0,
+   "courtyard_mm": [
+    248.61,
+    232.59,
+    251.89,
+    234.41
+   ],
+   "seat": "own instance region and unassigned board area",
+   "access_collar_clearance_mm": 0.85,
+   "capped_pairs": []
+  },
+  {
+   "ref": "RB4222",
+   "instance": "E2",
+   "side": "F.Cu",
+   "from_mm": [
+    242.64,
+    225.41
+   ],
+   "cause": "DS-403 keep-out part: its packed courtyard meets the ruled keep-out circle",
+   "x_mm": 242.75,
+   "y_mm": 224.5,
+   "rotation_deg": 0,
+   "courtyard_mm": [
+    241.11,
+    223.59,
+    244.39,
+    225.41
+   ],
+   "seat": "own instance region",
+   "access_collar_clearance_mm": 0.83,
+   "capped_pairs": []
+  }
+ ]
+}
