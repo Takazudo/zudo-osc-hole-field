@@ -84,6 +84,18 @@ class FaOpenFindings(unittest.TestCase):
         (row,) = self.doc['t9_open']['rows']
         self.assertEqual((row['id'], row['status'], row['closes']), ('T9-VIA-IN-PAD-U2115', 'NOT RUN', 'T9'))
 
+    def test_t7_link_gate_stale_rows(self):
+        """DS-408: the T7 row names the setUpGate defect, the regeneration order and the stale_until_t7 gate."""
+        (row,) = self.doc['t7_open']['rows']
+        self.assertEqual((row['id'], row['status'], row['closes']), ('T7-LINK-GATE-STALE-ROWS', 'NOT RUN', 'T7'))
+        self.assertEqual(self.doc['t7_open']['decision'], 'DS-407, DS-408')
+        self.assertIn('setUpGate', row['finding'])
+        self.assertEqual(len(row['order']), 3)
+        self.assertTrue(row['order'][0].startswith('regenerate the link-gate record'))
+        self.assertIn('old and new sha256', row['order'][1])
+        self.assertIn('regen-all', row['order'][2])
+        self.assertIn('stale_until_t7 is empty', row['gate'])
+
     def test_post_rows_compare_against_the_target_lands(self):
         rows = self.doc['power_posts']['rows']
         self.assertEqual(sorted(r['id'] for r in rows), sorted(self.cmp['posts_absent_or_displaced']))

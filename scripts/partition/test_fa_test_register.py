@@ -1,5 +1,6 @@
 """DS-362 (1): each test registered in design/partition/fa-test-register.json fails in exactly its pinned way and no
 other, and every other test of its module passes. No registered expectation is changed here."""
+import copy
 import json
 import sys
 import unittest
@@ -9,6 +10,49 @@ ROOT = Path(__file__).resolve().parents[2]
 REGISTER = ROOT / 'design/partition/fa-test-register.json'
 sys.path.insert(0, str(ROOT / 'scripts/stack/studies/fa_stage1b'))
 import census  # noqa: E402
+
+
+# DS-407, DS-408: the rows of stale_until_t7, as the census runs them (directory order); filled from the census.
+GATE_CAUSE = 'wt-b fixing list (DS-385 sleeve set, T3 to T5 regenerations) against the stored link-gate record (DS-397)'
+BOUNDS_CAUSE = ('T2 S3 allocation hash (retained e04e22a2, fresh 9b07b645); generator reads link-gate.json; refreshed in '
+                'T7 after the link-gate regeneration')
+R10_CLAUSE = ('a row that passes on the base may fail at a merge only if it is in stale_until_t7 with its exact signature '
+              'before the merge')
+STALE_UNTIL_T7 = {
+    ('scripts/stack/geometry', 'test_links.GatePart2.test_displaced_k_ic_packages_keys_are_fixed'):
+        ('fail', "AssertionError: 'displaced_k_ic_packages differs from the re-placement rows' not found in ['re-placement scope differs from the displaced footprints of the record']"),
+    ('scripts/stack/geometry', 'test_links.GatePart2.test_replaced_footprint_on_an_earlier_replaced_one_fails'):
+        ('fail', "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']"),
+    ('scripts/stack/geometry', 'test_links.GatePart2.test_replaced_footprint_on_an_obstacle_fails'):
+        ('fail', "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']"),
+    ('scripts/stack/geometry', 'test_links.GatePart2.test_replacement_out_of_the_ds97_order_fails'):
+        ('fail', "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']"),
+    ('scripts/stack/geometry', 'test_links.GatePart2.test_shift_outside_its_step_fails'):
+        ('fail', "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']"),
+    ('scripts/stack/link_electrical', 'test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh'):
+        ('fail', 'AssertionError: \'{\\n [351 chars]6": "e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n\' != \'{\\n [351 chars]6": "9b07b645931340acef1ad348534a06bd19ae3b5ab[26157 chars]n}\\n\''),
+}
+SCOPE_DIFFERENCE = {
+    'record_not_in_scope': {('JR', 'D4203'), ('JR', 'R8436'), ('K', 'C4513'), ('K', 'Q4305'), ('K', 'Q4306'),
+                            ('K', 'R4243'), ('K', 'R4380'), ('K', 'U4215'), ('K', 'U4226')},
+    'scope_not_in_record': {('K', 'C4410')}}
+
+
+def scope_difference(record, fixings):
+    """DS-408: record rows whose `why` holds only part moves that are no longer active part moves, and active part
+    moves on the link-gate scope boards with no record row."""
+    sys.path.insert(0, str(ROOT / 'scripts/stack/geometry'))
+    from links_gate_part2 import SCOPE_BOARDS
+    prefix = 'part move of '
+    active = {(f['id'], m['board'], m['ref']) for f in fixings['fixings'] if f.get('active')
+              for m in f.get('part_moves', [])}
+    rows = record['replacement']['footprints']
+    out = {(r['board'], r['ref']) for r in rows
+           if r['why'] and all(w.startswith(prefix) for w in r['why'])
+           and not any((w[len(prefix):], r['board'], r['ref']) in active for w in r['why'])}
+    have = {(r['board'], r['ref']) for r in rows}
+    new = {(b, ref) for _, b, ref in active if b in SCOPE_BOARDS and (b, ref) not in have}
+    return {'record_not_in_scope': out, 'scope_not_in_record': new}
 
 
 def outcomes(module):
@@ -184,6 +228,58 @@ class FaTestRegister(unittest.TestCase):
         for h in history:
             self.assertEqual((h['old'], h['new']), ('open', 'closed'))
             self.assertEqual(h['reason'], 'fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated)')
+
+    def test_stale_until_t7_rows_are_fixed(self):
+        """DS-407, DS-408: exactly the five GatePart2 rows and the contact-bounds row, with their census signatures,
+        owner T7; a sixth link row, a changed signature or another class fails here."""
+        section = self.register['stale_until_t7']
+        self.assertEqual(section['decision'], 'DS-407, DS-408')
+        self.assertEqual(section['owner'], 'T7')
+        self.assertEqual(section['r10_clause'], R10_CLAUSE)
+        got = {(r['directory'], r['test']): (r['outcome'], r['signature']) for r in section['rows']}
+        self.assertEqual(len(got), len(section['rows']))
+        self.assertEqual(got, STALE_UNTIL_T7)
+        for r in section['rows']:
+            with self.subTest(r['test']):
+                self.assertEqual(r['owner'], 'T7')
+                self.assertTrue(r['cause'].strip() and r['closes'].strip())
+                self.assertEqual(r['cause'], GATE_CAUSE if 'GatePart2' in r['test'] else BOUNDS_CAUSE)
+        self.assertFalse({k for k in got} & {(r['directory'], r['test'])
+                                             for r in self.register['ci_baseline_rows']['rows']})
+
+    def test_stale_until_t7_mutations_fail(self):
+        rows = {(r['directory'], r['test']): (r['outcome'], r['signature'])
+                for r in self.register['stale_until_t7']['rows']}
+        sixth = dict(rows)
+        sixth[('scripts/stack/geometry', 'test_links.GatePart2.test_way_5_with_a_place_fails')] = ('fail', 'AssertionError: x')
+        changed = dict(rows)
+        key = next(k for k in rows if 'GatePart2' in k[1])
+        changed[key] = (rows[key][0], rows[key][1] + ' ')
+        other = {('scripts/stack/geometry', k[1].replace('GatePart2', 'GatePart3') if 'GatePart2' in k[1] else k[1])
+                 if k[0] == 'scripts/stack/geometry' else k: v for k, v in rows.items()}
+        for mutated in (sixth, changed, other):
+            self.assertNotEqual(mutated, STALE_UNTIL_T7)
+
+    def test_stale_until_t7_scope_difference_is_the_fixing_list_change(self):
+        """DS-408: the GatePart2 scope difference is the wt-b fixing list against the stored link-gate record, exactly
+        the ten pinned footprints both ways."""
+        record = json.loads((ROOT / 'design/stack/geometry/links/link-gate.json').read_text())
+        fixings = json.loads((ROOT / 'design/stack/fixings/fixing-sites.json').read_text())
+        self.assertEqual(scope_difference(record, fixings), SCOPE_DIFFERENCE)
+
+    def test_stale_until_t7_scope_difference_mutation_fails(self):
+        record = json.loads((ROOT / 'design/stack/geometry/links/link-gate.json').read_text())
+        fixings = json.loads((ROOT / 'design/stack/fixings/fixing-sites.json').read_text())
+        added = copy.deepcopy(record)
+        row = copy.deepcopy(added['replacement']['footprints'][0])
+        row.update(board='K', ref='C4410', why=['part move of POWER-JR-AGND3'])
+        added['replacement']['footprints'].append(row)
+        self.assertNotEqual(scope_difference(added, fixings), SCOPE_DIFFERENCE)
+        extra = copy.deepcopy(record)
+        row = copy.deepcopy(extra['replacement']['footprints'][0])
+        row.update(board='K', ref='R99999', why=['part move of SLV-U2'])
+        extra['replacement']['footprints'].append(row)
+        self.assertNotEqual(scope_difference(extra, fixings), SCOPE_DIFFERENCE)
 
     def test_control_package_gap_is_gh_headers_only(self):
         from scripts.pcbgen.prerequisite_package_fields import project

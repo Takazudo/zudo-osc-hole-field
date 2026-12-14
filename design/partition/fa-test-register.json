@@ -2699,6 +2699,15 @@
    "old": "open",
    "new": "closed",
    "reason": "fixed on wt-b by 5c047746 (fixings.py and procedure.py regenerated)"
+  },
+  {
+   "step": "wt-b merge (DS-407, DS-408)",
+   "decision": "DS-407, DS-408",
+   "field": "section",
+   "test": "stale_until_t7",
+   "old": "not present",
+   "new": "six rows (five test_links.GatePart2, one test_fa_contact_bounds) with exact signatures, owner T7",
+   "reason": "the wt-b merge census (19aa4937) finds six rows that pass on the wt-a baseline and fail at the merge; the link-gate record is regenerated once in T7 (DS-378, DS-397)"
   }
  ],
  "stale_study_evidence": [
@@ -5005,6 +5014,75 @@
     "owner": "T7",
     "closes": "T7 (DS-398 (5)): candidate re-evaluated on the merged partition",
     "status": "open"
+   }
+  ]
+ },
+ "stale_until_t7": {
+  "decision": "DS-407, DS-408",
+  "owner": "T7",
+  "rule": "rows of the wt-b merge that pass on the wt-a baseline and fail at the merge, registered with their exact census signatures until T7; T7 closes them by the link-gate regeneration and the contact-bounds refresh, and the section is then empty with all six rows passing unchanged; a retirement or rewrite of a row is not a close",
+  "r10_clause": "a row that passes on the base may fail at a merge only if it is in stale_until_t7 with its exact signature before the merge",
+  "note": "GatePart2 errors at setup when run alone (LegalPlace: P-K-P-L13.01.01.01 has a legal candidate in why_no_place) at 819b544d, ea85b206 and the merge head: setUpGate (scripts/stack/geometry/test_links.py:273) depends on state an earlier class leaves behind; an existing defect, not a regression (open finding T7-LINK-GATE-STALE-ROWS)",
+  "scope_difference_record": "scripts/stack/studies/a11_t5_k/records/ds407-scope-difference.json",
+  "rows": [
+   {
+    "directory": "scripts/stack/geometry",
+    "test": "test_links.GatePart2.test_displaced_k_ic_packages_keys_are_fixed",
+    "outcome": "fail",
+    "signature": "AssertionError: 'displaced_k_ic_packages differs from the re-placement rows' not found in ['re-placement scope differs from the displaced footprints of the record']",
+    "cause": "wt-b fixing list (DS-385 sleeve set, T3 to T5 regenerations) against the stored link-gate record (DS-397)",
+    "owner": "T7",
+    "closes": "T7 link-gate regeneration",
+    "outcome_note": "in directory order, as the census and CI run it"
+   },
+   {
+    "directory": "scripts/stack/geometry",
+    "test": "test_links.GatePart2.test_replaced_footprint_on_an_earlier_replaced_one_fails",
+    "outcome": "fail",
+    "signature": "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']",
+    "cause": "wt-b fixing list (DS-385 sleeve set, T3 to T5 regenerations) against the stored link-gate record (DS-397)",
+    "owner": "T7",
+    "closes": "T7 link-gate regeneration",
+    "outcome_note": "in directory order, as the census and CI run it"
+   },
+   {
+    "directory": "scripts/stack/geometry",
+    "test": "test_links.GatePart2.test_replaced_footprint_on_an_obstacle_fails",
+    "outcome": "fail",
+    "signature": "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']",
+    "cause": "wt-b fixing list (DS-385 sleeve set, T3 to T5 regenerations) against the stored link-gate record (DS-397)",
+    "owner": "T7",
+    "closes": "T7 link-gate regeneration",
+    "outcome_note": "in directory order, as the census and CI run it"
+   },
+   {
+    "directory": "scripts/stack/geometry",
+    "test": "test_links.GatePart2.test_replacement_out_of_the_ds97_order_fails",
+    "outcome": "fail",
+    "signature": "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']",
+    "cause": "wt-b fixing list (DS-385 sleeve set, T3 to T5 regenerations) against the stored link-gate record (DS-397)",
+    "owner": "T7",
+    "closes": "T7 link-gate regeneration",
+    "outcome_note": "in directory order, as the census and CI run it"
+   },
+   {
+    "directory": "scripts/stack/geometry",
+    "test": "test_links.GatePart2.test_shift_outside_its_step_fails",
+    "outcome": "fail",
+    "signature": "AssertionError: False is not true : ['re-placement scope differs from the displaced footprints of the record']",
+    "cause": "wt-b fixing list (DS-385 sleeve set, T3 to T5 regenerations) against the stored link-gate record (DS-397)",
+    "owner": "T7",
+    "closes": "T7 link-gate regeneration",
+    "outcome_note": "in directory order, as the census and CI run it"
+   },
+   {
+    "directory": "scripts/stack/link_electrical",
+    "test": "test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh",
+    "outcome": "fail",
+    "signature": "AssertionError: '{\\n [351 chars]6\": \"e04e22a2f1c02a35781653d10a4303f59717dd1e8[26157 chars]n}\\n' != '{\\n [351 chars]6\": \"9b07b645931340acef1ad348534a06bd19ae3b5ab[26157 chars]n}\\n'",
+    "cause": "T2 S3 allocation hash (retained e04e22a2, fresh 9b07b645); generator reads link-gate.json; refreshed in T7 after the link-gate regeneration",
+    "owner": "T7",
+    "closes": "T7 contact-bounds refresh with its writer (old and new sha256) after the link-gate regeneration; the generator then joins regen-all"
    }
   ]
  },

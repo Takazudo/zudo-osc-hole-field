@@ -3229,5 +3229,25 @@
     "closes": "T9"
    }
   ]
+ },
+ "t7_open": {
+  "decision": "DS-407, DS-408",
+  "rule": "open findings carried to T7; nothing changes before T7",
+  "rows": [
+   {
+    "id": "T7-LINK-GATE-STALE-ROWS",
+    "board": "K, JL, JR, P, O1, O3, O5 (link-gate scope boards)",
+    "status": "NOT RUN",
+    "finding": "(1) setUpGate (scripts/stack/geometry/test_links.py:273) reads state that an earlier class of the module leaves behind: GatePart2 errors at setup when run alone (LegalPlace P-K-P-L13.01.01.01) at 819b544d, ea85b206 and the merge head; setUpGate must build its own state. (2) The six stale_until_t7 rows of fa-test-register.json fail: the five test_links.GatePart2 rows (wt-b fixing list against the stored link-gate record) and test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh (T2 S3 allocation hash; its generator reads link-gate.json)",
+    "order": [
+     "regenerate the link-gate record (single regeneration, DS-378, DS-397)",
+     "refresh design/stack/link-electrical/fa-contact-bounds.json with its writer, recording the old and new sha256",
+     "add scripts/stack/link_electrical/fa_contact_bounds.py to regen-all so --check covers it"
+    ],
+    "gate": "stale_until_t7 is empty and its six rows pass unchanged; GatePart2 passes both run alone and in directory order; a retirement or rewrite of a row is not a close",
+    "source": "design/partition/fa-test-register.json stale_until_t7; scripts/stack/studies/a11_t5_k/records/ds407-scope-difference.json",
+    "closes": "T7"
+   }
+  ]
  }
 }

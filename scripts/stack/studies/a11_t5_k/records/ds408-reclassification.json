@@ -1,0 +1,55 @@
+{
+ "record": "DS-408 reclassification of the wt-b merge census at edaacfff against the register at this commit",
+ "census": "scripts/stack/studies/a11_t5_k/records/census-merge-wta.json (outcomes at edaacfff)",
+ "counts": {
+  "registered (stale_until_t7, exact signature)": 6,
+  "registered (stale_after_cutout, exact signature)": 1,
+  "registered open (ci_baseline_rows)": 101
+ },
+ "rows_outside_open_ci_baseline_rows": [
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_displaced_k_ic_packages_keys_are_fixed",
+   "class": "registered (stale_until_t7, exact signature)"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_replaced_footprint_on_an_earlier_replaced_one_fails",
+   "class": "registered (stale_until_t7, exact signature)"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_replaced_footprint_on_an_obstacle_fails",
+   "class": "registered (stale_until_t7, exact signature)"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_replacement_out_of_the_ds97_order_fails",
+   "class": "registered (stale_until_t7, exact signature)"
+  },
+  {
+   "directory": "scripts/stack/geometry",
+   "test": "test_links.GatePart2.test_shift_outside_its_step_fails",
+   "class": "registered (stale_until_t7, exact signature)"
+  },
+  {
+   "directory": "scripts/stack/link_electrical",
+   "test": "test_fa_contact_bounds.FaContactBounds.test_retained_equals_fresh",
+   "class": "registered (stale_until_t7, exact signature)"
+  },
+  {
+   "directory": "scripts/stack/thermal",
+   "test": "test_thermal.Screen.test_inputs_and_pins_match_the_repository",
+   "class": "registered (stale_after_cutout, exact signature)"
+  }
+ ],
+ "closed_rows_passing": [
+  "the four scripts/stack/fixings rows closed by DS-407 (4) pass at edaacfff"
+ ],
+ "touched_roots_rerun": {
+  "scripts/partition": "368 pass",
+  "scripts/stack/geometry": "175 pass, 15 fail, 3 error; every failing row is an open ci_baseline_rows row or a stale_until_t7 row with its exact signature",
+  "scripts/stack/link_electrical": "73 pass, 1 fail (stale_until_t7, exact signature)"
+ },
+ "verdict": "0 unclassified; 0 rows passing on the wt-a baseline and failing at the merge outside the register (R10 clause of stale_until_t7). All boards are unvalidated drafts."
+}
