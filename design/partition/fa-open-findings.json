@@ -3210,5 +3210,24 @@
     "clear_of_circle_mm": 0.493
    }
   ]
+ },
+ "t9_open": {
+  "decision": "DS-405 review of 1cb8bf2b..ea85b206",
+  "rule": "open findings carried to T9; nothing changes in T5",
+  "rows": [
+   {
+    "id": "T9-VIA-IN-PAD-U2115",
+    "board": "K",
+    "parts": [
+     "U2115",
+     "C2143",
+     "C2144"
+    ],
+    "status": "NOT RUN",
+    "finding": "the planned supply via of C2143 at 0.25 mm in-plane offset from the U2115 supply pad (one via per opposite-face bypass capacitor, DS-404 (1)) is effectively a via-in-pad, which needs filled and capped vias; no via, fill or cap process is modelled yet",
+    "source": "design/partition/t5-k-compromises.json bypass_opposite_face",
+    "closes": "T9"
+   }
+  ]
  }
 }

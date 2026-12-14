@@ -79,6 +79,11 @@ class FaOpenFindings(unittest.TestCase):
         trim = next(r for r in t6['rows'] if r['id'] == 'T6-TRIMMER-ACCESS')
         self.assertEqual((trim['status'], trim['parts']), ('NOT RUN', ['RV2207', 'RV2308', 'RV4404', 'RV5105', 'RVO1406']))
 
+    def test_t9_via_in_pad_row(self):
+        """DS-405 review: the C2143 via at 0.25 mm offset is effectively a via-in-pad; listed NOT RUN for T9."""
+        (row,) = self.doc['t9_open']['rows']
+        self.assertEqual((row['id'], row['status'], row['closes']), ('T9-VIA-IN-PAD-U2115', 'NOT RUN', 'T9'))
+
     def test_post_rows_compare_against_the_target_lands(self):
         rows = self.doc['power_posts']['rows']
         self.assertEqual(sorted(r['id'] for r in rows), sorted(self.cmp['posts_absent_or_displaced']))

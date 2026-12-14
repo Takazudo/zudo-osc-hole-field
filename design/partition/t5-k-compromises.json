@@ -434,7 +434,8 @@
    "gate_e_blocking": true,
    "gate_e_item": "U2115: 10 open C2 rows at the fallback site (24.427 to 43.976 mm against 5.0 mm)",
    "remedy": "DS-405 (2): re-seat the U2115 block (U2115, C2143, C2144 and the C2 partners) as a group in T6, before T7",
-   "row_count_reconciliation": "DS-339 gives U2115 12 rows: 2 C1 (C2143, C2144; met as opposite-face rows) and 10 C2 (open). The C2 rows are the partners of inverting pins 6, 9 and 13; pin 2 shares its net with output pin 1 (a follower), so its partner R2197 is not a C2 row; counted, it would be the 11th open row, at 34.508 mm (excluded_follower_pair in scripts/stack/studies/a11_t5_k/records/ds404-k-rows.json). RV2113 to pin 13 already missed its cap on the base (37.090 mm) and is listed as open."
+   "row_count_reconciliation": "DS-339 gives U2115 12 rows: 2 C1 (C2143, C2144; met as opposite-face rows) and 10 C2 (open), one per partner part of inverting pins 6, 9 and 13. A count of 11 C2 rows counts RV2113 twice: two of its pads are on the pin 13 net, and the row is one per partner part, measured to its farthest pad on that net (row_dist). RV2113 already missed its cap on the base (37.090 mm). Corrects the reason given in 0247088b. Separately, pin 2 shares its net with output pin 1 (a follower), so its partner R2197 has no C2 row (excluded_follower_pair in scripts/stack/studies/a11_t5_k/records/ds404-k-rows.json, 34.508 mm).",
+   "via_in_pad": "T9-VIA-IN-PAD-U2115 (fa-open-findings.json t9_open): the C2143 via at 0.25 mm offset is effectively a via-in-pad (filled and capped); NOT RUN"
   }
  ],
  "ds340_rows": [
