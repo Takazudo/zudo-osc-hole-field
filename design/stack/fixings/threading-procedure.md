@@ -233,7 +233,7 @@ Front and K runs are plan lengths from the connector opening to the slot centre,
 - `design/stack/geometry/stack-candidate.json`: projection digest `f918aaced899d63af9e7812046f4f113c188131629b4a121fdac7d742387f4c3`.
 - `design/stack/geometry/links/link-options.json`, `design/stack/connectors/flex-links.json`, `design/stack/geometry/links/link-gate-options.json`: projection digest `b909029e2b6ee087755d47c141d709b0f3b64d6a9273e058498616addb15587b`.
 - `design/grid/placements.lock.json`: `297300b067fd646624b9e501791163fa2d60702862b61568753bf92e5b88dbe8`.
-- `design/stack/fixings/fixing-sites.json`: `628656b77f2bbfb04bdbef08dd1d3a871511253f4f541bd9ed7dec68ecd4f421`.
+- `design/stack/fixings/fixing-sites.json`: `25a26b5aa84b1b67a3d0607dce053a874e9b44cffe9b32b0b0a12d2b2e5af44e`.
 - `design/stack/fixings/ruled-list.json`: `da568c75f49374163eeb9d7cc1c2d2c8fea633627942d901e9e28274ca4c7c1f`.
 - `scripts/stack/fixings/procedure.py`: `b271089cf0ac18f5e260fd9a841a4c656ed37c1283d9ccd5787cb9a75a439214`.
 - `scripts/stack/fixings/procedure_page.py`: `700d27b0f38eb6b6eb90e4f1bcb07bcc58f7183c3051393e83e4a3d030c5e92a`.

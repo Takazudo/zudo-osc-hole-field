@@ -23,7 +23,10 @@ K_BOARD=ROOT/'boards/osc-core/osc-core.kicad_pcb'
 # (J703502 connector pose); K still holds no copper (asserted below).
 # Addendum 11 T5 (DS-401 (4), DS-403). Old value: f19e845d... New value: 8bf93214... Reason: the K re-sync of step 05
 # (245 re-seated parts and the 357 seated S3 parts at their board poses); K still holds no copper (asserted below).
-K_SHA='8bf9321434ad2f14661f309d125fdf81cf15af0c390f8347e5905af4b8a69f08'
+# Addendum 11 T5 (DS-404 (1), DS-405 (1)). Old value: 8bf93214... New value: 46e6ab00... Reason: the K re-syncs of step 06
+# (C2143 and C2144 on the opposite face of U2115) and of the DS-405 sleeve collars (128-gon zones); K still holds no
+# copper (asserted below).
+K_SHA='46e6ab004d7f67a1d7ca4453c18a302f035691ca4e156af4e488b2383fed3aad'
 PRE_FA_K_SHA='e866406a65645fb0cc3a126b63c55172b0a8e5a1af2808132dd7665f1f1aa2f1'
 PRE_FA_K_COMMIT='bb199faa055f2bfa7069e88989df0292ea7c3e1e'
 K_GROUPS={'5d905700-2dea-5407-bfdb-7d54a9887d2f':'via','6ad7a8ef-06c4-5daf-8c20-536f50fb0495':'segment',
