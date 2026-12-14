@@ -22,5 +22,16 @@
    "shifts": "EL B.Cu moves away from the panel by 0.2 / 0.4 mm. Sockets: the 7.2 mm EL-to-P gap is a fixed stacker/socket mated height, so P (and the P/K 17.0 mm gap below it) must move back 0.2 / 0.4 mm or the stacker/socket pair must change; the rear clearance to the non-passing pot bodies falls from 0.4 to 0.2 / 0.0 mm"
   }
  ],
- "observation": "fact-tw-04-170-mating still reads 'reaches 0.65 mm into the 1.6 mm EL board'; EL is 0.4 mm, so the post top is 0.25 mm beyond EL F.Cu. The owner bundle text is left for the component-audit owner."
+ "observation": "fact-tw-04-170-mating still reads 'reaches 0.65 mm into the 1.6 mm EL board'; EL is 0.4 mm, so the post top is 0.25 mm beyond EL F.Cu. The owner bundle text is left for the component-audit owner.",
+ "locality_acceptances": [
+  {
+   "ref": "D4225",
+   "board": "EL",
+   "kind": "access_hole_reseat",
+   "access_hole": "EL-ACCESS-SLV-L2",
+   "decision": "DS-406 (1)",
+   "summary": "re-seated 43.87 mm out of the EL-ACCESS-SLV-L2 keep-out; its C2 pair D4225.2 to U4242.6 falls from 42.731 to 2.925 mm under the 5.0 mm cap; not interim, not on the Gate A list",
+   "source": "design/partition/locality-acceptances.json"
+  }
+ ]
 }

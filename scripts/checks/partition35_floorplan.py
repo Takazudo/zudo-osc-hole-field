@@ -599,7 +599,35 @@ def locality_acceptances(placements,errors):
     rows=[r for r in allrows if r.get('state')!='SUPERSEDED'];old=[r['ref'] for r in allrows if r.get('state')=='SUPERSEDED']
     for r in rows:
         if board.get(r['ref'])!=r['board']:errors.append(f"locality acceptance {r['ref']}: not on {r['board']}")
+    holes={h['id']:h for h in json.loads(FIXING_SITES.read_text())['access_holes']}
+    placed={p['ref']:p for p in placements}
+    for r in rows:
+        if r.get('kind')=='access_hole_reseat':errors.extend(access_hole_reseat_errors(r,placed.get(r['ref']),holes))
     return {'source':'design/partition/locality-acceptances.json','acceptances':rows,'superseded':old}
+
+
+def access_hole_reseat_errors(row,placement,holes):
+    """DS-406 (1): an access_hole_reseat entry names an access hole of fixing-sites.json on its board; its pre-move
+    courtyard (the placed courtyard shifted back to pre_move_pose) intersects that hole's placement keep-out; and every
+    capped pair is met (new <= cap) or not grown (new <= base). Each failure is a floorplan error."""
+    from scripts.checks.stage_optical35 import collar_distance
+    ref=row['ref'];errors=[]
+    hole=holes.get(row.get('access_hole'))
+    if hole is None or hole['board']!=row['board']:
+        return [f"access_hole_reseat {ref}: names no {row['board']} access hole of fixing-sites.json ({row.get('access_hole')})"]
+    if placement is None or [placement['x_mm'],placement['y_mm'],placement['side']]!=row['pose'] or placement['rotation_deg']!=row['turn_deg']:
+        errors.append(f'access_hole_reseat {ref}: recorded pose differs from the placed pose')
+    else:
+        dx,dy=row['pre_move_pose'][0]-placement['x_mm'],row['pre_move_pose'][1]-placement['y_mm']
+        c=placement['courtyard_mm'];before=[c[0]+dx,c[1]+dy,c[2]+dx,c[3]+dy]
+        if collar_distance(before,hole)>=0:
+            errors.append(f"access_hole_reseat {ref}: pre-move courtyard does not intersect the {hole['id']} placement keep-out")
+    pairs=row.get('capped_pairs') or []
+    if not pairs:errors.append(f'access_hole_reseat {ref}: no capped pair recorded')
+    for pair in pairs:
+        if pair['new_mm']>pair['cap_mm'] and pair['new_mm']>pair['base_mm']:
+            errors.append(f"access_hole_reseat {ref}: capped pair {pair['pad']}-{pair['to']} grew from {pair['base_mm']} to {pair['new_mm']} mm over its {pair['cap_mm']} mm cap")
+    return errors
 
 
 def header_conflicts(board,pin_rows,headers,parts=(),blocks=True,apertures=()):
