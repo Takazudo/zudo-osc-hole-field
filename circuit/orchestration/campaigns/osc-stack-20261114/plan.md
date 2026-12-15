@@ -1,10 +1,12 @@
 # Campaign osc-stack-20261114
 
+> **Paused on 15 December 2026.** This campaign has no pending dispatch. The owner will replan the combined instrument after independent small synths have been tested. See the [restart guide](../../../../doc/src/content/docs/project/restart.mdx) for the later unmerged work and the decision to pause.
+
 Direct board-stack campaign, started on the owner's direction of 2026-11-14. Policy: [ORCHESTRATION.md](../../../ORCHESTRATION.md). Plan of record: [`decisions/osc-direct-stack-plan.mdx`](../../../../doc/src/content/docs/decisions/osc-direct-stack-plan.mdx) (PROPOSAL; NOT ADOPTED until Gate A). Decision log: [decisions.md](decisions.md).
 
 Every schematic and PCB stays an unvalidated draft. This campaign creates no fabrication output and takes no outward action.
 
-## Current continuation checkpoint — 2026-11-16 JST / 2026-11-15 UTC
+## Historical continuation checkpoint — 2026-11-16 JST / 2026-11-15 UTC
 
 **Startup handoff prepared; incoming Moya acknowledgment pending. No implementation worker has been dispatched by this documentation task.** Continue this campaign, with Moya as the designated incoming sole manager and Codex Cloud as the selected implementation environment. The operating tracker is [#362](https://github.com/Takazudo/zudo-osc-hole-field/issues/362); read the [complete continuation brief](moya-codex-resume-20261116.md) and [Moya startup prompt](moya-start-20261116.md). The whole-instrument objective remains [#315](https://github.com/Takazudo/zudo-osc-hole-field/issues/315).
 

@@ -1,4 +1,7 @@
 # Moya + Codex Cloud continuation of the OSC stack campaign
+
+> **Historical handoff.** The owner paused the combined instrument on 15 December 2026. This brief no longer authorizes work. Read the [restart guide](../../../../doc/src/content/docs/project/restart.mdx) before considering a new plan.
+
 Prepared: 2026-11-16 JST
 Revised: 2026-11-16 JST after the owner's attachment and takeover clarification
 Repository: https://github.com/Takazudo/zudo-osc-hole-field

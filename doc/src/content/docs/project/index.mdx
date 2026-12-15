@@ -4,6 +4,8 @@ description: "Purpose, fixed layout, module scope, constraints, and the current 
 sidebar_position: 1
 ---
 
+> **Combined instrument on hold since 15 December 2026.** Individual tiny modular synths will be developed in a separate repository first. See the [pause and restart guide](./restart.mdx) for the module sources, design snapshots and conditions for revisiting integration.
+
 `zudo-osc-hole-field` is a standalone, cable-patched analogue synthesizer built around visible, independent signal blocks. The R21 handoff fixes its user-facing grid and scope; it is pre-schematic and does not claim a fabrication-ready or bench-verified instrument.
 
 ## Purpose and experience
@@ -57,7 +59,7 @@ The two SLEW controls occupy R21 cells `[7,6]` and `[7,7]` (zero-based). The pro
 | Item | State |
 |---|---|
 | Design input | R21 feature/layout handoff; pre-schematic and pre-layout |
-| Schematic | No complete instrument circuit is claimed; generator fixtures are not the instrument design |
+| Schematic | [Generated instrument and module drafts](../verification/osc-schematic-status.mdx) exist. Electrical verification remains incomplete. |
 | PCB | No completed or mechanically qualified instrument board is claimed |
 | Firmware | No instrument firmware revision is specified |
 | Physical prototype | None documented |
@@ -77,7 +79,7 @@ The single current record is `circuit/routing/osc-pcb-current-checkpoint.json`. 
 - **Candidate status:** the gate-only WSL K signal chain wsl-20261109a was adopted as K2226 on 2026-11-13 by manager decision after an independent review (campaign osc-cloud-20261111; adoption record `circuit/reviews/osc3-k-signals/wsl-20261109a-adoption.json`). It continues K2518 with signals-06 to signals-12, all kept (2,518 → 2,226 open edges, signal copper only; rails and AGND unchanged). signal-escapes was not started within the chain time budget. The sharded native warning audit ran on the owner host x0x; six of its seven units were reproduced on the cloud VM with equivalent verdicts, and the zones unit was not reproduced there (NOT RUN: out of disk, then a container restart). No K candidate is pending.
 - **History:** K2518 (board `7251dd933af810b7c659c9b90c6f6d9ba32d55ea432b0414c26c8b26b6b4be42`, receipt `circuit/reviews/osc3-k-signals/wsl-20261107a.json`) was accepted on 2026-11-07 and superseded by K2226 on 2026-11-13. K3363 (board `2c1d67b7e306a3ebf8ebed276a37d899cca43f683d6686afed6a1688e0ec6751`, receipt `circuit/reviews/osc3-k-pilot/osc3-k-pilot.json`) was accepted on 2026-11-05 and superseded by K2518 on 2026-11-07.
 - **Native state records:** a native refresh on 2026-11-13 rewrote `routing.json` and `drc.json` for the K, JL and JR metadata-only successors. Open edges (2,226 / 184 / 192), AGND counts and island signatures equal the adopted K2226 / JL184 / JR192 records, with zero native errors and zero schematic parity findings. Each record names its adopted receipt and its successor receipt, and the guard checks that they stay fresh.
-- **Next action:** select a new OSC4 osc-core plan on K2226 (`extract_residuals.py` / `select_transactions.py --board osc-core`; the osc-core OSC4 hold stays until then) and continue K with bounded transactions from K2226, including the signal-escapes stage that was not started, each through the promotion gate. After any adoption, update this checkpoint and re-run the native refresh with admission.
+- **Former next action (paused):** select a new OSC4 osc-core plan on K2226 (`extract_residuals.py` / `select_transactions.py --board osc-core`; the osc-core OSC4 hold stays until then) and continue K with bounded transactions from K2226, including the signal-escapes stage that was not started, each through the promotion gate. After any adoption, update this checkpoint and re-run the native refresh with admission.
 - **Boundary:** each board is an unvalidated draft with incomplete routing. Electrical, thermal and physical qualification NOT RUN. Fabrication outputs NOT CREATED.
 
 K2518 and K3363 are dated history; K1402 / JL117 / JR130 belong to an earlier design epoch. Both stay as dated history on the verification pages.
@@ -88,7 +90,8 @@ The current specification does not claim a fabrication-ready schematic, PCB, BOM
 
 ## How to read this project
 
-- [Next actions](./next-actions.mdx) describes the work and the gates that remain open.
+- [Restart guide](./restart.mdx) records the current decision and links to reusable circuits.
+- [Previous next actions](./next-actions.mdx) preserves the engineering questions that were open at the pause.
 - [How we work](./how-we-work.mdx) explains the circuit evidence workflow and file ownership.
 - [Architecture](../architecture/index.mdx) describes module contracts, interfaces, and generated placement authority.
 - [Research](../research/index.mdx), [Decisions](../decisions/index.mdx), and [Verification](../verification/index.mdx) hold candidate research, decision records, and test plans.
