@@ -1,8 +1,10 @@
 ---
-title: "Open questions and next actions"
-description: "A continuation point for the schematic and PCB draft work and the mechanical and bench gates that remain open."
+title: "Open questions at the pause"
+description: "Historical routing and design checkpoints, unresolved questions and evidence needed for a future replan."
 sidebar_position: 10
 ---
+
+> **Paused on 15 December 2026.** The [restart guide](./restart.mdx) supersedes the work instructions below. The checkpoints describe the earlier design. No routing, testing campaign or order is scheduled.
 
 ## Current PCB routing checkpoint (2026-11-13)
 
@@ -18,7 +20,7 @@ The single current record is `circuit/routing/osc-pcb-current-checkpoint.json`, 
 - **Candidate status:** the gate-only WSL K signal chain wsl-20261109a was adopted as K2226 on 2026-11-13 by manager decision after an independent review (campaign osc-cloud-20261111; adoption record `circuit/reviews/osc3-k-signals/wsl-20261109a-adoption.json`). It continues K2518 with signals-06 to signals-12, all kept (2,518 → 2,226 open edges, signal copper only; rails and AGND unchanged). signal-escapes was not started within the chain time budget. The sharded native warning audit ran on the owner host x0x; six of its seven units were reproduced on the cloud VM with equivalent verdicts, and the zones unit was not reproduced there (NOT RUN: out of disk, then a container restart). No K candidate is pending.
 - **History:** K2518 (board `7251dd933af810b7c659c9b90c6f6d9ba32d55ea432b0414c26c8b26b6b4be42`, receipt `circuit/reviews/osc3-k-signals/wsl-20261107a.json`) was accepted on 2026-11-07 and superseded by K2226 on 2026-11-13. K3363 (board `2c1d67b7e306a3ebf8ebed276a37d899cca43f683d6686afed6a1688e0ec6751`, receipt `circuit/reviews/osc3-k-pilot/osc3-k-pilot.json`) was accepted on 2026-11-05 and superseded by K2518 on 2026-11-07.
 - **Native state records:** a native refresh on 2026-11-13 rewrote `routing.json` and `drc.json` for the K, JL and JR metadata-only successors. Open edges (2,226 / 184 / 192), AGND counts and island signatures equal the adopted K2226 / JL184 / JR192 records, with zero native errors and zero schematic parity findings. Each record names its adopted receipt and its successor receipt, and the guard checks that they stay fresh.
-- **Next action:** select a new OSC4 osc-core plan on K2226 (`extract_residuals.py` / `select_transactions.py --board osc-core`; the osc-core OSC4 hold stays until then) and continue K with bounded transactions from K2226, including the signal-escapes stage that was not started, each through the promotion gate. After any adoption, update this checkpoint and re-run the native refresh with admission.
+- **Former next action (paused):** select a new OSC4 osc-core plan on K2226 (`extract_residuals.py` / `select_transactions.py --board osc-core`; the osc-core OSC4 hold stays until then) and continue K with bounded transactions from K2226, including the signal-escapes stage that was not started, each through the promotion gate. After any adoption, update this checkpoint and re-run the native refresh with admission.
 - **Direct board-stack campaign (2026-11-14):** the owner directed work on the [direct board-stack plan](../decisions/osc-direct-stack-plan.mdx) to proceed. Campaign `osc-stack-20261114` (`circuit/orchestration/campaigns/osc-stack-20261114/plan.md`) holds the signal-escapes stage and every K transaction that ends on a GH pad, an F.Cu trimmer or a power-land neighbourhood until its Gate A, because the stack replaces those features. Until then the next action above covers interior K routing only. The stack is NOT ADOPTED, and its Phase 0 changes no board. Design review A1 of 2026-11-14 keeps the stack as a changed design (K about 6 mm further back, about 40 mm of inside depth). The owner then declined the connector coupon, and design review A3 made flat flex links the working design for the joints to K, with one Gate A on paper that re-decides this hold. Since that review the hold also covers interface routing at every K-joint site on K, JL, JR and P, because the flex design deletes those sites.
 - **Boundary:** each board is an unvalidated draft with incomplete routing. Electrical, thermal and physical qualification NOT RUN. Fabrication outputs NOT CREATED.
 
@@ -64,7 +66,7 @@ The [precision-output model sweep](../verification/osc-precision-output-model.md
 
 The [rail planning ledger](../architecture/osc-rail-ledger.mdx) records the actual S&H REF5050 +12 V connection, omitted +5 V logic allowance, all fitted IC supply pins and per-load feed assignments. Both provisional feeds exceed the inherited −12 V planning ceiling. The [issue #48 decision](../decisions/osc-supply-architecture.mdx) selects one external-source requirement contract. #52 captures its non-orderable, non-energizable inlet/boundary and verifies raw/load net separation; actual protection circuits remain [open in #59](https://github.com/Takazudo/zudo-osc-hole-field/issues/59). Source and exact inlet/mate are NOT SELECTED; realization and physical qualification remain open in [issue #57](https://github.com/Takazudo/zudo-osc-hole-field/issues/57). Physical current, startup, short, cable and temperature qualification remain `NOT RUN`.
 
-## Immediate continuation
+## Previous continuation instructions
 
 Use the [engineering continuation checkpoint](./osc-review-checkpoint.mdx) as the authoritative recovery point for the preserved issue-38 work, routing-gate reconciliation, completed nominal K calculation and depth/assembly review. Keep the worktree and recovery artifacts. Issue #38 remains open: current-source physical contact/material/current classes and joined electrical compliance are not established. The current source retains the ten-board, −100 mm K / 120 mm enclosure proposal with a 110 mm main-wire cut requirement and explicit service tethers. Qualify that assembly and complete the protection circuit before accepting dependent routing. The [local R21 sequence](./osc-next-actions.mdx) remains background for mechanical and bench gates.
 

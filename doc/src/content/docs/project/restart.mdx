@@ -1,0 +1,99 @@
+---
+title: "Project pause and restart guide"
+description: "Why the combined synth is paused, where to find each module, and how to review the two designs if work resumes."
+sidebar_position: 2
+---
+
+**15 December 2026 · The combined instrument is on hold indefinitely.** Build and test small, independent modular synths in a separate repository first. A fault in one circuit should cost a small board revision. On the full instrument, that same change can force another round of large PCBs, routing and mechanical work before the circuit has even been heard.
+
+Keep this repository as a design reference. There is no active work queue, restart date, selected prototype or fabrication release. Earlier instructions to resume routing, launch a campaign or prepare an order are historical. A future combined instrument needs a new plan informed by what worked on the small boards.
+
+## Finding one circuit
+
+Start with the [block contracts](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/project/osc-hole-field/block-contracts.json) for ports and behaviour. The [module sources](https://github.com/Takazudo/zudo-osc-hole-field/tree/d999b9294e7f78d4cff384ba3511597bba7894d7/design/spec/modules) define the circuits. Look beside each source for tests, models and work notes, then follow its imports into the [shared cells](https://github.com/Takazudo/zudo-osc-hole-field/tree/d999b9294e7f78d4cff384ba3511597bba7894d7/design/spec/cells) and the [instrument assembly](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/design/spec/instrument.py). The 33 instances share references, rails, indicators and sometimes IC packages. Copying one sheet can leave those dependencies behind.
+
+| Family | Instances | Source at the pause | What to check on a small board |
+| --- | ---: | --- | --- |
+| [Oscillator](../architecture/osc-block-osc.mdx) | 5 | [`oscillator.py`](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/design/spec/modules/oscillator.py) | Reference loading, tuning drift, calibration and waveform levels |
+| [Filter and VCA](../architecture/osc-block-vcf.mdx) | 3 | [`filter.py`](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/design/spec/modules/filter.py) | Gain law, dry output and headroom across modes |
+| [Five-input mixer](../architecture/osc-block-mix5.mdx) | 2 | [`mix5.py`](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/design/spec/modules/mix5.py) | Summing gain and clipping with several inputs |
+| [Four-input mixer and VCA](../architecture/osc-block-mix4.mdx) | 2 | [`mix4_vca.py`](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/design/spec/modules/mix4_vca.py) | Bias balance and feedthrough at fixed calibration |
+| [Attack-release envelope](../architecture/osc-block-ar.mdx) | 6 | [`envelope.py`](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/design/spec/modules/envelope.py) | Retrigger, end-of-cycle timing and stage lamps |
+| [Wavefolder](../architecture/osc-block-fold.mdx) | 2 | [`wavefolder.py`](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/design/spec/modules/wavefolder.py) | Transfer curve and headroom over the input range |
+| [Attenuverter and offset](../architecture/osc-block-ao.mdx) | 6 | [`offset.py`](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/design/spec/modules/offset.py) | Zero setting, offset range and control loading |
+| [Buffered multiple](../architecture/osc-block-mult.mdx) | 2 | [`mult.py`](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/design/spec/modules/mult.py) | Output error with all three loads connected |
+| [Sample-and-hold with slew](../architecture/osc-sample-hold-slew.mdx) | 2 | [`sample_hold.py`](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/design/spec/modules/sample_hold.py) | Capture, hold drift and post-hold settling |
+| [Manual A/B switch](../architecture/osc-block-switch.mdx) | 2 | [`manual_ab.py`](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/design/spec/modules/manual_ab.py) | Contact mapping and switching transients |
+| [Four-colour noise](../architecture/osc-block-noise.mdx) | 1 | [`noise.py`](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/design/spec/modules/noise.py) | Spectrum, level and filtered supply bypass placement |
+
+For example, the [MIX4 comparison](https://github.com/Takazudo/zudo-osc-hole-field/issues/327#issuecomment-6802000017) improved simulated feedthrough with a fixed calibration. The study left the acceptable limit undefined. A small board can answer that question by measuring the residual signal at zero input across the control range and comparing it with a stated limit.
+
+For any reuse, record the source commit, supply and signal ranges, loads, shared dependencies and parts actually fitted. Keep model predictions separate from measurements. The [electrical standard](../architecture/osc-electrical-standard.mdx), [part inventory](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/.claude/skills/component-spec-audit/references/inventory.json) and [schematic status](../verification/osc-schematic-status.mdx) describe this instrument. Recheck their assumptions for the smaller design. The R21 panel geometry belongs to this project.
+
+## Two revisions worth keeping
+
+### Last merged design
+
+Start at [`d999b929`](https://github.com/Takazudo/zudo-osc-hole-field/commit/d999b9294e7f78d4cff384ba3511597bba7894d7) on `main`, the merge of [#370](https://github.com/Takazudo/zudo-osc-hole-field/pull/370) on 27 November. Its [CI run](https://github.com/Takazudo/zudo-osc-hole-field/actions/runs/45957903656) passed. It retains the cable-based partition, the [R21 grid](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/design/grid/placements.lock.json) with 180 jacks, 144 controls and 114 LEDs, and ten board drafts behind the panel. The [3D preview configuration](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/project/osc-hole-field/instrument-preview/configuration.json) identifies the earlier `690366aa` snapshot. It has no selected order or package manifest.
+
+The [routing checkpoint](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/circuit/routing/osc-pcb-current-checkpoint.json) and [readiness report](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/design/reports/instrument-readiness.md) describe these specific board files. Open edges are missing connections in the native connectivity reports.
+
+| Board | Open edges | Interpretation |
+| --- | ---: | --- |
+| Core K | 2,226 | The adopted K2226 draft still has signal, supply and ground connections to route. |
+| Left jack JL | 184 | Signal and ground connections remain. |
+| Right jack JR | 192 | Signal and ground connections remain. |
+| Control P | 0 | Candidate geometry. The RV601 edge tab still needs a decision. |
+| Stage lights EL and octave boards O1–O5 | 0 each | Routing counts alone establish neither fit nor circuit performance. |
+
+### Latest experiment
+
+[#371](https://github.com/Takazudo/zudo-osc-hole-field/pull/371) ended at [`a2c44df8`](https://github.com/Takazudo/zudo-osc-hole-field/commit/a2c44df81d534456fdefd9c0d9a8d69a5911fc90) on 14 December. Its base was `wsl/s10-review-continuation` at [`80569b53`](https://github.com/Takazudo/zudo-osc-hole-field/commit/80569b5375087df519b79ead67d1bf56c16301e6). It diverged from `main` at `690366aa`. The opening summary covers only the early work. Later commits include the FH12 flat-flex links, moving six blocks from JR to K, the core placement work and a four-layer EL board. These changes stayed on the experiment branch.
+
+Read [decisions DS-381 through DS-409](https://github.com/Takazudo/zudo-osc-hole-field/blob/a2c44df81d534456fdefd9c0d9a8d69a5911fc90/circuit/orchestration/campaigns/osc-stack-20261114/decisions.md#L504-L532), [open findings](https://github.com/Takazudo/zudo-osc-hole-field/blob/a2c44df81d534456fdefd9c0d9a8d69a5911fc90/design/partition/fa-open-findings.json), [test register](https://github.com/Takazudo/zudo-osc-hole-field/blob/a2c44df81d534456fdefd9c0d9a8d69a5911fc90/design/partition/fa-test-register.json) and [mechanics study](https://github.com/Takazudo/zudo-osc-hole-field/blob/a2c44df81d534456fdefd9c0d9a8d69a5911fc90/scripts/stack/studies/a11_t6_prep/README.md) together. [CI at this head](https://github.com/Takazudo/zudo-osc-hole-field/actions/runs/49295513355) failed. Documentation, aggregate regeneration and the three board DRC jobs passed. Three unit-test groups and the Python and native checks job failed. The mechanical review and link data reconciliation remain unfinished. Keep the two revisions' board hashes, test reports and previews separate.
+
+## Pull request index
+
+These six drafts were open at the pause. The links pin their head commits for reference. Closing the PRs makes no new hardware changes.
+
+| Draft and head | What it preserves | Relationship to the last merged design |
+| --- | --- | --- |
+| [#286](https://github.com/Takazudo/zudo-osc-hole-field/pull/286) · [`b58068fb`](https://github.com/Takazudo/zudo-osc-hole-field/commit/b58068fbaeb65886958a67a4f4978613414e31c5) | O1 cluster, musical OFFSET and calibration studies | Already in the history of `main` through [#294](https://github.com/Takazudo/zudo-osc-hole-field/pull/294) |
+| [#287](https://github.com/Takazudo/zudo-osc-hole-field/pull/287) · [`e1969027`](https://github.com/Takazudo/zudo-osc-hole-field/commit/e1969027e63dfc22da1dbca07bf64e8778b122dd) | DIN and A01 assembly work through Stage 54, including idle amplifiers | Based on #286. Already in the history of `main` |
+| [#289](https://github.com/Takazudo/zudo-osc-hole-field/pull/289) · [`3570012a`](https://github.com/Takazudo/zudo-osc-hole-field/commit/3570012a088b07e5110642ed04f59688a3d819e1) | Synth load and power supply comparison, startup and shutdown assumptions | Based on #287. Already in the history of `main` |
+| [#290](https://github.com/Takazudo/zudo-osc-hole-field/pull/290) · [`fa16c6ff`](https://github.com/Takazudo/zudo-osc-hole-field/commit/fa16c6ffa6497f095e1902c223150c23fafccd6e) | Stages 55–57, amplifier cleanup and an internal-layer routing trial | Based on #287. Disposable board studies only |
+| [#293](https://github.com/Takazudo/zudo-osc-hole-field/pull/293) · [`8bdf7703`](https://github.com/Takazudo/zudo-osc-hole-field/commit/8bdf77036adaf604cced4cf51c9c536857ee3dcf) | Frozen O1 topology observations and bounded fill diagnostics | Separate CI experiment on an earlier design |
+| [#371](https://github.com/Takazudo/zudo-osc-hole-field/pull/371) · [`a2c44df8`](https://github.com/Takazudo/zudo-osc-hole-field/commit/a2c44df81d534456fdefd9c0d9a8d69a5911fc90) | Later flat-flex and board-stack work through DS-409 | Separate engineering branch with failing checks |
+
+## Issue index
+
+The tracker records the decision to pause. The two completed issues cover specific results. All other items below are closed as **not planned** under the old plan. The engineering questions remain valid where the design still applies. References to “open” in older reports describe the evidence available at the time.
+
+| Topic | Records | What to carry forward |
+| --- | --- | --- |
+| Completed work | [#311](https://github.com/Takazudo/zudo-osc-hole-field/issues/311), [#324](https://github.com/Takazudo/zudo-osc-hole-field/issues/324) | [#336](https://github.com/Takazudo/zudo-osc-hole-field/pull/336) adopted the K2226 checkpoint through signals-12. Signal escapes never started. [#334](https://github.com/Takazudo/zudo-osc-hole-field/pull/334) installed six reservoir and bleeder identity bindings. Assembly and performance are still unverified. |
+| Instrument and order review | [#1](https://github.com/Takazudo/zudo-osc-hole-field/issues/1), [#315](https://github.com/Takazudo/zudo-osc-hole-field/issues/315), [#318](https://github.com/Takazudo/zudo-osc-hole-field/issues/318), [#369](https://github.com/Takazudo/zudo-osc-hole-field/issues/369) | The preview is a baseline. The order package remains **HOLD**. No owner confirmation or build quantity is assumed. |
+| Documentation and verification | [#2](https://github.com/Takazudo/zudo-osc-hole-field/issues/2), [#44](https://github.com/Takazudo/zudo-osc-hole-field/issues/44), [#45](https://github.com/Takazudo/zudo-osc-hole-field/issues/45) | Retain local builds, checks and recorded gaps. Site deployment is deferred. |
+| Module and component findings | [#21](https://github.com/Takazudo/zudo-osc-hole-field/issues/21), [#28](https://github.com/Takazudo/zudo-osc-hole-field/issues/28), [#31](https://github.com/Takazudo/zudo-osc-hole-field/issues/31), [#326](https://github.com/Takazudo/zudo-osc-hole-field/issues/326), [#327](https://github.com/Takazudo/zudo-osc-hole-field/issues/327), [#328](https://github.com/Takazudo/zudo-osc-hole-field/issues/328) | Recheck coverage, envelope timing, selector placement, MIX4 bias and NOISE2 decoupling against the chosen circuit. |
+| Board work | [#38](https://github.com/Takazudo/zudo-osc-hole-field/issues/38), [#39](https://github.com/Takazudo/zudo-osc-hole-field/issues/39), [#43](https://github.com/Takazudo/zudo-osc-hole-field/issues/43), [#305](https://github.com/Takazudo/zudo-osc-hole-field/issues/305), [#308](https://github.com/Takazudo/zudo-osc-hole-field/issues/308), [#310](https://github.com/Takazudo/zudo-osc-hole-field/issues/310) | Revisit copper identity, run budgets and connectivity only after choosing the partition. |
+| Supply and protection | [#57](https://github.com/Takazudo/zudo-osc-hole-field/issues/57), [#59](https://github.com/Takazudo/zudo-osc-hole-field/issues/59), [#343](https://github.com/Takazudo/zudo-osc-hole-field/issues/343), [#344](https://github.com/Takazudo/zudo-osc-hole-field/issues/344), [#345](https://github.com/Takazudo/zudo-osc-hole-field/issues/345), [#346](https://github.com/Takazudo/zudo-osc-hole-field/issues/346), [#347](https://github.com/Takazudo/zudo-osc-hole-field/issues/347), [#348](https://github.com/Takazudo/zudo-osc-hole-field/issues/348) | Recalculate loads and examine return loss, rail sequencing, isolation and fault behaviour for the actual board set. |
+| Physical tests | [#55](https://github.com/Takazudo/zudo-osc-hole-field/issues/55), [#64](https://github.com/Takazudo/zudo-osc-hole-field/issues/64), [#65](https://github.com/Takazudo/zudo-osc-hole-field/issues/65) | Selector fit, indicator performance, thermal rise, supports and harnesses need physical evidence. |
+| Earlier modular architecture | [#278](https://github.com/Takazudo/zudo-osc-hole-field/issues/278), [#279](https://github.com/Takazudo/zudo-osc-hole-field/issues/279), [#280](https://github.com/Takazudo/zudo-osc-hole-field/issues/280), [#281](https://github.com/Takazudo/zudo-osc-hole-field/issues/281), [#282](https://github.com/Takazudo/zudo-osc-hole-field/issues/282), [#283](https://github.com/Takazudo/zudo-osc-hole-field/issues/283), [#284](https://github.com/Takazudo/zudo-osc-hole-field/issues/284) | The [one-zone review](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/design/architecture-278/GATE.md) compares removable cards and connection burden. Its recommendations were conditional. |
+| Coordination and direct stack | [#288](https://github.com/Takazudo/zudo-osc-hole-field/issues/288), [#362](https://github.com/Takazudo/zudo-osc-hole-field/issues/362), [#363](https://github.com/Takazudo/zudo-osc-hole-field/issues/363), [#364](https://github.com/Takazudo/zudo-osc-hole-field/issues/364), [#365](https://github.com/Takazudo/zudo-osc-hole-field/issues/365), [#366](https://github.com/Takazudo/zudo-osc-hole-field/issues/366), [#367](https://github.com/Takazudo/zudo-osc-hole-field/issues/367) | Preserve the studies of coupling, assembly, access and stack geometry. The previous dispatch instructions have expired. |
+
+## If the combined instrument returns
+
+1. **Begin with measured results.** List the small-board revisions worth combining, the functions they cover, their limits and failures, and what each revision cost. Decide which functions belong together and set a prototype budget before choosing a panel or board count.
+2. **Compare architectures again.** Use the two snapshots as alternatives. Weigh the cost of a respin, cabling and assembly effort, replaceability, calibration access, shared power and thermal limits. Keep the 438 locked positions unchanged when reproducing R21. A different layout needs an explicit new design decision.
+3. **Try one integration boundary first.** Check a representative pair of modules together for loading, interference, grounding, startup, heat and access. Record the revision and results before scaling up. Create new issues only for work that survives this review.
+4. **Rebuild the evidence for the chosen design.** Follow the [project workflow](https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/circuit/WORKFLOW.md) and [release criteria](../verification/osc-release-gates.mdx). Reconcile the schematics, parts, board files, native checks and physical tests against a single revision. A manufacturing decision needs its own review.
+
+To inspect the snapshots from a full clone without changing the working tree, fetch the retained PR ref and check its identity before comparing it.
+
+```sh
+git fetch origin refs/pull/371/head
+git rev-parse FETCH_HEAD
+# Expected a2c44df81d534456fdefd9c0d9a8d69a5911fc90
+git log --left-right --oneline d999b929...a2c44df8
+git diff --stat d999b929 a2c44df8 -- design/partition design/spec boards
+```

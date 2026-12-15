@@ -1,4 +1,10 @@
-# Current orchestration mapping
+# Combined instrument on hold
+
+The owner paused the combined instrument on 15 December 2026. There is **no active engineering queue**. The small modular synths will have a separate repository. Replan integration from their measured results if the owner returns to this instrument.
+
+Read the [pause and restart guide](../../doc/src/content/docs/project/restart.mdx) for the two source revisions, issue and PR history, and unresolved engineering questions. The former manager handoff, work allocations and launch prompts below are historical. They authorize no campaign, routing run, purchase, fabrication or deployment.
+
+## Historical mapping from November 2026
 
 Mapping updated: 2026-11-16 JST (2026-11-15 UTC). Operating policy remains [ORCHESTRATION.md](../ORCHESTRATION.md), dated 2026-11-11, and the canonical [WORKFLOW.md](../WORKFLOW.md). Engineering baseline inspected: `85b2b489d6f47b34991e3d9b0d2e09991a458a97` (`main`, merge of #361). Refresh the actual target SHA before dispatch; this baseline does not identify the later documentation commit.
 
@@ -21,7 +27,7 @@ The Moya startup handoff is prepared under [super-epic #362](https://github.com/
 
 The incoming manager acknowledges the handoff, reconciles observable live work and records actual admission before starting a worker. Unpushed post-#361 recovery is abandoned by owner instruction: retain the recorded contract, use a distinct fresh attempt, and do not ask for an export or another restart confirmation. Preserve existing branches and evidence. Per-attempt evidence belongs in the campaign's task records. Neither documentation nor an allocation change adopts the stack or revives a parked campaign.
 
-## Current continuation queue
+## Historical continuation queue
 
 All rows are **PLANNED; NOT DISPATCHED**. The issues exist; their existence is not a launch receipt. [#315](https://github.com/Takazudo/zudo-osc-hole-field/issues/315) remains the broader instrument objective, and [#288](https://github.com/Takazudo/zudo-osc-hole-field/issues/288) is historical coordination context.
 
@@ -75,9 +81,9 @@ These are the 2026-11-11 mapping's observations. Re-read the current issues, sou
 4. **No per-provider VM specification is assumed.** This session's Cursor experiment is not a Codex/Claude benchmark. The Windows/WSL preference reflects the owner's experience, not a quota guarantee. Measure the environment used by the actual job.
 5. **Cheap execution needs a strict contract.** Fix commands, permissions, limits and acceptance first; unknown failure analysis returns to the implementation/design lane rather than expanding a small executor's authority.
 
-## Next admission in the existing campaign
+## Previous admission instructions (superseded)
 
-Resume `osc-stack-20261114`; do not create another campaign merely for the manager change. Read its [continuation brief](campaigns/osc-stack-20261114/moya-codex-resume-20261116.md), acknowledge the incoming manager role and reconcile observable live work. Update its plan with the single dispatcher/integrator, actual session/model evidence, dependency graph, current capacity, CI reserve and finite allocations. Refresh one task brief per independently useful deliverable from [the template](../templates/orchestration-task.md). Bind the actual source revision and required native admission before expensive work. The old Claude VM paths, process handles and allocation are historical, not Codex launch inputs.
+The former plan was to resume `osc-stack-20261114` after the manager change. Read its [continuation brief](campaigns/osc-stack-20261114/moya-codex-resume-20261116.md), acknowledge the incoming manager role and reconcile observable live work. Update its plan with the single dispatcher/integrator, actual session/model evidence, dependency graph, current capacity, CI reserve and finite allocations. Refresh one task brief per independently useful deliverable from [the template](../templates/orchestration-task.md). Bind the actual source revision and required native admission before expensive work. The old Claude VM paths, process handles and allocation are historical, not Codex launch inputs.
 
 Record actual model/environment selections and their evidence in each task. Use deterministic execution and terminal summaries first. Evaluate savings using measured model usage (or `unknown`), compute wall time, successful gated progress and restart/retry waste, not the number of agents launched.
 

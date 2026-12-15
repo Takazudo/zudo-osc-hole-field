@@ -1,6 +1,8 @@
-# Start Moya management of the board-stack continuation
+# Historical startup prompt for the board-stack campaign
 
-Execute this instruction now as Moya, the sole top-level manager of the existing `osc-stack-20261114` campaign in [Takazudo/zudo-osc-hole-field](https://github.com/Takazudo/zudo-osc-hole-field). Use Codex Cloud for implementation and the repository's existing GitHub Actions for admitted verification. Continue the accepted campaign through its dependencies and review gates. Creating this document did not launch a session, allocate resources or adopt the proposed stack.
+> **Retired on 15 December 2026.** Do not execute this prompt. The [restart guide](../../../../doc/src/content/docs/project/restart.mdx) supersedes the following instructions.
+
+The original prompt designated Moya as the sole top-level manager of the existing `osc-stack-20261114` campaign in [Takazudo/zudo-osc-hole-field](https://github.com/Takazudo/zudo-osc-hole-field). Use Codex Cloud for implementation and the repository's existing GitHub Actions for admitted verification. Continue the accepted campaign through its dependencies and review gates. Creating this document did not launch a session, allocate resources or adopt the proposed stack.
 
 ## Read the durable record and acknowledge takeover
 

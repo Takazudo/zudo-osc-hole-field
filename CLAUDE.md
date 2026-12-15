@@ -1,5 +1,7 @@
 # Agent instructions
 
+> **Combined instrument paused on 15 December 2026.** Read the [project pause and restart guide](doc/src/content/docs/project/restart.mdx). Use this repository for reference. Earlier campaign prompts and task queues are historical. Wait for a new owner plan before resuming engineering or dispatching work.
+
 Read [circuit/WORKFLOW.md](circuit/WORKFLOW.md) first. It is the canonical workflow for this circuit project; this file only points to it.
 
 - Exact-component evidence lives in the owner bundles under `.claude/skills/component-*/`, indexed by `.claude/skills/component-spec-audit/references/inventory.json`. Cross-component rules live in `.claude/skills/circuit-spec-integration/references/rules.json`.
